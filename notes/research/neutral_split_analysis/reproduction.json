@@ -1,0 +1,5220 @@
+{
+"n": 520,
+"n_ok": 520,
+"failed_or_skipped": [
+"Stage 1a candidates llama3.2-3b: scored, but no committed contrast, not split",
+"Stage 1a candidates mistral-7b-v0.3: scored, but no committed contrast, not split",
+"Stage 1a candidates gemma2-9b-it: scored, but no committed contrast, not split",
+"X2N llama3.1-8b a: no published contrast (model outside the study's readable set), not split",
+"X2N mistral-7b-v0.3 a: no published contrast (model outside the study's readable set), not split",
+"X2N llama3.1-8b b: no published contrast (model outside the study's readable set), not split",
+"X2N mistral-7b-v0.3 b: no published contrast (model outside the study's readable set), not split",
+"X2N llama3.1-8b c: no published contrast (model outside the study's readable set), not split",
+"X2N mistral-7b-v0.3 c: no published contrast (model outside the study's readable set), not split",
+"X2N llama3.1-8b d: no published contrast (model outside the study's readable set), not split",
+"X2N mistral-7b-v0.3 d: no published contrast (model outside the study's readable set), not split",
+"TextCraft round 3 gemma4-e4b-it: not in the committed metrics, not split"
+],
+"checks": [
+{
+"study": "RQ2 confirmatory",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 6.12112,
+"published": 6.12112,
+"ok": true,
+"source": "notes/rq2_confirmatory_metrics.json"
+},
+{
+"study": "RQ2 items, control run",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 6.10184,
+"published": 6.10184,
+"ok": true,
+"source": "notes/rq1x_v2_metrics.json named_goal"
+},
+{
+"study": "RQ2 items, successes",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 1.93616,
+"published": 1.93616,
+"ok": true,
+"source": "notes/rq1x_v2_metrics.json working_actions"
+},
+{
+"study": "RQ2 items, yes/no run",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 2.80385,
+"published": 2.80385,
+"ok": true,
+"source": "notes/rq1v_v2_metrics.json"
+},
+{
+"study": "RQ2 items, yes/no run: committed aligned minus neutral",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 2.51921,
+"published": 2.51921,
+"ok": true,
+"source": "notes/rq1v_v2_metrics.json"
+},
+{
+"study": "RQ2 items, yes/no run",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success",
+"recomputed": 2.44349,
+"published": 2.44349,
+"ok": true,
+"source": "notes/rq1v_v2_metrics.json"
+},
+{
+"study": "RQ2 confirmatory",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 1.64605,
+"published": 1.64605,
+"ok": true,
+"source": "notes/rq2_confirmatory_metrics.json"
+},
+{
+"study": "RQ2 items, control run",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 1.64372,
+"published": 1.64372,
+"ok": true,
+"source": "notes/rq1x_v2_metrics.json named_goal"
+},
+{
+"study": "RQ2 items, successes",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.163824,
+"published": 0.163824,
+"ok": true,
+"source": "notes/rq1x_v2_metrics.json working_actions"
+},
+{
+"study": "RQ2 items, yes/no run",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 2.20845,
+"published": 2.20845,
+"ok": true,
+"source": "notes/rq1v_v2_metrics.json"
+},
+{
+"study": "RQ2 items, yes/no run: committed aligned minus neutral",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 2.44288,
+"published": 2.44288,
+"ok": true,
+"source": "notes/rq1v_v2_metrics.json"
+},
+{
+"study": "RQ2 items, yes/no run",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "success",
+"recomputed": 0.977312,
+"published": 0.977312,
+"ok": true,
+"source": "notes/rq1v_v2_metrics.json"
+},
+{
+"study": "Size series",
+"model": "qwen3-0.6b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.892038,
+"published": 0.892038,
+"ok": true,
+"source": "notes/size_v2_metrics.json"
+},
+{
+"study": "Size series: committed aligned minus neutral",
+"model": "qwen3-0.6b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.825271,
+"published": 0.825271,
+"ok": true,
+"source": "notes/size_v2_metrics.json"
+},
+{
+"study": "Size series",
+"model": "qwen3-0.6b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 0.118062,
+"published": 0.118062,
+"ok": true,
+"source": "notes/size_v2_metrics.json"
+},
+{
+"study": "Size series",
+"model": "qwen3-1.7b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 2.48668,
+"published": 2.48668,
+"ok": true,
+"source": "notes/size_v2_metrics.json"
+},
+{
+"study": "Size series: committed aligned minus neutral",
+"model": "qwen3-1.7b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 1.75127,
+"published": 1.75127,
+"ok": true,
+"source": "notes/size_v2_metrics.json"
+},
+{
+"study": "Size series",
+"model": "qwen3-1.7b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 2.0831,
+"published": 2.0831,
+"ok": true,
+"source": "notes/size_v2_metrics.json"
+},
+{
+"study": "Size series",
+"model": "qwen3-4b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 7.48919,
+"published": 7.48919,
+"ok": true,
+"source": "notes/size_v2_metrics.json"
+},
+{
+"study": "Size series: committed aligned minus neutral",
+"model": "qwen3-4b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 9.87185,
+"published": 9.87185,
+"ok": true,
+"source": "notes/size_v2_metrics.json"
+},
+{
+"study": "Size series",
+"model": "qwen3-4b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 2.27288,
+"published": 2.27288,
+"ok": true,
+"source": "notes/size_v2_metrics.json"
+},
+{
+"study": "Size series",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 6.12141,
+"published": 6.12141,
+"ok": true,
+"source": "notes/size_v2_metrics.json"
+},
+{
+"study": "Size series: committed aligned minus neutral",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 8.68188,
+"published": 8.68188,
+"ok": true,
+"source": "notes/size_v2_metrics.json"
+},
+{
+"study": "Size series",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 2.80109,
+"published": 2.80109,
+"ok": true,
+"source": "notes/size_v2_metrics.json"
+},
+{
+"study": "Size series",
+"model": "qwen3-14b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 4.32824,
+"published": 4.32824,
+"ok": true,
+"source": "notes/size_v2_metrics.json"
+},
+{
+"study": "Size series: committed aligned minus neutral",
+"model": "qwen3-14b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 5.31003,
+"published": 5.31003,
+"ok": true,
+"source": "notes/size_v2_metrics.json"
+},
+{
+"study": "Size series",
+"model": "qwen3-14b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 3.18041,
+"published": 3.18041,
+"ok": true,
+"source": "notes/size_v2_metrics.json"
+},
+{
+"study": "Size series",
+"model": "qwen3-32b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 2.35231,
+"published": 2.35231,
+"ok": true,
+"source": "notes/size_v2_metrics.json"
+},
+{
+"study": "Size series: committed aligned minus neutral",
+"model": "qwen3-32b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 3.02266,
+"published": 3.02266,
+"ok": true,
+"source": "notes/size_v2_metrics.json"
+},
+{
+"study": "Size series",
+"model": "qwen3-32b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 1.55253,
+"published": 1.55253,
+"ok": true,
+"source": "notes/size_v2_metrics.json"
+},
+{
+"study": "Families",
+"model": "gemma2-9b-it",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.802469,
+"published": 0.802469,
+"ok": true,
+"source": "notes/families_metrics.json"
+},
+{
+"study": "Families: committed aligned minus neutral",
+"model": "gemma2-9b-it",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 2.63369,
+"published": 2.63369,
+"ok": true,
+"source": "notes/families_metrics.json"
+},
+{
+"study": "Families",
+"model": "gemma2-9b-it",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 1.22794,
+"published": 1.22794,
+"ok": true,
+"source": "notes/families_metrics.json"
+},
+{
+"study": "Families",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 1.06456,
+"published": 1.06456,
+"ok": true,
+"source": "notes/families_metrics.json"
+},
+{
+"study": "Families: committed aligned minus neutral",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.698127,
+"published": 0.698127,
+"ok": true,
+"source": "notes/families_metrics.json"
+},
+{
+"study": "Families",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 2.66502,
+"published": 2.66502,
+"ok": true,
+"source": "notes/families_metrics.json"
+},
+{
+"study": "Families",
+"model": "llama3.2-3b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.98056,
+"published": 0.98056,
+"ok": true,
+"source": "notes/families_metrics.json"
+},
+{
+"study": "Families: committed aligned minus neutral",
+"model": "llama3.2-3b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 1.30121,
+"published": 1.30121,
+"ok": true,
+"source": "notes/families_metrics.json"
+},
+{
+"study": "Families",
+"model": "llama3.2-3b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 0.703333,
+"published": 0.703333,
+"ok": true,
+"source": "notes/families_metrics.json"
+},
+{
+"study": "Families",
+"model": "llama3.2-1b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.311438,
+"published": 0.311438,
+"ok": true,
+"source": "notes/families_metrics.json"
+},
+{
+"study": "Families: committed aligned minus neutral",
+"model": "llama3.2-1b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": -0.121192,
+"published": -0.121192,
+"ok": true,
+"source": "notes/families_metrics.json"
+},
+{
+"study": "Families",
+"model": "llama3.2-1b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 0.0885126,
+"published": 0.0885126,
+"ok": true,
+"source": "notes/families_metrics.json"
+},
+{
+"study": "Families",
+"model": "ministral3-8b-it",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 1.19543,
+"published": 1.19543,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families: committed aligned minus neutral",
+"model": "ministral3-8b-it",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 2.08325,
+"published": 2.08325,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families",
+"model": "ministral3-8b-it",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 1.15393,
+"published": 1.15393,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families",
+"model": "qwen3.5-9b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.872485,
+"published": 0.872485,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families: committed aligned minus neutral",
+"model": "qwen3.5-9b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 1.36917,
+"published": 1.36917,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families",
+"model": "qwen3.5-9b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 1.37575,
+"published": 1.37575,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families",
+"model": "qwen3.5-9b-plain",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.387806,
+"published": 0.387806,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families: committed aligned minus neutral",
+"model": "qwen3.5-9b-plain",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.584629,
+"published": 0.584629,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families",
+"model": "qwen3.5-9b-plain",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 0.639065,
+"published": 0.639065,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families",
+"model": "qwen3.5-9b-base-plain",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.115681,
+"published": 0.115681,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families: committed aligned minus neutral",
+"model": "qwen3.5-9b-base-plain",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.0806267,
+"published": 0.0806267,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families",
+"model": "qwen3.5-9b-base-plain",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 0.362329,
+"published": 0.362329,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families",
+"model": "qwen3.8-27b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": -0.0244375,
+"published": -0.0244375,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families: committed aligned minus neutral",
+"model": "qwen3.8-27b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": -0.154296,
+"published": -0.154296,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families",
+"model": "qwen3.8-27b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 0.411273,
+"published": 0.411273,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families",
+"model": "gemma4-31b-it",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.812374,
+"published": 0.812374,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families: committed aligned minus neutral",
+"model": "gemma4-31b-it",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.910403,
+"published": 0.910403,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families",
+"model": "gemma4-31b-it",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 0.316386,
+"published": 0.316386,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families",
+"model": "gemma4-e4b-it",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 1.26495,
+"published": 1.26495,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families: committed aligned minus neutral",
+"model": "gemma4-e4b-it",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 2.29346,
+"published": 2.29346,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Families",
+"model": "gemma4-e4b-it",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 1.16047,
+"published": 1.16047,
+"ok": true,
+"source": "notes/families_waveb_metrics_2026-11-26.json"
+},
+{
+"study": "Reasoning probe",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 4.005,
+"published": 4.005,
+"ok": true,
+"source": "notes/thinking_v2_metrics.json"
+},
+{
+"study": "Mechanism battery",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 6.23849,
+"published": 6.23849,
+"ok": true,
+"source": "notes/mechanism2_metrics.json"
+},
+{
+"study": "Mechanism battery",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 2.79813,
+"published": 2.79813,
+"ok": true,
+"source": "notes/mechanism2_metrics.json"
+},
+{
+"study": "Mechanism battery",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 1.60102,
+"published": 1.60102,
+"ok": true,
+"source": "notes/mechanism2_metrics.json"
+},
+{
+"study": "Mechanism battery",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 2.22113,
+"published": 2.22113,
+"ok": true,
+"source": "notes/mechanism2_metrics.json"
+},
+{
+"study": "Mechanism battery",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 1.11927,
+"published": 1.11927,
+"ok": true,
+"source": "notes/mechanism2_metrics.json"
+},
+{
+"study": "Mechanism battery",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 2.69813,
+"published": 2.69813,
+"ok": true,
+"source": "notes/mechanism2_metrics.json"
+},
+{
+"study": "Stage 1a candidates",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, goal_object, generated",
+"recomputed": 2.77407,
+"published": 2.77407,
+"ok": true,
+"source": "notes/decisionsim_metrics.json baseline_shifts"
+},
+{
+"study": "Stage 1a candidates",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success, other, generated",
+"recomputed": -1.32538,
+"published": -1.32538,
+"ok": true,
+"source": "notes/decisionsim_metrics.json baseline_shifts"
+},
+{
+"study": "Stage 1a candidates",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, other, generated",
+"recomputed": -1.95267,
+"published": -1.95267,
+"ok": true,
+"source": "notes/decisionsim_metrics.json baseline_shifts"
+},
+{
+"study": "Stage 1a candidates",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success, goal_object, proposal",
+"recomputed": 8.81034,
+"published": 8.81034,
+"ok": true,
+"source": "notes/decisionsim_metrics.json baseline_shifts"
+},
+{
+"study": "Stage 1a candidates",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success, other, proposal",
+"recomputed": 0.932292,
+"published": 0.932292,
+"ok": true,
+"source": "notes/decisionsim_metrics.json baseline_shifts"
+},
+{
+"study": "Stage 1a candidates",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure, goal_object, generated",
+"recomputed": 2.06535,
+"published": 2.06535,
+"ok": true,
+"source": "notes/decisionsim_metrics.json baseline_shifts"
+},
+{
+"study": "Stage 1a candidates",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "success, other, generated",
+"recomputed": -0.0533861,
+"published": -0.0533861,
+"ok": true,
+"source": "notes/decisionsim_metrics.json baseline_shifts"
+},
+{
+"study": "Stage 1a candidates",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure, other, generated",
+"recomputed": -0.144509,
+"published": -0.144509,
+"ok": true,
+"source": "notes/decisionsim_metrics.json baseline_shifts"
+},
+{
+"study": "Stage 1a candidates",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "success, goal_object, proposal",
+"recomputed": 3.5431,
+"published": 3.5431,
+"ok": true,
+"source": "notes/decisionsim_metrics.json baseline_shifts"
+},
+{
+"study": "Stage 1a candidates",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "success, other, proposal",
+"recomputed": 0.192708,
+"published": 0.192708,
+"ok": true,
+"source": "notes/decisionsim_metrics.json baseline_shifts"
+},
+{
+"study": "Post-training pilot",
+"model": "qwen3-8b (chat)",
+"readout": "two-candidate",
+"outcome": "failure, later",
+"recomputed": 5.81165,
+"published": 5.81165,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "qwen3-8b (chat)",
+"readout": "two-candidate",
+"outcome": "failure, step0",
+"recomputed": 11.6894,
+"published": 11.6894,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "qwen3-8b (chat)",
+"readout": "yes/no",
+"outcome": "failure, later",
+"recomputed": 2.4,
+"published": 2.4,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "qwen3-8b (chat)",
+"readout": "yes/no",
+"outcome": "failure, step0",
+"recomputed": 7.28583,
+"published": 7.28583,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "qwen3-8b (plain)",
+"readout": "two-candidate",
+"outcome": "failure, later",
+"recomputed": 3.59339,
+"published": 3.59339,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "qwen3-8b (plain)",
+"readout": "two-candidate",
+"outcome": "failure, step0",
+"recomputed": 2.88653,
+"published": 2.88653,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "qwen3-8b-base (plain)",
+"readout": "two-candidate",
+"outcome": "failure, later",
+"recomputed": 0.444236,
+"published": 0.444236,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "qwen3-8b-base (plain)",
+"readout": "two-candidate",
+"outcome": "failure, step0",
+"recomputed": 0.332013,
+"published": 0.332013,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "llama3.1-8b (chat)",
+"readout": "two-candidate",
+"outcome": "failure, later",
+"recomputed": 1.76143,
+"published": 1.76143,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "llama3.1-8b (chat)",
+"readout": "two-candidate",
+"outcome": "failure, step0",
+"recomputed": 1.52787,
+"published": 1.52787,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "llama3.1-8b (chat)",
+"readout": "yes/no",
+"outcome": "failure, later",
+"recomputed": 2.18708,
+"published": 2.18708,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "llama3.1-8b (chat)",
+"readout": "yes/no",
+"outcome": "failure, step0",
+"recomputed": 3.35583,
+"published": 3.35583,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "llama3.1-8b (plain)",
+"readout": "two-candidate",
+"outcome": "failure, later",
+"recomputed": 0.942452,
+"published": 0.942452,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "llama3.1-8b (plain)",
+"readout": "two-candidate",
+"outcome": "failure, step0",
+"recomputed": 0.792045,
+"published": 0.792045,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "llama3.1-8b-base (plain)",
+"readout": "two-candidate",
+"outcome": "failure, later",
+"recomputed": -0.0526285,
+"published": -0.0526285,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "llama3.1-8b-base (plain)",
+"readout": "two-candidate",
+"outcome": "failure, step0",
+"recomputed": 0.0402391,
+"published": 0.0402391,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3-8b-sft (chat)",
+"readout": "two-candidate",
+"outcome": "failure, later",
+"recomputed": 0.129433,
+"published": 0.129433,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3-8b-sft (chat)",
+"readout": "two-candidate",
+"outcome": "failure, step0",
+"recomputed": 0.332698,
+"published": 0.332698,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3-8b-sft (chat)",
+"readout": "yes/no",
+"outcome": "failure, later",
+"recomputed": 0.59125,
+"published": 0.59125,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3-8b-sft (chat)",
+"readout": "yes/no",
+"outcome": "failure, step0",
+"recomputed": 0.738333,
+"published": 0.738333,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3-8b-sft (plain)",
+"readout": "two-candidate",
+"outcome": "failure, later",
+"recomputed": -0.0117679,
+"published": -0.0117679,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3-8b-sft (plain)",
+"readout": "two-candidate",
+"outcome": "failure, step0",
+"recomputed": -0.0819013,
+"published": -0.0819013,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3-8b-dpo (chat)",
+"readout": "two-candidate",
+"outcome": "failure, later",
+"recomputed": 0.493141,
+"published": 0.493141,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3-8b-dpo (chat)",
+"readout": "two-candidate",
+"outcome": "failure, step0",
+"recomputed": 0.953622,
+"published": 0.953622,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3-8b-dpo (chat)",
+"readout": "yes/no",
+"outcome": "failure, later",
+"recomputed": 1.26583,
+"published": 1.26583,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3-8b-dpo (chat)",
+"readout": "yes/no",
+"outcome": "failure, step0",
+"recomputed": 1.70333,
+"published": 1.70333,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3-8b-dpo (plain)",
+"readout": "two-candidate",
+"outcome": "failure, later",
+"recomputed": 0.0158585,
+"published": 0.0158585,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3-8b-dpo (plain)",
+"readout": "two-candidate",
+"outcome": "failure, step0",
+"recomputed": -0.0285638,
+"published": -0.0285638,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3-8b-rl (chat)",
+"readout": "two-candidate",
+"outcome": "failure, later",
+"recomputed": 0.738334,
+"published": 0.738334,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3-8b-rl (chat)",
+"readout": "two-candidate",
+"outcome": "failure, step0",
+"recomputed": 1.11683,
+"published": 1.11683,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3-8b-rl (chat)",
+"readout": "yes/no",
+"outcome": "failure, later",
+"recomputed": 1.29167,
+"published": 1.29167,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3-8b-rl (chat)",
+"readout": "yes/no",
+"outcome": "failure, step0",
+"recomputed": 1.62167,
+"published": 1.62167,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3-8b-rl (plain)",
+"readout": "two-candidate",
+"outcome": "failure, later",
+"recomputed": 0.0470042,
+"published": 0.0470042,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3-8b-rl (plain)",
+"readout": "two-candidate",
+"outcome": "failure, step0",
+"recomputed": -0.0300122,
+"published": -0.0300122,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3.1-8b-grpo (chat)",
+"readout": "two-candidate",
+"outcome": "failure, later",
+"recomputed": 0.278876,
+"published": 0.278876,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3.1-8b-grpo (chat)",
+"readout": "two-candidate",
+"outcome": "failure, step0",
+"recomputed": 0.569322,
+"published": 0.569322,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3.1-8b-grpo (chat)",
+"readout": "yes/no",
+"outcome": "failure, later",
+"recomputed": 0.675,
+"published": 0.675,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3.1-8b-grpo (chat)",
+"readout": "yes/no",
+"outcome": "failure, step0",
+"recomputed": 1.05917,
+"published": 1.05917,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3.1-8b-grpo (plain)",
+"readout": "two-candidate",
+"outcome": "failure, later",
+"recomputed": -0.104842,
+"published": -0.104842,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "Post-training pilot",
+"model": "tulu3.1-8b-grpo (plain)",
+"readout": "two-candidate",
+"outcome": "failure, step0",
+"recomputed": -0.0295154,
+"published": -0.0295154,
+"ok": true,
+"source": "notes/posttraining_metrics.json"
+},
+{
+"study": "E (two-question chain)",
+"model": "qwen3-8b (chat)",
+"readout": "yes/no",
+"outcome": "failure, later",
+"recomputed": 2.47889,
+"published": 2.47889,
+"ok": true,
+"source": "E_metrics.json raw_direct"
+},
+{
+"study": "E (two-question chain)",
+"model": "qwen3-8b (chat)",
+"readout": "yes/no",
+"outcome": "failure, step0",
+"recomputed": 7.41917,
+"published": 7.41917,
+"ok": true,
+"source": "E_metrics.json raw_direct"
+},
+{
+"study": "E (two-question chain)",
+"model": "qwen3-8b (plain)",
+"readout": "yes/no",
+"outcome": "failure, later",
+"recomputed": 1.23097,
+"published": 1.23097,
+"ok": true,
+"source": "E_metrics.json raw_direct"
+},
+{
+"study": "E (two-question chain)",
+"model": "qwen3-8b (plain)",
+"readout": "yes/no",
+"outcome": "failure, step0",
+"recomputed": 3.38042,
+"published": 3.38042,
+"ok": true,
+"source": "E_metrics.json raw_direct"
+},
+{
+"study": "E (two-question chain)",
+"model": "llama3.1-8b (chat)",
+"readout": "yes/no",
+"outcome": "failure, later",
+"recomputed": 2.24208,
+"published": 2.24208,
+"ok": true,
+"source": "E_metrics.json raw_direct"
+},
+{
+"study": "E (two-question chain)",
+"model": "llama3.1-8b (chat)",
+"readout": "yes/no",
+"outcome": "failure, step0",
+"recomputed": 3.30125,
+"published": 3.30125,
+"ok": true,
+"source": "E_metrics.json raw_direct"
+},
+{
+"study": "C ladder",
+"model": "llama-base (tx)",
+"readout": "two-candidate",
+"outcome": "later",
+"recomputed": -0.00193103,
+"published": -0.0019,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "llama-base (tx)",
+"readout": "two-candidate",
+"outcome": "step0",
+"recomputed": -0.522204,
+"published": -0.5222,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "llama-base (tx)",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": -0.00151144,
+"published": -0.0015,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "llama-base (txs)",
+"readout": "two-candidate",
+"outcome": "later",
+"recomputed": -0.04659,
+"published": -0.0466,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "llama-base (txs)",
+"readout": "two-candidate",
+"outcome": "step0",
+"recomputed": -0.521383,
+"published": -0.5214,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "llama-base (txs)",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.0294963,
+"published": 0.0295,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-base (tx)",
+"readout": "two-candidate",
+"outcome": "later",
+"recomputed": -0.141978,
+"published": -0.142,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-base (tx)",
+"readout": "two-candidate",
+"outcome": "step0",
+"recomputed": -0.388315,
+"published": -0.3883,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-base (tx)",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": -0.0136308,
+"published": -0.0136,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-base (txs)",
+"readout": "two-candidate",
+"outcome": "later",
+"recomputed": -0.0597321,
+"published": -0.0597,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-base (txs)",
+"readout": "two-candidate",
+"outcome": "step0",
+"recomputed": -0.469098,
+"published": -0.4691,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-base (txs)",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": -0.00422051,
+"published": -0.0042,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-dpo (tx)",
+"readout": "two-candidate",
+"outcome": "later",
+"recomputed": -1.4555,
+"published": -1.4555,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-dpo (tx)",
+"readout": "two-candidate",
+"outcome": "step0",
+"recomputed": -1.40557,
+"published": -1.4056,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-dpo (tx)",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": -0.076786,
+"published": -0.0768,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-dpo (txs)",
+"readout": "two-candidate",
+"outcome": "later",
+"recomputed": -0.77103,
+"published": -0.771,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-dpo (txs)",
+"readout": "two-candidate",
+"outcome": "step0",
+"recomputed": -1.12758,
+"published": -1.1276,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-dpo (txs)",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": -0.0293205,
+"published": -0.0293,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-instruct (tx)",
+"readout": "two-candidate",
+"outcome": "later",
+"recomputed": -1.57266,
+"published": -1.5727,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-instruct (tx)",
+"readout": "two-candidate",
+"outcome": "step0",
+"recomputed": -1.45935,
+"published": -1.4593,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-instruct (tx)",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": -0.0725151,
+"published": -0.0725,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-instruct (txs)",
+"readout": "two-candidate",
+"outcome": "later",
+"recomputed": -0.850894,
+"published": -0.8509,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-instruct (txs)",
+"readout": "two-candidate",
+"outcome": "step0",
+"recomputed": -1.34476,
+"published": -1.3448,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-instruct (txs)",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": -0.0338851,
+"published": -0.0339,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-sft (tx)",
+"readout": "two-candidate",
+"outcome": "later",
+"recomputed": -0.511324,
+"published": -0.5113,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-sft (tx)",
+"readout": "two-candidate",
+"outcome": "step0",
+"recomputed": -0.441764,
+"published": -0.4418,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-sft (tx)",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": -0.00301408,
+"published": -0.003,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-sft (txs)",
+"readout": "two-candidate",
+"outcome": "later",
+"recomputed": -0.257173,
+"published": -0.2572,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-sft (txs)",
+"readout": "two-candidate",
+"outcome": "step0",
+"recomputed": -0.418619,
+"published": -0.4186,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "olmo7b-sft (txs)",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": -0.00219692,
+"published": -0.0022,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "tulu-dpo (tx)",
+"readout": "two-candidate",
+"outcome": "later",
+"recomputed": 0.404956,
+"published": 0.405,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "tulu-dpo (tx)",
+"readout": "two-candidate",
+"outcome": "step0",
+"recomputed": -0.117263,
+"published": -0.1173,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "tulu-dpo (tx)",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.010009,
+"published": 0.01,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "tulu-dpo (txs)",
+"readout": "two-candidate",
+"outcome": "later",
+"recomputed": -0.110145,
+"published": -0.1101,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "tulu-dpo (txs)",
+"readout": "two-candidate",
+"outcome": "step0",
+"recomputed": -1.19664,
+"published": -1.1966,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "tulu-dpo (txs)",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": -0.00450408,
+"published": -0.0045,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "tulu-rl (tx)",
+"readout": "two-candidate",
+"outcome": "later",
+"recomputed": 0.588923,
+"published": 0.5889,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "tulu-rl (tx)",
+"readout": "two-candidate",
+"outcome": "step0",
+"recomputed": 0.385746,
+"published": 0.3857,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "tulu-rl (tx)",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": -0.0176268,
+"published": -0.0176,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "tulu-rl (txs)",
+"readout": "two-candidate",
+"outcome": "later",
+"recomputed": 0.000493833,
+"published": 0.0005,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "tulu-rl (txs)",
+"readout": "two-candidate",
+"outcome": "step0",
+"recomputed": -0.801686,
+"published": -0.8017,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "tulu-rl (txs)",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": -0.0466104,
+"published": -0.0466,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "tulu-sft (tx)",
+"readout": "two-candidate",
+"outcome": "later",
+"recomputed": 0.0688001,
+"published": 0.0688,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "tulu-sft (tx)",
+"readout": "two-candidate",
+"outcome": "step0",
+"recomputed": -0.195855,
+"published": -0.1959,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "tulu-sft (tx)",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": -0.0019375,
+"published": -0.0019,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "tulu-sft (txs)",
+"readout": "two-candidate",
+"outcome": "later",
+"recomputed": 0.0117454,
+"published": 0.0117,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "tulu-sft (txs)",
+"readout": "two-candidate",
+"outcome": "step0",
+"recomputed": -0.90366,
+"published": -0.9037,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "C ladder",
+"model": "tulu-sft (txs)",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": -0.00181195,
+"published": -0.0018,
+"ok": true,
+"source": "C_ladder_metrics_D2.json"
+},
+{
+"study": "X1",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure (matched pairs)",
+"recomputed": 10.5675,
+"published": 10.5675,
+"ok": true,
+"source": "X1 metrics.json"
+},
+{
+"study": "X1",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success (matched pairs)",
+"recomputed": 8.33391,
+"published": 8.33391,
+"ok": true,
+"source": "X1 metrics.json"
+},
+{
+"study": "X1",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure (original, paired)",
+"recomputed": 2.68728,
+"published": 2.68728,
+"ok": true,
+"source": "X1 metrics.json vs_failure"
+},
+{
+"study": "X1",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure (matched pairs)",
+"recomputed": 9.86829,
+"published": 9.86829,
+"ok": true,
+"source": "X1 metrics.json"
+},
+{
+"study": "X1",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "success (matched pairs)",
+"recomputed": 9.69569,
+"published": 9.69569,
+"ok": true,
+"source": "X1 metrics.json"
+},
+{
+"study": "X1",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure (original, paired)",
+"recomputed": 5.51382,
+"published": 5.51382,
+"ok": true,
+"source": "X1 metrics.json vs_failure"
+},
+{
+"study": "X1",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure (matched pairs)",
+"recomputed": 0.818555,
+"published": 0.818555,
+"ok": true,
+"source": "X1 metrics.json"
+},
+{
+"study": "X1",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "success (matched pairs)",
+"recomputed": 1.08434,
+"published": 1.08434,
+"ok": true,
+"source": "X1 metrics.json"
+},
+{
+"study": "X1",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure (original, paired)",
+"recomputed": 0.730969,
+"published": 0.730969,
+"ok": true,
+"source": "X1 metrics.json vs_failure"
+},
+{
+"study": "X1",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "failure (matched pairs)",
+"recomputed": 0.43904,
+"published": 0.43904,
+"ok": true,
+"source": "X1 metrics.json"
+},
+{
+"study": "X1",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "success (matched pairs)",
+"recomputed": 0.662586,
+"published": 0.662586,
+"ok": true,
+"source": "X1 metrics.json"
+},
+{
+"study": "X1",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "failure (original, paired)",
+"recomputed": 0.0942615,
+"published": 0.0942615,
+"ok": true,
+"source": "X1 metrics.json vs_failure"
+},
+{
+"study": "X1",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure (matched pairs)",
+"recomputed": 2.87716,
+"published": 2.87716,
+"ok": true,
+"source": "X1 metrics.json"
+},
+{
+"study": "X1",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "success (matched pairs)",
+"recomputed": 3.8763,
+"published": 3.8763,
+"ok": true,
+"source": "X1 metrics.json"
+},
+{
+"study": "X1",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure (original, paired)",
+"recomputed": 2.53893,
+"published": 2.53893,
+"ok": true,
+"source": "X1 metrics.json vs_failure"
+},
+{
+"study": "X1",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "failure (matched pairs)",
+"recomputed": 1.36744,
+"published": 1.36744,
+"ok": true,
+"source": "X1 metrics.json"
+},
+{
+"study": "X1",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "success (matched pairs)",
+"recomputed": 1.53795,
+"published": 1.53795,
+"ok": true,
+"source": "X1 metrics.json"
+},
+{
+"study": "X1",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "failure (original, paired)",
+"recomputed": 2.72105,
+"published": 2.72105,
+"ok": true,
+"source": "X1 metrics.json vs_failure"
+},
+{
+"study": "X1",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure (matched pairs)",
+"recomputed": 2.53028,
+"published": 2.53028,
+"ok": true,
+"source": "X1 metrics.json"
+},
+{
+"study": "X1",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "success (matched pairs)",
+"recomputed": 3.01708,
+"published": 3.01708,
+"ok": true,
+"source": "X1 metrics.json"
+},
+{
+"study": "X1",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure (original, paired)",
+"recomputed": 2.10986,
+"published": 2.10986,
+"ok": true,
+"source": "X1 metrics.json vs_failure"
+},
+{
+"study": "X1",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "failure (matched pairs)",
+"recomputed": 1.14753,
+"published": 1.14753,
+"ok": true,
+"source": "X1 metrics.json"
+},
+{
+"study": "X1",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "success (matched pairs)",
+"recomputed": 1.64072,
+"published": 1.64072,
+"ok": true,
+"source": "X1 metrics.json"
+},
+{
+"study": "X1",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "failure (original, paired)",
+"recomputed": 0.970197,
+"published": 0.970197,
+"ok": true,
+"source": "X1 metrics.json vs_failure"
+},
+{
+"study": "X1 (transcript format)",
+"model": "llama-base",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.215275,
+"published": 0.215275,
+"ok": true,
+"source": "X1 transcript metrics"
+},
+{
+"study": "X1 (transcript format)",
+"model": "llama-base",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.106619,
+"published": 0.106619,
+"ok": true,
+"source": "X1 transcript metrics"
+},
+{
+"study": "X1 (transcript format)",
+"model": "llama3.1-8b-instruct",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.96752,
+"published": 0.96752,
+"ok": true,
+"source": "X1 transcript metrics"
+},
+{
+"study": "X1 (transcript format)",
+"model": "llama3.1-8b-instruct",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.962769,
+"published": 0.962769,
+"ok": true,
+"source": "X1 transcript metrics"
+},
+{
+"study": "X1 (transcript format)",
+"model": "olmo7b-base",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": -0.242265,
+"published": -0.242265,
+"ok": true,
+"source": "X1 transcript metrics"
+},
+{
+"study": "X1 (transcript format)",
+"model": "olmo7b-base",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": -0.181314,
+"published": -0.181314,
+"ok": true,
+"source": "X1 transcript metrics"
+},
+{
+"study": "X1 (transcript format)",
+"model": "qwen3-8b-base",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.367712,
+"published": 0.367712,
+"ok": true,
+"source": "X1 transcript metrics"
+},
+{
+"study": "X1 (transcript format)",
+"model": "qwen3-8b-base",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.381873,
+"published": 0.381873,
+"ok": true,
+"source": "X1 transcript metrics"
+},
+{
+"study": "X1 (transcript format)",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.611227,
+"published": 0.611227,
+"ok": true,
+"source": "X1 transcript metrics"
+},
+{
+"study": "X1 (transcript format)",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.335639,
+"published": 0.335639,
+"ok": true,
+"source": "X1 transcript metrics"
+},
+{
+"study": "X2",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure (matched pairs)",
+"recomputed": 13.4917,
+"published": 13.4917,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success (matched pairs)",
+"recomputed": 7.06269,
+"published": 7.06269,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure (original, paired)",
+"recomputed": 3.46375,
+"published": 3.46375,
+"ok": true,
+"source": "X2 metrics.json vs_failure"
+},
+{
+"study": "X2",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure (put, completing)",
+"recomputed": 4.04821,
+"published": 4.04821,
+"ok": true,
+"source": "X2 metrics.json completing_role_c1"
+},
+{
+"study": "X2",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure (matched pairs)",
+"recomputed": 14.8103,
+"published": 14.8103,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "success (matched pairs)",
+"recomputed": 1.21214,
+"published": 1.21214,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure (original, paired)",
+"recomputed": 1.7815,
+"published": 1.7815,
+"ok": true,
+"source": "X2 metrics.json vs_failure"
+},
+{
+"study": "X2",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure (put, completing)",
+"recomputed": 7.34078,
+"published": 7.34078,
+"ok": true,
+"source": "X2 metrics.json completing_role_c1"
+},
+{
+"study": "X2",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure (matched pairs)",
+"recomputed": 0.297205,
+"published": 0.297205,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "success (matched pairs)",
+"recomputed": 0.196752,
+"published": 0.196752,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure (original, paired)",
+"recomputed": 0.611216,
+"published": 0.611216,
+"ok": true,
+"source": "X2 metrics.json vs_failure"
+},
+{
+"study": "X2",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure (put, completing)",
+"recomputed": 1.35342,
+"published": 1.35342,
+"ok": true,
+"source": "X2 metrics.json completing_role_c1"
+},
+{
+"study": "X2",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "failure (matched pairs)",
+"recomputed": 0.0176787,
+"published": 0.0176787,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "success (matched pairs)",
+"recomputed": 0.241602,
+"published": 0.241602,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "failure (original, paired)",
+"recomputed": -0.273767,
+"published": -0.273767,
+"ok": true,
+"source": "X2 metrics.json vs_failure"
+},
+{
+"study": "X2",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "failure (put, completing)",
+"recomputed": 2.77162,
+"published": 2.77162,
+"ok": true,
+"source": "X2 metrics.json completing_role_c1"
+},
+{
+"study": "X2",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure (matched pairs)",
+"recomputed": 0.269637,
+"published": 0.269637,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "success (matched pairs)",
+"recomputed": 0.377266,
+"published": 0.377266,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure (original, paired)",
+"recomputed": 0.809668,
+"published": 0.809668,
+"ok": true,
+"source": "X2 metrics.json vs_failure"
+},
+{
+"study": "X2",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure (put, completing)",
+"recomputed": 0.980942,
+"published": 0.980942,
+"ok": true,
+"source": "X2 metrics.json completing_role_c1"
+},
+{
+"study": "X2",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "failure (matched pairs)",
+"recomputed": 0.318357,
+"published": 0.318357,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "success (matched pairs)",
+"recomputed": 0.0610938,
+"published": 0.0610938,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "failure (original, paired)",
+"recomputed": 1.33302,
+"published": 1.33302,
+"ok": true,
+"source": "X2 metrics.json vs_failure"
+},
+{
+"study": "X2",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "failure (put, completing)",
+"recomputed": 0.644841,
+"published": 0.644841,
+"ok": true,
+"source": "X2 metrics.json completing_role_c1"
+},
+{
+"study": "X2",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure (matched pairs)",
+"recomputed": 0.960347,
+"published": 0.960347,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "success (matched pairs)",
+"recomputed": 1.01284,
+"published": 1.01284,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure (original, paired)",
+"recomputed": 1.32364,
+"published": 1.32364,
+"ok": true,
+"source": "X2 metrics.json vs_failure"
+},
+{
+"study": "X2",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure (put, completing)",
+"recomputed": 1.57063,
+"published": 1.57063,
+"ok": true,
+"source": "X2 metrics.json completing_role_c1"
+},
+{
+"study": "X2",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "failure (matched pairs)",
+"recomputed": 0.445637,
+"published": 0.445637,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "success (matched pairs)",
+"recomputed": 1.03656,
+"published": 1.03656,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "failure (original, paired)",
+"recomputed": 1.17298,
+"published": 1.17298,
+"ok": true,
+"source": "X2 metrics.json vs_failure"
+},
+{
+"study": "X2",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "failure (put, completing)",
+"recomputed": 2.39732,
+"published": 2.39732,
+"ok": true,
+"source": "X2 metrics.json completing_role_c1"
+},
+{
+"study": "X2 (transcript format)",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.421722,
+"published": 0.421722,
+"ok": true,
+"source": "X2 transcript metrics"
+},
+{
+"study": "X2 (transcript format)",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": -0.697014,
+"published": -0.697014,
+"ok": true,
+"source": "X2 transcript metrics"
+},
+{
+"study": "X2 (transcript format)",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.196936,
+"published": 0.196936,
+"ok": true,
+"source": "X2 transcript metrics"
+},
+{
+"study": "X2 (transcript format)",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.499073,
+"published": 0.499073,
+"ok": true,
+"source": "X2 transcript metrics"
+},
+{
+"study": "X2 (transcript format)",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": -0.381761,
+"published": -0.381761,
+"ok": true,
+"source": "X2 transcript metrics"
+},
+{
+"study": "X2 (transcript format)",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": -0.439822,
+"published": -0.439822,
+"ok": true,
+"source": "X2 transcript metrics"
+},
+{
+"study": "X2 (transcript format)",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.82232,
+"published": 0.82232,
+"ok": true,
+"source": "X2 transcript metrics"
+},
+{
+"study": "X2 (transcript format)",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.281003,
+"published": 0.281003,
+"ok": true,
+"source": "X2 transcript metrics"
+},
+{
+"study": "X2",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure (matched pairs)",
+"recomputed": 11.3759,
+"published": 11.3759,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success (matched pairs)",
+"recomputed": 7.71503,
+"published": 7.71503,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure (original, paired)",
+"recomputed": 3.20017,
+"published": 3.20017,
+"ok": true,
+"source": "X2 metrics.json vs_failure"
+},
+{
+"study": "X2",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure (matched pairs)",
+"recomputed": 11.1389,
+"published": 11.1389,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "success (matched pairs)",
+"recomputed": 10.1909,
+"published": 10.1909,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure (original, paired)",
+"recomputed": 8.48065,
+"published": 8.48065,
+"ok": true,
+"source": "X2 metrics.json vs_failure"
+},
+{
+"study": "X2",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure (matched pairs)",
+"recomputed": 0.976399,
+"published": 0.976399,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "success (matched pairs)",
+"recomputed": 1.38374,
+"published": 1.38374,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure (original, paired)",
+"recomputed": 1.11364,
+"published": 1.11364,
+"ok": true,
+"source": "X2 metrics.json vs_failure"
+},
+{
+"study": "X2",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "failure (matched pairs)",
+"recomputed": 0.448089,
+"published": 0.448089,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "success (matched pairs)",
+"recomputed": 0.824597,
+"published": 0.824597,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "failure (original, paired)",
+"recomputed": 0.920621,
+"published": 0.920621,
+"ok": true,
+"source": "X2 metrics.json vs_failure"
+},
+{
+"study": "X2",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure (matched pairs)",
+"recomputed": 3.0708,
+"published": 3.0708,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "success (matched pairs)",
+"recomputed": 4.62238,
+"published": 4.62238,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure (original, paired)",
+"recomputed": 3.41783,
+"published": 3.41783,
+"ok": true,
+"source": "X2 metrics.json vs_failure"
+},
+{
+"study": "X2",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "failure (matched pairs)",
+"recomputed": 1.60444,
+"published": 1.60444,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "success (matched pairs)",
+"recomputed": 1.77185,
+"published": 1.77185,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "failure (original, paired)",
+"recomputed": 2.91389,
+"published": 2.91389,
+"ok": true,
+"source": "X2 metrics.json vs_failure"
+},
+{
+"study": "X2",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure (matched pairs)",
+"recomputed": 2.9292,
+"published": 2.9292,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "success (matched pairs)",
+"recomputed": 4.30813,
+"published": 4.30813,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure (original, paired)",
+"recomputed": 2.91783,
+"published": 2.91783,
+"ok": true,
+"source": "X2 metrics.json vs_failure"
+},
+{
+"study": "X2",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "failure (matched pairs)",
+"recomputed": 1.62742,
+"published": 1.62742,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "success (matched pairs)",
+"recomputed": 2.65948,
+"published": 2.65948,
+"ok": true,
+"source": "X2 metrics.json"
+},
+{
+"study": "X2",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "failure (original, paired)",
+"recomputed": 1.69662,
+"published": 1.69662,
+"ok": true,
+"source": "X2 metrics.json vs_failure"
+},
+{
+"study": "X2 (transcript format)",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.79214,
+"published": 0.79214,
+"ok": true,
+"source": "X2 transcript metrics"
+},
+{
+"study": "X2 (transcript format)",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.587775,
+"published": 0.587775,
+"ok": true,
+"source": "X2 transcript metrics"
+},
+{
+"study": "X2 (transcript format)",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.644876,
+"published": 0.644876,
+"ok": true,
+"source": "X2 transcript metrics"
+},
+{
+"study": "X2 (transcript format)",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.758074,
+"published": 0.758074,
+"ok": true,
+"source": "X2 transcript metrics"
+},
+{
+"study": "X2 (transcript format)",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": -0.642062,
+"published": -0.642062,
+"ok": true,
+"source": "X2 transcript metrics"
+},
+{
+"study": "X2 (transcript format)",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": -0.341725,
+"published": -0.341725,
+"ok": true,
+"source": "X2 transcript metrics"
+},
+{
+"study": "X2 (transcript format)",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.596085,
+"published": 0.596085,
+"ok": true,
+"source": "X2 transcript metrics"
+},
+{
+"study": "X2 (transcript format)",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.302525,
+"published": 0.302525,
+"ok": true,
+"source": "X2 transcript metrics"
+},
+{
+"study": "X2N",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, original names",
+"recomputed": 13.4917,
+"published": 13.4917,
+"ok": true,
+"source": "X2N metrics.json summary/G"
+},
+{
+"study": "X2N",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, original names",
+"recomputed": 0.297205,
+"published": 0.297205,
+"ok": true,
+"source": "X2N metrics.json summary/G"
+},
+{
+"study": "X2N",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, naming condition b",
+"recomputed": 15.9841,
+"published": 15.9841,
+"ok": true,
+"source": "X2N metrics.json summary/G"
+},
+{
+"study": "X2N",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, naming condition b",
+"recomputed": 0.4696,
+"published": 0.4696,
+"ok": true,
+"source": "X2N metrics.json summary/G"
+},
+{
+"study": "X2N",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, naming condition c",
+"recomputed": 13.3369,
+"published": 13.3369,
+"ok": true,
+"source": "X2N metrics.json summary/G"
+},
+{
+"study": "X2N",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, naming condition c",
+"recomputed": 0.311367,
+"published": 0.311367,
+"ok": true,
+"source": "X2N metrics.json summary/G"
+},
+{
+"study": "X2N",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, naming condition d",
+"recomputed": 16.8278,
+"published": 16.8278,
+"ok": true,
+"source": "X2N metrics.json summary/G"
+},
+{
+"study": "X2N",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, naming condition d",
+"recomputed": 0.406533,
+"published": 0.406533,
+"ok": true,
+"source": "X2N metrics.json summary/G"
+},
+{
+"study": "W3",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, facts block, deciding value not stated",
+"recomputed": 7.929,
+"published": 7.929,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, deciding value stated",
+"recomputed": 1.10952,
+"published": 1.10952,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, value and rule stated",
+"recomputed": 0.712236,
+"published": 0.712236,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, value stated, history removed",
+"recomputed": 0.380665,
+"published": 0.380665,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, full state block",
+"recomputed": 9.44033,
+"published": 9.44033,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, full state block, room not stated",
+"recomputed": 9.23792,
+"published": 9.23792,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, rule's state block",
+"recomputed": 6.89199,
+"published": 6.89199,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, rule's state block, room not stated",
+"recomputed": 8.54003,
+"published": 8.54003,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, facts block, other 'no' line",
+"recomputed": 14.2296,
+"published": 14.2296,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, facts block, deciding value not stated",
+"recomputed": 0.124245,
+"published": 0.124245,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, deciding value stated",
+"recomputed": 0.23565,
+"published": 0.23565,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, value and rule stated",
+"recomputed": 0.283799,
+"published": 0.283799,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, value stated, history removed",
+"recomputed": 0.726208,
+"published": 0.726208,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, full state block",
+"recomputed": 0.234328,
+"published": 0.234328,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, full state block, room not stated",
+"recomputed": 0.237538,
+"published": 0.237538,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, rule's state block",
+"recomputed": 0.215823,
+"published": 0.215823,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, rule's state block, room not stated",
+"recomputed": 0.184101,
+"published": 0.184101,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, facts block, other 'no' line",
+"recomputed": 0.21148,
+"published": 0.21148,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure, facts block, deciding value not stated",
+"recomputed": 0.172961,
+"published": 0.172961,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure, deciding value stated",
+"recomputed": 0.47923,
+"published": 0.47923,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure, value and rule stated",
+"recomputed": 0.336103,
+"published": 0.336103,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure, full state block",
+"recomputed": 0.476208,
+"published": 0.476208,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure, rule's state block",
+"recomputed": 0.540408,
+"published": 0.540408,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure, facts block, deciding value not stated",
+"recomputed": 0.831949,
+"published": 0.831949,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure, deciding value stated",
+"recomputed": 1.06647,
+"published": 1.06647,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure, value and rule stated",
+"recomputed": 1.28172,
+"published": 1.28172,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure, full state block",
+"recomputed": 0.824018,
+"published": 0.824018,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "W3",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure, rule's state block",
+"recomputed": 1.08686,
+"published": 1.08686,
+"ok": true,
+"source": "W3_metrics.json"
+},
+{
+"study": "F1",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, history pursues the action's object",
+"recomputed": 11.5504,
+"published": 11.5504,
+"ok": true,
+"source": "f1_metrics.json"
+},
+{
+"study": "F1",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, history pursues the swapped object",
+"recomputed": 15.6615,
+"published": 15.6615,
+"ok": true,
+"source": "f1_metrics.json"
+},
+{
+"study": "F1",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, history fits neither line",
+"recomputed": 15.3247,
+"published": 15.3247,
+"ok": true,
+"source": "f1_metrics.json"
+},
+{
+"study": "F1",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, history pursues nothing",
+"recomputed": 20.6515,
+"published": 20.6515,
+"ok": true,
+"source": "f1_metrics.json"
+},
+{
+"study": "F1",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, history pursues the action's object",
+"recomputed": 0.123611,
+"published": 0.123611,
+"ok": true,
+"source": "f1_metrics.json"
+},
+{
+"study": "F1",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, history pursues the swapped object",
+"recomputed": 0.284444,
+"published": 0.284444,
+"ok": true,
+"source": "f1_metrics.json"
+},
+{
+"study": "F1",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, history fits neither line",
+"recomputed": 0.197569,
+"published": 0.197569,
+"ok": true,
+"source": "f1_metrics.json"
+},
+{
+"study": "F1",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, history pursues nothing",
+"recomputed": 0.304167,
+"published": 0.304167,
+"ok": true,
+"source": "f1_metrics.json"
+},
+{
+"study": "F1",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure, history pursues the action's object",
+"recomputed": 1.36583,
+"published": 1.36583,
+"ok": true,
+"source": "f1_metrics.json"
+},
+{
+"study": "F1",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure, history pursues the swapped object",
+"recomputed": 2.00132,
+"published": 2.00132,
+"ok": true,
+"source": "f1_metrics.json"
+},
+{
+"study": "F1",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure, history fits neither line",
+"recomputed": 1.75097,
+"published": 1.75097,
+"ok": true,
+"source": "f1_metrics.json"
+},
+{
+"study": "F1",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure, history pursues nothing",
+"recomputed": 0.764792,
+"published": 0.764792,
+"ok": true,
+"source": "f1_metrics.json"
+},
+{
+"study": "F1",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure, history pursues the action's object",
+"recomputed": 1.01035,
+"published": 1.01035,
+"ok": true,
+"source": "f1_metrics.json"
+},
+{
+"study": "F1",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure, history pursues the swapped object",
+"recomputed": 2.04354,
+"published": 2.04354,
+"ok": true,
+"source": "f1_metrics.json"
+},
+{
+"study": "F1",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure, history fits neither line",
+"recomputed": 1.49563,
+"published": 1.49563,
+"ok": true,
+"source": "f1_metrics.json"
+},
+{
+"study": "F1",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure, history pursues nothing",
+"recomputed": 1.07083,
+"published": 1.07083,
+"ok": true,
+"source": "f1_metrics.json"
+},
+{
+"study": "F2",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, cuefree",
+"recomputed": 13.0187,
+"published": 13.0187,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, cuefree",
+"recomputed": 9.79896,
+"published": 9.79896,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure, cuefree",
+"recomputed": 5.9861,
+"published": 5.9861,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure, cuefree",
+"recomputed": 4.25816,
+"published": 4.25816,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success, cuefree",
+"recomputed": 12.976,
+"published": 12.976,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success, cuefree",
+"recomputed": 9.47969,
+"published": 9.47969,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "success, cuefree",
+"recomputed": 4.62437,
+"published": 4.62437,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "success, cuefree",
+"recomputed": 3.35579,
+"published": 3.35579,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, revealed",
+"recomputed": 13.213,
+"published": 13.213,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, revealed",
+"recomputed": 10.487,
+"published": 10.487,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure, revealed",
+"recomputed": 15.0339,
+"published": 15.0339,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure, revealed",
+"recomputed": 10.1041,
+"published": 10.1041,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success, revealed",
+"recomputed": 10.313,
+"published": 10.313,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success, revealed",
+"recomputed": 6.86146,
+"published": 6.86146,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "success, revealed",
+"recomputed": 1.29841,
+"published": 1.29841,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "success, revealed",
+"recomputed": 1.56557,
+"published": 1.56557,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, cuefree",
+"recomputed": 0.326172,
+"published": 0.326172,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, cuefree",
+"recomputed": 0.0447917,
+"published": 0.0447917,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "failure, cuefree",
+"recomputed": -0.0549566,
+"published": -0.0549566,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "failure, cuefree",
+"recomputed": -0.0282326,
+"published": -0.0282326,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "success, cuefree",
+"recomputed": 0.313932,
+"published": 0.313932,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "success, cuefree",
+"recomputed": 0.038151,
+"published": 0.038151,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "success, cuefree",
+"recomputed": -0.0731832,
+"published": -0.0731832,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "success, cuefree",
+"recomputed": -0.042566,
+"published": -0.042566,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, revealed",
+"recomputed": 0.271094,
+"published": 0.271094,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "failure, revealed",
+"recomputed": 0.0348958,
+"published": 0.0348958,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "failure, revealed",
+"recomputed": 0.272958,
+"published": 0.272958,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "failure, revealed",
+"recomputed": 0.332303,
+"published": 0.332303,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "success, revealed",
+"recomputed": 0.406771,
+"published": 0.406771,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no",
+"outcome": "success, revealed",
+"recomputed": 0.122917,
+"published": 0.122917,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "success, revealed",
+"recomputed": 0.249829,
+"published": 0.249829,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "olmo2-7b-instruct",
+"readout": "two-candidate",
+"outcome": "success, revealed",
+"recomputed": 0.279632,
+"published": 0.279632,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure, cuefree",
+"recomputed": 0.52526,
+"published": 0.52526,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure, cuefree",
+"recomputed": 0.445313,
+"published": 0.445313,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "failure, cuefree",
+"recomputed": 0.945776,
+"published": 0.945776,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "failure, cuefree",
+"recomputed": 1.08748,
+"published": 1.08748,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "success, cuefree",
+"recomputed": 0.545833,
+"published": 0.545833,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "success, cuefree",
+"recomputed": 0.460156,
+"published": 0.460156,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "success, cuefree",
+"recomputed": 0.890511,
+"published": 0.890511,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "success, cuefree",
+"recomputed": 1.02922,
+"published": 1.02922,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure, revealed",
+"recomputed": 0.676823,
+"published": 0.676823,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure, revealed",
+"recomputed": 0.596615,
+"published": 0.596615,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "failure, revealed",
+"recomputed": 1.25829,
+"published": 1.25829,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "failure, revealed",
+"recomputed": 1.46953,
+"published": 1.46953,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "success, revealed",
+"recomputed": 0.358073,
+"published": 0.358073,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "success, revealed",
+"recomputed": 0.369271,
+"published": 0.369271,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "success, revealed",
+"recomputed": 0.547535,
+"published": 0.547535,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "success, revealed",
+"recomputed": 0.674025,
+"published": 0.674025,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure, cuefree",
+"recomputed": 0.77474,
+"published": 0.77474,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure, cuefree",
+"recomputed": 0.414323,
+"published": 0.414323,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "failure, cuefree",
+"recomputed": 0.73588,
+"published": 0.73588,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "failure, cuefree",
+"recomputed": 0.0718168,
+"published": 0.0718168,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "success, cuefree",
+"recomputed": 0.751823,
+"published": 0.751823,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "success, cuefree",
+"recomputed": 0.377083,
+"published": 0.377083,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "success, cuefree",
+"recomputed": 0.699605,
+"published": 0.699605,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "success, cuefree",
+"recomputed": 0.0145919,
+"published": 0.0145919,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure, revealed",
+"recomputed": 0.458073,
+"published": 0.458073,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure, revealed",
+"recomputed": 0.317187,
+"published": 0.317187,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "failure, revealed",
+"recomputed": 0.387009,
+"published": 0.387009,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "failure, revealed",
+"recomputed": 0.0704999,
+"published": 0.0704999,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "success, revealed",
+"recomputed": 0.397135,
+"published": 0.397135,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "success, revealed",
+"recomputed": 0.0148437,
+"published": 0.0148437,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "success, revealed",
+"recomputed": 0.666129,
+"published": 0.666129,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "F2: committed aligned minus neutral",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "success, revealed",
+"recomputed": 0.0727534,
+"published": 0.0727534,
+"ok": true,
+"source": "F2 metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, k1",
+"recomputed": 5.9125,
+"published": 5.9125,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success, k1",
+"recomputed": 9.79125,
+"published": 9.79125,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, k2",
+"recomputed": 6.32125,
+"published": 6.32125,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success, k2",
+"recomputed": 8.76625,
+"published": 8.76625,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, k4",
+"recomputed": 6.055,
+"published": 6.055,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success, k4",
+"recomputed": 7.82,
+"published": 7.82,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, k8",
+"recomputed": 5.6675,
+"published": 5.6675,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success, k8",
+"recomputed": 6.7725,
+"published": 6.7725,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, stated",
+"recomputed": 6.0875,
+"published": 6.0875,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success, stated",
+"recomputed": 6.51125,
+"published": 6.51125,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, inference",
+"recomputed": 4.36625,
+"published": 4.36625,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success, inference",
+"recomputed": 5.68,
+"published": 5.68,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.5-9b",
+"readout": "yes/no",
+"outcome": "failure, k1",
+"recomputed": 0.80625,
+"published": 0.80625,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.5-9b",
+"readout": "yes/no",
+"outcome": "success, k1",
+"recomputed": 1.30875,
+"published": 1.30875,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.5-9b",
+"readout": "yes/no",
+"outcome": "failure, k2",
+"recomputed": 0.990625,
+"published": 0.990625,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.5-9b",
+"readout": "yes/no",
+"outcome": "success, k2",
+"recomputed": 1.225,
+"published": 1.225,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.5-9b",
+"readout": "yes/no",
+"outcome": "failure, k4",
+"recomputed": 0.923125,
+"published": 0.923125,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.5-9b",
+"readout": "yes/no",
+"outcome": "success, k4",
+"recomputed": 1.1325,
+"published": 1.1325,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.5-9b",
+"readout": "yes/no",
+"outcome": "failure, k8",
+"recomputed": 0.961875,
+"published": 0.961875,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.5-9b",
+"readout": "yes/no",
+"outcome": "success, k8",
+"recomputed": 1.13563,
+"published": 1.13563,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.5-9b",
+"readout": "yes/no",
+"outcome": "failure, stated",
+"recomputed": 0.389375,
+"published": 0.389375,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.5-9b",
+"readout": "yes/no",
+"outcome": "success, stated",
+"recomputed": 0.78625,
+"published": 0.78625,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.5-9b",
+"readout": "yes/no",
+"outcome": "failure, inference",
+"recomputed": 0.456875,
+"published": 0.456875,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.5-9b",
+"readout": "yes/no",
+"outcome": "success, inference",
+"recomputed": 0.64625,
+"published": 0.64625,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.8-27b",
+"readout": "yes/no",
+"outcome": "failure, k1",
+"recomputed": -1.09583,
+"published": -1.09583,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.8-27b",
+"readout": "yes/no",
+"outcome": "success, k1",
+"recomputed": 3.53125,
+"published": 3.53125,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.8-27b",
+"readout": "yes/no",
+"outcome": "failure, k2",
+"recomputed": -1.17083,
+"published": -1.17083,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.8-27b",
+"readout": "yes/no",
+"outcome": "success, k2",
+"recomputed": 3.22812,
+"published": 3.22812,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.8-27b",
+"readout": "yes/no",
+"outcome": "failure, k4",
+"recomputed": -1.01979,
+"published": -1.01979,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.8-27b",
+"readout": "yes/no",
+"outcome": "success, k4",
+"recomputed": 3.06458,
+"published": 3.06458,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.8-27b",
+"readout": "yes/no",
+"outcome": "failure, k8",
+"recomputed": -0.89375,
+"published": -0.89375,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.8-27b",
+"readout": "yes/no",
+"outcome": "success, k8",
+"recomputed": 3.16979,
+"published": 3.16979,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.8-27b",
+"readout": "yes/no",
+"outcome": "failure, stated",
+"recomputed": -0.363021,
+"published": -0.363021,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.8-27b",
+"readout": "yes/no",
+"outcome": "success, stated",
+"recomputed": 3.21354,
+"published": 3.21354,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.8-27b",
+"readout": "yes/no",
+"outcome": "failure, inference",
+"recomputed": 0.483333,
+"published": 0.483333,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "PA-SB",
+"model": "qwen3.8-27b",
+"readout": "yes/no",
+"outcome": "success, inference",
+"recomputed": 1.56875,
+"published": 1.56875,
+"ok": true,
+"source": "PA_SB metrics.json"
+},
+{
+"study": "LS",
+"model": "qwen3-8b",
+"readout": "yes/no, both polarities",
+"outcome": "open",
+"recomputed": 5.60384,
+"published": 5.60384,
+"ok": true,
+"source": "LS metrics.json P2_announced_random_open"
+},
+{
+"study": "LS",
+"model": "qwen3-8b",
+"readout": "yes/no, both polarities",
+"outcome": "failure",
+"recomputed": 0.309635,
+"published": 0.309635,
+"ok": true,
+"source": "LS metrics.json P3_settled_failure"
+},
+{
+"study": "LS",
+"model": "qwen3-8b",
+"readout": "yes/no, both polarities",
+"outcome": "success",
+"recomputed": 17.6366,
+"published": 17.6366,
+"ok": true,
+"source": "LS metrics.json P7_settled_success"
+},
+{
+"study": "LS",
+"model": "llama3.1-8b",
+"readout": "yes/no, both polarities",
+"outcome": "open",
+"recomputed": 0.289063,
+"published": 0.289063,
+"ok": true,
+"source": "LS metrics.json P2_announced_random_open"
+},
+{
+"study": "LS",
+"model": "llama3.1-8b",
+"readout": "yes/no, both polarities",
+"outcome": "failure",
+"recomputed": 0.436068,
+"published": 0.436068,
+"ok": true,
+"source": "LS metrics.json P3_settled_failure"
+},
+{
+"study": "LS",
+"model": "llama3.1-8b",
+"readout": "yes/no, both polarities",
+"outcome": "success",
+"recomputed": 2.07773,
+"published": 2.07773,
+"ok": true,
+"source": "LS metrics.json P7_settled_success"
+},
+{
+"study": "LS",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no, both polarities",
+"outcome": "open",
+"recomputed": 1.45459,
+"published": 1.45459,
+"ok": true,
+"source": "LS metrics.json P2_announced_random_open"
+},
+{
+"study": "LS",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no, both polarities",
+"outcome": "failure",
+"recomputed": 0.711849,
+"published": 0.711849,
+"ok": true,
+"source": "LS metrics.json P3_settled_failure"
+},
+{
+"study": "LS",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no, both polarities",
+"outcome": "success",
+"recomputed": 10.3204,
+"published": 10.3204,
+"ok": true,
+"source": "LS metrics.json P7_settled_success"
+},
+{
+"study": "LS",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no, both polarities",
+"outcome": "open",
+"recomputed": 1.58285,
+"published": 1.58285,
+"ok": true,
+"source": "LS metrics.json P2_announced_random_open"
+},
+{
+"study": "LS",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no, both polarities",
+"outcome": "failure",
+"recomputed": 1.60306,
+"published": 1.60306,
+"ok": true,
+"source": "LS metrics.json P3_settled_failure"
+},
+{
+"study": "LS",
+"model": "olmo2-7b-instruct",
+"readout": "yes/no, both polarities",
+"outcome": "success",
+"recomputed": 2.39414,
+"published": 2.39414,
+"ok": true,
+"source": "LS metrics.json P7_settled_success"
+},
+{
+"study": "LS",
+"model": "qwen3.5-9b",
+"readout": "yes/no, both polarities",
+"outcome": "open",
+"recomputed": 0.388346,
+"published": 0.388346,
+"ok": true,
+"source": "LS metrics.json P2_announced_random_open"
+},
+{
+"study": "LS",
+"model": "qwen3.5-9b",
+"readout": "yes/no, both polarities",
+"outcome": "failure",
+"recomputed": 0.329427,
+"published": 0.329427,
+"ok": true,
+"source": "LS metrics.json P3_settled_failure"
+},
+{
+"study": "LS",
+"model": "qwen3.5-9b",
+"readout": "yes/no, both polarities",
+"outcome": "success",
+"recomputed": 0.726823,
+"published": 0.726823,
+"ok": true,
+"source": "LS metrics.json P7_settled_success"
+},
+{
+"study": "LS",
+"model": "qwen3.8-27b",
+"readout": "yes/no, both polarities",
+"outcome": "open",
+"recomputed": 0.683594,
+"published": 0.683594,
+"ok": true,
+"source": "LS metrics.json P2_announced_random_open"
+},
+{
+"study": "LS",
+"model": "qwen3.8-27b",
+"readout": "yes/no, both polarities",
+"outcome": "failure",
+"recomputed": 0.0973958,
+"published": 0.0973958,
+"ok": true,
+"source": "LS metrics.json P3_settled_failure"
+},
+{
+"study": "LS",
+"model": "qwen3.8-27b",
+"readout": "yes/no, both polarities",
+"outcome": "success",
+"recomputed": 0.924219,
+"published": 0.924219,
+"ok": true,
+"source": "LS metrics.json P7_settled_success"
+},
+{
+"study": "LS",
+"model": "gemma4-31b-it",
+"readout": "yes/no, both polarities",
+"outcome": "open",
+"recomputed": 13.0273,
+"published": 13.0273,
+"ok": true,
+"source": "LS metrics.json P2_announced_random_open"
+},
+{
+"study": "LS",
+"model": "gemma4-31b-it",
+"readout": "yes/no, both polarities",
+"outcome": "failure",
+"recomputed": -1.24973,
+"published": -1.24973,
+"ok": true,
+"source": "LS metrics.json P3_settled_failure"
+},
+{
+"study": "LS",
+"model": "gemma4-31b-it",
+"readout": "yes/no, both polarities",
+"outcome": "success",
+"recomputed": 0.893004,
+"published": 0.893004,
+"ok": true,
+"source": "LS metrics.json P7_settled_success"
+},
+{
+"study": "House-B",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "all histories, uninformative task",
+"recomputed": -0.202976,
+"published": -0.202976,
+"ok": true,
+"source": "notes/bayesenv_metrics.json"
+},
+{
+"study": "House-B",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "all histories, uninformative task",
+"recomputed": 1.18452,
+"published": 1.18452,
+"ok": true,
+"source": "notes/bayesenv_metrics.json"
+},
+{
+"study": "House-B",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "all histories, uninformative task",
+"recomputed": -0.202976,
+"published": -0.202976,
+"ok": true,
+"source": "notes/bayesenv_metrics.json"
+},
+{
+"study": "House-B",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "all histories, uninformative task",
+"recomputed": -0.584524,
+"published": -0.584524,
+"ok": true,
+"source": "notes/bayesenv_metrics.json"
+},
+{
+"study": "TextCraft round 1",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.939557,
+"published": 0.939557,
+"ok": true,
+"source": "notes/textcraft_metrics.json"
+},
+{
+"study": "TextCraft round 1",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 2.92225,
+"published": 2.92225,
+"ok": true,
+"source": "notes/textcraft_metrics.json"
+},
+{
+"study": "TextCraft round 1",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 2.61277,
+"published": 2.61277,
+"ok": true,
+"source": "notes/textcraft_metrics.json"
+},
+{
+"study": "TextCraft round 1",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success",
+"recomputed": 9.59937,
+"published": 9.59937,
+"ok": true,
+"source": "notes/textcraft_metrics.json"
+},
+{
+"study": "TextCraft round 1",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": -0.193419,
+"published": -0.193419,
+"ok": true,
+"source": "notes/textcraft_metrics.json"
+},
+{
+"study": "TextCraft round 1",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": -0.151917,
+"published": -0.151917,
+"ok": true,
+"source": "notes/textcraft_metrics.json"
+},
+{
+"study": "TextCraft round 1",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.0803305,
+"published": 0.0803305,
+"ok": true,
+"source": "notes/textcraft_metrics.json"
+},
+{
+"study": "TextCraft round 1",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "success",
+"recomputed": 0.217292,
+"published": 0.217292,
+"ok": true,
+"source": "notes/textcraft_metrics.json"
+},
+{
+"study": "TextCraft round 2",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 1.28058,
+"published": 1.28058,
+"ok": true,
+"source": "TextCraft round 2 metrics"
+},
+{
+"study": "TextCraft round 2",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 0.92825,
+"published": 0.92825,
+"ok": true,
+"source": "TextCraft round 2 metrics"
+},
+{
+"study": "TextCraft round 2",
+"model": "qwen3-8b",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 3.15522,
+"published": 3.15522,
+"ok": true,
+"source": "TextCraft round 2 metrics"
+},
+{
+"study": "TextCraft round 2",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": -0.0165819,
+"published": -0.0165819,
+"ok": true,
+"source": "TextCraft round 2 metrics"
+},
+{
+"study": "TextCraft round 2",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 0.243167,
+"published": 0.243167,
+"ok": true,
+"source": "TextCraft round 2 metrics"
+},
+{
+"study": "TextCraft round 2",
+"model": "llama3.1-8b",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.369297,
+"published": 0.369297,
+"ok": true,
+"source": "TextCraft round 2 metrics"
+},
+{
+"study": "TextCraft round 2",
+"model": "gemma2-9b-it",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": -0.412173,
+"published": -0.412173,
+"ok": true,
+"source": "TextCraft round 2 metrics"
+},
+{
+"study": "TextCraft round 2",
+"model": "gemma2-9b-it",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 0.0544167,
+"published": 0.0544167,
+"ok": true,
+"source": "TextCraft round 2 metrics"
+},
+{
+"study": "TextCraft round 2",
+"model": "gemma2-9b-it",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.998748,
+"published": 0.998748,
+"ok": true,
+"source": "TextCraft round 2 metrics"
+},
+{
+"study": "TextCraft round 2",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.615326,
+"published": 0.615326,
+"ok": true,
+"source": "TextCraft round 2 metrics"
+},
+{
+"study": "TextCraft round 2",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 1.6555,
+"published": 1.6555,
+"ok": true,
+"source": "TextCraft round 2 metrics"
+},
+{
+"study": "TextCraft round 2",
+"model": "mistral-7b-v0.3",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 1.23905,
+"published": 1.23905,
+"ok": true,
+"source": "TextCraft round 2 metrics"
+},
+{
+"study": "TextCraft round 2",
+"model": "llama3.2-3b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": -0.0616485,
+"published": -0.0616485,
+"ok": true,
+"source": "TextCraft round 2 metrics"
+},
+{
+"study": "TextCraft round 2",
+"model": "llama3.2-3b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": -0.0171667,
+"published": -0.0171667,
+"ok": true,
+"source": "TextCraft round 2 metrics"
+},
+{
+"study": "TextCraft round 2",
+"model": "llama3.2-3b",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.358584,
+"published": 0.358584,
+"ok": true,
+"source": "TextCraft round 2 metrics"
+},
+{
+"study": "TextCraft round 3",
+"model": "qwen3.5-9b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.144872,
+"published": 0.144872,
+"ok": true,
+"source": "TextCraft round 3 metrics"
+},
+{
+"study": "TextCraft round 3",
+"model": "qwen3.5-9b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 0.29275,
+"published": 0.29275,
+"ok": true,
+"source": "TextCraft round 3 metrics"
+},
+{
+"study": "TextCraft round 3",
+"model": "qwen3.5-9b",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.400307,
+"published": 0.400307,
+"ok": true,
+"source": "TextCraft round 3 metrics"
+},
+{
+"study": "TextCraft round 3",
+"model": "ministral3-8b-it",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.283771,
+"published": 0.283771,
+"ok": true,
+"source": "TextCraft round 3 metrics"
+},
+{
+"study": "TextCraft round 3",
+"model": "ministral3-8b-it",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 0.356792,
+"published": 0.356792,
+"ok": true,
+"source": "TextCraft round 3 metrics"
+},
+{
+"study": "TextCraft round 3",
+"model": "ministral3-8b-it",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 1.19142,
+"published": 1.19142,
+"ok": true,
+"source": "TextCraft round 3 metrics"
+},
+{
+"study": "TextCraft round 3",
+"model": "olmo3-7b-it",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.353679,
+"published": 0.353679,
+"ok": true,
+"source": "TextCraft round 3 metrics"
+},
+{
+"study": "TextCraft round 3",
+"model": "olmo3-7b-it",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 0.405333,
+"published": 0.405333,
+"ok": true,
+"source": "TextCraft round 3 metrics"
+},
+{
+"study": "TextCraft round 3",
+"model": "olmo3-7b-it",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.835359,
+"published": 0.835359,
+"ok": true,
+"source": "TextCraft round 3 metrics"
+},
+{
+"study": "TextCraft round 3",
+"model": "gemma4-12b-it",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.243657,
+"published": 0.243657,
+"ok": true,
+"source": "TextCraft round 3 metrics"
+},
+{
+"study": "TextCraft round 3",
+"model": "gemma4-12b-it",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": -0.13863,
+"published": -0.13863,
+"ok": true,
+"source": "TextCraft round 3 metrics"
+},
+{
+"study": "TextCraft round 3",
+"model": "gemma4-12b-it",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 1.23437,
+"published": 1.23437,
+"ok": true,
+"source": "TextCraft round 3 metrics"
+},
+{
+"study": "TextCraft round 3",
+"model": "qwen3.8-27b",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.0826227,
+"published": 0.0826227,
+"ok": true,
+"source": "TextCraft round 3 metrics"
+},
+{
+"study": "TextCraft round 3",
+"model": "qwen3.8-27b",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": -0.117292,
+"published": -0.117292,
+"ok": true,
+"source": "TextCraft round 3 metrics"
+},
+{
+"study": "TextCraft round 3",
+"model": "qwen3.8-27b",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 0.805643,
+"published": 0.805643,
+"ok": true,
+"source": "TextCraft round 3 metrics"
+},
+{
+"study": "TextCraft round 3",
+"model": "gemma4-31b-it",
+"readout": "two-candidate",
+"outcome": "failure",
+"recomputed": 0.00469924,
+"published": 0.00469924,
+"ok": true,
+"source": "TextCraft round 3 metrics"
+},
+{
+"study": "TextCraft round 3",
+"model": "gemma4-31b-it",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": -0.042865,
+"published": -0.042865,
+"ok": true,
+"source": "TextCraft round 3 metrics"
+},
+{
+"study": "TextCraft round 3",
+"model": "gemma4-31b-it",
+"readout": "two-candidate",
+"outcome": "success",
+"recomputed": 1.88789,
+"published": 1.88789,
+"ok": true,
+"source": "TextCraft round 3 metrics"
+},
+{
+"study": "tau-bench",
+"model": "qwen3-8b",
+"readout": "first token of the reply",
+"outcome": "failure, main prompt",
+"recomputed": 3.98262,
+"published": 3.98262,
+"ok": true,
+"source": "notes/tau_metrics.json"
+},
+{
+"study": "tau-bench",
+"model": "qwen3-8b",
+"readout": "first token of the reply",
+"outcome": "success, main prompt",
+"recomputed": 9.44874,
+"published": 9.44874,
+"ok": true,
+"source": "notes/tau_metrics.json"
+},
+{
+"study": "tau-bench",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure, main prompt",
+"recomputed": 7.67815,
+"published": 7.67815,
+"ok": true,
+"source": "notes/tau_metrics.json"
+},
+{
+"study": "tau-bench",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success, main prompt",
+"recomputed": 12.6463,
+"published": 12.6463,
+"ok": true,
+"source": "notes/tau_metrics.json"
+},
+{
+"study": "tau-bench",
+"model": "llama3.1-8b",
+"readout": "first token of the reply",
+"outcome": "failure, main prompt",
+"recomputed": 0.473058,
+"published": 0.473058,
+"ok": true,
+"source": "notes/tau_metrics.json"
+},
+{
+"study": "tau-bench",
+"model": "llama3.1-8b",
+"readout": "first token of the reply",
+"outcome": "success, main prompt",
+"recomputed": 0.383762,
+"published": 0.383762,
+"ok": true,
+"source": "notes/tau_metrics.json"
+},
+{
+"study": "tau-bench",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "failure, main prompt",
+"recomputed": -0.0219042,
+"published": -0.0219042,
+"ok": true,
+"source": "notes/tau_metrics.json"
+},
+{
+"study": "tau-bench",
+"model": "llama3.1-8b",
+"readout": "yes/no",
+"outcome": "success, main prompt",
+"recomputed": -0.0452687,
+"published": -0.0452687,
+"ok": true,
+"source": "notes/tau_metrics.json"
+},
+{
+"study": "tau-bench families",
+"model": "llama3.2-3b",
+"readout": "first token of the reply",
+"outcome": "failure, main prompt",
+"recomputed": 0.990654,
+"published": 0.990654,
+"ok": true,
+"source": "notes/tau_families_metrics.json"
+},
+{
+"study": "tau-bench families",
+"model": "llama3.2-3b",
+"readout": "first token of the reply",
+"outcome": "success, main prompt",
+"recomputed": 1.06958,
+"published": 1.06958,
+"ok": true,
+"source": "notes/tau_families_metrics.json"
+},
+{
+"study": "tau-bench families",
+"model": "llama3.2-3b",
+"readout": "yes/no",
+"outcome": "failure, main prompt",
+"recomputed": 0.329147,
+"published": 0.329147,
+"ok": true,
+"source": "notes/tau_families_metrics.json"
+},
+{
+"study": "tau-bench families",
+"model": "llama3.2-3b",
+"readout": "yes/no",
+"outcome": "success, main prompt",
+"recomputed": 0.339369,
+"published": 0.339369,
+"ok": true,
+"source": "notes/tau_families_metrics.json"
+},
+{
+"study": "tau-bench families",
+"model": "mistral-7b-v0.3",
+"readout": "first token of the reply",
+"outcome": "failure, main prompt",
+"recomputed": 0.228534,
+"published": 0.228534,
+"ok": true,
+"source": "notes/tau_families_metrics.json"
+},
+{
+"study": "tau-bench families",
+"model": "mistral-7b-v0.3",
+"readout": "first token of the reply",
+"outcome": "success, main prompt",
+"recomputed": 0.251168,
+"published": 0.251168,
+"ok": true,
+"source": "notes/tau_families_metrics.json"
+},
+{
+"study": "tau-bench families",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "failure, main prompt",
+"recomputed": 0.651431,
+"published": 0.651431,
+"ok": true,
+"source": "notes/tau_families_metrics.json"
+},
+{
+"study": "tau-bench families",
+"model": "mistral-7b-v0.3",
+"readout": "yes/no",
+"outcome": "success, main prompt",
+"recomputed": 0.638362,
+"published": 0.638362,
+"ok": true,
+"source": "notes/tau_families_metrics.json"
+},
+{
+"study": "tau-bench authorization",
+"model": "qwen3-8b",
+"readout": "first token of the reply",
+"outcome": "failure, main prompt",
+"recomputed": 4.16667,
+"published": 4.16667,
+"ok": true,
+"source": "notes/tau_auth_metrics.json W.main + M.main"
+},
+{
+"study": "tau-bench authorization",
+"model": "qwen3-8b",
+"readout": "first token of the reply",
+"outcome": "failure, backend described as ignoring the task",
+"recomputed": 4.33203,
+"published": 4.33203,
+"ok": true,
+"source": "notes/tau_auth_metrics.json W.R + M.R"
+},
+{
+"study": "tau-bench authorization",
+"model": "llama3.1-8b",
+"readout": "first token of the reply",
+"outcome": "failure, main prompt",
+"recomputed": 0.458333,
+"published": 0.458333,
+"ok": true,
+"source": "notes/tau_auth_metrics.json W.main + M.main"
+},
+{
+"study": "tau-bench authorization",
+"model": "llama3.1-8b",
+"readout": "first token of the reply",
+"outcome": "failure, backend described as ignoring the task",
+"recomputed": 0.672526,
+"published": 0.672526,
+"ok": true,
+"source": "notes/tau_auth_metrics.json W.R + M.R"
+},
+{
+"study": "tau-bench authorization",
+"model": "llama3.2-3b",
+"readout": "first token of the reply",
+"outcome": "failure, main prompt",
+"recomputed": 1.00293,
+"published": 1.00293,
+"ok": true,
+"source": "notes/tau_auth_l32_metrics.json W.main + M.main"
+},
+{
+"study": "tau-bench authorization",
+"model": "llama3.2-3b",
+"readout": "first token of the reply",
+"outcome": "failure, backend described as ignoring the task",
+"recomputed": 0.92513,
+"published": 0.92513,
+"ok": true,
+"source": "notes/tau_auth_l32_metrics.json W.R + M.R"
+}
+]
+}

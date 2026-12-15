@@ -237,3 +237,31 @@ their neutral level, so that the swapped line simply has further to fall, and in
 interval below 0 under both matchings **and** on both scales; "opposite" if all four lie above 0; "explained by level" if the
 unmatched difference has an interval below 0 in nats and at least one matched nats interval includes 0; otherwise "not shown". A cell with fewer than 20 games
 holding named items is not read. The section 10 version (action types pooled within strata) stays in the metrics file, unread.
+
+## 12. Third addendum (2026-12-15): no task line against a neutral task line
+
+**Why.** For Qwen3-8B on registered failures two studies disagree in direction. At natural ALFWorld states (FU-NREG, 96f6875) the task about another
+object sits 0.44 nats *above* a prompt with no task line; in TextWorld (PA-SB) it sits far *below* "explore the house". The
+reference line differs between the two, so it is a candidate explanation.
+
+**What was already known when this was written.** The Stage 1a split against both references had been computed and looked at: on
+goal-object failures the two references give the same labels and nearly the same numbers, for both models. The committed arm means of the step-0
+rescoring below had been seen. Stage 1b's two references had not been compared.
+
+**Where both references exist.** An inventory of the stored conditions finds three data sets, all in ALFWorld, all with the yes/no question:
+
+1. **Stage 1a candidates** (five models; two have a committed aligned-minus-swapped contrast and are split, three do not and are not).
+2. **The step-0 rescoring of the think-block audit** (Qwen3-8B, 134 first states, 1,322 candidates): the same candidates with the chat
+   template and its empty think block, with the chat template and no block, and in plain text, each under all four lines. This is
+   also the only data set in which the think block changes while the template does not.
+3. **Stage 1b candidates** (Llama-3.1-8B and Mistral-7B). No aligned-minus-swapped score contrast is committed, so they are not split.
+
+No study in TextWorld, the synthetic houses, TextCraft or τ-bench stored a no-task prompt beside the neutral task. FU-NREG stored no neutral task.
+
+**Computed.** For the split data sets, both parts against each reference. For every data set with both lines, whether split or not, the
+difference between the references, $L_{\text{explore}} - L_{\text{no task}}$, on goal-object failures and on working actions, in nats and in
+probability. The step-0 rescoring is reproduced through its committed arm means, since no contrast is committed.
+
+**Reading.** If the reference explained the disagreement, the swapped part would have to change sign between the two references on the same failures.
+If it does not, the reference line is ruled out for ALFWorld's goal-object failures with the yes/no question, and nothing is
+shown about TextWorld, where the comparison cannot be made.
