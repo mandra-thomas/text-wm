@@ -295,7 +295,28 @@ the probability scale beside it. "Supported" means "contributes", and several ex
 worlds, 600 resamples). Item noise is 0.6 nats, or 4.5 for a model as noisy as Qwen3-8B was in PA-SB. Planted effects are
 1 nat, or 4 nats in the noisy setting. Full table: `notes/research/MX_power.json`.
 
-(The table is added when the simulation finishes; it uses no model output.)
+Share of simulated studies with each reading (two most frequent). Effects are four times larger in the 4.5-nat rows.
+
+| Readers, item noise, planted | A_S | W_S | A_R | W_R |
+|---|---|---|---|---|
+| good, 0.6, nothing | about zero 0.95; not determined 0.05 | about zero 1.00 | about zero 1.00 | about zero 1.00 |
+| good, 0.6, penalty (any other goal) 1 | about zero 0.95; not determined 0.05 | negative 1.00 | about zero 1.00 | negative 1.00 |
+| good, 0.6, residual 1 | positive 1.00 | about zero 1.00 | positive 1.00 | about zero 1.00 |
+| good, 0.6, residual 0.5 | positive 1.00 | about zero 1.00 | positive 1.00 | about zero 1.00 |
+| good, 0.6, hint 1 | about zero 0.95; not determined 0.05 | about zero 1.00 | about zero 1.00 | about zero 1.00 |
+| poor, 0.6, nothing | about zero 1.00 | about zero 0.95; negative 0.05 | about zero 0.65; not determined 0.30 | about zero 0.70; not determined 0.30 |
+| poor, 0.6, penalty (any other goal) 1 | about zero 1.00 | negative 1.00 | about zero 0.65; not determined 0.30 | negative 1.00 |
+| poor, 0.6, residual 1 | positive 1.00 | about zero 0.95; negative 0.05 | positive 1.00 | about zero 0.70; not determined 0.25 |
+| poor, 0.6, residual 0.5 | positive 1.00 | about zero 0.95; negative 0.05 | positive 1.00 | about zero 0.70; not determined 0.25 |
+| poor, 0.6, hint 1 | about zero 1.00 | about zero 0.95; negative 0.05 | about zero 0.65; not determined 0.30 | about zero 0.70; not determined 0.30 |
+| good, 4.5, nothing | not determined 1.00 | not determined 1.00 | not determined 0.95; negative 0.05 | not determined 1.00 |
+| good, 4.5, penalty (any other goal) 1 | not determined 1.00 | negative 1.00 | not determined 0.90; negative 0.10 | negative 1.00 |
+| good, 4.5, residual 1 | positive 1.00 | not determined 1.00 | positive 1.00 | not determined 0.95; negative 0.05 |
+| good, 4.5, residual 0.5 | positive 1.00 | not determined 1.00 | positive 1.00 | not determined 0.95; negative 0.05 |
+| good, 4.5, hint 1 | not determined 1.00 | not determined 1.00 | not determined 0.95; negative 0.05 | not determined 1.00 |
+
+With nothing planted: good readers, noise 0.6: 0.00 false readings per study over 54 tests; poor readers, noise 0.6: 0.10 false readings per study over 57 tests; good readers, noise 4.5: 0.10 false readings per study over 57 tests. Twenty studies per cell give coarse shares.
+
 
 ## 11. Predictions
 
