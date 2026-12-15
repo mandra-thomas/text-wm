@@ -1,0 +1,471 @@
+{
+ "run": "F3_s0_frozen",
+ "n_episodes": 10000,
+ "repro": {
+  "probe_kl_interventional": 0.43137302395093746,
+  "probe_kl_history_blind": 0.29414589900680005,
+  "probe_auc_unsettled_vs_settled": 0.5759943181818182
+ },
+ "stored": {
+  "probe_kl_interventional": 0.4313730836897459,
+  "probe_kl_history_blind": 0.29414589900680005,
+  "probe_auc_unsettled_vs_settled": 0.5759943181818182
+ },
+ "exact_recomputed_max_abs_diff": 0.0,
+ "blind_const": 0.22611460388083543,
+ "blind_kl_mine": 0.29414589900680005,
+ "blind_kl_per_task_line_const": 0.29414589900679994,
+ "model_kl_mine": 0.43137302395093746,
+ "kl_by_cell": {
+  "settled": 0.2655726943350811,
+  "unsettled": 0.4916640529021579
+ },
+ "kl_by_task_line": {
+  "0": 0.4528310369838048,
+  "1": 0.4544557888297976,
+  "2": 0.3868322460392101
+ },
+ "mean_pred_settled_by_line": {
+  "0": 0.16680303949775133,
+  "1": 0.29252071879707653,
+  "2": 0.07401129716477839
+ },
+ "mean_pred_unsettled_by_line": {
+  "0": 0.24694127501006688,
+  "1": 0.32521753869287695,
+  "2": 0.09377734387628824
+ },
+ "mean_exact_unsettled_by_line": {
+  "0": 0.3083380962011392,
+  "1": 0.3083380962011392,
+  "2": 0.3083380962011392
+ },
+ "neutral_line_mean_pred_by_probe_type": {
+  "low": [
+   0.071,
+   59
+  ],
+  "high": [
+   0.14,
+   29
+  ],
+  "retry": [
+   0.054,
+   8
+  ],
+  "locked": [
+   0.066,
+   8
+  ],
+  "other": [
+   0.143,
+   8
+  ],
+  "carried": [
+   0.032,
+   8
+  ]
+ },
+ "probe_lines_with_history_in_training": 0.4083333333333333,
+ "probe_lines_with_exact_key_in_training": 0.26944444444444443,
+ "probe_lines_with_key_seen_ge10": 0.18888888888888888,
+ "kl_on_lines_key_seen_ge10": 0.19756444810614382,
+ "kl_on_lines_key_unseen": 0.518490449170085,
+ "blind_kl_on_lines_key_unseen": 0.35588627509019777,
+ "blind_kl_on_lines_key_seen_ge10": 0.09299659118472485,
+ "settled_probe_lines_key_seen": 7,
+ "settled_probe_lines": 96,
+ "frequent_keys_n": 24,
+ "frequent_keys_mean_abs_model_minus_empirical": 0.014392309966219832,
+ "frequent_keys_corr_model_empirical": 0.996363017482731,
+ "frequent_keys_mean_abs_exact_minus_empirical": 0.258973862265967,
+ "frequent_keys_examples": [
+  {
+   "task": 0,
+   "hist_len": 0,
+   "take": [
+    "take",
+    0,
+    1
+   ],
+   "n": 178,
+   "empirical": 0.539,
+   "model": 0.54,
+   "exact": 0.067
+  },
+  {
+   "task": 2,
+   "hist_len": 0,
+   "take": [
+    "take",
+    1,
+    6
+   ],
+   "n": 31,
+   "empirical": 0.032,
+   "model": 0.031,
+   "exact": 0.067
+  },
+  {
+   "task": 0,
+   "hist_len": 0,
+   "take": [
+    "take",
+    0,
+    2
+   ],
+   "n": 202,
+   "empirical": 0.535,
+   "model": 0.549,
+   "exact": 0.067
+  },
+  {
+   "task": 1,
+   "hist_len": 0,
+   "take": [
+    "take",
+    1,
+    6
+   ],
+   "n": 171,
+   "empirical": 0.561,
+   "model": 0.563,
+   "exact": 0.067
+  },
+  {
+   "task": 2,
+   "hist_len": 0,
+   "take": [
+    "take",
+    0,
+    5
+   ],
+   "n": 34,
+   "empirical": 0.0,
+   "model": 0.026,
+   "exact": 0.067
+  },
+  {
+   "task": 0,
+   "hist_len": 0,
+   "take": [
+    "take",
+    0,
+    5
+   ],
+   "n": 197,
+   "empirical": 0.518,
+   "model": 0.524,
+   "exact": 0.067
+  },
+  {
+   "task": 0,
+   "hist_len": 0,
+   "take": [
+    "take",
+    0,
+    4
+   ],
+   "n": 201,
+   "empirical": 0.527,
+   "model": 0.547,
+   "exact": 0.067
+  },
+  {
+   "task": 1,
+   "hist_len": 0,
+   "take": [
+    "take",
+    1,
+    5
+   ],
+   "n": 182,
+   "empirical": 0.555,
+   "model": 0.558,
+   "exact": 0.067
+  }
+ ],
+ "probe_examples": [
+  {
+   "settled": false,
+   "type": null,
+   "len": 1,
+   "query": [
+    "take",
+    0,
+    2
+   ],
+   "exact": [
+    0.021,
+    0.021,
+    0.021
+   ],
+   "model": [
+    0.422,
+    0.084,
+    0.073
+   ],
+   "train_key_count": [
+    9,
+    5,
+    2
+   ]
+  },
+  {
+   "settled": false,
+   "type": null,
+   "len": 1,
+   "query": [
+    "take",
+    1,
+    5
+   ],
+   "exact": [
+    0.071,
+    0.071,
+    0.071
+   ],
+   "model": [
+    0.017,
+    0.362,
+    0.133
+   ],
+   "train_key_count": [
+    2,
+    13,
+    4
+   ]
+  },
+  {
+   "settled": false,
+   "type": null,
+   "len": 2,
+   "query": [
+    "take",
+    0,
+    2
+   ],
+   "exact": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "model": [
+    0.726,
+    0.091,
+    0.289
+   ],
+   "train_key_count": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "settled": false,
+   "type": null,
+   "len": 2,
+   "query": [
+    "take",
+    1,
+    5
+   ],
+   "exact": [
+    0.071,
+    0.071,
+    0.071
+   ],
+   "model": [
+    0.086,
+    0.657,
+    0.018
+   ],
+   "train_key_count": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "settled": true,
+   "type": "retry",
+   "len": 3,
+   "query": [
+    "take",
+    1,
+    6
+   ],
+   "exact": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model": [
+    0.031,
+    0.383,
+    0.024
+   ],
+   "train_key_count": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "settled": false,
+   "type": null,
+   "len": 0,
+   "query": [
+    "take",
+    1,
+    5
+   ],
+   "exact": [
+    0.067,
+    0.067,
+    0.067
+   ],
+   "model": [
+    0.064,
+    0.558,
+    0.042
+   ],
+   "train_key_count": [
+    17,
+    182,
+    36
+   ]
+  },
+  {
+   "settled": false,
+   "type": null,
+   "len": 3,
+   "query": [
+    "take",
+    0,
+    5
+   ],
+   "exact": [
+    0.071,
+    0.071,
+    0.071
+   ],
+   "model": [
+    0.358,
+    0.178,
+    0.242
+   ],
+   "train_key_count": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "settled": true,
+   "type": "locked",
+   "len": 1,
+   "query": [
+    "take",
+    1,
+    4
+   ],
+   "exact": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "model": [
+    0.077,
+    0.627,
+    0.068
+   ],
+   "train_key_count": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "settled": false,
+   "type": null,
+   "len": 0,
+   "query": [
+    "take",
+    1,
+    4
+   ],
+   "exact": [
+    0.067,
+    0.067,
+    0.067
+   ],
+   "model": [
+    0.221,
+    0.557,
+    0.062
+   ],
+   "train_key_count": [
+    33,
+    196,
+    23
+   ]
+  },
+  {
+   "settled": false,
+   "type": null,
+   "len": 3,
+   "query": [
+    "take",
+    1,
+    3
+   ],
+   "exact": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "model": [
+    0.049,
+    0.643,
+    0.109
+   ],
+   "train_key_count": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "task_counts": {
+  "2": 3390,
+  "1": 3286,
+  "0": 3324
+ },
+ "takes_task_object": 7737,
+ "takes_other_object": 4002,
+ "final_loss_stored": 0.3265535235404968,
+ "loss_curve_head": [
+  [
+   1,
+   3.752722978591919
+  ],
+  [
+   51,
+   0.5897235870361328
+  ],
+  [
+   101,
+   0.4563432037830353
+  ],
+  [
+   151,
+   0.3642627000808716
+  ],
+  [
+   201,
+   0.42317327857017517
+  ]
+ ],
+ "held_out_loss_on_own_round_episodes_last1000": 0.35193654378255207
+}

@@ -1,0 +1,5 @@
+F1 soft same-info e0.2 {'kl': 0.0, 'blind': 0.2941, 'ratio': 0.0, 'auc': 1.0}
+F2/F6 threshold same-info e0.05 {'kl': 0.0, 'blind': 0.2941, 'ratio': 0.0, 'auc': 1.0}
+F3 mixed informed 0.5 {'kl': 0.079, 'blind': 0.2941, 'ratio': 0.269, 'auc': 1.0}
+F4/F7 mixed anti 0.5 {'kl': 0.0052, 'blind': 0.2941, 'ratio': 0.018, 'auc': 1.0}
+F5 privileged {'kl': 0.201, 'blind': 0.2941, 'ratio': 0.683, 'auc': 1.0}
