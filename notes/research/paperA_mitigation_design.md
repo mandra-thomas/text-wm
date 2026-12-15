@@ -705,3 +705,11 @@ serialization of values the frozen code already computed). The frozen analysis i
 was read. Before that, another session of the project checked D2 on synthetic input only: 96 synthetic metrics
 dictionaries were identical leaf by leaf before and after `_plain()`, the report text was identical in the 7 reports
 compared, and the 41 MIT tests passed.
+
+**D3 (2026-12-15, coordinator; submission procedure only, logged afterwards).** Job 7759056 (D2 directory) was meant to add
+32 TextWorld worlds for Qwen3-8B to the 64 scored at D1. The code refuses to extend a saved run made at another commit, so
+it stopped and scored nothing. The same extension was then submitted by hand from the D1 directory (job 7759216, 9 min),
+outside the submit helper, so that this saved run stays at one commit. D1 and D2 differ only in how the analysis writes its
+metrics; the scoring code is the same. No model, item, gate or analysis rule changed. The submission is recorded in
+`jobs.txt`, but it was not entered here at the time. It was submitted (23:46 EST, 14 December) before
+any result was read, and its 32 worlds were scored after the minimal results had been committed (01:07 EST, 15 December).
