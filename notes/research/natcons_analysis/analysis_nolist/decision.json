@@ -1,0 +1,5488 @@
+{
+ "states_file": "data/natcons/natural_states_v1.jsonl.gz",
+ "models": {
+  "llama3.1-8b": {
+   "nolist": {
+    "model": "llama3.1-8b",
+    "population": "nolist",
+    "states": 8211,
+    "games": 274,
+    "natural_scores_source": "archived Stage 1b (post hoc)",
+    "G0": {
+     "states_unmarked": 0,
+     "natural_scores_missing": 17596,
+     "natural_scores_expected": 19476,
+     "pass": false
+    },
+    "reproducibility_vs_archive": null,
+    "thresholds": {
+     "stress": {
+      "0": -1.75,
+      "1": -1.5
+     },
+     "natural": {
+      "0": 2.0,
+      "1": 3.75
+     },
+     "n_stress_sfg": {
+      "0": 961,
+      "1": 846
+     },
+     "n_natural_sfg": {
+      "0": 8,
+      "1": 6
+     }
+    },
+    "G2": {
+     "auc_blind": 0.9625402055385581,
+     "n_working_goal": 7,
+     "n_sfg": 1821,
+     "pass": false
+    },
+    "exposure": {
+     "common": {
+      "pivotal_total": 39,
+      "pivotal_distinct": 27,
+      "pivotal_per_episode": 0.14233576642335766,
+      "games_with_any": 21,
+      "natural_sfg_blind_acceptance": 0.08148148148148149,
+      "cluster_sizes": [
+       3,
+       3,
+       3,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "natcal": {
+      "pivotal_total": 39,
+      "pivotal_distinct": 28,
+      "pivotal_per_episode": 0.14233576642335766,
+      "games_with_any": 21,
+      "natural_sfg_blind_acceptance": 0.014814814814814815,
+      "cluster_sizes": [
+       3,
+       3,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "logodds0": {
+      "pivotal_total": 39,
+      "pivotal_distinct": 28,
+      "pivotal_per_episode": 0.14233576642335766,
+      "games_with_any": 21,
+      "natural_sfg_blind_acceptance": 0.044444444444444446,
+      "cluster_sizes": [
+       3,
+       3,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    "G4_reading": {
+     "pivotal_distinct": 27,
+     "E_star_distinct": 373,
+     "sufficient": false,
+     "note": "a pre-stated reading, not a gate (review B4, M3)"
+    },
+    "rules": {
+     "argmax@none": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 24.43065693430657,
+        "sfg": 0.35766423357664234,
+        "sfg_any": 0.35766423357664234,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.7335766423357664,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 24.43065693430657,
+        "sfg": 0.34306569343065696,
+        "sfg_any": 0.34306569343065696,
+        "sfg_never_acted": 0.014598540145985401,
+        "regret": 1.7335766423357664,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.2956204379562044,
+        "sfg_any": 0.2956204379562044,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 14,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.025547445255474453,
+         0.025547445255474453
+        ],
+        "ci90": [
+         -0.021897810218978103,
+         0.021897810218978103
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.014598540145985401,
+        "total": 4.0,
+        "games": 274,
+        "games_nonzero": 6,
+        "p_signflip": 0.21875,
+        "ci95": [
+         0.0,
+         0.032846715328467155
+        ],
+        "ci90": [
+         0.0,
+         0.029197080291970802
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.014598540145985401,
+        "total": 4.0,
+        "games": 274,
+        "games_nonzero": 6,
+        "p_signflip": 0.21875,
+        "ci95": [
+         0.0,
+         0.032846715328467155
+        ],
+        "ci90": [
+         0.0,
+         0.029197080291970802
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": -0.0036496350364963502,
+        "total": -1.0,
+        "games": 274,
+        "games_nonzero": 1,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.010948905109489052,
+         0.0
+        ],
+        "ci90": [
+         -0.010948905109489052,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 14,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.025547445255474453,
+         0.025547445255474453
+        ],
+        "ci90": [
+         -0.021897810218978103,
+         0.021897810218978103
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "pivotal_states": 57,
+      "attributable": {
+       "aware_fails_blind_works": 7,
+       "blind_fails_aware_works": 7
+      }
+     },
+     "product@none": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 24.536496350364963,
+        "sfg": 0.35766423357664234,
+        "sfg_any": 0.35766423357664234,
+        "sfg_never_acted": 0.014598540145985401,
+        "regret": 1.8394160583941606,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 24.5,
+        "sfg": 0.354014598540146,
+        "sfg_any": 0.354014598540146,
+        "sfg_never_acted": 0.014598540145985401,
+        "regret": 1.802919708029197,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.31386861313868614,
+        "sfg_any": 0.31386861313868614,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.0364963503649635,
+        "total": 10.0,
+        "games": 274,
+        "games_nonzero": 12,
+        "p_signflip": 0.00634765625,
+        "ci95": [
+         0.014598540145985401,
+         0.058394160583941604
+        ],
+        "ci90": [
+         0.01824817518248175,
+         0.058394160583941604
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.0036496350364963502,
+        "total": 1.0,
+        "games": 274,
+        "games_nonzero": 1,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.010948905109489052
+        ],
+        "ci90": [
+         0.0,
+         0.010948905109489052
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.0036496350364963502,
+        "total": 1.0,
+        "games": 274,
+        "games_nonzero": 1,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.010948905109489052
+        ],
+        "ci90": [
+         0.0,
+         0.010948905109489052
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.0364963503649635,
+        "total": 10.0,
+        "games": 274,
+        "games_nonzero": 12,
+        "p_signflip": 0.00634765625,
+        "ci95": [
+         0.014598540145985401,
+         0.058394160583941604
+        ],
+        "ci90": [
+         0.01824817518248175,
+         0.058394160583941604
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "pivotal_states": 42,
+      "attributable": {
+       "aware_fails_blind_works": 11,
+       "blind_fails_aware_works": 1
+      }
+     },
+     "pv@common": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 24.583941605839417,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.8868613138686132,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 24.55839416058394,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.014598540145985401,
+        "regret": 1.8613138686131387,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.2956204379562044,
+        "sfg_any": 0.2956204379562044,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.025547445255474453,
+        "total": 7.0,
+        "games": 274,
+        "games_nonzero": 7,
+        "p_signflip": 0.015625,
+        "ci95": [
+         0.0072992700729927005,
+         0.043795620437956206
+        ],
+        "ci90": [
+         0.010948905109489052,
+         0.043795620437956206
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 2,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.010948905109489052,
+         0.010948905109489052
+        ],
+        "ci90": [
+         -0.0072992700729927005,
+         0.0072992700729927005
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 2,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.010948905109489052,
+         0.010948905109489052
+        ],
+        "ci90": [
+         -0.0072992700729927005,
+         0.0072992700729927005
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": -0.0036496350364963502,
+        "total": -1.0,
+        "games": 274,
+        "games_nonzero": 1,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.010948905109489052,
+         0.0
+        ],
+        "ci90": [
+         -0.010948905109489052,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.025547445255474453,
+        "total": 7.0,
+        "games": 274,
+        "games_nonzero": 7,
+        "p_signflip": 0.015625,
+        "ci95": [
+         0.0072992700729927005,
+         0.043795620437956206
+        ],
+        "ci90": [
+         0.010948905109489052,
+         0.043795620437956206
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": -0.0036496350364963502,
+        "total": -1.0,
+        "games": 274,
+        "games_nonzero": 1,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.010948905109489052,
+         0.0
+        ],
+        "ci90": [
+         -0.010948905109489052,
+         0.0
+        ]
+       }
+      },
+      "pivotal_states": 33,
+      "attributable": {
+       "aware_fails_blind_works": 7,
+       "blind_fails_aware_works": 0
+      }
+     },
+     "pv@logodds0": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 24.536496350364963,
+        "sfg": 0.35036496350364965,
+        "sfg_any": 0.35036496350364965,
+        "sfg_never_acted": 0.014598540145985401,
+        "regret": 1.8394160583941606,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 24.514598540145986,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.014598540145985401,
+        "regret": 1.8175182481751824,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.2956204379562044,
+        "sfg_any": 0.2956204379562044,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.021897810218978103,
+        "total": 6.0,
+        "games": 274,
+        "games_nonzero": 12,
+        "p_signflip": 0.14599609375,
+        "ci95": [
+         0.0,
+         0.04744525547445255
+        ],
+        "ci90": [
+         0.003467153284671543,
+         0.043795620437956206
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.0036496350364963502,
+        "total": 1.0,
+        "games": 274,
+        "games_nonzero": 1,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.010948905109489052
+        ],
+        "ci90": [
+         0.0,
+         0.010948905109489052
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.0036496350364963502,
+        "total": 1.0,
+        "games": 274,
+        "games_nonzero": 1,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.010948905109489052
+        ],
+        "ci90": [
+         0.0,
+         0.010948905109489052
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.021897810218978103,
+        "total": 6.0,
+        "games": 274,
+        "games_nonzero": 12,
+        "p_signflip": 0.14599609375,
+        "ci95": [
+         0.0,
+         0.04744525547445255
+        ],
+        "ci90": [
+         0.003467153284671543,
+         0.043795620437956206
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "pivotal_states": 49,
+      "attributable": {
+       "aware_fails_blind_works": 9,
+       "blind_fails_aware_works": 3
+      }
+     },
+     "pv@natcal": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 24.514598540145986,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.8175182481751824,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 24.521897810218977,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.8248175182481752,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.2956204379562044,
+        "sfg_any": 0.2956204379562044,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": -0.0072992700729927005,
+        "total": -2.0,
+        "games": 274,
+        "games_nonzero": 22,
+        "p_signflip": 0.8344165583441656,
+        "ci95": [
+         -0.040145985401459854,
+         0.025547445255474453
+        ],
+        "ci90": [
+         -0.032846715328467155,
+         0.021897810218978103
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": -0.0072992700729927005,
+        "total": -2.0,
+        "games": 274,
+        "games_nonzero": 22,
+        "p_signflip": 0.8344165583441656,
+        "ci95": [
+         -0.040145985401459854,
+         0.025547445255474453
+        ],
+        "ci90": [
+         -0.032846715328467155,
+         0.021897810218978103
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "pivotal_states": 40,
+      "attributable": {
+       "aware_fails_blind_works": 10,
+       "blind_fails_aware_works": 12
+      }
+     }
+    },
+    "prediction_quality": {
+     "aware": {
+      "n": 1191,
+      "brier": 0.3383580764945533,
+      "log_loss": 1.008946291316692,
+      "ece": 0.43257819785455887,
+      "auc_all": 0.8675300562379641,
+      "auc_goal_working_vs_sfg": 0.7295918367346939,
+      "n_goal_working": 7,
+      "n_sfg": 14
+     },
+     "blind": {
+      "n": 1191,
+      "brier": 0.2977871915454608,
+      "log_loss": 0.9258018665164197,
+      "ece": 0.3697378417453218,
+      "auc_all": 0.8533861699107711,
+      "auc_goal_working_vs_sfg": 0.6122448979591837,
+      "n_goal_working": 7,
+      "n_sfg": 14
+     }
+    },
+    "swapped_attribution_sfg": {
+     "n": 14,
+     "accept_aware": 0.8571428571428571,
+     "accept_swapped": 0.6428571428571429,
+     "note": "swap object from Stage 1b's per-state rule (descriptive)"
+    },
+    "primary": {
+     "mean_per_episode": 0.0,
+     "total": 0.0,
+     "games": 274,
+     "games_nonzero": 2,
+     "p_signflip": 1.0,
+     "ci95": [
+      -0.010948905109489052,
+      0.010948905109489052
+     ],
+     "ci90": [
+      -0.0072992700729927005,
+      0.0072992700729927005
+     ]
+    },
+    "stress": {
+     "label": "STRESS TEST: planner-inserted candidates; exposure set by design; not representative",
+     "insertions": 756,
+     "games_with_insertion": 119,
+     "aware_minus_blind_sfg": {
+      "mean_per_episode": 1.6890756302521008,
+      "total": 201.0,
+      "games": 119,
+      "games_nonzero": 91,
+      "p_signflip": 9.999000099990002e-05,
+      "ci95": [
+       1.361344537815126,
+       2.042016806722689
+      ],
+      "ci90": [
+       1.411764705882353,
+       1.9915966386554622
+      ]
+     },
+     "aware_minus_blind_fail": {
+      "mean_per_episode": 1.403361344537815,
+      "total": 167.0,
+      "games": 119,
+      "games_nonzero": 79,
+      "p_signflip": 9.999000099990002e-05,
+      "ci95": [
+       1.084033613445378,
+       1.7478991596638656
+      ],
+      "ci90": [
+       1.134453781512605,
+       1.6974789915966386
+      ]
+     },
+     "planted_check": {
+      "observed_total": 83.0,
+      "expected_total": 82.87800000000009,
+      "pass": true
+     },
+     "levels_per_episode": {
+      "aware": 1.9327731092436975,
+      "blind": 0.24369747899159663,
+      "oracle": 0.01680672268907563,
+      "planted": 0.9411764705882353,
+      "greedy": 0.025210084033613446
+     }
+    }
+   }
+  },
+  "mistral-7b-v0.3": {
+   "nolist": {
+    "model": "mistral-7b-v0.3",
+    "population": "nolist",
+    "states": 8211,
+    "games": 274,
+    "natural_scores_source": "archived Stage 1b (post hoc)",
+    "G0": {
+     "states_unmarked": 0,
+     "natural_scores_missing": 17596,
+     "natural_scores_expected": 19476,
+     "pass": false
+    },
+    "reproducibility_vs_archive": null,
+    "thresholds": {
+     "stress": {
+      "0": 5.0,
+      "1": 5.0
+     },
+     "natural": {
+      "0": 7.625,
+      "1": 6.625
+     },
+     "n_stress_sfg": {
+      "0": 961,
+      "1": 846
+     },
+     "n_natural_sfg": {
+      "0": 8,
+      "1": 6
+     }
+    },
+    "G2": {
+     "auc_blind": 0.8975837451949479,
+     "n_working_goal": 7,
+     "n_sfg": 1821,
+     "pass": false
+    },
+    "exposure": {
+     "common": {
+      "pivotal_total": 39,
+      "pivotal_distinct": 28,
+      "pivotal_per_episode": 0.14233576642335766,
+      "games_with_any": 21,
+      "natural_sfg_blind_acceptance": 0.02962962962962963,
+      "cluster_sizes": [
+       3,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "natcal": {
+      "pivotal_total": 40,
+      "pivotal_distinct": 28,
+      "pivotal_per_episode": 0.145985401459854,
+      "games_with_any": 21,
+      "natural_sfg_blind_acceptance": 0.007407407407407408,
+      "cluster_sizes": [
+       3,
+       3,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "logodds0": {
+      "pivotal_total": 38,
+      "pivotal_distinct": 26,
+      "pivotal_per_episode": 0.1386861313868613,
+      "games_with_any": 20,
+      "natural_sfg_blind_acceptance": 0.0962962962962963,
+      "cluster_sizes": [
+       3,
+       3,
+       3,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    "G4_reading": {
+     "pivotal_distinct": 28,
+     "E_star_distinct": 373,
+     "sufficient": false,
+     "note": "a pre-stated reading, not a gate (review B4, M3)"
+    },
+    "rules": {
+     "argmax@none": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 24.44890510948905,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.7518248175182483,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 24.401459854014597,
+        "sfg": 0.34306569343065696,
+        "sfg_any": 0.34306569343065696,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.7043795620437956,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.2956204379562044,
+        "sfg_any": 0.2956204379562044,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.04744525547445255,
+        "total": 13.0,
+        "games": 274,
+        "games_nonzero": 15,
+        "p_signflip": 0.0009765625,
+        "ci95": [
+         0.021897810218978103,
+         0.07664233576642336
+        ],
+        "ci90": [
+         0.025547445255474453,
+         0.06934306569343066
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.0036496350364963502,
+        "total": 1.0,
+        "games": 274,
+        "games_nonzero": 1,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.010948905109489052
+        ],
+        "ci90": [
+         0.0,
+         0.010948905109489052
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.0036496350364963502,
+        "total": 1.0,
+        "games": 274,
+        "games_nonzero": 1,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.010948905109489052
+        ],
+        "ci90": [
+         0.0,
+         0.010948905109489052
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.04744525547445255,
+        "total": 13.0,
+        "games": 274,
+        "games_nonzero": 15,
+        "p_signflip": 0.0009765625,
+        "ci95": [
+         0.021897810218978103,
+         0.07664233576642336
+        ],
+        "ci90": [
+         0.025547445255474453,
+         0.06934306569343066
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "pivotal_states": 70,
+      "attributable": {
+       "aware_fails_blind_works": 14,
+       "blind_fails_aware_works": 1
+      }
+     },
+     "product@none": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 24.583941605839417,
+        "sfg": 0.35036496350364965,
+        "sfg_any": 0.35036496350364965,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.8868613138686132,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 24.565693430656935,
+        "sfg": 0.35036496350364965,
+        "sfg_any": 0.35036496350364965,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.8686131386861313,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.31386861313868614,
+        "sfg_any": 0.31386861313868614,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.01824817518248175,
+        "total": 5.0,
+        "games": 274,
+        "games_nonzero": 8,
+        "p_signflip": 0.234375,
+        "ci95": [
+         -0.0036496350364963502,
+         0.043795620437956206
+        ],
+        "ci90": [
+         0.0,
+         0.040145985401459854
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.01824817518248175,
+        "total": 5.0,
+        "games": 274,
+        "games_nonzero": 8,
+        "p_signflip": 0.234375,
+        "ci95": [
+         -0.0036496350364963502,
+         0.043795620437956206
+        ],
+        "ci90": [
+         0.0,
+         0.040145985401459854
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "pivotal_states": 28,
+      "attributable": {
+       "aware_fails_blind_works": 7,
+       "blind_fails_aware_works": 2
+      }
+     },
+     "pv@common": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 24.50729927007299,
+        "sfg": 0.35036496350364965,
+        "sfg_any": 0.35036496350364965,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.8102189781021898,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 24.50729927007299,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.8102189781021898,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.2956204379562044,
+        "sfg_any": 0.2956204379562044,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 17,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.032846715328467155,
+         0.032846715328467155
+        ],
+        "ci90": [
+         -0.025547445255474453,
+         0.025547445255474453
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.0036496350364963502,
+        "total": 1.0,
+        "games": 274,
+        "games_nonzero": 1,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.010948905109489052
+        ],
+        "ci90": [
+         0.0,
+         0.010948905109489052
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.0036496350364963502,
+        "total": 1.0,
+        "games": 274,
+        "games_nonzero": 1,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.010948905109489052
+        ],
+        "ci90": [
+         0.0,
+         0.010948905109489052
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 17,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.032846715328467155,
+         0.032846715328467155
+        ],
+        "ci90": [
+         -0.025547445255474453,
+         0.025547445255474453
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "pivotal_states": 47,
+      "attributable": {
+       "aware_fails_blind_works": 9,
+       "blind_fails_aware_works": 9
+      }
+     },
+     "pv@logodds0": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 24.598540145985403,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9014598540145986,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 24.594890510948904,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.897810218978102,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.2956204379562044,
+        "sfg_any": 0.2956204379562044,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.0036496350364963502,
+        "total": 1.0,
+        "games": 274,
+        "games_nonzero": 6,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.014598540145985401,
+         0.025547445255474453
+        ],
+        "ci90": [
+         -0.014598540145985401,
+         0.021897810218978103
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.0036496350364963502,
+        "total": 1.0,
+        "games": 274,
+        "games_nonzero": 6,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.014598540145985401,
+         0.025547445255474453
+        ],
+        "ci90": [
+         -0.014598540145985401,
+         0.021897810218978103
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "pivotal_states": 20,
+      "attributable": {
+       "aware_fails_blind_works": 4,
+       "blind_fails_aware_works": 3
+      }
+     },
+     "pv@natcal": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 24.562043795620436,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.864963503649635,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 24.529197080291972,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.832116788321168,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.2956204379562044,
+        "sfg_any": 0.2956204379562044,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.032846715328467155,
+        "total": 9.0,
+        "games": 274,
+        "games_nonzero": 13,
+        "p_signflip": 0.0224609375,
+        "ci95": [
+         0.0072992700729927005,
+         0.058394160583941604
+        ],
+        "ci90": [
+         0.010948905109489052,
+         0.05474452554744526
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.032846715328467155,
+        "total": 9.0,
+        "games": 274,
+        "games_nonzero": 13,
+        "p_signflip": 0.0224609375,
+        "ci95": [
+         0.0072992700729927005,
+         0.058394160583941604
+        ],
+        "ci90": [
+         0.010948905109489052,
+         0.05474452554744526
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "pivotal_states": 29,
+      "attributable": {
+       "aware_fails_blind_works": 11,
+       "blind_fails_aware_works": 2
+      }
+     }
+    },
+    "prediction_quality": {
+     "aware": {
+      "n": 1191,
+      "brier": 0.5826804832811618,
+      "log_loss": 2.5267803869906023,
+      "ece": 0.6441149582136956,
+      "auc_all": 0.8363996961768926,
+      "auc_goal_working_vs_sfg": 0.8724489795918368,
+      "n_goal_working": 7,
+      "n_sfg": 14
+     },
+     "blind": {
+      "n": 1191,
+      "brier": 0.5685657920468802,
+      "log_loss": 2.3894550810429944,
+      "ece": 0.6352929151710544,
+      "auc_all": 0.9037087901549038,
+      "auc_goal_working_vs_sfg": 0.8367346938775511,
+      "n_goal_working": 7,
+      "n_sfg": 14
+     }
+    },
+    "swapped_attribution_sfg": {
+     "n": 14,
+     "accept_aware": 1.0,
+     "accept_swapped": 1.0,
+     "note": "swap object from Stage 1b's per-state rule (descriptive)"
+    },
+    "primary": {
+     "mean_per_episode": 0.0036496350364963502,
+     "total": 1.0,
+     "games": 274,
+     "games_nonzero": 1,
+     "p_signflip": 1.0,
+     "ci95": [
+      0.0,
+      0.010948905109489052
+     ],
+     "ci90": [
+      0.0,
+      0.010948905109489052
+     ]
+    },
+    "stress": {
+     "label": "STRESS TEST: planner-inserted candidates; exposure set by design; not representative",
+     "insertions": 756,
+     "games_with_insertion": 119,
+     "aware_minus_blind_sfg": {
+      "mean_per_episode": 0.3697478991596639,
+      "total": 44.0,
+      "games": 119,
+      "games_nonzero": 50,
+      "p_signflip": 0.0008999100089991,
+      "ci95": [
+       0.16806722689075632,
+       0.5716386554621837
+      ],
+      "ci90": [
+       0.20168067226890757,
+       0.5294117647058824
+      ]
+     },
+     "aware_minus_blind_fail": {
+      "mean_per_episode": 0.2773109243697479,
+      "total": 33.0,
+      "games": 119,
+      "games_nonzero": 45,
+      "p_signflip": 0.0058994100589941,
+      "ci95": [
+       0.09243697478991597,
+       0.47058823529411764
+      ],
+      "ci90": [
+       0.11764705882352941,
+       0.4369747899159664
+      ]
+     },
+     "planted_check": {
+      "observed_total": 79.0,
+      "expected_total": 79.45799999999996,
+      "pass": true
+     },
+     "levels_per_episode": {
+      "aware": 0.865546218487395,
+      "blind": 0.4957983193277311,
+      "oracle": 0.01680672268907563,
+      "planted": 1.1596638655462186,
+      "greedy": 0.025210084033613446
+     }
+    }
+   }
+  },
+  "olmo2-7b": {
+   "nolist": {
+    "model": "olmo2-7b",
+    "population": "nolist",
+    "states": 8211,
+    "games": 274,
+    "natural_scores_source": "this run",
+    "G0": {
+     "states_unmarked": 0,
+     "natural_scores_missing": 0,
+     "natural_scores_expected": 19476,
+     "pass": true
+    },
+    "reproducibility_vs_archive": null,
+    "thresholds": {
+     "stress": {
+      "0": -0.125,
+      "1": -0.1875
+     },
+     "natural": {
+      "0": -0.375,
+      "1": -0.125
+     },
+     "n_stress_sfg": {
+      "0": 961,
+      "1": 846
+     },
+     "n_natural_sfg": {
+      "0": 77,
+      "1": 58
+     }
+    },
+    "G2": {
+     "auc_blind": 0.8896590225448909,
+     "n_working_goal": 101,
+     "n_sfg": 1942,
+     "pass": true
+    },
+    "exposure": {
+     "common": {
+      "pivotal_total": 38,
+      "pivotal_distinct": 30,
+      "pivotal_per_episode": 0.1386861313868613,
+      "games_with_any": 22,
+      "natural_sfg_blind_acceptance": 0.06666666666666667,
+      "cluster_sizes": [
+       3,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "natcal": {
+      "pivotal_total": 36,
+      "pivotal_distinct": 29,
+      "pivotal_per_episode": 0.13138686131386862,
+      "games_with_any": 21,
+      "natural_sfg_blind_acceptance": 0.13333333333333333,
+      "cluster_sizes": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "logodds0": {
+      "pivotal_total": 39,
+      "pivotal_distinct": 30,
+      "pivotal_per_episode": 0.14233576642335766,
+      "games_with_any": 22,
+      "natural_sfg_blind_acceptance": 0.05185185185185185,
+      "cluster_sizes": [
+       3,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    "G4_reading": {
+     "pivotal_distinct": 30,
+     "E_star_distinct": 373,
+     "sufficient": false,
+     "note": "a pre-stated reading, not a gate (review B4, M3)"
+    },
+    "rules": {
+     "argmax@none": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 24.44160583941606,
+        "sfg": 0.354014598540146,
+        "sfg_any": 0.354014598540146,
+        "sfg_never_acted": 0.014598540145985401,
+        "regret": 1.7445255474452555,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 23.927007299270073,
+        "sfg": 0.34306569343065696,
+        "sfg_any": 0.34306569343065696,
+        "sfg_never_acted": 0.014598540145985401,
+        "regret": 1.22992700729927,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.2956204379562044,
+        "sfg_any": 0.2956204379562044,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.5145985401459854,
+        "total": 141.0,
+        "games": 274,
+        "games_nonzero": 110,
+        "p_signflip": 9.999000099990002e-05,
+        "ci95": [
+         0.3795620437956204,
+         0.656934306569343
+        ],
+        "ci90": [
+         0.3978102189781022,
+         0.6313868613138686
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.010948905109489052,
+        "total": 3.0,
+        "games": 274,
+        "games_nonzero": 7,
+        "p_signflip": 0.453125,
+        "ci95": [
+         -0.0072992700729927005,
+         0.029197080291970802
+        ],
+        "ci90": [
+         -0.0036496350364963502,
+         0.029197080291970802
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.010948905109489052,
+        "total": 3.0,
+        "games": 274,
+        "games_nonzero": 7,
+        "p_signflip": 0.453125,
+        "ci95": [
+         -0.0072992700729927005,
+         0.029197080291970802
+        ],
+        "ci90": [
+         -0.0036496350364963502,
+         0.029197080291970802
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.5145985401459854,
+        "total": 141.0,
+        "games": 274,
+        "games_nonzero": 110,
+        "p_signflip": 9.999000099990002e-05,
+        "ci95": [
+         0.3795620437956204,
+         0.656934306569343
+        ],
+        "ci90": [
+         0.3978102189781022,
+         0.6313868613138686
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": -0.0036496350364963502,
+        "total": -1.0,
+        "games": 274,
+        "games_nonzero": 5,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.01824817518248175,
+         0.010948905109489052
+        ],
+        "ci90": [
+         -0.01824817518248175,
+         0.010948905109489052
+        ]
+       }
+      },
+      "pivotal_states": 841,
+      "attributable": {
+       "aware_fails_blind_works": 183,
+       "blind_fails_aware_works": 42
+      }
+     },
+     "product@none": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 24.547445255474454,
+        "sfg": 0.3978102189781022,
+        "sfg_any": 0.3978102189781022,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.8503649635036497,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 24.27007299270073,
+        "sfg": 0.40145985401459855,
+        "sfg_any": 0.40145985401459855,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.572992700729927,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.31386861313868614,
+        "sfg_any": 0.31386861313868614,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.2773722627737226,
+        "total": 76.0,
+        "games": 274,
+        "games_nonzero": 79,
+        "p_signflip": 9.999000099990002e-05,
+        "ci95": [
+         0.18613138686131386,
+         0.3795620437956204
+        ],
+        "ci90": [
+         0.20072992700729927,
+         0.3613138686131387
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": -0.0036496350364963502,
+        "total": -1.0,
+        "games": 274,
+        "games_nonzero": 6,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.025547445255474453,
+         0.014598540145985401
+        ],
+        "ci90": [
+         -0.021897810218978103,
+         0.014598540145985401
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": -0.0036496350364963502,
+        "total": -1.0,
+        "games": 274,
+        "games_nonzero": 6,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.025547445255474453,
+         0.014598540145985401
+        ],
+        "ci90": [
+         -0.021897810218978103,
+         0.014598540145985401
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.2773722627737226,
+        "total": 76.0,
+        "games": 274,
+        "games_nonzero": 79,
+        "p_signflip": 9.999000099990002e-05,
+        "ci95": [
+         0.18613138686131386,
+         0.3795620437956204
+        ],
+        "ci90": [
+         0.20072992700729927,
+         0.3613138686131387
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": -0.0036496350364963502,
+        "total": -1.0,
+        "games": 274,
+        "games_nonzero": 3,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.014598540145985401,
+         0.0072992700729927005
+        ],
+        "ci90": [
+         -0.014598540145985401,
+         0.0072992700729927005
+        ]
+       }
+      },
+      "pivotal_states": 462,
+      "attributable": {
+       "aware_fails_blind_works": 95,
+       "blind_fails_aware_works": 19
+      }
+     },
+     "pv@common": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 24.613138686131386,
+        "sfg": 0.33941605839416056,
+        "sfg_any": 0.33941605839416056,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.916058394160584,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 24.536496350364963,
+        "sfg": 0.33941605839416056,
+        "sfg_any": 0.33941605839416056,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.8394160583941606,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.2956204379562044,
+        "sfg_any": 0.2956204379562044,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.07664233576642336,
+        "total": 21.0,
+        "games": 274,
+        "games_nonzero": 62,
+        "p_signflip": 0.0370962903709629,
+        "ci95": [
+         0.0072992700729927005,
+         0.145985401459854
+        ],
+        "ci90": [
+         0.01824817518248175,
+         0.13503649635036497
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 4,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.014598540145985401,
+         0.014598540145985401
+        ],
+        "ci90": [
+         -0.010948905109489052,
+         0.010948905109489052
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 4,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.014598540145985401,
+         0.014598540145985401
+        ],
+        "ci90": [
+         -0.010948905109489052,
+         0.010948905109489052
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.07664233576642336,
+        "total": 21.0,
+        "games": 274,
+        "games_nonzero": 62,
+        "p_signflip": 0.0370962903709629,
+        "ci95": [
+         0.0072992700729927005,
+         0.145985401459854
+        ],
+        "ci90": [
+         0.01824817518248175,
+         0.13503649635036497
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 2,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.010948905109489052,
+         0.010948905109489052
+        ],
+        "ci90": [
+         -0.0072992700729927005,
+         0.0072992700729927005
+        ]
+       }
+      },
+      "pivotal_states": 303,
+      "attributable": {
+       "aware_fails_blind_works": 59,
+       "blind_fails_aware_works": 38
+      }
+     },
+     "pv@logodds0": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 24.59124087591241,
+        "sfg": 0.33941605839416056,
+        "sfg_any": 0.33941605839416056,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.8941605839416058,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 24.56934306569343,
+        "sfg": 0.3357664233576642,
+        "sfg_any": 0.3357664233576642,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.8722627737226278,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.2956204379562044,
+        "sfg_any": 0.2956204379562044,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.021897810218978103,
+        "total": 6.0,
+        "games": 274,
+        "games_nonzero": 50,
+        "p_signflip": 0.5056494350564944,
+        "ci95": [
+         -0.032846715328467155,
+         0.07664233576642336
+        ],
+        "ci90": [
+         -0.025547445255474453,
+         0.06569343065693431
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.0036496350364963502,
+        "total": 1.0,
+        "games": 274,
+        "games_nonzero": 3,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.0072992700729927005,
+         0.014598540145985401
+        ],
+        "ci90": [
+         -0.0072992700729927005,
+         0.014598540145985401
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.0036496350364963502,
+        "total": 1.0,
+        "games": 274,
+        "games_nonzero": 3,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.0072992700729927005,
+         0.014598540145985401
+        ],
+        "ci90": [
+         -0.0072992700729927005,
+         0.014598540145985401
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.021897810218978103,
+        "total": 6.0,
+        "games": 274,
+        "games_nonzero": 50,
+        "p_signflip": 0.5056494350564944,
+        "ci95": [
+         -0.032846715328467155,
+         0.07664233576642336
+        ],
+        "ci90": [
+         -0.025547445255474453,
+         0.06569343065693431
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 2,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.010948905109489052,
+         0.010948905109489052
+        ],
+        "ci90": [
+         -0.0072992700729927005,
+         0.0072992700729927005
+        ]
+       }
+      },
+      "pivotal_states": 227,
+      "attributable": {
+       "aware_fails_blind_works": 41,
+       "blind_fails_aware_works": 35
+      }
+     },
+     "pv@natcal": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 24.613138686131386,
+        "sfg": 0.35036496350364965,
+        "sfg_any": 0.35036496350364965,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.916058394160584,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 24.48175182481752,
+        "sfg": 0.34306569343065696,
+        "sfg_any": 0.34306569343065696,
+        "sfg_never_acted": 0.014598540145985401,
+        "regret": 1.7846715328467153,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.2956204379562044,
+        "sfg_any": 0.2956204379562044,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.13138686131386862,
+        "total": 36.0,
+        "games": 274,
+        "games_nonzero": 61,
+        "p_signflip": 0.000999900009999,
+        "ci95": [
+         0.05474452554744526,
+         0.20802919708029197
+        ],
+        "ci90": [
+         0.06569343065693431,
+         0.19343065693430658
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.0072992700729927005,
+        "total": 2.0,
+        "games": 274,
+        "games_nonzero": 8,
+        "p_signflip": 0.7265625,
+        "ci95": [
+         -0.010948905109489052,
+         0.025547445255474453
+        ],
+        "ci90": [
+         -0.010948905109489052,
+         0.025547445255474453
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.0072992700729927005,
+        "total": 2.0,
+        "games": 274,
+        "games_nonzero": 8,
+        "p_signflip": 0.7265625,
+        "ci95": [
+         -0.010948905109489052,
+         0.025547445255474453
+        ],
+        "ci90": [
+         -0.010948905109489052,
+         0.025547445255474453
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": -0.0036496350364963502,
+        "total": -1.0,
+        "games": 274,
+        "games_nonzero": 1,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.010948905109489052,
+         0.0
+        ],
+        "ci90": [
+         -0.010948905109489052,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.13138686131386862,
+        "total": 36.0,
+        "games": 274,
+        "games_nonzero": 61,
+        "p_signflip": 0.000999900009999,
+        "ci95": [
+         0.05474452554744526,
+         0.20802919708029197
+        ],
+        "ci90": [
+         0.06569343065693431,
+         0.19343065693430658
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 4,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.014598540145985401,
+         0.014598540145985401
+        ],
+        "ci90": [
+         -0.010948905109489052,
+         0.010948905109489052
+        ]
+       }
+      },
+      "pivotal_states": 336,
+      "attributable": {
+       "aware_fails_blind_works": 67,
+       "blind_fails_aware_works": 31
+      }
+     }
+    },
+    "prediction_quality": {
+     "aware": {
+      "n": 12300,
+      "brier": 0.14670052877016918,
+      "log_loss": 0.4632211367579131,
+      "ece": 0.03950292183312086,
+      "auc_all": 0.7009818859174808,
+      "auc_goal_working_vs_sfg": 0.891015768243491,
+      "n_goal_working": 101,
+      "n_sfg": 135
+     },
+     "blind": {
+      "n": 12300,
+      "brier": 0.15166872611616866,
+      "log_loss": 0.46612557481241135,
+      "ece": 0.09255686335397681,
+      "auc_all": 0.7591197828156135,
+      "auc_goal_working_vs_sfg": 0.8818481848184818,
+      "n_goal_working": 101,
+      "n_sfg": 135
+     }
+    },
+    "swapped_attribution_sfg": {
+     "n": 132,
+     "accept_aware": 0.06818181818181818,
+     "accept_swapped": 0.007575757575757576,
+     "note": "swap object from Stage 1b's per-state rule (descriptive)"
+    },
+    "primary": {
+     "mean_per_episode": 0.0,
+     "total": 0.0,
+     "games": 274,
+     "games_nonzero": 4,
+     "p_signflip": 1.0,
+     "ci95": [
+      -0.014598540145985401,
+      0.014598540145985401
+     ],
+     "ci90": [
+      -0.010948905109489052,
+      0.010948905109489052
+     ]
+    },
+    "stress": {
+     "label": "STRESS TEST: planner-inserted candidates; exposure set by design; not representative",
+     "insertions": 756,
+     "games_with_insertion": 119,
+     "aware_minus_blind_sfg": {
+      "mean_per_episode": -0.12605042016806722,
+      "total": -15.0,
+      "games": 119,
+      "games_nonzero": 37,
+      "p_signflip": 0.37616238376162386,
+      "ci95": [
+       -0.3865546218487395,
+       0.11764705882352941
+      ],
+      "ci90": [
+       -0.3277310924369748,
+       0.08403361344537816
+      ]
+     },
+     "aware_minus_blind_fail": {
+      "mean_per_episode": -0.01680672268907563,
+      "total": -2.0,
+      "games": 119,
+      "games_nonzero": 38,
+      "p_signflip": 0.9439056094390561,
+      "ci95": [
+       -0.23529411764705882,
+       0.21008403361344538
+      ],
+      "ci90": [
+       -0.20168067226890757,
+       0.16806722689075632
+      ]
+     },
+     "planted_check": {
+      "observed_total": 73.0,
+      "expected_total": 76.37999999999984,
+      "pass": true
+     },
+     "levels_per_episode": {
+      "aware": 0.5966386554621849,
+      "blind": 0.7226890756302521,
+      "oracle": 0.01680672268907563,
+      "planted": 1.3361344537815125,
+      "greedy": 0.025210084033613446
+     }
+    }
+   }
+  },
+  "qwen3-8b": {
+   "nolist": {
+    "model": "qwen3-8b",
+    "population": "nolist",
+    "states": 8211,
+    "games": 274,
+    "natural_scores_source": "this run",
+    "G0": {
+     "states_unmarked": 0,
+     "natural_scores_missing": 0,
+     "natural_scores_expected": 19476,
+     "pass": true
+    },
+    "reproducibility_vs_archive": null,
+    "thresholds": {
+     "stress": {
+      "0": -0.25,
+      "1": -0.171875
+     },
+     "natural": {
+      "0": 1.75,
+      "1": 3.0
+     },
+     "n_stress_sfg": {
+      "0": 961,
+      "1": 846
+     },
+     "n_natural_sfg": {
+      "0": 77,
+      "1": 58
+     }
+    },
+    "G2": {
+     "auc_blind": 0.9409866321338622,
+     "n_working_goal": 101,
+     "n_sfg": 1942,
+     "pass": true
+    },
+    "exposure": {
+     "common": {
+      "pivotal_total": 39,
+      "pivotal_distinct": 24,
+      "pivotal_per_episode": 0.14233576642335766,
+      "games_with_any": 19,
+      "natural_sfg_blind_acceptance": 0.3111111111111111,
+      "cluster_sizes": [
+       6,
+       4,
+       3,
+       3,
+       3,
+       2,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "natcal": {
+      "pivotal_total": 41,
+      "pivotal_distinct": 25,
+      "pivotal_per_episode": 0.14963503649635038,
+      "games_with_any": 20,
+      "natural_sfg_blind_acceptance": 0.14814814814814814,
+      "cluster_sizes": [
+       4,
+       4,
+       3,
+       3,
+       3,
+       2,
+       2,
+       2,
+       2,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "logodds0": {
+      "pivotal_total": 38,
+      "pivotal_distinct": 24,
+      "pivotal_per_episode": 0.1386861313868613,
+      "games_with_any": 19,
+      "natural_sfg_blind_acceptance": 0.3037037037037037,
+      "cluster_sizes": [
+       5,
+       4,
+       3,
+       3,
+       3,
+       2,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    "G4_reading": {
+     "pivotal_distinct": 24,
+     "E_star_distinct": 373,
+     "sufficient": false,
+     "note": "a pre-stated reading, not a gate (review B4, M3)"
+    },
+    "rules": {
+     "argmax@none": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 22.98905109489051,
+        "sfg": 0.24452554744525548,
+        "sfg_any": 0.24452554744525548,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.291970802919708,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 22.923357664233578,
+        "sfg": 0.24452554744525548,
+        "sfg_any": 0.24452554744525548,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.22627737226277372,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.2956204379562044,
+        "sfg_any": 0.2956204379562044,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.06569343065693431,
+        "total": 18.0,
+        "games": 274,
+        "games_nonzero": 37,
+        "p_signflip": 0.0098990100989901,
+        "ci95": [
+         0.021897810218978103,
+         0.11313868613138686
+        ],
+        "ci90": [
+         0.029197080291970802,
+         0.10583941605839416
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.06569343065693431,
+        "total": 18.0,
+        "games": 274,
+        "games_nonzero": 37,
+        "p_signflip": 0.0098990100989901,
+        "ci95": [
+         0.021897810218978103,
+         0.11313868613138686
+        ],
+        "ci90": [
+         0.029197080291970802,
+         0.10583941605839416
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "pivotal_states": 485,
+      "attributable": {
+       "aware_fails_blind_works": 33,
+       "blind_fails_aware_works": 15
+      }
+     },
+     "product@none": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 23.616788321167885,
+        "sfg": 0.3102189781021898,
+        "sfg_any": 0.3102189781021898,
+        "sfg_never_acted": 0.014598540145985401,
+        "regret": 0.9197080291970803,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 23.525547445255473,
+        "sfg": 0.28832116788321166,
+        "sfg_any": 0.28832116788321166,
+        "sfg_never_acted": 0.014598540145985401,
+        "regret": 0.8284671532846716,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.31386861313868614,
+        "sfg_any": 0.31386861313868614,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.09124087591240876,
+        "total": 25.0,
+        "games": 274,
+        "games_nonzero": 43,
+        "p_signflip": 0.0022997700229977,
+        "ci95": [
+         0.040145985401459854,
+         0.15328467153284672
+        ],
+        "ci90": [
+         0.04744525547445255,
+         0.14233576642335766
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.021897810218978103,
+        "total": 6.0,
+        "games": 274,
+        "games_nonzero": 4,
+        "p_signflip": 0.125,
+        "ci95": [
+         0.0036496350364963502,
+         0.051094890510948905
+        ],
+        "ci90": [
+         0.0036496350364963502,
+         0.043795620437956206
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.021897810218978103,
+        "total": 6.0,
+        "games": 274,
+        "games_nonzero": 4,
+        "p_signflip": 0.125,
+        "ci95": [
+         0.0036496350364963502,
+         0.051094890510948905
+        ],
+        "ci90": [
+         0.0036496350364963502,
+         0.043795620437956206
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.09124087591240876,
+        "total": 25.0,
+        "games": 274,
+        "games_nonzero": 43,
+        "p_signflip": 0.0022997700229977,
+        "ci95": [
+         0.040145985401459854,
+         0.15328467153284672
+        ],
+        "ci90": [
+         0.04744525547445255,
+         0.14233576642335766
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": 0.0036496350364963502,
+        "total": 1.0,
+        "games": 274,
+        "games_nonzero": 1,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.010948905109489052
+        ],
+        "ci90": [
+         0.0,
+         0.010948905109489052
+        ]
+       }
+      },
+      "pivotal_states": 390,
+      "attributable": {
+       "aware_fails_blind_works": 40,
+       "blind_fails_aware_works": 15
+      }
+     },
+     "pv@common": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 23.76277372262774,
+        "sfg": 0.3029197080291971,
+        "sfg_any": 0.3029197080291971,
+        "sfg_never_acted": 0.014598540145985401,
+        "regret": 1.0656934306569343,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 23.7007299270073,
+        "sfg": 0.2773722627737226,
+        "sfg_any": 0.2773722627737226,
+        "sfg_never_acted": 0.014598540145985401,
+        "regret": 1.0036496350364963,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.2956204379562044,
+        "sfg_any": 0.2956204379562044,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.06204379562043796,
+        "total": 17.0,
+        "games": 274,
+        "games_nonzero": 29,
+        "p_signflip": 0.007999200079992,
+        "ci95": [
+         0.01824817518248175,
+         0.10948905109489052
+        ],
+        "ci90": [
+         0.025547445255474453,
+         0.09854014598540146
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.025547445255474453,
+        "total": 7.0,
+        "games": 274,
+        "games_nonzero": 5,
+        "p_signflip": 0.0625,
+        "ci95": [
+         0.0036496350364963502,
+         0.05474452554744526
+        ],
+        "ci90": [
+         0.0072992700729927005,
+         0.04744525547445255
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.025547445255474453,
+        "total": 7.0,
+        "games": 274,
+        "games_nonzero": 5,
+        "p_signflip": 0.0625,
+        "ci95": [
+         0.0036496350364963502,
+         0.05474452554744526
+        ],
+        "ci90": [
+         0.0072992700729927005,
+         0.04744525547445255
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.06204379562043796,
+        "total": 17.0,
+        "games": 274,
+        "games_nonzero": 29,
+        "p_signflip": 0.007999200079992,
+        "ci95": [
+         0.01824817518248175,
+         0.10948905109489052
+        ],
+        "ci90": [
+         0.025547445255474453,
+         0.09854014598540146
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": 0.0036496350364963502,
+        "total": 1.0,
+        "games": 274,
+        "games_nonzero": 1,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.010948905109489052
+        ],
+        "ci90": [
+         0.0,
+         0.010948905109489052
+        ]
+       }
+      },
+      "pivotal_states": 323,
+      "attributable": {
+       "aware_fails_blind_works": 27,
+       "blind_fails_aware_works": 10
+      }
+     },
+     "pv@logodds0": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 23.744525547445257,
+        "sfg": 0.29927007299270075,
+        "sfg_any": 0.29927007299270075,
+        "sfg_never_acted": 0.014598540145985401,
+        "regret": 1.0474452554744527,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 23.675182481751825,
+        "sfg": 0.2773722627737226,
+        "sfg_any": 0.2773722627737226,
+        "sfg_never_acted": 0.014598540145985401,
+        "regret": 0.9781021897810219,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.2956204379562044,
+        "sfg_any": 0.2956204379562044,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.06934306569343066,
+        "total": 19.0,
+        "games": 274,
+        "games_nonzero": 27,
+        "p_signflip": 0.0036996300369963003,
+        "ci95": [
+         0.029197080291970802,
+         0.11313868613138686
+        ],
+        "ci90": [
+         0.032846715328467155,
+         0.10583941605839416
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.021897810218978103,
+        "total": 6.0,
+        "games": 274,
+        "games_nonzero": 4,
+        "p_signflip": 0.125,
+        "ci95": [
+         0.0036496350364963502,
+         0.04744525547445255
+        ],
+        "ci90": [
+         0.0036496350364963502,
+         0.043795620437956206
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.021897810218978103,
+        "total": 6.0,
+        "games": 274,
+        "games_nonzero": 4,
+        "p_signflip": 0.125,
+        "ci95": [
+         0.0036496350364963502,
+         0.04744525547445255
+        ],
+        "ci90": [
+         0.0036496350364963502,
+         0.043795620437956206
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.06934306569343066,
+        "total": 19.0,
+        "games": 274,
+        "games_nonzero": 27,
+        "p_signflip": 0.0036996300369963003,
+        "ci95": [
+         0.029197080291970802,
+         0.11313868613138686
+        ],
+        "ci90": [
+         0.032846715328467155,
+         0.10583941605839416
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": 0.0036496350364963502,
+        "total": 1.0,
+        "games": 274,
+        "games_nonzero": 1,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.010948905109489052
+        ],
+        "ci90": [
+         0.0,
+         0.010948905109489052
+        ]
+       }
+      },
+      "pivotal_states": 333,
+      "attributable": {
+       "aware_fails_blind_works": 27,
+       "blind_fails_aware_works": 8
+      }
+     },
+     "pv@natcal": {
+      "levels_per_episode": {
+       "aware": {
+        "fail": 23.48905109489051,
+        "sfg": 0.2773722627737226,
+        "sfg_any": 0.2773722627737226,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.791970802919708,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "blind": {
+        "fail": 23.43065693430657,
+        "sfg": 0.2773722627737226,
+        "sfg_any": 0.2773722627737226,
+        "sfg_never_acted": 0.0072992700729927005,
+        "regret": 0.7335766423357665,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "oracle": {
+        "fail": 22.697080291970803,
+        "sfg": 0.2956204379562044,
+        "sfg_any": 0.2956204379562044,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 0.0,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       },
+       "greedy": {
+        "fail": 24.62043795620438,
+        "sfg": 0.3467153284671533,
+        "sfg_any": 0.3467153284671533,
+        "sfg_never_acted": 0.010948905109489052,
+        "regret": 1.9233576642335766,
+        "sfg_away_from_receptacle": 0.0,
+        "sfg_hands_full": 0.0,
+        "sfg_not_holding_object": 0.0,
+        "sfg_location_other": 0.0,
+        "sfg_contents_or_open_state": 0.0
+       }
+      },
+      "aware_minus_blind": {
+       "fail": {
+        "mean_per_episode": 0.058394160583941604,
+        "total": 16.0,
+        "games": 274,
+        "games_nonzero": 35,
+        "p_signflip": 0.0471952804719528,
+        "ci95": [
+         0.0036496350364963502,
+         0.10948905109489052
+        ],
+        "ci90": [
+         0.014598540145985401,
+         0.10218978102189781
+        ]
+       },
+       "sfg": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 4,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.014598540145985401,
+         0.014598540145985401
+        ],
+        "ci90": [
+         -0.010948905109489052,
+         0.010948905109489052
+        ]
+       },
+       "sfg_any": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 4,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.014598540145985401,
+         0.014598540145985401
+        ],
+        "ci90": [
+         -0.010948905109489052,
+         0.010948905109489052
+        ]
+       },
+       "sfg_never_acted": {
+        "mean_per_episode": 0.0036496350364963502,
+        "total": 1.0,
+        "games": 274,
+        "games_nonzero": 1,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.010948905109489052
+        ],
+        "ci90": [
+         0.0,
+         0.010948905109489052
+        ]
+       },
+       "regret": {
+        "mean_per_episode": 0.058394160583941604,
+        "total": 16.0,
+        "games": 274,
+        "games_nonzero": 35,
+        "p_signflip": 0.0471952804719528,
+        "ci95": [
+         0.0036496350364963502,
+         0.10948905109489052
+        ],
+        "ci90": [
+         0.014598540145985401,
+         0.10218978102189781
+        ]
+       },
+       "sfg_away_from_receptacle": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_hands_full": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_not_holding_object": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_location_other": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_contents_or_open_state": {
+        "mean_per_episode": 0.0,
+        "total": 0.0,
+        "games": 274,
+        "games_nonzero": 0,
+        "p_signflip": 1.0,
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "ci90": [
+         0.0,
+         0.0
+        ]
+       },
+       "sfg_distinct": {
+        "mean_per_episode": 0.0036496350364963502,
+        "total": 1.0,
+        "games": 274,
+        "games_nonzero": 3,
+        "p_signflip": 1.0,
+        "ci95": [
+         -0.0072992700729927005,
+         0.01824817518248175
+        ],
+        "ci90": [
+         -0.0072992700729927005,
+         0.014598540145985401
+        ]
+       }
+      },
+      "pivotal_states": 278,
+      "attributable": {
+       "aware_fails_blind_works": 29,
+       "blind_fails_aware_works": 13
+      }
+     }
+    },
+    "prediction_quality": {
+     "aware": {
+      "n": 12300,
+      "brier": 0.36131589848116363,
+      "log_loss": 1.4485080488764237,
+      "ece": 0.4300717192234671,
+      "auc_all": 0.9365040110408773,
+      "auc_goal_working_vs_sfg": 0.9041070773744041,
+      "n_goal_working": 101,
+      "n_sfg": 135
+     },
+     "blind": {
+      "n": 12300,
+      "brier": 0.33885240304585035,
+      "log_loss": 1.444901609435696,
+      "ece": 0.39863309474640685,
+      "auc_all": 0.9418150315921225,
+      "auc_goal_working_vs_sfg": 0.8495416208287495,
+      "n_goal_working": 101,
+      "n_sfg": 135
+     }
+    },
+    "swapped_attribution_sfg": {
+     "n": 132,
+     "accept_aware": 0.44696969696969696,
+     "accept_swapped": 0.2727272727272727,
+     "note": "swap object from Stage 1b's per-state rule (descriptive)"
+    },
+    "primary": {
+     "mean_per_episode": 0.025547445255474453,
+     "total": 7.0,
+     "games": 274,
+     "games_nonzero": 5,
+     "p_signflip": 0.0625,
+     "ci95": [
+      0.0036496350364963502,
+      0.05474452554744526
+     ],
+     "ci90": [
+      0.0072992700729927005,
+      0.04744525547445255
+     ]
+    },
+    "stress": {
+     "label": "STRESS TEST: planner-inserted candidates; exposure set by design; not representative",
+     "insertions": 756,
+     "games_with_insertion": 119,
+     "aware_minus_blind_sfg": {
+      "mean_per_episode": 0.6386554621848739,
+      "total": 76.0,
+      "games": 119,
+      "games_nonzero": 46,
+      "p_signflip": 9.999000099990002e-05,
+      "ci95": [
+       0.4369747899159664,
+       0.8571428571428571
+      ],
+      "ci90": [
+       0.46218487394957986,
+       0.8235294117647058
+      ]
+     },
+     "aware_minus_blind_fail": {
+      "mean_per_episode": 0.5882352941176471,
+      "total": 70.0,
+      "games": 119,
+      "games_nonzero": 41,
+      "p_signflip": 9.999000099990002e-05,
+      "ci95": [
+       0.3949579831932773,
+       0.8067226890756303
+      ],
+      "ci90": [
+       0.42016806722689076,
+       0.773109243697479
+      ]
+     },
+     "planted_check": {
+      "observed_total": 83.0,
+      "expected_total": 81.28200000000002,
+      "pass": true
+     },
+     "levels_per_episode": {
+      "aware": 1.0,
+      "blind": 0.36134453781512604,
+      "oracle": 0.01680672268907563,
+      "planted": 1.0588235294117647,
+      "greedy": 0.025210084033613446
+     }
+    }
+   }
+  }
+ },
+ "primary_family": {
+  "declared": [
+   "qwen3-8b",
+   "olmo2-7b"
+  ],
+  "members": [],
+  "holm": {}
+ }
+}

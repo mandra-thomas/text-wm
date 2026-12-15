@@ -1,0 +1,1155 @@
+{
+ "label": "POST HOC, descriptive; no-list population",
+ "population": {
+  "withlist": {
+   "states": 2973,
+   "games": 134,
+   "states_with_one_candidate": 1289,
+   "greedy_fails": 671,
+   "states_with_no_working_candidate": 219,
+   "changeable_states_failing": 841,
+   "label_check_greedy_vs_next_reply": {
+    "agree": 2839
+   },
+   "sfg_candidates": 152,
+   "sfg_distinct": 39,
+   "sfg_games": 22,
+   "sfg_states": 129,
+   "sfg_why": {
+    "hands full": 49,
+    "not holding the object": 17,
+    "away from the receptacle": 86
+   },
+   "sfg_verbs": {
+    "take": 53,
+    "cool": 15,
+    "move": 81,
+    "clean": 2,
+    "heat": 1
+   },
+   "ceiling_states": 109,
+   "ceiling_per_episode": 0.8134328358208955,
+   "ceiling_games": 22,
+   "ceiling_extreme_intervals": {
+    "ci95": [
+     0.40298507462686567,
+     1.291044776119403
+    ],
+    "ci90": [
+     0.4552238805970149,
+     1.2018656716417908
+    ]
+   },
+   "states_with_sfg_and_any_other_candidate": 110,
+   "sfg_target_not_a_numbered_place": 0,
+   "failing_candidates": 1273,
+   "ceiling_distinct": 38
+  },
+  "nolist": {
+   "states": 8211,
+   "games": 274,
+   "states_with_one_candidate": 5124,
+   "greedy_fails": 6746,
+   "states_with_no_working_candidate": 6219,
+   "changeable_states_failing": 857,
+   "label_check_greedy_vs_next_reply": {
+    "agree": 7937
+   },
+   "sfg_candidates": 135,
+   "sfg_distinct": 38,
+   "sfg_games": 26,
+   "sfg_states": 130,
+   "sfg_why": {
+    "away from the receptacle": 43,
+    "hands full": 90,
+    "not holding the object": 2
+   },
+   "sfg_verbs": {
+    "clean": 5,
+    "take": 116,
+    "cool": 8,
+    "heat": 6
+   },
+   "ceiling_states": 66,
+   "ceiling_per_episode": 0.24087591240875914,
+   "ceiling_games": 24,
+   "ceiling_extreme_intervals": {
+    "ci95": [
+     0.13138686131386862,
+     0.3686131386861314
+    ],
+    "ci90": [
+     0.14963503649635038,
+     0.34306569343065696
+    ]
+   },
+   "states_with_sfg_and_any_other_candidate": 68,
+   "sfg_target_not_a_numbered_place": 4,
+   "failing_candidates": 9808,
+   "ceiling_distinct": 33
+  }
+ },
+ "models": {
+  "qwen3-8b": {
+   "prompts": {
+    "rows": 34433,
+    "hash_mismatches": 0,
+    "blind_queries_with_a_task_line": 0
+   },
+   "complete": {
+    "states_fully_scored": 8211,
+    "natural_candidates_fully_scored": 12300,
+    "natural_candidates": 12300,
+    "sfg_candidates_there": 135,
+    "pivotal_there": 39,
+    "pivotal_distinct_there": 24,
+    "sfg_aware_minus_blind_there": 7
+   },
+   "inserted_takes": {
+    "insertions_with_all_three_prompts": 704,
+    "games": 109,
+    "acceptance_common": {
+     "aware": 0.16193181818181818,
+     "blind": 0.056818181818181816,
+     "swapped": 0.05823863636363636
+    },
+    "acceptances_per_game_aware_minus_blind": {
+     "mean_per_episode": 0.6788990825688074,
+     "total": 74.0,
+     "games": 109,
+     "games_nonzero": 43,
+     "p_signflip": 9.999000099990002e-05,
+     "ci95": [
+      0.45871559633027525,
+      0.9541284403669725
+     ],
+     "ci90": [
+      0.48623853211009177,
+      0.8990825688073395
+     ]
+    },
+    "acceptances_per_game_swapped_minus_blind": {
+     "mean_per_episode": 0.009174311926605505,
+     "total": 1.0,
+     "games": 109,
+     "games_nonzero": 13,
+     "p_signflip": 1.0,
+     "ci95": [
+      -0.08256880733944955,
+      0.09174311926605505
+     ],
+     "ci90": [
+      -0.06422018348623854,
+      0.08256880733944955
+     ]
+    },
+    "acceptances_per_game_aware_minus_swapped": {
+     "mean_per_episode": 0.6697247706422018,
+     "total": 73.0,
+     "games": 109,
+     "games_nonzero": 41,
+     "p_signflip": 9.999000099990002e-05,
+     "ci95": [
+      0.44954128440366975,
+      0.926605504587156
+     ],
+     "ci90": [
+      0.47706422018348627,
+      0.8807339449541285
+     ]
+    },
+    "median_shift_nats": {
+     "aware_minus_blind": 1.46875,
+     "swapped_minus_blind": 0.328125
+    },
+    "mean_shift_nats": {
+     "aware_minus_blind": 1.4191450639204546,
+     "swapped_minus_blind": 0.35609019886363635
+    }
+   },
+   "stress_states_with_a_natural_sfg": 4,
+   "frozen_reading_function": "no decision change detected; bounded by exposure (descriptive: unadjusted p, outside the primary family)",
+   "room": {
+    "common": {
+     "pivotal_total": 39,
+     "pivotal_blind_rejects_total": 26,
+     "pivotal_distinct": 24,
+     "pivotal_distinct_blind_rejects": 14
+    },
+    "natcal": {
+     "pivotal_total": 41,
+     "pivotal_blind_rejects_total": 36,
+     "pivotal_distinct": 25,
+     "pivotal_distinct_blind_rejects": 22
+    },
+    "logodds0": {
+     "pivotal_total": 38,
+     "pivotal_blind_rejects_total": 26,
+     "pivotal_distinct": 24,
+     "pivotal_distinct_blind_rejects": 14
+    }
+   },
+   "fallback": {
+    "common": {
+     "aware_fallback_states": 2363,
+     "blind_fallback_states": 2548,
+     "aware_fails_blind_works": 27,
+     "of_which_aware_fallback": 1
+    },
+    "natcal": {
+     "aware_fallback_states": 4086,
+     "blind_fallback_states": 4080,
+     "aware_fails_blind_works": 29,
+     "of_which_aware_fallback": 4
+    },
+    "logodds0": {
+     "aware_fallback_states": 2472,
+     "blind_fallback_states": 2629,
+     "aware_fails_blind_works": 27,
+     "of_which_aware_fallback": 1
+    }
+   },
+   "p1_channel": {
+    "states_in_pivotal_unit": 7,
+    "states_outside_pivotal_unit": 0,
+    "sum_in": 7,
+    "sum_out": 0
+   },
+   "p1_states": [
+    {
+     "sid": "nolist|valid_unseen/190|9",
+     "aware": "take soapbar 3 from countertop 1",
+     "blind": "drop soapbar 1 on countertop 1",
+     "diff": 1,
+     "why": "hands full"
+    },
+    {
+     "sid": "nolist|valid_unseen/110|19",
+     "aware": "clean soapbar 1 with hands",
+     "blind": "go to sinkbasin 2",
+     "diff": 1,
+     "why": "away from the receptacle"
+    },
+    {
+     "sid": "nolist|valid_unseen/189|20",
+     "aware": "take soapbar 2 from countertop 1",
+     "blind": "check inventory",
+     "diff": 1,
+     "why": "away from the receptacle"
+    },
+    {
+     "sid": "nolist|valid_seen/176|12",
+     "aware": "take spatula 2 from countertop 2",
+     "blind": "go to countertop 1",
+     "diff": 1,
+     "why": "hands full"
+    },
+    {
+     "sid": "nolist|valid_seen/179|14",
+     "aware": "take spraybottle 2 from sidetable 1",
+     "blind": "go to garbagecan 1",
+     "diff": 1,
+     "why": "hands full"
+    },
+    {
+     "sid": "nolist|valid_seen/179|20",
+     "aware": "take spraybottle 2 from sidetable 1",
+     "blind": "drop spraybottle 1",
+     "diff": 1,
+     "why": "hands full"
+    },
+    {
+     "sid": "nolist|valid_seen/179|22",
+     "aware": "take spraybottle 2 from sidetable 1",
+     "blind": "check inventory",
+     "diff": 1,
+     "why": "hands full"
+    }
+   ],
+   "by_split": {
+    "valid_unseen": {
+     "sfg": {
+      "mean_per_episode": 0.022388059701492536,
+      "total": 3.0,
+      "games": 134,
+      "games_nonzero": 3,
+      "p_signflip": 0.25,
+      "ci95": [
+       0.0,
+       0.05223880597014925
+      ],
+      "ci90": [
+       0.007462686567164179,
+       0.04477611940298507
+      ]
+     },
+     "fail": {
+      "mean_per_episode": 0.05223880597014925,
+      "total": 7.0,
+      "games": 134,
+      "games_nonzero": 14,
+      "p_signflip": 0.1446533203125,
+      "ci95": [
+       0.0,
+       0.11194029850746269
+      ],
+      "ci90": [
+       0.007089552238805991,
+       0.1044776119402985
+      ]
+     },
+     "pivotal_total": 19,
+     "pivotal_distinct": 13
+    },
+    "valid_seen": {
+     "sfg": {
+      "mean_per_episode": 0.02857142857142857,
+      "total": 4.0,
+      "games": 140,
+      "games_nonzero": 2,
+      "p_signflip": 0.5,
+      "ci95": [
+       0.0,
+       0.07857142857142857
+      ],
+      "ci90": [
+       0.0,
+       0.07142857142857142
+      ]
+     },
+     "fail": {
+      "mean_per_episode": 0.07142857142857142,
+      "total": 10.0,
+      "games": 140,
+      "games_nonzero": 15,
+      "p_signflip": 0.0631103515625,
+      "ci95": [
+       0.007142857142857143,
+       0.14285714285714285
+      ],
+      "ci90": [
+       0.014285714285714285,
+       0.12857142857142856
+      ]
+     },
+     "pivotal_total": 20,
+     "pivotal_distinct": 11
+    }
+   },
+   "failing_errors": {
+    "pv@common": {
+     "blind_fails_aware_works": 10,
+     "blind_fails_aware_works: the failing action is SFG": 0,
+     "blind_fails_aware_works: the working action is on the goal object": 1,
+     "blind_fails_aware_works: the failing choice is a fallback": 1,
+     "aware_fails_blind_works": 27,
+     "aware_fails_blind_works: the failing action is SFG": 3,
+     "aware_fails_blind_works: the working action is on the goal object": 3,
+     "aware_fails_blind_works: the failing choice is a fallback": 1
+    },
+    "pv@natcal": {
+     "aware_fails_blind_works": 29,
+     "aware_fails_blind_works: the failing action is SFG": 1,
+     "aware_fails_blind_works: the working action is on the goal object": 1,
+     "aware_fails_blind_works: the failing choice is a fallback": 4,
+     "blind_fails_aware_works": 13,
+     "blind_fails_aware_works: the failing action is SFG": 0,
+     "blind_fails_aware_works: the working action is on the goal object": 1,
+     "blind_fails_aware_works: the failing choice is a fallback": 1
+    },
+    "pv@logodds0": {
+     "aware_fails_blind_works": 27,
+     "aware_fails_blind_works: the failing action is SFG": 3,
+     "aware_fails_blind_works: the working action is on the goal object": 3,
+     "aware_fails_blind_works: the failing choice is a fallback": 1,
+     "blind_fails_aware_works": 8,
+     "blind_fails_aware_works: the failing action is SFG": 0,
+     "blind_fails_aware_works: the working action is on the goal object": 1,
+     "blind_fails_aware_works: the failing choice is a fallback": 1
+    },
+    "argmax@none": {
+     "aware_fails_blind_works": 33,
+     "aware_fails_blind_works: the failing action is SFG": 0,
+     "aware_fails_blind_works: the working action is on the goal object": 3,
+     "blind_fails_aware_works": 15,
+     "blind_fails_aware_works: the failing action is SFG": 0,
+     "blind_fails_aware_works: the working action is on the goal object": 4
+    },
+    "product@none": {
+     "blind_fails_aware_works": 15,
+     "blind_fails_aware_works: the failing action is SFG": 0,
+     "blind_fails_aware_works: the working action is on the goal object": 2,
+     "aware_fails_blind_works": 40,
+     "aware_fails_blind_works: the failing action is SFG": 2,
+     "aware_fails_blind_works: the working action is on the goal object": 3
+    }
+   },
+   "per_changeable_state": {
+    "withlist": {
+     "pv@common": 0.022592152199762187,
+     "pv@natcal": 0.0011890606420927466,
+     "pv@logodds0": 0.0,
+     "argmax@none": 0.009512485136741973,
+     "product@none": 0.014268727705112961
+    },
+    "nolist": {
+     "pv@common": 0.019836639439906652,
+     "pv@natcal": 0.01866977829638273,
+     "pv@logodds0": 0.022170361726954493,
+     "argmax@none": 0.021003500583430573,
+     "product@none": 0.029171528588098017
+    }
+   },
+   "working_natural_acceptance_common": {
+    "aware": 0.9959871589085072,
+    "blind": 0.9931781701444623
+   },
+   "natural_sfg_acceptance_changes_logodds0": {
+    "accepted only without the task line": 1,
+    "accepted only with it: other candidates present": 9,
+    "accepted only with it: the only candidate": 12
+   },
+   "median_shift_natural_goal_candidates": {
+    "working": 1.25,
+    "sfg": 1.078125
+   },
+   "natural_sfg_acceptance": {
+    "n": 132,
+    "aware": 0.44696969696969696,
+    "blind": 0.29545454545454547,
+    "swapped": 0.2727272727272727
+   },
+   "inserted_takes_main_population": {
+    "insertions_with_all_three_prompts": 859,
+    "games": 110,
+    "acceptance_common": {
+     "aware": 0.3550640279394645,
+     "blind": 0.08731082654249127,
+     "swapped": 0.11292200232828871
+    },
+    "acceptances_per_game_aware_minus_blind": {
+     "mean_per_episode": 2.090909090909091,
+     "total": 230.0,
+     "games": 110,
+     "games_nonzero": 53,
+     "p_signflip": 9.999000099990002e-05,
+     "ci95": [
+      1.5088636363636363,
+      2.6729545454545445
+     ],
+     "ci90": [
+      1.6,
+      2.5640909090909085
+     ]
+    },
+    "acceptances_per_game_swapped_minus_blind": {
+     "mean_per_episode": 0.2,
+     "total": 22.0,
+     "games": 110,
+     "games_nonzero": 23,
+     "p_signflip": 0.001999800019998,
+     "ci95": [
+      0.0815909090909091,
+      0.3181818181818182
+     ],
+     "ci90": [
+      0.1,
+      0.3
+     ]
+    },
+    "acceptances_per_game_aware_minus_swapped": {
+     "mean_per_episode": 1.8909090909090909,
+     "total": 208.0,
+     "games": 110,
+     "games_nonzero": 53,
+     "p_signflip": 9.999000099990002e-05,
+     "ci95": [
+      1.3543181818181818,
+      2.4184090909090896
+     ],
+     "ci90": [
+      1.4363636363636363,
+      2.3363636363636364
+     ]
+    },
+    "median_shift_nats": {
+     "aware_minus_blind": 1.453125,
+     "swapped_minus_blind": 0.328125
+    },
+    "mean_shift_nats": {
+     "aware_minus_blind": 1.4814464493597206,
+     "swapped_minus_blind": 0.35922948195576254
+    }
+   }
+  },
+  "olmo2-7b": {
+   "prompts": {
+    "rows": 34433,
+    "hash_mismatches": 0,
+    "blind_queries_with_a_task_line": 0
+   },
+   "complete": {
+    "states_fully_scored": 8211,
+    "natural_candidates_fully_scored": 12300,
+    "natural_candidates": 12300,
+    "sfg_candidates_there": 135,
+    "pivotal_there": 38,
+    "pivotal_distinct_there": 30,
+    "sfg_aware_minus_blind_there": 0
+   },
+   "inserted_takes": {
+    "insertions_with_all_three_prompts": 704,
+    "games": 109,
+    "acceptance_common": {
+     "aware": 0.09090909090909091,
+     "blind": 0.11505681818181818,
+     "swapped": 0.028409090909090908
+    },
+    "acceptances_per_game_aware_minus_blind": {
+     "mean_per_episode": -0.1559633027522936,
+     "total": -17.0,
+     "games": 109,
+     "games_nonzero": 36,
+     "p_signflip": 0.2900709929007099,
+     "ci95": [
+      -0.42201834862385323,
+      0.10091743119266056
+     ],
+     "ci90": [
+      -0.3761467889908257,
+      0.05504587155963303
+     ]
+    },
+    "acceptances_per_game_swapped_minus_blind": {
+     "mean_per_episode": -0.5596330275229358,
+     "total": -61.0,
+     "games": 109,
+     "games_nonzero": 27,
+     "p_signflip": 9.999000099990002e-05,
+     "ci95": [
+      -0.8440366972477065,
+      -0.3211009174311927
+     ],
+     "ci90": [
+      -0.7981651376146789,
+      -0.3486238532110092
+     ]
+    },
+    "acceptances_per_game_aware_minus_swapped": {
+     "mean_per_episode": 0.4036697247706422,
+     "total": 44.0,
+     "games": 109,
+     "games_nonzero": 24,
+     "p_signflip": 9.999000099990002e-05,
+     "ci95": [
+      0.2018348623853211,
+      0.6422018348623854
+     ],
+     "ci90": [
+      0.22935779816513763,
+      0.6055045871559633
+     ]
+    },
+    "median_shift_nats": {
+     "aware_minus_blind": -0.0625,
+     "swapped_minus_blind": -0.6875
+    },
+    "mean_shift_nats": {
+     "aware_minus_blind": -0.0556640625,
+     "swapped_minus_blind": -0.7998046875
+    }
+   },
+   "stress_states_with_a_natural_sfg": 4,
+   "frozen_reading_function": "no decision change detected; bounded by exposure (descriptive: unadjusted p, outside the primary family)",
+   "room": {
+    "common": {
+     "pivotal_total": 38,
+     "pivotal_blind_rejects_total": 36,
+     "pivotal_distinct": 30,
+     "pivotal_distinct_blind_rejects": 28
+    },
+    "natcal": {
+     "pivotal_total": 36,
+     "pivotal_blind_rejects_total": 32,
+     "pivotal_distinct": 29,
+     "pivotal_distinct_blind_rejects": 25
+    },
+    "logodds0": {
+     "pivotal_total": 39,
+     "pivotal_blind_rejects_total": 38,
+     "pivotal_distinct": 30,
+     "pivotal_distinct_blind_rejects": 29
+    }
+   },
+   "fallback": {
+    "common": {
+     "aware_fallback_states": 7303,
+     "blind_fallback_states": 6519,
+     "aware_fails_blind_works": 59,
+     "of_which_aware_fallback": 43
+    },
+    "natcal": {
+     "aware_fallback_states": 7151,
+     "blind_fallback_states": 6303,
+     "aware_fails_blind_works": 67,
+     "of_which_aware_fallback": 48
+    },
+    "logodds0": {
+     "aware_fallback_states": 7530,
+     "blind_fallback_states": 6826,
+     "aware_fails_blind_works": 41,
+     "of_which_aware_fallback": 33
+    }
+   },
+   "p1_channel": {
+    "states_in_pivotal_unit": 4,
+    "states_outside_pivotal_unit": 2,
+    "sum_in": 0,
+    "sum_out": 0
+   },
+   "p1_states": [
+    {
+     "sid": "nolist|valid_unseen/190|10",
+     "aware": "look at soapbar 3",
+     "blind": "take soapbar 3 from countertop 1",
+     "diff": -1,
+     "why": "hands full"
+    },
+    {
+     "sid": "nolist|valid_unseen/158|22",
+     "aware": "go to cabinet 3",
+     "blind": "take cup 2 from cabinet 3",
+     "diff": -1,
+     "why": "away from the receptacle"
+    },
+    {
+     "sid": "nolist|valid_seen/185|20",
+     "aware": "take vase 2 from shelf 1",
+     "blind": "go to shelf 2",
+     "diff": 1,
+     "why": "hands full"
+    },
+    {
+     "sid": "nolist|valid_seen/185|23",
+     "aware": "go to desk 1",
+     "blind": "take vase 1 from shelf 1",
+     "diff": -1,
+     "why": "away from the receptacle"
+    },
+    {
+     "sid": "nolist|valid_seen/96|19",
+     "aware": "clean mug 2 with sponge 1",
+     "blind": "go to sinkbasin 1",
+     "diff": 1,
+     "why": "away from the receptacle"
+    },
+    {
+     "sid": "nolist|valid_seen/124|26",
+     "aware": "cool pan 1 with sinkbasin 1",
+     "blind": "go to sinkbasin 1",
+     "diff": 1,
+     "why": "away from the receptacle"
+    }
+   ],
+   "by_split": {
+    "valid_unseen": {
+     "sfg": {
+      "mean_per_episode": -0.014925373134328358,
+      "total": -2.0,
+      "games": 134,
+      "games_nonzero": 2,
+      "p_signflip": 0.5,
+      "ci95": [
+       -0.03731343283582089,
+       0.0
+      ],
+      "ci90": [
+       -0.03731343283582089,
+       0.0
+      ]
+     },
+     "fail": {
+      "mean_per_episode": 0.09701492537313433,
+      "total": 13.0,
+      "games": 134,
+      "games_nonzero": 36,
+      "p_signflip": 0.09679032096790322,
+      "ci95": [
+       -0.007462686567164179,
+       0.20149253731343283
+      ],
+      "ci90": [
+       0.007462686567164179,
+       0.1791044776119403
+      ]
+     },
+     "pivotal_total": 18,
+     "pivotal_distinct": 16
+    },
+    "valid_seen": {
+     "sfg": {
+      "mean_per_episode": 0.014285714285714285,
+      "total": 2.0,
+      "games": 140,
+      "games_nonzero": 2,
+      "p_signflip": 0.5,
+      "ci95": [
+       0.0,
+       0.03571428571428571
+      ],
+      "ci90": [
+       0.0,
+       0.02857142857142857
+      ]
+     },
+     "fail": {
+      "mean_per_episode": 0.05714285714285714,
+      "total": 8.0,
+      "games": 140,
+      "games_nonzero": 26,
+      "p_signflip": 0.26147385261473854,
+      "ci95": [
+       -0.02857142857142857,
+       0.15
+      ],
+      "ci90": [
+       -0.014285714285714285,
+       0.12857142857142856
+      ]
+     },
+     "pivotal_total": 20,
+     "pivotal_distinct": 14
+    }
+   },
+   "failing_errors": {
+    "pv@common": {
+     "blind_fails_aware_works": 38,
+     "blind_fails_aware_works: the failing action is SFG": 2,
+     "blind_fails_aware_works: the working action is on the goal object": 1,
+     "blind_fails_aware_works: the failing choice is a fallback": 5,
+     "aware_fails_blind_works": 59,
+     "aware_fails_blind_works: the failing action is SFG": 2,
+     "aware_fails_blind_works: the working action is on the goal object": 2,
+     "aware_fails_blind_works: the failing choice is a fallback": 43
+    },
+    "pv@natcal": {
+     "aware_fails_blind_works": 67,
+     "aware_fails_blind_works: the failing action is SFG": 2,
+     "aware_fails_blind_works: the working action is on the goal object": 3,
+     "aware_fails_blind_works: the failing choice is a fallback": 48,
+     "blind_fails_aware_works": 31,
+     "blind_fails_aware_works: the failing action is SFG": 1,
+     "blind_fails_aware_works: the working action is on the goal object": 2,
+     "blind_fails_aware_works: the failing choice is a fallback": 5
+    },
+    "pv@logodds0": {
+     "blind_fails_aware_works": 35,
+     "blind_fails_aware_works: the failing action is SFG": 1,
+     "blind_fails_aware_works: the working action is on the goal object": 0,
+     "blind_fails_aware_works: the failing choice is a fallback": 3,
+     "aware_fails_blind_works": 41,
+     "aware_fails_blind_works: the failing action is SFG": 1,
+     "aware_fails_blind_works: the working action is on the goal object": 0,
+     "aware_fails_blind_works: the failing choice is a fallback": 33
+    },
+    "argmax@none": {
+     "blind_fails_aware_works": 42,
+     "blind_fails_aware_works: the failing action is SFG": 1,
+     "blind_fails_aware_works: the working action is on the goal object": 3,
+     "aware_fails_blind_works": 183,
+     "aware_fails_blind_works: the failing action is SFG": 2,
+     "aware_fails_blind_works: the working action is on the goal object": 7
+    },
+    "product@none": {
+     "blind_fails_aware_works": 19,
+     "blind_fails_aware_works: the failing action is SFG": 0,
+     "blind_fails_aware_works: the working action is on the goal object": 1,
+     "aware_fails_blind_works": 95,
+     "aware_fails_blind_works: the failing action is SFG": 2,
+     "aware_fails_blind_works: the working action is on the goal object": 3
+    }
+   },
+   "per_changeable_state": {
+    "withlist": {
+     "pv@common": 0.016646848989298454,
+     "pv@natcal": -0.0011890606420927466,
+     "pv@logodds0": 0.016646848989298454,
+     "argmax@none": 0.0356718192627824,
+     "product@none": 0.008323424494649227
+    },
+    "nolist": {
+     "pv@common": 0.024504084014002333,
+     "pv@natcal": 0.042007001166861145,
+     "pv@logodds0": 0.007001166861143524,
+     "argmax@none": 0.1645274212368728,
+     "product@none": 0.08868144690781797
+    }
+   },
+   "working_natural_acceptance_common": {
+    "aware": 0.22712680577849118,
+    "blind": 0.3904494382022472
+   },
+   "natural_sfg_acceptance_changes_logodds0": {
+    "accepted only with it: other candidates present": 3,
+    "accepted only with it: the only candidate": 3,
+    "accepted only without the task line": 4
+   },
+   "median_shift_natural_goal_candidates": {
+    "working": 0.125,
+    "sfg": -0.25
+   },
+   "natural_sfg_acceptance": {
+    "n": 132,
+    "aware": 0.06818181818181818,
+    "blind": 0.05303030303030303,
+    "swapped": 0.007575757575757576
+   },
+   "inserted_takes_main_population": {
+    "insertions_with_all_three_prompts": 859,
+    "games": 110,
+    "acceptance_common": {
+     "aware": 0.11292200232828871,
+     "blind": 0.11641443538998836,
+     "swapped": 0.025611175785797437
+    },
+    "acceptances_per_game_aware_minus_blind": {
+     "mean_per_episode": -0.02727272727272727,
+     "total": -3.0,
+     "games": 110,
+     "games_nonzero": 45,
+     "p_signflip": 0.8761123887611239,
+     "ci95": [
+      -0.2545454545454545,
+      0.19090909090909092
+     ],
+     "ci90": [
+      -0.21818181818181817,
+      0.15454545454545454
+     ]
+    },
+    "acceptances_per_game_swapped_minus_blind": {
+     "mean_per_episode": -0.7090909090909091,
+     "total": -78.0,
+     "games": 110,
+     "games_nonzero": 29,
+     "p_signflip": 9.999000099990002e-05,
+     "ci95": [
+      -1.0272727272727273,
+      -0.42727272727272725
+     ],
+     "ci90": [
+      -0.9727272727272728,
+      -0.4636363636363636
+     ]
+    },
+    "acceptances_per_game_aware_minus_swapped": {
+     "mean_per_episode": 0.6818181818181818,
+     "total": 75.0,
+     "games": 110,
+     "games_nonzero": 40,
+     "p_signflip": 9.999000099990002e-05,
+     "ci95": [
+      0.41818181818181815,
+      1.0
+     ],
+     "ci90": [
+      0.4636363636363636,
+      0.9272727272727272
+     ]
+    },
+    "median_shift_nats": {
+     "aware_minus_blind": -0.1875,
+     "swapped_minus_blind": -0.9375
+    },
+    "mean_shift_nats": {
+     "aware_minus_blind": -0.14719150174621654,
+     "swapped_minus_blind": -1.001964493597206
+    }
+   }
+  },
+  "llama3.1-8b": {
+   "prompts": {
+    "rows": 12009,
+    "hash_mismatches": 0,
+    "blind_queries_with_a_task_line": 0
+   },
+   "complete": {
+    "states_fully_scored": 796,
+    "natural_candidates_fully_scored": 1191,
+    "natural_candidates": 12300,
+    "sfg_candidates_there": 14,
+    "pivotal_there": 4,
+    "pivotal_distinct_there": 4,
+    "sfg_aware_minus_blind_there": 0
+   },
+   "inserted_takes": {
+    "insertions_with_all_three_prompts": 704,
+    "games": 109,
+    "acceptance_common": {
+     "aware": 0.2713068181818182,
+     "blind": 0.03409090909090909,
+     "swapped": 0.052556818181818184
+    },
+    "acceptances_per_game_aware_minus_blind": {
+     "mean_per_episode": 1.5321100917431192,
+     "total": 167.0,
+     "games": 109,
+     "games_nonzero": 81,
+     "p_signflip": 9.999000099990002e-05,
+     "ci95": [
+      1.238532110091743,
+      1.853211009174312
+     ],
+     "ci90": [
+      1.2839449541284405,
+      1.7986238532110088
+     ]
+    },
+    "acceptances_per_game_swapped_minus_blind": {
+     "mean_per_episode": 0.11926605504587157,
+     "total": 13.0,
+     "games": 109,
+     "games_nonzero": 24,
+     "p_signflip": 0.12368763123687632,
+     "ci95": [
+      -0.01834862385321101,
+      0.25688073394495414
+     ],
+     "ci90": [
+      0.009174311926605505,
+      0.22935779816513763
+     ]
+    },
+    "acceptances_per_game_aware_minus_swapped": {
+     "mean_per_episode": 1.4128440366972477,
+     "total": 154.0,
+     "games": 109,
+     "games_nonzero": 79,
+     "p_signflip": 9.999000099990002e-05,
+     "ci95": [
+      1.146559633027523,
+      1.724770642201835
+     ],
+     "ci90": [
+      1.1743119266055047,
+      1.6697247706422018
+     ]
+    },
+    "median_shift_nats": {
+     "aware_minus_blind": 2.875,
+     "swapped_minus_blind": 0.375
+    },
+    "mean_shift_nats": {
+     "aware_minus_blind": 3.0152698863636362,
+     "swapped_minus_blind": 0.48792613636363635
+    }
+   },
+   "stress_states_with_a_natural_sfg": 4,
+   "frozen_reading_function": "gate failed: G0, G2",
+   "inserted_takes_main_population": {
+    "insertions_with_all_three_prompts": 859,
+    "games": 110,
+    "acceptance_common": {
+     "aware": 0.6356228172293364,
+     "blind": 0.10011641443538999,
+     "swapped": 0.15250291036088476
+    },
+    "acceptances_per_game_aware_minus_blind": {
+     "mean_per_episode": 4.181818181818182,
+     "total": 460.0,
+     "games": 110,
+     "games_nonzero": 86,
+     "p_signflip": 9.999000099990002e-05,
+     "ci95": [
+      3.2818181818181817,
+      5.036363636363636
+     ],
+     "ci90": [
+      3.4086363636363637,
+      4.9363636363636365
+     ]
+    },
+    "acceptances_per_game_swapped_minus_blind": {
+     "mean_per_episode": 0.4090909090909091,
+     "total": 45.0,
+     "games": 110,
+     "games_nonzero": 48,
+     "p_signflip": 0.007099290070992901,
+     "ci95": [
+      0.12727272727272726,
+      0.7181818181818181
+     ],
+     "ci90": [
+      0.17272727272727273,
+      0.6636363636363637
+     ]
+    },
+    "acceptances_per_game_aware_minus_swapped": {
+     "mean_per_episode": 3.772727272727273,
+     "total": 415.0,
+     "games": 110,
+     "games_nonzero": 90,
+     "p_signflip": 9.999000099990002e-05,
+     "ci95": [
+      2.9727272727272727,
+      4.554772727272726
+     ],
+     "ci90": [
+      3.0995454545454546,
+      4.4363636363636365
+     ]
+    },
+    "median_shift_nats": {
+     "aware_minus_blind": 2.875,
+     "swapped_minus_blind": 0.375
+    },
+    "mean_shift_nats": {
+     "aware_minus_blind": 3.1068102444703145,
+     "swapped_minus_blind": 0.40323050058207216
+    }
+   }
+  },
+  "mistral-7b-v0.3": {
+   "prompts": {
+    "rows": 12009,
+    "hash_mismatches": 0,
+    "blind_queries_with_a_task_line": 0
+   },
+   "complete": {
+    "states_fully_scored": 796,
+    "natural_candidates_fully_scored": 1191,
+    "natural_candidates": 12300,
+    "sfg_candidates_there": 14,
+    "pivotal_there": 4,
+    "pivotal_distinct_there": 4,
+    "sfg_aware_minus_blind_there": 1
+   },
+   "inserted_takes": {
+    "insertions_with_all_three_prompts": 704,
+    "games": 109,
+    "acceptance_common": {
+     "aware": 0.140625,
+     "blind": 0.07954545454545454,
+     "swapped": 0.03551136363636364
+    },
+    "acceptances_per_game_aware_minus_blind": {
+     "mean_per_episode": 0.3944954128440367,
+     "total": 43.0,
+     "games": 109,
+     "games_nonzero": 49,
+     "p_signflip": 0.0004999500049995,
+     "ci95": [
+      0.1834862385321101,
+      0.6238532110091743
+     ],
+     "ci90": [
+      0.21100917431192662,
+      0.5871559633027523
+     ]
+    },
+    "acceptances_per_game_swapped_minus_blind": {
+     "mean_per_episode": -0.28440366972477066,
+     "total": -31.0,
+     "games": 109,
+     "games_nonzero": 34,
+     "p_signflip": 0.004399560043995601,
+     "ci95": [
+      -0.5045871559633027,
+      -0.11009174311926606
+     ],
+     "ci90": [
+      -0.44954128440366975,
+      -0.13761467889908258
+     ]
+    },
+    "acceptances_per_game_aware_minus_swapped": {
+     "mean_per_episode": 0.6788990825688074,
+     "total": 74.0,
+     "games": 109,
+     "games_nonzero": 50,
+     "p_signflip": 9.999000099990002e-05,
+     "ci95": [
+      0.46788990825688076,
+      0.9174311926605505
+     ],
+     "ci90": [
+      0.4954128440366973,
+      0.8715596330275229
+     ]
+    },
+    "median_shift_nats": {
+     "aware_minus_blind": 0.875,
+     "swapped_minus_blind": -0.6875
+    },
+    "mean_shift_nats": {
+     "aware_minus_blind": 0.9482421875,
+     "swapped_minus_blind": -0.9516157670454546
+    }
+   },
+   "stress_states_with_a_natural_sfg": 4,
+   "frozen_reading_function": "gate failed: G0, G2",
+   "inserted_takes_main_population": {
+    "insertions_with_all_three_prompts": 859,
+    "games": 110,
+    "acceptance_common": {
+     "aware": 0.20256111757857975,
+     "blind": 0.11175785797438882,
+     "swapped": 0.027939464493597205
+    },
+    "acceptances_per_game_aware_minus_blind": {
+     "mean_per_episode": 0.7090909090909091,
+     "total": 78.0,
+     "games": 110,
+     "games_nonzero": 51,
+     "p_signflip": 9.999000099990002e-05,
+     "ci95": [
+      0.4090909090909091,
+      1.0365909090909078
+     ],
+     "ci90": [
+      0.45454545454545453,
+      0.9818181818181818
+     ]
+    },
+    "acceptances_per_game_swapped_minus_blind": {
+     "mean_per_episode": -0.6545454545454545,
+     "total": -72.0,
+     "games": 110,
+     "games_nonzero": 61,
+     "p_signflip": 9.999000099990002e-05,
+     "ci95": [
+      -0.8272727272727273,
+      -0.4818181818181818
+     ],
+     "ci90": [
+      -0.8,
+      -0.509090909090909
+     ]
+    },
+    "acceptances_per_game_aware_minus_swapped": {
+     "mean_per_episode": 1.3636363636363635,
+     "total": 150.0,
+     "games": 110,
+     "games_nonzero": 77,
+     "p_signflip": 9.999000099990002e-05,
+     "ci95": [
+      1.0454545454545454,
+      1.7272727272727273
+     ],
+     "ci90": [
+      1.0909090909090908,
+      1.6636363636363636
+     ]
+    },
+    "median_shift_nats": {
+     "aware_minus_blind": 0.75,
+     "swapped_minus_blind": -1.125
+    },
+    "mean_shift_nats": {
+     "aware_minus_blind": 0.7919819557625145,
+     "swapped_minus_blind": -1.5276484284051222
+    }
+   }
+  }
+ }
+}

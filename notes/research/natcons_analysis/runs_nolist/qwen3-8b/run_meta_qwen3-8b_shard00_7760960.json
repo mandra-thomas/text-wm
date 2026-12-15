@@ -1,0 +1,70 @@
+{
+ "time": "2026-12-15T06:11:41-0500",
+ "host": "atl1-1-01-005-9-0.pace.gatech.edu",
+ "slurm_job_id": "7760960",
+ "commit": "5203643e31081ad772b63ee588a7f789ef7a7e9f",
+ "dirty_files": [],
+ "gpu": "NVIDIA A40, 46068 MiB, 615.71.09",
+ "python": "3.11.18",
+ "platform": "Linux-5.14.0-687.64.1.el9_8.x86_64-x86_64-with-glibc2.34",
+ "env_prefix": "/storage/ice1/2/1/gmat3/text-wm/.envs/serve",
+ "packages": {
+  "torch": "2.6.0",
+  "transformers": "4.51.3",
+  "peft": null,
+  "vllm": "0.8.5",
+  "numpy": "2.2.6",
+  "requests": "2.34.2",
+  "accelerate": "1.2.1"
+ },
+ "config": {
+  "model": "qwen3-8b",
+  "out": "/storage/ice1/2/1/gmat3/research/natcons/runs/nolist/qwen3-8b",
+  "states": "data/natcons/natural_states_v1.jsonl.gz",
+  "pops": "nolist",
+  "shard": "0/1",
+  "max_states": 0,
+  "subset": "all",
+  "budget_seconds": 0.0,
+  "stop_epoch": 1797337645.0,
+  "allow_any_gpu": false
+ },
+ "config_sha256": "68aad9777d6898c6cfe1acb2249a31499b84147f436503ea6ffeca210485eb34",
+ "inputs": {
+  "states": "7c0f02242e23301724736a3eaddfc791b8a455a3516f9604b450439bfd2ddc45"
+ },
+ "mock": {
+  "WF_MOCK_ENV": null,
+  "WF_MOCK_AGENT": null,
+  "WF_MOCK_SCORE": null
+ },
+ "model": "qwen3-8b",
+ "spec": {
+  "tag": "qwen3-8b",
+  "hf_id": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "render": "plain",
+  "readout": "obs",
+  "env": "serve",
+  "prompt_tag": "qwen3-8b",
+  "roster": "anchor",
+  "gpu_min_gb": 40,
+  "model_class": "causal",
+  "thinking_off_ending": "",
+  "template_kwargs": {},
+  "unexpected_allowed": ""
+ },
+ "states_in_shard": 8211,
+ "subset": "all",
+ "status": "done",
+ "revision_loaded": "b968826d9c46dd6066d109eabc6255188de91218",
+ "load_seconds": 176.05030988669023,
+ "result": {
+  "partial": false,
+  "scored": 34433,
+  "score_seconds": 5727.083370059729,
+  "overflow": 0
+ },
+ "wall_seconds": 5938.950279240031,
+ "seconds_per_score": 0.16632542532046957
+}

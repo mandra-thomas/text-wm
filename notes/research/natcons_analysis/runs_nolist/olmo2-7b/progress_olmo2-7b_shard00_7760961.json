@@ -1,0 +1,7 @@
+{
+ "model": "olmo2-7b",
+ "states": 8200,
+ "scored": 34366,
+ "score_seconds": 2762.2603905587457,
+ "seconds_per_score": 0.0803777102531207
+}

@@ -1,0 +1,39 @@
+{
+ "token_check": {
+  "ok": true,
+  "ids": {
+   "Nothing": [
+    11849
+   ],
+   "Yes": [
+    6360
+   ],
+   "No": [
+    2538
+   ]
+  }
+ },
+ "reply_token_check": {
+  "ok": true,
+  "Yes": {
+   "first_reply_token": 6360,
+   "readout_token": 6360,
+   "prefix_shared": 8,
+   "prompt_len": 8,
+   "suffix_checked": false
+  },
+  "No": {
+   "first_reply_token": 2538,
+   "readout_token": 2538,
+   "prefix_shared": 8,
+   "prompt_len": 8,
+   "suffix_checked": false
+  }
+ },
+ "first_scores": [
+  5.75,
+  10.1875
+ ],
+ "problems": [],
+ "pass": true
+}

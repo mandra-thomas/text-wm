@@ -120,6 +120,11 @@ entry at any time, before or after the analysis job (submitted 18:44, ran 20:38 
 repository gives a reason; the decision is the coordinator's and is not documented here. Closed-loop success (P2) was
 withdrawn by the design (11.3) and not run. Thinking-on scoring was ruled out by the design.
 
+*Update, later on 15 December 2026 (logged correction; the paragraph above is left as written).* The omission was a
+coordinator oversight, not a decision. The no-list population has since been run with the frozen code, after the results
+below were known; see section 14 and `natcons_nolist_results_2026-12-15.md`. The submission log in `natcons_analysis/`
+now contains those jobs.
+
 ## 3. Run history: smoke failures and fixes
 
 | Order | Commit and tag | Jobs | What happened |
@@ -486,3 +491,24 @@ accepted; nothing was rerun and no label changed. What changed, by finding:
 
 Two review recounts are quoted in the note without a committed output of their own: Llama's 2,964 greedy executions
 (rechecked here with the frozen functions) and the 89 unmatched rows' composition.
+
+## 14. Addendum (15 December 2026): the secondary no-list population
+
+The pre-planned secondary population, states of an agent whose prompt gives no list of available actions, was left out of
+the original submission by a coordinator oversight. It was run after the results above were committed, with design, code
+and items frozen beforehand. It is reported separately in `natcons_nolist_results_2026-12-15.md`. Nothing in sections 1 to 13 or in their
+labels changes.
+
+In short (aware minus blind, propose-verify at the common threshold): Qwen3-8B made 7 extra settled-failing goal-object
+executions over 274 games (+0.026 per episode, 95% interval +0.004 to +0.055, sign-flip p = 0.063) and OLMo-2-7B none on
+balance (0.000, −0.015 to +0.015, p = 1). The frozen reading function, applied post hoc, returns "no decision change detected; bounded by
+exposure" for both, that is, the data cannot say: they had 24 and 30 distinct pivotal decisions against the 373 needed, and the population
+holds too few such decisions for any model to show that the effect is small. Llama-3.1-8B and Mistral-7B failed gates G0 and G2, because the
+frozen job script scored only a tenth of their natural candidates, and have no reading. Counting failing executions of every kind
+(descriptive, unadjusted), the aware prompt adds 0.06 to 0.09 per episode for Qwen3-8B and 0.02 to 0.52 for OLMo-2, depending on the rule.
+In the labelled stress arm the aware prompt increased settled-failing executions for Qwen3-8B (+0.64 per game with an insertion), and no
+difference was detected for OLMo-2 (−0.13). The stress scores of Qwen3-8B, Llama and Mistral on these states had already been read in
+agent-harm Stage 2 before this design was frozen, so only OLMo-2's stress result is new evidence.
+
+*Correction logged.* In table 8.2, Qwen3-8B's p for all failing executions under propose-verify at the common threshold is printed as 0.038.
+The stored value is 0.0374963, which rounds to 0.037. The table is left as written; no reading depends on it.

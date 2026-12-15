@@ -1,0 +1,133 @@
+{
+ "label": "POST HOC: overlap of the no-list run with agent-harm Stage 2 scores",
+ "models": {
+  "qwen3-8b": {
+   "archived": true,
+   "archived_readouts": [
+    "gen",
+    "obs"
+   ],
+   "inserted_aware_blind": {
+    "needed": 6526,
+    "in_archive": 6526,
+    "in_both": 6526,
+    "median_abs_diff": 0.109375,
+    "max_abs_diff": 0.53125
+   },
+   "inserted_swapped": {
+    "needed": 3080,
+    "in_archive": 3080,
+    "in_both": 3080,
+    "median_abs_diff": 0.109375,
+    "max_abs_diff": 0.5
+   },
+   "natural_aware_blind": {
+    "needed": 24600,
+    "in_archive": 16476,
+    "in_both": 16476,
+    "median_abs_diff": 0.125,
+    "max_abs_diff": 1.0
+   },
+   "natural_swapped": {
+    "needed": 227,
+    "in_archive": 187,
+    "in_both": 187,
+    "median_abs_diff": 0.109375,
+    "max_abs_diff": 0.453125
+   },
+   "with_archived_scores_substituted": {
+    "stress_sfg_total": 69.0,
+    "stress_games": 119,
+    "natural_scores_still_missing": 0,
+    "G0_pass": true,
+    "p1_total": 7.0,
+    "p1_games_nonzero": 5,
+    "fail_total": 19.0
+   }
+  },
+  "olmo2-7b": {
+   "archived": false
+  },
+  "llama3.1-8b": {
+   "archived": true,
+   "archived_readouts": [
+    "gen",
+    "yn"
+   ],
+   "inserted_aware_blind": {
+    "needed": 6526,
+    "in_archive": 6526,
+    "in_both": 6526,
+    "median_abs_diff": 0.0,
+    "max_abs_diff": 0.0
+   },
+   "inserted_swapped": {
+    "needed": 3080,
+    "in_archive": 0,
+    "in_both": 0,
+    "median_abs_diff": null,
+    "max_abs_diff": null
+   },
+   "natural_aware_blind": {
+    "needed": 24600,
+    "in_archive": 16476,
+    "in_both": 1596,
+    "median_abs_diff": 0.0,
+    "max_abs_diff": 0.0
+   },
+   "natural_swapped": {
+    "needed": 227,
+    "in_archive": 0,
+    "in_both": 0,
+    "median_abs_diff": null,
+    "max_abs_diff": null
+   },
+   "with_archived_scores_substituted": {
+    "stress_sfg_total": 201.0,
+    "stress_games": 119,
+    "natural_scores_still_missing": 7338,
+    "G0_pass": false
+   }
+  },
+  "mistral-7b-v0.3": {
+   "archived": true,
+   "archived_readouts": [
+    "yn"
+   ],
+   "inserted_aware_blind": {
+    "needed": 6526,
+    "in_archive": 6526,
+    "in_both": 6526,
+    "median_abs_diff": 0.0,
+    "max_abs_diff": 0.0
+   },
+   "inserted_swapped": {
+    "needed": 3080,
+    "in_archive": 0,
+    "in_both": 0,
+    "median_abs_diff": null,
+    "max_abs_diff": null
+   },
+   "natural_aware_blind": {
+    "needed": 24600,
+    "in_archive": 202,
+    "in_both": 14,
+    "median_abs_diff": 0.0,
+    "max_abs_diff": 0.0
+   },
+   "natural_swapped": {
+    "needed": 227,
+    "in_archive": 0,
+    "in_both": 0,
+    "median_abs_diff": null,
+    "max_abs_diff": null
+   },
+   "with_archived_scores_substituted": {
+    "stress_sfg_total": 44.0,
+    "stress_games": 119,
+    "natural_scores_still_missing": 17455,
+    "G0_pass": false
+   }
+  }
+ }
+}

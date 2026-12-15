@@ -1,0 +1,7 @@
+{
+ "model": "mistral-7b-v0.3",
+ "states": 8200,
+ "scored": 11972,
+ "score_seconds": 1094.5572241814807,
+ "seconds_per_score": 0.09142643035261282
+}
