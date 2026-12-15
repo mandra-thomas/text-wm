@@ -1,0 +1,9 @@
+3dba0de9152943786f42c6214b33c76c5eeebdacb86a9d882c4c12609c413e81  alf_decisions.json
+02292e5adb71db95d3d0a3893ac511d2a0cd3519b164ade08ee79689a18aa733  house_controls.json
+df18c367197b55354de21c85b0a36ba50a065d5ca06755eb5fea9f21b5741bb3  ls_decisions.json
+35463c8c611dc03eafede8f56f8a9b4474f245afdf9bf709df2827b81a11d240  w8.json
+d2ce5cda5452e512ed009a829ac4ec88fbc018438ec8d3c4357e37f801a39bfb  house_controls_rows.jsonl
+05fab98573335808c05dd2de939d1e1765d949f63bc07d72108e7289c9933ddd  ../../../scripts/research/gap_alf_decisions.py
+f8ef00809ee01db5e6adc0108cec2d4dd89eb3af1ee7592baaf0468c351ea411  ../../../scripts/research/gap_house_controls.py
+038bdafa133f81c7bed9ada02697c24aa446ecd2c56aec498c1af0ede820995a  ../../../scripts/research/gap_ls_decisions.py
+7caa0592b29f1320e6d384b38927710ce7aa2fa5433e55a43cbf29d9e991b311  ../../../scripts/research/gap_w8.py
