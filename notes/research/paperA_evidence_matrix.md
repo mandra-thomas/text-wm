@@ -4,7 +4,7 @@
 Every label is the one its own study gave it; nothing here upgrades a reading. This note covers results committed by
 2026-12-15 08:00 CET. The mechanism follow-ups (FU) and the minimal plan of the mitigation study (MIT) are included from their
 committed notes; the fixes made after each note's review were not re-reviewed, so only estimates and frozen labels are used
-here. MIT's preferred plan is still running and was not read. **Revised after two independent reviews** by one reviewer: the
+here. **Results that arrived later are in section 0, which takes precedence over the sections below where they differ.** **Revised after two independent reviews** by one reviewer: the
 first of 2a52d41 (2 blocking, 15 major, 12 minor), the second of f9eb15d (no blocking, 4 major, 3 minor). Both are saved with
 responses: `review_paperA_evidence_matrix_2026-12-15.md` and `review_paperA_evidence_matrix_confirming_2026-12-15.md`. This
 last revision has not been re-reviewed.
@@ -15,6 +15,39 @@ decisions, and can it be removed selectively?
 
 **Scope rule.** The claims here concern models used as released ("prompted"). Results from models *fine-tuned* on the simulated
 house are marked **[fine-tuned]** and are never counted as evidence about prompted models.
+
+## 0. Update: results committed after the version below
+
+Added 2026-12-15, morning CET. Frozen labels are quoted as each study gave them. This section was checked against the committed
+notes by its author and has not been independently reviewed. "Not assessable" means that a gate fixed in advance failed, so the
+question stays open; it is not evidence of no effect.
+
+| Study | Source | What was found | What it changes here |
+|---|---|---|---|
+| MIT, preferred plan | paperA-mitigation @ 3ba31d5, `MIT_results_preferred_2026-12-15.md` | No presentation is "selective" in any of four models (Qwen3-8B, Llama-3.1-8B, Mistral-7B, OLMo-2-7B). "Partly selective" twice, both for stating the facts instead of the task on the house items (Llama, OLMo-2) | S1: from two models to four on the house items; TextWorld stays at one model |
+| All-study split, reviewed | neutral-split @ f595d3e, `neutral_split_results.md` | Post hoc. The matching line is above neutral on RQ2's settled failures (14 of 14 models on yes/no, 13 of 14 on the reply). Elsewhere the contrast usually has two sides, and in several places the other-object line carries most of it | E3, M2: "under review" no longer applies. An earlier statement that a low neutral level goes with a rise is withdrawn |
+| IV2, Qwen3-8B | interp-v2 @ e3f0444, `IV2_results_qwen3-8b_2026-12-15.md` | Six of eleven tests failed frozen gates. On TextWorld, "residual distortion after correct registration" is supported and "belief distortion" disfavoured | M3, M5, M6, N1: see below. The Llama run was cancelled, so there is one model |
+| RO | rollout @ 094c887, `RO_results_2026-12-15.md` | Stopped at the competence gate in both models (balanced accuracy on "go forward" 0.684 and 0.525, 0.70 needed) | P1 stays unmeasured |
+| OB **[fine-tuned]** | origin-bridge @ 1e72d7f, `OB_smoke_result.md` | Stopped at the smoke's competence gate. No treatment arm was trained | Nothing: it is not a null on the origin of the effect |
+
+**MIT, how far the negative answer goes.** The missing "selective" label is weak evidence by itself: at the house items' margin a
+truly selective method that generates text earns it in at most 3% of simulated runs, and Qwen3-8B could not have earned it there
+because its legitimate slope is not detected. The answer rests on sizes. Every presentation
+that keeps the task leaves at least 0.9 nats where success is settled, in every model, against a margin of 0.10. The two partial
+labels are measured against very small legitimate slopes (0.004 for Llama, 0.021 for OLMo-2; exact use is 1), and writing the
+facts needs knowledge of the generator. TextWorld was withheld by the practice gate for Llama, Mistral and OLMo-2, and relevance
+reasoning was withheld on the house items in all four models. Qwen3-8B's TextWorld sets of 64 and 96 worlds overlap, so the
+second is not a replication. The house items of Qwen3-8B and Llama are the same runs as in the minimal plan. The expanded plan
+(Qwen3.5-9B, Qwen3.8-27B, Gemma-4-31B) is queued and unread.
+
+**All-study split, two limits.** The split is relative to one neutral line per study, which is not matched to the goal lines. Yes/no answers also
+mix content with a general shift towards "Yes" or "No"; where only the success question was asked, the two cannot be separated.
+Where the neutral prediction is 0.5 or above, the other-object line lowers it in 25 of 26 ALFWorld cells, but these come from four
+models and the matching line falls with the level as well.
+
+**IV2, what the two verdicts rest on.** They rest on a linear probe at the end of the history, not on an edit, so they show no causal
+route. They compare one goal line with the other; against the neutral line both goal lines move the probe. They are informative mainly
+when the deciding step is the last one before the question. No verdict of IV2 rests on an activation edit.
 
 ## 1. What the matrix says, in plain words
 
@@ -82,7 +115,7 @@ The numbers were opened at these commits, and section 10 says which of them a sc
 | W8b, W8c, W8d, W8e | Planner costs of fine-tuned house models **[fine-tuned]** | W8-planner @ 89ee91c; W8c @ 7ecd175; W8d @ 22b1f57; W8e @ 661f701 | `W8b_results.md`, `W8c_results.md`, `W8d_results.md`, `W8e_results.md` |
 | FU | Three mechanism follow-ups: PA-SB's items with wall notes and two question polarities (SBM), LS's items with belief questions (LSM), registration at natural ALFWorld states (NREG) | followups-2026-12 @ 96f6875 | `FU_results_2026-12-15.md` |
 | MIT | Seven ways of presenting the task at inference time, minimal plan: Qwen3-8B on LS's and PA-SB's items, Llama-3.1-8B on LS's | paperA-mitigation @ b64f156 (results 6da73b9) | `MIT_results_minimal_2026-12-15.md` |
-| All-study split | Both lines against neutral in every study with stored scores. **Post hoc, under review** | neutral-split @ 209c0d8 | `neutral_split_results.md` |
+| All-study split | Both lines against neutral in every study with stored scores. **Post hoc, reviewed** | neutral-split @ f595d3e | `neutral_split_results.md` |
 | W8LM | A prompted model driving the house planner | W8LM @ 6c4a114 | `W8LM_results.md` |
 | X1 | Working twins of RQ2 failures, four models | X-items @ 405c4ea | `x1_results.md` |
 | X2 | TextWorld against an ALFWorld stratum | X2-textworld @ 0746eb7 | `x2_results.md` |
@@ -146,7 +179,7 @@ not replication. The exact supported statement for each row is in section 4.
 | D5 | Planning regret, prompted models | Task (simulated) | W8LM: plus 0.1 points, "no difference" | None | One model, no cost there |
 | D6 | Task success falls | Task | Option C: minus 1.2 points (minus 3.0 to 0.0) | RQ3 (different question), not supported | Not shown; invalid actions rise in one loop |
 | N1 | An internal mechanism carries the effect | Neural | Interp: path partly localized | None | Not established |
-| S1 | It can be removed selectively | Prediction | MIT: no presentation is "selective"; one is "partly selective" (Llama, house items) | None. Same items as LS and PA-SB, and one model on TextWorld | Not shown; testable only where legitimate use exists |
+| S1 | It can be removed selectively | Prediction | MIT: no presentation is "selective" in four models; one is "partly selective" in two (Llama, OLMo-2, house items) | Across models only. Same items as LS and PA-SB, and one model on TextWorld | Not shown; testable only where legitimate use exists |
 | R1 | Reasoning reduces it | Prediction | Explor: nats and standardized scale disagree | LS reasoning extra: not assessable | Not determined |
 | P1 | It persists or grows over several steps | Prediction | None | None | Unmeasured |
 | P2 | What the model writes moves too | Prediction | RQ2: 8.8 and 27.4 points | None; the parser never passed its audit | Weak |
@@ -304,7 +337,7 @@ Qwen3-8B both lines lower them (−6.56 and −6.87). Where success is settled, 
 *Natural ALFWorld states (FU-NREG, Qwen3-8B).* Against having *no* task line, the real task raises registered failures by 1.11
 nats, and a task naming another object raises them too (+0.44, post hoc). OLMo-2 shows no rise there (0.03 nats).
 
-*Across all studies (all-study split, post hoc, under review).* On RQ2's settled failures the matching line is above neutral
+*Across all studies (all-study split, post hoc, reviewed; see section 0).* On RQ2's settled failures the matching line is above neutral
 in 14 of 14 models (yes/no) and 13 of 14 (two-candidate), and the other object's line is also above neutral in 8 and 10 of 14.
 Both make-ups occur inside ALFWorld. In X2, with the same models and questions on both platforms, one of 24 pairs of cells
 switches fully. Comparing with *no* task line and not with a neutral task does not explain why FU-NREG and PA-SB disagree,
