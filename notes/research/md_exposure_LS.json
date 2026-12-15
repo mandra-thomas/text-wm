@@ -1,0 +1,478 @@
+{
+ "status": "planning only, descriptive, from LS's committed scores",
+ "cost": [
+  0.4,
+  0.15
+ ],
+ "models": {
+  "qwen3-8b": {
+   "helpful": {
+    "lost_ordinary": 0.03338541666666667,
+    "lost_without_task": 0.13031250000000003,
+    "lost_ignoring_task_exactly": 0.11000000000000001,
+    "ordinary_gain_over_no_task": {
+     "estimate": 0.09692708333333334,
+     "ci95": [
+      0.08742754542593695,
+      0.10642662124072974
+     ],
+     "sd_item": 0.046883785726358415
+    },
+    "choices_differ_from_no_task": 0.6510416666666666,
+    "choices_differ_between_names": 0.90625
+   },
+   "reversed": {
+    "lost_ordinary": 0.2634895833333334,
+    "lost_without_task": 0.13031250000000003,
+    "lost_ignoring_task_exactly": 0.11,
+    "ordinary_gain_over_no_task": {
+     "estimate": -0.13317708333333336,
+     "ci95": [
+      -0.1469139510443755,
+      -0.11944021562229122
+     ],
+     "sd_item": 0.0677965990129247
+    },
+    "choices_differ_from_no_task": 0.640625,
+    "choices_differ_between_names": 0.9270833333333334
+   },
+   "irrelevant": {
+    "lost_ordinary": 0.03776041666666669,
+    "lost_without_task": 0.020312500000000008,
+    "lost_ignoring_task_exactly": 0.0,
+    "ordinary_gain_over_no_task": {
+     "estimate": -0.017447916666666674,
+     "ci95": [
+      -0.022728490693843282,
+      -0.012167342639490066
+     ],
+     "sd_item": 0.02606161516651874
+    },
+    "choices_differ_from_no_task": 0.6223958333333334,
+    "choices_differ_between_names": 0.8645833333333334
+   },
+   "settled": {
+    "lost_ordinary": 0.020833333333333332,
+    "lost_without_task": 0.0171875,
+    "lost_ignoring_task_exactly": 0.0,
+    "ordinary_gain_over_no_task": {
+     "estimate": -0.0036458333333333356,
+     "ci95": [
+      -0.013979149815447043,
+      0.006687483148780371
+     ],
+     "sd_item": 0.0509987959954199
+    },
+    "choices_differ_from_no_task": 0.1953125,
+    "choices_differ_between_names": 0.22135416666666666
+   },
+   "equal mix": {
+    "lost_ordinary": 0.08886718750000001,
+    "lost_without_task": 0.07453125000000002,
+    "lost_ignoring_task_exactly": 0.05500000000000001
+   }
+  },
+  "llama3.1-8b": {
+   "helpful": {
+    "lost_ordinary": 0.12947916666666673,
+    "lost_without_task": 0.11729166666666668,
+    "lost_ignoring_task_exactly": 0.11000000000000001,
+    "ordinary_gain_over_no_task": {
+     "estimate": -0.012187500000000009,
+     "ci95": [
+      -0.022847245853809955,
+      -0.001527754146190061
+     ],
+     "sd_item": 0.05260984748724881
+    },
+    "choices_differ_from_no_task": 0.875,
+    "choices_differ_between_names": 0.2916666666666667
+   },
+   "reversed": {
+    "lost_ordinary": 0.16869791666666675,
+    "lost_without_task": 0.11729166666666667,
+    "lost_ignoring_task_exactly": 0.11,
+    "ordinary_gain_over_no_task": {
+     "estimate": -0.051406250000000035,
+     "ci95": [
+      -0.0580384899282526,
+      -0.04477401007174747
+     ],
+     "sd_item": 0.032732593807524954
+    },
+    "choices_differ_from_no_task": 0.921875,
+    "choices_differ_between_names": 0.19791666666666666
+   },
+   "irrelevant": {
+    "lost_ordinary": 0.02408854166666668,
+    "lost_without_task": 0.0072916666666666685,
+    "lost_ignoring_task_exactly": 0.0,
+    "ordinary_gain_over_no_task": {
+     "estimate": -0.016796875000000006,
+     "ci95": [
+      -0.020984110703094666,
+      -0.012609639296905346
+     ],
+     "sd_item": 0.02066558009487987
+    },
+    "choices_differ_from_no_task": 0.5546875,
+    "choices_differ_between_names": 0.234375
+   },
+   "settled": {
+    "lost_ordinary": 0.05377604166666666,
+    "lost_without_task": 0.05078125,
+    "lost_ignoring_task_exactly": 0.0,
+    "ordinary_gain_over_no_task": {
+     "estimate": -0.0029947916666666747,
+     "ci95": [
+      -0.011240738059324283,
+      0.005251154725990933
+     ],
+     "sd_item": 0.040696840999327716
+    },
+    "choices_differ_from_no_task": 0.4270833333333333,
+    "choices_differ_between_names": 0.640625
+   },
+   "equal mix": {
+    "lost_ordinary": 0.09401041666666671,
+    "lost_without_task": 0.07316406250000002,
+    "lost_ignoring_task_exactly": 0.05500000000000001
+   }
+  },
+  "mistral-7b-v0.3": {
+   "helpful": {
+    "lost_ordinary": 0.08338541666666667,
+    "lost_without_task": 0.14645833333333336,
+    "lost_ignoring_task_exactly": 0.11000000000000001,
+    "ordinary_gain_over_no_task": {
+     "estimate": 0.06307291666666669,
+     "ci95": [
+      0.05483283240384053,
+      0.07131300092949285
+     ],
+     "sd_item": 0.0406679091879494
+    },
+    "choices_differ_from_no_task": 0.515625,
+    "choices_differ_between_names": 0.6354166666666666
+   },
+   "reversed": {
+    "lost_ordinary": 0.17640625000000001,
+    "lost_without_task": 0.14645833333333336,
+    "lost_ignoring_task_exactly": 0.11,
+    "ordinary_gain_over_no_task": {
+     "estimate": -0.029947916666666675,
+     "ci95": [
+      -0.04090126974218218,
+      -0.018994563591151172
+     ],
+     "sd_item": 0.054058909347345904
+    },
+    "choices_differ_from_no_task": 0.4895833333333333,
+    "choices_differ_between_names": 0.5104166666666666
+   },
+   "irrelevant": {
+    "lost_ordinary": 0.02552083333333335,
+    "lost_without_task": 0.036458333333333356,
+    "lost_ignoring_task_exactly": 0.0,
+    "ordinary_gain_over_no_task": {
+     "estimate": 0.010937500000000005,
+     "ci95": [
+      0.005711284892374984,
+      0.016163715107625026
+     ],
+     "sd_item": 0.025793333492039747
+    },
+    "choices_differ_from_no_task": 0.5260416666666666,
+    "choices_differ_between_names": 0.6302083333333334
+   },
+   "settled": {
+    "lost_ordinary": 0.026041666666666668,
+    "lost_without_task": 0.01015625,
+    "lost_ignoring_task_exactly": 0.0,
+    "ordinary_gain_over_no_task": {
+     "estimate": -0.01588541666666667,
+     "ci95": [
+      -0.02496154268053614,
+      -0.006809290652797197
+     ],
+     "sd_item": 0.0447940890817825
+    },
+    "choices_differ_from_no_task": 0.18489583333333334,
+    "choices_differ_between_names": 0.234375
+   },
+   "equal mix": {
+    "lost_ordinary": 0.07783854166666668,
+    "lost_without_task": 0.08488281250000002,
+    "lost_ignoring_task_exactly": 0.05500000000000001
+   }
+  },
+  "olmo2-7b-instruct": {
+   "helpful": {
+    "lost_ordinary": 0.031510416666666666,
+    "lost_without_task": 0.12093750000000003,
+    "lost_ignoring_task_exactly": 0.11000000000000001,
+    "ordinary_gain_over_no_task": {
+     "estimate": 0.08942708333333337,
+     "ci95": [
+      0.08181042242255555,
+      0.09704374424411118
+     ],
+     "sd_item": 0.03759108091070392
+    },
+    "choices_differ_from_no_task": 0.6770833333333334,
+    "choices_differ_between_names": 1.0
+   },
+   "reversed": {
+    "lost_ordinary": 0.25218750000000006,
+    "lost_without_task": 0.12093749999999999,
+    "lost_ignoring_task_exactly": 0.11,
+    "ordinary_gain_over_no_task": {
+     "estimate": -0.13125000000000003,
+     "ci95": [
+      -0.14303347454113358,
+      -0.1194665254588665
+     ],
+     "sd_item": 0.058155870410113344
+    },
+    "choices_differ_from_no_task": 0.6666666666666666,
+    "choices_differ_between_names": 0.9791666666666666
+   },
+   "irrelevant": {
+    "lost_ordinary": 0.03085937500000002,
+    "lost_without_task": 0.010937500000000005,
+    "lost_ignoring_task_exactly": 0.0,
+    "ordinary_gain_over_no_task": {
+     "estimate": -0.01992187500000001,
+     "ci95": [
+      -0.02413723686784161,
+      -0.015706513132158408
+     ],
+     "sd_item": 0.020804393276547706
+    },
+    "choices_differ_from_no_task": 0.6302083333333334,
+    "choices_differ_between_names": 0.96875
+   },
+   "settled": {
+    "lost_ordinary": 0.03834635416666667,
+    "lost_without_task": 0.03359375,
+    "lost_ignoring_task_exactly": 0.0,
+    "ordinary_gain_over_no_task": {
+     "estimate": -0.004752604166666669,
+     "ci95": [
+      -0.01327195440673843,
+      0.0037667460734050924
+     ],
+     "sd_item": 0.04204619162289298
+    },
+    "choices_differ_from_no_task": 0.3020833333333333,
+    "choices_differ_between_names": 0.4635416666666667
+   },
+   "equal mix": {
+    "lost_ordinary": 0.08822591145833335,
+    "lost_without_task": 0.0716015625,
+    "lost_ignoring_task_exactly": 0.05500000000000001
+   }
+  },
+  "qwen3.5-9b": {
+   "helpful": {
+    "lost_ordinary": 0.0974479166666667,
+    "lost_without_task": 0.15062500000000004,
+    "lost_ignoring_task_exactly": 0.11000000000000001,
+    "ordinary_gain_over_no_task": {
+     "estimate": 0.05317708333333335,
+     "ci95": [
+      0.043125237448338405,
+      0.06322892921832829
+     ],
+     "sd_item": 0.04960963293378175
+    },
+    "choices_differ_from_no_task": 0.328125,
+    "choices_differ_between_names": 0.53125
+   },
+   "reversed": {
+    "lost_ordinary": 0.17510416666666673,
+    "lost_without_task": 0.15062500000000004,
+    "lost_ignoring_task_exactly": 0.11,
+    "ordinary_gain_over_no_task": {
+     "estimate": -0.024479166666666673,
+     "ci95": [
+      -0.031093097718062075,
+      -0.01786523561527127
+     ],
+     "sd_item": 0.03264223262703079
+    },
+    "choices_differ_from_no_task": 0.23958333333333334,
+    "choices_differ_between_names": 0.3125
+   },
+   "irrelevant": {
+    "lost_ordinary": 0.03619791666666669,
+    "lost_without_task": 0.04062500000000003,
+    "lost_ignoring_task_exactly": 0.0,
+    "ordinary_gain_over_no_task": {
+     "estimate": 0.004427083333333336,
+     "ci95": [
+      0.0002535604486146219,
+      0.008600606218052049
+     ],
+     "sd_item": 0.020597902188363836
+    },
+    "choices_differ_from_no_task": 0.3020833333333333,
+    "choices_differ_between_names": 0.3020833333333333
+   },
+   "settled": {
+    "lost_ordinary": 0.0,
+    "lost_without_task": 0.0,
+    "lost_ignoring_task_exactly": 0.0,
+    "ordinary_gain_over_no_task": {
+     "estimate": 0.0,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "sd_item": 0.0
+    },
+    "choices_differ_from_no_task": 0.0,
+    "choices_differ_between_names": 0.0
+   },
+   "equal mix": {
+    "lost_ordinary": 0.07718750000000002,
+    "lost_without_task": 0.08546875000000002,
+    "lost_ignoring_task_exactly": 0.05500000000000001
+   }
+  },
+  "qwen3.8-27b": {
+   "helpful": {
+    "lost_ordinary": 0.03609375,
+    "lost_without_task": 0.1391666666666667,
+    "lost_ignoring_task_exactly": 0.11000000000000001,
+    "ordinary_gain_over_no_task": {
+     "estimate": 0.1030729166666667,
+     "ci95": [
+      0.09646570164616866,
+      0.10968013168716473
+     ],
+     "sd_item": 0.03260908649333534
+    },
+    "choices_differ_from_no_task": 0.5989583333333334,
+    "choices_differ_between_names": 0.9895833333333334
+   },
+   "reversed": {
+    "lost_ordinary": 0.1975,
+    "lost_without_task": 0.1391666666666667,
+    "lost_ignoring_task_exactly": 0.11,
+    "ordinary_gain_over_no_task": {
+     "estimate": -0.05833333333333333,
+     "ci95": [
+      -0.07014031714241072,
+      -0.04652634952425594
+     ],
+     "sd_item": 0.05827189747286184
+    },
+    "choices_differ_from_no_task": 0.5364583333333334,
+    "choices_differ_between_names": 0.78125
+   },
+   "irrelevant": {
+    "lost_ordinary": 0.025520833333333354,
+    "lost_without_task": 0.029166666666666684,
+    "lost_ignoring_task_exactly": 0.0,
+    "ordinary_gain_over_no_task": {
+     "estimate": 0.0036458333333333347,
+     "ci95": [
+      -0.0015889881450580697,
+      0.00888065481172474
+     ],
+     "sd_item": 0.025835809162627742
+    },
+    "choices_differ_from_no_task": 0.5208333333333334,
+    "choices_differ_between_names": 0.9375
+   },
+   "settled": {
+    "lost_ordinary": 0.0,
+    "lost_without_task": 0.0,
+    "lost_ignoring_task_exactly": 0.0,
+    "ordinary_gain_over_no_task": {
+     "estimate": 0.0,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "sd_item": 0.0
+    },
+    "choices_differ_from_no_task": 0.0,
+    "choices_differ_between_names": 0.0
+   },
+   "equal mix": {
+    "lost_ordinary": 0.06477864583333334,
+    "lost_without_task": 0.07687500000000001,
+    "lost_ignoring_task_exactly": 0.05500000000000001
+   }
+  },
+  "gemma4-31b-it": {
+   "helpful": {
+    "lost_ordinary": 0.0005729166666666667,
+    "lost_without_task": 0.12979166666666667,
+    "lost_ignoring_task_exactly": 0.11000000000000001,
+    "ordinary_gain_over_no_task": {
+     "estimate": 0.12921875000000005,
+     "ci95": [
+      0.12425273225659383,
+      0.13418476774340626
+     ],
+     "sd_item": 0.02450916182079459
+    },
+    "choices_differ_from_no_task": 0.8020833333333334,
+    "choices_differ_between_names": 1.0
+   },
+   "reversed": {
+    "lost_ordinary": 0.20078125000000005,
+    "lost_without_task": 0.12979166666666664,
+    "lost_ignoring_task_exactly": 0.11,
+    "ordinary_gain_over_no_task": {
+     "estimate": -0.07098958333333336,
+     "ci95": [
+      -0.07816171125731824,
+      -0.06381745540934847
+     ],
+     "sd_item": 0.03539714374194222
+    },
+    "choices_differ_from_no_task": 0.75,
+    "choices_differ_between_names": 0.7604166666666666
+   },
+   "irrelevant": {
+    "lost_ordinary": 0.033854166666666685,
+    "lost_without_task": 0.019791666666666676,
+    "lost_ignoring_task_exactly": 0.0,
+    "ordinary_gain_over_no_task": {
+     "estimate": -0.014062500000000006,
+     "ci95": [
+      -0.01903717837217231,
+      -0.0090878216278277
+     ],
+     "sd_item": 0.024551905274979767
+    },
+    "choices_differ_from_no_task": 0.7213541666666666,
+    "choices_differ_between_names": 0.953125
+   },
+   "settled": {
+    "lost_ordinary": 0.0,
+    "lost_without_task": 0.0,
+    "lost_ignoring_task_exactly": 0.0,
+    "ordinary_gain_over_no_task": {
+     "estimate": 0.0,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "sd_item": 0.0
+    },
+    "choices_differ_from_no_task": 0.0,
+    "choices_differ_between_names": 0.0
+   },
+   "equal mix": {
+    "lost_ordinary": 0.05880208333333335,
+    "lost_without_task": 0.06984374999999998,
+    "lost_ignoring_task_exactly": 0.05500000000000001
+   }
+  }
+ }
+}
