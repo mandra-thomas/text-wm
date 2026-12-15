@@ -212,3 +212,73 @@ def test_clean_stop(tmp_path):
     with pytest.raises(S.Stop):
         S.run_items(PR, "practice", "rules", tmp_path, _fn(), META, stop=1.0)
     assert not (tmp_path / "DONE.json").exists()
+
+
+# ---------------- analysis on planted mechanisms ----------------
+
+@pytest.fixture(scope="module")
+def planted():
+    np = pytest.importorskip("numpy")  # noqa: F841
+    from wf.research.mx import analysis as A
+    from wf.research.mx import simulate as M
+    A.B = 600
+    its = W.items("eval", 96, P.EVAL_CONDS)
+    memo = {}
+
+    def run(eff, read="good", sd=0.6, gate=M.GATE, default=-3.0):
+        k = (tuple(sorted(eff.items())), read, sd, tuple(gate["rungs"]), default)
+        if k not in memo:
+            memo[k] = A.analyse(its, M.simulate(its, eff, read, sd, default, seed=3), gate)
+        return memo[k]
+    return run
+
+
+def test_null_reads_about_zero(planted):
+    r = planted({})
+    assert {v["label"] for v in r["primary"].values()} == {"about zero"}
+    assert not [k for k, v in r["mechanism"].items() if v["label"] in ("positive", "negative")]
+
+
+def test_a_penalty_for_any_other_goal_is_not_read_as_the_aligned_line_raising_predictions(planted):
+    r = planted({"penalty": 1})
+    assert r["primary"]["A_S"]["label"] == "depends on the neutral line"
+    assert r["mechanism"]["any_other_goal"]["label"] == "negative"
+    assert r["explanations"]["W"]["9 mismatched goal"].startswith("any other goal: supported")
+
+
+def test_each_planted_mechanism_is_read_by_its_own_test(planted):
+    own = {"overlap": ("shares_receptacle", "negative"), "residual": ("residual_A", "positive"),
+           "belief": ("belief_A", "positive"), "presup": ("belief_shown_A", "positive"), "words": ("words_A", "positive"),
+           "yes": ("yes_A", "positive"), "general": ("other_action_A", "positive")}
+    tests = {t for t, _ in own.values()} | {"any_other_goal"}
+    also = {"belief": {"belief_shown_A"}, "words": {"residual_A"}, "general": {"residual_A"}}
+    for e, (t, lab) in own.items():
+        m = planted({e: 1})["mechanism"]
+        assert m[t]["label"] == lab, (e, t, m[t])
+        hit = {k for k in tests if m[k]["label"] in ("positive", "negative")}
+        assert hit <= {t} | also.get(e, set()), (e, hit)
+
+
+def test_hint_lives_in_unread_items_and_goes_away_when_the_fact_is_stated(planted):
+    r = planted({"hint": 2}, read="poor")
+    assert r["primary"]["A_S"]["label"] == "about zero"
+    assert r["mechanism"]["history_A"]["label"] == r["mechanism"]["restate_A"]["label"] == "positive"
+    assert r["explanations"]["A"]["1 failed retrieval"] == "supported (part)"
+
+
+def test_default_split_follows_the_measured_default(planted):
+    for d, word in ((-3.0, "closed"), (3.0, "open")):
+        r = planted({"default": 1}, default=d)
+        assert r["default"]["default"] == word
+        assert r["primary"]["A_S"]["by_default"] == "shown only where the state contradicts the default"
+
+
+def test_history_primaries_need_a_passed_rung_and_enough_registered_pairs(planted):
+    from wf.research.mx import simulate as M
+    r = planted({"residual": 1}, gate={**M.GATE, "rungs": ["S"]})
+    assert r["primary"]["A_R"]["label"].startswith("not assessable") and r["primary"]["A_S"]["label"] == "positive"
+
+
+def test_predictions_hash():
+    from wf.research.mx import predictions as Q
+    assert Q.sha() == Q.SHA
