@@ -4,10 +4,12 @@
 #   pace/research/PAR_submit.sh exec                 # create (or verify) the immutable per-tag execution directory
 #   pace/research/PAR_submit.sh smoke                # contrast-blind smoke, one GPU job, <= 0.3 GPU-h; writes
 #                                                    # ROOT/smoke/<model>/smoke.json and ROOT/smoke/cost.json
+#   pace/research/PAR_submit.sh smoke9b              # optional: Qwen3.5-9B timing (incl. thinking-on) before the
+#                                                    # preferred/expanded plans; one L40S job, <= 0.3 GPU-h
 #   PAR_PLAN=minimal pace/research/PAR_submit.sh chain     # one GPU job per model of the plan that is neither DONE nor
-#                                                    # queued/running (so a second call resumes unfinished models),
-#                                                    # the reasoning job afterok its model (expanded plans), then the
-#                                                    # CPU analysis afterany all of them
+#                                                    # queued/running (so a second call resumes unfinished models;
+#                                                    # the reasoning cell of expanded plans runs inside its model's
+#                                                    # job), then the CPU analysis afterany all of them
 #   PAR_PLAN=minimal pace/research/PAR_submit.sh analysis  # rerun the CPU analysis (e.g. after the parser audit)
 #   PAR_PLAN=minimal pace/research/PAR_submit.sh audit-export   # login node, seconds: the blind parser-audit sample
 #
@@ -43,11 +45,14 @@ make_exec() {  # a fresh clone at the tag; refuses a symlink, a code/ directory,
     git -C "${tmp}" -c advice.detachedHead=false checkout --quiet "refs/tags/${TAG}"
     [[ "$(git -C "${tmp}" rev-parse HEAD)" == "${SHA}" ]] || { rm -rf "${tmp}"; echo "clone is not at ${SHA}"; exit 1; }
     mv "${tmp}" "${EXEC}"
+    # review finding 13: files AND directories read-only (nothing can be added), apart from .git; to delete the
+    # directory later: chmod -R u+w "${EXEC}"
     find "${EXEC}" -path "${EXEC}/.git" -prune -o -type f -exec chmod a-w {} +
+    find "${EXEC}" -path "${EXEC}/.git" -prune -o -type d -exec chmod a-w {} +
     echo "$(date '+%F %T') exec ${TAG} ${SHA} created ${EXEC}" >> "${ROOT}/jobs.txt"
   fi
   [[ "$(git -C "${EXEC}" rev-parse HEAD)" == "${SHA}" ]] || { echo "${EXEC} is not at ${SHA}: refused"; exit 1; }
-  [[ -z "$(git -C "${EXEC}" status --porcelain --untracked-files=no)" ]] || { echo "${EXEC} is dirty: refused"; exit 1; }
+  [[ -z "$(git -C "${EXEC}" status --porcelain --untracked-files=all)" ]] || { echo "${EXEC} is dirty: refused"; exit 1; }
   [[ "$(git -C "${EXEC}" describe --exact-match --tags HEAD)" == "${TAG}" ]] || { echo "${EXEC} tag mismatch"; exit 1; }
 }
 
@@ -56,7 +61,7 @@ sub() {  # <stage> <model> sbatch-args... ; prints the job id; logs only a succe
   shift 2
   # sbatch --export=ALL,VAR=a,b would cut a value at a comma: every variable is set in the environment instead
   id=$(env -u WF_MOCK_SCORE -u WF_MOCK_ENV -u WF_MOCK_AGENT -u PYTHONPATH -u HF_HUB_CACHE -u TRANSFORMERS_CACHE \
-       PAR_EXEC="${EXEC}" PAR_ROOT="${ROOT}" PAR_PLAN="${PAR_PLAN:-minimal}" PAR_MODEL="${model}" PAR_STAGE="${stage}" \
+       PAR_EXEC="${EXEC}" PAR_SHA="${SHA}" PAR_ROOT="${ROOT}" PAR_PLAN="${PAR_PLAN:-minimal}" PAR_MODEL="${model}" PAR_STAGE="${stage}" \
        sbatch --parsable --export=ALL "${COMMON[@]}" --chdir="${ROOT}" \
        --output="${ROOT}/logs/PAR_${stage}_${model//:/+}_%j.out" --error="${ROOT}/logs/PAR_${stage}_${model//:/+}_%j.err" \
        "$@") || return 1
@@ -65,20 +70,17 @@ sub() {  # <stage> <model> sbatch-args... ; prints the job id; logs only a succe
   echo "${id}"
 }
 
-info() {  # <model> <stage> -> "constraint mem time" (time = 1.5 x projected upper GPU-h, at least 1 h)
-  PYTHONPATH="${EXEC}" "${PY}" - "$1" "$2" "${PAR_PLAN:-minimal}" "${ROOT}" "${SMALL}" "${LARGE}" <<'PY'
+info() {  # <model> -> "constraint mem time" (time = 1.5 x projected upper GPU-h incl. the reasoning cell, at least 1 h)
+  PYTHONPATH="${EXEC}" "${PY}" - "$1" "${PAR_PLAN:-minimal}" "${ROOT}" "${SMALL}" "${LARGE}" <<'PY'
 import math, sys
 from pathlib import Path
 from wf.research.ls.models import ROSTER
 from wf.research.par import cost
 from wf.research.par.plans import PLANS
-m, stage, plan, root, small, large = sys.argv[1:7]
+m, plan, root, small, large = sys.argv[1:6]
 spec = ROSTER[m]
 sm = cost.smoke_rates(Path(root)).get(m)
-c = cost.model_cost(m, PLANS[plan]["models"][m], stage == "think", sm)
-up = c["upper"]
-if stage == "think":
-    up -= cost.model_cost(m, PLANS[plan]["models"][m], False, sm)["upper"]
+up = cost.model_cost(m, PLANS[plan]["models"][m], m in PLANS[plan]["think"], sm)["upper"]
 minutes = max(60, math.ceil(1.5 * up * 60 / 15) * 15)
 print(large if spec.gpu_min_gb >= 80 else small, f"{spec.mem_gb}G", f"{minutes // 60}:{minutes % 60:02d}:00")
 PY
@@ -101,14 +103,22 @@ active_for() {  # <stage> <model>: queued/running job ids of that stage and mode
 STAGE="${1:?stage: exec | smoke | chain | analysis | audit-export}"
 case "${STAGE}" in
   exec) make_exec; echo "${EXEC} at ${TAG} (${SHA:0:7})" ;;
-  smoke)
+  smoke|smoke9b)
+    # review finding 6: at most 0.3 GPU-h by the time limit, on an L40S (the card the main 7B-9B jobs mostly get).
+    # smoke = the four anchors (needed before any plan); smoke9b = Qwen3.5-9B with its thinking-on timing (needed
+    # before preferred/expanded plans are costed on measured rates; without it their 9B rates are defaults).
     make_exec
-    [[ ! -f "${ROOT}/smoke/SMOKE_DONE.json" ]] || { echo "smoke already ran"; exit 1; }
-    MODELS=$(PYTHONPATH="${EXEC}" "${PY}" -c "from wf.research.par.plans import SMOKE_MODELS; print(':'.join(SMOKE_MODELS))")
-    [[ -z "$(active_for smoke "${MODELS}")" ]] || { echo "a smoke job is queued or running"; exit 1; }
-    id=$(PAR_PLAN=minimal sub smoke "${MODELS}" -p ice-gpu --gres=gpu:1 --constraint="${SMALL}" --mem=64G \
-         -t 1:00:00 "${EXEC}/pace/research/PAR_gpu.sbatch") || { echo "smoke submission failed"; exit 1; }
-    echo "smoke job ${id} (models ${MODELS})" ;;
+    if [[ "${STAGE}" == smoke ]]; then
+      MODELS=$(PYTHONPATH="${EXEC}" "${PY}" -c "from wf.research.par.plans import SMOKE_MODELS; print(':'.join(SMOKE_MODELS))")
+      DONE_FILE="${ROOT}/smoke/SMOKE_DONE.json"; MEM=64G
+    else
+      MODELS=qwen3.5-9b; DONE_FILE="${ROOT}/smoke/SMOKE9B_DONE.json"; MEM=96G
+    fi
+    [[ ! -f "${DONE_FILE}" ]] || { echo "${STAGE} already ran"; exit 1; }
+    [[ -z "$(active_for smoke "${MODELS}")" ]] || { echo "a ${STAGE} job is queued or running"; exit 1; }
+    id=$(PAR_PLAN=minimal sub smoke "${MODELS}" -p ice-gpu --gres=gpu:1 --constraint=gpu-l40s --mem="${MEM}" \
+         -t 0:18:00 "${EXEC}/pace/research/PAR_gpu.sbatch") || { echo "smoke submission failed"; exit 1; }
+    echo "${STAGE} job ${id} (models ${MODELS})" ;;
   chain)
     make_exec
     PLAN="${PAR_PLAN:?set PAR_PLAN}"
@@ -118,32 +128,25 @@ case "${STAGE}" in
     fi
     MODELS=$(PYTHONPATH="${EXEC}" "${PY}" -c "from wf.research.par.plans import PLANS; print(' '.join(PLANS['${PLAN}']['models']))")
     THINKS=$(PYTHONPATH="${EXEC}" "${PY}" -c "from wf.research.par.plans import PLANS; print(' '.join(PLANS['${PLAN}']['think']))")
+    finished() {  # <model>: main DONE and, for the plan's reasoning models, the reasoning cell finished or refused
+      [[ -f "${ROOT}/scores/$1/DONE.json" ]] || return 1
+      [[ " ${THINKS} " == *" $1 "* ]] || return 0
+      [[ -f "${ROOT}/scores/$1/evaluation/think/DONE.json" ]] && return 0
+      grep -q '"competent": false' "${ROOT}/gates/$1-think.json" 2>/dev/null
+    }
     ids=()
     for m in ${MODELS}; do
       main_id=""
-      if [[ -f "${ROOT}/scores/${m}/DONE.json" ]]; then
-        echo "${m}: main DONE"
+      if finished "${m}"; then
+        echo "${m}: DONE"
       elif [[ -n "$(active_for main "${m}")" ]]; then
         echo "${m}: main job already queued or running: $(active_for main "${m}")"; ids+=($(active_for main "${m}"))
       else
-        read -r C MEM T < <(info "${m}" main)
+        read -r C MEM T < <(info "${m}")
         main_id=$(sub main "${m}" -p ice-gpu --gres=gpu:1 --constraint="${C}" --mem="${MEM}" -t "${T}" \
                   "${EXEC}/pace/research/PAR_gpu.sbatch") \
           || { [[ ${#ids[@]} -gt 0 ]] && scancel "${ids[@]}"; echo "submission for ${m} failed; cancelled ${ids[*]:-nothing}"; exit 1; }
         ids+=("${main_id}")
-      fi
-      if [[ " ${THINKS} " == *" ${m} "* ]]; then
-        if [[ -f "${ROOT}/scores/${m}/evaluation/think/DONE.json" || -n "$(active_for think "${m}")" ]] \
-           || grep -q '"competent": false' "${ROOT}/gates/${m}-think.json" 2>/dev/null; then
-          echo "${m}: reasoning cell DONE, active, or not competent on practice"
-        else
-          read -r C MEM T < <(info "${m}" think)
-          dep=(); [[ -n "${main_id}" ]] && dep=(--dependency=afterok:"${main_id}")
-          tid=$(sub think "${m}" -p ice-gpu --gres=gpu:1 --constraint="${C}" --mem="${MEM}" -t "${T}" ${dep[@]+"${dep[@]}"} \
-                "${EXEC}/pace/research/PAR_gpu.sbatch") \
-            || { scancel "${ids[@]}"; echo "reasoning submission for ${m} failed; cancelled ${ids[*]}"; exit 1; }
-          ids+=("${tid}")
-        fi
       fi
     done
     [[ ${#ids[@]} -gt 0 ]] || { echo "every model of ${PLAN} is DONE: run the analysis stage"; exit 0; }

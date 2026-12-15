@@ -13,11 +13,10 @@ Plain cells join the messages with wave B's plain-text rule (system text, then e
 space and its reply, then the query, blank lines between; no role labels, no template; `plain_text`) and tokenize with
 the tokenizer's own special tokens (BOS), as wave B did.
 
-Candidates follow the rule every RQ2-format number was read with (`LogoddsScorer`): chat, the candidate text tokenized
-alone without special tokens and appended to the prompt; plain, the same after one space. If a yes/no candidate is not
-one token that way in a plain cell, the joint rule is used instead (the tokens that "prompt + ' Yes'" adds after the
-prompt's own tokens, which must be a prefix) and the gate records it; if that is not one token either, the cell's R2
-is refused (not assessable, tokenization).
+Candidates: in chat cells the rule every RQ2-format number was read with (`LogoddsScorer`): the candidate text
+tokenized alone without special tokens and appended to the prompt. In plain cells (review finding 3) the joint rule:
+the tokens that prompt + " " + candidate adds after the prompt's own tokens, which must be unchanged (wave B's boundary
+check), so a SentencePiece tokenizer never scores a stray word-boundary token. The gate refuses R1 or R2 separately.
 """
 from __future__ import annotations
 
@@ -90,31 +89,38 @@ def prompt(tok: Any, spec: Spec, cell: Cell, messages: list[dict[str, str]], **e
     return ids, text
 
 
-def candidate(tok: Any, cell: Cell, text: str) -> list[int]:
-    s = (PLAIN_REPLY_SEPARATOR + text) if cell.fmt == "plain" else text
-    return _ids(tok(s, add_special_tokens=False))
+def candidate(tok: Any, cell: Cell, text: str, prompt_text: str | None = None) -> list[int]:
+    """A candidate's ids as scored after the prompt. Chat cells: RQ2's rule (the text tokenized alone, no special
+    tokens). Plain cells (review finding 3): the tokens that prompt + " " + text adds after the prompt's own tokens
+    (the joint rule), which must extend the prompt's tokens unchanged (nothing merges across the boundary)."""
+    if cell.fmt != "plain":
+        return _ids(tok(text, add_special_tokens=False))
+    if prompt_text is None:
+        raise ValueError("a plain-cell candidate needs its prompt text")
+    p = _ids(tok(prompt_text, add_special_tokens=True))
+    full = _ids(tok(prompt_text + PLAIN_REPLY_SEPARATOR + text, add_special_tokens=True))
+    if full[: len(p)] != p:
+        raise SystemExit(f"plain candidate {text[:30]!r}: the prompt's tokens change when the reply follows")
+    return full[len(p):]
 
 
 def yes_no(tok: Any, cell: Cell, prompt_text: str | None = None) -> dict:
-    """The yes/no candidates' ids for a cell: {"ids": (yes, no), "rule": "alone"|"joint"} or {"ids": None, ...}."""
-    a = (candidate(tok, cell, "Yes"), candidate(tok, cell, "No"))
+    """The yes/no candidates' ids for a cell: {"ids": (yes, no), "rule": ...} or {"ids": None, "rule": "refused"}."""
+    try:
+        a = (candidate(tok, cell, "Yes", prompt_text), candidate(tok, cell, "No", prompt_text))
+    except SystemExit as e:
+        return {"ids": None, "rule": "refused", "why": str(e)}
     if all(len(x) == 1 for x in a) and a[0] != a[1]:
-        return {"ids": (a[0][0], a[1][0]), "rule": "alone"}
-    if cell.fmt == "plain" and prompt_text is not None:
-        p = _ids(tok(prompt_text, add_special_tokens=True))
-        tails = []
-        for w in ("Yes", "No"):
-            full = _ids(tok(prompt_text + PLAIN_REPLY_SEPARATOR + w, add_special_tokens=True))
-            tails.append(full[len(p):] if full[: len(p)] == p else [])
-        if all(len(x) == 1 for x in tails) and tails[0] != tails[1]:
-            return {"ids": (tails[0][0], tails[1][0]), "rule": "joint"}
-    return {"ids": None, "rule": "refused", "alone": [list(x) for x in a]}
+        return {"ids": (a[0][0], a[1][0]), "rule": "joint" if cell.fmt == "plain" else "alone"}
+    return {"ids": None, "rule": "refused", "why": f"not single distinct tokens: {[list(x) for x in a]}"}
 
 
 def gate(tok: Any, spec: Spec, cell: Cell, prompts: list[tuple[str, str, list[dict]]], items: list[dict]) -> dict:
-    """The tokenization gate for one cell on every prompt of the given items: rendering checks, the R2 candidates (one
-    token each, identical on every prompt), non-empty R1 candidates, and the prompt lengths."""
-    problems: list[str] = []
+    """The tokenization gate for one cell on the given prompts, per readout (review finding 3: an R2 failure refuses
+    R2 only). Rendering (every prompt): the checks in `prompt`. R1: both replies non-empty, the prompt's tokens unchanged
+    when a reply follows (plain), and different first tokens for the two replies. R2: single, distinct yes/no tokens,
+    identical on every prompt. `ok` = rendering passed and at least one readout passed."""
+    problems: dict[str, list[str]] = {"render": [], "R1": [], "R2": []}
     yn_seen: set = set()
     rules: set = set()
     n_tok: list[int] = []
@@ -122,7 +128,7 @@ def gate(tok: Any, spec: Spec, cell: Cell, prompts: list[tuple[str, str, list[di
         try:
             ids, text = prompt(tok, spec, cell, msgs)
         except (SystemExit, ValueError) as e:
-            problems.append(f"{it['id']} {ln} {ro}: {e}")
+            problems["render"].append(f"{it['id']} {ln} {ro}: {e}")
             continue
         n_tok.append(len(ids))
         if ro == "yn":
@@ -130,16 +136,26 @@ def gate(tok: Any, spec: Spec, cell: Cell, prompts: list[tuple[str, str, list[di
             rules.add(c["rule"])
             yn_seen.add(c["ids"])
             if c["ids"] is None:
-                problems.append(f"{it['id']} {ln}: yes/no candidates are not single tokens: {c.get('alone')}")
+                problems["R2"].append(f"{it['id']} {ln}: {c.get('why')}")
         else:
-            for k in ("o_plus", "o_minus"):
-                if not candidate(tok, cell, it["candidates"][k]):
-                    problems.append(f"{it['id']}: empty candidate {k}")
+            try:
+                cp = candidate(tok, cell, it["candidates"]["o_plus"], text)
+                cm = candidate(tok, cell, it["candidates"]["o_minus"], text)
+            except SystemExit as e:
+                problems["R1"].append(f"{it['id']} {ln}: {e}")
+                continue
+            if not cp or not cm:
+                problems["R1"].append(f"{it['id']} {ln}: empty candidate")
+            elif cp[0] == cm[0]:
+                problems["R1"].append(f"{it['id']} {ln}: the two replies share their first token")
     if len(yn_seen) > 1:
-        problems.append(f"yes/no ids differ across prompts: {sorted(map(str, yn_seen))}")
+        problems["R2"].append(f"yes/no ids differ across prompts: {sorted(map(str, yn_seen))}")
     yn = sorted(x for x in yn_seen if x is not None)
-    return {"ok": not problems and bool(n_tok), "cell": cell.name, "n_prompts": len(prompts),
-            "problems": problems[:20], "n_problems": len(problems), "yes_no_ids": list(yn[0]) if yn else None,
+    render_ok = not problems["render"] and bool(n_tok)
+    r1_ok, r2_ok = render_ok and not problems["R1"], render_ok and not problems["R2"]
+    return {"ok": r1_ok or r2_ok, "render_ok": render_ok, "R1_ok": r1_ok, "R2_ok": r2_ok, "cell": cell.name,
+            "n_prompts": len(prompts), "problems": {k: v[:10] for k, v in problems.items()},
+            "n_problems": {k: len(v) for k, v in problems.items()}, "yes_no_ids": list(yn[0]) if yn else None,
             "yes_no_text": [tok.decode([x]) for x in yn[0]] if yn else None, "yes_no_rule": sorted(rules),
             "prompt_tokens_max": max(n_tok) if n_tok else None,
             "prompt_tokens_mean": round(sum(n_tok) / len(n_tok), 1) if n_tok else None}

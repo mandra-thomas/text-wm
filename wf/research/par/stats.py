@@ -5,8 +5,9 @@ import math
 
 import numpy as np
 
-B_DEFAULT = 4000
+B_DEFAULT = 20000   # review finding 10: the Bonferroni-adjusted tails need many draws (about 36 per tail at k = 14)
 SEED = 20261215
+_W: dict = {}
 
 
 def _groups(games: list[str]) -> tuple[np.ndarray, int]:
@@ -16,15 +17,18 @@ def _groups(games: list[str]) -> tuple[np.ndarray, int]:
 
 
 def cluster_draws(cols: dict[str, np.ndarray], games: list[str], B: int = B_DEFAULT, seed: int = SEED) -> np.ndarray:
-    """Per bootstrap draw (games resampled with replacement), the per-game sums of each column and of its square, and
-    the item counts: returns weights (B x n_games), so any statistic built from weighted sums can be evaluated."""
-    g, k = _groups(games)
-    rng = np.random.default_rng(seed)
-    picks = rng.integers(0, k, size=(B, k))
-    w = np.zeros((B, k))
-    for b in range(B):
-        np.add.at(w[b], picks[b], 1.0)
-    return w
+    """Bootstrap weights (B x n_games): how often each game is drawn when the games are resampled with replacement.
+    Any statistic built from per-game sums is then a matrix product. Cached per game count, B and seed (the draws
+    depend only on those), so every cell of a model shares the same draws."""
+    _, k = _groups(games)
+    key = (k, B, seed)
+    if key not in _W:
+        rng = np.random.default_rng(seed)
+        picks = rng.integers(0, k, size=(B, k))
+        w = np.zeros((B, k))
+        np.add.at(w, (np.repeat(np.arange(B), k), picks.ravel()), 1.0)
+        _W[key] = w
+    return _W[key]
 
 
 def summary(x: np.ndarray, games: list[str], alphas: tuple[float, ...] = (0.05,), B: int = B_DEFAULT,
@@ -73,7 +77,8 @@ def paired_ratio(x_cell: np.ndarray, x_ref: np.ndarray, games: list[str], B: int
     mx, my = (w @ Sx) / nb, (w @ Sy) / nb
     vx = np.maximum((w @ Sx2) / nb - mx ** 2, 1e-300)
     vy = np.maximum((w @ Sy2) / nb - my ** 2, 1e-300)
-    ratio = np.where(np.abs(my) > 1e-12, mx / my, np.nan)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        ratio = np.where(np.abs(my) > 1e-12, mx / my, np.nan)
     ddz = mx / np.sqrt(vx) - my / np.sqrt(vy)
     r = float(x.mean() / y.mean()) if abs(y.mean()) > 1e-12 else float("nan")
     return {"ratio_of_means": r, "ratio_ci": [float(np.nanpercentile(ratio, 2.5)), float(np.nanpercentile(ratio, 97.5))],

@@ -10,9 +10,10 @@
 # which sets -A, -q, -p, --constraint, --mem, -t, --nice, --deadline, --output and the variables below:
 #   PAR_EXEC   the immutable per-tag execution directory (a fresh clone at the tag; never a shared code/ checkout)
 #   PAR_ROOT   outputs (/storage/ice1/2/1/gmat3/research/PAR/runs)
-#   PAR_MODEL  one roster tag (main, think) or a colon-separated list (smoke)
+#   PAR_MODEL  one roster tag (main) or a colon-separated list (smoke)
+#   PAR_SHA    the commit the submit helper verified; the job refuses any other
 #   PAR_PLAN   minimal | preferred | expanded | expanded27
-#   PAR_STAGE  main | think | smoke
+#   PAR_STAGE  main (the reasoning cell of expanded plans runs at its end) | smoke
 # Every stage resumes from saved units; DONE.json markers are written atomically; the competence gate
 # (ROOT/gates/<model>.json) is written before any evaluation prompt is scored.
 set -euo pipefail
@@ -25,7 +26,8 @@ cd "${EXEC}"
 [[ "$(git describe --exact-match --tags HEAD)" == "$(basename "${EXEC}")" ]] || { echo "tag is not the directory name: refused"; exit 2; }
 git describe --exact-match --tags HEAD | grep -qE '^research-paperA-robustness-(frozen|deviation)-' \
   || { echo "not at a PAR freeze or deviation tag: refused"; exit 2; }
-[[ -z "$(git status --porcelain --untracked-files=no)" ]] || { echo "dirty execution directory: refused"; exit 2; }
+[[ -z "$(git status --porcelain --untracked-files=all)" ]] || { echo "dirty execution directory: refused"; exit 2; }
+[[ "$(git rev-parse HEAD)" == "${PAR_SHA:?}" ]] || { echo "execution directory is not at the submitted commit: refused"; exit 2; }
 module load anaconda3/2023.03 2>/dev/null || true
 export PATH=/storage/ice1/2/1/gmat3/envs/serve2/bin:${PATH}
 export PYTHONPATH="${EXEC}" PYTHONDONTWRITEBYTECODE=1
@@ -65,7 +67,8 @@ case "${STAGE}" in
       cleanup
     done
     python -m wf.research.par.cost --smoke "${ROOT}" --out "${ROOT}/smoke/cost.json" || rc=1
-    [[ ${rc} == 0 ]] && python - "${ROOT}/smoke/SMOKE_DONE.json" "$(git describe --exact-match --tags HEAD)" <<'PY'
+    MARK=SMOKE_DONE.json; [[ "${MODEL}" == qwen3.5-9b ]] && MARK=SMOKE9B_DONE.json
+    [[ ${rc} == 0 ]] && python - "${ROOT}/smoke/${MARK}" "$(git describe --exact-match --tags HEAD)" <<'PY'
 import json, os, sys, time
 p, tag = sys.argv[1], sys.argv[2]
 tmp = p + ".tmp"
@@ -77,9 +80,6 @@ PY
   main)
     weights "${MODEL}"
     python -m wf.research.par.score --model "${MODEL}" --plan "${PLAN}" --root "${ROOT}" --stage main ;;
-  think)
-    weights "${MODEL}"
-    python -m wf.research.par.score --model "${MODEL}" --plan "${PLAN}" --root "${ROOT}" --stage think ;;
   *) echo "unknown stage ${STAGE}"; exit 2 ;;
 esac
 echo "=== PAR ${STAGE} ${MODEL} END $(date) ==="

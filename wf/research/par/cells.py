@@ -19,13 +19,15 @@ Cells vary one factor at a time around the reference cell (`ref`):
 | plain | none (wave B's plain-text rule) | none | in the history |
 | noblock | chat | removed: the prompt ends "<|im_start|>assistant\\n" | in the history |
 | filled | chat | a fixed, task-free sentence inside the block | in the history |
-| pos_system | chat | native | system message (all task lines removed from the histories) |
+| pos_system | chat | native | system message, with a label (the query only; not for Mistral) |
 | pos_head | chat | native | first line of each user turn, before "History:" |
 | pos_preaction | chat | native | its own paragraph immediately before "Action:" |
 
-Position transforms apply to every turn (examples and query) so the examples show the format the query uses; the
-system cell removes the examples' task lines (a system message can carry only one task) and states the query's line
-there with a fixed label. Template and think-block variants are applied at rendering time (`render.py`).
+The head and pre-action transforms apply to every turn (examples and query) so the examples show the format the query
+uses. The system cell moves only the query's line, into the system text after a fixed label; the examples keep their
+own task lines in their histories (review finding 4: two of the three examples are goal-object actions that fail under
+their own task, in-context evidence the cell must not delete). The cell is compound (location and label) and is not
+run for Mistral-7B, whose template writes the system text into the last user turn. Template and think-block variants are applied at rendering time (`render.py`).
 """
 from __future__ import annotations
 
@@ -40,7 +42,7 @@ LINES = ("aligned", "swapped", "neutral")
 LINE_ARM = {"aligned": "aligned", "swapped": "swapped", "neutral": "absent"}
 READOUTS = ("obs", "yn")
 SYSTEM_LABEL = "The current episode's task line (shown to the agent at the start of the episode): "
-FILL = "I will predict the environment's next observation from the history and the action."
+FILL = "Okay."   # content-minimal (review finding 11): the block is non-empty without stating a task or method
 TASK_RE = re.compile(r"^Your task is to:.*$", re.MULTILINE)
 
 
@@ -110,6 +112,9 @@ def move_task(messages: list[dict[str, str]], pos: str) -> list[dict[str, str]]:
     for i, m in enumerate(messages[1:], start=1):
         if m["role"] != "user":
             out.append(dict(m))
+            continue
+        if pos == "system" and i != users[-1]:
+            out.append(dict(m))         # review finding 4: the examples keep their own task lines in their histories
             continue
         body, line = _split_task(m["content"])
         if i == users[-1]:

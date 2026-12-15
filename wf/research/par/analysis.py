@@ -10,17 +10,19 @@ the item effect is the aligned-minus-swapped log-odds, with the two lifts agains
 A readout's contrast is read only where the model's gate (ROOT/gates/<model>.json, written before any evaluation score)
 says that cell and readout are competent; elsewhere it is "not assessable" with the reason.
 
-Primary reading (per model, primary readouts R1 and R2 only). For each competent cell and readout:
+Primary reading (per model, on R1 and R2 separately; revised after review finding 1). Each competent cell-readout:
 - "kept": the game-clustered 95% interval of d_z lies above MARGIN_DZ (0.2);
-- "sign kept, margin not met": the 95% interval of the mean lies above zero, but d_z's does not clear the margin;
-- "reversed": the Bonferroni-adjusted interval of the mean (alpha 0.05 / k, k = the model's number of competent primary
-  cells x readouts) lies below zero;
-- "not detected": otherwise.
-The model reads "robust" if every competent primary cell-readout is "kept"; "sign robust, margin not met in some cells"
-if none is reversed or not detected but some miss the margin; "not robust: effect not detected in some cells" if any is
-not detected and none reversed; "not robust: reverses in some cells" if any is reversed; "not assessable" if fewer than
-MIN_CELLS competent primary cell-readouts exist or the reference cell is competent on neither primary readout. The
-"robust" reading is an intersection-union test (every cell must clear the margin at 95%), so it needs no adjustment.
+- "below margin": that interval lies below 0.2 (the effect is shown to be smaller than the margin);
+- "sign kept, margin not shown": the 95% interval of the mean lies above zero, d_z's interval straddles 0.2;
+- "reversed": the Bonferroni-adjusted interval of the mean (alpha 0.05 / k, k = the model's number of competent
+  primary cell-readouts) lies below zero;
+- "not shown": otherwise (the test did not reject; not evidence of absence).
+A readout is judged for format robustness only if the reference cell reads "kept" on it; otherwise it "carries no
+effect in the reference format" (a readout result, not a format result). A judged readout reads "robust (every
+competent cell above the margin)", "robustness not shown in some cells", "lost in some cells (below the margin)" or
+"reverses in some cells", and needs at least two other competent cells. The model's reading is the least favourable of
+its judged readouts, or "not assessable" if none is judged. "Robust" is an intersection-union test (every cell must
+clear the margin at its own 95% level) and says the effect stays above the margin, not that its size is unchanged.
 
 Secondary (descriptive): nats, probability shift, share of items moved toward success, the lifts, each cell's ratio
 to the reference cell's mean and its d_z difference (paired, same items), R1-first, the generated readout (reference
@@ -93,34 +95,60 @@ def cell_stats(tab: dict[str, tuple[float, float, float]], games: dict[str, str]
     return out
 
 
+CELL_ORDER = ("reversed", "below margin", "not shown", "sign kept, margin not shown", "kept")
+
+
 def classify_cell(st: dict, k_adj: int) -> str:
+    """One competent primary cell-readout (review finding 1: "not shown" means the test did not reject, not absence)."""
     d = st["effect"]
     adj = d.get(f"ci_{0.05 / k_adj:.5f}", d["ci"]) if k_adj > 1 else d["ci"]
     if adj["mean"][1] < 0:
         return "reversed"
     if d["ci"]["d_z"][0] > MARGIN_DZ:
         return "kept"
+    if d["ci"]["d_z"][1] < MARGIN_DZ:
+        return "below margin"
     if d["ci"]["mean"][0] > 0:
-        return "sign kept, margin not met"
-    return "not detected"
+        return "sign kept, margin not shown"
+    return "not shown"
 
 
-def model_reading(cells: dict[str, dict], ref_competent: bool) -> dict:
-    labels = {f"{c}/{r}": v["reading"] for c, rr in cells.items() for r, v in rr.items()
-              if r in PRIMARY and "reading" in v}
-    if len(labels) < MIN_CELLS or not ref_competent:
-        return {"reading": "not assessable", "why": f"{len(labels)} competent primary cell-readouts; reference "
-                                                    f"competent: {ref_competent}", "cells": labels}
-    vals = set(labels.values())
+READOUT_ORDER = ("reverses in some cells", "lost in some cells (below the margin)", "robustness not shown in some cells",
+                 "robust (every competent cell above the margin)")
+
+
+def readout_reading(cells: dict[str, dict], readout: str) -> dict:
+    """Robustness on one primary readout, judged only if the reference cell carries the effect there (review
+    finding 1): a readout without the effect in the reference format says nothing about format."""
+    ref = cells.get("ref", {}).get(readout, {})
+    if ref.get("status") != "read":
+        return {"reading": "not assessable (reference cell not competent)"}
+    if ref["reading"] != "kept":
+        return {"reading": "readout carries no effect in the reference format", "reference": ref["reading"]}
+    others = {c: rr[readout]["reading"] for c, rr in cells.items()
+              if c != "ref" and rr.get(readout, {}).get("status") == "read"}
+    if len(others) < MIN_CELLS - 1:
+        return {"reading": "not assessable (fewer than two other competent cells)", "cells": others}
+    vals = set(others.values())
     if "reversed" in vals:
-        r = "not robust: reverses in some cells"
-    elif "not detected" in vals:
-        r = "not robust: effect not detected in some cells"
-    elif "sign kept, margin not met" in vals:
-        r = "sign robust, margin not met in some cells"
+        r = READOUT_ORDER[0]
+    elif "below margin" in vals:
+        r = READOUT_ORDER[1]
+    elif vals - {"kept"}:
+        r = READOUT_ORDER[2]
     else:
-        r = "robust"
-    return {"reading": r, "cells": labels, "k": len(labels)}
+        r = READOUT_ORDER[3]
+    return {"reading": r, "cells": others}
+
+
+def model_reading(cells: dict[str, dict]) -> dict:
+    """Per model: each primary readout's reading, and the model's reading = the least favourable among readouts whose
+    reference cell carries the effect ("not assessable" if none does)."""
+    per = {r: readout_reading(cells, r) for r in PRIMARY}
+    judged = [v["reading"] for v in per.values() if v["reading"] in READOUT_ORDER]
+    if not judged:
+        return {"reading": "not assessable", "per_readout": per}
+    return {"reading": min(judged, key=READOUT_ORDER.index), "per_readout": per}
 
 
 # ----------------------------------------------------------------------------- generated readout
@@ -185,6 +213,11 @@ def implementation_check(model: str, recs: list[dict], ids: list[str], rq2: dict
 # ----------------------------------------------------------------------------- the reasoning cell
 
 def think_stats(root: Path, model: str, ref_recs: list[dict], games: dict[str, str]) -> dict:
+    """The reasoning cell against the same items' thinking-off reference cell (descriptive). Units with an invalid
+    trace are left out and counted; the share of saturated scores (|L| > 10) is reported beside each d_z, because a
+    trace that states its answer saturates R2 (review finding 16)."""
+    from wf.research.par.think import THINK_TRUNC_MAX, valid_records
+
     d = P.think_dir(root, model, "evaluation")
     g = root / "gates" / f"{model}-think.json"
     if not g.exists():
@@ -194,19 +227,27 @@ def think_stats(root: Path, model: str, ref_recs: list[dict], games: dict[str, s
         return {"status": "not assessable (practice competence or truncation)", "gate": gate}
     if not (d / "DONE.json").exists():
         return {"status": "unfinished", "gate": gate}
-    on = read_jsonl(d / "scores.jsonl")
+    on_all = read_jsonl(d / "scores.jsonl")
+    on = valid_records(on_all)
+    bad = [v["truncated"] or v.get("invalid", False) for r in on_all for v in r["scores"].values()]
+    share_bad = float(np.mean(bad)) if bad else None
+    if share_bad is not None and share_bad > THINK_TRUNC_MAX:
+        return {"status": "not assessable (evaluation traces truncated or invalid)", "share": share_bad}
     ids = [r["item"] for r in on]
     t_on = item_table(on, "R2", ids)
     t_off = item_table(ref_recs, "R2", ids)
     common = sorted(set(t_on) & set(t_off))
+    if len(common) < 10:
+        return {"status": "not assessable (too few valid items)", "n_items": len(common)}
     gg = [games[i] for i in common]
     x_on = np.array([t_on[i][0] - t_on[i][1] for i in common])
     x_off = np.array([t_off[i][0] - t_off[i][1] for i in common])
-    tr = [v["truncated"] for r in on for v in r["scores"].values()]
-    return {"status": "read (descriptive)", "gate": gate, "n_items": len(common),
+    sat = lambda t: float(np.mean([abs(v) > 10 for i in common for v in t[i]]))
+    return {"status": "read (descriptive)", "gate": gate, "n_items": len(common), "n_invalid_units": len(on_all) - len(on),
             "thinking_on": cell_stats({i: t_on[i] for i in common}, games, 1),
             "thinking_off_same_items": cell_stats({i: t_off[i] for i in common}, games, 1),
-            "on_vs_off": S.paired_ratio(x_on, x_off, gg), "share_truncated": float(np.mean(tr)) if tr else None}
+            "on_vs_off": S.paired_ratio(x_on, x_off, gg), "share_truncated_or_invalid": share_bad,
+            "share_saturated": {"thinking_on": sat(t_on), "thinking_off": sat(t_off)}}
 
 
 # ----------------------------------------------------------------------------- per model
@@ -260,8 +301,7 @@ def analyse_model(root: Path, plan: str, model: str, games: dict[str, str], rq2:
                                                     np.array([ref_tabs[r][i][0] - ref_tabs[r][i][1] for i in common]),
                                                     [games[i] for i in common])
             out_cells[c][r] = st
-    ref_comp = any(gate["cells"]["ref"]["readouts"][r]["competent"] for r in PRIMARY) and "ref" in recs_by_cell
-    res = {"status": "analysed", "cells": out_cells, "primary": model_reading(out_cells, ref_comp),
+    res = {"status": "analysed", "cells": out_cells, "primary": model_reading(out_cells),
            "gate_evaluate": gate["evaluate"]}
     gd = P.gen_dir(root, model, "evaluation")
     cert = root / "audit" / "certified.json"

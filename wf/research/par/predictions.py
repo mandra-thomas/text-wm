@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 PREDICTIONS_FILE = Path(__file__).resolve().parents[3] / "notes" / "research" / "paperA_robustness_predictions.md"
-PREDICTIONS_SHA256 = "9689aa33a317904f90403dc5a82949eed679350105dc562dd905cc2bbe377f65"
+PREDICTIONS_SHA256 = "26eb12355fd1002aad16f6b603c64f2ea22321a23c0483fbd7ab4651e169e2db"
 NA = "not assessable"
 ANCHORS = ("qwen3-8b", "llama3.1-8b", "mistral-7b-v0.3", "olmo2-7b-instruct")
 
@@ -71,8 +71,8 @@ def p6(m):
                 c = _cell(m, x, cell, r)
                 if _read(c) and c["reading"] == "reversed":
                     rev = True
-        c = _cell(m, x, "pos_preaction", "R1")
-        if _read(c) and "vs_reference" in c:
+        ref, c = _cell(m, x, "ref", "R1"), _cell(m, x, "pos_preaction", "R1")
+        if _read(ref) and ref["reading"] == "kept" and _read(c) and "vs_reference" in c:   # review finding 15
             n += 1
             above += c["vs_reference"]["ratio_of_means"] > 1.0
     if n < 3:
@@ -104,15 +104,16 @@ def p9(m):
     reads = {x: m["models"].get(x, {}).get("primary", {}).get("reading") for x in ANCHORS}
     if reads["qwen3-8b"] in (None, "not assessable"):
         return NA
-    ok = reads["qwen3-8b"] in ("robust", "sign robust, margin not met in some cells")
-    return ok and not any(v == "not robust: reverses in some cells" for v in reads.values())
+    ok = reads["qwen3-8b"] in ("robust (every competent cell above the margin)", "robustness not shown in some cells")
+    return ok and not any(v == "reverses in some cells" for v in reads.values())
 
 
 def p10(m):
-    a, b = _cell(m, "qwen3.8-27b", "ref", "R2"), _cell(m, "qwen3.8-27b", "ref", "R1")
-    if not (_read(a) and _read(b)):
+    a = _cell(m, "qwen3.8-27b", "ref", "R2")
+    r1 = m["models"].get("qwen3.8-27b", {}).get("primary", {}).get("per_readout", {}).get("R1", {}).get("reading")
+    if not _read(a) or r1 is None or r1.startswith("not assessable"):
         return NA
-    return a["reading"] == "kept" and b["reading"] != "kept"
+    return a["reading"] == "kept" and r1 == "readout carries no effect in the reference format"
 
 
 def p11(m):

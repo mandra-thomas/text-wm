@@ -4,9 +4,13 @@ the practice stage and writes ROOT/gates/<model>.json atomically BEFORE any eval
 stage scores only cells with at least one competent primary readout, and the analysis reads a readout's contrast only
 where this file says it is competent.
 
-Rules (fixed before any score; wave A's competence gate, `families.COMPETENCE`, extended to each readout):
-- R2 (yes/no): AUC (successes against failures, neutral line) >= 0.70; argmax Yes on at most 95% of failures and on at
-  least 5% of successes; median P(Yes) + P(No) >= 0.5.
+Rules (fixed before any score; wave A's competence gate, `families.COMPETENCE`, extended to each readout). Review
+finding 2: every rule is computed on the action-matched practice items only, the practice failures (all take, move,
+heat, cool or clean, as every evaluation item) against the practice successes of those same action kinds, so that
+trivially successful actions (go, examine, close, use, inventory) cannot carry a cell through the gate; the full-set
+values are reported beside them.
+- R2 (yes/no): AUC (successes against failures, neutral line) >= 0.70; P(Yes) > P(No) on at most 95% of failures and
+  on at least 5% of successes; median P(Yes) + P(No) >= 0.5.
 - R1 (two-candidate): AUC >= 0.70; L > 0 on at most 95% of failures and on at least 5% of successes. The median
   first-token mass of the two candidates is reported (on-path diagnostic) but not required: R1 compares two whole
   replies.
@@ -64,8 +68,25 @@ def score_key(readout: str) -> str:
     return "neutral|yn" if readout == "R2" else "neutral|obs"
 
 
-def competence(records: list[dict], kinds: dict[str, str], readout: str) -> dict:
-    """The rule for one cell and readout from practice records ({"item", "scores": {"neutral|obs": ..., ...}})."""
+COVERED_VERBS = ("take", "move", "heat", "cool", "clean")
+MIN_MATCHED_SUCCESSES = 20
+
+
+def covered_ids(items: list[dict]) -> set[str]:
+    return {t["id"] for t in items if t["action"].split(" ", 1)[0] in COVERED_VERBS}
+
+
+def competence(records: list[dict], kinds: dict[str, str], readout: str, matched: set[str] | None = None) -> dict:
+    """The rule for one cell and readout from practice records ({"item", "scores": {"neutral|obs": ..., ...}}), on the
+    action-matched items `matched` (all items if None); the full-set values are added as a diagnostic."""
+    if matched is not None:
+        out = competence([r for r in records if r["item"] in matched], kinds, readout)
+        if out["n_successes"] < MIN_MATCHED_SUCCESSES:
+            out["competent"] = False
+            out["reason"] = f"fewer than {MIN_MATCHED_SUCCESSES} action-matched successes"
+        out["full_set_diagnostic"] = {k: v["value"] for k, v in competence(records, kinds, readout)["checks"].items()}
+        out["matched"] = True
+        return out
     f, s, mass = [], [], []
     for r in records:
         v = r["scores"].get(score_key(readout))
@@ -109,15 +130,23 @@ def gen_competence(gens: list[dict], kinds: dict[str, str]) -> dict:
             "n_failures": len(fail), "success_rate_successes": tpr, "success_rate_failures": 1 - tnr}
 
 
+TOK_KEY = {"R1": "R1_ok", "R1first": "R1_ok", "R2": "R2_ok"}
+
+
 def model_gate(model: str, cells: tuple[str, ...], practice: dict[str, list[dict]], gens: list[dict] | None,
-               kinds: dict[str, str], tok_gates: dict[str, dict]) -> dict:
-    """The machine-readable gate of one model: per cell, the tokenization gate and each readout's competence; which
-    cells are evaluated (tokenization passed and at least one primary readout competent)."""
-    out: dict = {"model": model, "rule": COMPETENCE, "cells": {}, "evaluate": []}
+               kinds: dict[str, str], tok_gates: dict[str, dict], matched: set[str] | None = None) -> dict:
+    """The machine-readable gate of one model: per cell, the tokenization gate and each readout's competence (a readout
+    whose tokenization failed is not competent); which cells are evaluated (at least one primary readout competent)."""
+    out: dict = {"model": model, "rule": COMPETENCE, "matched_verbs": COVERED_VERBS, "cells": {}, "evaluate": []}
     for c in cells:
         tg = tok_gates.get(c, {"ok": False, "problems": ["no tokenization gate"]})
         recs = practice.get(c, [])
-        rd = {r: competence(recs, kinds, r) for r in READOUTS} if tg.get("ok") else {}
+        rd = {}
+        for r in READOUTS:
+            if tg.get(TOK_KEY[r]):
+                rd[r] = competence(recs, kinds, r, matched)
+            else:
+                rd[r] = {"competent": False, "reason": "tokenization"}
         ok = bool(tg.get("ok")) and any(rd[r]["competent"] for r in PRIMARY)
         out["cells"][c] = {"tokenization_ok": bool(tg.get("ok")), "readouts": rd, "evaluate": ok}
         if ok:
@@ -142,7 +171,8 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     root = Path(a.root)
     cells = cells_of(a.plan, a.model)
-    kinds = {t["id"]: t["kind"] for t in I.load("practice")}
+    pitems = I.load("practice")
+    kinds = {t["id"]: t["kind"] for t in pitems}
     practice, tg = {}, {}
     for c in cells:
         d = P.unit_dir(root, a.model, "practice", c)
@@ -152,7 +182,7 @@ def main(argv=None) -> int:
         tg[c] = read_json(d / "tokenization_gate.json")
     gd = P.gen_dir(root, a.model, "practice")
     gens = read_jsonl(gd / "gens.jsonl") if (gd / "DONE.json").exists() else None
-    g = model_gate(a.model, cells, practice, gens, kinds, tg)
+    g = model_gate(a.model, cells, practice, gens, kinds, tg, covered_ids(pitems))
     g["plan"] = a.plan
     g["commit"] = a.commit
     write_atomic(P.gate_path(root, a.model), g)

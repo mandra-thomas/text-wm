@@ -1,6 +1,6 @@
 """PAR scoring on the GPU (design note, sections 3 to 5).
 
-    python -m wf.research.par.score --model TAG --plan PLAN --root ROOT --stage main|smoke|think
+    python -m wf.research.par.score --model TAG --plan PLAN --root ROOT --stage main|smoke
 
 `main` (one job per model): (1) practice partition, every cell of the plan, neutral line only, both readouts, plus the
 reference cell's greedy generations; (2) the competence gate (gate.py) written atomically to ROOT/gates/<model>.json;
@@ -9,11 +9,12 @@ reference cell's evaluation generations only if the generated readout passed its
 in one cell) is appended as it finishes; a rerun resumes; DONE.json per cell and partition is written atomically when
 every unit is saved; ROOT/scores/<model>/DONE.json when the whole plan for the model is finished.
 
-`smoke` (contrast-blind): tokenization gates for every cell on practice and evaluation prompts (rendering only), the
-neutral line of the first SMOKE_N practice items scored in every cell, SMOKE_GEN generations, and for Qwen3-8B two
-thinking-on traces (timing). No aligned or swapped prompt is ever scored. Writes ROOT/smoke/<model>/smoke.json.
+`smoke` (contrast-blind): tokenization gates for every cell on a few practice and evaluation prompts (rendering only),
+the neutral line of the first SMOKE_N practice items scored in every cell, SMOKE_GEN generations, one rendered neutral
+prompt per cell, and for Qwen3-8B and Qwen3.5-9B two thinking-on traces (timing). No aligned or swapped prompt is ever
+scored. Writes ROOT/smoke/<model>/smoke.json.
 
-`think` (expanded plan): the reasoning cell (think.py).
+The reasoning cell (expanded plans, think.py) runs at the end of the model's main job (one GPU job per model).
 
 Every sequence is scored alone and unpadded (batch size 1), bf16 weights, float32 log-softmax.
 """
@@ -109,10 +110,10 @@ class Engine:
         return torch.log_softmax(logits.float(), dim=-1)
 
     def r1(self, cell: Cc.Cell, msgs: list[dict], o_plus: str, o_minus: str) -> dict:
-        p, _ = R.prompt(self.tok, self.spec, cell, msgs)
+        p, ptext = R.prompt(self.tok, self.spec, cell, msgs)
         out: dict = {"n_tok": len(p)}
         for name, text in (("plus", o_plus), ("minus", o_minus)):
-            c = R.candidate(self.tok, cell, text)
+            c = R.candidate(self.tok, cell, text, ptext)
             lp = self._logprobs(p + c, len(c) + 1)     # positions P-1 .. P+len(c)-1; the first len(c) predict c
             vals = [lp[i, t].item() for i, t in enumerate(c)]
             if not all(math.isfinite(v) for v in vals):
@@ -167,9 +168,12 @@ class Engine:
 
 # ----------------------------------------------------------------------------- units
 
-def score_unit(eng: Engine, item: dict, cell: Cc.Cell, partition: str) -> dict:
+def score_unit(eng: Engine, item: dict, cell: Cc.Cell, partition: str, readouts: tuple[str, ...] = Cc.READOUTS) -> dict:
+    """Every prompt of one unit for the readouts the tokenization gate allowed ("obs" for R1, "yn" for R2)."""
     res = {}
     for ln, ro, msgs in Cc.unit_prompts(item, cell, partition):
+        if ro not in readouts:
+            continue
         if ro == "obs":
             res[f"{ln}|obs"] = eng.r1(cell, msgs, item["candidates"]["o_plus"], item["candidates"]["o_minus"])
         else:
@@ -177,13 +181,19 @@ def score_unit(eng: Engine, item: dict, cell: Cc.Cell, partition: str) -> dict:
     return res
 
 
-def tok_gate(eng: Engine, cell: Cc.Cell) -> dict:
-    """The tokenization gate on the first practice items (neutral) and the first evaluation items (all lines); prompts
-    are rendered, never scored."""
-    pr = I.load("practice")[:TOK_GATE_PRACTICE]
-    ev = I.load("evaluation")[:TOK_GATE_EVAL]
+def allowed(tg: dict) -> tuple[str, ...]:
+    return tuple(ro for ro, k in (("obs", "R1_ok"), ("yn", "R2_ok")) if tg.get(k))
+
+
+def tok_gate(eng: Engine, cell: Cc.Cell, parts: list[tuple[str, list[dict]]] | None = None) -> dict:
+    """The tokenization gate on every prompt of the given partitions (review finding 8; default: the smoke's subset,
+    the first practice items under the neutral line and the first evaluation items under all lines). Prompts are
+    rendered, never scored."""
+    if parts is None:
+        parts = [("practice", I.load("practice")[:TOK_GATE_PRACTICE]),
+                 ("evaluation", I.load("evaluation")[:TOK_GATE_EVAL])]
     prompts, owners = [], []
-    for part, its in (("practice", pr), ("evaluation", ev)):
+    for part, its in parts:
         for it in its:
             for ln, ro, m in Cc.unit_prompts(it, cell, part):
                 prompts.append((ln, ro, m))
@@ -212,7 +222,7 @@ def run_cell(eng: Engine, root: Path, cell: Cc.Cell, partition: str, its: list[d
         done = read_json(d / "DONE.json")
         if done.get("refused") or set(want) <= set(done["items"]):
             return done
-    tg = tok_gate(eng, cell)
+    tg = tok_gate(eng, cell, [(partition, its)])
     write_atomic(d / "tokenization_gate.json", tg)
     if not tg["ok"]:
         done = {"refused": True, "reason": "tokenization gate", "items": [], "commit": meta["commit"]}
@@ -229,7 +239,7 @@ def run_cell(eng: Engine, root: Path, cell: Cc.Cell, partition: str, its: list[d
                 raise SystemExit(f"{it['id']} {cell.name}: saved scores were made for different prompts")
             continue
         append_jsonl(sp, {"item": it["id"], "unit_hash": want[it["id"]], "kind": it["kind"],
-                          "scores": score_unit(eng, it, cell, partition)})
+                          "scores": score_unit(eng, it, cell, partition, allowed(tg))})
         n_new += 1
     append_jsonl(d / "timing.jsonl", {"s": round(time.time() - t0, 1), "units": n_new,
                                       "forwards": eng.n_forward - n0, "gpu": meta["gpu"],
@@ -316,6 +326,12 @@ def stage_main(eng: Engine, root: Path, plan: str, meta: dict) -> int:
     write_atomic(root / "scores" / tag / "DONE.json",
                  {"plan": plan, "model": tag, "commit": meta["commit"], "n_eval": len(ev),
                   "cells_evaluated": g["evaluate"], "generation": g["evaluate_generation"]})
+    from wf.research.par.plans import PLANS
+
+    if tag in PLANS[plan]["think"]:           # review finding 9: in the same job, after the main stages
+        from wf.research.par import think as T
+
+        T.stage_think(eng, root, plan, meta)
     return 0
 
 
@@ -331,16 +347,22 @@ def stage_smoke(eng: Engine, root: Path, meta: dict) -> int:
         if tg["ok"]:
             n0, t0 = eng.n_forward, time.time()
             for it in pr:
-                score_unit(eng, it, c, "practice")
+                score_unit(eng, it, c, "practice", allowed(tg))
             dt = time.time() - t0
             rec["forwards"] = eng.n_forward - n0
+            msgs = Cc.messages(pr[0], "neutral", "yn", c)
+            _, text = R.prompt(eng.tok, eng.spec, c, msgs)
+            rec["rendered_neutral_yn_head"] = text[:700]          # review finding 4: where the line lands
+            rec["rendered_neutral_yn_tail"] = text[-1400:]
+            ids, _ = R.prompt(eng.tok, eng.spec, c, msgs)
+            rec["first_token"] = eng.tok.decode(ids[:1])          # review finding 14: BOS in plain against chat
             rec["s_per_forward"] = round(dt / max(1, rec["forwards"]), 4)
         out["cells"][name] = rec
     t0 = time.time()
     gens = [eng.generate(Cc.CELLS["ref"], Cc.messages(it, "neutral", "obs", Cc.CELLS["ref"])) for it in pr[:SMOKE_GEN]]
     out["s_per_generation"] = round((time.time() - t0) / max(1, len(gens)), 3)
     out["gen_tokens_mean"] = round(sum(g["n_new"] for g in gens) / max(1, len(gens)), 1)
-    if tag == "qwen3-8b":           # thinking-on trace timing (a proxy for the reasoning cell's rate), neutral line
+    if tag in ("qwen3-8b", "qwen3.5-9b"):   # thinking-on trace timing (the reasoning cell's rate), neutral line
         from wf.research.par import think as T
 
         out["think_timing"] = T.timing_probe(eng, pr[:2])
@@ -354,7 +376,7 @@ def main(argv=None) -> int:
     ap.add_argument("--model", required=True, choices=sorted(ROSTER))
     ap.add_argument("--plan", required=True)
     ap.add_argument("--root", required=True)
-    ap.add_argument("--stage", default="main", choices=("main", "smoke", "think"))
+    ap.add_argument("--stage", default="main", choices=("main", "smoke"))
     a = ap.parse_args(argv)
     spec = ROSTER[a.model]
     root = Path(a.root)
@@ -375,10 +397,6 @@ def main(argv=None) -> int:
     if a.stage == "smoke":
         return stage_smoke(eng, root, meta)
     check_meta(root / "scores" / spec.tag / "run_meta.json", meta)
-    if a.stage == "think":
-        from wf.research.par import think as T
-
-        return T.stage_think(eng, root, a.plan, meta)
     return stage_main(eng, root, a.plan, meta)
 
 

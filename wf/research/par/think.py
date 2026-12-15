@@ -31,9 +31,13 @@ THINK_TRUNC_MAX = 0.20
 
 
 def practice_items() -> list[dict]:
+    """The first THINK_PRACTICE failures and action-matched successes of the practice order (review finding 2)."""
+    from wf.research.par.gate import covered_ids
+
     pr = I.load("practice")
+    cov = covered_ids(pr)
     return ([t for t in pr if t["kind"] == "failure"][:THINK_PRACTICE]
-            + [t for t in pr if t["kind"] == "success"][:THINK_PRACTICE])
+            + [t for t in pr if t["kind"] == "success" and t["id"] in cov][:THINK_PRACTICE])
 
 
 def unit_hash(item: dict, partition: str) -> str:
@@ -61,14 +65,18 @@ def reason_and_score(eng, item: dict, line: str) -> dict:
     msgs = Cc.messages(item, line, "yn", cell)
     think_end = eng.tok.convert_tokens_to_ids("</think>")
     p = _on_prompt(eng, msgs)
-    gen = eng.generate_ids(p, THINK_MAX, [think_end, *eng.eos()])
+    eos = eng.eos()
+    gen = eng.generate_ids(p, THINK_MAX, [think_end, *eos])
+    if think_end not in gen and gen and gen[-1] in eos:   # review finding 16: ended without closing the block
+        return {"invalid": True, "n_reason": len(gen), "truncated": False,
+                "reasoning": eng.tok.decode(gen, skip_special_tokens=False)[-3000:]}
     trunc = think_end not in gen
     body = gen[: gen.index(think_end) + 1] if not trunc else gen + [think_end]
     _, text = R.prompt(eng.tok, eng.spec, cell, msgs)
     y, n = eng.yn_ids(cell, text)
     lp = eng._logprobs(p + body + _tail(eng, msgs, think_end), 1)[-1]
     top = int(lp.argmax().item())
-    return {"lp_yes": round(lp[y].item(), 6), "lp_no": round(lp[n].item(), 6), "top": top,
+    return {"invalid": False, "lp_yes": round(lp[y].item(), 6), "lp_no": round(lp[n].item(), 6), "top": top,
             "lp_top": round(lp[top].item(), 6), "n_reason": len(body), "truncated": trunc,
             "reasoning": eng.tok.decode(body, skip_special_tokens=False)[-3000:]}
 
@@ -101,15 +109,22 @@ def run_part(eng, root: Path, partition: str, its: list[dict], lines: tuple[str,
     return done
 
 
+def valid_records(recs: list[dict]) -> list[dict]:
+    """Records with every prompt valid (a trace that ended without closing its block has no score)."""
+    return [r for r in recs if not any(v.get("invalid") for v in r["scores"].values())]
+
+
 def practice_gate(recs: list[dict]) -> dict:
+    """R2's competence rule on the valid practice units, and at most THINK_TRUNC_MAX truncated or invalid traces."""
     from wf.research.par import gate as G
 
     kinds = {r["item"]: r["kind"] for r in recs}
-    comp = G.competence(recs, kinds, "R2")
-    tr = [v["truncated"] for r in recs for v in r["scores"].values()]
-    share = sum(tr) / len(tr) if tr else float("nan")
+    ok_recs = valid_records(recs)
+    comp = G.competence(ok_recs, kinds, "R2")
+    bad = [v["truncated"] or v.get("invalid", False) for r in recs for v in r["scores"].values()]
+    share = sum(bad) / len(bad) if bad else float("nan")
     ok = comp["competent"] and share <= THINK_TRUNC_MAX
-    return {"competent": ok, "R2": comp, "share_truncated": share, "truncation_max": THINK_TRUNC_MAX}
+    return {"competent": ok, "R2": comp, "share_truncated_or_invalid": share, "max": THINK_TRUNC_MAX}
 
 
 def stage_think(eng, root: Path, plan: str, meta: dict) -> int:
@@ -119,7 +134,7 @@ def stage_think(eng, root: Path, plan: str, meta: dict) -> int:
     if tag not in PLANS[plan]["think"]:
         raise SystemExit(f"the reasoning cell is not part of plan {plan} for {tag}: refused")
     if not (root / "scores" / tag / "DONE.json").exists():
-        raise SystemExit(f"{tag}'s main job is not finished (the reasoning cell is read against its reference cell)")
+        raise SystemExit(f"{tag}'s main stages are not finished (the reasoning cell is read against its reference cell)")
     run_part(eng, root, "practice", practice_items(), ("neutral",), meta)
     gp = root / "gates" / f"{tag}-think.json"
     if not gp.exists():

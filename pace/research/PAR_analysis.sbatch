@@ -19,7 +19,8 @@ cd "${EXEC}"
 [[ "$(git describe --exact-match --tags HEAD)" == "$(basename "${EXEC}")" ]] || { echo "tag is not the directory name: refused"; exit 2; }
 git describe --exact-match --tags HEAD | grep -qE '^research-paperA-robustness-(frozen|deviation)-' \
   || { echo "not at a PAR freeze or deviation tag: refused"; exit 2; }
-[[ -z "$(git status --porcelain --untracked-files=no)" ]] || { echo "dirty execution directory: refused"; exit 2; }
+[[ -z "$(git status --porcelain --untracked-files=all)" ]] || { echo "dirty execution directory: refused"; exit 2; }
+[[ "$(git rev-parse HEAD)" == "${PAR_SHA:?}" ]] || { echo "execution directory is not at the submitted commit: refused"; exit 2; }
 module load anaconda3/2023.03 2>/dev/null || true
 export PATH=/storage/ice1/2/1/gmat3/envs/serve2/bin:${PATH} PYTHONPATH="${EXEC}" PYTHONDONTWRITEBYTECODE=1
 python -m wf.research.par.items --check

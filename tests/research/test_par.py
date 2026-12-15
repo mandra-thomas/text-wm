@@ -66,7 +66,10 @@ def test_positions_keep_every_other_line(cell):
                 assert strip(b["content"]) == strip(m["content"])
                 if m["role"] == "user":
                     n = len(_task_lines(m["content"]))
-                    assert n == (0 if cell == "pos_system" else 1)
+                    is_query = m is moved[-1]
+                    assert n == (0 if cell == "pos_system" and is_query else 1)
+                    if cell == "pos_system" and not is_query:        # review finding 4: examples unchanged
+                        assert m == b
                     if cell == "pos_head":
                         assert m["content"].startswith("Your task is to:")
                     if cell == "pos_preaction":
@@ -159,7 +162,9 @@ def test_plain_format_and_candidates():
     assert "<|im_start|>" not in text and text.startswith(_msgs()[0]["content"])
     assert "\n\nNext observation: You pick up the spraybottle 1 from the cabinet 1.\n\n" in text
     assert text.endswith("Next observation:") and ids[0] == tok.vocab["<bos>"]
-    assert R.candidate(tok, Cc.CELLS["plain"], "Yes") == [tok.vocab[" Yes"]]
+    assert R.candidate(tok, Cc.CELLS["plain"], "Yes", text) == [tok.vocab[" Yes"]]
+    with pytest.raises(ValueError):
+        R.candidate(tok, Cc.CELLS["plain"], "Yes")
     assert R.yes_no(tok, Cc.CELLS["ref"])["rule"] == "alone"
 
 
@@ -211,9 +216,32 @@ def test_competence_rules():
 def test_model_gate_evaluates_only_competent_cells():
     good, kinds = _practice()
     bad, _ = _practice(sep=0.0)
-    g = G.model_gate("m", ("ref", "plain", "pos_head"), {"ref": good, "plain": bad, "pos_head": good}, None, kinds,
-                     {"ref": {"ok": True}, "plain": {"ok": True}, "pos_head": {"ok": False}})
-    assert g["evaluate"] == ["ref"] and g["evaluate_generation"] is False
+    ok = {"ok": True, "R1_ok": True, "R2_ok": True}
+    g = G.model_gate("m", ("ref", "plain", "pos_head", "pos_system"),
+                     {"ref": good, "plain": bad, "pos_head": good, "pos_system": good}, None, kinds,
+                     {"ref": ok, "plain": ok, "pos_head": {"ok": False}, "pos_system": {"ok": True, "R1_ok": True,
+                                                                                         "R2_ok": False}})
+    assert g["evaluate"] == ["ref", "pos_system"] and g["evaluate_generation"] is False
+    assert g["cells"]["pos_system"]["readouts"]["R2"] == {"competent": False, "reason": "tokenization"}
+    assert g["cells"]["pos_system"]["readouts"]["R1"]["competent"]
+
+
+def test_competence_uses_action_matched_items():
+    """Review finding 2: trivially successful actions cannot carry a cell through the gate."""
+    pr = I.load("practice")
+    cov = G.covered_ids(pr)
+    kinds = {t["id"]: t["kind"] for t in pr}
+    recs = []
+    rng = np.random.default_rng(3)
+    for t in pr:
+        trivial = t["kind"] == "success" and t["id"] not in cov
+        L = 5.0 if trivial else rng.normal()                # at chance on the matched actions
+        v = _prec(L, t["kind"])
+        recs.append({"item": t["id"], "kind": t["kind"], "scores": {"neutral|obs": v, "neutral|yn": v}})
+    full = G.competence(recs, kinds, "R2")
+    matched = G.competence(recs, kinds, "R2", cov)
+    assert full["checks"]["auc"]["value"] > matched["checks"]["auc"]["value"]
+    assert not matched["competent"] and matched["n_successes"] == 37
 
 
 def test_generation_competence():
@@ -278,14 +306,15 @@ def test_analysis_readings(tmp_path):
     _write_model(tmp_path, "olmo2-7b-instruct", {"plain": 0.0}, incompetent=("pos_system",))
     r = {m: A.analyse_model(tmp_path, "minimal", m, games, None) for m in ("llama3.1-8b", "mistral-7b-v0.3",
                                                                           "olmo2-7b-instruct", "qwen3-8b")}
-    assert r["llama3.1-8b"]["primary"]["reading"] == "robust"
+    assert r["llama3.1-8b"]["primary"]["reading"] == "robust (every competent cell above the margin)"
     assert r["llama3.1-8b"]["cells"]["plain"]["R1"]["vs_reference"]["ratio_of_means"] == pytest.approx(1.0, abs=0.35)
-    assert r["mistral-7b-v0.3"]["primary"]["reading"] == "not robust: reverses in some cells"
+    assert r["mistral-7b-v0.3"]["primary"]["reading"] == "reverses in some cells"
     assert r["mistral-7b-v0.3"]["cells"]["pos_head"]["R2"]["reading"] == "reversed"
     o = r["olmo2-7b-instruct"]
     assert o["cells"]["pos_system"]["R1"]["status"] == "not assessable (competence)"
-    assert "pos_system/R1" not in o["primary"]["cells"]
-    assert o["primary"]["reading"] == "not robust: effect not detected in some cells"
+    assert "pos_system" not in o["primary"]["per_readout"]["R1"]["cells"]
+    assert o["cells"]["plain"]["R1"]["reading"] in ("not shown", "below margin")
+    assert o["primary"]["reading"] in ("robustness not shown in some cells", "lost in some cells (below the margin)")
     assert r["qwen3-8b"]["status"].startswith("not run")
     assert o["generated"]["status"].startswith("not assessable")
 
@@ -363,3 +392,90 @@ def test_predictions_hash_and_scoring(tmp_path):
     assert s["status"] == "scored", s
     assert set(s["predictions"]) == set(PR.CHECKS)
     assert s["predictions"]["P1"] == PR.NA and s["predictions"]["P9"] == PR.NA
+
+
+def test_reference_without_effect_is_a_readout_result(tmp_path):
+    """Review finding 1: a readout with no effect in the reference format is not read as a format effect."""
+    games = {t["id"]: t["game_id"] for t in I.load("evaluation")}
+    _write_model(tmp_path, "llama3.1-8b", {"ref": 0.0})
+    r = A.analyse_model(tmp_path, "minimal", "llama3.1-8b", games, None)
+    per = r["primary"]["per_readout"]
+    assert per["R1"]["reading"] == "readout carries no effect in the reference format"
+    assert r["primary"]["reading"] == "not assessable"
+
+
+def test_plain_gate_refuses_r1_only_when_replies_share_first_token():
+    tok, spec = FakeTok(), ROSTER["qwen3-8b"]
+    it = dict(I.load("evaluation")[0])
+    it["candidates"] = {"o_plus": "Nothing happens at all.", "o_minus": "Nothing happens."}
+    prompts = [(ln, ro, m) for ln, ro, m in Cc.unit_prompts(it, Cc.CELLS["plain"], "evaluation")]
+    g = R.gate(tok, spec, Cc.CELLS["plain"], prompts, [it] * len(prompts))
+    assert g["ok"] and g["R2_ok"] and not g["R1_ok"]
+
+
+def test_mistral_has_no_system_cell():
+    assert "pos_system" not in PLANS["minimal"]["models"]["mistral-7b-v0.3"]
+
+
+def test_reasoning_practice_gate_counts_invalid_traces():
+    from wf.research.par import think as T
+
+    recs, _ = _practice()
+    recs = [{**r, "scores": {"neutral|yn": {**r["scores"]["neutral|yn"], "truncated": False, "invalid": False}}}
+            for r in recs]
+    assert T.practice_gate(recs)["competent"]
+    bad = [{**r, "scores": {"neutral|yn": {"invalid": True, "truncated": False}}} if i % 3 == 1 else r
+           for i, r in enumerate(recs)]
+    g = T.practice_gate(bad)
+    assert not g["competent"] and g["share_truncated_or_invalid"] > T.THINK_TRUNC_MAX
+    assert len(T.valid_records(bad)) == len(recs) - 20
+    assert all(t["action"].split()[0] in G.COVERED_VERBS for t in T.practice_items())
+
+
+class FakeEngine:
+    """score.Engine with the model replaced by fixed log-probabilities (numpy), for the stage logic on CPU."""
+
+    def __new__(cls, tok):
+        from wf.research.par import score as SC
+
+        class _E(SC.Engine):
+            def _logprobs(self, ids, keep):
+                self.n_forward += 1
+                lp = np.full((keep, 6000), -9.0)
+                lp[:, (len(ids) * 7) % 6000] = -0.5
+                return lp
+
+            def generate_ids(self, ids, max_new, stop):
+                return tok("Nothing happens.")["input_ids"] + [0]
+
+        return _E(ROSTER["qwen3-8b"], tok, None)
+
+
+def test_stage_main_end_to_end_with_fake_model(tmp_path, monkeypatch):
+    from wf.research.par import score as SC
+
+    monkeypatch.setitem(SC.N_EVAL, "qwen3-8b", 12)
+    monkeypatch.setattr(G, "competence", lambda recs, kinds, r, matched=None: {"competent": True, "n": len(recs)})
+    real_gen = G.gen_competence
+    assert not real_gen([{"item": t["id"], "cls": "failure", "covered": True} for t in I.load("practice")],
+                        {t["id"]: t["kind"] for t in I.load("practice")})["competent"]   # always "Nothing happens"
+    monkeypatch.setattr(G, "gen_competence", lambda gens, kinds: {"competent": True})
+    eng = FakeEngine(FakeTok())
+    meta = {"commit": "c0", "gpu": "cpu"}
+    assert SC.stage_main(eng, tmp_path, "minimal", meta) == 0
+    g = json.loads(P.gate_path(tmp_path, "qwen3-8b").read_text())
+    assert g["evaluate"] == list(PLANS["minimal"]["models"]["qwen3-8b"]) and g["commit"] == "c0"
+    for c in g["evaluate"]:
+        done = json.loads((P.unit_dir(tmp_path, "qwen3-8b", "evaluation", c) / "DONE.json").read_text())
+        assert done["n_items"] == 12
+        rec = json.loads((P.unit_dir(tmp_path, "qwen3-8b", "evaluation", c) / "scores.jsonl").read_text().splitlines()[0])
+        assert set(rec["scores"]) == {f"{ln}|{ro}" for ln in Cc.LINES for ro in Cc.READOUTS}
+    gens = (P.gen_dir(tmp_path, "qwen3-8b", "evaluation") / "gens.jsonl").read_text().splitlines()
+    assert len(gens) == 36 and json.loads(gens[0])["cls"] == "failure"
+    n0 = eng.n_forward
+    assert SC.stage_main(eng, tmp_path, "minimal", meta) == 0          # resume: nothing rescored
+    assert eng.n_forward == n0
+    games = {t["id"]: t["game_id"] for t in I.load("evaluation")}
+    monkeypatch.setitem(N_EVAL, "qwen3-8b", 12)
+    r = A.analyse_model(tmp_path, "minimal", "qwen3-8b", games, None)
+    assert r["status"] == "analysed" and r["cells"]["ref"]["R1"]["status"] == "read"

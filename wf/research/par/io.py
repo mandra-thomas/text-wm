@@ -63,12 +63,15 @@ def file_sha(path: Path) -> str:
 
 
 def git_state(cwd: str | None = None) -> dict:
+    """Commit, tag and cleanliness of the checkout; a failing git command raises (review finding 13: a failure must
+    never read as clean). Clean = no change to tracked files and no untracked file anywhere in the tree."""
     def run(*a: str) -> str:
-        try:
-            return subprocess.run(["git", *a], capture_output=True, text=True, check=True, cwd=cwd).stdout.strip()
-        except Exception:  # noqa: BLE001 - outside a checkout
-            return ""
-    return {"commit": run("rev-parse", "HEAD"),
-            "clean": run("status", "--porcelain", "--untracked-files=normal", "--", "wf", "pace", "scripts") == ""
-            and run("status", "--porcelain", "--untracked-files=no") == "",
+        r = subprocess.run(["git", *a], capture_output=True, text=True, cwd=cwd)
+        if r.returncode != 0 and a[0] != "describe":
+            raise SystemExit(f"git {' '.join(a)} failed: {r.stderr.strip()[:200]}")
+        return r.stdout.strip()
+    commit = run("rev-parse", "HEAD")
+    if not commit:
+        raise SystemExit("no git commit: refused")
+    return {"commit": commit, "clean": run("status", "--porcelain", "--untracked-files=all") == "",
             "tag": run("describe", "--tags", "--exact-match", "HEAD")}
