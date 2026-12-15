@@ -1,0 +1,265 @@
+{
+ "level": 0.9875,
+ "seeds": 1000,
+ "all_ok": true,
+ "cases": {
+  "noise": {
+   "readings": {
+    "loop": {
+     "mean": 0.767544809160204,
+     "lo": 0.7061763918973593,
+     "hi": 0.8289132264230487,
+     "n": 1000,
+     "sd": 0.7755617121279874,
+     "reading": "positive"
+    },
+    "selection": {
+     "mean": 0.03866910030426272,
+     "lo": -0.05047833692891484,
+     "hi": 0.12781653753744027,
+     "n": 1000,
+     "sd": 1.1266273783183525,
+     "reading": "negligible"
+    },
+    "visitation": {
+     "mean": -0.03866910030426272,
+     "lo": -0.12781653753744027,
+     "hi": 0.05047833692891484,
+     "n": 1000,
+     "sd": 1.1266273783183525,
+     "reading": "negligible"
+    },
+    "pooling": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 1000,
+     "sd": 0.0,
+     "reading": "negligible"
+    },
+    "noise": {
+     "mean": 0.7675448091602037,
+     "lo": 0.706176391897359,
+     "hi": 0.8289132264230484,
+     "n": 1000,
+     "sd": 0.7755617121279875,
+     "reading": "positive"
+    },
+    "frozen": {
+     "mean": 0.767544809160204,
+     "lo": 0.7061763918973593,
+     "hi": 0.8289132264230487,
+     "n": 1000,
+     "sd": 0.7755617121279874,
+     "reading": "positive"
+    },
+    "population": 1.8318679906315084e-16
+   },
+   "expected": {
+    "selection": "negligible",
+    "visitation": "negligible",
+    "pooling": "negligible",
+    "noise": "positive"
+   },
+   "ok": {
+    "selection": true,
+    "visitation": true,
+    "pooling": true,
+    "noise": true
+   }
+  },
+  "selection": {
+   "readings": {
+    "loop": {
+     "mean": -0.4103023302769109,
+     "lo": -0.4251197993122854,
+     "hi": -0.39548486124153637,
+     "n": 1000,
+     "sd": 0.18726019289788992,
+     "reading": "negative"
+    },
+    "selection": {
+     "mean": -0.34913942882488325,
+     "lo": -0.3711934977398492,
+     "hi": -0.3270853599099173,
+     "n": 1000,
+     "sd": 0.2787148864182187,
+     "reading": "negative"
+    },
+    "visitation": {
+     "mean": 0.021500209582651596,
+     "lo": -0.0033407349937292947,
+     "hi": 0.04634115415903249,
+     "n": 1000,
+     "sd": 0.3139348604025143,
+     "reading": "negligible"
+    },
+    "pooling": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 1000,
+     "sd": 0.0,
+     "reading": "negligible"
+    },
+    "noise": {
+     "mean": -0.4103023302769109,
+     "lo": -0.4251197993122854,
+     "hi": -0.39548486124153637,
+     "n": 1000,
+     "sd": 0.18726019289788992,
+     "reading": "negative"
+    },
+    "frozen": {
+     "mean": -0.08266311103467928,
+     "lo": -0.10177645256907736,
+     "hi": -0.06354976950028121,
+     "n": 1000,
+     "sd": 0.24155056535700514,
+     "reading": "negligible"
+    },
+    "population": 0.0
+   },
+   "expected": {
+    "selection": "negative",
+    "pooling": "negligible",
+    "noise": "negative"
+   },
+   "ok": {
+    "selection": true,
+    "pooling": true,
+    "noise": true
+   }
+  },
+  "visitation": {
+   "readings": {
+    "loop": {
+     "mean": 1.7336495417386637,
+     "lo": 1.6793867408888974,
+     "hi": 1.78791234258843,
+     "n": 1000,
+     "sd": 0.6857623613080274,
+     "reading": "positive"
+    },
+    "selection": {
+     "mean": 0.014327807988014876,
+     "lo": -0.062421079929609005,
+     "hi": 0.09107669590563876,
+     "n": 1000,
+     "sd": 0.9699370062351218,
+     "reading": "negligible"
+    },
+    "visitation": {
+     "mean": 0.8582150003767486,
+     "lo": 0.7907940448251743,
+     "hi": 0.9256359559283228,
+     "n": 1000,
+     "sd": 0.8520524734559534,
+     "reading": "positive"
+    },
+    "pooling": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 1000,
+     "sd": 0.0,
+     "reading": "negligible"
+    },
+    "noise": {
+     "mean": 1.7336495417386633,
+     "lo": 1.679386740888897,
+     "hi": 1.7879123425884296,
+     "n": 1000,
+     "sd": 0.6857623613080273,
+     "reading": "positive"
+    },
+    "frozen": {
+     "mean": 0.8611067333739002,
+     "lo": 0.8191454829446119,
+     "hi": 0.9030679838031885,
+     "n": 1000,
+     "sd": 0.530297841747884,
+     "reading": "positive"
+    },
+    "population": 2.331468351712829e-16
+   },
+   "expected": {
+    "selection": "negligible",
+    "visitation": "positive",
+    "pooling": "negligible",
+    "noise": "positive"
+   },
+   "ok": {
+    "selection": true,
+    "visitation": true,
+    "pooling": true,
+    "noise": true
+   }
+  },
+  "pooling": {
+   "readings": {
+    "loop": {
+     "mean": -1.197477035854477,
+     "lo": -1.1982277943673927,
+     "hi": -1.1967262773415615,
+     "n": 1000,
+     "sd": 0.009487935059130323,
+     "reading": "negative"
+    },
+    "selection": {
+     "mean": 5.815506877282051e-06,
+     "lo": -0.0010359275177517283,
+     "hi": 0.0010475585315062924,
+     "n": 1000,
+     "sd": 0.013165338781970267,
+     "reading": "negligible"
+    },
+    "visitation": {
+     "mean": -1.1971891865345288,
+     "lo": -1.1982128028715575,
+     "hi": -1.1961655701975,
+     "n": 1000,
+     "sd": 0.012936257350550267,
+     "reading": "negative"
+    },
+    "pooling": {
+     "mean": -1.1974054734976372,
+     "lo": -1.1978989482250588,
+     "hi": -1.1969119987702155,
+     "n": 1000,
+     "sd": 0.006236434334811582,
+     "reading": "negative"
+    },
+    "noise": {
+     "mean": -0.00033911396044914956,
+     "lo": -0.0010898724733647478,
+     "hi": 0.0004116445524664487,
+     "n": 1000,
+     "sd": 0.009487935059130323,
+     "reading": "negligible"
+    },
+    "frozen": {
+     "mean": -0.0002936648268255015,
+     "lo": -0.00100377303846829,
+     "hi": 0.00041644338481728715,
+     "n": 1000,
+     "sd": 0.008974204729103605,
+     "reading": "negligible"
+    },
+    "population": -1.197137921894028
+   },
+   "expected": {
+    "selection": "negligible",
+    "visitation": "nonzero",
+    "pooling": "nonzero",
+    "noise": "negligible"
+   },
+   "ok": {
+    "selection": true,
+    "visitation": true,
+    "pooling": true,
+    "noise": true
+   }
+  }
+ }
+}
