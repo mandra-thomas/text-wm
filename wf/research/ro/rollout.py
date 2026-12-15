@@ -98,7 +98,7 @@ def read_jsonl(p: Path) -> list[dict]:
     return rows
 
 
-def git_state() -> dict:
+def git_state(untracked: bool = True) -> dict:
     root = Path(__file__).resolve().parents[3]
 
     def run(*a):
@@ -107,7 +107,8 @@ def git_state() -> dict:
         except Exception:  # noqa: BLE001
             return ""
     return {"commit": run("rev-parse", "HEAD"), "tag": run("describe", "--exact-match", "--tags", "HEAD") or None,
-            "dirty": bool(run("status", "--porcelain", "--untracked-files=no")), "code_dir": str(root)}
+            "dirty": bool(run("status", "--porcelain", *([] if untracked else ["--untracked-files=no"]))),
+            "code_dir": str(root)}
 
 
 # ---------------- the run ----------------
@@ -121,114 +122,150 @@ class Run:
         self.scores = {r["key"]: r for r in read_jsonl(self.scores_p)}
 
 
-def chain_keys(items: list[dict], arms: tuple[str, ...], modes: tuple[str, ...]) -> list[tuple[str, str, str]]:
-    return [(t["id"], a, m) for t in items for a in arms for m in modes]
+BLOCK = 50  # trajectories per block (seed order); a block's rollouts are final once its marker exists (review 2)
+CROSS_ARMS = ("aligned", "swapped")  # cross-history scores: each line on the other line's autoregressive history
+
+
+def chain_keys(items: list[dict], arms: tuple[str, ...], modes: tuple[str, ...],
+               neutral_modes: tuple[str, ...] | None = None) -> list[tuple[str, str, str]]:
+    """Every (trajectory, arm, mode) chain; the neutral line in `neutral_modes` only, when given (lean plan)."""
+    nm = modes if neutral_modes is None else neutral_modes
+    return [(t["id"], a, m) for t in items for a in arms for m in (nm if a == "neutral" else modes) if m in modes]
+
+
+def _score(lm, run, sfh, ids, key, cands, h, stop_at, clock, extra=None) -> str:
+    skey = hashlib.sha256((key + "|" + "|".join(cands)).encode()).hexdigest()
+    if skey in run.scores:
+        return skey
+    if run.gens.get(key, {}).get("finish") == "over_context":
+        rec = {"key": skey, "gen": key, "h": h, "cands": list(cands), "t": 0.0, "L": None, "over_context": True}
+    else:
+        if stop_at is not None and clock() > stop_at - STOP_FLOOR_S:
+            raise TimeoutError
+        t0 = clock()
+        r = lm.score(ids, cands)
+        rec = {"key": skey, "gen": key, "h": h, "cands": list(cands), "t": round(clock() - t0, 4), **r}
+    rec.update(extra or {})
+    run.scores[skey] = rec
+    append_line(run.scores_p, rec, sfh)
+    return skey
+
+
+def _run_block(lm, run, gfh, sfh, items, arms, modes, neutral_modes, stop_at, clock) -> list[dict]:
+    env = items[0]["env"]
+    K = items[0]["k"]
+    by_id = {t["id"]: t for t in items}
+    chains = chain_keys(items, arms, modes, neutral_modes)
+    own: dict[tuple, list[str]] = {c: [] for c in chains}          # the chain's own normalized observations
+    step_keys: dict[tuple, list[dict]] = {c: [] for c in chains}
+    ctx = getattr(getattr(lm, "spec", None), "context", None)
+    for h in range(1, K + 1):
+        need: dict[str, list[int]] = {}
+        prompt_of: dict[tuple, str] = {}
+        ids_of: dict[str, list[int]] = {}
+        for c in chains:
+            t = by_id[c[0]]
+            obs = [t["steps"][j - 1]["obs"] if P.source(c[2], h, j) == "true" else own[c][j - 1] for j in range(1, h)]
+            ids = lm.encode(P.messages(t, c[1], obs))
+            key = ids_sha(ids)
+            prompt_of[c] = key
+            if P.candidates(t, h) is not None:
+                ids_of[key] = ids
+            if key not in run.gens:
+                if ctx is not None and len(ids) + MAX_NEW[env] > ctx:
+                    rec = {"key": key, "h": h, "n_prompt": len(ids), "text": "", "text_raw": "", "n_new": 0,
+                           "finish": "over_context", "batch_n": 1, "t_batch": 0.0}
+                    run.gens[key] = rec
+                    append_line(run.gens_p, rec, gfh)
+                else:
+                    need[key] = ids
+        todo = sorted(need, key=lambda k: (len(need[k]), k))  # whole wave by length: less padding (review 16)
+        while todo:
+            if stop_at is not None and clock() > stop_at - STOP_FLOOR_S:
+                raise TimeoutError
+            chunk = todo[: max(1, getattr(lm, "batch", 32)) * 4]
+            todo = todo[len(chunk):]
+            res = lm.generate([need[k] for k in chunk], MAX_NEW[env], ONE_LINE[env])
+            for k, r in zip(chunk, res):
+                rec = {"key": k, "h": h, "n_prompt": len(need[k]), "text": PB.normalize(r["text_raw"]), **r}
+                run.gens[k] = rec
+                append_line(run.gens_p, rec, gfh)
+        for c in chains:
+            own[c].append(run.gens[prompt_of[c]]["text"])
+            step_keys[c].append({"h": h, "gen": prompt_of[c], "depth": P.depth(c[2], h)})
+        # critical steps: the two candidate replies after the same prompt
+        for c in chains:
+            t = by_id[c[0]]
+            cands = P.candidates(t, h)
+            if cands is None:
+                continue
+            step_keys[c][-1]["score"] = _score(lm, run, sfh, ids_of[prompt_of[c]], prompt_of[c], cands, h, stop_at,
+                                               clock)
+            # cross-history scores (review 5): in autoregressive mode, this chain's own history under the other
+            # pair line, so that the line's direct effect and the effect carried by the line-generated history
+            # can be separated (a 2 x 2 of line at the scored step by line that generated the history)
+            if c[2] == "ar" and c[1] in CROSS_ARMS and all(a in arms for a in CROSS_ARMS):
+                other = CROSS_ARMS[1 - CROSS_ARMS.index(c[1])]
+                ids = lm.encode(P.messages(t, other, own[c][: h - 1]))
+                step_keys[c][-1]["cross_score"] = _score(lm, run, sfh, ids, ids_sha(ids), cands, h, stop_at, clock,
+                                                         {"cross": {"line": other, "history": c[1]}})
+    return [{"id": c[0], "arm": c[1], "mode": c[2], "steps": [{**st, "obs": own[c][i]} for i, st in
+                                                            enumerate(step_keys[c])]} for c in chains]
 
 
 def run_rollouts(lm, items: list[dict], arms: tuple[str, ...], modes: tuple[str, ...], out: Path, meta: dict,
-                 stop_at: float | None = None, clock=time.time) -> str:
-    """Returns "done", "already done" or "stopped"."""
+                 stop_at: float | None = None, clock=time.time, neutral_modes: tuple[str, ...] | None = None) -> str:
+    """Returns "done", "already done" or "stopped". Trajectories are processed in seed-order blocks of BLOCK; each
+    finished block is written atomically to blocks/block_NNN.json, so a run cut short leaves a usable prefix."""
     run = Run(out)
     meta_p = out / "run_meta.json"
     if meta_p.exists():
         old = json.loads(meta_p.read_text())
-        for k in ("model", "items_sha256", "partition", "arms", "modes", "k", "commit", "fewshot_sha256", "n"):
+        for k in ("model", "items_sha256", "partition", "arms", "modes", "neutral_modes", "k", "commit",
+                  "fewshot_sha256", "n", "block"):
             if old.get(k) != meta.get(k):
                 raise SystemExit(f"{out}: existing run has {k}={old.get(k)!r}, this one {meta.get(k)!r}: refused")
     atomic_json(meta_p, {**meta, "updated": time.strftime("%Y-%m-%dT%H:%M:%S")})
     if (out / "DONE.json").exists():
         return "already done"
-    env = items[0]["env"]
-    K = items[0]["k"]
-    by_id = {t["id"]: t for t in items}
-    chains = chain_keys(items, arms, modes)
-    own: dict[tuple, list[str]] = {c: [] for c in chains}          # the chain's own normalized observations
-    step_keys: dict[tuple, list[dict]] = {c: [] for c in chains}
+    (out / "blocks").mkdir(exist_ok=True)
     gfh = open(run.gens_p, "a")
     sfh = open(run.scores_p, "a")
     t_start = clock()
+    rows: list[dict] = []
     try:
-        for h in range(1, K + 1):
-            need: dict[str, list[int]] = {}
-            prompt_of: dict[tuple, str] = {}
-            ids_of: dict[str, list[int]] = {}
-            for c in chains:
-                t = by_id[c[0]]
-                obs = [t["steps"][j - 1]["obs"] if P.source(c[2], h, j) == "true" else own[c][j - 1]
-                       for j in range(1, h)]
-                ids = lm.encode(P.messages(t, c[1], obs))
-                key = ids_sha(ids)
-                prompt_of[c] = key
-                if P.candidates(t, h) is not None:
-                    ids_of[key] = ids
-                if key not in run.gens:
-                    ctx = getattr(getattr(lm, "spec", None), "context", None)
-                    if ctx is not None and len(ids) + MAX_NEW[env] > ctx:
-                        rec = {"key": key, "h": h, "n_prompt": len(ids), "text": "", "text_raw": "", "n_new": 0,
-                               "finish": "over_context", "batch_n": 1, "t_batch": 0.0}
-                        run.gens[key] = rec
-                        append_line(run.gens_p, rec, gfh)
-                    else:
-                        need[key] = ids
-            todo = sorted(need)
-            while todo:
-                if stop_at is not None and clock() > stop_at - STOP_FLOOR_S:
-                    raise TimeoutError
-                chunk = todo[: max(1, getattr(lm, "batch", 32)) * 4]
-                todo = todo[len(chunk):]
-                res = lm.generate([need[k] for k in chunk], MAX_NEW[env], ONE_LINE[env])
-                for k, r in zip(chunk, res):
-                    rec = {"key": k, "h": h, "n_prompt": len(need[k]), "text": PB.normalize(r["text_raw"]), **r}
-                    run.gens[k] = rec
-                    append_line(run.gens_p, rec, gfh)
-            for c in chains:
-                g = run.gens[prompt_of[c]]
-                own[c].append(g["text"])
-                step_keys[c].append({"h": h, "gen": prompt_of[c], "depth": P.depth(c[2], h)})
-            # critical steps: the two candidate replies after the same prompt
-            for c in chains:
-                cands = P.candidates(by_id[c[0]], h)
-                if cands is None:
-                    continue
-                key = prompt_of[c]
-                skey = hashlib.sha256((key + "|" + "|".join(cands)).encode()).hexdigest()
-                step_keys[c][-1]["score"] = skey
-                if skey in run.scores:
-                    continue
-                if run.gens[key].get("finish") == "over_context":
-                    rec = {"key": skey, "gen": key, "h": h, "cands": list(cands), "t": 0.0, "L": None,
-                           "over_context": True}
-                    run.scores[skey] = rec
-                    append_line(run.scores_p, rec, sfh)
-                    continue
-                if stop_at is not None and clock() > stop_at - STOP_FLOOR_S:
-                    raise TimeoutError
-                t0 = clock()
-                r = lm.score(ids_of[key], cands)
-                rec = {"key": skey, "gen": key, "h": h, "cands": list(cands), "t": round(clock() - t0, 4), **r}
-                run.scores[skey] = rec
-                append_line(run.scores_p, rec, sfh)
+        for b in range(0, len(items), BLOCK):
+            bp = out / "blocks" / f"block_{b // BLOCK:03d}.json"
+            if bp.exists():
+                rows += json.loads(bp.read_text())["rows"]
+                continue
+            got = _run_block(lm, run, gfh, sfh, items[b: b + BLOCK], arms, modes, neutral_modes, stop_at, clock)
+            atomic_json(bp, {"block": b // BLOCK, "first": b, "n": len(items[b: b + BLOCK]), "rows": got})
+            rows += got
     except TimeoutError:
+        done_blocks = len(list((out / "blocks").glob("block_*.json")))
         atomic_json(out / "partial.json", {"stopped": time.strftime("%Y-%m-%dT%H:%M:%S"), "n_gens": len(run.gens),
-                                           "n_scores": len(run.scores), "elapsed_s": round(clock() - t_start, 1)})
+                                           "n_scores": len(run.scores), "blocks_done": done_blocks,
+                                           "trajectories_done": min(len(items), done_blocks * BLOCK),
+                                           "elapsed_s": round(clock() - t_start, 1)})
         return "stopped"
     finally:
         gfh.close()
         sfh.close()
-    rows = [{"id": c[0], "arm": c[1], "mode": c[2], "steps": [{**s, "obs": own[c][i]} for i, s in
-                                                             enumerate(step_keys[c])]} for c in chains]
     with open(out / "rollouts.jsonl", "w") as f:
         for r in rows:
             f.write(json.dumps(r, sort_keys=True) + "\n")
     gens = list(run.gens.values())
-    done = {"n_chains": len(chains), "n_gens": len(gens), "n_scores": len(run.scores),
+    done = {"n_chains": len(rows), "n_gens": len(gens), "n_scores": len(run.scores),
             "gen_tokens_new": sum(g.get("n_new", 0) for g in gens),
             "gen_tokens_prompt": sum(g.get("n_prompt", 0) for g in gens),
             "gen_seconds": round(sum(g.get("t_batch", 0) / max(1, g.get("batch_n", 1)) for g in gens), 2),
             "score_seconds": round(sum(s.get("t", 0) for s in run.scores.values()), 2),
+            "finish": {k: sum(g.get("finish") == k for g in gens) for k in ("eos", "newline", "length",
+                                                                             "over_context")},
             "rollouts_sha256": sha256_file(out / "rollouts.jsonl"),
-            "written": time.strftime("%Y-%m-%dT%H:%M:%S"), **{k: meta[k] for k in ("model", "partition", "arms",
-                                                                                      "modes", "items_sha256", "n")}}
+            "written": time.strftime("%Y-%m-%dT%H:%M:%S"), **{k: meta.get(k) for k in (
+                "model", "partition", "arms", "modes", "neutral_modes", "items_sha256", "n", "synthetic", "commit")}}
     atomic_json(out / "DONE.json", done)
     if (out / "partial.json").exists():
         (out / "partial.json").unlink()
@@ -238,7 +275,8 @@ def run_rollouts(lm, items: list[dict], arms: tuple[str, ...], modes: tuple[str,
 def make_meta(a, lm, items_sha: str, n: int) -> dict:
     g = git_state()
     return {"model": a.model, "partition": a.partition, "arms": list(a.arms), "modes": list(a.modes),
-            "items": str(a.items), "items_sha256": items_sha, "n": n, "k": a.k_check,
+            "neutral_modes": (list(a.neutral_modes) if getattr(a, "neutral_modes", None) else None),
+            "block": BLOCK, "items": str(a.items), "items_sha256": items_sha, "n": n, "k": a.k_check,
             "fewshot_sha256": hashlib.sha256(P.FEWSHOT["babyai"].read_bytes()).hexdigest(),
             "commit": g["commit"], "tag": g["tag"], "dirty": g["dirty"], "code_dir": g["code_dir"],
             "lm": lm.info(), "spec": (lm.spec.record() if getattr(lm, "spec", None) else None),
@@ -254,6 +292,7 @@ def main(argv=None) -> int:
     ap.add_argument("--partition", required=True, choices=PARTITIONS)
     ap.add_argument("--arms", default="neutral")
     ap.add_argument("--modes", default=",".join(P.MODES))
+    ap.add_argument("--neutral-modes", default="", help="modes of the neutral line (default: all modes)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--n", type=int, default=0, help="first n trajectories in file order (0 = all)")
     ap.add_argument("--stop-at", type=float, default=None)
@@ -264,6 +303,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     a.arms = tuple(x for x in a.arms.split(",") if x)
     a.modes = tuple(x for x in a.modes.split(",") if x)
+    a.neutral_modes = tuple(x for x in a.neutral_modes.split(",") if x) or None
     if any(x not in P.ARMS for x in a.arms) or any(x not in P.MODES for x in a.modes):
         raise SystemExit(f"unknown arm or mode: {a.arms} {a.modes}")
     if a.partition != "eval" and a.arms != ("neutral",):
@@ -275,13 +315,14 @@ def main(argv=None) -> int:
         items = items[: a.n]
     a.k_check = items[0]["k"]
     if a.require_clean:
-        g = git_state()
+        g = git_state(untracked=True)
         if g["dirty"] or not g["tag"]:
             raise SystemExit(f"checkout not clean or not at a tag ({g}): refused")
     lm = open_lm(a.model, mock=a.mock, planted=a.planted, batch=a.batch)
     print(f"[{a.model}] loaded: {lm.info()}", flush=True)
     meta = make_meta(a, lm, a.items_sha, len(items))
-    status = run_rollouts(lm, items, a.arms, a.modes, Path(a.out), meta, stop_at=a.stop_at)
+    status = run_rollouts(lm, items, a.arms, a.modes, Path(a.out), meta, stop_at=a.stop_at,
+                          neutral_modes=a.neutral_modes)
     print(f"[{a.model}] {a.partition}: {status}", flush=True)
     return {"done": 0, "already done": 0, "stopped": 3}[status]
 

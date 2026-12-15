@@ -13,7 +13,7 @@ carrying (object the text says is carried, or null); front (sorted list of non-w
 left/right offset); n_objects (number of non-wall objects a view lists); completion (true if the text claims the task
 done or an object next to another); objects (for a view: sorted list of [name, dx, f], dx negative = left).
 
-    python -m wf.research.ro.certify sheet --runs DIR [DIR ...] --out CERT_DIR [--n 200]
+    python -m wf.research.ro.certify sheet --runs DIR [DIR ...] --out CERT_DIR [--n 200] [--salt S --exclude OLD.jsonl]
     python -m wf.research.ro.certify check --dir CERT_DIR
 """
 from __future__ import annotations
@@ -72,9 +72,11 @@ def cmd_sheet(a) -> int:
             for s in r["steps"]:
                 pool.append({"text": s["obs"], "src": {"run": str(d), "model": meta["model"], "arm": r["arm"],
                                                        "mode": r["mode"], "id": r["id"], "h": s["h"]}})
-    rng = random.Random(f"{C.SEED}|cert")
+    rng = random.Random(f"{C.SEED}|cert|{a.salt}")  # a re-certification after a parser fix uses a new salt
     by_kind: dict[str, list] = {}
     seen = set()
+    for old in a.exclude:  # a re-certification draws only texts never labelled before
+        seen |= {json.loads(x)["text"] for x in Path(old).read_text().splitlines() if x.strip()}
     for p in pool:
         if p["text"] in seen:  # identical texts are labelled once
             continue
@@ -132,7 +134,9 @@ def cmd_check(a) -> int:
     res = {"pass": ok, "n": n, "missing": missing[:20], "field_agreement": shares, "objects_agreement": obj_share,
            "n_views": n_views, "thresholds": C.CERT, "disagreements": bad[:100],
            "written": time.strftime("%Y-%m-%dT%H:%M:%S")}
-    (d / "cert.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+    from wf.research.ro.analysis import atomic_json
+
+    atomic_json(d / "cert.json", res)
     print(json.dumps({k: res[k] for k in ("pass", "n", "field_agreement", "objects_agreement")}, sort_keys=True))
     return 0 if ok else 1
 
@@ -144,6 +148,8 @@ def main(argv=None) -> int:
     s.add_argument("--runs", nargs="+", required=True)
     s.add_argument("--out", required=True)
     s.add_argument("--n", type=int, default=C.CERT["n_sample"])
+    s.add_argument("--salt", default="", help="a fresh sample for a re-certification (logged deviation)")
+    s.add_argument("--exclude", nargs="*", default=[], help="earlier sheets whose texts are not drawn again")
     c = sub.add_parser("check")
     c.add_argument("--dir", required=True)
     a = ap.parse_args(argv)

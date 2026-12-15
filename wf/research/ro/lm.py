@@ -81,6 +81,10 @@ class MockLM:
         lp_plus = base + (1.5 * self.planted if named else 0.0) - 1.0
         return {"lp_plus": lp_plus, "lp_minus": -1.0, "n_plus": 6, "n_minus": 3, "L": lp_plus + 1.0}
 
+    def score_alone(self, ids: list[int], cand: str) -> float:
+        s = self.score(ids, (cand, cand))
+        return s["lp_minus"] if cand == "Nothing happens." else s["lp_plus"]
+
 
 class HFLM:
     synthetic = False
@@ -222,6 +226,19 @@ class HFLM:
             raise ValueError(f"{self.tag}: non-finite candidate log-probability")
         return {"lp_plus": tot[0], "lp_minus": tot[1], "n_plus": len(cid[0]), "n_minus": len(cid[1]),
                 "L": tot[0] - tot[1]}
+
+
+def _hf_score_alone(self, ids: list[int], cand: str) -> float:
+    """One candidate, unpadded, from the full logits (the smoke's check of the batched path; review 12)."""
+    torch = self.torch
+    cid = self.tok(cand, add_special_tokens=False)["input_ids"]
+    with torch.no_grad():
+        logits = self.model(input_ids=torch.tensor([ids + cid], device=self.device)).logits[0]
+    lp = torch.log_softmax(logits.float(), dim=-1)
+    return float(sum(lp[len(ids) + k - 1, cid[k]].item() for k in range(len(cid))))
+
+
+HFLM.score_alone = _hf_score_alone
 
 
 def open_lm(tag: str, mock: bool = False, planted: float = 0.0, batch: int | None = None):

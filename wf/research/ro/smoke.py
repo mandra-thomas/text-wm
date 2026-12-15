@@ -34,20 +34,27 @@ def _items():
     return R.load_items(C.DATA / name, sha, "smoke"), sha
 
 
+def _left(a) -> float:
+    return float("inf") if a.stop_at is None else a.stop_at - time.time()
+
+
 def cmd_run(a) -> int:
     out = Path(a.out)
-    if a.mock and "runs_mock" not in str(out) and "tmp" not in str(out):
+    if a.mock and "runs_mock" not in str(out) and "tmp" not in str(out) and "pytest" not in str(out):
         raise SystemExit("mock smoke output must go under runs_mock/ or a temporary folder")
     out.mkdir(parents=True, exist_ok=True)
     items, sha = _items()
     t0 = time.time()
     lm = open_lm(a.model, mock=a.mock)
     load_s = getattr(lm, "load_seconds", time.time() - t0)
-    summary = {"model": a.model, "load_seconds": round(load_s, 1), "info": lm.info(), "errors": [],
-               "synthetic": bool(getattr(lm, "synthetic", False))}
+    summary = {"model": a.model, "load_seconds": round(load_s, 1), "info": lm.info(), "errors": [], "skipped": [],
+               "synthetic": bool(getattr(lm, "synthetic", False)), "gpu": lm.info().get("gpu")}
+
+    def save():
+        R.atomic_json(out / "smoke_summary.json", summary)
 
     class Args:
-        model, partition, arms, modes, items, k_check = a.model, "smoke", ("neutral",), C.MODES, \
+        model, partition, arms, modes, neutral_modes, items, k_check = a.model, "smoke", ("neutral",), C.MODES, None, \
             str(C.DATA / C.ITEMS["smoke"][0]), C.K
     meta = R.make_meta(Args, lm, sha, C.SMOKE_N)
     t1 = time.time()
@@ -56,56 +63,96 @@ def cmd_run(a) -> int:
     summary["rollout_seconds"] = round(time.time() - t1, 1)
     if status == "stopped":
         summary["errors"].append("rollouts stopped by the time guard")
-    # throughput probe at the production batch size
-    probe = []
-    for t in items:
-        for h in (6, 7, 8):
-            probe.append(lm.encode(P.messages(t, "neutral", [s["obs"] for s in t["steps"][: h - 1]])))
-    t2 = time.time()
-    res = lm.generate(probe, R.MAX_NEW["babyai"], R.ONE_LINE["babyai"])
-    dt = time.time() - t2
-    summary["probe"] = {"n": len(probe), "seconds": round(dt, 2), "sec_per_gen": dt / len(probe),
-                        "prompt_tokens_mean": float(np.mean([len(p) for p in probe])),
-                        "prompt_tokens_max": int(max(len(p) for p in probe)),
-                        "new_tokens_mean": float(np.mean([r["n_new"] for r in res])),
-                        "new_tokens_max": int(max(r["n_new"] for r in res)),
-                        "finish": {k: sum(r["finish"] == k for r in res) for k in ("eos", "newline", "length")},
-                        "batch": getattr(lm, "batch", None)}
-    # batch-invariance check (descriptive): the same prompts one at a time
-    single = [lm.generate([p], R.MAX_NEW["babyai"], R.ONE_LINE["babyai"])[0] for p in probe[: C.SMOKE_BATCH_CHECK]]
-    same = [PB.normalize(x["text_raw"]) == PB.normalize(y["text_raw"]) for x, y in zip(single, res)]
-    summary["batch_check"] = {"n": len(same), "agree": int(sum(same))}
-    # scoring probe
+    save()
+    # (1) scoring self-check (review 12): the batched, right-padded pair against each candidate alone, unpadded
     crit = [(t, s["h"]) for t in items for s in t["steps"] if s["critical"]]
     t3 = time.time()
-    Ls = []
-    for t, h in crit:
+    Ls, dev = [], []
+    for i, (t, h) in enumerate(crit):
+        if _left(a) < 45:
+            summary["skipped"].append("scoring probe (time)")
+            break
         ids = lm.encode(P.messages(t, "neutral", [s["obs"] for s in t["steps"][: h - 1]]))
-        Ls.append(lm.score(ids, P.candidates(t, h))["L"])
-    summary["score_probe"] = {"n": len(crit), "sec_per_score": (time.time() - t3) / max(1, len(crit)),
-                              "all_finite": all(L is not None and math.isfinite(L) for L in Ls)}
-    # tokens per rollout and readability (neutral line, smoke trajectories)
+        sc = lm.score(ids, P.candidates(t, h))
+        Ls.append(sc["L"])
+        if i < 6:
+            alone = [lm.score_alone(ids, c) for c in P.candidates(t, h)]
+            dev.append(max(abs(alone[0] - sc["lp_plus"]), abs(alone[1] - sc["lp_minus"])))
+    summary["score_probe"] = {"n": len(Ls), "sec_per_score": (time.time() - t3) / max(1, len(Ls) + 2 * len(dev)),
+                              "all_finite": bool(Ls) and all(L is not None and math.isfinite(L) for L in Ls),
+                              "self_check_max_dev_nats": (max(dev) if dev else None),
+                              "self_check_ok": bool(dev) and max(dev) < 0.05}
+    save()
+    # (2) throughput probes at the production batch: teacher-forced prompts of steps 6-8 of every smoke trajectory,
+    # and the smoke's own autoregressive and oracle-corrected prompts (own histories can run longer; review 7)
+    probes = {"tf": [lm.encode(P.messages(t, "neutral", [s["obs"] for s in t["steps"][: h - 1]]))
+                     for t in items for h in (6, 7, 8)]}
+    if status in ("done", "already done"):
+        rows = R.read_jsonl(out / "rollout" / "rollouts.jsonl")
+        by_id = {t["id"]: t for t in items}
+        own_p = []
+        for r in rows:
+            if r["mode"] == "tf":
+                continue
+            t, obs = by_id[r["id"]], [s["obs"] for s in r["steps"]]
+            for h in range(2, C.K + 1):
+                if P.depth(r["mode"], h):
+                    pre = [t["steps"][j - 1]["obs"] if P.source(r["mode"], h, j) == "true" else obs[j - 1]
+                           for j in range(1, h)]
+                    own_p.append(lm.encode(P.messages(t, "neutral", pre)))
+        probes["own"] = own_p
+    summary["probe"] = {}
+    res_tf = None
+    for name, pr in probes.items():
+        if not pr:
+            continue
+        if _left(a) < 60:
+            summary["skipped"].append(f"probe {name} (time)")
+            continue
+        t2 = time.time()
+        res = lm.generate(pr, R.MAX_NEW["babyai"], R.ONE_LINE["babyai"])
+        dt = time.time() - t2
+        if name == "tf":
+            res_tf = res
+        summary["probe"][name] = {
+            "n": len(pr), "seconds": round(dt, 2), "sec_per_gen": dt / len(pr),
+            "prompt_tokens_mean": float(np.mean([len(p) for p in pr])), "prompt_tokens_max": int(max(map(len, pr))),
+            "new_tokens_mean": float(np.mean([r["n_new"] for r in res])),
+            "new_tokens_max": int(max(r["n_new"] for r in res)),
+            "finish": {k: sum(r["finish"] == k for r in res) for k in ("eos", "newline", "length")},
+            "batch": getattr(lm, "batch", None)}
+        save()
+    summary["sec_per_gen"] = max([v["sec_per_gen"] for v in summary["probe"].values()], default=None)
+    # (3) batch-invariance check (descriptive): the same prompts one at a time
+    if res_tf is not None and _left(a) > 45:
+        single = [lm.generate([p], R.MAX_NEW["babyai"], R.ONE_LINE["babyai"])[0]
+                  for p in probes["tf"][: C.SMOKE_BATCH_CHECK]]
+        same = [PB.normalize(x["text_raw"]) == PB.normalize(y["text_raw"]) for x, y in zip(single, res_tf)]
+        summary["batch_check"] = {"n": len(same), "agree": int(sum(same))}
+    else:
+        summary["skipped"].append("batch check (time)")
+    # tokens per rollout, finish reasons and usable-as-history shares per mode (neutral line, smoke trajectories)
     if status in ("done", "already done"):
         gens = {r["key"]: r for r in R.read_jsonl(out / "rollout" / "gens.jsonl")}
         rows = R.read_jsonl(out / "rollout" / "rollouts.jsonl")
-        per_chain = []
-        for r in rows:
-            g = [gens[s["gen"]] for s in r["steps"]]
-            per_chain.append({"mode": r["mode"], "prompt": sum(x["n_prompt"] for x in g),
-                              "new": sum(x["n_new"] for x in g)})
-        summary["tokens_per_rollout"] = {m: {"prompt_mean": float(np.mean([c["prompt"] for c in per_chain
-                                                                            if c["mode"] == m])),
-                                             "new_mean": float(np.mean([c["new"] for c in per_chain if c["mode"] == m]))}
-                                         for m in C.MODES}
-        summary["unique_gens_per_trajectory"] = len(gens) / C.SMOKE_N
-        summary["readable"] = {m: float(np.mean([PB.parse(s["obs"])["kind"] not in ("other", "empty")
-                                                 for r in rows if r["mode"] == m for s in r["steps"]]))
-                               for m in C.MODES}
-        summary["over_context"] = sum(g.get("finish") == "over_context" for g in gens.values())
+        tpr, fin, wf, rd = {}, {}, {}, {}
+        for m in C.MODES:
+            ch = [r for r in rows if r["mode"] == m]
+            g = [[gens[s["gen"]] for s in r["steps"]] for r in ch]
+            tpr[m] = {"prompt_mean": float(np.mean([sum(x["n_prompt"] for x in gg) for gg in g])),
+                      "new_mean": float(np.mean([sum(x["n_new"] for x in gg) for gg in g]))}
+            fin[m] = {k: sum(x["finish"] == k for gg in g for x in gg) for k in ("eos", "newline", "length")}
+            cl = [PB.parse(s["obs"]) for r in ch for s in r["steps"]]
+            wf[m] = float(np.mean([PB.well_formed(c) for c in cl]))
+            rd[m] = float(np.mean([c["kind"] not in ("other", "empty") for c in cl]))
+        summary.update({"tokens_per_rollout": tpr, "finish_by_mode": fin, "wellformed": wf, "readable": rd,
+                        "unique_gens_per_trajectory": len(gens) / C.SMOKE_N,
+                        "over_context": sum(g.get("finish") == "over_context" for g in gens.values())})
     summary["wall_seconds"] = round(time.time() - t0, 1)
-    (out / "smoke_summary.json").write_text(json.dumps(summary, indent=1, sort_keys=True) + "\n")
-    print(json.dumps({k: summary.get(k) for k in ("model", "load_seconds", "probe", "batch_check", "score_probe",
-                                                   "readable", "wall_seconds")}, sort_keys=True), flush=True)
+    save()
+    print(json.dumps({k: summary.get(k) for k in ("model", "gpu", "load_seconds", "sec_per_gen", "batch_check",
+                                                   "score_probe", "wellformed", "skipped", "wall_seconds")},
+                     sort_keys=True), flush=True)
     return 0 if status in ("done", "already done") else 3
 
 
@@ -125,18 +172,27 @@ def cmd_readout(a) -> int:
         if s.get("rollout_status") not in ("done", "already done"):
             problems.append(f"{m}: rollouts {s.get('rollout_status')}")
         if not s.get("score_probe", {}).get("all_finite"):
-            problems.append(f"{m}: non-finite scores")
+            problems.append(f"{m}: non-finite scores or no scoring probe")
+        if not s.get("score_probe", {}).get("self_check_ok"):
+            problems.append(f"{m}: batched scoring differs from unpadded scoring (self-check)")
         if s.get("over_context"):
             problems.append(f"{m}: {s['over_context']} prompts over the context")
-        if s.get("probe", {}).get("finish", {}).get("length", 0) > 0:
-            problems.append(f"{m}: {s['probe']['finish']['length']} probe generations hit the token cap (descriptive)")
+        if not s.get("sec_per_gen"):
+            problems.append(f"{m}: no throughput measured")
+        for name, pr in (s.get("probe") or {}).items():
+            if pr.get("finish", {}).get("length", 0) > 0:
+                problems.append(f"{m}: {pr['finish']['length']} {name} probe generations hit the token cap "
+                                f"(descriptive)")
+        if s.get("skipped"):
+            problems.append(f"{m}: skipped {s['skipped']} (descriptive)")
     hard = [x for x in problems if "descriptive" not in x]
     gate = {"pass": not hard and bool(per), "problems": problems, "models": sorted(per),
-            "per_model": {m: {k: s.get(k) for k in ("load_seconds", "probe", "batch_check", "score_probe",
-                                                       "tokens_per_rollout", "unique_gens_per_trajectory", "readable",
-                                                       "wall_seconds", "synthetic")} for m, s in per.items()},
+            "per_model": {m: {k: s.get(k) for k in ("gpu", "load_seconds", "probe", "sec_per_gen", "batch_check",
+                                                       "score_probe", "tokens_per_rollout", "finish_by_mode",
+                                                       "unique_gens_per_trajectory", "readable", "wellformed",
+                                                       "wall_seconds", "synthetic", "skipped")} for m, s in per.items()},
             "cost": cost.project(per), "written": time.strftime("%Y-%m-%dT%H:%M:%S")}
-    Path(a.out).write_text(json.dumps(gate, indent=1, sort_keys=True) + "\n")
+    R.atomic_json(Path(a.out), gate)
     print(json.dumps({"pass": gate["pass"], "problems": problems}, sort_keys=True))
     print(cost.table(gate["cost"]))
     return 0 if gate["pass"] else 1

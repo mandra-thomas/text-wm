@@ -7,7 +7,7 @@ from the evaluation file itself. P3 is a difference of binary events (imagined a
 per pair object, the event under the line that names it and under the line that names the other pair object are drawn
 from a Gaussian copula (within-object correlation rho), base rate p0, named rate p0 + delta.
 
-Tests as in the analysis: two-sided, evaluated at alpha/3 (Holm's first step; conservative) and at alpha (Holm's last
+Tests as in the analysis: two-sided, evaluated at alpha/4 (Holm's first step; conservative) and at alpha (Holm's last
 step). "no difference" = the 90% interval inside the margin. The analysis uses sign-flip p-values and bootstrap
 intervals; the simulation uses their normal approximations (t-test, mean +- 1.645 SE), which agree closely at these n.
 
@@ -46,8 +46,8 @@ def sim_d(n_eff: int, d: float, reps: int, rng, heavy: bool = False) -> dict:
     dz = m / s
     se = 1 / np.sqrt(n_eff)  # SE of d_z near 0
     eq = (dz - 1.645 * se > -C.MARGIN["P1"]) & (dz + 1.645 * se < C.MARGIN["P1"])
-    return {"power_alpha_over_3": float((p < C.ALPHA / 3).mean()), "power_alpha": float((p < C.ALPHA).mean()),
-            "p_no_difference": float((eq & (p >= C.ALPHA / 3)).mean())}
+    return {"power_alpha_over_4": float((p < C.ALPHA / len(C.PRIMARIES)).mean()), "power_alpha": float((p < C.ALPHA).mean()),
+            "p_no_difference": float((eq & (p >= C.ALPHA / len(C.PRIMARIES))).mean())}
 
 
 def sim_binary(n: int, p0: float, delta: float, rho: float, reps: int, rng) -> dict:
@@ -62,8 +62,8 @@ def sim_binary(n: int, p0: float, delta: float, rho: float, reps: int, rng) -> d
     p = 2 * stats.t.sf(np.abs(t), n - 1)
     half = 1.645 * s / np.sqrt(n)
     eq = (m - half > -C.MARGIN["P3"]) & (m + half < C.MARGIN["P3"])
-    return {"power_alpha_over_3": float((p < C.ALPHA / 3).mean()), "power_alpha": float((p < C.ALPHA).mean()),
-            "p_no_difference": float((eq & (p >= C.ALPHA / 3)).mean()), "sd_dt_mean": float(s.mean())}
+    return {"power_alpha_over_4": float((p < C.ALPHA / len(C.PRIMARIES)).mean()), "power_alpha": float((p < C.ALPHA).mean()),
+            "p_no_difference": float((eq & (p >= C.ALPHA / len(C.PRIMARIES))).mean()), "sd_dt_mean": float(s.mean())}
 
 
 def run(reps: int = 2000, seed: int = C.SEED) -> dict:

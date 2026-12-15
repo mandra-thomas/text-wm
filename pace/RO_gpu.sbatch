@@ -9,31 +9,42 @@
 #   RO_EXEC        the per-tag execution folder (the helper's own checkout); RO_EXPECT_TAG its tag
 #   RO_STAGE       smoke | main
 #   RO_MODELS      space-separated roster tags, run one after another on this GPU
-#   RO_PLAN        minimal | preferred | expanded (main)
-#   RO_RUN         output folder name under runs/ (main; default "main")
-#   RO_LIMIT_S     the job's time limit in seconds; RO_MARGIN seconds kept free at the end; RO_RESERVE seconds kept
-#                  per later model (loading, download)
-# smoke: neutral line, smoke partition only (wf.research.ro.smoke run), then the CPU readout of every smoke model.
-# main, per model: weights (node-local download for stronger models) -> practice rollouts (neutral line) -> the
-# competence gate (written once, before any evaluation prompt) -> evaluation rollouts only if the gate passed. Every
-# stage resumes from its saved generations and writes DONE.json atomically; a model stopped by the time guard exits 3
-# and a resubmission continues it.
+#   RO_PROJ        main: space-separated projected seconds per model (same order), from the smoke's cost projection
+#   RO_PLAN        lean | minimal | preferred | expanded (main); RO_RUN output folder name under runs/ (main)
+#   RO_MARGIN      seconds kept free before the job's real end
+# The job's real end is the earliest of Slurm's granted end time (which --time-min may have shortened), the start plus
+# the requested limit, and the deadline 2026-12-16T21:00:00 (review 1). smoke: each model gets an equal fixed slot;
+# main: each model stops early enough to leave every later model its projected time. Every stage resumes from its
+# saved generations and writes DONE.json and block markers atomically; a model stopped by its time guard exits 3.
 source "${RO_EXEC:?}/pace/RO_env.sh"
 START=$(date +%s)
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
-LIMIT_S="${RO_LIMIT_S:?}"; MARGIN="${RO_MARGIN:-300}"; RESERVE="${RO_RESERVE:-240}"
+MARGIN="${RO_MARGIN:-240}"
+END_SLURM=$(squeue -h -j "${SLURM_JOB_ID:-0}" -o %e 2>/dev/null | head -1 || true)
+END_S=$(date -d "${END_SLURM}" +%s 2>/dev/null || echo "")
+DEADLINE_S=$(date -d "2026-12-16T21:00:00" +%s)
+END=${DEADLINE_S}
+if [[ -n "${END_S}" ]] && (( END_S < END )); then END=${END_S}; fi
+if [[ -n "${RO_LIMIT_S:-}" ]] && (( START + RO_LIMIT_S < END )); then END=$(( START + RO_LIMIT_S )); fi
+echo "=== granted end ${END_SLURM:-unknown}; using end $(date -d @"${END}") ($(( END - START ))s from start) ==="
 read -r -a MODELS <<< "${RO_MODELS:?}"
+read -r -a PROJ <<< "${RO_PROJ:-}"
 SHARED=(); for m in "${MODELS[@]}"; do [[ "$(ro_weights_of "${m}")" == shared ]] && SHARED+=("${m}"); done
 (( ${#SHARED[@]} == 0 )) || ro_check_shared "${SHARED[@]}"
-read -r PRAC_F PRAC_SHA EVAL_F EVAL_SHA < <("${PY}" -c 'from wf.research.ro import config as C; print(C.DATA / C.ITEMS["practice"][0], C.ITEMS["practice"][1], C.DATA / C.ITEMS["eval"][0], C.ITEMS["eval"][1])')
 rc=0
 n=${#MODELS[@]}
+SLOT=$(( (END - MARGIN - START) / n ))
 for k in "${!MODELS[@]}"; do
   m="${MODELS[$k]}"
-  stop=$(( START + LIMIT_S - MARGIN - RESERVE * (n - k - 1) ))
+  if [[ "${RO_STAGE}" == smoke ]]; then
+    stop=$(( START + (k + 1) * SLOT ))
+  else
+    later=0; for ((j = k + 1; j < n; j++)); do later=$(( later + ${PROJ[$j]:-900} )); done
+    stop=$(( END - MARGIN - later ))
+  fi
   now=$(date +%s)
-  if (( now + RESERVE > stop )); then echo "STOP before ${m}: $(( stop - now ))s left"; rc=3; break; fi
-  echo "=== ${m} $(date) stop at ${stop} ==="
+  if (( now + 120 > stop )); then echo "STOP before ${m}: $(( stop - now ))s left in its slot"; rc=3; continue; fi
+  echo "=== ${m} $(date) stop at $(date -d @"${stop}") ==="
   if [[ "$(ro_weights_of "${m}")" == local ]]; then
     ro_fetch_local "${m}" || { echo "=== ${m}: download or verification failed"; rc=4; ro_cleanup_local; continue; }
   fi
@@ -42,36 +53,17 @@ for k in "${!MODELS[@]}"; do
   if [[ "${RO_STAGE}" == smoke ]]; then
     HF_HUB_CACHE="${CACHE}" "${PY}" -m wf.research.ro.smoke run --model "${m}" --out "${RO_RUNS}/smoke/${RO_TAG}/${m}" \
       --stop-at "${stop}"
-    r=$?
   else
-    RUN="${RO_RUNS}/${RO_RUN:-main}"
-    HF_HUB_CACHE="${CACHE}" "${PY}" -m wf.research.ro.rollout --model "${m}" --items "${PRAC_F}" --items-sha "${PRAC_SHA}" \
-      --partition practice --arms neutral --out "${RUN}/practice/${m}" --stop-at "${stop}" --require-clean
-    r=$?
-    if (( r == 0 )) && [[ ! -f "${RUN}/gates/${m}.json" ]]; then
-      mkdir -p "${RUN}/gates"
-      "${PY}" -m wf.research.ro.analysis gate --run "${RUN}/practice/${m}" --model "${m}" --out "${RUN}/gates/${m}.json"
-      r=$?
-    fi
-    if (( r == 0 )); then
-      EV=$("${PY}" -c 'import json,sys; print(int(json.load(open(sys.argv[1]))["evaluate"] is True))' "${RUN}/gates/${m}.json")
-      if [[ "${EV}" == 1 ]]; then
-        N_EVAL=$("${PY}" -c 'import sys; from wf.research.ro import config as C; print(C.PLANS[sys.argv[1]]["n_eval"])' "${RO_PLAN:?}")
-        HF_HUB_CACHE="${CACHE}" "${PY}" -m wf.research.ro.rollout --model "${m}" --items "${EVAL_F}" --items-sha "${EVAL_SHA}" \
-          --partition eval --arms aligned,swapped,neutral --n "${N_EVAL}" --out "${RUN}/eval/${m}" --stop-at "${stop}" \
-          --require-clean
-        r=$?
-      else
-        echo "=== ${m}: competence gate not passed: evaluation not run (not assessable, competence) ==="
-      fi
-    fi
+    HF_HUB_CACHE="${CACHE}" "${PY}" -m wf.research.ro.job --model "${m}" --plan "${RO_PLAN:?}" \
+      --run "${RO_RUNS}/${RO_RUN:?}" --stop-at "${stop}"
   fi
+  r=$?
   set -e
   ro_cleanup_local
   echo "=== ${m} exit ${r} $(date) ==="
   if (( r != 0 )); then rc=${r}; fi
 done
-if [[ "${RO_STAGE}" == smoke ]]; then
+if [[ "${RO_STAGE}" == smoke ]]; then  # also run as its own CPU job afterany (survives a killed GPU job)
   "${PY}" -m wf.research.ro.smoke readout --dir "${RO_RUNS}/smoke/${RO_TAG}" --models "${MODELS[@]}" \
     --out "${RO_RUNS}/smoke/${RO_TAG}/smoke_gate.json" || rc=$?
 fi

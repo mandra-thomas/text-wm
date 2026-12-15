@@ -95,6 +95,9 @@ def parse(text: str) -> dict:
                 c["bad_items"] += 1
             body = body[:m.start()]
         body = body.strip().rstrip(".").strip()
+        c["nothing"] = body.lower() == "nothing"
+        if not body:
+            c["bad_items"] += 1
         if body.lower() not in ("nothing", ""):
             for raw in re.split(r",\s*(?:and\s+)?|\s+and\s+(?=(?:a|an|the)\s)", body):
                 item = raw.strip()
@@ -116,6 +119,16 @@ def parse(text: str) -> dict:
     if c["kind"] != "other":
         c["strict"] = (c["bad_items"] == 0 and render_claim(c) == t)
     return c
+
+
+def well_formed(c: dict) -> bool:
+    """A claim usable as history (review 4): a reply kind, or a view whose every item was read and that lists at least
+    one item or says "nothing" (so "You see:" or "You see the room." do not count)."""
+    if c["kind"] in ("pickup", "drop", "noop"):
+        return True
+    if c["kind"] != "view" or c["bad_items"]:
+        return False
+    return bool(c["objects"] or c["walls"] or c.get("nothing"))
 
 
 def claimed_worked(c: dict) -> bool | None:
@@ -151,9 +164,11 @@ def compare(c: dict, step: dict, text: str | None = None) -> dict:
         claimed = Counter((n, dx, f) for n, dx, f in c["objects"])
         world = st["ego"]
         for (n, dx, f), k in claimed.items():
-            if n not in world:
+            if n == st["carrying"] and n not in world:  # the carried object is off the grid (review 17)
+                out["misplaced"] += k
+            elif n not in world:
                 out["hallucinated"] += k
-            elif [dx, f] not in world[n] or n == st["carrying"]:
+            elif [dx, f] not in world[n]:
                 out["misplaced"] += k
         if tc["kind"] == "view":
             truth = Counter((n, dx, f) for n, dx, f in tc["objects"])

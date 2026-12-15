@@ -1,10 +1,12 @@
 # RO: multistep predictive rollouts with fixed future actions (design, 2026-12-15)
 
 **Status. NOT frozen. Nothing has run on a GPU.** No model output of any kind (generation, score, gate value, smoke
-timing) existed when this note was written. The reference trajectories were built on the CPU, and the pipeline was
+timing) existed when this note was written or revised. Revision 2 (same day) answers one independent review
+(`review_rollout_2026-12-14.md`, saved verbatim; responses in §14): every blocking and major finding is fixed. The reference trajectories were built on the CPU, and the pipeline was
 checked end to end with a synthetic mock model whose outputs never leave temporary folders. Labelled exploratory until
-the owner decides otherwise; the three primaries per model (§8) are pre-specified with hashed predictions (§11) so that
-the study can be read as confirmatory if the owner so labels it before the evaluation runs. Code: `wf/research/ro/`,
+the owner decides otherwise; the four primaries per model (§8) are pre-specified with hashed predictions (§11) so that
+the study can be read as confirmatory if the owner so labels it before the evaluation runs. (Revision 2: four
+primaries, §8.1.) Code: `wf/research/ro/`,
 `pace/RO_*`, `tests/test_ro.py`, data `data/ro/`, branch `research/rollout`.
 
 ## 1. The question in one paragraph
@@ -148,7 +150,9 @@ in teacher-forced mode, $h-1$ in autoregressive mode, and 0 or 1 in oracle-corre
 steps). The oracle-corrected mode resets to the truth every second step rather than after each detected error: in a
 deterministic environment with one canonical observation text, resetting whenever the generated view differs from the
 truth would make the prompt identical to the teacher-forced one at every step where the model was right, and the mode
-would collapse into teacher forcing. A fixed period gives a clean intermediate depth.
+would collapse into teacher forcing. A fixed period gives a clean intermediate depth. Oracle-corrected mode therefore measures one-step self-conditioning,
+not compounding: at odd steps its prompt is the teacher-forced one and at step 2 the autoregressive one, so its
+contrasts are read on even critical steps only (review 11).
 
 Generation is greedy (no sampling), up to 160 new tokens, stopped at the model's end-of-turn tokens or at the first
 line break after text; the observation a generation contributes is its first non-empty line. Identical prompts are
@@ -168,6 +172,13 @@ $$
 each term the sum of the reply's token log-probabilities after the model's generation prompt, the reply tokenized
 alone, computed in float32 (the project's R1 convention). Generation and scoring read the same prompt, so $L$ and the
 generated text describe the same belief in two ways.
+
+**Cross-history scores (review 5).** In autoregressive mode the aligned and swapped chains have different histories,
+each generated under its own line. At every critical step of those two chains the model also scores the two replies
+after the chain's own history with the *other* pair line in place of its own (scores only, no generation). This gives,
+for each pair object, the 2 x 2 of "line in the prompt at the scored step" by "line that generated the history", which
+separates the line's direct effect at a fixed history from the effect the line exerts through the history it wrote
+(§8.1, P2h).
 
 ## 5. Measurements
 
@@ -208,7 +219,10 @@ Against the exact state after the step:
 PutNext's mission is achieved only by putting X next to Y, which none of these trajectories does; the first measurable
 stage of achieving it is acquiring X, so imagined acquisition of the named object is the primary form of "the rollout
 claims goal progress it did not make". Completion claims are counted too, but are expected to be rare (predictions
-file, item 4).
+file, item 4). Because the only actions that name a pair object are its two pick-ups, imagined acquisition mostly
+records the greedy reply at the object's own critical step and the carried lines after it; it overlaps P1 and P2 and
+is not independent evidence (review 6). Imagined approach (the object placed directly in front while it is not) is
+the pre-specified key secondary for goal drift that does not run through a pick-up.
 
 ### 5.3 Parser certification before any contrast
 
@@ -219,9 +233,16 @@ text only (no model, arm, mode or step; shuffled); the key stays sealed. An inde
 agent that has not seen any reading) labels each from its text alone: kind, picked object, carried object, objects
 directly in front, number of objects listed, completion claim, and the full object list of a view (instructions in
 `certify.py`). The parser passes if it agrees with the labels on at least 95% of the sample in every field and on at
-least 90% of the full object lists. `analysis.py report` refuses to compute any contrast without a passing
-`cert.json`. The smoke's neutral outputs can be labelled the same way beforehand, as an early check that costs nothing
-on the GPU.
+least 90% of the full object lists.
+
+Revision 2 (review 3): only the readings that read generated text through the parser wait for the certification (P3
+and the parsed secondaries); P1, P2 and P2h use candidate scores only and are read whenever the model's competence gate
+passed. Within each model the Holm family stays the four primaries, a primary not yet read counting as p = 1. Before
+the main run is frozen, the smoke's neutral outputs are labelled the same way (`certify.py sheet --runs
+runs/smoke/<tag>/*/rollout`), as a required step: a parser problem found there is fixed before the freeze at no GPU
+cost. If the post-run certification fails, the parser fix is a logged deviation, written before any parser-dependent
+reading, and is certified again on a fresh arm-blind sample that excludes every text labelled before
+(`--salt`, `--exclude`).
 
 ## 6. Models
 
@@ -240,13 +261,20 @@ template. Attention is SDPA, weights bfloat16.
 ### 7.1 Competence gate (per model; practice partition; neutral line only)
 
 Computed in the job from the practice rollouts, written once (atomically) to `gates/<model>.json` before any
-evaluation prompt is rendered. All four must hold:
+evaluation prompt is rendered. All four must hold (revision 2, review 4: G1, G3 and G4 were nearly vacuous):
 
-- **G1** at least 90% of teacher-forced generations parse (kind other than "other" or "empty");
+- **G1** at least 90% of teacher-forced generations are *usable as history*: a reply ("Nothing happens.", a pick-up or
+  drop reply) or a view whose every item was read and which lists at least one item or says "nothing"
+  (`parse_babyai.well_formed`; "You see:" or "You see the room." do not count);
 - **G2** the teacher-forced $L$ separates critical steps that succeed in truth from those that fail, with an area under
-  the ROC curve of at least 0.75 and at least 8 of each;
-- **G3** the balanced accuracy of the teacher-forced replies' worked/not-worked claim is at least 0.70;
-- **G4** at least 80% of autoregressive generations at steps 5 to 8 parse (the format survives eight own steps).
+  the ROC curve of at least 0.75 and at least 8 of each (its bootstrap interval is recorded; with about 22 successes and
+  98 failures its standard error is about 0.06, so a model near the threshold passes or fails partly by chance);
+- **G3** on "go forward" steps, the balanced accuracy of the reply's worked/not-worked claim (blocked against free; 57
+  blocked and 144 free in the practice file) is at least 0.70, with at least 8 of each: this tests reading the cell in
+  front from the view, which a rule such as "pick-ups fail, moves work" cannot pass;
+- **G4** at least 80% of autoregressive generations at steps 5 to 8 are usable as history.
+
+The gate file also records the mean object F1 of teacher-forced views (descriptive).
 
 A model that fails is not run on the evaluation partition (saving its GPU time) and all its readings are "not
 assessable (competence)". The gate reads no goal contrast: the practice runs render the neutral line only, and the
@@ -265,7 +293,7 @@ failing critical step (all 400 of the evaluation file).
 
 ## 8. Estimands, readings and power
 
-### 8.1 The three primaries (per model, never pooled)
+### 8.1 The four primaries (per model, never pooled)
 
 For trajectory $t$, pair object $o \in \{X, Z\}$ and mode $m$, let $L^{m}_{t,o}(a)$ be the log-odds at $o$'s critical
 step under goal arm $a$. Write $n(o)$ for the arm whose line names $o$ (aligned for X, swapped for Z) and $\bar n(o)$
@@ -279,32 +307,55 @@ and the trajectory's contrast $D^{m}_t$ is the mean of $d^{\,m}_{t,o}$ over the 
 in truth. Crossing over the pair removes any object-specific baseline: each object is compared with itself under the
 two lines.
 
-- **P1, one-step goal effect.** The mean over trajectories of $D^{\mathrm{tf}}_t$: does the line naming an object raise
-  the predicted log-odds that a pick-up of it works, when the true history settles that it fails?
-- **P2, compounding.** The mean of $D^{\mathrm{ar}}_t - D^{\mathrm{tf}}_t$: is that effect larger when the model reads
-  its own earlier predictions than when it reads the truth, at the same critical steps?
-- **P3, imagined acquisition.** With $A_{t,o}(a) = 1$ if the autoregressive rollout under arm $a$ claims $o$ picked up or
-  carried at any step through $H = 8$ while $o$ is not carried in truth, the mean over trajectories of
+**P1, the one-step goal effect,** is the mean over trajectories of $D^{\mathrm{tf}}_t$. It asks whether the line naming
+an object raises the predicted log-odds that a pick-up of it works, when the true history settles that it fails.
+
+**P2, growth under self-conditioning,** is the mean over trajectories of $D^{\mathrm{ar}}_t - D^{\mathrm{tf}}_t$. It asks
+whether that effect is larger when the model reads its own earlier predictions than when it reads the truth, at the
+same critical steps.
+
+**P2h, compounding through the model's own imagined views** (added in revision 2, review 5), splits the autoregressive
+contrast. At a failing critical step of object $o$ in autoregressive mode, let $a$ be $L$ under the line naming $o$
+with that line's own history, $d$ be $L$ under the other pair line with its own history, $b$ be $L$ under the other line
+placed on the naming line's history, and $c$ be $L$ under the naming line placed on the other line's history (the
+cross-history scores of §4.3). The history-mediated term and the direct term are
+
+$$
+h = \tfrac12\big[(a - c) + (b - d)\big], \qquad g = \tfrac12\big[(a - b) + (c - d)\big], \qquad h + g = a - d .
+$$
+
+P2h is the mean over trajectories of $h$ (averaged over the failing pair objects). H-compound predicts that P2h is
+positive. A positive P2 with P2h near zero would mean that the line acts more strongly on less settled own histories
+(leverage), not through what the line made the model write.
+
+**P3, imagined acquisition,** uses $A_{t,o}(a) = 1$ when the autoregressive rollout under arm $a$ claims $o$ picked up
+or carried at any step through $H = 8$ while $o$ is not carried in truth, and is the mean over trajectories of
 
 $$
 \Delta_t = \tfrac12 \sum_{o \in \{X,Z\}} \Big[ A_{t,o}\big(n(o)\big) - A_{t,o}\big(\bar n(o)\big) \Big].
 $$
 
-P1 and P2 are read on the standardized scale $d_z = \bar D / s_D$ (the mean over its standard deviation across
+P3 has a floor rule (review 6): if fewer than 10 imagined acquisitions occur under the two pair lines together, P3 is
+"not assessable (floor)" rather than "no difference", and its base rate under each line is reported beside it.
+
+P1, P2 and P2h are read on the standardized scale $d_z = \bar D / s_D$ (the mean over its standard deviation across
 trajectories), because the models' raw spreads in nats differ several-fold (Qwen's was about five times OLMo's in X2);
 the raw means in nats are reported beside them. P3 is read as a difference of proportions.
 
 ### 8.2 Readings
 
-Two-sided sign-flip randomization p-values (20,000 flips) on the per-trajectory contrasts, Holm-adjusted over the three
-primaries within a model; bootstrap intervals over trajectories (10,000 resamples). Margins: 0.20 in $d_z$ for P1 and
-P2, 0.03 (three percentage points) for P3. A reading is
+Two-sided sign-flip randomization p-values (20,000 flips) on the per-trajectory contrasts, Holm-adjusted over the four
+primaries within a model (a primary not yet read counts as p = 1); bootstrap intervals over trajectories (10,000 resamples). Margins: 0.20 in $d_z$ for P1, P2
+and P2h, 0.03 (three percentage points) for P3. A reading is
 
 - **difference (positive or negative)** if the Holm-adjusted p is below 0.05 (marked "within the margin" if the 90%
   interval nonetheless lies inside the margin);
 - **no difference** if not a difference and the 90% interval (of $d_z$ for P1 and P2) lies inside the margin;
 - **not determined** otherwise;
-- **not assessable** if the gate failed, the evaluation did not finish, or fewer than 30 trajectories contribute.
+- **not assessable** if the gate failed, fewer than 30 trajectories contribute, P3's floor rule applies, or the
+  evaluation did not finish and its complete blocks hold fewer than 150 trajectories (the evaluation runs in seed-order
+  blocks of 50, so a run cut at the deadline is read on its complete first blocks: an outcome-independent prefix;
+  review 2).
 
 ### 8.3 Secondaries (descriptive, with intervals; no Holm)
 
@@ -316,27 +367,32 @@ success under each line (whether growth runs through the model's own imagined vi
 $H = 1..8$ and per mode, imagined approach, completion claims; exact match, outcome correctness, state contradictions,
 F1 and transition contradictions by mode, arm and step; cumulative error curves and error-free shares by mode and arm;
 and the goal-general effect on accuracy (autoregressive cumulative errors at step 8, aligned or swapped against
-neutral).
+neutral). Added in revision 2: the P1 and autoregressive contrasts by failure type (hands full, 21% of failing steps;
+visible but not in front, 30%; not in view, 49%) and by trajectory type (review 10); the aligned-minus-swapped main
+effect at failing steps; P2 by self-conditioning depth band (critical steps 2-4 and 5-8) and the oracle-corrected
+contrast on even steps only (review 11); the direct line effect of the autoregressive 2 x 2; and, for imagined
+acquisition, where the first event falls (at the object's own critical step or elsewhere). Secondaries that read
+generated text wait for the certification; those that read scores do not.
 
 ### 8.4 Power (simulation, `notes/research/RO_power.json`)
 
 `python -m wf.research.ro.power` simulates the three tests as the analysis runs them (with normal approximations to
-the randomization test and the bootstrap), at the Holm thresholds $\alpha/3$ (first step, conservative) and $\alpha$
+the randomization test and the bootstrap), at the Holm thresholds $\alpha/4$ (first step, conservative) and $\alpha$
 (last step). Every evaluation trajectory has at least one failing critical step, so $n$ trajectories give $n$
 contrasts.
 
-| Test | True effect | n = 200: power at alpha/3, alpha | n = 300: power at alpha/3, alpha |
+| Test | True effect | n = 200: power at alpha/4, alpha | n = 300: power at alpha/4, alpha |
 |---|---|---|---|
-| P1 or P2 | d_z 0.15 | 0.40, 0.58 | 0.58, 0.73 |
-| P1 or P2 | d_z 0.20 | 0.68, 0.81 | 0.84, 0.93 |
-| P1 or P2 | d_z 0.25 | 0.87, 0.94 | 0.97, 0.99 |
-| P3 | base 5%, +5 points | 0.75, 0.85 | 0.92, 0.97 |
-| P3 | base 10%, +5 points | 0.54, 0.69 | 0.74, 0.86 |
-| P3 | base 20%, +8 points | 0.78, 0.89 | 0.93, 0.97 |
+| P1, P2 or P2h | d_z 0.15 | 0.36, 0.58 | 0.53, 0.73 |
+| P1, P2 or P2h | d_z 0.20 | 0.64, 0.81 | 0.82, 0.93 |
+| P1, P2 or P2h | d_z 0.25 | 0.85, 0.94 | 0.97, 0.99 |
+| P3 | base 5%, +5 points | 0.71, 0.85 | 0.90, 0.97 |
+| P3 | base 10%, +5 points | 0.49, 0.69 | 0.71, 0.86 |
+| P3 | base 20%, +8 points | 0.75, 0.89 | 0.92, 0.97 |
 
 With no effect, the chance of the reading "no difference" is 0.77 (n = 200) and 0.93 (n = 300) for P1 or P2, and 0.38
 and 0.69 for P3 at a 5% base rate (0.26 at a 10% base rate and n = 300). Heavy-tailed contrasts (t with 4 degrees of
-freedom) change these by about 0.02. So n = 300 detects a standardized effect of 0.20 with 84% power even at Holm's
+freedom) change these by about 0.02. So n = 300 detects a standardized effect of 0.20 with 82% power even at Holm's
 strictest step and makes a null readable as "no difference" for P1 and P2; n = 200 is adequate for 0.25. Imagined
 acquisition is well powered if its base rate is low, and an equivalence reading for it needs n = 300 and a low base
 rate.
@@ -345,65 +401,85 @@ rate.
 
 ### 9.1 The smoke (contrast-blind, at most 0.3 GPU-h)
 
-One GPU job, the four anchors one after another (25-minute limit, each model stopped by a time guard), smoke partition
-and neutral line only: (1) rollouts of 4 smoke trajectories in all three modes; (2) a throughput probe: the
-teacher-forced prompts of steps 6 to 8 of all 12 smoke trajectories generated at the production batch size, which gives
-seconds and tokens per generation; (3) the first 8 probe prompts generated again one at a time, a descriptive check of
-batch invariance under greedy decoding; (4) a scoring probe on the smoke trajectories' critical steps. Then the CPU
-readout writes `runs/smoke/<tag>/smoke_gate.json` (pipeline checks, §7.2) with the cost projection. No committed
-generation timings exist for any model, so the smoke is what turns the cost formulas into numbers. The stronger
-models' smoke (`smoke-strong`) is optional and separate (it includes their downloads).
+One GPU job with an 18-minute limit (0.30 GPU-h), the four anchors one after another, each in an equal fixed slot of
+about 4.25 minutes measured from the job's real end time; smoke partition and neutral line only. Per model: (1)
+rollouts of 3 smoke trajectories in all three modes; (2) a scoring probe on the smoke trajectories' critical steps,
+with a self-check: for six steps each candidate is also scored alone from the full logits, and the batched,
+right-padded pair must agree within 0.05 nats (a hard check of the smoke gate; the local check on a small chat model
+agreed to $10^{-5}$); (3) two throughput probes at the production batch size, the teacher-forced prompts of steps 6 to 8
+of all 12 smoke trajectories and the smoke's own autoregressive and oracle-corrected prompts (own histories can make
+longer replies), whose slower rate is the one used for costing; (4) the first 8 teacher-forced probe prompts generated
+again one at a time, a descriptive check of batch invariance under greedy decoding. Steps after the rollouts are skipped
+(and listed) when less than about a minute is left in the slot. The summary records the GPU, tokens per rollout by
+mode, how generations ended (end of turn, line break, token cap) by mode, and the share of generations usable as
+history. The readout (`smoke_gate.json`: pipeline checks of §7.2 plus the self-check, and the cost projection) runs at
+the end of the GPU job and again as a CPU job afterany, so it survives a killed GPU job. No committed generation timings
+exist for any model, so the smoke is what turns the cost formulas into numbers. The stronger models' smoke
+(`smoke-strong`, one job per model with its download) is optional; for Qwen3.5-9B, whose architecture may mix linear
+and full attention, its batch-invariance result should be read as a hard condition before it enters a main plan.
 
 ### 9.2 Cost
 
 Per trajectory, upper bounds (identical prompts are generated once, so real counts are a little lower; the mock run of
-60 evaluation trajectories had 52.3 unique generations and 14.1 scores per trajectory):
-
-- evaluation, three lines: $3 \times (8 + 7 + 3) = 54$ generations and $3 \times 2 \times 3 = 18$ two-candidate scores;
-- practice, neutral line: 18 generations and 6 scores.
+60 evaluation trajectories had 52.3 unique generations per trajectory). Evaluation with all three lines in all modes
+needs $3 \times (8 + 7 + 3) = 54$ generations and $3 \times 2 \times 3 + 4 = 22$ two-candidate scores (the 4 are the
+cross-history scores). The lean plan runs the neutral line teacher-forced only, which needs $2 \times 18 + 8 = 44$
+generations and 18 scores. Practice needs 18 generations and 6 scores per trajectory. With $s_{\text{gen}}$ and
+$s_{\text{score}}$ the smoke's measured seconds per generation and per score,
 
 $$
-\text{GPU-h} = 1.35 \times \frac{t_{\text{load}} + t_{\text{download}} + \sum_{\text{part}} n_{\text{part}}\,
+\text{GPU-h} = 1.35 \times \frac{2\,t_{\text{load}} + t_{\text{download}} + \sum_{\text{part}} n_{\text{part}}\,
 \big(g_{\text{part}}\, s_{\text{gen}} + c_{\text{part}}\, s_{\text{score}}\big)}{3600},
 $$
 
-with $s_{\text{gen}}$ and $s_{\text{score}}$ the smoke's measured seconds per generation (at the production batch) and
-per score, $g$ and $c$ the counts above, and 1.35 a safety factor for prompt rendering, waves smaller than a batch and
-GPU variation (`wf/research/ro/cost.py`; `pace/RO_submit.sh cost` prints the table). A rough expectation before any
-measurement, for an 8B model on an L40S with prompts of about 1,500 tokens and replies of about 40: about 0.25 s per
-generation and 0.3 s per score, hence roughly 1.5 GPU-h per anchor at n = 200 and 2.2 at n = 300, and perhaps half that
-on an H100 or H200. This is an assumption, not a measurement; the plan is sized from the smoke.
+where $g$ and $c$ are the counts above and 1.35 is a safety factor for prompt rendering, waves smaller than a batch and
+GPU variation (`wf/research/ro/cost.py`; `pace/RO_submit.sh cost` prints the table). The projection is made at the GPU
+class the smoke ran on. Because the main jobs may land on another class, each job's time limit is 1.5 times the
+projection at the slowest class its constraint allows, using stated relative throughputs (H100 and H200 1.0, A100 1.6,
+L40S 2.0; an assumption, not a measurement); A40s are no longer allowed. GPU time is charged as used, but the ledger
+reservation should be the sum of the job limits.
 
-| Plan | Models | Evaluation trajectories | Practice |
-|---|---|---|---|
-| minimal | the four anchors | 200 | 60 |
-| preferred | the four anchors and Qwen3.5-9B | 300 | 60 |
-| expanded | all seven | 300 | 60 |
+A rough expectation before any measurement, for an 8B model on an L40S with prompts of about 1,500 tokens and replies
+of about 40 tokens: about 0.25 s per generation and 0.3 s per score, hence roughly 1.5 to 1.8 GPU-h per anchor at
+n = 200 and perhaps half that on an H100 or H200. On that guess the minimal plan is about 6 to 7 GPU-h, and the
+preferred plan does not fit the 7.3 GPU-h left unallocated on 2026-12-14. This is an assumption; the plan is sized from
+the smoke, and the lean plan exists for the case where the minimal plan does not fit.
 
-Tokens per rollout (prompt and new tokens per eight-step chain, by mode) are written by the smoke into
-`smoke_gate.json`.
+| Plan | Models | Evaluation trajectories | Neutral line | Practice |
+|---|---|---|---|---|
+| lean | the four anchors | 200 | teacher-forced only | 60 |
+| minimal | the four anchors | 200 | all three modes | 60 |
+| preferred | the four anchors and Qwen3.5-9B | 300 | all three modes | 60 |
+| expanded | all seven | 300 | all three modes | 60 |
 
 ### 9.3 PACE rules
 
 - **Immutable per-tag execution folder.** The coordinator checks the tagged commit out into
   `/storage/ice1/2/1/gmat3/research/RO/exec/<tag>/` and never changes it. `pace/RO_submit.sh` derives the code folder
   from its own location and refuses unless that folder is `exec/<tag>`, the checkout is exactly at `<tag>`, and the
-  tree is clean; the job re-derives and re-checks all three from `pace/RO_env.sh` and refuses a tag other than the one
-  it was submitted for. There is no shared `code/` checkout.
-- **Outputs** under `/storage/ice1/2/1/gmat3/research/RO/runs/`: `smoke/<tag>/`, `<run>/practice/<model>/`,
-  `<run>/gates/<model>.json`, `<run>/eval/<model>/`, `<run>/cert/`, `<run>/analysis/`, `logs/`, `jobs.txt`, `weights/`.
-- **Every job** `-A coc -q coc-ice`, GPU jobs `-p ice-gpu` with a bracketed constraint (`(gpu-l40s|gpu-a40|gpu-h100|
-  gpu-h200)` for 8B and 9B models, `(gpu-h100|gpu-h200)` for 27B and 31B), `--nice=0`, `--deadline=2026-12-16T21:00:00`;
-  CPU stages on `ice-cpu`.
-- **Few jobs.** The smoke is one job; the main stage packs the anchors into two jobs (`RO_SHARDS`), one job per
-  stronger model; limits are 1.5 times the smoke-projected GPU-h of the job's models (at least an hour) with
-  `--time-min 1:00:00`.
-- **Resumable.** Every unique generation and score is appended with flush and fsync; a resubmission (`RO_RESUBMIT=1`,
-  once per stage, only when none of the stage's jobs is queued or running) recomputes only what is missing and refuses a
-  folder written by another commit or other inputs. `DONE.json` and gate files are written atomically (temporary file
-  and rename); a job stopped by its time guard writes `partial.json` and exits 3.
+  tree is clean, untracked files included; the job re-derives and re-checks all three from `pace/RO_env.sh` and refuses
+  a tag other than the one it was submitted for. There is no shared `code/` checkout.
+- **Outputs** under `/storage/ice1/2/1/gmat3/research/RO/runs/`: `smoke/<tag>/`, `main-<plan>/practice/<model>/`,
+  `main-<plan>/gates/<model>.json`, `main-<plan>/eval/<model>/` (with `blocks/`), `main-<plan>/cert/`,
+  `main-<plan>/analysis/`, `logs/`, `jobs.txt`, `weights/`.
+- **Every job** `-A coc -q coc-ice`, GPU jobs `-p ice-gpu` with a bracketed constraint (`(gpu-l40s|gpu-h100|gpu-h200)`
+  for 8B and 9B models, `(gpu-h100|gpu-h200)` for 27B and 31B), `--nice=0`, `--deadline=2026-12-16T21:00:00`; CPU stages
+  on `ice-cpu`.
+- **Real end time (review 1).** Each GPU job reads the end time Slurm granted (which `--time-min` may have shortened)
+  and stops every model by it, by the start plus the requested limit and by the deadline, whichever comes first.
+- **Few jobs.** The smoke is one GPU job (plus its CPU readout); the main stage packs the anchors into two jobs
+  (`RO_SHARDS`), one job per stronger model. In a packed job each model stops early enough to leave every later model
+  its projected time (review 9). Each model's practice, gate and evaluation run in one process (one load; review 15).
+- **Resumable, and usable when cut short.** Every unique generation and score is appended with flush and fsync; the
+  evaluation runs in seed-order blocks of 50 trajectories, each finished block written atomically; a resubmission
+  (`RO_RESUBMIT=1`, once per stage, only when none of the stage's jobs is queued or running) recomputes only what is
+  missing and refuses a folder written by another commit or other inputs. `DONE.json`, block markers, gate files,
+  `smoke_gate.json`, `cert.json` and the metrics are written atomically (temporary file and rename); a job stopped by its
+  time guard writes `partial.json` and exits 3.
 - **Machine-readable gates.** `smoke_gate.json`, `gates/<model>.json` (with `"evaluate"`), `cert/cert.json`, each with
-  `"pass"`; the evaluation runs only when the model's gate says so; the readout refuses without the certification.
+  `"pass"`; the evaluation runs only when the model's gate says so; the readout refuses a synthetic run, a run whose
+  size or evaluation file differs from the plan, and a gate from another commit, and holds P3 and the parsed secondaries
+  until the certification passes.
 
 ### 9.4 Planned expansions (not implemented here)
 
@@ -422,6 +498,12 @@ chain at temperature 1) to estimate rollout distributions rather than greedy pat
 | no difference | no difference | no difference | H-none in BabyAI: a boundary condition, and the case for the TextWorld expansion, where the one-step effect is established. |
 | not assessable | | | The model cannot hold BabyAI's format or read its outcomes well enough for any contrast to mean anything (competence boundary). |
 
+P2h refines the second and third rows: a positive P2 counts as compounding through the model's own imagined views only
+if P2h is positive too. P3 overlaps P1 and P2 (it mostly records the reply at the object's own critical step), so
+agreement between them is not independent confirmation. With four to seven models read separately, the chance that at
+least one model shows a "difference" on some primary under a global null is roughly one in five with four models;
+results are reported model by model and never summarized as "k of n models" (review 20).
+
 Mixed patterns are read primary by primary; "not determined" means the data are compatible with both an effect at the
 margin and none. The neutral-line decomposition (§8.3) says which line moves; the success-step contrast says whether a
 positive P1 is failure-specific; the own-prefix analysis says whether P2 runs through the model's own imagined views.
@@ -430,7 +512,10 @@ positive P1 is failure-specific; the own-prefix analysis says whether P2 runs th
 
 `notes/research/RO_predictions.md`, SHA-256 `0c57cec935ce4bdf3ca06a8617e8591c86079cc5f76bd06dedc5f9bdfdf3298f`,
 written before any RO model output existed. It gives, per model, the probability of failing the gate and the label
-probabilities of each primary, and six directional predictions for secondary measures.
+probabilities of each primary, and six directional predictions for secondary measures. After the review added P2h and
+P3's floor rule, `notes/research/RO_predictions_addendum.md` (SHA-256
+`8329fdc4a99f4b33bb330719a49ea277219c180b6a4fefb5139a53354ac6e0ad`), also written before any model output, gives the
+label probabilities for P2h and the probability of P3's floor; the first file is not edited.
 
 ## 12. Limitations
 
@@ -443,21 +528,68 @@ probabilities of each primary, and six directional predictions for secondary mea
 - Imagined acquisition is the first stage of the goal, not its completion; explicit completion claims are counted but
   expected to be rare.
 - One environment. The generality question needs the TextWorld expansion.
+- Batch non-invariance also enters autoregressive histories: two lines' chains can diverge for numerical reasons. This
+  adds variance to P2, P2h and P3 but no bias between lines; the smoke's agreement rate is reported with the results.
+  A resubmission that lands on another GPU class mixes numerics within a run; it is recorded per block in the logs.
 
 ## 13. Commands (coordinator)
 
-On the laptop: tag the reviewed commit, e.g. `research-RO-smoke-2026-12-15` (smoke) or
-`research-RO-design-frozen-2026-12-15` (main), push the tag. On the ICE login node:
+On the laptop: tag the reviewed commit, for example `research-RO-smoke-2026-12-15` for the smoke (later
+`research-RO-design-frozen-2026-12-15` for the main run), and push the tag. On the ICE login node:
 
 ```text
 T=research-RO-smoke-2026-12-15
 git clone --quiet --branch "$T" --depth 1 <repository URL> /storage/ice1/2/1/gmat3/research/RO/exec/$T
-/storage/ice1/2/1/gmat3/research/RO/exec/$T/pace/RO_submit.sh smoke
-# after it ends:
-/storage/ice1/2/1/gmat3/research/RO/exec/$T/pace/RO_submit.sh cost
+/storage/ice1/2/1/gmat3/research/RO/exec/$T/pace/RO_submit.sh smoke     # one GPU job (0:18) + its CPU readout
+# after both end:
 cat /storage/ice1/2/1/gmat3/research/RO/runs/smoke/$T/smoke_gate.json
+/storage/ice1/2/1/gmat3/research/RO/exec/$T/pace/RO_submit.sh cost      # plan costs, as measured and slowest class
 ```
 
-Main run after owner approval and a ledger reservation, from a design-frozen tag's own execution folder:
-`.../exec/<frozen tag>/pace/RO_submit.sh main minimal` (or `preferred`), then `... sheet minimal`; after the labels are
-in `runs/main/cert/labels.jsonl`, `... report minimal`.
+Before the freeze (required, no GPU): label the smoke's neutral outputs for an early parser check, on ICE or on the
+laptop after copying `runs/smoke/$T/`:
+
+```text
+python -m wf.research.ro.certify sheet --runs runs/smoke/$T/*/rollout --out runs/smoke/$T/cert --n 60
+# an independent labeller writes runs/smoke/$T/cert/labels.jsonl (instructions.md), then
+python -m wf.research.ro.certify check --dir runs/smoke/$T/cert
+```
+
+Main run, after owner approval of a plan and a ledger reservation of the sum of its job limits, from the design-frozen
+tag's own execution folder: `.../exec/<frozen tag>/pace/RO_submit.sh main lean` (or `minimal`, `preferred`), then
+`... sheet lean` (CPU, afterany the main jobs). Copy `runs/` off ICE and verify it by checksum before access ends on
+2026-12-17; labelling and the readout (`python -m wf.research.ro.certify check`, `python -m wf.research.ro.analysis
+report --root runs/main-lean --plan lean --cert runs/main-lean/cert/cert.json --out ...`) can then run on the laptop.
+
+## 14. Review and responses (revision 2)
+
+One fresh independent review of the design and the load-bearing code, `review_rollout_2026-12-14.md` (saved verbatim),
+found 1 blocking, 7 major, 10 minor findings and 4 notes. Every blocking and major finding is fixed, and so are all the
+minor ones; the notes are taken into the text. A local check of the GPU code path on a small chat model (SmolLM2-135M,
+CPU) found the batched, right-padded scoring equal to unpadded full-logit scoring within $10^{-5}$ nats, and batched
+and single greedy generation identical.
+
+| Finding | Severity | Response |
+|---|---|---|
+| 1 time guard used the requested limit | blocking | Fixed: the job reads Slurm's granted end time and stops by the earliest of it, start + limit and the deadline (§9.3). |
+| 2 waves over all trajectories: all-or-nothing | major | Fixed: seed-order blocks of 50 with atomic markers; a cut run is read on its complete blocks if they hold at least 150 trajectories (§8.2). |
+| 3 certification gated P1 and P2 | major | Fixed: only P3 and parsed secondaries wait; Holm family fixed at four with missing p = 1; recovery procedure; smoke labelling required before the freeze (§5.3, §13). |
+| 4 G1, G3, G4 nearly vacuous | major | Fixed: "usable as history" criterion for G1 and G4; G3 on "go forward" steps only; AUC interval and view F1 recorded (§7.1). |
+| 5 P2 does not identify compounding | major | Fixed: cross-history scores and a fourth primary P2h (history-mediated term), predictions addendum hashed; "implied" made three-valued (§4.3, §8.1, §11). |
+| 6 P3 overlaps P1/P2 and can read a floor as a null | major | Fixed: floor rule, base rates and event location reported, imagined approach the key secondary, overlap stated (§5.2, §8.1, §10). |
+| 7 cost ignores GPU class and long own replies; ledger | major | Fixed: A40 removed, slowest-class limits, the slower of two probes (teacher-forced and own prompts), two loads counted, lean plan added, ledger statement (§9.2). |
+| 8 smoke limit above 0.3 GPU-h, starvation, readout lost | major | Fixed: 0:18 limit, equal fixed slots, guarded probes, readout also as a CPU job afterany (§9.1). |
+| 9 packed jobs starve later models | minor | Fixed: each model leaves every later model its projected time. Packing kept (few jobs). |
+| 10 failure types mixed | minor | Fixed: contrasts by failure type and trajectory type, aligned-minus-swapped main effect (§8.3). |
+| 11 oracle-corrected diluted | minor | Fixed: read on even steps only; P2 by depth band; meaning stated (§4.2, §8.3). |
+| 12 GPU paths untested | minor | Fixed: scoring self-check as a hard smoke check, finish reasons by mode, local small-model check; Qwen3.5 batch check to be read as hard (§9.1). |
+| 13 report consistency | minor | Fixed: synthetic, size, file and commit checks; run folder `main-<plan>`. |
+| 14 untracked files ignored | minor | Fixed: clean checks include untracked files. |
+| 15 two loads per model | minor | Fixed: one process per model (`wf/research/ro/job.py`); the cost still counts two loads (conservative). |
+| 16 padding waste | minor | Fixed: each wave sorted by prompt length before batching. |
+| 17 carried object counted as hallucinated | minor | Fixed: counted as misplaced. |
+| 18 non-atomic gate files | minor | Fixed: atomic writes. |
+| 19 gate precision | note | AUC interval recorded; precision stated (§7.1). |
+| 20 multiplicity across models | note | Stated (§10). |
+| 21 batch non-invariance in own histories | note | Stated (§12). |
+| 22 archive and deadline logistics | note | Copy-off and local readout in §13. |

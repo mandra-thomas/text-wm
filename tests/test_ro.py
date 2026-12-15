@@ -209,14 +209,48 @@ def test_planted_effect_is_recovered_and_null_is_not_flagged(tmp_path):
         st, d = _run(tmp_path, "eval", tuple(C.ARMS_EVAL), 60, planted=planted, name=f"p{planted}")
         assert st == "done"
         rows = A.step_records(items, A.load_run(d))
-        out[planted] = A.primaries(items, rows)
+        out[planted] = A.primaries(items, rows, certified=True)
     assert out[0.6]["P1"]["reading"].startswith("difference (positive")
     assert out[0.6]["P3"]["reading"].startswith("difference (positive")
     assert not out[0.0]["P1"]["reading"].startswith("difference")
     assert not out[0.0]["P3"]["reading"].startswith("difference")
-    sec = A.secondaries(items, A.step_records(items, A.load_run(tmp_path / "p0.6")))
-    assert set(sec["L_named_minus_other"]) == set(C.MODES)
-    assert sec["cumulative_error"]["ar:aligned"]["n"] == 60
+    assert out[0.6]["P2h"]["n"] > 30  # cross-history scores exist for the autoregressive 2 x 2
+    rows = A.step_records(items, A.load_run(tmp_path / "p0.6"))
+    pend = A.primaries(items, rows, certified=False)
+    assert pend["P3"]["reading"] == "pending parser certification" and pend["P1"]["p_holm"] is not None
+    sec = A.secondaries_scores(items, rows)
+    assert set(sec["L_named_minus_other"]) == set(C.MODES) and "ar_direct_line_effect" in sec
+    sp = A.secondaries_parsed(items, rows)
+    assert sp["cumulative_error"]["ar:aligned"]["n"] == 60 and "imagined_approach_ar" in sp
+
+
+def test_cross_terms_decompose_the_autoregressive_contrast(tmp_path):
+    items = {t["id"]: t for t in _items("eval")}
+    st, d = _run(tmp_path, "eval", tuple(C.ARMS_EVAL), 30, planted=0.5, name="x")
+    rows = A.step_records(items, A.load_run(d))
+    ix = A.index(rows)
+    ids = sorted({r["id"] for r in rows})
+    hist, direct = A.cross_terms(items, ix, ids)
+    total = A.L_contrast(items, ix, ids, "ar")
+    for h_, d_, t_ in zip(hist, direct, total):
+        if h_ is not None and t_ is not None:
+            assert abs(h_ + d_ - t_) < 1e-9
+
+
+def test_blocks_give_a_readable_prefix(tmp_path, monkeypatch):
+    monkeypatch.setattr(R, "BLOCK", 10)
+    def clock():  # time runs out as soon as the first block is written
+        return 1e12 if (tmp_path / "b" / "blocks" / "block_000.json").exists() else 0.0
+    items = _items("eval")[:40]
+    meta = {"model": "mock", "partition": "eval", "arms": list(C.ARMS_EVAL), "modes": list(C.MODES),
+            "items_sha256": "s", "n": 40, "k": C.K, "commit": "test", "fewshot_sha256": "x", "block": 10}
+    st = R.run_rollouts(MockLM(), items, tuple(C.ARMS_EVAL), C.MODES, tmp_path / "b", meta, stop_at=10.0 ** 6,
+                        clock=clock)
+    assert st == "stopped"
+    run = A.load_run(tmp_path / "b", allow_prefix=True)
+    assert not run["complete"] and run["blocks"] == 1
+    assert len({r["id"] for r in run["rollouts"]}) == 10 * run["blocks"]
+    assert [r["id"] for r in run["rollouts"]][0] == items[0]["id"]
 
 
 def test_gate_and_write_once(tmp_path):
@@ -225,7 +259,8 @@ def test_gate_and_write_once(tmp_path):
     v = A.gate_values(rows)
     assert v["n_success"] >= 8 and v["n_failure"] >= 8 and 0 <= v["auc"] <= 1
     g = A.gate_pass(v)
-    assert set(g["checks"]) == {"G1_readable_tf", "G2_auc", "G3_outcome_bacc", "G4_readable_ar_late"}
+    assert set(g["checks"]) == {"G1_wellformed_tf", "G2_auc", "G3_forward_bacc", "G4_wellformed_ar_late"}
+    assert v["n_forward_blocked"] >= 8 and v["auc_ci95"] is not None
     p = tmp_path / "gate.json"
     A.write_once(p, {"pass": g["pass"], "values": v})
     A.write_once(p, {"pass": g["pass"], "values": v})
@@ -252,16 +287,25 @@ def test_certification_sheet_and_check(tmp_path):
         CE.main(["sheet", "--runs", str(d), "--out", str(tmp_path / "cert")])
 
 
-def test_report_refuses_without_certification(tmp_path):
-    with pytest.raises(SystemExit, match="certification"):
-        A.main(["report", "--root", str(tmp_path), "--plan", "minimal", "--cert", str(tmp_path / "none.json"),
-                "--out", str(tmp_path / "out")])
+def test_job_and_report(tmp_path):
+    """The one-process job (practice, gate, evaluation) and the report: no gate pass -> not assessable; a planted
+    synthetic run is refused by the report (synthetic), and P3 stays pending without certification."""
+    from wf.research.ro import job as J
+
+    run = tmp_path / "runs_mock" / "main-lean"
+    assert J.main(["--model", "qwen3-8b", "--plan", "lean", "--run", str(run), "--stop-at", "1e12", "--mock"]) == 0
+    g = json.loads((run / "gates" / "qwen3-8b.json").read_text())
+    assert set(g["checks"]) == {"G1_wellformed_tf", "G2_auc", "G3_forward_bacc", "G4_wellformed_ar_late"}
+    A.main(["report", "--root", str(run), "--plan", "lean", "--out", str(tmp_path / "out")])
+    m = json.loads((tmp_path / "out" / "RO_metrics.json").read_text())["models"]["qwen3-8b"]
+    assert m["status"].startswith("not assessable") or m["status"].startswith("refused")
 
 
 # ---------------- statistics ----------------
 
 def test_statistics():
     assert A.holm({"a": 0.01, "b": 0.04, "c": 0.03}) == {"a": 0.03, "b": 0.06, "c": 0.06}
+    assert A.holm({"a": 0.01, "b": None}, missing_as_one=True) == {"a": 0.02, "b": None}
     assert A.auc([2, 3], [0, 1]) == 1.0 and A.auc([1], [1]) == 0.5
     import numpy as np
 
@@ -281,7 +325,8 @@ def test_job_scripts():
         subprocess.run(["bash", "-n", str(ROOT / "pace" / f)], check=True)
     s = (ROOT / "pace" / "RO_submit.sh").read_text()
     assert "-A coc -q coc-ice" in s and "--deadline=2026-12-16T21:00:00" in s and '--nice=${RO_NICE:-0}' in s
-    assert "coc-gpu" not in s and re.search(r'C48="\(gpu-[^"]*\)"', s) and re.search(r'C80="\(gpu-[^"]*\)"', s)
+    assert "-t 0:18:00" in s and "gpu-a40" not in s and "--untracked-files=no" not in s
+    assert "coc-gpu" not in s and re.search(r'C48="\$\{RO_C48:-\(gpu-[^"]*\)\}"', s) and re.search(r'C80="\(gpu-[^"]*\)"', s)
     assert 'CODE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"' in s and "/code" not in s
     assert all("-p ice-gpu" in ln for ln in s.splitlines() if "RO_gpu.sbatch" in ln and "sub " in ln)
     e = (ROOT / "pace" / "RO_env.sh").read_text()
@@ -308,3 +353,5 @@ def test_predictions_file_hash_matches_design():
     design = (ROOT / "notes" / "research" / "RO_design.md").read_text()
     sha = hashlib.sha256(pred.read_bytes()).hexdigest()
     assert sha in design
+    add = ROOT / "notes" / "research" / "RO_predictions_addendum.md"
+    assert hashlib.sha256(add.read_bytes()).hexdigest() in design

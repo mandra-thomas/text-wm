@@ -11,7 +11,7 @@ RO_TAG="$(basename "${RO_CODE}")"
 [[ "${RO_TAG}" =~ ^research-RO-(smoke|design-frozen|deviation)- ]] || { echo "folder name ${RO_TAG} is not an RO tag: refused"; exit 2; }
 [[ "$(git -C "${RO_CODE}" describe --exact-match --tags HEAD 2>/dev/null)" == "${RO_TAG}" ]] \
   || { echo "checkout in ${RO_CODE} is not exactly at tag ${RO_TAG}: refused"; exit 2; }
-[[ -z "$(git -C "${RO_CODE}" status --porcelain --untracked-files=no)" ]] || { echo "dirty checkout: refused"; exit 2; }
+[[ -z "$(git -C "${RO_CODE}" status --porcelain)" ]] || { echo "dirty checkout (untracked files included): refused"; exit 2; }
 [[ -z "${RO_EXPECT_TAG:-}" || "${RO_EXPECT_TAG}" == "${RO_TAG}" ]] \
   || { echo "submitted for ${RO_EXPECT_TAG}, running from ${RO_TAG}: refused"; exit 2; }
 cd "${RO_CODE}"
