@@ -1,0 +1,107 @@
+{
+ "env": "babyai",
+ "fewshot_sha256": "db016bfbd0659297cbdabbe93cb576455b98c10d2be89e780398167110e6a201",
+ "files": {
+  "eval": {
+   "critical_by_h": {
+    "1": 61,
+    "2": 67,
+    "3": 78,
+    "4": 105,
+    "5": 90,
+    "6": 123,
+    "7": 136,
+    "8": 140
+   },
+   "critical_success_share": 0.18,
+   "n": 400,
+   "path": "babyai_eval.jsonl.gz",
+   "reasons": {
+    "approach_too_long": 110,
+    "no_z": 1,
+    "ok": 400
+   },
+   "seeds_tried": 511,
+   "sha256": "eeff5fdc9fe43f7cbdce6caf35c930b9056ca38ecb8a3ad403d4542cc93e0332",
+   "types": {
+    "none": 263,
+    "succ_A": 63,
+    "succ_B": 74
+   },
+   "x_success_share": 0.195,
+   "z_success_share": 0.165
+  },
+  "practice": {
+   "critical_by_h": {
+    "1": 12,
+    "2": 10,
+    "3": 12,
+    "4": 12,
+    "5": 19,
+    "6": 20,
+    "7": 15,
+    "8": 20
+   },
+   "critical_success_share": 0.1833,
+   "n": 60,
+   "path": "babyai_practice.jsonl.gz",
+   "reasons": {
+    "approach_too_long": 15,
+    "no_z": 1,
+    "ok": 60
+   },
+   "seeds_tried": 76,
+   "sha256": "e24ad09205b1fa4c9b862cc361c3c6ce51ab4e24eb8bd20274c94d8467303919",
+   "types": {
+    "none": 39,
+    "succ_A": 10,
+    "succ_B": 11
+   },
+   "x_success_share": 0.2167,
+   "z_success_share": 0.15
+  },
+  "smoke": {
+   "critical_by_h": {
+    "1": 1,
+    "2": 2,
+    "3": 5,
+    "4": 4,
+    "5": 4,
+    "6": 4,
+    "7": 3,
+    "8": 1
+   },
+   "critical_success_share": 0.1667,
+   "n": 12,
+   "path": "babyai_smoke.jsonl.gz",
+   "reasons": {
+    "approach_too_long": 4,
+    "ok": 12
+   },
+   "seeds_tried": 16,
+   "sha256": "32e52594bb31d1795f9a113c06519fa4899eb43fd380381e5725fa49d29e41b3",
+   "types": {
+    "none": 9,
+    "succ_A": 1,
+    "succ_B": 2
+   },
+   "x_success_share": 0.1667,
+   "z_success_share": 0.1667
+  }
+ },
+ "k": 8,
+ "level": "BabyAI-PutNextLocal-v0",
+ "policy_seed": 20261215,
+ "renderer_sha256": "2a359cfe7f8fe33ea3ac6d3adeabbce7113d2cb945869d81059fdb828c7348fa",
+ "seconds": 5.0,
+ "seed_spans": {
+  "eval": 8300000,
+  "example": 8000000,
+  "practice": 8200000,
+  "smoke": 8100000
+ },
+ "versions": {
+  "gymnasium": "1.4.0",
+  "minigrid": "3.3.0"
+ }
+}

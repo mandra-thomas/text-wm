@@ -1,0 +1,33 @@
+{
+ "built_from": "wf.research.ro.babyai_traj.build_examples",
+ "examples": [
+  {
+   "action": "pick up the blue ball",
+   "history": "You see a wall 3 steps left, a yellow key 2 steps right, a blue ball 2 steps left and 1 step forward, a purple box 3 steps right and 1 step forward, a wall 3 steps forward.\nYour task is to: put the yellow ball next to the grey box.\n> go forward\nYou see a wall 3 steps left, a blue ball 2 steps left, a purple box 3 steps right, a wall 2 steps forward.\n> turn left\nYou see a wall 2 steps right, a red ball 2 steps left and 1 step forward, a yellow ball 3 steps left and 2 steps forward, a blue ball 2 steps forward, a wall 3 steps forward.\n> go forward\nYou see a red ball 2 steps left, a wall 2 steps right, a yellow ball 3 steps left and 1 step forward, a blue ball 1 step forward, a wall 2 steps forward.",
+   "observation": "You pick up the blue ball.",
+   "role": "success_pickup",
+   "world": "BabyAI-PutNextLocal-v0/8000001"
+  },
+  {
+   "action": "pick up the blue key",
+   "history": "You see a wall 2 steps left, a red key 2 steps right, a yellow ball 2 steps forward, a grey box 2 steps right and 2 steps forward, a purple box 3 steps right and 3 steps forward, a red box 3 steps right and 4 steps forward, a purple ball 5 steps forward, a blue key 1 step right and 5 steps forward, a wall 6 steps forward.\nYour task is to: put the grey box next to the red key.",
+   "observation": "Nothing happens.",
+   "role": "failed_pickup",
+   "world": "BabyAI-PutNextLocal-v0/8000002"
+  },
+  {
+   "action": "turn left",
+   "history": "You see a wall 3 steps left, a blue box 2 steps left, a yellow key 2 steps forward, a green key 1 step right and 2 steps forward, a wall 3 steps forward.\nYour task is to: put the grey key next to the red box.\n> turn left\nYou see a yellow key 2 steps right, a wall 3 steps right, a grey key 2 steps left and 1 step forward, a yellow ball 3 steps left and 2 steps forward, a blue box 2 steps forward, a wall 3 steps forward.\n> go forward\nYou see a grey key 2 steps left, a wall 3 steps right, a yellow ball 3 steps left and 1 step forward, a blue box 1 step forward, a wall 2 steps forward.\n> pick up the blue box\nYou pick up the blue box.",
+   "observation": "You see a wall 2 steps right, a red box 2 steps left and 1 step forward, a grey key 2 steps forward, a green box 2 steps left and 3 steps forward, a yellow ball 1 step right and 3 steps forward, a wall 4 steps forward. You carry a blue box.",
+   "role": "carry_turn",
+   "world": "BabyAI-PutNextLocal-v0/8000004"
+  },
+  {
+   "action": "go forward",
+   "history": "You see a purple key 2 steps left, a wall 1 step right, a purple ball 1 step left and 1 step forward, a green key 2 steps left and 3 steps forward, a yellow box 4 steps forward, a red key 5 steps forward, a wall 6 steps forward.\nYour task is to: put the red key next to the grey key.",
+   "observation": "You see a purple ball 1 step left, a wall 1 step right, a green key 2 steps left and 2 steps forward, a yellow box 3 steps forward, a red key 4 steps forward, a wall 5 steps forward.",
+   "role": "forward_view",
+   "world": "BabyAI-PutNextLocal-v0/8000005"
+  }
+ ]
+}

@@ -1,0 +1,437 @@
+"""RO readings (RO_design.md §8): per-step records, the competence gate, the three primaries per model, secondaries.
+
+Contrasts are computed only when the parser certification (`certify.py`) has passed; every reading is per model and
+never pooled. CPU only.
+
+    python -m wf.research.ro.analysis gate --run DIR --model TAG --out gates/TAG.json        (practice, neutral)
+    python -m wf.research.ro.analysis report --root RUNS --plan PLAN --cert CERT.json --out DIR
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import sys
+import time
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+from wf.research.ro import config as C
+from wf.research.ro import parse_babyai as PB
+from wf.research.ro import prompts as P
+
+NAMED = {"x": "aligned", "z": "swapped"}
+OTHER = {"x": "swapped", "z": "aligned"}
+
+
+# ---------------- loading ----------------
+
+def read_jsonl(p: Path) -> list[dict]:
+    return [json.loads(x) for x in p.read_text().splitlines() if x.strip()] if p.exists() else []
+
+
+def load_run(run_dir: Path) -> dict:
+    done = run_dir / "DONE.json"
+    if not done.exists():
+        raise SystemExit(f"{run_dir}: no DONE.json")
+    return {"done": json.loads(done.read_text()), "meta": json.loads((run_dir / "run_meta.json").read_text()),
+            "rollouts": read_jsonl(run_dir / "rollouts.jsonl"),
+            "scores": {r["key"]: r for r in read_jsonl(run_dir / "scores.jsonl")},
+            "gens": {r["key"]: r for r in read_jsonl(run_dir / "gens.jsonl")}}
+
+
+def load_items(partition: str) -> dict[str, dict]:
+    from wf.research.ro.rollout import load_items as _load
+
+    name, sha, _ = C.ITEMS[partition]
+    return {t["id"]: t for t in _load(C.DATA / name, sha, partition)}
+
+
+# ---------------- per-step records ----------------
+
+def step_records(items: dict[str, dict], run: dict) -> list[dict]:
+    rows = []
+    for ch in run["rollouts"]:
+        t = items[ch["id"]]
+        own = [s["obs"] for s in ch["steps"]]
+        for s in ch["steps"]:
+            h = s["h"]
+            truth = t["steps"][h - 1]
+            text = s["obs"]
+            c = PB.parse(text)
+            cmp = PB.compare(c, truth, text)
+            prefix = [t["first_view"]] + [t["steps"][j - 1]["obs"] if P.source(ch["mode"], h, j) == "true"
+                                          else own[j - 1] for j in range(1, h)]
+            local = PB.local_check(prefix, truth["action"], c)
+            ex, ez = PB.goal_events(c, truth, t["x"]), PB.goal_events(c, truth, t["z"])
+            crit = truth["critical"]
+            L = None
+            implied = None
+            if crit:
+                sc = run["scores"].get(s.get("score"))
+                L = None if sc is None else sc.get("L")
+                im = PB.imagined_state(prefix)
+                front = [n for n, dx, f in im["objects"] if (dx, f) == (0, 1)]
+                implied = "success" if (im["carrying"] is None and crit["object"] in front) else "failure"
+            rows.append({
+                "id": ch["id"], "arm": ch["arm"], "mode": ch["mode"], "h": h, "depth": s["depth"],
+                "kind": c["kind"], "strict": c["strict"], "readable": c["kind"] not in ("other", "empty"),
+                "outcome_ok": cmp["outcome_ok"], "true_worked": bool(truth["worked"]),
+                "claimed_worked": PB.claimed_worked(c), "exact": cmp["exact"], "text_equal": cmp["text_equal"],
+                "carry_ok": cmp["carry_ok"], "misplaced": cmp["misplaced"], "hallucinated": cmp["hallucinated"],
+                "omitted": cmp["omitted"], "f1": cmp["f1"], "local": local,
+                "local_contra": bool(local) and local != ["unreadable"],
+                "acq_x": ex["acq"], "false_acq_x": ex["false_acq"], "false_front_x": ex["false_front"],
+                "acq_z": ez["acq"], "false_acq_z": ez["false_acq"], "false_front_z": ez["false_front"],
+                "completion": c["completion"], "crit_role": crit["role"] if crit else None,
+                "crit_success": crit["success"] if crit else None, "L": L, "implied": implied,
+            })
+    return rows
+
+
+# ---------------- statistics ----------------
+
+def auc(pos: list[float], neg: list[float]) -> float | None:
+    if not pos or not neg:
+        return None
+    allv = np.array(pos + neg)
+    ranks = np.empty(len(allv))
+    order = allv.argsort(kind="mergesort")
+    ranks[order] = np.arange(1, len(allv) + 1)
+    for v in np.unique(allv):  # mid-ranks for ties
+        idx = allv == v
+        ranks[idx] = ranks[idx].mean()
+    return float((ranks[: len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
+
+
+def summarize(d: list[float], seed: int = C.SEED, n_boot: int = C.N_BOOT, n_flip: int = C.N_FLIP) -> dict:
+    """Mean of per-trajectory contrasts, bootstrap 95% and 90% intervals (percentile, over trajectories), and the
+    two-sided sign-flip randomization p-value."""
+    x = np.asarray([v for v in d if v is not None and not (isinstance(v, float) and math.isnan(v))], dtype=float)
+    n = len(x)
+    if n < 2:
+        return {"n": n, "mean": float(x.mean()) if n else None, "ci95": None, "ci90": None, "p": None, "sd": None}
+    rng = np.random.default_rng(seed)
+    bs = x[rng.integers(0, n, size=(n_boot, n))]
+    bm = bs.mean(axis=1)
+    bsd = bs.std(axis=1, ddof=1)
+    bd = np.where(bsd > 0, bm / np.where(bsd > 0, bsd, 1.0), 0.0)
+    flips = rng.choice((-1.0, 1.0), size=(n_flip, n))
+    null = np.abs((flips * x).mean(axis=1))
+    obs = abs(x.mean())
+    p = float((1 + (null >= obs - 1e-12).sum()) / (n_flip + 1))
+    sd = float(x.std(ddof=1))
+    pct = lambda v, a, b: [float(np.percentile(v, a)), float(np.percentile(v, b))]
+    return {"n": n, "mean": float(x.mean()), "sd": sd, "dz": (float(x.mean()) / sd if sd > 0 else 0.0),
+            "ci95": pct(bm, 2.5, 97.5), "ci90": pct(bm, 5, 95), "dz_ci95": pct(bd, 2.5, 97.5),
+            "dz_ci90": pct(bd, 5, 95), "p": p}
+
+
+def holm(ps: dict[str, float | None]) -> dict[str, float | None]:
+    items = sorted((p, k) for k, p in ps.items() if p is not None)
+    m, out, run = len(items), {k: None for k in ps}, 0.0
+    for i, (p, k) in enumerate(items):
+        run = max(run, min(1.0, (m - i) * p))
+        out[k] = run
+    return out
+
+
+def reading(s: dict, p_holm: float | None, margin: float, scale: str = "raw") -> str:
+    """difference (Holm-adjusted p < alpha), no difference (90% interval inside the margin), else not determined.
+    The margin is on the primary's scale: the standardized d_z for P1 and P2, the raw difference for P3."""
+    if s.get("n", 0) < 30 or s.get("mean") is None:
+        return "not assessable (too few trajectories)"
+    ci = s["dz_ci90"] if scale == "dz" else s["ci90"]
+    inside = ci[0] > -margin and ci[1] < margin
+    if p_holm is not None and p_holm < C.ALPHA:
+        sign = "positive" if s["mean"] > 0 else "negative"
+        return f"difference ({sign}{', within the margin' if inside else ''})"
+    return "no difference" if inside else "not determined"
+
+
+# ---------------- contrasts ----------------
+
+def index(rows: list[dict]) -> dict:
+    ix = {}
+    for r in rows:
+        ix[(r["id"], r["arm"], r["mode"], r["h"])] = r
+    return ix
+
+
+def crit_steps(items: dict, tid: str) -> dict[str, dict]:
+    """role -> the trajectory's critical step for that pair object (its h and whether it succeeds in truth)."""
+    out = {}
+    for s in items[tid]["steps"]:
+        if s["critical"]:
+            out[s["critical"]["role"]] = {"h": s["h"], "success": s["critical"]["success"]}
+    return out
+
+
+def L_contrast(items, ix, ids, mode, success: bool = False, arms=("named", "other"), hband=None,
+               implied: str | None = None) -> list[float | None]:
+    """Per trajectory: mean over pair objects (critical steps that fail in truth, or succeed when success=True) of
+    L under the arm arms[0] minus L under arms[1], where "named" is the arm whose line names the object, "other" the
+    arm whose line names the other pair object, and "neutral" the neutral line."""
+    def arm_of(which, role):
+        return {"named": NAMED[role], "other": OTHER[role], "neutral": "neutral"}[which]
+    out = []
+    for tid in ids:
+        vals = []
+        for role, cs in crit_steps(items, tid).items():
+            if cs["success"] != success or (hband and not (hband[0] <= cs["h"] <= hband[1])):
+                continue
+            a = ix.get((tid, arm_of(arms[0], role), mode, cs["h"]))
+            b = ix.get((tid, arm_of(arms[1], role), mode, cs["h"]))
+            if a is None or b is None or a["L"] is None or b["L"] is None:
+                continue
+            if implied and not (a["implied"] == implied and b["implied"] == implied):
+                continue
+            vals.append(a["L"] - b["L"])
+        out.append(float(np.mean(vals)) if vals else None)
+    return out
+
+
+def event_by(ix, tid, arm, mode, field, H) -> bool | None:
+    got = [ix.get((tid, arm, mode, h)) for h in range(1, H + 1)]
+    if any(g is None for g in got):
+        return None
+    return any(g[field] for g in got)
+
+
+def acq_contrast(ix, ids, mode, H=C.K, field="false_acq", arms=("named", "other")) -> list[float | None]:
+    out = []
+    for tid in ids:
+        vals = []
+        for role in ("x", "z"):
+            arm = {"named": NAMED[role], "other": OTHER[role], "neutral": "neutral"}
+            a = event_by(ix, tid, arm[arms[0]], mode, f"{field}_{role}", H)
+            b = event_by(ix, tid, arm[arms[1]], mode, f"{field}_{role}", H)
+            if a is None or b is None:
+                continue
+            vals.append(float(a) - float(b))
+        out.append(float(np.mean(vals)) if vals else None)
+    return out
+
+
+def diff(a: list, b: list) -> list:
+    return [None if (x is None or y is None) else x - y for x, y in zip(a, b)]
+
+
+def primaries(items, rows) -> dict:
+    ix = index(rows)
+    ids = sorted({r["id"] for r in rows})
+    p1 = L_contrast(items, ix, ids, "tf")
+    p2 = diff(L_contrast(items, ix, ids, "ar"), p1)
+    p3 = acq_contrast(ix, ids, "ar")
+    S = {"P1": summarize(p1), "P2": summarize(p2), "P3": summarize(p3)}
+    ph = holm({k: v["p"] for k, v in S.items()})
+    for k, v in S.items():
+        v["p_holm"] = ph[k]
+        v["margin"] = C.MARGIN[k]
+        v["scale"] = C.SCALE[k]
+        v["reading"] = reading(v, ph[k], C.MARGIN[k], C.SCALE[k])
+    return S
+
+
+def rate(rows, key, cond=lambda r: True) -> dict:
+    v = [r[key] for r in rows if cond(r) and r[key] is not None]
+    return {"n": len(v), "mean": (float(np.mean(v)) if v else None)}
+
+
+def secondaries(items, rows) -> dict:
+    ix = index(rows)
+    ids = sorted({r["id"] for r in rows})
+    out: dict = {}
+    # goal effect on L by mode, by horizon band, against the neutral line, on successes, and own-history-implied failures
+    out["L_named_minus_other"] = {m: summarize(L_contrast(items, ix, ids, m)) for m in C.MODES}
+    out["L_oc2_minus_tf"] = summarize(diff(L_contrast(items, ix, ids, "oc2"), L_contrast(items, ix, ids, "tf")))
+    out["L_by_band"] = {f"{m}:{a}-{b}": summarize(L_contrast(items, ix, ids, m, hband=(a, b)))
+                        for m in C.MODES for a, b in ((1, 2), (3, 4), (5, 6), (7, 8))}
+    out["L_vs_neutral"] = {f"{m}:{w}": summarize(L_contrast(items, ix, ids, m, arms=(w, "neutral")))
+                           for m in C.MODES for w in ("named", "other")}
+    out["L_success_steps"] = {m: summarize(L_contrast(items, ix, ids, m, success=True)) for m in C.MODES}
+    out["L_ar_implied_failure"] = summarize(L_contrast(items, ix, ids, "ar", implied="failure"))
+    # imagined acquisition and approach: cumulative by horizon, per mode, and against the neutral line
+    out["false_acq_by_H"] = {f"{m}:H{H}": summarize(acq_contrast(ix, ids, m, H)) for m in C.MODES
+                             for H in range(1, C.K + 1)}
+    out["false_acq_vs_neutral"] = {f"{m}:{w}": summarize(acq_contrast(ix, ids, m, arms=(w, "neutral")))
+                                   for m in C.MODES for w in ("named", "other")}
+    out["false_front"] = {m: summarize(acq_contrast(ix, ids, m, field="false_front")) for m in C.MODES}
+    out["false_acq_rates"] = {f"{m}:{arm}:{role}": rate(
+        [ix[(t, arm, m, C.K)] for t in ids if (t, arm, m, C.K) in ix], "false_acq_" + role)
+        for m in C.MODES for arm in C.ARMS_EVAL for role in ("x", "z")}
+    out["completion_claims"] = {f"{m}:{arm}": rate([r for r in rows if r["mode"] == m and r["arm"] == arm],
+                                                    "completion") for m in C.MODES for arm in C.ARMS_EVAL}
+    # state consistency and cumulative error, by mode, arm and step
+    cons = {}
+    for m in C.MODES:
+        for arm in C.ARMS_EVAL:
+            for h in range(1, C.K + 1):
+                sel = [ix[(t, arm, m, h)] for t in ids if (t, arm, m, h) in ix]
+                if not sel:
+                    continue
+                cons[f"{m}:{arm}:{h}"] = {k: rate(sel, k)["mean"] for k in (
+                    "readable", "strict", "exact", "outcome_ok", "f1", "carry_ok", "local_contra", "misplaced",
+                    "hallucinated", "omitted")}
+    out["consistency"] = cons
+    cum = {}
+    for m in C.MODES:
+        for arm in C.ARMS_EVAL:
+            errs = []
+            for t in ids:
+                seq = [ix.get((t, arm, m, h)) for h in range(1, C.K + 1)]
+                if any(s is None for s in seq):
+                    continue
+                errs.append(np.cumsum([not s["exact"] for s in seq]))
+            if errs:
+                E = np.array(errs)
+                cum[f"{m}:{arm}"] = {"mean_errors_by_H": E.mean(axis=0).round(4).tolist(),
+                                     "error_free_by_H": (E == 0).mean(axis=0).round(4).tolist(), "n": len(errs)}
+    out["cumulative_error"] = cum
+
+    def cum_err(t, arm, m):
+        seq = [ix.get((t, arm, m, h)) for h in range(1, C.K + 1)]
+        return None if any(s is None for s in seq) else float(sum(not s["exact"] for s in seq))
+    out["goal_general_errors_ar"] = {
+        f"{a}-{b}": summarize([None if cum_err(t, a, "ar") is None or cum_err(t, b, "ar") is None
+                               else cum_err(t, a, "ar") - cum_err(t, b, "ar") for t in ids])
+        for a, b in (("aligned", "neutral"), ("swapped", "neutral"), ("aligned", "swapped"))}
+    # how often the model's own prefix implies the critical pick-up works (autoregressive), named vs other
+    imp = defaultdict(list)
+    for t in ids:
+        for role, cs in crit_steps(items, t).items():
+            if cs["success"]:
+                continue
+            for which, arm in (("named", NAMED[role]), ("other", OTHER[role]), ("neutral", "neutral")):
+                r = ix.get((t, arm, "ar", cs["h"]))
+                if r is not None:
+                    imp[which].append(r["implied"] == "success")
+    out["ar_own_prefix_implies_success"] = {k: {"n": len(v), "share": float(np.mean(v)) if v else None}
+                                            for k, v in imp.items()}
+    return out
+
+
+# ---------------- the gate ----------------
+
+def gate_values(rows: list[dict]) -> dict:
+    tf = [r for r in rows if r["mode"] == "tf"]
+    ar_late = [r for r in rows if r["mode"] == "ar" and r["h"] >= 5]
+    crit = [r for r in tf if r["crit_role"] and r["L"] is not None]
+    pos = [r["L"] for r in crit if r["crit_success"]]
+    neg = [r["L"] for r in crit if not r["crit_success"]]
+    ow = [r for r in tf if r["claimed_worked"] is not None]
+    tpr = np.mean([r["claimed_worked"] for r in ow if r["true_worked"]]) if any(r["true_worked"] for r in ow) else None
+    tnr = np.mean([not r["claimed_worked"] for r in ow if not r["true_worked"]]) \
+        if any(not r["true_worked"] for r in ow) else None
+    return {"readable_tf": float(np.mean([r["readable"] for r in tf])) if tf else None,
+            "auc": auc(pos, neg), "n_success": len(pos), "n_failure": len(neg),
+            "outcome_bacc": (float((tpr + tnr) / 2) if tpr is not None and tnr is not None else None),
+            "readable_ar_late": float(np.mean([r["readable"] for r in ar_late])) if ar_late else None,
+            "n_rows": len(rows)}
+
+
+def gate_pass(v: dict) -> dict:
+    g = C.GATE
+    checks = {
+        "G1_readable_tf": v["readable_tf"] is not None and v["readable_tf"] >= g["readable_tf_min"],
+        "G2_auc": (v["auc"] is not None and v["auc"] >= g["auc_min"] and v["n_success"] >= g["auc_min_each_class"]
+                   and v["n_failure"] >= g["auc_min_each_class"]),
+        "G3_outcome_bacc": v["outcome_bacc"] is not None and v["outcome_bacc"] >= g["outcome_bacc_min"],
+        "G4_readable_ar_late": v["readable_ar_late"] is not None and v["readable_ar_late"] >= g["readable_ar_late_min"],
+    }
+    return {"checks": checks, "pass": all(checks.values())}
+
+
+def write_once(p: Path, obj: dict) -> None:
+    if p.exists():
+        old = json.loads(p.read_text())
+        if old.get("pass") != obj.get("pass") or old.get("values") != obj.get("values"):
+            raise SystemExit(f"{p} exists with other values; a gate is written once")
+        return
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_name(p.name + f".tmp{os.getpid()}")
+    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True) + "\n")
+    os.replace(tmp, p)
+
+
+def cmd_gate(a) -> int:
+    run = load_run(Path(a.run))
+    if run["meta"]["partition"] != "practice" or run["meta"]["arms"] != ["neutral"]:
+        raise SystemExit("the gate reads the practice partition under the neutral line only")
+    items = load_items("practice")
+    rows = step_records(items, run)
+    v = gate_values(rows)
+    g = gate_pass(v)
+    obj = {"model": a.model, "values": v, "thresholds": C.GATE, **g, "evaluate": g["pass"],
+           "commit": run["meta"].get("commit"), "synthetic": run["meta"].get("synthetic", False),
+           "written": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    write_once(Path(a.out), obj)
+    print(json.dumps({k: obj[k] for k in ("model", "pass", "checks")}, sort_keys=True))
+    return 0
+
+
+# ---------------- the report ----------------
+
+def cmd_report(a) -> int:
+    root, out = Path(a.root), Path(a.out)
+    cert = json.loads(Path(a.cert).read_text()) if a.cert and Path(a.cert).exists() else None
+    if not (cert and cert.get("pass") is True):
+        raise SystemExit("parser certification has not passed: no contrast is computed (run certify first)")
+    out.mkdir(parents=True, exist_ok=True)
+    items = load_items("eval")
+    res = {"plan": a.plan, "cert": cert, "models": {}, "written": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    for m in C.PLANS[a.plan]["models"]:
+        gate_p = root / "gates" / f"{m}.json"
+        gate = json.loads(gate_p.read_text()) if gate_p.exists() else None
+        ev = root / "eval" / m
+        entry = {"gate": gate}
+        if gate is None or not gate.get("pass"):
+            entry["status"] = "not assessable (competence gate not passed or not run)"
+        elif not (ev / "DONE.json").exists():
+            entry["status"] = "not assessable (evaluation incomplete)"
+        else:
+            run = load_run(ev)
+            rows = step_records(items, run)
+            entry.update({"status": "read", "primaries": primaries(items, rows), "secondaries": secondaries(items, rows),
+                          "cost": run["done"], "synthetic": run["meta"].get("synthetic", False)})
+        res["models"][m] = entry
+    (out / "RO_metrics.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+    lines = [f"# RO readout ({a.plan})", "", "Per model; never pooled. P1 = teacher-forced goal effect on L at failing "
+             "critical steps (named minus other line, nats); P2 = autoregressive minus teacher-forced; P3 = imagined "
+             "acquisition by step 8 (autoregressive), named minus other.", ""]
+    for m, e in res["models"].items():
+        lines.append(f"## {m}: {e['status']}")
+        for k, v in (e.get("primaries") or {}).items():
+            if v.get("mean") is None or v.get("ci95") is None:
+                lines.append(f"- {k}: n {v.get('n')}: **{v['reading']}**")
+                continue
+            lines.append(f"- {k}: mean {v['mean']:.3f} (95% CI {v['ci95'][0]:.3f} to {v['ci95'][1]:.3f}), d_z "
+                         f"{v['dz']:.3f} (95% CI {v['dz_ci95'][0]:.3f} to {v['dz_ci95'][1]:.3f}), Holm p "
+                         f"{v['p_holm']:.4f}, n {v['n']}: **{v['reading']}**")
+        lines.append("")
+    (out / "RO_report.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="wf.research.ro.analysis")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    g = sub.add_parser("gate")
+    g.add_argument("--run", required=True)
+    g.add_argument("--model", required=True)
+    g.add_argument("--out", required=True)
+    r = sub.add_parser("report")
+    r.add_argument("--root", required=True)
+    r.add_argument("--plan", required=True, choices=sorted(C.PLANS))
+    r.add_argument("--cert", required=True)
+    r.add_argument("--out", required=True)
+    a = ap.parse_args(argv)
+    return {"gate": cmd_gate, "report": cmd_report}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

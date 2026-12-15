@@ -13,6 +13,7 @@ was. Code for these studies lives on branch `research/post-course-2026-12` (and 
 | C | Which post-training stage changes goal dependence, in a checkpoint lineage with documented ancestry (OLMo 2 base → SFT → DPO → RLVR), in formats a base model can read? | `C_ladder_design.md`; results: `C_results.md` (branch `research/C-ladder`) |
 | D | Without the admissible-action list, how often does a world-model verifier face a goal-biased decision, and does best-of-k selection amplify goal-dependent errors? | `D_exposure_design.md` (gate result section; branch `research/D-exposure`) |
 | E | When a response first states the deciding fact and then predicts the outcome, does the goal move the stated fact (retrieval), the prediction given the stated fact (application), or both? | `E_mechanism_design.md`; results: `E_results.md` (branch `research/E-mechanism`) |
+| RO | With future actions held fixed, does the goal (aligned, swapped, neutral) change multistep predicted rollouts, and does its effect differ between teacher-forced, autoregressive and oracle-corrected prediction (state consistency, cumulative error, imagined goal progress by horizon)? BabyAI with exact reference trajectories first. | `RO_design.md` (branch `research/rollout`; not frozen, nothing run) |
 
 **Synthesis of all findings so far:** [synthesis_2026-12.md](synthesis_2026-12.md) (2026-12-05; corrected 2026-12-06
 after an audit, see its section 5).
