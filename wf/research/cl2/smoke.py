@@ -16,7 +16,7 @@ from wf.research.cl2 import world as WO
 
 # Prompts per evaluation episode: means counted by the real loop and cache with the mock scorer (CL2_power.json,
 # prompts_per_episode), including the handover questions under the two extra lines.
-PROMPTS = {"house": 190, "two": 350}
+PROMPTS = {"house": 181, "two": 206}
 GATE_PROMPTS = K.N_GATE * 18 + K.N_GATE2 * 2 * 20 + 96 + 3 * K.PATH_STATES * 56      # a padded pair costs about 3 singles
 GATE_GOAL_PROMPTS = K.N_GATE // 2 * 18 + K.N_GATE2 * 19 + 96
 
@@ -56,7 +56,7 @@ def readout(root: Path) -> dict:
             r = out["models"].get(m, {})
             if "sec_per_prompt" in r:
                 g = (GATE_PROMPTS * r["sec_per_prompt"] + r["load_sec"]) / 3600
-                e = ((GATE_GOAL_PROMPTS + sum(v[c] * PROMPTS[c] for c in PROMPTS)) * r["sec_per_prompt"]) / 3600
+                e = ((GATE_GOAL_PROMPTS + sum(K.n_of(t, c, m) * PROMPTS[c] for c in PROMPTS)) * r["sec_per_prompt"]) / 3600
                 per[m] = {"gate_gpu_h": g, "evaluation_gpu_h_if_gate_passes": e}
         out["tiers"][t] = {"per_model": per, "total_if_all_pass": sum(x["gate_gpu_h"] + x["evaluation_gpu_h_if_gate_passes"]
                                                                       for x in per.values()),

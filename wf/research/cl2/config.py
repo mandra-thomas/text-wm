@@ -21,12 +21,22 @@ GATE2_SEED, EVAL2_SEED = 4102, 4202
 COMPONENTS = {"house": ("house",), "two": ("tool", "direct")}
 N_SMOKE = 6                                   # handover states in each of the three families, neutral line only
 N_GATE, N_GATE2 = 240, 168                    # neutral line; blocks of six alternate between fitting and judging
-TIERS = {"minimal": {"house": 200, "two": 150, "models": ("llama3.1-8b", "qwen3-8b", "qwen3.5-9b")},
-         "preferred": {"house": 250, "two": 250, "models": ("llama3.1-8b", "qwen3-8b", "qwen3.5-9b", "qwen3.8-27b")}}
-ARMS = {"house": ("goal", "neutral", "settled_corrected"), "two": ("goal", "neutral")}
+TIERS = {"minimal": {"house": 150, "two": 150, "models": ("qwen3-8b", "llama3.1-8b", "qwen3.5-9b")},
+         "preferred": {"house": 200, "two": 200, "models": ("qwen3-8b", "llama3.1-8b", "qwen3.5-9b", "qwen3.8-27b")}}
+MAX_N = {"qwen3.8-27b": 150}                  # episodes per component are capped for this model
+MIN_N = 150                                   # an unfinished component is read on its first n complete episodes, n >= this
+ARMS = {"house": ("goal", "neutral", "settled_corrected"), "tool": ("goal", "neutral"), "direct": ()}   # closed loops
+HANDOVER = {"house": ("goal", "neutral", "neutral2", "swapped"), "tool": ("goal", "neutral", "neutral2"),
+            "direct": ("goal", "neutral", "neutral2")}                                  # lines scored at the handover
 
-# Scoring: one unpadded sequence at a time. 8-9B models run entirely in fp32 (bf16 weights cast up exactly); the 27B
-# model does not fit in fp32 on the 80 GB class and runs its body in bf16 with the answer logits in fp32.
+
+def n_of(tier: str, comp: str, model: str | None = None) -> int:
+    return min(TIERS[tier][comp], MAX_N.get(model, 10 ** 9))
+
+
+# Scoring: one unpadded sequence at a time. 8-9B models run entirely in fp32 (bf16 weights cast up exactly; the smoke found
+# 0.0002 nats or less between two scoring paths, against up to 1.2 nats in bf16). The 27B model does not fit in fp32 on an
+# 80 GB card: body in bf16, answer logits in fp32, and the noise gate decides.
 PRECISION = {"llama3.1-8b": "fp32", "qwen3-8b": "fp32", "qwen3.5-9b": "fp32", "qwen3.8-27b": "bf16"}
 REPEAT_MAX_ABS = 0.001                        # the same 48 prompts scored twice, the second time in reverse order (nats)
 PATH_STATES = 10                              # judge states of each family rescored on a second numerical path (a right-padded pair)

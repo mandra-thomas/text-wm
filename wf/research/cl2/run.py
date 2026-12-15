@@ -66,7 +66,7 @@ class Unit:
     spec: object
 
 
-def units_of(partition: str, tier: str | None = None, comps: tuple = ("house", "two")) -> list:
+def units_of(partition: str, tier: str | None = None, comps: tuple = ("house", "two"), model: str | None = None) -> list:
     gate = lambda seed, n: [C.make_spec(K.env(K.L0 + i % K.H), seed, i) for i in range(n)]  # noqa: E731
     out = []
     for c in comps:
@@ -75,7 +75,7 @@ def units_of(partition: str, tier: str | None = None, comps: tuple = ("house", "
         elif partition in ("gate", "gate_goal"):
             sp = gate(K.GATE_SEED, K.N_GATE) if c == "house" else gate(K.GATE2_SEED, K.N_GATE2)
         else:
-            sp = WO.make_specs(K.env(), K.EVAL_SEED if c == "house" else K.EVAL2_SEED, K.TIERS[tier][c])
+            sp = WO.make_specs(K.env(), K.EVAL_SEED if c == "house" else K.EVAL2_SEED, K.n_of(tier, c, model))
         out.append([Unit(f"{c}:{i}", c, i, s) for i, s in enumerate(sp) if partition != "gate_goal" or is_fit(i)])
     n = max(map(len, out))                                         # components alternate, so a partial run has both
     return [u[i] for i in range(n) for u in out if i < len(u)]
@@ -229,10 +229,12 @@ def run(model: str, partition: str, root: Path, tier: str | None = None, limit_s
             raise SystemExit("the gate was written by different code: refused")
         if partition == "eval" and gate["tier"] != tier:
             raise SystemExit("the gate was decided for another tier: refused")
-    units, gs = units_of(partition, tier, comps), git_state()
+        if gate["gpu"] != _gpu():
+            raise SystemExit(f"the gate was scored on {gate['gpu']}, this card is {_gpu()}: refused")
+    units, gs = units_of(partition, tier, comps, model), git_state()
     shas = {u.uid: spec_sha(u.spec) for u in units}
     meta = {"model": model, "partition": partition, "tier": tier, "n": len(units), "components": list(comps),
-            "arms": {c: list(K.ARMS[c]) for c in comps} if partition == "eval" else {}, "code_hash": code_hash(),
+            "arms": {f: list(v) for f, v in K.ARMS.items()} if partition == "eval" else {}, "gpu": _gpu(), "code_hash": code_hash(),
             "prompt_sha": PR.prompt_sha(K.GEN), "precision": K.PRECISION[model], "mock": bool(mock),
             "specs_sha": hashlib.sha256("".join(map(shas.get, sorted(shas))).encode()).hexdigest(),
             "commit": gs["commit"], "exec_tag": os.environ.get("CL2_TAG", "")}
@@ -256,7 +258,7 @@ def run(model: str, partition: str, root: Path, tier: str | None = None, limit_s
     if not tk["ok"]:
         raise SystemExit(f"{model}: tokenization gate failed: {tk.get('problems', [])[:3]}")
     write_atomic(mp, {**meta, "load_report": scorer.load_report, "python": platform.python_version(),
-                      "host": platform.node(), "gpu": _gpu()})
+                      "host": platform.node()})
     load_s = time.time() - t0
     if not (out / "repeat.json").exists():                     # neutral prompts, except in gate_goal
         write_atomic(out / "repeat.json", repeat_check(scorer, sample[:48]))
@@ -282,8 +284,8 @@ def run(model: str, partition: str, root: Path, tier: str | None = None, limit_s
             if partition == "eval":
                 maps = gate["components"][u.comp]["maps"]
                 rec.setdefault("arms", {})[f] = {a: LP.run_arm(s, LP.lm_predict(A.ARMS[a], cache, maps, s.task, K.GEN), f)
-                                                 for a in K.ARMS[u.comp]}
-                for v in ("neutral2", "swapped"):
+                                                 for a in K.ARMS[f]}
+                for v in K.HANDOVER[f]:
                     cache.get(s.task, v, hist, every)
             else:
                 cache.get(s.task, variant, hist, every)

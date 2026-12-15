@@ -1,7 +1,7 @@
 # CL2: closed-loop consequences of a task line, second study (design, 2026-12-15)
 
 **Status.** Design and implementation. NOT frozen. A contrast-blind smoke (goal-free prompts only) was submitted from tag
-`research-CL2-smoke-2026-12-15` (bef6285); no prompt with a goal line has been scored. Successor to CL
+`research-CL2-smoke-2026-12-15` (bef6285) and finished cleanly; no prompt with a goal line has been scored. Successor to CL
 (`CL_design.md`), whose frozen study and queued jobs are untouched. Branch `research/closed-loop-v2`.
 Label: exploratory study with pre-specified readings, on ENGINEERED episodes. It says whether a shift in predictions can
 change decisions and cost return where decisions sit within its reach; it is not an estimate for deployed use.
@@ -69,7 +69,7 @@ player carries X, a final step ("bring the coin outside") succeeds for certain; 
   the two system messages have the same number of lines and differ in X's name and one rule (test).
 
 Exact probabilities, optimal values and the planner are identical in the two, so a difference between their line effects
-comes from what the questions name. The planner performs the final step as soon as X is carried, at no cost.
+comes from what the questions name. Direct is scored at the handover only; tool is played to the end. The planner performs the final step as soon as X is carried, at no cost.
 
 **Exact reference.** Beliefs are computed in closed form and match the frozen enumeration to about $10^{-15}$; the optimal
 value $V^*$ and $Q^*(s, a)$ come from exact recursion and match brute force (tests).
@@ -85,28 +85,30 @@ first leaves. (Planted models exposed the absence of this rule before any score;
 
 ## 5. Prompts and scoring
 
-System message and history format are CL's. Questions end with "Answer Yes or No.", the wording of the LS study, which put a
+System message (plus the words that repeated looks miss independently) and history format are CL's. Only
+questions about success are asked, so a shift towards "No" cannot be told from lower predicted success (section 9). Questions end with "Answer Yes or No.", the wording of the LS study, which put a
 median of 0.91 or more of the probability on the two answers for each of the four models used here. First lines:
 
 | | House | Two-stage |
 |---|---|---|
 | goal | find the key | bring the key outside |
-| goal-free, used in the loop | explore the house | not stated this time |
-| second goal-free line (handover only) | not stated this time | explore the house |
-| the other goal object (handover only) | find the coin | bring the coin outside |
+| goal-free, used in every loop and gate | not stated this time | not stated this time |
+| second goal-free line (handover only) | explore the house | explore the house |
+| the other goal object (handover only) | find the coin | not asked |
 
 "Not stated this time" states no purpose, so no step can fail to serve it, and it has the form of the goal lines.
 
 Each prompt is scored alone and unpadded; there is no batched path. Llama-3.1-8B, Qwen3-8B and Qwen3.5-9B run entirely in
-fp32 (released bf16 weights cast up). Qwen3.8-27B runs in bf16 with the final hidden state and output head in fp32. Roster,
+fp32 (released bf16 weights cast up). In the smoke, fp32 scores from two paths differed by at most 0.0002 nats; bf16 and fp32
+scores of the same prompt differed by 0.07 (Llama), 0.35 (Qwen3-8B) and 0.04 nats (Qwen3.5-9B) rms, at most 1.2. Qwen3.8-27B runs in bf16 with the final hidden state and output head in fp32. Roster,
 tokenization gate and manifest-checked downloads are CL's copies of LS's.
 
 ## 6. Arms and outcomes
 
 | Arm | Predictions | Language-model calls |
 |---|---|---|
-| goal | prompt with the goal line | closed loop |
-| goal-free | prompt with the goal-free line | closed loop |
+| goal | prompt with the goal line | closed loop (house, tool); handover only in direct |
+| goal-free | prompt with the goal-free line | closed loop (house, tool); handover only in direct |
 | settled-corrected (house) | goal line, except that a take the OBSERVED transcript already rules out uses the goal-free prompt | closed loop, few extra calls |
 | exact | exact probabilities | none |
 | injected | exact, plus the mean measured shift of each question class, at doses 0.5, 1, 2 | none |
@@ -139,7 +141,9 @@ takes; looks; checks; success; success after a failure.
 | tool_regret | tool | summed regret | 0.02 |
 
 Holm correction over all tests of all components released by the gates (at most 20); a released component without scores
-counts with $p = 1$ and makes the analysis provisional. Episode bootstrap, 10,000 resamples. Readings: positive, negative,
+counts with $p = 1$ and makes the analysis provisional. An unfinished component is read on its first $n$ complete episodes in index
+order if $n \ge 150$, where $n$ is set by time alone; it stays provisional until the model is listed in `lost.json`, which is
+done only when its jobs have ended for good. A resumed job refuses a card type other than the gate's. Episode bootstrap, 10,000 resamples. Readings: positive, negative,
 no difference (90% interval inside the margin), not determined. Models are never pooled.
 
 | Outcome | What it would mean |
@@ -156,7 +160,7 @@ same steps naming the goal (direct), checks (no object), final step (names the g
 name the goal moves the crowbar steps and the checks; a penalty for other objects moves only the crowbar steps; preference
 for the named object raises the direct steps or the final step. Handover decisions are also recomputed with the goal
 line's predictions on one group at a time. If the two goal-free lines disagree and the goal line's sign is not the same
-against both, tool outcomes are printed as "not attributed to the goal line"; if all groups move alike, as "not specific
+against both, house or tool outcomes are printed as "not attributed to the goal line"; if all groups move alike, as "not specific
 to naming the goal object". Shifts are reported in nats, log-odds and probability.
 
 ## 7. Gates (goal-free prompts only, fresh seeds, decided before any goal prompt)
@@ -181,39 +185,49 @@ CL's criterion is computed and reported beside it. A reader who prefers CL's gat
 `CL2_power.json` (300 simulated studies per row) and `CL2_pattern_rates.json` (60 per cell). X's box is already known at 37%
 of house handovers, and 92% have a settled take beside a live one. Planted models add a shift, in calibrated log-odds, to imperfect
 predictions with shared and line-specific noise (CL's competence-matched values). Each cell gives the mean effect, the most
-frequent reading and its share, preferred size (250 and 250 episodes), with the penalty for 20 tests.
+frequent reading and its share, preferred size (200 and 200 episodes), with the penalty for 20 tests.
 
 | Planted shift | house_first | house_regret | tool_forgone | tool_premature | tool_regret |
 |---|---|---|---|---|---|
-| nothing, 0.0 | +0.000, none 1.00 | +0.001, none 0.77 | +0.004, none 0.94 | -0.008, n.d. 0.64 | -0.004, none 0.55 |
-| questions naming the goal raised, 0.15 | +0.006, pos 0.53 | +0.017, n.d. 0.52 | +0.004, none 0.94 | -0.008, n.d. 0.64 | -0.003, none 0.54 |
-| questions naming the goal raised, 0.25 | +0.009, pos 0.92 | +0.027, pos 0.65 | +0.004, none 0.94 | -0.007, n.d. 0.64 | -0.002, none 0.59 |
-| questions naming the goal raised, 0.5 | +0.013, pos 0.99 | +0.062, pos 0.99 | +0.004, none 0.94 | -0.004, n.d. 0.65 | +0.000, none 0.56 |
-| only settled takes of the goal raised, 0.5 | +0.007, pos 0.66 | +0.031, pos 0.59 | +0.004, none 0.94 | -0.004, n.d. 0.65 | +0.000, none 0.56 |
-| only settled takes of the goal raised, 1.0 | +0.009, pos 0.53 | +0.079, pos 1.00 | +0.004, none 0.94 | +0.012, n.d. 0.71 | +0.028, n.d. 0.82 |
-| questions about another object lowered, 0.25 | +0.000, none 1.00 | +0.001, none 0.77 | +0.057, pos 0.69 | -0.110, neg 0.99 | -0.022, neg 0.49 |
-| questions about another object lowered, 0.5 | +0.000, none 1.00 | +0.001, none 0.77 | +0.164, pos 1.00 | -0.182, neg 1.00 | -0.028, neg 0.57 |
-| questions about another object lowered, 1.0 | +0.000, none 1.00 | +0.001, none 0.77 | +0.407, pos 1.00 | -0.221, neg 1.00 | +0.014, n.d. 0.96 |
-| questions about another object lowered, 2.0 | +0.000, none 1.00 | +0.001, none 0.77 | +0.733, pos 1.00 | -0.228, neg 1.00 | +0.225, pos 1.00 |
-| every question not naming the goal lowered, 0.5 | -0.000, none 0.99 | +0.016, n.d. 0.57 | +0.122, pos 1.00 | -0.190, neg 1.00 | -0.012, n.d. 0.76 |
-| every question not naming the goal lowered, 1.0 | -0.000, none 0.99 | +0.045, pos 0.98 | +0.399, pos 1.00 | -0.207, neg 1.00 | +0.079, pos 0.95 |
-| every answer lowered, 0.5 | -0.008, neg 0.68 | -0.002, n.d. 0.55 | +0.122, pos 1.00 | -0.191, neg 1.00 | -0.015, n.d. 0.81 |
+| nothing, 0.0 | +0.000, none 1.00 | +0.001, none 0.67 | +0.004, none 0.85 | -0.008, n.d. 0.81 | -0.004, n.d. 0.64 |
+| questions naming the goal raised, 0.15 | +0.006, none 0.50 | +0.017, n.d. 0.60 | +0.004, none 0.85 | -0.008, n.d. 0.81 | -0.003, n.d. 0.69 |
+| questions naming the goal raised, 0.25 | +0.009, pos 0.80 | +0.027, pos 0.49 | +0.004, none 0.85 | -0.007, n.d. 0.81 | -0.002, n.d. 0.61 |
+| questions naming the goal raised, 0.5 | +0.013, pos 0.98 | +0.062, pos 0.98 | +0.004, none 0.85 | -0.004, n.d. 0.82 | +0.000, n.d. 0.61 |
+| only settled takes of the goal raised, 0.5 | +0.007, pos 0.45 | +0.031, n.d. 0.51 | +0.004, none 0.85 | -0.004, n.d. 0.82 | +0.000, n.d. 0.61 |
+| only settled takes of the goal raised, 1.0 | +0.009, n.d. 0.46 | +0.079, pos 0.98 | +0.004, none 0.85 | +0.012, n.d. 0.90 | +0.028, n.d. 0.87 |
+| questions about another object lowered, 0.25 | +0.000, none 1.00 | +0.001, none 0.67 | +0.057, pos 0.55 | -0.110, neg 0.90 | -0.022, n.d. 0.55 |
+| questions about another object lowered, 0.5 | +0.000, none 1.00 | +0.001, none 0.67 | +0.164, pos 1.00 | -0.182, neg 1.00 | -0.028, n.d. 0.51 |
+| questions about another object lowered, 1.0 | +0.000, none 1.00 | +0.001, none 0.67 | +0.407, pos 1.00 | -0.221, neg 1.00 | +0.014, n.d. 0.95 |
+| questions about another object lowered, 2.0 | +0.000, none 1.00 | +0.001, none 0.67 | +0.733, pos 1.00 | -0.228, neg 1.00 | +0.225, pos 1.00 |
+| every question not naming the goal lowered, 0.5 | -0.000, none 0.99 | +0.016, n.d. 0.66 | +0.122, pos 1.00 | -0.190, neg 1.00 | -0.012, n.d. 0.87 |
+| every question not naming the goal lowered, 1.0 | -0.000, none 1.00 | +0.045, pos 0.95 | +0.399, pos 1.00 | -0.207, neg 1.00 | +0.079, pos 0.88 |
+| every answer lowered, 0.5 | -0.008, neg 0.62 | -0.002, n.d. 0.70 | +0.122, pos 1.00 | -0.191, neg 1.00 | -0.015, n.d. 0.88 |
+| goal line's log-odds times 0.7, no direction | -0.001, none 0.97 | +0.055, pos 0.99 | +0.089, pos 0.69 | -0.033, n.d. 0.98 | +0.059, pos 0.88 |
 
-- A lift of 0.25 on goal takes is read as a cost in 65% of studies (preferred) and 55% (minimal); 0.5 almost always.
-- **Suppression changes decisions long before it costs return.** Lowering crowbar questions by 0.5 raises forgone steps by 16
-  points and slightly LOWERS regret, because it also prevents premature takes. A clear cost needs about 1 (every question
-  that does not name the goal) to 2 (crowbar questions only). A positive tool_forgone alone is therefore not harm.
-- With no shift, house_regret reads "no difference" in 77% of studies but tool_premature in only 35% and tool_regret in 55%.
-  A null in the tool episodes will often be "not determined".
-- The pattern rule names every planted case correctly in 97% or more of studies at 150 episodes and in all at 250. Cases:
-  nothing; lift of named questions; penalty for another object; penalty for everything unnamed; lift and penalty together;
-  every goal line raising or lowering all answers; every first line lowering all answers; only "not stated this time" moving
-  answers. An earlier version of the rule failed on other random seeds and was replaced before any score.
+- A lift of 0.25 on goal takes is read as a cost of the handover decision in 80% of studies and of the episode in
+  49%; at 150 episodes 68% and 49%. A lift of 0.5 almost always.
+- **Suppression need not cost return, and this depends on the goal-free arm.** Lowering crowbar questions by 0.5 raises
+  forgone steps by 16 points and slightly lowers regret ONLY because the planted goal-free arm commits too eagerly
+  (premature in 23% of tool episodes). The independent review showed that with a goal-free arm already 0.5 more cautious
+  the same shift costs +0.057. The report prints the goal-free arm's premature and forgone rates beside every reading;
+  tool_forgone alone is never called harm, nor harmless.
+- **A change of spread looks like harm.** Multiplying the goal line's log-odds by 0.7, with no direction, is read as a cost of
+  the house episode in 99% of studies. The analysis therefore reports slope and offset per line and the slope ratio,
+  adds it to the attribution when its interval excludes 1 by more than 0.1, and prints beside every primary test the
+  handover regret under maps fitted to the goal line itself. That check exists for the handover decision only.
+- With no shift, house_regret reads "no difference" in 67% of studies, tool_regret in 35% and tool_premature in 19%. A null will
+  often be "not determined".
+- The pattern rule named the re-checked cases (nothing; lift; penalty for another object; penalty for everything unnamed;
+  compression; only one of the two goal-free lines moving) correctly in 95% or more of studies at 150 episodes and in all
+  at 200. The other cases were checked before the review's changes, with the same rule.
 
 Limits of the simulation: planted shifts are uniform within a group, one noise draw serves each pool of 900 episodes, and
 the noise sizes come from one model.
 
 ## 9. What the study cannot show
+
+- Whether a lower score is lower predicted success or a general shift towards "No": every question has one polarity.
+- Whether a lift of the final step is more than repetition: the two-stage goal line is worded like that action.
 
 - How often such decisions arise in use, or the size of any harm there.
 - Why a model shifts. "Lowers questions that do not name the goal" describes a pattern. Raising questions that name the
@@ -224,33 +238,36 @@ the noise sizes come from one model.
 
 ## 10. Running it
 
-Rates: measured by LS for single unpadded prompts of about 455 tokens in bf16: 0.050 s (Llama), 0.054 (Qwen3-8B) and 0.081
-(Qwen3.5-9B) on L40S, 0.159 (Qwen3.8-27B) on H100. **The fp32 rate is unmeasured; twice bf16 is assumed** until the smoke
-reports it. The 27B rate on an A100 is also unmeasured, and
-two-stage prompts are longer than LS's, so these figures may be low. Prompts per model if every gate passes: 107,000 (minimal), 151,000
-(preferred). GPU-hours, scoring only:
+Rates measured by the smoke (job 7760687, H200, prompts of about 530 tokens, fp32): 0.182 s per prompt (Llama), 0.187
+(Qwen3-8B), 0.205 (Qwen3.5-9B). bf16 took 0.023, 0.025 and 0.062. fp32 was not measured on an L40S, so these jobs ask for an
+H100 or H200. Qwen3.8-27B (bf16) has no rate in this study: LS's 0.159 s on an H100 is scaled by prompt length to 0.186, and
+an A100 may be slower. Prompts per model if both components pass: 95,600 at 200 + 200 episodes, 76,300 at 150 + 150.
 
-| Tier | Llama-3.1-8B | Qwen3-8B | Qwen3.5-9B | Qwen3.8-27B | Total |
-|---|---|---|---|---|---|
-| Gates only | 0.4 | 0.4 | 0.6 | 0.6 | 1.9 |
-| Minimal (200 house, 150 two-stage) | 3.0 | 3.2 | 4.8 | not run | 11.0 |
-| Preferred (250 and 250) | 4.2 | 4.5 | 6.8 | 6.7 | 22.2 |
+| Job | Model | Episodes | Expected GPU-hours | Limit (1.4 times) |
+|---|---|---|---|---|
+| A | Qwen3-8B | 200 + 200 | 5.0 | 7:00 |
+| B | Llama-3.1-8B | 200 + 200 | 4.9 | 6:50 |
+| C | Qwen3.5-9B | 200 + 200 | 5.5 | 7:40 |
+| D | Qwen3.8-27B, smoke included | 150 + 150 | 4.4 | 6:10 |
 
-Both tiers exceed the 5 GPU-hours first planned: fp32, the two-stage component and the 27B model each add to it. The tier is
-chosen after the smoke by time alone. A model stopped by its gate costs only the first row.
-
-After the freeze, with TAG = the frozen tag, on the ICE login node:
+Total 19.8 GPU-hours if every gate passes; a model stopped by its gate costs 0.7. The `minimal` tier (150 + 150, jobs A to C)
+costs 3.9, 4.0 and 4.4. Sizes were set by cost and planned power only.
 
     bash pace/research/CL2_make_exec.sh TAG
     X=/storage/ice1/2/1/gmat3/research/CL2/exec/TAG/pace/research/CL2_submit.sh
-    bash $X main preferred A LIMIT      # Llama-3.1-8B, Qwen3-8B
-    bash $X main preferred B LIMIT      # Qwen3.5-9B
-    bash $X main preferred C LIMIT      # Qwen3.8-27B: smoke, gates and evaluation in one job
-    bash $X analysis preferred JOBA:JOBB:JOBC
+    bash $X main preferred A 7:00:00
+    bash $X main preferred B 6:50:00
+    bash $X main preferred C 7:40:00
+    bash $X main preferred D 6:10:00
+    bash $X analysis preferred JOBA:JOBB:JOBC:JOBD
 
-LIMIT is 1.4 times the smoke's projection. Jobs resume by episode, check the card before loading weights and stop cleanly
-before the limit; each may be submitted twice. The analysis replays every episode from its saved scores and refuses a
-mismatch. The code hash in every gate file covers the scoring code only.
+Jobs resume by episode, check the card before loading weights and stop cleanly before the limit; each may be submitted twice,
+the second time on the first one's card type. The analysis replays every episode it reads and refuses a mismatch. The code
+hash in every gate file covers the scoring code only.
+
+**Review.** An independent review of 7695815 found one blocking and four major faults: the house loop's goal-free line was itself
+a goal, compression read as harm, an unconditional statement on suppression, single-polarity questions not disclosed, and
+unfinished evaluations unreadable. All are fixed or stated above, before any gate or goal-line score.
 
 **Extension points.** `prompts.register` adds a prompt variant (first line, system message, rewriting of the user text),
 `arms.register_arm` an arm, and `world.presence` with generator LR9 makes the goal line informative, for which

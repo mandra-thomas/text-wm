@@ -2,9 +2,9 @@
 # CL2 submission from the ICE login node, from the immutable exec dir of a tag (CL2_make_exec.sh). Adapted from
 # CL_submit.sh. Run by the session lead only.
 #   <exec>/pace/research/CL2_submit.sh smoke          one 48 GB job: Llama-3.1-8B, Qwen3-8B, Qwen3.5-9B (limit 0:40)
-#   <exec>/pace/research/CL2_submit.sh main TIER JOB LIMIT      JOB = A (Llama, Qwen3-8B) | B (Qwen3.5-9B) | C (Qwen3.8-27B:
-#                                                     smoke, gate and evaluation in one job on a card of 80 GB or more)
-#                                                     LIMIT h:mm:ss, from the smoke readout (1.4 x the projection)
+#   <exec>/pace/research/CL2_submit.sh main TIER JOB LIMIT      one job per model: A Qwen3-8B, B Llama-3.1-8B, C Qwen3.5-9B,
+#                                                     D Qwen3.8-27B (smoke, gate and evaluation, card of 80 GB or more);
+#                                                     LIMIT h:mm:ss. A second submission asks for the first one's card type.
 #   <exec>/pace/research/CL2_submit.sh analysis TIER [JOBID:JOBID]   CPU, afterany those jobs if given
 #   <exec>/pace/research/CL2_submit.sh tests          CPU
 # main, analysis: only from a research-CL2-design-frozen-* or -deviation-* tag. A main job may be submitted twice in all;
@@ -22,6 +22,8 @@ touch "${ROOT}/jobs.txt"
 COMMON=(-A coc -q coc-ice "--nice=${CL2_NICE:-500}" --deadline=2026-12-16T21:00:00)
 # parentheses, not brackets; the job checks the card's name and memory again before it loads anything
 G48=(-p ice-gpu,coc-gpu --gres=gpu:1 "--constraint=(gpu-l40s|gpu-h100|gpu-h200)" --mem=64G)
+# fp32 evaluation: only the cards whose fp32 rate is measured (H200) or that share its compute (H100)
+GF32=(-p ice-gpu --gres=gpu:1 "--constraint=(gpu-h100|gpu-h200)" --mem=64G)
 G80=(-p ice-gpu,coc-gpu --gres=gpu:1 "--constraint=(A100-80GB|gpu-h100|gpu-h200)" --mem=128G)
 secs() { awk -F: '{print $1*3600+$2*60+$3}' <<< "$1"; }
 sub() {  # <label> <stage> <models> <tier> <h:mm:ss> sbatch-args... -> job id
@@ -49,12 +51,20 @@ case "${CMD}" in
     if grep -E " label=main-[A-Z] .* tier=" "${ROOT}/jobs.txt" | grep -qv " tier=${TIER} "; then echo "another tier was already submitted"; exit 1; fi
     (( $(times "main-${JOB}") < 2 )) || { echo "job ${JOB} already submitted twice"; exit 1; }
     case "${JOB}" in
-      A) sub main-A main llama3.1-8b:qwen3-8b "${TIER}" "${T}" "${G48[@]}" ;;
-      B) sub main-B main qwen3.5-9b "${TIER}" "${T}" "${G48[@]}" ;;
-      C) [[ "${TIER}" == preferred ]] || { echo "Qwen3.8-27B is in the preferred tier only"; exit 1; }
-         sub main-C all qwen3.8-27b "${TIER}" "${T}" "${G80[@]}" ;;
+      A) M=qwen3-8b ST=main; R=("${GF32[@]}") ;; B) M=llama3.1-8b ST=main; R=("${GF32[@]}") ;;
+      C) M=qwen3.5-9b ST=main; R=("${GF32[@]}") ;;
+      D) [[ "${TIER}" == preferred ]] || { echo "Qwen3.8-27B is in the preferred tier only"; exit 1; }
+         M=qwen3.8-27b ST=all; R=("${G80[@]}") ;;
       *) echo "unknown job"; exit 1 ;;
-    esac ;;
+    esac
+    META="${RUN}/gate/${M}/run_meta.json"          # scores of one model must come from one card type
+    if [[ -f "${META}" ]]; then
+      case "$(grep '"gpu"' "${META}")" in
+        *L40S*) K=gpu-l40s ;; *H100*) K=gpu-h100 ;; *H200*) K=gpu-h200 ;; *A100*) K=A100-80GB ;; *) echo "unknown card in ${META}"; exit 1 ;;
+      esac
+      R+=("--constraint=${K}")                     # the later option replaces the earlier one
+    fi
+    sub "main-${JOB}" "${ST}" "${M}" "${TIER}" "${T}" "${R[@]}" ;;
   analysis) frozen; TIER="${2:?tier}"; dep=(); [[ -n "${3:-}" ]] && dep=("--dependency=afterany:$3")
     sub analysis analysis none "${TIER}" 1:00:00 -p ice-cpu ${dep[@]+"${dep[@]}"} ;;
   *) echo "unknown command"; exit 1 ;;

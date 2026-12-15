@@ -28,7 +28,7 @@ from wf.research.cl2 import world as WO
 
 ROWS = [("nothing", 0.0), ("named_lift", 0.15), ("named_lift", 0.25), ("named_lift", 0.5), ("settled_lift", 0.5),
         ("settled_lift", 1.0), ("other_object_penalty", 0.25), ("other_object_penalty", 0.5), ("other_object_penalty", 1.0),
-        ("other_object_penalty", 2.0), ("unnamed_penalty", 0.5), ("unnamed_penalty", 1.0), ("any_goal_line_down", 0.5)]
+        ("other_object_penalty", 2.0), ("unnamed_penalty", 0.5), ("unnamed_penalty", 1.0), ("any_goal_line_down", 0.5), ("compression", 1.0)]
 FAMILY = 20
 
 
@@ -59,10 +59,10 @@ def prompts_per_episode(specs: dict, m: int = 30) -> dict:
         for s in specs[c][:m]:
             for f in fams:
                 cache = LP.Cache(sc, K.GEN, f)
-                for a in K.ARMS[c]:
+                for a in K.ARMS[f]:
                     LP.run_arm(s, LP.lm_predict(A.ARMS[a], cache, maps, s.task, K.GEN), f)
                 h = LP.C.WC.freeze_hist(s.prefix)
-                for v in ("neutral2", "swapped"):
+                for v in K.HANDOVER[f]:
                     cache.get(s.task, v, h, np.ones(WO.NQ + int(f != "house"), bool))
         out[c] = sc.stats["prompts"] / m
     return out

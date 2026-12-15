@@ -170,9 +170,9 @@ def main(argv=None) -> int:
     diff, kind = np.array(pa["padded_pair"]) - np.array(pa["single"]), np.array(pa["kind"])
     resid = {k: diff[(kind == k) | ((kind == "final") & (k == "take"))] for k in WO.KINDS}
     ok = json.loads((d / "repeat.json").read_text())["ok"]
-    comps = {c: evaluate_component(c, units, recs, resid, ok, K.TIERS[a.tier][c]) for c in K.COMPONENTS}
+    comps = {c: evaluate_component(c, units, recs, resid, ok, K.n_of(a.tier, c, a.model)) for c in K.COMPONENTS}
     res = {"components": comps, "evaluate": any(c["evaluate"] for c in comps.values())}
-    res.update({"model": a.model, "tier": a.tier, "code_hash": R.code_hash(), "mock": meta["mock"],
+    res.update({"model": a.model, "tier": a.tier, "code_hash": R.code_hash(), "mock": meta["mock"], "gpu": meta["gpu"],
                 "commit": meta["commit"], "exec_tag": meta["exec_tag"]})
     out.parent.mkdir(parents=True, exist_ok=True)
     write_atomic(out, res)

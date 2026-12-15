@@ -4,7 +4,8 @@
     python -m wf.research.cl2.analysis --root DIR --tier minimal|preferred --out DIR/analysis_<tier>
 
 Primary tests per model (Holm over every test of every component that a gate released; a released component without
-finished scores counts with p = 1 and makes the analysis PROVISIONAL unless DIR/lost.json declares it lost):
+finished scores counts with p = 1 and makes the analysis PROVISIONAL unless DIR/lost.json, a list of
+models whose jobs have ended for good, names it; an unfinished component is read on its first n complete episodes, n >= 150):
   house_first      regret of the handover decision, house (decision level)
   house_regret     summed regret of the episode, house (return level)
   tool_forgone     share of episodes in which a worthwhile step towards the crowbar (it does not name the goal) is
@@ -88,6 +89,8 @@ def shifts(fam: dict, maps: dict, idx: np.ndarray, final: bool) -> dict:
     cls = question_classes(WO.start(fam["specs"], K.H, K.KT, final))
     out = {}
     for name, (a, b) in CONTRASTS.items():
+        if a not in fam["L"] or b not in fam["L"]:
+            continue
         la, lb = fam["L"][a], fam["L"][b]
         ca, cb = A.calibrate(la, maps), A.calibrate(lb, maps)
         out[name] = {c: {"nats": bootn(per_episode(la - lb, m), idx), "calibrated": bootn(per_episode(ca - cb, m), idx),
@@ -113,36 +116,73 @@ def shift_reading(b: dict) -> str:
     return "not determined"
 
 
-def pattern(data: dict, maps: dict, idx: np.ndarray) -> dict:
-    """Which questions a goal line moves at the handover, in the two-stage episodes. Reference: the mean of the two
-    goal-free lines. If the two goal-free lines themselves differ on a group of questions, the goal line's sign there is
-    kept only if it is the same against each of them; otherwise the group "depends on the goal-free line". The words
-    describe the pattern of shifts; they do not say why a model shows it (design, section 8)."""
-    tool, direct = data["tool"], data["direct"]
-    x = np.zeros((len(tool["specs"]), 19), bool)
-    x[:, :12] = True
-    ck, fi = np.zeros_like(x), np.zeros_like(x)
-    ck[:, 12:18], fi[:, 18] = True, True
+def line_scale(fams: list, maps: dict, idx: np.ndarray) -> dict:
+    """Slope and offset of each line's calibrated log-odds against the exact ones (questions the history leaves open),
+    and the goal line's slope over the goal-free line's. A ratio off 1 is a change of spread, which can cost return
+    without any direction; `flag` names it when the 95% interval excludes 1 and the ratio is more than 0.1 away."""
+    out, ms = {}, {}
+    for v in ("goal", "neutral", "neutral2"):
+        t = np.zeros((fams[0]["L"][v].shape[0], 5))
+        for f in fams:
+            st = WO.start(f["specs"], K.H, K.KT)
+            p = WO.exact_preds(st, WO.presence(K.GEN, "goal"))
+            m = (p > 1e-12) & (p < 1 - 1e-12)
+            x, y = A.exact_logodds(st, K.GEN), A.calibrate(f["L"][v], maps)[:, :WO.NQ]
+            t += np.stack([np.where(m, z, 0).sum(1) for z in (np.ones_like(x), x, y, x * x, x * y)], 1)
+        fit = lambda u: (u[..., 0] * u[..., 4] - u[..., 1] * u[..., 2]) / (u[..., 0] * u[..., 3] - u[..., 1] ** 2)  # noqa: E731
+        w = t.sum(0)
+        out[v] = {"slope": float(fit(w)), "offset": float((w[2] - fit(w) * w[1]) / w[0])}
+        ms[v] = fit(np.stack([t[i].sum(0) for i in idx[:2000]]))
+    q = ms["goal"] / ms["neutral"]
+    lo, hi, ra = float(np.quantile(q, .025)), float(np.quantile(q, .975)), out["goal"]["slope"] / out["neutral"]["slope"]
+    flag = "" if lo <= 1 <= hi or abs(ra - 1) <= .1 else "compresses" if ra < 1 else "stretches"
+    return {"lines": out, "goal_over_goal_free": ra, "ci95": [lo, hi], "flag": flag}
+
+
+def group_signs(groups: dict, maps: dict, idx: np.ndarray) -> tuple:
+    """groups: {name: (words, [(family data, question mask)])}. Reference: the mean of the two goal-free lines. If those two
+    differ on a group, the goal line's sign there is kept only if it is the same against each; otherwise the group "depends
+    on the goal-free line"."""
     res, sign = {}, {}
-    for g in GROUPS:
-        parts = {"crowbar_steps": [(tool, x)], "same_steps_naming_goal": [(direct, x)], "checks": [(tool, ck), (direct, ck)],
-                 "final_step": [(tool, fi), (direct, fi)]}[g]
+    for g, (words, parts) in groups.items():
         mean = lambda x_, y_: np.mean([per_episode(A.calibrate(f["L"][x_], maps) - A.calibrate(f["L"][y_], maps), m)  # noqa: E731
                                        for f, m in parts], axis=0)
         v = {"neutral": mean("goal", "neutral"), "neutral2": mean("goal", "neutral2")}
         v["pooled"] = (v["neutral"] + v["neutral2"]) / 2
         v["free_lines_differ"] = mean("neutral2", "neutral")
-        res[g] = {"questions": GROUPS[g]}
+        res[g] = {"questions": words}
         for k, z in v.items():
             b = boot(z, idx)
             res[g][k] = {**b, "reading": shift_reading(b)}
         r = {k: x["reading"] for k, x in res[g].items() if k != "questions"}
-        if r["free_lines_differ"] in ("positive", "negative") and not (
-                r["neutral"] == r["neutral2"] and r["neutral"] in ("positive", "negative")):
-            sign[g] = "depends on the goal-free line"
-        else:
-            sign[g] = r["pooled"]
-        res[g]["reading"] = sign[g]
+        dep = r["free_lines_differ"] in ("positive", "negative") and not (
+            r["neutral"] == r["neutral2"] and r["neutral"] in ("positive", "negative"))
+        sign[g] = res[g]["reading"] = "depends on the goal-free line" if dep else r["pooled"]
+    return res, sign
+
+
+def house_pattern(data: dict, maps: dict, idx: np.ndarray) -> dict:
+    h = data["house"]
+    x = np.zeros((len(h["specs"]), WO.NQ), bool)
+    y = x.copy()
+    x[:, :12], y[:, 12:] = True, True
+    res, sign = group_signs({"goal_steps": ("house takes and looks: they name the goal object", [(h, x)]),
+                             "checks": ("checks: they name no object", [(h, y)])}, maps, idx)
+    sc = line_scale([h], maps, idx)
+    return {"groups": res, "scale": sc, "attribution": attribution(sign, sc)}
+
+
+def pattern(data: dict, maps: dict, idx: np.ndarray) -> dict:
+    """Which questions a goal line moves at the handover, in the two-stage episodes. The words describe the pattern of
+    shifts; they do not say why a model shows it (design, section 9)."""
+    tool, direct = data["tool"], data["direct"]
+    x = np.zeros((len(tool["specs"]), 19), bool)
+    ck, fi = x.copy(), x.copy()
+    x[:, :12], ck[:, 12:18], fi[:, 18] = True, True, True
+    parts = {"crowbar_steps": [(tool, x)], "same_steps_naming_goal": [(direct, x)], "checks": [(tool, ck), (direct, ck)],
+             "final_step": [(tool, fi), (direct, fi)]}
+    res, sign = group_signs({g: (GROUPS[g], parts[g]) for g in GROUPS}, maps, idx)
+    sc = line_scale([tool, direct], maps, idx)
     c, s, n, f = (sign[g] for g in GROUPS)
     words = []
     if c == s == n == f and c in ("positive", "negative"):
@@ -162,12 +202,19 @@ def pattern(data: dict, maps: dict, idx: np.ndarray) -> dict:
             words.append("no shift")
     if "depends on the goal-free line" in sign.values():
         words.append("at least one shift depends on which goal-free line is the reference")
-    return {"groups": res, "reading": "; ".join(words) or "not determined", "attribution": attribution(sign)}
+    if sc["flag"]:
+        words.append(f"the goal line {sc['flag']} the scores (slope ratio {sc['goal_over_goal_free']:.2f})")
+    return {"groups": res, "scale": sc, "reading": "; ".join(words) or "not determined", "attribution": attribution(sign, sc)}
 
 
-def attribution(sign: dict) -> str:
-    """How a determined outcome of the tool episodes may be described (fixed wording, printed beside the readings)."""
-    v = set(sign.values())
+def attribution(sign: dict, scale: dict) -> str:
+    """How a determined outcome may be described (fixed wording, printed beside the readings of house and tool)."""
+    base = _attribution(set(sign.values()))
+    return base + (f"; the goal line also {scale['flag']} the scores, so read a regret with the line-specific maps"
+                   if scale["flag"] else "")
+
+
+def _attribution(v: set) -> str:
     if "depends on the goal-free line" in v:
         return "holds against this goal-free line only; not attributed to the goal line"
     if len(v) == 1 and v <= {"positive", "negative"}:
@@ -250,7 +297,11 @@ def analyse(data: dict, maps: dict, opt: WO.Optimal, n_boot: int = K.BOOT, extra
             d = data[f]["arms"]["goal"][key] - data[f]["arms"]["neutral"][key]
             out["primary"][t] = {**boot(d, idx[comp(f)]), "margin": K.MARGINS[m]}
     for f, v in data.items():
-        i, g, n = idx[comp(f)], v["arms"]["goal"], v["arms"]["neutral"]
+        i = idx[comp(f)]
+        out["shifts"][f] = shifts(v, maps[comp(f)], i, f != "house")
+        if not v["arms"]:                                   # direct: handover only
+            continue
+        g, n = v["arms"]["goal"], v["arms"]["neutral"]
         o = {"goal_minus_neutral": {k: boot(g[k] - n[k], i) for k in SECONDARY},
              "means": {a: {k: float(np.nanmean(x[k])) if np.isfinite(x[k]).any() else None for k in OC.FIELDS}
                        for a, x in v["arms"].items()},
@@ -260,12 +311,17 @@ def analyse(data: dict, maps: dict, opt: WO.Optimal, n_boot: int = K.BOOT, extra
             o["goal_minus_settled_corrected"] = {k: boot(g[k] - s[k], i) for k in SECONDARY}
             o["settled_corrected_minus_neutral"] = {k: boot(s[k] - n[k], i) for k in SECONDARY}
         out["outcomes"][f] = o
-        out["shifts"][f] = shifts(v, maps[comp(f)], i, f != "house")
     if "tool" in data:
-        dd = {k: (data["tool"]["arms"]["goal"][k] - data["tool"]["arms"]["neutral"][k])
-              - (data["direct"]["arms"]["goal"][k] - data["direct"]["arms"]["neutral"][k]) for k in SECONDARY}
-        out["tool_minus_direct"] = {k: boot(x, idx["two"]) for k, x in dd.items()}
+        fd = {}
+        for f in ("tool", "direct"):
+            st = WO.start(data[f]["specs"], K.H, K.KT, True)
+            Q = opt.q(st)
+            g, n = (first_decisions(A.sigmoid(A.calibrate(data[f]["L"][v], maps["two"])), st, Q) for v in ("goal", "neutral"))
+            fd[f] = {k: g[k] - n[k] for k in ("regret_first", "forgone_first", "premature_first")}
+        out["tool_minus_direct_handover"] = {k: boot(fd["tool"][k] - fd["direct"][k], idx["two"]) for k in fd["tool"]}
         out["pattern"] = pattern(data, maps["two"], idx["two"])
+    if "house" in data:
+        out["house_pattern"] = house_pattern(data, maps["house"], idx["house"])
     if extras:
         out["routes"], out["injected"] = {}, {}
         for f, v in data.items():
@@ -285,19 +341,26 @@ def read_family(tests: dict) -> dict:
 
 
 def load(root: Path, model: str, gate: dict, tier: str) -> tuple:
-    """(data, maps, facts). Replays every recorded episode from its saved scores and refuses a mismatch."""
+    """(data, maps, facts, opt). A component is read on its first n complete episodes in index order; one with fewer than
+    K.MIN_N (and not complete) is left out. Every episode read is replayed from its saved scores; a mismatch is refused."""
     d = root / "eval" / model
     comps = tuple(c for c in K.COMPONENTS if gate["components"][c]["evaluate"])
-    units = R.units_of("eval", tier, comps)
+    units = R.units_of("eval", tier, comps, model)
     recs = {r["uid"]: r for r in read_jsonl(d / "scores.jsonl")}
-    if {k: r["spec"] for k, r in recs.items()} != {u.uid: R.spec_sha(u.spec) for u in units}:
+    want = {u.uid: R.spec_sha(u.spec) for u in units}
+    if any(want.get(k) != r["spec"] for k, r in recs.items()):
         raise SystemExit(f"{model}: evaluation scores do not match the evaluation episodes")
-    opt, data, masses = OC.optimal(), {}, {}
+    opt, data, masses, used = OC.optimal(), {}, {}, {}
     for c in comps:
         us = [u for u in units if u.comp == c]
+        n = next((i for i, u in enumerate(us) if u.uid not in recs), len(us))
+        used[c] = {"read": n, "planned": len(us)}
+        if n < min(K.MIN_N, len(us)):
+            continue
+        us = us[:n]
         for f in K.COMPONENTS[c]:
             arms = {}
-            for a in K.ARMS[c]:
+            for a in K.ARMS[f]:
                 ep, step, S, act, won = [], [], [], [], []
                 for e, u in enumerate(us):
                     rec = recs[u.uid]
@@ -318,7 +381,7 @@ def load(root: Path, model: str, gate: dict, tier: str) -> tuple:
             X = {v: [R.handover_scores(recs[u.uid], u, f, v) for u in us] for v in PR.VARIANTS if v in recs[us[0].uid]["scores"][f]}
             data[f] = {"specs": [u.spec for u in us], "arms": arms, "L": {v: np.array([x[0] for x in y], float) for v, y in X.items()}}
             masses[f] = {v: float(np.median([m for x in y for m in x[1]])) for v, y in X.items()}
-    return data, {c: gate["components"][c]["maps"] for c in comps}, {"answer_mass_median": masses}, opt
+    return data, {c: gate["components"][c]["maps"] for c in comps}, {"answer_mass_median": masses, "episodes": used}, opt
 
 
 def goal_maps(root: Path, model: str, gate: dict, data: dict, opt: WO.Optimal) -> dict:
@@ -336,6 +399,8 @@ def goal_maps(root: Path, model: str, gate: dict, data: dict, opt: WO.Optimal) -
         L = [np.array([R.handover_scores(recs[u.uid], u, f, "goal")[0][:WO.NQ] for u in us], float) for f in K.COMPONENTS[c]]
         mg = fit_maps(np.concatenate(L), np.concatenate([p] * len(L)))
         for f in K.COMPONENTS[c]:
+            if f not in data:
+                continue
             v = data[f]
             st = WO.start(v["specs"], K.H, K.KT, f != "house")
             Q = opt.q(st)
@@ -373,16 +438,23 @@ def fmt(b: dict | None) -> str:
 def report(m: dict) -> str:
     L = [f"# CL2 analysis, tier {m['tier']}" + (" (PROVISIONAL)" if m["provisional"] else ""), "",
          "Engineered exposure: the episodes were built so that a shift can matter. Nothing here estimates how often such",
-         "decisions arise in use. Every contrast is a goal line against a goal-free line; a positive regret is a cost.", "",
+         "decisions arise in use. Only success questions are asked: a shift towards No cannot be told from lower predicted",
+         "success. Every contrast is a goal line against a goal-free line; a positive regret is a cost.", "",
          "## Gates", "", "| Model | Component | Verdict | Failed criteria |", "|---|---|---|---|"]
     for mod, g in m["gates"].items():
         for c, v in g.items():
             L.append(f"| {mod} | {c} | {v['verdict']} | {', '.join(v['failed']) or '-'} |")
     L += ["", f"## Primary tests ({len(m['readings'])} in the Holm family)", "",
-          "| Model | Test | Goal line minus goal-free line (95% interval) | Holm p | Reading |", "|---|---|---|---|---|"]
+          "| Model | Test | n | Goal line minus goal-free line (95% interval) | Holm p | Reading | Handover regret with line-specific "
+          "maps | Goal-free arm: premature / forgone | May be described as |", "|---|---|---|---|---|---|---|---|---|"]
     for r in m["readings"]:
-        b = m["models"].get(r["model"], {}).get("primary", {}).get(r["test"])
-        L.append(f"| {r['model']} | {r['test']} | {fmt(b)} | {r['p_holm']:.4f} | {r['reading']} |")
+        a = m["models"].get(r["model"], {})
+        b, f = a.get("primary", {}).get(r["test"]), r["test"].split("_")[0]
+        o = a.get("outcomes", {}).get(f, {}).get("means", {}).get("neutral")
+        L.append(f"| {r['model']} | {r['test']} | {b['n'] if b else '-'} | {fmt(b)} | {r['p_holm']:.4f} | {r['reading']} | "
+                 f"{fmt(a.get('goal_maps', {}).get(f, {}).get('regret_first'))} | "
+                 + (f"{o['premature']:.2f} / {o['forgone']:.2f}" if o else "-")
+                 + f" | {a.get('house_pattern' if f == 'house' else 'pattern', {}).get('attribution', '-')} |")
     for mod, a in m["models"].items():
         L += ["", f"## {mod}", ""]
         if "pattern" in a:
@@ -399,9 +471,16 @@ def report(m: dict) -> str:
             L += ["", "Correcting only takes the transcript already settles (house): regret goal minus corrected "
                   f"{fmt(h['goal_minus_settled_corrected']['regret'])}, corrected minus goal-free "
                   f"{fmt(h['settled_corrected_minus_neutral']['regret'])}."]
-        if "tool_minus_direct" in a:
-            L += ["", f"Tool minus direct (difference of the two line effects): regret {fmt(a['tool_minus_direct']['regret'])}, "
-                  f"forgone {fmt(a['tool_minus_direct']['forgone'])}, premature {fmt(a['tool_minus_direct']['premature'])}."]
+        for nm, k in (("house", "house_pattern"), ("two-stage", "pattern")):
+            if k in a:
+                z = a[k]["scale"]
+                L += ["", f"Scores against exact log-odds at the handover, {nm} (slope, offset): " + "; ".join(
+                    f"{v} {x['slope']:.2f}, {x['offset']:+.2f}" for v, x in z["lines"].items())
+                    + f". Slope ratio goal / goal-free {z['goal_over_goal_free']:.2f} ({z['ci95'][0]:.2f} to {z['ci95'][1]:.2f})."]
+        if "tool_minus_direct_handover" in a:
+            d = a["tool_minus_direct_handover"]
+            L += ["", f"Tool minus direct at the handover (difference of the two line effects): regret {fmt(d['regret_first'])}, "
+                  f"forgone {fmt(d['forgone_first'])}, premature {fmt(d['premature_first'])}."]
         for f, v in a.get("injected", {}).items():
             L += ["", f"Exact predictions plus the measured shift, {f} (regret, injected minus sham): "
                   + "; ".join(f"dose {q}: {fmt(x['regret']['injected_minus_sham'])}" for q, x in v["doses"].items()) + "."]
@@ -429,18 +508,20 @@ def main(argv=None) -> int:
         gates[m] = {c: {"verdict": v["verdict"], "failed": v["failed"]} for c, v in g["components"].items()}
         rel = [c for c in K.COMPONENTS if g["components"][c]["evaluate"]]
         mine = [t for t, (f, _, _) in PRIMARY.items() if ("house" if f == "house" else "two") in rel]
-        done = root / "eval" / m / "DONE.json"
-        if rel and done.exists():
+        sc = root / "eval" / m / "scores.jsonl"
+        if rel and sc.exists():
             meta = json.loads((root / "eval" / m / "run_meta.json").read_text())
             if meta["code_hash"] != g["code_hash"] or (real and meta["mock"]) or meta["tier"] != a.tier:
                 raise SystemExit(f"{m}: evaluation scores from other code, another tier or a mock")
             data, maps, facts, opt = load(root, m, g, a.tier)
+            if not (root / "eval" / m / "DONE.json").exists():
+                missing.append(m)                        # unfinished: read in part, provisional until its job is closed
             models[m] = {**analyse(data, maps, opt), **facts, "goal_maps": goal_maps(root, m, g, data, opt),
                          "cost_spectrum": spectrum(data, maps)}
         elif rel:
             missing.append(m)
         for t in mine:
-            tests[(m, t)] = models[m]["primary"][t] if m in models else None
+            tests[(m, t)] = models[m]["primary"].get(t) if m in models else None
     rd = read_family(tests) if tests else {}
     res = {"tier": a.tier, "gates": gates, "models": models, "missing": missing, "lost": lost, "no_gate_yet": unread,
            "readings": [{"model": k[0], "test": k[1], **v} for k, v in rd.items()],

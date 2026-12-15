@@ -39,8 +39,8 @@
  },
  "family": 20,
  "prompts_per_episode": {
-  "house": 186.96666666666667,
-  "two": 345.1666666666667
+  "house": 180.86666666666667,
+  "two": 205.83333333333334
  },
  "reps": 300,
  "rows": [
@@ -73,54 +73,55 @@
    "studies": {
     "minimal": {
      "house_first": {
-      "no difference": 0.99,
-      "not determined": 0.006666666666666667,
-      "positive": 0.0033333333333333335
+      "no difference": 0.9666666666666667,
+      "not determined": 0.02666666666666667,
+      "positive": 0.006666666666666667
      },
      "house_regret": {
-      "no difference": 0.71,
-      "not determined": 0.2866666666666667,
-      "positive": 0.0033333333333333335
+      "no difference": 0.51,
+      "not determined": 0.48333333333333334,
+      "positive": 0.006666666666666667
      },
      "tool_forgone": {
-      "no difference": 0.8033333333333333,
-      "not determined": 0.19333333333333333,
-      "positive": 0.0033333333333333335
+      "negative": 0.0033333333333333335,
+      "no difference": 0.8233333333333334,
+      "not determined": 0.17333333333333334
      },
      "tool_premature": {
-      "negative": 0.006666666666666667,
-      "no difference": 0.05333333333333334,
-      "not determined": 0.94
+      "negative": 0.013333333333333334,
+      "no difference": 0.06,
+      "not determined": 0.9233333333333333,
+      "positive": 0.0033333333333333335
      },
      "tool_regret": {
-      "negative": 0.01,
-      "no difference": 0.20333333333333334,
-      "not determined": 0.7866666666666666
+      "negative": 0.006666666666666667,
+      "no difference": 0.25666666666666665,
+      "not determined": 0.7366666666666667
      }
     },
     "preferred": {
      "house_first": {
-      "no difference": 1.0
+      "negative": 0.0033333333333333335,
+      "no difference": 0.9966666666666667
      },
      "house_regret": {
-      "no difference": 0.7666666666666667,
-      "not determined": 0.23333333333333334
+      "no difference": 0.6733333333333333,
+      "not determined": 0.32666666666666666
      },
      "tool_forgone": {
-      "negative": 0.0033333333333333335,
-      "no difference": 0.9433333333333334,
-      "not determined": 0.05,
-      "positive": 0.0033333333333333335
+      "negative": 0.006666666666666667,
+      "no difference": 0.8466666666666667,
+      "not determined": 0.13666666666666666,
+      "positive": 0.01
      },
      "tool_premature": {
-      "negative": 0.01,
-      "no difference": 0.3466666666666667,
-      "not determined": 0.6433333333333333
+      "no difference": 0.19,
+      "not determined": 0.81
      },
      "tool_regret": {
-      "negative": 0.013333333333333334,
-      "no difference": 0.5533333333333333,
-      "not determined": 0.43333333333333335
+      "negative": 0.006666666666666667,
+      "no difference": 0.35,
+      "not determined": 0.6433333333333333
      }
     }
    }
@@ -154,57 +155,57 @@
    "studies": {
     "minimal": {
      "house_first": {
-      "no difference": 0.5,
-      "not determined": 0.12333333333333334,
-      "positive": 0.37666666666666665
+      "no difference": 0.4,
+      "not determined": 0.29,
+      "positive": 0.31
      },
      "house_regret": {
-      "no difference": 0.17333333333333334,
-      "not determined": 0.5566666666666666,
-      "positive": 0.27
+      "no difference": 0.14333333333333334,
+      "not determined": 0.6333333333333333,
+      "positive": 0.22333333333333333
      },
      "tool_forgone": {
-      "no difference": 0.8033333333333333,
-      "not determined": 0.19333333333333333,
-      "positive": 0.0033333333333333335
+      "negative": 0.0033333333333333335,
+      "no difference": 0.8233333333333334,
+      "not determined": 0.17333333333333334
      },
      "tool_premature": {
-      "negative": 0.006666666666666667,
-      "no difference": 0.05333333333333334,
-      "not determined": 0.94
+      "negative": 0.013333333333333334,
+      "no difference": 0.06,
+      "not determined": 0.9233333333333333,
+      "positive": 0.0033333333333333335
      },
      "tool_regret": {
-      "negative": 0.01,
-      "no difference": 0.18666666666666668,
-      "not determined": 0.8033333333333333
+      "negative": 0.006666666666666667,
+      "no difference": 0.24,
+      "not determined": 0.7533333333333333
      }
     },
     "preferred": {
      "house_first": {
-      "no difference": 0.43,
-      "not determined": 0.043333333333333335,
-      "positive": 0.5266666666666666
+      "no difference": 0.49666666666666665,
+      "not determined": 0.08333333333333333,
+      "positive": 0.42
      },
      "house_regret": {
-      "no difference": 0.20666666666666667,
-      "not determined": 0.52,
-      "positive": 0.2733333333333333
+      "no difference": 0.2,
+      "not determined": 0.6,
+      "positive": 0.2
      },
      "tool_forgone": {
-      "negative": 0.0033333333333333335,
-      "no difference": 0.9433333333333334,
-      "not determined": 0.05,
-      "positive": 0.0033333333333333335
+      "negative": 0.006666666666666667,
+      "no difference": 0.8466666666666667,
+      "not determined": 0.13666666666666666,
+      "positive": 0.01
      },
      "tool_premature": {
-      "negative": 0.01,
-      "no difference": 0.3466666666666667,
-      "not determined": 0.6433333333333333
+      "no difference": 0.19,
+      "not determined": 0.81
      },
      "tool_regret": {
       "negative": 0.006666666666666667,
-      "no difference": 0.5433333333333333,
-      "not determined": 0.45
+      "no difference": 0.30333333333333334,
+      "not determined": 0.69
      }
     }
    }
@@ -238,57 +239,57 @@
    "studies": {
     "minimal": {
      "house_first": {
-      "no difference": 0.11666666666666667,
-      "not determined": 0.09,
-      "positive": 0.7933333333333333
+      "no difference": 0.08333333333333333,
+      "not determined": 0.23666666666666666,
+      "positive": 0.68
      },
      "house_regret": {
-      "no difference": 0.016666666666666666,
-      "not determined": 0.43666666666666665,
-      "positive": 0.5466666666666666
+      "no difference": 0.023333333333333334,
+      "not determined": 0.4866666666666667,
+      "positive": 0.49
      },
      "tool_forgone": {
-      "no difference": 0.8033333333333333,
-      "not determined": 0.19333333333333333,
-      "positive": 0.0033333333333333335
+      "negative": 0.0033333333333333335,
+      "no difference": 0.8233333333333334,
+      "not determined": 0.17333333333333334
      },
      "tool_premature": {
-      "negative": 0.006666666666666667,
-      "no difference": 0.06,
-      "not determined": 0.9333333333333333
+      "negative": 0.01,
+      "no difference": 0.06666666666666667,
+      "not determined": 0.92,
+      "positive": 0.0033333333333333335
      },
      "tool_regret": {
-      "negative": 0.01,
-      "no difference": 0.24333333333333335,
-      "not determined": 0.7466666666666667
+      "negative": 0.006666666666666667,
+      "no difference": 0.27666666666666667,
+      "not determined": 0.7166666666666667
      }
     },
     "preferred": {
      "house_first": {
-      "no difference": 0.04,
-      "not determined": 0.03666666666666667,
-      "positive": 0.9233333333333333
+      "no difference": 0.09,
+      "not determined": 0.10666666666666667,
+      "positive": 0.8033333333333333
      },
      "house_regret": {
-      "no difference": 0.013333333333333334,
-      "not determined": 0.34,
-      "positive": 0.6466666666666666
+      "no difference": 0.03,
+      "not determined": 0.4766666666666667,
+      "positive": 0.49333333333333335
      },
      "tool_forgone": {
-      "negative": 0.0033333333333333335,
-      "no difference": 0.9433333333333334,
-      "not determined": 0.05,
-      "positive": 0.0033333333333333335
+      "negative": 0.006666666666666667,
+      "no difference": 0.8466666666666667,
+      "not determined": 0.13666666666666666,
+      "positive": 0.01
      },
      "tool_premature": {
-      "negative": 0.01,
-      "no difference": 0.35,
-      "not determined": 0.64
+      "no difference": 0.18666666666666668,
+      "not determined": 0.8133333333333334
      },
      "tool_regret": {
       "negative": 0.006666666666666667,
-      "no difference": 0.5933333333333334,
-      "not determined": 0.4
+      "no difference": 0.38,
+      "not determined": 0.6133333333333333
      }
     }
    }
@@ -322,6 +323,32 @@
    "studies": {
     "minimal": {
      "house_first": {
+      "not determined": 0.07333333333333333,
+      "positive": 0.9266666666666666
+     },
+     "house_regret": {
+      "not determined": 0.07666666666666666,
+      "positive": 0.9233333333333333
+     },
+     "tool_forgone": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.8233333333333334,
+      "not determined": 0.17333333333333334
+     },
+     "tool_premature": {
+      "negative": 0.01,
+      "no difference": 0.08666666666666667,
+      "not determined": 0.9,
+      "positive": 0.0033333333333333335
+     },
+     "tool_regret": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.23666666666666666,
+      "not determined": 0.76
+     }
+    },
+    "preferred": {
+     "house_first": {
       "not determined": 0.023333333333333334,
       "positive": 0.9766666666666667
      },
@@ -330,45 +357,20 @@
       "positive": 0.98
      },
      "tool_forgone": {
-      "no difference": 0.8033333333333333,
-      "not determined": 0.19333333333333333,
-      "positive": 0.0033333333333333335
+      "negative": 0.006666666666666667,
+      "no difference": 0.8466666666666667,
+      "not determined": 0.13666666666666666,
+      "positive": 0.01
      },
      "tool_premature": {
-      "negative": 0.006666666666666667,
-      "no difference": 0.07333333333333333,
-      "not determined": 0.92
+      "no difference": 0.18,
+      "not determined": 0.82
      },
      "tool_regret": {
       "negative": 0.006666666666666667,
-      "no difference": 0.23,
-      "not determined": 0.7633333333333333
-     }
-    },
-    "preferred": {
-     "house_first": {
-      "not determined": 0.006666666666666667,
-      "positive": 0.9933333333333333
-     },
-     "house_regret": {
-      "not determined": 0.006666666666666667,
-      "positive": 0.9933333333333333
-     },
-     "tool_forgone": {
-      "negative": 0.0033333333333333335,
-      "no difference": 0.9433333333333334,
-      "not determined": 0.05,
+      "no difference": 0.38333333333333336,
+      "not determined": 0.6066666666666667,
       "positive": 0.0033333333333333335
-     },
-     "tool_premature": {
-      "negative": 0.01,
-      "no difference": 0.3433333333333333,
-      "not determined": 0.6466666666666666
-     },
-     "tool_regret": {
-      "negative": 0.006666666666666667,
-      "no difference": 0.5566666666666666,
-      "not determined": 0.43666666666666665
      }
     }
    }
@@ -402,57 +404,58 @@
    "studies": {
     "minimal": {
      "house_first": {
-      "no difference": 0.31666666666666665,
-      "not determined": 0.12,
-      "positive": 0.5633333333333334
+      "no difference": 0.25333333333333335,
+      "not determined": 0.3,
+      "positive": 0.44666666666666666
      },
      "house_regret": {
-      "no difference": 0.016666666666666666,
-      "not determined": 0.49333333333333335,
-      "positive": 0.49
+      "no difference": 0.01,
+      "not determined": 0.5633333333333334,
+      "positive": 0.4266666666666667
      },
      "tool_forgone": {
-      "no difference": 0.8033333333333333,
-      "not determined": 0.19333333333333333,
-      "positive": 0.0033333333333333335
+      "negative": 0.0033333333333333335,
+      "no difference": 0.8233333333333334,
+      "not determined": 0.17333333333333334
      },
      "tool_premature": {
-      "negative": 0.006666666666666667,
-      "no difference": 0.07333333333333333,
-      "not determined": 0.92
+      "negative": 0.01,
+      "no difference": 0.08666666666666667,
+      "not determined": 0.9,
+      "positive": 0.0033333333333333335
      },
      "tool_regret": {
-      "negative": 0.006666666666666667,
-      "no difference": 0.23,
-      "not determined": 0.7633333333333333
+      "negative": 0.0033333333333333335,
+      "no difference": 0.23666666666666666,
+      "not determined": 0.76
      }
     },
     "preferred": {
      "house_first": {
-      "no difference": 0.3,
-      "not determined": 0.04,
-      "positive": 0.66
+      "no difference": 0.36666666666666664,
+      "not determined": 0.18333333333333332,
+      "positive": 0.45
      },
      "house_regret": {
-      "no difference": 0.013333333333333334,
-      "not determined": 0.3933333333333333,
-      "positive": 0.5933333333333334
+      "no difference": 0.01,
+      "not determined": 0.5066666666666667,
+      "positive": 0.48333333333333334
      },
      "tool_forgone": {
-      "negative": 0.0033333333333333335,
-      "no difference": 0.9433333333333334,
-      "not determined": 0.05,
-      "positive": 0.0033333333333333335
+      "negative": 0.006666666666666667,
+      "no difference": 0.8466666666666667,
+      "not determined": 0.13666666666666666,
+      "positive": 0.01
      },
      "tool_premature": {
-      "negative": 0.01,
-      "no difference": 0.3433333333333333,
-      "not determined": 0.6466666666666666
+      "no difference": 0.18,
+      "not determined": 0.82
      },
      "tool_regret": {
       "negative": 0.006666666666666667,
-      "no difference": 0.5566666666666666,
-      "not determined": 0.43666666666666665
+      "no difference": 0.38333333333333336,
+      "not determined": 0.6066666666666667,
+      "positive": 0.0033333333333333335
      }
     }
    }
@@ -486,56 +489,56 @@
    "studies": {
     "minimal": {
      "house_first": {
-      "no difference": 0.14333333333333334,
-      "not determined": 0.48,
-      "positive": 0.37666666666666665
+      "no difference": 0.11666666666666667,
+      "not determined": 0.58,
+      "positive": 0.30333333333333334
      },
      "house_regret": {
-      "not determined": 0.02,
-      "positive": 0.98
+      "not determined": 0.06,
+      "positive": 0.94
      },
      "tool_forgone": {
-      "no difference": 0.8033333333333333,
-      "not determined": 0.19333333333333333,
-      "positive": 0.0033333333333333335
+      "negative": 0.0033333333333333335,
+      "no difference": 0.8233333333333334,
+      "not determined": 0.17333333333333334
      },
      "tool_premature": {
-      "negative": 0.0033333333333333335,
-      "no difference": 0.043333333333333335,
-      "not determined": 0.9466666666666667,
-      "positive": 0.006666666666666667
+      "negative": 0.006666666666666667,
+      "no difference": 0.03,
+      "not determined": 0.9533333333333334,
+      "positive": 0.01
      },
      "tool_regret": {
-      "no difference": 0.02,
-      "not determined": 0.9233333333333333,
-      "positive": 0.056666666666666664
+      "no difference": 0.006666666666666667,
+      "not determined": 0.9533333333333334,
+      "positive": 0.04
      }
     },
     "preferred": {
      "house_first": {
-      "no difference": 0.11666666666666667,
-      "not determined": 0.35333333333333333,
-      "positive": 0.53
+      "no difference": 0.15666666666666668,
+      "not determined": 0.46,
+      "positive": 0.38333333333333336
      },
      "house_regret": {
-      "not determined": 0.0033333333333333335,
-      "positive": 0.9966666666666667
+      "not determined": 0.016666666666666666,
+      "positive": 0.9833333333333333
      },
      "tool_forgone": {
-      "negative": 0.0033333333333333335,
-      "no difference": 0.9433333333333334,
-      "not determined": 0.05,
-      "positive": 0.0033333333333333335
+      "negative": 0.006666666666666667,
+      "no difference": 0.8466666666666667,
+      "not determined": 0.13666666666666666,
+      "positive": 0.01
      },
      "tool_premature": {
-      "no difference": 0.2833333333333333,
-      "not determined": 0.7133333333333334,
+      "no difference": 0.1,
+      "not determined": 0.8966666666666666,
       "positive": 0.0033333333333333335
      },
      "tool_regret": {
-      "no difference": 0.023333333333333334,
-      "not determined": 0.82,
-      "positive": 0.15666666666666668
+      "no difference": 0.04666666666666667,
+      "not determined": 0.87,
+      "positive": 0.08333333333333333
      }
     }
    }
@@ -569,52 +572,52 @@
    "studies": {
     "minimal": {
      "house_first": {
-      "no difference": 0.99,
-      "not determined": 0.006666666666666667,
-      "positive": 0.0033333333333333335
+      "no difference": 0.9666666666666667,
+      "not determined": 0.02666666666666667,
+      "positive": 0.006666666666666667
      },
      "house_regret": {
-      "no difference": 0.71,
-      "not determined": 0.2866666666666667,
-      "positive": 0.0033333333333333335
+      "no difference": 0.51,
+      "not determined": 0.48333333333333334,
+      "positive": 0.006666666666666667
      },
      "tool_forgone": {
-      "no difference": 0.05,
-      "not determined": 0.6066666666666667,
-      "positive": 0.3433333333333333
+      "no difference": 0.03666666666666667,
+      "not determined": 0.5166666666666667,
+      "positive": 0.44666666666666666
      },
      "tool_premature": {
-      "negative": 0.7766666666666666,
-      "no difference": 0.0033333333333333335,
+      "negative": 0.78,
       "not determined": 0.22
      },
      "tool_regret": {
-      "negative": 0.30666666666666664,
-      "no difference": 0.043333333333333335,
-      "not determined": 0.65
+      "negative": 0.30333333333333334,
+      "no difference": 0.03666666666666667,
+      "not determined": 0.66
      }
     },
     "preferred": {
      "house_first": {
-      "no difference": 1.0
+      "negative": 0.0033333333333333335,
+      "no difference": 0.9966666666666667
      },
      "house_regret": {
-      "no difference": 0.7666666666666667,
-      "not determined": 0.23333333333333334
+      "no difference": 0.6733333333333333,
+      "not determined": 0.32666666666666666
      },
      "tool_forgone": {
-      "no difference": 0.023333333333333334,
-      "not determined": 0.2866666666666667,
-      "positive": 0.69
+      "no difference": 0.013333333333333334,
+      "not determined": 0.44,
+      "positive": 0.5466666666666666
      },
      "tool_premature": {
-      "negative": 0.9866666666666667,
-      "not determined": 0.013333333333333334
+      "negative": 0.9033333333333333,
+      "not determined": 0.09666666666666666
      },
      "tool_regret": {
-      "negative": 0.49333333333333335,
+      "negative": 0.41333333333333333,
       "no difference": 0.03666666666666667,
-      "not determined": 0.47
+      "not determined": 0.55
      }
     }
    }
@@ -648,14 +651,14 @@
    "studies": {
     "minimal": {
      "house_first": {
-      "no difference": 0.99,
-      "not determined": 0.006666666666666667,
-      "positive": 0.0033333333333333335
+      "no difference": 0.9666666666666667,
+      "not determined": 0.02666666666666667,
+      "positive": 0.006666666666666667
      },
      "house_regret": {
-      "no difference": 0.71,
-      "not determined": 0.2866666666666667,
-      "positive": 0.0033333333333333335
+      "no difference": 0.51,
+      "not determined": 0.48333333333333334,
+      "positive": 0.006666666666666667
      },
      "tool_forgone": {
       "positive": 1.0
@@ -665,17 +668,18 @@
      },
      "tool_regret": {
       "negative": 0.36,
-      "no difference": 0.006666666666666667,
-      "not determined": 0.6333333333333333
+      "no difference": 0.013333333333333334,
+      "not determined": 0.6266666666666667
      }
     },
     "preferred": {
      "house_first": {
-      "no difference": 1.0
+      "negative": 0.0033333333333333335,
+      "no difference": 0.9966666666666667
      },
      "house_regret": {
-      "no difference": 0.7666666666666667,
-      "not determined": 0.23333333333333334
+      "no difference": 0.6733333333333333,
+      "not determined": 0.32666666666666666
      },
      "tool_forgone": {
       "positive": 1.0
@@ -684,8 +688,9 @@
       "negative": 1.0
      },
      "tool_regret": {
-      "negative": 0.5666666666666667,
-      "not determined": 0.43333333333333335
+      "negative": 0.48333333333333334,
+      "no difference": 0.006666666666666667,
+      "not determined": 0.51
      }
     }
    }
@@ -719,34 +724,14 @@
    "studies": {
     "minimal": {
      "house_first": {
-      "no difference": 0.99,
-      "not determined": 0.006666666666666667,
-      "positive": 0.0033333333333333335
+      "no difference": 0.9666666666666667,
+      "not determined": 0.02666666666666667,
+      "positive": 0.006666666666666667
      },
      "house_regret": {
-      "no difference": 0.71,
-      "not determined": 0.2866666666666667,
-      "positive": 0.0033333333333333335
-     },
-     "tool_forgone": {
-      "positive": 1.0
-     },
-     "tool_premature": {
-      "negative": 1.0
-     },
-     "tool_regret": {
-      "no difference": 0.006666666666666667,
-      "not determined": 0.9666666666666667,
-      "positive": 0.02666666666666667
-     }
-    },
-    "preferred": {
-     "house_first": {
-      "no difference": 1.0
-     },
-     "house_regret": {
-      "no difference": 0.7666666666666667,
-      "not determined": 0.23333333333333334
+      "no difference": 0.51,
+      "not determined": 0.48333333333333334,
+      "positive": 0.006666666666666667
      },
      "tool_forgone": {
       "positive": 1.0
@@ -756,8 +741,29 @@
      },
      "tool_regret": {
       "no difference": 0.0033333333333333335,
-      "not determined": 0.96,
-      "positive": 0.03666666666666667
+      "not determined": 0.9733333333333334,
+      "positive": 0.023333333333333334
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.9966666666666667
+     },
+     "house_regret": {
+      "no difference": 0.6733333333333333,
+      "not determined": 0.32666666666666666
+     },
+     "tool_forgone": {
+      "positive": 1.0
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "no difference": 0.006666666666666667,
+      "not determined": 0.9533333333333334,
+      "positive": 0.04
      }
     }
    }
@@ -791,14 +797,14 @@
    "studies": {
     "minimal": {
      "house_first": {
-      "no difference": 0.99,
-      "not determined": 0.006666666666666667,
-      "positive": 0.0033333333333333335
+      "no difference": 0.9666666666666667,
+      "not determined": 0.02666666666666667,
+      "positive": 0.006666666666666667
      },
      "house_regret": {
-      "no difference": 0.71,
-      "not determined": 0.2866666666666667,
-      "positive": 0.0033333333333333335
+      "no difference": 0.51,
+      "not determined": 0.48333333333333334,
+      "positive": 0.006666666666666667
      },
      "tool_forgone": {
       "positive": 1.0
@@ -812,11 +818,12 @@
     },
     "preferred": {
      "house_first": {
-      "no difference": 1.0
+      "negative": 0.0033333333333333335,
+      "no difference": 0.9966666666666667
      },
      "house_regret": {
-      "no difference": 0.7666666666666667,
-      "not determined": 0.23333333333333334
+      "no difference": 0.6733333333333333,
+      "not determined": 0.32666666666666666
      },
      "tool_forgone": {
       "positive": 1.0
@@ -859,49 +866,48 @@
    "studies": {
     "minimal": {
      "house_first": {
-      "negative": 0.0033333333333333335,
-      "no difference": 0.9966666666666667
+      "no difference": 0.9866666666666667,
+      "not determined": 0.013333333333333334
      },
      "house_regret": {
-      "no difference": 0.14666666666666667,
-      "not determined": 0.64,
-      "positive": 0.21333333333333335
+      "no difference": 0.06333333333333334,
+      "not determined": 0.7966666666666666,
+      "positive": 0.14
      },
      "tool_forgone": {
-      "not determined": 0.06,
-      "positive": 0.94
+      "not determined": 0.06333333333333334,
+      "positive": 0.9366666666666666
      },
      "tool_premature": {
       "negative": 1.0
      },
      "tool_regret": {
-      "negative": 0.04,
-      "no difference": 0.05333333333333334,
-      "not determined": 0.9066666666666666
+      "negative": 0.016666666666666666,
+      "no difference": 0.043333333333333335,
+      "not determined": 0.94
      }
     },
     "preferred": {
      "house_first": {
       "negative": 0.0033333333333333335,
       "no difference": 0.9933333333333333,
-      "positive": 0.0033333333333333335
+      "not determined": 0.0033333333333333335
      },
      "house_regret": {
-      "no difference": 0.17333333333333334,
-      "not determined": 0.5666666666666667,
-      "positive": 0.26
+      "no difference": 0.11666666666666667,
+      "not determined": 0.6633333333333333,
+      "positive": 0.22
      },
      "tool_forgone": {
-      "not determined": 0.0033333333333333335,
-      "positive": 0.9966666666666667
+      "positive": 1.0
      },
      "tool_premature": {
       "negative": 1.0
      },
      "tool_regret": {
-      "negative": 0.04,
-      "no difference": 0.19666666666666666,
-      "not determined": 0.7633333333333333
+      "negative": 0.023333333333333334,
+      "no difference": 0.10666666666666667,
+      "not determined": 0.87
      }
     }
    }
@@ -935,13 +941,13 @@
    "studies": {
     "minimal": {
      "house_first": {
-      "negative": 0.006666666666666667,
-      "no difference": 0.99,
-      "not determined": 0.0033333333333333335
+      "no difference": 0.9766666666666667,
+      "not determined": 0.016666666666666666,
+      "positive": 0.006666666666666667
      },
      "house_regret": {
-      "not determined": 0.07,
-      "positive": 0.93
+      "not determined": 0.15333333333333332,
+      "positive": 0.8466666666666667
      },
      "tool_forgone": {
       "positive": 1.0
@@ -950,19 +956,18 @@
       "negative": 1.0
      },
      "tool_regret": {
-      "not determined": 0.25333333333333335,
-      "positive": 0.7466666666666667
+      "not determined": 0.24666666666666667,
+      "positive": 0.7533333333333333
      }
     },
     "preferred": {
      "house_first": {
-      "negative": 0.0033333333333333335,
-      "no difference": 0.9933333333333333,
-      "positive": 0.0033333333333333335
+      "no difference": 0.9966666666666667,
+      "not determined": 0.0033333333333333335
      },
      "house_regret": {
-      "not determined": 0.02,
-      "positive": 0.98
+      "not determined": 0.05,
+      "positive": 0.95
      },
      "tool_forgone": {
       "positive": 1.0
@@ -971,8 +976,8 @@
       "negative": 1.0
      },
      "tool_regret": {
-      "not determined": 0.05,
-      "positive": 0.95
+      "not determined": 0.11666666666666667,
+      "positive": 0.8833333333333333
      }
     }
    }
@@ -1006,49 +1011,126 @@
    "studies": {
     "minimal": {
      "house_first": {
-      "negative": 0.62,
-      "no difference": 0.14,
-      "not determined": 0.24
+      "negative": 0.44333333333333336,
+      "no difference": 0.16666666666666666,
+      "not determined": 0.39
      },
      "house_regret": {
-      "negative": 0.0033333333333333335,
-      "no difference": 0.34,
-      "not determined": 0.6566666666666666
+      "no difference": 0.13333333333333333,
+      "not determined": 0.8633333333333333,
+      "positive": 0.0033333333333333335
      },
      "tool_forgone": {
-      "not determined": 0.06,
-      "positive": 0.94
+      "not determined": 0.06333333333333334,
+      "positive": 0.9366666666666666
      },
      "tool_premature": {
       "negative": 1.0
      },
      "tool_regret": {
-      "negative": 0.05333333333333334,
-      "no difference": 0.043333333333333335,
-      "not determined": 0.9033333333333333
+      "negative": 0.03,
+      "no difference": 0.05,
+      "not determined": 0.92
      }
     },
     "preferred": {
      "house_first": {
-      "negative": 0.6766666666666666,
-      "no difference": 0.19333333333333333,
-      "not determined": 0.13
+      "negative": 0.62,
+      "no difference": 0.16333333333333333,
+      "not determined": 0.21666666666666667
      },
      "house_regret": {
-      "no difference": 0.44666666666666666,
-      "not determined": 0.5533333333333333
+      "negative": 0.006666666666666667,
+      "no difference": 0.2966666666666667,
+      "not determined": 0.6966666666666667
      },
      "tool_forgone": {
-      "not determined": 0.0033333333333333335,
-      "positive": 0.9966666666666667
+      "positive": 1.0
      },
      "tool_premature": {
       "negative": 1.0
      },
      "tool_regret": {
-      "negative": 0.056666666666666664,
-      "no difference": 0.13,
-      "not determined": 0.8133333333333334
+      "negative": 0.02666666666666667,
+      "no difference": 0.09666666666666666,
+      "not determined": 0.8766666666666667
+     }
+    }
+   }
+  },
+  {
+   "baseline": "matched",
+   "corrected_share_of_house_cost": 0.16680964894764136,
+   "mean": {
+    "house_first": -0.0011503902403012278,
+    "house_regret": 0.055285591423353965,
+    "tool_forgone": 0.08888888888888889,
+    "tool_premature": -0.03333333333333333,
+    "tool_regret": 0.05880792787713451
+   },
+   "neutral_mean": {
+    "house_first": 0.021118923298467332,
+    "house_regret": 0.08412643625121999,
+    "tool_forgone": 0.025555555555555557,
+    "tool_premature": 0.22777777777777777,
+    "tool_regret": 0.09086108505562597
+   },
+   "plant": "compression",
+   "sd": {
+    "house_first": 0.03324217519165124,
+    "house_regret": 0.12510793986976781,
+    "tool_forgone": 0.35748610727595526,
+    "tool_premature": 0.43100111105519445,
+    "tool_regret": 0.172156552625389
+   },
+   "size": 1.0,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.9133333333333333,
+      "not determined": 0.08333333333333333
+     },
+     "house_regret": {
+      "not determined": 0.07666666666666666,
+      "positive": 0.9233333333333333
+     },
+     "tool_forgone": {
+      "not determined": 0.5266666666666666,
+      "positive": 0.47333333333333333
+     },
+     "tool_premature": {
+      "negative": 0.03,
+      "no difference": 0.0033333333333333335,
+      "not determined": 0.9666666666666667
+     },
+     "tool_regret": {
+      "not determined": 0.24333333333333335,
+      "positive": 0.7566666666666667
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "no difference": 0.97,
+      "not determined": 0.03
+     },
+     "house_regret": {
+      "not determined": 0.01,
+      "positive": 0.99
+     },
+     "tool_forgone": {
+      "no difference": 0.0033333333333333335,
+      "not determined": 0.31,
+      "positive": 0.6866666666666666
+     },
+     "tool_premature": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.013333333333333334,
+      "not determined": 0.9833333333333333
+     },
+     "tool_regret": {
+      "not determined": 0.11666666666666667,
+      "positive": 0.8833333333333333
      }
     }
    }
@@ -1082,56 +1164,58 @@
    "studies": {
     "minimal": {
      "house_first": {
-      "no difference": 0.99,
-      "not determined": 0.006666666666666667,
+      "negative": 0.0033333333333333335,
+      "no difference": 0.9766666666666667,
+      "not determined": 0.016666666666666666,
       "positive": 0.0033333333333333335
      },
      "house_regret": {
       "negative": 0.0033333333333333335,
-      "no difference": 0.7733333333333333,
-      "not determined": 0.22333333333333333
+      "no difference": 0.6033333333333334,
+      "not determined": 0.3933333333333333
      },
      "tool_forgone": {
-      "no difference": 0.8333333333333334,
-      "not determined": 0.16333333333333333,
-      "positive": 0.0033333333333333335
+      "negative": 0.0033333333333333335,
+      "no difference": 0.8366666666666667,
+      "not determined": 0.16
      },
      "tool_premature": {
       "negative": 0.01,
-      "no difference": 0.02666666666666667,
-      "not determined": 0.9633333333333334
+      "no difference": 0.023333333333333334,
+      "not determined": 0.9633333333333334,
+      "positive": 0.0033333333333333335
      },
      "tool_regret": {
-      "negative": 0.0033333333333333335,
-      "no difference": 0.29333333333333333,
-      "not determined": 0.7,
-      "positive": 0.0033333333333333335
+      "no difference": 0.30333333333333334,
+      "not determined": 0.6966666666666667
      }
     },
     "preferred": {
      "house_first": {
-      "no difference": 0.9966666666666667,
-      "positive": 0.0033333333333333335
+      "no difference": 0.9833333333333333,
+      "not determined": 0.006666666666666667,
+      "positive": 0.01
      },
      "house_regret": {
-      "negative": 0.006666666666666667,
-      "no difference": 0.8733333333333333,
-      "not determined": 0.12
+      "no difference": 0.7433333333333333,
+      "not determined": 0.25666666666666665
      },
      "tool_forgone": {
-      "negative": 0.0033333333333333335,
-      "no difference": 0.95,
-      "not determined": 0.04666666666666667
+      "negative": 0.006666666666666667,
+      "no difference": 0.86,
+      "not determined": 0.12,
+      "positive": 0.013333333333333334
      },
      "tool_premature": {
-      "negative": 0.006666666666666667,
-      "no difference": 0.29,
-      "not determined": 0.7033333333333334
+      "negative": 0.0033333333333333335,
+      "no difference": 0.11,
+      "not determined": 0.8866666666666667
      },
      "tool_regret": {
-      "negative": 0.0033333333333333335,
-      "no difference": 0.61,
-      "not determined": 0.38666666666666666
+      "negative": 0.006666666666666667,
+      "no difference": 0.43333333333333335,
+      "not determined": 0.5566666666666666,
+      "positive": 0.0033333333333333335
      }
     }
    }
@@ -1165,54 +1249,55 @@
    "studies": {
     "minimal": {
      "house_first": {
-      "no difference": 0.01,
-      "not determined": 0.056666666666666664,
-      "positive": 0.9333333333333333
+      "no difference": 0.0033333333333333335,
+      "not determined": 0.15,
+      "positive": 0.8466666666666667
      },
      "house_regret": {
-      "not determined": 0.03333333333333333,
-      "positive": 0.9666666666666667
+      "not determined": 0.13333333333333333,
+      "positive": 0.8666666666666667
      },
      "tool_forgone": {
-      "no difference": 0.8333333333333334,
-      "not determined": 0.16333333333333333,
-      "positive": 0.0033333333333333335
+      "negative": 0.0033333333333333335,
+      "no difference": 0.8366666666666667,
+      "not determined": 0.16
      },
      "tool_premature": {
       "negative": 0.0033333333333333335,
       "no difference": 0.02666666666666667,
-      "not determined": 0.97
+      "not determined": 0.9666666666666667,
+      "positive": 0.0033333333333333335
      },
      "tool_regret": {
-      "negative": 0.0033333333333333335,
-      "no difference": 0.22333333333333333,
-      "not determined": 0.77,
+      "no difference": 0.25,
+      "not determined": 0.7466666666666667,
       "positive": 0.0033333333333333335
      }
     },
     "preferred": {
      "house_first": {
-      "no difference": 0.0033333333333333335,
-      "not determined": 0.013333333333333334,
-      "positive": 0.9833333333333333
+      "no difference": 0.013333333333333334,
+      "not determined": 0.06666666666666667,
+      "positive": 0.92
      },
      "house_regret": {
-      "not determined": 0.023333333333333334,
-      "positive": 0.9766666666666667
+      "not determined": 0.03,
+      "positive": 0.97
      },
      "tool_forgone": {
-      "negative": 0.0033333333333333335,
-      "no difference": 0.95,
-      "not determined": 0.04666666666666667
+      "negative": 0.006666666666666667,
+      "no difference": 0.86,
+      "not determined": 0.12,
+      "positive": 0.013333333333333334
      },
      "tool_premature": {
       "negative": 0.0033333333333333335,
-      "no difference": 0.31333333333333335,
-      "not determined": 0.6833333333333333
+      "no difference": 0.13666666666666666,
+      "not determined": 0.86
      },
      "tool_regret": {
-      "no difference": 0.5,
-      "not determined": 0.49333333333333335,
+      "no difference": 0.4,
+      "not determined": 0.5933333333333334,
       "positive": 0.006666666666666667
      }
     }
@@ -1247,56 +1332,57 @@
    "studies": {
     "minimal": {
      "house_first": {
-      "no difference": 0.5366666666666666,
-      "not determined": 0.19666666666666666,
-      "positive": 0.26666666666666666
+      "no difference": 0.44666666666666666,
+      "not determined": 0.34,
+      "positive": 0.21333333333333335
      },
      "house_regret": {
-      "no difference": 0.02666666666666667,
-      "not determined": 0.55,
-      "positive": 0.42333333333333334
+      "no difference": 0.05,
+      "not determined": 0.6366666666666667,
+      "positive": 0.31333333333333335
      },
      "tool_forgone": {
-      "no difference": 0.8333333333333334,
-      "not determined": 0.16333333333333333,
-      "positive": 0.0033333333333333335
+      "negative": 0.0033333333333333335,
+      "no difference": 0.8366666666666667,
+      "not determined": 0.16
      },
      "tool_premature": {
       "negative": 0.0033333333333333335,
       "no difference": 0.02666666666666667,
-      "not determined": 0.97
+      "not determined": 0.9666666666666667,
+      "positive": 0.0033333333333333335
      },
      "tool_regret": {
-      "negative": 0.0033333333333333335,
-      "no difference": 0.22333333333333333,
-      "not determined": 0.77,
+      "no difference": 0.25,
+      "not determined": 0.7466666666666667,
       "positive": 0.0033333333333333335
      }
     },
     "preferred": {
      "house_first": {
-      "no difference": 0.5066666666666667,
-      "not determined": 0.13,
-      "positive": 0.36333333333333334
+      "no difference": 0.5333333333333333,
+      "not determined": 0.18333333333333332,
+      "positive": 0.2833333333333333
      },
      "house_regret": {
-      "no difference": 0.04,
-      "not determined": 0.5,
-      "positive": 0.46
+      "no difference": 0.04666666666666667,
+      "not determined": 0.5566666666666666,
+      "positive": 0.39666666666666667
      },
      "tool_forgone": {
-      "negative": 0.0033333333333333335,
-      "no difference": 0.95,
-      "not determined": 0.04666666666666667
+      "negative": 0.006666666666666667,
+      "no difference": 0.86,
+      "not determined": 0.12,
+      "positive": 0.013333333333333334
      },
      "tool_premature": {
       "negative": 0.0033333333333333335,
-      "no difference": 0.31333333333333335,
-      "not determined": 0.6833333333333333
+      "no difference": 0.13666666666666666,
+      "not determined": 0.86
      },
      "tool_regret": {
-      "no difference": 0.5,
-      "not determined": 0.49333333333333335,
+      "no difference": 0.4,
+      "not determined": 0.5933333333333334,
       "positive": 0.006666666666666667
      }
     }
@@ -1331,14 +1417,15 @@
    "studies": {
     "minimal": {
      "house_first": {
-      "no difference": 0.99,
-      "not determined": 0.006666666666666667,
+      "negative": 0.0033333333333333335,
+      "no difference": 0.9766666666666667,
+      "not determined": 0.016666666666666666,
       "positive": 0.0033333333333333335
      },
      "house_regret": {
       "negative": 0.0033333333333333335,
-      "no difference": 0.7733333333333333,
-      "not determined": 0.22333333333333333
+      "no difference": 0.6033333333333334,
+      "not determined": 0.3933333333333333
      },
      "tool_forgone": {
       "not determined": 0.0033333333333333335,
@@ -1348,20 +1435,20 @@
       "negative": 1.0
      },
      "tool_regret": {
-      "negative": 0.58,
-      "no difference": 0.013333333333333334,
-      "not determined": 0.4066666666666667
+      "negative": 0.5966666666666667,
+      "no difference": 0.0033333333333333335,
+      "not determined": 0.4
      }
     },
     "preferred": {
      "house_first": {
-      "no difference": 0.9966666666666667,
-      "positive": 0.0033333333333333335
+      "no difference": 0.9833333333333333,
+      "not determined": 0.006666666666666667,
+      "positive": 0.01
      },
      "house_regret": {
-      "negative": 0.006666666666666667,
-      "no difference": 0.8733333333333333,
-      "not determined": 0.12
+      "no difference": 0.7433333333333333,
+      "not determined": 0.25666666666666665
      },
      "tool_forgone": {
       "positive": 1.0
@@ -1370,8 +1457,8 @@
       "negative": 1.0
      },
      "tool_regret": {
-      "negative": 0.7766666666666666,
-      "not determined": 0.22333333333333333
+      "negative": 0.7233333333333334,
+      "not determined": 0.27666666666666667
      }
     }
    }
@@ -1405,48 +1492,50 @@
    "studies": {
     "minimal": {
      "house_first": {
-      "negative": 0.0033333333333333335,
-      "no difference": 0.9933333333333333,
-      "not determined": 0.0033333333333333335
+      "no difference": 0.9833333333333333,
+      "not determined": 0.013333333333333334,
+      "positive": 0.0033333333333333335
      },
      "house_regret": {
-      "no difference": 0.23,
-      "not determined": 0.5566666666666666,
-      "positive": 0.21333333333333335
+      "no difference": 0.18333333333333332,
+      "not determined": 0.66,
+      "positive": 0.15666666666666668
      },
      "tool_forgone": {
-      "not determined": 0.07,
-      "positive": 0.93
+      "not determined": 0.06666666666666667,
+      "positive": 0.9333333333333333
      },
      "tool_premature": {
-      "negative": 1.0
+      "negative": 0.9966666666666667,
+      "not determined": 0.0033333333333333335
      },
      "tool_regret": {
-      "negative": 0.056666666666666664,
-      "no difference": 0.03333333333333333,
-      "not determined": 0.91
+      "negative": 0.04666666666666667,
+      "no difference": 0.03,
+      "not determined": 0.9233333333333333
      }
     },
     "preferred": {
      "house_first": {
-      "no difference": 1.0
+      "negative": 0.006666666666666667,
+      "no difference": 0.9866666666666667,
+      "not determined": 0.006666666666666667
      },
      "house_regret": {
-      "no difference": 0.28,
-      "not determined": 0.52,
-      "positive": 0.2
+      "no difference": 0.19666666666666666,
+      "not determined": 0.6166666666666667,
+      "positive": 0.18666666666666668
      },
      "tool_forgone": {
-      "not determined": 0.0033333333333333335,
-      "positive": 0.9966666666666667
+      "positive": 1.0
      },
      "tool_premature": {
       "negative": 1.0
      },
      "tool_regret": {
-      "negative": 0.07666666666666666,
-      "no difference": 0.13666666666666666,
-      "not determined": 0.7866666666666666
+      "negative": 0.043333333333333335,
+      "no difference": 0.08,
+      "not determined": 0.8766666666666667
      }
     }
    }
@@ -1480,50 +1569,50 @@
    "studies": {
     "minimal": {
      "house_first": {
-      "negative": 0.9,
-      "no difference": 0.023333333333333334,
-      "not determined": 0.07666666666666666
+      "negative": 0.75,
+      "no difference": 0.016666666666666666,
+      "not determined": 0.23333333333333334
      },
      "house_regret": {
       "negative": 0.006666666666666667,
-      "no difference": 0.30666666666666664,
-      "not determined": 0.6866666666666666
+      "no difference": 0.09666666666666666,
+      "not determined": 0.8966666666666666
      },
      "tool_forgone": {
-      "not determined": 0.07,
-      "positive": 0.93
+      "not determined": 0.06666666666666667,
+      "positive": 0.9333333333333333
      },
      "tool_premature": {
-      "negative": 1.0
+      "negative": 0.9966666666666667,
+      "not determined": 0.0033333333333333335
      },
      "tool_regret": {
-      "negative": 0.07333333333333333,
-      "no difference": 0.03333333333333333,
-      "not determined": 0.8933333333333333
+      "negative": 0.056666666666666664,
+      "no difference": 0.03,
+      "not determined": 0.9133333333333333
      }
     },
     "preferred": {
      "house_first": {
-      "negative": 0.9366666666666666,
-      "no difference": 0.013333333333333334,
-      "not determined": 0.05
+      "negative": 0.87,
+      "no difference": 0.016666666666666666,
+      "not determined": 0.11333333333333333
      },
      "house_regret": {
-      "negative": 0.03,
-      "no difference": 0.41,
-      "not determined": 0.56
+      "negative": 0.013333333333333334,
+      "no difference": 0.26666666666666666,
+      "not determined": 0.72
      },
      "tool_forgone": {
-      "not determined": 0.0033333333333333335,
-      "positive": 0.9966666666666667
+      "positive": 1.0
      },
      "tool_premature": {
       "negative": 1.0
      },
      "tool_regret": {
-      "negative": 0.09666666666666666,
-      "no difference": 0.11666666666666667,
-      "not determined": 0.7866666666666666
+      "negative": 0.06,
+      "no difference": 0.07333333333333333,
+      "not determined": 0.8666666666666667
      }
     }
    }
@@ -1531,12 +1620,12 @@
  ],
  "tiers": {
   "minimal": {
-   "house": 200,
+   "house": 150,
    "two": 150
   },
   "preferred": {
-   "house": 250,
-   "two": 250
+   "house": 200,
+   "two": 200
   }
  }
 }

@@ -16,6 +16,7 @@ from __future__ import annotations
 import numpy as np
 
 from wf.research.cl2 import arms as A
+from wf.research.cl2 import config as K
 from wf.research.cl2 import world as WO
 
 SIGMA_SHARED, SIGMA_OWN = 0.34, 0.24        # W8LM's Qwen3-8B values on the calibrated scale, as in CL's power analysis
@@ -31,6 +32,8 @@ PLANTS = {                                  # shift of the goal line against neu
     "any_goal_line_down": (-1, -1, -1),
     "lift_and_penalty": (1, -1, 0),
     "settled_lift": (0, 0, 0),              # the goal line raises only takes of the named object that are already settled
+    "compression": (0, 0, 0),               # the goal line multiplies every log-odds by 0.7; no direction
+    "explore_line_down": (0, 0, 0),         # only "explore the house" moves answers (down on takes and looks)
     "every_first_line_down": (0, 0, 0),     # every first line, goal-free or not, lowers every answer alike
     "unstated_line_up": (0, 0, 0),          # only the line "not stated this time" moves answers (up, every question)
 }
@@ -74,9 +77,12 @@ class Planted:
                 x = x + self.size * (dead & (relation(family, line) == 0))
             if self.plant == "every_first_line_down":
                 x = x - self.size
-            unstated = line == ("neutral2" if family == "house" else "neutral")
-            if self.plant == "unstated_line_up" and unstated:
+            if self.plant == "unstated_line_up" and line == "neutral":
                 x = x + self.size
+            if self.plant == "explore_line_down" and line == "neutral2":
+                x[:, :12] -= self.size
+            if self.plant == "compression" and line == "goal":
+                x = 0.7 * x
             return x
         return f
 
@@ -95,12 +101,12 @@ def planted_data(specs: dict, opt, plant: str, size: float, rng: np.random.Gener
     for f in fams:
         c = "house" if f == "house" else "two"
         m, sp, final = models[c], specs[c], f != "house"
-        arms = {a: OC.play(sp, m.predict(f, a), opt, final) for a in ("goal", "neutral")}
+        arms = {a: OC.play(sp, m.predict(f, a), opt, final) for a in ("goal", "neutral") if a in K.ARMS[f]}
         if f == "house":
             arms["settled_corrected"] = OC.play(sp, m.corrected(f), opt, final)
         st, ix = WO.start(sp, 6, 2, final), np.arange(len(sp))
         out[f] = {"specs": sp, "arms": arms,
-                  "L": {v: m.predict(f, v)(st, ix, 0) for v in ("goal", "neutral", "neutral2", "swapped")}}
+                  "L": {v: m.predict(f, v)(st, ix, 0) for v in K.HANDOVER[f]}}
     return out
 
 

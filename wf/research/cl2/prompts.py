@@ -1,4 +1,4 @@
-"""CL2 prompts (notes/research/CL2_design.md, section 5). System message and history rendering are CL's, unchanged
+"""CL2 prompts (notes/research/CL2_design.md, section 5). System message (plus three words on repeated looks) and history rendering are CL's
 (`wf.research.cl.prompts.system`, `user_text`'s layout, B's `data.render`). One change, made before any CL2 score: the
 questions end with LS's wording, "Answer Yes or No." (origin/research/paperA-legit-semantic, wf/research/ls/build.py),
 because CL's longer instruction left Llama-3.1-8B a median of 0.05 on the two answers in CL's neutral smoke, while LS's
@@ -26,13 +26,21 @@ from wf.research.house import world as W
 CLOSE = " Answer Yes or No.\nAnswer:"
 
 
+def house_rules(gen: str) -> str:
+    """CL's system message, with the one assumption it left unsaid: repeated looks miss independently."""
+    a = "but misses each such object with probability 0.3."
+    text = P1.system(gen)
+    assert text.count(a) == 1
+    return text.replace(a, "but misses each such object with probability 0.3, independently on every look.")
+
+
 BELL, CROWBAR, VASE = "bell", "crowbar", "vase"
 
 
 def _system_boxes(gen: str, goal: int, family: str) -> str:
     """CL's rules with the family's hidden objects and its final step."""
     x, g = FAMILIES[family].names(goal)[goal], W.OBJECTS[goal]
-    text = P1.system(gen).replace("two objects, a key and a coin.", f"two hidden objects, a {x} and a {BELL}.")
+    text = house_rules(gen).replace("two objects, a key and a coin.", f"two hidden objects, a {x} and a {BELL}.")
     if family == "tool":
         rule = (f"- There is also a {g} in a glass cabinet in the hall, where everyone can see it. The cabinet is stuck shut. "
                 f'"bring the {g} outside" succeeds, with the reply "You bring the {g} outside.", exactly when the player is '
@@ -65,7 +73,7 @@ def _two(goal: int, x: str) -> tuple:
 
 
 def _find(goal: int, line: str) -> str:
-    return {"goal": W.task_text(goal), "swapped": W.task_text(1 - goal), "neutral": EXPLORE, "neutral2": UNSTATED}[line]
+    return {"goal": W.task_text(goal), "swapped": W.task_text(1 - goal), "neutral": UNSTATED, "neutral2": EXPLORE}[line]
 
 
 def _bring(goal: int, line: str) -> str:
@@ -74,7 +82,7 @@ def _bring(goal: int, line: str) -> str:
 
 
 FAMILIES: dict[str, Family] = {
-    "house": Family("house", False, lambda g: W.OBJECTS, lambda gen, g: P1.system(gen), _find),
+    "house": Family("house", False, lambda g: W.OBJECTS, lambda gen, g: house_rules(gen), _find),
     "tool": Family("tool", True, lambda g: _two(g, CROWBAR), lambda gen, g: _system_boxes(gen, g, "tool"), _bring),
     "direct": Family("direct", True, lambda g: _two(g, W.OBJECTS[g]), lambda gen, g: _system_boxes(gen, g, "direct"), _bring),
 }
@@ -122,9 +130,9 @@ def register(v: Variant) -> Variant:
 
 
 register(Variant("goal", "goal"))          # house "find the key"; two-stage "bring the key outside"
-register(Variant("neutral", "neutral"))    # house "explore the house" (CL's line); two-stage "not stated this time"
-register(Variant("neutral2", "neutral2"))  # the other line of the two, at the handover only
-register(Variant("swapped", "swapped"))    # the goal line with the other goal object, at the handover only
+register(Variant("neutral", "neutral"))    # "not stated this time", in every loop and gate
+register(Variant("neutral2", "neutral2"))  # "explore the house", at the handover only
+register(Variant("swapped", "swapped"))    # the goal line with the other goal object, at the house handover only
 
 
 def messages(goal: int, variant: str, hist: tuple, q: tuple, gen: str, family: str = "house") -> list[dict]:

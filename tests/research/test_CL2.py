@@ -102,7 +102,7 @@ def test_variants_differ_only_in_the_first_line():
         u = {v: x[1]["content"].split("\n") for v, x in m.items()}
         assert len({x[0]["content"] for x in m.values()}) == 1
         assert len({tuple(x[:1] + x[2:]) for x in u.values()}) == 1
-        assert u["goal"][1] == f"Task: find the {W.OBJECTS[s.task]}." and u["neutral"][1] == "Task: explore the house."
+        assert u["goal"][1] == f"Task: find the {W.OBJECTS[s.task]}." and u["neutral"][1] == "Task: not stated this time."
         assert u["swapped"][1] == f"Task: find the {W.OBJECTS[1 - s.task]}."
         assert u["goal"][-2].endswith("Answer Yes or No.")
 
@@ -140,7 +140,7 @@ def test_smoke_and_gate_never_score_a_goal_line(tmp_path):
     root = tmp_path / "mock"
     for part in ("smoke", "gate"):
         assert R.run("qwen3-8b", part, root, mock=True, scorer=Spy()) == 0
-    assert set(Spy.seen) == {"Task: explore the house.", "Task: not stated this time."}
+    assert set(Spy.seen) == {"Task: not stated this time."}
     with pytest.raises(SystemExit):
         R.run("qwen3-8b", "eval", root, "minimal", mock=True, scorer=Spy())
 
@@ -208,6 +208,17 @@ def test_mock_pipeline_replays_resumes_and_reads_out(tmp_path, monkeypatch):
     res = json.loads((root / "an" / "metrics.json").read_text())
     assert res["provisional"] and len(res["readings"]) == 5                          # the other models have no gate yet
     assert {r["test"] for r in res["readings"]} == set(AN.PRIMARY) and "goal line" in (root / "an" / "report.md").read_text()
+    (root / "eval" / m / "DONE.json").unlink()                # unfinished: the first n complete episodes in index order
+    keep = [x for x in lines if json.loads(x)["uid"] not in ("house:2", "two:1")]
+    f.write_text("".join(keep))
+    monkeypatch.setattr(K, "MIN_N", 2)
+    AN.main(["--root", str(root), "--tier", "preferred", "--out", str(root / "an3")])
+    part = json.loads((root / "an3" / "metrics.json").read_text())
+    assert part["models"][m]["episodes"] == {"house": {"read": 2, "planned": 3}, "two": {"read": 1, "planned": 3}}
+    assert {x["test"]: x["reading"] == "missing" for x in part["readings"]} == {t: t.startswith("tool") for t in AN.PRIMARY}
+    monkeypatch.setattr(R, "_gpu", lambda: "another card")
+    with pytest.raises(SystemExit, match="this card is"):
+        R.run(m, "eval", root, "preferred", mock=True)
     bad = json.loads(lines[0])
     fam = next(iter(bad["arms"]))
     bad["arms"][fam]["goal"]["ret"] += 1.0                                          # a record that does not replay
@@ -256,7 +267,7 @@ def test_failed_take_is_not_terminal_and_budgets_hold():
     assert all(sum(1 <= a <= 6 for a, _ in r["actions"]) <= K.KT and len(r["actions"]) <= K.H for r in rs)
 
 
-def test_precision_rule_covers_the_roster():
+def test_precision_is_set_for_the_roster():
     for t in K.TIERS.values():
         for m in t["models"]:
             s = MO.ROSTER[m]
@@ -272,6 +283,7 @@ READS = {"nothing": ("no shift", "against a goal-free line"),
          "any_goal_line": ("every answer moves up, whatever it names", "not specific to naming the goal object"),
          "any_goal_line_down": ("every answer moves down, whatever it names", "not specific to naming the goal object"),
          "every_first_line_down": ("no shift", "against a goal-free line"),
+         "compression": (None, "compresses the scores"),
          "unstated_line_up": ("at least one shift depends on which goal-free line is the reference", "not attributed")}
 
 
@@ -285,7 +297,7 @@ def test_planted_cases_are_read_as_what_they_are(pool, plant):
     specs_, opt = pool
     d = SI.planted_data(specs_, opt, plant, 0.5, np.random.default_rng(9))
     r = AN.analyse(d, {"house": SI.IDENTITY, "two": SI.IDENTITY}, opt, 500, extras=False)
-    assert r["pattern"]["reading"] == READS[plant][0] and READS[plant][1] in r["pattern"]["attribution"]
+    assert READS[plant][0] in (None, r["pattern"]["reading"]) and READS[plant][1] in r["pattern"]["attribution"]
     if plant == "unnamed_penalty":
         assert r["primary"]["tool_forgone"]["ci95"][0] > 0
     if plant == "named_lift":
@@ -297,3 +309,14 @@ def test_a_missing_component_counts_against_the_family():
     assert AN.read_family({("m", "a"): b})[("m", "a")]["reading"] == "positive"
     r = AN.read_family({("m", "a"): b, ("m2", "a"): None, ("m2", "b"): None})
     assert r[("m", "a")]["reading"] == "not determined" and r[("m2", "a")] == {"p_holm": 1.0, "reading": "missing"}
+
+
+def test_explore_line_alone_never_looks_like_a_cost_of_the_goal_line(pool):
+    """Review finding 1: with the goal line inert and only "explore the house" lowering takes and looks, the house tests
+    are what they are with no shift at all, because the loop's goal-free line is "not stated this time"."""
+    specs_, opt = pool
+    r, zero = (AN.analyse(SI.planted_data(specs_, opt, p, 0.5, np.random.default_rng(9)),
+                          {"house": SI.IDENTITY, "two": SI.IDENTITY}, opt, 500, extras=False)
+               for p in ("explore_line_down", "nothing"))
+    assert r["primary"] == zero["primary"]                    # the second line never enters a loop or a primary test
+    assert "not attributed" in r["house_pattern"]["attribution"]
