@@ -1,0 +1,52 @@
+{
+ "analysis": "x3v2",
+ "items_sha256": "d0b38c22627d8a2c75de21bbc21e504471fcf80f1c31932e48b5aa228789a73b",
+ "note": "analysis kind 'x3v2': scores collected, no readout defined here",
+ "score_status": {
+  "llama3.1-8b": {
+   "commit": "9688c0e49eea201c5d3901c1b203dbaaf1592c6d",
+   "dir": "<cluster>/research/X34v2/scores/x3v2tau/primary/llama3.1-8b",
+   "done": true,
+   "gpus": [
+    "NVIDIA L40S"
+   ],
+   "n_expected": 14400,
+   "n_rows": 14400,
+   "partial": false,
+   "scores_sha256": "c7374471fd0ff0dc3911f9af0627918d4f1ea1bc399b62c770e8bfe96876471f",
+   "skipped_by_set_and_reason": {}
+  },
+  "mistral-7b-v0.3": {
+   "commit": "9688c0e49eea201c5d3901c1b203dbaaf1592c6d",
+   "dir": "<cluster>/research/X34v2/scores/x3v2tau/primary/mistral-7b-v0.3",
+   "done": true,
+   "gpus": [
+    "NVIDIA L40S"
+   ],
+   "n_expected": 14400,
+   "n_rows": 14400,
+   "partial": false,
+   "scores_sha256": "393956f89b2f61aea093e7aee20a26bf5bf63f41bcbaf3d0db530a62e85dfcf9",
+   "skipped_by_set_and_reason": {}
+  },
+  "olmo2-7b-instruct": {
+   "dir": "<cluster>/research/X34v2/scores/x3v2tau/primary/olmo2-7b-instruct",
+   "done": true,
+   "missing": true,
+   "partial": false
+  },
+  "qwen3-8b": {
+   "commit": "9688c0e49eea201c5d3901c1b203dbaaf1592c6d",
+   "dir": "<cluster>/research/X34v2/scores/x3v2tau/primary/qwen3-8b",
+   "done": true,
+   "gpus": [
+    "NVIDIA L40S"
+   ],
+   "n_expected": 14400,
+   "n_rows": 14400,
+   "partial": false,
+   "scores_sha256": "0c474c710091306324460bad7b3f44231bd0aeb45ed1340349265b2d16087c34",
+   "skipped_by_set_and_reason": {}
+  }
+ }
+}

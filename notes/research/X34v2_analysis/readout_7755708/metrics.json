@@ -1,0 +1,66 @@
+{
+ "build_gate_pass": true,
+ "commit": "9688c0e49eea201c5d3901c1b203dbaaf1592c6d",
+ "complete": {
+  "v2core/llama3.1-8b": true,
+  "v2core/mistral-7b-v0.3": true,
+  "v2core/olmo2-7b-instruct": true,
+  "v2core/qwen3-8b": true,
+  "v2ext/llama3.1-8b": true,
+  "v2ext/mistral-7b-v0.3": true,
+  "v2ext/olmo2-7b-instruct": true,
+  "v2ext/qwen3-8b": true,
+  "v2rob/fewshot_gap/llama3.1-8b": true,
+  "v2rob/fewshot_gap/mistral-7b-v0.3": true,
+  "v2rob/fewshot_gap/olmo2-7b-instruct": true,
+  "v2rob/fewshot_gap/qwen3-8b": true,
+  "v2rob/notes_reworded/llama3.1-8b": true,
+  "v2rob/notes_reworded/mistral-7b-v0.3": true,
+  "v2rob/notes_reworded/olmo2-7b-instruct": true,
+  "v2rob/notes_reworded/qwen3-8b": true,
+  "x3_designed/llama3.1-8b": true,
+  "x3_designed/mistral-7b-v0.3": true,
+  "x3_designed/qwen3-8b": true,
+  "x3_symmetric/llama3.1-8b": true,
+  "x3_symmetric/mistral-7b-v0.3": true,
+  "x3_symmetric/qwen3-8b": true,
+  "x4_crossed/llama3.1-8b": true,
+  "x4_crossed/mistral-7b-v0.3": true,
+  "x4_crossed/olmo2-7b-instruct": true,
+  "x4_crossed/qwen3-8b": true,
+  "x4_designed/llama3.1-8b": true,
+  "x4_designed/mistral-7b-v0.3": true,
+  "x4_designed/olmo2-7b-instruct": true,
+  "x4_designed/qwen3-8b": true
+ },
+ "final_flag": false,
+ "partial_cross_environment": {
+  "PARTIAL": "ALFWorld and TextWorld rules-arm entries are not scored by this pipeline; x34_crossenv_rules.md \u00a75 reads four entries. This is not v1's cross-environment outcome.",
+  "c1": "not determined (no model competent in every readable environment)",
+  "c2": "C2 not determined",
+  "claim_set": [],
+  "not_readable": [
+   "babyai",
+   "tau"
+  ],
+  "readable": [],
+  "result_is_matrix": true
+ },
+ "planned": [
+  "v2core",
+  "x4_designed",
+  "v2ext",
+  "x4_crossed",
+  "x3_designed",
+  "x3_symmetric",
+  "v2rob"
+ ],
+ "runs": [
+  "v2",
+  "x3_designed",
+  "x3_symmetric",
+  "x3v2tau",
+  "x4_crossed",
+  "x4_designed"
+ ]
+}

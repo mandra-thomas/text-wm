@@ -63,3 +63,52 @@ Recorded before any practice score, after the practice review (S4, B1).
   It contains 29 practice users and all 88 X3-designed practice items. It is superseded by `e3d6b5c2…` (395 pairs), was
   renamed on ICE to `SUPERSEDED_contains_practice_items_x3_eddcb156.jsonl`, and must never be scored.
 
+
+## X34-D5 (2026-12-15): the CPU environment was not installed by the reviewed script
+
+Logged after the data, when the results note was written. The reviewed script `pace/x34v2_install_cpu_env.sh` creates a
+virtual environment from the serving environment's Python with `--system-site-packages` and installs `minigrid` 3.3.0 and
+`gymnasium` 1.4.0. The serving environment is itself a virtual environment, so that flag exposes the base
+interpreter's packages and not the serving environment's. The environment actually used was therefore completed by a path file
+(`zz_serve2.pth`, dated 2026-12-14) that links the serving environment's packages. `numpy` 2.4.6 was installed in the new
+environment and shadows the serving environment's 2.3.5; the two pinned packages are as planned (checked read-only on the
+cluster, 2026-12-15).
+
+**What it touches.** The CPU jobs only: item building, the build gate, tokenization checks and the readout. Scoring ran
+in the unchanged serving environment.
+
+**Why it does not change a reading.** The item files are fixed by SHA-256 before scoring, and every score row carries its
+item's hash. The estimates were recomputed from the raw scores by a script that imports none of the study's code; the
+largest difference over 114 estimates is below 2e-14. That script also ran under `numpy` 2.4.6, so what is shown is
+that the code is right, not that the two versions agree. No rebuild under 2.3.5 was made.
+
+## X34-D6 (2026-12-15): the frozen analysis of the τ uncertain items was run outside the pipeline
+
+The design planned a separate command for this readout on the cluster (`X3v2_tau_design.md` §9, step 6); it had not been run there, and
+it was run elsewhere. The pipeline's final readout (job 7755708) reports for these items only "scores collected, no readout defined here": the
+frozen analysis (`wf/research/x3v2/analysis.py`) is not part of it. That analysis was run unchanged, from the frozen commit, on a
+copy of the scores verified against the cluster by SHA-256 (Python 3.14.3, `numpy` 2.4.6). Version 1's reading of the settled
+order-status items was passed to it as that readout gives it ("gate failed (v1)", all three models).
+
+## X34-D7 (2026-12-15): a prediction scored although no model was eligible
+
+The frozen code scores BabyAI prediction (b), "no eligible model reads negative on T2", as true with an empty list of
+eligible models (+0.519 against an even forecast). The value is kept as produced and reported as carrying no information.
+The design's text does not say what to do in this case.
+
+## X34-D8 (2026-12-15): two interim readouts computed effects before all planned scoring was done
+
+Found by the independent review of the results note. `X34v2_design.md` §9 step 8 fixes that until every planned run and model is done
+a readout writes completion status only. The code applies that check to the runs named for the readout in question, not to the
+study. Times are EST, from the files and the job log.
+
+- Job 7754023 (planned runs: the v2 BabyAI items and v1's designed BabyAI items, all complete) wrote BabyAI effects at 20:16:35 on
+  2026-12-14. The scoring of the retail items and of v1's crossed BabyAI items (7755564 to 7755567) was submitted at 20:17:06, the rewording jobs
+  (7755698 to 7755707) from 20:25:25.
+- Job 7755568 (planned runs: v1's retail items, the τ uncertain items, v1's crossed items) wrote effects at 04:59 to 05:01 on 2026-12-15,
+  including the rewording readings of Qwen, Llama and OLMo; Mistral's two rewording runs finished at 05:02 and 05:06.
+
+**Consequence.** The rule was broken as written. No sign of an influence on the study was found: all jobs carry the frozen
+commit, the item files are pinned by SHA-256 (the τ file's hash is the one in the frozen design), and sizes, arms and models were fixed at the
+tag. No scoring job was submitted after the second interim readout. The coordinator of the runs reports not having opened either readout; the files cannot show that. The values in the final
+readout are those of the complete data.
