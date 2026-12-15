@@ -71,6 +71,10 @@ the GPU they differ by 0.07 to 0.50 nats. The batch shape, the padding mask and 
 the bf16 rounding. That makes a candidate's score depend on the length of the *other* candidate, which is an unwanted
 dependence, not merely noise to tolerate.
 
+A bf16 repeat of the CPU comparison was started but stopped unfinished, because bf16 is impractically slow on this
+laptop's CPU. The bf16 attribution therefore rests on the GPU numbers above together with the float32 agreement; it was
+not reproduced on the CPU.
+
 **Fix.** Production now scores each candidate in its own unpadded single-sequence pass with full logits, the convention
 of `wf.scoring.logodds` that every earlier study used. The self-check keeps its 0.05-nat tolerance. Because both paths
 are now the same single-sequence computation, the check now tests reproducibility (the same prompt must give the same
