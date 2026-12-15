@@ -228,7 +228,7 @@ def cmd_planted(root: Path, out: Path):
 
 # ------------------------------------------------------------------------------------------------ power
 
-def cmd_power(out: Path, sims=4000):
+def cmd_power(out: Path, sims=2000):
     rng = np.random.default_rng(20261215); res = []
     ex = {"S": 0.0, "P": 1.80, "A": -1.92, "R": 0.0}                 # exact excess on the evaluation's uncertain items
     for name, su, sn in (("like DR3 (0.18 uncertain, 0.60 settled)", 0.18, 0.60), ("like B2 (0.45, 0.60)", 0.45, 0.60),
