@@ -125,21 +125,21 @@
   "qwen3.5-9b": {
    "max_abs_agreement_difference": 0.0,
    "max_abs_ci_difference": [
-    0.0028144900847157095,
-    "brier_failures_aligned_minus_swapped_f"
+    0.013125740949089693,
+    "realised_ratio_dsampled_over_dscore"
    ],
    "max_abs_estimate_difference": 1.1102230246251565e-16,
-   "n_quantities": 14,
+   "n_quantities": 18,
    "replies_classified_differently": 0
   },
   "qwen3.8-27b": {
    "max_abs_agreement_difference": 0.0,
    "max_abs_ci_difference": [
-    0.010989010989010985,
-    "greedy_shift_irrelevant_failures_WF"
+    1.3665989542774124,
+    "realised_ratio_dsampled_over_dscore"
    ],
-   "max_abs_estimate_difference": 2.7755575615628914e-17,
-   "n_quantities": 14,
+   "max_abs_estimate_difference": 1.1102230246251565e-16,
+   "n_quantities": 18,
    "replies_classified_differently": 0
   }
  },

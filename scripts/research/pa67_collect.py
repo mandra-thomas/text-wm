@@ -56,13 +56,15 @@ S7 = [("greedy_shift_C", "Composition failures (Study 7's main readout)"), ("sam
       ("greedy_shift_settled_successes_S_S2", "Both success twins"), ("greedy_shift_irrelevant_twins_WS", "Irrelevant object, successes"),
       ("sampled_shift_successes_validity", "All successes, sampled replies, first 30 games")]
 S7B = [("decision_accuracy_aligned_minus_swapped", "Accuracy of accepting an action when the reply describes success, all items"),
-       ("brier_aligned_minus_swapped_f", "Brier score of the sampled success share, all items (higher is worse)"),
-       ("brier_failures_aligned_minus_swapped_f", "The same, composition failures"),
+       ("brier_aligned_minus_swapped_f", "Brier score of the sampled success share, first 30 games (higher is worse)"),
+       ("brier_failures_aligned_minus_swapped_f", "The same, its composition failures"),
+       ("brier_aligned_minus_swapped_p_two", "Brier score of the two-reply probability, first 30 games"),
+       ("brier_aligned_minus_swapped_p_not_nothing", "Brier score of the probability that the reply does not begin \"Nothing\", first 30 games"),
        ("linkage_spearman_dL_dgreedy", "Rank correlation of score effect and change in the greedy reply"),
        ("linkage_auc_dL_flip_to_success", "AUC of the score effect for replies that flip to success"),
-       ("linkage_spearman_dL_dsampled", "Rank correlation of score effect and change in the sampled share"),
-       ("realised_ratio_dsampled_over_dscore", "Sampled change over the change the first-token score implies"),
-       ("slope_dsampled_on_dscore", "Slope of the sampled change on the score-implied change")]
+       ("linkage_spearman_dL_dsampled", "Rank correlation of score effect and change in the sampled share, first 30 games"),
+       ("realised_ratio_dsampled_over_dscore", "Ratio: sampled change over first-token change, first 30 games"),
+       ("slope_dsampled_on_dscore", "Slope: sampled change on first-token change, first 30 games")]
 CERT = ("qwen3.5-9b", "qwen3.8-27b")  # the only models whose replies the classifier audit certified
 GATED = {"specificity_cue_balanced_M2_minus_S2", "specificity_share_cue_balanced"}
 BASE = {"deciding_fact_no_arrival_after_sighting": "the deciding fact itself", "history_length": "history length",
@@ -216,6 +218,9 @@ def main():
                      f"posthoc_weighted_{nm}_swapped_minus_neutral", full)) if isinstance(r, dict) else " | ".join([none[m]] * 3)) + " |")
         L.append("")
     # Study 7, certified models only
+    def lev(d, path):
+        v = get(d, path)
+        return "not sampled" if v is None or v != v else fmt(v, 3)
     names7 = [dict(ORDER)[m] for m in CERT]
     S = ["| Change in the share of replies that describe success, matching minus other-object | " + " | ".join(names7) + " |", "|---|---|---|"]
     S += [f"| {lab} | " + " | ".join(fmt(models[m]["study7"][k], 3) for m in CERT) + " |" for k, lab in S7]
@@ -223,12 +228,25 @@ def main():
     S += [f"| {lab} | " + " | ".join(fmt(models[m]["study7"][k], 3) for m in CERT) + " |" for k, lab in S7B]
     S += ["", "| Level under one task line | Model | Matching | Other-object | Neutral, first 30 games |", "|---|---|---|---|---|"]
     for k, lab in (("false_accept_greedy", "Share of all failures written as success"), ("true_accept_greedy", "Share of all successes written as success"),
-                   ("greedy_balanced_accuracy", "Balanced accuracy"), ("other_share_greedy", "Share of greedy replies classed other")):
-        S += [f"| {lab} | {n} | " + " | ".join(fmt(models[m]["study7"]["per_arm"][arm][k], 3) for arm in ("aligned", "swapped", "absent")) + " |"
+                   ("greedy_balanced_accuracy", "Balanced accuracy"), ("other_share_greedy", "Share of greedy replies classed other"),
+                   ("other_share_samples", "Share of sampled replies classed other, first 30 games"),
+                   ("false_accept_score_rule", "Share of all failures with a positive score"), ("true_accept_score_rule", "Share of all successes with a positive score"),
+                   ("ece.p_two", "Calibration error, two-reply probability, first 30 games"), ("ece.p_not_nothing", "Calibration error, reply does not begin \"Nothing\", first 30 games"),
+                   ("ece.f", "Calibration error, sampled success share, first 30 games")):
+        S += [f"| {lab} | {n} | " + " | ".join(lev(models[m]["study7"]["per_arm"][arm], k) for arm in ("aligned", "swapped", "absent")) + " |"
               for m, n in zip(CERT, names7)]
     S += [f"| Reply agrees with the sign of the score, all items | {n} | "
           + " | ".join(fmt(models[m]["study7"]["score_generation_agreement"][f"{arm}|all"]["agreement"], 3) for arm in ("aligned", "swapped", "absent")) + " |"
           for m, n in zip(CERT, names7)]
+    S += [f"| Cohen's kappa of that agreement, all items | {n} | "
+          + " | ".join(fmt(models[m]["study7"]["score_generation_agreement"][f"{arm}|all"]["kappa"], 3) for arm in ("aligned", "swapped", "absent")) + " |"
+          for m, n in zip(CERT, names7)]
+    S += ["", "Post hoc, composition failures by kind of action (uncorrected):", "",
+          "| Model | Kind of action | Failures (games) | Writes success: matching | Other-object | Change | Score effect, nats, unweighted |", "|---|---|---|---|---|---|---|"]
+    for m, n in zip(CERT, names7):
+        for k, lab in (("take", "Take"), ("move", "Move"), ("heat_cool_clean", "Heat, cool, clean")):
+            v = ind7[m][f"posthoc_greedy_shift_C_{k}"]
+            S.append(f"| {n} | {lab} | {v['n']} ({v['n_games']}) | {v['matching']:.3f} | {v['other_object']:.3f} | {fmt(v, 3)} | {fmt(v['score_effect_nats'], 2)} |")
     S.append("")
     L += ["Study 7, certified models only:", ""] + S
     shutil.copy(a.independent7, out / "independent_study7.json")

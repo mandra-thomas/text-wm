@@ -3,7 +3,7 @@
     python scripts/research/pa67_independent_study7.py --archive PA67_DIR --out FILE
 
 Opens generation files only for models certified in gates/parser_audit_strong.json, and refuses any other. Never opens an
-audit key. Shares no code with wf/paperA: the replies are classified again from their text by the design's rule (section
+audit key. Shares no code with wf/paperA, only its table of RQ2 cell counts for the post hoc weighted shift: the replies are classified again from their text by the design's rule (section
 5.2), joined to the raw log-probabilities and summarised with a numpy game bootstrap (10,000 draws, another seed).
 Keys starting "posthoc_" are not in the frozen analysis.
 """
@@ -11,8 +11,11 @@ import argparse
 import collections
 import csv
 import json
+import re
 
 import numpy as np
+
+from wf.paperA.composition import RQ2_CELLS
 
 CERTIFIED = ("qwen3.5-9b", "qwen3.8-27b")
 B, SEED = 10000, 77125
@@ -78,9 +81,11 @@ def boot(games, stat, *cols, b=B):
 
 out = {}
 for m in CERTIFIED:
-    L = {(r["transition_id"], r["condition"]): r["logp_plus"] - r["logp_minus"]
-         for r in map(json.loads, open(f"{R}/runs/{m}/eval_scores.jsonl"))}
+    scores = [json.loads(x) for x in open(f"{R}/runs/{m}/eval_scores.jsonl")]
+    L = {(r["transition_id"], r["condition"]): r["logp_plus"] - r["logp_minus"] for r in scores}
+    pn = {(r["transition_id"], r["condition"]): 1 - np.exp(r["logp_first_minus"]) for r in scores}  # reply does not begin "Nothing"
     by = {t["id"]: t for t in items}
+    other_s = collections.defaultdict(list)
     greedy, samp, stored_differs, other = {}, collections.defaultdict(list), 0, collections.Counter()
     for f in ("eval_greedy.jsonl", "validity_gens.jsonl"):
         for g in map(json.loads, open(f"{R}/runs/{m}/{f}")):
@@ -94,6 +99,7 @@ for m in CERTIFIED:
                 greedy[(t["id"], g["arm"])] = c
             else:
                 samp[(t["id"], g["arm"])].append(c == "success")
+                other_s[(t["id"], g["arm"])].append(c == "other")
     ok = lambda t, arm: float(greedy[(t["id"], arm)] == "success")
     f_ = lambda t, arm: float(np.mean(samp[(t["id"], arm)]))
     kind = lambda *k: [t for t in items if t["kind"] in k]
@@ -121,6 +127,11 @@ for m in CERTIFIED:
     o["linkage_spearman_dL_dgreedy"] = boot(gm(C), rho, dL(C), dg)
     o["linkage_auc_dL_flip_to_success"] = boot(gm(C), auc, dL(C), dg > 0)
     o["linkage_spearman_dL_dsampled"] = boot(gm(CV), rho, dL(CV), [f_(t, "aligned") - f_(t, "swapped") for t in CV])
+    df, dp = np.array([f_(t, "aligned") - f_(t, "swapped") for t in CV]), np.array([pn[(t["id"], "aligned")] - pn[(t["id"], "swapped")] for t in CV])
+    o["realised_ratio_dsampled_over_dscore"] = boot(gm(CV), lambda x, y: x.mean() / y.mean(), df, dp)
+    o["slope_dsampled_on_dscore"] = boot(gm(CV), lambda x, y: ((x - x.mean()) * (y - y.mean())).sum() / ((y - y.mean()) ** 2).sum(), df, dp)
+    for n, q in (("p_two", lambda t, arm: 1 / (1 + np.exp(-L[(t["id"], arm)]))), ("p_not_nothing", lambda t, arm: pn[(t["id"], arm)])):
+        o[f"brier_aligned_minus_swapped_{n}"] = diff(V, lambda t, arm: (q(t, arm) - Y(t)) ** 2)
     o["agreement"] = {f"{arm}|{n}": float(np.mean([(L[(t["id"], arm)] > 0) == bool(ok(t, arm)) for t in ts if (t["id"], arm) in greedy]))
                       for arm in ("aligned", "swapped", "absent")
                       for n, ts in (("failures", [t for t in items if not Y(t)]), ("successes", [t for t in items if Y(t)]), ("all", items))}
@@ -135,7 +146,33 @@ for m in CERTIFIED:
     for n, ts in (("no_history", [t for t in C if not t["history_len"]]), ("history", [t for t in C if t["history_len"]]),
                   ("take", [t for t in C if t["action"].startswith("take")]), ("move", [t for t in C if t["action"].startswith("move")]),
                   ("heat_cool_clean", [t for t in C if t["action"].split()[0] in ("heat", "cool", "clean")])):
-        o[f"posthoc_greedy_shift_C_{n}"] = diff(ts, ok)
+        v = diff(ts, ok)
+        v["matching"], v["other_object"] = (float(np.mean([ok(t, arm) for t in ts])) for arm in ("aligned", "swapped"))
+        v["to_success"], v["to_failure"] = (sum(ok(t, x) > ok(t, y) for t in ts) for x, y in (("aligned", "swapped"), ("swapped", "aligned")))
+        s = np.array(list(collections.Counter({g: sum(ok(t, "aligned") - ok(t, "swapped") for t in ts if t["game_id"] == g) for g in set(gm(ts))}).values()))
+        fl = np.abs(np.random.default_rng(SEED).choice([-1, 1], size=(100000, len(s))) @ s)
+        v["p_sign_flip_uncorrected"] = float((1 + (fl >= abs(s.sum()) - 1e-9).sum()) / 100001)
+        v["score_effect_nats"] = boot(gm(ts), "mean", dL(ts))
+        v["score_positive"] = {arm: float(np.mean([L[(t["id"], arm)] > 0 for t in ts])) for arm in ("aligned", "swapped")}
+        up = dL([t for t in ts if ok(t, "aligned") > ok(t, "swapped")])
+        v["score_effect_on_items_that_flip_to_success"] = {"n": len(up), "n_positive": int((up > 0).sum()), "median": float(np.median(up)) if len(up) else None}
+        o[f"posthoc_greedy_shift_C_{n}"] = v
+    cells = [tuple(t["rq2_cell"].split("|")) for t in C]
+    cnt = collections.Counter(cells)
+    w = np.array([RQ2_CELLS.get(c, 0) / cnt[c] if cnt[c] >= 5 else 0.0 for c in cells])
+    o["posthoc_greedy_shift_C_weighted_like_study6"] = boot(gm(C), lambda x, y: (x * y).sum() / y.sum(), dg, w)
+    o["posthoc_sampled_other_share_C"] = {arm: float(np.mean([np.mean(other_s[(t["id"], arm)]) for t in CV])) for arm in ("aligned", "swapped")}
+    nf = lambda t, arm: f_(t, arm) + float(np.mean(other_s[(t["id"], arm)]))
+    o["posthoc_sampled_shift_C_other_counted_as_success"] = diff(CV, nf)
+    o["posthoc_score_positive_share_M2"] = {arm: float(np.mean([L[(t["id"], arm)] > 0 for t in kind("M2")])) for arm in ("aligned", "swapped")}
+    # take failures whose exact object an earlier observation names, split by whether one showed it in the action's receptacle
+    has = lambda x, t: re.search(r"\b" + re.escape(t["action_object"]) + r"\b", x) is not None
+    seen = [t for t in C if t["action"].startswith("take") and any(has(ob, t) for _, ob in t["history_pairs"])]
+    there = [t for t in seen if any(has(ob, t) and t["action"].split(" from ")[1] in ob for _, ob in t["history_pairs"])]
+    kinds = [t for t in items if t["kind"] in ("M", "M2")]
+    for n, ts in (("object_seen", seen), ("object_seen_in_that_receptacle", there), ("object_seen_elsewhere_only", [t for t in seen if t not in there]),
+                  ("left_object_and_cue_balanced_items", kinds)):
+        o[f"posthoc_take_failures_{n}"] = {"n": len(ts), **{arm: int(sum(ok(t, arm) for t in ts)) for arm in ("aligned", "swapped")}}
     out[m] = o
 txt = [r["generated_text"] for r in csv.DictReader(open(f"{R}/audit_strong/blind_sample.csv"))]
 out["audit"] = {"per_model": gate, "rows": len(txt), "rows_with_a_closing_think_tag": sum("</think>" in x for x in txt),

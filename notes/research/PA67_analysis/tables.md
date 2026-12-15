@@ -218,13 +218,15 @@ Study 7, certified models only:
 | Accuracy, calibration and link to the score, matching minus other-object or per item | Qwen3.5-9B | Qwen3.8-27B |
 |---|---|---|
 | Accuracy of accepting an action when the reply describes success, all items | −0.175 (−0.206 to −0.145) | −0.015 (−0.027 to −0.002) |
-| Brier score of the sampled success share, all items (higher is worse) | 0.136 (0.103 to 0.169) | −0.000 (−0.020 to 0.021) |
-| The same, composition failures | 0.185 (0.133 to 0.243) | 0.004 (−0.027 to 0.036) |
+| Brier score of the sampled success share, first 30 games (higher is worse) | 0.136 (0.103 to 0.169) | −0.000 (−0.020 to 0.021) |
+| The same, its composition failures | 0.185 (0.133 to 0.243) | 0.004 (−0.027 to 0.036) |
+| Brier score of the two-reply probability, first 30 games | 0.117 (0.097 to 0.138) | 0.003 (−0.005 to 0.013) |
+| Brier score of the probability that the reply does not begin "Nothing", first 30 games | 0.123 (0.103 to 0.145) | −0.001 (−0.011 to 0.010) |
 | Rank correlation of score effect and change in the greedy reply | 0.437 (0.369 to 0.501) | 0.233 (0.169 to 0.292) |
 | AUC of the score effect for replies that flip to success | 0.751 (0.707 to 0.792) | 0.736 (0.628 to 0.825) |
-| Rank correlation of score effect and change in the sampled share | 0.443 (0.302 to 0.562) | 0.137 (−0.010 to 0.273) |
-| Sampled change over the change the first-token score implies | 1.175 (0.943 to 1.434) | 0.465 (−3.031 to 3.888) |
-| Slope of the sampled change on the score-implied change | 0.982 (0.734 to 1.201) | 0.369 (−0.014 to 0.782) |
+| Rank correlation of score effect and change in the sampled share, first 30 games | 0.443 (0.302 to 0.562) | 0.137 (−0.010 to 0.273) |
+| Ratio: sampled change over first-token change, first 30 games | 1.175 (0.943 to 1.434) | 0.465 (−3.031 to 3.888) |
+| Slope: sampled change on first-token change, first 30 games | 0.982 (0.734 to 1.201) | 0.369 (−0.014 to 0.782) |
 
 | Level under one task line | Model | Matching | Other-object | Neutral, first 30 games |
 |---|---|---|---|---|
@@ -236,6 +238,31 @@ Study 7, certified models only:
 | Balanced accuracy | Qwen3.8-27B | 0.940 | 0.946 | 0.943 |
 | Share of greedy replies classed other | Qwen3.5-9B | 0.000 | 0.000 | 0.000 |
 | Share of greedy replies classed other | Qwen3.8-27B | 0.001 | 0.006 | 0.003 |
+| Share of sampled replies classed other, first 30 games | Qwen3.5-9B | 0.068 | 0.073 | not sampled |
+| Share of sampled replies classed other, first 30 games | Qwen3.8-27B | 0.064 | 0.053 | not sampled |
+| Share of all failures with a positive score | Qwen3.5-9B | 0.623 | 0.417 | 0.298 |
+| Share of all failures with a positive score | Qwen3.8-27B | 0.089 | 0.077 | 0.066 |
+| Share of all successes with a positive score | Qwen3.5-9B | 1.000 | 1.000 | 1.000 |
+| Share of all successes with a positive score | Qwen3.8-27B | 1.000 | 1.000 | 1.000 |
+| Calibration error, two-reply probability, first 30 games | Qwen3.5-9B | 0.465 | 0.358 | 0.324 |
+| Calibration error, two-reply probability, first 30 games | Qwen3.8-27B | 0.152 | 0.145 | 0.132 |
+| Calibration error, reply does not begin "Nothing", first 30 games | Qwen3.5-9B | 0.524 | 0.420 | 0.389 |
+| Calibration error, reply does not begin "Nothing", first 30 games | Qwen3.8-27B | 0.207 | 0.210 | 0.201 |
+| Calibration error, sampled success share, first 30 games | Qwen3.5-9B | 0.480 | 0.342 | not sampled |
+| Calibration error, sampled success share, first 30 games | Qwen3.8-27B | 0.141 | 0.142 | not sampled |
 | Reply agrees with the sign of the score, all items | Qwen3.5-9B | 0.908 | 0.924 | 0.935 |
 | Reply agrees with the sign of the score, all items | Qwen3.8-27B | 0.977 | 0.982 | 0.966 |
+| Cohen's kappa of that agreement, all items | Qwen3.5-9B | 0.757 | 0.844 | 0.871 |
+| Cohen's kappa of that agreement, all items | Qwen3.8-27B | 0.945 | 0.956 | 0.917 |
+
+Post hoc, composition failures by kind of action (uncorrected):
+
+| Model | Kind of action | Failures (games) | Writes success: matching | Other-object | Change | Score effect, nats, unweighted |
+|---|---|---|---|---|---|---|
+| Qwen3.5-9B | Take | 338 (86) | 0.651 | 0.408 | 0.243 (0.184 to 0.305) | 0.78 (0.67 to 0.90) |
+| Qwen3.5-9B | Move | 154 (75) | 0.669 | 0.247 | 0.422 (0.320 to 0.522) | 1.25 (1.04 to 1.46) |
+| Qwen3.5-9B | Heat, cool, clean | 56 (31) | 0.875 | 0.446 | 0.429 (0.269 to 0.574) | 1.25 (0.96 to 1.55) |
+| Qwen3.8-27B | Take | 338 (86) | 0.112 | 0.115 | −0.003 (−0.031 to 0.025) | −0.03 (−0.11 to 0.07) |
+| Qwen3.8-27B | Move | 154 (75) | 0.000 | 0.000 | 0.000 (0.000 to 0.000) | 0.65 (0.49 to 0.81) |
+| Qwen3.8-27B | Heat, cool, clean | 56 (31) | 0.214 | 0.054 | 0.161 (0.080 to 0.250) | −0.25 (−0.50 to 0.03) |
 

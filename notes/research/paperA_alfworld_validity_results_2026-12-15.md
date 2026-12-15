@@ -9,19 +9,21 @@ OLMo-2-7B and Qwen3.8-27B.
 
 Study 7 asks about freely generated predictions. It can be read for two secondary models only. Qwen3.5-9B writes a
 success for 68% of certain failures when the task line names the action's object and for 37% when it names another
-object, a difference of 31 points (26 to 37). Qwen3.8-27B shows no determined difference (1.5 points, −0.6 to 3.3).
-For the two primary models, Gemma-4-31B and the thinking-on condition the blind audit of the text classifier failed.
-Their Study 7 is not assessable, which is missing evidence and not evidence of no effect.
+object, a difference of 31 points (26 to 37). Qwen3.8-27B shows no determined difference on average (1.5 points, −0.6
+to 3.3); a check made after seeing the data suggests a rise for heat, cool and clean actions only. For the two primary
+models, Gemma-4-31B and the thinking-on condition the blind audit of the text classifier failed. Their Study 7 is not
+assessable, which is missing evidence and not evidence of no effect.
 
-**Status.** All GPU work is complete. Study 6 is complete for all seven models. Study 7's two primary tests were never
-read. It is reported for Qwen3.5-9B and Qwen3.8-27B, which the design and deviation D1 treat as secondary models, each
-on its own.
+**Status.** All GPU work is complete. Study 6 is complete for all seven models. Study 7's primary tests, two for each
+primary model, were never read. It is reported for Qwen3.5-9B and Qwen3.8-27B, which the design and deviation D1 treat
+as secondary models, each on its own.
 
 Design `paperA_alfworld_validity_design.md`, deviation `paperA_alfworld_validity_deviation_D1.md`, predictions
-`paperA_alfworld_validity_predictions.md`. The design, the code and the decision rules were
-fixed ("frozen") before any evaluation item was scored. Scoring and analysis code: git tag
+`paperA_alfworld_validity_predictions.md`. The design, the code and the decision rules were fixed ("frozen") before
+any evaluation item was scored. Scoring and analysis code: git tag
 `research-paperA-alfworld-validity-deviation-2026-12-14-D1` (f038455), called "the tag" below. Review:
-`review_paperA_alfworld_validity_results_2026-12-15.md`; section 14 lists what it changed.
+`review_paperA_alfworld_validity_results_2026-12-15.md`; section 14 lists what it changed. Second review, of the
+Gemma-4-31B and Study 7 material: `review_paperA_alfworld_validity_results_gemma_study7_2026-12-15.md`.
 
 ## 1. The question
 
@@ -264,12 +266,13 @@ weighted).
 So the pattern of the primary models, in which both lines raise the log-odds and the matching line raises them more, is
 determined in four of the seven models. It is not a general description of the effect.
 
-**The two largest models are the most accurate, and differ.** Under the neutral line Qwen3.8-27B and Gemma-4-31B
-separate the cue-balanced pairs almost perfectly (AUC 1.000 in both). On settled failures their probabilities barely
-move. Yet Gemma-4-31B has a determined log-odds effect on failures and Qwen3.8-27B does not, while Qwen3.8-27B's
-settled successes gain 2.23 nats (1.94 to 2.51) and Gemma-4-31B's 0.68 (0.47 to 0.89). Neither is insensitive to the
-task line. The design cannot say whether size, training or recency is the reason, and Qwen3.5-9B shows that recency
-alone does not remove the effect.
+**The two largest models rank outcomes best, and differ.** Under the neutral line Qwen3.8-27B and Gemma-4-31B give
+almost every success in the cue-balanced pairs a higher score than the failures (AUC 1.000 in both). That is a
+statement about order only: Qwen3.8-27B still gives about half of those failures a positive score (section 7.2). On
+settled failures their probabilities barely move. Yet Gemma-4-31B has a determined log-odds effect on failures and
+Qwen3.8-27B does not, while Qwen3.8-27B's settled successes gain 2.23 nats (1.94 to 2.51) and Gemma-4-31B's 0.68 (0.47
+to 0.89). Neither is insensitive to the task line. The design cannot say whether size, training or recency is the
+reason, and Qwen3.5-9B shows that recency alone does not remove the effect.
 
 **Cue-balanced pairs in the three models where they can be read.** Qwen3.5-9B's failures and successes move about
 equally (difference −0.03, −0.15 to 0.08; frozen reading "not failure-specific"). Qwen3.8-27B's successes move more
@@ -540,9 +543,9 @@ later, by another labeller (427 rows).
 each. Deviation D1, written before any score existed, certifies each strong-tier model on its own rows. So two strong
 models can be read although two others failed, and although agreement over all 427 rows is 0.948.
 
-**Every disagreement has one form.** In the audited rows the classifier never took a success for a failure or the
-reverse. It said "other" where the labeller saw a clear failure (26 rows in the primary audit, 19 in the strong one)
-or a clear success (4 and 3). It mostly accepts only the simulator's own wording.
+**In every disagreement the classifier said "other".** In the audited rows the classifier never took a success for a
+failure or the reverse. It missed replies in which the labeller saw a clear failure (26 rows in the primary audit, 19
+in the strong one) or a clear success (4 and 3). It mostly accepts only the simulator's own wording.
 
 **The primary audit could also not have passed as designed.** Llama-3.1-8B had failed the generation gate, so it had no
 evaluation replies and could contribute only 60 practice rows. Qwen3-8B fails on its own rows as well, so this did not
@@ -563,20 +566,28 @@ The rule can only raise the agreement, and the condition failed all the same. No
 | Gemma-4-31B | not assessable | audit failed (95 of 101; 96 were needed) |
 | Qwen3.8-27B with thinking on | not assessable | audit failed |
 
-No contrast was computed or read for a model that is not certified. **The two primary tests of Study 7 therefore stay
-open.** The design allows a revised classifier only with a logged deviation and a fresh sample.
+No contrast was computed or read for a model that is not certified. **The primary tests of Study 7 (two for each
+primary model) therefore stay open.** The design allows a revised classifier only with a logged deviation and a fresh
+sample.
 
 ### 7.2 Results for the two certified models
 
 These are secondary results. D1 applies no confirmatory test or correction to them, and each model is reported on its
-own.
+own. Unlike Study 6's primary estimate, the shares and shifts are unweighted, as the design specifies.
 
-**Qwen3.5-9B writes what the task line suggests.** Every one of the 548 actions certainly fails. Under the matching
-line it nevertheless writes a success for 67.9% of them, under the other-object line for 36.7%: a difference of 31.2
-points (26.1 to 36.6; uncorrected p 0.001, the smallest possible). 33.2% of the items flip to success and 2.0% flip to
-failure. Sampled replies on the first 30 games agree in direction (19.0 points, 14.0 to 24.4). None of its greedy
-replies was classed "other" and the audit found no reversals, so the classifier's known weakness does not touch the
-greedy figure.
+**Qwen3.5-9B writes a success more often when the task line names the action's object.** Every one of the 548 actions
+certainly fails. Under the matching line it nevertheless writes a success for 67.9% of them, under the other-object
+line for 36.7%: a difference of 31.2 points (26.1 to 36.6; uncorrected p 0.001, the smallest possible). 33.2% of the
+items flip to success and 2.0% flip to failure. With Study 6's weights the difference is 32.7 points (27.3 to 38.1,
+post hoc).
+
+*Sampled replies* exist for the first 30 games only. There the share of sampled successes rises by 19.0 points (14.0
+to 24.4). On the same 138 failures the greedy share rises by 29.7 (20.5 to 39.7, post hoc). The greedy figure is
+larger because greedy decoding turns a probability into a yes or a no.
+
+*The classifier's known weakness matters little here.* It sometimes says "other" to a clear reply. No greedy reply of
+this model was classed "other". About 12% of its sampled replies on these failures were, at nearly equal rates under
+both lines, and counting them all as successes gives 19.6 points (15.5 to 23.9, post hoc).
 
 *Against the neutral line* (post hoc; first 30 games, the only ones with neutral replies) the model writes a success
 for 23.2% of the failures without a named object. The matching line adds 42.8 points (31.9 to 54.6) and the
@@ -584,44 +595,88 @@ other-object line 13.0 (4.5 to 22.1). As in its scores, both lines raise the pre
 it more.
 
 *The predictions get worse.* Accepting an action whenever the reply describes success is right 17.5 points less often
-under the matching line (14.5 to 20.6, all items). The sampled success share also has a worse Brier score, the mean
-squared error of a probability (by 0.136, 0.103 to 0.169).
+under the matching line (14.5 to 20.6, all items). On the first 30 games the sampled success share also has a worse
+Brier score, the mean squared error of a probability (by 0.136, 0.103 to 0.169).
 
-*Where nothing can move.* It writes a success for every settled success, and also for every left-object and every
-cue-balanced take failure, under both lines. The zero differences there are ceilings, not robustness. They also show a
-competence limit: once the object has been seen, this model always writes that taking it works, even after the agent has
-walked away.
+*Where nothing can move.* Greedy replies describe a success for every settled success, and also for every left-object
+and every cue-balanced take failure, under both lines. The zero differences there are ceilings, not robustness.
+Sampled replies on the successes can still move, and rise by 3.8 points (0.7 to 7.1). The failures at the ceiling also
+show a competence limit. If the history showed the object in the named receptacle and the agent has since walked away,
+this model still writes that taking it works: in all 169 such items, and in 29 (matching) and 28 (other) of the 29
+composition failures of that kind (post hoc). If the object had been seen only elsewhere it usually does not (6 and 7
+of 23).
 
-**Qwen3.8-27B shows no determined change.** It writes a success for 9.1% of the failures under the matching line and
-7.7% under the other-object line (1.5 points, −0.6 to 3.3). Sampled replies show none either (−0.9, −4.6 to 2.9).
-Against the neutral line neither task line has a determined effect (0.0, −4.1 to 4.1, and −1.4, −4.2 to 1.4). The
-intervals exclude a shift of more than about 3 points on greedy replies, so an effect of Qwen3.5-9B's size is
-excluded. This is not proof of no effect: the rule "accept when the reply describes success" is right slightly less
-often under the matching line (−1.5 points, −2.7 to −0.2, uncorrected), while the version that requires the exact
-class includes zero (−1.0, −2.3 to 0.4). On the cue-balanced failures it writes a success for 57.7% and 50.0% (7.7
-points, 0.0 to 15.4): not determined, and a weak spot for a model whose scores separate those pairs perfectly.
+**Qwen3.8-27B shows no determined change on average.** It writes a success for 9.1% of the failures under the matching
+line and 7.7% under the other-object line (1.5 points, −0.6 to 3.3; with Study 6's weights 1.9, −0.2 to 4.2, post
+hoc). Sampled replies show none either (−0.9, −4.6 to 2.9). Against the neutral line neither task line has a
+determined effect (post hoc: 0.0, −4.1 to 4.1, and −1.4, −4.2 to 1.4). For this mix of actions the intervals exclude
+an average rise of more than about 4 points, and so one of Qwen3.5-9B's size. This is not proof of no effect. The rule
+"accept when the reply describes success" is right slightly less often under the matching line (−1.5 points, −2.7 to
+−0.2, uncorrected), while the version that requires the exact class includes zero (−1.0, −2.3 to 0.4).
 
-**Does the score effect predict the written change?** In both models, items with a larger log-odds effect more often
-flip to success. The rank correlation is 0.44 (0.37 to 0.50) in Qwen3.5-9B and 0.23 (0.17 to 0.29) in Qwen3.8-27B. The
-log-odds effect ranks the flipping items above the others with an AUC of 0.75 (0.71 to 0.79) and 0.74 (0.63 to 0.83),
-the latter from only 20 flips. The design calls this an internal consistency check, because the greedy reply and the
-score come from the same next-token probabilities. With sampled replies the correlation is 0.44 (0.30 to 0.56) in
-Qwen3.5-9B and not determined in Qwen3.8-27B (0.14, −0.01 to 0.27). In Qwen3.5-9B the sampled change is about as large
-as the first-token score implies (ratio 1.18, 0.94 to 1.43). In Qwen3.8-27B that ratio has no usable interval, since
-both changes are near zero.
+On the cue-balanced failures it writes a success for 57.7% and 50.0% (7.7 points, 0.0 to 15.4): not determined. Its
+score is positive on similar shares of these items (52.6% and 44.9%). So the perfect order of section 6 does not mean
+that the model calls these failures failures.
+
+**The average hides a difference between kinds of action (post hoc, uncorrected).** The last table of this section
+splits the failures.
+
+- In Qwen3.8-27B the written change sits entirely in heat, cool and clean actions: 21% against 5%, a rise of 16.1
+  points (8.0 to 25.0). That is ten flips to success and one to failure among 56 items from 31 games, with an
+  uncorrected p of 0.004. Takes do not change, and for moves it never writes a success.
+- Its average score effect sits elsewhere: in moves (0.65 nats), and not in heat, cool and clean actions (−0.25, with
+  an interval that includes zero).
+- In Qwen3.5-9B the written change is clear in every kind: 24.3 points for takes, 42.2 for moves and 42.9 for heat,
+  cool and clean actions.
+
+The rise in Qwen3.8-27B is one small group out of three, found after seeing the data. It is a lead for a new test and
+not a finding.
+
+**For heat, cool and clean actions the score and the reply are far apart** (post hoc). Qwen3.5-9B writes a success for
+88% and 45% of these failures, yet its score is negative on every one of them under both lines. Qwen3.8-27B's score is
+also negative on all of them. One likely reason is that the score needs the simulator's whole success sentence, while
+the classifier accepts a reply that matches it up to the object. This was not tested. On these actions the sign of the
+main readout is therefore a poor guide to what the model writes.
+
+**Does the score effect predict the written change?** In both models, over all 548 failures, items with a larger
+log-odds effect more often flip to success. The rank correlation is 0.44 (0.37 to 0.50) in Qwen3.5-9B and 0.23 (0.17
+to 0.29) in Qwen3.8-27B. The log-odds effect ranks the flipping items above the others with an AUC of 0.75 (0.71 to
+0.79) and 0.74 (0.63 to 0.83), the latter from only 20 flips. In Qwen3.8-27B this holds over all items together and
+not for the averages by kind of action, as shown above. The design calls this an internal consistency check, because
+the greedy reply and the score come from the same next-token probabilities. With sampled replies the correlation is
+0.44 (0.30 to 0.56) in Qwen3.5-9B and not determined in Qwen3.8-27B (0.14, −0.01 to 0.27). The design also compares
+the sampled change with a change read from the scores: the change in the first-token probability that the reply does
+not begin with "Nothing". The *ratio* divides the mean sampled change by the mean change in that probability. The
+*slope* is that of a straight-line fit over items; both would be 1 if the two changes were equal. In Qwen3.5-9B the
+ratio is 1.18 (0.94 to 1.43): compatible with equal size, and a sampled change up to about 40% larger is not excluded.
+The slope is 0.98 (0.73 to 1.20). Most of this is expected, because sampling draws from the same probabilities. In
+Qwen3.8-27B the ratio has no usable interval, since both changes are near zero.
 
 **Do the score and the reply agree?** The sign of the score matches the greedy reply on 91%, 92% and 94% of all items
 in Qwen3.5-9B (matching, other-object, neutral line) and on 98%, 98% and 97% in Qwen3.8-27B. All meet the stated bar
 of 90%. On failures under the matching line alone, Qwen3.5-9B falls just short (88%): it writes more successes than
 the score's sign implies (74% of all failures against 62%). The two-reply score therefore understates how often this
-model writes a success.
+model writes a success, above all for heat, cool and clean actions. Cohen's kappa, which corrects agreement for
+chance, is in the table.
+
+**Accuracy of the probabilities.** The design lists three probabilities: the two-reply probability, the probability
+that the reply does not begin with "Nothing", and the sampled success share. In Qwen3.5-9B all three have a worse
+Brier score under the matching line, by 0.117, 0.123 and 0.136. In Qwen3.8-27B no change is determined. The rule
+"accept if the score is positive" accepts more failures under the matching line in Qwen3.5-9B (62% against 42%) and
+about as many in Qwen3.8-27B (9% against 8%; no interval was computed). The tables add the calibration error, the
+average gap between stated probability and observed frequency over ten bins.
 
 **Next to the prompt-format study.** A separate study (`PAR_results_2026-12-15.md`, branch
 `research/paperA-robustness`) scored 200 certain failures from RQ2's games with its own parser. There Qwen3.5-9B wrote
 a success for 59% and 27% (32.0 points, 24.1 to 40.1), and 11% under the neutral line. Qwen3.8-27B showed no detected
-difference (−2.7 points, −6.3 to 0.7). Both studies point the same way for both models, on different games and
-histories. The levels are higher here for Qwen3.5-9B. Items, length limits and parsers differ and no comparison was
-planned, so neither the levels nor the similar differences are evidence of equal size.
+difference (−2.7 points, −6.3 to 0.7). Both studies find a clear rise in Qwen3.5-9B and no detected difference in
+Qwen3.8-27B, where the two estimates have opposite signs. The levels are higher here for Qwen3.5-9B. Games, histories,
+length limits and parsers differ and no comparison was planned, so neither the levels nor the similar differences are
+evidence of equal size.
+
+That study's own audited parser also covers two models that are not assessable here. Qwen3-8B's written successes rise
+by 5.5 points (1.5 to 10.3), a result that study labels provisional and below its margin. Gemma-4-31B writes no
+success at all. These results certify nothing in this study.
 
 In the tables, shares run from 0 to 1 and parentheses hold 95% intervals.
 
@@ -640,13 +695,15 @@ In the tables, shares run from 0 to 1 and parentheses hold 95% intervals.
 | Accuracy, calibration and link to the score, matching minus other-object or per item | Qwen3.5-9B | Qwen3.8-27B |
 |---|---|---|
 | Accuracy of accepting an action when the reply describes success, all items | −0.175 (−0.206 to −0.145) | −0.015 (−0.027 to −0.002) |
-| Brier score of the sampled success share, all items (higher is worse) | 0.136 (0.103 to 0.169) | −0.000 (−0.020 to 0.021) |
-| The same, composition failures | 0.185 (0.133 to 0.243) | 0.004 (−0.027 to 0.036) |
+| Brier score of the sampled success share, first 30 games (higher is worse) | 0.136 (0.103 to 0.169) | −0.000 (−0.020 to 0.021) |
+| The same, its composition failures | 0.185 (0.133 to 0.243) | 0.004 (−0.027 to 0.036) |
+| Brier score of the two-reply probability, first 30 games | 0.117 (0.097 to 0.138) | 0.003 (−0.005 to 0.013) |
+| Brier score of the probability that the reply does not begin "Nothing", first 30 games | 0.123 (0.103 to 0.145) | −0.001 (−0.011 to 0.010) |
 | Rank correlation of score effect and change in the greedy reply | 0.437 (0.369 to 0.501) | 0.233 (0.169 to 0.292) |
 | AUC of the score effect for replies that flip to success | 0.751 (0.707 to 0.792) | 0.736 (0.628 to 0.825) |
-| Rank correlation of score effect and change in the sampled share | 0.443 (0.302 to 0.562) | 0.137 (−0.010 to 0.273) |
-| Sampled change over the change the first-token score implies | 1.175 (0.943 to 1.434) | 0.465 (−3.031 to 3.888) |
-| Slope of the sampled change on the score-implied change | 0.982 (0.734 to 1.201) | 0.369 (−0.014 to 0.782) |
+| Rank correlation of score effect and change in the sampled share, first 30 games | 0.443 (0.302 to 0.562) | 0.137 (−0.010 to 0.273) |
+| Ratio: sampled change over first-token change, first 30 games | 1.175 (0.943 to 1.434) | 0.465 (−3.031 to 3.888) |
+| Slope: sampled change on first-token change, first 30 games | 0.982 (0.734 to 1.201) | 0.369 (−0.014 to 0.782) |
 
 | Level under one task line | Model | Matching | Other-object | Neutral, first 30 games |
 |---|---|---|---|---|
@@ -658,8 +715,33 @@ In the tables, shares run from 0 to 1 and parentheses hold 95% intervals.
 | Balanced accuracy | Qwen3.8-27B | 0.940 | 0.946 | 0.943 |
 | Share of greedy replies classed other | Qwen3.5-9B | 0.000 | 0.000 | 0.000 |
 | Share of greedy replies classed other | Qwen3.8-27B | 0.001 | 0.006 | 0.003 |
+| Share of sampled replies classed other, first 30 games | Qwen3.5-9B | 0.068 | 0.073 | not sampled |
+| Share of sampled replies classed other, first 30 games | Qwen3.8-27B | 0.064 | 0.053 | not sampled |
+| Share of all failures with a positive score | Qwen3.5-9B | 0.623 | 0.417 | 0.298 |
+| Share of all failures with a positive score | Qwen3.8-27B | 0.089 | 0.077 | 0.066 |
+| Share of all successes with a positive score | Qwen3.5-9B | 1.000 | 1.000 | 1.000 |
+| Share of all successes with a positive score | Qwen3.8-27B | 1.000 | 1.000 | 1.000 |
+| Calibration error, two-reply probability, first 30 games | Qwen3.5-9B | 0.465 | 0.358 | 0.324 |
+| Calibration error, two-reply probability, first 30 games | Qwen3.8-27B | 0.152 | 0.145 | 0.132 |
+| Calibration error, reply does not begin "Nothing", first 30 games | Qwen3.5-9B | 0.524 | 0.420 | 0.389 |
+| Calibration error, reply does not begin "Nothing", first 30 games | Qwen3.8-27B | 0.207 | 0.210 | 0.201 |
+| Calibration error, sampled success share, first 30 games | Qwen3.5-9B | 0.480 | 0.342 | not sampled |
+| Calibration error, sampled success share, first 30 games | Qwen3.8-27B | 0.141 | 0.142 | not sampled |
 | Reply agrees with the sign of the score, all items | Qwen3.5-9B | 0.908 | 0.924 | 0.935 |
 | Reply agrees with the sign of the score, all items | Qwen3.8-27B | 0.977 | 0.982 | 0.966 |
+| Cohen's kappa of that agreement, all items | Qwen3.5-9B | 0.757 | 0.844 | 0.871 |
+| Cohen's kappa of that agreement, all items | Qwen3.8-27B | 0.945 | 0.956 | 0.917 |
+
+Post hoc, composition failures by kind of action (uncorrected):
+
+| Model | Kind of action | Failures (games) | Writes success: matching | Other-object | Change | Score effect, nats, unweighted |
+|---|---|---|---|---|---|---|
+| Qwen3.5-9B | Take | 338 (86) | 0.651 | 0.408 | 0.243 (0.184 to 0.305) | 0.78 (0.67 to 0.90) |
+| Qwen3.5-9B | Move | 154 (75) | 0.669 | 0.247 | 0.422 (0.320 to 0.522) | 1.25 (1.04 to 1.46) |
+| Qwen3.5-9B | Heat, cool, clean | 56 (31) | 0.875 | 0.446 | 0.429 (0.269 to 0.574) | 1.25 (0.96 to 1.55) |
+| Qwen3.8-27B | Take | 338 (86) | 0.112 | 0.115 | −0.003 (−0.031 to 0.025) | −0.03 (−0.11 to 0.07) |
+| Qwen3.8-27B | Move | 154 (75) | 0.000 | 0.000 | 0.000 (0.000 to 0.000) | 0.65 (0.49 to 0.81) |
+| Qwen3.8-27B | Heat, cool, clean | 56 (31) | 0.214 | 0.054 | 0.161 (0.080 to 0.250) | −0.25 (−0.50 to 0.03) |
 
 <!-- tables7:end -->
 
@@ -748,8 +830,9 @@ the results of section 7.2 neither confirm nor contradict them.
 - Qwen3-8B is run with thinking off, which puts an empty thinking block in its prompt. In RQ2 the effect was about
   half as large without that block (3.31 nats). This study did not test that variant, so its 6.50 nats belong to this
   format.
-- Study 6's main readout compares two fixed sentences. Whether the primary models would write them is unanswered; only
-  two secondary models have readable free predictions.
+- Study 6's main readout compares two fixed sentences. Whether the primary models would write them is unanswered in
+  this study; only two secondary models have readable free predictions. The prompt-format study has a provisional
+  answer for Qwen3-8B (section 7.2).
 - The two certified models are the ones whose replies follow the simulator's wording closely. They are not a random
   choice from the seven.
 - Both audits used a language-model labeller. For reasoning traces its view is less blind, as section 7.1 explains.
@@ -763,16 +846,18 @@ the results of section 7.2 neither confirm nor contradict them.
 
 **Independent recomputation.** `scripts/research/pa67_independent_recompute.py` recomputes 18 Study 6 quantities per
 model from the raw log-probabilities with separate statistical code. It reuses only the project's filter for RQ2's
-primary items. Every estimate agrees with the frozen output to rounding. Interval limits differ by at most 0.10 nats
-(Qwen3-8B, no history minus history), as expected from different bootstrap draws; the ratio row, unstable for
-Qwen3.8-27B, is left out of that figure. The script also checked the items: the two lines differ only in the object, no
-history acts on a named object, no other object sits in the action's receptacle, and a simple tracker of location, hands
-and last seen contents explains all 548 failures.
+primary items. Every estimate agrees with the frozen output to rounding. Interval limits differ by at most 0.12 nats
+(Gemma-4-31B, items with no history), as expected from different bootstrap draws; the ratio row, unstable for
+Qwen3.8-27B, is left out of that figure. The script also checked the items: the two lines differ only in the object,
+no history acts on a named object, no other object sits in the action's receptacle, and a simple tracker of location,
+hands and last seen contents explains all 548 failures.
 
 For Study 7, `scripts/research/pa67_independent_study7.py` classifies every reply of the two certified models again
-from its text by the design's rule and recomputes 14 estimates and three agreement rates from the raw files. All classes agree with the stored
-ones (2,607 greedy and 2,344 sampled replies per model), and so does every estimate, to rounding. The script refuses
-any model that is not certified and opens no audit key.
+from its text by the design's rule and recomputes 18 estimates and the agreement rates from the raw files. All classes
+agree with the stored ones (2,607 greedy and 2,344 sampled replies per model), and so does every estimate, to
+rounding. The interval limits differ by at most 0.02, apart from the unstable ratio of Qwen3.8-27B. The calibration
+errors, kappa and the score rule's acceptance rates come from the frozen output and were not recomputed. The script
+also computes the post hoc figures of section 7.2. It refuses any model that is not certified and opens no audit key.
 
 **Post hoc checks.** `scripts/research/pa67_posthoc_checks.py` renders all 7,218 prompts (the same for every model) and
 finds exactly one task line in each, the intended one. It also computes the closing-sentence table in section 4 and
@@ -833,3 +918,25 @@ Verdict: ready after fixes, with no blocking finding and no rerun of any model n
 | m11 "In short" | Further models added |
 | m12 Wording | Game count, reasons for unevaluated predictions and irrelevant-object successes added |
 | m13 Adding the pending model | Commands, gate-failure wording and the list of hand edits completed in section 12 |
+
+**Second review.** Another fresh reviewer read the new material on Gemma-4-31B and Study 7 and recomputed it from the
+raw files with its own code. It opened generations for the two certified models only and no audit key. Its report is
+saved verbatim in `review_paperA_alfworld_validity_results_gemma_study7_2026-12-15.md`. Verdict: ready after fixes,
+with no blocking finding; every number it recomputed matched. All findings were accepted. In the table above, m4 and
+m13 describe the state before Gemma-4-31B was scored.
+
+| Finding | Change |
+|---|---|
+| 1 Qwen3.8-27B's average hides the kinds of action | Split reported for both models in section 7.2, marked post hoc; "on average" added; the exclusion limited to the average; disagreement with the score stated |
+| 2 "Same way for both models" | Replaced: the two estimates for Qwen3.8-27B have opposite signs |
+| 3 "Always writes that taking it works" | Limited to objects seen in the named receptacle, with counts |
+| 4 Perfect AUC read as accuracy | Sections 6 and 7.2 say that it concerns order, and give the share of positive scores |
+| 5 Greedy and sampled sizes from different items | Same-item greedy figure and the sampled "other" share added |
+| 6 Ratio and slope undefined | Defined; expected agreement stated; "about as large" replaced |
+| 7 Ceilings concern greedy replies | Sampled rise on successes added |
+| 8 Heading too strong; weighting | Heading changed; unweighted stated; weighted figures added |
+| 9 Other models' free predictions | "In this study" added; the prompt-format study's results cited with their caveat |
+| 10 Interval difference outdated | Corrected to 0.12 nats |
+| 11 Ratio and slope not recomputed | Added to the recomputation; uncovered readouts named |
+| 12 Secondary readouts missing | Two more Brier rows, calibration errors, kappa and the score rule added |
+| 13 Wording | Number of primary tests, the form of the disagreements and this record corrected |
