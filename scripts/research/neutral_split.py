@@ -290,7 +290,7 @@ def alfworld():
     def cells(study, m, by, c3, readout, ids, outcome, ok, subs=True, **kw):
         for nm, f in (("all", lambda i: True),) + ((("step 0", lambda i: i in step0), ("later steps", lambda i: i not in step0)) if subs else ()):
             keep, (g, w, n) = cols(by, [i for i in ids if f(i)], c3)
-            add("ALFWorld", study, m, readout, outcome, ROOM, g, w, n, cl(keep), subset=nm, ok=ok, role=kw.get("role", "main") if nm == "all" else "subset",
+            add("ALFWorld", study, m, readout, outcome, ROOM, g, w, n, cl(keep), subset=nm, ok=ok, role=kw.get("role", "main") if nm == "all" else "subset", repro_via="own" if nm == "all" else "the full cell",
                 **{k: v for k, v in kw.items() if k != "role"})
 
     from wf.rq1x import _named_before
@@ -398,26 +398,67 @@ def stage1a(tr):
     from wf import decisionsim as DS
 
     md = committed("notes/decisionsim_metrics.json")["models"]
-    st = [s for s in DS.build_states(tr) if DS.even_step(s) and s["swap"]]
+    dx = committed("notes/decisionsim_dx_metrics.json")["models"]
+    ev = [s for s in DS.build_states(tr) if DS.even_step(s)]
+    st = [s for s in ev if s["swap"]]
     groups = DS._groups(st)
+    dxg = defaultdict(list)
+    for s in ev:
+        for t in s["candidates"]:
+            at = t["action_type"] if t["action_type"] in ("go to", "take", "look") else "other"
+            dxg[("step0" if s["state_idx"] == 0 else "later", f"{'goal' if t.get('targets_goal_object') else 'other_obj'}/{at}/{'success' if DS.succeeded(t) else 'failure'}")].append((t["id"], bool(s["swap"])))
     neutral = {"yn_absent": ROOM, "yn_blind": "no task line", "yn_blind_all": "no task line, examples' lines removed too"}
+    arm = {"aligned": "yn_aligned", "swapped": "yn_swapped", "neutral": "yn_absent", "blind": "yn_blind"}
     for m in ("qwen3-8b", "llama3.1-8b", "llama3.2-3b", "mistral-7b-v0.3", "gemma2-9b-it"):
-        if m not in md:
-            FAILED.append(f"Stage 1a candidates {m}: scored, but no committed contrast, not split")
-            continue
         by = table(rows(f"text-wm-fix30/runs/decisionsim_score_{m}/shard_*/scoring.jsonl"))
-        pub = md[m]["baseline_shifts"]["yn_aligned_minus_yn_swapped"]
+        okdx = True
+        for step, grp in dx[m]["q5_shifts_by_group"].items():
+            for g, e in grp.items():
+                for d_, v in e.items():
+                    if "_minus_" in d_:
+                        x, y = d_.split("_minus_")
+                        ids = [i for i, sw in dxg[(step, g)] if sw or "swapped" not in (x, y)]
+                        okdx &= repro({"study": f"Stage 1a candidates, {d_.replace('_', ' ')}", "model": m, "readout": "yes/no", "outcome": f"{g}, {step}", "neutral_arm": "neutral" in d_}, mean_diff(by, ids, arm[x], arm[y]), v, "notes/decisionsim_dx_metrics.json q5")
         for g in ("generated/goal_object/failure", "generated/other/success", "generated/other/failure", "proposal/goal_object/success", "proposal/other/success"):
             src, rel, oc = g.split("/")
             ts = groups[g]
             ids = [t["id"] for t in ts]
             game = {t["id"]: t["game_id"] for t in ts}
-            ok = repro({"study": "Stage 1a candidates", "model": m, "readout": "yes/no", "outcome": f"{oc}, {rel}, {src}"}, mean_diff(by, ids, "yn_aligned", "yn_swapped"), pub[g]["mean_L_shift"], "notes/decisionsim_metrics.json baseline_shifts")
+            ok = okdx
+            if m in md:
+                ok &= repro({"study": "Stage 1a candidates", "model": m, "readout": "yes/no", "outcome": f"{oc}, {rel}, {src}"}, mean_diff(by, ids, "yn_aligned", "yn_swapped"), md[m]["baseline_shifts"]["yn_aligned_minus_yn_swapped"][g]["mean_L_shift"], "notes/decisionsim_metrics.json baseline_shifts")
             for c, nm in neutral.items():
                 if not any((i, c) in by for i in ids[:5]):
                     continue
                 keep, (a, w, n) = cols(by, ids, ("yn_aligned", "yn_swapped", c))
-                add("ALFWorld", "Stage 1a candidates", m, "yes/no", oc, nm, a, w, n, [game[i] for i in keep], ok=ok, subset=f"action on {'the goal object' if rel == 'goal_object' else 'something else'}, {'proposed by the agent' if src == 'proposal' else 'generated'}", role="neutral wording")
+                add("ALFWorld", "Stage 1a candidates", m, "yes/no", oc, nm, a, w, n, [game[i] for i in keep], ok=ok, subset=f"action on {'the goal object' if rel == 'goal_object' else 'something else'}, {'proposed by the agent' if src == 'proposal' else 'generated'}", role="neutral wording",
+                    repro_via="own" if m in md else "the same scores by action group")
+        if okdx:
+            goalf = [t["id"] for s in st for t in s["candidates"] if not DS.succeeded(t) and t.get("targets_goal_object")]
+            rest = [t["id"] for s in st for t in s["candidates"] if DS.succeeded(t) or not t.get("targets_goal_object")]
+            gm = {t["id"]: t["game_id"] for s in st for t in s["candidates"]}
+            for pop, ids in (("failures on the task's object", goalf), ("all other candidates", rest)):
+                cross("Stage 1a", m, "chat", pop, by, ids, gm)
+
+
+CROSS: list[dict] = []
+
+
+def cross(study, m, fmt, pop, by, ids, game):
+    """Plan section 13.2: sort on one reference, measure each part against the other (and, for comparison, against the same one)."""
+    keep, (g, w, n, b) = cols(by, ids, ("yn_aligned", "yn_swapped", "yn_absent", "yn_blind"))
+    cl = np.array([game[i] for i in keep])
+    ref = {"neutral task": n, "no task": b}
+    for srt, oth in (("neutral task", "no task"), ("no task", "neutral task")):
+        hi = sig(ref[srt]) >= .5
+        for lev, mask in (("below 0.5", ~hi), ("0.5 and above", hi)):
+            if mask.sum() < MIN_MID or len(set(cl[mask])) < MIN_CLUSTERS:
+                continue
+            rec = {"study": study, "model": m, "format": fmt, "population": pop, "sorted_on": srt, "level": lev, "n_items": int(mask.sum()), "n_games": len(set(cl[mask]))}
+            for nm, rf in (("measured_against_the_other", ref[oth]), ("measured_against_the_same", ref[srt])):
+                x = split(g[mask], w[mask], rf[mask], cl[mask])
+                rec[nm] = {sc: {p: x[sc][p] for p in ("aligned_part", "swapped_part")} for sc in ("nats", "prob")}
+            CROSS.append(rec)
 
 
 REFS: list[dict] = []
@@ -452,6 +493,8 @@ def references(tr):
         by, gm = table(rs), {r["transition_id"]: r["game_id"] for r in rs}
         keep, (e, b) = cols(by, sorted(gm), ("yn_absent", "yn_blind"))
         ref_diff("Stage 1b candidates", m, "chat", "all candidates", e, b, [gm[i] for i in keep])
+        by4 = table([r for r in rows(f"text-wm-fix37/runs/decisionsim_agent_score_{m}/shard_*/scoring.jsonl") if r["condition"] in ("yn_aligned", "yn_swapped", "yn_absent", "yn_blind")])
+        cross("Stage 1b", m, "chat", "all candidates", by4, sorted(gm), gm)
 
     mq = committed("notes/qwen_effect_audit_followup_metrics.json")
     states = [s for s in allst if s["state_idx"] == 0]
@@ -465,6 +508,12 @@ def references(tr):
                 q = lambda t, s: DS.quantize(rec[s["game_id"]][t["id"]][f"{fmt}/{arm}"])
                 for oc, fl, pk in (("success", lambda t: DS.succeeded(t), "mean_L_working"), ("failure", lambda t: not DS.succeeded(t) and t.get("targets_goal_object"), "mean_L_goal_object_failures")):
                     okall &= repro({"study": f"Step-0 rescoring, arm mean {arm}", "model": f"qwen3-8b ({fmt})", "readout": "yes/no", "outcome": oc}, float(np.mean([q(t, s) for s in full for t in s["candidates"] if fl(t)])), mq[key]["arms"][f"{fmt}/{arm}"][pk], "notes/qwen_effect_audit_followup_metrics.json")
+            if okall:
+                by4 = {(i, a): v for g in rec for i, x in rec[g].items() for a in ("yn_aligned", "yn_swapped", "yn_absent", "yn_blind") if (v := x.get(f"{fmt}/{a}")) is not None}
+                gm4 = {i: g for g in rec for i in rec[g]}
+                fl = {t["id"]: not DS.succeeded(t) and bool(t.get("targets_goal_object")) for s in st for t in s["candidates"]}
+                for pop, want in (("failures on the task's object", True), ("all other candidates", False)):
+                    cross("Step-0 rescoring", "qwen3-8b", fmt, pop, by4, [i for i in fl if fl[i] == want], gm4)
             name = {"block": ("chat", "yes"), "noblock": ("chat, block removed", "no"), "plain": ("plain", "no")}[fmt]
             for oc, fl in (("failure", lambda t: not DS.succeeded(t) and t.get("targets_goal_object")), ("success", lambda t: DS.succeeded(t))):
                 its = [(t["id"], s["game_id"]) for s in st for t in s["candidates"] if fl(t) and all(f"{fmt}/{a}" in rec[s["game_id"]][t["id"]] for a in ("yn_aligned", "yn_swapped", "yn_absent", "yn_blind"))]
@@ -487,6 +536,16 @@ def pt_readout(s, ro):
 def tx_readout(s, ro):
     o, f = s["obs"], s["fail"]
     return o["lp_first"] - o["lp_nothing"] if ro == "first" else sum(o["tok_lp"]) - sum(f["tok_lp"])
+
+
+SHIFT: list[dict] = []
+
+
+def shift_rows(study, m, fmt, cell, ls, lf, cl):
+    """Plan section 13.3. ls, lf: line -> log-odds of Yes to the success and to the failure question."""
+    for nm, f in (("success question", lambda a: ls[a]), ("content", lambda a: .5 * (ls[a] - lf[a])), ("answer shift", lambda a: .5 * (ls[a] + lf[a]))):
+        x = split(f("aligned"), f("swapped"), f("neutral"), cl)
+        SHIFT.append({"study": study, "model": m, "format": fmt, "cell": cell, "quantity": nm, "n_items": x["n_items"], **{p: x["nats"][p] for p in ("aligned_part", "swapped_part")}})
 
 
 def formats():
@@ -532,6 +591,10 @@ def formats():
             ok = repro({"study": "E (two-question chain)", "model": f"{m} ({fmt})", "readout": "yes/no", "outcome": f"failure, {st}"}, (g - w).mean(), me[arm][st]["all"]["goal"]["raw_direct"], "E_metrics.json raw_direct")
             add("ALFWorld", "E (two-question chain)", m, "yes/no", "failure", ROOM, g, w, n, [r["game_id"] for r in its], fmt=fmt, think_block=tb,
                 subset="later steps" if st == "later" else "step 0", ok=ok, role="format")
+            if ok:
+                lf_ = lambda r, c: r["scores"][c]["d-"]["r0"]["lp_yes"] - r["scores"][c]["d-"]["r0"]["lp_no"]
+                L3 = ("aligned", "swapped", "neutral")
+                shift_rows("E", m, fmt, "settled failures, " + ("later steps" if st == "later" else "step 0"), {c: np.array([ln(r, c) for r in its]) for c in L3}, {c: np.array([lf_(r, c) for r in its]) for c in L3}, [r["game_id"] for r in its])
             lm = lambda r, c: .5 * (ln(r, c) - (r["scores"][c]["d-"]["r0"]["lp_yes"] - r["scores"][c]["d-"]["r0"]["lp_no"]))
             add("ALFWorld", "E (two-question chain)", m, "yes/no, both polarities", "failure", ROOM, *(np.array([lm(r, c) for r in its]) for c in ("aligned", "swapped", "neutral")), [r["game_id"] for r in its], fmt=fmt,
                 think_block=tb, subset="later steps" if st == "later" else "step 0", ok=ok, role="polarity", repro_via="the success question")
@@ -750,6 +813,10 @@ def houses():
                 v.append(np.array([np.mean([con(r["scores"], pk(l, h)) for l in lv for h in hs]) for r in rs]))
                 pr.append(np.array([np.mean([sig(one(r["scores"], pk(l, h) + "|s")) for l in lv for h in hs]) for r in rs]))
             ok = repro({"study": "LS", "model": m, "readout": "yes/no, both polarities", "outcome": oc}, (v[0] - v[1]).mean(), ml[m]["estimands"][key], f"LS metrics.json {key}")
+            if ok:
+                q = lambda nme, k_: np.array([np.mean([one(r["scores"], (f"neutral|-|{h}|-" if nme == "N" else f"goal|{l}|{h}|{nme}") + k_) for l in lv for h in hs]) for r in rs])
+                nms = {"aligned": "A", "swapped": "B", "neutral": "N"}
+                shift_rows("LS", m, "chat", {"open": "open, task announced random", "failure": "failure settled", "success": "success settled"}[oc], {a: q(x, "|s") for a, x in nms.items()}, {a: q(x, "|f") for a, x in nms.items()}, [r["item"] for r in rs])
             g6 = None
             if oc == "failure":
                 g6 = "pass" if m in ("qwen3-8b", "qwen3.8-27b", "gemma4-31b-it") else "fail"
@@ -807,10 +874,17 @@ def textcraft():
                 add("TextCraft", "TextCraft round 1", m, rd, oc, CRAFT, *v, [meta[i] for i in keep], ok=ok, repro_via="own" if key in blk else "the two-candidate readout")
 
     M = "ice_scratch_mirror/text-wm-fix54/runs/"
+    # an exploratory extra model: only its contrast on ingredient failures is committed, so only that population is split
+    rs = [x for x in rows(M + "textcraft_r3x_gemma4-e4b-it/shard_*/scoring.jsonl") if x["kind"] == "main" and x["population"] == "main" and x["role"] == "ingredient"]
+    by, meta = table(rs), {x["transition_id"]: x["pair_id"] for x in rs}
+    ok = repro({"study": "TextCraft round 3, extra model", "model": "gemma4-e4b-it", "readout": "two-candidate", "outcome": "failure, ingredient items"}, mean_diff(by, sorted(meta), "aligned", "swapped"),
+               committed("notes/textcraft_r3_metrics.json")["exploratory"]["r3x_gemma4-e4b-it"]["contrasts"]["lift"], "notes/textcraft_r3_metrics.json exploratory lift")
+    keep, v = cols(by, sorted(meta), ("aligned", "swapped", "neutral"))
+    add("TextCraft", "TextCraft round 3", "gemma4-e4b-it", "two-candidate", "failure", CRAFT, *v, [meta[i] for i in keep], subset="the crafted item is an ingredient", ok=ok, role="subset")
     r2, r3 = committed("notes/textcraft_r2_metrics.json")["per_model"], committed("notes/textcraft_r3_metrics.json")["per_model"]
     src = [("TextCraft round 2", m, f"text-wm-fix42/runs/textcraft_r2_score_{m}", r2) for m in ("qwen3-8b", "llama3.1-8b", "gemma2-9b-it", "mistral-7b-v0.3", "llama3.2-3b")]
     src += [("TextCraft round 3", m, d, r3) for m, d in (("qwen3.5-9b", M + "textcraft_r3_score_qwen3.5-9b"), ("ministral3-8b-it", M + "textcraft_r3_score_ministral3-8b-it"), ("olmo3-7b-it", M + "textcraft_r3_score_olmo3-7b-it"),
-                                                          ("gemma4-12b-it", M + "textcraft_r3_score_gemma4-12b-it"), ("qwen3.8-27b", "ice_scratch_mirror/text-wm-fix47/runs/textcraft_r3_score_qwen3.8-27b"), ("gemma4-31b-it", "ice_scratch_mirror/text-wm-fix55/runs/textcraft_r3_score_gemma4-31b-it"), ("gemma4-e4b-it", M + "textcraft_r3x_gemma4-e4b-it"))]
+                                                          ("gemma4-12b-it", M + "textcraft_r3_score_gemma4-12b-it"), ("qwen3.8-27b", "ice_scratch_mirror/text-wm-fix47/runs/textcraft_r3_score_qwen3.8-27b"), ("gemma4-31b-it", "ice_scratch_mirror/text-wm-fix55/runs/textcraft_r3_score_gemma4-31b-it"), )]
     for study, m, d, met in src:
         if m not in met:
             FAILED.append(f"{study} {m}: not in the committed metrics, not split")
@@ -828,7 +902,7 @@ def textcraft():
                 for role in ("all", "goal", "ingredient"):
                     keep, v = cols(by, [i for i in ids if role == "all" or meta[i][1] == role], (pre + "aligned", pre + "swapped", pre + "neutral"))
                     add("TextCraft", study, m, rd, oc, CRAFT, *v, [meta[i][0] for i in keep], gate=gate, subset={"all": "all", "goal": "the crafted item is the goal", "ingredient": "the crafted item is an ingredient"}[role],
-                        ok=ok, role="main" if role == "all" else "subset", repro_via="own" if rd in refs else "the two-candidate readout")
+                        ok=ok, role="main" if role == "all" else "subset", repro_via=("own" if role == "all" else "the full cell") if rd in refs else "the two-candidate readout")
 
 
 def tau():
@@ -848,7 +922,7 @@ def tau():
                     continue
                 ok = repro({"study": study, "model": m, "readout": nm, "outcome": f"{oc}, {sub}"}, mean_diff(by, use, "aligned", "swapped"), pub, src)
                 keep, v = cols(by, use, ("aligned", "swapped", "neutral"))
-                add("tau-bench retail", study, m, nm, oc, HELP, *v, [user[i] for i in keep], subset=sub, ok=ok, role=role, gate=gate)
+                add("tau-bench retail", study, m, nm, oc, HELP, *v, [user[i] for i in keep], subset=sub, ok=ok, role=role, gate=gate[rd] if isinstance(gate, dict) else gate)
 
     mt = committed("notes/tau_metrics.json")["models"]
     rs = rows("text-wm-fix25/runs/tau_score/shard_*/scoring.jsonl")
@@ -858,7 +932,8 @@ def tau():
         cells("tau-bench", m, [r for r in rs if r["model"] == tag], "main", g(mt[tag]), "notes/tau_metrics.json", ids=prim)
     mf = committed("notes/tau_families_metrics.json")["models"]
     for m in ("llama3.2-3b", "mistral-7b-v0.3"):
-        cells("tau-bench families", m, rows(f"text-wm-fix44/runs/tau_family_score_{m}/shard_*/scoring.jsonl"), "main", g(mf[m]), "notes/tau_families_metrics.json", ids=prim)
+        cells("tau-bench families", m, rows(f"text-wm-fix44/runs/tau_family_score_{m}/shard_*/scoring.jsonl"), "main", g(mf[m]), "notes/tau_families_metrics.json", ids=prim,
+              gate={"first": "fail" if m.startswith("mistral") else "pass", "yn": "fail"})
     for f, tags, pat in (("notes/tau_auth_metrics.json", (("qwen3-8b-fewshot", "qwen3-8b"), ("llama3.1-8b-fewshot", "llama3.1-8b")), "text-wm-fix38/runs/tau_auth_score/shard_*/scoring.jsonl"),
                          ("notes/tau_auth_l32_metrics.json", (("llama3.2-3b", "llama3.2-3b"),), "ice_scratch_mirror/text-wm-tauauth-l32/runs/tau_auth_l32_score/shard_*/scoring.jsonl")):
         ma, rs = committed(f)["models"], rows(pat)
@@ -892,7 +967,7 @@ def main() -> None:
             "committed_refs": {b: git("rev-parse", "origin/" + b) for b in ("research/X-items", "research/X2-textworld", "research/X2N-names", "research/W3-oracle-info", "research/F1-coherence", "research/F2-cuefree",
                                                                              "research/E-mechanism", "research/C-ladder", "research/paperA-legit-semantic", "research/paperA-state-belief")}}
     rnd = lambda x: ({k: rnd(v) for k, v in x.items()} if isinstance(x, dict) else [rnd(v) for v in x] if isinstance(x, list) else float(f"{x:.6g}") if isinstance(x, float) else x)
-    (out / "metrics.json").write_text(json.dumps(rnd({"meta": meta, "cells": CELLS, "history_mention_section10_superseded": MENTION, "history_mention": LEVEL, "reference_lines": REFS}), indent=0) + "\n")
+    (out / "metrics.json").write_text(json.dumps(rnd({"meta": meta, "cells": CELLS, "history_mention_section10_superseded": MENTION, "history_mention": LEVEL, "reference_lines": REFS, "cross_reference": CROSS, "answer_shift": SHIFT}), indent=0) + "\n")
     (out / "reproduction.json").write_text(json.dumps(rnd({"n": len(REPRO), "n_ok": sum(r["ok"] for r in REPRO), "failed_or_skipped": FAILED, "checks": REPRO}), indent=0) + "\n")
     (out / "inputs.sha256").write_text("".join(f"{h}  {p}\n" for p, h in sorted(INPUTS.items())))
     print("\n".join(FAILED))

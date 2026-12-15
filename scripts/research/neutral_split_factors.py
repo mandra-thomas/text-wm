@@ -12,7 +12,14 @@ from pathlib import Path
 
 UP, DOWN = {"both above", "aligned raises"}, {"swapped lowers", "both below"}
 group = lambda lab: "up" if lab in UP else "down" if lab in DOWN else "mixed" if lab == "both sides" else "other"
+ORD = {"up": 1, "mixed": 0, "down": -1}
 COMPETENT_OUT = {"qwen3-0.6b", "qwen3-1.7b", "llama3.2-1b", "qwen3.5-9b-plain"}  # the last is a format of a model already counted
+
+
+def level_cells(C):
+    """The cells of the level table: chat format, main and item-type cells, gate not failed, repeated score sets and incompetent models left out."""
+    skip = {"qwen3-0.6b", "qwen3-1.7b", "llama3.2-1b"}
+    return [c for c in C if c["format"] == "chat" and c["role"] in ("main", "item type") and c["study"] != "X2N" and c["gate"] != "fail" and not (c["study"] == "Size series" and (c["model"] in skip or c["model"] == "qwen3-8b")) and c["subset"] not in ("step 0", "later steps")]
 
 
 def brief(c):
@@ -35,8 +42,11 @@ def pairs(cells, name, vary, a, b, where):
             d = idx[k[:-1] + (b,)]
             x, y = brief(c), brief(d)
             out.append({"held_fixed": dict(zip([q for q in keys if q not in vary], k[:-1])), "first": {"value": list(a), **x}, "second": {"value": list(b), **y},
-                        "switch": {x["group"], y["group"]} == {"up", "down"}, "moved": x["group"] != y["group"]})
-    return {"comparison": name, "first": list(a), "second": list(b), "n_pairs": len(out), "n_switch": sum(p["switch"] for p in out), "n_group_changed": sum(p["moved"] for p in out),
+                        "switch": {x["group"], y["group"]} == {"up", "down"}, "moved": x["group"] != y["group"], "toward_down": ORD.get(y["group"], 0) < ORD.get(x["group"], 0) and "other" not in (x["group"], y["group"]),
+                        "toward_up": ORD.get(y["group"], 0) > ORD.get(x["group"], 0) and "other" not in (x["group"], y["group"]),
+                        "swapped_part_intervals_disjoint": x["swapped_part"][1] > y["swapped_part"][2] or y["swapped_part"][1] > x["swapped_part"][2], "a_gate_failed": "fail" in (x["gate"], y["gate"]), "exact_label_changed": x["label"] != y["label"]})
+    return {"comparison": name, "first": list(a), "second": list(b), "n_pairs": len(out), "n_switch": sum(p["switch"] for p in out), "n_group_changed": sum(p["moved"] for p in out), "n_toward_down": sum(p["toward_down"] for p in out), "n_toward_up": sum(p["toward_up"] for p in out),
+            "n_swapped_part_intervals_disjoint": sum(p["swapped_part_intervals_disjoint"] for p in out), "n_with_a_failed_gate": sum(p["a_gate_failed"] for p in out), "n_exact_label_changed": sum(p["exact_label_changed"] for p in out),
             "group_moves": dict(Counter(f"{p['first']['group']} -> {p['second']['group']}" for p in out)), "pairs": out}
 
 
@@ -94,9 +104,32 @@ def main():
               "agree": bool(c) and all(abs(a - b) < .005 for a, b in zip([r["matching_minus_neutral"]["est"], r["other_minus_neutral"]["est"]], [c[0]["nats"][p]["est"] for p in ("aligned_part", "swapped_part")]))} for n, r, c in chk]
     hm = M["history_mention"]
     rd = {f"{p}|{a}": dict(Counter(r["parts"][p]["reading"] for r in hm if r["action"] == a and r["gate"] != "fail" and r["model"] not in COMPETENT_OUT and not (r["study"] == "Size series" and r["model"] == "qwen3-8b"))) for p in ("swapped_part", "aligned_part") for a in ("take", "put")}
-    (d / "factors.json").write_text(json.dumps({"factors": F, "saturation": sat, "rq2_items_competent_models": cnt, "history_mention_counts": rd, "cross_check": cross}, indent=0) + "\n")
+    # level (plan section 13): composition and counts of the cells behind the level table, and thirds by the other readout
+    sign = lambda q: "above" if q["ci95"][0] > 0 else "below" if q["ci95"][1] < 0 else "unclear"
+    lev = {}
+    L = [c for c in level_cells(C) if c["env"] == "ALFWorld"]
+    for nm, sel in (("all", lambda c: True), ("two-candidate", lambda c: c["readout"] == two), ("yes/no", lambda c: c["readout"] == yn), ("without RQ2's determined successes", lambda c: not (c["study"] == "RQ2 items" and c["outcome"] == "success"))):
+        for b, hi in (("below 0.5", False), ("0.5 and above", True)):
+            x = [c for c in L if sel(c) and (c["mean_prob"]["neutral"] >= .5) == hi]
+            lev[f"{nm} | {b}"] = {"n": len(x), "nats": dict(Counter(sign(c["nats"]["swapped_part"]) for c in x)), "prob": dict(Counter(sign(c["prob"]["swapped_part"]) for c in x)), "models": sorted({c["model"] for c in x}),
+                                 "composition": dict(Counter(f"{c['study']}, {c['subset']}, {c['outcome']}" for c in x))}
+    thirds = {}
+    for t in ("neutral score on the other readout: lowest third", "middle third", "highest third"):
+        x = [c for c in C if c["role"] == "strata" and c["subset"] == t and c["study"] in ("RQ2 items", "Size series", "Families") and c["model"] not in COMPETENT_OUT and not (c["study"] == "Size series" and c["model"] == "qwen3-8b")]
+        thirds[t] = {"n": len(x), **dict(Counter(sign(c["nats"]["swapped_part"]) for c in x))}
+    xr = {}
+    for x in M["cross_reference"]:
+        for how in ("measured_against_the_other", "measured_against_the_same"):
+            for sc in ("nats", "prob"):
+                xr.setdefault(f"{x['level']} | {x['population']} | sorted on {x['sorted_on']} | {how} | {sc}", Counter())[sign(x[how][sc]["swapped_part"])] += 1
+    rep = json.loads((d / "reproduction.json").read_text())["checks"]
+    cover = {"checks": len(rep), "checks_that_use_a_neutral_or_no_task_prompt": sum("neutral" in r_["study"] or "blind" in r_["study"] or "arm mean yn_absent" in r_["study"] for r_ in rep), "cells_by_basis": dict(Counter(c["reproduced_via"] for c in C)), "n_cells": len(C)}
+    (d / "factors.json").write_text(json.dumps({"factors": F, "saturation": sat, "rq2_items_competent_models": cnt, "history_mention_counts": rd, "level": lev, "rq2_thirds_by_other_readout": thirds, "cross_reference_counts": {k: dict(v) for k, v in xr.items()}, "reproduction_coverage": cover, "cross_check": cross}, indent=0) + "\n")
     for f in F:
         print(f"{f['comparison']:30.30s} | {f['scope'][:50]:50s} | {f['first']} vs {f['second']} | pairs {f['n_pairs']}, up/down switch {f['n_switch']}, group changed {f['n_group_changed']} | {f['group_moves']}")
+    for f in F:
+        print("   ", f["comparison"][:22], "|", f["scope"][:30], "| down", f["n_toward_down"], "up", f["n_toward_up"], "disjoint", f["n_swapped_part_intervals_disjoint"], "gate failed", f["n_with_a_failed_gate"], "exact label", f["n_exact_label_changed"], "of", f["n_pairs"])
+    print(json.dumps(lev, indent=0)); print(thirds); [print(k, dict(v)) for k, v in sorted(xr.items())]; print(cover)
     print("saturation: cells", len(sat), "switch in mid-range", sum(s["switch"] for s in sat)); [print("   ", s) for s in sat if s["switch"]]
     print(json.dumps(cnt, indent=0)[:1500]); print(rd); print("cross-check", sum(c["agree"] for c in cross), "of", len(cross)); print([c for c in cross if not c["agree"]])
 

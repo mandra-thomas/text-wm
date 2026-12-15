@@ -4,9 +4,11 @@
 """
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
 D, NOTE = Path("notes/research/neutral_split_analysis"), Path("notes/research/neutral_split_results.md")
 M = json.loads((D / "metrics.json").read_text())
 F = json.loads((D / "factors.json").read_text())
@@ -103,29 +105,49 @@ t = ["| Data set | Model | Items | Neutral task minus no task, nats | Probabilit
 for x in M["reference_lines"]:
     t.append(f"| {x['study']} ({x['format']}) | {NAME[x['model']]} | {x['outcome']} (n = {x['n_items']}) | {b(x['neutral_minus_no_task_nats'])} | {x['mean_prob']['neutral task']:.3f} | {x['mean_prob']['no task']:.3f} |")
 out["references"] = "\n".join(t)
-t = ["| What changes | Where | Pairs of cells | Same group | One step (up or down to mixed) | Full switch |", "|---|---|---|---|---|---|"]
+t = ["| What changes | Where | Pairs | Same group | Toward down | Toward up | Full switch | Swapped-part intervals disjoint | Pairs with a failed gate |", "|" + "---|" * 9]
 for f in F["factors"]:
     if not f["n_pairs"]:
         continue
-    same = f["n_pairs"] - f["n_group_changed"]
-    val = lambda v: {"mfail": "matched"}.get(v[0], v[0])
-    t.append(f"| {f['comparison'].capitalize()}: {val(f['first'])} against {val(f['second'])} | {f['scope']} | {f['n_pairs']} | {same} | {f['n_group_changed'] - f['n_switch']} | {f['n_switch']} |")
+    t.append(f"| {f['comparison'].capitalize()}: {f['first'][0]} against {f['second'][0]} | {f['scope']} | {f['n_pairs']} | {f['n_pairs'] - f['n_group_changed']} | {f['n_toward_down']} | {f['n_toward_up']} | {f['n_switch']} | {f['n_swapped_part_intervals_disjoint']} | {f['n_with_a_failed_gate']} |")
 out["factors"] = "\n".join(t)
-# neutral level, chat format, main and item-type cells, gate not failed, no repeated score sets
-skip = {"qwen3-0.6b", "qwen3-1.7b", "llama3.2-1b"}
-cells = [c for c in C if c["format"] == "chat" and c["role"] in ("main", "item type") and c["study"] != "X2N" and c["gate"] != "fail" and not (c["study"] == "Size series" and (c["model"] in skip or c["model"] == "qwen3-8b")) and c["subset"] not in ("step 0", "later steps")]
-bins = (("below 0.05", 0, .05), ("0.05 to 0.5", .05, .5), ("0.5 to 0.95", .5, .95), ("0.95 and above", .95, 1.01))
-t = ["| Neutral probability | ALFWorld | TextWorld | Synthetic houses | TextCraft | tau-bench |", "|---|---|---|---|---|---|"]
-lev = {}
-for nm, lo, hi in bins:
-    r_ = [nm]
-    for e in ("ALFWorld", "TextWorld", "Synthetic house", "TextCraft", "tau-bench retail"):
-        x = [c for c in cells if c["env"] == e and lo <= c["mean_prob"]["neutral"] < hi]
-        up = sum(c["nats"]["swapped_part"]["ci95"][0] > 0 for c in x)
-        dn = sum(c["nats"]["swapped_part"]["ci95"][1] < 0 for c in x)
-        r_.append(f"{up} above, {dn} below, of {len(x)}" if x else "none")
-    t.append("| " + " | ".join(r_) + " |")
+from neutral_split_factors import level_cells  # noqa: E402
+
+cells = level_cells(C)
+sg = lambda q: "above" if q["ci95"][0] > 0 else "below" if q["ci95"][1] < 0 else "unclear"
+t = ["| Environment | Readout | Neutral probability below 0.5 | Neutral probability 0.5 or above |", "|---|---|---|---|"]
+for e, lab in (("ALFWorld", "ALFWorld"), ("TextWorld", "TextWorld"), ("Synthetic house", "Synthetic houses"), ("TextCraft", "TextCraft"), ("tau-bench retail", "tau-bench")):
+    for rd, rl in (("two", "reply"), ("yes", "yes/no")):
+        x = [c for c in cells if c["env"] == e and c["readout"].startswith("yes") == (rd == "yes")]
+        if not x:
+            continue
+        r_ = []
+        for hi in (False, True):
+            y = Counter(sg(c["nats"]["swapped_part"]) for c in x if (c["mean_prob"]["neutral"] >= .5) == hi)
+            r_.append(f"{y['above']} above, {y['below']} below, of {sum(y.values())}" if y else "none")
+        t.append(f"| {lab} | {rl} | {r_[0]} | {r_[1]} |")
 out["level"] = "\n".join(t)
+t = ["| Level on the sorting line | Candidates | Sorted on | Groups | Above 0 | Below 0 | Unclear | Below 0 without the correction |", "|" + "---|" * 8]
+X = F["cross_reference_counts"]
+for lev in ("0.5 and above", "below 0.5"):
+    for pop in ("failures on the task's object", "all other candidates", "all candidates"):
+        for so in ("neutral task", "no task"):
+            o, m_ = (X[f"{lev} | {pop} | sorted on {so} | measured_against_the_{h} | nats"] for h in ("other", "same"))
+            t.append(f"| {lev} | {pop + (' (Stage 1b)' if pop == 'all candidates' else '')} | {so} | {sum(o.values())} | {o.get('above', 0)} | {o.get('below', 0)} | {o.get('unclear', 0)} | {m_.get('below', 0)} |")
+out["cross"] = "\n".join(t)
+S_ = {(x["study"], x["model"], x["format"], x["cell"], x["quantity"]): x for x in M["answer_shift"]}
+t = ["| Items | Model | Line | Success question | Content | Answer shift |", "|---|---|---|---|---|---|"]
+for st, m, fm, ce, nm in (("E", "qwen3-8b", "chat", "settled failures, later steps", "RQ2 failures, later steps (with the block)"), ("E", "qwen3-8b", "plain", "settled failures, later steps", "RQ2 failures, later steps (plain text)"), ("E", "llama3.1-8b", "chat", "settled failures, later steps", "RQ2 failures, later steps"),
+                          ("E", "qwen3-8b", "chat", "settled failures, step 0", "RQ2 failures, step 0 (with the block)"), ("E", "qwen3-8b", "plain", "settled failures, step 0", "RQ2 failures, step 0 (plain text)"), ("E", "llama3.1-8b", "chat", "settled failures, step 0", "RQ2 failures, step 0"),
+                          *[("LS", m, "chat", "open, task announced random", "LS, open, task announced random") for m in ("qwen3-8b", "llama3.1-8b", "mistral-7b-v0.3", "olmo2-7b-instruct", "qwen3.5-9b", "qwen3.8-27b", "gemma4-31b-it")]):
+    for p_, pn in (("aligned_part", "aligned"), ("swapped_part", "swapped")):
+        t.append(f"| {nm} | {NAME[m]} | {pn} | " + " | ".join(b(S_[(st, m, fm, ce, q)][p_]) for q in ("success question", "content", "answer shift")) + " |")
+out["shift"] = "\n".join(t)
+t = []
+for m in ("qwen3-8b", "llama3.1-8b", "llama3.2-3b", "mistral-7b-v0.3", "gemma2-9b-it"):
+    for n in ("explore the room", "no task line"):
+        t.append(row([NAME[m], n], get(study="Stage 1a candidates", model=m, neutral_line=n, subset="action on the goal object, generated", outcome="failure")))
+out["stage1a"] = table(["Model", "Reference line"], t)
 t = ["| Part and prediction | Action | Consistent | Explained by level | Not shown | Opposite |", "|---|---|---|---|---|---|"]
 for k, nm in (("swapped_part", "Swapped line falls further"), ("aligned_part", "Aligned line lifts less")):
     for a in ("take", "put"):

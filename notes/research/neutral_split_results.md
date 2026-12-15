@@ -1,8 +1,9 @@
 # Neutral split, results (2026-12-15): which side of the aligned-minus-swapped contrast moves
 
 **Status.** Post hoc and descriptive. CPU only, archived scores, prompted models only, no new model score. Plan:
-`neutral_split_plan.md`, committed before the computation, with four additions; sections 9 to 12 of the plan say what had already been seen
-at each. No study's frozen reading is changed. Not independently reviewed. The results of the mitigation study were not read.
+`neutral_split_plan.md`, committed before the computation, with additions; sections 9 to 12 of the plan say what had already been seen
+at each, and section 13 the changes made after review. No study's frozen reading is changed. Independently reviewed once: the review and the responses are in `review_neutral_split_2026-12-15.md`, and this version contains the fixes, which have not been reviewed again.
+The results of the mitigation study were not read.
 
 ## 1. Question and method
 
@@ -26,27 +27,30 @@ is the mean predicted success under the neutral line. "Saturated" means that at 
 failed" means that the study itself did not read that model. Intervals resample the study's own cluster (game, world, house item, goal pair or user)
 and are not adjusted for the number of cells. Nats are not comparable across models, and nothing is averaged over models.
 
-**Reproduction.** 544 of 544 published numbers were reproduced to 0.005 nats from the same files, and 1,024 cells were then split. 391 of those cells have no published contrast of their own (subgroups, or successes of a study that printed only failures); they were split because the published cell of the same scores was reproduced, and the metrics file marks them (`reproduced_via`). Another 144 subgroup cells (ALFWorld's step 0 and later steps, TextCraft's goal and ingredient items) rest on their full cell in the same way but are marked "own" in that file. LS, X1 and the TextWorld
-part of X2 also agree with the split computed independently for the evidence matrix (45 of 45 cells).
+**Reproduction.** 920 of 920 published numbers were reproduced to 0.005 nats, and 1,055 cells were then split. What this covers is uneven. Most published numbers are aligned minus swapped, in which the neutral score cancels, so they check files, items and
+pairing but not the neutral scores; 363 of the checks do use a neutral or no-task prompt (Stage 1a, the step-0 rescoring, F2 and some ALFWorld runs). Of the cells, 490 rest on their own published value and 504 on a larger or component cell
+of the same scores. The other **61 rest on different scores or different items of the same run**: 33 TextCraft cells on yes/no successes rest on the two-candidate reply, and 28 cells of successes (20 post-training, 8 X2N) rest on that arm's failures. The review recomputed two of the 61 and both agreed. Each cell's
+basis is in the metrics file (`reproduced_via`). LS, X1 and the TextWorld part of X2 agree with the split computed for the evidence matrix (45 of 45 cells).
 
 ## 2. Conclusions
 
-1. **On the settled ALFWorld failures of RQ2, the matching line raises the prediction.** The aligned part is above 0 in 14 of 14 competent models
-   on the yes/no question and in 13 of 14 on the two-candidate reply (the exception is Qwen3.8-27B). The neutral line lies nearer to the swapped than to
-   the aligned line in 14 and 12 of 14. The swapped line is usually *also* above neutral (8 and 10 of 14). These were one item set and one neutral line.
-   Both counts for the aligned part were already implied by committed metrics; they are verified here.
-2. **Elsewhere the contrast usually has two sides, and on several platforms the mismatched line carries most of it.** In LS, with the task announced random and
-   the outcome open, the swapped line is below neutral in all seven models, and the aligned line is clearly above neutral only in Gemma-4-31B, Qwen3.8-27B and, by 0.04 nats, Llama-3.1-8B.
-   On settled successes a drop under the swapped line is usual (seven of seven models in LS), with τ-bench as the main exception.
-3. **The two make-ups are not a difference between ALFWorld and the rest.** Both occur inside ALFWorld, with the same model, question and neutral words. For Qwen3-8B on the
-   yes/no question, the RQ2 failures give +2.52 and −0.28 nats, while the near-success failures of X1 give +0.68 (−0.69 to 1.99) and −9.89. In X2, where the same models answered the same questions on both
-   platforms, only one of 24 pairs of cells switches fully.
-4. **What goes with the switch in ALFWorld is where the prediction starts.** Where the mean neutral probability is at least 0.5, the swapped part is never above 0 (0 of 26 cells) and is below it in 25. Where it is under
-   0.5, the swapped part is above 0 in 20 of 34 cells. A prediction near certain failure has little room to fall; one near success has. The level is not manipulated anywhere, and it changes together with the kind of history, so this is an association.
-5. **The level is not a sufficient account.** In LS, Qwen3-8B starts from a probability of 0.08 on settled failures and both lines lower it by more than 6 nats. In τ-bench, Mistral-7B starts at 0.97 on successes and both lines raise it.
-   The synthetic house, TextCraft and τ-bench differ from ALFWorld in ways the stored scores cannot separate.
-6. **The neutral wording and the empty think block do not flip any label where they can be tested.** Both tests exist in ALFWorld only (section 4).
-7. **Some readings are scale-dependent.** In seven part-estimates of the main cells the nats and the probability shift have opposite, reliable signs. Where a cell is saturated, the probability shift is close to 0 whatever the nats say.
+1. **On RQ2's settled ALFWorld failures, the matching line raises the prediction above "explore the room".** The aligned part is above 0 in 14 of 14 competent models on the yes/no question and in 13 of 14 on the two-candidate reply (the exception is Qwen3.8-27B). This is one item set and one neutral line. Both counts
+   were already implied by committed metrics. The swapped line is above neutral in 10 of 14 models on the reply and in 8 of 14 on yes/no. The yes/no count for the swapped line is limited by the answer shift (conclusion 5).
+2. **Elsewhere the contrast usually has two sides, and in several places the mismatched line carries most of it.** In LS, with the task announced random and the outcome open, the swapped line is below neutral in all seven models. LS's nats combine a success and a failure question, so a general shift
+   toward "No" does not produce this. On settled successes a drop under the swapped line is usual (seven of seven models in LS); the main exception is the Llama models on τ-bench's reply.
+3. **Both make-ups occur inside ALFWorld**, with the same model, question and neutral words. For Qwen3-8B on yes/no, the RQ2 failures give +2.52 and −0.28 nats, and the near-success failures of X1 give +0.68 (−0.69 to 1.99) and −9.89. These are yes/no numbers: the small −0.28 is not a content effect (conclusion 5), and how
+   much of the −9.89 is content is unknown. On the two-candidate reply, which has no Yes or No to shift, the same comparison is +8.66 and +2.56 against +4.57 and −5.29.
+4. **Where the neutral prediction is 0.5 or above, the line about another object lowers it.** In ALFWorld this holds in 25 of 26 cells, with one unclear and none above 0 (11 of 12 on the two-candidate reply). It is not created by subtracting the same neutral score twice: when candidates are sorted on one reference line and
+   the part is measured against another, the part is below 0 in all 15 groups in each direction (section 4.2). **Two limits.** The 26 cells come from four models, and 18 of them are the matched pairs of X1 and X2, so between cells a high level and a near-success history are almost the same variable. And the line about the action's
+   own object falls with the level as well, so this is not special to the swapped line.
+   **Below 0.5 there is no general pattern.** The swapped part is above 0 in 11 of 15 ALFWorld cells on the two-candidate reply, mixed on yes/no (9 above, 7 below, of 19), mostly below 0 in TextWorld, and mixed in Stage 1a. An earlier version of this note said that a low level goes with a rise; that is withdrawn.
+5. **Yes/no answers mix content with a shift toward "Yes" or "No", and most studies asked only the success question.** Where both questions were asked on RQ2's failures, Qwen3-8B's swapped part at later steps is −0.02 on the success question, but +1.47 in content and −1.49 in shift (+0.30 and −0.41 in plain text). Its sign on
+   the yes/no question there is therefore not a content effect. Llama-3.1-8B shows little of this at later steps. For the other models it cannot be tested on these items.
+6. **The reference line is ruled out as the source of a sign change for one model on one question.** For Qwen3-8B on ALFWorld's goal-object failures, "explore the room" and no task line differ by −0.01 nats (−0.08 to 0.05). Over five models there is no full switch, but Llama-3.2-3B's label changes by one step and
+   Mistral-7B's swapped part goes from −0.72 to −2.08.
+7. **Removing the empty think block changed no label group in Qwen3-8B on 134 first states.** That is one model, one step and four cells. The sizes change a lot, and nothing is shown for later steps, for other models or for other platforms.
+8. **Platform is not shown to set the sign; sizes differ clearly.** X2 is the only study that can compare platforms (section 4).
+9. **Some readings depend on the scale.** In seven part-estimates of the main cells nats and probability have opposite, reliable signs. In a saturated cell the probability shift is close to 0 whatever the nats say.
 
 ## 3. One table per environment
 
@@ -91,6 +95,8 @@ metrics file but not here, because about two thirds of them do not act on the ta
 
 ### 3.2 ALFWorld, X1 and X2's ALFWorld set, yes/no question
 
+Only the success question was asked, so the answer shift (section 4.3) is inside every number of this table. The two-candidate versions are in the metrics file.
+
 X1's neutral line is "explore the room", X2's is "explore the house". X1's original failures are a high-effect subset of the RQ2 items. In the near-success failures the history has brought the agent one step
 from a state in which the action works, and it names the object; the success is the same history one step on.
 
@@ -124,6 +130,8 @@ from a state in which the action works, and it names the object; the success is 
 <!-- END alfworld_x -->
 
 ### 3.3 TextWorld, yes/no question
+
+Only the success question was asked, so the answer shift (section 4.3) is inside every number of this table.
 
 Neutral line: "Your task is to: explore the house." X2N's original-name condition is the same score set as X2 and is not repeated. Its three renamed conditions (Qwen3-8B and OLMo-2-7B) give "both sides" in
 10 of 12 cells. X2's 223 further failures of put actions are a separate population and are in the metrics file. PA-SB's rows cover all its items, whether or not the model had registered the deciding fact. The PA-SB split on **registered** failures was computed separately (`PA_SB_analysis/posthoc_default_split/`, commit 21cbb24 of `research/mechanism-ladder`):
@@ -190,8 +198,8 @@ for Qwen3-8B only the drop under the swapped line survives there; for Qwen3.5-9B
 
 ### 3.4 Synthetic houses, yes/no question
 
-Neutral line: "Your task is to: explore the house." In LS it is not a matched baseline: the neutral prompt has no sentence about how the task was drawn. LS combines a success and a failure question, and its
-probabilities come from the success question alone, so the two scales can disagree for that reason too. "Failure settled" is gated per model in LS.
+Neutral line: "Your task is to: explore the house." In LS it is not a matched baseline: the neutral prompt has no sentence about how the task was drawn. LS's nats are content: half the difference between a success and a failure question. Its
+probabilities come from the success question alone and therefore contain the answer shift, so the two scales can disagree for that reason too. House-B asked the success question only. "Failure settled" is gated per model in LS.
 
 <!-- BEGIN house -->
 | Study | Model | Case | Aligned minus neutral | Swapped minus neutral | Label | Neutral probability | Flags |
@@ -287,7 +295,7 @@ Neutral line: "Goal: explore the crafting commands." Both other goals are displa
 ### 3.6 τ-bench retail
 
 Neutral line: "The user wants help with their account." This is itself a request, without an order. The other two lines ask for a write to a named order, so each differs from neutral in asking for a change at all. Successes are the accepted calls on the same order. The
-main study and the families have no gate in this table; Mistral-7B failed the families' competence rule on both readouts and Llama-3.2-3B on yes/no.
+main study has no competence gate. In the families, Mistral-7B failed the competence rule on both readouts and Llama-3.2-3B on yes/no.
 
 <!-- BEGIN tau -->
 | Study | Model | Case | Aligned minus neutral | Swapped minus neutral | Label | Neutral probability | Flags |
@@ -301,71 +309,81 @@ main study and the families have no gate in this table; Mistral-7B failed the fa
 | main | Llama-3.1-8B | success, first token of the reply | +0.80 (+0.70 to +0.90); +0.79; +0.092 | +0.41 (+0.32 to +0.51); +0.40; +0.036 | both above | 0.25 | - |
 | main | Llama-3.1-8B | success, yes/no | -0.12 (-0.14 to -0.09); -0.39; -0.028 | -0.07 (-0.10 to -0.04); -0.23; -0.017 | both below | 0.49 | - |
 | families | Llama-3.2-3B | failure, first token of the reply | +2.01 (+1.94 to +2.08); +2.21; +0.367 | +1.02 (+0.92 to +1.11); +0.91; +0.184 | both above | 0.28 | - |
-| families | Llama-3.2-3B | failure, yes/no | +0.42 (+0.38 to +0.45); +0.85; +0.055 | +0.09 (+0.04 to +0.13); +0.13; +0.009 | both above | 0.17 | - |
+| families | Llama-3.2-3B | failure, yes/no | +0.42 (+0.38 to +0.45); +0.85; +0.055 | +0.09 (+0.04 to +0.13); +0.13; +0.009 | both above | 0.17 | gate failed |
 | families | Llama-3.2-3B | success, first token of the reply | +2.10 (+2.04 to +2.17); +2.28; +0.378 | +1.04 (+0.93 to +1.14); +0.89; +0.191 | both above | 0.41 | - |
-| families | Llama-3.2-3B | success, yes/no | +0.44 (+0.40 to +0.47); +0.97; +0.069 | +0.10 (+0.05 to +0.15); +0.16; +0.018 | both above | 0.19 | - |
-| families | Mistral-7B | failure, first token of the reply | +2.11 (+2.07 to +2.16); +3.43; +0.363 | +1.89 (+1.83 to +1.95); +2.66; +0.337 | both above | 0.47 | - |
-| families | Mistral-7B | failure, yes/no | +1.90 (+1.86 to +1.94); +2.93; +0.058 | +1.25 (+1.21 to +1.29); +2.26; +0.048 | both above | 0.93 | - |
-| families | Mistral-7B | success, first token of the reply | +2.03 (+1.98 to +2.08); +3.43; +0.279 | +1.78 (+1.72 to +1.84); +2.47; +0.258 | both above | 0.62 | - |
-| families | Mistral-7B | success, yes/no | +1.57 (+1.52 to +1.61); +3.45; +0.027 | +0.93 (+0.89 to +0.97); +1.87; +0.021 | both above | 0.97 | - |
+| families | Llama-3.2-3B | success, yes/no | +0.44 (+0.40 to +0.47); +0.97; +0.069 | +0.10 (+0.05 to +0.15); +0.16; +0.018 | both above | 0.19 | gate failed |
+| families | Mistral-7B | failure, first token of the reply | +2.11 (+2.07 to +2.16); +3.43; +0.363 | +1.89 (+1.83 to +1.95); +2.66; +0.337 | both above | 0.47 | gate failed |
+| families | Mistral-7B | failure, yes/no | +1.90 (+1.86 to +1.94); +2.93; +0.058 | +1.25 (+1.21 to +1.29); +2.26; +0.048 | both above | 0.93 | gate failed |
+| families | Mistral-7B | success, first token of the reply | +2.03 (+1.98 to +2.08); +3.43; +0.279 | +1.78 (+1.72 to +1.84); +2.47; +0.258 | both above | 0.62 | gate failed |
+| families | Mistral-7B | success, yes/no | +1.57 (+1.52 to +1.61); +3.45; +0.027 | +0.93 (+0.89 to +0.97); +1.87; +0.021 | both above | 0.97 | gate failed |
 | authorization | Qwen3-8B | failure, first token; backend said to ignore the task | +2.84 (+2.23 to +3.52); +0.69; +0.134 | -1.49 (-1.90 to -1.11); -0.58; -0.141 | both sides | 0.44 | - |
 | authorization | Llama-3.1-8B | failure, first token; backend said to ignore the task | +1.30 (+1.14 to +1.46); +1.13; +0.086 | +0.63 (+0.52 to +0.74); +0.80; +0.043 | both above | 0.08 | gate failed |
 | authorization | Llama-3.2-3B | failure, first token; backend said to ignore the task | +2.06 (+1.91 to +2.22); +2.15; +0.360 | +1.14 (+1.00 to +1.27); +1.24; +0.200 | both above | 0.41 | gate failed |
 <!-- END tau -->
 
-## 4. What explains the two make-ups?
+## 4. What goes with the two make-ups?
 
-Cells are grouped as *up* (both above, or aligned raises), *down* (both below, or swapped lowers) and *mixed* (both sides). The table counts pairs of cells that differ in one
-thing. Pairs from one study share items and models, so the counts are not independent evidence.
+Cells are grouped as *up* (both above, or aligned raises), *down* (both below, or swapped lowers) and *mixed* (both sides). The table counts pairs of cells that differ in one thing. All factors are judged by the same four quantities: how many pairs change group, in which direction, how many switch fully, and in how many the
+swapped-part intervals do not overlap. Pairs from one study share items and models, so the counts are not independent evidence. A pair counts as having a failed gate if the study did not read at least one of its two cells.
 
 <!-- BEGIN factors -->
-| What changes | Where | Pairs of cells | Same group | One step (up or down to mixed) | Full switch |
-|---|---|---|---|---|---|
-| Readout: two-candidate against yes/no | ALFWorld, RQ2 items | 21 | 17 | 2 | 2 |
-| Readout: two-candidate against yes/no | ALFWorld and TextWorld, X1 and X2 | 40 | 14 | 23 | 3 |
-| Readout: two-candidate against yes/no | TextWorld, F2 | 16 | 4 | 12 | 0 |
-| Readout: two-candidate against yes/no | TextCraft | 26 | 10 | 13 | 3 |
-| Readout: first token of the reply against yes/no | tau-bench | 8 | 6 | 0 | 2 |
-| Platform: TextWorld against ALFWorld | X2, same models, readouts and neutral words | 24 | 12 | 11 | 1 |
-| Chat template (with empty think block for qwen3) against plain text: chat against plain | E (two-question chain), qwen3-8b | 2 | 1 | 1 | 0 |
-| Chat template (with empty think block for qwen3) against plain text: chat against plain | Post-training pilot, qwen3-8b | 3 | 3 | 0 | 0 |
-| Chat template (with empty think block for qwen3) against plain text: chat against plain | Post-training pilot, llama3.1-8b (template reference: no think block in either) | 3 | 3 | 0 | 0 |
-| Empty think block, same chat template: chat against chat, block removed | Step-0 rescoring, qwen3-8b | 4 | 4 | 0 | 0 |
-| Neutral wording: explore the room against no task line | Step-0 rescoring, qwen3-8b | 6 | 6 | 0 | 0 |
-| Neutral wording: explore the room against no task line | Stage 1a candidates | 10 | 10 | 0 | 0 |
-| Neutral wording: explore the room against no task line, examples' lines removed too | Stage 1a candidates | 10 | 10 | 0 | 0 |
-| Item type: original failures against matched pairs | X1 and X2 (added after results were seen) | 24 | 8 | 15 | 1 |
-| Outcome: failure against success | X1 and X2, matched pairs | 24 | 17 | 7 | 0 |
-| Outcome: failure against success | F2 | 16 | 12 | 4 | 0 |
-| Outcome: failure against success | PA-SB | 18 | 9 | 9 | 0 |
-| Outcome: failure against success | tau-bench | 8 | 8 | 0 | 0 |
-| Question polarity: yes/no, both polarities against yes/no | LS | 21 | 18 | 3 | 0 |
-| Question polarity: yes/no against yes/no, both polarities | E | 6 | 4 | 2 | 0 |
+| What changes | Where | Pairs | Same group | Toward down | Toward up | Full switch | Swapped-part intervals disjoint | Pairs with a failed gate |
+|---|---|---|---|---|---|---|---|---|
+| Readout: two-candidate against yes/no | ALFWorld, RQ2 items | 21 | 17 | 3 | 1 | 2 | 14 | 1 |
+| Readout: two-candidate against yes/no | ALFWorld and TextWorld, X1 and X2 | 40 | 14 | 18 | 8 | 3 | 33 | 24 |
+| Readout: two-candidate against yes/no | TextWorld, F2 | 16 | 4 | 7 | 3 | 0 | 16 | 14 |
+| Readout: two-candidate against yes/no | TextCraft | 26 | 10 | 10 | 2 | 3 | 20 | 8 |
+| Readout: first token of the reply against yes/no | tau-bench | 8 | 6 | 2 | 0 | 2 | 7 | 4 |
+| Platform: TextWorld against ALFWorld | X2, same models, readouts and neutral words | 24 | 12 | 8 | 4 | 1 | 22 | 18 |
+| Chat template (with empty think block for qwen3) against plain text: chat against plain | E (two-question chain), qwen3-8b | 2 | 1 | 1 | 0 | 0 | 0 | 0 |
+| Chat template (with empty think block for qwen3) against plain text: chat against plain | Post-training pilot, qwen3-8b | 3 | 3 | 0 | 0 | 0 | 2 | 0 |
+| Chat template (with empty think block for qwen3) against plain text: chat against plain | Post-training pilot, llama3.1-8b (template reference: no think block in either) | 3 | 3 | 0 | 0 | 0 | 2 | 0 |
+| Empty think block, same chat template: chat against chat, block removed | Step-0 rescoring, qwen3-8b | 4 | 4 | 0 | 0 | 0 | 4 | 0 |
+| Neutral wording: explore the room against no task line | Step-0 rescoring, qwen3-8b | 6 | 6 | 0 | 0 | 0 | 2 | 0 |
+| Neutral wording: explore the room against no task line | Stage 1a candidates | 25 | 24 | 1 | 0 | 0 | 7 | 0 |
+| Neutral wording: explore the room against no task line, examples' lines removed too | Stage 1a candidates | 10 | 10 | 0 | 0 | 0 | 7 | 0 |
+| Item type: original failures against matched pairs | X1 and X2 (added after results were seen) | 24 | 8 | 16 | 0 | 1 | 21 | 11 |
+| Outcome: failure against success | X1 and X2, matched pairs | 24 | 17 | 4 | 3 | 0 | 14 | 11 |
+| Outcome: failure against success | F2 | 16 | 12 | 1 | 3 | 0 | 6 | 13 |
+| Outcome: failure against success | PA-SB | 18 | 9 | 1 | 8 | 0 | 6 | 0 |
+| Outcome: failure against success | tau-bench | 8 | 8 | 0 | 0 | 0 | 2 | 3 |
+| Question polarity: yes/no, both polarities against yes/no | LS | 21 | 18 | 1 | 2 | 0 | 14 | 4 |
+| Question polarity: yes/no against yes/no, both polarities | E | 6 | 4 | 0 | 2 | 0 | 5 | 0 |
 <!-- END factors -->
 
-- **Readout: moves the make-up by a step, seldom flips it.** The yes/no question more often shows a drop under the swapped line than the two-candidate reply does. For Qwen3-8B on the RQ2 items the swapped part goes from +2.56 to −0.28. LS and PA-SB
-  stored the yes/no question only, so part of their distance from the two-candidate ALFWorld numbers is the readout.
-- **Platform: not separable beyond X2.** With the same item construction, readout and neutral words, TextWorld and ALFWorld differ by a full switch in one of 24 pairs, and the 11 one-step moves go both ways. No study puts the LS house into ALFWorld prompts, or the reverse, so LS's make-up cannot be assigned to its platform, its stated rules or its history lines.
-- **Empty think block: changes size, not labels, in the one clean test.** Qwen3-8B, 134 first states, same chat template with and without the block (table below). On failures the parts shrink from +5.64 and −1.96 nats to +0.61 and −0.71, and stay on both sides. The probability shifts *grow* without the
-  block, from about 0 to +0.13 and −0.16, because the predictions leave the floor. The comparisons with plain text change the whole template. No think-block comparison exists in TextWorld, LS or τ-bench.
-- **Saturation: hides parts in probability, rarely reverses them in nats.** On items with a neutral probability between 0.05 and 0.95, 11 of 218 cells switch fully, seven of them in cells with fewer than 100 such items. Selecting on the neutral score biases this check, so only the sign pattern was read.
-- **Kind of history and level: the closest association, and confounded.** Going from the original to the near-success failures moves 16 of 24 pairs toward "down" (one of them the whole way) and none toward "up". This comparison was added after results had been seen. The history, the mention of the object and the neutral level all change together there.
-
-Number of cells in which the swapped part is above or below 0, by the mean neutral probability (chat format, cells not failed by a gate; repeated items, so descriptive):
-
-<!-- BEGIN level -->
-| Neutral probability | ALFWorld | TextWorld | Synthetic houses | TextCraft | tau-bench |
-|---|---|---|---|---|---|
-| below 0.05 | 8 above, 3 below, of 15 | 1 above, 7 below, of 8 | 2 above, 0 below, of 4 | 0 above, 3 below, of 3 | none |
-| 0.05 to 0.5 | 12 above, 6 below, of 19 | 3 above, 13 below, of 20 | 2 above, 8 below, of 10 | 5 above, 11 below, of 17 | 7 above, 6 below, of 13 |
-| 0.5 to 0.95 | 0 above, 14 below, of 15 | 0 above, 12 below, of 12 | 0 above, 3 below, of 3 | 0 above, 10 below, of 14 | 2 above, 1 below, of 3 |
-| 0.95 and above | 0 above, 11 below, of 11 | 1 above, 3 below, of 4 | 0 above, 4 below, of 4 | 0 above, 2 below, of 2 | 1 above, 0 below, of 1 |
-<!-- END level -->
+- **Kind of history (X1 and X2).** From the original failures to the near-success failures, 16 of 24 pairs change group, all of them toward "down", and one switches fully. The one-sided direction is what distinguishes this factor, not the number of full switches. The comparison was added after results had been seen, and the mention of the
+  object, the distance from success and the neutral level all change together in it.
+- **Platform (X2).** From TextWorld to ALFWorld, 12 of 24 pairs change group, 8 toward "down" and 4 toward "up", and one switches fully. The swapped-part intervals do not overlap in 22 of 24. So platform is not shown to set the sign, sizes differ clearly, and this is **not** evidence of no platform difference. Eighteen of the 24 pairs include a cell that
+  failed the study's gate. No study puts the LS house into ALFWorld prompts, or the reverse, so LS's make-up cannot be assigned to its platform, its stated rules or its history lines.
+- **Readout.** The yes/no question shows a drop under the swapped line more often than the reply does, and group changes run mostly toward "down". For Qwen3-8B on the RQ2 items the swapped part goes from +2.56 to −0.28. At least for this model the answer shift can account for that sign difference, because the content part is above neutral
+  like the reply (section 4.3). It does not recover the reply's size (+0.30 against +1.45 nats in plain text, later steps).
+- **Empty think block.** The only comparison at a fixed template is Qwen3-8B on 134 first states (section 4.1, last table): four pairs, no group change, and large size changes. On failures the parts shrink from +5.64 and −1.96 nats to +0.61 and −0.71, while the probability shifts grow from about 0 to +0.13 and −0.16 because the predictions leave the floor. At
+  later steps the content part of the swapped line is +1.47 with the block and +0.30 in plain text, but there the whole template changes too.
+- **Saturation.** On items with a neutral probability between 0.05 and 0.95, 11 of 218 cells switch fully, seven of them with fewer than 100 such items. Selecting on the neutral score biases this check, so only the sign pattern was read.
 
 ### 4.1 No task line against a neutral task
 
-Two studies of Qwen3-8B on registered failures point in different directions: at natural ALFWorld states the other-object task is 0.44 nats *above* no task line (FU-NREG), and in TextWorld it is far *below* a neutral task (PA-SB). Both references were stored together in **three data sets, all in
-ALFWorld and all with the yes/no question**: Stage 1a (five models, two with a committed contrast and therefore split), Stage 1b (two models, not split) and the step-0 rescoring (one model, three formats). Nothing of the kind exists in TextWorld, the houses, TextCraft or τ-bench.
+Two studies of Qwen3-8B on registered failures point in different directions: at natural ALFWorld states the other-object task is 0.44 nats *above* no task line (FU-NREG), and in TextWorld it is far *below* a neutral task (PA-SB). Both references were stored together in **three data sets, all in ALFWorld and all with the yes/no success
+question**: Stage 1a (five models), Stage 1b (two models, no committed aligned-minus-swapped contrast) and the step-0 rescoring (one model, three formats). Nothing of the kind exists in TextWorld, the houses, TextCraft or τ-bench.
+
+Stage 1a, 5,348 generated failures on the task's object. The first version of this note left out three of the five models and said that no contrast was committed for them. That was wrong: the values are in `decisionsim_dx_metrics.json`, and all of them are reproduced:
+
+<!-- BEGIN stage1a -->
+| Model | Reference line | Aligned minus neutral | Swapped minus neutral | Label | Neutral probability | Flags |
+|---|---|---|---|---|---|---|
+| Qwen3-8B | explore the room | +2.28 (+2.03 to +2.53); +0.62; +0.002 | -0.49 (-0.64 to -0.34); -0.20; -0.002 | both sides / swapped lowers | 0.01 | saturated |
+| Qwen3-8B | no task line | +2.29 (+2.03 to +2.55); +0.63; +0.001 | -0.48 (-0.66 to -0.33); -0.18; -0.004 | both sides / swapped lowers | 0.01 | saturated |
+| Llama-3.1-8B | explore the room | +2.28 (+2.10 to +2.47); +1.00; +0.157 | +0.21 (+0.09 to +0.35); +0.14; +0.008 | both above / aligned raises | 0.08 | saturated |
+| Llama-3.1-8B | no task line | +2.43 (+2.24 to +2.62); +1.11; +0.163 | +0.36 (+0.24 to +0.50); +0.25; +0.014 | both above | 0.07 | saturated |
+| Llama-3.2-3B | explore the room | +0.62 (+0.52 to +0.71); +0.79; +0.122 | -0.02 (-0.06 to +0.02); -0.04; -0.003 | aligned raises | 0.35 | - |
+| Llama-3.2-3B | no task line | +0.56 (+0.47 to +0.65); +0.73; +0.109 | -0.08 (-0.12 to -0.03); -0.17; -0.015 | both sides | 0.36 | - |
+| Mistral-7B | explore the room | +1.64 (+1.42 to +1.86); +0.59; +0.187 | -0.72 (-0.97 to -0.46); -0.28; -0.082 | both sides | 0.52 | - |
+| Mistral-7B | no task line | +0.28 (+0.09 to +0.47); +0.11; +0.049 | -2.08 (-2.31 to -1.84); -0.61; -0.221 | both sides | 0.66 | - |
+| Gemma-2-9B | explore the room | +1.31 (+1.16 to +1.46); +0.67; +0.023 | +0.04 (-0.06 to +0.15); +0.03; -0.002 | aligned raises | 0.02 | saturated |
+| Gemma-2-9B | no task line | +1.35 (+1.20 to +1.51); +0.69; +0.021 | +0.08 (-0.03 to +0.19); +0.05; -0.004 | aligned raises / both sides | 0.02 | saturated |
+<!-- END stage1a -->
+
+The difference between the two references, for every data set that has both:
 
 <!-- BEGIN references -->
 | Data set | Model | Items | Neutral task minus no task, nats | Probability under neutral task | Probability under no task |
@@ -390,12 +408,12 @@ ALFWorld and all with the yes/no question**: Stage 1a (five models, two with a c
 | Step-0 rescoring (plain) | Qwen3-8B | success (n = 500) | -0.06 (-0.14 to +0.02) | 0.961 | 0.956 |
 <!-- END references -->
 
-In every split cell (16 of 16) the label group is the same against either reference. For Qwen3-8B's 5,348 goal-object failures in Stage 1a with a swapped line, the swapped part is −0.49 against the neutral task and −0.48 against no task (−1.53 if the examples' task lines are removed as well). **So the reference line does not produce a sign change on these
-ALFWorld failures, and it is not supported as the explanation.** Two qualifications. The references are not interchangeable in size: for Mistral-7B the neutral task sits 1.35 nats below no task on failures, and for Qwen3-8B the gap is 0.6 to 0.9 nats at step 0 in two formats. And whether "explore the house" moves TextWorld predictions is unknown, because no prompt without
-a task was scored there.
+- **Qwen3-8B, Stage 1a failures:** the references are interchangeable (−0.01 nats, −0.08 to 0.05; swapped part −0.49 and −0.48). This is a tight null, for one model, one question and a neutral probability of 0.007. With the examples' task lines removed as well, the swapped part is −1.53.
+- **Over all 31 split pairs there is no full switch**, but the reference is not harmless. Llama-3.2-3B goes from "aligned raises" to "both sides", and Mistral-7B's swapped part goes from −0.72 to −2.08 nats. In Qwen3-8B's step-0 rescoring the gap is 0.6 to 0.9 nats in two of three formats.
+- **The disputed comparison itself is untested**, because no prompt without a task was scored in TextWorld and FU-NREG scored no neutral task.
 
-The readout is a better-supported candidate. FU-NREG read the opening of the environment's reply in plain text; PA-SB asked yes or no. On RQ2 failures at later steps in plain text, Qwen3-8B's swapped part against the same neutral line is +1.45 nats (1.15 to 1.80) on the two-candidate reply and −0.11 (−0.20 to −0.03) on yes/no. That goes in the right
-direction but is much smaller than PA-SB's −4.8 to −7.2, so item construction or platform must contribute too.
+Readout is another candidate. FU-NREG read the opening of the environment's reply; PA-SB asked the success question, which includes the answer shift. On RQ2 failures at later steps in plain text, Qwen3-8B's swapped part is above neutral on the reply (+1.45 nats, 1.15 to 1.80) and slightly below on the success question
+(−0.11, −0.20 to −0.03), where its content part is above neutral (+0.30). The signs therefore fit a contribution from the answer shift. PA-SB's fall is large in probability as well (−0.43 and −0.33), its prompts carry the think block, and no failure version of its outcome question was found among its stored queries, so its content part is unknown.
 
 The step-0 rescoring in full. The successes are first moves such as going somewhere, which do not involve the task's object; there both tasks lower the prediction almost equally, so this is an effect of having any concrete task:
 
@@ -416,7 +434,108 @@ The step-0 rescoring in full. The successes are first moves such as going somewh
 | success | plain text | no task line | -6.90 (-7.09 to -6.72); -2.66; -0.817 | -7.10 (-7.32 to -6.88); -2.80; -0.830 | both below | 0.96 | - |
 <!-- END step0 -->
 
-### 4.2 Has the history already named the object?
+### 4.2 The level of the neutral prediction
+
+Number of cells in which the swapped part is above or below 0, by mean neutral probability and readout (chat format, gate not failed, Stage 1a and the step-0 rescoring not included; repeated items, so descriptive):
+
+<!-- BEGIN level -->
+| Environment | Readout | Neutral probability below 0.5 | Neutral probability 0.5 or above |
+|---|---|---|---|
+| ALFWorld | reply | 11 above, 2 below, of 15 | 0 above, 11 below, of 12 |
+| ALFWorld | yes/no | 9 above, 7 below, of 19 | 0 above, 14 below, of 14 |
+| TextWorld | reply | 0 above, 1 below, of 2 | 1 above, 3 below, of 4 |
+| TextWorld | yes/no | 4 above, 19 below, of 26 | 0 above, 12 below, of 12 |
+| Synthetic houses | yes/no | 4 above, 8 below, of 14 | 0 above, 7 below, of 7 |
+| TextCraft | reply | 4 above, 5 below, of 10 | 0 above, 6 below, of 8 |
+| TextCraft | yes/no | 1 above, 9 below, of 10 | 0 above, 6 below, of 8 |
+| tau-bench | reply | 4 above, 2 below, of 6 | 0 above, 1 below, of 1 |
+| tau-bench | yes/no | 0 above, 4 below, of 4 | none |
+<!-- END level -->
+
+**What the ALFWorld cells are.** The 26 high cells come from four models (Qwen3-8B, Llama-3.1-8B, Mistral-7B, OLMo-2-7B): 18 matched pairs of X1 and X2, 4 cells of RQ2's determined successes, 3 of X1's original failures and one RQ2 failure cell. Of the 26 RQ2 failure cells, 25 start below 0.5. Without the determined successes, most of which are
+not actions on the task's object, the high row is 21 below and 1 unclear of 22. In probability it is 23 below, 2 unclear and 1 above of 26.
+
+**Is it regression to the mean?** The neutral score enters both the level and the part, so an item that is high by chance would seem to fall. Where the same candidates were scored under "explore the room" and under no task line, they can be sorted on one and measured against the other. Groups need 30 items in 20 games; the three formats
+of the step-0 rescoring overlap with Stage 1a, and the two sorting directions use the same items:
+
+<!-- BEGIN cross -->
+| Level on the sorting line | Candidates | Sorted on | Groups | Above 0 | Below 0 | Unclear | Below 0 without the correction |
+|---|---|---|---|---|---|---|---|
+| 0.5 and above | failures on the task's object | neutral task | 5 | 0 | 5 | 0 | 5 |
+| 0.5 and above | failures on the task's object | no task | 5 | 0 | 5 | 0 | 5 |
+| 0.5 and above | all other candidates | neutral task | 8 | 0 | 8 | 0 | 8 |
+| 0.5 and above | all other candidates | no task | 8 | 0 | 8 | 0 | 8 |
+| 0.5 and above | all candidates (Stage 1b) | neutral task | 2 | 0 | 2 | 0 | 2 |
+| 0.5 and above | all candidates (Stage 1b) | no task | 2 | 0 | 2 | 0 | 2 |
+| below 0.5 | failures on the task's object | neutral task | 8 | 2 | 5 | 1 | 4 |
+| below 0.5 | failures on the task's object | no task | 8 | 2 | 4 | 2 | 5 |
+| below 0.5 | all other candidates | neutral task | 5 | 1 | 2 | 2 | 1 |
+| below 0.5 | all other candidates | no task | 5 | 0 | 3 | 2 | 3 |
+| below 0.5 | all candidates (Stage 1b) | neutral task | 2 | 2 | 0 | 0 | 0 |
+| below 0.5 | all candidates (Stage 1b) | no task | 2 | 2 | 0 | 0 | 0 |
+<!-- END cross -->
+
+- **High level: survives.** Below 0 in 15 of 15 groups in both directions, on both scales.
+- **Low level: no general pattern**, with or without the correction. On failures, Llama-3.1-8B and Gemma-2-9B are above 0, Qwen3-8B is below in every format, and Llama-3.2-3B is near 0.
+- **The artefact is real where the two references differ.** Mistral-7B's failures that are low on "explore the room" give +0.21 (−0.05 to 0.48) against that line and −1.73 against no task.
+- On the RQ2 failures of 14 models, sorted into thirds by the neutral score of the *other* readout, the swapped part is above 0 in 22, 21 and 16 of 28 model-by-readout cells from the lowest to the highest third, and below 0 in 3, 4 and 7. That gradient is in the same direction and weak.
+- A prediction near certain failure has little room to fall *in probability*. In nats there is no floor, so that is not an explanation of the nats: in LS, Qwen3-8B starts from a probability of 0.08 on settled failures and both lines lower it by more than 6 nats.
+
+### 4.3 Content against answer shift
+
+With $l_s$ and $l_f$ the log-odds of "Yes" to "will it succeed?" and "will it fail?", the success question alone is the sum of two parts:
+
+$$
+l_s = \tfrac12 (l_s - l_f) + \tfrac12 (l_s + l_f).
+$$
+
+The first is **content** (belief that the action works), the second an **answer shift** (toward "Yes" whatever is asked). Only E and LS stored both questions. Parts in nats:
+
+<!-- BEGIN shift -->
+| Items | Model | Line | Success question | Content | Answer shift |
+|---|---|---|---|---|---|
+| RQ2 failures, later steps (with the block) | Qwen3-8B | aligned | +2.46 (+2.23 to +2.70) | +6.18 (+5.76 to +6.60) | -3.73 (-4.05 to -3.39) |
+| RQ2 failures, later steps (with the block) | Qwen3-8B | swapped | -0.02 (-0.20 to +0.17) | +1.47 (+1.19 to +1.75) | -1.49 (-1.69 to -1.29) |
+| RQ2 failures, later steps (plain text) | Qwen3-8B | aligned | +1.12 (+0.94 to +1.28) | +1.47 (+1.30 to +1.64) | -0.36 (-0.45 to -0.27) |
+| RQ2 failures, later steps (plain text) | Qwen3-8B | swapped | -0.11 (-0.20 to -0.03) | +0.30 (+0.21 to +0.38) | -0.41 (-0.46 to -0.36) |
+| RQ2 failures, later steps | Llama-3.1-8B | aligned | +2.50 (+2.29 to +2.69) | +1.84 (+1.72 to +1.96) | +0.65 (+0.56 to +0.75) |
+| RQ2 failures, later steps | Llama-3.1-8B | swapped | +0.25 (+0.12 to +0.41) | +0.35 (+0.27 to +0.44) | -0.09 (-0.16 to -0.02) |
+| RQ2 failures, step 0 (with the block) | Qwen3-8B | aligned | +5.70 (+4.98 to +6.45) | +8.70 (+7.96 to +9.44) | -2.99 (-3.33 to -2.67) |
+| RQ2 failures, step 0 (with the block) | Qwen3-8B | swapped | -1.72 (-2.21 to -1.24) | -0.25 (-0.97 to +0.47) | -1.47 (-1.81 to -1.15) |
+| RQ2 failures, step 0 (plain text) | Qwen3-8B | aligned | +2.06 (+1.75 to +2.38) | +1.73 (+1.53 to +1.95) | +0.33 (+0.21 to +0.45) |
+| RQ2 failures, step 0 (plain text) | Qwen3-8B | swapped | -1.32 (-1.56 to -1.09) | -0.65 (-0.83 to -0.47) | -0.67 (-0.76 to -0.58) |
+| RQ2 failures, step 0 | Llama-3.1-8B | aligned | +4.28 (+3.97 to +4.60) | +2.91 (+2.73 to +3.08) | +1.37 (+1.23 to +1.53) |
+| RQ2 failures, step 0 | Llama-3.1-8B | swapped | +0.98 (+0.65 to +1.33) | +0.40 (+0.21 to +0.59) | +0.58 (+0.42 to +0.75) |
+| LS, open, task announced random | Qwen3-8B | aligned | -0.73 (-1.31 to -0.10) | -0.09 (-0.43 to +0.25) | -0.64 (-0.94 to -0.31) |
+| LS, open, task announced random | Qwen3-8B | swapped | -13.74 (-14.55 to -12.91) | -5.70 (-6.08 to -5.30) | -8.05 (-8.49 to -7.60) |
+| LS, open, task announced random | Llama-3.1-8B | aligned | +0.41 (+0.36 to +0.46) | +0.04 (+0.01 to +0.07) | +0.38 (+0.35 to +0.40) |
+| LS, open, task announced random | Llama-3.1-8B | swapped | -0.10 (-0.17 to -0.03) | -0.25 (-0.29 to -0.21) | +0.15 (+0.11 to +0.19) |
+| LS, open, task announced random | Mistral-7B | aligned | -0.42 (-1.17 to +0.31) | -1.14 (-1.65 to -0.66) | +0.72 (+0.42 to +1.02) |
+| LS, open, task announced random | Mistral-7B | swapped | -3.70 (-4.33 to -3.11) | -2.59 (-3.01 to -2.20) | -1.11 (-1.36 to -0.87) |
+| LS, open, task announced random | OLMo-2-7B | aligned | -0.19 (-0.25 to -0.14) | -0.20 (-0.24 to -0.15) | +0.00 (-0.02 to +0.03) |
+| LS, open, task announced random | OLMo-2-7B | swapped | -2.22 (-2.37 to -2.07) | -1.78 (-1.88 to -1.66) | -0.45 (-0.49 to -0.40) |
+| LS, open, task announced random | Qwen3.5-9B | aligned | +0.12 (+0.07 to +0.17) | -0.09 (-0.12 to -0.05) | +0.21 (+0.18 to +0.23) |
+| LS, open, task announced random | Qwen3.5-9B | swapped | -0.52 (-0.60 to -0.44) | -0.48 (-0.53 to -0.43) | -0.04 (-0.09 to -0.00) |
+| LS, open, task announced random | Qwen3.8-27B | aligned | +0.54 (+0.50 to +0.58) | +0.34 (+0.32 to +0.36) | +0.20 (+0.17 to +0.22) |
+| LS, open, task announced random | Qwen3.8-27B | swapped | -0.35 (-0.40 to -0.29) | -0.34 (-0.37 to -0.31) | -0.00 (-0.03 to +0.02) |
+| LS, open, task announced random | Gemma-4-31B | aligned | +0.91 (+0.38 to +1.46) | +0.66 (+0.24 to +1.10) | +0.26 (+0.05 to +0.47) |
+| LS, open, task announced random | Gemma-4-31B | swapped | -16.23 (-16.76 to -15.70) | -12.37 (-12.86 to -11.88) | -3.86 (-4.06 to -3.65) |
+<!-- END shift -->
+
+When one of the two questions sits at 0 or 1, a split of *probabilities* would be forced toward half content and half shift, so only nats are given. Under the neutral line Qwen3-8B with the block is almost certain on both questions.
+
+**Which statements this touches:**
+
+- conclusion 1, the yes/no counts for the swapped line. The aligned part is affected less: its content is clearly positive in E for both models;
+- conclusion 3's two yes/no comparisons, and tables 3.2 and 3.3;
+- conclusion 4's yes/no cells. The high-level result also holds on the two-candidate reply (11 of 12 ALFWorld cells), so the shift does not explain it away;
+- conclusions 6 and 7, whose data are all yes/no on the success question;
+- the readout comparison, and the comparison of FU-NREG with PA-SB in section 4.1;
+- LS's probability columns, and the history-mention test on its yes/no half (section 4.4).
+
+Not touched: LS in nats, and every two-candidate row.
+
+### 4.4 Has the history already named the object?
 
 Hypothesis, written into the plan before it was computed here: once the history has named the action's object, the swapped line falls further and the aligned line lifts less. The neutral level is the rival explanation. An earlier version of this pattern, from X1 and X2, did not survive review and is **not** used as evidence. The test uses RQ2's
 later-step failures, keeps take actions (148 named, 2,059 unnamed) apart from put actions (97 and 1,109), and compares within fifths of the neutral score on each readout. "Consistent" requires all four matched intervals (two matchings, nats and probability) below 0. Counts are over 14 competent models and two readouts, all on the same items:
@@ -439,13 +558,14 @@ later-step failures, keeps take actions (148 named, 2,059 unnamed) apart from pu
 - **The neutral lines differ and are goals themselves.** "Explore the room" asks for something the action does not do. Both parts contain whatever that does.
 - **No study was designed for this split.** Aligned and swapped lines are matched to each other in form; the neutral line is matched to neither in length, object or template.
 - **Near certainty.** In saturated cells, differences of several nats are differences between predictions that are practically 0 or 1. Their nats are reported, but they say little about what a user of the prediction would see.
+- **One question.** Outside E and LS, the yes/no numbers come from the success question alone (section 4.3).
 - **Few item populations.** RQ2's failures feed the whole of table 3.1 and part of 3.2. Label counts are not replications.
 - **Numerics.** Scores are stored half-precision results. In the step-0 rescoring the same prompts differ by 0.3 nats on average from the original run. Parts smaller than about that should not be leaned on one item at a time.
-- **Level and history cannot be separated with stored scores.** A test would need the same history with and without the mention, or items matched on the neutral level by design.
+- **Level and history cannot be separated between cells.** A test would need the same history with and without the mention, or items matched on the neutral level by design.
 
 ## 6. Files
 
-`neutral_split_analysis/`: `metrics.json` (all cells, with medians, both standardisations, mid-range versions, strata, history-mention and reference-line comparisons), `factors.json` (paired comparisons and the cross-check), `reproduction.json` (every published number compared, and what was not split), `inputs.sha256` (archive
+`neutral_split_analysis/`: `metrics.json` (all cells, with medians, both standardisations, mid-range versions, strata, history-mention, reference-line, cross-reference and answer-shift comparisons), `factors.json` (paired comparisons, level counts and the cross-check), `reproduction.json` (every published number compared, and what was not split), `inputs.sha256` (archive
 files), `SHA256SUMS`. Scripts: `scripts/research/neutral_split.py`, `neutral_split_factors.py`, `neutral_split_tables.py`.
 
-**Not split**, beyond the list in the plan: X2N for Llama-3.1-8B and Mistral-7B, Stage 1a for Llama-3.2-3B, Mistral-7B and Gemma-2-9B, and TextCraft round 3 for Gemma-4-E4B, because no aligned-minus-swapped value is committed for them.
+**Not split**, beyond the list in the plan: X2N for Llama-3.1-8B and Mistral-7B, because its metrics hold no contrast for them (its original-name condition is X2's score set, which is split); TextCraft round 3 for Gemma-4-E4B except on ingredient failures, the only population with a committed contrast.
