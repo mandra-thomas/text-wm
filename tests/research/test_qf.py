@@ -163,6 +163,24 @@ def test_reproduction_failure_stops_scoring(tmp_path):
     assert not (tmp_path / "fmt" / "practice").exists()
 
 
+def test_reproduction_rule_absorbs_rounding_only():
+    """D1: one 0.125 step passes however its float is rounded; the next step does not."""
+    assert F.repro_ok(0.125, 0.5) and F.repro_ok(0.12500012, 0.3)
+    assert not F.repro_ok(0.1875, 0.3) and not F.repro_ok(0.1270, 0.3) and not F.repro_ok(0.0, 0.5001)
+
+
+def test_failed_reproduction_check_reruns_and_keeps_its_history(tmp_path):
+    ok = scorer({"chat3": 0, "plain3": 3, "chat7": 3})
+    pa, r = setup_pa(tmp_path, ok), tmp_path / "fmt"
+    for shift in (1.0, 2.0):
+        off = lambda t, u, f, s=shift: ok(t, u, f) + (s if f.tag == "chat3" else 0)  # noqa: E731
+        assert F.run_practice(r, pa, "olmo2-7b-instruct", fake=off) == 5
+    assert F.run_practice(r, pa, "olmo2-7b-instruct", fake=ok) == 0
+    g = C.read_json(r / "gates" / "repro_olmo2-7b-instruct.json")
+    assert g["ok"] and [round(x["median_abs_diff"]) for x in g["earlier"]] == [1, 2]
+    assert all(not x["ok"] and "earlier" not in x for x in g["earlier"])
+
+
 def test_resume_and_clean_stop(tmp_path):
     ok = scorer({"chat3": 0, "plain3": 3, "chat7": 3})
     pa = setup_pa(tmp_path, ok)

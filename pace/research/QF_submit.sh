@@ -39,7 +39,7 @@ same_type() {  # <run folder>: the constraint of the GPU type an earlier job of 
 }
 submit() {
   case "$1" in
-    fmt) sub fmt 1:20:00 "olmo2-7b-instruct llama3.1-8b mistral-7b-v0.3" $(gpu) --mem=64G --constraint="$(same_type 'sbfmt/practice/*/*' "${SMALL}")" ;;
+    fmt) sub fmt 1:20:00 "olmo2-7b-instruct llama3.1-8b mistral-7b-v0.3" $(gpu) --mem=64G --constraint='(gpu-h100|gpu-h200)' ;;  # D1: PA-SB scored these models there
     build) sub build 0:30:00 "" -p ice-cpu --cpus-per-task=16 --mem=32G ;;
     sbx)
       local h ms hrs g t

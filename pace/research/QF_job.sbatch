@@ -40,7 +40,7 @@ each() {  # <command with {} for the model>: run it per model; one model's failu
 }
 case "${QF_STAGE}" in
   fmt)
-    card 'L40S|H100|H200' 44 "${PY_SERVE2}"; stack2
+    card 'H100|H200' 78 "${PY_SERVE2}"; stack2
     one() { "${PY_SERVE2}" -m wf.research.qf.fmt practice --root "${QF_RUNS}/sbfmt" --pa "${QF_PA}" --stop-epoch "${STOP}" --model "$1"; }
     each one ;;
   build)

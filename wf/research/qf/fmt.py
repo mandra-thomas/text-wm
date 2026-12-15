@@ -21,6 +21,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -47,6 +48,7 @@ FORMATS = {"plain3": Fmt("plain3", 3, True), "chat7": Fmt("chat7", 7, False)}
 PA_FORMAT = Fmt("chat3", 3, False)  # PA-SB's own format: the reproduction check only, never a candidate
 TIE = "chat7"
 REPRO_N, REPRO_MEDIAN, REPRO_P95 = 60, 0.125, 0.5
+REPRO_ROUNDING = 0.001  # deviation D1: absorbs float rounding of one 0.125 step (stored as 0.12500012), nothing more
 
 
 # ---------------- prompts ----------------
@@ -214,6 +216,11 @@ def kinds(todo: list) -> list:
     return list(out.values()) + sorted(todo, key=lambda tu: -len(tu[0]["history_text"]))[:20]
 
 
+def repro_ok(median: float, p95: float) -> bool:
+    """The median difference is at most one 0.125-nat step, and the 95th percentile at most 0.5 nats."""
+    return median <= REPRO_MEDIAN + REPRO_ROUNDING and p95 <= REPRO_P95
+
+
 def repro_check(sc: Scorer, items: list[dict], pa: Path) -> dict:
     """PA-SB's own format on 60 seeded neutral practice units against PA-SB's stored scores: does this code path give
     PA-SB's numbers? Contrast-free (neutral line only)."""
@@ -228,9 +235,9 @@ def repro_check(sc: Scorer, items: list[dict], pa: Path) -> dict:
             return {"ok": False, "why": f"PA-SB has no stored score for {k}"}
         d.append(abs(sc.record(enc, tu[0], tu[1], PA_FORMAT)["L"] - old[k]))
     med, p95 = float(np.median(d)), float(np.quantile(d, .95))
-    return {"ok": med <= REPRO_MEDIAN and p95 <= REPRO_P95, "n": len(d), "median_abs_diff": med, "p95_abs_diff": p95,
+    return {"ok": repro_ok(med, p95), "n": len(d), "median_abs_diff": med, "p95_abs_diff": p95,
             "max_abs_diff": float(max(d)), "share_exact": float(np.mean(np.array(d) == 0)),
-            "rule": {"median_max": REPRO_MEDIAN, "p95_max": REPRO_P95}}
+            "rule": {"median_max": REPRO_MEDIAN, "rounding": REPRO_ROUNDING, "p95_max": REPRO_P95}}
 
 
 def noise(rows: list[dict]) -> dict:
@@ -289,8 +296,11 @@ def run_practice(root: Path, pa: Path, model: str, stop: float | None = None, fa
     sc = Scorer(model, fake)
     try:
         rp = root / "gates" / f"repro_{model}.json"
-        if not rp.exists():
-            C.write_atomic(rp, {**repro_check(sc, items, pa), "model": model, "gpu": gpu, "commit": g["commit"]})
+        old = C.read_json(rp)
+        if not old.get("ok"):  # absent or failed: run it (again); every earlier result stays in the file (D1)
+            earlier = old.pop("earlier", []) + ([old] if old else [])
+            C.write_atomic(rp, {**repro_check(sc, items, pa), "model": model, "gpu": gpu, "commit": g["commit"],
+                                "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "earlier": earlier})
         if not C.read_json(rp).get("ok"):
             print(f"{model}: PA-SB's stored scores are not reproduced; nothing scored: {C.read_json(rp)}")
             return 5
