@@ -1,0 +1,141 @@
+{
+ "ls_eval_item0": "ca07c7c0b51044a59e3588b316802ae264aaaff49b1cd8e5366c070ef9a58c7e",
+ "ls_items": {
+  "evaluation": {
+   "file": "items_evaluation.jsonl",
+   "n": 128,
+   "prompt_sha256": "1f056128886442dea21530a86b6f7b1471aecc452826e71d2ff2aa2c17a785e2",
+   "sha256": "aff08ea5504e1e3eeedc4d44a8903f0b22339c428fd85022e9e8e511cf5667f0"
+  },
+  "practice": {
+   "file": "items_practice.jsonl",
+   "n": 12,
+   "prompt_sha256": "750d04171042b3f87158e223800bca4f512f3e4aaf457bb7824f9a4e94877e2b",
+   "sha256": "5b9797260756e808cf6d9343db4ef7ed03069c3b96a7a0f52864dada804d653d"
+  },
+  "smoke": {
+   "file": "items_smoke.jsonl",
+   "n": 2,
+   "prompt_sha256": "8fcd40d2b7978dd76fa1765b746654a32ae8d560a8d012c318eb7396a553979a",
+   "sha256": "33b8e3d48d9741a62a717b5bfadda8a416ce238aac0cee0bff2963bcdf3ee602"
+  }
+ },
+ "ls_smoke_item0": "1e0c95fe0d1cbf9809f37c68b388a8de78066dcf6d87eaca950ec8162185c283",
+ "plans": {
+  "expanded": {
+   "models": {
+    "gemma4-31b-it": [
+     24,
+     24
+    ],
+    "llama3.1-8b": [
+     96,
+     96
+    ],
+    "mistral-7b-v0.3": [
+     96,
+     96
+    ],
+    "olmo2-7b-instruct": [
+     96,
+     96
+    ],
+    "qwen3-8b": [
+     96,
+     96
+    ],
+    "qwen3.5-9b": [
+     48,
+     48
+    ],
+    "qwen3.8-27b": [
+     24,
+     24
+    ]
+   },
+   "packs": [
+    [
+     "qwen3-8b",
+     "llama3.1-8b"
+    ],
+    [
+     "mistral-7b-v0.3",
+     "olmo2-7b-instruct"
+    ],
+    [
+     "qwen3.5-9b"
+    ],
+    [
+     "qwen3.8-27b"
+    ],
+    [
+     "gemma4-31b-it"
+    ]
+   ]
+  },
+  "minimal": {
+   "models": {
+    "llama3.1-8b": [
+     96,
+     64
+    ],
+    "qwen3-8b": [
+     96,
+     64
+    ]
+   },
+   "packs": [
+    [
+     "qwen3-8b",
+     "llama3.1-8b"
+    ]
+   ]
+  },
+  "preferred": {
+   "models": {
+    "llama3.1-8b": [
+     96,
+     96
+    ],
+    "mistral-7b-v0.3": [
+     96,
+     96
+    ],
+    "olmo2-7b-instruct": [
+     96,
+     96
+    ],
+    "qwen3-8b": [
+     96,
+     96
+    ]
+   },
+   "packs": [
+    [
+     "qwen3-8b",
+     "llama3.1-8b"
+    ],
+    [
+     "mistral-7b-v0.3",
+     "olmo2-7b-instruct"
+    ]
+   ]
+  }
+ },
+ "predictions_sha256": "dae318e104efd3853b398bb32d3df732f9108e8faf815e01e234ce4214d57cdd",
+ "sb_fewshot_sha256": "dc7101596c520974a4eb64051071e79578c58b26a2fad25fe4ea6dfc11ca1f01",
+ "sb_fixture_fold": "b952ab6d83f6987c71ceb3b72a4f7ba853ab8235538a08f5035444124ebd13f1",
+ "sb_fixture_plain": "191d242cf7a35d0b7c6e0aa260cbcddf3631db858ce55299f78e7e3320ee6ff2",
+ "smoke_models": {
+  "expanded": [],
+  "minimal": [
+   "qwen3-8b",
+   "llama3.1-8b"
+  ],
+  "preferred": [
+   "mistral-7b-v0.3",
+   "olmo2-7b-instruct"
+  ]
+ },
+ "wording_sha256": "5de47001fc51e8d4b364f7110664b1d7421e867bb763110fdd89bca3128f66e0"
+}

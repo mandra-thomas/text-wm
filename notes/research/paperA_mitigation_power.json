@@ -1,0 +1,213 @@
+{
+ "noise": {
+  "high": "all doubled",
+  "low": "LS item SD of the push 0.5, cell 0.3, method-by-item 0.2; PA-SB world 0.6, item 0.6"
+ },
+ "ordinary_plant": {
+  "LS": {
+   "beta": 0.3,
+   "gamma": {
+    "Hf": 0.8,
+    "Hs": 0.3,
+    "open": 0.8
+   },
+   "margin": 0.2
+  },
+  "PA-SB": {
+   "D": 3.0,
+   "g": {
+    "failure": 1.0,
+    "success": 0.4
+   },
+   "margins": {
+    "margin_D": 0.3,
+    "margin_removal": 0.25
+   }
+  }
+ },
+ "readings": {
+  "high|n=64|costly": {
+   "LS": {
+    "not determined": 0.85,
+    "not selective: reduces inappropriate dependence and loses legitimate information": 0.15
+   },
+   "PA-SB": {
+    "not determined": 0.75,
+    "not selective: reduces inappropriate dependence and loses legitimate information": 0.25
+   }
+  },
+  "high|n=64|ineffective": {
+   "LS": {
+    "does not remove inappropriate dependence": 0.05,
+    "not determined": 0.95
+   },
+   "PA-SB": {
+    "does not remove inappropriate dependence": 0.075,
+    "does not remove inappropriate dependence; legitimate information not determined": 0.925
+   }
+  },
+  "high|n=64|partial": {
+   "LS": {
+    "not determined": 0.975,
+    "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.025
+   },
+   "PA-SB": {
+    "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.025,
+    "mixed: reduces inappropriate dependence in some cell groups, not in others; legitimate information not determined": 0.1,
+    "not determined": 0.875
+   }
+  },
+  "high|n=64|selective": {
+   "LS": {
+    "not determined": 0.9,
+    "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.05,
+    "selective: removes inappropriate dependence and keeps legitimate information": 0.05
+   },
+   "PA-SB": {
+    "not determined": 1.0
+   }
+  },
+  "high|n=96|costly": {
+   "LS": {
+    "mixed: reduces inappropriate dependence in some cell groups, not in others; legitimate information lost": 0.025,
+    "not determined": 0.7,
+    "not selective: reduces inappropriate dependence and loses legitimate information": 0.275
+   },
+   "PA-SB": {
+    "not determined": 0.45,
+    "not selective: reduces inappropriate dependence and loses legitimate information": 0.55
+   }
+  },
+  "high|n=96|ineffective": {
+   "LS": {
+    "does not remove inappropriate dependence": 0.45,
+    "not determined": 0.55
+   },
+   "PA-SB": {
+    "does not remove inappropriate dependence": 0.225,
+    "does not remove inappropriate dependence; legitimate information not determined": 0.775
+   }
+  },
+  "high|n=96|partial": {
+   "LS": {
+    "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.1,
+    "not determined": 0.85,
+    "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.05
+   },
+   "PA-SB": {
+    "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.05,
+    "mixed: reduces inappropriate dependence in some cell groups, not in others; legitimate information not determined": 0.1,
+    "not determined": 0.775,
+    "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.075
+   }
+  },
+  "high|n=96|selective": {
+   "LS": {
+    "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.025,
+    "not determined": 0.7,
+    "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.025,
+    "selective: removes inappropriate dependence and keeps legitimate information": 0.25
+   },
+   "PA-SB": {
+    "not determined": 0.9,
+    "selective: removes inappropriate dependence and keeps legitimate information": 0.1
+   }
+  },
+  "low|n=64|costly": {
+   "LS": {
+    "not determined": 0.25,
+    "not selective: reduces inappropriate dependence and loses legitimate information": 0.75
+   },
+   "PA-SB": {
+    "not selective: reduces inappropriate dependence and loses legitimate information": 1.0
+   }
+  },
+  "low|n=64|ineffective": {
+   "LS": {
+    "does not remove inappropriate dependence": 1.0
+   },
+   "PA-SB": {
+    "does not remove inappropriate dependence": 0.95,
+    "does not remove inappropriate dependence; legitimate information not determined": 0.05
+   }
+  },
+  "low|n=64|partial": {
+   "LS": {
+    "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.25,
+    "not determined": 0.325,
+    "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.425
+   },
+   "PA-SB": {
+    "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.1,
+    "not determined": 0.05,
+    "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.85
+   }
+  },
+  "low|n=64|selective": {
+   "LS": {
+    "not determined": 0.25,
+    "selective: removes inappropriate dependence and keeps legitimate information": 0.75
+   },
+   "PA-SB": {
+    "not determined": 0.05,
+    "selective: removes inappropriate dependence and keeps legitimate information": 0.95
+   }
+  },
+  "low|n=96|costly": {
+   "LS": {
+    "not determined": 0.075,
+    "not selective: reduces inappropriate dependence and loses legitimate information": 0.925
+   },
+   "PA-SB": {
+    "not selective: reduces inappropriate dependence and loses legitimate information": 1.0
+   }
+  },
+  "low|n=96|ineffective": {
+   "LS": {
+    "does not remove inappropriate dependence": 1.0
+   },
+   "PA-SB": {
+    "does not remove inappropriate dependence": 1.0
+   }
+  },
+  "low|n=96|partial": {
+   "LS": {
+    "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.35,
+    "not determined": 0.175,
+    "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.475
+   },
+   "PA-SB": {
+    "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.025,
+    "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.975
+   }
+  },
+  "low|n=96|selective": {
+   "LS": {
+    "not determined": 0.075,
+    "selective: removes inappropriate dependence and keeps legitimate information": 0.925
+   },
+   "PA-SB": {
+    "selective: removes inappropriate dependence and keeps legitimate information": 1.0
+   }
+  }
+ },
+ "scenarios": {
+  "costly": {
+   "inappropriate_push_left": 0.0,
+   "slope_or_discrimination_kept": 0.0
+  },
+  "ineffective": {
+   "inappropriate_push_left": 1.0,
+   "slope_or_discrimination_kept": 1.0
+  },
+  "partial": {
+   "inappropriate_push_left": 0.5,
+   "slope_or_discrimination_kept": 1.0
+  },
+  "selective": {
+   "inappropriate_push_left": 0.0,
+   "slope_or_discrimination_kept": 1.0
+  }
+ },
+ "sims": 40
+}
