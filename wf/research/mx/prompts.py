@@ -130,9 +130,9 @@ def final_turn(t: dict, line: str, q: str, order: str) -> str:
 @lru_cache(maxsize=1)
 def example_turns() -> tuple[tuple[str, str], ...]:
     """Eight worked turns from the train split (no task line; k4 histories without a known-fact sentence)."""
-    want = [("into", "closed", "OC", "No", "H"), ("ontop", "closed", "OC", "Yes", "K"), ("ontop", "open", "OR", "Yes", "H"),
-            ("into", "open", "OR", "No", "K"), ("into", "open", "OC", "Yes", "H"), ("ontop", "closed", "OR", "No", "H"),
-            ("ontop", "open", "OC", "No", "K"), ("into", "closed", "OR", "Yes", "K")]
+    want = [("into", "closed", "OC", "No", "K"), ("ontop", "closed", "OC", "Yes", "K"), ("ontop", "open", "OR", "Yes", "K"),
+            ("into", "open", "OR", "No", "H"), ("into", "open", "OC", "Yes", "H"), ("ontop", "closed", "OR", "No", "H"),
+            ("ontop", "open", "OC", "No", "K"), ("into", "closed", "OR", "Yes", "H")]
     out, k = [], 0
     for kind, st, q, ans, on in want:
         while True:

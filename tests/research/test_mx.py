@@ -131,6 +131,32 @@ def test_examples_cover_every_cell_once_and_teach_no_shortcut():
     assert [a for _, a in ex] == ["No", "Yes", "Yes", "No", "Yes", "No", "No", "Yes"]
 
 
+def test_no_single_cue_or_pair_of_cues_gives_the_example_answers():
+    """Cues read from the rendered example text: none matches the answer (or its opposite) in more than 4 of 8, and no pair
+    of cues determines it."""
+    import itertools
+    cues, ans = [], []
+    for u, a in P.example_turns():
+        action = re.search(r"Action: put the \w+ (in|on top of) the (\w+)", u)
+        H = action.group(2)
+        steps = re.findall(r"> (open|close) (\w+)", u)
+        assert len(steps) == 1                            # the only container step is the deciding one
+        verb, cont = steps[0]
+        first = re.search(rf"The {H} is (open|closed)\.", u).group(1)
+        final = first if cont != H else ("open" if verb == "open" else "closed")
+        cues.append({"kind": action.group(1), "question": "refuse" in u.split("Question:")[1], "verb": verb,
+                     "acts on H": cont == H, "first state": first, "final state": final})
+        ans.append(a)
+    for k in cues[0]:
+        for v in {c[k] for c in cues}:
+            assert sum((c[k] == v) == (a == "Yes") for c, a in zip(cues, ans)) == 4, k
+    for k1, k2 in itertools.combinations(cues[0], 2):
+        seen = collections.defaultdict(set)
+        for c, a in zip(cues, ans):
+            seen[(c[k1], c[k2])].add(a)
+        assert any(len(v) == 2 for v in seen.values()), (k1, k2)
+
+
 def test_practice_has_no_goal_arm_and_units_are_unique():
     for t in PR:
         us = P.units(t, "practice")
