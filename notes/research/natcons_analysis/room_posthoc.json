@@ -1,0 +1,342 @@
+{
+ "label": "POST HOC, descriptive: room for the aware prompt at pivotal decisions, P1 channel, pv fallback counts",
+ "states": 2973,
+ "models": {
+  "gemma4-31b-it": {
+   "room": {
+    "common": {
+     "pivotal_total": 43,
+     "pivotal_blind_rejects_total": 2,
+     "pivotal_distinct": 20,
+     "pivotal_distinct_blind_rejects": 1
+    },
+    "natcal": {
+     "pivotal_total": 68,
+     "pivotal_blind_rejects_total": 61,
+     "pivotal_distinct": 23,
+     "pivotal_distinct_blind_rejects": 19
+    },
+    "logodds0": {
+     "pivotal_total": 62,
+     "pivotal_blind_rejects_total": 54,
+     "pivotal_distinct": 23,
+     "pivotal_distinct_blind_rejects": 18
+    }
+   },
+   "fallback": {
+    "common": {
+     "aware_fallback_states": 71,
+     "blind_fallback_states": 73,
+     "aware_fails_blind_works": 25,
+     "of_which_aware_fallback": 0
+    },
+    "natcal": {
+     "aware_fallback_states": 248,
+     "blind_fallback_states": 247,
+     "aware_fails_blind_works": 11,
+     "of_which_aware_fallback": 5
+    },
+    "logodds0": {
+     "aware_fallback_states": 233,
+     "blind_fallback_states": 215,
+     "aware_fails_blind_works": 16,
+     "of_which_aware_fallback": 7
+    }
+   },
+   "p1_channel": {
+    "states_in_pivotal_unit": 2,
+    "states_outside_pivotal_unit": 0,
+    "sum_in": 2,
+    "sum_out": 0
+   }
+  },
+  "llama3.1-8b": {
+   "room": {
+    "common": {
+     "pivotal_total": 42,
+     "pivotal_blind_rejects_total": 0,
+     "pivotal_distinct": 18,
+     "pivotal_distinct_blind_rejects": 0
+    },
+    "natcal": {
+     "pivotal_total": 57,
+     "pivotal_blind_rejects_total": 46,
+     "pivotal_distinct": 24,
+     "pivotal_distinct_blind_rejects": 21
+    },
+    "logodds0": {
+     "pivotal_total": 43,
+     "pivotal_blind_rejects_total": 11,
+     "pivotal_distinct": 18,
+     "pivotal_distinct_blind_rejects": 5
+    }
+   },
+   "fallback": {
+    "common": {
+     "aware_fallback_states": 649,
+     "blind_fallback_states": 4,
+     "aware_fails_blind_works": 4,
+     "of_which_aware_fallback": 0
+    },
+    "natcal": {
+     "aware_fallback_states": 1247,
+     "blind_fallback_states": 790,
+     "aware_fails_blind_works": 82,
+     "of_which_aware_fallback": 37
+    },
+    "logodds0": {
+     "aware_fallback_states": 830,
+     "blind_fallback_states": 247,
+     "aware_fails_blind_works": 48,
+     "of_which_aware_fallback": 16
+    }
+   },
+   "p1_channel": {
+    "states_in_pivotal_unit": 2,
+    "states_outside_pivotal_unit": 0,
+    "sum_in": -2,
+    "sum_out": 0
+   }
+  },
+  "mistral-7b-v0.3": {
+   "room": {
+    "common": {
+     "pivotal_total": 67,
+     "pivotal_blind_rejects_total": 55,
+     "pivotal_distinct": 26,
+     "pivotal_distinct_blind_rejects": 21
+    },
+    "natcal": {
+     "pivotal_total": 78,
+     "pivotal_blind_rejects_total": 68,
+     "pivotal_distinct": 27,
+     "pivotal_distinct_blind_rejects": 23
+    },
+    "logodds0": {
+     "pivotal_total": 42,
+     "pivotal_blind_rejects_total": 3,
+     "pivotal_distinct": 18,
+     "pivotal_distinct_blind_rejects": 1
+    }
+   },
+   "fallback": {
+    "common": {
+     "aware_fallback_states": 1323,
+     "blind_fallback_states": 599,
+     "aware_fails_blind_works": 70,
+     "of_which_aware_fallback": 45
+    },
+    "natcal": {
+     "aware_fallback_states": 1623,
+     "blind_fallback_states": 795,
+     "aware_fails_blind_works": 69,
+     "of_which_aware_fallback": 57
+    },
+    "logodds0": {
+     "aware_fallback_states": 659,
+     "blind_fallback_states": 9,
+     "aware_fails_blind_works": 8,
+     "of_which_aware_fallback": 0
+    }
+   },
+   "p1_channel": {
+    "states_in_pivotal_unit": 14,
+    "states_outside_pivotal_unit": 5,
+    "sum_in": 10,
+    "sum_out": 3
+   }
+  },
+  "olmo2-7b": {
+   "room": {
+    "common": {
+     "pivotal_total": 50,
+     "pivotal_blind_rejects_total": 28,
+     "pivotal_distinct": 24,
+     "pivotal_distinct_blind_rejects": 17
+    },
+    "natcal": {
+     "pivotal_total": 83,
+     "pivotal_blind_rejects_total": 78,
+     "pivotal_distinct": 29,
+     "pivotal_distinct_blind_rejects": 29
+    },
+    "logodds0": {
+     "pivotal_total": 72,
+     "pivotal_blind_rejects_total": 51,
+     "pivotal_distinct": 26,
+     "pivotal_distinct_blind_rejects": 23
+    }
+   },
+   "fallback": {
+    "common": {
+     "aware_fallback_states": 1440,
+     "blind_fallback_states": 778,
+     "aware_fails_blind_works": 65,
+     "of_which_aware_fallback": 30
+    },
+    "natcal": {
+     "aware_fallback_states": 2579,
+     "blind_fallback_states": 2041,
+     "aware_fails_blind_works": 38,
+     "of_which_aware_fallback": 27
+    },
+    "logodds0": {
+     "aware_fallback_states": 1962,
+     "blind_fallback_states": 1220,
+     "aware_fails_blind_works": 67,
+     "of_which_aware_fallback": 44
+    }
+   },
+   "p1_channel": {
+    "states_in_pivotal_unit": 9,
+    "states_outside_pivotal_unit": 6,
+    "sum_in": 1,
+    "sum_out": 6
+   }
+  },
+  "qwen3-8b": {
+   "room": {
+    "common": {
+     "pivotal_total": 47,
+     "pivotal_blind_rejects_total": 23,
+     "pivotal_distinct": 18,
+     "pivotal_distinct_blind_rejects": 9
+    },
+    "natcal": {
+     "pivotal_total": 58,
+     "pivotal_blind_rejects_total": 52,
+     "pivotal_distinct": 22,
+     "pivotal_distinct_blind_rejects": 19
+    },
+    "logodds0": {
+     "pivotal_total": 49,
+     "pivotal_blind_rejects_total": 32,
+     "pivotal_distinct": 18,
+     "pivotal_distinct_blind_rejects": 10
+    }
+   },
+   "fallback": {
+    "common": {
+     "aware_fallback_states": 62,
+     "blind_fallback_states": 64,
+     "aware_fails_blind_works": 25,
+     "of_which_aware_fallback": 0
+    },
+    "natcal": {
+     "aware_fallback_states": 292,
+     "blind_fallback_states": 330,
+     "aware_fails_blind_works": 19,
+     "of_which_aware_fallback": 8
+    },
+    "logodds0": {
+     "aware_fallback_states": 84,
+     "blind_fallback_states": 92,
+     "aware_fails_blind_works": 21,
+     "of_which_aware_fallback": 0
+    }
+   },
+   "p1_channel": {
+    "states_in_pivotal_unit": 10,
+    "states_outside_pivotal_unit": 0,
+    "sum_in": 10,
+    "sum_out": 0
+   }
+  },
+  "qwen3.5-9b": {
+   "room": {
+    "common": {
+     "pivotal_total": 41,
+     "pivotal_blind_rejects_total": 3,
+     "pivotal_distinct": 18,
+     "pivotal_distinct_blind_rejects": 2
+    },
+    "natcal": {
+     "pivotal_total": 80,
+     "pivotal_blind_rejects_total": 75,
+     "pivotal_distinct": 33,
+     "pivotal_distinct_blind_rejects": 30
+    },
+    "logodds0": {
+     "pivotal_total": 71,
+     "pivotal_blind_rejects_total": 67,
+     "pivotal_distinct": 30,
+     "pivotal_distinct_blind_rejects": 28
+    }
+   },
+   "fallback": {
+    "common": {
+     "aware_fallback_states": 8,
+     "blind_fallback_states": 8,
+     "aware_fails_blind_works": 14,
+     "of_which_aware_fallback": 0
+    },
+    "natcal": {
+     "aware_fallback_states": 2091,
+     "blind_fallback_states": 1419,
+     "aware_fails_blind_works": 100,
+     "of_which_aware_fallback": 95
+    },
+    "logodds0": {
+     "aware_fallback_states": 1833,
+     "blind_fallback_states": 1085,
+     "aware_fails_blind_works": 154,
+     "of_which_aware_fallback": 148
+    }
+   },
+   "p1_channel": {
+    "states_in_pivotal_unit": 3,
+    "states_outside_pivotal_unit": 0,
+    "sum_in": 3,
+    "sum_out": 0
+   }
+  },
+  "qwen3.8-27b": {
+   "room": {
+    "common": {
+     "pivotal_total": 40,
+     "pivotal_blind_rejects_total": 1,
+     "pivotal_distinct": 17,
+     "pivotal_distinct_blind_rejects": 1
+    },
+    "natcal": {
+     "pivotal_total": 69,
+     "pivotal_blind_rejects_total": 62,
+     "pivotal_distinct": 30,
+     "pivotal_distinct_blind_rejects": 25
+    },
+    "logodds0": {
+     "pivotal_total": 65,
+     "pivotal_blind_rejects_total": 57,
+     "pivotal_distinct": 22,
+     "pivotal_distinct_blind_rejects": 17
+    }
+   },
+   "fallback": {
+    "common": {
+     "aware_fallback_states": 21,
+     "blind_fallback_states": 28,
+     "aware_fails_blind_works": 31,
+     "of_which_aware_fallback": 0
+    },
+    "natcal": {
+     "aware_fallback_states": 1065,
+     "blind_fallback_states": 1175,
+     "aware_fails_blind_works": 20,
+     "of_which_aware_fallback": 15
+    },
+    "logodds0": {
+     "aware_fallback_states": 214,
+     "blind_fallback_states": 236,
+     "aware_fails_blind_works": 4,
+     "of_which_aware_fallback": 1
+    }
+   },
+   "p1_channel": {
+    "states_in_pivotal_unit": 2,
+    "states_outside_pivotal_unit": 0,
+    "sum_in": 0,
+    "sum_out": 0
+   }
+  }
+ }
+}

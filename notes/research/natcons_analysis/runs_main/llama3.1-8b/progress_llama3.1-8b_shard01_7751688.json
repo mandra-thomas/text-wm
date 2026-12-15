@@ -1,0 +1,7 @@
+{
+ "model": "llama3.1-8b",
+ "states": 1575,
+ "scored": 2870,
+ "score_seconds": 259.62515135249123,
+ "seconds_per_score": 0.09046172520992726
+}

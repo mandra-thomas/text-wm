@@ -1,0 +1,70 @@
+{
+ "time": "2026-12-14T17:15:57-0500",
+ "host": "atl1-1-03-004-21-0.pace.gatech.edu",
+ "slurm_job_id": "7751688",
+ "commit": "5203643e31081ad772b63ee588a7f789ef7a7e9f",
+ "dirty_files": [],
+ "gpu": "NVIDIA L40S, 46068 MiB, 615.71.09",
+ "python": "3.11.18",
+ "platform": "Linux-5.14.0-687.64.1.el9_8.x86_64-x86_64-with-glibc2.34",
+ "env_prefix": "/storage/ice1/2/1/gmat3/text-wm/.envs/serve",
+ "packages": {
+  "torch": "2.6.0",
+  "transformers": "4.51.3",
+  "peft": null,
+  "vllm": "0.8.5",
+  "numpy": "2.2.6",
+  "requests": "2.34.2",
+  "accelerate": "1.2.1"
+ },
+ "config": {
+  "model": "olmo2-7b",
+  "out": "/storage/ice1/2/1/gmat3/research/natcons/runs/main/olmo2-7b",
+  "states": "data/natcons/natural_states_v1.jsonl.gz",
+  "pops": "withlist",
+  "shard": "1/2",
+  "max_states": 0,
+  "subset": "all",
+  "budget_seconds": 0.0,
+  "stop_epoch": 1797288993.0,
+  "allow_any_gpu": false
+ },
+ "config_sha256": "f70c2543684293ebf0852c658ae3a113271d836d18f7a12e3e38d4244d76799f",
+ "inputs": {
+  "states": "7c0f02242e23301724736a3eaddfc791b8a455a3516f9604b450439bfd2ddc45"
+ },
+ "mock": {
+  "WF_MOCK_ENV": null,
+  "WF_MOCK_AGENT": null,
+  "WF_MOCK_SCORE": null
+ },
+ "model": "olmo2-7b",
+ "spec": {
+  "tag": "olmo2-7b",
+  "hf_id": "allenai/OLMo-2-1124-7B-Instruct",
+  "revision": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
+  "render": "chat",
+  "readout": "yn",
+  "env": "serve",
+  "prompt_tag": "llama3.1-8b",
+  "roster": "anchor",
+  "gpu_min_gb": 40,
+  "model_class": "causal",
+  "thinking_off_ending": "",
+  "template_kwargs": {},
+  "unexpected_allowed": ""
+ },
+ "states_in_shard": 1582,
+ "subset": "all",
+ "status": "done",
+ "revision_loaded": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
+ "load_seconds": 197.0532260108739,
+ "result": {
+  "partial": false,
+  "scored": 9619,
+  "score_seconds": 887.5760156866163,
+  "overflow": 0
+ },
+ "wall_seconds": 1098.803929054644,
+ "seconds_per_score": 0.09227321090410814
+}

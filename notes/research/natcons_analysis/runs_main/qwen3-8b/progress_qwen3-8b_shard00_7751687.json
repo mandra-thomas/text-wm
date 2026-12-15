@@ -1,0 +1,7 @@
+{
+ "model": "qwen3-8b",
+ "states": 1375,
+ "scored": 8449,
+ "score_seconds": 1566.539627064485,
+ "seconds_per_score": 0.18541124713747012
+}

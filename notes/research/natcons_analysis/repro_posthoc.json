@@ -1,0 +1,41 @@
+{
+ "label": "POST HOC: archive reproducibility for the models whose natural scores come from the archive; the frozen repro_check reported n = 0 because of a key-parsing bug (see docstring)",
+ "models": {
+  "llama3.1-8b": {
+   "model": "llama3.1-8b",
+   "new_natural_rows": 1301,
+   "compared": 1212,
+   "unmatched_in_archive": 89,
+   "null_new": 0,
+   "mean_abs_diff": 0.041047854785478545,
+   "median_abs_diff": 0.0,
+   "max_abs_diff": 0.5,
+   "share_abs_diff_le_0.25": 0.9917491749174917,
+   "share_abs_diff_le_1": 1.0,
+   "sign_flips_at_0": 6,
+   "by_prompt_mean_abs_diff": {
+    "aware": 0.041742286751361164,
+    "blind": 0.0416,
+    "swapped": 0.020833333333333332
+   }
+  },
+  "mistral-7b-v0.3": {
+   "model": "mistral-7b-v0.3",
+   "new_natural_rows": 1301,
+   "compared": 1212,
+   "unmatched_in_archive": 89,
+   "null_new": 0,
+   "mean_abs_diff": 0.03547854785478548,
+   "median_abs_diff": 0.0,
+   "max_abs_diff": 0.375,
+   "share_abs_diff_le_0.25": 0.9975247524752475,
+   "share_abs_diff_le_1": 1.0,
+   "sign_flips_at_0": 2,
+   "by_prompt_mean_abs_diff": {
+    "aware": 0.03357531760435572,
+    "blind": 0.0376,
+    "swapped": 0.027777777777777776
+   }
+  }
+ }
+}

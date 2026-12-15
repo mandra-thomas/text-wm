@@ -1,0 +1,26 @@
+{
+ "token_check": {
+  "ok": true,
+  "ids": {
+   "Nothing": [
+    12064
+   ],
+   "Yes": [
+    7414
+   ],
+   "No": [
+    2308
+   ]
+  }
+ },
+ "reply_token_check": {
+  "ok": true,
+  "skipped": true
+ },
+ "first_scores": [
+  7.5,
+  8.125
+ ],
+ "problems": [],
+ "pass": true
+}

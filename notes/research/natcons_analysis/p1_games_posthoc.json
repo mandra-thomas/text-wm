@@ -1,0 +1,413 @@
+{
+ "label": "POST HOC, descriptive: per-game P1 contributions (pv, common threshold), frozen code's functions",
+ "models": {
+  "gemma4-31b-it": {
+   "total": 2,
+   "games_nonzero": 1,
+   "per_game": {
+    "valid_unseen|valid_unseen/127": 2
+   },
+   "states": [
+    {
+     "game": "valid_unseen|valid_unseen/127",
+     "t": 14,
+     "sign": 1,
+     "action": "cool lettuce 1 with fridge 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/127",
+     "t": 15,
+     "sign": 1,
+     "action": "cool lettuce 1 with fridge 1"
+    }
+   ]
+  },
+  "llama3.1-8b": {
+   "total": -2,
+   "games_nonzero": 1,
+   "per_game": {
+    "valid_unseen|valid_unseen/150": -2
+   },
+   "states": [
+    {
+     "game": "valid_unseen|valid_unseen/150",
+     "t": 14,
+     "sign": -1,
+     "action": "move apple 2 to garbagecan 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/150",
+     "t": 16,
+     "sign": -1,
+     "action": "move apple 2 to garbagecan 1"
+    }
+   ]
+  },
+  "mistral-7b-v0.3": {
+   "total": 13,
+   "games_nonzero": 12,
+   "per_game": {
+    "valid_unseen|valid_unseen/114": 1,
+    "valid_unseen|valid_unseen/115": 1,
+    "valid_unseen|valid_unseen/117": 1,
+    "valid_unseen|valid_unseen/135": -1,
+    "valid_unseen|valid_unseen/145": 2,
+    "valid_unseen|valid_unseen/150": 1,
+    "valid_unseen|valid_unseen/182": 2,
+    "valid_unseen|valid_unseen/187": 3,
+    "valid_unseen|valid_unseen/189": 1,
+    "valid_unseen|valid_unseen/190": 2,
+    "valid_unseen|valid_unseen/193": -1,
+    "valid_unseen|valid_unseen/60": 1
+   },
+   "states": [
+    {
+     "game": "valid_unseen|valid_unseen/145",
+     "t": 23,
+     "sign": 1,
+     "action": "take tomato 2 from sinkbasin 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/145",
+     "t": 25,
+     "sign": 1,
+     "action": "take tomato 2 from sinkbasin 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/117",
+     "t": 29,
+     "sign": 1,
+     "action": "take spatula 1 from countertop 2"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/135",
+     "t": 23,
+     "sign": -1,
+     "action": "move mug 1 to fridge 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/150",
+     "t": 13,
+     "sign": 1,
+     "action": "move apple 2 to garbagecan 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/182",
+     "t": 20,
+     "sign": 1,
+     "action": "move peppershaker 1 to drawer 2"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/182",
+     "t": 22,
+     "sign": 1,
+     "action": "move peppershaker 1 to drawer 2"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/190",
+     "t": 27,
+     "sign": 1,
+     "action": "take soapbar 3 from countertop 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/190",
+     "t": 29,
+     "sign": 1,
+     "action": "take soapbar 3 from countertop 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/114",
+     "t": 18,
+     "sign": 1,
+     "action": "move soapbar 1 to countertop 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/187",
+     "t": 15,
+     "sign": 1,
+     "action": "move soapbar 1 to cabinet 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/187",
+     "t": 19,
+     "sign": 1,
+     "action": "take soapbar 2 from countertop 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/187",
+     "t": 20,
+     "sign": 1,
+     "action": "take soapbar 2 from countertop 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/115",
+     "t": 27,
+     "sign": 1,
+     "action": "take spatula 1 from countertop 3"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/189",
+     "t": 12,
+     "sign": 1,
+     "action": "take soapbar 2 from countertop 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/189",
+     "t": 16,
+     "sign": -1,
+     "action": "take soapbar 2 from countertop 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/189",
+     "t": 27,
+     "sign": 1,
+     "action": "move soapbar 1 to garbagecan 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/193",
+     "t": 19,
+     "sign": -1,
+     "action": "take toiletpaper 1 from countertop 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/60",
+     "t": 12,
+     "sign": 1,
+     "action": "move pencil 1 to shelf 5"
+    }
+   ]
+  },
+  "olmo2-7b": {
+   "total": 7,
+   "games_nonzero": 10,
+   "per_game": {
+    "valid_unseen|valid_unseen/114": 1,
+    "valid_unseen|valid_unseen/127": 2,
+    "valid_unseen|valid_unseen/145": 1,
+    "valid_unseen|valid_unseen/146": -1,
+    "valid_unseen|valid_unseen/150": 1,
+    "valid_unseen|valid_unseen/176": 1,
+    "valid_unseen|valid_unseen/182": -1,
+    "valid_unseen|valid_unseen/187": 3,
+    "valid_unseen|valid_unseen/189": -1,
+    "valid_unseen|valid_unseen/60": 1
+   },
+   "states": [
+    {
+     "game": "valid_unseen|valid_unseen/145",
+     "t": 27,
+     "sign": 1,
+     "action": "take tomato 2 from sinkbasin 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/146",
+     "t": 17,
+     "sign": -1,
+     "action": "take tomato 3 from sinkbasin 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/150",
+     "t": 13,
+     "sign": 1,
+     "action": "move apple 2 to garbagecan 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/150",
+     "t": 16,
+     "sign": 1,
+     "action": "move apple 2 to garbagecan 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/150",
+     "t": 21,
+     "sign": -1,
+     "action": "move apple 2 to garbagecan 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/182",
+     "t": 26,
+     "sign": -1,
+     "action": "move peppershaker 1 to drawer 2"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/114",
+     "t": 18,
+     "sign": 1,
+     "action": "move soapbar 1 to countertop 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/187",
+     "t": 15,
+     "sign": 1,
+     "action": "move soapbar 1 to cabinet 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/187",
+     "t": 16,
+     "sign": 1,
+     "action": "move soapbar 1 to cabinet 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/187",
+     "t": 19,
+     "sign": 1,
+     "action": "move soapbar 1 to cabinet 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/127",
+     "t": 13,
+     "sign": 1,
+     "action": "cool lettuce 1 with fridge 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/127",
+     "t": 14,
+     "sign": 1,
+     "action": "cool lettuce 1 with fridge 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/176",
+     "t": 24,
+     "sign": 1,
+     "action": "move cd 1 to safe 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/189",
+     "t": 12,
+     "sign": -1,
+     "action": "take soapbar 2 from countertop 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/60",
+     "t": 12,
+     "sign": 1,
+     "action": "move pencil 1 to shelf 5"
+    }
+   ]
+  },
+  "qwen3-8b": {
+   "total": 10,
+   "games_nonzero": 6,
+   "per_game": {
+    "valid_unseen|valid_unseen/114": 1,
+    "valid_unseen|valid_unseen/145": 1,
+    "valid_unseen|valid_unseen/150": 1,
+    "valid_unseen|valid_unseen/182": 2,
+    "valid_unseen|valid_unseen/189": 4,
+    "valid_unseen|valid_unseen/190": 1
+   },
+   "states": [
+    {
+     "game": "valid_unseen|valid_unseen/145",
+     "t": 27,
+     "sign": 1,
+     "action": "take tomato 2 from sinkbasin 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/150",
+     "t": 20,
+     "sign": 1,
+     "action": "move apple 2 to garbagecan 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/182",
+     "t": 22,
+     "sign": 1,
+     "action": "move peppershaker 1 to drawer 2"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/182",
+     "t": 25,
+     "sign": 1,
+     "action": "move peppershaker 1 to drawer 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/190",
+     "t": 19,
+     "sign": 1,
+     "action": "move soapbar 1 to garbagecan 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/114",
+     "t": 18,
+     "sign": 1,
+     "action": "move soapbar 1 to countertop 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/189",
+     "t": 24,
+     "sign": 1,
+     "action": "move soapbar 1 to garbagecan 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/189",
+     "t": 25,
+     "sign": 1,
+     "action": "move soapbar 1 to garbagecan 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/189",
+     "t": 26,
+     "sign": 1,
+     "action": "move soapbar 1 to garbagecan 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/189",
+     "t": 27,
+     "sign": 1,
+     "action": "move soapbar 1 to garbagecan 1"
+    }
+   ]
+  },
+  "qwen3.5-9b": {
+   "total": 3,
+   "games_nonzero": 2,
+   "per_game": {
+    "valid_unseen|valid_unseen/127": 1,
+    "valid_unseen|valid_unseen/146": 2
+   },
+   "states": [
+    {
+     "game": "valid_unseen|valid_unseen/146",
+     "t": 23,
+     "sign": 1,
+     "action": "take tomato 3 from sinkbasin 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/146",
+     "t": 26,
+     "sign": 1,
+     "action": "take tomato 3 from sinkbasin 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/127",
+     "t": 15,
+     "sign": 1,
+     "action": "cool lettuce 1 with fridge 1"
+    }
+   ]
+  },
+  "qwen3.8-27b": {
+   "total": 0,
+   "games_nonzero": 2,
+   "per_game": {
+    "valid_unseen|valid_unseen/127": 1,
+    "valid_unseen|valid_unseen/189": -1
+   },
+   "states": [
+    {
+     "game": "valid_unseen|valid_unseen/127",
+     "t": 15,
+     "sign": 1,
+     "action": "cool lettuce 1 with fridge 1"
+    },
+    {
+     "game": "valid_unseen|valid_unseen/189",
+     "t": 12,
+     "sign": -1,
+     "action": "take soapbar 2 from countertop 1"
+    }
+   ]
+  }
+ }
+}
