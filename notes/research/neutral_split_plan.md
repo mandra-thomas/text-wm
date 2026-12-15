@@ -168,3 +168,49 @@ comparisons that hold the others fixed. The comparisons below were fixed from th
 between the group {both above, aligned raises} and the group {swapped lowers, both below}. "Both sides" counts as intermediate,
 with the sign of $M$ reported. A factor that changes no label in any available comparison is said not to explain the difference *in
 those comparisons*. Where no comparison holds the other factors fixed, the note says "cannot be separated with stored scores".
+
+## 10. Second addendum (2026-12-15): history mention, written before it is computed on the RQ2 items
+
+**What had been computed when this was written.** The splits of X1, X2, X2N, W3, F1, F2, PA-SB, LS, House-B, TextCraft and τ-bench
+had been computed and looked at. No split of the RQ2 items (reference models, size series, families, battery, E, post-training,
+C ladder) had been looked at by this analysis: that part of the run stopped with an error before writing anything. On the RQ2
+items only item counts were read. The matrix note's own split of LS, X1 and X2 (`paperA_neutral_split.json`, f9eb15d on
+`research/paperA-evidence-matrix`) is used as a cross-check.
+
+**Where the idea comes from.** In X1 and X2, at fixed model, readout and neutral line, the failures whose history never names the action's
+object behave differently from the mention-matched failures, whose history does: with the mention, the swapped line falls further below neutral (12 of
+12 model-by-set cells) and the aligned line's lift shrinks (10 of 12). Those two item groups also differ in how they were built (the
+mention-matched histories end one step from the working state) and in the neutral score (near 0 against near 1 in most models),
+so the mention is not isolated there.
+
+**Hypothesis.** Once the history has named the action's object, the aligned line adds little (it no longer informs the model that the
+object exists), and a line about another object makes the action look off-task. On the RQ2 items this predicts, at later steps:
+
+- **M-S:** the swapped part is lower when the object has been named than when it has not;
+- **M-A:** the aligned part is smaller when the object has been named than when it has not.
+
+**Rival.** The neutral prediction is simply higher on such items, and the make-up follows the level of the prediction, not the mention.
+
+**Population.** RQ2 failures at step 1 or later: 291 items in 54 games whose earlier observations name the object, 3,861 in 110 games
+that do not (39 games have both). Step-0 items cannot have a mention and are left out. Models: the two reference models, the six sizes
+and the family models, both readouts. All are repeated measurements of the same items, so the number of models that agree is not a
+number of replications.
+
+**Estimates, per model and readout.** For each part, the mean on named items minus the mean on unnamed items:
+
+1. unadjusted;
+2. **adjusted for item type**: within strata of failure reason by action verb, weighted by the number of named items in the stratum;
+   strata without both kinds are dropped and the dropped share is reported;
+3. **adjusted for the rival**: within fifths of the neutral score on the *other* readout, with the same weights. The other readout is
+   used so that items are not selected on the score that enters both parts.
+
+Intervals: game bootstrap as in section 4, recomputing weights in every draw.
+
+**Reading, per model and readout.** M-S (M-A) is "consistent" if estimates 2 and 3 both have 95% intervals below 0, "opposite" if both
+lie above 0, "explained by level" if 2 lies below 0 and 3 includes 0, and "not shown" otherwise. The labels are counted, not tested. A count of
+consistent readings in fewer than half of the competent models means that the X1 and X2 pattern does not generalise to these items. Even a
+consistent reading is an association between items, not the effect of adding a mention.
+
+**Other additions made after the first results were seen** (descriptive, marked as such in the results): thirds of the other
+readout's neutral score; whether the swapped object is named in the history (X1 and X2); LS's success question alone and E's two-polarity
+score, so that the two question formats can be compared inside one platform.
