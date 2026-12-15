@@ -159,6 +159,29 @@ class ExactTree:
         return r, c, np.stack([suc, tot - suc], -1)
 
 
+def line_learner(gen: str, goal: int, hist: list, eps: float, kinds: list) -> dict:
+    """Predictors on the tree, under the goal's own line, for the learners that mix the three lines' data: ("rand", q)
+    and ("cons", lam) of exact.learner."""
+    m = [ExactTree(gen, g, goal, hist, eps).masses(("joint",)) for g in range(3)]
+    out = {}
+    for k in kinds:
+        if k[0] == "rand":
+            q = k[1]
+            out[k] = normalise(tuple((1 - q) * m[goal][i] + q * (m[0][i] + m[1][i] + m[2][i]) / 3.0 for i in range(3)))
+        else:
+            res = []
+            for i in range(3):
+                J = np.stack([x[i] for x in m])                              # (3, ..., outcomes)
+                flat = J.reshape(3, -1, J.shape[-1])
+                f = np.zeros(flat.shape[1:])
+                for n in range(flat.shape[1]):
+                    if flat[:, n].sum() > 0:
+                        f[n] = X.cons_solve(flat[:, n], k[1])[goal]
+                res.append(f.reshape(J.shape[1:]))
+            out[k] = normalise(tuple(res))
+    return out
+
+
 def normalise(m):
     r, c, g = m
     with np.errstate(divide="ignore", invalid="ignore"):

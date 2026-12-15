@@ -152,7 +152,42 @@ def test_training_step_runs_for_every_loss():
     assert (w <= 10).all() and w.min() > 0
     for kw in ({}, {"weights": w}, {"soft": q["t_int"]}, {"penalty": 1.0}):
         m = T.new_model(0)
-        r = T.optimise(m, 300, T.world_loss(d, **kw), 4, 1e-3, 0)
+        r = T.optimise(m, 300, T.world_loss(d, **kw), 12, 1e-3, 0)
         assert np.isfinite(r["loss"]).all()
-    lp, _ = T.fit_propensity(d, True, 2, 1e-3, 0)
+    lp, _ = T.fit_propensity(d, True, 10, 1e-3, 0)
     assert np.isfinite(lp).all()
+
+
+def test_line_learner_trees_match_single_queries():
+    gen = "LR9"
+    (g, h), = PN.roots(gen, 78, 1)
+    R, _, _ = PN.line_learner(gen, g, h, 0.5, [("rand", 0.5)])[("rand", 0.5)]
+    for i, a in enumerate(C.planner_actions(g)):
+        v = X.learner(("rand", 0.5), gen, 0.5, g, h, a)
+        np.testing.assert_allclose(R[i, :len(v)], v, atol=1e-10)
+
+
+def test_injection_identities():
+    """Nothing to inject when the model is exact; the model's own distortion put on exact predictions gives the model back
+    up to the floor when its neutral predictions are exact; removing it from that model gives the exact predictor."""
+    from wf.research.pbcor import inject as I
+    gen = "LR9"
+    al, ne, ob, gs = [], [], [], []
+    for g, h in PN.roots(gen, 79, 2):
+        t = PN.ExactTree(gen, g, g, h, 0.5)
+        al.append(PN.normalise(t.masses(("int",)))); ob.append(PN.normalise(t.masses(("obs",))))
+        ne.append(PN.normalise(PN.ExactTree(gen, 2, g, h, 0.5).masses(("int",)))); gs.append(g)
+    st = lambda z: tuple(np.stack([x[i] for x in z]) for i in range(3))  # noqa: E731
+    al, ne, ob, gs = st(al), st(ne), st(ob), np.array(gs)
+    X0 = I.Distortion(al, ne, al, ne, gs)
+    assert max(np.abs(x).max() for x in X0.X) < 1e-12
+    q = PN.expectimax(*al)
+    assert PN.evaluate(X0.inject(), al, q)["regret"].max() < 2e-3
+    D1 = I.Distortion(ob, ne, al, ne, gs)
+    inj = D1.inject("hist")
+    ok = (al[2] > 0.01) & (al[2] < 0.99) & (ob[2] > 0.01) & (ob[2] < 0.99)
+    assert np.abs(inj[2] - ob[2])[ok].max() < 0.01
+    rem = D1.remove("hist")
+    assert np.abs(rem[2] - al[2])[ok].max() < 0.01
+    i = np.arange(18)
+    assert np.abs(inj[0] - ob[0])[:, i].max() < 0.02

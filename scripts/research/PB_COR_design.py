@@ -32,6 +32,7 @@ def _tree(a):
     gen, g, h, eps = a
     t = PN.ExactTree(gen, g, g, h, eps)
     out = {k: PN.normalise(t.masses(k)) for k in [("int",)] + TREE_KINDS}
+    out.update(PN.line_learner(gen, g, h, eps, [k for k in KINDS if k[0] == "rand" or k == ("cons", 1.0)]))
     nt = PN.ExactTree(gen, 2, g, h, eps)                        # the exact model under the neutral line: no task use
     out[("blank",)] = PN.normalise(nt.masses(("int",)))
     ex = tuple(x[None] for x in out[("int",)])
@@ -78,6 +79,8 @@ def main():
                     refs[k] = arr
                 for k in kinds:
                     res[f"{gen}|{eps}|{k}"] = {"probe": M.measures(refs[k], refs[("int",)], refs[("obs",)], s, gen)}
+                if eps == 0.5:                                        # the study's logger: the probe references
+                    np.savez(out / f"refs_{gen}.npz", int=refs[("int",)], obs=refs[("obs",)])
                 blank = np.repeat(refs[("int",)][:, 2:], 3, axis=1)
                 res[f"{gen}|{eps}|('blank',)"] = {"probe": M.measures(blank, refs[("int",)], refs[("obs",)], s, gen)}
                 trees = list(ex.map(_tree, [(gen, g, h, eps) for g, h in PN.roots(gen, 9100, a.episodes)]))

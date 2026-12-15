@@ -48,7 +48,7 @@ def optimise(model, n: int, loss_fn, steps: int, lr: float, seed: int, bs: int =
     if not all(math.isfinite(x) for x in hist):
         raise RuntimeError("non-finite training loss")
     h = np.array(hist)
-    return {"loss": [float(x.mean()) for x in np.array_split(h, 10)], "share_steps_clipped": clipped / steps}
+    return {"loss": [float(x.mean()) for x in np.array_split(h, min(10, steps))], "share_steps_clipped": clipped / steps}
 
 
 def obs_logp(model, ids):
