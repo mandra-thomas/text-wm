@@ -71,7 +71,7 @@ opposite sign; Llama-3.1-8B +0.015 (-0.003 to 0.032). Retail, items settled by s
 on settled failures (-0.05). Against the neutral line (post hoc) there is no general pattern, so the reference must be named. Deviation X34-D8: two interim readouts computed effects before scoring was complete; the session
 records show no one opening them. The revised note was not reviewed again.
 
-**PA67, final, with qualifiers.** (1) The games and histories are new; benchmark and prompt family are the same, and equal size with RQ2 was not tested. (2) Positive in five of seven models: the two primary ones, Mistral-7B 0.95, Qwen3.5-9B 0.95 and Gemma-4-31B 1.22 nats (0.76 to 1.68, but only 0.017 in probability).
+**PA67, final, with qualifiers.** (1) The games and histories are new; benchmark and prompt family are the same, and equal size with RQ2 was not tested. (2) Positive in five of seven models: the two primary ones, Mistral-7B 0.95, Qwen3.5-9B 0.95 and Gemma-4-31B 1.22 nats (0.76 to 1.68, but only about 0.02 in probability unweighted, 0.013 weighted).
 OLMo-2-7B 0.17 and Qwen3.8-27B 0.10 are not determined (Holm p 0.070 each, over seven models). Cite this seven-model reading, not the strong-tier file alone, which labels Qwen3.8-27B "positive" in a family of three. (3) Against the neutral line, "both task lines raise it, the matching one more" is determined in four of seven models, unlike LS
 and PA-SB, so "mostly a penalty" holds only where it was measured; name the reference. (4) Not shown to be specific to failures: success twins move too.
 
