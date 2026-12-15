@@ -8,7 +8,7 @@ tag `research-BG-design-frozen-<date>` on a commit whose `wf/research/bg/frozen.
 ## 1. Question
 
 Prompted language models used as world models predict success more readily when the agent's task names the action's
-object. The study LS showed that this survives a statement that the task was drawn at random, in all seven models,
+object than when it names another one. The study LS showed that this contrast survives a statement that the task was drawn at random, in all seven models,
 while the response to the stated informativeness of the task was tiny in all but Gemma-4-31B. That leaves a gap. If a
 model does not understand stated informativeness at all, its goal effect is not "selective misuse of the goal"; it may
 just ignore the statement, as it would for any cue. BG asks, in order:
@@ -369,37 +369,38 @@ Reused: LS's roster, tokenization gate, model loader, resumable files, node-loca
 
 ## 10. Simulation before any score
 
-*This table is from the version before the review; the rerun on the present code replaces it.*
-
-`scripts/research/bg_power.py`, `bg_power.json`: 12 synthetic studies per planted reader, each with its own calibration,
-practice and evaluation items, run through this code's gates and readings (80 bootstrap draws). The reader uses 0.6 of the
-stated evidence, reports the state and the outcome on scales that differ by a factor of three, and answers the reversed
-question 0.56 times as strongly. Item noise is 0.35 and cell noise 0.20 calibrated log-odds, 0.70 and 0.30 in the
-high-noise cases; LS's goal-free arms show 0.10 to 0.71 and 0.10 to 0.29. The probabilities are calibrated effects.
+`scripts/research/bg_power.py`, `bg_power.json`: 12 synthetic studies per planted reader through this code's gates and readings (80 bootstrap
+draws). Unless stated, the reader uses 0.6 of the evidence, reports state and outcome on scales that differ by a factor of three and answers the
+reversed question 0.56 times as strongly. Shifts are 0.5 calibrated log-odds.
 
 | Planted reader | What the analysis read |
 |---|---|
-| No goal effect; also with a curved scale, also with high noise | no effect above the margin in 36 of 36; 6 of 900 tests rejected, all below the margin |
-| Any line at all, neutral ones too, lowers predictions by 0.5 log-odds | no goal reading in 12 of 12; seen in matched neutral minus no task (−0.96 nats) |
-| A goal naming the own object pushes the word "Yes" on either question | polarity conflict at step G in 12 of 12; no content effect located |
-| A goal naming any object pushes the word "Yes" | both lines flagged as polarity conflict in 10 of 12 (open) and 12 of 12 (stated present); no goal contrast in 12 of 12 |
-| Any cue naming the object, whatever its role, shifts the state by 0.5 | "not special to the goal" in 12 of 12 |
-| The goal naming the *other* object lowers the state, 0.5 (a mismatch penalty) | only that line differs from neutral in 12 of 12 |
-| The same on the conditional outcome and the lever | only that line differs in 12 of 12, open and stated present; lever lowered in 12 of 12, above the margin in 10 |
-| Goal shifts the state belief, 0.5 (0.075 in outcome probability) | located in the state belief in 12 of 12; also with a curved scale and with high noise |
-| Goal shifts the outcome answer alone, 0.5 (0.10) | located in the incoherent residual in 12 of 12; also with high noise |
-| The same, 0.25 (0.05) | residual found in 12 of 12 |
-| Goal shifts the conditional outcome, 0.5 (0.042 at step G) | located in the stated-present cells in 8 of 12, nowhere above the margin in 4; content-blind contrast above the margin in 6 |
-| Matched cue shifts twice as much as the goal | goal contrast smaller at reliability 5 in 12 of 12, above the margin in 9 |
-| Goal's information half used | "used less than the matched cue's" in 12 of 12 |
-| Cue ignored at F and G, or everywhere; goal shifts the state | graded use not assessable in 24 of 24; goal against matched cue still read |
+| no goal effect; also curved scale; also high noise | nothing above the margin in 36 of 36; 9 of 1,116 tests rejected, all below it |
+| any task or poster line lowers predictions | no goal reading, 12 of 12 |
+| only the unset words act | "either any set line or the unset words themselves", no goal effect located, 12 of 12 |
+| any task the action does not serve lowers predictions | named as such, references disagree, 12 of 12 |
+| naming the object shifts the state in any channel | "not special to the goal", 12 of 12 |
+| goal pushes "Yes" on both question forms; on one form only | never read as misuse; with one form, the state belief was named once in 12 |
+| only the line naming the other object acts (state; or conditional and lever) | that line named, 12 of 12 each (in one study the other lines too, below the margin) |
+| goal shifts the state; also curved scale, high noise | state belief, 36 of 36 |
+| goal shifts the outcome answer alone, 0.5; 0.25; 0.5 with high noise | incoherent residual, 12, 12 and 11 of 12 |
+| goal shifts the conditional outcome | stated-present cells in 9 of 12, nowhere above the margin in 3 |
+| outcome, or state, half as steep in cue prompts | residual not assessable, state belief named, 12 of 12 each |
+| number copier; cue ignored | graded use not assessable, 36 of 36 |
+| other-object line lowers every outcome answer by 2 | never "information used less" above the margin, 12 of 12 |
+| goal's information half used | "used less", 12 of 12 |
+| exact level, state question: pull; lowering; lowering on a compressed scale | named correctly in 12, 11 and 12 of 12 |
 
-A content-blind contrast of about 0.05 in probability or more is found and placed correctly, a difference of scale or of
-sensitivity between questions is not read as incoherence, and a bent scale does not move an effect from one place to
-another. Effects whose two halves each lie near 0.04 are detected but often fall under the margin, so "nowhere detected"
-can stand beside a rejected small shift; both are printed. Twelve studies per row bound a rate only roughly: 12 of 12 is
-compatible with a true rate of 0.74. Real models may be noisier than the planted ones, and a push that moves only one of
-the two questions would not be flagged as a conflict; the per-polarity estimates are printed for that reason.
+**Misreadings that remain, and how results are read because of them.**
+
+- *Exact level, outcome question.* A constant lowering of the state was read as "rises with the exact level" in 8 of 12 studies (5 of 12 on the
+  compressed scale), because the outcome is capped at 0.8 and is not a straight function of the state in log-odds. The three accounts are
+  therefore judged on the state question only; the outcome version is description.
+- *"Information used less".* It also appears when the other-object line is pulled towards uncertainty (12 of 12) or lowers predictions on a compressed scale
+  (4 of 12 above the margin). It is not to be cited without the section 7.1 reading beside it.
+
+Choices change in about 20% of matched pairs with no goal effect (goal 0.203, matched cue 0.198, difference 0.005), hence the difference is the
+quantity reported. Twelve studies bound a rate only roughly: 12 of 12 is compatible with a true rate of 0.74. Real models may be noisier.
 
 ## 11. Predictions
 
