@@ -442,10 +442,22 @@ level-driven and data-only accounts as sources of a suppression reading. Its pos
 
 ## 11. Recommendation (supersedes section 7)
 
-1. **ES-v2: stop. Allocate no GPU to any ES-v2 main study.** By its own two identification limits and the
-   contrast-blind smoke, its best output is "a settled drop, mechanism not separated". Its decisive positive reading,
-   counteraction, needs about 31 GPU-h at 64 seeds. Record the 80,000-episode pilot's decision when it arrives (job
-   7754155); if it fails, ES-v2 reads E.0 by its frozen rule.
+**The 80,000-episode pilot (job 7754155, 56 minutes, contrast-blind: null arm, neutral line only) was read after the
+review.** The pilot rule needs four things. Graded evidence was read, and so were the decisive cells:
+- the seed-mean evidence-use slope was 0.93 (it needed at least 0.8);
+- both decisive cells were registered beyond s03 in 0.75 of seeds (it needed at least 0.75);
+- the os open query sat 0.56 nats from s10 (it needed to be within 0.75).
+
+Settlement was not read. The os sensor's settled query was registered only 0.46 nats beyond its open query; the rule
+needs 3. ES-v2 therefore stopped by its frozen rule. `pilot.json` reads E.0: "evidence not readable on this platform
+at the tried sizes".
+
+This fits section 1.3. Doubling the data made graded open evidence readable, but a settled query that differs from its
+open twin only by about 5 successes in 600 takes was still not learned.
+
+
+1. **ES-v2: stopped (E.0) by its own frozen rule. Allocate no GPU to any ES-v2 main study.** Even had its pilot
+   passed, by its own two identification limits its best output was "a settled drop, mechanism not separated".
 2. **ES-v3: redesign, not run.** The first version failed review. The corrected version (section 10) is safe in
    simulation against every level-driven and data-only account the two reviews raised, and it reads 1-nat suppression
    at 32 seeds. Three conditions are unverified:
