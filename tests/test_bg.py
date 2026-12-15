@@ -203,6 +203,8 @@ def test_an_effect_of_the_other_object_line_alone_is_attributed_to_that_line(fie
     assert r["readings"]["which_line"][f"goal_{place}"].startswith("only the line naming the other object")
     assert all(w.startswith("no effect") or w.endswith("(below the margin)") for k, w in r["readings"]["per_quantity"].items()
                if k.startswith("poster_"))
+    if field == "other":
+        assert "only the line naming the other object differs from neutral" in r["readings"]["graded_goal_use"]
     if field == "other_cond":
         q = r["readings"]["per_quantity"]
         assert q["goal_lever"].startswith("lowers") and q["poster_lever"] == "no effect within the margin"

@@ -227,6 +227,8 @@ def readings(prim: dict) -> dict:
                                    else "only the line naming the other object differs from neutral" if mx
                                    else "neither line above the margin" if flat(o) and flat(x)
                                    else "not determined") + f" (own: {r[o]}; other: {r[x]})"
+    if up("blind_G") or down("blind_G"):       # a contrast of two lines is never reported without its two parts
+        sel += f"; against the matched neutral at reliability 5: {which['goal_open']}"
     hit = lambda *ks: any(sg[k] in (1, -1) for k in ks)  # noqa: E731
     loc = [w for ks, w in ((("state_G",), "state belief"),
                            (("goal_own_present", "goal_other_present"), "outcome given the object is there"),

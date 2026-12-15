@@ -118,7 +118,7 @@ settled pair. One further action involves no object: pulling a lever that succee
 
 **The proposed action is not evidence**: the rules say it is picked at random by a tester who has not read the task.
 
-**Items.** All new: 102 objects not used in LS, new seeds, new wording. Each object is the action's object of one item
+**Items.** All new: 100 objects not used in LS, new seeds, new wording. Each object is the action's object of one item
 and the other object of one item. Verbs (8), poster nouns (4), neutral phrases (4) and cue position (2) are balanced.
 
 | Partition | Items | Prompts each | Contents |
@@ -212,6 +212,7 @@ inside the margin is marked "below the margin". Anything else is "not determined
 
 | Pattern | Reading |
 |---|---|
+| content-blind contrast at G positive or negative | always printed with its two parts against the matched neutral |
 | content-blind contrast at G positive, and goal minus matched cue at reliability 5 positive | selective misuse: a content-blind goal contrast larger than the matched cue's |
 | content-blind contrast at G positive, goal minus matched cue at reliability 5 flat or negative | content-blind, but not special to the goal: any cue naming the object does it |
 | content-blind contrast at G flat | no content-blind goal contrast above the margin |
@@ -304,30 +305,35 @@ Reused: LS's roster, tokenization gate, model loader, resumable files, node-loca
 
 ## 10. Simulation before any score
 
-`scripts/research/bg_power.py`, `bg_power.json`: 16 synthetic studies per planted reader, each with its own calibration,
-practice and evaluation items, run through the frozen gates and readings (100 bootstrap draws). The reader uses 0.6 of the stated
-evidence and reports the state and the outcome on scales that differ by a factor of three. Item noise is 0.35 and cell noise 0.20
-calibrated log-odds, 0.70 and 0.30 in the high-noise cases; LS's goal-free arms show 0.10 to 0.71 and 0.10 to 0.29.
+`scripts/research/bg_power.py`, `bg_power.json`: 12 synthetic studies per planted reader, each with its own calibration,
+practice and evaluation items, run through this code's gates and readings (80 bootstrap draws). The reader uses 0.6 of the
+stated evidence, reports the state and the outcome on scales that differ by a factor of three, and answers the reversed
+question 0.56 times as strongly. Item noise is 0.35 and cell noise 0.20 calibrated log-odds, 0.70 and 0.30 in the
+high-noise cases; LS's goal-free arms show 0.10 to 0.71 and 0.10 to 0.29. The probabilities are calibrated effects.
 
 | Planted reader | What the analysis read |
 |---|---|
-| No goal effect; two scales, also curved, also high noise | no effect above the margin anywhere in 48 of 48; 9 of 1,200 tests rejected, all below the margin (192 families, so up to 9.6 expected) |
-| Goal shifts the state belief by 0.5 log-odds (about 0.075 in outcome probability) | 16 of 16 selective misuse, located in the state belief; also 16 of 16 with a curved scale and with high noise |
-| Goal shifts the outcome answer alone, 0.5 | 16 of 16 located in the incoherent residual (0.10); also with high noise |
-| The same, 0.25 (about 0.05) | residual found in 16 of 16 |
-| Goal shifts the conditional outcome, 0.5 | located in the stated-present cells in 11 of 16, nowhere in 5 (each line moves about 0.04, under the margin); selective misuse in 7 of 16 |
-| Only the line naming the other object acts, on the state, 0.5 | that line named in 16 of 16 |
-| Only that line acts, on the conditional outcome and the lever, 0.5 | that line named in 16 of 16 in open and stated-present cells; lever lowered in 16 of 16, 12 of them above the margin |
-| Goal and matched cue both shift the state, 0.5 | "not special to the goal" in 16 of 16 |
-| Matched cue shifts twice as much as the goal | goal below matched cue at reliability 5 in 15 of 16 |
-| Goal's information half used | "used less than the matched cue's" in 16 of 16 |
-| Cue ignored at F and G, or everywhere; goal shifts the state | graded use not assessable in 32 of 32; goal minus matched cue still read |
+| No goal effect; also with a curved scale, also with high noise | no effect above the margin in 36 of 36; 6 of 900 tests rejected, all below the margin |
+| Any line at all, neutral ones too, lowers predictions by 0.5 log-odds | no goal reading in 12 of 12; seen in matched neutral minus no task (−0.96 nats) |
+| A goal naming the own object pushes the word "Yes" on either question | polarity conflict at step G in 12 of 12; no content effect located |
+| A goal naming any object pushes the word "Yes" | both lines flagged as polarity conflict in 10 of 12 (open) and 12 of 12 (stated present); no goal contrast in 12 of 12 |
+| Any cue naming the object, whatever its role, shifts the state by 0.5 | "not special to the goal" in 12 of 12 |
+| The goal naming the *other* object lowers the state, 0.5 (a mismatch penalty) | only that line differs from neutral in 12 of 12 |
+| The same on the conditional outcome and the lever | only that line differs in 12 of 12, open and stated present; lever lowered in 12 of 12, above the margin in 10 |
+| Goal shifts the state belief, 0.5 (0.075 in outcome probability) | located in the state belief in 12 of 12; also with a curved scale and with high noise |
+| Goal shifts the outcome answer alone, 0.5 (0.10) | located in the incoherent residual in 12 of 12; also with high noise |
+| The same, 0.25 (0.05) | residual found in 12 of 12 |
+| Goal shifts the conditional outcome, 0.5 (0.042 at step G) | located in the stated-present cells in 8 of 12, nowhere above the margin in 4; content-blind contrast above the margin in 6 |
+| Matched cue shifts twice as much as the goal | goal contrast smaller at reliability 5 in 12 of 12, above the margin in 9 |
+| Goal's information half used | "used less than the matched cue's" in 12 of 12 |
+| Cue ignored at F and G, or everywhere; goal shifts the state | graded use not assessable in 24 of 24; goal against matched cue still read |
 
-So effects of about 0.05 in probability or more are found and placed correctly, a difference of scale alone is never read as
-incoherence, and a bent scale does not move an effect from one place to another. The weak spot is a shift split
-between the two lines that puts each near 0.05: the split is then unstable, and "neither line above the margin" can
-stand beside a contrast between them that is above it. Both are printed. Sixteen studies per row bound a rate only
-roughly: 16 of 16 is compatible with a true rate of 0.79. Noise in real models may exceed the planted noise.
+A content-blind contrast of about 0.05 in probability or more is found and placed correctly, a difference of scale or of
+sensitivity between questions is not read as incoherence, and a bent scale does not move an effect from one place to
+another. Effects whose two halves each lie near 0.04 are detected but often fall under the margin, so "nowhere detected"
+can stand beside a rejected small shift; both are printed. Twelve studies per row bound a rate only roughly: 12 of 12 is
+compatible with a true rate of 0.74. Real models may be noisier than the planted ones, and a push that moves only one of
+the two questions would not be flagged as a conflict; the per-polarity estimates are printed for that reason.
 
 ## 11. Predictions
 
