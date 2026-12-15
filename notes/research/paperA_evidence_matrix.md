@@ -29,6 +29,7 @@ question stays open; it is not evidence of no effect.
 | IV2, Qwen3-8B | interp-v2 @ e3f0444, `IV2_results_qwen3-8b_2026-12-15.md` | Six of eleven tests failed frozen gates. On TextWorld, "residual distortion after correct registration" is supported and "belief distortion" disfavoured | M3, M5, M6, N1: see below. The Llama run was cancelled, so there is one model |
 | RO | rollout @ 094c887, `RO_results_2026-12-15.md` | Stopped at the competence gate in both models (balanced accuracy on "go forward" 0.684 and 0.525, 0.70 needed) | P1 stays unmeasured |
 | OB **[fine-tuned]** | origin-bridge @ 1e72d7f, `OB_smoke_result.md` | Stopped at the smoke's competence gate. No treatment arm was trained | Nothing: it is not a null on the origin of the effect |
+| PAR | paperA-robustness @ f168121, `PAR_results_2026-12-15.md` | On RQ2's items the goal effect stays above the 0.2 standardized margin in every competent format on both measures for Llama, Mistral, Qwen3.5-9B and Qwen3-8B (provisional). Gemma-4-31B the same on yes/no only. OLMo-2: not shown in some formats. Qwen3.8-27B: not assessable | E1: not tied to one prompt format in these models; still the same items. P2: first result with a certified parser. R1: unchanged |
 
 **MIT, how far the negative answer goes.** The missing "selective" label is weak evidence by itself: at the house items' margin a
 truly selective method that generates text earns it in at most 3% of simulated runs, and Qwen3-8B could not have earned it there
@@ -48,6 +49,19 @@ models and the matching line falls with the level as well.
 **IV2, what the two verdicts rest on.** They rest on a linear probe at the end of the history, not on an edit, so they show no causal
 route. They compare one goal line with the other; against the neutral line both goal lines move the probe. They are informative mainly
 when the deciding step is the last one before the question. No verdict of IV2 rests on an activation edit.
+
+**PAR, four limits.** (1) Qwen3-8B is provisional: the median difference per item from RQ2's stored scores is 0.298 nats (limit 0.25),
+although the mean effect agrees within 0.3%. (2) "Robust" means that the effect is present in each competent format, not that its
+size is unchanged; the reductions in plain text hold in nats, while probability and the standardized scale often disagree. For
+Mistral the two-reply measure could be judged in two position formats only, and Gemma's yes/no probabilities are near zero
+throughout. (3) The items are RQ2's, so this is not a replication on new items. (4) The reasoning cell is not assessable (80% of
+practice traces truncated or invalid).
+
+**PAR, written predictions (P2).** The parser agreed with a blind labeller (a language-model agent) on 203 of 203 texts. All actions are certain to fail. Qwen3.5-9B
+writes a success on 59% under the matching task, 27% under the other-object task and 11% under the neutral one ("kept", plus 32.0
+points, 24.1 to 40.1). Qwen3-8B: plus 5.5 points (1.5 to 10.3), margin not met, provisional. Qwen3.8-27B and Gemma-4-31B: not
+detected. Llama, Mistral and OLMo-2 failed the practice check. So what the model writes moves clearly in one model of four. The
+note's fixes after its review were not reviewed again.
 
 ## 1. What the matrix says, in plain words
 
