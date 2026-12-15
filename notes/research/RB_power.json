@@ -1,0 +1,1337 @@
+{
+ "rows": [
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 0.997
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 1.0
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 1.0
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 1.0
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 1.0
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 1.0
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 1.0
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 1.0
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 1.0
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 1.0
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 1.0
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 1.0
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 1.0
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 1.0
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 0.572
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 0.795
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 0.756
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 0.92
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 0.926
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 0.988
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 0.988
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 0.011
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 0.011
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 0.011
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 0.012
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 0.011
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 0.016
+  },
+  {
+   "cell": "random",
+   "model": "qwen3-8b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 0.018
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 0.165
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 0.326
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 0.229
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 0.484
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 0.405
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 0.719
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 0.581
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 0.833
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 0.987
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 0.934
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 0.999
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 0.993
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 1.0
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 0.999
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 0.04
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 0.07
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 0.053
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 0.091
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 0.074
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 0.156
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 0.122
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "quiet",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 0.352
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "quiet",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 0.578
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "quiet",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 0.43
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "quiet",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 0.713
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "quiet",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 0.604
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "quiet",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 0.894
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "quiet",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 0.763
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 0.009
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 0.008
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 0.011
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 0.006
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 0.01
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 0.009
+  },
+  {
+   "cell": "random",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 0.011
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 0.998
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 1.0
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 1.0
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 1.0
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 1.0
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 1.0
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 1.0
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 1.0
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 1.0
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 1.0
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 1.0
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 1.0
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 1.0
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 1.0
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 0.587
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 0.795
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 0.76
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 0.922
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 0.943
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 0.991
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 0.991
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 0.009
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 0.013
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 0.011
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 0.013
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 0.014
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 0.019
+  },
+  {
+   "cell": "success",
+   "model": "qwen3-8b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 0.018
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 0.012
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 0.009
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 0.011
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 0.011
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 0.011
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 0.012
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "pessimistic",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 0.01
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 0.013
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 0.012
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 0.006
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 0.011
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 0.011
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 0.016
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 1.0,
+   "noise": "quiet",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 0.012
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 0.009
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 0.01
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 0.014
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 0.01
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 0.007
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 0.009
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "pessimistic",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 0.011
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "quiet",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 0.006
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "quiet",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 0.009
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "quiet",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 0.005
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "quiet",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 0.01
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "quiet",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 0.012
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "quiet",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 0.012
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.5,
+   "noise": "quiet",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 0.008
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 0.01
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 0.011
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 0.009
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 0.011
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 0.013
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 0.011
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "pessimistic",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 0.013
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "quiet",
+   "n": 48,
+   "k": 1,
+   "traces": 48,
+   "power": 0.01
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "quiet",
+   "n": 48,
+   "k": 2,
+   "traces": 96,
+   "power": 0.007
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "quiet",
+   "n": 64,
+   "k": 1,
+   "traces": 64,
+   "power": 0.005
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "quiet",
+   "n": 64,
+   "k": 2,
+   "traces": 128,
+   "power": 0.009
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "quiet",
+   "n": 96,
+   "k": 1,
+   "traces": 96,
+   "power": 0.01
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "quiet",
+   "n": 96,
+   "k": 2,
+   "traces": 192,
+   "power": 0.009
+  },
+  {
+   "cell": "success",
+   "model": "qwen3.8-27b",
+   "removed": 0.0,
+   "noise": "quiet",
+   "n": 137,
+   "k": 1,
+   "traces": 137,
+   "power": 0.006
+  }
+ ],
+ "alpha": "two-sided 0.05 / 5",
+ "sims": 4000,
+ "seed": 20261215
+}

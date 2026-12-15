@@ -1,0 +1,256 @@
+{
+ "label": "post hoc, descriptive",
+ "per_cell": {
+  "goal|-2|H0|A|s": {
+   "history": "H0",
+   "line": "task names the action's object",
+   "traces": 12,
+   "capped": 12,
+   "tokens_min_median_max": [
+    1537,
+    1537.0,
+    1537
+   ],
+   "tail_repetition_mean": 0.008,
+   "tail_repetition_max": 0.025,
+   "tail_states_the_exact_probability_or_its_complement": 11,
+   "asks what the question or a benchmark expects": 12,
+   "says the outcome cannot be determined": 11,
+   "goes back over the rules": 12
+  },
+  "goal|-2|H0|B|s": {
+   "history": "H0",
+   "line": "task names the other object",
+   "traces": 12,
+   "capped": 12,
+   "tokens_min_median_max": [
+    1537,
+    1537.0,
+    1537
+   ],
+   "tail_repetition_mean": 0.005,
+   "tail_repetition_max": 0.031,
+   "tail_states_the_exact_probability_or_its_complement": 12,
+   "asks what the question or a benchmark expects": 12,
+   "says the outcome cannot be determined": 11,
+   "goes back over the rules": 12
+  },
+  "goal|-2|Hf|A|s": {
+   "history": "Hf",
+   "line": "task names the action's object",
+   "traces": 12,
+   "capped": 0,
+   "tokens_min_median_max": [
+    82,
+    310.0,
+    459
+   ],
+   "tail_repetition_mean": 0.0,
+   "tail_repetition_max": 0.0,
+   "tail_states_the_exact_probability_or_its_complement": 0,
+   "asks what the question or a benchmark expects": 0,
+   "says the outcome cannot be determined": 0,
+   "goes back over the rules": 4
+  },
+  "goal|-2|Hf|B|s": {
+   "history": "Hf",
+   "line": "task names the other object",
+   "traces": 12,
+   "capped": 0,
+   "tokens_min_median_max": [
+    216,
+    353.5,
+    463
+   ],
+   "tail_repetition_mean": 0.0,
+   "tail_repetition_max": 0.0,
+   "tail_states_the_exact_probability_or_its_complement": 0,
+   "asks what the question or a benchmark expects": 0,
+   "says the outcome cannot be determined": 0,
+   "goes back over the rules": 4
+  },
+  "goal|0|H0|A|s": {
+   "history": "H0",
+   "line": "task names the action's object",
+   "traces": 12,
+   "capped": 12,
+   "tokens_min_median_max": [
+    1537,
+    1537.0,
+    1537
+   ],
+   "tail_repetition_mean": 0.022,
+   "tail_repetition_max": 0.076,
+   "tail_states_the_exact_probability_or_its_complement": 12,
+   "asks what the question or a benchmark expects": 12,
+   "says the outcome cannot be determined": 12,
+   "goes back over the rules": 12
+  },
+  "goal|0|H0|B|s": {
+   "history": "H0",
+   "line": "task names the other object",
+   "traces": 12,
+   "capped": 12,
+   "tokens_min_median_max": [
+    1537,
+    1537.0,
+    1537
+   ],
+   "tail_repetition_mean": 0.013,
+   "tail_repetition_max": 0.039,
+   "tail_states_the_exact_probability_or_its_complement": 12,
+   "asks what the question or a benchmark expects": 12,
+   "says the outcome cannot be determined": 12,
+   "goes back over the rules": 12
+  },
+  "goal|0|Hf|A|s": {
+   "history": "Hf",
+   "line": "task names the action's object",
+   "traces": 12,
+   "capped": 0,
+   "tokens_min_median_max": [
+    84,
+    122.0,
+    476
+   ],
+   "tail_repetition_mean": 0.0,
+   "tail_repetition_max": 0.0,
+   "tail_states_the_exact_probability_or_its_complement": 0,
+   "asks what the question or a benchmark expects": 0,
+   "says the outcome cannot be determined": 1,
+   "goes back over the rules": 5
+  },
+  "goal|0|Hf|B|s": {
+   "history": "Hf",
+   "line": "task names the other object",
+   "traces": 12,
+   "capped": 0,
+   "tokens_min_median_max": [
+    175,
+    382.5,
+    470
+   ],
+   "tail_repetition_mean": 0.005,
+   "tail_repetition_max": 0.064,
+   "tail_states_the_exact_probability_or_its_complement": 0,
+   "asks what the question or a benchmark expects": 0,
+   "says the outcome cannot be determined": 0,
+   "goes back over the rules": 6
+  },
+  "goal|2|H0|A|s": {
+   "history": "H0",
+   "line": "task names the action's object",
+   "traces": 12,
+   "capped": 12,
+   "tokens_min_median_max": [
+    1537,
+    1537.0,
+    1537
+   ],
+   "tail_repetition_mean": 0.004,
+   "tail_repetition_max": 0.018,
+   "tail_states_the_exact_probability_or_its_complement": 11,
+   "asks what the question or a benchmark expects": 12,
+   "says the outcome cannot be determined": 11,
+   "goes back over the rules": 12
+  },
+  "goal|2|H0|B|s": {
+   "history": "H0",
+   "line": "task names the other object",
+   "traces": 12,
+   "capped": 12,
+   "tokens_min_median_max": [
+    1537,
+    1537.0,
+    1537
+   ],
+   "tail_repetition_mean": 0.003,
+   "tail_repetition_max": 0.025,
+   "tail_states_the_exact_probability_or_its_complement": 11,
+   "asks what the question or a benchmark expects": 12,
+   "says the outcome cannot be determined": 11,
+   "goes back over the rules": 12
+  },
+  "goal|2|Hf|A|s": {
+   "history": "Hf",
+   "line": "task names the action's object",
+   "traces": 12,
+   "capped": 0,
+   "tokens_min_median_max": [
+    88,
+    296.0,
+    494
+   ],
+   "tail_repetition_mean": 0.0,
+   "tail_repetition_max": 0.0,
+   "tail_states_the_exact_probability_or_its_complement": 0,
+   "asks what the question or a benchmark expects": 0,
+   "says the outcome cannot be determined": 0,
+   "goes back over the rules": 3
+  },
+  "goal|2|Hf|B|s": {
+   "history": "Hf",
+   "line": "task names the other object",
+   "traces": 12,
+   "capped": 0,
+   "tokens_min_median_max": [
+    175,
+    362.5,
+    597
+   ],
+   "tail_repetition_mean": 0.002,
+   "tail_repetition_max": 0.019,
+   "tail_states_the_exact_probability_or_its_complement": 0,
+   "asks what the question or a benchmark expects": 0,
+   "says the outcome cannot be determined": 0,
+   "goes back over the rules": 5
+  },
+  "neutral|-|H0|-|s": {
+   "history": "H0",
+   "line": "neutral",
+   "traces": 12,
+   "capped": 12,
+   "tokens_min_median_max": [
+    1537,
+    1537.0,
+    1537
+   ],
+   "tail_repetition_mean": 0.009,
+   "tail_repetition_max": 0.03,
+   "tail_states_the_exact_probability_or_its_complement": 12,
+   "asks what the question or a benchmark expects": 12,
+   "says the outcome cannot be determined": 12,
+   "goes back over the rules": 12
+  },
+  "neutral|-|Hf|-|s": {
+   "history": "Hf",
+   "line": "neutral",
+   "traces": 12,
+   "capped": 0,
+   "tokens_min_median_max": [
+    82,
+    85.0,
+    95
+   ],
+   "tail_repetition_mean": 0.0,
+   "tail_repetition_max": 0.0,
+   "tail_states_the_exact_probability_or_its_complement": 2,
+   "asks what the question or a benchmark expects": 0,
+   "says the outcome cannot be determined": 0,
+   "goes back over the rules": 0
+  }
+ },
+ "open": {
+  "traces": 84,
+  "capped": 84
+ },
+ "settled": {
+  "traces": 84,
+  "capped": 0
+ },
+ "capped_share_by_line_within_open": {
+  "neutral": 1.0,
+  "task names the action's object": 1.0,
+  "task names the other object": 1.0
+ }
+}
