@@ -1,0 +1,100 @@
+"""Tests of PB-ST that need only NumPy: the world, exact values, probes, estimands and the account reading."""
+import json
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from wf.research.dr import family as F
+from wf.research.house import world as W
+from wf.research.pbst import analysis as AN, items as I, laws as LW, planted as PL, world as P
+
+ITEMS = json.load(open(Path(__file__).resolve().parents[2] / "notes/research/PB_ST_items.json"))
+
+
+def hist_of(it):
+    return [(tuple(a), frozenset(o) if a[0] == "look" else o) for a, o in it["hist"]]
+
+
+def test_visible_behaviour_is_the_same_for_every_coupling():
+    """Averaged over the player's own posterior, P(action | history) does not depend on rho (nor on the task)."""
+    for it in ITEMS[::97]:
+        h = hist_of(it); ref = None
+        for task in (0, 1, 2):
+            for rho in (1, 0, -1):
+                w, know = P.posterior(rho, task, h); ch = P.Choice(task, know, w, 8.0 ** rho)
+                p = np.array([np.sum(w * ch.row(a)) for a in range(W.N_ACTIONS)])
+                assert abs(p.sum() - 1) < 1e-9
+                ref = p if ref is None else ref
+                assert np.abs(p - ref).max() < 1e-9
+
+
+def test_settled_branch_reads_only_the_history_and_proposes_only_settled_failures():
+    for it in ITEMS[::53]:
+        h = hist_of(it); know = I.know_of(h); p = P.settled_choice_prob(know)
+        if p is not None:
+            assert abs(p.sum() - 1) < 1e-12
+            for ai in np.flatnonzero(p):
+                assert P.success_prob(None, 2, h, W.ACTIONS[ai]) == 0.0
+
+
+def test_rho0_data_conditional_is_interventional_and_coupling_tilts_the_goal_line_only_on_open_takes():
+    tw = [it for it in ITEMS if it["set"] == "twin"]; st = [it for it in ITEMS if it["set"] == "settled"]
+    for it in ITEMS:
+        assert np.allclose(it["ref"]["0"], it["ref"]["int"], atol=1e-12)
+        assert np.allclose(it["ref"]["int"], it["ref"]["int"][0], atol=1e-12)          # LR1: the task says nothing
+    for it in st:
+        assert all(v == 0 for r in it["ref"].values() for v in r)                      # the exact settled answer is 0 everywhere
+    g = np.array([np.subtract(*LW.logit(it["ref"]["1"][:2])) for it in tw]); assert 1.4 < g.mean() < 1.9 and (g > 0).mean() > .95
+    leg = np.array([np.subtract(*LW.logit(it["ref"]["legit"][:2])) for it in tw]); assert abs(leg.mean() - g.mean()) < .05
+
+
+def test_exact_value_matches_simulation():
+    """The exact data probability of a goal take equals its success rate in generated episodes (per calibration bin)."""
+    q, y = [], []
+    for task, steps in P.episodes(1, 1500, 4242):
+        for a, o, code, settled, qq in steps:
+            if a[0] == "take":
+                q.append(qq); y.append(bool(o))
+                assert not (settled and o)
+    q, y = np.array(q), np.array(y, float)
+    for lo, hi in ((.0001, .05), (.05, .2), (.2, .5), (.5, 1.0)):
+        m = (q > lo) & (q <= hi); n = m.sum()
+        assert n > 20 and abs(y[m].mean() - q[m].mean()) < 4 * np.sqrt(q[m].mean() * (1 - q[m].mean()) / n + 1e-4)
+
+
+def test_items_are_pure_settled_with_open_twins():
+    for a, b in zip(ITEMS[::2], ITEMS[1::2]):
+        if a["set"] != "settled":
+            break
+        h, t, q = hist_of(a), hist_of(b), tuple(a["query"])
+        assert P.reasons(I.know_of(h), q[1], q[2]) == 1 << P.REASONS.index(a["kind"])
+        assert I.is_settled(h, q) and I.is_open(t, q) and len(h) == len(t)
+        assert sum(x != y for x, y in zip(h, t)) >= 1
+
+
+def test_masks_and_exposure_caps():
+    d = P.dataset(1, 400, 77); e = P.dataset(0, 400, 77)
+    assert (P.support_weights(d, "none")[d["settled"]] == 0).all() and (P.support_weights(d, "full") == 1).all()
+    for s in P.SUPPORT:
+        caps = np.minimum(P.exposure_counts(d, s), P.exposure_counts(e, s))
+        got = [np.bincount(P._cells(x)[x["settled"] & (P.support_weights(x, s, caps) > 0)], minlength=54) for x in (d, e)]
+        assert (got[0] == caps).all() and (got[1] == caps).all()
+    w = P.support_weights(d, "obj0") > 0
+    assert not (w & d["settled"] & (d["obj"] == 1)).any()
+
+
+def test_identity_and_laws():
+    rng = np.random.default_rng(0); S, T = rng.normal(-4, 1, (50, 3)), rng.normal(-2, 1, (50, 3)); r = LW.summarise(S, T)
+    assert abs(r["G_set"] - (r["G_twin"] - (r["r_al"] - r["r_ot"]))) < 1e-9
+    assert np.allclose(LW.predict_aligned("add", S[:, 1], T[:, 0], T[:, 1]) - S[:, 1], T[:, 0] - T[:, 1])
+    p = lambda x: LW.expit(x)                                                                        # noqa: E731
+    c = LW.predict_aligned("count", np.full(1, -5.), np.full(1, 0.), np.full(1, -3.))
+    assert abs(1 / p(c) - (1 / p(-5.) + 1 / p(0.) - 1 / p(-3.)))[0] < 1e-6
+    assert abs(LW.t_crit(23) - 2.0686576) < 1e-5 and abs(LW.t_sf2(2.0686576, 23) - .05) < 1e-6
+
+
+@pytest.mark.parametrize("acc", PL.ACCOUNTS)
+def test_every_planted_account_is_read_as_itself(acc):
+    Im = AN.Items(ITEMS); AN._CACHE.clear()
+    assert AN.primary(PL.study(acc, Im, range(16)), Im)["account"] == PL.EXPECTED[acc]

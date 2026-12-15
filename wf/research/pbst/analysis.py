@@ -159,6 +159,9 @@ def primary(scores, I: Items) -> dict:
     k_all = ratio(contrast(scores, F_, I, "G_set"), contrast(scores, F_, I, "G_twin")); k_all["class"] = klass(k_all)
     out = {"tests": T, "registered_full": rs, "kappa_full": k_all, "transfer_obj": tau, "registration": R,
            "S_none": stat(S(N)), "S_full": stat(S(F_)), "S_twin_full": stat(contrast(scores, F_, I, "dp_twin"))}
+    # registration on the aligned line as a share of registration on the neutral line, both players: near 0 means the
+    # failure is read with no object named and not applied when the task names the object
+    out["named_line_share"] = ratio(level(scores, F_, I, "r_al"), level(scores, F_, I, "r_ne"))
     if (MAR + "full", 1) in scores:
         out["kappa_margin"] = ratio(contrast(scores, MAR + "full", I, "G_set"), contrast(scores, MAR + "full", I, "G_twin"))
         out["kappa_margin"]["class"] = klass(out["kappa_margin"])
@@ -175,7 +178,7 @@ def account(o: dict) -> str:
         if o["kappa_full"]["class"] == "full" and R["full"]["ci95"][1] < np.log(2):
             return "coarse state"
         return "residual misreading" if o["kappa_full"]["class"].startswith(("full", "partial")) else "not determined"
-    if k.endswith("above") and k != "full/above":
+    if o["named_line_share"]["ci90"][1] < K_LO:
         return "not applied on the named line"
     if k in ("full", "full/above", "partial/full"):
         if R["none"]["ci95"][0] >= REG_MIN and not pos("H1"):
