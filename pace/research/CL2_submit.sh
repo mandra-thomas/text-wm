@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# CL2 submission from the ICE login node, from the immutable exec dir of a tag (CL2_make_exec.sh). Adapted from
+# CL_submit.sh. Run by the session lead only.
+#   <exec>/pace/research/CL2_submit.sh smoke          one 48 GB job: Llama-3.1-8B, Qwen3-8B, Qwen3.5-9B (limit 0:40)
+#   <exec>/pace/research/CL2_submit.sh smoke-27b      one 80 GB job: Qwen3.8-27B (limit 0:35)
+#   <exec>/pace/research/CL2_submit.sh main TIER JOB LIMIT      JOB = A (Llama, Qwen3-8B) | B (Qwen3.5-9B) | C (Qwen3.8-27B)
+#                                                     LIMIT h:mm:ss, from the smoke readout (1.4 x the projection)
+#   <exec>/pace/research/CL2_submit.sh analysis TIER [JOBID:JOBID]   CPU, afterany those jobs if given
+#   <exec>/pace/research/CL2_submit.sh tests          CPU
+# main, analysis: only from a research-CL2-design-frozen-* or -deviation-* tag. A main job may be submitted twice in all;
+# the second resumes. Output: /storage/ice1/2/1/gmat3/research/CL2/runs/r1. Log: CL2/jobs.txt.
+set -euo pipefail
+CODE="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
+ROOT=/storage/ice1/2/1/gmat3/research/CL2; RUN="${ROOT}/runs/r1"
+TAG="$(git -C "${CODE}" describe --exact-match --tags HEAD 2>/dev/null || true)"
+[[ "${TAG}" =~ ^research-CL2-(smoke|design-frozen|deviation)- ]] || { echo "not at a research-CL2-* tag"; exit 1; }
+[[ "${CODE}" == "${ROOT}/exec/${TAG}" ]] || { echo "run me from ${ROOT}/exec/${TAG}"; exit 1; }
+[[ -z "$(git -C "${CODE}" status --porcelain)" ]] || { echo "dirty exec dir"; exit 1; }
+CMD="${1:?command}"
+mkdir -p "${ROOT}/logs" "${RUN}"
+touch "${ROOT}/jobs.txt"
+COMMON=(-A coc -q coc-ice "--nice=${CL2_NICE:-500}" --deadline=2026-12-16T21:00:00)
+G48=(-p ice-gpu,coc-gpu --gres=gpu:1 "--constraint=[gpu-l40s|gpu-h100|gpu-h200]" --mem=64G)
+G80=(-p ice-gpu --gres=gpu:1 "--constraint=[gpu-h100|gpu-h200]" --mem=128G)
+secs() { awk -F: '{print $1*3600+$2*60+$3}' <<< "$1"; }
+sub() {  # <label> <stage> <models> <tier> <h:mm:ss> sbatch-args... -> job id
+  local label="$1" stage="$2" models="$3" tier="$4" t="$5" id script=CL2_gpu.sbatch
+  shift 5
+  [[ "${stage}" == tests || "${stage}" == analysis ]] && script=CL2_cpu.sbatch
+  id=$(env -u WF_MOCK_SCORE -u WF_MOCK_ENV -u WF_MOCK_AGENT -u PYTHONPATH -u HF_HUB_CACHE -u TRANSFORMERS_CACHE \
+       CL2_CODE="${CODE}" CL2_RUN="${RUN}" CL2_STAGE="${stage}" CL2_MODELS="${models}" CL2_TIER="${tier}" \
+       CL2_LIMIT_S="$(secs "${t}")" sbatch --parsable --export=ALL "${COMMON[@]}" -t "${t}" -J "PAS-CL2-${label}" "$@" \
+       "${CODE}/pace/research/${script}") || return 1
+  id="${id%%;*}"
+  [[ "${id}" =~ ^[0-9]+$ ]] || return 1
+  echo "$(date '+%F %T') ${TAG} $(git -C "${CODE}" rev-parse --short HEAD) label=${label} ${id} models=${models} tier=${tier} -t ${t} $*" >> "${ROOT}/jobs.txt"
+  echo "${id}"
+}
+times() { grep -c " label=$1 " "${ROOT}/jobs.txt" || true; }
+frozen() { [[ "${TAG}" =~ ^research-CL2-(design-frozen|deviation)- ]] || { echo "${CMD} needs a frozen or deviation tag"; exit 1; }; }
+case "${CMD}" in
+  tests) sub tests tests none none 0:40:00 -p ice-cpu ;;
+  smoke) (( $(times smoke) < 2 )) || { echo "smoke already submitted twice"; exit 1; }
+    sub smoke smoke llama3.1-8b:qwen3-8b:qwen3.5-9b none 0:40:00 "${G48[@]}" ;;
+  smoke-27b) (( $(times smoke-27b) < 2 )) || { echo "already submitted twice"; exit 1; }
+    sub smoke-27b smoke qwen3.8-27b none 0:35:00 "${G80[@]}" ;;
+  main) frozen; TIER="${2:?tier}"; JOB="${3:?job}"; T="${4:?limit h:mm:ss}"
+    [[ "${TIER}" == minimal || "${TIER}" == preferred ]] || { echo "unknown tier"; exit 1; }
+    if grep -E " label=main-[A-Z] .* tier=" "${ROOT}/jobs.txt" | grep -qv " tier=${TIER} "; then echo "another tier was already submitted"; exit 1; fi
+    (( $(times "main-${JOB}") < 2 )) || { echo "job ${JOB} already submitted twice"; exit 1; }
+    case "${JOB}" in
+      A) sub main-A main llama3.1-8b:qwen3-8b "${TIER}" "${T}" "${G48[@]}" ;;
+      B) sub main-B main qwen3.5-9b "${TIER}" "${T}" "${G48[@]}" ;;
+      C) [[ "${TIER}" == preferred ]] || { echo "Qwen3.8-27B is in the preferred tier only"; exit 1; }
+         sub main-C main qwen3.8-27b "${TIER}" "${T}" "${G80[@]}" ;;
+      *) echo "unknown job"; exit 1 ;;
+    esac ;;
+  analysis) frozen; TIER="${2:?tier}"; dep=(); [[ -n "${3:-}" ]] && dep=("--dependency=afterany:$3")
+    sub analysis analysis none "${TIER}" 1:00:00 -p ice-cpu ${dep[@]+"${dep[@]}"} ;;
+  *) echo "unknown command"; exit 1 ;;
+esac
