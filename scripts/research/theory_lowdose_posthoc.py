@@ -13,6 +13,10 @@ Not part of the frozen analysis: written after its reading was known, before any
    (added after the first output had been read) 2b: the absolute excess over S by history length, and the low-dose arm minus
    the privileged arm on length 5, where the exact learner's excess is larger for the mixtures than for pure privileged data.
 5. B2's competence rule ("learned the dynamics"): the frozen statistic on seeds whose S, P and low-dose runs all pass.
+
+Added after the independent review (review_theory_lowdose_results_2026-12-15.md): the pooled ratio of means; the frozen
+statistic on lengths 1 to 5 only; a dilution that is linear in probability; and, by length, the low-dose excess minus one
+uniform fraction of the trained privileged excess (the fraction that matches the overall means).
 """
 from __future__ import annotations
 
@@ -85,6 +89,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     res = {}
     comp_R = {arm: {} for arm in ETAS}
+    allE, nohist, nohist_x, plin = {}, {arm: {} for arm in ETAS}, {arm: [] for arm in ETAS}, {arm: [] for arm in ETAS}
     for gen in ("LR1", "LR9"):
         pr = [p for p in map(json.loads, open(a.probes)) if p["gen"] == gen and p["set"] == "int" and not p["determined"]]
         ids = [p["probe_id"] for p in pr]
@@ -108,6 +113,21 @@ def main(argv=None):
                                             for arm, eta in {**ETAS, "P": 1.0}.items()} for k in range(6)}
         w["length5_M_minus_P"] = {arm: {**summ([(e[arm, s] - e["P", s])[hl == 5].mean() for s in SEEDS]),
                                         "exact": float((X[eta] - X[1.0])[hl == 5].mean())} for arm, eta in ETAS.items()}
+        for arm, eta in ETAS.items():
+            m = hl > 0
+            nohist_x[arm].append(float(X[eta][m].mean() / X[1.0][m].mean()))
+            pl = np.mean([sum(sg * MX.logit(clip(eta * r[ln]["obs_P"] + (1 - eta) * r[ln]["obs_S"]))
+                              for ln, sg in (("aligned", 1), ("other", -1))) for r in ref] - dint)
+            plin[arm].append(float(pl / X[1.0].mean()))
+            f = np.mean([e[arm, s].mean() - e["S", s].mean() for s in SEEDS]) / np.mean([e["P", s].mean() - e["S", s].mean() for s in SEEDS])
+            fx = X[eta].mean() / X[1.0].mean()
+            w.setdefault("residual_from_uniform_fraction", {})[arm] = {
+                k: {**summ([(e[arm, s] - e["S", s] - f * (e["P", s] - e["S", s]))[hl == k].mean() for s in SEEDS]),
+                    "exact_account": float((X[eta] - fx * X[1.0])[hl == k].mean())} for k in range(6)}
+            for s in SEEDS:
+                nohist[arm].setdefault(s, []).append(float((e[arm, s] - e["S", s])[m].mean() / (e["P", s] - e["S", s])[m].mean()))
+        for arm in ("S", "P", "M05", "M10"):
+            allE[gen, arm] = np.array([e[arm, s].mean() for s in SEEDS])
         eP = np.mean([e["P", s] - e["S", s] for s in SEEDS], axis=0)
         for arm, eta in ETAS.items():
             t = {"ratio_of_means": ratio_of_means([e[arm, s].mean() for s in SEEDS], [e["S", s].mean() for s in SEEDS],
@@ -141,6 +161,17 @@ def main(argv=None):
                     comp_R[arm].setdefault(s, []).append((e[arm, s].mean() - es) / (ep - es))
         res[gen] = w
     res["competent_seeds_only"] = {arm: summ([np.mean(v) for v in d.values() if len(v) == 2]) for arm, d in comp_R.items()}
+    res["pooled_ratio_of_means"] = {}
+    for arm in ETAS:
+        f = lambda k: 0.5 * sum((allE[g, arm][k].mean() - allE[g, "S"][k].mean()) / (allE[g, "P"][k].mean() - allE[g, "S"][k].mean())   # noqa: E731
+                                for g in ("LR1", "LR9"))
+        n = len(SEEDS)
+        jk = np.array([f(np.delete(np.arange(n), i)) for i in range(n)])
+        h = stats.t.ppf(0.975, n - 1) * math.sqrt((n - 1) / n * ((jk - jk.mean()) ** 2).sum())
+        est = f(np.arange(n))
+        res["pooled_ratio_of_means"][arm] = {"estimate": float(est), "lo95": float(est - h), "hi95": float(est + h)}
+    res["lengths_1_to_5_only"] = {arm: {**summ([np.mean(v) for v in nohist[arm].values()]), "exact": float(np.mean(nohist_x[arm]))} for arm in ETAS}
+    res["linear_in_probability_relative"] = {arm: {"LR1": v[0], "LR9": v[1], "mean": float(np.mean(v))} for arm, v in plin.items()}
     a.out.write_text(json.dumps(res, indent=1))
     return res
 

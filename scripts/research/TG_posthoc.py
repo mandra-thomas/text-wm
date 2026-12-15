@@ -18,6 +18,10 @@ If W is no better than S on the strata, on accuracy and on the settled probes, a
 
 `q1_sensitivity` (added after the first output of this script had been read): Q1 from the frozen per-run metrics, without
 the uncoupled arm's baseline and on the probability scale, and the signs by seed.
+
+Added after the independent review (review_TG_results_2026-12-15.md): the same scaled rival matched to the UNCOUPLED
+model's mean (arm "SU"), the calibration of the rival; the share of the exact between-group difference reproduced; and
+W minus U, N minus W by history length (a secondary the design promised and the frozen script did not output).
 """
 from __future__ import annotations
 
@@ -84,6 +88,7 @@ def q1_sensitivity(tg: Path) -> dict:
             "fraction_rp1": summ((g("rp1", "E") - g("r0", "E")) / es),
             "fraction_xp1": summ((g("r0", "E") - g("xp1", "E")) / es),
             "probability_scale_rp1_plus_xp1_minus_2r0": summ(g("rp1", "Ep") + g("xp1", "Ep") - 2 * g("r0", "Ep")),
+            "probability_scale_without_baseline": summ(g("rp1", "Ep") + g("xp1", "Ep")),
             "Ep": {a: summ(g(a, "Ep")) for a in ("rp1", "xp1", "r0")}}
 
 
@@ -99,6 +104,7 @@ def main(argv=None):
     tgref = json.load(open(a.tg / "refs" / "TG_refs_qwen.json"))
     x = np.array([lg(tgref[i]["rp1_LR9"]["aligned"]) - lg(tgref[i]["rp1_LR9"]["other"]) for i in U]) - d
     st = {"legit0": d < 0.1, "legit+": d >= 0.1, "all": np.ones(len(U), bool)}
+    hl = np.array([P[i]["hist_len"] for i in U])
     S = {t: [i for i, r in P.items() if r["set"] == "bal" and r["b2_type"] == t] for t in ZERO + ("certain",)}
     tw = {r["pair"]: i for i, r in P.items() if r["set"] == "twin"}
     T = {t: [tw[P[i]["pair"]] for i in S[t]] for t in ZERO}
@@ -110,8 +116,10 @@ def main(argv=None):
         lam = float(g(sc["W"], U).mean() / g(sc["N"], U).mean())
         n = sc["N"]
         sc["S"] = {(i, c): n[(i, "neutral")] + lam * (n[(i, c)] - n[(i, "neutral")]) for i, c in n}
+        lu = float(g(sc["U"], U).mean() / g(sc["N"], U).mean())
+        sc["SU"] = {(i, c): n[(i, "neutral")] + lu * (n[(i, c)] - n[(i, "neutral")]) for i, c in n}
         for m, z in sc.items():
-            r = {"lambda": lam}
+            r = {"lambda": lu if m == "SU" else lam}
             gu = g(z, U)
             for k, mask in st.items():
                 ids = [i for i, b in zip(U, mask) if b]
@@ -122,6 +130,9 @@ def main(argv=None):
                         r[f"{q}_{c}_{k}"] = v
                 for q in ("logloss", "kl", "brier", "brier_excess"):
                     r[f"{q}_lines_{k}"] = 0.5 * (r[f"{q}_aligned_{k}"] + r[f"{q}_other_{k}"])
+            for h in range(6):
+                r[f"g_len{h}"] = float(gu[hl == h].mean())
+            r["selectivity_share_of_exact"] = float((r["g_legit+"] - r["g_legit0"]) / (d[st["legit+"]].mean() - d[st["legit0"]].mean()))
             r["selectivity"] = r["g_legit+"] - r["g_legit0"]          # exact: mean d on legit+ minus mean d on legit0
             for t in S:
                 gs = g(z, S[t])
@@ -142,9 +153,9 @@ def main(argv=None):
     keys = list(rows[("N", SEEDS[0])])
     out = {"exact": {"n": {k: int(v.sum()) for k, v in st.items()}, "d": {k: float(d[v].mean()) for k, v in st.items()},
                      "x": {k: float(x[v].mean()) for k, v in st.items()}, "n_settled": {t: len(v) for t, v in S.items()}},
-           "arms": {m: {k: summ([rows[(m, s)][k] for s in SEEDS]) for k in keys} for m in ("N", "W", "U", "S")},
+           "arms": {m: {k: summ([rows[(m, s)][k] for s in SEEDS]) for k in keys} for m in ("N", "W", "U", "S", "SU")},
            "contrasts": {f"{p}-{q}": {k: summ([rows[(p, s)][k] - rows[(q, s)][k] for s in SEEDS]) for k in keys if k != "lambda"}
-                         for p, q in (("N", "W"), ("W", "U"), ("N", "U"), ("W", "S"))}}
+                         for p, q in (("N", "W"), ("W", "U"), ("N", "U"), ("W", "S"), ("U", "SU"))}}
     out["q1_sensitivity"] = q1_sensitivity(a.tg)
     a.out.write_text(json.dumps(out, indent=1))
     return out

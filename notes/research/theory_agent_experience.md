@@ -136,8 +136,8 @@ order of magnitude on B2's two contrasts that hold logging frequencies but not i
 the same-information player), so the settled transfer needs the privileged coupling, not just its frequencies.
 
 *Privileged share* (section 5). The exact curve is steep near zero: 1% of privileged episodes gives a perfect learner 9%
-(LR9) to 13% (LR1) of the full excess, 10% gives 35 to 48%. A GPU test of this (low doses 5% and 10%) is written, with
-its prediction committed, and not submitted.
+(LR9) to 13% (LR1) of the full excess, 10% gives 35 to 48%. A GPU test of this (low doses 5% and 10%),
+with its prediction committed first, has since run and supports it ([theory_lowdose_results.md](theory_lowdose_results.md)).
 
 **Notation.** Some letters are reused in different sections:
 
@@ -956,7 +956,7 @@ sections 4.7 and 4.8. Proposition F's comparison (section 4.4) has no record: it
 | Does DR3's probe-measured excess predict the planner's errors? | Planning transplant onto DR3p's cached r0 predictions | `theory_ae_prediction_record_2026-12-14_planning.md` | `scripts/research/theory_planning_transplant.py`, `theory_planning_compare.py` | run: fails (section 4.7) |
 | Which statistic of the distortion moves the value-of-information planner? | Two-level profile law at the planner's own queries | `theory_ae_prediction_record_2026-12-14_profile.md` | `scripts/research/theory_profile_law.py` | run (section 4.7) |
 | Is the informed-side step at length 1 tied to the second channel? | Per-probe regression on DR3's archived probe-level scores | `theory_ae_prediction_record_2026-12-14_second_channel.md` | `scripts/research/theory_second_channel.py` | run (section 4.8) |
-| Does a small privileged share carry a large part of the excess, as Proposition D says? | Low-dose mixtures M05 and M10 on B2's platform | `theory_ae_prediction_record_2026-12-14_lowdose.md` | `pace/research/theory_lowdose.sbatch`, `scripts/research/theory_lowdose_run.py`, `theory_lowdose_analysis.py` | GPU job written, not submitted |
+| Does a small privileged share carry a large part of the excess, as Proposition D says? | Low-dose mixtures M05 and M10 on B2's platform | `theory_ae_prediction_record_2026-12-14_lowdose.md` | `pace/research/theory_lowdose.sbatch`, `scripts/research/theory_lowdose_run.py`, `theory_lowdose_analysis.py` | run 2026-12-14/15: "Proposition D supported" at both doses ([theory_lowdose_results.md](theory_lowdose_results.md)) |
 | Is settled-outcome transfer a logged-frequency pooling? | Proposition F against DR3 and B2's exposure-matched control | none (not blind) | `scripts/research/theory_leak_compare.py` | computed from existing data: fails (section 4.4) |
 
 **The GPU test (LD), cost and commands.** 48 runs (two arms, two worlds, twelve seeds) of B2's recipe, plus one

@@ -89,7 +89,7 @@ remote: 4c91bb2 (planning transplant; second channel), bd32c13 (profile law), 88
 DR3p's code (`git archive origin/research/DR3p wf | tar -x -C DIR`, passed as `--code`). Each script's docstring has its
 command. Run times on one laptop CPU: transplant 4 min, profile law about 15 min, second channel 20 s, curves 3 s.
 
-**Open.** The low-dose GPU job (section 7, about 2.5 GPU-hours, not submitted; commands in the note). The new-platform
+**Open.** The low-dose GPU job (section 7) has since run and been read: `theory_lowdose_results.md`. The new-platform
 tests (a) and (c) need a backbone choice. The theory has no derived account of the second channel's steeper-than-exact dependence on
 short histories (a probe set varying it at a fixed base rate, scored by DR3's existing adapters, would separate it from
 a base-rate dependence) or of the anti-informed models' avoided planning cost.
