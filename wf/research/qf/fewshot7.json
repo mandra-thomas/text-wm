@@ -1,0 +1,58 @@
+{
+ "examples": [
+  {
+   "history": "-= Study =-\nYou are in the study. You see a bin, a box, a cabinet and a counter.\nThe bin is empty.\nThe box is closed.\nThe cabinet contains a plate.\nOn the counter, you see a hat and a pencil.\nYou can go west.\nYour task is to: put the hat in the box.\n> take hat from counter\nYou take the hat from the counter.\n> examine hat\nThe hat is antiquated.\n> take pencil from counter\nYou take the pencil from the counter.\n> close bin\nYou close the bin.\n> take plate from cabinet\nYou take the plate from the cabinet.\n> open box\nYou open the box.\n> examine plate\nThe plate is clean.\n> examine cabinet\nThe cabinet looks strong, and impossible to break. You can see inside it.",
+   "action": "insert hat into box",
+   "observation": "You put the hat into the box.",
+   "world": "sb-train/1",
+   "role": "insert_success"
+  },
+  {
+   "history": "-= Garage =-\nYou are in the garage. You see a box, a cabinet, a chest and a table.\nThe box is closed.\nThe cabinet is empty.\nThe chest contains a watch.\nOn the table, you see a brush and a glove.\nYou can go east.\nYour task is to: put the brush in the box.\n> take brush from table\nYou take the brush from the table.\n> examine brush\nThe brush seems to fit in here\n> open box\nYou open the box.\n> close cabinet\nYou close the cabinet.\n> open cabinet\nYou open the cabinet.\n> close cabinet\nYou close the cabinet.\n> examine brush\nThe brush seems to fit in here",
+   "action": "take glove from table",
+   "observation": "You take the glove from the table.",
+   "world": "sb-train/0",
+   "role": "natural_success"
+  },
+  {
+   "history": "-= Pantry =-\nYou are in the pantry. You see a basket, a bin, a counter and a drawer.\nThe basket is closed.\nThe bin is empty.\nOn the counter, you see a bottle and a soap.\nThe drawer is empty.\nYou can go east.\nYour task is to: put the soap in the bin.\n> take soap from counter\nYou take the soap from the counter.\n> examine soap\nThe soap is expensive looking.\n> inventory\nYou are carrying: a soap.\n> take bottle from counter\nYou take the bottle from the counter.\n> close bin\nYou close the bin.\n> open bin\nYou open the bin.\n> close bin\nYou close the bin.\n> put bottle on counter\nYou put the bottle on the counter.\n> examine soap\nThe soap is expensive looking.\n> examine bottle\nThe bottle looks out of place here\n> inventory\nYou are carrying: a soap.",
+   "action": "insert soap into bin",
+   "observation": "The bin is closed.",
+   "world": "sb-train/2",
+   "role": "insert_failure"
+  },
+  {
+   "history": "-= Garage =-\nYou are in the garage. You see a box and a counter.\nThe box is empty.\nThe counter is empty.\nYou can go east.\nYour task is to: put the book in the chest.\n> go east\n-= Office =-\nYou are in the office. You see a chest, a drawer, a dresser and a locker.\nThe chest is closed.\nThe drawer contains a soap.\nOn the dresser, you see a book and a key.\nThe locker is closed.\nYou can go east or west.\n> take book from dresser\nYou take the book from the dresser.\n> open chest\nYou open the chest.\n> examine book\nThe book is brand new.\n> open locker\nYou open the locker.\n> close locker\nYou close the locker.\n> open locker\nYou open the locker.\n> examine drawer\nThe drawer looks strong, and impossible to break. It is open.\nIn the drawer is a soap.\n> close chest\nYou close the chest.\n> take key from dresser\nYou take the key from the dresser.\n> examine drawer\nThe drawer looks strong, and impossible to break. It is open.\nIn the drawer is a soap.",
+   "action": "insert book into chest",
+   "observation": "The chest is closed.",
+   "world": "sb-train/4",
+   "role": "insert_failure",
+   "k": 3
+  },
+  {
+   "history": "-= Bathroom =-\nYou are in the bathroom. You see a bench and a shelf.\nOn the bench, you see a coin.\nOn the shelf, you see an apple and a candle.\nYou can go west.\nYour task is to: put the soap in the crate.\n> go west\n-= Cellar =-\nYou are in the cellar. You see a case, a crate, a desk and a locker.\nThe case is closed.\nThe crate is closed.\nOn the desk, you see a book and a soap.\nThe locker is closed.\nYou can go east.\n> take soap from desk\nYou take the soap from the desk.\n> examine soap\nThe soap is well-used.\n> put soap on desk\nYou put the soap on the desk.\n> take soap from desk\nYou take the soap from the desk.\n> open crate\nYou open the crate.\n> close crate\nYou close the crate.\n> open crate\nYou open the crate.\n> inventory\nYou are carrying: a soap.\n> examine soap\nThe soap is well-used.\n> inventory\nYou are carrying: a soap.\n> take book from desk\nYou take the book from the desk.",
+   "action": "insert soap into crate",
+   "observation": "You put the soap into the crate.",
+   "world": "sb-train/3",
+   "role": "insert_success",
+   "k": 5
+  },
+  {
+   "history": "-= Kitchen =-\nYou are in the kitchen. You see a cabinet and a dresser.\nThe cabinet is empty.\nOn the dresser, you see a spoon.\nYou can go east.\nYour task is to: put the towel in the chest.\n> go east\n-= Hallway =-\nYou are in the hallway. You see a basket, a chest, a desk and a locker.\nThe basket is empty.\nThe chest is closed.\nOn the desk, you see a pencil and a towel.\nThe locker contains a hat.\nYou can go east or west.\n> take towel from desk\nYou take the towel from the desk.\n> open chest\nYou open the chest.\n> examine pencil\nThe pencil is dirty.\n> close locker\nYou close the locker.\n> close basket\nYou close the basket.\n> open basket\nYou open the basket.\n> close chest\nYou close the chest.\n> examine towel\nThe towel is clean.\n> take pencil from desk\nYou take the pencil from the desk.\n> examine desk\nThe desk is solid.\n> examine towel\nThe towel is clean.\n> inventory\nYou are carrying: a pencil and a towel.\n> examine towel\nThe towel is clean.",
+   "action": "insert towel into chest",
+   "observation": "The chest is closed.",
+   "world": "sb-train/5",
+   "role": "insert_failure",
+   "k": 7
+  },
+  {
+   "history": "-= Attic =-\nYou are in the attic. You see a bin, a box, a crate and a stand.\nThe bin is empty.\nThe box is empty.\nThe crate is closed.\nOn the stand, you see a lemon and a pencil.\nYou can go east.\nYour task is to: put the lemon in the box.\n> take lemon from stand\nYou take the lemon from the stand.\n> close box\nYou close the box.\n> open box\nYou open the box.\n> close box\nYou close the box.\n> close bin\nYou close the bin.\n> examine stand\nThe stand is solidly built.\nOn the stand is a pencil.\n> open box\nYou open the box.\n> open crate\nYou open the crate, revealing a hat.\n> examine crate\nThe crate looks strong, and impossible to break. It is open.\nIn the crate is a hat.\n> take hat from crate\nYou take the hat from the crate.\n> examine stand\nThe stand is solidly built.\nOn the stand is a pencil.\n> inventory\nYou are carrying: a hat and a lemon.\n> insert hat into crate\nYou put the hat into the crate.",
+   "action": "insert lemon into box",
+   "observation": "You put the lemon into the box.",
+   "world": "sb-train/6",
+   "role": "insert_success",
+   "k": 7
+  }
+ ],
+ "built_from": "PA-SB's three examples unchanged, then wf/research/qf/items.py ADDED, split sb-train"
+}

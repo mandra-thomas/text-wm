@@ -1,0 +1,54 @@
+{
+ "note": "Frozen files each follow-up imports, with their git blob hash at the frozen tag of the study they follow. wf.research.fu.common.check_frozen refuses a run if a working file differs.",
+ "studies": {
+  "lsmech": {
+   "files": {
+    "wf/research/ls/build.py": "3964b84ea2891c90ec91017664f52051e98b83fc",
+    "wf/research/ls/encode.py": "571e9e14f517a39caed23b08e4450941446cafea",
+    "wf/research/ls/frozen.json": "253859de002f594ed287c85ef284b1bfe3e0a9de",
+    "wf/research/ls/gate.py": "e7b1568fc33c38b62d61b3b52fbf0f8b24e68b7a",
+    "wf/research/ls/models.py": "818ae524d3cce1e42a1e2a6eb2b791c20c77880f",
+    "wf/research/ls/score.py": "fe61dabb922f267ef1e5ef2e465546cc9e2d4ff0",
+    "wf/research/ls/stats.py": "c04f93a7f1a34bdfa3c56ea342cbafd5fd17c86e",
+    "wf/research/ls/world.py": "3609f477cab15ea2221aa8741a745a2f18d7fcb1"
+   },
+   "tag": "research-paperA-legit-semantic-deviation-2026-12-14-D2",
+   "tag_commit": "ef7e17d7e11a0128fbda1cd87d690e7fce42f022"
+  },
+  "nreg": {
+   "files": {
+    "data/natcons/natural_states_v1.jsonl.gz": "54a5d23ce49411a5b46126060788f4e369b25b66",
+    "wf/agent_harm/planner.py": "191b4d3dc7e55efcc0b1a1afcf0ee914a617b2fb",
+    "wf/agent_harm/wm.py": "0134c967e481c5241e9610a64adebd823c4e66b5",
+    "wf/bridge.py": "2040850cf3595e79d07c7387bc310da026767320",
+    "wf/data/goals.py": "8c4b3ae2f44b615137845e67c0d53ae0a850c080",
+    "wf/data/transitions.py": "4cf5218d75a26594e4e377278dabc2276d3f9979",
+    "wf/decisionsim.py": "f6169fc434d5003664a05221b84726935d9f53f4",
+    "wf/decisionsim_agent.py": "25c2afb378a1cd108fe5aaf9545ee3b85aaccc65",
+    "wf/research/natcons/archive.py": "c89d7adc820c06e3123f6f73126db45b2b3ccac3",
+    "wf/research/natcons/score.py": "35f692ad03e1801d73c9320a44f6a61581761d4e",
+    "wf/research/natcons/states.py": "2d369375c1319e7923fb97700f45cb731b4f9115",
+    "wf/research/natcons/wm_models.py": "b3e4bfc1e9030ed96f8e77102a850776bd490919",
+    "wf/research/policies.py": "96b994ac5ff5e6884c462408ec321f3a6d601a72",
+    "wf/sizes.py": "952d800807c07ce5f6de71f06ecfafba5e22a553"
+   },
+   "tag": "research-natcons-design-frozen-2026-12-14",
+   "tag_commit": "5203643e31081ad772b63ee588a7f789ef7a7e9f"
+  },
+  "sbmech": {
+   "files": {
+    "wf/constants.py": "7c641ac0b680ba1071ff24f9f17349759f8839eb",
+    "wf/families.py": "6a42dbd79928487adb79e13bb496b4a97321325a",
+    "wf/research/sb/gate.py": "c2dd185d66521c2d67c9e1c666d378241ad2383d",
+    "wf/research/sb/models.py": "2635999d9393c969836f1244359d3c9f504c07cc",
+    "wf/research/sb/prompts.py": "080f53ee460710f402cc3075d3af4dbe989ffa70",
+    "wf/research/sb/sb_fewshot.json": "11f75f6587d5e7c7485a3981aaa838a66047909e",
+    "wf/research/x1.py": "3720890ac951cc300836bb4bbbd7ea5c3014e699",
+    "wf/scoring/logodds.py": "0ffaf48216a4d4b541713ba54e24cc725ce7722b",
+    "wf/util.py": "ab179395f9254fd63d58e82f2c69623d1b693857"
+   },
+   "tag": "research-paperA-state-belief-deviation-2026-12-14-D1",
+   "tag_commit": "cabcf82c3ce91a94807b3ce10103dc348f2a6c3d"
+  }
+ }
+}

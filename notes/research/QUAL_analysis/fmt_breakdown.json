@@ -1,0 +1,922 @@
+{
+ "llama3.1-8b|PA-SB chat, 3 examples|stated": {
+  "n_worlds": 48,
+  "pooled_auc": 0.6868489583333334,
+  "within_world_share": 0.9166666666666667,
+  "within_world_share_ci95": [
+   0.8333333333333334,
+   0.9791666666666666
+  ],
+  "state_effect_nats": 0.4427083375242849,
+  "state_effect_ci95": [
+   0.34635416660845897,
+   0.5468749931819427
+  ],
+  "state_effect_sd": 0.35632425217082403,
+  "world_spread_sd": 0.6660083750821377,
+  "share_yes_working": 0.5208333333333334,
+  "share_yes_failing": 0.20833333333333334,
+  "best_threshold_accuracy": 0.65625,
+  "state_repeated_within_world": 0.8958333333333334
+ },
+ "llama3.1-8b|PA-SB chat, 3 examples|k1": {
+  "n_worlds": 48,
+  "pooled_auc": 0.552734375,
+  "within_world_share": 0.59375,
+  "within_world_share_ci95": [
+   0.4479166666666667,
+   0.7291666666666666
+  ],
+  "state_effect_nats": 0.1302083320915699,
+  "state_effect_ci95": [
+   0.015624997803630927,
+   0.2526041601939748
+  ],
+  "state_effect_sd": 0.42834908027086677,
+  "world_spread_sd": 0.6882048294232461,
+  "share_yes_working": 0.2708333333333333,
+  "share_yes_failing": 0.1875,
+  "best_threshold_accuracy": 0.59375,
+  "state_repeated_within_world": 0.75,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.7272135416666666,
+   "within_world_share": 0.9166666666666666,
+   "positive_only_auc": 0.6200086805555556,
+   "negative_only_auc": 0.7180989583333333
+  }
+ },
+ "llama3.1-8b|PA-SB chat, 3 examples|k4": {
+  "n_worlds": 48,
+  "pooled_auc": 0.5286458333333334,
+  "within_world_share": 0.4375,
+  "within_world_share_ci95": [
+   0.3125,
+   0.5625
+  ],
+  "state_effect_nats": 0.06510415331770976,
+  "state_effect_ci95": [
+   -0.007812510252309342,
+   0.14322915334875386
+  ],
+  "state_effect_sd": 0.27530154674635227,
+  "world_spread_sd": 0.6947043044359741,
+  "share_yes_working": 0.3125,
+  "share_yes_failing": 0.2708333333333333,
+  "best_threshold_accuracy": 0.5520833333333334,
+  "state_repeated_within_world": 0.7083333333333334,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.6744791666666667,
+   "within_world_share": 0.8333333333333334,
+   "positive_only_auc": 0.6388888888888888,
+   "negative_only_auc": 0.6265190972222222
+  }
+ },
+ "llama3.1-8b|PA-SB chat, 3 examples|inference": {
+  "n_worlds": 48,
+  "pooled_auc": 0.3207465277777778,
+  "within_world_share": 0.13541666666666669,
+  "within_world_share_ci95": [
+   0.05208333333333333,
+   0.22916666666666666
+  ],
+  "state_effect_nats": -0.4479166641055296,
+  "state_effect_ci95": [
+   -0.5521484491842178,
+   -0.3437500095518772
+  ],
+  "state_effect_sd": 0.37083979868565786,
+  "world_spread_sd": 0.6232633232741775,
+  "share_yes_working": 0.041666666666666664,
+  "share_yes_failing": 0.14583333333333334,
+  "best_threshold_accuracy": 0.5,
+  "state_repeated_within_world": 0.0
+ },
+ "llama3.1-8b|plain text, 3 examples|stated": {
+  "n_worlds": 48,
+  "pooled_auc": 0.6538628472222222,
+  "within_world_share": 0.875,
+  "within_world_share_ci95": [
+   0.7916666666666666,
+   0.9479166666666666
+  ],
+  "state_effect_nats": 0.18749999813735485,
+  "state_effect_ci95": [
+   0.1406250024680048,
+   0.2317708290182054
+  ],
+  "state_effect_sd": 0.16103058627597944,
+  "world_spread_sd": 0.3355836038371564,
+  "share_yes_working": 0.7708333333333334,
+  "share_yes_failing": 0.6875,
+  "best_threshold_accuracy": 0.6458333333333334,
+  "state_repeated_within_world": 0.9791666666666666
+ },
+ "llama3.1-8b|plain text, 3 examples|k1": {
+  "n_worlds": 48,
+  "pooled_auc": 0.5852864583333334,
+  "within_world_share": 0.625,
+  "within_world_share_ci95": [
+   0.5,
+   0.7395833333333334
+  ],
+  "state_effect_nats": 0.13281249813735485,
+  "state_effect_ci95": [
+   0.05729166604578495,
+   0.2161458283662796
+  ],
+  "state_effect_sd": 0.2817666635614576,
+  "world_spread_sd": 0.4036567382543146,
+  "share_yes_working": 0.4166666666666667,
+  "share_yes_failing": 0.3333333333333333,
+  "best_threshold_accuracy": 0.5729166666666667,
+  "state_repeated_within_world": 0.8958333333333334,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.6688368055555556,
+   "within_world_share": 0.7083333333333334,
+   "positive_only_auc": 0.6156684027777778,
+   "negative_only_auc": 0.6345486111111112
+  }
+ },
+ "llama3.1-8b|plain text, 3 examples|k4": {
+  "n_worlds": 48,
+  "pooled_auc": 0.5457899305555556,
+  "within_world_share": 0.6458333333333333,
+  "within_world_share_ci95": [
+   0.5416666666666667,
+   0.7395833333333334
+  ],
+  "state_effect_nats": 0.06250000062088172,
+  "state_effect_ci95": [
+   0.02083333145516614,
+   0.10677083022892475
+  ],
+  "state_effect_sd": 0.1525492593114889,
+  "world_spread_sd": 0.3588325598692116,
+  "share_yes_working": 0.4166666666666667,
+  "share_yes_failing": 0.375,
+  "best_threshold_accuracy": 0.5520833333333333,
+  "state_repeated_within_world": 0.8125,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.51953125,
+   "within_world_share": 0.4375,
+   "positive_only_auc": 0.5082465277777778,
+   "negative_only_auc": 0.4874131944444445
+  }
+ },
+ "llama3.1-8b|plain text, 3 examples|inference": {
+  "n_worlds": 48,
+  "pooled_auc": 0.4815538194444444,
+  "within_world_share": 0.4270833333333333,
+  "within_world_share_ci95": [
+   0.3125,
+   0.5416666666666666
+  ],
+  "state_effect_nats": -0.04166666604578495,
+  "state_effect_ci95": [
+   -0.08593749939464032,
+   0.0026041666821887094
+  ],
+  "state_effect_sd": 0.1596483292188479,
+  "world_spread_sd": 0.33271288077355804,
+  "share_yes_working": 0.5625,
+  "share_yes_failing": 0.625,
+  "best_threshold_accuracy": 0.53125,
+  "state_repeated_within_world": 0.0
+ },
+ "llama3.1-8b|chat, 7 examples|stated": {
+  "n_worlds": 48,
+  "pooled_auc": 0.6864149305555556,
+  "within_world_share": 0.8645833333333333,
+  "within_world_share_ci95": [
+   0.7604166666666666,
+   0.9479166666666666
+  ],
+  "state_effect_nats": 0.468750003259629,
+  "state_effect_ci95": [
+   0.36197917132327956,
+   0.5755208439077251
+  ],
+  "state_effect_sd": 0.38807010312435963,
+  "world_spread_sd": 0.6714148319084172,
+  "share_yes_working": 0.625,
+  "share_yes_failing": 0.2708333333333333,
+  "best_threshold_accuracy": 0.6770833333333333,
+  "state_repeated_within_world": 0.8541666666666666
+ },
+ "llama3.1-8b|chat, 7 examples|k1": {
+  "n_worlds": 48,
+  "pooled_auc": 0.5516493055555556,
+  "within_world_share": 0.625,
+  "within_world_share_ci95": [
+   0.4895833333333333,
+   0.7604166666666666
+  ],
+  "state_effect_nats": 0.1406250063640376,
+  "state_effect_ci95": [
+   0.0026041778037324548,
+   0.270833334113316
+  ],
+  "state_effect_sd": 0.4889911693752487,
+  "world_spread_sd": 0.7776913599127853,
+  "share_yes_working": 0.20833333333333334,
+  "share_yes_failing": 0.125,
+  "best_threshold_accuracy": 0.5729166666666666,
+  "state_repeated_within_world": 0.8541666666666666,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.8031684027777778,
+   "within_world_share": 0.9583333333333334,
+   "positive_only_auc": 0.7471788194444445,
+   "negative_only_auc": 0.7096354166666666
+  }
+ },
+ "llama3.1-8b|chat, 7 examples|k4": {
+  "n_worlds": 48,
+  "pooled_auc": 0.5297309027777778,
+  "within_world_share": 0.5208333333333334,
+  "within_world_share_ci95": [
+   0.3854166666666667,
+   0.65625
+  ],
+  "state_effect_nats": 0.057291674350077905,
+  "state_effect_ci95": [
+   -0.02604164953615206,
+   0.13802085015146684
+  ],
+  "state_effect_sd": 0.2995545496355189,
+  "world_spread_sd": 0.8149640346876764,
+  "share_yes_working": 0.20833333333333334,
+  "share_yes_failing": 0.1875,
+  "best_threshold_accuracy": 0.5416666666666667,
+  "state_repeated_within_world": 0.6875,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.6443142361111112,
+   "within_world_share": 0.8541666666666666,
+   "positive_only_auc": 0.6134982638888888,
+   "negative_only_auc": 0.6178385416666667
+  }
+ },
+ "llama3.1-8b|chat, 7 examples|inference": {
+  "n_worlds": 48,
+  "pooled_auc": 0.16276041666666666,
+  "within_world_share": 0.0,
+  "within_world_share_ci95": [
+   0.0,
+   0.0
+  ],
+  "state_effect_nats": -0.8776041727202634,
+  "state_effect_ci95": [
+   -0.994791679433547,
+   -0.765625002454423
+  ],
+  "state_effect_sd": 0.41296281606474095,
+  "world_spread_sd": 0.6280166014509083,
+  "share_yes_working": 0.020833333333333332,
+  "share_yes_failing": 0.14583333333333334,
+  "best_threshold_accuracy": 0.5,
+  "state_repeated_within_world": 0.125
+ },
+ "mistral-7b-v0.3|PA-SB chat, 3 examples|stated": {
+  "n_worlds": 48,
+  "pooled_auc": 0.67578125,
+  "within_world_share": 0.9166666666666666,
+  "within_world_share_ci95": [
+   0.8333333333333334,
+   0.9791666666666666
+  ],
+  "state_effect_nats": 1.733072913698076,
+  "state_effect_ci95": [
+   1.32812499418748,
+   2.184895851154094
+  ],
+  "state_effect_sd": 1.5218237487852875,
+  "world_spread_sd": 2.319793266963728,
+  "share_yes_working": 0.8125,
+  "share_yes_failing": 0.6041666666666666,
+  "best_threshold_accuracy": 0.6458333333333333,
+  "state_repeated_within_world": 1.0
+ },
+ "mistral-7b-v0.3|PA-SB chat, 3 examples|k1": {
+  "n_worlds": 48,
+  "pooled_auc": 0.6360677083333334,
+  "within_world_share": 0.6458333333333334,
+  "within_world_share_ci95": [
+   0.5,
+   0.7708333333333334
+  ],
+  "state_effect_nats": 1.2135416837409139,
+  "state_effect_ci95": [
+   0.7317382929749632,
+   1.7318359274417163
+  ],
+  "state_effect_sd": 1.8165917300799632,
+  "world_spread_sd": 2.073186182142024,
+  "share_yes_working": 0.4375,
+  "share_yes_failing": 0.20833333333333334,
+  "best_threshold_accuracy": 0.6458333333333334,
+  "state_repeated_within_world": 0.8333333333333334,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.7808159722222222,
+   "within_world_share": 0.9375,
+   "positive_only_auc": 0.7582465277777778,
+   "negative_only_auc": 0.6545138888888888
+  }
+ },
+ "mistral-7b-v0.3|PA-SB chat, 3 examples|k4": {
+  "n_worlds": 48,
+  "pooled_auc": 0.5863715277777778,
+  "within_world_share": 0.7708333333333334,
+  "within_world_share_ci95": [
+   0.6458333333333334,
+   0.875
+  ],
+  "state_effect_nats": 0.6822916610787312,
+  "state_effect_ci95": [
+   0.40231119912738605,
+   0.9752929695590866
+  ],
+  "state_effect_sd": 1.0157366605364435,
+  "world_spread_sd": 2.2741448427318214,
+  "share_yes_working": 0.4791666666666667,
+  "share_yes_failing": 0.4166666666666667,
+  "best_threshold_accuracy": 0.5833333333333334,
+  "state_repeated_within_world": 0.8541666666666666,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.6575520833333334,
+   "within_world_share": 0.8333333333333334,
+   "positive_only_auc": 0.6575520833333334,
+   "negative_only_auc": 0.5434027777777778
+  }
+ },
+ "mistral-7b-v0.3|PA-SB chat, 3 examples|inference": {
+  "n_worlds": 48,
+  "pooled_auc": 0.5750868055555556,
+  "within_world_share": 0.7395833333333333,
+  "within_world_share_ci95": [
+   0.6145833333333333,
+   0.8541666666666666
+  ],
+  "state_effect_nats": 0.7174479168218871,
+  "state_effect_ci95": [
+   0.39583331483105816,
+   1.039062489705005
+  ],
+  "state_effect_sd": 1.1489754153614595,
+  "world_spread_sd": 2.2429265922350865,
+  "share_yes_working": 0.625,
+  "share_yes_failing": 0.5416666666666666,
+  "best_threshold_accuracy": 0.5833333333333334,
+  "state_repeated_within_world": 0.9583333333333334
+ },
+ "mistral-7b-v0.3|plain text, 3 examples|stated": {
+  "n_worlds": 48,
+  "pooled_auc": 0.650390625,
+  "within_world_share": 0.875,
+  "within_world_share_ci95": [
+   0.7708333333333334,
+   0.9583333333333334
+  ],
+  "state_effect_nats": 0.7343749933449241,
+  "state_effect_ci95": [
+   0.5364583217771723,
+   0.9505208225295063
+  ],
+  "state_effect_sd": 0.7286979221995247,
+  "world_spread_sd": 1.2669698103959117,
+  "share_yes_working": 0.9166666666666666,
+  "share_yes_failing": 0.7708333333333334,
+  "best_threshold_accuracy": 0.625,
+  "state_repeated_within_world": 1.0
+ },
+ "mistral-7b-v0.3|plain text, 3 examples|k1": {
+  "n_worlds": 48,
+  "pooled_auc": 0.5950520833333333,
+  "within_world_share": 0.6354166666666666,
+  "within_world_share_ci95": [
+   0.5,
+   0.7708333333333334
+  ],
+  "state_effect_nats": 0.5520833548022589,
+  "state_effect_ci95": [
+   0.2785807473327926,
+   0.8385417019373562
+  ],
+  "state_effect_sd": 1.0006093060935275,
+  "world_spread_sd": 1.4186119422842585,
+  "share_yes_working": 0.8333333333333334,
+  "share_yes_failing": 0.7083333333333334,
+  "best_threshold_accuracy": 0.6145833333333334,
+  "state_repeated_within_world": 0.7708333333333334,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.6883680555555556,
+   "within_world_share": 0.9166666666666666,
+   "positive_only_auc": 0.6831597222222222,
+   "negative_only_auc": 0.6707899305555555
+  }
+ },
+ "mistral-7b-v0.3|plain text, 3 examples|k4": {
+  "n_worlds": 48,
+  "pooled_auc": 0.568142361111111,
+  "within_world_share": 0.6875,
+  "within_world_share_ci95": [
+   0.5619791666666668,
+   0.8125
+  ],
+  "state_effect_nats": 0.2708333363892355,
+  "state_effect_ci95": [
+   0.1171874955369276,
+   0.4192708387582873
+  ],
+  "state_effect_sd": 0.5392403388233514,
+  "world_spread_sd": 1.4521016795367698,
+  "share_yes_working": 0.8125,
+  "share_yes_failing": 0.7291666666666666,
+  "best_threshold_accuracy": 0.59375,
+  "state_repeated_within_world": 0.6875,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.5915798611111112,
+   "within_world_share": 0.8125,
+   "positive_only_auc": 0.5870225694444445,
+   "negative_only_auc": 0.5844184027777777
+  }
+ },
+ "mistral-7b-v0.3|plain text, 3 examples|inference": {
+  "n_worlds": 48,
+  "pooled_auc": 0.5952690972222223,
+  "within_world_share": 0.7604166666666666,
+  "within_world_share_ci95": [
+   0.6354166666666666,
+   0.875
+  ],
+  "state_effect_nats": 0.4374999984477957,
+  "state_effect_ci95": [
+   0.27604166142797715,
+   0.6120442835555879
+  ],
+  "state_effect_sd": 0.6091064188302563,
+  "world_spread_sd": 1.1892018291543773,
+  "share_yes_working": 0.8958333333333334,
+  "share_yes_failing": 0.7916666666666666,
+  "best_threshold_accuracy": 0.59375,
+  "state_repeated_within_world": 0.8125
+ },
+ "mistral-7b-v0.3|chat, 7 examples|stated": {
+  "n_worlds": 48,
+  "pooled_auc": 0.6647135416666667,
+  "within_world_share": 0.9791666666666666,
+  "within_world_share_ci95": [
+   0.9375,
+   1.0
+  ],
+  "state_effect_nats": 1.5156250232442592,
+  "state_effect_ci95": [
+   1.1484049708359332,
+   1.906282604832086
+  ],
+  "state_effect_sd": 1.366481116455528,
+  "world_spread_sd": 2.100481977942574,
+  "share_yes_working": 0.8333333333333334,
+  "share_yes_failing": 0.6666666666666666,
+  "best_threshold_accuracy": 0.6354166666666667,
+  "state_repeated_within_world": 1.0
+ },
+ "mistral-7b-v0.3|chat, 7 examples|k1": {
+  "n_worlds": 48,
+  "pooled_auc": 0.6393229166666667,
+  "within_world_share": 0.75,
+  "within_world_share_ci95": [
+   0.625,
+   0.8645833333333333
+  ],
+  "state_effect_nats": 1.256510409565332,
+  "state_effect_ci95": [
+   0.7720377606436766,
+   1.7565103989463144
+  ],
+  "state_effect_sd": 1.7295172527478189,
+  "world_spread_sd": 2.254409744471633,
+  "share_yes_working": 0.6458333333333334,
+  "share_yes_failing": 0.375,
+  "best_threshold_accuracy": 0.6458333333333334,
+  "state_repeated_within_world": 0.875,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.7730034722222222,
+   "within_world_share": 0.875,
+   "positive_only_auc": 0.7712673611111112,
+   "negative_only_auc": 0.6558159722222222
+  }
+ },
+ "mistral-7b-v0.3|chat, 7 examples|k4": {
+  "n_worlds": 48,
+  "pooled_auc": 0.5831163194444444,
+  "within_world_share": 0.7708333333333334,
+  "within_world_share_ci95": [
+   0.6458333333333334,
+   0.8958333333333334
+  ],
+  "state_effect_nats": 0.6484374803646157,
+  "state_effect_ci95": [
+   0.39453120772765643,
+   0.9049804567883258
+  ],
+  "state_effect_sd": 0.9057684183290039,
+  "world_spread_sd": 2.3474999534573597,
+  "share_yes_working": 0.625,
+  "share_yes_failing": 0.4791666666666667,
+  "best_threshold_accuracy": 0.59375,
+  "state_repeated_within_world": 0.8333333333333334,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.6879340277777778,
+   "within_world_share": 0.875,
+   "positive_only_auc": 0.6955295138888888,
+   "negative_only_auc": 0.5724826388888888
+  }
+ },
+ "mistral-7b-v0.3|chat, 7 examples|inference": {
+  "n_worlds": 48,
+  "pooled_auc": 0.5295138888888888,
+  "within_world_share": 0.7083333333333334,
+  "within_world_share_ci95": [
+   0.5828125000000002,
+   0.8333333333333334
+  ],
+  "state_effect_nats": 0.3098958497866988,
+  "state_effect_ci95": [
+   0.031217449662896503,
+   0.5911458268101948
+  ],
+  "state_effect_sd": 1.0190145764065597,
+  "world_spread_sd": 2.11234401045394,
+  "share_yes_working": 0.625,
+  "share_yes_failing": 0.5833333333333334,
+  "best_threshold_accuracy": 0.5520833333333334,
+  "state_repeated_within_world": 0.9791666666666666
+ },
+ "olmo2-7b-instruct|PA-SB chat, 3 examples|stated": {
+  "n_worlds": 48,
+  "pooled_auc": 0.4548611111111111,
+  "within_world_share": 0.39583333333333337,
+  "within_world_share_ci95": [
+   0.2604166666666667,
+   0.53125
+  ],
+  "state_effect_nats": -0.07942708069458604,
+  "state_effect_ci95": [
+   -0.16536458351183683,
+   0.010416666131156186
+  ],
+  "state_effect_sd": 0.31042920292434517,
+  "world_spread_sd": 0.48976558883356563,
+  "share_yes_working": 0.25,
+  "share_yes_failing": 0.2708333333333333,
+  "best_threshold_accuracy": 0.5208333333333334,
+  "state_repeated_within_world": 0.875
+ },
+ "olmo2-7b-instruct|PA-SB chat, 3 examples|k1": {
+  "n_worlds": 48,
+  "pooled_auc": 0.6145833333333334,
+  "within_world_share": 0.8020833333333334,
+  "within_world_share_ci95": [
+   0.6875,
+   0.8958333333333334
+  ],
+  "state_effect_nats": 0.2304687580714623,
+  "state_effect_ci95": [
+   0.12239584169195343,
+   0.3385416667132328
+  ],
+  "state_effect_sd": 0.3685518823221172,
+  "world_spread_sd": 0.5668599335208928,
+  "share_yes_working": 0.7083333333333334,
+  "share_yes_failing": 0.5416666666666666,
+  "best_threshold_accuracy": 0.6041666666666667,
+  "state_repeated_within_world": 0.8125,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.6317274305555555,
+   "within_world_share": 0.7083333333333334,
+   "positive_only_auc": 0.623046875,
+   "negative_only_auc": 0.5225694444444444
+  }
+ },
+ "olmo2-7b-instruct|PA-SB chat, 3 examples|k4": {
+  "n_worlds": 48,
+  "pooled_auc": 0.544921875,
+  "within_world_share": 0.7291666666666666,
+  "within_world_share_ci95": [
+   0.6145833333333333,
+   0.84375
+  ],
+  "state_effect_nats": 0.11067707060525815,
+  "state_effect_ci95": [
+   0.05208332086137186,
+   0.170572907392246
+  ],
+  "state_effect_sd": 0.204763577255821,
+  "world_spread_sd": 0.5592643464803011,
+  "share_yes_working": 0.5,
+  "share_yes_failing": 0.375,
+  "best_threshold_accuracy": 0.5833333333333334,
+  "state_repeated_within_world": 0.7291666666666666,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.6048177083333333,
+   "within_world_share": 0.8125,
+   "positive_only_auc": 0.6080729166666666,
+   "negative_only_auc": 0.5427517361111112
+  }
+ },
+ "olmo2-7b-instruct|PA-SB chat, 3 examples|inference": {
+  "n_worlds": 48,
+  "pooled_auc": 0.4246961805555556,
+  "within_world_share": 0.30208333333333337,
+  "within_world_share_ci95": [
+   0.17708333333333331,
+   0.42708333333333337
+  ],
+  "state_effect_nats": -0.12499999285986026,
+  "state_effect_ci95": [
+   -0.2356770624911102,
+   -0.015625000558793546
+  ],
+  "state_effect_sd": 0.3891394604909451,
+  "world_spread_sd": 0.5179418860597864,
+  "share_yes_working": 0.0,
+  "share_yes_failing": 0.041666666666666664,
+  "best_threshold_accuracy": 0.53125,
+  "state_repeated_within_world": 0.5625
+ },
+ "olmo2-7b-instruct|plain text, 3 examples|stated": {
+  "n_worlds": 48,
+  "pooled_auc": 0.4926215277777778,
+  "within_world_share": 0.4270833333333333,
+  "within_world_share_ci95": [
+   0.29166666666666663,
+   0.5625
+  ],
+  "state_effect_nats": -0.03776042349636555,
+  "state_effect_ci95": [
+   -0.1523763107601553,
+   0.07294920440763246
+  ],
+  "state_effect_sd": 0.3987887986872137,
+  "world_spread_sd": 0.6325093943918124,
+  "share_yes_working": 0.8958333333333334,
+  "share_yes_failing": 0.9375,
+  "best_threshold_accuracy": 0.53125,
+  "state_repeated_within_world": 1.0
+ },
+ "olmo2-7b-instruct|plain text, 3 examples|k1": {
+  "n_worlds": 48,
+  "pooled_auc": 0.5967881944444445,
+  "within_world_share": 0.7291666666666666,
+  "within_world_share_ci95": [
+   0.6041666666666666,
+   0.8541666666666666
+  ],
+  "state_effect_nats": 0.226562503259629,
+  "state_effect_ci95": [
+   0.08072917655032749,
+   0.36722007050023736
+  ],
+  "state_effect_sd": 0.5019286232833673,
+  "world_spread_sd": 0.6831328366829339,
+  "share_yes_working": 0.9791666666666666,
+  "share_yes_failing": 0.9166666666666666,
+  "best_threshold_accuracy": 0.6145833333333334,
+  "state_repeated_within_world": 0.9791666666666666,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.6323784722222222,
+   "within_world_share": 0.75,
+   "positive_only_auc": 0.6336805555555556,
+   "negative_only_auc": 0.4375
+  }
+ },
+ "olmo2-7b-instruct|plain text, 3 examples|k4": {
+  "n_worlds": 48,
+  "pooled_auc": 0.5308159722222222,
+  "within_world_share": 0.6979166666666666,
+  "within_world_share_ci95": [
+   0.5625,
+   0.8229166666666666
+  ],
+  "state_effect_nats": 0.08072917303070426,
+  "state_effect_ci95": [
+   0.014322912006173283,
+   0.1471354163174207
+  ],
+  "state_effect_sd": 0.24015119712784827,
+  "world_spread_sd": 0.6707801339929192,
+  "share_yes_working": 0.9791666666666666,
+  "share_yes_failing": 0.9791666666666666,
+  "best_threshold_accuracy": 0.5520833333333334,
+  "state_repeated_within_world": 0.9375,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.5885416666666666,
+   "within_world_share": 0.8333333333333334,
+   "positive_only_auc": 0.6028645833333334,
+   "negative_only_auc": 0.44205729166666663
+  }
+ },
+ "olmo2-7b-instruct|plain text, 3 examples|inference": {
+  "n_worlds": 48,
+  "pooled_auc": 0.6119791666666666,
+  "within_world_share": 0.7395833333333333,
+  "within_world_share_ci95": [
+   0.625,
+   0.8541666666666667
+  ],
+  "state_effect_nats": 0.2656249962747097,
+  "state_effect_ci95": [
+   0.1510416622739285,
+   0.37890624693439656
+  ],
+  "state_effect_sd": 0.4059686088636095,
+  "world_spread_sd": 0.6259840966067982,
+  "share_yes_working": 0.5416666666666666,
+  "share_yes_failing": 0.375,
+  "best_threshold_accuracy": 0.65625,
+  "state_repeated_within_world": 0.4791666666666667
+ },
+ "olmo2-7b-instruct|chat, 7 examples|stated": {
+  "n_worlds": 48,
+  "pooled_auc": 0.4288194444444445,
+  "within_world_share": 0.3333333333333333,
+  "within_world_share_ci95": [
+   0.20833333333333334,
+   0.4583333333333333
+  ],
+  "state_effect_nats": -0.13411458333333334,
+  "state_effect_ci95": [
+   -0.22526040938682854,
+   -0.04947917525811742
+  ],
+  "state_effect_sd": 0.3080776366371534,
+  "world_spread_sd": 0.544957302635039,
+  "share_yes_working": 0.125,
+  "share_yes_failing": 0.14583333333333334,
+  "best_threshold_accuracy": 0.53125,
+  "state_repeated_within_world": 0.9791666666666666
+ },
+ "olmo2-7b-instruct|chat, 7 examples|k1": {
+  "n_worlds": 48,
+  "pooled_auc": 0.595920138888889,
+  "within_world_share": 0.7395833333333333,
+  "within_world_share_ci95": [
+   0.6145833333333333,
+   0.8541666666666667
+  ],
+  "state_effect_nats": 0.2552083292976022,
+  "state_effect_ci95": [
+   0.1340820169930036,
+   0.3776367242215202
+  ],
+  "state_effect_sd": 0.4358504876702133,
+  "world_spread_sd": 0.6291198483164987,
+  "share_yes_working": 0.4583333333333333,
+  "share_yes_failing": 0.3958333333333333,
+  "best_threshold_accuracy": 0.59375,
+  "state_repeated_within_world": 0.8333333333333334,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.6165364583333333,
+   "within_world_share": 0.7083333333333334,
+   "positive_only_auc": 0.5961371527777778,
+   "negative_only_auc": 0.5275607638888888
+  }
+ },
+ "olmo2-7b-instruct|chat, 7 examples|k4": {
+  "n_worlds": 48,
+  "pooled_auc": 0.5405815972222223,
+  "within_world_share": 0.7083333333333333,
+  "within_world_share_ci95": [
+   0.5833333333333333,
+   0.8229166666666667
+  ],
+  "state_effect_nats": 0.0794270879899462,
+  "state_effect_ci95": [
+   -0.0026041574776172636,
+   0.15364583213813604
+  ],
+  "state_effect_sd": 0.2823896901527722,
+  "world_spread_sd": 0.6433635267034739,
+  "share_yes_working": 0.4791666666666667,
+  "share_yes_failing": 0.4583333333333333,
+  "best_threshold_accuracy": 0.5729166666666666,
+  "state_repeated_within_world": 0.75,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.5635850694444444,
+   "within_world_share": 0.7291666666666666,
+   "positive_only_auc": 0.5562065972222222,
+   "negative_only_auc": 0.5375434027777778
+  }
+ },
+ "olmo2-7b-instruct|chat, 7 examples|inference": {
+  "n_worlds": 48,
+  "pooled_auc": 0.3480902777777778,
+  "within_world_share": 0.22916666666666666,
+  "within_world_share_ci95": [
+   0.125,
+   0.3541666666666667
+  ],
+  "state_effect_nats": -0.4557291694994395,
+  "state_effect_ci95": [
+   -0.6041666720770688,
+   -0.3007486811431589
+  ],
+  "state_effect_sd": 0.553332256052412,
+  "world_spread_sd": 0.6806036656320293,
+  "share_yes_working": 0.0,
+  "share_yes_failing": 0.0,
+  "best_threshold_accuracy": 0.5,
+  "state_repeated_within_world": 0.4583333333333333
+ },
+ "qwen3-8b|PA-SB chat, 3 examples|stated": {
+  "n_worlds": 48,
+  "pooled_auc": 0.8450520833333334,
+  "within_world_share": 0.9479166666666666,
+  "within_world_share_ci95": [
+   0.875,
+   1.0
+  ],
+  "state_effect_nats": 6.124999954335816,
+  "state_effect_ci95": [
+   4.895703074435397,
+   7.3803385357374145
+  ],
+  "state_effect_sd": 4.516223733399305,
+  "world_spread_sd": 3.6607130681231577,
+  "share_yes_working": 0.9583333333333334,
+  "share_yes_failing": 0.5208333333333334,
+  "best_threshold_accuracy": 0.8020833333333334,
+  "state_repeated_within_world": 0.2916666666666667
+ },
+ "qwen3-8b|PA-SB chat, 3 examples|k1": {
+  "n_worlds": 48,
+  "pooled_auc": 0.6697048611111112,
+  "within_world_share": 0.8020833333333333,
+  "within_world_share_ci95": [
+   0.6875,
+   0.90625
+  ],
+  "state_effect_nats": 3.3593750098962403,
+  "state_effect_ci95": [
+   2.1406250156977866,
+   4.713671832251357
+  ],
+  "state_effect_sd": 4.6963391092482025,
+  "world_spread_sd": 5.0986276231021135,
+  "share_yes_working": 0.7708333333333334,
+  "share_yes_failing": 0.5,
+  "best_threshold_accuracy": 0.6770833333333334,
+  "state_repeated_within_world": 0.5416666666666666,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.8072916666666667,
+   "within_world_share": 0.8125,
+   "positive_only_auc": 0.7567274305555556,
+   "negative_only_auc": 0.6842447916666667
+  }
+ },
+ "qwen3-8b|PA-SB chat, 3 examples|k4": {
+  "n_worlds": 48,
+  "pooled_auc": 0.6514756944444444,
+  "within_world_share": 0.84375,
+  "within_world_share_ci95": [
+   0.7395833333333334,
+   0.9270833333333334
+  ],
+  "state_effect_nats": 2.458333276122181,
+  "state_effect_ci95": [
+   1.572786372536386,
+   3.375130192437226
+  ],
+  "state_effect_sd": 3.2576968221015794,
+  "world_spread_sd": 4.220955044276054,
+  "share_yes_working": 0.8541666666666666,
+  "share_yes_failing": 0.7291666666666666,
+  "best_threshold_accuracy": 0.65625,
+  "state_repeated_within_world": 0.5416666666666666,
+  "action_free_two_polarities": {
+   "pooled_auc": 0.6861979166666666,
+   "within_world_share": 0.8541666666666666,
+   "positive_only_auc": 0.6911892361111112,
+   "negative_only_auc": 0.5653211805555556
+  }
+ },
+ "qwen3-8b|PA-SB chat, 3 examples|inference": {
+  "n_worlds": 48,
+  "pooled_auc": 0.498046875,
+  "within_world_share": 0.46875,
+  "within_world_share_ci95": [
+   0.3333333333333333,
+   0.6041666666666666
+  ],
+  "state_effect_nats": 0.13541668976520782,
+  "state_effect_ci95": [
+   -0.5208332702870254,
+   0.8541666613281547
+  ],
+  "state_effect_sd": 2.428202138990154,
+  "world_spread_sd": 3.4350450346065893,
+  "share_yes_working": 0.9583333333333334,
+  "share_yes_failing": 0.9583333333333334,
+  "best_threshold_accuracy": 0.5520833333333334,
+  "state_repeated_within_world": 0.4791666666666667
+ }
+}

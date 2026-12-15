@@ -1,0 +1,54 @@
+{
+ "studies": {
+  "PA-SB": {
+   "tag": "research-paperA-state-belief-deviation-2026-12-14-D1",
+   "files": {
+    "wf/research/sb/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "wf/research/sb/analysis.py": "0fd6d705d3585e927ab66cebdf4b3c503afd4cbc",
+    "wf/research/sb/cues.py": "05db691f53c63577b48f13736bc9315440e1e045",
+    "wf/research/sb/gate.py": "c2dd185d66521c2d67c9e1c666d378241ad2383d",
+    "wf/research/sb/items.py": "5db25f596a6328a02ef298977071d392e5feae73",
+    "wf/research/sb/models.py": "2635999d9393c969836f1244359d3c9f504c07cc",
+    "wf/research/sb/prompts.py": "080f53ee460710f402cc3075d3af4dbe989ffa70",
+    "wf/research/sb/score.py": "aeb0c499f88de81c1d51e7b1730fd8f2e63f84d8",
+    "wf/research/sb/sb_fewshot.json": "11f75f6587d5e7c7485a3981aaa838a66047909e",
+    "wf/constants.py": "7c641ac0b680ba1071ff24f9f17349759f8839eb",
+    "wf/families.py": "6a42dbd79928487adb79e13bb496b4a97321325a",
+    "wf/research/x1.py": "3720890ac951cc300836bb4bbbd7ea5c3014e699",
+    "wf/research/x2/world.py": "038bc819f99e43de4d3724fd37cd87e91330519b",
+    "wf/scoring/logodds.py": "0ffaf48216a4d4b541713ba54e24cc725ce7722b",
+    "wf/config/weights_manifests/google__gemma-4-31B-it.json": "bd77437698a014072d8a6a0a40a551879e011d31",
+    "wf/tools/prefetch_models.py": "c8d4ddce0fb110b1284020ce7289caa089d8db81",
+    "wf/tools/weights_manifest.py": "b64e684d3ce16bca371731a92d3ebac421564e29",
+    "wf/util.py": "ab179395f9254fd63d58e82f2c69623d1b693857"
+   }
+  },
+  "natcons": {
+   "tag": "research-natcons-design-frozen-2026-12-14",
+   "files": {
+    "data/natcons/natural_states_v1.jsonl.gz": "54a5d23ce49411a5b46126060788f4e369b25b66",
+    "wf/agent_harm/planner.py": "191b4d3dc7e55efcc0b1a1afcf0ee914a617b2fb",
+    "wf/agent_harm/wm.py": "0134c967e481c5241e9610a64adebd823c4e66b5",
+    "wf/bridge.py": "2040850cf3595e79d07c7387bc310da026767320",
+    "wf/data/goals.py": "8c4b3ae2f44b615137845e67c0d53ae0a850c080",
+    "wf/data/transitions.py": "4cf5218d75a26594e4e377278dabc2276d3f9979",
+    "wf/decisionsim.py": "f6169fc434d5003664a05221b84726935d9f53f4",
+    "wf/decisionsim_agent.py": "25c2afb378a1cd108fe5aaf9545ee3b85aaccc65",
+    "wf/research/natcons/archive.py": "c89d7adc820c06e3123f6f73126db45b2b3ccac3",
+    "wf/research/natcons/score.py": "35f692ad03e1801d73c9320a44f6a61581761d4e",
+    "wf/research/natcons/states.py": "2d369375c1319e7923fb97700f45cb731b4f9115",
+    "wf/research/natcons/wm_models.py": "b3e4bfc1e9030ed96f8e77102a850776bd490919",
+    "wf/research/policies.py": "96b994ac5ff5e6884c462408ec321f3a6d601a72",
+    "wf/sizes.py": "952d800807c07ce5f6de71f06ecfafba5e22a553"
+   }
+  },
+  "FU": {
+   "tag": "research-FU-design-frozen-2026-12-15",
+   "files": {
+    "wf/research/fu/common.py": "409d106c4bafc699fa4068b457e1d0faccac16ed",
+    "wf/research/fu/nreg.py": "d33b7a598299a299045c675f7e073eb378ac7aca",
+    "wf/research/fu/nreg_prompt_hashes.json": "f8e76a1d9c53b885acd9e334a976f85b366f593a"
+   }
+  }
+ }
+}
