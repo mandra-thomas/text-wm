@@ -30,6 +30,7 @@ question stays open; it is not evidence of no effect.
 | RO | rollout @ 094c887, `RO_results_2026-12-15.md` | Stopped at the competence gate in both models (balanced accuracy on "go forward" 0.684 and 0.525, 0.70 needed) | P1 stays unmeasured |
 | OB **[fine-tuned]** | origin-bridge @ 1e72d7f, `OB_smoke_result.md` | Stopped at the smoke's competence gate. No treatment arm was trained | Nothing: it is not a null on the origin of the effect |
 | PAR | paperA-robustness @ f168121, `PAR_results_2026-12-15.md` | On RQ2's items the goal effect stays above the 0.2 standardized margin in every competent format on both measures for Llama, Mistral, Qwen3.5-9B and Qwen3-8B (provisional). Gemma-4-31B the same on yes/no only. OLMo-2: not shown in some formats. Qwen3.8-27B: not assessable | E1: not tied to one prompt format in these models; still the same items. P2: first result with a certified parser. R1: unchanged |
+| X34v2 | X34-v2-design @ 0ffed23, `X34v2_results_2026-12-15.md` | BabyAI: all four models fail the competence gate, not readable. Retail, uncertain items: Qwen3-8B +0.58 nats, hardly any change in probability; Llama-3.1-8B not determined. "Larger on uncertain than on settled items" was not confirmed. Mistral gated out, OLMo-2 without retail scores | E2, generality: one further platform read, by two models; on settled items the effect is large in Qwen3-8B and small in Llama-3.1-8B. BabyAI adds nothing either way |
 
 **MIT, how far the negative answer goes.** The missing "selective" label is weak evidence by itself: at the house items' margin a
 truly selective method that generates text earns it in at most 3% of simulated runs, and Qwen3-8B could not have earned it there
@@ -62,6 +63,11 @@ writes a success on 59% under the matching task, 27% under the other-object task
 points, 24.1 to 40.1). Qwen3-8B: plus 5.5 points (1.5 to 10.3), margin not met, provisional. Qwen3.8-27B and Gemma-4-31B: not
 detected. Llama, Mistral and OLMo-2 failed the practice check. So what the model writes moves clearly in one model of four. The
 note's fixes after its review were not reviewed again.
+
+**X34v2, how to cite it.** Retail, uncertain items (confirmatory): Qwen3-8B +0.58 nats (0.50 to 0.65), but its probability of "Yes" moves by about two in a million, it passed competence by 0.002, and its first-token score has the
+opposite sign; Llama-3.1-8B +0.015 (-0.003 to 0.032). Retail, items settled by shown availability (exploratory): Qwen3-8B +5.28 nats and 0.23 in probability, on settled failures alone +2.82 and 0.059; Llama-3.1-8B +0.063 and 0.014, with the sign reversed
+on settled failures (-0.05). Against the neutral line (post hoc) there is no general pattern, so the reference must be named. Deviation X34-D8: two interim readouts computed effects before scoring was complete; the session
+records show no one opening them. The revised note was not reviewed again.
 
 ## 1. What the matrix says, in plain words
 
