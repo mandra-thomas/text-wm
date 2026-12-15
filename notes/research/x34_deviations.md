@@ -110,5 +110,7 @@ study. Times are EST, from the files and the job log.
 
 **Consequence.** The rule was broken as written. No sign of an influence on the study was found: all jobs carry the frozen
 commit, the item files are pinned by SHA-256 (the τ file's hash is the one in the frozen design), and sizes, arms and models were fixed at the
-tag. No scoring job was submitted after the second interim readout. The coordinator of the runs reports not having opened either readout; the files cannot show that. The values in the final
+tag. No scoring job was submitted after the second interim readout. The coordinator of the runs reports not having opened either readout; the files cannot show that.
+A later search of the stored command records of all working sessions on the coordinating machine, from the first readout (20:16 EST, 14 December) to the final one
+(05:10 EST, 15 December), found no command that opened either readout or printed its effects; the job logs print only the item sets' names. The values in the final
 readout are those of the complete data.
