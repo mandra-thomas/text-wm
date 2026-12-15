@@ -49,7 +49,9 @@ active_models() {  # models with an MIT job still queued or running
   q=$(squeue -h -u "${USER}" -o %i | sort -u)
   awk '{for(i=1;i<=NF;i++){if($i ~ /^plan=/){id=$(i+1)}; if($i ~ /^models=/){sub("models=","",$i); print id, $i}}}' \
     "${ROOT}/jobs.txt" | while read -r id ms; do
-      grep -qx "${id}" <<< "${q}" && tr ':' '\n' <<< "${ms}"
+      # D1: an if, so a job that is no longer queued does not end the loop with status 1 (under set -e and
+      # pipefail that made busy=$(active_models) in main exit silently after the input check)
+      if grep -qx "${id}" <<< "${q}"; then tr ':' '\n' <<< "${ms}"; fi
     done | sort -u
 }
 

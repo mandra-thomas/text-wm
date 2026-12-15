@@ -677,4 +677,13 @@ where the table says otherwise. The fixes have not been re-reviewed.
 
 ## 14. Deviations after the freeze
 
-None yet. Deviations follow the project's rule: a logged deviation and a new tag, only before any score is read.
+Deviations follow the project's rule: a logged deviation and a new tag, only before any score is read.
+
+**D1 (2026-12-15, coordinator; tag research-paperA-mitigation-deviation-2026-12-15-D1).** Engineering fix in
+pace/research/MIT_submit.sh only, made after the smoke (job 7755875, contrast-blind costing) and before any main job
+existed or any main score was read. In active_models(), the line `grep -qx "${id}" <<< "${q}" && tr ...` left the
+while-loop with status 1 whenever the last logged job was no longer queued; under `set -euo pipefail`,
+`busy=$(active_models)` then ended `main` silently right after the frozen-inputs check, so no main could be
+submitted. The line is now an `if ... then ... fi`. Reproduced with the old line (exit 1) and checked with the new one
+(empty queue, queued job) in a standalone test. No item, prompt, scoring, gate, plan, costing or analysis change; the
+smoke readout of the frozen tag is reused, and its jobs.txt record is unchanged.
