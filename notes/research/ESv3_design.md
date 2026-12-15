@@ -688,3 +688,64 @@ At the reference size, the 28 runs would take about 30 hours. The test therefore
 
 A smaller learner makes T1 and T2 harder to pass, not easier. If they fail, the failure is reported with this
 configuration named, and nothing is concluded about the reference size.
+
+## 16. CPU test results (run 2026-12-15 after section 15 was committed at 1798f85; `ESv3_cpu_test.json`)
+
+All 28 runs finished, on the laptop in one process, taking 85 to 390 seconds each under the shared load. Per-run
+values are in the JSON. The readings are those fixed in section 15, with its throughput amendment: W6's small
+configuration (2 layers, width 64, 4 heads), 2,000 steps at batch 64, 100,000 episodes.
+
+| Reading | Result | Pass? |
+|---|---|---|
+| T1, rungs read (null, 8 seeds) | slope 0.999 over the 20 rungs, seed SD 0.003; deep-rung slope 0.999 | **pass** |
+| T2, coupling learned (CS 4 seeds, CH-sym 8 seeds) | bimodal: 6 of 12 runs learned it (1.61 to 2.19 nats over the shallow rungs) and 6 did not (0.00 to 0.45): CS seed 1800, and CH-sym seeds 1803 to 1807 | **fail** |
+| T3, settled levels stable and inside (null) | 8,000 minus 4,000 steps: os decisive −0.03, exact −0.26, lock −0.42 nats; inside the curve's range in 1.00, 1.00 and 0.875 of null seeds | **pass** |
+| T4, negative control (CH-sym, 8 seeds) | mean gate: os decisive −0.12 (90% interval −0.31 to 0.08), exact 0.003 (−0.0003 to 0.007), lock 0.05 (7 seeds; −0.03 to 0.14); average −0.02 (−0.07 to 0.04); no route p at or below 0.05 | **pass, with the caveat below** |
+| T6, no crowding out | the observation-reply validation loss of the null arm is 0.07% above the take-free baseline's | **pass** |
+
+**Decision, by the fixed rule: T2 fails. Revise on CPU; nothing is proposed for GPU.**
+
+**Caveat on T4: its pass is diluted.** In the five CH-sym seeds that did not learn the coupling, the goal effect is
+about 0 everywhere, so every gate is about 0 trivially. In the three seeds that did learn it (1800 to 1802), the os
+decisive route's gate was +0.25, −0.29 and −0.73 nats, the exact route's about 0, and the lock route's (in range in
+two of them) +0.14 and +0.22. Three seeds settle nothing. The method's specificity on a learner that has the coupling
+remains **untested**, and the T4 pass should not be quoted without this caveat.
+
+**Exploratory (T5, no thresholds), in the seeds and arms that learned the coupling.**
+- **Held-out deep rungs keep only part of the goal term.** Their goal effect in CH-sym was 0.39 to 1.05 nats against
+  1.6 to 2.0 at the shallow rungs; in CS the deep rungs kept 1.9 to 2.1. The support contrast H was 1.03 nats (4
+  seeds; 95% interval −0.68 to 2.75). So this learner generalizes the goal term only partly to open cells whose goal
+  data were held out. That is the data-support pattern.
+- **Settled cells look like held-out open cells, not like a settlement rule.** In CH-sym, settled cells sat on the
+  held-out open curve within the noise. This is what section 14 predicts when nothing in the data distinguishes them.
+- **In CS, the hinge on the aligned line lowered the settled goal effect in one seed.** In seed 1803, the os decisive
+  route's gate was 1.34 and the lock route's 1.55. Over the CS seeds, the os decisive gate averaged 0.51 and the lock
+  gate 0.90, both with wide intervals. This is the re-check's finding 3: in CS, the pressure can lower either the level
+  or the goal term. $D_{CS}$ is descriptive only.
+- **CH-asym under the hinge.** The os decisive gate was 0.27 (4 seeds, p 0.03, unadjusted, exploratory). Finding 1's
+  asymmetry artefact is smaller under the hinge than under the old cross-entropy, but not gone.
+
+**What the CPU test shows.**
+1. The section-12 scheme trains without drift. Readability is perfect: a log-odds regression teaches the ladder
+   directly. Observation replies are not crowded out. Settled levels are stable.
+2. The coupled goal term is learned unreliably by the small from-scratch model: half the runs learned none. The method
+   could not be checked where it matters, because too few seeds learned the coupling.
+3. Where the coupling was learned, this learner shows partial generalization to held-out cells and no
+   settlement-specific behaviour. This is consistent with section 14: from data alone, there is nothing for it to learn.
+
+## 17. Recommendation after the CPU test (supersedes section 11)
+
+1. **ES-v2: stopped (E.0). No main allocation.** This is unchanged.
+2. **The mechanistic question, as ES has operationalized it, is not identifiable from data-trained world models in
+   this design family** (section 14). At a matched level, "settled" and "very unlikely" carry the same training signal.
+   The earlier designs separated them only through unbounded drift below every open level, which is the level confound
+   itself. No further GPU spending on ES-v2 or ES-v3 as designed is justified.
+3. **What would still be scientifically meaningful, if the owner wants it** (owner's decision; not designed here):
+   - **(a) A pretrained-semantics variant on Qwen.** Compare the lock route (an English "locked" reply) with a semantic
+     placebo at the same level and with the same token structure, under symmetric hold-out. This asks whether a
+     pretrained model's *prior* about what "locked" means gates its goal term. It is a narrower question than ES's, and
+     it needs the CPU-validated specificity first.
+   - **(b) Fixing T2 on CPU before anything else.** For example, the reference model size, more steps, or a pretraining
+     start (W6's history-focused stage). Then rerun T4 with at least 8 seeds that have learned the coupling, so that the
+     negative control is informative. This is free on CPU, but only worth doing if (a) is wanted.
+4. **No ICE submissions.** None were made in this pass.
