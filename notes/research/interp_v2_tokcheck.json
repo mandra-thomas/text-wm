@@ -1,0 +1,33 @@
+{
+ "transformers": "4.51.3",
+ "n_prompts": 35290,
+ "n_problems": 0,
+ "problems": [],
+ "n_pairs_checked": 2053,
+ "n_misaligned": 0,
+ "misaligned": [],
+ "lengths": {
+  "ls": {
+   "n": 8890,
+   "min": 349,
+   "mean": 427.4744656917885,
+   "max": 489
+  },
+  "sb": {
+   "n": 26400,
+   "min": 773,
+   "mean": 891.8175,
+   "max": 1063
+  }
+ },
+ "candidates": {
+  "Yes/No": [
+   9454,
+   2753
+  ],
+  "A/B": [
+   32,
+   33
+  ]
+ }
+}

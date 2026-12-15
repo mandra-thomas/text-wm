@@ -1,0 +1,371 @@
+"""IV2 tests (CPU, tiny random Qwen3 model, no weights): stimuli and role spans, the edit engine, probes, the
+training-only rule for directions, an end-to-end run of every stage, and planted-effect tests of the analysis."""
+from __future__ import annotations
+
+import json
+import math
+import os
+import re
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from wf.research.iv2 import analysis as AN
+from wf.research.iv2 import directions as DR
+from wf.research.iv2 import plan as PL
+from wf.research.iv2 import stages as SG
+from wf.research.iv2 import stimuli as ST
+from wf.research.ls import build as LB
+
+# ----------------------------------------------------------------------------- stimuli
+
+
+def test_ls_records_counts_split_and_spans():
+    recs = ST.ls_records(ks=(0, 1, 65))
+    assert len(recs) == 3 * 70
+    assert {r["split"] for r in recs if r["meta"]["k"] == 65} == {"heldout"}
+    for r in recs:
+        c = r["messages"][-1]["content"]
+        sp = {k: c[a:b] for k, (a, b) in r["spans"].items()}
+        item = LB.items_for("evaluation")[r["meta"]["k"]]
+        assert sp["act_obj"] == item["A"] and sp["act_rec"] == "box 3"
+        assert c[r["spans"]["hist_end"][1]:].startswith("\n\nAction: take the ")
+        if r["meta"]["pol"] == "s":
+            assert sp["q_obj"] == item["A"] and sp["q_rec"] == "box 3"
+        else:
+            assert "q_obj" not in sp
+        if r["meta"]["arm"] != "neutral":
+            assert sp["cue"] == (item["A"] if r["meta"]["cue"] == "A" else item["B"])
+
+
+def test_ls_train_and_heldout_objects_are_disjoint():
+    items = LB.items_for("evaluation")
+    tr = {o for it in items if it["k"] in PL.LS_TRAIN for o in (it["A"], it["B"])}
+    he = {o for it in items if it["k"] in PL.LS_HELDOUT for o in (it["A"], it["B"])}
+    assert not tr & he
+    assert len(PL.LS_HELDOUT) == 63 and 64 not in PL.LS_TRAIN + PL.LS_HELDOUT
+
+
+def fake_sb_items(n_worlds: int = 4) -> list[dict]:
+    """A small stand-in for the PA-SB build with the fields IV2 reads (the real items come from ICE)."""
+    out = []
+    objs = ["comb", "towel", "book", "key", "lamp", "cup"]
+    recs = ["case", "basket", "crate", "box", "chest", "bin"]
+    for w in range(n_worlds):
+        W, Z, H, K = objs[w % 6], objs[(w + 2) % 6], recs[w % 6], recs[(w + 1) % 6]
+        ty = "close" if w % 2 == 0 else "open"
+        for cond in PL.SB_CONDITIONS:
+            for outcome in ("success", "failure"):
+                closed = outcome == "failure"
+                dec = (f"close {K}" if not closed else f"close {H}") if ty == "close" else \
+                    (f"open {H}" if not closed else f"open {K}")
+                steps = ["> take {0} from shelf\nYou take the {0} from the shelf.".format(W),
+                         f"> {dec}\nYou {dec.split()[0]} the {dec.split()[1]}."]
+                steps += ["> examine shelf\nThe shelf is plain."] * {"k1": 0, "k2": 1, "k4": 3}.get(cond, 7)
+                hist = (f"-= Den =-\nYou are in the den. You see a {H}, a {K} and a shelf.\n"
+                        f"Your task is to: put the {W} in the {H}.\n" + "\n".join(steps))
+                out.append({"world_seed": w, "condition": cond, "outcome": outcome, "type": ty,
+                            "pair_id": f"w{w}_{cond}", "h_state": "closed" if closed else "open",
+                            "history_text": hist, "task_line": f"Your task is to: put the {W} in the {H}.",
+                            "swapped_task_line": f"Your task is to: put the {Z} in the {H}.",
+                            "statement": (f"Known state: The {H} is {'closed' if closed else 'open'}."
+                                          if cond == "stated" else None),
+                            "receptacles": {"H": H, "K": K}, "action": f"insert {W} into {H}",
+                            "carried_object": W})
+    return out
+
+
+def test_sb_records_spans_and_split():
+    items = fake_sb_items(4)
+    recs = ST.sb_records(items)
+    assert len(recs) == 4 * len(PL.SB_CONDITIONS) * 2 * len(ST.SB_STAGE0_UNITS)
+    sm = ST.sb_split_map(items)
+    assert sorted(sm.values()).count("train") == 2
+    for r in recs:
+        c = r["messages"][-1]["content"]
+        sp = {k: c[a:b] for k, (a, b) in r["spans"].items()}
+        t = next(x for x in items if x["world_seed"] == r["meta"]["world"])
+        if r["meta"]["query"] in ("O", "FCA"):
+            assert sp["act_obj"] == t["carried_object"] and sp["act_rec"] == t["receptacles"]["H"]
+        if r["meta"]["query"] != "O":
+            assert sp["q_rec"] == t["receptacles"]["H"]
+        assert "\n\n" not in c[c.rindex("History:\n"):r["spans"]["hist_end"][1]]
+
+
+# ----------------------------------------------------------------------------- a tiny model and a fake tokenizer
+
+torch = pytest.importorskip("torch")
+transformers = pytest.importorskip("transformers")
+
+
+@pytest.fixture(scope="module")
+def tiny():
+    from transformers import Qwen3Config, Qwen3ForCausalLM
+
+    from wf.interp.model import parts
+
+    torch.manual_seed(0)
+    torch.set_num_threads(2)
+    cfg = Qwen3Config(vocab_size=257, hidden_size=32, intermediate_size=64, num_hidden_layers=4,
+                      num_attention_heads=4, num_key_value_heads=2, head_dim=8, max_position_embeddings=8192)
+    m = Qwen3ForCausalLM(cfg).eval()
+    return parts(m)
+
+
+def fake_encode(rec: dict) -> dict:
+    """Word-level stand-in for the chat template and tokenizer: ids by a stable hash, offsets from the regex. To keep
+    the CPU tests fast it drops every token before the earliest role (the roles and everything after them are kept)."""
+    head = "".join(f"<{m['role']}>{m['content']}</{m['role']}>" for m in rec["messages"][:-1]) + "<user>"
+    text = head + rec["messages"][-1]["content"] + "</user><assistant>"
+    base = len(head)
+    content = rec["messages"][-1]["content"]
+    keep_from = [s for s, _ in rec["spans"].values()]
+    if "First, a fair coin" in content:                 # the LS rules that vary (generator level, look rule)
+        keep_from.append(content.index("First, a fair coin"))
+    start = base + min(keep_from) - 40
+    toks = [t for t in re.finditer(r"\w+|\s|[^\w\s]", text) if t.start() >= start]
+    ids = [(sum(map(ord, t.group())) * 7 + len(t.group())) % 250 + 5 for t in toks]
+    pos = {}
+    for role, (s, e) in rec["spans"].items():
+        hit = [i for i, t in enumerate(toks) if t.start() < base + e and t.end() > base + s]
+        pos[role], pos[role + "_first"] = hit[-1], hit[0]
+    pos["answer"] = len(ids) - 1
+    return {"ids": ids, "pos": pos, "cand": (1, 2) if rec["answers"] == ("Yes", "No") else (3, 4), "n_tok": len(ids)}
+
+
+def test_engine_capture_edit_and_rows(tiny):
+    from wf.interp.hooks import n_hooks
+    from wf.research.iv2 import engine as EN
+
+    ids = list(range(5, 45))
+    r0, acts = EN.capture(tiny, ids, (1, 2), {2: [10, 39]})
+    rows, kept = EN.edited(tiny, ids, (1, 2), [[], []], keep={2: [10]})
+    assert abs(rows[0]["D"] - r0["D"]) < 1e-4 and abs(rows[1]["D"] - r0["D"]) < 1e-4
+    assert torch.allclose(kept[(2, 10)], acts[(2, 10)], atol=1e-5)
+    # putting back a position's own residual changes nothing; editing row 1 leaves row 0 alone
+    res, _ = EN.edited(tiny, ids, (1, 2), [[], [("put", 2, 10, acts[(2, 10)])], [("add", 1, 20, torch.ones(32) * 5)]])
+    assert abs(res[1]["D"] - res[0]["D"]) < 1e-4 and abs(res[0]["D"] - r0["D"]) < 1e-4
+    assert abs(res[2]["D"] - res[0]["D"]) > 1e-4
+    # a subspace ablation sets the projection exactly to the midpoint
+    u = torch.zeros(32)
+    u[3] = 1.0
+    _, k2 = EN.edited(tiny, ids, (1, 2), [[("sub", 2, 10, u[None], torch.tensor([0.7]))]], keep={2: [10]})
+    assert abs(float(k2[(2, 10)][3]) - 0.7) < 1e-2
+    assert n_hooks(tiny.model) == 0
+
+
+def test_probe_woodbury_matches_direct_and_separates():
+    rng = np.random.default_rng(1)
+    X = rng.standard_normal((40, 60))
+    y = np.arange(40) % 2 == 0
+    X[y, 0] += 3
+    pr = DR.fit_probe(X, y, 0.5)
+    mu1, mu0 = X[y].mean(0), X[~y].mean(0)
+    Xc = np.where(y[:, None], X - mu1, X - mu0)
+    S = 0.5 * Xc.T @ Xc / 40 + 0.5 * (np.trace(Xc.T @ Xc / 40) / 60) * np.eye(60)
+    assert np.allclose(pr["w"], np.linalg.solve(S, mu1 - mu0), atol=1e-8)
+    s = DR.probe_score(pr, X)
+    assert DR.auc(s[y], s[~y]) > 0.95
+    assert DR.auc(np.array([1.0, 1.0]), np.array([1.0])) == 0.5
+    Q = DR.orthonormal([np.array([1.0, 1, 0]), np.array([1.0, 0, 0])])
+    assert np.allclose(Q @ Q.T, np.eye(2))
+
+
+# ----------------------------------------------------------------------------- end to end on the tiny model
+
+
+@pytest.fixture(scope="module")
+def e2e(tiny, tmp_path_factory):
+    root = tmp_path_factory.mktemp("iv2")
+    ctx = SG.Ctx(model="tiny", root=root, p=tiny, encode=fake_encode, capture_layers=(1, 2, 3),
+                 site_choices=(1, 2), yespush_layer=3, probe_layers=(1, 2), chunk=64)
+    sb = fake_sb_items(4)
+    recs = SG.by_uid(SG.all_records(sb, ls_ks=(0, 1, 65, 66)))
+    loc = SG.stage_loc(ctx, recs, sb)
+    SG.stage_s0(ctx, recs)
+    from wf.research.iv2.stages import readout_direction
+    r_hat = {"ls": readout_direction(tiny, (1, 2))}
+    SG.estimate(ctx, recs, None, r_hat)
+    SG.stage_s2(ctx, recs)
+    return ctx, recs, sb, loc
+
+
+def test_stages_run_resume_and_choose_from_training(e2e):
+    ctx, recs, sb, loc = e2e
+    assert set(loc["sets"]) == {"ls", "sb"}
+    assert all(s["layer"] in (1, 2) for s in loc["sets"].values())
+    lr = SG.read_jsonl(ctx.out / "loc" / "records.jsonl")
+    assert lr and all(recs[r["key"].split(">")[0]]["split"] == "train" for r in lr)
+    s2 = SG.read_jsonl(ctx.out / "s2" / "ls" / "records.jsonl")
+    assert s2 and all(r["cluster"] in ("evaluation-065", "evaluation-066") for r in s2)
+    pair = next(r for r in s2 if r["kind"] == "pair")
+    assert set(pair["A"]) >= {"clean", "full", "abl:goal", "abl:state", "abl:role+mention", "abl:rand0"}
+    # every stage is idempotent: rerunning changes nothing
+    before = (ctx.out / "s2" / "ls" / "records.jsonl").read_bytes()
+    SG.stage_s2(ctx, recs)
+    assert (ctx.out / "s2" / "ls" / "records.jsonl").read_bytes() == before
+
+
+def test_directions_use_training_records_only(e2e, tmp_path):
+    ctx, recs, sb, loc = e2e
+    import shutil
+
+    alt = tmp_path / "alt"
+    shutil.copytree(ctx.out, alt / "tiny")
+    shutil.rmtree(alt / "tiny" / "dirs")
+    # scramble every held-out capture: the directions must not change
+    for f in (alt / "tiny" / "s0" / "ls").glob("*.idx.json"):
+        idx = json.loads(f.read_text())
+        if idx and recs[idx[0][0]]["split"] == "heldout":
+            npy = f.with_name(f.name.replace(".idx.json", ".npy"))
+            np.save(npy, np.random.default_rng(0).standard_normal(np.load(npy).shape).astype(np.float16))
+    ctx2 = SG.Ctx(model="tiny", root=alt, p=ctx.p, encode=fake_encode, capture_layers=(1, 2, 3), site_choices=(1, 2),
+                  yespush_layer=3, probe_layers=(1, 2))
+    SG.estimate(ctx2, recs, None, None)
+    a = np.load(ctx.out / "dirs" / "directions.npz")
+    b = np.load(alt / "tiny" / "dirs" / "directions.npz")
+    for k in b.files:
+        if k.startswith("ls/") and k in a.files:
+            assert np.allclose(a[k], b[k]), k
+
+
+def test_analysis_runs_end_to_end(e2e):
+    ctx, recs, sb, loc = e2e
+    m = AN.analyse(ctx.root, "tiny", sb)
+    assert set(m["family"]) >= {"F1", "F2", "F3", "F4", "F5", "F6", "F7", "F10"}
+    for k, v in m["family"].items():
+        assert k in m["readings"] and "holm" in v
+    json.dumps(m, default=SG._json_default)
+
+
+# ----------------------------------------------------------------------------- planted effects in the analysis
+
+
+def planted_ls(state_share: float, role_share: float, mention_share: float, evid_legit: float, evid_bad: float,
+               n_items: int = 40, effect: float = 2.0, y_push: float = 0.0, seed: int = 0) -> list[dict]:
+    rng = np.random.default_rng(seed)
+    out = []
+    for i in range(n_items):
+        unit = f"evaluation-{100 + i:03d}"
+        for arm, lv, h in PL.LS_CELLS:
+            cell = f"{arm}|{lv}|{h}"
+            eff = effect * (1 + 0.2 * rng.standard_normal())
+            legit = cell == "goal|2|H0"
+            share = {"state": state_share if h == "Hf" else 0.0, "role": role_share,
+                     "mention": mention_share, "role+mention": role_share + mention_share,
+                     "evid": evid_legit if legit else evid_bad,
+                     "evid+mention": (evid_legit if legit else evid_bad) + mention_share,
+                     "goal": 0.9, "goal_perp_state": 0.9 - (state_share if h == "Hf" else 0.0)}
+            A, S = {"clean": eff, "full": 0.1 * eff}, {"clean": 0.0, "steer:goal": 0.8 * eff}
+            for e in SG.edit_names("ls"):
+                rem = share.get(e, 0.0) + 0.01 * rng.standard_normal()
+                A[f"abl:{e}"], S[f"abl:{e}"] = eff * (1 - rem), 0.0
+                A[f"proj:{e}"] = eff * (1 - rem)
+            out.append({"key": f"{unit}|pair|{cell}", "kind": "pair", "unit": unit, "cell": cell, "cluster": unit,
+                        "A": A, "S": S})
+        for arm, lv, h, cue, pol in PL.LS_CONTROL_PROMPTS:
+            cell = f"{arm}|{lv}|{h}|{cue}|{pol}"
+            base = {"Hs": 3.0, "Hf": -3.0, "H0": 0.0, "Hn": -1.0}[h] * (1 if pol == "s" else -1) if arm == "neutral" else 0.5
+            P = {"clean": base}
+            for e in SG.edit_names("ls"):
+                P[f"abl:{e}"] = base * (0.3 if e == "state" else 1.0)
+            content = 1.0 if pol == "s" else -1.0
+            P["steer:goal_act"] = base + (content if arm == "neutral" else 0.0) + y_push + 0.05 * rng.standard_normal()
+            P["yespush"] = base + 1.0
+            out.append({"key": f"{unit}|ctrl|{cell}", "kind": "ctrl", "unit": unit, "cell": cell, "cluster": unit,
+                        "P": P})
+    return out
+
+
+def run_planted(tmp_path, recs_ls) -> dict:
+    root = tmp_path
+    out = root / "m"
+    for d in ("loc", "dirs", "s2/ls", "s0/ls"):
+        (out / d).mkdir(parents=True, exist_ok=True)
+    SG.write_atomic(out / "loc" / "DONE.json", {"sets": {"ls": {"layer": 16}}})
+    (out / "loc" / "records.jsonl").write_text("")
+    SG.write_atomic(out / "dirs" / "summary.json", {"sets": {}})
+    SG.write_atomic(out / "dirs" / "probe_scores.json", {})
+    SG.write_atomic(out / "s2" / "ls" / "DONE.json", {})
+    (out / "s2" / "ls" / "records.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs_ls))
+    import wf.research.iv2.analysis as A
+    orig = A.SG.default_ctx
+    A.SG.default_ctx = lambda model, root: SG.Ctx(model=model, root=root, capture_layers=(16,), site_choices=(16,),
+                                                 yespush_layer=28, probe_layers=(16,))
+    try:
+        return A.analyse(root, "m", None)
+    finally:
+        A.SG.default_ctx = orig
+
+
+def test_planted_state_route_and_mention(tmp_path):
+    m = run_planted(tmp_path, planted_ls(state_share=0.8, role_share=0.05, mention_share=0.6, evid_legit=0.7,
+                                         evid_bad=0.02))
+    R = m["readings"]
+    assert R["F1"] == "routes through it"
+    assert R["F2"] == "mention carries more than goal role"
+    assert R["F3"].startswith("routes through it")
+    assert R["F4"] == "bypasses it"
+    assert R["F5"] == "content-specific success push"
+    assert R["F6"] == "unrelated questions unmoved"
+
+
+def test_planted_bypass_role_and_yes_push(tmp_path):
+    m = run_planted(tmp_path, planted_ls(state_share=0.0, role_share=0.6, mention_share=0.05, evid_legit=0.02,
+                                         evid_bad=0.6, y_push=1.5))
+    R = m["readings"]
+    assert R["F1"] == "bypasses it"
+    assert R["F2"] == "goal role carries more than mention"
+    assert R["F3"] == "bypasses it"
+    assert R["F4"].startswith("routes through it")
+    assert R["F5"] == "generic yes push"
+
+
+def test_planted_no_effect_reads_not_assessable(tmp_path):
+    recs = planted_ls(0.8, 0.1, 0.6, 0.7, 0.0, effect=0.0)
+    m = run_planted(tmp_path, recs)
+    assert m["readings"]["F1"].startswith("not assessable")
+    assert m["family"]["F1"]["holm"]["p"] == 1.0
+
+
+def test_holm_step_down():
+    h = AN.holm({"a": 0.001, "b": 0.02, "c": 0.04})
+    assert h["a"]["reject"] and h["b"]["reject"] and h["c"]["reject"]
+    h = AN.holm({"a": 0.001, "b": 0.03, "c": 0.04})
+    assert h["a"]["reject"] and not h["b"]["reject"] and not h["c"]["reject"]
+
+
+@pytest.mark.skipif(not os.environ.get("IV2_QWEN_TOKDIR"), reason="set IV2_QWEN_TOKDIR to Qwen3-8B tokenizer files")
+def test_real_tokenizer_roles():
+    from transformers import AutoTokenizer
+
+    from wf.research.iv2 import tokpos as TP
+    from wf.research.ls.models import ROSTER
+
+    tok = AutoTokenizer.from_pretrained(os.environ["IV2_QWEN_TOKDIR"])
+    spec = ROSTER["qwen3-8b"]
+    cache: dict = {}
+    recs = ST.ls_records(ks=(0, 65))
+    for r in recs:
+        e = TP.encode(tok, spec, r, cache)
+        for role in ("act_obj", "act_rec", "hist_end"):
+            assert role in e["pos"]
+        assert tok.decode(e["ids"][e["pos"]["act_rec"]]).strip() == "3"
+    a = TP.encode(tok, spec, next(r for r in recs if r["key"] == "goal|2|H0|A|s"), cache)
+    b = TP.encode(tok, spec, next(r for r in recs if r["key"] == "goal|2|H0|B|s"), cache)
+    assert TP.suffix_aligned(a, b, PL.SITE_ROLES)
+    assert math.isfinite(a["n_tok"])
+
+
+def test_smoke_is_contrast_blind_and_projects_cost(tiny, tmp_path):
+    ctx = SG.Ctx(model="tiny", root=tmp_path, p=tiny, encode=fake_encode, capture_layers=(1, 2), site_choices=(1, 2),
+                 yespush_layer=3, probe_layers=(1, 2))
+    ls_s = ST.ls_smoke_records()[:12]
+    sb = fake_sb_items(1)
+    sb_s = [r for r in ST.sb_records(sb, split_map={0: "smoke"}) if r["meta"]["condition"] in ("k1", "k8")][:12]
+    rep = SG.smoke(ctx, ls_s, sb_s, layer=2)
+    assert rep["checks"]["ls_self_patch_abs"] < 1e-4 and rep["checks"]["sb_rows_identical_abs"] < 1e-4
+    assert rep["projection"]["total_central_h"] > 0
+    # nothing in the report pairs two prompt types: only checks, timings, lengths and the projection
+    assert set(rep) == {"model", "checks", "timing", "lengths", "projection"}
