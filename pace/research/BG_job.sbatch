@@ -44,6 +44,13 @@ weights() {  # <model>: the shared cache, or a manifest-checked node-local downl
 }
 run_model() {  # <model>; returns 0 done, 3 clean stop, other failure
   local m="$1" ev
+  if [[ "${BG_STAGE}" == main ]] && "${PY}" -c 'import json,os,sys
+r, m = sys.argv[1:]
+ev, g, s = f"{r}/evaluation/{m}/DONE.json", f"{r}/gates/{m}.json", f"{r}/gates/start_{m}.json"
+done = os.path.exists(ev) or (os.path.exists(g) and not json.load(open(g))["evaluate"]) or (os.path.exists(s) and not json.load(open(s))["continue"])
+sys.exit(0 if done else 1)' "${BG_ROOT}" "${m}"; then
+    echo "=== ${m}: already finished or stopped by a gate; skipped"; return 0      # before any weights are downloaded
+  fi
   weights "${m}" || return 1
   local extra=()
   [[ "${m}" == qwen3-8b ]] && extra=(--fp32-check)               # 8B in float32 fits a 48 GB card; this model only
