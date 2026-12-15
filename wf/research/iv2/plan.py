@@ -92,3 +92,10 @@ SEPARABLE_COS = 0.5     # F1/F4 joint rule: state and evidence directions "not s
 REP_HIGH = 0.75         # F8: pair accuracy lower bound >= 0.75 reads "represented"
 REP_LOW = 0.6           # F8: upper bound < 0.6 reads "not represented"
 F8_MIN_PAIRS = 15       # F8: at least this many behaviourally unregistered k8 pairs
+# confirming review (2026-12-15): minimum sizes before a directional reading, and working-intervention gates
+MIN_NATS = 0.25         # F2, F5, F6, F9: a directional reading needs its 95% interval beyond +-0.25 nats
+F10_MIN = 0.25          # F10: a directional reading needs its 95% interval beyond +-0.25 (gap units)
+REPRODUCE_RATIO = (0.8, 1.25)   # F2 "reproduce": card-over-goal ratio, 90% interval inside this range
+STEER_ACT_MIN = 0.2     # F5/F6: the action-roles goal steering reproduces at least this share (95% lower bound)
+PUSH_MIN = 0.3          # F10: at least one readout moves by this share of its reference gap (95% lower bound)
+GAP_MIN = 0.25          # F10: both reference gaps (k1) need 95% lower bounds above this (nats)

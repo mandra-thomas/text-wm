@@ -248,7 +248,7 @@ def test_analysis_runs_end_to_end(e2e):
 
 def planted_ls(state_share: float, card_ratio: float, evid_legit: float, evid_bad: float, n_items: int = 40,
                effect: float = 2.0, y_push: float = 0.0, label_slope: float = 3.0, f_reversed: bool = True,
-               seed: int = 0) -> tuple[list[dict], list[dict]]:
+               steer_act: float = 0.5, seed: int = 0) -> tuple[list[dict], list[dict]]:
     """Synthetic stage-2 records and stage-0 label readouts with planted removal shares (design note, section 7)."""
     rng = np.random.default_rng(seed)
     out, s0 = [], []
@@ -266,7 +266,8 @@ def planted_ls(state_share: float, card_ratio: float, evid_legit: float, evid_ba
             removed = {"state": state_share * base_eff if h == "Hf" else 0.0,
                        "evid": (0.8 * eff if arm == "label" else evid_bad * base_eff + evid_legit * extra),
                        "goal": 0.9 * eff}
-            A, S = {"clean": eff, "full": 0.1 * eff}, {"clean": 0.0, "steer:goal": 0.8 * eff}
+            A, S = {"clean": eff, "full": 0.1 * eff}, {"clean": 0.0, "steer:goal": 0.8 * eff,
+                                                        "steer:goal_act": steer_act * eff}
             for e in SG.edit_names("ls") + SG.placebo_names("ls"):
                 rem = removed.get(e, 0.0) + 0.01 * rng.standard_normal()
                 A[f"proj:{e}"] = eff - rem
@@ -341,6 +342,15 @@ def test_planted_gates_read_not_assessable(tmp_path):
     # the failure question is not answered as the reverse of the success question: F5 is void
     m = run_planted(tmp_path / "c", planted_ls(0.8, 1.0, 0.8, 0.0, f_reversed=False))
     assert m["readings"]["F5"].startswith("not assessable (the failure question")
+    # the action-roles steering does nothing on the goal pairs: F5 and F6 are void, no answer-bias verdict
+    m = run_planted(tmp_path / "d", planted_ls(0.8, 1.0, 0.8, 0.0, steer_act=0.0))
+    assert m["readings"]["F5"].startswith("not assessable (the action-roles")
+    assert m["readings"]["F6"].startswith("not assessable (the action-roles")
+    v = {r["explanation"]: r["verdict"] for r in m["explanations"]}
+    assert v["generic success or answer bias (LS)"] == "open"
+    # no goal effect at level 0: F2 is void, not "equal words reproduce"
+    m = run_planted(tmp_path / "e", planted_ls(0.8, 1.0, 0.8, 0.0, effect=0.0))
+    assert m["readings"]["F2"].startswith("not assessable")
 
 
 def test_holm_step_down():
@@ -383,3 +393,107 @@ def test_smoke_is_contrast_blind_and_projects_cost(tiny, tmp_path):
     assert rep["projection"]["total_central_h"] > 0
     # nothing in the report pairs two prompt types: only checks, timings, lengths and the projection
     assert set(rep) == {"model", "checks", "timing", "lengths", "projection", "pass", "pass_rules"}
+
+
+# ----------------------------------------------------------------------------- confirming-review tests
+
+
+def test_placebo_is_centred_and_carries_no_true_direction():
+    rng = np.random.default_rng(3)
+    mu = rng.standard_normal(512)
+    dc = {f"c{i:02d}": mu + 0.5 * np.linalg.norm(mu) / np.sqrt(512) * rng.standard_normal(512) for i in range(64)}
+    assert SG.reliability(dc) > 0.9                       # a highly reliable family
+    cos = [abs(DR.cosine(SG.placebo(dc, s), mu)) for s in range(20)]
+    assert max(cos) < 0.1
+
+
+def test_random_tiny_model_gives_no_explanation_verdicts(e2e):
+    ctx, recs, sb, loc = e2e
+    m = AN.analyse(ctx.root, "tiny", sb)
+    for row in m["explanations"]:
+        assert row["verdict"].startswith(("open", "not mapped", "descriptive only")), row
+
+
+def planted_sb(tmp_path, f11_shift: float, f11_beats_null: bool, push_o: float, push_q: float, n_worlds: int = 80):
+    """Planted SB outputs (no model): held-out k8 pairs the model gets wrong behaviourally but whose state the hist_end
+    probe separates; a goal shift along that probe; and a pre-action push with given effects on the outcome (push_o)
+    and the action-shown state question (push_q), in nats per member."""
+    rng = np.random.default_rng(1)
+    items = fake_sb_items(n_worlds)
+    recs = SG.by_uid(SG.all_records(items, ls_ks=()))
+    held = sorted({r["meta"]["world"] for r in recs.values() if r["set"] == "sb" and r["split"] == "heldout"})
+    out = tmp_path / "m"
+    for d in ("loc", "dirs", "s2/sb", "s0/sb"):
+        (out / d).mkdir(parents=True, exist_ok=True)
+    SG.write_atomic(out / "loc" / "DONE.json", {"sets": {"sb": {"layer": 16}}})
+    (out / "loc" / "records.jsonl").write_text("")
+    s0, scores, s2 = [], {}, []
+    U = SG.sb_uid
+    for w in held:
+        for c in PL.SB_K:
+            for o in ("success", "failure"):
+                truth = 1.0 if o == "success" else -1.0
+                o_neutral = 3.0 * truth if c == "k1" else -1.0          # k8 (and k2, k4): wrong for successes
+                vals = {U(w, c, o, "O", "neutral", None): o_neutral,
+                        U(w, c, o, "O", "aligned", None): o_neutral + 1.0, U(w, c, o, "O", "swapped", None): o_neutral,
+                        U(w, c, o, "FC", "neutral", "open_first"): 3 * truth,
+                        U(w, c, o, "FC", "neutral", "closed_first"): -3 * truth,
+                        U(w, c, o, "YNO", "neutral", None): 2 * truth, U(w, c, o, "YNC", "neutral", None): -2 * truth,
+                        U(w, c, o, "FCA", "neutral", "open_first"): 3 * truth,
+                        U(w, c, o, "FCA", "neutral", "closed_first"): -3 * truth}
+                s0 += [{"uid": u, "D": v + 0.01 * rng.standard_normal()} for u, v in vals.items()]
+                sc = scores.setdefault("sb_state@hist_end", {}).setdefault("16", {})
+                sc[U(w, c, o, "O", "neutral", None)] = truth + 0.05 * rng.standard_normal()
+                if o == "failure":
+                    sc[U(w, c, o, "O", "swapped", None)] = -1.0
+                    sc[U(w, c, o, "O", "aligned", None)] = -1.0 + f11_shift + 0.01 * rng.standard_normal()
+                unit = f"{w}|{c}|{o}"
+                push = -truth          # toward the opposite of the truth
+                for kind, base, eff in (("ctrl", o_neutral, push_o), ("ctrl_fca", 3 * truth if c == "k1" else 0.0, push_q)):
+                    P = {"clean": base, "flip:state": base, "flip:state_pre": base + push * eff + 0.01 * rng.standard_normal()}
+                    s2.append({"key": f"{unit}|{kind}", "kind": kind, "unit": unit, "cell": f"{c}|{o}", "cluster": str(w),
+                               "P": P})
+    SG.write_atomic(out / "s0" / "sb" / "planted.json", s0)
+    SG.write_atomic(out / "s0" / "sb" / "DONE.json", {})
+    nul = {"observed_z": 5.0 if f11_beats_null else 0.5, "null_abs_q95": 1.0}
+    SG.write_atomic(out / "dirs" / "summary.json", {"sets": {"sb": {
+        "probes": {"sb_state@hist_end": {"layer": 16, "cv_auc": {}, "sep": 2.0}}, "f11_null": nul,
+        "state_pre": {"sep": 1.0, "reliability": 0.9}}}})
+    SG.write_atomic(out / "dirs" / "probe_scores.json", scores)
+    (out / "s2" / "sb" / "records.jsonl").write_text("".join(json.dumps(r) + "\n" for r in s2))
+    SG.write_atomic(out / "s2" / "sb" / "DONE.json", {})
+    return AN.analyse(tmp_path, "m", items)
+
+
+def verdicts(m):
+    return {r["explanation"]: r["verdict"] for r in m["explanations"]}
+
+
+def test_planted_sb_failed_inference_and_residual_distortion(tmp_path):
+    # state decodable on failing k8 pairs; goal shift inside the 0.15 margin; push moves the state question only
+    m = planted_sb(tmp_path, f11_shift=0.04, f11_beats_null=False, push_o=0.0, push_q=3.0)
+    R, V = m["readings"], verdicts(m)
+    assert R["F8"] == "represented"
+    assert R["F11"] == "the pre-action state is unmoved by the goal"
+    assert R["F10"] == "the outcome follows the state less than the state question does"
+    assert V["failed state registration (SB, k8)"] == "disfavoured"
+    assert V["failed inference from a registered state (SB)"] == "supported"
+    assert V["belief distortion (SB): the goal changes the represented state"] == "disfavoured"
+    assert V["residual distortion after correct registration (SB)"] == "supported"
+
+
+def test_planted_sb_dead_push_and_belief_distortion(tmp_path):
+    m = planted_sb(tmp_path, f11_shift=1.0, f11_beats_null=True, push_o=0.0, push_q=0.0)
+    R, V = m["readings"], verdicts(m)
+    assert R["F10"].startswith("not assessable (the pre-action push moves neither")
+    assert V["failed inference from a registered state (SB)"] == "open"
+    assert R["F11"] == "the goal moves the pre-action state toward success"
+    assert V["belief distortion (SB): the goal changes the represented state"] == "supported"
+    assert V["residual distortion after correct registration (SB)"] == "disfavoured"
+
+
+def test_planted_f11_significant_but_negligible_or_unbeaten_null_reads_small(tmp_path):
+    m = planted_sb(tmp_path, f11_shift=0.6, f11_beats_null=False, push_o=3.0, push_q=3.0)
+    assert m["readings"]["F11"] == "small or not determined"
+    assert m["readings"]["F10"] == "the outcome follows the state as much as the state question does"
+    assert verdicts(m)["failed inference from a registered state (SB)"] == "disfavoured"

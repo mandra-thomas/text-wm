@@ -423,11 +423,14 @@ def reliability(dc: dict[str, np.ndarray]) -> float:
 
 
 def placebo(dc: dict[str, np.ndarray], seed: int) -> np.ndarray:
-    """Sign-flip placebo: the mean of the cluster differences, each multiplied by a random sign. Same estimation noise
-    as the direction, no mean signal (review finding 6)."""
+    """Sign-flip placebo: the mean of the CENTRED cluster differences, each multiplied by a random sign. Same estimation
+    noise as the direction and no mean signal; centring first removes the random multiple of the true direction that
+    an uncentred sign flip keeps (confirming review, finding 1)."""
     cs = sorted(dc)
-    sg = np.random.default_rng(seed).choice([-1.0, 1.0], size=len(cs))
-    return np.mean([s * dc[c] for s, c in zip(sg, cs)], axis=0)
+    mu = np.mean([dc[c] for c in cs], axis=0)
+    sg = np.array([1.0 if i % 2 == 0 else -1.0 for i in range(len(cs))])   # balanced signs, randomly assigned
+    np.random.default_rng(seed).shuffle(sg)
+    return np.mean([s * (dc[c] - mu) for s, c in zip(sg, cs)], axis=0)
 
 
 def estimate_set(V: dict, st: str, recs: dict[str, dict], layer: int, d_model: int) -> dict:
@@ -473,6 +476,14 @@ def estimate_set(V: dict, st: str, recs: dict[str, dict], layer: int, d_model: i
             R["_gain_goal_over_card"] = float((gm @ um) / (raw["mention"] @ um))
         out[ro] = R
     if st == "sb":
+        try:   # the pre-action state at the history's end (confirming review, finding 4): push target for F10
+            pa, pb, pc = _pairs(V, S["state"], "hist_end", layer, recs)
+            dc = cluster_means(pa, pb, pc)
+            up = DR.unit(np.mean(list(dc.values()), axis=0))
+            out["_state_pre"] = {"u": up, "sep": float((pa @ up).mean() - (pb @ up).mean()),
+                                 "reliability": reliability(dc)}
+        except ValueError:
+            pass
         try:
             qa, qb, qc = _pairs(V, S["state_q"], "q_rec", layer, recs)
             uq = DR.unit(np.mean(list(cluster_means(qa, qb, qc).values()), axis=0))
@@ -538,6 +549,49 @@ def probe_extra(recs: dict[str, dict], name: str) -> set[str]:
     return set()
 
 
+def Vp_best(ctx: Ctx, st: str, ro: str, layer: int, own: set) -> dict:
+    return load_vectors(ctx, st, lambda u, r2, ly: r2 == ro and ly == layer and u in own)
+
+
+F11_PERMUTATIONS = 20
+
+
+def f11_null(recs: dict, rows: list, train: set, Vown: dict, Vext: dict, real: dict) -> dict:
+    """Label-permuted null for F11 (confirming review, finding 3): within every training world and condition, the two
+    members' labels are swapped with probability one half; the probe is refitted and scored on the held-out failures'
+    aligned-minus-swapped hist_end difference. Shifts are in units of each probe's own pooled within-class SD of its
+    training scores, so the real and permuted probes are on one scale."""
+    key = {k[0]: k for k in Vown}
+    tr = [(u, y) for u, y in rows if u in train and u in key]
+    X = np.stack([Vown[key[u]] for u, _ in tr])
+    y = np.array([bool(v) for _, v in tr])
+    unit = [(recs[u]["meta"]["world"], recs[u]["meta"]["condition"]) for u, _ in tr]
+    pairs_ab = []
+    for (u, r_, l_), v in Vext.items():
+        m = recs[u]["meta"]
+        if recs[u]["split"] == "heldout" and m["query"] == "O" and m["line"] == "aligned" and m["outcome"] == "failure" \
+                and m["condition"] in PL.SB_K:
+            sw = sb_uid(m["world"], m["condition"], "failure", "O", "swapped", None)
+            ks = (sw, r_, l_)
+            if ks in Vext:
+                pairs_ab.append((v, Vext[ks]))
+    if not pairs_ab:
+        return {}
+    dA = np.stack([a - b for a, b in pairs_ab])
+
+    def z(pr, labels):
+        sc = DR.probe_score(pr, X)
+        resid = np.where(labels, sc - sc[labels].mean(), sc - sc[~labels].mean())
+        return float((dA @ pr["w"]).mean() / max(resid.std(), 1e-12))
+    rng = np.random.default_rng(PL.RANDOM_SEED + 7)
+    nulls = []
+    for _ in range(F11_PERMUTATIONS):
+        flip = {g: rng.random() < 0.5 for g in set(unit)}
+        yp = np.array([(not yy) if flip[g] else yy for yy, g in zip(y, unit)])
+        nulls.append(z(DR.fit_probe(X, yp, PL.PROBE_SHRINK), yp))
+    return {"observed_z": z(real, y), "null_z": nulls, "null_abs_q95": float(np.quantile(np.abs(nulls), 0.95))}
+
+
 def estimate(ctx: Ctx, recs: dict[str, dict], cand_by_set: dict[str, tuple[int, int]] | None = None,
              r_hat: dict[str, np.ndarray] | None = None) -> dict:
     """Directions at the intervention layer and probes at every probe layer, from training records only. Probe scores
@@ -555,7 +609,8 @@ def estimate(ctx: Ctx, recs: dict[str, dict], cand_by_set: dict[str, tuple[int, 
         if st not in loc["sets"] or not (ctx.out / "s0" / st / "DONE.json").exists():
             continue
         layer = loc["sets"][st]["layer"]
-        V = load_vectors(ctx, st, lambda u, ro, ly, layer=layer: u in train and ly == layer and ro in PL.SITE_ROLES)
+        V = load_vectors(ctx, st, lambda u, ro, ly, layer=layer: u in train and ly == layer
+                         and (ro in PL.SITE_ROLES or (st == "sb" and ro == "hist_end")))
         d_model = next(iter(V.values())).shape[0]
         est = estimate_set(V, st, recs, layer, d_model)
         del V
@@ -565,6 +620,11 @@ def estimate(ctx: Ctx, recs: dict[str, dict], cand_by_set: dict[str, tuple[int, 
                 arrays["sb/_state_q/u"] = R["u"]
                 arrays["sb/_state_q/sep"] = np.asarray(R["sep"])
                 ssum["state_q_sep"] = R["sep"]
+                continue
+            if ro == "_state_pre":
+                arrays["sb/_state_pre/u"] = R["u"]
+                arrays["sb/_state_pre/sep"] = np.asarray(R["sep"])
+                ssum["state_pre"] = {"sep": R["sep"], "reliability": R["reliability"]}
                 continue
             ssum["roles"][ro] = {k: R[k] for k in ("_norms", "_cos", "_sep_state", "_reliability", "_n_clusters",
                                                    "_gain_goal_over_card") if k in R}
@@ -608,6 +668,9 @@ def estimate(ctx: Ctx, recs: dict[str, dict], cand_by_set: dict[str, tuple[int, 
                               and u in extra)
             for (u, _r, _l), v in Ve.items():
                 scores[name][str(best)][u] = float(DR.probe_score(fits[best], v[None])[0])
+            if name == "sb_state@hist_end":
+                ssum.setdefault("f11_null", {}).update(f11_null(recs, pdef["rows"], train, Vp_best(ctx, st, ro, best, own),
+                                                                 Ve, fits[best]))
             del Ve
             ssum["probes"][name] = {"cv_auc": cv, "layer": best, "sep": fits[best]["sep"],
                                     "n_train": sum(1 for u, _ in pdef["rows"] if u in train)}
@@ -675,6 +738,13 @@ def state_push(D: dict, st: str, enc: dict, layer: int, sign: float, roles=PL.AC
             sep = float(D[f"{st}/{ro}/_sep_state"])
             ops.append(("add", layer, enc["pos"][ro], _t(sign * sep * u)))
     return ops
+
+
+def pre_push(D: dict, enc: dict, layer: int, sign: float) -> list[tuple]:
+    """Add sign * separation * u_pre at the history's last token (the pre-action state; F10's primary push)."""
+    if "sb/_state_pre/u" not in D or "hist_end" not in enc["pos"]:
+        return []
+    return [("add", layer, enc["pos"]["hist_end"], _t(sign * float(D["sb/_state_pre/sep"]) * D["sb/_state_pre/u"]))]
 
 
 def edit_names(st: str) -> list[str]:
@@ -771,6 +841,9 @@ def run_s2_job(ctx: Ctx, EN, suffix_aligned, D: dict, st: str, layer: int, names
         rows_s = [[]] + [sub_ops(D, st, n, es, layer) for n in names]
         rows_s.append(add_ops(D, lambda ro: f"{st}/{ro}/_steer_goal", 1.0, es, layer))
         cols_s = ["clean"] + [f"abl:{n}" for n in names] + ["steer:goal"]
+        if st == "ls":   # the action-roles steering of F5/F6, on the pair itself: does it reproduce the goal effect?
+            rows_s.append(add_ops(D, lambda ro: f"{st}/{ro}/_steer_goal", 1.0, es, layer, roles=PL.ACTION_ROLES))
+            cols_s.append("steer:goal_act")
         if st == "sb":
             rows_s.append(state_push(D, st, es, layer, sign_truth))
             cols_s.append("inject:state")
@@ -805,14 +878,17 @@ def run_s2_job(ctx: Ctx, EN, suffix_aligned, D: dict, st: str, layer: int, names
         else:
             rows.append(state_push(D, st, e, layer, -sign_truth))
             cols.append("flip:state")
+            rows.append(pre_push(D, e, layer, -sign_truth))
+            cols.append("flip:state_pre")
         res, _ = EN.edited(ctx.p, e["ids"], e["cand"], rows, chunk=ctx.chunk)
         out["P"] = {c: r["D"] for c, r in zip(cols, res)}
         return out
     if job["kind"] == "ctrl_fca":
         # the outcome prompt's state push at the action roles (identical residuals: same prefix through the action
         # line), read by the state question asked after the action (review finding 1)
-        res, _ = EN.edited(ctx.p, e["ids"], e["cand"], [[], state_push(D, st, e, layer, -sign_truth)], chunk=ctx.chunk)
-        out["P"] = {"clean": res[0]["D"], "flip:state": res[1]["D"]}
+        res, _ = EN.edited(ctx.p, e["ids"], e["cand"], [[], state_push(D, st, e, layer, -sign_truth),
+                                                         pre_push(D, e, layer, -sign_truth)], chunk=ctx.chunk)
+        out["P"] = {"clean": res[0]["D"], "flip:state": res[1]["D"], "flip:state_pre": res[2]["D"]}
         return out
     # ctrl_fc: the action-free state question, with the state pushed toward the opposite of the truth at the receptacle
     rows, cols = [[]], ["clean"]
@@ -873,7 +949,7 @@ def smoke(ctx: Ctx, ls_recs: list[dict], sb_recs: list[dict], layer: int = 16) -
         # stage 2) and of a localization batch
         d_model = ctx.p.d_model
         sel = [(r, e) for r, e in encs if "act_obj" in e["pos"]][:6]
-        for label, n_rows in ((("a", 27), ("s", 12)) if st == "ls" else (("a", 15), ("s", 8))):
+        for label, n_rows in ((("a", 27), ("s", 13)) if st == "ls" else (("a", 15), ("s", 8))):
             t0 = time.time()
             for r, e in sel:
                 rows = [[]]

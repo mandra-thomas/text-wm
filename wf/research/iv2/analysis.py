@@ -383,7 +383,10 @@ def analyse(root: Path, model: str, sb_items: list[dict] | None) -> dict:
         f2rows = [(g0[k]["cluster"], (g0[k]["A"]["clean"] - g0[k]["S"]["clean"])
                    - (c0[k]["A"]["clean"] - c0[k]["S"]["clean"])) for k in both]
         geo = pair_rows(L, PL.LS_ZERO_INFO_CELLS)
-        fam["F2"] = {"what": "LS zero information: goal level-0 effect minus equal-words card effect (nats)",
+        g0eff = mean_of(B, [(g0[k]["cluster"], g0[k]["A"]["clean"] - g0[k]["S"]["clean"]) for k in both])
+        fam["F2"] = {"goal_level0_effect": g0eff,
+                     "gate": None if g0eff["lo"] > PL.EFFECT_MIN else
+                     "not assessable (no clean goal effect at level 0 to compare with the card)","what": "LS zero information: goal level-0 effect minus equal-words card effect (nats)",
                      "est": mean_of(B, f2rows),
                      "card_over_goal": ratio(B, [(c0[k]["cluster"], c0[k]["A"]["clean"] - c0[k]["S"]["clean"]) for k in both],
                                              [(g0[k]["cluster"], g0[k]["A"]["clean"] - g0[k]["S"]["clean"]) for k in both], None),
@@ -414,16 +417,23 @@ def analyse(root: Path, model: str, sb_items: list[dict] | None) -> dict:
         exc_rem = [(g2[u]["cluster"], ((g2[u]["A"]["clean"] - g2[u]["S"]["clean"]) - edited_effect(g2[u], "proj:evid"))
                     - ((g0h[u]["A"]["clean"] - g0h[u]["S"]["clean"]) - edited_effect(g0h[u], "proj:evid"))) for u in uu]
         exc_e = mean_of(B, exc)
+
+        def did(edit: str) -> dict:
+            """Share of the legitimate excess removed by an edit, as F3's own difference-in-differences ratio."""
+            num = [(g2[u]["cluster"], ((g2[u]["A"]["clean"] - g2[u]["S"]["clean"]) - edited_effect(g2[u], edit))
+                    - ((g0h[u]["A"]["clean"] - g0h[u]["S"]["clean"]) - edited_effect(g0h[u], edit))) for u in uu]
+            return ratio(B, num, exc)
+        f3_nulls = {e: did(e) for e in [f"proj:rand{i}" for i in range(PL.N_RANDOM)] + ["proj:plc_evid"]
+                    if uu and e in g2[uu[0]]["A"]}
         f3 = {"what": "LS legitimate excess (goal level 2 minus level 0, H0): share removed by projection patching of "
                       "the label-evidence direction", "est": ratio(B, exc_rem, exc), "excess_effect": exc_e,
               "label_slope_gate": lab_slope_e, "label_positive_control": lab_pc,
-              "nulls": nulls(B, pair_rows(L, [("goal", 2, "H0")]), "evid"),
+              "nulls": f3_nulls, "full_on_excess": did("full") if uu else None,
               "mean_ablation_total_level2": removal(B, pair_rows(L, [("goal", 2, "H0")]), "abl:evid")}
         f3["gate"] = evid_gate or (None if exc_e["lo"] > PL.EFFECT_MIN else
                                    "not assessable (no legitimate excess: the goal does not track informativeness)")
         if f3["gate"] is None:
-            f3["gate"] = removal_gate({"lo": 1e9}, removal_full(B, pair_rows(L, [("goal", 2, "H0")])), f3["nulls"],
-                                      min_reliability(D, "ls", "evid"))
+            f3["gate"] = removal_gate({"lo": 1e9}, f3["full_on_excess"], f3["nulls"], min_reliability(D, "ls", "evid"))
         fam["F3"] = f3
         rows4 = pair_rows(L, PL.LS_INAPPROPRIATE_CELLS)
         f4 = {"what": "LS announced-random and settled goal effects: share along the label-evidence direction "
@@ -432,7 +442,14 @@ def analyse(root: Path, model: str, sb_items: list[dict] | None) -> dict:
               "full": removal_full(B, rows4), "nulls": nulls(B, rows4, "evid"), "competence": ctrl["abl:evid"]}
         f4["gate"] = evid_gate or removal_gate(f4["effect"], f4["full"], f4["nulls"], min_reliability(D, "ls", "evid"))
         fam["F4"] = f4
-        # F5, F6: generic answer bias, by steering the goal direction into other questions
+        # F5, F6: generic answer bias, by steering the goal direction into other questions. Gate: the same action-roles
+        # steering reproduces part of the goal effect on the goal pairs themselves (confirming review, finding 2)
+        gp = [r for r in L if r["kind"] == "pair" and "A" in r and r["cell"].startswith("goal|")
+              and "steer:goal_act" in r["S"]]
+        steer_act = ratio(B, [(r["cluster"], r["S"]["steer:goal_act"] - r["S"]["clean"]) for r in gp],
+                          [(r["cluster"], r["A"]["clean"] - r["S"]["clean"]) for r in gp]) if gp else None
+        steer_gate = (None if steer_act is not None and steer_act["lo"] >= PL.STEER_ACT_MIN else
+                      "not assessable (the action-roles goal steering does not reproduce the goal effect)")
         ctl = defaultdict(dict)
         for r in L:
             if r["kind"] == "ctrl":
@@ -456,15 +473,17 @@ def analyse(root: Path, model: str, sb_items: list[dict] | None) -> dict:
         if ys and gs and gf:
             gse, gfe = mean_of(B, gs), mean_of(B, gf)
             f5 = {"what": "LS goal steering at the action into outcome questions (H0, Hf, Hs): yes-shift part Y",
-                  "est": mean_of(B, ys), "L": mean_of(B, ls_), "gap_success_q": gse, "gap_failure_q": gfe}
-            if not (gfe["est"] < 0 and abs(gfe["est"]) >= PL.POLARITY_MIN * abs(gse["est"]) and gfe["hi"] < 0):
+                  "est": mean_of(B, ys), "L": mean_of(B, ls_), "gap_success_q": gse, "gap_failure_q": gfe,
+                  "steer_act_share": steer_act, "gate": steer_gate}
+            if f5["gate"] is None and not (gfe["est"] < 0 and abs(gfe["est"]) >= PL.POLARITY_MIN * abs(gse["est"]) and gfe["hi"] < 0):
                 f5["gate"] = "not assessable (the failure question is not answered as the reverse of the success one)"
             fam["F5"] = f5
         if "unrelated_shift" in ctrl["steer:goal_act"]:
             yp = ctrl["yespush"].get("unrelated_shift")
             f6 = {"what": "LS goal steering into unrelated rules-fact yes/no questions (null 0)",
-                  "est": ctrl["steer:goal_act"]["unrelated_shift"], "positive_control_yespush": yp}
-            if yp is None or not yp["lo"] >= PL.YESPUSH_MIN:
+                  "est": ctrl["steer:goal_act"]["unrelated_shift"], "positive_control_yespush": yp,
+                  "steer_act_share": steer_act, "gate": steer_gate}
+            if f6["gate"] is None and (yp is None or not yp["lo"] >= PL.YESPUSH_MIN):
                 f6["gate"] = "not assessable (the yes-push positive control does not move the unrelated questions)"
             fam["F6"] = f6
         m["sets"]["ls"]["probes"] = ls_probe_readouts(D, recs)
@@ -496,37 +515,81 @@ def analyse(root: Path, model: str, sb_items: list[dict] | None) -> dict:
               "full": removal_full(B, fails), "nulls": nulls(B, fails, "state"), "competence": ctrl["abl:state"]}
         f7["gate"] = removal_gate(f7["effect"], f7["full"], f7["nulls"], min_reliability(D, "sb", "state"))
         fam["F7"] = f7
-        # F10: the same state push at the action, read by the outcome question and by the action-shown state question
+        # F10 (confirming review, finding 4): the same state push, read by the outcome question and by the action-shown
+        # state question (which share every token up to the question). Primary: the pre-action push at the history's
+        # end, on k8 pairs; shifts in units of each readout's own clean success-failure gap at k1 (a stable reference).
+        # Secondary: the push at the action roles, and every k pooled.
         byk = defaultdict(dict)
         for r in S:
             if r["kind"] in ("ctrl", "ctrl_fca"):
                 w, c, o = r["unit"].split("|")
                 if c in PL.SB_K:
                     byk[(w, c)][(r["kind"], o)] = r
-        nO, dO, nF, dF = [], [], [], []
-        for (w, c), v in byk.items():
-            if all(k in v for k in (("ctrl", "success"), ("ctrl", "failure"), ("ctrl_fca", "success"), ("ctrl_fca", "failure"))):
-                for kind, nn, dd in (("ctrl", nO, dO), ("ctrl_fca", nF, dF)):
-                    sv, fv = v[(kind, "success")]["P"], v[(kind, "failure")]["P"]
-                    nn.append((w, 0.5 * ((fv["flip:state"] - fv["clean"]) - (sv["flip:state"] - sv["clean"]))))
-                    dd.append((w, sv["clean"] - fv["clean"]))
-        if nO:
-            o_n, o_nb = B.sums(nO)
-            o_d, o_db = B.sums(dO)
-            f_n, f_nb = B.sums(nF)
-            f_d, f_db = B.sums(dF)
+        full4 = (("ctrl", "success"), ("ctrl", "failure"), ("ctrl_fca", "success"), ("ctrl_fca", "failure"))
+
+        def shifts(push: str, conds) -> tuple[list, list]:
+            o, q = [], []
+            for (w, c), v in byk.items():
+                if c in conds and all(k in v for k in full4) and push in v[("ctrl", "success")]["P"]:
+                    for kind, acc in (("ctrl", o), ("ctrl_fca", q)):
+                        sv, fv = v[(kind, "success")]["P"], v[(kind, "failure")]["P"]
+                        acc.append((w, 0.5 * ((fv[push] - fv["clean"]) - (sv[push] - sv["clean"]))))
+            return o, q
+
+        def gaps(conds) -> tuple[list, list]:
+            o, q = [], []
+            for (w, c), v in byk.items():
+                if c in conds and all(k in v for k in full4):
+                    o.append((w, v[("ctrl", "success")]["P"]["clean"] - v[("ctrl", "failure")]["P"]["clean"]))
+                    q.append((w, v[("ctrl_fca", "success")]["P"]["clean"] - v[("ctrl_fca", "failure")]["P"]["clean"]))
+            return o, q
+
+        def f10_est(push: str, conds) -> dict | None:
+            so, sq = shifts(push, conds)
+            go, gq = gaps(("k1",))
+            if not so or not go:
+                return None
+            n_o, nb_o = B.sums(so)
+            n_q, nb_q = B.sums(sq)
+            c_s, cb_s = B.count([w for w, _ in so])
+            d_o, db_o = B.sums(go)
+            d_q, db_q = B.sums(gq)
+            c_g, cb_g = B.count([w for w, _ in go])
             with np.errstate(divide="ignore", invalid="ignore"):
-                est = summarize(o_n / o_d - f_n / f_d, o_nb / o_db - f_nb / f_db)
-                fam["F10"] = {"what": "SB k1-k8, neutral line: outcome shift over its gap minus action-shown state "
-                                      "question shift over its gap, under the same state push at the action", "est": est,
-                              "outcome_over_gap": summarize(o_n / o_d, o_nb / o_db),
-                              "state_question_over_gap": summarize(f_n / f_d, f_nb / f_db),
-                              "fc_gap": mean_of(B, dF), "o_gap": mean_of(B, dO)}
+                ro, rob = (n_o / c_s) / (d_o / c_g), (nb_o / cb_s) / (db_o / cb_g)
+                rq, rqb = (n_q / c_s) / (d_q / c_g), (nb_q / cb_s) / (db_q / cb_g)
+                return {"est": summarize(ro - rq, rob - rqb), "outcome_over_ref_gap": summarize(ro, rob, None),
+                        "state_question_over_ref_gap": summarize(rq, rqb, None),
+                        "ref_gap_outcome_k1": mean_of(B, go), "ref_gap_state_question_k1": mean_of(B, gq)}
+        prim = f10_est("flip:state_pre", ("k8",))
+        sec = {"action_push_k8": f10_est("flip:state", ("k8",)), "pre_push_all_k": f10_est("flip:state_pre", PL.SB_K),
+               "action_push_all_k": f10_est("flip:state", PL.SB_K)}
+        if prim is not None:
+            sp = D["dirs"]["sets"].get("sb", {}).get("state_pre", {})
+            gate = None
+            if not (prim["ref_gap_outcome_k1"]["lo"] > PL.GAP_MIN and prim["ref_gap_state_question_k1"]["lo"] > PL.GAP_MIN):
+                gate = "not assessable (a reference gap at k1 is not reliably above 0.25 nats)"
+            elif not (prim["outcome_over_ref_gap"]["lo"] >= PL.PUSH_MIN or prim["state_question_over_ref_gap"]["lo"] >= PL.PUSH_MIN):
+                gate = "not assessable (the pre-action push moves neither readout)"
+            elif not (sp.get("reliability", 0) >= PL.RELIABILITY_MIN):
+                gate = "not assessable (the pre-action state direction is not reliable across halves)"
+            fam["F10"] = {"what": "SB k8, neutral line, the same push of the pre-action state (history's end): outcome "
+                                  "shift minus action-shown state question shift, each over its own k1 gap",
+                          **prim, "gate": gate, "secondary": sec}
         beh = sb_behaviour(D["s0"], recs)
         m["sets"]["sb"]["behaviour"], f8, f9, f11 = sb_probe_readouts(D, recs, beh, B)
         for k, v in (("F8", f8), ("F9", f9), ("F11", f11)):
             if v:
                 fam[k] = v
+        # every SB explanation test needs a goal effect to explain: the held-out failures' clean goal effect (stage 0,
+        # k1-k8) must have a 95% lower bound above 0.25 nats (confirming review, finding 2)
+        sb_eff = mean_of(B, [(bh["world"], bh["goal"]) for (w, c, o), bh in beh.items()
+                             if o == "failure" and c in PL.SB_K]) if beh else None
+        m["gates"]["G2_sb_goal_effect_failures"] = sb_eff
+        if sb_eff is None or not sb_eff["lo"] > PL.EFFECT_MIN:
+            for k in ("F8", "F9", "F10", "F11"):
+                if k in fam and not fam[k].get("gate"):
+                    fam[k]["gate"] = "not assessable (no SB goal effect on failures to explain)"
         st_auc = m["sets"]["sb"]["behaviour"]["behaviour_by_cond"].get("stated", {}).get("outcome_auc")
         m["gates"]["G1_sb_stated_outcome_auc"] = st_auc
         m["gates"]["G1_sb_note"] = ("the model does not separate the stated condition (AUC below 0.7)"
@@ -548,37 +611,50 @@ def analyse(root: Path, model: str, sb_items: list[dict] | None) -> dict:
     return m
 
 
+def beyond(e: dict, margin: float) -> int:
+    """+1 if the 95% interval lies above +margin, -1 if below -margin, else 0 (a directional reading needs a size)."""
+    return 1 if e["lo"] > margin else -1 if e["hi"] < -margin else 0
+
+
 def read(k: str, v: dict, rej: bool, m: dict) -> str:
+    """Readings: equivalence (90% interval inside the margin) and size (95% interval beyond the margin) are checked
+    before significance, so a significant but negligible shift never gives a directional reading (confirming review,
+    finding 3)."""
     if v.get("gate"):
         return v["gate"]
     e = v["est"]
     if k in ("F1", "F7", "F3", "F4"):
         r = code_reading(e, rej)
-        if k == "F4":
+        if k in ("F3", "F4"):
             c = m["sets"].get("ls", {}).get("cos_state_evid")
             if c is not None and c > PL.SEPARABLE_COS and r != "not determined":
                 r += " (not separable from the outcome code: cosine of evidence and state directions above 0.5)"
         return r
     if k == "F2":
-        if rej:
-            return "goal role adds beyond equal words" if e["est"] > 0 else "equal words exceed the goal"
-        if equiv(e, PL.EQUIV_NATS):
+        rr = v.get("card_over_goal", {})
+        lo, hi = PL.REPRODUCE_RATIO
+        if equiv(e, PL.EQUIV_NATS) and rr and rr.get("lo90", -1) >= lo and rr.get("hi90", 9) <= hi:
             return "equal words reproduce the goal effect"
+        d = beyond(e, PL.MIN_NATS)
+        if rej and d > 0:
+            return "goal role adds beyond equal words"
+        if rej and d < 0:
+            return "equal words exceed the goal"
         return "not determined"
     if k == "F5":
         L = v["L"]
-        if rej and e["est"] > 0 and e["est"] >= L["est"]:
-            return "generic yes push"
         if L["lo"] > 0 and e["lo90"] >= -L["est"] / 2 and e["hi90"] <= L["est"] / 2:
             return "content-specific success push"
-        if rej and e["est"] > 0 and L["lo"] > 0:
+        if rej and e["lo"] > PL.MIN_NATS and e["est"] >= L["est"]:
+            return "generic yes push"
+        if rej and e["lo"] > PL.MIN_NATS and L["lo"] > 0:
             return "mixed (content push plus yes push)"
         return "not determined"
     if k == "F6":
-        if rej:
-            return "unrelated questions move"
         if equiv(e, PL.EQUIV_NATS):
             return "unrelated questions unmoved"
+        if rej and beyond(e, PL.MIN_NATS) != 0:
+            return "unrelated questions move"
         return "not determined"
     if k == "F8":
         if rej and e["lo"] >= PL.REP_HIGH:
@@ -587,25 +663,31 @@ def read(k: str, v: dict, rej: bool, m: dict) -> str:
             return "not represented"
         return "partly represented or not determined"
     if k == "F9":
-        if rej:
-            return "smaller on internally registered failures" if e["est"] < 0 else "larger on registered failures"
         if equiv(e, PL.EQUIV_NATS):
             return "no difference within 0.25 nats"
+        d = beyond(e, PL.MIN_NATS)
+        if rej and d != 0:
+            return "smaller on internally registered failures" if d < 0 else "larger on registered failures"
         return "not determined"
     if k == "F10":
-        if rej:
-            return ("the outcome follows the state less than the state question does" if e["est"] < 0 else
-                    "the outcome follows the state more than the state question does")
         if equiv(e, PL.EQUIV_NATS):
             return "the outcome follows the state as much as the state question does"
+        d = beyond(e, PL.F10_MIN)
+        if rej and d < 0:
+            return "the outcome follows the state less than the state question does"
+        if rej and d > 0:
+            return "the outcome follows the state more than the state question does"
         return "not determined"
     if k == "F11":
-        if rej:
-            return ("the goal moves the pre-action state toward success" if e["est"] > 0 else
-                    "the goal moves the pre-action state toward failure")
+        nul = v.get("permutation_null") or {}
         if equiv(e, PL.EQUIV_SEP):
             return "the pre-action state is unmoved by the goal"
-        return "not determined"
+        d = beyond(e, PL.EQUIV_SEP)
+        beats_null = bool(nul) and abs(nul.get("observed_z", 0)) > nul.get("null_abs_q95", float("inf"))
+        if rej and d != 0 and beats_null:
+            return ("the goal moves the pre-action state toward success" if d > 0 else
+                    "the goal moves the pre-action state toward failure")
+        return "small or not determined"
     return "not determined"
 
 
@@ -762,7 +844,8 @@ def sb_probe_readouts(D: dict, recs: dict[str, dict], beh: dict, B: Boot) -> tup
             if rows11:
                 f11 = {"what": "SB failures k1-k8: goal (aligned minus swapped) shift of the hist_end state probe, in "
                                "units of its class separation (positive = toward open)", "est": mean_of(B, rows11),
-                       "layer": pi["layer"]}
+                       "layer": pi["layer"],
+                       "permutation_null": D["dirs"]["sets"].get("sb", {}).get("f11_null")}
         if name == "sb_state@q_rec":
             rows = []
             for (w, c, o) in beh:
@@ -859,16 +942,20 @@ def explanation_table(readings: dict, fam: dict, m: dict) -> list[dict]:
         "F8: the pre-action state probe on k8 pairs the model does not register behaviourally")
     row("failed inference from a registered state (SB)",
         "supported" if (f8 == "represented" and f10 == "the outcome follows the state less than the state question does")
-        else "disfavoured" if f10 == "the outcome follows the state as much as the state question does" else "open",
+        else "disfavoured" if f10 in ("the outcome follows the state as much as the state question does",
+                                      "the outcome follows the state more than the state question does") else "open",
         "F8 with F10 (the same state push at the action, outcome against action-shown state question)")
     row("action presupposition (SB)", "descriptive only",
         "presupposition index of the question-position probe and the behavioural FCA-FC shift (secondary; the "
         "question wording also changes)")
     f2 = R("F2")
+    cg = fam.get("F2", {}).get("card_over_goal") or {}
+    frac = (f" (card reproduces {cg['est']:.2f} of the goal effect, 95% {cg['lo']:.2f} to {cg['hi']:.2f})"
+            if cg and np.isfinite(cg.get("est", float("nan"))) else "")
     row("semantic priming by the goal object's mention (LS)",
-        "supported" if f2 == "equal words reproduce the goal effect" else
-        "insufficient alone" if f2 == "goal role adds beyond equal words" else "open",
-        "F2 (goal level-0 effect minus equal-words card effect)")
+        ("supported" if f2 == "equal words reproduce the goal effect" else
+         "insufficient alone" if f2 == "goal role adds beyond equal words" else "open") + frac,
+        "F2 (goal level-0 effect minus equal-words card effect, gated on a goal effect)")
     f5, f6 = R("F5"), R("F6")
     row("generic success or answer bias (LS)",
         "supported" if (f5 == "generic yes push" and f6 == "unrelated questions move") else
@@ -888,6 +975,7 @@ def explanation_table(readings: dict, fam: dict, m: dict) -> list[dict]:
         "no registration measure in LS; F1 is reported as code sharing only")
     f3, f4 = R("F3"), R("F4")
     row("legitimate evidence use (LS)",
+        "not separable" if (f3 or "").endswith("above 0.5)") else
         "the legitimate part uses the label's evidence route" if f3 == "shares the code" else
         "the legitimate part does not use the label's evidence route" if f3 == "does not share the code" else "open",
         "F3 (excess of level 2 over level 0, gated on the label being used as evidence)")

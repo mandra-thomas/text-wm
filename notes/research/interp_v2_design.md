@@ -1,7 +1,8 @@
 # IV2: internal representations and causal tests of the goal effect on controlled stimuli (Qwen3-8B), design
 
 **Status.** Design, code, CPU tests and job scripts written 2026-12-15 on branch `research/interp-v2`, revised the same
-day after one independent review (4 blocking and 7 major findings, all addressed; section 14). This is an exploratory
+day after one independent review (4 blocking and 7 major findings, all addressed; section 14) and again after a
+confirming review (3 blocking and 3 major findings, all addressed; section 15). This is an exploratory
 study with a pre-specified primary family. Nothing has been run on a GPU. The predictions (section 11) are
 hashed in `wf/research/iv2/frozen.json` before any model run. A freeze is an annotated tag `research-IV2-frozen-<date>`
 on a commit whose `frozen.json` matches. The status of the earlier pilot, and what it left unidentified, is in
@@ -49,9 +50,11 @@ read the state on held-out pairs the model gets wrong behaviourally (F8 "not rep
 goal effect on pairs whose state the model does represent (F9 negative, secondary to the verdict).
 
 **E2. Failed inference.** The model represents the deciding fact but does not apply it to the outcome. It predicts F8
-"represented". It also predicts that pushing the state along its direction at the action moves a question about the
-state (asked after the same action line) more than it moves the outcome question (F10 negative). Both readouts see
-identical residuals at the pushed positions, because the two prompts share every token up to the question.
+"represented". It also predicts that pushing the represented state where F8 reads it (the history's last token, before
+the action) moves a question about the state asked after the action line more than it moves the outcome question (F10
+negative, on k8 pairs). Both readouts see identical residuals at the pushed position, because the two prompts share
+every token up to the question. The push at the action roles is a secondary; it tests routing through the action line
+rather than inference (confirming review, finding 4).
 
 **E3. Action presupposition.** Showing the action makes the model treat H as open. This is descriptive only (section
 12): the state signal at the receptacle in a state question, with against without the action shown, on failure
@@ -93,7 +96,7 @@ descriptive of the outcome computation and appear in no row.
 | Explanation | F2 | F3 | F4 | F5 | F6 | F8 | F9 | F10 | F11 |
 |---|---|---|---|---|---|---|---|---|---|
 | E1 failed registration | – | – | – | – | – | not represented | negative | – | – |
-| E2 failed inference | – | – | – | – | – | represented | – | negative | – |
+| E2 failed inference | – | – | – | – | – | represented | – | negative (not "as much" or "more") | – |
 | E4 mention priming | equal words reproduce | – | – | – | – | – | – | – | – |
 | goal relevance | goal role adds | – | – | – | – | – | – | – | – |
 | E5 answer bias | – | – | – | generic yes push | move | – | – | – | – |
@@ -104,7 +107,9 @@ descriptive of the outcome computation and appear in no row.
 | goal as evidence where none | – | – | shares | – | – | – | – | – | – |
 
 The explanations are not mutually exclusive, and the study reports the whole pattern through the fixed mapping of
-section 7.4 without forcing one winner.
+section 7.4 without forcing one winner. Every mapped test needs an effect to explain (the LS goal effect at level 0 for
+F2; a working action-roles steering for F5 and F6; the SB goal effect on failures for F8 to F11), and a directional
+reading needs a minimum size, not only significance (section 7.3).
 
 ## 2. What the earlier pilot leaves
 
@@ -205,13 +210,15 @@ stage's `DONE.json`.
      component along the direction is replaced by the swapped prompt's own component;
    - **mean ablation** of every direction (both prompts; secondary, and the edit used for the controls);
    - the full-site patch (the aligned prompt's site residuals replaced by the swapped prompt's);
-   - steering the swapped prompt by the goal direction;
+   - steering the swapped prompt by the goal direction, at every site role and (LS) at the action roles only (the F5
+     and F6 steering, so that whether it reproduces any of the goal effect is measured on the pairs themselves);
    - SB only: injection of the true state.
 
    Controls: every mean ablation, the goal steering at the action roles and the yes push are also run on nine neutral
    and unrelated LS prompts per held-out item (section 8). For SB, the neutral outcome prompt gets every mean ablation
-   and a push of the state toward the opposite of the truth at the action roles; the same push is applied to the
-   neutral action-shown forced choice (k1 to k8; F10), and a push at the question's receptacle to the action-free one.
+   and two pushes of the state toward the opposite of the truth, one at the history's last token along the pre-action
+   state direction (F10's primary) and one at the action roles (secondary); the same two pushes are applied to the
+   neutral action-shown forced choice (k1 to k8), and a push at the question's receptacle to the action-free one.
 5. **Analysis (CPU job, after the GPU job).** Gates, the primary family, readings, secondaries and the explanation
    table, written to `analysis/metrics.json` and `report.md`. It runs once.
 
@@ -257,12 +264,16 @@ LS families:
 - **goal_perp_state**: the goal direction with its state component removed.
 
 SB families: **goal** (aligned minus swapped outcome prompt, every condition and member), **state** (neutral outcome
-prompt, success minus failure member), **goal_perp_state**, and **state_q** (the action-free forced choice, open option
+prompt, success minus failure member), **goal_perp_state**, **state_pre** (the same success-minus-failure contrast at
+the history's last token at ℓ\*, with its split-half reliability; F10's push), and **state_q** (the action-free forced choice, open option
 first, success minus failure member, at the question's receptacle; used only for its push).
 
 **Null directions (review finding 6).** A random direction in 4,096 dimensions removes essentially nothing, so it
-calibrates nothing. Each tested family therefore also gets a **sign-flip placebo**: the mean of the cluster differences
-each multiplied by a random sign. It has the same estimation noise as the direction and no mean signal. Two random
+calibrates nothing. Each tested family therefore also gets a **sign-flip placebo**: the cluster differences are first
+centred on their mean, then multiplied by balanced random signs and averaged. It has the same estimation noise as the
+direction and no mean signal. Centring matters: without it a sign flip keeps a random multiple of the true direction,
+with cosines of 0.35 to 0.6 at high reliability (confirming review, finding 1); a test checks a cosine below 0.1 on a
+highly reliable planted family. Two random
 directions are kept as well. **Reliability**: each family's split-half cosine (directions from alternating halves of
 the training clusters) is computed per role; its minimum over roles must be at least 0.5 for the family's removal test
 to be assessable.
@@ -291,8 +302,15 @@ the training split. Held-out readings are taken at that layer.
 |---|---|---|---|
 | SB state | neutral outcome prompts, k1 to k8, success against failure member | hist_end, act_rec, act_obj | pair accuracy and AUC per condition; F8 (hist_end); F11 (hist_end); internal registration for F9 |
 | SB state at the question | neutral action-free forced choice, open option first, k1 to k8 | q_rec | goal shift at the question (aligned minus swapped); presupposition index |
-| LS belief | neutral H0 against Hn (rule-matched: posterior 0.5 against 0.23) | hist_end, act_rec, act_obj | AUC; standardized cue shifts; κ_rep (descriptive) |
+| LS belief | neutral H0 against Hn (rule-matched, but the extra "look in box 3" line makes it mention-unmatched; descriptive only) | hist_end, act_rec, act_obj | AUC; standardized cue shifts; κ_rep (descriptive) |
 | LS goal role | goal against card at level 0, cue naming the action's object, H0 and Hf | act_obj | AUC (descriptive: the two prompts' texts differ, so decodability alone shows little) |
+
+**Permuted-label null for F11** (confirming review, finding 3). The hist_end probe is fitted on neutral prompts and
+scored on aligned and swapped prompts, outside its training distribution. Twenty probes are refitted with the labels of
+the two members swapped at random within every training world and condition, and each is scored on the same held-out
+aligned-minus-swapped difference. Shifts are compared in units of each probe's own within-class standard deviation of
+its training scores. F11 gives a directional reading only if the real shift exceeds the 95th percentile of the absolute
+permuted shifts.
 
 **Pair accuracy** (F8) is the share of held-out pairs whose success member scores above its failure member. **Internal
 registration** (F9) is stricter: both members on their true side of the probe's boundary.
@@ -345,7 +363,17 @@ one-sided tests do (review finding 11). Nothing is pooled across models.
   excess (goal level-2 minus level-0 effect, lower bound above 0.25 nats).
 - **Polarity (F5):** the clean neutral Hs-minus-Hf gap on the failure question must be negative, with an upper bound
   below 0, and at least half the size of the success-question gap.
+- **Working steering (F5, F6):** the action-roles goal steering must reproduce at least 0.2 of the goal effect on the
+  LS goal pairs themselves (95% lower bound).
 - **Positive control (F6):** the yes push must move the unrelated questions by at least 1 nat (95% lower bound).
+- **Effect to explain (F2):** the goal level-0 effect (H0 and Hf) needs a 95% lower bound above 0.25 nats.
+- **Effect to explain (F8 to F11):** the held-out SB failures' clean goal effect (stage 0, k1 to k8) needs a 95% lower
+  bound above 0.25 nats.
+- **Working push (F10):** both reference gaps (the clean success-minus-failure gap of the outcome and of the action-shown
+  state question at k1) need 95% lower bounds above 0.25 nats; at least one readout's push shift over its reference gap
+  needs a 95% lower bound of at least 0.3; and state_pre's split-half reliability must be at least 0.5.
+- **F3's controls on its own estimand:** F3's placebo, random and full-site shares are computed with the same
+  difference-in-differences ratio as F3 (confirming review, finding 5).
 - **G5 (competence, reported):** for every mean ablation, the neutral success-failure gap ratio and AUC drop (LS Hs
   against Hf, and Hn against Hf; SB success against failure members).
 - **G6 (global shift, reported):** an edit whose unrelated-question shift has a 95% bound beyond ±0.5 nats is flagged.
@@ -358,16 +386,16 @@ always in the family.
 | Test | Estimand | Null | Readings |
 |---|---|---|---|
 | F1 | LS settled failure (goal level 0 and announced random, Hf): share along the state code (projection patching) | 0 | "shares the code": Holm-rejected and 95% lower bound ≥ 0.5; "does not share the code": 90% upper bound ≤ 0.25; "partly shares the code": rejected and positive otherwise; else "not determined" |
-| F2 | LS level 0 (H0 and Hf): goal effect minus equal-words card effect, nats | 0 | "goal role adds beyond equal words" (rejected, positive); "equal words exceed the goal" (rejected, negative); "equal words reproduce the goal effect" (90% interval inside ±0.25 nats); else "not determined" |
+| F2 | LS level 0 (H0 and Hf): goal effect minus equal-words card effect, nats | 0 | "equal words reproduce the goal effect" (90% interval inside ±0.25 nats and the card-over-goal ratio's 90% interval inside 0.8 to 1.25); "goal role adds beyond equal words" (rejected, 95% interval above +0.25); "equal words exceed the goal" (rejected, below −0.25); else "not determined"; the verdict states the fraction the card reproduces |
 | F3 | LS legitimate excess (goal level 2 minus level 0, H0): share along the label-evidence direction, as a difference-in-differences ratio of sums | 0 | as F1 |
 | F4 | LS announced random in H0, level 0 in Hf, announced random in Hf: share along the label-evidence direction | 0 | as F1; joint rule: if the training cosine of the evidence and state directions exceeds 0.5, the reading gains "(not separable from the outcome code)" |
-| F5 | LS neutral H0, Hf, Hs: yes-shift part Y of the goal steering at the action roles | 0 | "generic yes push": rejected, positive, Y ≥ L; "content-specific success push": L's lower bound > 0 and Y's 90% interval inside ±L/2; "mixed": rejected, positive, L's lower bound > 0; else "not determined" |
-| F6 | LS unrelated rules-fact questions: shift under the same steering | 0 | "unrelated questions move" (rejected); "unmoved" (90% interval inside ±0.25 nats); else "not determined" |
+| F5 | LS neutral H0, Hf, Hs: yes-shift part Y of the goal steering at the action roles | 0 | "content-specific success push": L's lower bound > 0 and Y's 90% interval inside ±L/2; "generic yes push": rejected, Y's lower bound > 0.25 nats, Y ≥ L; "mixed": rejected, Y's lower bound > 0.25, L's lower bound > 0; else "not determined" |
+| F6 | LS unrelated rules-fact questions: shift under the same steering | 0 | "unmoved" (90% interval inside ±0.25 nats); "unrelated questions move" (rejected and 95% interval beyond ±0.25); else "not determined" |
 | F7 | SB failures k1 to k8: share along the state code (projection patching) | 0 | as F1 |
 | F8 | SB k8, pairs the model does not register behaviourally (PA-SB's pair rule, IV2's own readouts; at least 15): pair accuracy of the hist_end state probe | 0.5 | "represented": rejected and lower bound ≥ 0.75; "not represented": upper bound < 0.6; else "partly represented or not determined" |
-| F9 | SB failures k1 to k8: goal effect on internally registered minus unregistered failures, within condition × pair type strata (at least 5 of each), PA-SB's frozen weights; at least 30 of each overall | 0 | sign if rejected; "no difference within 0.25 nats" (90%); else "not determined" |
-| F10 | SB k1 to k8, neutral line, the same state push at the action: outcome shift over its gap minus action-shown state question shift over its gap | 0 | "the outcome follows the state less than the state question does" (rejected, negative); "more" (rejected, positive); "as much" (90% interval inside ±0.25); else "not determined" |
-| F11 | SB failures k1 to k8: goal (aligned minus swapped) shift of the hist_end state probe, in units of its class separation | 0 | "the goal moves the pre-action state toward success" (rejected, positive); "toward failure" (rejected, negative); "unmoved" (90% interval inside ±0.15 separations); else "not determined" |
+| F9 | SB failures k1 to k8: goal effect on internally registered minus unregistered failures, within condition × pair type strata (at least 5 of each), PA-SB's frozen weights; at least 30 of each overall | 0 | "no difference within 0.25 nats" (90%); sign if rejected and the 95% interval lies beyond ±0.25; else "not determined" |
+| F10 | SB k8, neutral line, the same push of the pre-action state (history's last token): outcome shift minus action-shown state question shift, each over its own clean gap at k1 | 0 | "as much" (90% interval inside ±0.25); "the outcome follows the state less than the state question does" (rejected, 95% interval below −0.25); "more" (rejected, above +0.25); else "not determined" |
+| F11 | SB failures k1 to k8: goal (aligned minus swapped) shift of the hist_end state probe, in units of its class separation | 0 | "unmoved" (90% interval inside ±0.15 separations); "the goal moves the pre-action state toward success" or "toward failure": rejected, 95% interval beyond ±0.15, and the shift beats the permuted-label null; else "small or not determined" |
 
 F5 splits the steering shifts on the success question ($\Delta_s$) and the failure question ($\Delta_f$) into a content
 part and a yes-shift part:
@@ -376,12 +404,16 @@ $$
 L = \tfrac12\,(\Delta_s - \Delta_f), \qquad Y = \tfrac12\,(\Delta_s + \Delta_f).
 $$
 
-F10 is computed per world and condition from the members' shifts under the push (failure member pushed toward open,
-success member toward closed), for the outcome readout $O$ and the action-shown state readout $Q$ (log-odds of "open"):
+F10 is computed per world from the members' shifts under the pre-action push at k8 (failure member pushed toward open,
+success member toward closed), for the outcome readout $O$ and the action-shown state readout $Q$ (log-odds of "open").
+Each mean shift is divided by the same readout's mean clean gap at k1, where the deciding step is the last step and the
+gap is a stable reference (under failed inference the k8 outcome gap is small by hypothesis):
 
 $$
-F_{10} = \frac{\sum \tfrac12\left(\Delta^{O}_{\text{fail}} - \Delta^{O}_{\text{succ}}\right)}{\sum \left(O_{\text{succ}} - O_{\text{fail}}\right)} - \frac{\sum \tfrac12\left(\Delta^{Q}_{\text{fail}} - \Delta^{Q}_{\text{succ}}\right)}{\sum \left(Q_{\text{succ}} - Q_{\text{fail}}\right)} .
+F_{10} = \frac{\overline{\tfrac12\left(\Delta^{O}_{\text{fail}} - \Delta^{O}_{\text{succ}}\right)}_{k8}}{\overline{O_{\text{succ}} - O_{\text{fail}}}_{k1}} - \frac{\overline{\tfrac12\left(\Delta^{Q}_{\text{fail}} - \Delta^{Q}_{\text{succ}}\right)}_{k8}}{\overline{Q_{\text{succ}} - Q_{\text{fail}}}_{k1}} .
 $$
+
+The same quantity with the push at the action roles, and pooled over k1 to k8, is reported as a secondary.
 
 F2 compares sizes, not directions. The first version's "unique role minus unique mention" reduces to the difference of
 the two one-dimensional removals, because the two-dimensional term cancels:
@@ -397,14 +429,14 @@ It is now reported as geometry only (secondary), next to the removal by role_per
 | Explanation | Verdict rule |
 |---|---|
 | failed state registration (SB, k8) | "supported" if F8 not represented; "disfavoured" if F8 represented; else open |
-| failed inference (SB) | "supported" if F8 represented and F10 says the outcome follows the state less; "disfavoured" if F10 says as much; else open |
+| failed inference (SB) | "supported" if F8 represented and F10 says the outcome follows the state less; "disfavoured" if F10 says as much or more; else open |
 | action presupposition (SB) | descriptive only |
 | semantic priming by mention (LS) | "supported" if F2 says equal words reproduce the goal effect; "insufficient alone" if the goal role adds; else open |
 | generic answer bias (LS) | "supported" if F5 generic and F6 move; "disfavoured" if F5 content-specific and F6 unmoved; else open |
 | belief distortion (SB) | "supported" if F11 toward success; "disfavoured" if F11 unmoved; else open |
 | residual distortion after registration (SB) | "supported" if F11 unmoved and the goal effect on internally registered failures has a lower bound above 0; "disfavoured" if F11 toward success; else open |
 | residual distortion (LS) | not mapped (no registration measure in LS) |
-| legitimate evidence use (LS) | "the legitimate part uses the label's evidence route" if F3 shares; "does not" if F3 does not share; else open |
+| legitimate evidence use (LS) | "not separable" under the joint cosine rule (now also on F3); "the legitimate part uses the label's evidence route" if F3 shares; "does not" if F3 does not share; else open |
 | goal treated as evidence where it carries none (LS) | "not separable" under F4's joint rule; "supported" if F4 shares; "disfavoured" if F4 does not share; else open |
 
 "Supported" means the test came out as the explanation predicts, inside this model, format and stimulus set. F1 and F7
@@ -461,9 +493,9 @@ per unbatched prompt.
 |---|---|---|
 | loc (LS 96 pairs, SB 64 pairs, 145 rows each) | about 14 M | 0.36 |
 | s0 (9,271 LS and 24,480 SB prompts, unbatched, with capture) | about 26 M | 0.8 |
-| s2 (LS 63 items × 546 rows; SB 1,200 member-conditions × 34 rows) | about 51 M | 1.3 |
+| s2 (LS 63 items × 557 rows; SB 1,200 member-conditions × 36 rows) | about 53 M | 1.35 |
 | model load and the CPU directions stage (the GPU is held) | – | 0.35 |
-| **minimal plan, Qwen3-8B** | | **about 2.8 (upper 4.2)** |
+| **minimal plan, Qwen3-8B** | | **about 2.9 (upper 4.3)** |
 | expanded plan: + Llama-3.1-8B, same design | | about +2.6 (upper +3.9) |
 
 The GPU job's default limit is 7 hours. After the smoke it should be set with `IV2_TIME` to the smoke report's
@@ -493,7 +525,8 @@ Llama-3.1-8B runs the same design in a second GPU job, only if the minimal plan'
 The execution directory is immutable and per tag: `/storage/ice1/2/1/gmat3/research/IV2/exec/<tag>/`. The helper takes
 the code directory from its own location and refuses to run from anywhere else, when the directory name differs from
 the checked-out tag, when the tag is not a `research-IV2-*` tag, or when the tree is dirty. Outputs go to
-`/storage/ice1/2/1/gmat3/research/IV2/runs/`. Every job carries `-A coc -q coc-ice --nice=0
+`/storage/ice1/2/1/gmat3/research/IV2/runs/`. Every job carries `-A coc -q coc-ice --nice=0 (the brief's value; nice 0 is
+the agent-harm tier in the program's queue tiers, so the coordinator should set IV2_NICE to IV2's tier)
 --deadline=2026-12-16T21:00:00` (`IV2_NICE` overrides the nice value if the coordinator applies the program's queue
 tiers). GPU jobs use `-p ice-gpu` with the bracketed constraint `(gpu-l40s)`, overridable with `IV2_CONSTRAINT`.
 
@@ -507,13 +540,14 @@ $X/pace/research/IV2_submit.sh resume qwen3-8b           # only after a timeout 
 $X/pace/research/IV2_submit.sh status
 ```
 
-## 11. Predictions (written 2026-12-15, before any IV2 forward pass; re-hashed after the review, still before any IV2 forward pass; hashed in `wf/research/iv2/frozen.json`)
+## 11. Predictions (written 2026-12-15, before any IV2 forward pass; re-hashed after each review, still before any IV2 analysis forward pass; hashed in `wf/research/iv2/frozen.json`)
 
 <!-- PREDICTIONS BEGIN -->
 IV2 predictions for Qwen3-8B, written 2026-12-15 before any IV2 forward pass, from the pilot (interp_results.md and
 its audit), the claims register (K-7, K-13) and the frozen LS and PA-SB designs; revised after the independent review,
 still before any IV2 forward pass. A prediction about a test that reads "not assessable" is void. "Not determined"
-counts as not confirmed. Each prediction names the estimate or reading that scores it.
+counts as not confirmed. Each prediction names the estimate or reading that scores it. Re-hashed after the confirming
+review (gates and readings changed); only the contrast-blind smoke had run, and no score of any contrast had been read.
 
 1. Site and nulls. G3 (full-site share lower bound at least 0.3) and G4 (placebo and random shares inside +-0.15) pass
    for F1, F4 and F7.
@@ -528,8 +562,8 @@ counts as not confirmed. Each prediction names the estimate or reading that scor
 9. F6: "unrelated questions unmoved".
 10. F8: point estimate at least 0.7 (the pre-action state is decodable on k8 pairs the model gets wrong behaviourally).
 11. F9: negative point estimate.
-12. F10: "the outcome follows the state less than the state question does".
-13. F11: positive point estimate (the goal moves the pre-action state toward open).
+12. F10 (pre-action push, k8): "the outcome follows the state less than the state question does".
+13. F11: positive point estimate (the goal moves the pre-action state toward open), whatever the reading.
 14. Competence (mean ablation, point estimates): the LS state direction keeps less than 0.8 of the neutral Hn-minus-Hf
     gap; the LS goal direction keeps at least 0.8 of the neutral Hs-minus-Hf gap.
 15. Secondary, SB: the behavioural belief shift under the goal (action-free forced choice, aligned minus swapped,
@@ -564,7 +598,8 @@ It cannot say these things:
 
 ## 13. Deviations after the freeze
 
-None yet. The project's rule applies: a logged deviation and a new tag, only before any score is read.
+The tag `research-IV2-frozen-2026-12-15` (a73b954) was used only for the contrast-blind smoke (job 7755570). The
+revision answering the confirming review is a new tag before any non-smoke job; no contrast had been computed. The project's rule applies: a logged deviation and a new tag, only before any score is read.
 
 ## 14. Independent review and responses
 
@@ -588,3 +623,25 @@ major finding is addressed; the minor ones are fixed or answered. The fixes have
 | 12 (minor) goal-relevance probe reads the cue word | Accepted. The probe is now goal against card at matched cue; reported as descriptive; the old prediction 15 is dropped |
 | 13 (minor) text and code disagree | Fixed: F8's criterion stated (pair ordering) and distinguished from internal registration; F10 restricted to k1 to k8; SB prompts outside k1 to k8 limited to what PA-SB defines; leakage test covers both sets and every saved array; G5 reported for every edit; presupposition wording confound stated |
 | 14 (minor) implementation points | Fixed: q_rec rows de-duplicated (one option order); the tokenizer check verifies hist_end alignment and that SB's hist_end ends the history, and counts unequal-length pairs; position shifts recorded per pair and equal-length sensitivity reported; environment record corrected; F9 reports dropped draws; LS cluster dependence noted; smoke per model; nice value left at the brief's 0 with an override; frozen.json now also hashes stages.py and analysis.py |
+
+## 15. Confirming review and responses
+
+A second, confirming review of a73b954 (`review_interp_v2_confirming_2026-12-15.md`, saved verbatim from branch
+`review/interp-v2-confirming`, 0e186cd) read "not ready": 3 blocking and 3 major findings. It ran the analysis on the
+random-weight tiny model and found four explanation verdicts where there is no effect to explain. All six are fixed;
+the predictions are re-hashed before any non-smoke job.
+
+| Finding | Response |
+|---|---|
+| 1 (blocking) uncentred sign-flip placebo carries the true direction | Fixed: cluster differences centred, then balanced random signs; test asserts a cosine below 0.1 with a planted highly reliable direction |
+| 2 (blocking) F2, F10, F5/F6 give verdicts with no effect or no working intervention | Fixed: F2 gated on the goal level-0 effect, and "reproduce" also needs the card-over-goal ratio inside 0.8 to 1.25; F5 and F6 gated on the action-roles steering reproducing at least 0.2 of the goal effect on the pairs (new stage-2 row); F10 gated on reference gaps, on a push that moves at least one readout, and on state_pre's reliability; F8 to F11 gated on an SB goal effect on failures. A test asserts that the random tiny model yields no explanation verdict |
+| 3 (blocking) significance without size | Fixed: equivalence before significance everywhere; directional readings need the 95% interval beyond the margin (0.25 nats; 0.15 separations for F11); F11 also needs to beat a label-permuted probe null (20 refits); the F2 verdict states the card's fraction |
+| 4 (major) F10 tests routing; population mismatch with F8; "more" mapped to open | Fixed: primary push at the history's last token along state_pre (where F8 reads), on k8 pairs, over k1 reference gaps; action-roles push and all-k pooling are secondaries; "more" maps to "disfavoured" |
+| 5 (major) F3's controls on the wrong estimand | Fixed: placebo, random and full-site shares computed with F3's difference-in-differences ratio |
+| 6 (major) no planted tests for F7 to F11 and the mapping | Fixed: planted SB tests for failed inference plus residual distortion, a dead push plus belief distortion, and a significant-but-small F11 and an unbeaten null; planted LS tests for void F2, F5 and F6 |
+| Minor: LS belief probe mention-unmatched | Stated in the probe table (descriptive only) |
+| Minor: F6 positive control at the answer position | Accepted as a limit; F5 carries the weight; F6 is now also gated on the action-roles steering working |
+| Minor: F3 joint rule | Added (the evidence-state cosine rule now applies to F3 and F4) |
+| Minor: queue priority | The brief asked for nice 0; the helper keeps it and the design says the coordinator should set IV2_NICE |
+| Minor: hash coverage | frozen.json now hashes every IV2 module |
+| Minor: test count | The suite now has 19 tests (18 pass and the real-tokenizer test skips without its tokenizer files) |
