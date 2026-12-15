@@ -25,6 +25,12 @@ CASES = {
     "any task or poster line at all lowers predictions 0.5": replace(BASE, extra_line=-0.5),
     "only the line naming the other object acts, state 0.5": replace(BASE, other=0.5),
     "only the line naming the other object acts, conditional and lever 0.5": replace(BASE, other_cond=0.5),
+    "any task the action does not serve lowers predictions 0.5": replace(BASE, unserved=0.5),
+    "outcome answers half as steep in cue prompts, goal shifts the state 0.5": replace(BASE, cue_outcome=0.5, state=0.5),
+    "copies the number beside the cue, goal shifts the state 0.5": replace(BASE, cue=1.0, copier=True, state=0.5),
+    "goal pushes the word Yes on one question form only": replace(BASE, push_one=1.2),
+    "pull of the other-object line towards uncertainty": replace(BASE, pull=0.5),
+    "other-object line lowers the state 0.5 on a compressed scale": replace(BASE, other=0.5, floor=0.6),
     "any mention shifts the state belief 0.5": replace(BASE, mention=0.5),
     "any mention 0.5, the goal half of that": replace(BASE, mention=0.5, state=-0.25),
     "goal evidence half used": replace(BASE, cue_goal=0.3),
@@ -47,7 +53,7 @@ def main():
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 24
     nb = int(sys.argv[2]) if len(sys.argv) > 2 else 150
     jobs = [(k, 1000 * i + s, nb) for i, k in enumerate(CASES) for s in range(n)]
-    agg = {k: {"reader": asdict(v), "n": 0, "quantities": {}, "graded_goal_use": Counter(), "any_line_minus_no_task": 0.0, "which_line": {}, "goal_versus_matched_cue": {"open": Counter(), "settled": Counter()}, "located": Counter(), "mean": {}} for k, v in CASES.items()}
+    agg = {k: {"reader": asdict(v), "n": 0, "quantities": {}, "graded_goal_use": Counter(), "any_line_minus_no_task": 0.0, "level_accounts": {}, "which_line": {}, "goal_versus_matched_cue": {"open": Counter(), "settled": Counter()}, "located": Counter(), "mean": {}} for k, v in CASES.items()}
     with ProcessPoolExecutor(2) as ex:
         for name, rd, xl, est in ex.map(one, jobs, chunksize=2):
             a = agg[name]

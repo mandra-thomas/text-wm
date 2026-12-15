@@ -152,9 +152,23 @@ def mark_done(out: Path, items: list[dict], meta: dict) -> dict:
     if bad or len(recs) != len(items):
         raise SystemExit(f"{out}: {len(bad)} items missing or incomplete; DONE not written")
     done = {"n_items": len(items), "scores_sha256": file_sha(out / "scores.jsonl"),
-            **{k: meta[k] for k in ("commit", "model", "revision")}}
+            "prompt_sha256": B._hash([B.unit_hash(t) for t in items]), **{k: meta[k] for k in ("commit", "model", "revision")}}
     write_atomic(out / "DONE.json", done)
     return done
+
+
+def prompt_sha(partition: str) -> str:
+    return json.loads(FROZEN.read_text())["items"][partition]["prompt_sha256"]
+
+
+def is_done(root: Path, partition: str, model: str) -> bool:
+    """A completion marker counts only for the prompts it was made with; a marker for other prompts stops the run."""
+    p = root / partition / model / "DONE.json"
+    if not p.exists():
+        return False
+    if json.loads(p.read_text()).get("prompt_sha256") != prompt_sha(partition):
+        raise SystemExit(f"{p}: scored with different prompts; use a fresh runs folder")
+    return True
 
 
 def load_partition(root: Path, partition: str) -> list[dict]:
@@ -173,7 +187,7 @@ def main(argv=None) -> int:
     spec, root, parts = ROSTER[a.model], Path(a.root), a.partition.split(",")
     if not set(parts) <= set(PARTITIONS):
         raise SystemExit(f"unknown partition in {parts}")
-    todo = [p for p in parts if not (root / p / a.model / "DONE.json").exists()]
+    todo = [p for p in parts if not is_done(root, p, a.model)]
     if not todo:
         print(f"{a.model}: {parts} already done", flush=True)
         return 0

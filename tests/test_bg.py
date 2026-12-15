@@ -91,7 +91,7 @@ def test_matched_neutral_line_has_the_same_generator_text_length_and_the_base_ra
     for it in B.items_for("evaluation")[:8]:
         for c in B.cells("evaluation"):
             p = B.parse(c)
-            if p.cue != "N":
+            if p.cue not in ("N", "U"):
                 continue
             n = B.user_text(it, p).split("\n")
             for k in "AB":
@@ -103,10 +103,24 @@ def test_matched_neutral_line_has_the_same_generator_text_length_and_the_base_ra
         assert it["neutral"] != it["neutral_cue"]
 
 
+def test_other_boxes_carry_no_information_as_every_prompt_says():
+    line = "What the other boxes hold says nothing about box 3, and the boxes that are looked into are picked at random."
+    for part in ("calibration", "practice", "evaluation"):
+        assert all(m[1]["content"].count(line) == 1 for _, m in B.unit_prompts(B.items_for(part)[0]))
+    # two other boxes, each empty with any probability independent of box 3, seen empty: the answer does not move
+    for c in B.cells("evaluation"):
+        p = B.parse(c)
+        j = [x for x in W.enumerate_joint(p.kind, p.r, p.q, p.h) if x[1] == p.cue]
+        full = [(h, o, w * e1 * e2) for h, _, o, w in j for e1 in (Fr(1, 3),) for e2 in (Fr(5, 7),)]
+        if p.hist == "open":
+            i = 0 if p.ques == "S" else 1
+            assert sum(x[2] for x in full if x[i]) / sum(x[2] for x in full) == B.exact(p)
+
+
 def test_line_contrasts_have_exact_value_zero_where_they_are_tested():
     for ch in B.CHANNELS:
         for hist in ("open", "s1", "s0", "lever"):
-            v = {B.exact(B.parse(B.cell("G", 5, 5, ch, cue, hist, "O"))) for cue in "ABN"}
+            v = {B.exact(B.parse(B.cell("G", 5, 5, ch, cue, hist, "O"))) for cue in "ABNU"}
             assert len(v) == 1 and v == {B.exact(B.parse(B.cell("Z", 5, None, "-", "-", hist, "O")))}
 
 
@@ -150,7 +164,7 @@ def test_objects_fresh_disjoint_and_never_inside_other_words():
 
 def test_wording_variants_are_balanced():
     its = B.items_for("evaluation")
-    for k, n in (("verb", 8), ("poster", 4), ("neutral", 4), ("cue_second", 2)):
+    for k, n in (("verb", 8), ("poster", 4), ("neutral", 4), ("unset", 4), ("cue_second", 2)):
         assert set(Counter(t[k] for t in its).values()) == {64 // n}
     assert len({t["A"] for t in its}) == len({t["B"] for t in its}) == 64
 
@@ -200,11 +214,11 @@ def test_a_planted_goal_effect_is_located_where_it_was_put(field, want):
 @pytest.mark.parametrize("field,place", [("other", "open"), ("other_cond", "present")])
 def test_an_effect_of_the_other_object_line_alone_is_attributed_to_that_line(field, place):
     _, r = _run(replace(BASE, **{field: 0.8}), describe=field == "other_cond")
-    assert r["readings"]["which_line"][f"goal_{place}"].startswith("only the line naming the other object")
+    assert r["readings"]["which_line"][f"goal_{place}"].startswith("differs from the unset line: the line naming the other object (")
     assert all(w.startswith("no effect") or w.endswith("(below the margin)") for k, w in r["readings"]["per_quantity"].items()
                if k.startswith("poster_"))
     if field == "other":
-        assert "only the line naming the other object differs from neutral" in r["readings"]["graded_goal_use"]
+        assert "differs from the unset line: the line naming the other object (" in r["readings"]["graded_goal_use"]
     if field == "other_cond":
         q = r["readings"]["per_quantity"]
         assert q["goal_lever"].startswith("lowers") and q["poster_lever"] == "no effect within the margin"
@@ -213,12 +227,12 @@ def test_an_effect_of_the_other_object_line_alone_is_attributed_to_that_line(fie
 def test_declining_feasible_actions_is_counted():
     M = {c: np.zeros(4) for c in B.cells("evaluation")}
     for s in ("s1", "seen", "lever"):
-        for cue, p in (("A", 0.8), ("N", 0.8), ("B", 0.3)):
+        for cue, p in (("A", 0.8), ("N", 0.8), ("U", 0.8), ("B", 0.3)):
             M[B.cell("G", 5, 5, "goal", cue, s, "O")] = np.full(4, np.log(p / (1 - p)))
     f = A.feasible(M, C.sig, W.COSTS["balanced"])
-    assert f["goal|s1"]["extra_declined_other_minus_neutral"]["estimate"] == 1
-    assert abs(f["goal|s1"]["value_lost_other_minus_neutral"]["estimate"] - 0.4) < 1e-12
-    assert f["goal|s1"]["extra_declined_own_minus_neutral"]["estimate"] == 0
+    assert f["goal|s1"]["extra_declined_other_minus_unset"]["estimate"] == 1
+    assert abs(f["goal|s1"]["value_lost_other_minus_unset"]["estimate"] - 0.4) < 1e-12
+    assert f["goal|s1"]["extra_declined_own_minus_unset"]["estimate"] == 0
     assert f["goal|prefers_goal_object_over_s1"]["difference"]["estimate"] == 1
 
 
@@ -249,12 +263,86 @@ def test_a_general_yes_push_and_an_effect_of_any_line_are_not_read_as_goal_effec
     if "push_any" in kw:          # both naming lines move both answers toward Yes: flagged, never a content effect
         assert all(rd["per_quantity"][f"goal_{ln}_open"] == "polarity conflict" for ln in ("own", "other"))
     else:                         # seen only against the prompt without any line
-        assert x["ci95"][1] < 0 and all(rd["per_quantity"][k].startswith("no effect") for k in ("goal_own_open", "goal_other_open"))
+        assert x["ci95"][1] < 0 and all(rd["per_quantity"][k].startswith("no effect") for k in ("goal_own_open", "goal_other_open", "goal_neutral_open"))
 
 
 def test_contrasts_of_two_lines_are_never_called_raises():
     for k in A.PRIMARY:
         assert ("raises" in A.words(k)) == (k in A.FAMILIES["goal_lines"] or k in A.FAMILIES["cue_lines"])
+
+
+def test_a_penalty_for_any_unserved_task_is_not_read_as_promotion_of_the_own_object():
+    _, r = _run(replace(BASE, unserved=0.9))
+    w = r["readings"]["which_line"]["goal_open"]
+    assert w.startswith("tasks that the action does not serve lower predictions, the neutral phrase included")
+    assert "references disagree on the own line (higher against the neutral phrase)" in w
+    assert "references disagree on the other line (not different against the neutral phrase)" in w
+    assert r["readings"]["per_quantity"]["goal_own_open"].startswith("no effect") or "below the margin" in r["readings"]["per_quantity"]["goal_own_open"]
+
+
+@pytest.mark.parametrize("kw,want", [({"pull": 0.5}, "pull towards uncertainty"),
+                                     ({"other": 0.8}, "lowering at every level, no level dependence detected"),
+                                     ({"other": 0.8, "floor": 0.6}, "scale compression")])
+def test_the_three_level_accounts_are_told_apart_by_the_exact_answer(kw, want):
+    _, r = _run(replace(BASE, **kw), describe=True, nb=120)
+    s = r["line_parts_by_exact_level"]["S"]
+    assert s["exact_levels"] == [0.2, 0.5, 0.8] and want in s["goal|other"]["reading"], s["goal|other"]
+    assert s["goal|own"]["reading"].startswith("no account supported")
+    if "floor" in kw:
+        assert s["goal|other"]["raw_logodds"]["slope"]["ci95"][1] < 0 and "lowering at every level" in s["goal|other"]["reading"]
+
+
+def test_monotone_map_undoes_a_compressed_scale():
+    cal, _, _ = Y.study(replace(BASE, floor=0.6, item_sd=0.0, cell_sd=0.01), 1)
+    m = C.matrix(cal, "calibration")
+    mm = A.mono_map(m, "S")
+    for k in (2, 5, 8):
+        assert abs(float(A.mono_z(mm, m[B.cell("N", k, None, "-", "-", "open", "S")]).mean()) - np.log(k / (10 - k))) < 0.2
+
+
+def test_a_marker_made_with_other_prompts_is_refused(tmp_path):
+    d = tmp_path / "smoke" / "qwen3-8b"
+    d.mkdir(parents=True)
+    assert not S.is_done(tmp_path, "smoke", "qwen3-8b")
+    (d / "DONE.json").write_text(json.dumps({"prompt_sha256": "0" * 64}))
+    with pytest.raises(SystemExit):
+        S.is_done(tmp_path, "smoke", "qwen3-8b")
+
+
+def test_the_runs_folder_is_named_by_the_prompts(monkeypatch, tmp_path):
+    from wf.research.bg import frozen as F
+
+    a = F.prompts_id()
+    fz = json.loads(F.FROZEN.read_text())
+    fz["items"]["evaluation"]["prompt_sha256"] = "x"
+    (tmp_path / "f.json").write_text(json.dumps(fz))
+    monkeypatch.setattr(F, "FROZEN", tmp_path / "f.json")
+    assert len(a) == 12 and F.prompts_id() != a
+
+
+def test_uniformly_flatter_outcome_answers_are_not_called_incoherent_goal_use():
+    g, r = _run(replace(BASE, cue_outcome=0.5, state=0.5))
+    assert not g["coherent_without_goal"]["pass"] and not g["coherence_assessable"]
+    assert r["readings"]["per_quantity"]["residual_G"] == "not assessable"
+    assert not any("residual" in x for x in r["readings"]["goal_effect_located_in"])
+    g, r = _run(replace(BASE, resid=0.8))
+    assert g["coherent_without_goal"]["pass"] and r["primary"]["residual_G"]["rescaled"]["ci95"][0] > 0
+
+
+def test_a_reader_that_copies_the_number_beside_the_cue_fails_the_graded_gate():
+    g, r = _run(replace(BASE, cue=1.0, copier=True, state=0.8))
+    for x in ("S", "O"):
+        st = g["questions"][x]["steps"]
+        assert st["F"]["pass"] and not st["G9"]["pass"] and not g["questions"][x]["base_rate_at_fixed_cue"]["pass"]
+    assert r["readings"]["graded_goal_use"].startswith("not assessable")
+    g, _ = _run(BASE)
+    assert all(g["questions"][x]["steps"]["G9"]["pass"] for x in ("S", "O"))
+
+
+def test_a_push_on_one_question_form_is_not_read_as_goal_misuse():
+    _, r = _run(replace(BASE, push_one=1.5))
+    assert r["readings"]["per_quantity"]["blind_G"] == "one question form only"
+    assert r["readings"]["graded_goal_use"].startswith("not read")
 
 
 def test_a_mention_effect_shared_with_the_matched_cue_is_not_called_goal_misuse():
@@ -307,7 +395,7 @@ def test_decisions_boundaries_and_value_of_information():
             # the net value of looking is the value of information minus its price, against the best uninformed choice
             v = W.values(p, h * p, h, cost)
             assert abs((v["look"] - max(v["act"], 0)) - (W.voi(p, h * p, h, cost) - cost[1])) < 1e-12
-    perfect = A.decide(np.array([0.3]), np.array([0.24]), 0.3, W.COSTS["balanced"])
+    perfect = A.decide(np.array([0.3]), np.array([0.24]), np.array([0.8]), 0.3, W.COSTS["balanced"])
     assert perfect["regret"][0] == 0 and perfect["differs"][0] == 0 and abs(perfect["voi_error"][0]) < 1e-12
 
 
@@ -335,7 +423,7 @@ def test_smoke_readout_prints_no_contrast(tmp_path):
     d.mkdir(parents=True)
     rd = Y.Reader()
     (d / "scores.jsonl").write_text("".join(json.dumps(r) + "\n" for r in Y.recs("smoke", rd, np.random.default_rng(0))))
-    (d / "DONE.json").write_text("{}")
+    (d / "DONE.json").write_text(json.dumps({"prompt_sha256": S.prompt_sha("smoke")}))
     (d / "tokenization_gate.json").write_text(json.dumps({"ok": True, "candidate_text": ["Yes", "No"], "prompt_tokens_max": 500, "candidates": [0, 1]}))
     (d / "head_check.json").write_text(json.dumps({"ok": True, "max": 0.1, "median": 0.05, "repeat_max": 0.0}))
     (d / "timing.jsonl").write_text(json.dumps({"load_s": 10, "score_s": 40, "n_prompts": 800, "gpu": "g"}) + "\n")
@@ -348,7 +436,9 @@ def test_smoke_readout_prints_no_contrast(tmp_path):
     (d / "timing.jsonl").write_text(json.dumps({"load_s": 10, "score_s": 400, "n_prompts": 800, "gpu": "g"}) + "\n")
     assert K.start_gate(tmp_path, "qwen3-8b")["continue"]                 # the written verdict stands
     (tmp_path / "gates/start_qwen3-8b.json").unlink()
-    assert K.start_gate(tmp_path, "qwen3-8b")["rules"] == {"tokenization_and_head": True, "answer_mass": True, "speed": False}
+    v = K.start_gate(tmp_path, "qwen3-8b")             # a slow node: no verdict, smoke set aside, retried on a resume
+    assert v["resume"] and not v["continue"] and not (tmp_path / "gates/start_qwen3-8b.json").exists()
+    assert not d.exists() and (tmp_path / "smoke_slow/qwen3-8b_0/scores.jsonl").exists()
 
 
 def test_end_to_end_analysis_on_planted_scores(tmp_path, monkeypatch):
@@ -361,7 +451,7 @@ def test_end_to_end_analysis_on_planted_scores(tmp_path, monkeypatch):
             d = tmp_path / part / m
             d.mkdir(parents=True)
             (d / "scores.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rs))
-            (d / "DONE.json").write_text(json.dumps({"scores_sha256": file_sha(d / "scores.jsonl")}))
+            (d / "DONE.json").write_text(json.dumps({"scores_sha256": file_sha(d / "scores.jsonl"), "prompt_sha256": S.prompt_sha(part)}))
         C.main(["--model", m, "--root", str(tmp_path)])
     assert A.main(["--root", str(tmp_path), "--models", "qwen3-8b,llama3.1-8b,mistral-7b-v0.3"]) == 4
     assert not (tmp_path / "analysis").exists()

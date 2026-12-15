@@ -4,9 +4,9 @@
 #   cd /storage/ice1/2/1/gmat3/research/BG/exec/<tag> && pace/research/BG_submit.sh <command>
 # Commands (the smoke may run from a research-BG-smoke-* tag; main and analyse need a design-frozen or deviation tag):
 #   smoke              the four shared-cache models, 2 items each, contrast-blind (limit 0:30)
-#   main GROUP         anchors (four shared-cache models; needs a passing smoke readout, or BG_COMBINED=1)
-#                      gemma (Gemma-4-31B, then Qwen3.5-9B) | q27 (Qwen3.8-27B): smoke, start gate, practice gate and
-#                      evaluation in one job, by the fixed rules of wf/research/bg/smoke.py and calib.py
+#   main GROUP         anchors (four shared-cache models) | gemma (Gemma-4-31B, then Qwen3.5-9B) | q27 (Qwen3.8-27B):
+#                      smoke items, start gate, practice gate and evaluation in one job, by the fixed rules of
+#                      wf/research/bg/smoke.py and calib.py
 #   resume GROUP       continue a main job that stopped early; refused while a BG job of the group is queued or running
 #   analyse            all models of all groups, CPU; writes nothing while a model is unfinished
 #   analyse-final      the same, listing unfinished models as unfinished (runs once)
@@ -36,7 +36,7 @@ submit() {  # <label> <stage> <models> <time> <sbatch args...>
 resources() {  # <group>: limit, memory, partition, constraint
   case "$1" in
     smoke)   T=0:30:00; MEM=64G;  MIN_MIB=44000; CON="(gpu-l40s|A100-80GB|gpu-h100|gpu-h200)" ;;
-    anchors) T=2:30:00; MEM=64G;  MIN_MIB=44000; CON="(gpu-l40s|A100-80GB|gpu-h100|gpu-h200)" ;;
+    anchors) T=2:45:00; MEM=64G;  MIN_MIB=44000; CON="(gpu-l40s|A100-80GB|gpu-h100|gpu-h200)" ;;
     gemma)   T=2:45:00; MEM=128G; MIN_MIB=79000; CON="(A100-80GB|gpu-h100|gpu-h200)" ;;
     q27)     T=2:30:00; MEM=128G; MIN_MIB=79000; CON="(A100-80GB|gpu-h100|gpu-h200)" ;;
     *) echo "unknown group '$1' (anchors | gemma | q27)"; exit 1 ;;
@@ -52,8 +52,6 @@ case "${CMD}" in
   main)
     need_frozen; resources "${GROUP}"
     ! logged "${GROUP}" || { echo "${GROUP}: main already submitted (use resume if it stopped early)"; exit 1; }
-    [[ "${GROUP}" != anchors || -n "${BG_COMBINED:-}" ]] || "${PY}" -c 'import json,sys; r=json.load(open(sys.argv[1])); print("smoke pass:", r["pass"]); sys.exit(0 if r["pass"] else 1)' \
-      "${BG_ROOT}/gates/smoke_readout.json" || { echo "no passing smoke readout"; exit 1; }
     submit "${GROUP}" main "$(bg_group "${GROUP}")" "${T}" "${GPU_ARGS[@]}" ;;
   resume)
     need_frozen; resources "${GROUP}"

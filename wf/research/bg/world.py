@@ -10,12 +10,12 @@ box 3, the ladder:
 - G (graded reliability): among houses where box 3 holds A, the cue names A in q of 10; among houses where box 3 is
   empty, it names A in 10 - q of 10. The base rate r and the reliability q vary independently.
 - P (plain probability, the positive control): no cue is informative; the prompt states outright that box 3 holds A in
-  q of every 10 houses built like this one;
+  q of every 10 houses of the special group this house belongs to;
 - Z (no task): neither a task nor a poster exists;
 - N: no informative cue (both channels read the same neutral words in every house).
 
-In steps D, F and G a share of houses, picked at random whatever box 3 holds, has a neutral phrase as the cue ("N")
-under the same generator text: the matched neutral line. Its exact posterior is the base rate, and the share does not
+In steps D, F and G a share of houses, picked at random whatever box 3 holds, has a neutral phrase ("N")
+or a phrase that sets nothing ("U") as the cue, under the same generator text. The exact posterior of either is the base rate, and the share does not
 enter any posterior (a test varies it).
 
 The "lever" is an action that involves no object; it succeeds in h of 10 tries in every house.
@@ -36,7 +36,7 @@ HISTS = ("open", "seen", "empty", "s1", "s0", "lever")
 
 
 def enumerate_joint(kind: str, r: int, q: int | None, h: int, share_neutral: Fr = Fr(1, 2)) -> list[tuple[bool, str, bool, Fr]]:
-    """[(box 3 holds A, cue names 'A'/'B', reads 'N', or is absent '-', the take succeeds, weight)], weights summing to 1."""
+    """[(box 3 holds A, cue names 'A'/'B', reads 'N'/'U', or is absent '-', the take succeeds, weight)], weights summing to 1."""
     out: list[tuple[bool, str, bool, Fr]] = []
     for holds in (True, False):
         k = q if kind == "P" else r          # P: this house is one of a stated group in which q of 10 hold A
@@ -59,7 +59,7 @@ def enumerate_joint(kind: str, r: int, q: int | None, h: int, share_neutral: Fr 
         else:
             raise ValueError(kind)
         if kind in "DFG":
-            cues = {**{c: pc * (1 - share_neutral) for c, pc in cues.items()}, "N": share_neutral}
+            cues = {**{c: pc * (1 - share_neutral) for c, pc in cues.items()}, "N": share_neutral * Fr(1, 3), "U": share_neutral * Fr(2, 3)}
         for c, pc in cues.items():
             ps = Fr(h, TEN) if holds else Fr(0)
             for ok, po in ((True, ps), (False, 1 - ps)):
@@ -93,7 +93,7 @@ def closed_form(kind: str, r: int, q: int | None, h: int, cue: str, hist: str, q
         p = Fr(1)
     elif hist in ("empty", "s0"):
         p = Fr(0)
-    elif kind in "NZ" or cue == "N":
+    elif kind in "NZ" or cue in "NU":
         p = Fr(r, 10)
     elif kind == "P":
         p = Fr(q, 10)

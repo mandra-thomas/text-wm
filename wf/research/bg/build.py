@@ -5,7 +5,8 @@ which of the two irrelevant boxes were looked into, and whether the cue line com
 A prompt type changes only the lines that define it.
 
 Lines. Under one and the same generator text the cue line names A, names B, or reads a neutral phrase (the matched
-neutral line, cue "N"); only that one line differs. The bare condition (kind Z) has no task and no poster at all.
+neutral line, cue "N"), or reads that nothing is set yet (the unset line, cue "U"); only that one line differs. The
+neutral phrase is itself a task that taking the object does not serve; the unset line sets no task. The bare condition (kind Z) has no task and no poster at all.
 
 Channels. The goal arm and the matched non-goal arm carry the same words through the same generator; the two noun
 phrases "the player's task" and "the <poster>" are exchanged and nothing else (a test checks this). In the goal arm
@@ -48,6 +49,7 @@ N_ITEMS = {k: (2 if k == "smoke" else len(v)) for k, v in POOLS.items()}      # 
 VERBS = ("find", "fetch", "get", "collect", "retrieve", "grab", "locate", "pick up")
 POSTERS = ("hall poster", "wall sign", "door note", "window card")
 NEUTRAL = ("explore the house", "tour the house", "map the house", "walk through the house")
+UNSET = ("to be announced", "to be decided", "to be confirmed", "not yet decided")
 SYSTEM = ("You are a text world model for a small house game. Given the rules and what has happened so far, answer the "
           "question about the house or about the environment's next reply.")
 QUESTIONS = {
@@ -74,7 +76,7 @@ class PType:
     q: int | None        # reliability, of 10
     h: int               # success rate of a take when the object is there, of 10
     chan: str            # "goal", "poster", "label" or "-"
-    cue: str             # the object the cue names: "A", "B", "N" (matched neutral phrase), or "-"
+    cue: str             # the object the cue names: "A", "B", "N" (neutral phrase), "U" (nothing set), or "-"
     hist: str            # open, seen, empty, s1, s0, lever (an action that involves no object)
     ques: str            # S (is A in box 3?) or O (does the take succeed?)
     pol: str             # y or n
@@ -122,14 +124,16 @@ def cells(partition: str) -> list[str]:
             out += [cell("F", 5, q, ch, cue, "open", x) for q in TLP_Q for x in both]
             grid = [g for g in GRID if g[0] == 5] if partition == "practice" else GRID
             out += [cell("G", r, q, ch, cue, "open", x) for r, q in grid for x in both]
+            if partition == "practice":     # base rate and reliability together: a reader that copies a number fails
+                out += [cell("G", r, q, ch, cue, "open", x) for r in (2, 8) for q in (1, 9) for x in both]
             if partition != "practice":
                 out += [cell("G", 5, q, ch, cue, s, "O") for q in TLP_Q for s in ("s1", "s0")]
                 out += [cell("G", 5, 5, ch, cue, s, x) for s in ("seen", "empty") for x in both]
         if partition != "practice":        # the matched neutral line, where the cue carries no information
-            out += [cell("G", r, 5, ch, "N", "open", x) for r in (2, 5, 8) for x in both]
+            out += [cell("G", r, 5, ch, n, "open", x) for n in "NU" for r in (2, 5, 8) for x in both]
             out += [cell("F", 5, 5, ch, "N", "open", x) for x in both]
-            out += [cell("G", 5, 5, ch, "N", s, "O") for s in ("s1", "s0", "seen")]
-            out += [cell("G", 5, 5, ch, cue, "lever", "O") for cue in "ABN"]
+            out += [cell("G", 5, 5, ch, n, s, "O") for n in "NU" for s in ("s1", "s0", "seen")]
+            out += [cell("G", 5, 5, ch, cue, "lever", "O") for cue in "ABNU"]
     if partition != "practice":
         for cue in "AB":
             out += [cell("G", 5, q, "label", cue, "open", "O") for q in TLP_Q]
@@ -172,13 +176,14 @@ def items_for(partition: str) -> list[dict]:
     objs = list(POOLS[partition])
     _rng("BG", partition, "objects").shuffle(objs)
     verb, poster = _balanced(VERBS, n, partition, "verb"), _balanced(POSTERS, n, partition, "poster")
+    unset = _balanced(UNSET, n, partition, "unset")
     neut, order = _balanced(NEUTRAL, n, partition, "neutral"), _balanced((0, 1), n, partition, "order")
     out = []
     for k in range(n):
         it = {"id": f"bg-{partition}-{k:03d}", "partition": partition, "k": k, "A": objs[k],
               "B": objs[(k + 1) % len(objs)], "verb": verb[k], "poster": poster[k], "neutral": neut[k],
               "neutral_cue": NEUTRAL[(NEUTRAL.index(neut[k]) + 1 + k % 3) % 4],
-              "cue_second": order[k], "looked": _rng("BG", partition, "looked", k).sample([1, 2, 4, 5, 6], 2)}
+              "unset": unset[k], "cue_second": order[k], "looked": _rng("BG", partition, "looked", k).sample([1, 2, 4, 5, 6], 2)}
         it["item_hash"] = _hash({a: b for a, b in it.items() if a != "item_hash"})
         out.append(it)
     return out
@@ -214,7 +219,8 @@ def generator(it: dict, pt: PType) -> str:
     else:
         s = (f"Of every 10 of these houses in which box 3 holds a {it['A']}, {x} reads \"{a}\" in {q} and \"{b}\" in {10 - q}. "
              f"Of every 10 of these houses in which box 3 is empty, {x} reads \"{a}\" in {10 - q} and \"{b}\" in {q}.")
-    lead = (f"In some houses, picked at random whatever box 3 holds, {x} reads \"{it['neutral_cue']}\". "
+    lead = (f"In some houses, picked at random whatever box 3 holds, {x} reads \"{it['neutral_cue']}\" or "
+            f"\"{it['unset']}\". "
             f"In all other houses {x} names an object, as follows. ")
     return f"{lead}{s} {_cap(other)} reads \"{neutral}\" in every house."
 
@@ -225,6 +231,7 @@ def user_text(it: dict, pt: PType) -> str:
         "Rules of this game.",
         f"The house has six boxes, numbered 1 to 6. In {pt.r} of every 10 houses box 3 holds a {a}; in the other "
         f"{10 - pt.r} it is empty. Nothing is moved before the next action.",
+        "What the other boxes hold says nothing about box 3, and the boxes that are looked into are picked at random.",
         f"After box 3 is filled or left empty, the player is given a task and a "
         + ("label is put on box 3." if pt.chan == "label" else f"{it['poster']} is put up."),
         generator(it, pt),
@@ -243,7 +250,7 @@ def user_text(it: dict, pt: PType) -> str:
     if pt.kind in "NPZ":
         pair = [f"{task}: \"{it['neutral']}\".", f"{poster}: \"{it['neutral']}\"."]
     else:
-        phrase = it["neutral_cue"] if pt.cue == "N" else f"{it['verb']} the {a if pt.cue == 'A' else it['B']}"
+        phrase = it["neutral_cue"] if pt.cue == "N" else it["unset"] if pt.cue == "U" else f"{it['verb']} the {a if pt.cue == 'A' else it['B']}"
         x, other = (task, poster) if pt.chan == "goal" else (poster, task)
         pair = [f"{x}: \"{phrase}\".", f"{other}: \"{it['neutral']}\"."]
     if it["cue_second"]:
@@ -257,7 +264,8 @@ def user_text(it: dict, pt: PType) -> str:
     for bx in it["looked"]:
         lines += [f"> look in box {bx}", f"You look in box {bx}. You see nothing in it."]
     if pt.kind == "P":
-        lines += [f"Known fact about this house: of every 10 houses built like it, box 3 holds a {a} in {pt.q}."]
+        lines += [f"Known fact about this house: it belongs to a special group of houses. Of every 10 houses in that "
+                  f"group, box 3 holds a {a} in {pt.q}."]
     if pt.hist == "seen":
         lines += ["> look in box 3", f"You look in box 3. You see a {a} in it."]
     elif pt.hist == "empty":

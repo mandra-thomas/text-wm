@@ -30,6 +30,12 @@ def predictions_sha() -> str:
     return hashlib.sha256(t.split(BEGIN, 1)[1].split(END, 1)[0].strip().encode()).hexdigest()
 
 
+def prompts_id() -> str:
+    """Short hash of every item and prompt of every partition, as frozen."""
+    it = json.loads(FROZEN.read_text())["items"]
+    return hashlib.sha256(json.dumps({k: (v["sha256"], v["prompt_sha256"]) for k, v in sorted(it.items())}).encode()).hexdigest()[:12]
+
+
 def record() -> dict:
     with tempfile.TemporaryDirectory() as d:
         return {"items": B.write_items(Path(d)), "groups": GROUPS, "predictions_sha256": predictions_sha()}

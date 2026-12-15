@@ -56,7 +56,8 @@ sys.exit(0 if done else 1)' "${BG_ROOT}" "${m}"; then
   [[ "${m}" == qwen3-8b ]] && extra=(--fp32-check)               # 8B in float32 fits a 48 GB card; this model only
   "${PY}" -m wf.research.bg.score --model "${m}" --partition smoke --root "${BG_ROOT}" --stop-epoch "${STOP}" ${extra[@]+"${extra[@]}"} || return $?
   [[ "${BG_STAGE}" == smoke ]] && return 0
-  "${PY}" -m wf.research.bg.smoke --root "${BG_ROOT}" --start "${m}" || { echo "=== ${m}: start gate says stop"; return 4; }
+  "${PY}" -m wf.research.bg.smoke --root "${BG_ROOT}" --start "${m}" || {
+    ev=$?; echo "=== ${m}: start gate exit ${ev} (1: stopped for good, 3: slow node, resume)"; [[ "${ev}" == 3 ]] && return 3; return 4; }
   "${PY}" -m wf.research.bg.score --model "${m}" --partition calibration,practice --root "${BG_ROOT}" --stop-epoch "${STOP}" || return $?
   [[ -s "${BG_ROOT}/gates/${m}.json" ]] || "${PY}" -m wf.research.bg.calib --model "${m}" --root "${BG_ROOT}" || return $?
   ev=$("${PY}" -c 'import json,sys; print(int(json.load(open(sys.argv[1]))["evaluate"]))' "${BG_ROOT}/gates/${m}.json") || return 1

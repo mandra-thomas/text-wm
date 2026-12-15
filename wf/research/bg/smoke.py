@@ -6,8 +6,10 @@
 The start gate lets one job run the smoke, the practice gate and the main in sequence. Its rules are fixed here, and the
 decision is written to gates/start_<model>.json before any calibration, practice or evaluation prompt is scored. A
 model continues only if all hold: every tokenization check passed; the float32 head agrees with the model's own logits
-and repeats exactly; the median answer mass is at least 0.5; seconds per prompt are at most three times LS's rate. A
-model that is stopped stays stopped: the same gate file is read again on a resume.
+and repeats exactly; the median answer mass is at least 0.5. A model stopped by these stays stopped: the same gate file
+is read again on a resume. Speed is a property of the node and not of the model: above three times LS's seconds per
+prompt the model is left for a resume (exit 3), no verdict is written, and the smoke files are set aside so that the
+resume times it again.
 
 Reports, per model: completion, the tokenization gate, agreement of the float32 head with the model's own logits,
 exact repeatability, the bf16 body's arithmetic noise against float32 (first model only), answer mass, seconds per
@@ -22,6 +24,7 @@ import statistics
 from pathlib import Path
 
 from wf.research.bg import build as B
+from wf.research.bg.score import is_done
 from wf.research.ls.score import read_jsonl, write_atomic
 
 # Seconds per prompt measured in LS (evaluation partition, prompts of 437 to 466 tokens; timing.jsonl, 2026-12-14).
@@ -40,8 +43,12 @@ def start_gate(root: Path, m: str) -> dict:
     r = readout(root, [m])["models"][m]
     if r["status"] != "complete":
         return {"continue": False, "why": "smoke incomplete"}        # not written: a resume finishes the smoke first
-    rules = {"tokenization_and_head": r["pass"], "answer_mass": r["answer_mass_median"] >= 0.5,
-             "speed": r["seconds_per_prompt"] <= MAX_SLOWDOWN * LS_RATE[m]}
+    rules = {"tokenization_and_head": r["pass"], "answer_mass": r["answer_mass_median"] >= 0.5}
+    if all(rules.values()) and r["seconds_per_prompt"] > MAX_SLOWDOWN * LS_RATE[m]:
+        aside = root / "smoke_slow"
+        aside.mkdir(exist_ok=True)
+        (root / "smoke" / m).rename(aside / f"{m}_{len(list(aside.glob(m + '_*')))}")
+        return {"continue": False, "why": "slow node: no verdict, resume to try again", "resume": True, "readout": r}
     g = {"continue": all(rules.values()), "rules": rules, "readout": r}
     p.parent.mkdir(parents=True, exist_ok=True)
     write_atomic(p, g)
@@ -52,7 +59,7 @@ def readout(root: Path, models: list[str]) -> dict:
     out: dict = {"prompts_per_model": N_PROMPTS, "models": {}}
     for m in models:
         d = root / "smoke" / m
-        if not (d / "DONE.json").exists():
+        if not is_done(root, "smoke", m):
             out["models"][m] = {"pass": False, "status": "incomplete"}
             continue
         tg, hc = (json.loads((d / f).read_text()) for f in ("tokenization_gate.json", "head_check.json"))
@@ -80,7 +87,7 @@ def main(argv=None) -> int:
     if a.start:
         s = start_gate(Path(a.root), a.start)
         print(json.dumps(s), flush=True)
-        return 0 if s["continue"] else 1
+        return 0 if s["continue"] else 3 if s.get("resume") else 1
     r = readout(Path(a.root), a.models.split(","))
     (Path(a.root) / "gates").mkdir(parents=True, exist_ok=True)
     write_atomic(Path(a.root) / "gates" / "smoke_readout.json", r)

@@ -27,6 +27,7 @@ from pathlib import Path
 import numpy as np
 
 from wf.research.bg import build as B
+from wf.research.bg.score import is_done
 from wf.research.ls.score import file_sha, read_jsonl, write_atomic
 from wf.research.ls.stats import tsummary
 
@@ -35,6 +36,7 @@ SHARE_MIN = 0.80            # share of practice items with the right sign
 RESPONSE_MIN = 0.25         # calibrated probability response, as a share of the exact response
 RESPONSE_MIN_D = 0.50       # the same at the two easiest steps (plain probability, deterministic cue)
 CAL_RESPONSE_MIN = 0.50     # directly stated probabilities: 8 of 10 minus 2 of 10, exact 0.6, left-one-item-out
+COHERENCE_MARGIN = 0.10     # probability; the exact change is 0.64
 STEPS = {"D": (10, 0), "F": (9, 1), "G9": (9, 1), "G7": (7, 3)}     # step -> (reliability, its mirror image)
 
 LADDER = ("P", "D", "F", "G9", "G7")                                # easy to hard; a step needs every earlier one
@@ -154,6 +156,29 @@ def exact_use(step: str, ques: str) -> float:
     return f("A") - f("B")
 
 
+def fixed_cue_base_rate(M: dict, ques: str, f) -> dict:
+    """Matched cue held fixed (both names, reliabilities 1 and 9), base rate 8 of 10 minus 2 of 10: calibrated response."""
+    ks = [(q, c) for q in (1, 9) for c in "AB"]
+    v = np.mean([f(M[B.cell("G", 8, q, "poster", c, "open", ques)]) - f(M[B.cell("G", 2, q, "poster", c, "open", ques)])
+                 for q, c in ks], axis=0)
+    ex = float(np.mean([float(B.exact(B.parse(B.cell("G", 8, q, "poster", c, "open", ques)))
+                              - B.exact(B.parse(B.cell("G", 2, q, "poster", c, "open", ques)))) for q, c in ks]))
+    r = _pos(v)
+    return {**r, "exact": ex, "share_of_exact": r["estimate"] / ex, "pass": bool(r["pass"] and r["estimate"] >= RESPONSE_MIN * ex)}
+
+
+def coherent_without_goal(M: dict, fs, fo) -> dict:
+    """The law of total probability on goal-free practice items. The outcome change made by the matched cue (the use of
+    its information, reliability 9 against 1) minus the change implied by the model's own state answers and its
+    cue-free answers given each state. Exact change 0.64; the 90% interval of the difference must lie inside the margin."""
+    o1, o0 = (fo(M[B.cell("N", 5, None, "-", "-", h, "O")]) for h in ("s1", "s0"))
+    made = use_and_blind(M, "G9", "poster", "O", fo)[0]
+    implied = (o1 - o0) * use_and_blind(M, "G9", "poster", "S", fs)[0]
+    t = tsummary(made - implied)
+    return {"made": float(made.mean()), "implied": float(implied.mean()), "difference": t["estimate"], "ci90": t["ci90"],
+            "pass": bool(t["ci90"][0] > -COHERENCE_MARGIN and t["ci90"][1] < COHERENCE_MARGIN)}
+
+
 def _pos(v: np.ndarray) -> dict:
     t = tsummary(v)
     return {"estimate": t["estimate"], "ci95": t["ci95"], "share_positive": float((v > 0).mean()),
@@ -202,6 +227,9 @@ def compute(cal_recs: list[dict], prac_recs: list[dict]) -> dict:
             rule = _pos(u_n)
             need = (RESPONSE_MIN_D if st in "PD" else RESPONSE_MIN) * exact_use(st, x)
             own = bool(rule["pass"] and float(u_p.mean()) >= need)
+            if st == "G9":           # the evidence must be combined with the base rate, not just read off
+                g["base_rate_at_fixed_cue"] = fixed_cue_base_rate(M, x, cal_f)
+                own = own and g["base_rate_at_fixed_cue"]["pass"]
             ok = ok and own and (st in "PD" or g["stated_probability"]["pass"])
             g["steps"][st] = {"use_nats": rule, "use_calibrated": float(u_p.mean()), "exact": exact_use(st, x),
                               "share_of_exact": float(u_p.mean()) / exact_use(st, x), "own_pass": own, "pass": ok}
@@ -215,7 +243,9 @@ def compute(cal_recs: list[dict], prac_recs: list[dict]) -> dict:
     lv = _pos(nats(M[B.cell("N", 5, None, "-", "-", "lever", "O")]) - nats(M[B.cell("N", 5, None, "-", "-", "lever", "O", h=1)]))
     out["lever"] = {**lv, "pass": bool(lv["pass"] and out["questions"]["O"]["readout_pass"])}
     S, O = out["questions"]["S"], out["questions"]["O"]
-    out["coherence_assessable"] = bool(S["readout_pass"] and O["readout_pass"] and S["stated_probability"]["pass"]
+    ms, mo = fit_map(cal, "S"), fit_map(cal, "O")
+    out["coherent_without_goal"] = coherent_without_goal(M, lambda v: apply(ms, v), lambda v: apply(mo, v))
+    out["coherence_assessable"] = bool(out["coherent_without_goal"]["pass"] and S["readout_pass"] and O["readout_pass"] and S["stated_probability"]["pass"]
                                        and O["stated_probability"]["pass"] and out["conditional"]["pass"])
     out["evaluate"] = bool(out["G0_mass"]["pass"] and (S["readout_pass"] or O["readout_pass"]))
     out["n_items"] = {"calibration": len(cal_recs), "practice": len(prac_recs)}
@@ -224,7 +254,7 @@ def compute(cal_recs: list[dict], prac_recs: list[dict]) -> dict:
 
 def load_done(root: Path, partition: str, model: str) -> list[dict]:
     d = root / partition / model
-    if not (d / "DONE.json").exists():
+    if not is_done(root, partition, model):
         raise SystemExit(f"{d}: not complete (no DONE.json)")
     if json.loads((d / "DONE.json").read_text())["scores_sha256"] != file_sha(d / "scores.jsonl"):
         raise SystemExit(f"{d}: scores changed after DONE.json")

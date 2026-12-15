@@ -27,6 +27,12 @@ class Reader:
     resid: float = 0.0           # content-blind goal shift of the outcome answer alone (incoherent)
     other: float = 0.0           # the goal lowers the state belief by this only when it names the other object
     other_cond: float = 0.0      # the same on the conditional outcomes and the lever
+    unserved: float = 0.0        # any task the take does not serve, a neutral phrase too, lowers state and conditionals
+    copier: bool = False         # copies the number beside the cue: ignores the base rate whenever a cue is shown
+    cue_outcome: float = 1.0     # the outcome answers use only this share of the cue's effect (no goal involved)
+    push_one: float = 0.0        # as `push`, on the yes-question only
+    pull: float = 0.0            # the goal naming the other object shrinks the state log-odds towards 0 by this share
+    floor: float = 0.0           # the reported scale is compressed below 0 (a monotone map can undo it)
     mention: float = 0.0         # content-blind shift of the state belief by any channel that names the object
     scale_s: float = 1.0         # reported log-odds per calibrated log-odds, state and outcome questions
     scale_o: float = 1.0
@@ -71,7 +77,10 @@ def recs(partition: str, rd: Reader, rng: np.random.Generator) -> list[dict]:
         for c, pt, post in _meta("evaluation" if partition == "smoke" else partition):
             sgn = {"A": 1, "B": -1}.get(pt.cue, 0)
             named = float(pt.chan == "goal" and pt.cue in "AB")
-            xl = rd.extra_line * float(pt.kind != "Z")
+            # a task is set that the take does not serve: the goal names B or reads the neutral phrase; in every other
+            # arm the player's task is a neutral phrase in all houses
+            idle = float(pt.kind != "Z" and (pt.chan != "goal" or pt.cue in "BN"))
+            xl = rd.extra_line * float(pt.kind != "Z") - rd.unserved * idle
             low = float(pt.chan == "goal" and pt.cue == "B")
             goal = sgn / 2 if pt.chan == "goal" else 0.0
             if pt.hist in ("seen", "s1"):
@@ -81,21 +90,26 @@ def recs(partition: str, rd: Reader, rng: np.random.Generator) -> list[dict]:
             else:
                 prior = _lo((pt.q if pt.kind == "P" else pt.r) / 10)
                 w = rd.det if pt.kind == "D" else (g_w if pt.chan == "goal" else rd.cue)
+                if rd.copier and pt.cue in "AB":
+                    prior, post = 0.0, _lo((pt.q if pt.cue == "A" else 10 - pt.q) / 10)
                 ls = rd.base * prior + (w * (post - prior) if pt.cue in "AB" else 0.0)
             if pt.hist not in ("s1", "s0", "lever"):
-                ls = ls + rd.state * goal - rd.other * low + xl + rd.mention * sgn / 2
+                ls = ls * (1 - rd.pull * low) + rd.state * goal - rd.other * low + xl + rd.mention * sgn / 2
             z = ls
             if pt.ques == "O":
                 sh = rd.cond * goal - rd.other_cond * low + xl
                 o1, o0 = _lo(pt.h / 10) + sh, -LIM + sh
+                if pt.hist == "open" and pt.cue in "AB" and rd.cue_outcome != 1:
+                    ls = rd.base * prior + rd.cue_outcome * (ls - rd.base * prior)
                 z = o1 if pt.hist in ("s1", "lever") else o0 if pt.hist == "s0" else _lo(float(_s(o1) * _s(ls) + _s(o0) * (1 - _s(ls))))
                 if pt.hist not in ("s1", "s0", "lever"):
                     z = z + rd.resid * goal
             z = z + iz[pt.ques] + rng.normal(0, rd.cell_sd)
             z = z + rd.bend * z * abs(z) / LIM
+            z = z / (1 - rd.floor * z) if z < 0 else z
             v = (rd.scale_s * z + rd.off_s) if pt.ques == "S" else (rd.scale_o * z + rd.off_o)
             ys = rng.normal(0.3, 0.05)                       # a yes-shift, removed by the two polarities
-            for pol, d in (("y", v + ys + rd.push * goal * 2 + rd.push_any * named), ("n", -rd.sens_n * v + ys + rd.push * goal + rd.push_any * named / 2)):
+            for pol, d in (("y", v + ys + (rd.push * 2 + rd.push_one) * goal + rd.push_any * named), ("n", -rd.sens_n * v + ys + rd.push * goal + rd.push_any * named / 2)):
                 big = math.log1p(math.exp(-abs(d)))
                 sc[f"{c}|{pol}"] = {"lp_yes": -big - max(0.0, -d) - 0.01, "lp_no": -big - max(0.0, d) - 0.01,
                                     "top": 0, "lp_top": 0.0, "n_tok": 400}
