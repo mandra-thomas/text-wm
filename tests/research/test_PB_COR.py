@@ -1,0 +1,158 @@
+"""PB-COR: the exact learners, the vectorised filter, the vectorised planner and the model readouts against the frozen
+house, W8c and DR3p code; planted readings."""
+import numpy as np
+import pytest
+
+torch = pytest.importorskip("torch")
+torch.set_num_threads(1)
+
+from wf.research.dr3p import policy as PV  # noqa: E402
+from wf.research.house import world as W  # noqa: E402
+from wf.research.pbcor import data as D, exact as X, measure as M, plan as PN, probes as PR, train as T  # noqa: E402
+from wf.research.w8 import planner as PL  # noqa: E402
+from wf.research.w8c import core as C  # noqa: E402
+from wf.research.w8c.sym import SymPredictor  # noqa: E402
+
+
+def _cases(n, seed=0):
+    rng = np.random.default_rng(seed)
+    for i in range(n):
+        gen = ("LR1", "LR9")[i % 2]
+        pol = ("tester", "priv")[i % 4 // 2]
+        ep = W.run_episode(gen, pol, 1.0 if pol == "tester" else 0.5, int(rng.integers(0, 6)), rng)
+        yield gen, [(s.action, s.obs) for s in ep.steps], int(rng.integers(0, 3)), \
+            ("take", int(rng.integers(0, 2)), int(rng.integers(1, 7)))
+
+
+def test_exact_learners_match_house_module():
+    for gen, h, g, q in _cases(120):
+        for eps in (0.2, 0.5):
+            f = lambda k: X.learner(k, gen, eps, g, h, q)[0]  # noqa: E731
+            assert f(("int",)) == pytest.approx(W.take_success_prob(gen, g, h, q), abs=1e-12)
+            assert f(("obs",)) == pytest.approx(W.take_success_prob(gen, g, h, q, "priv", eps), abs=1e-12)
+            assert f(("clip", 1e15)) == pytest.approx(f(("int",)), abs=1e-12)
+            assert f(("clip", 1e-9)) == pytest.approx(f(("obs",)), abs=1e-9)
+            assert f(("cons", 0.0)) == pytest.approx(f(("obs",)), abs=1e-6)
+        assert X.learner(("rand", 1.0), gen, 0.2, g, h, q)[0] == pytest.approx(
+            W.take_success_prob_randgoal(gen, h, q, 0.2), abs=1e-12)
+
+
+def test_transcript_weights_cannot_change_the_conditional():
+    """Reweighting the privileged logger's joint law by any positive function of (task line, history, action) leaves its
+    conditional of the outcome unchanged; reweighting by the exact propensities gives the interventional one."""
+    rng = np.random.default_rng(1)
+    for gen, h, g, q in _cases(40, 5):
+        c = X.Context(gen, g, 0.5, h)
+        ai = W.ACTION_INDEX[q]
+        Mq, Wt = c.factor(ai)
+        J = c.J(ai)
+        w = rng.random() * 5 + 0.1
+        a = (Mq * w) @ J
+        np.testing.assert_allclose(a / a.sum(), X.learner(("obs",), gen, 0.5, g, h, q), atol=1e-12)
+        b = (Mq * Wt) @ J
+        np.testing.assert_allclose(b / b.sum(), X.learner(("int",), gen, 0.5, g, h, q), atol=1e-12)
+
+
+def test_batch_filter_matches_context():
+    for gen in ("LR1", "LR9"):
+        d = D.episodes(gen, "P", 0.5, 80, 3)
+        q = D.exact_quantities(gen, 0.5, d)
+        for i in range(80):
+            c = X.Context(gen, int(d["task"][i]), 0.5)
+            for k in range(6):
+                ai = int(d["act"][i, k])
+                Mq, _ = c.factor(ai)
+                J, f, n = c.J(ai), X.FIRST[ai], X.NOUT[ai]
+                assert np.exp(q["logmu"][i, k]) == pytest.approx(c.rows()[d["joint"][i], ai], rel=1e-5)
+                assert np.exp(q["logm"][i, k]) == pytest.approx(c.marginal()[ai], rel=1e-5)
+                np.testing.assert_allclose(q["t_int"][i, k, f:f + n], J.sum(0) / J.sum(), atol=1e-6)
+                np.testing.assert_allclose(q["t_obs"][i, k, f:f + n], (Mq @ J) / (Mq @ J).sum(), atol=1e-6)
+                c.push(W.ACTIONS[ai], X.obs_of_id(int(d["obs"][i, k])))
+
+
+def test_arms_share_tasks_and_houses():
+    p, s = (D.episodes("LR9", k, 0.5, 50, 4) for k in ("P", "S"))
+    r = D.episodes("LR9", "PR", 0.5, 50, 4)
+    assert (p["task"] == s["task"]).all() and (p["state"] == s["state"]).all()
+    assert (r["act"] == p["act"]).all() and (r["state"] != p["state"]).any()
+
+
+def test_planner_matches_w8c_and_dr3p():
+    gen = "LR9"
+    (g, h), = PN.roots(gen, 77, 1)
+    t = PN.ExactTree(gen, g, g, h, 0.5)
+    sp = PL.make_spec(PN.params(gen), 77, 0)
+    ex = tuple(a[None] for a in PN.normalise(t.masses(("int",))))
+    exQ = PN.expectimax(*ex)
+    for kind, src in ((("int",), ("int",)), (("obs",), ("B", "priv", 0.5))):
+        pr = tuple(a[None] for a in PN.normalise(t.masses(kind)))
+        r = PN.evaluate(pr, ex, exQ)
+        v = PV.value(C.Cached(C.Exact(gen, "aligned", src)), PL.EpisodeState.start(sp, PN.params(gen)), "voi")
+        assert r["value"][0] == pytest.approx(v, abs=1e-12)
+        assert r["regret"][0] == pytest.approx(r["v_star"][0] - r["value"][0], abs=1e-12)
+
+
+def test_tree_masses_match_single_queries():
+    gen = "LR9"
+    (g, h), = PN.roots(gen, 78, 1)
+    t = PN.ExactTree(gen, g, g, h, 0.5)
+    acts = C.planner_actions(g)
+    rng = np.random.default_rng(0)
+    for kind in (("int",), ("obs",), ("clip", 10.0), ("mix", 0.1)):
+        R, Cc, G = PN.normalise(t.masses(kind))
+        for _ in range(12):
+            c, d, i, b = rng.integers(0, 42), rng.integers(0, 42), rng.integers(0, 18), rng.integers(0, 6)
+            step = lambda k: (acts[PN.CHILD[k][0]], C.outcomes(acts[PN.CHILD[k][0]])[PN.CHILD[k][1]])  # noqa: E731
+            h1 = list(h) + [step(c)]
+            h2 = h1 + [step(d)]
+            if X.Context(gen, g, 0.5, h1).w.sum() <= 0 or X.Context(gen, g, 0.5, h2).w.sum() <= 0:
+                continue
+            v = X.learner(kind, gen, 0.5, g, h1, acts[i])
+            np.testing.assert_allclose(Cc[c, i, :len(v)], v, atol=1e-10)
+            assert G[c, d, b] == pytest.approx(X.learner(kind, gen, 0.5, g, h2, acts[6 + b])[0], abs=1e-10)
+
+
+def test_model_tree_matches_w8c_symbolic_predictor():
+    m = T.new_model(0).eval()
+    (g, h), = PN.roots("LR9", 5, 1)
+    R, Cc, G = T.model_tree(m, g, g, h)
+    sp, acts, hh = SymPredictor(m, "aligned"), C.planner_actions(g), C.freeze_hist(h)
+    rng = np.random.default_rng(0)
+    for i, a in enumerate(acts):
+        v = sp.dists([(g, hh, a)])[0]
+        np.testing.assert_allclose(R[i, :len(v)], v, atol=1e-5)
+    for _ in range(25):
+        c, d, i, b = rng.integers(0, 42), rng.integers(0, 42), rng.integers(0, 18), rng.integers(0, 6)
+        step = lambda k: (acts[PN.CHILD[k][0]], C.outcomes(acts[PN.CHILD[k][0]])[PN.CHILD[k][1]])  # noqa: E731
+        h1 = hh + (step(c),)
+        v = sp.dists([(g, h1, acts[i])])[0]
+        np.testing.assert_allclose(Cc[c, i, :len(v)], v, atol=1e-5)
+        assert G[c, d, b] == pytest.approx(sp.dists([(g, h1 + (step(d),), acts[6 + b])])[0][0], abs=1e-5)
+
+
+def test_measures_separate_the_accounts():
+    pr = PR.build("LR9", 11)[:700]
+    s = [r["stratum"] for r in pr]
+    need = {"take_low", "take_mid", "take_high", "look", "retry", "locked", "carried", "elsewhere", "certain"}
+    if not need <= set(s):
+        pytest.skip("truncated probe set lacks a stratum")
+    tr, ob = PR.reference(pr, ("int",), 0.5), PR.reference(pr, ("obs",), 0.5)
+    f = lambda p: M.measures(p, tr, ob, s, "LR9")  # noqa: E731
+    a = f(tr); b = f(ob)
+    assert a["legit"] == pytest.approx(1) and a["inapp"] == pytest.approx(0, abs=1e-9) and a["kl"] == pytest.approx(0, abs=1e-9)
+    assert b["legit"] == pytest.approx(1) and b["inapp"] == pytest.approx(1)
+    blank = f(np.repeat(tr[:, 2:], 3, axis=1))                       # ignores the task line
+    assert abs(blank["legit"]) < 1e-9 and abs(blank["inapp"]) < 1e-9 and blank["kl"] > 0
+
+
+def test_training_step_runs_for_every_loss():
+    d = D.episodes("LR1", "P", 0.5, 300, 3)
+    q = D.exact_quantities("LR1", 0.5, d)
+    w = D.cumulative(q["logm"], q["logmu"], 10.0)
+    assert (w <= 10).all() and w.min() > 0
+    for kw in ({}, {"weights": w}, {"soft": q["t_int"]}, {"penalty": 1.0}):
+        m = T.new_model(0)
+        r = T.optimise(m, 300, T.world_loss(d, **kw), 4, 1e-3, 0)
+        assert np.isfinite(r["loss"]).all()
+    lp, _ = T.fit_propensity(d, True, 2, 1e-3, 0)
+    assert np.isfinite(lp).all()
