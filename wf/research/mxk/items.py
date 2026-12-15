@@ -32,7 +32,7 @@ STAGES = {"free": FREE, "goal": GOAL}
 FROZEN = Path(__file__).with_name("frozen.json")
 ELIGIBILITY = REPO / "notes/research/MXK_eligibility.json"
 CODE_FILES = S.MEASURE_FILES + tuple(f"wf/research/mxk/{f}.py" for f in ("items", "eligibility", "run"))
-ANALYSIS_FILES = ("wf/research/mxk/analyse.py",)
+ANALYSIS_FILES = ("wf/research/mxk/analyse.py", "wf/research/mx/analysis.py")      # the second: `holm`, `sig`
 
 
 def build(n_worlds: int = N_WORLDS, conds: tuple[str, ...] = CONDS) -> list[dict]:
