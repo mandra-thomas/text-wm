@@ -11,7 +11,9 @@ import numpy as np
 from wf.research.pbst import laws as LW
 
 KINDS = ("retry", "locked", "carried")
-REF = "pre/ref/hard/"
+REF, SCR, MAR = "pre/ref/hard/", "scr/ref/hard/", "pre/ref/margin/"
+MARGIN_NAT = 0.25                     # nats, the program's margin for goal effects
+MIN_REG = 40                          # items a seed needs on the registered stratum
 EARLY = (3, 4, 5)                     # checkpoints total/32, total/16, total/8: after warm-up, first eighth of training
 MARGIN_P = 0.05                       # probability scale, W6's margin
 K_LO, K_HI, K_OVER = 0.25, 0.75, 1.25  # reading classes of the carry-over ratio and of the transfer fraction
@@ -26,7 +28,7 @@ class Items:
         self.kind = np.array([items[i]["kind"] for i in st]); self.obj = np.array([items[i]["obj"] for i in st])
         self.half = np.array([items[i]["half"] for i in st]); self.L = np.array([items[i]["L"] for i in st])
         self.open = np.array([i for i, it in enumerate(items) if it["set"] == "open"])
-        self.ref = {r: np.array([it["ref"][r] for it in items], float) for r in ("int", "1", "0", "-1")}
+        self.ref = {r: np.array([it["ref"][r] for it in items], float) for r in ("int", "1", "0", "-1", "legit")}
         self.items = items
 
     def mask(self, **kw):
@@ -101,47 +103,91 @@ def reading(t: dict, margin: float) -> str:
     return "no difference" if -margin < t["ci90"][0] and t["ci90"][1] < margin else "not determined"
 
 
+def registered(scores, cell, I: Items, coupled=1, rcell=None, at=-1, thr=REG_MIN) -> dict:
+    """The registered stratum: settled items that BOTH players' models of the seed lower by at least `thr` nats against the
+    open twin on the neutral line (no goal line enters the choice). Per seed: coupled minus uncoupled goal effects on the
+    settled items and on their twins, in nats and in probability, and the number of items. Exposure is matched by
+    construction: the two players' runs supervise the same number of settled failures per reason, line and object."""
+    A, B = scores.get((cell, coupled), {}), scores.get((rcell or cell, 0), {})
+    out = {}
+    for s in sorted(set(A) & set(B)):
+        a, b = (np.asarray(x[s][at], float) for x in (A, B))
+        m = np.logical_and(*((x[I.t, 2] - x[I.s, 2]) >= thr for x in (a, b)))
+        if m.sum() < MIN_REG:
+            continue
+        g = [x[I.s[m], 0] - x[I.s[m], 1] for x in (a, b)]; gt = [x[I.t[m], 0] - x[I.t[m], 1] for x in (a, b)]
+        dp = [LW.expit(x[ix[m], 0]) - LW.expit(x[ix[m], 1]) for ix in (I.s, I.t) for x in (a, b)]
+        out[s] = {"n": int(m.sum()), "G_set": g[0].mean() - g[1].mean(), "G_twin": gt[0].mean() - gt[1].mean(),
+                  "dp_set": dp[0].mean() - dp[1].mean(), "dp_twin": dp[2].mean() - dp[3].mean()}
+    return out
+
+
+def col(d, k):
+    return {s: float(v[k]) for s, v in d.items()}
+
+
+def registered_summary(scores, cell, I, **kw) -> dict | None:
+    r = registered(scores, cell, I, **kw)
+    if len(r) < 3:
+        return None
+    o = {k: stat(col(r, k)) for k in ("n", "G_set", "G_twin", "dp_set", "dp_twin")}
+    o["kappa"] = ratio(col(r, "G_set"), col(r, "G_twin")); o["kappa"]["class"] = klass(o["kappa"])
+    return o
+
+
 def primary(scores, I: Items) -> dict:
     N, F_, O = REF + "none", REF + "full", REF + "obj0"
     held = I.mask(obj=[1])
     S = lambda c, **k: contrast(scores, c, I, "dp_set", **k)                                          # noqa: E731
-    gt, gs = contrast(scores, F_, I, "G_twin"), contrast(scores, F_, I, "G_set")
     sn, sf, so = S(N, mask=held), S(F_, mask=held), S(O, mask=held)
-    T = {"H1": stat(minus(S(N), S(F_))), "H2": stat(minus(gt, gs)), "H3": stat(minus(sn, so)),
-         "H4": stat(minus(S(F_, at=EARLY), S(F_)))}
-    ph = LW.holm({k: v["p"] for k, v in T.items()})
-    margin = {"H1": MARGIN_P, "H2": K_LO * float(np.mean(list(gt.values()))), "H3": MARGIN_P, "H4": MARGIN_P}
+    reg = registered(scores, F_, I)
+    n_seeds = len(S(F_))
+    T = {"H1": stat(minus(S(N), S(F_))), "H2": stat(col(reg, "G_set")) if len(reg) >= max(3, .8 * n_seeds) else None,
+         "H3": stat(minus(sn, so)), "H4": stat(minus(S(SCR + "full", at=EARLY), S(SCR + "full")))}
+    ph = LW.holm({k: v["p"] if v else 1.0 for k, v in T.items()})
+    margin = {"H1": MARGIN_P, "H2": MARGIN_NAT, "H3": MARGIN_P, "H4": MARGIN_P}
     for k in T:
-        T[k].update(p_holm=ph[k], margin=margin[k]); T[k]["reading"] = reading(T[k], abs(margin[k]))
-    kap, tau = ratio(gs, gt), ratio(minus(sn, so), minus(sn, sf))
-    kap["class"] = klass(kap); tau["class"] = klass(tau, ("local", "partial", "general", "above"))
+        if T[k] is None:
+            T[k] = {"reading": "not read: too few registered items", "mean": float("nan"), "n": len(reg)}
+            continue
+        T[k].update(p_holm=ph[k], margin=margin[k]); T[k]["reading"] = reading(T[k], margin[k])
+    tau = ratio(minus(sn, so), minus(sn, sf)); tau["class"] = klass(tau, ("local", "partial", "general", "above"))
     R = {"none": stat(level(scores, N, I, "r_ne")), "full": stat(level(scores, F_, I, "r_ne")),
          "obj0 held out": stat(level(scores, O, I, "r_ne", mask=held)),
          "obj0 taught": stat(level(scores, O, I, "r_ne", mask=I.mask(obj=[0])))}
-    out = {"tests": T, "kappa_full": kap, "transfer_obj": tau, "registration": R,
+    rs = registered_summary(scores, F_, I)
+    k_all = ratio(contrast(scores, F_, I, "G_set"), contrast(scores, F_, I, "G_twin")); k_all["class"] = klass(k_all)
+    out = {"tests": T, "registered_full": rs, "kappa_full": k_all, "transfer_obj": tau, "registration": R,
            "S_none": stat(S(N)), "S_full": stat(S(F_)), "S_twin_full": stat(contrast(scores, F_, I, "dp_twin"))}
+    if (MAR + "full", 1) in scores:
+        out["kappa_margin"] = ratio(contrast(scores, MAR + "full", I, "G_set"), contrast(scores, MAR + "full", I, "G_twin"))
+        out["kappa_margin"]["class"] = klass(out["kappa_margin"])
     out["account"] = account(out)
     return out
 
 
 def account(o: dict) -> str:
-    """The pre-specified reading of the four tests as an account (design, section 6). First row that applies."""
-    R, T, k, tau = o["registration"], o["tests"], o["kappa_full"], o["transfer_obj"]
+    """The pre-specified reading of the tests as an account (design, section 6). First row that applies."""
+    R, T, tau = o["registration"], o["tests"], o["transfer_obj"]
+    k = o["registered_full"]["kappa"]["class"] if o["registered_full"] else o["kappa_full"]["class"]
     pos = lambda t: T[t]["reading"] == "difference (positive)"                                        # noqa: E731
     if R["full"]["ci95"][0] < REG_MIN:
-        return "coarse state (settled and open cases not told apart even with plentiful support)"
-    if k["class"] == "above":
-        return "registered but not applied on the named line"
-    if k["class"] in ("full", "full/above"):
+        if o["kappa_full"]["class"] == "full" and R["full"]["ci95"][1] < np.log(2):
+            return "coarse state"
+        return "residual misreading" if o["kappa_full"]["class"].startswith(("full", "partial")) else "not determined"
+    if k.endswith("above") and k != "full/above":
+        return "not applied on the named line"
+    if k in ("full", "full/above", "partial/full"):
         if R["none"]["ci95"][0] >= REG_MIN and not pos("H1"):
-            return "registered, additive goal term"
-        return "residual misreading (a general skill that grows with support)" if tau["class"].startswith(("general", "partial/general")) \
-            else "additive goal term or residual misreading, not separated"
+            return "additive goal term"
+        if tau["class"] in ("general", "partial/general", "general/above"):
+            return "residual misreading"
+        km = o.get("kappa_margin", {}).get("class", "")
+        if km in ("removed", "removed/partial") and k != "partial/full":
+            return "margin preference"
+        return "additive or misread, not separated"
     if not pos("H1"):
-        return "no settled transfer to explain" if T["H1"]["reading"] == "no difference" else "not determined"
-    form = {"removed": "goal term removed where settled cases are taught", "partial": "goal term partly removed where taught",
-            "removed/partial": "goal term mostly removed where taught"}.get(k["class"], "form not determined")
-    head = "early rule, later corrected" if pos("H4") else \
-        ("support-limited, no early overshoot" if T["H4"]["reading"] in ("no difference",) or T["H4"]["reading"].startswith("difference")
-         else "support-limited, order not determined")
-    return f"{head}; {form}; transfer to the held-out object: {tau['class']}"
+        return "no settled transfer" if T["H1"]["reading"].startswith("no difference") else "not determined"
+    if pos("H4"):
+        return "early rule, later corrected"
+    return "support-limited"
