@@ -31,6 +31,8 @@ question stays open; it is not evidence of no effect.
 | OB **[fine-tuned]** | origin-bridge @ 1e72d7f, `OB_smoke_result.md` | Stopped at the smoke's competence gate. No treatment arm was trained | Nothing: it is not a null on the origin of the effect |
 | PAR | paperA-robustness @ f168121, `PAR_results_2026-12-15.md` | On RQ2's items the goal effect stays above the 0.2 standardized margin in every competent format on both measures for Llama, Mistral, Qwen3.5-9B and Qwen3-8B (provisional). Gemma-4-31B the same on yes/no only. OLMo-2: not shown in some formats. Qwen3.8-27B: not assessable | E1: not tied to one prompt format in these models; still the same items. P2: first result with a certified parser. R1: unchanged |
 | X34v2 | X34-v2-design @ 0ffed23, `X34v2_results_2026-12-15.md` | BabyAI: all four models fail the competence gate, not readable. Retail, uncertain items: Qwen3-8B +0.58 nats, hardly any change in probability; Llama-3.1-8B not determined. "Larger on uncertain than on settled items" was not confirmed. Mistral gated out, OLMo-2 without retail scores | E2, generality: one further platform read, by two models; on settled items the effect is large in Qwen3-8B and small in Llama-3.1-8B. BabyAI adds nothing either way |
+| PA67, study 6 | paperA-alfworld-validity @ 7da263b, `paperA_alfworld_validity_results_2026-12-15.md` | The goal effect replicates on 548 settled failures from fresh ALFWorld games, with histories from a script that never read the task: Qwen3-8B 6.50 nats (5.62 to 7.47), 0.10 in probability; Llama-3.1-8B 1.39 (1.14 to 1.67), 0.17. Both "supported (strong)" | **E1: the gap "new games" is closed for the two primary models** |
+| natcons, no-list arm | natural-consequence-design @ ad8ec5e | Extra settled-failing executions per episode: Qwen3-8B +0.026 (p 0.063), OLMo-2 0.000; Llama and Mistral have no reading | D rows unchanged: 24 and 30 pivotal decisions against 373 needed, so the data cannot say |
 
 **MIT, how far the negative answer goes.** The missing "selective" label is weak evidence by itself: at the house items' margin a
 truly selective method that generates text earns it in at most 3% of simulated runs, and Qwen3-8B could not have earned it there
@@ -68,6 +70,10 @@ note's fixes after its review were not reviewed again.
 opposite sign; Llama-3.1-8B +0.015 (-0.003 to 0.032). Retail, items settled by shown availability (exploratory): Qwen3-8B +5.28 nats and 0.23 in probability, on settled failures alone +2.82 and 0.059; Llama-3.1-8B +0.063 and 0.014, with the sign reversed
 on settled failures (-0.05). Against the neutral line (post hoc) there is no general pattern, so the reference must be named. Deviation X34-D8: two interim readouts computed effects before scoring was complete; the session
 records show no one opening them. The revised note was not reviewed again.
+
+**PA67, qualifiers.** (1) The games and histories are new; benchmark and prompt family are the same, and equal size with RQ2 was not tested. (2) Other models: Mistral-7B 0.95 and Qwen3.5-9B 0.95 nats, positive; OLMo-2-7B 0.17 and Qwen3.8-27B 0.10, not determined; Gemma-4-31B is
+running. (3) Against the neutral line, *both* task lines raise the main readout in the two primary models, unlike LS and PA-SB, so "mostly a penalty" holds only where it was measured. (4) Not shown to be specific to failures: success twins move too. (5) Study 7 (written predictions) is not assessable for the primary pair
+because the blind parser audit failed (agreement 0.833, 0.95 needed); it is not a null.
 
 ## 1. What the matrix says, in plain words
 
