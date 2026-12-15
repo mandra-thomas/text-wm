@@ -538,3 +538,20 @@ def test_deferred_starts_do_not_use_up_the_resume(tmp_path):
     for rows, want in (("", "1:30:00"), ("60|75:0\n60|75:0\n", "1:30:00"), ("60|75:0\n5400|3:0\n0|0:0\n", "0:58:00"), ("600|1:0\n600|3:0\n", None)):
         r = subprocess.run(["bash", "-c", f"set -euo pipefail\nsacct() {{ printf '{rows}'; }}\n{fn}\nlimit"], capture_output=True, text=True)
         assert (r.stdout.strip() or None) == want, r.stderr
+
+
+def test_preposition_sentence_follows_the_direction_of_the_effect():
+    e = lambda x, lo, hi, **k: {"est": x, "ci95": [lo, hi], "p": 0.0001, **k}  # noqa: E731
+    base = {"I*": e(0, -1, 1), "D*": e(0, -1, 1), "match": e(-1, -1.2, -.8), "cross": e(-1, -1.2, -.8), "M_J": e(0, -.1, .1)}
+    L = {**base, "M*": e(-1, -1.2, -.8), "M_H": e(-1, -1.2, -.8)}
+    r = A.reading(L, L, {"M*": 0.001, "I*": 0.9}, e(0, -1, 1), False)
+    assert r["state"] == -1 and not any("preposition" in w for w in r["words"])
+    P = {**L, "M*": e(0, -.1, .1), "match": e(0, -.1, .1), "cross": e(0, -.1, .1), "M_J": e(-1, -1.2, -.8)}      # all of it with the J lines too
+    assert any("belongs to the preposition" in w for w in A.reading(P, P, {"M*": 0.9, "I*": 0.9}, e(0, -1, 1), False)["words"])
+
+
+def test_a_compressed_model_says_that_no_direct_part_can_be_named():
+    e = lambda x, lo, hi, **k: {"est": x, "ci95": [lo, hi], "p": 0.0001, **k}  # noqa: E731
+    L = {k: e(0, -1, 1) for k in ("M*", "I*", "D*", "match", "cross", "M_H", "M_J")}
+    w = lambda c: " ".join(A.reading(L, L, {"M*": 0.9, "I*": 0.9}, e(0, -1, 1), c)["words"])  # noqa: E731
+    assert "not evidence against one" in w(True) and "however large" not in w(False)

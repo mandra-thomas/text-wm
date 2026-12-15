@@ -129,7 +129,8 @@ goal types. The state-mediated words get "with a matching change in the reported
 ## 8. What it cannot show
 
 - **Remaining limit of the state route.** Unequal pushes together with unequal penalties can imitate a state route: pushes that are larger for "in" move the matching half, penalties that are larger under "top" move the cross half. Nothing in this design separates that combination from an assumed state, and every "state-mediated" (and "reverse") reading carries this sentence.
-- **Less power for a direct part.** It needs both scales. Where the probability scale is compressed (on the practice items: Qwen3-8B and Mistral-7B) a direct part can only be reported as "log-odds only, not named", however large it is.
+- **Less power for a direct part.** It needs both scales. Where the probability scale is compressed (on the practice items: Qwen3-8B and Mistral-7B) a direct part can only be reported as "log-odds only, not named", however large it is. The report then says: in this model no direct part can be named, however large, because the probability scale is compressed; this is not evidence against one, and the log-odds-only words are not evidence for one.
+- **A direct part can be an uneven state effect.** If an assumed state acts more strongly when "in" is asked than when "on top" is asked, beyond the model's own goal-free ratio, $D^*$ is above 0 and is named as a direct part (always, in simulation, at 0.3 against 0.1).
 - Raising the named action and lowering the other one give the same $I^*$ and $D^*$; "matching push" covers both. The directional effects against the goal-free lines tell them apart.
 - The correction in $D^*$ assumes that an assumed state acts like a shown one. $D^*$ above 0 is a matching push *not explained by that model*; it may still be something other than outcome bias (repetition of the action's words together with W and H).
 - The models are incompetent at the rule. Nothing here transfers to a competent model, and MX's result for Qwen3.8-27B is not comparable number for number.
@@ -210,3 +211,6 @@ Review: `review_MXK_2026-12-15.md` (verdict NO-GO as it stood). No goal-conditio
 | m7 role of the J lines | sentence added in section 6 (the review named section 2, which is left as written) |
 | m8 answer mass | median, minimum and share below 0.9 reported (section 6) |
 | Section 10 | regenerated on real goal-free values with the review's cases |
+
+**Confirming review (of 36634ba).** The logic of all first-round fixes was confirmed with the reviewer's own generators. Applied afterwards, before the freeze: (1) the sentence that gives the goal-type effect to the preposition compared signed values and printed falsely when the effect was negative; it now compares in the direction
+of the effect; (2) the report and section 8 say outright that a probability-compressed model cannot have a direct part named and that this is evidence neither way; (3) a limit on uneven state effects was added to section 8; (4) a hanging `squeue` at the job's start counts as "deferred"; (5) the Mac script reports a launcher whose status is over an hour old.

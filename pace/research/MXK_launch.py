@@ -124,7 +124,11 @@ def control(verb, job):
 def check_start():
     """In the GPU job, before anything is loaded: 0 if it still delays no other job, else 75. No answer from Slurm counts as no."""
     for k in range(3):
-        j = jobs()
+        try:
+            j = jobs()
+        except Exception as e:                                  # squeue hanging is no answer either
+            log(f"check at start: {type(e).__name__}")
+            j = None
         if j is not None:
             ok, s = no_delay([x for x in j[0] if x[0] != MAIN], float(os.environ["MXK_LIMIT_S"]) / 60)
             log(f"check at start: {'ok' if ok else 'deferred'} ({s})")

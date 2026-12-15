@@ -16,6 +16,9 @@ same when the state is stated. "Put in" is ranked nearly perfectly (AUC 0.89 to 
 
 ## D-B. Prediction quality and planning quality come apart
 
+**Corrected the same day.** The statement below overstates the predictions. A held-out analysis (`CALPLAN_2026-12-15.md`, branch research/calibration-planning) shows that the high ranking AUCs come from telling observable situations apart (object seen here, take failed before, box checked). Within one situation the model's
+scores show no reliable positive relation to the exact probability, and a correction that uses the situation alone plans as well without the model (88% against 89% of the loss removed). The supported statement is: pooled ranking checks can be passed by recognising situations, without the graded probabilities that planning needs.
+
 **Finding.** In CL2's house, Qwen3-8B passes every ranking check (AUC 0.88 to 1.00), yet a planner using its calibrated predictions removes 32% (95% interval -5% to 57%) of the loss of a planner that ignores the history; in the two-stage families -5% and 1%. With exact predictions the same planner removes 99.8%. The error is in
 magnitudes: certain facts are treated as uncertain and open chances as too small. In one decision, small errors cost little and large ones a lot; in simulated episodes the loss is eight to eleven times that of the first decision.
 

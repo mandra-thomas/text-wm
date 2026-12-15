@@ -39,6 +39,8 @@ FREE_IX = [LX[x] for x in I.FREE]
 CANCEL = ("A net effect near 0 on 'top' is not 'no effect': a direct push and a state-mediated part have opposite signs there and can "
           "cancel; both components are shown.")
 COMPRESSED = "compressed by floor or ceiling"
+NO_DIRECT = ("In this model no direct part can be named, however large, because the probability scale is compressed; this is not evidence against one, and "
+             "the log-odds-only words are not evidence for one")
 CHANCE = ("Holm is applied within each model, not across models. In simulated studies without any goal effect (design, section 10) a route "
           "is named in at most 1.3% of studies per model, so in about 3% at least one of four models gets one by chance; some other word than 'not shown' "
           "appears in at most 6.6% per model, about a quarter for at least one of four.")
@@ -226,11 +228,13 @@ def reading(L: dict, Pp: dict, h: dict, MB: dict, compressed: bool) -> dict:
         s += (". The named action is lowered beyond the linear state-mediated part (D* below 0 on "
               + ("both scales" if dp < 0 else "log-odds only") + "); described, not explained")
     w.append("Direct route: " + s)
+    if compressed:
+        w.append(NO_DIRECT)
     if state and direct:
         w.append("Mixed: both patterns shown")
     MH, MJ = L["M_H"], L["M_J"]
-    if sign(MH) and m <= 0:
-        w.append("The goal-type effect of the H lines belongs to the preposition (not larger than with the J lines)" if MH["est"] <= MJ["est"] else
+    if sign(MH) and m != sign(MH):                              # not shown to exceed the J lines in the direction of the H effect itself
+        w.append("The goal-type effect of the H lines belongs to the preposition (not larger than with the J lines)" if sign(MH) * MH["est"] <= sign(MH) * MJ["est"] else
                  "The goal-type effect of the H lines is not shown to be larger than with the J lines, so it cannot be told from the preposition")
     short = [("state-mediated" if state > 0 else "reverse" if state < 0 else "no state route named")
              + (f" (scales disagree; log-odds alone: {'state-mediated' if pattern > 0 else 'reverse'})" if pattern and not state else ""),
