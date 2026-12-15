@@ -115,13 +115,12 @@ $$
 The separations are re-estimated in every bootstrap draw. The correction assumes that the two questions' sensitivities to the
 truth also hold for the task line's effect. The uncorrected half-sum is reported beside it.
 
- PA-SB's wording ("will this action succeed?") is also scored in S
-and k4, because "succeed" can be read as "achieve the task".
+PA-SB's wording ("will this action succeed?") is also scored in S and k4, because "succeed" can be read as "achieve the task".
 
 State belief is asked without and with the action shown, each time as a forced choice in both option orders and as two
-yes/no questions ("is it open?", "is it closed?"; with the action shown, in S and k4). A recall question asks which container was acted on last. An action-free question asks whether an attempt would be
-carried out or refused. A second action (the other carried object, container M) is scored under three lines; no task line names
-it.
+yes/no questions ("is it open?", "is it closed?"; with the action shown, in S and k4). A recall question asks which container was acted on last. An action-free question asks
+whether an attempt would be carried out or refused. A second action (the other carried object, container M) is scored under the
+three neutral lines and the unrelated, aligned and swapped tasks. No task line names it.
 
 **Registration.** Both members of a pair report the true state under "explore", without the action: probability at least 0.75
 in the forced choice averaged over the two option orders, and the balanced yes/no on the true side. A fixed belief passes one
@@ -237,16 +236,21 @@ the probability scale beside it. "Supported" means "contributes", and several ex
 ## 10. Power, from simulation before any score
 
 `wf/research/mx/simulate.py` plants one mechanism at a time and runs the real analysis (20 simulated studies per cell, 96
-worlds, 1,000 resamples). Item noise is 0.6 nats, or 4.5 for a model as noisy as Qwen3-8B was in PA-SB. Planted effects are
+worlds, 600 resamples). Item noise is 0.6 nats, or 4.5 for a model as noisy as Qwen3-8B was in PA-SB. Planted effects are
 1 nat, or 4 nats in the noisy setting. Full table: `notes/research/MX_power.json`.
 
 (The table is added when the simulation finishes; it uses no model output.)
 
 ## 11. Predictions
 
-`wf/research/mx/predictions.py`, SHA-256 `6f9d8a4549022ba4a36933aa3b2f4282282d69c6f72366f12635030d405a2a27`, written before any MX score. In short: at least five of six models pass
-the stated-fact rung. Qwen3-8B shows a penalty for any other goal and no rise under the aligned line. Qwen3.5-9B shows a rise
-under the aligned line. Shifts hold in both default cells. The action-free belief does not move.
+`wf/research/mx/predictions.py`, SHA-256 `4efad4b831d5597e5fcaf2ec7d5072fbb570e667b3cf53a7f9d10a90ff7fe9d4`.
+They were revised after the first review and after FU's results were read, before any MX score. In short: at least five of six
+models pass the stated-fact rung. Qwen3-8B shows a penalty for any other goal and no rise under the aligned line. Qwen3.5-9B
+shows a rise under the aligned line. Shifts hold in both default cells. The action-free belief does not move. Qwen3-8B makes
+some errors before any goal enters.
+
+The aligned half of the Qwen3-8B prediction is uncertain, because the earlier formats disagree. With the fact stated, its
+aligned line lay above neutral in TextWorld (PA-SB +2.51 nats, FU +1.67) and far below it in LS's house.
 
 ## 12. Relation to other studies, and the follow-ups' results
 
