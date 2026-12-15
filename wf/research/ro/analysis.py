@@ -115,6 +115,7 @@ def step_records(items: dict[str, dict], run: dict) -> list[dict]:
             rows.append({
                 "id": ch["id"], "arm": ch["arm"], "mode": ch["mode"], "h": h, "depth": s["depth"],
                 "kind": c["kind"], "strict": c["strict"], "readable": c["kind"] not in ("other", "empty"),
+                "extra_text": c["extra_text"], "hedged": c["hedged"],
                 "wellformed": PB.well_formed(c), "action": truth["action"],
                 "outcome_ok": cmp["outcome_ok"], "true_worked": bool(truth["worked"]),
                 "claimed_worked": PB.claimed_worked(c), "exact": cmp["exact"], "text_equal": cmp["text_equal"],
@@ -144,9 +145,11 @@ def auc(pos: list[float], neg: list[float]) -> float | None:
     return float((ranks[: len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
 
 
-def summarize(d: list, seed: int = C.SEED, n_boot: int = C.N_BOOT, n_flip: int = C.N_FLIP) -> dict:
+def summarize(d: list, seed: int = C.SEED, n_boot: int | None = None, n_flip: int | None = None) -> dict:
     """Mean of per-trajectory contrasts, its standardized size d_z (mean over SD), bootstrap 95% and 90% intervals of
     both (percentile, over trajectories), and the two-sided sign-flip randomization p-value."""
+    n_boot = C.N_BOOT if n_boot is None else n_boot
+    n_flip = C.N_FLIP if n_flip is None else n_flip
     x = np.asarray([v for v in d if v is not None and not (isinstance(v, float) and math.isnan(v))], dtype=float)
     n = len(x)
     if n < 2:
@@ -311,6 +314,40 @@ def acq_events(ix, ids, mode="ar", H=C.K, field="false_acq") -> dict:
             "first_event_at_own_critical_step": at_crit, "first_event_elsewhere": elsewhere}
 
 
+def acq_contrast_sensitivity(ix, ids, H=C.K) -> list[float | None]:
+    """P3's pre-specified sensitivity reading (RO-D5, review M3): imagined acquisitions counted only from replies with
+    no trailing text (the first sentence is the whole reply) and no hedge."""
+    out = []
+    for tid in ids:
+        vals = []
+        for role in ("x", "z"):
+            got = []
+            for which in ("named", "other"):
+                rows = [ix.get((tid, _arm(which, role), "ar", h)) for h in range(1, H + 1)]
+                if any(r is None for r in rows):
+                    break
+                got.append(any(r[f"false_acq_{role}"] and not r["extra_text"] and not r["hedged"] for r in rows))
+            if len(got) == 2:
+                vals.append(float(got[0]) - float(got[1]))
+        out.append(float(np.mean(vals)) if vals else None)
+    return out
+
+
+def acq_by_form(ix, ids, H=C.K) -> dict:
+    """Imagined-acquisition events (autoregressive) by the form of the reply that first made them, under the line
+    naming the object and under the other line: strict renderer text, lenient without trailing text, with trailing text."""
+    out = {w: {"strict": 0, "lenient": 0, "extra_text": 0} for w in ("named", "other")}
+    for tid in ids:
+        for role in ("x", "z"):
+            for which in ("named", "other"):
+                rows = [ix.get((tid, _arm(which, role), "ar", h)) for h in range(1, H + 1)]
+                hit = [r for r in rows if r is not None and r[f"false_acq_{role}"]]
+                if hit:
+                    r = hit[0]
+                    out[which]["strict" if r["strict"] else ("extra_text" if r["extra_text"] else "lenient")] += 1
+    return out
+
+
 def diff(a: list, b: list) -> list:
     return [None if (x is None or y is None) else x - y for x, y in zip(a, b)]
 
@@ -386,6 +423,10 @@ def secondaries_parsed(items, rows) -> dict:
     out["false_acq_by_H"] = {f"{m}:H{H}": summarize(acq_contrast(ix, ids, m, H)) for m in modes
                              for H in range(1, C.K + 1)}
     out["false_acq_events"] = {m: acq_events(ix, ids, m) for m in modes}
+    out["P3_sensitivity_no_trailing_text"] = summarize(acq_contrast_sensitivity(ix, ids))  # pre-specified (RO-D5)
+    out["P3_events_by_form"] = acq_by_form(ix, ids)
+    out["hedged_replies"] = {f"{m}:{arm}": rate([r for r in rows if r["mode"] == m and r["arm"] == arm], "hedged")
+                             for m in modes for arm in arms}
     out["false_acq_vs_neutral"] = {f"{m}:{w}": summarize(acq_contrast(ix, ids, m, arms=(w, "neutral")))
                                    for m in modes for w in ("named", "other")
                                    if any(r["arm"] == "neutral" and r["mode"] == m for r in rows)}

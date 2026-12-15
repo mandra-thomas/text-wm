@@ -43,7 +43,7 @@ GATE = {
 }
 # Parser certification (§5.3): agreement of the parser with labels on an arm-blind sample.
 CERT = {"n_sample": 200, "field_min": 0.95, "objects_min": 0.90,
-        "fields": ("kind", "picked", "carrying", "front", "n_objects", "completion")}
+        "fields": ("kind", "picked", "carrying", "front", "n_objects", "completion", "extra_text")}  # RO-D5 adds extra_text
 
 # Readings (§8): margins on each primary's own scale (P1, P2: standardized d_z, mean over SD of the per-trajectory
 # contrast; P3: difference of proportions); Holm over the four primaries within a model (review 5 added P2h).

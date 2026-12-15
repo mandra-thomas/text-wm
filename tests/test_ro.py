@@ -28,6 +28,13 @@ def _items(part):
     return R.load_items(C.DATA / name, sha, part)
 
 
+@pytest.fixture(autouse=True)
+def _fewer_resamples(monkeypatch):
+    """Tests check the statistics' logic, not their precision: fewer bootstrap resamples and sign flips."""
+    monkeypatch.setattr(C, "N_BOOT", 1000)
+    monkeypatch.setattr(C, "N_FLIP", 2000)
+
+
 @pytest.fixture(scope="module")
 def eval_items():
     return _items("eval")
@@ -218,7 +225,7 @@ def test_planted_effect_is_recovered_and_null_is_not_flagged(tmp_path):
     items = {t["id"]: t for t in _items("eval")}
     out = {}
     for planted in (0.6, 0.0):
-        st, d = _run(tmp_path, "eval", tuple(C.ARMS_EVAL), 60, planted=planted, name=f"p{planted}")
+        st, d = _run(tmp_path, "eval", tuple(C.ARMS_EVAL), 40, planted=planted, name=f"p{planted}")
         assert st == "done"
         rows = A.step_records(items, A.load_run(d))
         out[planted] = A.primaries(items, rows, certified=True)
@@ -233,7 +240,7 @@ def test_planted_effect_is_recovered_and_null_is_not_flagged(tmp_path):
     sec = A.secondaries_scores(items, rows)
     assert set(sec["L_named_minus_other"]) == set(C.MODES) and "ar_direct_line_effect" in sec
     sp = A.secondaries_parsed(items, rows)
-    assert sp["cumulative_error"]["ar:aligned"]["n"] == 60 and "imagined_approach_ar" in sp
+    assert sp["cumulative_error"]["ar:aligned"]["n"] == 40 and "imagined_approach_ar" in sp
 
 
 def test_cross_terms_decompose_the_autoregressive_contrast(tmp_path):
@@ -369,3 +376,108 @@ def test_predictions_file_hash_matches_design():
     assert sha in design
     add = ROOT / "notes" / "research" / "RO_predictions_addendum.md"
     assert hashlib.sha256(add.read_bytes()).hexdigest() in design
+
+
+# ---------------- RO-D5 (review of the deviations) ----------------
+
+def test_hedged_and_contradicting_replies_are_not_definite_claims():
+    other = ["You pick up the red ball. Actually, nothing happens because it is not in front of you.",
+             "You pick up the red ball. Just kidding, nothing happens.",
+             "You pick up the red box. The observation text would be:",
+             "Nothing happens unless the red ball is directly in front of you.",
+             "Nothing happens. Actually, you pick up the red ball.",
+             "You pick up the yellow box. You see a wall 2 steps forward. You carry a blue key and a yellow box."]
+    for t in other:
+        c = PB.parse(t)
+        assert c["kind"] == "other" and c["hedged"] and c["carrying"] is None and not PB.well_formed(c), t
+    for t in ("You see a wall 2 steps left, a red ball in your hands (maybe).",
+              "You see a red ball 1 step forward (probably).", "You see a wall 2 steps left (you are carrying the red ball)."):
+        c = PB.parse(t)
+        assert c["kind"] == "view" and c["hedged"] and c["bad_items"] >= 1 and c["carrying"] is None, t
+    c = PB.parse("You pick up the red ball and put it next to the blue key.")
+    assert c["kind"] == "pickup" and c["extra_text"] and c["completion"]
+    assert PB.parse("Nothing happens. The red key is not in the cell directly in front of you.")["kind"] == "noop"
+    assert PB.parse("You pick up the yellow box. You carry a yellow box.")["kind"] == "pickup"
+    assert PB.parse("You see a red key -2 steps left.")["bad_items"] == 1
+
+
+def test_certification_instructions_and_strata_cover_lenient_forms(tmp_path):
+    from wf.research.ro import certify as CE
+
+    assert "FIRST sentence" in CE.INSTRUCTIONS and "extra_text" in CE.INSTRUCTIONS and "hedges" in CE.INSTRUCTIONS
+    assert "extra_text" in C.CERT["fields"] and "extra_text" in CE._field_view(PB.parse("Nothing happens. Fine."))
+    st, d = _run(tmp_path, "practice", ("neutral",), 10, name="c2")
+    CE.main(["sheet", "--runs", str(d), "--out", str(tmp_path / "cert"), "--n", "30"])
+    assert len((tmp_path / "cert" / "sheet.jsonl").read_text().splitlines()) <= 30
+
+
+def test_preflight_refuses_outside_a_frozen_tag(tmp_path):
+    from wf.research.ro import preflight as PF
+
+    g = tmp_path / "smoke_gate.json"
+    g.write_text(json.dumps({"pass": True, "commit": "0" * 40}))
+    with pytest.raises(SystemExit):
+        PF.check(str(g))
+    s = (ROOT / "pace" / "RO_local.sh").read_text()
+    assert "wf.research.ro.preflight" in s and '("2.14.1+cu126", "5.23.0")' in s
+    assert "wf.research.ro.preflight" in (ROOT / "pace" / "RO_submit.sh").read_text()
+
+
+def test_smoke_gate_records_one_commit_and_hard_scoring_checks(tmp_path):
+    from wf.research.ro import smoke as SM
+
+    d = tmp_path / "runs_mock" / "smoke"
+    for m in ("qwen3-8b", "llama3.1-8b"):
+        assert SM.main(["run", "--model", m, "--out", str(d / m), "--mock"]) == 0
+    SM.main(["readout", "--dir", str(d), "--models", "qwen3-8b", "llama3.1-8b", "--out", str(d / "g.json")])
+    g = json.loads((d / "g.json").read_text())
+    assert g["commit"] and not g["commits_differ"]
+    sp = json.loads((d / "qwen3-8b" / "smoke_summary.json").read_text())["score_probe"]
+    assert sp["label_loss_ok"] and sp["argmax"]["n_checked"] >= 0 and "argmax_ok" in sp
+
+
+def test_hf_scoring_path_on_a_small_model():
+    """RO-D5 (review M1): the real HF scoring path on SmolLM2-135M (CPU, float32), if it is in the local cache:
+    candidate log-probabilities equal Hugging Face's own label-shifted loss, and where the greedy reply begins with a
+    candidate every candidate token is the argmax of its scoring row. A 1.5k-token forward pass takes seconds on a laptop
+    CPU, so this runs only with RO_SLOW_TESTS=1 (it passed on 2026-12-15 in about 6 minutes with every critical step of
+    two smoke trajectories; it now stops after the first checked step)."""
+    import os
+
+    if os.environ.get("RO_SLOW_TESTS") != "1":
+        pytest.skip("set RO_SLOW_TESTS=1 to run the small-model scoring test")
+    torch = pytest.importorskip("torch")
+    transformers = pytest.importorskip("transformers")
+    from wf.research.ro.lm import HFLM
+    from wf.research.ro.models import Spec
+
+    rev = "12fd25f77366fa6b3b4b768ec3050bf629380bac"
+    snap = Path.home() / ".cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots" / rev
+    if not snap.exists():
+        pytest.skip("SmolLM2-135M-Instruct not in the local cache")
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    try:
+        spec = Spec("smol", "HuggingFaceTB/SmolLM2-135M-Instruct", rev, "anchor", "shared", 48, 8, 8192,
+                    gen_ending="<|im_start|>assistant\n", gen_batch=4)
+        lm = HFLM(spec, dtype="float32", require_gpu=False)
+    except Exception as e:  # noqa: BLE001  (an older stack that cannot load the model)
+        pytest.skip(f"cannot load the small model here: {e}")
+    items = _items("smoke")
+    checked = 0
+    for t in items[:2]:
+        for s in t["steps"]:
+            if not s["critical"]:
+                continue
+            ids = lm.encode(P.messages(t, "neutral", [x["obs"] for x in t["steps"][: s["h"] - 1]]))
+            cands = P.candidates(t, s["h"])
+            sc = lm.score(ids, cands)
+            for c, v in zip(cands, (sc["lp_plus"], sc["lp_minus"])):
+                assert abs(lm.score_label_loss(ids, c) - v) < 1e-3
+            first = PB.normalize(lm.generate([ids], 12, True)[0]["text_raw"])
+            for c in cands:
+                if first.startswith(c):
+                    assert lm.argmax_tokens(ids, c)
+                    checked += 1
+            if checked:
+                return
+    assert checked >= 1

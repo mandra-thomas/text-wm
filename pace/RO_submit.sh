@@ -65,8 +65,14 @@ sub() {  # <stage> sbatch-args...: prints the job id and logs it
   echo "$(date '+%F %T') ${TAG} $(git -C "${CODE}" rev-parse --short HEAD) stage=${stage} sub=${SUBID} ${id} sbatch ${COMMON[*]} $*" >> "${RUNS}/jobs.txt"
   echo "${id}"
 }
-smoke_gate() {  # the smoke gate to size jobs with
-  if [[ -n "${RO_SMOKE_GATE:-}" ]]; then echo "${RO_SMOKE_GATE}"; return; fi
+smoke_gate() {  # the smoke gate to size jobs with: RO-D5 (review B1) requires it to pass the preflight for this checkout
+  local g
+  for g in ${RO_SMOKE_GATE:-$(ls -t "${RUNS}"/smoke/*/smoke_gate.json 2>/dev/null)}; do
+    if PYTHONPATH="${CODE}" "${PY}" -m wf.research.ro.preflight --gate "${g}" >/dev/null 2>&1; then echo "${g}"; return; fi
+  done
+  echo ""
+}
+smoke_gate_any() {  # the newest passed gate of any commit, for the cost table only
   local g
   for g in $(ls -t "${RUNS}"/smoke/*/smoke_gate.json 2>/dev/null); do
     if "${PY}" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))["pass"] is True else 1)' "${g}"; then echo "${g}"; return; fi
@@ -109,7 +115,7 @@ case "${STAGE}" in
     PLAN="${2:?plan}"
     [[ "${PLAN}" =~ ^(lean2|lean|minimal|preferred|expanded)$ ]] || { echo "unknown plan ${PLAN}"; exit 1; }
     guard "main-${PLAN}"
-    [[ -n "$(smoke_gate)" ]] || { echo "no passed smoke gate under ${RUNS}/smoke: refused"; exit 1; }
+    [[ -n "$(smoke_gate)" ]] || { echo "no smoke gate passes the preflight for this checkout (python -m wf.research.ro.preflight): refused"; exit 1; }
     RUN_NAME="${RO_RUN:-main-${PLAN}}"
     read -r -a PM < <(PYTHONPATH="${CODE}" "${PY}" -c 'import sys; from wf.research.ro import config as C; print(" ".join(C.PLANS[sys.argv[1]]["models"]))' "${PLAN}")
     A=(); S=(); for m in "${PM[@]}"; do case " ${ANCHORS} " in *" ${m} "*) A+=("${m}") ;; *) S+=("${m}") ;; esac; done
@@ -139,7 +145,7 @@ case "${STAGE}" in
       sub "${STAGE}-${PLAN}" -p ice-cpu -t 0:30:00 --mem=16G --job-name="RO-${STAGE}" "${dep[@]}" \
       "${CODE}/pace/RO_cpu.sbatch" ;;
   cost)
-    g=$(smoke_gate); [[ -n "${g}" ]] || { echo "no passed smoke gate"; exit 1; }
+    g=$(smoke_gate_any); [[ -n "${g}" ]] || { echo "no passed smoke gate"; exit 1; }
     PYTHONPATH="${CODE}" "${PY}" -m wf.research.ro.cost --smoke-gate "${g}" ;;
   *) echo "unknown stage ${STAGE}"; exit 1 ;;
 esac

@@ -1,7 +1,8 @@
 # RO: multistep predictive rollouts with fixed future actions (design, 2026-12-15)
 
-**Status. NOT frozen. Nothing has run on a GPU.** No model output of any kind (generation, score, gate value, smoke
-timing) existed when this note was written or revised. Revision 2 (same day) answers one independent review
+**Status. NOT frozen. No practice or evaluation output of any model exists.** Two contrast-blind smokes have run (neutral
+line, smoke partition only; §15 and `RO_deviations.md`); deviations RO-D1 to RO-D5 followed them. No other model output
+existed when this note was written or revised. Revision 2 (same day) answers one independent review
 (`review_rollout_2026-12-14.md`, saved verbatim; responses in §14): every blocking and major finding is fixed. The reference trajectories were built on the CPU, and the pipeline was
 checked end to end with a synthetic mock model whose outputs never leave temporary folders. Labelled exploratory until
 the owner decides otherwise; the four primaries per model (§8) are pre-specified with hashed predictions (§11) so that
@@ -447,6 +448,7 @@ the smoke, and the lean plan exists for the case where the minimal plan does not
 
 | Plan | Models | Evaluation trajectories | Neutral line | Practice |
 |---|---|---|---|---|
+| lean2 (RO-D4) | Qwen3-8B and Llama-3.1-8B (first two in roster order) | 150 | teacher-forced only | 60 |
 | lean | the four anchors | 200 | teacher-forced only | 60 |
 | minimal | the four anchors | 200 | all three modes | 60 |
 | preferred | the four anchors and Qwen3.5-9B | 300 | all three modes | 60 |
@@ -539,7 +541,7 @@ On the laptop: tag the reviewed commit, for example `research-RO-smoke-2026-12-1
 
 ```text
 T=research-RO-smoke-2026-12-15
-git clone --quiet --branch "$T" --depth 1 <repository URL> /storage/ice1/2/1/gmat3/research/RO/exec/$T
+git clone --quiet --branch "$T" <repository URL> /storage/ice1/2/1/gmat3/research/RO/exec/$T   # full history (preflight)
 /storage/ice1/2/1/gmat3/research/RO/exec/$T/pace/RO_submit.sh smoke     # one GPU job (0:18) + its CPU readout
 # after both end:
 cat /storage/ice1/2/1/gmat3/research/RO/runs/smoke/$T/smoke_gate.json
@@ -633,6 +635,11 @@ The runner keeps the ICE rules:
 - the evaluation runs in seed-order blocks;
 - the competence gate is written before any evaluation prompt;
 - the readout holds P3 and the parsed secondaries until the parser certification passes.
+
+RO-D5 enforces the order below: `python -m wf.research.ro.preflight` (run by `RO_local.sh main` and by
+`RO_submit.sh`) refuses a main run unless the checkout is at a design-frozen tag, the smoke gate passed for a commit
+from which only `notes/` changed, and the smoke's parser certification passed. The smoke's hard scoring checks are now
+the label-loss identity and the greedy-argmax check (RO-D5, M1).
 
 The order of work is:
 1. `pace/RO_local.sh smoke` (neutral line only; check `smoke_gate.json`).

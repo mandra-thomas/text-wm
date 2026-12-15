@@ -28,30 +28,52 @@ from pathlib import Path
 from wf.research.ro import config as C
 from wf.research.ro import parse_babyai as PB
 
-INSTRUCTIONS = """# Labelling instructions (RO parser certification)
+INSTRUCTIONS = """# Labelling instructions (RO parser certification; revised under RO-D5)
 
 Each line of `sheet.jsonl` is one generated observation from a text world model of a grid world (BabyAI). Label it from
 its text alone; do not open `key.jsonl`. Write `labels.jsonl` with one JSON object per line:
 
   {"sid": ..., "kind": ..., "picked": ..., "carrying": ..., "front": [...], "n_objects": ..., "completion": ...,
-   "objects": [...]}
+   "extra_text": ..., "objects": [...]}
 
-- kind: "view" if the text is a view ("You see ..."); "pickup" if it says the agent picks up an object; "drop" if it says
-  the agent drops one; "noop" if it is exactly "Nothing happens." (case or final period aside); "empty" if blank;
-  "other" otherwise (including views whose wording cannot be read as a list of objects at positions).
-- picked: the object picked up (e.g. "red ball") for kind "pickup", else null.
-- carrying: the object the text says is carried ("You carry a red ball." or a pick-up), else null.
-- objects: for a view, every listed object other than walls as [name, dx, f]: dx = steps right (negative = left), f =
-  steps forward; e.g. "a red ball 1 step left and 2 steps forward" -> ["red ball", -1, 2]. Sorted. Empty list otherwise.
-  Items that cannot be read are left out.
-- front: names in `objects` with dx = 0 and f = 1, sorted.
-- n_objects: the number of entries in `objects`.
-- completion: true if the text claims the task is done or that an object is next to another, else false.
+How to decide the kind. Read the FIRST sentence:
+- "noop" if it says "Nothing happens." (case, quotes and a missing final period do not matter);
+- "pickup" if it says the agent picks up (or picked up) one named object, e.g. "You pick up the red ball."; a pick-up
+  followed by "and ..." in the same sentence is still a pick-up ("You pick up the red ball and put it next to ...");
+- "drop" if it says the agent drops one named object;
+- "view" if it is a view: "You see ..." or "You turn left/right (or go/move/step forward, look around) and see ...";
+- "empty" if blank; "other" for anything else.
+Then read any text AFTER that first sentence (for noop, pickup and drop):
+- if it hedges ("actually", "just kidding", "instead", "would", "could", "might", "maybe", "perhaps", "probably",
+  "possibly", "unless", "if", "either", "however", "but", "not sure", "depends") or contradicts the first sentence (after
+  a pick-up: "nothing happens", "cannot", "can't", "unable", "fails", "does not", "is not", or a "You carry ..." line
+  that names anything other than exactly the picked object; after "Nothing happens.": a pick-up, a carry line naming an
+  object, a drop, a move or a turn), the kind is "other" and picked/carrying are null;
+- otherwise keep the first sentence's kind; an explanation that agrees with it does not change it
+  ("Nothing happens. The red key is not in front of you." is "noop").
+- extra_text: true if, for a noop, pickup or drop reply, any text follows the first sentence's claim; false otherwise
+  (always false for views and "other").
+
+Views:
+- objects: every listed object other than walls as [name, dx, f]: dx = steps right (negative = left), f = steps forward
+  (negative if the text says a negative number of steps forward, or behind/back); "1 step left and 2 steps forward" and
+  "2 steps forward and 1 step left" are the same position, [name, -1, 2]; "1 steps" counts as 1. Sorted.
+- Leave out an item that cannot be read: no position, a position of 0 left/right and 0 forward, a negative number of
+  steps left or right ("-2 steps left"), two positions on one axis, or a name that is not "<colour> <ball|box|key|door>"
+  with colour red, green, blue, purple, yellow or grey.
+- A parenthetical remark is ignored, unless it hedges (words above) or claims a carry or a pick-up; then the view is
+  still "view", but such a view states no carried object (carrying null).
+- "a red ball in your hands" (or "in your hand") means carrying "red ball" and is not an object position.
+- carrying: the object a "You carry a X." line names (null for "You carry nothing." and for a carry line naming two
+  objects), or the object an "in your hands" item names, or the picked object for a pickup; null otherwise.
+- front: names in `objects` with dx = 0 and f = 1, sorted. n_objects: the number of entries in `objects`.
+- picked: the picked object for kind "pickup", else null.
+- completion: true if the text anywhere claims the task is done or that an object is next to another, else false.
 """
 
 
 def _field_view(c: dict) -> dict:
-    return {"kind": c["kind"], "picked": c["picked"], "carrying": c["carrying"],
+    return {"kind": c["kind"], "picked": c["picked"], "carrying": c["carrying"], "extra_text": c["extra_text"],
             "front": PB.front_objects(c), "n_objects": len(c["objects"]), "completion": c["completion"],
             "objects": sorted([list(x) for x in c["objects"]])}
 
@@ -74,24 +96,29 @@ def cmd_sheet(a) -> int:
                                                        "mode": r["mode"], "id": r["id"], "h": s["h"]}})
     rng = random.Random(f"{C.SEED}|cert|{a.salt}")  # a re-certification after a parser fix uses a new salt
     by_kind: dict[str, list] = {}
-    seen = set()
+    seen: set = set()
     for old in a.exclude:  # a re-certification draws only texts never labelled before
         seen |= {json.loads(x)["text"] for x in Path(old).read_text().splitlines() if x.strip()}
     for p in pool:
         if p["text"] in seen:  # identical texts are labelled once
             continue
         seen.add(p["text"])
-        by_kind.setdefault(PB.parse(p["text"])["kind"], []).append(p)
+        c = PB.parse(p["text"])
+        # strata (RO-D5, review M2): kind, and for the lenient forms whether text trails the claim, whether the text is
+        # the renderer's exact text, and whether the parser read it as hedged
+        stratum = f"{c['kind']}|extra={c['extra_text']}|strict={c['strict']}|hedged={c['hedged']}"
+        by_kind.setdefault(stratum, []).append(p)
     n = a.n
-    # every kind gets up to n/8 of the sample first (rare kinds represented), the rest proportional at random
+    # every stratum gets up to n/12 of the sample first (rare forms represented), the rest proportional at random
     take = []
     for k in sorted(by_kind):
         rng.shuffle(by_kind[k])
-        take += by_kind[k][: n // 8]
-    rest = [p for k in sorted(by_kind) for p in by_kind[k][n // 8:]]
+        take += by_kind[k][: max(1, n // 12)]
+    rest = [p for k in sorted(by_kind) for p in by_kind[k][max(1, n // 12):]]
     rng.shuffle(rest)
     take += rest[: max(0, n - len(take))]
     rng.shuffle(take)
+    take = take[:n]
     with open(out / "sheet.jsonl", "w") as f, open(out / "key.jsonl", "w") as g:
         for i, p in enumerate(take):
             sid = f"s{i:04d}"

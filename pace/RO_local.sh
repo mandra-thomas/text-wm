@@ -15,7 +15,7 @@ TAG=$(git -C "${CODE}" describe --exact-match --tags HEAD 2>/dev/null) || { echo
 RUNS="${RO_RUNS:?set RO_RUNS}"; PY="${PY:?set PY}"
 case "${RUNS}" in "${CODE}"*) echo "RO_RUNS must lie outside the code folder"; exit 1 ;; esac
 export PYTHONPATH="${CODE}" PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}" TOKENIZERS_PARALLELISM=false
-"${PY}" -c 'import torch, transformers; v=(torch.__version__, transformers.__version__); print("stack", v); assert v[1] == "5.23.0", v'
+"${PY}" -c 'import torch, transformers; v=(torch.__version__, transformers.__version__); print("stack", v); assert v == ("2.14.1+cu126", "5.23.0"), v'
 mkdir -p "${RUNS}/logs"
 STAGE="${1:?stage}"
 STOP=$(( $(date +%s) + ${RO_HOURS:-12} * 3600 ))
@@ -29,14 +29,22 @@ case "${STAGE}" in
     "${PY}" -m wf.research.ro.smoke readout --dir "${RUNS}/smoke/${TAG}" \
       --models qwen3-8b llama3.1-8b mistral-7b-v0.3 olmo2-7b-instruct --out "${RUNS}/smoke/${TAG}/smoke_gate.json" ;;
   main)
-    [[ "${TAG}" =~ ^research-RO-(design-frozen|deviation)- ]] || { echo "main needs a design-frozen or deviation tag"; exit 1; }
+    # RO-D5 (review B1): a design-frozen tag only, a passed smoke gate for this code and a passed smoke certification
+    [[ "${TAG}" =~ ^research-RO-design-frozen- ]] || { echo "main needs a research-RO-design-frozen- tag"; exit 1; }
     PLAN="${2:?plan}"
+    "${PY}" -m wf.research.ro.preflight --gate "${RO_SMOKE_GATE:?set RO_SMOKE_GATE to the smoke_gate.json of the smoke commit}"
+    rc=0
     for m in $("${PY}" -c 'import sys; from wf.research.ro import config as C; print(" ".join(C.PLANS[sys.argv[1]]["models"]))' "${PLAN}"); do
       # every model reads the HF cache offline; stronger models' snapshots are fetched and verified beforehand with
       # python -m wf.research.ro.weights --model TAG --cache "$HF_HUB_CACHE" --out RECORD.json
+      # a model stopped by the time guard (exit 3) does not stop the loop (review m6); rerun the stage to resume it
+      r=0
       "${PY}" -m wf.research.ro.job --model "${m}" --plan "${PLAN}" --run "${RUNS}/main-${PLAN}" --stop-at "${STOP}" \
-        2>&1 | tee -a "${RUNS}/logs/local.log"
-    done ;;
+        > >(tee -a "${RUNS}/logs/local.log") 2>&1 || r=$?
+      echo "=== ${m} exit ${r} ===" | tee -a "${RUNS}/logs/local.log"
+      (( r == 0 )) || rc=${r}
+    done
+    exit "${rc}" ;;
   sheet)
     PLAN="${2:?plan}"; R="${RUNS}/main-${PLAN}"
     "${PY}" -m wf.research.ro.certify sheet --runs "${R}"/practice/* "${R}"/eval/* --out "${R}/cert" ;;

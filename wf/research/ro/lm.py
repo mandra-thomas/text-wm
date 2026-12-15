@@ -85,11 +85,18 @@ class MockLM:
         s = self.score(ids, (cand, cand))
         return s["lp_minus"] if cand == "Nothing happens." else s["lp_plus"]
 
+    def score_label_loss(self, ids: list[int], cand: str) -> float:
+        return self.score_alone(ids, cand)
+
+    def argmax_tokens(self, ids: list[int], cand: str) -> bool:
+        return True
+
 
 class HFLM:
     synthetic = False
 
-    def __init__(self, spec, batch: int | None = None):
+    def __init__(self, spec, batch: int | None = None, dtype: str = "bfloat16", require_gpu: bool = True):
+        """dtype and require_gpu exist for the CPU test on a small model (tests/test_ro.py); jobs use the defaults."""
         import re as _re
 
         import torch
@@ -102,12 +109,14 @@ class HFLM:
         cls = transformers.AutoModelForCausalLM if spec.model_class == "causal" else \
             transformers.AutoModelForImageTextToText
         t0 = time.time()
-        kw = {"dtype" if int(transformers.__version__.split(".")[0]) >= 5 else "torch_dtype": torch.bfloat16}
-        model, info = cls.from_pretrained(spec.hf_id, revision=spec.revision, device_map="auto", trust_remote_code=True,
+        kw = {"dtype" if int(transformers.__version__.split(".")[0]) >= 5 else "torch_dtype": getattr(torch, dtype)}
+        model, info = cls.from_pretrained(spec.hf_id, revision=spec.revision,
+                                          device_map="auto" if require_gpu else "cpu", trust_remote_code=True,
                                           output_loading_info=True, attn_implementation="sdpa", **kw)
         pat = _re.compile(spec.unexpected_keys_allowed) if spec.unexpected_keys_allowed else None
         unexpected = [k for k in (info.get("unexpected_keys") or []) if pat is None or not pat.search(k)]
-        off_gpu = sorted(k for k, v in (getattr(model, "hf_device_map", None) or {}).items() if str(v) in ("cpu", "disk"))
+        off_gpu = sorted(k for k, v in (getattr(model, "hf_device_map", None) or {}).items()
+                         if str(v) in ("cpu", "disk") and require_gpu)
         problems = ([f"missing: {k}" for k in sorted(info.get("missing_keys") or [])]
                     + [f"mismatched: {k}" for k in (info.get("mismatched_keys") or [])]
                     + [f"unexpected: {k}" for k in sorted(unexpected)] + [f"off the GPU: {k}" for k in off_gpu])
@@ -221,14 +230,35 @@ class HFLM:
             raise ValueError(f"{self.tag}: non-finite candidate log-probability")
         return {"lp_plus": tot[0], "lp_minus": tot[1], "n_plus": n[0], "n_minus": n[1], "L": tot[0] - tot[1]}
 
-    def _candidate_logprob(self, ids: list[int], cand: str) -> tuple[float, int]:
+    def _rows(self, ids: list[int], cand: str):
+        """The candidate's ids and the logit rows (float32) at the positions that predict them."""
         torch = self.torch
         cid = self.tok(cand, add_special_tokens=False)["input_ids"]
         with torch.no_grad():
             logits = self.model(input_ids=torch.tensor([ids + cid], device=self.device)).logits[0]
-        rows = logits[len(ids) - 1: len(ids) - 1 + len(cid)].float()  # the positions that predict the candidate
-        lp = torch.log_softmax(rows, dim=-1)
+        return cid, logits[len(ids) - 1: len(ids) - 1 + len(cid)].float()
+
+    def _candidate_logprob(self, ids: list[int], cand: str) -> tuple[float, int]:
+        cid, rows = self._rows(ids, cand)
+        lp = self.torch.log_softmax(rows, dim=-1)
         return float(sum(lp[k, cid[k]].item() for k in range(len(cid)))), len(cid)
+
+    def score_label_loss(self, ids: list[int], cand: str) -> float:
+        """RO-D5 check 1 (review M1): the candidate's log-probability through Hugging Face's own label-shifted loss
+        (prompt positions masked with -100); must equal _candidate_logprob within 1e-3 nats."""
+        torch = self.torch
+        cid = self.tok(cand, add_special_tokens=False)["input_ids"]
+        x = torch.tensor([ids + cid], device=self.device)
+        labels = torch.tensor([[-100] * len(ids) + cid], device=self.device)
+        with torch.no_grad():
+            loss = self.model(input_ids=x, labels=labels).loss
+        return float(-loss.float().item() * len(cid))
+
+    def argmax_tokens(self, ids: list[int], cand: str) -> bool:
+        """RO-D5 check 2 (review M1): is every candidate token the argmax of its scoring row? Used where the model's
+        own greedy reply begins with the candidate, so a wrong prompt/candidate boundary shows up as a mismatch."""
+        cid, rows = self._rows(ids, cand)
+        return all(int(rows[k].argmax().item()) == cid[k] for k in range(len(cid)))
 
 
 def _hf_score_alone(self, ids: list[int], cand: str) -> float:

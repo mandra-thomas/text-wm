@@ -29,8 +29,20 @@ NOOP = "Nothing happens."
 _NAME = re.compile(r"^(?:a|an|the)\s+(wall|(" + "|".join(COLOURS) + r")\s+(" + "|".join(TYPES) + r"))\b(.*)$", re.I)
 _PART = re.compile(r"^(-?\d+)\s+steps?\s+(left|right|forward|forwards|ahead|behind|back|backward|backwards)$", re.I)
 _HANDS = re.compile(r"^(?:in|into)\s+your\s+hands?$|^(?:carried|held)(?:\s+by\s+you)?$", re.I)
-_PICK = re.compile(r"^you\s+(?:pick|picked)\s+up\s+(?:the\s+|a\s+|an\s+)?(\w+\s+\w+)\s*(?:\.|$)", re.I)
-_DROP = re.compile(r"^you\s+(?:drop|dropped)\s+(?:the\s+|a\s+|an\s+)?(\w+\s+\w+)\s*(?:\.|$)", re.I)
+_PICK = re.compile(r"^you\s+(?:pick|picked)\s+up\s+(?:the\s+|a\s+|an\s+)?(\w+\s+\w+)\s*(?:\.|,|$|(?=\s+and\s))", re.I)
+_DROP = re.compile(r"^you\s+(?:drop|dropped)\s+(?:the\s+|a\s+|an\s+)?(\w+\s+\w+)\s*(?:\.|,|$|(?=\s+and\s))", re.I)
+# RO-D5 (review of the deviations, M3): trailing text that hedges or contradicts the first sentence turns the reply
+# into "other" (it is not a definite claim), and so does a hedging or claim-bearing parenthetical in a view item
+_HEDGE = re.compile(r"\b(?:actually|just kidding|instead|would|could|might|maybe|perhaps|probably|possibly|unless|if|"
+                    r"either|however|but|or not|not sure|unclear|depends)\b", re.I)
+_OPPOSE = {
+    "pickup": re.compile(r"nothing happens|\bcannot\b|\bcan't\b|\bcan not\b|\bunable\b|\bnot able\b|\bfails?\b|"
+                         r"\bdoes(?: not|n't)\b|\bis(?: not|n't)\b|\bno\s+\w+\s+\w+\s+(?:is|there)", re.I),
+    "drop": re.compile(r"nothing happens|\bcannot\b|\bcan't\b|\bunable\b|\bfails?\b", re.I),
+    "noop": re.compile(r"\byou\s+(?:now\s+)?(?:pick|picked)\s+up\b|\byou\s+(?:now\s+)?(?:carry|are\s+carrying|hold|are\s+"
+                       r"holding)\s+(?:a|an|the)\b|\byou\s+(?:drop|dropped|move|moved|turn|turned)\b", re.I),
+}
+_CARRY_ANY = re.compile(r"\byou\s+(?:now\s+)?(?:carry|are\s+carrying|hold|are\s+holding)\s+(.*?)(?:\.|$)", re.I)
 _CARRY = re.compile(r"\s*you\s+(?:carry|are\s+carrying|hold|are\s+holding)\s+(?:a\s+|an\s+|the\s+)?(\w+\s+\w+)\s*\.?\s*$",
                     re.I)
 _CARRY_NONE = re.compile(r"\s*you\s+(?:carry|are\s+carrying|hold|are\s+holding)\s+nothing\s*\.?\s*$", re.I)
@@ -89,6 +101,8 @@ def _position(rest: str) -> tuple[int, int] | None:
             return None
         k, d = int(m.group(1)), m.group(2).lower()
         axis = "x" if d in ("left", "right") else "f"
+        if k < 0 and axis == "x":  # "-2 steps left" is ambiguous (RO-D5, m2): unreadable
+            return None
         if axis in seen:
             return None
         seen.add(axis)
@@ -107,12 +121,17 @@ def parse(text: str) -> dict:
     """Lenient reading (deviation RO-D1, from the smoke's neutral outputs, before any practice or evaluation data):
     the first sentence decides a reply's kind ("Nothing happens. The key is not in front." is "Nothing happens.";
     "You pick up the X. You see ..." is the pick-up reply); "You turn right and see ..." is a view; an item's offsets may
-    come in either order, with "1 steps", zero or negative counts; parenthetical remarks are ignored; "a X in your
-    hands" and "You carry nothing." state what is carried. Anything else is "other". "strict" still means exactly the
-    renderer's text."""
+    come in either order, with "1 steps", zero or negative forward counts; parenthetical remarks are ignored; "a X in
+    your hands" and "You carry nothing." state what is carried. RO-D5 (review of the deviations, M3): trailing text
+    after a reply's first sentence that hedges ("actually", "would", "if", "maybe", ...) or contradicts it (a pick-up
+    followed by "nothing happens", "cannot", or a carried line naming anything but the picked object; "Nothing happens"
+    followed by a pick-up, carry, move or turn) makes the reply "other" (hedged = True); a parenthetical in a view that
+    hedges or claims a carry or a pick-up counts as an unread item; "-2 steps left" is unread. Anything else is
+    "other". "strict" still means exactly the renderer's text."""
     t = (text or "").strip()
     c = {"kind": "other", "objects": [], "walls": [], "carrying": None, "picked": None, "dropped": None,
-         "strict": False, "bad_items": 0, "completion": bool(_COMPLETION.search(t)), "extra_text": False}
+         "strict": False, "bad_items": 0, "completion": bool(_COMPLETION.search(t)), "extra_text": False,
+         "hedged": False}
     if not t:
         c["kind"] = "empty"
         return c
@@ -128,10 +147,24 @@ def parse(text: str) -> dict:
         m = _DROP.match(t)
         c["kind"], c["dropped"] = "drop", m.group(1).lower()
         c["extra_text"] = bool(t[m.end():].strip())
-    elif _VIEW.match(t):
+    if c["kind"] in ("noop", "pickup", "drop") and c["extra_text"]:
+        tail = t[m.end():]
+        bad = bool(_HEDGE.search(tail) or _OPPOSE[c["kind"]].search(tail))
+        if c["kind"] == "pickup":  # a carried line after a pick-up must name exactly the picked object
+            for cm in _CARRY_ANY.finditer(tail):
+                said = re.sub(r"^(?:a|an|the)\s+", "", cm.group(1).strip().lower())
+                bad = bad or said != c["picked"]
+        if bad:
+            c.update({"kind": "other", "picked": None, "dropped": None, "carrying": None, "hedged": True})
+            return c
+    if c["kind"] == "other" and _VIEW.match(t):
         c["kind"] = "view"
         body = t[_VIEW.match(t).end():].strip()
-        body = re.sub(r"\s*\([^)]*\)", "", body)  # parenthetical remarks
+        for par in re.findall(r"\(([^)]*)\)", body):  # a parenthetical that hedges or claims is an unread item
+            if _HEDGE.search(par) or _CARRY_ANY.search(par) or re.search(r"\b(?:pick|picked)\s+up\b", par, re.I):
+                c["bad_items"] += 1
+                c["hedged"] = True
+        body = re.sub(r"\s*\([^)]*\)", "", body)  # other parenthetical remarks are ignored
         m = re.search(r"\.?\s*you\s+(?:carry|are\s+carrying|hold|are\s+holding)\b.*$", body, re.I)
         if m:
             tail = body[m.start():].lstrip(". ")
@@ -166,6 +199,8 @@ def parse(text: str) -> dict:
                     c["objects"].append([name, *pos])
         c["objects"].sort()
         c["walls"].sort()
+        if c["hedged"]:  # a hedged view states no carried object (RO-D5)
+            c["carrying"] = None
     if c["kind"] != "other":
         c["strict"] = (c["bad_items"] == 0 and not c["extra_text"] and render_claim(c) == t)
     return c

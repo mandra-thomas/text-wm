@@ -105,3 +105,95 @@ Making generation batch-invariant would mean generating one prompt at a time, ro
 cost. I do not propose it under the present budget. If the owner wants rollouts reproducible to the token, the option
 is to set the generation batch to 1, with costs scaled accordingly. That would be a pre-data deviation, and it is not
 applied.
+
+## Smoke at the first deviation tag (2026-12-15)
+
+The smoke at `research-RO-deviation-2026-12-15-D1` (44a40b2) ran as job 7756430 on an L40S in 486 s, and its gate
+passed:
+- the self-check deviation was 0.0 for all four anchors;
+- "readable" was 1.0 in every mode;
+- the share of generations usable as history was about 0.96 to 1.0, except OLMo autoregressive at 0.67;
+- lean2 was measured at 3.14 GPU-h.
+
+The coordinator's record is
+`/storage/ice1/2/1/gmat3/research/RO/runs/smoke/research-RO-deviation-2026-12-15-D1/smoke_gate.json`.
+
+An independent review of RO-D1 to RO-D4 (`review_RO_deviations_2026-12-15.md`, saved verbatim) found the code changes
+mostly sound but judged a main run at that tag "not ready". RO-D5 answers it. No practice or evaluation output of any
+model exists, and none was produced for this deviation.
+
+## RO-D5: answers to the review of the deviations (2026-12-15)
+
+**B1 (pre-main steps not enforced).** New `wf/research/ro/preflight.py`. A main run starts only if all of these hold:
+- the checkout is exactly at a `research-RO-design-frozen-*` tag, with a clean tree that includes untracked files;
+- the given smoke gate passed and records one code commit (the smoke readout now writes `commit`);
+- that commit is an ancestor of the frozen commit, and everything changed since then lies under `notes/` (any code
+  change needs a new smoke);
+- the smoke's parser certification (`<gate folder>/cert/cert.json`) passed.
+
+How each runner applies this:
+- `pace/RO_local.sh main` requires `RO_SMOKE_GATE` and runs the preflight.
+- `pace/RO_submit.sh` picks only a gate that passes the preflight for its own checkout (the cost table still reads the
+  newest passed gate of any commit).
+- The clone used for a main run must hold history back to the smoke commit, so it cannot be a `--depth 1` clone.
+
+The D1 smoke's gate predates the `commit` field and its code differs, so it cannot open a main run. The next smoke
+must be run at the RO-D5 tag.
+
+**M1 (the self-check became vacuous).** Two hard smoke checks that read the real scoring path differently:
+- **Label-loss identity:** the candidate log-probability through Hugging Face's own label-shifted loss must agree within
+  $10^{-3}$ nats.
+- **Greedy argmax:** at up to 8 smoke critical steps, the model's own greedy reply is generated one prompt at a time, so
+  batch composition cannot flip a near tie. Where that reply begins with a candidate, every candidate token must be the
+  argmax of its scoring row. There is no tolerance, and at least one step must be checked.
+
+The reproducibility self-check stays and is described as what it now is. A CPU test runs both checks on
+SmolLM2-135M-Instruct when it is in the local cache. Mistral's joint text-plus-candidate tokenization differs from
+tokenizing the candidate alone. This is legitimate, because the template renders replies after "[/INST] ". No
+"joint equals concatenation" check is added. `HFLM` gained `dtype` and `require_gpu` arguments for the CPU test only;
+jobs use the defaults.
+
+**M2 (certification instructions did not match the parser).**
+- The labelling instructions are rewritten: the first-sentence rule, the hedge and contradiction rule, the accepted
+  item forms and the unreadable ones, and how to label each.
+- A field `extra_text` is labelled and certified (it is added to `CERT["fields"]`).
+- The sheet is stratified by kind × trailing text × strict × hedged, so rare lenient forms are drawn.
+
+**M3 (hedged or retracted replies read as definite).** The trailing-text rule is now:
+- **Pick-up or drop replies** become "other" (hedged), with no claim kept, when the text after the first sentence
+  hedges ("actually", "would", "if", "maybe", …) or contradicts it ("nothing happens", "cannot", "is not", or a carried
+  line naming anything but the picked object).
+- **"Nothing happens." replies** become "other" in the same way, but the contradicting forms are different: a
+  following pick-up, carry, drop, move or turn.
+- **Views:** a parenthetical that hedges or claims a carry or pick-up counts as an unread item, and the view then
+  states no carried object.
+- **"You pick up the X and …"** is now a pick-up with trailing text, so a goal-shaped compound reply still counts as an
+  acquisition claim.
+
+Step records now store `extra_text` and `hedged`. The parsed secondaries add a pre-specified P3 sensitivity reading
+that counts only replies with no trailing text and no hedge. They also add P3 events by form (strict, lenient, with
+trailing text) under each line, and hedged-reply rates by line and mode.
+
+**Minor findings.**
+- **m1:** D1 enters P1, P2 and P2h only through the gate (which models are read). Histories are the raw first line,
+  not the parse. With D1, a reply such as "You pick up the red box. The observation text would be:" counted as usable;
+  under D5 it does not.
+- **m2:** Forms accepted by anticipation and never seen in the smoke: hold/holding/held/carried, into your hands,
+  ahead/behind/back/backwards/forwards, and move/step forward or look around and see. The quoted "Nothing happens."
+  was seen twice. "-2 steps left" is now unreadable.
+- **m3:** A two-object carried line is an unread item in a view and a contradiction after a pick-up.
+- **m4:** Scores rest on bf16 logits; Qwen's stored L values are multiples of 0.25. This rounding, about one or two
+  bf16 ulps at logits of magnitude 32 to 128, is a known noise floor that differs across GPU classes. It is small
+  against the spread of L.
+- **m5:** Lean2 picks the first two anchors in roster order. This rule predates the smoke, and no goal line was
+  rendered, so the choice cannot depend on the contrast. It was adopted after the smoke, and it coincides with the two
+  models best formed under the old parser. It is not the cheapest pair: Mistral's lean cost of 2.09 GPU-h at n = 200
+  is below Qwen's 2.17. P3 power at n = 150 is 0.54 and 0.76 at a 5% base rate plus 5 points (Holm's strictest step,
+  then alpha), and 0.35 and 0.56 at a 10% base rate. "No difference" for P3 is nearly unattainable (0.24 at a 5% base
+  rate). Under no effect, P1, P2 and P2h read "not determined" about 41% of the time. Because n_eval = 150 =
+  MIN_PREFIX, a lean2 run cut short is not assessable. The hashed predictions were written for four anchors at
+  n ≥ 200, so their calibration under lean2 is not comparable like for like.
+- **m6:** `RO_local.sh` now asserts torch 2.14.1+cu126 as well. A model stopped by the time guard no longer ends the
+  loop.
+- **m7:** The smoke's per-score cost now counts each extra check as one pair unit.
+- **m8:** No change.

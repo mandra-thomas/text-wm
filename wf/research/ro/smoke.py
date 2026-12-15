@@ -64,25 +64,51 @@ def cmd_run(a) -> int:
     if status == "stopped":
         summary["errors"].append("rollouts stopped by the time guard")
     save()
-    # (1) scoring self-check (review 12): the pair score against each candidate scored again alone; since RO-D2 both
-    # are unpadded single-sequence passes, so this checks that scoring is reproducible (same prompt, same score)
+    # (1) scoring checks. Since RO-D2 production scoring and score_alone are the same single-sequence computation, so
+    # their agreement checks reproducibility only. RO-D5 (review M1) adds two hard checks that read the real scoring
+    # path differently: (a) label-loss identity: Hugging Face's own label-shifted loss must give the same candidate
+    # log-probability within 1e-3 nats; (b) greedy-argmax: at critical steps where the model's own greedy reply begins
+    # with a candidate, every candidate token must be the argmax of its scoring row (no tolerance).
     crit = [(t, s["h"]) for t in items for s in t["steps"] if s["critical"]]
     t3 = time.time()
-    Ls, dev = [], []
+    Ls, dev, ldev = [], [], []
+    crit_ids = []
     for i, (t, h) in enumerate(crit):
-        if _left(a) < 45:
+        if _left(a) < 60:
             summary["skipped"].append("scoring probe (time)")
             break
         ids = lm.encode(P.messages(t, "neutral", [s["obs"] for s in t["steps"][: h - 1]]))
+        crit_ids.append((ids, P.candidates(t, h)))
         sc = lm.score(ids, P.candidates(t, h))
         Ls.append(sc["L"])
         if i < 6:
             alone = [lm.score_alone(ids, c) for c in P.candidates(t, h)]
             dev.append(max(abs(alone[0] - sc["lp_plus"]), abs(alone[1] - sc["lp_minus"])))
-    summary["score_probe"] = {"n": len(Ls), "sec_per_score": (time.time() - t3) / max(1, len(Ls) + 2 * len(dev)),
+            ll = [lm.score_label_loss(ids, c) for c in P.candidates(t, h)]
+            ldev.append(max(abs(ll[0] - sc["lp_plus"]), abs(ll[1] - sc["lp_minus"])))
+    n_pair_units = len(Ls) + len(dev) + len(ldev)  # each extra check costs about one pair score (review m7)
+    argmax = {"n_checked": 0, "n_mismatch": 0, "examples": []}
+    if crit_ids and _left(a) > 45:
+        # one prompt at a time (batch of one, as scoring), at most 8, so that batch composition cannot flip a near tie
+        gen = [lm.generate([x[0]], 24, R.ONE_LINE["babyai"])[0] for x in crit_ids[:8]]
+        for (ids, cands), g in zip(crit_ids[:8], gen):
+            first = PB.normalize(g["text_raw"])
+            for c in cands:
+                if first.startswith(c):
+                    argmax["n_checked"] += 1
+                    if not lm.argmax_tokens(ids, c):
+                        argmax["n_mismatch"] += 1
+                        argmax["examples"].append(first[:80])
+    else:
+        summary["skipped"].append("greedy-argmax check (time)")
+    summary["score_probe"] = {"n": len(Ls), "sec_per_score": (time.time() - t3) / max(1, n_pair_units),
                               "all_finite": bool(Ls) and all(L is not None and math.isfinite(L) for L in Ls),
                               "self_check_max_dev_nats": (max(dev) if dev else None),
-                              "self_check_ok": bool(dev) and max(dev) < 0.05}
+                              "self_check_ok": bool(dev) and max(dev) < 0.05,
+                              "label_loss_max_dev_nats": (max(ldev) if ldev else None),
+                              "label_loss_ok": bool(ldev) and max(ldev) < 1e-3,
+                              "argmax": argmax,
+                              "argmax_ok": argmax["n_checked"] >= 1 and argmax["n_mismatch"] == 0}
     save()
     # (2) throughput probes at the production batch: teacher-forced prompts of steps 6-8 of every smoke trajectory,
     # and the smoke's own autoregressive and oracle-corrected prompts (own histories can run longer; review 7)
@@ -176,6 +202,10 @@ def cmd_readout(a) -> int:
             problems.append(f"{m}: non-finite scores or no scoring probe")
         if not s.get("score_probe", {}).get("self_check_ok"):
             problems.append(f"{m}: candidate scoring not reproducible within 0.05 nats (self-check)")
+        if not s.get("score_probe", {}).get("label_loss_ok"):
+            problems.append(f"{m}: candidate log-probability differs from the label-shifted loss by 1e-3 nats or more")
+        if not s.get("score_probe", {}).get("argmax_ok"):
+            problems.append(f"{m}: greedy-argmax check failed or checked nothing ({s.get('score_probe', {}).get('argmax')})")
         if s.get("over_context"):
             problems.append(f"{m}: {s['over_context']} prompts over the context")
         if not s.get("sec_per_gen"):
@@ -186,8 +216,13 @@ def cmd_readout(a) -> int:
                                 f"(descriptive)")
         if s.get("skipped"):
             problems.append(f"{m}: skipped {s['skipped']} (descriptive)")
+    commits = sorted({json.loads((root / m / "rollout" / "run_meta.json").read_text()).get("commit")
+                      for m in per if (root / m / "rollout" / "run_meta.json").exists()})
+    if len(commits) != 1:
+        problems.append(f"the models' smoke runs record {len(commits)} code commits: {commits}")
     hard = [x for x in problems if "descriptive" not in x]
     gate = {"pass": not hard and bool(per), "problems": problems, "models": sorted(per),
+            "commit": commits[0] if len(commits) == 1 else None, "commits_differ": len(commits) != 1,
             "per_model": {m: {k: s.get(k) for k in ("gpu", "load_seconds", "probe", "sec_per_gen", "batch_check",
                                                        "score_probe", "tokens_per_rollout", "finish_by_mode",
                                                        "unique_gens_per_trajectory", "readable", "wellformed",
