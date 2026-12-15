@@ -593,3 +593,52 @@ and single greedy generation identical.
 | 20 multiplicity across models | note | Stated (§10). |
 | 21 batch non-invariance in own histories | note | Stated (§12). |
 | 22 archive and deadline logistics | note | Copy-off and local readout in §13. |
+
+## 15. After the smoke (2026-12-15): deviations, honest cost, and the post-ICE package
+
+The smoke at `research-RO-smoke-2026-12-15` ran and its gate did not pass. The cause was the scoring self-check: the
+batched, right-padded pair score differed from single-candidate scoring by 0.07 to 0.50 nats in bf16. Diagnosis and
+fixes are in `RO_deviations.md`, all made before any practice or evaluation data existed:
+
+- **RO-D1** reads the reply forms the models actually wrote (the parser certification still decides).
+- **RO-D2** scores each candidate alone and unpadded, the project's earlier convention.
+- **RO-D3** makes the smoke readout exit 0 when it has written the gate.
+- **RO-D4** adds the plan lean2.
+
+No tolerance was relaxed. Because RO-D1 and RO-D2 change load-bearing code, a new smoke at a deviation tag is required
+before any main run.
+
+**Cost.** Measured on an L40S with the 1.35 safety factor, one anchor at n = 200 costs 1.9 to 3.5 GPU-h in the lean plan
+and 2.2 to 4.2 GPU-h in the minimal plan. At n = 300 it costs 3.2 to 6.1 GPU-h. OLMo is the dearest, because it has no
+grouped-query attention and writes long replies. Lean2 (Qwen3-8B and Llama-3.1-8B, n = 150, neutral line teacher-forced
+only) costs 3.1 GPU-h on an L40S. On an H100, assumed but not measured to be about twice as fast, it would be about
+1.6 GPU-h. ICE's remaining budget has higher-priority claims, so RO is not expected to run before ICE access ends.
+
+**Post-ICE execution package.** A commit tagged `research-RO-deviation-<date>` holds everything:
+- the code (`wf/research/ro/`);
+- the reference trajectories and few-shot file (`data/ro/`, pinned by SHA-256);
+- the stronger models' weight manifests;
+- the hashed predictions;
+- this note and the deviation log;
+- `pace/RO_local.sh`, the same pipeline without Slurm.
+
+Requirements are one GPU with 48 GB or more (80 GB for the 27B and 31B models), Python with torch 2.14.1+cu126 and
+transformers 5.23.0 (the runner asserts the transformers version), and the roster's pinned revisions in an offline
+Hugging Face cache. The stronger models are fetched and verified file by file with `python -m wf.research.ro.weights`.
+
+The runner keeps the ICE rules:
+- the code is a clean checkout exactly at the tag, and the runner derives its location itself;
+- outputs go outside the code folder;
+- every stage resumes;
+- the evaluation runs in seed-order blocks;
+- the competence gate is written before any evaluation prompt;
+- the readout holds P3 and the parsed secondaries until the parser certification passes.
+
+The order of work is:
+1. `pace/RO_local.sh smoke` (neutral line only; check `smoke_gate.json`).
+2. Label the smoke sample and run `certify check` (required before the freeze).
+3. Tag the frozen design.
+4. `pace/RO_local.sh main lean2` (or a larger plan if the budget allows).
+5. `sheet`, independent labels, `report`.
+
+The results note then quotes `RO_metrics.json` and its checksums.

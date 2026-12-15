@@ -4,8 +4,8 @@
 with the spec's pinned text. Generation is greedy (do_sample False), batched with left padding (rows sorted by length),
 stopped at the model's end-of-turn tokens or, for one-line environments, at the first newline after text; the batch is
 halved on an out-of-memory error. A candidate is scored as the sum of its token log-probabilities after the generation
-prompt (the candidate tokenized alone, no special tokens: the project's R1 convention, `wf.scoring.logodds`), both
-candidates in one right-padded forward pass, in float32.
+prompt (the candidate tokenized alone, no special tokens: the project's R1 convention, `wf.scoring.logodds`), each
+candidate in its own unpadded forward pass, log-probabilities in float32 (deviation RO-D2).
 
 `MockLM` (tests and dry runs only; outputs are synthetic): deterministic replies from a hash of the prompt, with an
 optional planted goal effect, so the pipeline and the analysis can be checked without a GPU.
@@ -208,34 +208,31 @@ class HFLM:
         return out  # type: ignore[return-value]
 
     def score(self, ids: list[int], cands: tuple[str, str]) -> dict:
-        torch = self.torch
-        cid = [self.tok(c, add_special_tokens=False)["input_ids"] for c in cands]
-        n = max(len(c) for c in cid)
-        x = torch.tensor([ids + c + [self.pad_id] * (n - len(c)) for c in cid], device=self.device)
-        m = torch.tensor([[1] * (len(ids) + len(c)) + [0] * (n - len(c)) for c in cid], device=self.device)
-        with torch.no_grad():
-            try:
-                logits = self.model(input_ids=x, attention_mask=m, logits_to_keep=n + 1).logits
-            except TypeError:
-                logits = self.model(input_ids=x, attention_mask=m).logits[:, -(n + 1):]
-        lp = torch.log_softmax(logits.float(), dim=-1)
-        tot = []
-        for r, c in enumerate(cid):
-            tot.append(float(sum(lp[r, k, c[k]].item() for k in range(len(c)))))
+        """Deviation RO-D2 (after the smoke, before any practice or evaluation data): each candidate is scored alone,
+        unpadded, with no attention mask, from the full logits (the convention of `wf.scoring.logodds`, which every
+        earlier study used). The smoke showed that the earlier batched, right-padded pair made a candidate's score
+        depend on the other candidate's length (0.07 to 0.50 nats in bf16 on an L40S)."""
+        tot, n = [], []
+        for c in cands:
+            lp, k = self._candidate_logprob(ids, c)
+            tot.append(lp)
+            n.append(k)
         if not all(math.isfinite(v) for v in tot):
             raise ValueError(f"{self.tag}: non-finite candidate log-probability")
-        return {"lp_plus": tot[0], "lp_minus": tot[1], "n_plus": len(cid[0]), "n_minus": len(cid[1]),
-                "L": tot[0] - tot[1]}
+        return {"lp_plus": tot[0], "lp_minus": tot[1], "n_plus": n[0], "n_minus": n[1], "L": tot[0] - tot[1]}
+
+    def _candidate_logprob(self, ids: list[int], cand: str) -> tuple[float, int]:
+        torch = self.torch
+        cid = self.tok(cand, add_special_tokens=False)["input_ids"]
+        with torch.no_grad():
+            logits = self.model(input_ids=torch.tensor([ids + cid], device=self.device)).logits[0]
+        rows = logits[len(ids) - 1: len(ids) - 1 + len(cid)].float()  # the positions that predict the candidate
+        lp = torch.log_softmax(rows, dim=-1)
+        return float(sum(lp[k, cid[k]].item() for k in range(len(cid)))), len(cid)
 
 
 def _hf_score_alone(self, ids: list[int], cand: str) -> float:
-    """One candidate, unpadded, from the full logits (the smoke's check of the batched path; review 12)."""
-    torch = self.torch
-    cid = self.tok(cand, add_special_tokens=False)["input_ids"]
-    with torch.no_grad():
-        logits = self.model(input_ids=torch.tensor([ids + cid], device=self.device)).logits[0]
-    lp = torch.log_softmax(logits.float(), dim=-1)
-    return float(sum(lp[len(ids) + k - 1, cid[k]].item() for k in range(len(cid))))
+    return self._candidate_logprob(ids, cand)[0]
 
 
 HFLM.score_alone = _hf_score_alone

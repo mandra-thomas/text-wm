@@ -9,7 +9,7 @@
 #                                 + cost projection at its end and again as a CPU job afterany (survives a killed job)
 #                                 (runs/smoke/<tag>/smoke_gate.json). Any research-RO-(smoke|design-frozen|deviation)- tag.
 #   RO_submit.sh smoke-strong     optional: one job per stronger model (node-local download inside its limit)
-#   RO_submit.sh main PLAN        PLAN = lean | minimal | preferred | expanded; needs a design-frozen or deviation tag and
+#   RO_submit.sh main PLAN        PLAN = lean2 | lean | minimal | preferred | expanded; needs a design-frozen or deviation tag and
 #                                 a passed smoke gate (RO_SMOKE_GATE=path, default: newest passed one). Anchors packed
 #                                 into RO_SHARDS jobs (default 2), one job per stronger model; limits = 1.5 x the
 #                                 slowest-allowed-class projection of the job's models (at least 1 h), --time-min 1:00:00
@@ -107,7 +107,7 @@ case "${STAGE}" in
       sub smoke-readout -p ice-cpu -t 0:10:00 --mem=8G --job-name=RO-smoke-readout "${CODE}/pace/RO_cpu.sbatch" ;;
   main)
     PLAN="${2:?plan}"
-    [[ "${PLAN}" =~ ^(lean|minimal|preferred|expanded)$ ]] || { echo "unknown plan ${PLAN}"; exit 1; }
+    [[ "${PLAN}" =~ ^(lean2|lean|minimal|preferred|expanded)$ ]] || { echo "unknown plan ${PLAN}"; exit 1; }
     guard "main-${PLAN}"
     [[ -n "$(smoke_gate)" ]] || { echo "no passed smoke gate under ${RUNS}/smoke: refused"; exit 1; }
     RUN_NAME="${RO_RUN:-main-${PLAN}}"

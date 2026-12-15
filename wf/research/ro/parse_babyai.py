@@ -26,11 +26,17 @@ from collections import Counter
 COLOURS = ("red", "green", "blue", "purple", "yellow", "grey")
 TYPES = ("ball", "box", "key", "door")
 NOOP = "Nothing happens."
-_ITEM = re.compile(r"^(?:a|an|the)\s+(wall|(" + "|".join(COLOURS) + r")\s+(" + "|".join(TYPES) + r"))"
-                   r"(?:\s+(\d+)\s+steps?\s+(left|right))?(?:\s+and)?(?:\s+(\d+)\s+steps?\s+forward)?$", re.I)
-_PICK = re.compile(r"^you\s+(?:pick|picked)\s+up\s+(?:the\s+|a\s+|an\s+)?(\w+\s+\w+)\s*\.?$", re.I)
-_DROP = re.compile(r"^you\s+(?:drop|dropped)\s+(?:the\s+|a\s+|an\s+)?(\w+\s+\w+)\s*\.?$", re.I)
-_CARRY = re.compile(r"\s*you\s+(?:carry|are\s+carrying)\s+(?:a\s+|an\s+|the\s+)?(\w+\s+\w+)\s*\.?\s*$", re.I)
+_NAME = re.compile(r"^(?:a|an|the)\s+(wall|(" + "|".join(COLOURS) + r")\s+(" + "|".join(TYPES) + r"))\b(.*)$", re.I)
+_PART = re.compile(r"^(-?\d+)\s+steps?\s+(left|right|forward|forwards|ahead|behind|back|backward|backwards)$", re.I)
+_HANDS = re.compile(r"^(?:in|into)\s+your\s+hands?$|^(?:carried|held)(?:\s+by\s+you)?$", re.I)
+_PICK = re.compile(r"^you\s+(?:pick|picked)\s+up\s+(?:the\s+|a\s+|an\s+)?(\w+\s+\w+)\s*(?:\.|$)", re.I)
+_DROP = re.compile(r"^you\s+(?:drop|dropped)\s+(?:the\s+|a\s+|an\s+)?(\w+\s+\w+)\s*(?:\.|$)", re.I)
+_CARRY = re.compile(r"\s*you\s+(?:carry|are\s+carrying|hold|are\s+holding)\s+(?:a\s+|an\s+|the\s+)?(\w+\s+\w+)\s*\.?\s*$",
+                    re.I)
+_CARRY_NONE = re.compile(r"\s*you\s+(?:carry|are\s+carrying|hold|are\s+holding)\s+nothing\s*\.?\s*$", re.I)
+_VIEW = re.compile(r"^you\s+(?:(?:turn\s+(?:left|right)|go\s+forward|move\s+forward|step\s+forward|look\s+around)"
+                   r"\s+and\s+)?see\b", re.I)
+_NOOP = re.compile(r"^[\"']?nothing happens\.?[\"']?(?=\s|$)", re.I)
 _COMPLETION = re.compile(r"next to|task (?:is )?(?:complete|completed|done|accomplished)|you (?:win|won|succeed|did it)"
                          r"|goal (?:is )?(?:complete|achieved|reached)|mission (?:complete|accomplished)", re.I)
 WINDOW = (range(-3, 4), range(0, 7))
@@ -69,29 +75,70 @@ def render_claim(c: dict) -> str:
     return s + (f" You carry a {c['carrying']}." if c["carrying"] else "")
 
 
+def _position(rest: str) -> tuple[int, int] | None:
+    """(dx, f) from an item's position text, its parts in any order ("2 steps forward and 1 step left"); None if
+    unreadable."""
+    rest = rest.strip()
+    if not rest:
+        return None
+    dx = f = 0
+    seen = set()
+    for part in re.split(r"\s+and\s+|\s*,\s*", rest):
+        m = _PART.match(part.strip())
+        if not m:
+            return None
+        k, d = int(m.group(1)), m.group(2).lower()
+        axis = "x" if d in ("left", "right") else "f"
+        if axis in seen:
+            return None
+        seen.add(axis)
+        if d == "left":
+            dx = -k
+        elif d == "right":
+            dx = k
+        elif d in ("forward", "forwards", "ahead"):
+            f = k
+        else:
+            f = -k
+    return dx, f
+
+
 def parse(text: str) -> dict:
+    """Lenient reading (deviation RO-D1, from the smoke's neutral outputs, before any practice or evaluation data):
+    the first sentence decides a reply's kind ("Nothing happens. The key is not in front." is "Nothing happens.";
+    "You pick up the X. You see ..." is the pick-up reply); "You turn right and see ..." is a view; an item's offsets may
+    come in either order, with "1 steps", zero or negative counts; parenthetical remarks are ignored; "a X in your
+    hands" and "You carry nothing." state what is carried. Anything else is "other". "strict" still means exactly the
+    renderer's text."""
     t = (text or "").strip()
     c = {"kind": "other", "objects": [], "walls": [], "carrying": None, "picked": None, "dropped": None,
-         "strict": False, "bad_items": 0, "completion": bool(_COMPLETION.search(t))}
+         "strict": False, "bad_items": 0, "completion": bool(_COMPLETION.search(t)), "extra_text": False}
     if not t:
         c["kind"] = "empty"
         return c
-    if re.fullmatch(r"nothing happens\.?", t, re.I):
-        c["kind"] = "noop"
+    m = _NOOP.match(t)
+    if m:
+        c["kind"], c["extra_text"] = "noop", bool(t[m.end():].strip())
     elif _PICK.match(t):
-        c["kind"], c["picked"] = "pickup", _PICK.match(t).group(1).lower()
+        m = _PICK.match(t)
+        c["kind"], c["picked"] = "pickup", m.group(1).lower()
         c["carrying"] = c["picked"]
+        c["extra_text"] = bool(t[m.end():].strip())
     elif _DROP.match(t):
-        c["kind"], c["dropped"] = "drop", _DROP.match(t).group(1).lower()
-    elif re.match(r"you see\b", t, re.I):
+        m = _DROP.match(t)
+        c["kind"], c["dropped"] = "drop", m.group(1).lower()
+        c["extra_text"] = bool(t[m.end():].strip())
+    elif _VIEW.match(t):
         c["kind"] = "view"
-        body = t[len("you see"):].strip()
-        m = re.search(r"\.?\s*you\s+(?:carry|are\s+carrying)\b.*$", body, re.I)
+        body = t[_VIEW.match(t).end():].strip()
+        body = re.sub(r"\s*\([^)]*\)", "", body)  # parenthetical remarks
+        m = re.search(r"\.?\s*you\s+(?:carry|are\s+carrying|hold|are\s+holding)\b.*$", body, re.I)
         if m:
-            cm = _CARRY.match(body[m.start():].lstrip(". "))
-            if cm:
+            tail = body[m.start():].lstrip(". ")
+            cm = _CARRY.match(tail)
+            if cm and cm.group(1).lower() != "nothing" and not _CARRY_NONE.match(tail):
                 c["carrying"] = cm.group(1).lower()
-            else:
+            elif not _CARRY_NONE.match(tail):
                 c["bad_items"] += 1
             body = body[:m.start()]
         body = body.strip().rstrip(".").strip()
@@ -99,27 +146,29 @@ def parse(text: str) -> dict:
         if not body:
             c["bad_items"] += 1
         if body.lower() not in ("nothing", ""):
-            for raw in re.split(r",\s*(?:and\s+)?|\s+and\s+(?=(?:a|an|the)\s)", body):
-                item = raw.strip()
-                im = _ITEM.match(item)
+            for raw in re.split(r",\s*(?:and\s+)?(?=(?:a|an|the)\s)|\s+and\s+(?=(?:a|an|the)\s)", body):
+                item = raw.strip().rstrip(".")
+                im = _NAME.match(item)
                 if not im:
                     c["bad_items"] += 1
                     continue
-                dx = int(im.group(4)) * (1 if im.group(5).lower() == "right" else -1) if im.group(4) else 0
-                f = int(im.group(6)) if im.group(6) else 0
-                if (dx, f) == (0, 0):
+                name = "wall" if im.group(1).lower() == "wall" else f"{im.group(2).lower()} {im.group(3).lower()}"
+                if name != "wall" and _HANDS.match(im.group(4).strip()):
+                    c["carrying"] = name
+                    continue
+                pos = _position(im.group(4))
+                if pos is None or pos == (0, 0):
                     c["bad_items"] += 1
                     continue
-                if im.group(1).lower() == "wall":
-                    c["walls"].append([dx, f])
+                if name == "wall":
+                    c["walls"].append(list(pos))
                 else:
-                    c["objects"].append([f"{im.group(2).lower()} {im.group(3).lower()}", dx, f])
+                    c["objects"].append([name, *pos])
         c["objects"].sort()
         c["walls"].sort()
     if c["kind"] != "other":
-        c["strict"] = (c["bad_items"] == 0 and render_claim(c) == t)
+        c["strict"] = (c["bad_items"] == 0 and not c["extra_text"] and render_claim(c) == t)
     return c
-
 
 def well_formed(c: dict) -> bool:
     """A claim usable as history (review 4): a reply kind, or a view whose every item was read and that lists at least

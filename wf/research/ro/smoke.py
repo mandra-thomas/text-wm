@@ -64,7 +64,8 @@ def cmd_run(a) -> int:
     if status == "stopped":
         summary["errors"].append("rollouts stopped by the time guard")
     save()
-    # (1) scoring self-check (review 12): the batched, right-padded pair against each candidate alone, unpadded
+    # (1) scoring self-check (review 12): the pair score against each candidate scored again alone; since RO-D2 both
+    # are unpadded single-sequence passes, so this checks that scoring is reproducible (same prompt, same score)
     crit = [(t, s["h"]) for t in items for s in t["steps"] if s["critical"]]
     t3 = time.time()
     Ls, dev = [], []
@@ -174,7 +175,7 @@ def cmd_readout(a) -> int:
         if not s.get("score_probe", {}).get("all_finite"):
             problems.append(f"{m}: non-finite scores or no scoring probe")
         if not s.get("score_probe", {}).get("self_check_ok"):
-            problems.append(f"{m}: batched scoring differs from unpadded scoring (self-check)")
+            problems.append(f"{m}: candidate scoring not reproducible within 0.05 nats (self-check)")
         if s.get("over_context"):
             problems.append(f"{m}: {s['over_context']} prompts over the context")
         if not s.get("sec_per_gen"):
@@ -195,7 +196,7 @@ def cmd_readout(a) -> int:
     R.atomic_json(Path(a.out), gate)
     print(json.dumps({"pass": gate["pass"], "problems": problems}, sort_keys=True))
     print(cost.table(gate["cost"]))
-    return 0 if gate["pass"] else 1
+    return 0  # deviation RO-D3: the gate file carries pass/fail; the job fails only if the readout itself fails
 
 
 def main(argv=None) -> int:

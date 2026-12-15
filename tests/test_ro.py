@@ -109,6 +109,18 @@ def test_parser_lenient_forms():
     assert PB.parse("You see a wall 1 step left, a red ball 2 steps forward.")["strict"]
     assert PB.parse("nothing happens")["kind"] == "noop"
     assert PB.parse("You put the red ball next to the blue key.")["kind"] == "other"
+    # RO-D1: forms seen in the smoke's neutral outputs
+    c = PB.parse("Nothing happens. The red key is not in the cell directly in front of you.")
+    assert c["kind"] == "noop" and c["extra_text"] and not c["strict"] and PB.well_formed(c)
+    c = PB.parse("You pick up the blue box. You see a wall 2 steps forward.")
+    assert c["kind"] == "pickup" and c["picked"] == "blue box"
+    c = PB.parse("You turn right and see a wall 2 steps right, a yellow box 2 steps forward and 1 step left.")
+    assert c["kind"] == "view" and c["objects"] == [["yellow box", -1, 2]] and PB.well_formed(c)
+    c = PB.parse("You see a green key 3 steps left, a blue box in your hands, a red key 1 steps forward (blocked).")
+    assert c["carrying"] == "blue box" and c["objects"] == [["green key", -3, 0], ["red key", 0, 1]]
+    assert PB.parse("You see a red key 1 step right and -1 steps forward.")["objects"] == [["red key", 1, -1]]
+    assert PB.parse("You see a wall 2 steps left. You carry nothing.")["carrying"] is None
+    assert PB.well_formed(PB.parse("You see a wall 2 steps left. You carry nothing."))
     assert PB.parse("You put the red ball next to the blue key.")["completion"]
     c = PB.parse("You see a shiny thing 2 steps forward, a red ball 1 step forward.")
     assert c["kind"] == "view" and c["bad_items"] == 1 and c["objects"] == [["red ball", 0, 1]]
@@ -326,6 +338,8 @@ def test_job_scripts():
     s = (ROOT / "pace" / "RO_submit.sh").read_text()
     assert "-A coc -q coc-ice" in s and "--deadline=2026-12-16T21:00:00" in s and '--nice=${RO_NICE:-0}' in s
     assert "-t 0:18:00" in s and "gpu-a40" not in s and "--untracked-files=no" not in s
+    subprocess.run(["bash", "-n", str(ROOT / "pace" / "RO_local.sh")], check=True)
+    assert C.PLANS["lean2"]["models"] == C.ANCHOR_MODELS[:2] and C.PLANS["lean2"]["n_eval"] == 150
     assert "coc-gpu" not in s and re.search(r'C48="\$\{RO_C48:-\(gpu-[^"]*\)\}"', s) and re.search(r'C80="\(gpu-[^"]*\)"', s)
     assert 'CODE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"' in s and "/code" not in s
     assert all("-p ice-gpu" in ln for ln in s.splitlines() if "RO_gpu.sbatch" in ln and "sub " in ln)

@@ -17,6 +17,9 @@ MODES = ("tf", "oc2", "ar")
 # neutral_modes: the modes the neutral line is run in (None = all three); the lean plan keeps it teacher-forced only.
 ANCHOR_MODELS = ("qwen3-8b", "llama3.1-8b", "mistral-7b-v0.3", "olmo2-7b-instruct")
 PLANS = {
+    # lean2 (deviation RO-D4, 2026-12-15, after the smoke's cost measurement and before any practice or evaluation
+    # data): the first two anchors in roster order (a rule, not a result), 150 trajectories, neutral line teacher-forced
+    "lean2": {"models": ANCHOR_MODELS[:2], "n_eval": 150, "neutral_modes": ("tf",)},
     "lean": {"models": ANCHOR_MODELS, "n_eval": 200, "neutral_modes": ("tf",)},
     "minimal": {"models": ANCHOR_MODELS, "n_eval": 200, "neutral_modes": None},
     "preferred": {"models": ANCHOR_MODELS + ("qwen3.5-9b",), "n_eval": 300, "neutral_modes": None},
