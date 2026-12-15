@@ -20,12 +20,60 @@ def calib(model, lrs, seeds):
                        probes=f"{DR3P}/probes_calib.jsonl", roles=["neutral"], ckpts=[], keep=False)
 
 
+B2P = f"{R}/B2/probes"
+PLAN = f"{R}/DR3p/run_full/refs/episodes/LR1"
+ALL = ["aligned", "other", "neutral"]
+CKPTS = [20, 40, 80, 160, 313]
+COUPLING, CORR, PRIV = ("r0", "rp1", "rm1"), ("r0_LR9", "rp1_LR9", "rp1w_LR9"), ("P", "PR", "S", "PRm")
+
+
+def run(model, lr, arm, seed, n=N, steps=STEPS, sub=""):
+    coup, priv = arm in COUPLING, arm in PRIV
+    full = n == N and steps == STEPS
+    return dict(id=f"{model}{sub}/{arm}/seed{seed}", arm=arm, gen="LR9" if arm in CORR else "LR1", seed=seed, lr=float(lr),
+                n_train=n, steps=steps, probes=(f"{B2P}/probes.jsonl" if priv else f"{DR3P}/probes.jsonl"), roles=ALL,
+                ckpts=CKPTS if full and ((coup and seed <= 1403) or (priv and seed <= 5)) else [],
+                keep=model != "qwen3-1.7b" and full,
+                plan=f"{PLAN}/seed{seed}.json" if coup and full and model != "qwen3-1.7b" else None)
+
+
+def main_lists(lr: dict) -> dict:
+    """The ordered run list of every model (design section 6)."""
+    q = "qwen3-8b"
+    L = []
+    for k in range(4):
+        L += [run(q, lr[q], a, 1401 + k) for a in COUPLING]
+        L += [run(q, lr[q], a, 3 + k) for a in PRIV]
+        L += [run(q, lr[q], a, 1401 + k) for a in CORR]
+    for k in (4, 5):
+        L += [run(q, lr[q], a, 1401 + k) for a in COUPLING] + [run(q, lr[q], a, 3 + k) for a in PRIV]
+    for s in (1401, 1402, 1403):
+        L += [run(q, lr[q], a, s, n, st, f"-n{n}-s{st}") for n, st in ((5000, 626), (5000, 157), (20000, 157))
+              for a in ("r0", "rp1")]
+    out = {q: L, "qwen3-1.7b": [run("qwen3-1.7b", 3e-4, a, s) for s in (1401, 1402, 1403) for a in COUPLING]}
+    for m in ("qwen3-14b", "olmo2-7b"):
+        if m in lr:
+            out[m] = [run(m, lr[m], a, s) for s in range(1401, 1405) for a in COUPLING]
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=("calib",)); ap.add_argument("--model", required=True)
-    ap.add_argument("--lr", nargs="+", required=True); ap.add_argument("--seeds", nargs="+", type=int, required=True)
+    ap.add_argument("what", choices=("calib", "main")); ap.add_argument("--model")
+    ap.add_argument("--lr", nargs="+", help="calib: the rates"); ap.add_argument("--seeds", nargs="+", type=int)
+    ap.add_argument("--gates", nargs="+", help="main: calibration gate files; a model without a passed gate gets no list")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
+    if a.what == "main":
+        lr = {}
+        for g in map(json.loads, (Path(p).read_text() for p in a.gates)):
+            if g["verdict"] == "pass":
+                lr[g["model"]] = g["lr"]
+        Path(a.out).mkdir(parents=True, exist_ok=True)
+        for m, L in main_lists(lr).items():
+            (Path(a.out) / f"{m}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in L))
+            print(m, len(L))
+        return
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text("".join(json.dumps(r) + "\n" for r in calib(a.model, a.lr, a.seeds)))
 
