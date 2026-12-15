@@ -294,6 +294,18 @@ def test_gemma_uses_the_frozen_analysis(tmp_path, monkeypatch):
     assert (r / "analysis" / "line_split.json").exists() and (r / "analysis" / "metrics.json").read_bytes() == before
 
 
+def test_gemma_analysis_that_refuses_the_scores_is_a_failure(tmp_path):
+    from wf.research.qf import gemma as GM
+
+    write_items(tmp_path, "eval", sb_items(5))
+    C.write_atomic(tmp_path / "gates" / f"practice_{GM.MODEL}.json", {"pass": True, "commit": "c", "synthetic": True})
+    sha = (tmp_path / "items" / "items_eval.sha256").read_text().strip()
+    C.write_atomic(tmp_path / "eval" / GM.MODEL / "DONE.json", {"items_sha256": {"eval": sha}, "commit": "c"})
+    with pytest.raises(SystemExit, match="refused the scores"):
+        GM.analyse(tmp_path, b=20)
+    assert not (tmp_path / "analysis" / "line_split.json").exists()
+
+
 def test_gemma_attention_check(tmp_path):
     from wf.research.qf import gemma as GM
 

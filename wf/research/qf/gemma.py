@@ -68,7 +68,9 @@ def analyse(root: Path, b: int | None = None, extra: list[str] | None = None) ->
     elif not done or (od / "line_split.json").exists():
         raise SystemExit("the analysis runs once: it is complete")
     m = json.loads((od / "metrics.json").read_text())
-    if done and m["models"][MODEL]["status"] == "analysed":  # also when an interrupted job left only this part missing
+    if done and m["models"][MODEL]["status"] != "analysed":
+        raise SystemExit(f"PA-SB's frozen analysis refused the scores: {m['models'][MODEL]['status']}")
+    if done:  # also when an interrupted job left only this part missing
         items = x1.load_items(str(root / "items" / "items_eval.jsonl"),
                               (root / "items" / "items_eval.sha256").read_text().strip())
         sp = _plain(line_split(items, x1._read_jsonl(root / "eval" / MODEL / "scores.jsonl")))
