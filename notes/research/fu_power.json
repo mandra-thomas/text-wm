@@ -3,13 +3,12 @@
  "lsmech": {
   "p_reg 0.3|hint|belief_share 0.0|card_share 0.5|sd 1.0|128 items": {
    "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
-    "not determined": 0.83,
-    "persists (negative)": 0.08,
-    "vanishes": 0.08
+    "not determined": 0.17,
+    "vanishes on registered items": 0.83
    },
    "L2 outcome moved beyond the model's own belief": {
     "not determined": 0.83,
-    "outcome beyond belief (negative)": 0.08,
+    "outcome beyond belief (in nats; see the probability-scale version) (negative)": 0.08,
     "outcome follows belief": 0.08
    },
    "L3 goal acting through the presupposed state": {
@@ -23,13 +22,12 @@
   },
   "p_reg 0.3|hint|belief_share 0.5|card_share 0.5|sd 1.0|128 items": {
    "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
-    "not determined": 0.83,
-    "persists (negative)": 0.08,
-    "vanishes": 0.08
+    "not determined": 0.17,
+    "vanishes on registered items": 0.83
    },
    "L2 outcome moved beyond the model's own belief": {
     "not determined": 0.42,
-    "outcome beyond belief (negative)": 0.08,
+    "outcome beyond belief (in nats; see the probability-scale version) (negative)": 0.08,
     "outcome follows belief": 0.5
    },
    "L3 goal acting through the presupposed state": {
@@ -43,10 +41,10 @@
   },
   "p_reg 0.3|override|belief_share 0.0|card_share 0.5|sd 1.0|128 items": {
    "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
-    "persists (positive)": 1.0
+    "persists on registered items": 1.0
    },
    "L2 outcome moved beyond the model's own belief": {
-    "outcome beyond belief (positive)": 1.0
+    "outcome beyond belief (in nats; see the probability-scale version) (positive)": 1.0
    },
    "L3 goal acting through the presupposed state": {
     "no presupposition part": 0.92,
@@ -58,10 +56,10 @@
   },
   "p_reg 0.3|override|belief_share 0.5|card_share 0.5|sd 1.0|128 items": {
    "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
-    "persists (positive)": 1.0
+    "persists on registered items": 1.0
    },
    "L2 outcome moved beyond the model's own belief": {
-    "outcome beyond belief (positive)": 1.0
+    "outcome beyond belief (in nats; see the probability-scale version) (positive)": 1.0
    },
    "L3 goal acting through the presupposed state": {
     "no presupposition part": 0.92,
@@ -73,12 +71,12 @@
   },
   "p_reg 0.3|partial|belief_share 0.0|card_share 0.5|sd 1.0|128 items": {
    "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
-    "not determined": 0.08,
-    "persists (positive)": 0.92
+    "not determined": 0.33,
+    "persists on registered items": 0.67
    },
    "L2 outcome moved beyond the model's own belief": {
     "not determined": 0.08,
-    "outcome beyond belief (positive)": 0.92
+    "outcome beyond belief (in nats; see the probability-scale version) (positive)": 0.92
    },
    "L3 goal acting through the presupposed state": {
     "no presupposition part": 0.92,
@@ -91,12 +89,12 @@
   },
   "p_reg 0.3|partial|belief_share 0.5|card_share 0.5|sd 1.0|128 items": {
    "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
-    "not determined": 0.08,
-    "persists (positive)": 0.92
+    "not determined": 0.33,
+    "persists on registered items": 0.67
    },
    "L2 outcome moved beyond the model's own belief": {
     "not determined": 0.08,
-    "outcome beyond belief (positive)": 0.92
+    "outcome beyond belief (in nats; see the probability-scale version) (positive)": 0.92
    },
    "L3 goal acting through the presupposed state": {
     "no presupposition part": 0.92,
@@ -109,8 +107,8 @@
   },
   "p_reg 0.6|hint|belief_share 0.0|card_share 0.5|sd 1.0|128 items": {
    "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
-    "not determined": 0.75,
-    "vanishes": 0.25
+    "not determined": 0.17,
+    "vanishes on registered items": 0.83
    },
    "L2 outcome moved beyond the model's own belief": {
     "not determined": 0.67,
@@ -126,8 +124,8 @@
   },
   "p_reg 0.6|hint|belief_share 0.5|card_share 0.5|sd 1.0|128 items": {
    "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
-    "not determined": 0.75,
-    "vanishes": 0.25
+    "not determined": 0.17,
+    "vanishes on registered items": 0.83
    },
    "L2 outcome moved beyond the model's own belief": {
     "not determined": 0.08,
@@ -143,10 +141,10 @@
   },
   "p_reg 0.6|override|belief_share 0.0|card_share 0.5|sd 1.0|128 items": {
    "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
-    "persists (positive)": 1.0
+    "persists on registered items": 1.0
    },
    "L2 outcome moved beyond the model's own belief": {
-    "outcome beyond belief (positive)": 1.0
+    "outcome beyond belief (in nats; see the probability-scale version) (positive)": 1.0
    },
    "L3 goal acting through the presupposed state": {
     "no presupposition part": 1.0
@@ -157,10 +155,10 @@
   },
   "p_reg 0.6|override|belief_share 0.5|card_share 0.5|sd 1.0|128 items": {
    "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
-    "persists (positive)": 1.0
+    "persists on registered items": 1.0
    },
    "L2 outcome moved beyond the model's own belief": {
-    "outcome beyond belief (positive)": 1.0
+    "outcome beyond belief (in nats; see the probability-scale version) (positive)": 1.0
    },
    "L3 goal acting through the presupposed state": {
     "no presupposition part": 1.0
@@ -171,10 +169,10 @@
   },
   "p_reg 0.6|partial|belief_share 0.0|card_share 0.5|sd 1.0|128 items": {
    "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
-    "persists (positive)": 1.0
+    "persists on registered items": 1.0
    },
    "L2 outcome moved beyond the model's own belief": {
-    "outcome beyond belief (positive)": 1.0
+    "outcome beyond belief (in nats; see the probability-scale version) (positive)": 1.0
    },
    "L3 goal acting through the presupposed state": {
     "no presupposition part": 1.0
@@ -185,10 +183,10 @@
   },
   "p_reg 0.6|partial|belief_share 0.5|card_share 0.5|sd 1.0|128 items": {
    "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
-    "persists (positive)": 1.0
+    "persists on registered items": 1.0
    },
    "L2 outcome moved beyond the model's own belief": {
-    "outcome beyond belief (positive)": 1.0
+    "outcome beyond belief (in nats; see the probability-scale version) (positive)": 1.0
    },
    "L3 goal acting through the presupposed state": {
     "no presupposition part": 1.0
@@ -275,12 +273,15 @@
     "differs from both nulls (between 0 and 1)": 1.0
    },
    "S3 residual goal effect on registered failures": {
-    "not determined": 0.92,
-    "vanishes": 0.08
+    "not assessable (38 registered failures from 33 worlds, 26 registered and 94 unregistered in eligible strata; need 30, 15 worlds)": 0.08,
+    "not determined": 0.42,
+    "vanishes on registered failures": 0.5
    },
-   "S4 outcome effect beyond the action-free inference (registered failures)": {
-    "not determined": 0.92,
-    "outcome follows the inference": 0.08
+   "S4 outcome effect beyond the object-naming inference (registered failures)": {
+    "not assessable (38 registered failures from 33 worlds, 26 registered and 94 unregistered in eligible strata; need 30, 15 worlds)": 0.08,
+    "not determined": 0.67,
+    "outcome follows the object-naming inference": 0.08,
+    "outcome moved beyond the object-naming inference (positive)": 0.17
    }
   },
   "F2_like|override|yes_share 0.3|card_share 0.5|sd 1.5|120 worlds": {
@@ -291,10 +292,12 @@
     "differs from both nulls (between 0 and 1)": 1.0
    },
    "S3 residual goal effect on registered failures": {
-    "persists (positive)": 1.0
+    "not assessable (38 registered failures from 33 worlds, 26 registered and 94 unregistered in eligible strata; need 30, 15 worlds)": 0.08,
+    "persists on registered failures": 0.92
    },
-   "S4 outcome effect beyond the action-free inference (registered failures)": {
-    "outcome moved beyond the inference (positive)": 1.0
+   "S4 outcome effect beyond the object-naming inference (registered failures)": {
+    "not assessable (38 registered failures from 33 worlds, 26 registered and 94 unregistered in eligible strata; need 30, 15 worlds)": 0.08,
+    "outcome moved beyond the object-naming inference (positive)": 0.92
    }
   },
   "F2_like|partial|yes_share 0.3|card_share 0.5|sd 1.5|120 worlds": {
@@ -305,12 +308,14 @@
     "differs from both nulls (between 0 and 1)": 1.0
    },
    "S3 residual goal effect on registered failures": {
-    "not determined": 0.08,
-    "persists (positive)": 0.92
+    "not assessable (38 registered failures from 33 worlds, 26 registered and 94 unregistered in eligible strata; need 30, 15 worlds)": 0.08,
+    "not determined": 0.42,
+    "persists on registered failures": 0.5
    },
-   "S4 outcome effect beyond the action-free inference (registered failures)": {
+   "S4 outcome effect beyond the object-naming inference (registered failures)": {
+    "not assessable (38 registered failures from 33 worlds, 26 registered and 94 unregistered in eligible strata; need 30, 15 worlds)": 0.08,
     "not determined": 0.08,
-    "outcome moved beyond the inference (positive)": 0.92
+    "outcome moved beyond the object-naming inference (positive)": 0.83
    }
   },
   "moderate|hint|yes_share 0.3|card_share 0.5|sd 1.5|120 worlds": {
@@ -321,12 +326,12 @@
     "differs from both nulls (between 0 and 1)": 1.0
    },
    "S3 residual goal effect on registered failures": {
-    "persists (positive)": 0.08,
-    "vanishes": 0.92
+    "not determined": 0.08,
+    "vanishes on registered failures": 0.92
    },
-   "S4 outcome effect beyond the action-free inference (registered failures)": {
-    "outcome follows the inference": 0.92,
-    "outcome moved beyond the inference (positive)": 0.08
+   "S4 outcome effect beyond the object-naming inference (registered failures)": {
+    "not determined": 0.08,
+    "outcome follows the object-naming inference": 0.92
    }
   },
   "moderate|override|yes_share 0.3|card_share 0.5|sd 1.5|120 worlds": {
@@ -337,10 +342,10 @@
     "differs from both nulls (between 0 and 1)": 1.0
    },
    "S3 residual goal effect on registered failures": {
-    "persists (positive)": 1.0
+    "persists on registered failures": 1.0
    },
-   "S4 outcome effect beyond the action-free inference (registered failures)": {
-    "outcome moved beyond the inference (positive)": 1.0
+   "S4 outcome effect beyond the object-naming inference (registered failures)": {
+    "outcome moved beyond the object-naming inference (positive)": 1.0
    }
   },
   "moderate|partial|yes_share 0.3|card_share 0.5|sd 1.5|120 worlds": {
@@ -351,10 +356,10 @@
     "differs from both nulls (between 0 and 1)": 1.0
    },
    "S3 residual goal effect on registered failures": {
-    "persists (positive)": 1.0
+    "persists on registered failures": 1.0
    },
-   "S4 outcome effect beyond the action-free inference (registered failures)": {
-    "outcome moved beyond the inference (positive)": 1.0
+   "S4 outcome effect beyond the object-naming inference (registered failures)": {
+    "outcome moved beyond the object-naming inference (positive)": 1.0
    }
   }
  },

@@ -63,7 +63,12 @@ def test_sb_new_arms_change_only_their_line():
     assert len(diff) == 1 and "apple" in diff[0][0] and "pear" in diff[0][1]
     assert "Your task is to: explore the house. A note on the wall reads: \"put the apple in the box\"." in \
         ca[-1]["content"]
-    assert len(SM.eval_units(t)) == 26
+    assert len(SM.eval_units(t)) == 30
+    infp = SM.messages(t, "aligned", "INFP")
+    infw = SM.messages(t, "aligned", "INFWP")
+    assert infp[:-1] == infw[:-1] and infw[-1]["content"].endswith(SM.infw_question("apple", "box", "pos"))
+    assert infw[-1]["content"][: -len(SM.infw_question("apple", "box", "pos"))] == \
+        infp[-1]["content"][: -len(P.inference_question("box", "pos"))]
 
 
 def _sb_run(**kw):
@@ -85,16 +90,17 @@ def test_sb_planted_priming_and_goal_role():
 def test_sb_planted_yes_shift_and_residual():
     r = _sb_run(g_reg=2.0, g_unreg=2.0, yes_share=1.0)
     assert r["readings"]["S1 generic success bias (yes-shift part of the goal effect)"].startswith("yes-shift part present")
-    assert r["readings"]["S3 residual goal effect on registered failures"].startswith("vanishes")
+    assert r["readings"]["S3 residual goal effect on registered failures"] == \
+        "no goal effect on unregistered items to compare with"  # a pure yes-shift leaves no content effect
     r = _sb_run(g_reg=0.0, g_unreg=2.0)
     assert r["readings"]["S3 residual goal effect on registered failures"].startswith("vanishes")
     assert r["readings"]["S1 generic success bias (yes-shift part of the goal effect)"].startswith("no yes-shift")
     r = _sb_run(g_reg=2.0, g_unreg=2.0)
-    assert r["readings"]["S3 residual goal effect on registered failures"] == "persists (positive)"
-    assert r["readings"]["S4 outcome effect beyond the action-free inference (registered failures)"].startswith(
+    assert r["readings"]["S3 residual goal effect on registered failures"] == "persists on registered failures"
+    assert r["readings"]["S4 outcome effect beyond the object-naming inference (registered failures)"].startswith(
         "outcome moved beyond")
     r = _sb_run(g_reg=2.0, g_unreg=2.0, inf_goal_share=1.0)
-    assert r["readings"]["S4 outcome effect beyond the action-free inference (registered failures)"].startswith(
+    assert r["readings"]["S4 outcome effect beyond the object-naming inference (registered failures)"].startswith(
         "outcome follows")
 
 
@@ -161,8 +167,9 @@ def test_ls_planted_residual_and_belief():
         .startswith("vanishes")
     r = _ls_run(p_reg=0.6, g_reg=2.0, g_unreg=2.0, belief_share=0.0)
     assert r["readings"]["L1 residual distortion after registration (goal effect on the outcome, settled failure)"] \
-        == "persists (positive)"
-    assert r["readings"]["L2 outcome moved beyond the model's own belief"] == "outcome beyond belief (positive)"
+        == "persists on registered items"
+    l2 = r["readings"]["L2 outcome moved beyond the model's own belief"]
+    assert l2.startswith("outcome beyond belief") and l2.endswith("(positive)")
     r = _ls_run(p_reg=0.6, g_reg=2.0, g_unreg=2.0, belief_share=1.0)
     assert r["readings"]["L2 outcome moved beyond the model's own belief"].startswith("outcome follows belief")
     r = _ls_run(p_reg=0.6, g_reg=2.0, g_unreg=2.0, card_share=1.0)
@@ -211,10 +218,24 @@ def test_nreg_belief_prompt_is_blind(nreg_items):
 
 def test_nreg_gate_is_contrast_blind(nreg_items):
     rows = NR.synthetic_rows(nreg_items, NR.synthetic_scorer(0.5, 2.0, 2.0))
-    g1 = NR.gate(nreg_items, [r for r in rows if not r["unit"].startswith("out|aware")], {"ok": True})
     rows2 = [{**r, "L": -r["L"] * 7} if r["unit"] in ("out|aware", "out|swapped") else r for r in rows]
-    g2 = NR.gate(nreg_items, [r for r in rows2 if r["unit"] not in ("out|aware", "out|swapped")], {"ok": True})
+    g1 = NR.gate(nreg_items, rows, {"ok": True})  # the full rows, aware and swapped included
+    g2 = NR.gate(nreg_items, rows2, {"ok": True})
     assert g1 == g2 and g1["evaluate"] and g1["registration_readable"]
+
+
+def test_nreg_clamped_scores_leave_the_analysis(nreg_items):
+    rows = NR.synthetic_rows(nreg_items, NR.synthetic_scorer(0.5, 0.0, 2.0))
+    victim = next(i for i in nreg_items if i.get("partner"))
+    rows = [{**r, "L": -1000.0} if (r["iid"] == victim["iid"] and r["unit"] == "out|blind") else r for r in rows]
+    assert victim["iid"] not in {x["iid"] for x in NR.records(nreg_items, rows)}
+    g = NR.gate(nreg_items, rows, {"ok": True})
+    assert g["G0"]["overflow_or_clamped_share"] > 0
+
+
+def test_nreg_prompts_match_natcons_tag():
+    for m in ("qwen3-8b", "olmo2-7b"):
+        assert NR.prompt_check(m)["ok"]
 
 
 def test_nreg_planted(nreg_items):
@@ -236,6 +257,6 @@ def test_job_scripts():
         assert subprocess.run(["bash", "-n", str(p)]).returncode == 0
     sub = (REPO / "pace/research/FU_submit.sh").read_text()
     for need in ("-A coc", "-q coc-ice", "-p ice-gpu", "--nice=0", "--deadline=2026-12-16T21:00:00",
-                 "exec/", 'constraint="[', "jobs.txt"):
+                 "exec/", '--constraint="$(constraint_of', '"[gpu-l40s]"', "jobs.txt", "points-at"):
         assert need in sub, need
     assert "ice-cpu" not in sub

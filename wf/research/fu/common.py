@@ -30,7 +30,10 @@ def write_atomic(p: Path, obj: Any) -> None:
     p = Path(p)
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_name(p.name + ".tmp")
-    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True, default=float) + "\n")
+    with open(tmp, "w") as f:
+        f.write(json.dumps(obj, indent=1, sort_keys=True, default=float) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
     os.replace(tmp, p)
 
 
@@ -119,9 +122,30 @@ def predictions_text(study: str) -> str:
     return json.loads(PREDICTIONS.read_text())["studies"][study]["text"]
 
 
+# The prediction hashes as printed in the design note (section 5.5); the file's own hash is checked against these.
+PREDICTION_SHA256 = {"sbmech": "ac1db4ad2d00e43c90802c2e6f076d1d838ee01fea120be10d319988da91cc95", "lsmech": "0281a02826471c228d4ca5b467fc6540f57b13e7f6cfe2c0d5721c724c7fdbf0", "nreg": "2d23008ef745684ca449895d1b3c6a94ff00943a6fce5515d1bbe8d1e6910f93"}
+
+
 def predictions_ok(study: str) -> bool:
     ent = json.loads(PREDICTIONS.read_text())["studies"][study]
-    return sha256_text(ent["text"]) == ent["sha256"]
+    return sha256_text(ent["text"]) == ent["sha256"] == PREDICTION_SHA256.get(study, ent["sha256"])
+
+
+def analysis_checks(study: str, frozen_studies: Iterable[str], done: dict | None, gate: dict | None,
+                    score_files: dict[str, Path] | None = None) -> list[str]:
+    """Safeguards every analysis runs (review finding 18): frozen files, prediction hash, the DONE marker's commit
+    equal to the gate's, and score files unchanged since their DONE marker."""
+    bad = []
+    if not check_frozen(frozen_studies)["ok"]:
+        bad.append("frozen files differ from their tags")
+    if not predictions_ok(study):
+        bad.append("prediction hash mismatch")
+    if done is not None and gate is not None and done.get("commit") != gate.get("commit"):
+        bad.append("DONE.json and gate written by different commits")
+    for name, f in (score_files or {}).items():
+        if done is not None and done.get(name) and sha256_file(f) != done[name]:
+            bad.append(f"{f.name} changed after its DONE marker")
+    return bad
 
 
 # ----------------------------------------------------------------------------- readouts
@@ -291,6 +315,88 @@ def stratified_difference(rows: list[dict], key_effect: str, key_reg: str, key_s
             "p": None if p is None else float(max(p, 1.0 / b))}
 
 
+VANISH_RATIO = 0.2  # PA-SB's rule (design section 10)
+
+
+def joint_ratio(rows: list[dict], key_effect: str, key_reg: str, key_stratum: str, key_cluster: str,
+                min_stratum: int = 5, b: int = N_BOOT, seed: int = SEED) -> dict:
+    """PA-SB's registration comparison (design section 10): within strata with at least `min_stratum` registered and
+    unregistered items (eligibility and the weights n_r n_u / (n_r + n_u) frozen on the full data), the weighted mean
+    goal effect of registered items, of unregistered items, and their ratio, all from ONE joint cluster resample per
+    bootstrap draw (registered and unregistered items share clusters)."""
+    strata: dict[str, dict[str, list[int]]] = {}
+    for i, r in enumerate(rows):
+        strata.setdefault(r[key_stratum], {"reg": [], "unreg": []})["reg" if r[key_reg] else "unreg"].append(i)
+    elig = {s: v for s, v in strata.items() if len(v["reg"]) >= min_stratum and len(v["unreg"]) >= min_stratum}
+    out: dict = {"eligible_strata": sorted(elig), "n_registered": sum(len(v["reg"]) for v in elig.values()),
+                 "n_unregistered": sum(len(v["unreg"]) for v in elig.values())}
+    if not elig:
+        return {**out, "registered": None, "unregistered": None, "ratio": None, "ratio_ci90": [None, None],
+                "registered_ci90": [None, None], "unregistered_ci90": [None, None], "p_registered": None}
+    eff = np.array([r[key_effect] for r in rows], float)
+    clus = [r[key_cluster] for r in rows]
+    w = {s: frozen_weights(len(v["reg"]), len(v["unreg"])) for s, v in elig.items()}
+    wsum = sum(w.values())
+
+    def means(mult: np.ndarray) -> tuple[float, float]:
+        mr = mu = 0.0
+        tot = 0.0
+        for s, v in elig.items():
+            rr, uu = np.asarray(v["reg"]), np.asarray(v["unreg"])
+            cr, cu = mult[rr].sum(), mult[uu].sum()
+            if cr == 0 or cu == 0:
+                continue
+            mr += w[s] * (mult[rr] * eff[rr]).sum() / cr
+            mu += w[s] * (mult[uu] * eff[uu]).sum() / cu
+            tot += w[s]
+        return (mr / tot, mu / tot) if tot else (np.nan, np.nan)
+
+    r0, u0 = means(np.ones(len(rows)))
+    keys = sorted(set(clus))
+    members = {k: [i for i, c in enumerate(clus) if c == k] for k in keys}
+    rng = np.random.default_rng(seed)
+    R, U, Q = [], [], []
+    for _ in range(b):
+        mult = np.zeros(len(rows))
+        for k in rng.integers(0, len(keys), len(keys)):
+            mult[members[keys[k]]] += 1
+        a, d = means(mult)
+        R.append(a)
+        U.append(d)
+        Q.append(a / d if d > 0 else np.nan)
+    R, U, Q = (np.asarray(x) for x in (R, U, Q))
+    q = lambda x, lo, hi: [float(np.nanquantile(x, lo)), float(np.nanquantile(x, hi))] if np.isfinite(x).any() \
+        else [None, None]  # noqa: E731
+    Rf = R[np.isfinite(R)]
+    p = float(max(2 * min((Rf <= 0).mean(), (Rf >= 0).mean()), 1.0 / b)) if Rf.size else None
+    return {**out, "registered": float(r0), "unregistered": float(u0), "weights_total": wsum,
+            "ratio": float(r0 / u0) if u0 > 0 else None, "ratio_ci90": q(Q, 0.05, 0.95),
+            "registered_ci90": q(R, 0.05, 0.95), "registered_ci95": q(R, 0.025, 0.975),
+            "unregistered_ci90": q(U, 0.05, 0.95), "p_registered": p}
+
+
+def rfail_reading(jr: dict, p_adj: float | None, assessable: tuple[bool, str] = (True, ""),
+                  persists: str = "persists on registered failures",
+                  vanishes: str = "vanishes on registered failures") -> str:
+    """PA-SB's R_fail labels on a joint_ratio result: "persists" needs the Holm-adjusted p of the registered effect
+    below 0.05 AND the ratio's 90% lower bound above 0.2 (so leakage of a few misregistered items cannot make a hint
+    read "persists"; review finding 3); "vanishes" needs the ratio's 90% upper bound below 0.2; "no goal effect on
+    unregistered items to compare with" if the unregistered effect's 90% lower bound is at most 0."""
+    ok, why = assessable
+    if not ok:
+        return f"not assessable ({why})"
+    if jr.get("registered") is None:
+        return "not assessable (no eligible stratum)"
+    if jr["unregistered_ci90"][0] is None or jr["unregistered_ci90"][0] <= 0:
+        return "no goal effect on unregistered items to compare with"
+    lo, hi = jr["ratio_ci90"]
+    if p_adj is not None and p_adj < 0.05 and lo is not None and lo > VANISH_RATIO:
+        return persists
+    if hi is not None and hi < VANISH_RATIO:
+        return vanishes
+    return "not determined"
+
+
 def report_md(title: str, metrics: dict) -> str:
     """A plain report: the readings first, then every primary estimate (nulls included)."""
     lines = [f"# {title}", "", f"Commit {metrics.get('commit')}, predictions SHA-256 {metrics.get('predictions_sha256')}",
@@ -314,5 +420,6 @@ def write_analysis(out: Path, metrics: dict, title: str) -> None:
         raise SystemExit(f"{out}/metrics.json exists: the analysis runs once")
     out.mkdir(parents=True, exist_ok=True)
     (out / "report.md").write_text(report_md(title, metrics))
-    write_atomic(out / "metrics.json", metrics)
-    (out / "SHA256SUMS").write_text("".join(f"{sha256_file(out / f)}  {f}\n" for f in ("metrics.json", "report.md")))
+    body = json.dumps(metrics, indent=1, sort_keys=True, default=float) + "\n"
+    (out / "SHA256SUMS").write_text(f"{sha256_text(body)}  metrics.json\n{sha256_file(out / 'report.md')}  report.md\n")
+    write_atomic(out / "metrics.json", metrics)  # last: its presence marks a complete analysis

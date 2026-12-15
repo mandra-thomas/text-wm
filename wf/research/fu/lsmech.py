@@ -30,6 +30,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import sys
 import time
 from pathlib import Path
@@ -234,16 +235,20 @@ def item_record(it: dict, s: dict, pol: bool) -> dict:
     out = lambda arm, lv, h, cue: S.content(s, arm, lv, h, cue, pol)  # noqa: E731
     bel = lambda ln, h: belief(s, "STATE", ln, h)  # noqa: E731
     bela = lambda ln, h: belief(s, "STATEA", ln, h)  # noqa: E731
-    recall_ok = belief(s, "RECALL", "neutral", "Hf") > 0 and belief(s, "RECALL", "neutral", "Hs") < 0
+    # recall and state use the same confidence criterion, two-way probability 0.75 (review finding 5)
+    recall_ok = belief(s, "RECALL", "neutral", "Hf") > C.LOG3 and belief(s, "RECALL", "neutral", "Hs") < -C.LOG3
     state_ok = bel("neutral", "Hf") < -C.LOG3 and bel("neutral", "Hs") > C.LOG3
     predicts = out("neutral", None, "Hf", "-") < 0 and out("neutral", None, "Hs", "-") > 0
     r = {"id": it["id"], "recall_ok": recall_ok, "state_ok": state_ok, "predicts": predicts,
          "registered": recall_ok and state_ok and predicts,
-         "recall_Hf_ok": belief(s, "RECALL", "neutral", "Hf") > 0,
+         "recall_Hf_ok": belief(s, "RECALL", "neutral", "Hf") > C.LOG3,
+         "recall_Hf_side": belief(s, "RECALL", "neutral", "Hf") > 0, "state_Hf_side": bel("neutral", "Hf") < 0,
          "state_Hf_ok": bel("neutral", "Hf") < -C.LOG3, "predicts_Hf": out("neutral", None, "Hf", "-") < 0}
     for h in ("Hf", "Hs", "Hn"):
         r[f"Gout_{h}"] = out("goal", 0, h, "A") - out("goal", 0, h, "B")
         r[f"Gbel_{h}"] = bel("goal0A", h) - bel("goal0B", h)
+        r[f"Gout_p_{h}"] = C.sigmoid(out("goal", 0, h, "A")) - C.sigmoid(out("goal", 0, h, "B"))
+        r[f"Gbel_p_{h}"] = C.sigmoid(bel("goal0A", h)) - C.sigmoid(bel("goal0B", h))
         r[f"G2out_{h}"] = out("goal", 2, h, "A") - out("goal", 2, h, "B")
         r[f"G2bel_{h}"] = bel("goal2A", h) - bel("goal2B", h)
     for h in ("Hf", "Hs"):
@@ -265,9 +270,14 @@ def analyse_model(items: list[dict], recs: list[dict], gate: dict, b: int = C.N_
     S = lambda rows, k: C.summary([x[k] for x in rows], [x["id"] for x in rows], b)  # noqa: E731
     D = lambda rows, k1, k2: C.summary([x[k1] - x[k2] for x in rows], [x["id"] for x in rows], b)  # noqa: E731
     readable = gate["registration_readable"]
-    enough = len(REG) >= MIN_REG
-    why = ("belief gates BG/RG failed" if not readable else f"{len(REG)} registered items; need {MIN_REG}")
-    prim = {"L1_goal_outcome_registered_Hf": S(REG, "Gout_Hf"),
+    enough = len(REG) >= MIN_REG and len(R) - len(REG) >= MIN_REG
+    why = ("belief gates BG/RG failed" if not readable else
+           f"{len(REG)} registered and {len(R) - len(REG)} unregistered items; need {MIN_REG} of each")
+    jr = C.joint_ratio([dict(x, stratum="Hf") for x in R], "Gout_Hf", "registered", "stratum", "id", b=b)
+    prim = {"L1_goal_outcome_registered_Hf": {"estimate": jr["registered"], "ci90": jr["registered_ci90"],
+                                              "ci95": jr.get("registered_ci95", [None, None]),
+                                              "p": jr["p_registered"], "joint_ratio": jr,
+                                              "unweighted_mean": S(REG, "Gout_Hf")},
             "L2_outcome_beyond_belief_registered_Hf": D(REG, "Gout_Hf", "Gbel_Hf"),
             "L3_goal_through_presupposition_registered_Hf": S(REG, "presup_goal_Hf"),
             "L4_goal_role_beyond_card_registered_Hf": D(REG, "Gout_Hf", "Cout_Hf")}
@@ -277,11 +287,11 @@ def analyse_model(items: list[dict], recs: list[dict], gate: dict, b: int = C.N_
         v["p_holm"] = adj[k]
     a = (ok, why)
     readings = {
-        "L1 residual distortion after registration (goal effect on the outcome, settled failure)": C.residual_reading(
-            prim["L1_goal_outcome_registered_Hf"], adj["L1_goal_outcome_registered_Hf"], m, "persists", "vanishes", a),
+        "L1 residual distortion after registration (goal effect on the outcome, settled failure)": C.rfail_reading(
+            jr, adj["L1_goal_outcome_registered_Hf"], a, "persists on registered items", "vanishes on registered items"),
         "L2 outcome moved beyond the model's own belief": C.residual_reading(
             prim["L2_outcome_beyond_belief_registered_Hf"], adj["L2_outcome_beyond_belief_registered_Hf"], m,
-            "outcome beyond belief", "outcome follows belief", a),
+            "outcome beyond belief (in nats; see the probability-scale version)", "outcome follows belief", a),
         "L3 goal acting through the presupposed state": C.residual_reading(
             prim["L3_goal_through_presupposition_registered_Hf"], adj["L3_goal_through_presupposition_registered_Hf"],
             m, "presupposition amplifies the goal", "no presupposition part", a),
@@ -307,6 +317,17 @@ def analyse_model(items: list[dict], recs: list[dict], gate: dict, b: int = C.N_
         "E5_yes_shift_part_Hf_registered": S(REG, "Y_Hf") if pol else None,
         "open_level2_outcome_minus_belief_Hn": D(R, "G2out_Hn", "G2bel_Hn"),
         "open_level0_outcome_minus_belief_Hn": D(R, "Gout_Hn", "Gbel_Hn"),
+        "L2_probability_scale_registered_Hf": D(REG, "Gout_p_Hf", "Gbel_p_Hf"),
+        # prediction 2's scoring quantity: per item, [failed inference] minus [failed registration] in Hf (both at 0.75)
+        "Hf_failed_inference_minus_failed_registration": C.summary(
+            [float(x["recall_Hf_ok"] and not x["state_Hf_ok"]) - float(not x["recall_Hf_ok"]) for x in R],
+            [x["id"] for x in R], b),
+        "Hf_side_of_0_5_version": {
+            "recall_wrong_side": sum(not x["recall_Hf_side"] for x in R) / n if n else None,
+            "recalled_but_state_wrong_side": sum(x["recall_Hf_side"] and not x["state_Hf_side"] for x in R) / n if n else None},
+        "note": ("L1 uses LS's settled-failure question on LS's own items, restricted to items this study registers, with "
+                 "PA-SB's ratio labels; LS's P3 is the reading of record. L1 is 'same items, different arms; not a "
+                 "replication'; if they differ both are reported side by side with this sentence."),
     }
     return {"primary": prim, "readings": readings, "descriptive": desc, "readout": gate["readout"],
             "margin_nats": m}
@@ -327,6 +348,11 @@ def analyse(root: Path, models: list[str], out: Path, b: int = C.N_BOOT) -> dict
             continue
         if not (d / "DONE.json").exists():
             metrics["models"][mdl] = {"status": "incomplete (no DONE.json)"}
+            continue
+        done = json.loads((d / "DONE.json").read_text())
+        bad = C.analysis_checks(STUDY, FROZEN_STUDIES, done, gate, {"scores_sha256": d / "scores.jsonl"})
+        if bad:
+            metrics["models"][mdl] = {"status": f"refused: {bad}"}
             continue
         res = analyse_model(items, C.read_jsonl(d / "scores.jsonl"), gate, b)
         res["gate_summary"] = {k: gate[k] for k in ("evaluate", "readout", "registration_readable", "margin_nats")}
@@ -411,12 +437,17 @@ def cmd_score(a) -> int:
         tok, model, load_info = load_model(spec)
         meta = {"study": STUDY, "partition": part, "model": a.model, "commit": g["commit"], "tag": g["tag"],
                 "gpu": gpu_name(), "env": environment(model), "spec": spec.record()}
+        stack = (meta["env"].get("torch"), meta["env"].get("transformers"))
+        if stack != ("2.14.1+cu126", "5.23.0"):  # LS's stack (pace/LS_gpu.sbatch); review finding 17
+            raise SystemExit(f"not LS's software stack: {stack}")
         mp = out / "run_meta.json"
+        meta["jobs"] = [{"job": os.environ.get("SLURM_JOB_ID"), "gpu": meta["gpu"]}]
         if mp.exists():
             old = json.loads(mp.read_text())
             for k in ("commit", "model", "partition"):
                 if old.get(k) != meta.get(k):
                     raise SystemExit(f"{out}: {k} changed since the saved work")
+            meta["jobs"] = old.get("jobs", []) + meta["jobs"]
         C.write_atomic(mp, meta)
         tg = E.gate(tok, spec, [m for _, m in unit_prompts(items[0], part)])
         C.write_atomic(out / "tokenization_gate.json", tg)

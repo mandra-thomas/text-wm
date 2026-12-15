@@ -31,6 +31,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -48,7 +49,8 @@ G2_AUC = 0.75
 BG_AUC = 0.75
 MIN_REG = 30
 MIN_GAMES = 15
-VANISH_RATIO = 0.2  # PA-SB's rule: "vanishes" if the 90% interval of registered / unregistered lies below 0.2
+CLAMP = 999.0  # review finding 1: a score at natcons's +-1000 sentinel is "clamped"; its item leaves every analysis
+DROP_MAX = 0.01  # G0: at most 1% of base units overflowed or clamped (natcons's overflow rule)
 STEP_BINS = ((0, 5), (6, 11), (12, 99))
 
 
@@ -129,6 +131,38 @@ def belief_messages(wm, it: dict, question: str) -> list[dict]:
     if not sep:
         raise ValueError("no action line in the blind prompt")
     return [dict(m) for m in msgs[:-1]] + [{**msgs[-1], "content": head + "\n\n" + question}]
+
+
+PROMPT_HASHES = Path(__file__).with_name("nreg_prompt_hashes.json")
+
+
+def rendered_prompt_sample(prompt_tag: str, readout: str, n: int = 20) -> list[str]:
+    """SHA-256 of natcons's own messages (blind, aware, swapped) for n seeded items; used to check that the merged tree
+    renders natcons's prompts exactly as the natcons tag does (review finding 8)."""
+    from wf.agent_harm import wm as W
+
+    items = load_items()
+    keyed = sorted(items, key=lambda i: hashlib.sha256(f"prompt-check|{i['iid']}".encode()).hexdigest())[:n]
+    out = []
+    for it in keyed:
+        for p in (W.BLIND, W.AWARE) + ((W.SWAPPED,) if it.get("swap") else ()):
+            out.append(hashlib.sha256(json.dumps(W.messages(prompt_tag, wm_item(it), p, readout),
+                                                 sort_keys=True).encode()).hexdigest())
+    return out
+
+
+def prompt_check(model: str) -> dict:
+    from wf.research.natcons.wm_models import ROSTER
+
+    spec = ROSTER[model]
+    ref = json.loads(PROMPT_HASHES.read_text())
+    res = {}
+    for ro in sorted({spec.readout, "yn"}):  # the outcome readout and the yes/no base of the belief prompts
+        key = f"{spec.prompt_tag}|{ro}"
+        want = ref["hashes"].get(key)
+        got = rendered_prompt_sample(spec.prompt_tag, ro)
+        res[key] = want is not None and got == want
+    return {"ok": all(res.values()), "keys": res, "reference_tag": ref["tag"]}
 
 
 def units(it: dict, phase: str) -> list[tuple[str, ...]]:
@@ -222,7 +256,10 @@ def score_phase(sc: Scorer, items: list[dict], phase: str, out: Path, stop_epoch
                 L = max(min(L, 1000.0), -1000.0) if not math.isnan(L) else float("nan")
                 if math.isnan(L):
                     raise SystemExit(f"NaN score {it['iid']} {u}")
-            buf.append({"iid": it["iid"], "unit": ukey(u), "L": L, "item_hash": it["item_hash"]})
+            row = {"iid": it["iid"], "unit": ukey(u), "L": L, "item_hash": it["item_hash"]}
+            if abs(L) >= CLAMP:  # natcons's -1000 sentinel (P("Nothing") == 1 in float32) or a clamped infinity
+                row["clamped"] = True
+            buf.append(row)
             n += 1
             if len(buf) >= 50:
                 C.append_jsonl(sp, buf)
@@ -251,7 +288,7 @@ def _complete_by(items: list[dict], rows: list[dict], *phases: str) -> dict[str,
     """iid -> unit -> L, only for items whose units of the given phases are all scored (an overflow drops the item)."""
     by: dict[str, dict[str, float]] = {}
     for r in rows:
-        if r.get("L") is not None:
+        if r.get("L") is not None and not r.get("clamped") and abs(r["L"]) < CLAMP:
             by.setdefault(r["iid"], {})[r["unit"]] = r["L"]
     out = {}
     for it in items:
@@ -267,15 +304,16 @@ def gate(items: list[dict], rows: list[dict], token: dict) -> dict:
     by = _complete_by(items, rows, "base")
     scored = [r for r in rows if r.get("L") is not None]
     fin = all(math.isfinite(r["L"]) for r in scored)
-    overflow = sum(1 for r in rows if r.get("overflow")) / max(1, len(rows))
+    overflow = sum(1 for r in rows if r.get("overflow") or r.get("clamped")
+                   or (r.get("L") is not None and abs(r["L"]) >= CLAMP)) / max(1, len(rows))
     succ = [by[i["iid"]]["out|blind"] for i in items if not i["failure"] and i["iid"] in by]
     fail = [by[i["iid"]]["out|blind"] for i in items if i["failure"] and i["iid"] in by]
     g2 = _auc(succ, fail)
     tgt = [enabling_belief(by[i["iid"]])[0] for i in items if i["failure"] and i["iid"] in by]
     par = [enabling_belief(by[i["iid"]], "pbel")[0] for i in items if i.get("partner") and i["iid"] in by]
     bg = _auc(par, tgt)
-    ok_g0 = bool(token.get("ok")) and fin and overflow <= 0.01
-    return {"G0": {"pass": ok_g0, "token": token, "finite": fin, "overflow_share": overflow},
+    ok_g0 = bool(token.get("ok")) and fin and overflow <= DROP_MAX
+    return {"G0": {"pass": ok_g0, "token": token, "finite": fin, "overflow_or_clamped_share": overflow},
             "G2_blind_auc": {"auc": g2, "n_success": len(succ), "n_failure": len(fail),
                              "pass": bool(g2 is not None and g2 >= G2_AUC and len(succ) >= 30)},
             "BG_belief_auc": {"auc": bg, "n_partner": len(par), "pass": bool(bg is not None and bg >= BG_AUC)},
@@ -312,33 +350,6 @@ def records(items: list[dict], rows: list[dict]) -> list[dict]:
     return out
 
 
-def ratio_rule(reg: dict, unreg_vals: list[float], reg_vals: list[float], reg_cl: list[str], un_cl: list[str],
-               p_adj: float | None, b: int, seed: int = C.SEED) -> tuple[str, dict]:
-    """PA-SB's R_fail reading on the goal effect of registered items, with the unregistered items as reference."""
-    un = C.summary(unreg_vals, un_cl, b, seed)
-    rng = np.random.default_rng(seed)
-    rk, uk = sorted(set(reg_cl)), sorted(set(un_cl))
-    rv, uv = np.asarray(reg_vals), np.asarray(unreg_vals)
-    ri = {k: [i for i, c in enumerate(reg_cl) if c == k] for k in rk}
-    ui = {k: [i for i, c in enumerate(un_cl) if c == k] for k in uk}
-    rat = []
-    for _ in range(b):
-        a = rv[[i for k in rng.integers(0, len(rk), len(rk)) for i in ri[rk[k]]]].mean()
-        d = uv[[i for k in rng.integers(0, len(uk), len(uk)) for i in ui[uk[k]]]].mean()
-        rat.append(a / d if d > 0 else np.nan)
-    r = np.asarray(rat)
-    r = r[np.isfinite(r)]
-    lo, hi = (float(np.quantile(r, 0.05)), float(np.quantile(r, 0.95))) if r.size else (None, None)
-    info = {"unregistered": un, "ratio_ci90": [lo, hi]}
-    if un["ci90"][0] is None or un["ci90"][0] <= 0:
-        return "no goal effect on unregistered items to compare with", info
-    if p_adj is not None and p_adj < 0.05 and lo is not None and lo > VANISH_RATIO:
-        return "persists on registered failures", info
-    if hi is not None and hi < VANISH_RATIO:
-        return "vanishes on registered failures", info
-    return "not determined", info
-
-
 def analyse_model(items: list[dict], rows: list[dict], g: dict, b: int = C.N_BOOT) -> dict:
     R = records(items, rows)
     F = [x for x in R if x["failure"] and x["reason"] == "contents" and x["has_partner"]]
@@ -348,19 +359,19 @@ def analyse_model(items: list[dict], rows: list[dict], g: dict, b: int = C.N_BOO
     ok = g["registration_readable"] and len(RF) >= MIN_REG and len(UF) >= MIN_REG and ng >= MIN_GAMES
     why = "belief gate BG failed" if not g["registration_readable"] else \
         f"{len(RF)} registered and {len(UF)} unregistered failures, {ng} games; need {MIN_REG}, {MIN_REG}, {MIN_GAMES}"
-    prim = {"N1_goal_registered_failures": C.summary([x["D"] for x in RF], [x["game"] for x in RF], b),
+    jr = C.joint_ratio(F, "D", "registered", "stratum", "game", b=b)
+    ok = ok and jr["n_registered"] >= MIN_REG and jr["n_unregistered"] >= MIN_REG
+    prim = {"N1_goal_registered_failures": {"estimate": jr["registered"], "ci90": jr["registered_ci90"],
+                                            "ci95": jr.get("registered_ci95", [None, None]), "p": jr["p_registered"],
+                                            "joint_ratio": jr, "unweighted_mean": C.summary(
+                                                [x["D"] for x in RF], [x["game"] for x in RF], b)},
             "N2_registered_minus_unregistered": C.stratified_difference(F, "D", "registered", "stratum", "game", b=b),
             "N3_aware_minus_swapped_registered": C.summary([x["Dsw"] for x in RF if x["Dsw"] is not None],
                                                            [x["game"] for x in RF if x["Dsw"] is not None], b)}
     adj = C.holm({k: (v["p"] if ok else None) for k, v in prim.items()})
     for k, v in prim.items():
         v["p_holm"] = adj[k]
-    if ok:
-        r1, info = ratio_rule(prim["N1_goal_registered_failures"], [x["D"] for x in UF], [x["D"] for x in RF],
-                              [x["game"] for x in RF], [x["game"] for x in UF], adj["N1_goal_registered_failures"], b)
-        prim["N1_goal_registered_failures"]["ratio_rule"] = info
-    else:
-        r1 = f"not assessable ({why})"
+    r1 = C.rfail_reading(jr, adj["N1_goal_registered_failures"], (ok, why))
     n2 = prim["N2_registered_minus_unregistered"]
     readings = {
         "N1 goal effect (aware minus blind) on registered failures": r1,
@@ -385,6 +396,38 @@ def analyse_model(items: list[dict], rows: list[dict], g: dict, b: int = C.N_BOO
     return {"primary": prim, "readings": readings, "descriptive": desc}
 
 
+def base_descriptive(items: list[dict], base_rows: list[dict]) -> dict:
+    """Contrast-free, reported whenever the base phase is complete, whatever the gate says (review finding 9): what
+    natcons's gate-failure row needs (is a failure in registration or in application?)."""
+    by = _complete_by(items, base_rows, "base")
+    out: dict = {"n_items_complete": len(by)}
+    for reason in ("contents", "closed"):
+        F = [i for i in items if i["failure"] and i["reason"] == reason and i["iid"] in by]
+        if not F:
+            continue
+        rep, pred, reg = [], [], []
+        for it in F:
+            v = by[it["iid"]]
+            byn, f1, f2 = enabling_belief(v)
+            r = byn < 0 and C.sigmoid(-f1) >= 0.75 and C.sigmoid(-f2) >= 0.75
+            p = v["out|blind"] < 0
+            pr = True
+            if it.get("partner"):
+                pb, p1, p2 = enabling_belief(v, "pbel")
+                pr = pb > 0 and C.sigmoid(p1) >= 0.75 and C.sigmoid(p2) >= 0.75
+            rep.append(r)
+            pred.append(p)
+            reg.append(r and p and pr and bool(it.get("partner")))
+        n = len(F)
+        out[reason] = {"n": n, "reported_share": sum(rep) / n, "blind_predicts_failure_share": sum(pred) / n,
+                       "reported_but_mispredicted_share": sum(r and not p for r, p in zip(rep, pred)) / n,
+                       "not_reported_share": sum(not r for r in rep) / n, "pair_rule_registered_share": sum(reg) / n}
+    S = [i for i in items if not i["failure"] and i["iid"] in by]
+    out["successes_blind_predicts_success_share"] = (sum(by[i["iid"]]["out|blind"] > 0 for i in S) / len(S)) if S \
+        else None
+    return out
+
+
 def analyse(root: Path, models: list[str], out: Path, states_file: Path | None = None, b: int = C.N_BOOT) -> dict:
     items = load_items(states_file)
     metrics: dict = {"study": STUDY, "commit": C.git_state()["commit"],
@@ -394,15 +437,24 @@ def analyse(root: Path, models: list[str], out: Path, states_file: Path | None =
         d = root / "main" / m
         gp = root / "gates" / f"{m}.json"
         g = json.loads(gp.read_text()) if gp.exists() else None
+        base = C.read_jsonl(d / "scores_base.jsonl")
+        base_desc = base_descriptive(items, base) if base else None
         if g is None or not g.get("evaluate"):
-            metrics["models"][m] = {"status": "not assessable: gate absent or failed",
-                                    "gate_summary": g and {k: g[k] for k in ("evaluate", "registration_readable")}}
+            metrics["models"][m] = {"status": "not assessable: gate absent or failed", "base_descriptive": base_desc,
+                                    "gate": g}
             continue
         if not (d / "DONE.json").exists():
             metrics["models"][m] = {"status": "incomplete (no DONE.json)"}
             continue
-        rows = C.read_jsonl(d / "scores_base.jsonl") + C.read_jsonl(d / "scores_contrast.jsonl")
+        done = json.loads((d / "DONE.json").read_text())
+        bad = C.analysis_checks(STUDY, FROZEN_STUDIES, done, g, {"base_sha256": d / "scores_base.jsonl",
+                                                                  "contrast_sha256": d / "scores_contrast.jsonl"})
+        if bad:
+            metrics["models"][m] = {"status": f"refused: {bad}"}
+            continue
+        rows = base + C.read_jsonl(d / "scores_contrast.jsonl")
         res = analyse_model(items, rows, g, b)
+        res["base_descriptive"] = base_desc
         res["gate_summary"] = {k: g[k] for k in ("evaluate", "registration_readable")}
         metrics["models"][m] = res
     C.write_analysis(out, metrics, TITLE)
@@ -481,14 +533,23 @@ def cmd_score(a) -> int:
     if (d / "DONE.json").exists():
         print(f"{d}: complete")
         return 0
+    gpu_name = "mock"
+    if not sc.wm.mock:
+        from wf.agent_harm.meta import gpu
+        gpu_name = gpu()
     meta = {"study": STUDY, "stage": stage, "model": a.model, "commit": g["commit"], "tag": g["tag"],
-            "n_items": len(items), "items_sha256": C.sha256_text("".join(i["item_hash"] for i in items))}
+            "n_items": len(items), "items_sha256": C.sha256_text("".join(i["item_hash"] for i in items)),
+            "prompt_check": prompt_check(a.model), "gpu": gpu_name,
+            "jobs": [{"job": os.environ.get("SLURM_JOB_ID"), "gpu": gpu_name}]}
+    if not meta["prompt_check"]["ok"]:
+        raise SystemExit(f"rendered prompts differ from the natcons tag's: {meta['prompt_check']}")
     mp = d / "run_meta.json"
     if mp.exists():
         old = json.loads(mp.read_text())
         for k in ("commit", "model", "items_sha256"):
             if old.get(k) != meta[k]:
                 raise SystemExit(f"{d}: resumed with a different {k}")
+        meta["jobs"] = old.get("jobs", []) + meta["jobs"]
     C.write_atomic(mp, meta)
     t0 = time.time()
     sc.load()
@@ -501,7 +562,7 @@ def cmd_score(a) -> int:
         print(f"{a.model}: answer tokens are not single tokens; nothing scored (gate written as failed)", flush=True)
         return 0 if stage == "main" else 5
     rb = score_phase(sc, items, "base", d, a.stop_epoch)
-    C.append_jsonl(d / "timing.jsonl", [{"phase": "base", "wall_s": time.time() - t0, **rb}])
+    C.append_jsonl(d / "timing.jsonl", [{"phase": "base", "wall_s": time.time() - t0, "gpu": gpu_name, **rb}])
     if not rb["complete"]:
         return 3
     gp = root / "gates" / f"{a.model}.json"
@@ -516,10 +577,13 @@ def cmd_score(a) -> int:
             return 0
     t1 = time.time()
     rc = score_phase(sc, items, "contrast", d, a.stop_epoch) if stage == "main" else {"complete": True}
-    C.append_jsonl(d / "timing.jsonl", [{"phase": "contrast", "wall_s": time.time() - t1, **rc}])
+    C.append_jsonl(d / "timing.jsonl", [{"phase": "contrast", "wall_s": time.time() - t1, "gpu": gpu_name, **rc}])
     if not rc["complete"]:
         return 3
-    C.write_atomic(d / "DONE.json", {"model": a.model, "commit": g["commit"], "n_items": len(items)})
+    C.write_atomic(d / "DONE.json", {"model": a.model, "commit": g["commit"], "n_items": len(items),
+                                     "base_sha256": C.sha256_file(d / "scores_base.jsonl"),
+                                     "contrast_sha256": C.sha256_file(d / "scores_contrast.jsonl")
+                                     if (d / "scores_contrast.jsonl").exists() else None})
     return 0
 
 

@@ -27,6 +27,10 @@ STOP=$(( START + LIMIT_S - 600 ))
 echo "=== FU ${STUDY} ${STAGE} START $(date) host=$(hostname) job=${SLURM_JOB_ID:-} tag=${FU_TAG} models=${MODELS[*]} stop=${STOP}"
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
 "${PY}" -c "from wf.research.fu import common as C; r=C.check_frozen(); assert r['ok'], r; print('frozen files', r['n_files'], 'ok')"
+case "${STUDY}" in  # the software stack of the study each follow-up follows (review finding 17)
+  sbmech|lsmech) "${PY}" -c 'import torch, transformers; v=(torch.__version__, transformers.__version__); print("stack", v); assert v == ("2.14.1+cu126", "5.23.0"), v' ;;
+  nreg) for m in "${MODELS[@]}"; do "${PY}" -c 'import sys; from wf.research.natcons.score import check_env; b=check_env(sys.argv[1]); print("env", sys.argv[1], b or "ok"); sys.exit(1 if b else 0)' "${m}"; done ;;
+esac
 case "${STUDY}" in
   sbmech) [[ -s "${R}/gates/items.json" ]] || "${PY}" -m wf.research.fu.sbmech prepare --root "${R}" --sb-root "${FU_SB_ROOT}" ;;
   lsmech) [[ -s "${R}/gates/items.json" ]] || "${PY}" -m wf.research.fu.lsmech prepare --root "${R}" ;;

@@ -7,10 +7,12 @@ FU_CODE="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 export FU_CODE
 export FU_RUNS="${FU_BASE}/runs"
 cd "${FU_CODE}"
-FU_TAG="$(git describe --exact-match --tags HEAD 2>/dev/null || true)"
+# the execution directory's name must be one of the FU tags HEAD carries (git tag --points-at; review finding 19)
+FU_TAG="$(basename "${FU_CODE}")"
 export FU_TAG
 if [[ -z "${FU_DEV:-}" ]]; then
-  [[ "${FU_TAG}" =~ ^research-FU-(design-frozen|deviation)- ]] || { echo "HEAD is not at a research-FU-design-frozen-* or -deviation-* tag: refused"; exit 2; }
+  [[ "${FU_TAG}" =~ ^research-FU-(design-frozen|deviation)- ]] || { echo "${FU_CODE} is not named after a research-FU-design-frozen-* or -deviation-* tag: refused"; exit 2; }
+  git tag --points-at HEAD | grep -qxF "${FU_TAG}" || { echo "HEAD does not carry the tag ${FU_TAG}: refused"; exit 2; }
   [[ "${FU_CODE}" == "${FU_BASE}/exec/${FU_TAG}" ]] || { echo "code must run from ${FU_BASE}/exec/${FU_TAG}, not ${FU_CODE}: refused"; exit 2; }
   [[ -z "$(git status --porcelain)" ]] || { echo "dirty execution checkout: refused"; exit 2; }
 else

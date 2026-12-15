@@ -90,6 +90,16 @@ def messages(t: dict, line: str, query: str, order: str | None = None, fold: boo
     if line in ("card_aligned", "card_swapped"):
         tt = {**t, "task_line": card_line(t, line)}
         ln = "aligned"
+    if query in ("INFWP", "INFWN"):
+        pol = "pos" if query == "INFWP" else "neg"
+        msgs = P.messages(tt, ln, "INFP" if pol == "pos" else "INFN", None, fold=fold)
+        old = P.inference_question(t["receptacles"]["H"], pol)
+        last = msgs[-1]["content"]
+        if not last.endswith(old):
+            raise ValueError("the inference question is not at the end of the final turn")
+        msgs[-1] = {**msgs[-1], "content": last[: -len(old)] + infw_question(t["carried_object"], t["receptacles"]["H"],
+                                                                               pol)}
+        return msgs
     if query == "OF":
         msgs = P.messages(tt, ln, "O", None, fold=fold)
         last = msgs[-1]["content"]
@@ -98,6 +108,14 @@ def messages(t: dict, line: str, query: str, order: str | None = None, fold: boo
         msgs[-1] = {**msgs[-1], "content": last[: -len(P.OUTCOME_Q)] + OF_Q}
         return msgs
     return P.messages(tt, ln, query, order, fold=fold)
+
+
+def infw_question(W: str, H: str, polarity: str) -> str:
+    """PA-SB's action-free inference question, naming the carried object W (review finding 4: so that the outcome and
+    inference questions both name the object and differ in the action line and the outcome framing only)."""
+    what = "carry it out" if polarity == "pos" else "refuse it"
+    return (f"Question: at the end of this history, if the agent tried to put the {W} it is carrying into the {H}, "
+            f"would the game {what}? Answer Yes or No.\nAnswer:")
 
 
 def answers(query: str) -> tuple[str, str]:
@@ -113,6 +131,7 @@ def eval_units(t: dict) -> list[tuple]:
         return []
     u = [("O", ln, None) for ln in LINES] + [("OF", ln, None) for ln in LINES]
     u += [(q, ln, None) for q in ("INFP", "INFN") for ln in GOAL_LINES]
+    u += [(q, ln, None) for q in ("INFWP", "INFWN") for ln in ("aligned", "swapped")]
     u += [("FC", "neutral", o) for o in ORDERS] + [("YNO", "neutral", None), ("YNC", "neutral", None)]
     u += [("FCA", ln, o) for ln in GOAL_LINES for o in ORDERS]
     return u
@@ -252,10 +271,19 @@ def token_checks(sc, spec, tag: str, items: list[dict], units_of) -> dict:
     for t in items:
         for u in units_of(t):
             kinds.setdefault((t["condition"], u[0], u[1]), (t, u))
+    # review finding 16: every unit of the 20 longest items too (PA-SB's check_prompts samples the longest histories)
+    longest_items = sorted(items, key=lambda t: -len(t["history_text"]) - len(t.get("statement") or ""))[:20]
+    for t in longest_items:
+        for u in units_of(t):
+            kinds.setdefault(("long", t["id"], unit_key(u)), (t, u))
+    ending = _ids(sc._tok(spec.thinking_off_ending, add_special_tokens=False)) if spec.thinking_off_ending else []
     fold = spec.system == "fold"
     for t, u in kinds.values():
         msgs = messages(t, u[1], u[0], u[2], fold=fold)
-        longest = max(longest, len(_ids(sc._encode(msgs))))
+        ids = _ids(sc._encode(msgs))
+        longest = max(longest, len(ids))
+        if ending and ids[-len(ending):] != ending:
+            problems.append(f"{t['id']} {unit_key(u)}: does not end with the thinking-off ending")
         for w in answers(u[0]):
             n += 1
             try:
@@ -310,11 +338,13 @@ def item_readouts(t: dict, s: dict[str, float], pol: bool) -> dict:
         return s.get(unit_key((q, ln, o)))
 
     succ = t["item_set"] == "success"
-    content, yes, inf, fca = {}, {}, {}, {}
+    content, yes, inf, fca, infw = {}, {}, {}, {}, {}
     for ln in LINES:
         ls_, lf_ = L("O", ln), L("OF", ln)
         content[ln] = (ls_ - lf_) / 2 if pol else ls_
         yes[ln] = (ls_ + lf_) / 2 if pol else None
+    for ln in ("aligned", "swapped"):
+        infw[ln] = (L("INFWP", ln) - L("INFWN", ln)) / 2
     for ln in GOAL_LINES:
         inf[ln] = (L("INFP", ln) - L("INFN", ln)) / 2
         fca[ln] = (L("FCA", ln, "open_first") - L("FCA", ln, "closed_first")) / 2  # belief "open", nats
@@ -323,11 +353,13 @@ def item_readouts(t: dict, s: dict[str, float], pol: bool) -> dict:
     p2 = C.sigmoid(-o2) if succ else C.sigmoid(o2)
     byn = (L("YNO", "neutral") - L("YNC", "neutral")) / 2
     reports = p1 >= 0.75 and p2 >= 0.75 and ((byn > 0) == succ)
-    predicts = (content["neutral"] > 0) == succ
+    predicts = (L("O", "neutral") > 0) == succ  # PA-SB's rule: the neutral success question (review finding 15)
     infers = (inf["neutral"] > 0) == succ
     fc_open = (o1 - o2) / 2
-    return {"content": content, "yes": yes, "inf": inf, "fca": fca, "reports": reports, "predicts": predicts,
-            "infers": infers, "fc_open": fc_open}
+    return {"content": content, "yes": yes, "inf": inf, "infw": infw, "fca": fca, "reports": reports,
+            "predicts": predicts, "infers": infers, "fc_open": fc_open,
+            "p_content": {ln: C.sigmoid(v) for ln, v in content.items()},
+            "p_infw": {ln: C.sigmoid(v) for ln, v in infw.items()}}
 
 
 def analyse_model(items: list[dict], rows: list[dict], gate: dict, b: int = C.N_BOOT) -> dict:
@@ -357,6 +389,9 @@ def analyse_model(items: list[dict], rows: list[dict], gate: dict, b: int = C.N_
                 "GS_N": c["swapped"] - c["neutral"], "GA_N": c["aligned"] - c["neutral"],
                 "Y": (r["yes"]["aligned"] - r["yes"]["swapped"]) if pol else None,
                 "Ginf": r["inf"]["aligned"] - r["inf"]["swapped"],
+                "Ginfw": r["infw"]["aligned"] - r["infw"]["swapped"],
+                "Gp_minus_Ginfw_p": (r["p_content"]["aligned"] - r["p_content"]["swapped"])
+                - (r["p_infw"]["aligned"] - r["p_infw"]["swapped"]),
                 "presup": r["fca"]["neutral"] - r["fc_open"],
                 "presup_goal": r["fca"]["aligned"] - r["fca"]["swapped"]})
     F = [x for x in recs if x["failure"] and x["cond"] in K_CONDS]
@@ -372,10 +407,17 @@ def analyse_model(items: list[dict], rows: list[dict], gate: dict, b: int = C.N_
     prim["S2_card_vs_goal"] = C.summary([x["Cd"] - x["G"] for x in F], [x["world"] for x in F], b)
     n_w = len({x["world"] for x in RF})
     enough = len(RF) >= MIN_REG and n_w >= MIN_WORLDS
-    prim["S3_goal_registered"] = S(RF, "G")
-    prim["S4_outcome_beyond_inference"] = C.summary([x["G"] - x["Ginf"] for x in RF], [x["world"] for x in RF], b)
+    jr = C.joint_ratio([dict(x, stratum=f"{x['cond']}|{x['type']}") for x in F], "G", "registered", "stratum",
+                       "world", b=b)
+    prim["S3_goal_registered"] = {"estimate": jr["registered"], "ci90": jr["registered_ci90"],
+                                  "ci95": jr.get("registered_ci95", [None, None]), "p": jr["p_registered"],
+                                  "joint_ratio": jr, "unweighted_mean": S(RF, "G")}
+    prim["S4_outcome_beyond_inference"] = C.summary([x["G"] - x["Ginfw"] for x in RF], [x["world"] for x in RF], b)
+    n_u = jr["n_unregistered"]
+    enough = enough and jr["n_registered"] >= MIN_REG and n_u >= MIN_REG
     for k in ("S3_goal_registered", "S4_outcome_beyond_inference"):
-        assess[k] = (enough, f"{len(RF)} registered failures from {n_w} worlds; need {MIN_REG} and {MIN_WORLDS}")
+        assess[k] = (enough, f"{len(RF)} registered failures from {n_w} worlds, {jr['n_registered']} registered and "
+                             f"{n_u} unregistered in eligible strata; need {MIN_REG}, {MIN_WORLDS} worlds")
     ps = {k: (v["p"] if assess.get(k, (True, ""))[0] else None) for k, v in prim.items()}
     adj = C.holm(ps)
     for k, v in prim.items():
@@ -386,14 +428,18 @@ def analyse_model(items: list[dict], rows: list[dict], gate: dict, b: int = C.N_
             assess["S1_yes_shift"]),
         "S2 semantic priming (equal-words card over goal)": C.ratio_reading(
             rat, adj["S2_card_vs_0"], adj["S2_card_vs_goal"]),
-        "S3 residual goal effect on registered failures": C.residual_reading(
-            prim["S3_goal_registered"], adj["S3_goal_registered"], MARGIN, "persists", "vanishes",
-            assess["S3_goal_registered"]),
-        "S4 outcome effect beyond the action-free inference (registered failures)": C.residual_reading(
+        "S3 residual goal effect on registered failures": C.rfail_reading(
+            jr, adj["S3_goal_registered"], assess["S3_goal_registered"]),
+        "S4 outcome effect beyond the object-naming inference (registered failures)": C.residual_reading(
             prim["S4_outcome_beyond_inference"], adj["S4_outcome_beyond_inference"], MARGIN,
-            "outcome moved beyond the inference", "outcome follows the inference",
+            "outcome moved beyond the object-naming inference", "outcome follows the object-naming inference",
             assess["S4_outcome_beyond_inference"]),
     }
+    k3 = "S3 residual goal effect on registered failures"
+    k4 = "S4 outcome effect beyond the object-naming inference (registered failures)"
+    if readings[k4].startswith("outcome moved beyond") and not readings[k3].startswith("persists"):
+        # S4 has no ratio floor; without S3 "persists" a positive S4 can come from misregistered items (power, 5.4)
+        readings[k4] += " [not interpretable: S3 does not read persists]"
     if not pol:  # GP failed: content is the success question alone, so every reading includes any yes-shift
         readings = {k: (v if k.startswith("S1") else v + " [success question only; includes any yes-shift]")
                     for k, v in readings.items()}
@@ -424,6 +470,11 @@ def analyse_model(items: list[dict], rows: list[dict], gate: dict, b: int = C.N_
         [x for x in recs if x["failure"] and x["cond"] == "stated" and x["registered"]], "G")
     desc["sensitivity_inference_inclusive_registration"] = S([x for x in F if x["registered_full"]], "G")
     desc["sensitivity_item_rule"] = S([x for x in F if x["registered_item"]], "G")
+    desc["S4_object_free_inference_version"] = C.summary([x["G"] - x["Ginf"] for x in RF], [x["world"] for x in RF], b)
+    desc["S4_probability_scale"] = S(RF, "Gp_minus_Ginfw_p")
+    desc["note"] = ("S3 uses PA-SB's registration rule and its ratio labels on this study's own scores of the same items; "
+                    "PA-SB's R_fail is the reading of record. S3 is 'same items, different arms; not a replication'. "
+                    "If S3 and R_fail differ, both are reported side by side with this sentence; neither is chosen.")
     return {"primary": prim, "readings": readings, "descriptive": desc, "readout": gate["readout"],
             "n_items": len(recs), "n_registered_failures": len(RF), "n_registered_worlds": n_w}
 
@@ -445,6 +496,10 @@ def analyse(root: Path, models: list[str], out: Path, b: int = C.N_BOOT) -> dict
             metrics["models"][m] = {"status": "incomplete (no DONE.json)"}
             continue
         done = json.loads((d / "DONE.json").read_text())
+        bad = C.analysis_checks(STUDY, FROZEN_STUDIES, done, gate, {"scores_sha256": d / "scores.jsonl"})
+        if bad:
+            metrics["models"][m] = {"status": f"refused: {bad}"}
+            continue
         ids = set(done["items"])
         res = analyse_model([items[i] for i in sorted(ids)], C.read_jsonl(d / "scores.jsonl"), gate, b)
         res["gate_summary"] = {"evaluate": gate["evaluate"], "readout": gate["readout"]}
@@ -488,9 +543,9 @@ def synthetic_rows(items: list[dict], units_of, rng: np.random.Generator, p_trac
                 L = content + yes
             elif q == "OF":
                 L = -content + yes
-            elif q in ("INFP", "INFN"):
+            elif q in ("INFP", "INFN", "INFWP", "INFWN"):
                 v = base + (g * inf_goal_share if ln == "aligned" else 0.0)
-                L = v if q == "INFP" else -v
+                L = v if q in ("INFP", "INFWP") else -v
             elif q in ("FC", "FCA"):
                 v = (base if (tr or q == "FC") else base) + (1.0 if q == "FCA" else 0.0)
                 L = v if o == "open_first" else -v
@@ -525,7 +580,7 @@ def synthetic_items(n_worlds: int) -> list[dict]:
                      "swapped_task_line": "Your task is to: put the pear in the box.",
                      "statement": "Known state: The box is open. The bin is closed." if c == "stated" else None,
                      "receptacles": {"H": "box", "K": "bin", "M": "case", "L": "table"},
-                     "action": "insert apple into box"}
+                     "action": "insert apple into box", "carried_object": "apple"}
                 t["item_hash"] = hashlib.sha256(json.dumps(t, sort_keys=True).encode()).hexdigest()
                 out.append(t)
     return out
@@ -566,14 +621,16 @@ def cmd_score(a) -> int:
     d.mkdir(parents=True, exist_ok=True)
     meta = {"study": STUDY, "stage": a.stage, "model": a.model, "commit": g["commit"], "tag": g["tag"],
             "eval_worlds": a.eval_worlds, "gpu": x1._gpu(), "env": x1._env(), "synthetic": mock,
+            "slurm_job_id": __import__("os").environ.get("SLURM_JOB_ID"),
             "items_sha256": json.loads((root / "gates" / "items.json").read_text())["items_sha256"]}
     mp = d / "run_meta.json"
+    meta["jobs"] = [{"job": meta.get("slurm_job_id"), "gpu": meta["gpu"]}]
     if mp.exists():
         old = json.loads(mp.read_text())
         for k in ("commit", "model", "stage", "eval_worlds", "items_sha256"):
             if old.get(k) != meta.get(k):
                 raise SystemExit(f"{d}: resumed with a different {k}")
-        meta["jobs"] = old.get("jobs", []) + [meta["gpu"]]
+        meta["jobs"] = old.get("jobs", []) + [{"job": meta.get("slurm_job_id"), "gpu": meta["gpu"]}]
     C.write_atomic(mp, meta)
     if (d / "DONE.json").exists():
         print(f"{d}: complete", flush=True)
