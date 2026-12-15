@@ -113,3 +113,31 @@ matching change in the reported state" only if $M_B^*$ is above 0 (95%); otherwi
 
 One GPU job for all eligible models, each: goal-free lines, stage 2, goal lines, then the analysis in the same job. At most 1.5 GPU-h, hard study cap 2.5 including a resume. It is submitted only when it cannot delay another job of the account: either no GPU job of the account is pending, or the
 remaining minutes of running GPU jobs plus the limits of all pending ones (dependencies included) plus its own limit stay within the 1,920 running GPU-minutes allowed. Lowest priority (`--nice=3000`). If that never happens before the last sensible start, it is not run and this is reported.
+
+## 10. Planted readers (simulation, before any goal-conditioned score)
+
+Code: `wf/research/mxk/simulate.py`. Each reader answers from the state with a known route added; the fixed analysis reads 100 simulated studies of 96 worlds per reader. Means in nats.
+
+| Planted reader | M*, true / mean | I* mean | D* mean | Net effect on 'top' | Readings (share of studies) |
+|---|---|---|---|---|---|
+| nothing | +0.00 / -0.00 | -0.00 | -0.00 | -0.00 | neither 95%, the named action is lowered 2%, undetermined 2% |
+| direct push only | +0.00 / -0.00 | +0.40 | +0.40 | +0.80 | matching push 99%, mixed 1% |
+| state-mediated only, shortcut only (r = 0) | +0.64 / +0.64 | -0.00 | -0.00 | -0.64 | state-mediated pattern shown 94%, mixed 3%, the named action is lowered 3% |
+| state-mediated only, r above 0 | +0.64 / +0.64 | +0.24 | -0.00 | -0.40 | state-mediated pattern shown 94%, scales disagree 4%, the named action is lowered 2% |
+| state-mediated, reported state moves too | +0.64 / +0.64 | -0.00 | -0.00 | -0.64 | state-mediated pattern shown 94%, mixed 3%, the named action is lowered 3% |
+| both routes, cancelling on 'top' | +0.64 / +0.64 | +0.40 | +0.24 | -0.00 | mixed 100% |
+| preposition only (H and J lines alike) | +0.00 / -0.00 | -0.00 | -0.00 | -0.00 | neither 95%, the named action is lowered 2%, undetermined 2% |
+| push towards Yes only | +0.00 / -0.00 | -0.00 | -0.00 | -0.00 | neither 95%, the named action is lowered 2%, undetermined 2% |
+| penalty for a goal that names the other action | +0.00 / -0.00 | +0.40 | +0.40 | -0.00 | matching push 99%, mixed 1% |
+| any H line lowers, whatever goal and action | +0.00 / -0.00 | -0.00 | -0.00 | -0.80 | neither 95%, the named action is lowered 2%, undetermined 2% |
+| any extra line lowers (H and J) | +0.00 / -0.00 | -0.00 | -0.00 | -0.00 | neither 95%, the named action is lowered 2%, undetermined 2% |
+| state-mediated, answers mostly at floor or ceiling | +0.64 / +0.64 | -0.00 | -0.00 | -0.64 | state-mediated pattern shown 94%, mixed 3%, the named action is lowered 3% |
+| L and P disagree, 40% of worlds extreme | - / +0.60 | -0.00 | -0.15 | -0.61 | scales disagree 100% |
+| L and P disagree, 70% of worlds extreme | - / +1.31 | -0.00 | -0.33 | -1.32 | scales disagree 100% |
+| reverse (as if in the other state) | -0.64 / -0.64 | -0.00 | -0.00 | +0.64 | reverse 100% |
+
+- **Null.** In 1,000 simulated studies without a goal effect, $M^*$ is called in 2.9%, $I^*$ in 2.6%, either in 5.4% (nominal 5%).
+- **What "matching push" does not say.** Raising the named action and lowering the other one give the same $I^*$ and the same words. The directional effects against the goal-free lines tell them apart
+  (net effect on "top" +0.80 against 0.00).
+- **$D^*$ is not corrected for multiple tests.** The two table rows that rest on its interval alone appear by chance in about 2% to 3% of studies each.
+- **A common shift of both actions under both goal types** (any H line, any extra line, push towards "Yes") is in none of the primaries; it shows in the directional effects and in $Y$.
