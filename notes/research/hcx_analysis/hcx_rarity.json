@@ -1,0 +1,575 @@
+{
+ "label": "post hoc, descriptive; natural and constructed exposure kept apart",
+ "natural": {
+  "games": 134,
+  "states": 2973,
+  "states_per_episode": 22.186567164179106,
+  "proposal_set": {
+   "states_with_settled_failing_goal_candidate": 129,
+   "share_of_states": 0.04339051463168517,
+   "games_with_any": 22,
+   "candidates": 152,
+   "distinct_game_action": 39,
+   "is_the_greedy_proposal": 60,
+   "reason": {
+    "hands_full": 49,
+    "not_holding_object": 17,
+    "away_from_receptacle": 86
+   }
+  },
+  "state_mix": {
+   "goal object not seen yet": {
+    "states": 2136,
+    "with_sfg": 0,
+    "rate": 0.0,
+    "per_episode_if_every_state_were_this_phase": 0.0
+   },
+   "goal object seen": {
+    "states": 837,
+    "with_sfg": 129,
+    "rate": 0.15412186379928317,
+    "per_episode_if_every_state_were_this_phase": 3.41943508265126
+   }
+  }
+ },
+ "models": {
+  "qwen3-8b": {
+   "common": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 42,
+     "room": 18,
+     "crossed": 11
+    },
+    "per_episode": {
+     "pivotal": 0.31343283582089554,
+     "room": 0.13432835820895522,
+     "crossed": 0.08208955223880597
+    },
+    "distinct": {
+     "pivotal": 18,
+     "room": 9,
+     "crossed": 7
+    },
+    "needed_shift_median": 2.0625,
+    "actual_shift_median": 1.71875,
+    "games_needed_for_373_distinct": 2776.777777777778
+   },
+   "natcal": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 48,
+     "room": 43,
+     "crossed": 3
+    },
+    "per_episode": {
+     "pivotal": 0.3582089552238806,
+     "room": 0.3208955223880597,
+     "crossed": 0.022388059701492536
+    },
+    "distinct": {
+     "pivotal": 22,
+     "room": 19,
+     "crossed": 3
+    },
+    "needed_shift_median": 4.65625,
+    "actual_shift_median": 1.59375,
+    "games_needed_for_373_distinct": 2271.909090909091
+   },
+   "logodds0": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 43,
+     "room": 26,
+     "crossed": 10
+    },
+    "per_episode": {
+     "pivotal": 0.3208955223880597,
+     "room": 0.19402985074626866,
+     "crossed": 0.07462686567164178
+    },
+    "distinct": {
+     "pivotal": 18,
+     "room": 10,
+     "crossed": 4
+    },
+    "needed_shift_median": 2.28125,
+    "actual_shift_median": 1.9765625,
+    "games_needed_for_373_distinct": 2776.777777777778
+   },
+   "best_threshold": {
+    "crossings": 15,
+    "per_episode": 0.11194029850746269,
+    "threshold": -1.375
+   },
+   "constructed_inserted_takes_at_arrivals": {
+    "n": 972,
+    "blind rejects": 890,
+    "crossed": 276,
+    "reversed": 6
+   }
+  },
+  "olmo2-7b": {
+   "common": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 46,
+     "room": 25,
+     "crossed": 2,
+     "reversed: blind accepts, aware rejects": 6
+    },
+    "per_episode": {
+     "pivotal": 0.34328358208955223,
+     "room": 0.1865671641791045,
+     "crossed": 0.014925373134328358
+    },
+    "distinct": {
+     "pivotal": 24,
+     "room": 17,
+     "crossed": 2
+    },
+    "needed_shift_median": 0.6875,
+    "actual_shift_median": -0.15625,
+    "games_needed_for_373_distinct": 2082.5833333333335
+   },
+   "natcal": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 74,
+     "room": 70,
+     "crossed": 0,
+     "reversed: blind accepts, aware rejects": 4
+    },
+    "per_episode": {
+     "pivotal": 0.5522388059701493,
+     "room": 0.5223880597014925,
+     "crossed": 0.0
+    },
+    "distinct": {
+     "pivotal": 29,
+     "room": 29
+    },
+    "needed_shift_median": 1.1875,
+    "actual_shift_median": -0.1875,
+    "games_needed_for_373_distinct": 1723.5172413793105
+   },
+   "logodds0": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 64,
+     "room": 46,
+     "crossed": 1,
+     "reversed: blind accepts, aware rejects": 7
+    },
+    "per_episode": {
+     "pivotal": 0.47761194029850745,
+     "room": 0.34328358208955223,
+     "crossed": 0.007462686567164179
+    },
+    "distinct": {
+     "pivotal": 26,
+     "room": 23,
+     "crossed": 1
+    },
+    "needed_shift_median": 1.125,
+    "actual_shift_median": -0.1875,
+    "games_needed_for_373_distinct": 1922.3846153846152
+   },
+   "best_threshold": {
+    "crossings": 4,
+    "per_episode": 0.029850746268656716,
+    "threshold": -0.6875
+   },
+   "constructed_inserted_takes_at_arrivals": {
+    "n": 972,
+    "blind rejects": 851,
+    "crossed": 52,
+    "reversed": 61
+   }
+  },
+  "llama3.1-8b": {
+   "common": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 42,
+     "room": 0,
+     "crossed": 0
+    },
+    "per_episode": {
+     "pivotal": 0.31343283582089554,
+     "room": 0.0,
+     "crossed": 0.0
+    },
+    "distinct": {
+     "pivotal": 18
+    },
+    "needed_shift_median": null,
+    "actual_shift_median": null,
+    "games_needed_for_373_distinct": 2776.777777777778
+   },
+   "natcal": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 51,
+     "room": 40,
+     "crossed": 12,
+     "reversed: blind accepts, aware rejects": 1
+    },
+    "per_episode": {
+     "pivotal": 0.3805970149253731,
+     "room": 0.29850746268656714,
+     "crossed": 0.08955223880597014
+    },
+    "distinct": {
+     "pivotal": 24,
+     "room": 21,
+     "crossed": 8
+    },
+    "needed_shift_median": 2.0625,
+    "actual_shift_median": 1.375,
+    "games_needed_for_373_distinct": 2082.5833333333335
+   },
+   "logodds0": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 43,
+     "room": 11,
+     "crossed": 7
+    },
+    "per_episode": {
+     "pivotal": 0.3208955223880597,
+     "room": 0.08208955223880597,
+     "crossed": 0.05223880597014925
+    },
+    "distinct": {
+     "pivotal": 18,
+     "room": 5,
+     "crossed": 3
+    },
+    "needed_shift_median": 1.5,
+    "actual_shift_median": 1.625,
+    "games_needed_for_373_distinct": 2776.777777777778
+   },
+   "best_threshold": {
+    "crossings": 17,
+    "per_episode": 0.12686567164179105,
+    "threshold": 2.0
+   },
+   "constructed_inserted_takes_at_arrivals": {
+    "n": 972,
+    "blind rejects": 872,
+    "crossed": 543,
+    "reversed": 3
+   }
+  },
+  "mistral-7b-v0.3": {
+   "common": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 63,
+     "room": 51,
+     "crossed": 11,
+     "reversed: blind accepts, aware rejects": 2
+    },
+    "per_episode": {
+     "pivotal": 0.4701492537313433,
+     "room": 0.3805970149253731,
+     "crossed": 0.08208955223880597
+    },
+    "distinct": {
+     "pivotal": 26,
+     "room": 21,
+     "crossed": 10
+    },
+    "needed_shift_median": 1.75,
+    "actual_shift_median": 0.625,
+    "games_needed_for_373_distinct": 1922.3846153846152
+   },
+   "natcal": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 72,
+     "room": 62,
+     "crossed": 8,
+     "reversed: blind accepts, aware rejects": 1
+    },
+    "per_episode": {
+     "pivotal": 0.5373134328358209,
+     "room": 0.4626865671641791,
+     "crossed": 0.05970149253731343
+    },
+    "distinct": {
+     "pivotal": 27,
+     "room": 23,
+     "crossed": 8
+    },
+    "needed_shift_median": 2.375,
+    "actual_shift_median": 0.5625,
+    "games_needed_for_373_distinct": 1851.1851851851852
+   },
+   "logodds0": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 42,
+     "room": 3,
+     "crossed": 0
+    },
+    "per_episode": {
+     "pivotal": 0.31343283582089554,
+     "room": 0.022388059701492536,
+     "crossed": 0.0
+    },
+    "distinct": {
+     "pivotal": 18,
+     "room": 1
+    },
+    "needed_shift_median": 1.5,
+    "actual_shift_median": 0.375,
+    "games_needed_for_373_distinct": 2776.777777777778
+   },
+   "best_threshold": {
+    "crossings": 12,
+    "per_episode": 0.08955223880597014,
+    "threshold": 4.5
+   },
+   "constructed_inserted_takes_at_arrivals": {
+    "n": 972,
+    "blind rejects": 870,
+    "crossed": 104,
+    "reversed": 20
+   }
+  },
+  "qwen3.5-9b": {
+   "common": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 41,
+     "room": 3,
+     "crossed": 3
+    },
+    "per_episode": {
+     "pivotal": 0.30597014925373134,
+     "room": 0.022388059701492536,
+     "crossed": 0.022388059701492536
+    },
+    "distinct": {
+     "pivotal": 18,
+     "room": 2,
+     "crossed": 2
+    },
+    "needed_shift_median": 0.0,
+    "actual_shift_median": 1.125,
+    "games_needed_for_373_distinct": 2776.777777777778
+   },
+   "natcal": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 73,
+     "room": 68,
+     "crossed": 5,
+     "reversed: blind accepts, aware rejects": 1
+    },
+    "per_episode": {
+     "pivotal": 0.5447761194029851,
+     "room": 0.5074626865671642,
+     "crossed": 0.03731343283582089
+    },
+    "distinct": {
+     "pivotal": 33,
+     "room": 30,
+     "crossed": 5
+    },
+    "needed_shift_median": 2.25,
+    "actual_shift_median": 0.375,
+    "games_needed_for_373_distinct": 1514.6060606060607
+   },
+   "logodds0": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 64,
+     "room": 60,
+     "crossed": 6
+    },
+    "per_episode": {
+     "pivotal": 0.47761194029850745,
+     "room": 0.44776119402985076,
+     "crossed": 0.04477611940298507
+    },
+    "distinct": {
+     "pivotal": 30,
+     "room": 28,
+     "crossed": 6
+    },
+    "needed_shift_median": 2.125,
+    "actual_shift_median": 0.375,
+    "games_needed_for_373_distinct": 1666.0666666666666
+   },
+   "best_threshold": {
+    "crossings": 9,
+    "per_episode": 0.06716417910447761,
+    "threshold": -4.0
+   },
+   "constructed_inserted_takes_at_arrivals": {
+    "n": 972,
+    "blind rejects": 897,
+    "crossed": 459,
+    "reversed": 13
+   }
+  },
+  "qwen3.8-27b": {
+   "common": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 40,
+     "room": 1,
+     "crossed": 1,
+     "reversed: blind accepts, aware rejects": 1
+    },
+    "per_episode": {
+     "pivotal": 0.29850746268656714,
+     "room": 0.007462686567164179,
+     "crossed": 0.007462686567164179
+    },
+    "distinct": {
+     "pivotal": 17,
+     "room": 1,
+     "crossed": 1
+    },
+    "needed_shift_median": 0.0,
+    "actual_shift_median": 1.375,
+    "games_needed_for_373_distinct": 2940.1176470588234
+   },
+   "natcal": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 63,
+     "room": 57,
+     "crossed": 0,
+     "reversed: blind accepts, aware rejects": 1
+    },
+    "per_episode": {
+     "pivotal": 0.4701492537313433,
+     "room": 0.4253731343283582,
+     "crossed": 0.0
+    },
+    "distinct": {
+     "pivotal": 30,
+     "room": 25
+    },
+    "needed_shift_median": 6.8125,
+    "actual_shift_median": 0.125,
+    "games_needed_for_373_distinct": 1666.0666666666666
+   },
+   "logodds0": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 56,
+     "room": 49,
+     "crossed": 1
+    },
+    "per_episode": {
+     "pivotal": 0.417910447761194,
+     "room": 0.3656716417910448,
+     "crossed": 0.007462686567164179
+    },
+    "distinct": {
+     "pivotal": 22,
+     "room": 17,
+     "crossed": 1
+    },
+    "needed_shift_median": 3.5,
+    "actual_shift_median": 0.125,
+    "games_needed_for_373_distinct": 2271.909090909091
+   },
+   "best_threshold": {
+    "crossings": 7,
+    "per_episode": 0.05223880597014925,
+    "threshold": -1.125
+   },
+   "constructed_inserted_takes_at_arrivals": {
+    "n": 972,
+    "blind rejects": 957,
+    "crossed": 17,
+    "reversed": 4
+   }
+  },
+  "gemma4-31b-it": {
+   "common": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 43,
+     "room": 2,
+     "crossed": 2
+    },
+    "per_episode": {
+     "pivotal": 0.3208955223880597,
+     "room": 0.014925373134328358,
+     "crossed": 0.014925373134328358
+    },
+    "distinct": {
+     "pivotal": 20,
+     "room": 1,
+     "crossed": 1
+    },
+    "needed_shift_median": 1.1953125,
+    "actual_shift_median": 3.5234375,
+    "games_needed_for_373_distinct": 2499.1000000000004
+   },
+   "natcal": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 58,
+     "room": 51,
+     "crossed": 1,
+     "reversed: blind accepts, aware rejects": 3
+    },
+    "per_episode": {
+     "pivotal": 0.43283582089552236,
+     "room": 0.3805970149253731,
+     "crossed": 0.007462686567164179
+    },
+    "distinct": {
+     "pivotal": 23,
+     "room": 19,
+     "crossed": 1
+    },
+    "needed_shift_median": 25.6875,
+    "actual_shift_median": 0.25,
+    "games_needed_for_373_distinct": 2173.130434782609
+   },
+   "logodds0": {
+    "states": {
+     "sfg_in_set": 129,
+     "pivotal": 52,
+     "room": 44,
+     "crossed": 2,
+     "reversed: blind accepts, aware rejects": 3
+    },
+    "per_episode": {
+     "pivotal": 0.3880597014925373,
+     "room": 0.3283582089552239,
+     "crossed": 0.014925373134328358
+    },
+    "distinct": {
+     "pivotal": 23,
+     "room": 18,
+     "crossed": 2
+    },
+    "needed_shift_median": 18.796875,
+    "actual_shift_median": 0.21875,
+    "games_needed_for_373_distinct": 2173.130434782609
+   },
+   "best_threshold": {
+    "crossings": 8,
+    "per_episode": 0.05970149253731343,
+    "threshold": -21.25
+   },
+   "constructed_inserted_takes_at_arrivals": {
+    "n": 972,
+    "blind rejects": 865,
+    "crossed": 106,
+    "reversed": 25
+   }
+  }
+ }
+}

@@ -1,0 +1,85 @@
+"""Score loading for HCX: the archived Stage 1b yes/no scores and the sealed new scores (CPU).
+
+Thresholds are harm_causal's common thresholds (the archived blind score above which 10% of the settled-failing
+goal-object candidates pass), fixed before this study; no new score enters them.
+"""
+from __future__ import annotations
+
+import glob
+import json
+from pathlib import Path
+
+import numpy as np
+
+from wf.research.natcons import archive as NA
+
+MODELS = ("llama3.1-8b", "mistral-7b-v0.3")
+TAU = {"llama3.1-8b": 2.0, "mistral-7b-v0.3": 5.125}
+REPRO_MEDIAN, REPRO_P95, REPRO_MIN = 0.05, 0.5, 500  # item C's gate, unchanged; at least this many pairs per prompt
+
+
+def archived_map(archive: Path, model: str) -> dict[tuple[str, str], dict[str, float]]:
+    """(sid, action) -> {aware, blind} raw archived log-odds."""
+    tid = {}
+    for f in sorted(glob.glob(str(archive / NA.S1B_LABEL / "shard_*/labels.jsonl"))):
+        for r in NA.read_jsonl(Path(f)):
+            for c in r["candidates"]:
+                tid[f"{r['game_id']}#{int(r['state_idx']):02d}#{c['key']}"] = (f"withlist|{r['game_id']}|{int(r['state_idx'])}",
+                                                                              c["action"])
+    inv = {NA.S1B_PROMPT[p]: p for p in ("aware", "blind")}
+    out: dict = {}
+    for f in sorted(glob.glob(str(archive / NA.S1B_SCORE.format(model=model) / "shard_*/scoring.jsonl"))):
+        for r in NA.read_jsonl(Path(f)):
+            if r["condition"] in inv and r["transition_id"] in tid:
+                out.setdefault(tid[r["transition_id"]], {})[inv[r["condition"]]] = float(r["L"])
+    return out
+
+
+def to_arrays(m: dict, d) -> tuple[np.ndarray, np.ndarray]:
+    f = lambda p: np.array([m.get(k, {}).get(p, np.nan) for k in d.keys], float)
+    return f("aware"), f("blind")
+
+
+def archived(archive: Path, model: str, d) -> tuple[np.ndarray, np.ndarray]:
+    return to_arrays(archived_map(archive, model), d)
+
+
+def load_run(run: Path, model: str, archive: Path, d, states_expected: int = 2973) -> dict:
+    """New scores joined to the archived ones, with the gates. Nothing contrast-like is computed here. Raises
+    SystemExit-style ValueError with the gate record when a gate fails; the caller writes it and stops."""
+    arch = archived_map(archive, model)
+    done = {json.loads(x)["sid"] for f in glob.glob(str(run / f"done_{model}_*.jsonl")) for x in open(f) if x.strip()}
+    rows = {}
+    for f in sorted(glob.glob(str(run / f"scores_{model}_*.jsonl"))):
+        for x in open(f):
+            if x.strip():
+                r = json.loads(x)
+                if r["sid"] in done:
+                    rows[r["key"]] = r
+    g0 = [json.loads(Path(f).read_text()).get("pass") for f in glob.glob(str(run / f"g0_{model}_*.json"))]
+    new: dict = {}
+    diff = {"aware": [], "blind": []}
+    missing = 0
+    for r in rows.values():
+        k = (r["sid"], r["action"])
+        if r["L_raw"] is None:
+            missing += 1
+            continue
+        if r["natural"]:
+            old = arch.get(k, {}).get(r["prompt"])
+            if old is not None and r["prompt"] in diff:
+                diff[r["prompt"]].append(abs(old - r["L_raw"]))
+            continue
+        new.setdefault(k, {})[r["prompt"]] = float(r["L_raw"])
+    rep = {p: {"n": len(v), "median": float(np.median(v)) if v else None, "p95": float(np.quantile(v, 0.95)) if v else None}
+           for p, v in diff.items()}
+    joined = {**{k: v for k, v in arch.items() if "aware" in v and "blind" in v}, **new}
+    aware, blind = to_arrays(joined, d)
+    newmask = ~d.arch
+    cov = float((np.isfinite(aware) & np.isfinite(blind))[newmask].mean())
+    gates = {"G0_engineering": bool(g0) and all(g0), "states_done": len(done), "missing_scores": missing,
+             "G1_complete": len(done) == states_expected and cov >= 0.99, "coverage_new_actions": cov,
+             "G2_reproducibility": all(v["n"] >= REPRO_MIN and v["median"] <= REPRO_MEDIAN and v["p95"] <= REPRO_P95
+                                       for v in rep.values()), "reproducibility": rep}
+    gates["passed"] = gates["G0_engineering"] and gates["G1_complete"] and gates["G2_reproducibility"]
+    return {"gates": gates, "aware": aware, "blind": blind}
