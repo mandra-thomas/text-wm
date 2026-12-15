@@ -56,6 +56,8 @@ SRC = {  # key: (commit, file)
     "TC": ("b3ad5ea", "notes/textcraft_metrics.json"),
     "yes/no": ("b3ad5ea", "notes/rq1v_v2_metrics.json"),
     "prework": ("6e854d0", R + "paperA_prework_analysis/paperA_prework_d_metrics.json"),
+    "FU-SBM": ("96f6875", R + "FU_analysis/runs/sbmech/analysis/metrics.json"),
+    "FU-NREG": ("96f6875", R + "FU_analysis/runs/nreg/analysis/metrics.json"),
     "split": ("", R + "paperA_neutral_split.json"),  # written by paperA_neutral_split.py on this branch; read from disk
 }
 
@@ -206,7 +208,7 @@ for s, g, vals in (
         ("X1", "failure", "1.33 -1.36 2.97 0.43 1.11 -1.00 0.07 -0.66"), ("X1", "mfail", "0.68 -9.89 2.18 -0.69 0.57 -1.96 -0.09 -0.91"),
         ("X2_alfworld_stratum", "failure", "2.60 -0.60 3.78 0.36 3.03 0.11 0.87 -0.24"),
         ("X2_alfworld_stratum", "mfail", "3.13 -8.24 2.44 -0.63 0.50 -2.43 -0.08 -1.06"),
-        ("X2_textworld", "failure", "3.78 0.08 0.73 -0.15 1.50 0.08 0.83 -0.08"),
+        ("X2_textworld", "failure", "3.05 -0.41 0.65 -0.16 1.52 0.19 0.61 0.00"),
         ("X2_textworld", "mfail", "8.16 -5.33 0.11 -0.16 0.58 -0.38 0.12 -0.18")):
     v = vals.split()
     for i, m in enumerate(("qwen3-8b", "llama3.1-8b", "mistral-7b-v0.3", "olmo2-7b-instruct")):
@@ -231,6 +233,29 @@ ROWS += [("yes/no", "qwen3-8b-fewshot/yes_no/aligned_vs_neutral_failures/delta_L
          ("OptC", "runs/optionc_qwen3-8b_yn/rules/accepted_only/contrasts/aware_minus_blind/success/estimate", "-4.5", 100.0)]
 for m, v in {"qwen3-8b": ("0.60", "0.36", "0.87"), "llama3.1-8b": ("0.40", "0.13", "0.71"), "mistral-7b-v0.3": ("0.30", "0.10", "0.53")}.items():
     ROWS += triple("prework", f"primary_k20_cap8/models/{m}/common_calibrated/D2_net_decision_harm_per_episode", *v)
+
+# Added after the confirming review of f9eb15d, and from the FU results
+for m, v in {"qwen3-8b": "1.463", "qwen3.8-27b": "0.097", "gemma4-31b-it": "-0.082"}.items():
+    ROWS += ls(m, "S4_label_settled_failure", v)
+for m, cell, a, b in (("qwen3.8-27b", "failure_settled", "0.67", "0.58"), ("gemma4-31b-it", "failure_settled", "1.00", "2.25"),
+                      ("qwen3-8b", "failure_settled", "-6.56", "-6.87"), ("olmo2-7b-instruct", "success_settled", "2.01", "-0.39")):
+    ROWS += [("split", f"LS/{m}/{cell}/{MN}", a), ("split", f"LS/{m}/{cell}/{ON}", b)]
+for s, m, a, b in (("X1", "qwen3-8b", "-26.1", "10.9"), ("X2_alfworld_stratum", "qwen3-8b", "-27.9", "9.3"),
+                   ("X2_textworld", "qwen3-8b", "-23.8", "-4.4"), ("X1", "llama3.1-8b", "-5.0", "1.8"),
+                   ("X2_alfworld_stratum", "llama3.1-8b", "-5.0", "1.8")):
+    ROWS += [("split", f"{s}/{m}/failure/neutral_level/est", a), ("split", f"{s}/{m}/mfail/neutral_level/est", b)]
+P = "models/qwen3-8b/primary/"
+ROWS += triple("FU-SBM", P + "S1_yes_shift", "1.67", "1.46", "1.89") + triple("FU-SBM", P + "S3_goal_registered", "5.52", "3.60", "7.66")
+ROWS += triple("FU-SBM", P + "S4_outcome_beyond_inference", "3.36", "2.12", "4.63")
+ROWS += triple("FU-SBM", "models/qwen3-8b/descriptive/card_over_goal_ratio", "1.30", "1.20", "1.41")
+ROWS += [("FU-SBM", "models/qwen3-8b/descriptive/stated/application_failure_share", "46", 100.0),
+         ("FU-SBM", "models/qwen3-8b/descriptive/k2/application_failure_share", "58", 100.0),
+         ("FU-SBM", "models/qwen3-8b/descriptive/k1/E3_presupposition_shift/estimate", "10.6"),
+         ("FU-SBM", "models/qwen3-8b/descriptive/k1/E3_goal_on_presupposed_belief/estimate", "-1.58")]
+ROWS += triple("FU-NREG", P + "N1_goal_registered_failures", "1.11", "0.92", "1.33")
+ROWS += triple("FU-NREG", P + "N2_registered_minus_unregistered", "-0.01", "-0.26", "0.24")
+ROWS += triple("FU-NREG", P + "N3_aware_minus_swapped_registered", "0.66", "0.48", "0.84")
+ROWS += [("S1b", "models/mistral-7b-v0.3/primary/difference/estimate", "0.17", 100.0)]
 
 _cache: dict = {}
 

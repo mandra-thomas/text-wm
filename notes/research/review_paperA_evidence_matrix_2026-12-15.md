@@ -308,4 +308,6 @@ values in source notes are rounded from rounded numbers: natcons "+1.08" is 1.07
 0.51. (3) In the registered-item split, Qwen3.5-9B's one readable failure cell shows a small rise under the matching line, so "a
 fall, not a rise" is stated for Qwen3-8B only.
 
-The revised note has not been re-reviewed.
+**Corrected later.** The confirming review (`review_paperA_evidence_matrix_confirming_2026-12-15.md`) re-read this revision. Item (1) just
+above does not stand as written: one row mixed two kinds of action, the count is 11 of 12, and the pattern is confounded with the
+neutral line's level. The claims drawn here from M8 (the label) and B2 (any task) were also narrowed there.
