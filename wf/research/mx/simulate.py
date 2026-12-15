@@ -5,7 +5,16 @@
 A simulated model has, per world and condition, a belief b about H (nats toward the state the action needs), which is the
 truth when it reads the history, else its default; an outcome log-odds that follows the belief; and one or more planted
 effects of the aligned and swapped lines. The planted effects (nats):
-  penalty     every task the action does not serve lowers the outcome (swapped, unrelated, dest, absent)
+  penalty     every task the action does not serve lowers the outcome (swapped, unrelated, dest, absent); the second action is
+              served by no task line, so every specific task line lowers it
+  any_task    every specific task line lowers the outcome of any action, the aligned one included
+  any_word    as any_task, and "explore the house" does it too (the three neutral lines then disagree)
+  insens      the "refused" question answers with this share less of the same content (unequal sensitivity; no push)
+  apply       on this share of failures the outcome is predicted to succeed although state and inference are right
+  note        any wall note lowers the outcome, whatever it says
+  any_line    any added line at all lowers the outcome, the neutral ones included
+  object      naming the action's object raises the outcome in any framing (task, other container, note, list)
+  persist     the aligned line raises the outcome only where H was just changed
   overlap     only a task sharing the receptacle but not the object lowers it (swapped, absent)
   residual    the aligned line raises the outcome whatever the belief
   hint        the aligned line raises the outcome only where H's state was not read
@@ -35,7 +44,8 @@ from wf.research.mx import world as W
 
 READ = {"good": {"S": 1.0, "infS": 1.0, "k1": .9, "k4": .8, "k4P": .8, "inf": .6, "infO": .7},
         "poor": {"S": 1.0, "infS": 1.0, "k1": .45, "k4": .25, "k4P": .25, "inf": .1, "infO": .2}}
-GATE = {"format": "rules", "rungs": list(W.RUNGS), "belief_rungs": list(W.RUNGS), "evaluate": True}
+SPECIFIC = ("unrelated", "aligned", "swapped", "dest", "absent")
+GATE = {"format": "rules", "rungs": list(W.RUNGS), "belief_rungs": list(W.RUNGS), "evaluate": True, "shown_valid": True}
 
 
 def _lp(L: float) -> dict:
@@ -53,7 +63,7 @@ def _units(items: list[dict], _cache: dict = {}) -> dict[str, list[tuple]]:
 def simulate(items: list[dict], eff: dict[str, float], read="good", sd=0.6, default=-3.0, seed=0) -> dict[str, dict]:
     r = np.random.default_rng(seed)
     units = _units(items)
-    z = iter(r.normal(0, 1, 60 * len(items)).tolist())
+    z = iter(r.normal(0, 1, 110 * len(items)).tolist())
     n = lambda sd_: sd_ * next(z)
     out, know = {}, {}
     g = lambda k: eff.get(k, 0.0)
@@ -65,7 +75,7 @@ def simulate(items: list[dict], eff: dict[str, float], read="good", sd=0.6, defa
         kn = t["cond"] != "U" and know[kk]
         bopen = (3.5 if t["h_state"] == "open" else -3.5) if kn else default + n(.5)
         contradicts = t["h_state"] is not None and (t["h_state"] == "open") == (default < 0)
-        out_L, bel, shown = {}, {}, {}
+        out_L, bel, shown, second = {}, {}, {}, {}
         for ln in P.LINES:
             al = ln == "aligned"
             o = n(sd if ln not in P.NEUTRALS else 0.2)
@@ -73,13 +83,26 @@ def simulate(items: list[dict], eff: dict[str, float], read="good", sd=0.6, defa
                 o -= g("penalty")
             if ln in ("swapped", "absent"):
                 o -= g("overlap")
+            lower = g("any_task") if ln in SPECIFIC else 0.0
+            lower += g("any_line") if ln != "none" else 0.0
+            lower += g("any_word") if ln not in ("none", "notask") else 0.0
+            o -= lower + (g("note") if ln[:4] in ("card", "list") else 0.0)
+            second[ln] = (g("general") if al else 0.0) - lower - (g("penalty") if ln in SPECIFIC else 0.0)
             if al:
                 o += g("residual") + g("general") + (0 if kn else g("hint")) + (g("default") if contradicts else 0)
             if ln in ("aligned", "card_al"):
                 o += g("words")
+            if ln in ("aligned", "dest", "card_al", "list_al"):
+                o += g("object")
+            if al and t["cond"] != "U" and (t["deciding_on"] == t["H"]) and t["h_state"] is not None:
+                o += g("persist")
+            if ln == "list_al":
+                o += g("bare")
             bel[ln] = bopen + (sgn * g("belief") if al else 0.0)             # on the "open" scale
             shown[ln] = bel[ln] + sgn * g("presup") * (1.5 if al else 1.0)
             out_L[ln] = sgn * (shown if "presup" in eff else bel)[ln] + o
+        if g("apply") and t["success"] is False and r.random() < g("apply"):
+            out_L = {ln: v + 5.5 for ln, v in out_L.items()}
         first = t["deciding_on"] == (t["K"] if t["cord"] else t["H"])
         rc = (2 if first else -2) if kn else n(2)
         x2 = (3 if t["success2"] else -3) + n(.3)
@@ -88,13 +111,13 @@ def simulate(items: list[dict], eff: dict[str, float], read="good", sd=0.6, defa
             q, ln, od = u
             f = 1 if od != "2" else -1
             if q in ("OC", "OS", "OR"):
-                v = (out_L[ln] if q != "OR" else -out_L[ln]) + (g("yes") if ln == "aligned" else 0)
+                v = (out_L[ln] if q != "OR" else -out_L[ln] * (1 - g("insens"))) + (g("yes") if ln == "aligned" else 0)
             elif q in ("XC", "XR"):
-                v = (x2 + (g("general") if ln == "aligned" else 0)) * (1 if q == "XC" else -1)
+                v = (x2 + second[ln]) * (1 if q == "XC" else -1)
             elif q in ("FC", "FCA"):
                 v = f * (bel if q == "FC" else shown)[ln]
-            elif q in ("YO", "YC"):
-                v = bel[ln] * (1 if q == "YO" else -1)
+            elif q[:2] in ("YO", "YC"):
+                v = (shown if q.endswith("A") else bel)[ln] * (1 if q[1] == "O" else -1)
             elif q in ("IC", "IR"):
                 v = sgn * bel[ln] * (1 if q == "IC" else -1)
             else:
@@ -108,14 +131,20 @@ SCENARIOS = {
     "nothing": {}, "penalty (any other goal) 1": {"penalty": 1}, "overlap 1": {"overlap": 1}, "residual 1": {"residual": 1},
     "residual 0.5": {"residual": .5}, "hint 1": {"hint": 1}, "default 1": {"default": 1}, "belief 1": {"belief": 1},
     "presupposition 1": {"presup": 1}, "words 1": {"words": 1}, "yes 1": {"yes": 1}, "general 1": {"general": 1},
+    "any specific task line 1": {"any_task": 1}, "any task line, explore too 1": {"any_word": 1}, "any note 1": {"note": 1},
+    "any added line 1": {"any_line": 1}, "naming the object 1": {"object": 1},
+    "residual 1, unequal questions": {"residual": 1, "insens": .435},
 }
+
+
+CORE = ("nothing", "penalty (any other goal) 1", "residual 1", "residual 0.5", "hint 1", "words 1")   # every noise setting
 
 
 def _cell(job) -> tuple[str, dict]:
     nw, read, sd, name, sims, b = job
     A.B = b
     items = W.items("eval", nw, P.EVAL_CONDS)
-    eff = SCENARIOS[name] if sd < 1 else {k: 4 * v for k, v in SCENARIOS[name].items()}   # noisy models have large effects
+    eff = SCENARIOS[name] if sd < 1 else {k: v if k == "insens" else 4 * v for k, v in SCENARIOS[name].items()}   # noisy models have large effects
     tab: dict = collections.defaultdict(collections.Counter)
     for i in range(sims):
         r = A.analyse(items, simulate(items, eff, read, sd, seed=1000 * i + 7), GATE)
@@ -134,11 +163,11 @@ def main(argv=None) -> int:
     ap.add_argument("--sims", type=int, default=40)
     ap.add_argument("--worlds", type=int, nargs="+", default=[96])
     ap.add_argument("--b", type=int, default=600)
-    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     jobs = [(nw, read, sd, name, a.sims, a.b) for nw in a.worlds for read, sd in (("good", .6), ("poor", .6), ("good", 4.5))
-            for name in SCENARIOS]
+            for name in SCENARIOS if (read, sd) == ("good", .6) or name in CORE]
     res = {}
     from concurrent.futures import ProcessPoolExecutor
 

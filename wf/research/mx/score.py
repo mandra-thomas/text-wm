@@ -10,9 +10,14 @@ Reused unchanged from LS (wf/research/ls, reviewed): the roster, the chat render
 append/atomic-write helpers and the node-local weights route.
 Output RUNS/<stage>/<model>/[<format>/]scores.jsonl: one record per item, appended with fsync; DONE.json is written
 atomically when every item is present. Exit code 3: stopped cleanly before the time limit (rerun to resume).
-The practice gate (RUNS/gates/<model>.json) carries the SHA-256 of the measuring code (world, prompts, gate, encoder, roster)
-and of the practice items; `eval` refuses a gate made with other measuring code, so a practice run stays valid for a later tag
-exactly when nothing that defines the measurement changed.
+Locks.
+- The practice gate (RUNS/gates/<model>.json) records two hashes: `practice_prompt_sha` (every rendered practice prompt, both
+  formats, and the practice items) and `gate_code_sha` (gate, answer scoring, loader, encoder, roster). `eval` and the analysis refuse if either differs.
+- `frozen.json`, committed at the freeze, holds the hashes of the evaluation items, arms and rendered prompts and of the
+  measuring and analysis files. `eval` and the analysis refuse if the code gives anything else.
+- Evaluation scores record `measure_sha` (all files that define items, prompts, gate and scoring) and `analysis_sha` (analysis
+  and predictions, i.e. the primary family and its readings). Once any evaluation folder exists under RUNS, `eval` refuses for
+  every model if either hash differs from the recorded one, and the analysis refuses scores made under other hashes.
 """
 from __future__ import annotations
 
@@ -21,25 +26,29 @@ import hashlib
 import json
 import math
 import os
-import statistics as st
 import sys
 import time
 from pathlib import Path
 from typing import Any, Callable
 
-from wf.research.ls import encode as E
 from wf.research.ls.models import ROSTER as LS_ROSTER
-from wf.research.ls.score import (append_jsonl, environment, git_state, gpu_name, load_model, read_jsonl, repair_tail,
-                                  write_atomic)
+from wf.research.ls.score import append_jsonl, environment, git_state, gpu_name, read_jsonl, repair_tail, write_atomic
 from wf.research.mx import gate as G
 from wf.research.mx import prompts as P
+from wf.research.mx.lm import Scorer
 from wf.research.mx import world as W
 
 MODELS = ("qwen3-8b", "llama3.1-8b", "mistral-7b-v0.3", "olmo2-7b-instruct", "qwen3.5-9b", "qwen3.8-27b")
-CONTEXT = {"olmo2-7b-instruct": 4096}
+GROUPS = {"a": MODELS[:3], "b": MODELS[3:5], "large": MODELS[5:]}
 REPO = Path(__file__).resolve().parents[3]
 MEASURE_FILES = ("wf/research/mx/world.py", "wf/research/mx/prompts.py", "wf/research/mx/gate.py",
-                 "wf/research/ls/encode.py", "wf/research/ls/models.py")
+                 "wf/research/mx/lm.py", "wf/research/ls/encode.py", "wf/research/ls/models.py")
+MEASURE_FILES += ("wf/research/mx/score.py", "wf/research/ls/score.py")
+GATE_FILES = ("wf/research/mx/gate.py", "wf/research/mx/lm.py", "wf/research/ls/encode.py", "wf/research/ls/models.py",
+              "wf/research/ls/score.py")
+ANALYSIS_FILES = ("wf/research/mx/analysis.py", "wf/research/mx/predictions.py")
+FROZEN = Path(__file__).with_name("frozen.json")      # written by `score lock`, committed at the freeze
+EVAL_WORLDS = (48, 96)     # the two pre-specified sizes (minimal, preferred)
 N_NUMERICS = 24
 
 
@@ -47,93 +56,59 @@ class Stop(Exception):
     pass
 
 
-def measure_sha() -> str:
+def _files_sha(files) -> str:
     h = hashlib.sha256()
-    for f in MEASURE_FILES:
+    for f in files:
         h.update(f.encode() + (REPO / f).read_bytes())
     return h.hexdigest()
 
 
+def measure_sha() -> str:
+    return _files_sha(MEASURE_FILES)
+
+
+def analysis_sha() -> str:
+    return _files_sha(ANALYSIS_FILES)
+
+
+def practice_lock() -> dict[str, str]:
+    h = hashlib.sha256()
+    its = W.items("practice", G.N_PRACTICE, P.PRACTICE_CONDS)
+    h.update(W.items_sha(its).encode())
+    for f in P.FORMATS:
+        h.update(P.prompt_sha(its, "practice", f).encode())
+    return {"practice_prompt_sha": h.hexdigest(), "gate_code_sha": _files_sha(GATE_FILES)}
+
+
+def eval_lock() -> dict[str, str]:
+    """Items, arms and rendered prompts of the evaluation (96 worlds; 48 is its first half), by hash."""
+    its = W.items("eval", max(EVAL_WORLDS), P.EVAL_CONDS)
+    arms = hashlib.sha256(json.dumps([[t["id"], P.units(t, "eval")] for t in its]).encode()).hexdigest()
+    return {"eval_items_sha": W.items_sha(its), "eval_arms_sha": arms,
+            **{f"eval_prompt_sha_{f}": P.prompt_sha(its, "eval", f) for f in P.FORMATS}}
+
+
+def require_frozen() -> dict[str, str]:
+    """The evaluation must equal the hashes committed in frozen.json before any evaluation score."""
+    want = json.loads(FROZEN.read_text())
+    have = {**eval_lock(), "measure_sha": measure_sha(), "analysis_sha": analysis_sha()}
+    bad = [k for k in have if want.get(k) != have[k]]
+    if bad:
+        raise SystemExit(f"evaluation differs from the committed frozen.json in {bad}: refused")
+    return have
+
+
+def require_eval_lock(root: Path, measure: str, analysis: str) -> None:
+    """No evaluation under other items, prompts, gates, scoring, primary family or predictions once any score exists."""
+    for p in sorted((root / "eval").glob("*/run_meta.json")):
+        old = json.loads(p.read_text())
+        for k, v in (("measure_sha", measure), ("analysis_sha", analysis)):
+            if old.get(k) != v:
+                raise SystemExit(f"{p.parent.name} already has evaluation scores under another {k}: refused")
+
+
 def file_sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
-
-
-# ---------------- the model ----------------
-
-class Scorer:
-    """lp(first answer), lp(second answer) at the next position; float32 head."""
-
-    def __init__(self, spec):
-        import torch
-
-        self.spec = spec
-        t0 = time.time()
-        self.tok, self.model, self.load_info = load_model(spec)
-        self.load_s = time.time() - t0
-        cfg = getattr(self.model.config, "text_config", self.model.config)
-        if getattr(cfg, "final_logit_softcapping", None):
-            raise SystemExit(f"{spec.tag}: final logit soft-capping is not implemented in the float32 head")
-        self.head = self.model.get_output_embeddings()
-        self.W = self.head.weight.detach().float()
-        self.bias = None if getattr(self.head, "bias", None) is None else self.head.bias.detach().float()
-        self.scale = getattr(cfg, "logits_scaling", None)
-        if self.scale not in (None, 1, 1.0):
-            raise SystemExit(f"{spec.tag}: scaled logits are not implemented in the float32 head")
-        self.torch = torch
-        self.cands: dict[str, int] = {}
-
-    def tokens(self, sample: list[list[dict]]) -> dict:
-        """LS's tokenization gate (reply token as the template writes it), here for Yes, No, A and B, on every prompt of
-        the sample; the ids must not depend on the prompt."""
-        seen: dict[str, set[int]] = {w: set() for w in ("Yes", "No", "A", "B")}
-        n_tok = []
-        for m in sample:
-            for w in seen:
-                seen[w].add(E.reply_token(self.tok, self.spec, m, w))
-            n_tok.append(len(E.encode(self.tok, self.spec, m, (0, 1))[0]))
-        bad = {w: sorted(s) for w, s in seen.items() if len(s) != 1}
-        if bad or len({min(s) for s in seen.values()}) != 4:
-            raise SystemExit(f"{self.spec.tag}: answer tokens differ across prompts or coincide: {seen}")
-        self.cands = {w: min(s) for w, s in seen.items()}
-        return {"candidates": self.cands, "n_prompts": len(sample), "prompt_tokens_max": max(n_tok)}
-
-    def forward(self, ids: list[int], copies: int = 1):
-        """(float32-head logits, bf16 logits) of row 0 at the last position."""
-        torch, kept = self.torch, {}
-        h = self.head.register_forward_pre_hook(lambda _m, a: kept.__setitem__("h", a[0][0, -1].detach()))
-        try:
-            with torch.no_grad():
-                x = torch.tensor([ids] * copies, device=next(self.model.parameters()).device)
-                out = self.model(input_ids=x, logits_to_keep=1, use_cache=False).logits[0, -1]
-                z = self.W @ kept["h"].to(self.W.device).float()
-                if self.bias is not None:
-                    z = z + self.bias
-        finally:
-            h.remove()
-        return z, out.float()
-
-    def __call__(self, msgs: list[dict], ans: tuple[str, str], copies: int = 1) -> dict:
-        a, b = self.cands[ans[0]], self.cands[ans[1]]
-        ids, _ = E.encode(self.tok, self.spec, msgs, (a, b))
-        if len(ids) + 1 > CONTEXT.get(self.spec.tag, 32768):
-            raise SystemExit(f"{self.spec.tag}: prompt of {len(ids)} tokens exceeds the context")
-        z, z16 = self.forward(ids, copies)
-        lp = self.torch.log_softmax(z, -1)
-        return {"a": round(lp[a].item(), 5), "b": round(lp[b].item(), 5), "L16": round((z16[a] - z16[b]).item(), 5),
-                "n": len(ids)}
-
-    def numerics(self, sample: list[tuple[list[dict], tuple[str, str]]]) -> dict:
-        """Remaining numerical noise, on neutral prompts: the same prompt twice (must be identical); as two identical rows
-        in one batch (another bf16 rounding path of the body); float32 head against the bf16 head."""
-        rep, bat, hd = [], [], []
-        for m, ans in sample:
-            x, y, z = self(m, ans), self(m, ans), self(m, ans, copies=2)
-            l = lambda v: v["a"] - v["b"]
-            rep.append(abs(l(x) - l(y)))
-            bat.append(abs(l(x) - l(z)))
-            hd.append(abs(l(x) - x["L16"]))
-        s = lambda v: {"max": max(v), "median": st.median(v)}
-        return {"n": len(sample), "repeat": s(rep), "batch2_vs_single": s(bat), "fp32_vs_bf16_head": s(hd)}
 
 
 # ---------------- scoring loop (model-free) ----------------
@@ -143,16 +118,23 @@ def run_items(items: list[dict], stage: str, fmt: str, out: Path, fn: Callable[[
     out.mkdir(parents=True, exist_ok=True)
     sha = W.items_sha(items)
     key = {"stage": stage, "format": fmt, "model": meta["model"], "measure_sha": meta["measure_sha"], "items_sha": sha,
-           "n_items": len(items), "gpu": meta.get("gpu"), "commit": meta.get("commit")}
+           "analysis_sha": meta.get("analysis_sha"), "n_items": len(items), "gpu": meta.get("gpu"),
+           "commit": meta.get("commit")}
     done_p, sp, mp = out / "DONE.json", out / "scores.jsonl", out / "run_meta.json"
     if done_p.exists():
         d = json.loads(done_p.read_text())
-        if d["measure_sha"] != key["measure_sha"] or d["items_sha"] != sha:
+        if any(d[k] != key[k] for k in ("measure_sha", "analysis_sha", "format")) \
+                or W.items_sha(items[: d["n_items"]]) != d["items_sha"]:
             raise SystemExit(f"{out}: complete, but for other items or measuring code: refused")
-        return d
+        if d["n_items"] >= len(items):
+            return d
+        if list(out.parents[1].glob("analysis_*")):
+            raise SystemExit(f"{out}: the evaluation cannot be extended once an analysis exists: refused")
+        mp.unlink()                                   # extend 48 to 96 worlds: the first half is identical
+        done_p.unlink()
     if mp.exists():
         old = json.loads(mp.read_text())
-        for k in ("stage", "format", "model", "measure_sha", "items_sha"):
+        for k in ("stage", "format", "model", "measure_sha", "analysis_sha", "items_sha"):
             if old[k] != key[k]:
                 raise SystemExit(f"{out}: resumed with a different {k}")
         key["jobs"] = old.get("jobs", [])
@@ -177,7 +159,7 @@ def run_items(items: list[dict], stage: str, fmt: str, out: Path, fn: Callable[[
                     raise SystemExit(f"{t['id']} {u}: non-finite score")
                 res[P.unit_key(u)] = v
                 n += 1
-            append_jsonl(sp, {"id": t["id"], "hash": t["hash"], "s": res})
+            append_jsonl(sp, {"id": t["id"], "hash": t["hash"], "gpu": meta.get("gpu"), "s": res})
             if i % 50 == 0:
                 print(f"[{meta['model']} {stage} {fmt}] item {i + 1}/{len(items)}, {n} units, {time.time() - t0:.0f}s",
                       flush=True)
@@ -189,7 +171,8 @@ def run_items(items: list[dict], stage: str, fmt: str, out: Path, fn: Callable[[
     for t in items:
         if set(rows[t["id"]]["s"]) != {P.unit_key(u) for u in P.units(t, stage)}:
             raise SystemExit(f"{t['id']}: incomplete unit set; DONE not written")
-    d = {**key, "n_units": sum(len(r["s"]) for r in rows.values()), "scores_sha256": file_sha(sp)}
+    gpus = sorted({str(r.get("gpu")) for r in rows.values()})
+    d = {**key, "gpus": gpus, "n_units": sum(len(r["s"]) for r in rows.values()), "scores_sha256": file_sha(sp)}
     write_atomic(done_p, d)
     return d
 
@@ -212,20 +195,21 @@ def practice(root: Path, model: str, fn, meta: dict, stop: float | None = None, 
         fmts[f] = G.format_gate(items, load_scores(d))
         if f == "rules" and len(fmts[f]["rungs"]) == len(W.RUNGS):
             break
-    g = {"model": model, "measure_sha": meta["measure_sha"], "practice_items_sha": W.items_sha(items),
+    g = {"model": model, **meta["practice_lock"], "practice_items_sha": W.items_sha(items),
          "commit": meta.get("commit"), **G.choose(fmts)}
     gp.parent.mkdir(parents=True, exist_ok=True)
     write_atomic(gp, g)
     return g
 
 
-def require_gate(root: Path, model: str, sha: str) -> dict:
+def require_gate(root: Path, model: str, lock: dict[str, str]) -> dict:
     gp = root / "gates" / f"{model}.json"
     if not gp.exists():
         raise SystemExit(f"{model}: no practice gate: nothing scored")
     g = json.loads(gp.read_text())
-    if g["measure_sha"] != sha or g["model"] != model:
-        raise SystemExit(f"{model}: the practice gate was made with other measuring code: run practice again")
+    for k, v in {**lock, "model": model}.items():
+        if g.get(k) != v:
+            raise SystemExit(f"{model}: the practice gate was made under another {k}: refused (practice must be repeated)")
     return g
 
 
@@ -247,10 +231,25 @@ def readout(root: Path, worlds: int, models: list[str]) -> dict:
         gp = root / "gates" / f"{m}.json"
         if gp.exists():
             g = json.loads(gp.read_text())
-            r["gate"] = {k: g[k] for k in ("evaluate", "format", "rungs", "belief_rungs")}
+            r["gate"] = {k: g[k] for k in ("evaluate", "format", "rungs", "belief_rungs", "shown_valid")}
+            r["per_rung"] = {f: {c: {"outcome_auc": round(x["outcome"]["auc"], 3),
+                                     "auc_kind": {k: round(v, 3) for k, v in x["outcome"]["auc_kind"].items()},
+                                     "outcome_balanced_accuracy": round(x["outcome"]["balanced_accuracy"], 3),
+                                     "belief_balanced_accuracy": round(x["belief"]["balanced_accuracy"], 3),
+                                     "belief_yes_no": round(x["belief"]["yes_no_balanced_accuracy"], 3),
+                                     "pass": [x["outcome"]["pass"], x["belief"]["pass"]]}
+                                 for c, x in fg["per_rung"].items()} for f, fg in g["formats"].items()}
             if g["evaluate"]:
                 r["eval_gpu_h"] = round(worlds * per_world * r["formats"][g["format"]]["s_per_unit"] / 3600, 2)
         out["models"][m] = r
+    # job limits from the measured rates: 1.25 x scoring, plus 12 minutes per model for loading, checks and downloads, plus the
+    # clean-stop margin; rounded up to 5 minutes
+    out["limits"] = {}
+    for grp, ms in GROUPS.items():
+        hs = [out["models"][m].get("eval_gpu_h") for m in ms if m in out["models"]]
+        if any(hs):
+            mins = math.ceil((sum(60 * 1.25 * h + 12 for h in hs if h) + 8) / 5) * 5
+            out["limits"][grp] = f"{mins // 60}:{mins % 60:02d}:00"
     out["total_eval_gpu_h"] = round(sum(r.get("eval_gpu_h", 0) for r in out["models"].values()), 2)
     out["complete"] = all(r["gate"] is not None for r in out["models"].values())
     return out
@@ -258,34 +257,45 @@ def readout(root: Path, worlds: int, models: list[str]) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="wf.research.mx.score")
-    ap.add_argument("stage", choices=("practice", "eval", "readout"))
+    ap.add_argument("stage", choices=("practice", "eval", "readout", "lock"))
     ap.add_argument("--model", choices=MODELS)
     ap.add_argument("--models", default=":".join(MODELS))
-    ap.add_argument("--root", required=True)
+    ap.add_argument("--root")
     ap.add_argument("--worlds", type=int, default=0)
     ap.add_argument("--stop-epoch", type=float, default=None)
     a = ap.parse_args(argv)
+    if a.stage == "lock":
+        write_atomic(FROZEN, {**eval_lock(), "measure_sha": measure_sha(), "analysis_sha": analysis_sha()})
+        print(FROZEN.read_text())
+        return 0
+    if not a.root:
+        raise SystemExit("--root is required")
     root = Path(a.root)
     if a.stage == "readout":
         r = readout(root, a.worlds, a.models.split(":"))
         write_atomic(root / "gates" / "readout.json", r)
         print(json.dumps(r, indent=1))
         return 0
-    if a.model is None or (a.stage == "eval" and (a.worlds < 8 or a.worlds % 8)):
-        raise SystemExit("--model is required; eval needs --worlds, a multiple of 8 (the design cells)")
+    if a.model is None or (a.stage == "eval" and a.worlds not in EVAL_WORLDS):
+        raise SystemExit(f"--model is required; eval needs --worlds in {EVAL_WORLDS}")
     g0 = git_state()
     if not g0["clean"]:
         raise SystemExit("the working tree has uncommitted changes: refused")
     if os.environ.get("WF_MOCK_SCORE"):
         raise SystemExit("WF_MOCK_SCORE is set: refused")
-    sha = measure_sha()
+    lock = practice_lock()
+    # practice scores are keyed by what practice measured; evaluation scores by every measuring file
+    sha = "|".join(lock.values()) if a.stage == "practice" else measure_sha()
+    asha = None if a.stage == "practice" else analysis_sha()
     if a.stage == "practice" and (root / "gates" / f"{a.model}.json").exists():
-        require_gate(root, a.model, sha)
+        require_gate(root, a.model, lock)
         print(f"[{a.model}] practice gate present for this measuring code; nothing to do", flush=True)
         return 0
     fmt = None
     if a.stage == "eval":
-        g = require_gate(root, a.model, sha)
+        elock = require_frozen()
+        require_eval_lock(root, sha, asha)
+        g = require_gate(root, a.model, lock)
         if not g["evaluate"]:
             print(f"[{a.model}] practice gate not passed: not assessable (competence); nothing scored", flush=True)
             return 0
@@ -298,7 +308,7 @@ def main(argv=None) -> int:
         raise SystemExit(f"{a.model} needs a {spec.gpu_min_gb} GB card; this one has {gb:.0f}")
     sc = Scorer(spec)
     meta = {"study": "MX", "model": a.model, "revision": spec.revision, "spec": spec.record(), "measure_sha": sha,
-            "commit": g0["commit"], "tag": g0["tag"], "gpu": gpu_name(), "env": environment(sc.model),
+            "analysis_sha": asha, "practice_lock": lock, "eval_lock": elock if a.stage == "eval" else None, "commit": g0["commit"], "tag": g0["tag"], "gpu": gpu_name(), "env": environment(sc.model),
             "load": sc.load_info, "load_s": round(sc.load_s, 1)}
     its = W.items("practice", 2, P.PRACTICE_CONDS)
     d = root / a.stage / a.model

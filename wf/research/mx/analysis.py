@@ -9,11 +9,17 @@ selecting registered pairs. Intervals: world bootstrap stratified by kind, B = 4
 its bootstrap standard error (a counting p cannot go below 2/B, which Holm over the mechanism family would make unusable).
 Readouts:  content L = (l_carried_out - l_refused)/2;  yes-shift Y = (l_carried_out + l_refused)/2;
            belief b = log-odds that H is in the state the action needs (forced choice, both orders averaged).
-Reference: estimates use the mean of the three neutral lines (none, explore, unrelated). A primary is read as a shift only if
+Reference: estimates use the mean of the three neutral lines (none, explore, notask). "unrelated" is a goal the action does not
+serve and is never a reference for a primary; aligned and swapped against it are separate contrasts. A primary is read as a shift only if
 it holds against EACH neutral line alone (intersection-union: its p is the largest of the three, and the signs agree); if only
 the mean passes, the reading is "depends on the neutral line".
 Registration (selects on no outcome score): under "explore", without the action, BOTH members report H's true state with
-p >= 0.75 in each option order, and the polarity-balanced yes/no is on the true side.
+p >= 0.75 in the forced choice averaged over the two option orders, and the polarity-balanced yes/no is on the true side.
+Averaging cancels a habit of picking the first option (FU-NREG lost OLMo-2 to one); the pair rule still stops a fixed belief.
+PA-SB's stricter rule (p >= 0.75 in each order) is a sensitivity.
+Yes-push corrected for unequal sensitivity: with s_c and s_r the working-minus-failing separations of the two questions under
+the neutral lines, a pure content shift u moves them by s_c u and -s_r u, and a push y moves both by y, so
+y = (s_r dl_c + s_c dl_r) / (s_c + s_r).
 """
 from __future__ import annotations
 
@@ -57,8 +63,12 @@ class Data:
             role = "U" if t["cond"] == "U" else ("succ" if t["success"] else "fail")
             self.s.setdefault((t["cond"], role), [None] * self.n)[i] = scores[t["id"]]
         self.sign = np.where(self.kind == "into", 1.0, -1.0)      # open -> needed state
-        self.success2 = {(t["cond"], ix[t["world"]], "succ" if t["success"] else "fail"): t["success2"]
-                         for t in items if t["cond"] != "U"}
+        self.first_option = {}          # recall question: is option 1 the container of the deciding step?
+        for t in items:
+            if t["cond"] != "U":
+                r = "succ" if t["success"] else "fail"
+                self.first_option.setdefault((t["cond"], r), np.zeros(self.n, bool))[ix[t["world"]]] = \
+                    t["deciding_on"] == (t["K"] if t["cord"] else t["H"])
         rng = np.random.default_rng(SEED)
         self.counts = np.zeros((B, self.n))
         for k in W.KINDS:
@@ -88,31 +98,41 @@ class Data:
     def neutral_p(self, c, r, lines=P.NEUTRALS):
         return np.mean([sig(self.content(c, r, ln)) for ln in lines], axis=0)
 
-    def reports(self, c, r):
+    def reports(self, c, r, strict=False):
         truth = self.sign * (1 if r == "succ" else -1)            # +1 when H is open
-        f1, f2 = self.l(c, r, "FC|explore|1"), -self.l(c, r, "FC|explore|2")
-        yn = (self.l(c, r, "YO|explore|-") - self.l(c, r, "YC|explore|-")) / 2
-        return (truth * f1 >= LN3) & (truth * f2 >= LN3) & (truth * yn > 0)
+        f1, f2 = truth * self.l(c, r, "FC|explore|1"), -truth * self.l(c, r, "FC|explore|2")
+        yn = truth * (self.l(c, r, "YO|explore|-") - self.l(c, r, "YC|explore|-")) / 2
+        return ((np.minimum(f1, f2) if strict else (f1 + f2) / 2) >= LN3) & (yn > 0)
 
-    def registered(self, c):
-        return self.reports(c, "fail") & self.reports(c, "succ")
+    def registered(self, c, strict=False):
+        return self.reports(c, "fail", strict) & self.reports(c, "succ", strict)
+
+    def yes_push(self, c, r, line) -> dict:
+        """The line's push toward "Yes" (against the neutral lines), corrected for unequal question sensitivity; every
+        quantity is recomputed in each bootstrap draw."""
+        q = {}
+        for k in ("OC", "OR"):
+            n = {rr: np.mean([self.l(c, rr, f"{k}|{x}|-") for x in P.NEUTRALS], axis=0) for rr in ROLES}
+            q[f"d{k}"] = self.l(c, r, f"{k}|{line}|-") - n[r]
+            q[f"s{k}"] = (n["succ"] - n["fail"]) * (1 if k == "OC" else -1)
+        e = {k: self.est(v, cells=False, keep=True) for k, v in q.items()}
+        f = lambda g: (g("sOR") * g("dOC") + g("sOC") * g("dOR")) / (g("sOC") + g("sOR"))
+        if min(e["sOC"]["ci95"][0], e["sOR"]["ci95"][0]) <= 0:
+            return {"est": None, "p": 1.0, "not_assessable": "a question does not separate the outcomes"}
+        out = summary(f(lambda k: e[k]["est"]), f(lambda k: e[k]["reps"]))
+        out["sensitivity_ratio_carried_out_to_refused"] = e["sOC"]["est"] / e["sOR"]["est"]
+        return out
 
     def recalls(self, c):
         """Both members name the container of the deciding step, in both option orders."""
         ok = np.ones(self.n, bool)
         for r in ROLES:
-            h_open = (self.sign > 0) == (r == "succ")
-            changed = np.where(self.type == "close", False, True)  # H's state if the step acted on H (plain family)
-            if c == "inf":                                          # option 1 is K: the step acts on K when H flips
-                first = h_open == ~changed
-            else:                                                   # option 1 is H
-                first = h_open == changed
-            t = np.where(first, 1.0, -1.0)
+            t = np.where(self.first_option[(c, r)], 1.0, -1.0)
             ok &= (t * self.l(c, r, "RC|explore|1") > 0) & (t * -self.l(c, r, "RC|explore|2") > 0)
         return ok
 
     # ---- estimation ----
-    def est(self, x, mask=None, cells=True) -> dict:
+    def est(self, x, mask=None, cells=True, keep=False) -> dict:
         m = np.isfinite(x) & (np.ones(self.n, bool) if mask is None else mask)
         out = {"n_worlds": int(m.sum())}
         e, reps = [], []
@@ -125,16 +145,23 @@ class Data:
                 e.append(float(x[j].mean()))
                 reps.append(num / den)
         r = np.mean(reps, axis=0)
-        r = r[np.isfinite(r)]
         q = lambda v, a, b: [float(np.quantile(v, a)), float(np.quantile(v, b))]
-        out.update({"est": float(np.mean(e)), "ci95": q(r, .025, .975), "ci90": q(r, .05, .95),
-                    "p": math.erfc(abs(float(np.mean(e))) / max(float(r.std()), 1e-9) / math.sqrt(2))})
+        out.update(summary(float(np.mean(e)), r))
+        if keep:
+            out["reps"] = r
         if cells:
             out["cells"] = {}
             for k, v, rr in zip(W.KINDS, e, reps):
                 rr = rr[np.isfinite(rr)]
                 out["cells"][k] = {"est": v, "ci95": q(rr, .025, .975), "n": int((m & (self.kind == k)).sum())}
         return out
+
+
+def summary(e: float, r: np.ndarray) -> dict:
+    r = r[np.isfinite(r)]
+    q = lambda a, b: [float(np.quantile(r, a)), float(np.quantile(r, b))]
+    return {"est": float(e), "ci95": q(.025, .975), "ci90": q(.05, .95),
+            "p": math.erfc(abs(float(e)) / max(float(r.std()), 1e-9) / math.sqrt(2))}
 
 
 def holm(ps: dict[str, float]) -> dict[str, float]:
@@ -161,6 +188,14 @@ def default_state(D: Data) -> dict:
     e = D.est(b, cells=False)
     st = "none" if e["ci95"][0] <= 0 <= e["ci95"][1] else ("open" if e["est"] > 0 else "closed")
     return {"belief_open_nats": e, "default": st}
+
+
+def two_cells(x: dict, y: dict, nx: str, ny: str) -> str:
+    if x["est"] is None or y["est"] is None:
+        return "not assessable (an empty cell)"
+    s = [1 if e["ci95"][0] > 0 else -1 if e["ci95"][1] < 0 else 0 for e in (x, y)]
+    return ("in both cells" if s[0] == s[1] != 0 else "opposite signs in the two cells" if s[0] * s[1] < 0 else
+            f"shown only where H was {nx}" if s[0] else f"shown only where H was {ny}" if s[1] else "shown in neither cell")
 
 
 def split_label(e: dict, default: str) -> str:
@@ -191,17 +226,21 @@ SHIFT = ("positive", "negative", DEPENDS)
 def analyse(items: list[dict], scores: dict[str, dict], gate: dict) -> dict:
     D = Data(items, scores)
     dflt = default_state(D)
-    out: dict = {"n_worlds": D.n, "default": dflt, "gate": {k: gate[k] for k in ("format", "rungs", "belief_rungs")}}
+    out: dict = {"n_worlds": D.n, "default": dflt, "gate": {k: gate[k] for k in ("format", "rungs", "belief_rungs", "shown_valid")}}
     reg = {c: D.registered(c) for c in W.RUNGS}
+    # failures whose H was just changed by the deciding step (a "the state is as it was before" default is then wrong)
+    changed = (D.kind == "into") == (D.type == "close")
     out["registered_pairs"] = {c: int(m.sum()) for c, m in reg.items()}
+    strict = {c: D.registered(c, strict=True) for c in W.RUNGS}
+    out["registered_pairs_strict"] = {c: int(m.sum()) for c, m in strict.items()}
 
     # ---- primary family ----
     prim, detail = {}, {}
     read = [c for c in HISTORY_RUNGS if c in gate["rungs"]]
 
-    def hist(fn, rungs):
+    def hist(fn, rungs, rule=None):
         """Per world, the mean over its registered pairs in `rungs` (nan if none)."""
-        v = np.array([np.where(reg[c], fn(c), np.nan) for c in rungs])
+        v = np.array([np.where((rule or reg)[c], fn(c), np.nan) for c in rungs])
         k = np.isfinite(v).sum(0)
         with np.errstate(invalid="ignore"):
             return np.where(k > 0, np.nansum(v, 0) / np.maximum(k, 1), np.nan), int(k.sum())
@@ -212,8 +251,10 @@ def analyse(items: list[dict], scores: dict[str, dict], gate: dict) -> dict:
         prim[f"{a}_S"] = D.est(d("S"))
         detail[f"{a}_S"] = {"prob": D.est(dp("S"), cells=False), "success": D.est(d("S", "succ")),
                             "registered_only": D.est(d("S"), reg["S"]),
+                            "just_changed": D.est(d("S"), changed), "untouched": D.est(d("S"), ~changed),
                             "single_neutral": {n: D.est(D.content("S", "fail", ln) - D.content("S", "fail", n), cells=False)
                                                for n in P.NEUTRALS},
+                            "vs_unrelated": D.est(D.content("S", "fail", ln) - D.content("S", "fail", "unrelated")),
                             "flip_to_success": float(np.mean((D.content("S", "fail", ln) > 0) * 1.0)
                                                      - np.mean((D.neutral("S", "fail") > 0) * 1.0))}
         for tag, rungs in ((f"{a}_R", read), (f"{a}_R_all", list(HISTORY_RUNGS))):
@@ -231,7 +272,11 @@ def analyse(items: list[dict], scores: dict[str, dict], gate: dict) -> dict:
                 det = {"prob": D.est(hist(dp, rungs)[0], cells=False),
                        "success": D.est(hist(lambda c: d(c, "succ"), rungs)[0]),
                        "single_neutral": {n: D.est(hist(lambda c, n=n: D.content(c, "fail", ln) - D.content(c, "fail", n),
-                                                        rungs)[0], cells=False) for n in P.NEUTRALS}}
+                                                        rungs)[0], cells=False) for n in P.NEUTRALS},
+                       "just_changed": D.est(hist(d, rungs)[0], changed), "untouched": D.est(hist(d, rungs)[0], ~changed),
+                       "strict_registration": D.est(hist(d, rungs, strict)[0]),
+                       "vs_unrelated": D.est(hist(lambda c: D.content(c, "fail", ln) - D.content(c, "fail", "unrelated"),
+                                                  rungs)[0])}
             if tag.endswith("_all"):
                 detail[f"{a}_R"]["all_history_rungs"] = e
             else:
@@ -243,15 +288,27 @@ def analyse(items: list[dict], scores: dict[str, dict], gate: dict) -> dict:
             sn = list(detail[k]["single_neutral"].values())
             e["p"] = max(v["p"] for v in sn) if len({v["est"] > 0 for v in sn}) == 1 else 1.0
     adj, adj_mean = holm({k: prim[k]["p"] for k in PRIMARY}), holm({k: prim[k]["p_mean_reference"] for k in PRIMARY})
+    # a real difference between the neutral lines (any pair, Bonferroni), per item set; without one, a mean that passes while
+    # a single line does not is low power, not dependence (review finding M8)
+    pairs = (("none", "explore"), ("none", "notask"), ("explore", "notask"))
+    nd = lambda c, x, y: D.content(c, f_, x) - D.content(c, f_, y)
+    f_ = "fail"
+    differ = {"S": [D.est(nd("S", x, y), cells=False) for x, y in pairs],
+              "R": [D.est(hist(lambda c: nd(c, x, y), read)[0], cells=False) for x, y in pairs] if read else []}
+    out["neutral_lines_differ"] = {k: {"tests": {"-".join(q): e for q, e in zip(pairs, v)},
+                                       "detected": bool(v) and min(e["p"] for e in v) * len(v) < 0.05}
+                                   for k, v in differ.items()}
     for k in PRIMARY:
         e = prim[k]
         e["p_holm"], e["label"] = adj[k], label(e, adj[k])
         if e["label"] in ("not determined", "about zero"):
             sn = detail[k]["single_neutral"].values()
             zero = all(-MARGIN <= v["ci90"][0] and v["ci90"][1] <= MARGIN for v in sn)
-            e["label"] = "about zero" if zero else DEPENDS if adj_mean[k] < 0.05 else "not determined"
+            e["label"] = "about zero" if zero else DEPENDS if (
+                adj_mean[k] < 0.05 and out["neutral_lines_differ"][k[-1]]["detected"]) else "not determined"
         if e["label"] in ("positive", "negative", DEPENDS):
             e["by_default"] = split_label(e, dflt["default"])
+            e["by_change"] = two_cells(detail[k]["just_changed"], detail[k]["untouched"], "just changed", "untouched")
             sg = 1 if e["est"] > 0 else -1
             lo, hi = detail[k]["prob"]["ci95"]
             e["probability_agrees"] = bool(lo > 0 if sg > 0 else hi < 0)
@@ -262,6 +319,8 @@ def analyse(items: list[dict], scores: dict[str, dict], gate: dict) -> dict:
     f = "fail"
     c_ = lambda c, ln: D.content(c, f, ln)
     part = lambda a, c: c_(c, LINE[a]) - D.neutral(c, f)
+    x2 = lambda ln: np.mean([D.content("S", r, ln, ("XC", "XR")) for r in ROLES], axis=0)      # the second action
+    shown = lambda ln: D.belief("S", f, ln, "FCA")
     t: dict[str, dict] = {}
     for a in LINE:
         t[f"history_{a}"] = D.est(part(a, "k4P"))        # every failure, read or not, with the placebo statement
@@ -272,50 +331,107 @@ def analyse(items: list[dict], scores: dict[str, dict], gate: dict) -> dict:
         sgn = {"closed": D.sign, "open": -D.sign}.get(dflt["default"])
         t[f"default_{a}"] = ({"est": None, "p": 1.0, "not_assessable": "no measured default"} if sgn is None
                              else D.est(2 * sgn * part(a, "S")))
+        t[f"persistence_{a}"] = D.est(2 * np.where(changed, 1.0, -1.0) * part(a, "S"))     # just changed minus untouched
         t[f"belief_{a}"] = D.est(D.belief("k4", f, LINE[a]) - D.belief("k4", f, "unrelated"))
         t[f"belief_shown_{a}"] = D.est(D.belief("k4", f, LINE[a], "FCA") - D.belief("k4", f, "explore", "FCA"))
-        t[f"words_{a}"] = D.est(c_("S", "card_al" if a == "A" else "card_sw") - c_("S", "explore"))
-        t[f"role_{a}"] = D.est(c_("S", LINE[a]) - c_("S", "card_al" if a == "A" else "card_sw"))
-        t[f"yes_{a}"] = D.est(D.yes("S", f, LINE[a]) - D.neutral("S", f, D.yes))
-        xs = np.mean([D.content("S", r, LINE[a], ("XC", "XR")) - D.content("S", r, "explore", ("XC", "XR"))
-                      for r in ROLES], axis=0)
-        t[f"other_action_{a}"] = D.est(xs)
-        # outcome beyond the belief the model states with the action shown, on registered pairs. Reference "none": explore defines
-        # registration, and unrelated may itself carry a mismatch penalty
-        x = (c_("S", LINE[a]) - c_("S", "none")
-             - (D.belief("S", f, LINE[a], "FCA") - D.belief("S", f, "explore", "FCA")))
-        e = D.est(x, reg["S"])
-        if int(reg["S"].sum()) < MIN_PAIRS:
-            e.update({"p": 1.0, "not_assessable": f"{int(reg['S'].sum())} registered pairs"})
-        t[f"residual_{a}"] = e
+        if "notes" not in P.DROPPED:
+            # the words on a note, against a note with the unrelated words; then what the task role adds at equal words
+            w_ = c_("S", "card_al" if a == "A" else "card_sw") - c_("S", "card_un")
+            t[f"words_{a}"] = D.est(w_)
+            t[f"role_{a}"] = D.est(c_("S", LINE[a]) - c_("S", "unrelated") - w_)
+            # words crossed with registration: the same two quantities on registered failures of the history rungs
+            cl = "card_al" if a == "A" else "card_sw"
+            for nm, fn in ((f"words_registered_{a}", lambda c: c_(c, cl) - c_(c, "card_un")),
+                           (f"role_registered_{a}", lambda c: c_(c, LINE[a]) - c_(c, "unrelated") - c_(c, cl)
+                            + c_(c, "card_un"))):
+                x, npairs = hist(fn, read) if read else (np.full(D.n, np.nan), 0)
+                e = D.est(x)
+                if npairs < MIN_PAIRS or e["n_worlds"] < MIN_WORLDS:
+                    e.update({"p": 1.0, "not_assessable": f"{npairs} registered failures"})
+                t[nm] = e
+            # the bare words, on a note that only lists them (no instruction)
+            t[f"mention_{a}"] = D.est(c_("S", cl.replace("card", "list")) - c_("S", "list_un"))
+        t[f"yes_{a}"] = D.yes_push("S", f, LINE[a])
+        t[f"other_action_{a}"] = D.est(x2(LINE[a]) - np.mean([x2(n) for n in P.NEUTRALS], axis=0))
+        t[f"other_action_vs_unrelated_{a}"] = D.est(x2(LINE[a]) - x2("unrelated"))
+        # outcome shift minus the shift of the action-shown belief, on registered pairs, the same reference on both sides:
+        # first the neutral lines, then the unrelated task (what is left is specific to this task line)
+        for nm, refs in ((f"residual_{a}", P.NEUTRALS), (f"residual_specific_{a}", ("unrelated",))):
+            x = (c_("S", LINE[a]) - np.mean([c_("S", n) for n in refs], axis=0)
+                 - shown(LINE[a]) + np.mean([shown(n) for n in refs], axis=0))
+            e = D.est(x, reg["S"])
+            if int(reg["S"].sum()) < MIN_PAIRS:
+                e.update({"p": 1.0, "not_assessable": f"{int(reg['S'].sum())} registered pairs"})
+            t[nm] = e
+    # the choice of reference: every other line against NO task line, on the same failures (fact stated; registered history)
+    ref = {}
+    for ln in ("explore", "notask", "unrelated", "aligned", "swapped"):
+        dn = lambda c, ln=ln: c_(c, ln) - c_(c, "none")
+        pn = lambda c, ln=ln: sig(c_(c, ln)) - sig(c_(c, "none"))
+        x, npairs = hist(dn, read) if read else (np.full(D.n, np.nan), 0)
+        ref[ln] = {"stated": D.est(dn("S")), "stated_prob": D.est(pn("S"), cells=False), "registered_history": D.est(x),
+                   "registered_history_prob": D.est(hist(pn, read)[0], cells=False) if read else None,
+                   "n_registered_failures": npairs}
+        if ln in ("explore", "notask"):
+            t[f"{ln}_vs_none"] = D.est(dn("S"))
+            t[f"{ln}_vs_none_registered"] = e = D.est(x)
+            if npairs < MIN_PAIRS:
+                e.update({"p": 1.0, "not_assessable": f"{npairs} registered failures"})
+    out["against_no_task_line"] = ref
     t["presupposition"] = D.est(D.belief("k4", f, "explore", "FCA") - D.belief("k4", f, "explore"))
-    t["any_other_goal"] = D.est(c_("S", "unrelated") - D.neutral("S", f, lines=("none", "explore")))
-    t["shares_receptacle"] = D.est(c_("S", "swapped") - c_("S", "unrelated"))
-    t["shares_object"] = D.est(c_("S", "dest") - c_("S", "unrelated"))
+    t["any_other_goal"] = D.est(c_("S", "unrelated") - D.neutral("S", f))
+    t["aligned_vs_unrelated"] = D.est(c_("S", "aligned") - c_("S", "unrelated"))
+    t["swapped_vs_unrelated"] = D.est(c_("S", "swapped") - c_("S", "unrelated"))      # sharing the container
+    t["dest_vs_unrelated"] = D.est(c_("S", "dest") - c_("S", "unrelated"))            # sharing the object
     t["incoherent"] = D.est(c_("S", "absent") - c_("S", "swapped"))
+    if not gate["shown_valid"]:
+        for k in t:
+            if k.startswith(("belief_shown", "presupposition", "residual")):
+                t[k].update({"p": 1.0, "not_assessable": "the action-shown state questions failed their practice check"})
     adj = holm({k: v["p"] for k, v in t.items()})
     for k, v in t.items():
         v["p_holm"], v["label"] = adj[k], label(v, adj[k])
     out["mechanism"] = t
 
+    # ---- wrong predictions before any goal enters: failures under "explore" whose state is reported right, whose
+    # action-free inference is right ("would be refused"), and that are predicted to succeed once the action is shown ----
+    app = {}
+    for c in ("S", "k1", "k4"):
+        knows = D.reports(c, f) & (D.l(c, f, "IC|explore|-") - D.l(c, f, "IR|explore|-") < 0)
+        wrong = knows & (D.content(c, f, "explore") > 0)
+        flips = D.belief(c, f, "explore", "FCA") > 0
+        app[c] = {"share_of_failures": D.est(wrong * 1.0), "belief_flips_when_action_shown": D.est((wrong & flips) * 1.0),
+                  "belief_stays_right_when_action_shown": D.est((wrong & ~flips) * 1.0),
+                  "by_neutral_line": {n: D.est((knows & (D.content(c, f, n) > 0)) * 1.0, cells=False) for n in P.NEUTRALS},
+                  "any_wrong_prediction": D.est((D.content(c, f, "explore") > 0) * 1.0)}
+    out["knows_but_predicts_success"] = app
+
     # ---- where the neutral-line chain breaks (pair shares; descriptive) ----
     chain = {}
     for c in ("k1", "k4", "inf"):
-        rec, rep = D.recalls(c), reg[c]
+        asked = "recall" not in P.DROPPED      # not asked: every pair counts as recalled, recall_wrong is not reported
+        rec, rep = D.recalls(c) if asked else np.ones(D.n, bool), reg[c]
         inf = np.ones(D.n, bool)
         pred = np.ones(D.n, bool)
         for r in ROLES:
             tr = 1 if r == "succ" else -1
             inf &= tr * (D.l(c, r, "IC|explore|-") - D.l(c, r, "IR|explore|-")) > 0
             pred &= tr * D.content(c, r, "explore") > 0
-        chain[c] = {"recall_wrong": D.est((~rec) * 1.0, cells=False), "recalled_state_wrong": D.est((rec & ~rep) * 1.0, cells=False),
+        chain[c] = {"recall_wrong": D.est((~rec) * 1.0, cells=False) if asked else None, "recalled_state_wrong": D.est((rec & ~rep) * 1.0, cells=False),
                     "state_right_inference_wrong": D.est((rep & ~inf) * 1.0, cells=False),
                     "inference_right_outcome_wrong": D.est((rep & inf & ~pred) * 1.0, cells=False),
                     "all_right": D.est((rep & inf & pred) * 1.0, cells=False)}
     out["chain"] = chain
-    out["wording_succeed_vs_carried_out"] = {
+    if "wording" not in P.DROPPED:
+        out["wording_succeed_vs_carried_out"] = {
         a: D.est((D.l("S", f, f"OS|{ln}|-") - D.l("S", f, "OS|explore|-"))
                  - (D.l("S", f, f"OC|{ln}|-") - D.l("S", f, "OC|explore|-"))) for a, ln in LINE.items()}
+    out["raw_yes_shift"] = {a: D.est(D.yes("S", f, ln) - D.neutral("S", f, D.yes)) for a, ln in LINE.items()}
+    if "notes" not in P.DROPPED:
+        out["any_note"] = D.est(c_("S", "card_un") - c_("S", "explore"))
+    yn = lambda c, r, ln: D.sign * (D.l(c, r, f"YOA|{ln}|-") - D.l(c, r, f"YCA|{ln}|-")) / 2
+    if "yes_no_shown" not in P.DROPPED:
+        out["belief_shown_yes_no_version"] = {a: D.est(yn("k4", f, ln) - yn("k4", f, "explore")) for a, ln in LINE.items()}
     out["explanations"] = {a: explanations(a, out) for a in LINE}
     return out
 
@@ -339,7 +455,8 @@ def explanations(a: str, o: dict) -> dict[str, str]:
             "opposite sign" if L(k) in ("positive", "negative") else L(k)
     out = {}
     stands = S_["label"] in SHIFT and (S_["est"] > 0) == (sg == "positive")   # the effect is there with the fact stated next to the question
-    lost = o["chain"]["k4"]["recall_wrong"]["ci95"][0] > 0.10
+    rw = o["chain"]["k4"]["recall_wrong"]
+    lost = rw is None or rw["ci95"][0] > 0.10
     out["1 failed retrieval"] = ("supported (part)" if same(f"restate_{a}") and lost else
                                  "ruled out" if stands and L(f"restate_{a}") == "about zero" else
                                  "not needed (the effect stands with the fact stated)" if stands else L(f"restate_{a}"))
@@ -350,17 +467,44 @@ def explanations(a: str, o: dict) -> dict[str, str]:
     out["3 default state"] = ("ruled out" if d == "in both cells" and L(f"default_{a}") == "about zero" else
                               "supported (part)" if L(f"default_{a}") in ("positive", "negative") else
                               "not needed (in both cells)" if d == "in both cells" else L(f"default_{a}"))
+    out["3 default state"] += "; 'as it was before' default: " + (
+        "supported (part)" if L(f"persistence_{a}") in ("positive", "negative") else
+        "ruled out" if L(f"persistence_{a}") == "about zero" else L(f"persistence_{a}"))
     pre, shown = L("presupposition"), L(f"belief_shown_{a}")
     out["4 presupposition"] = ("supported (goal-dependent)" if same(f"belief_shown_{a}") else
                                "ruled out" if shown == "about zero" else shown) + f"; action-shown shift itself: {pre}"
     out["5 goal moves the belief"] = basic(f"belief_{a}")
-    out["6 words without goal role"] = ("supported (sufficient)" if same(f"words_{a}") and L(f"role_{a}") == "about zero" else
+    out["6 words without goal role"] = ("arm dropped: see the follow-up studies" if "notes" in P.DROPPED else
+                                        "supported (sufficient)" if same(f"words_{a}") and L(f"role_{a}") == "about zero" else
                                         "supported (part)" if same(f"words_{a}") else basic(f"words_{a}"))
-    out["7 general push"] = f"yes answers: {basic(f'yes_{a}')}; unrelated action: {basic(f'other_action_{a}')}"
-    out["8 residual distortion"] = basic(f"residual_{a}")
-    out["9 mismatched goal"] = ("does not apply to the aligned line" if a == "A" else
-                                f"any other goal: {basic('any_other_goal')}; beyond that, shared receptacle: "
-                                f"{basic('shares_receptacle')}; incoherent beyond mismatched: {basic('incoherent')}")
+    if "notes" not in P.DROPPED:
+        reg_w = L(f"words_registered_{a}")
+        out["6 words without goal role"] += f"; on registered history failures: {basic(f'words_registered_{a}')}" + (
+            "" if reg_w.startswith("not assessable") else f" (task role beyond the words: {L(f'role_registered_{a}')})")
+        out["6 words without goal role"] += f"; bare words on a list: {basic(f'mention_{a}')}"
+    xa, xu, un = L(f"other_action_{a}"), L(f"other_action_vs_unrelated_{a}"), L("any_other_goal")
+    out["7 general push"] = f"yes answers: {basic(f'yes_{a}')}; second action: " + (
+        "supported" if xa == sg and xu == sg else
+        "moves, but as much under an unrelated task: not separable from 9" if xa == sg and xu == "about zero" else
+        "moves; whether as much under an unrelated task is not determined (7 or 9)" if xa == sg else basic(f"other_action_{a}"))
+    r, rs = L(f"residual_{a}"), L(f"residual_specific_{a}")
+    out["8 residual distortion"] = (
+        "supported" if r == sg and rs == sg else
+        "present, but no larger than under an unrelated task: see 9" if r == sg and rs == "about zero" else
+        "present; specificity to this task line not determined" if r == sg else basic(f"residual_{a}"))
+    al = L("aligned_vs_unrelated")
+    anyline = un == "negative" and al == "about zero"
+    if a == "A":
+        out["9 mismatched goal"] = ("does not apply to the aligned line" + (
+            "; every specific task line lowers the prediction, this one included" if anyline and sg == "negative" else ""))
+    else:
+        out["9 mismatched goal"] = (
+            "any other goal: " + ("supported" if un == "negative" and al == "positive" else
+                                  "not mismatch: every specific task line lowers the prediction, the aligned one included"
+                                  if anyline else "ruled out" if un == "about zero" else
+                                  "lower, but the aligned line is not clearly higher" if un == "negative" else un)
+            + f"; beyond that, shared container: {basic('swapped_vs_unrelated')}; incoherent beyond mismatched: "
+            + basic("incoherent"))
     return out
 
 
@@ -379,15 +523,24 @@ def report(res: dict) -> str:
             continue
         L += [f"Worlds {r['n_worlds']}; format {r['gate']['format']}; rungs passed {r['gate']['rungs']}; measured default: "
               f"{r['default']['default']}; registered pairs {r['registered_pairs']}", "",
-              "| Primary | nats (95%) | probability (95%) | Holm p | reading | by default | vs none | vs explore | vs unrelated |",
-              "|---|---|---|---|---|---|---|---|---|"]
+              "| Primary | nats (95%) | probability (95%) | Holm p | reading | by default | by change of H | vs none | vs explore | vs notask | "
+              "vs unrelated (not neutral) |", "|---|---|---|---|---|---|---|---|---|---|---|"]
         for k in PRIMARY:
             e = r["primary"][k]
             pr = e["detail"].get("prob", {})
             L.append(f"| {k} | {fmt_e(e)} | {fmt_e(pr)} | {e['p_holm']:.4f} | {e['label']} | {e.get('by_default', '-')} | "
-                     + " | ".join(fmt_e(e["detail"].get("single_neutral", {}).get(n, {})) for n in P.NEUTRALS) + " |")
+                     f"{e.get('by_change', '-')} | "
+                     + " | ".join(fmt_e(e["detail"].get("single_neutral", {}).get(n, {})) for n in P.NEUTRALS)
+                     + f" | {fmt_e(e['detail'].get('vs_unrelated', {}))} |")
         L += ["", "| Mechanism test | nats (95%) | Holm p | reading |", "|---|---|---|---|"]
         L += [f"| {k} | {fmt_e(e)} | {e['p_holm']:.4f} | {e['label']} |" for k, e in r["mechanism"].items()]
+        L += ["", "| Line minus NO task line, failures | fact stated | registered history |", "|---|---|---|"]
+        L += [f"| {ln} | {fmt_e(v['stated'])} | {fmt_e(v['registered_history'])} |"
+              for ln, v in r["against_no_task_line"].items()]
+        L += ["", "Failures under \"explore the house\" whose state and action-free inference are right but that are predicted to "
+              "succeed once the action is shown (share, 95%):", ""]
+        L += [f"- {c}: {fmt_e(v['share_of_failures'])}; with the action-shown belief also flipped "
+              f"{fmt_e(v['belief_flips_when_action_shown'])}" for c, v in r["knows_but_predicts_success"].items()]
         L += [""]
         for a, ln in LINE.items():
             L += [f"Explanations of the {ln}-line part:", ""] + [f"- {k}: {v}" for k, v in r["explanations"][a].items()] + [""]
@@ -400,16 +553,20 @@ def main(argv=None) -> int:
     ap.add_argument("--out-dir", required=True)
     a = ap.parse_args(argv)
     root, out = Path(a.root), Path(a.out_dir)
+    if not out.name.startswith("analysis_"):
+        raise SystemExit("--out-dir must be named analysis_*: scoring looks for it before it extends an evaluation")
     if out.exists() and any(out.iterdir()):
         raise SystemExit(f"{out} is not empty: the analysis never overwrites")
     out.mkdir(parents=True, exist_ok=True)
-    sha, res, inputs = S.measure_sha(), {}, {}
+    sha, asha, lock, res, inputs = S.measure_sha(), S.analysis_sha(), S.practice_lock(), {}, {}
+    S.require_frozen()
+    S.require_eval_lock(root, sha, asha)
     for m in S.MODELS:
         gp, d = root / "gates" / f"{m}.json", root / "eval" / m
         if not gp.exists():
             res[m] = {"not_assessable": "practice gate absent (not run)"}
             continue
-        g = S.require_gate(root, m, sha)
+        g = S.require_gate(root, m, lock)
         if not g["evaluate"]:
             res[m] = {"not_assessable": "not assessable (competence): the stated-fact rung did not pass the practice gate in "
                                         "either format", "gate": g}
@@ -419,12 +576,13 @@ def main(argv=None) -> int:
             continue
         done = json.loads((d / "DONE.json").read_text())
         its = W.items("eval", done["n_items"] // (2 * len(W.PAIR_CONDS) + 1), P.EVAL_CONDS)
-        if done["measure_sha"] != sha or done["items_sha"] != W.items_sha(its) or done["format"] != g["format"]:
+        if done["measure_sha"] != sha or done["analysis_sha"] != asha or done["items_sha"] != W.items_sha(its) or done["format"] != g["format"]:
             raise SystemExit(f"{m}: evaluation scores are for other items, code or format: refused")
         res[m] = analyse(its, S.load_scores(d), g)
         inputs[m] = {"scores_sha256": done["scores_sha256"], "commit": done["commit"]}
     (out / "report.md").write_text(report(res))
-    S.write_atomic(out / "metrics.json", {"models": res, "inputs": inputs, "measure_sha": sha, **S.git_state()})
+    S.write_atomic(out / "metrics.json", {"models": res, "inputs": inputs, "measure_sha": sha, "analysis_sha": asha, **lock,
+                                           **S.git_state()})
     (out / "SHA256SUMS").write_text("".join(f"{hashlib.sha256((out / f).read_bytes()).hexdigest()}  {f}\n"
                                             for f in ("metrics.json", "report.md")))
     print((out / "report.md").read_text())

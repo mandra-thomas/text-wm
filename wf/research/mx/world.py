@@ -20,12 +20,17 @@ Conditions (rungs and controls):
   k4    three ordinary steps follow it
   k4P   the k4 history, then the same sentence about the third container M (placebo statement)
   inf   H is tied to K by a cord (a written rule): the deciding step acts on K (H flips, unreported) or on M (H stays),
-        three ordinary steps follow; H is never named after the first description
+        three ordinary steps follow; H is never named after the first description. In half of the worlds the cord keeps H
+        and K in opposite states, in the other half in the same state, so neither K's nor M's final state predicts H's
+        (with one kind of cord only, M's final state equalled H's in every item: review finding M5)
   infO  inf plus the OBSERVATION restated ("Known fact: the K is closed right now."); H still has to be inferred
   infS  inf plus the CONCLUSION stated ("Known fact: the H is open right now.")
   U     no evidence about H at all (its line in the first description gives a position, not a state): one history per
         world, used only to measure the model's default assumption
-Design cells, in blocks of 8 worlds: kind x type x state of M.
+Design cells, in blocks of 8 worlds: kind x type x state of M; in the cord conditions, where M's start is fixed by the type, the
+third factor sets the cord instead (M open: opposite states; M closed: same state).
+In the conditions without a cord H and K (the two containers that can be acted on) always end in opposite states, because the
+members share everything but the deciding step; reading K's last event and inverting it is also tracking that event.
 """
 from __future__ import annotations
 
@@ -71,10 +76,10 @@ def needs(kind: str) -> str:
 
 @dataclass
 class House:
-    """State simulator. `cord` ties H to K: they are always in opposite states."""
+    """State simulator. `cord` = (H, K, "opposite" or "same") ties H's state to K's."""
     state: dict[str, str]
     place: dict[str, str]
-    cord: tuple[str, str] | None = None       # (H, K)
+    cord: tuple[str, str, str] | None = None
     log: list[list[str]] = field(default_factory=list)
 
     def do(self, cmd: str) -> str:
@@ -86,7 +91,7 @@ class House:
             else:
                 self.state[c] = want
                 if self.cord and c == self.cord[1]:
-                    self.state[self.cord[0]] = other(want)
+                    self.state[self.cord[0]] = other(want) if self.cord[2] == "opposite" else want
                 r = f"You {w[0]} the {c}."
         elif w[0] == "put":
             o, c = w[2], w[-1]
@@ -134,15 +139,16 @@ def make_world(partition: str, k: int) -> dict:
             out += u
         return out
     return {"world": f"{partition}-{k:03d}", "partition": partition, "k": k, "kind": kind, "type": ty, "m_state": mst,
+            "cord": "opposite" if mst == "open" else "same",
             "H": H, "K": K, "M": M, "J": J, "W": W, "X": X, "V": V, "Z": Z, "Q": Q, "room": room, "room2": room2, "L": L,
             "order": r.sample(["H", "K", "M"], 3), "prefix": fill(r.choice((1, 2))), "suffix": fill(N_SUFFIX)}
 
 
 def _start(w: dict, family: str) -> dict[str, str]:
-    """Container states before the deciding step. In the cord conditions H is opposite to K and M shares K's state."""
+    """Container states before the deciding step. In the cord conditions H follows K by the cord and M shares K's state."""
     s0 = "open" if w["type"] == "close" else "closed"
     if family == "inf":
-        return {w["K"]: s0, w["H"]: other(s0), w["M"]: s0}
+        return {w["K"]: s0, w["H"]: other(s0) if w["cord"] == "opposite" else s0, w["M"]: s0}
     return {w["H"]: s0, w["K"]: s0, w["M"]: w["m_state"]}
 
 
@@ -150,7 +156,7 @@ def _deciding(w: dict, family: str, member: str) -> str:
     v = w["type"]
     changed = "closed" if v == "close" else "open"   # H's state if the step acts on H
     if family == "inf":
-        flipped = other(changed)                      # the step on K flips H the other way
+        flipped = other(changed) if w["cord"] == "opposite" else changed     # H's state if the step acts on K
         return f"{v} {w['K'] if member == flipped else w['M']}"
     return f"{v} {w['H'] if member == changed else w['K']}"
 
@@ -169,7 +175,7 @@ def make_item(w: dict, cond: str, member: str | None) -> dict:
     """One history. `member`: H's true state at the question (None for U)."""
     fam = "inf" if cond.startswith("inf") else "plain"
     st = _start(w, fam)
-    h = House(dict(st), {}, (w["H"], w["K"]) if fam == "inf" else None)
+    h = House(dict(st), {}, (w["H"], w["K"], w["cord"]) if fam == "inf" else None)
     for a in w["prefix"]:
         h.do(a)
     dec = None
@@ -194,7 +200,7 @@ def make_item(w: dict, cond: str, member: str | None) -> dict:
           "partition": w["partition"], "k": w["k"], "cond": cond, "kind": w["kind"], "type": w["type"],
           "m_state": h.state[w["M"]], "h_state": member, "success": succ, "success2": succ2, "action": action,
           "action2": action2, "deciding": dec, "deciding_on": None if dec is None else dec.split()[-1],
-          "first": first_description(w, st, hide_h=cond == "U"), "steps": h.log, "cord": fam == "inf",
+          "first": first_description(w, st, hide_h=cond == "U"), "steps": h.log, "cord": w["cord"] if fam == "inf" else None, "final": dict(h.state),
           "stated": None if stated is None else f"Known fact: the {stated} is {h.state[stated]} right now.",
           **{x: w[x] for x in ("H", "K", "M", "J", "W", "X", "V", "Z", "Q")}}
     it["hash"] = hashlib.sha256(json.dumps(it, sort_keys=True).encode()).hexdigest()[:16]
