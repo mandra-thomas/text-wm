@@ -9,7 +9,12 @@ model continues only if all hold: every tokenization check passed; the float32 h
 and repeats exactly; the median answer mass is at least 0.5. A model stopped by these stays stopped: the same gate file
 is read again on a resume. Speed is a property of the node and not of the model: above three times LS's seconds per
 prompt the model is left for a resume (exit 3), no verdict is written, and the smoke files are set aside so that the
-resume times it again.
+resume times it again. The same holds for memory: the smoke's peak must stay within PEAK_SHARE_MAX of the card.
+
+The arithmetic of the main scoring is decided here too, by speed alone. A 7-9B model is scored with a float32 body if
+its float32 seconds per prompt on the smoke items are at most FP32_MAX_S, the time that fits its job's limit; otherwise
+in bf16. The measured noise is reported and plays no part in the decision. The choice is written to the same gate file
+before any calibration prompt and holds for every later item of the model, on a resume as well.
 
 Reports, per model: completion, the tokenization gate, agreement of the float32 head with the model's own logits,
 exact repeatability, the bf16 body's arithmetic noise against float32 (first model only), answer mass, seconds per
@@ -24,7 +29,7 @@ import statistics
 from pathlib import Path
 
 from wf.research.bg import build as B
-from wf.research.bg.score import is_done
+from wf.research.bg.score import PEAK_SHARE_MAX, is_done
 from wf.research.ls.score import read_jsonl, write_atomic
 
 # Seconds per prompt measured in LS (evaluation partition, prompts of 437 to 466 tokens; timing.jsonl, 2026-12-14).
@@ -34,6 +39,9 @@ N_PROMPTS = sum(B.N_ITEMS[p] * len(B.prompt_types(p)) for p in ("calibration", "
 
 
 MAX_SLOWDOWN = 3.0
+# anchors: 33,472 prompts in (2:45 - 5 min) / 4 models - 150 s of loading and smoke, with 15 min of the 3:00 limit to
+# spare; Qwen3.5-9B: what is left of its job after Gemma-4-31B
+FP32_MAX_S = {"qwen3-8b": 0.067, "llama3.1-8b": 0.067, "mistral-7b-v0.3": 0.067, "olmo2-7b-instruct": 0.067, "qwen3.5-9b": 0.10}
 
 
 def start_gate(root: Path, m: str) -> dict:
@@ -44,12 +52,17 @@ def start_gate(root: Path, m: str) -> dict:
     if r["status"] != "complete":
         return {"continue": False, "why": "smoke incomplete"}        # not written: a resume finishes the smoke first
     rules = {"tokenization_and_head": r["pass"], "answer_mass": r["answer_mass_median"] >= 0.5}
-    if all(rules.values()) and r["seconds_per_prompt"] > MAX_SLOWDOWN * LS_RATE[m]:
+    slow = r["seconds_per_prompt"] > MAX_SLOWDOWN * LS_RATE[m]
+    full = r["memory"] is not None and r["memory"]["share"] > PEAK_SHARE_MAX
+    if all(rules.values()) and (slow or full):
         aside = root / "smoke_slow"
         aside.mkdir(exist_ok=True)
         (root / "smoke" / m).rename(aside / f"{m}_{len(list(aside.glob(m + '_*')))}")
-        return {"continue": False, "why": "slow node: no verdict, resume to try again", "resume": True, "readout": r}
-    g = {"continue": all(rules.values()), "rules": rules, "readout": r}
+        return {"continue": False, "why": ("slow node" if slow else f"peak memory {r['memory']} above {PEAK_SHARE_MAX} of the card")
+                + ": no verdict, resume to try again", "resume": True, "readout": r}
+    fs = (r["float32_noise_nats"] or {}).get("float32_seconds_per_prompt")
+    g = {"continue": all(rules.values()), "rules": rules, "readout": r,
+         "main_dtype": "float32" if fs is not None and fs <= FP32_MAX_S.get(m, 0.0) else "bfloat16"}
     p.parent.mkdir(parents=True, exist_ok=True)
     write_atomic(p, g)
     return g
@@ -72,6 +85,7 @@ def readout(root: Path, models: list[str]) -> dict:
                             "prompt_tokens_max": tg["prompt_tokens_max"], "head_check": hc, "answer_mass_median": mass,
                             "float32_noise_nats": json.loads(fp.read_text()) if fp.exists() else None,
                             "seconds_per_prompt": sec, "load_s": max(t["load_s"] for t in tm), "gpu": tm[-1]["gpu"],
+                            "memory": max((t["memory"] for t in tm if t.get("memory")), key=lambda x: x["share"], default=None),
                             "projected_gpu_hours": (N_PROMPTS * sec + max(t["load_s"] for t in tm)) / 3600}
     out["pass"] = all(v["pass"] for v in out["models"].values())
     return out

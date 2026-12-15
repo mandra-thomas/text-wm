@@ -30,9 +30,11 @@ class Reader:
     unserved: float = 0.0        # any task the take does not serve, a neutral phrase too, lowers state and conditionals
     copier: bool = False         # copies the number beside the cue: ignores the base rate whenever a cue is shown
     cue_outcome: float = 1.0     # the outcome answers use only this share of the cue's effect (no goal involved)
+    cue_state: float = 1.0       # the state answers show only this share of the cue's effect (no goal involved)
     push_one: float = 0.0        # as `push`, on the yes-question only
     pull: float = 0.0            # the goal naming the other object shrinks the state log-odds towards 0 by this share
     floor: float = 0.0           # the reported scale is compressed below 0 (a monotone map can undo it)
+    unset_words: float = 0.0     # the words of the unset line themselves shift state and conditionals, in every channel
     mention: float = 0.0         # content-blind shift of the state belief by any channel that names the object
     scale_s: float = 1.0         # reported log-odds per calibrated log-odds, state and outcome questions
     scale_o: float = 1.0
@@ -80,7 +82,7 @@ def recs(partition: str, rd: Reader, rng: np.random.Generator) -> list[dict]:
             # a task is set that the take does not serve: the goal names B or reads the neutral phrase; in every other
             # arm the player's task is a neutral phrase in all houses
             idle = float(pt.kind != "Z" and (pt.chan != "goal" or pt.cue in "BN"))
-            xl = rd.extra_line * float(pt.kind != "Z") - rd.unserved * idle
+            xl = rd.extra_line * float(pt.kind != "Z") - rd.unserved * idle + rd.unset_words * float(pt.cue == "U")
             low = float(pt.chan == "goal" and pt.cue == "B")
             goal = sgn / 2 if pt.chan == "goal" else 0.0
             if pt.hist in ("seen", "s1"):
@@ -96,6 +98,8 @@ def recs(partition: str, rd: Reader, rng: np.random.Generator) -> list[dict]:
             if pt.hist not in ("s1", "s0", "lever"):
                 ls = ls * (1 - rd.pull * low) + rd.state * goal - rd.other * low + xl + rd.mention * sgn / 2
             z = ls
+            if pt.ques == "S" and pt.hist == "open" and pt.cue in "AB" and rd.cue_state != 1:
+                z = rd.base * prior + rd.cue_state * (ls - rd.base * prior)
             if pt.ques == "O":
                 sh = rd.cond * goal - rd.other_cond * low + xl
                 o1, o0 = _lo(pt.h / 10) + sh, -LIM + sh

@@ -192,6 +192,8 @@ def read_effect(name: str, rec: dict, assessable: bool) -> tuple[str, int]:
         return "one question form only", 2
     lo, hi = rec["calibrated"]["ci90"]
     inside = lo > -MARGIN and hi < MARGIN
+    if inside and not rec["holm"]["rejected"] and rec.get("noise_floor", 0.0) > MARGIN / 2:
+        return "not determined (arithmetic noise)", 2
     if rec["holm"]["rejected"]:
         up = rec["test"]["estimate"] > 0
         return words(name)[0 if up else 1] + (" (below the margin)" if inside else ""), 0 if inside else (1 if up else -1)
@@ -220,6 +222,11 @@ def readings(prim: dict) -> dict:
         sel = "content-blind goal contrast reversed: the own line lies below the other line"
     else:
         sel = "not determined"
+    gap = prim["use_gap_G"].get("state_question") or {}
+    if sg["use_gap_G"] in (1, -1) and not (gap.get("assessable") and gap["ci95"][0] * gap["ci95"][1] > 0
+                                           and gap["estimate"] * prim["use_gap_G"]["test"]["estimate"] > 0):
+        r["use_gap_G"] = "outcome answers only; the state question does not agree"
+        sg["use_gap_G"] = 2
     if sg["use_gap_G"] in (1, -1):
         sel += f"; the goal's information is used {'less' if down('use_gap_G') else 'more'} than the matched cue's"
     roles = {}
@@ -231,7 +238,7 @@ def readings(prim: dict) -> dict:
                         else "differs by cell: " + ", ".join(f"{k[5:]} {r[k]}" for k in ks))
     if na("blind_G") and roles["open"] != "not assessable":
         roles["open"] += " (graded comprehension not shown)"
-    which = {}
+    which, generic = {}, {}
     for ch in B.CHANNELS:
         for pl in (*PLACES, "lever"):
             if pl == "lever":
@@ -242,35 +249,41 @@ def readings(prim: dict) -> dict:
             mv = {ln: 0 if not prim[k]["holm"]["rejected"] or r[k] in ("polarity conflict", "one question form only") else
                   (1 if prim[k]["test"]["estimate"] > 0 else -1) for ln, k in ks.items()}
             moved = [ln for ln in LINES if mv[ln]]
+            same = len(moved) == 3 and len(set(mv.values())) == 1
             if na(ks["own"]):
                 txt = "not assessable"
+            elif same:            # nothing but the reference need have moved
+                txt = "either any set line or the unset words themselves move predictions"
+                ex = prim[f"goal_own_{pl}"].get("channel_excess") or {"p": 1.0, "calibrated": 0.0, "estimate": 0.0}
+                special = ex["p"] < 0.05 / len(PLACES) and abs(ex["calibrated"]) > MARGIN
+                txt += ("; " + ("more" if ex["estimate"] * mv["own"] > 0 else "less") + " on the task than on the matched cue" if special
+                        else "; not shown to differ between the task and the matched cue")
+                generic[(ch, pl)] = not special
             elif mv["other"] and mv["neutral"] == mv["other"] and mv["own"] != mv["other"]:
                 txt = ("tasks that the action does not serve " + ("raise" if mv["other"] > 0 else "lower")
                        + " predictions, the neutral phrase included")
-            elif len(moved) == 3 and len(set(mv.values())) == 1:
-                txt = "any set task moves predictions the same way"
             elif moved:
                 txt = "differs from the unset line: " + ", ".join(
                     {"own": "the line naming the action's object", "other": "the line naming the other object",
-                     "neutral": "the neutral phrase"}[ln] for ln in moved)
+                     "neutral": "the neutral phrase"}[ln] + ("" if sg[ks[ln]] in (1, -1) else " (below the margin)") for ln in moved)
             elif all(flat(k) for k in ks.values()):
                 txt = "no line differs above the margin"
             else:
                 txt = "not determined"
-            # the second reference: does a naming line read differently against the neutral phrase?
-            for ln in ("own", "other"):
-                c = (prim[ks[ln]].get("against_neutral_phrase") or {}).get("ci95", [0.0, 0.0])
-                vn = 1 if c[0] > 0 else -1 if c[1] < 0 else 0
-                if not na(ks[ln]) and vn != mv[ln]:
-                    txt += f"; references disagree on the {ln} line ({('not different', 'higher', 'lower')[vn]} against the neutral phrase)"
+            # the two references disagree only if their own difference, a Holm test of this family, is above the margin
+            if sg[ks["neutral"]] in (1, -1):
+                vs = []
+                for ln in ("own", "other"):
+                    c = (prim[ks[ln]].get("against_neutral_phrase") or {}).get("ci95", [0.0, 0.0])
+                    vs.append(f"{ln} line {'higher' if c[0] > 0 else 'lower' if c[1] < 0 else 'not different'}")
+                txt += f"; the two references disagree (against the neutral phrase: {', '.join(vs)})"
             which[f"{ch}_{pl}"] = txt + " (" + "; ".join(f"{ln}: {r[k]}" for ln, k in ks.items()) + ")"
     if up("blind_G") or down("blind_G"):       # a contrast of two lines is never reported without its two parts
         sel += f"; against the unset line at reliability 5: {which['goal_open']}"
     hit = lambda *ks: any(sg[k] in (1, -1) for k in ks)  # noqa: E731
-    loc = [w for ks, w in ((("state_G",), "state belief"),
-                           (("goal_own_present", "goal_other_present", "goal_neutral_present"), "outcome given the object is there"),
-                           (("goal_own_absent", "goal_other_absent", "goal_neutral_absent"), "outcome given an empty box"),
-                           (("residual_G",), "incoherent residual")) if hit(*ks)]
+    cond = lambda pl: () if generic.get(("goal", pl)) else tuple(f"goal_{ln}_{pl}" for ln in LINES)  # noqa: E731
+    loc = [w for ks, w in ((("state_G",), "state belief"), (cond("present"), "outcome given the object is there"),
+                           (cond("absent"), "outcome given an empty box"), (("residual_G",), "incoherent residual")) if hit(*ks)]
     c = (prim["residual_G"].get("rescaled") or {}).get("ci95")
     if "incoherent residual" in loc and c and c[0] <= 0 <= c[1]:
         loc[loc.index("incoherent residual")] = "a residual that a uniform change of steepness could produce"
@@ -460,17 +473,17 @@ def level_accounts(cal: dict, M: dict, maps: dict, g: dict, seed: str, n_boot: i
 # ----------------------------------------------------------------------------- decisions
 
 
-def decide(ps: np.ndarray, po: np.ndarray, p1: np.ndarray, p_exact: float, cost) -> dict[str, np.ndarray]:
-    """The model's own best choice per item, from its own P(state), P(outcome) and P(outcome | object there), and the
+def decide(ps: np.ndarray, po: np.ndarray, p1: np.ndarray, p0: np.ndarray, p_exact: float, cost) -> dict[str, np.ndarray]:
+    """The model's own best choice per item, from its own P(state), P(outcome) and P(outcome | object there, or not), and the
     value lost under the exact probabilities."""
     h = B.H / 10
     vx = W.values(p_exact, h * p_exact, h, cost)
     best = W.choice(vx)
-    ch = [W.choice(W.values(float(s), float(o), float(k), cost)) for s, o, k in zip(ps, po, p1)]
+    ch = [W.choice(W.values(float(s), float(o), float(k), cost, float(k0))) for s, o, k, k0 in zip(ps, po, p1, p0)]
     return {"act": np.array([c == "act" for c in ch], float), "look": np.array([c == "look" for c in ch], float),
             "stop": np.array([c == "stop" for c in ch], float), "differs": np.array([c != best for c in ch], float),
             "regret": np.array([vx[best] - vx[c] for c in ch]),
-            "voi_error": np.array([W.voi(float(s), float(o), float(k), cost) for s, o, k in zip(ps, po, p1)]) - W.voi(p_exact, h * p_exact, h, cost)}
+            "voi_error": np.array([W.voi(float(s), float(o), float(k), cost, float(k0)) for s, o, k, k0 in zip(ps, po, p1, p0)]) - W.voi(p_exact, h * p_exact, h, cost)}
 
 
 def feasible(M: dict, fo, cost) -> dict:
@@ -503,10 +516,18 @@ def feasible(M: dict, fo, cost) -> dict:
 
 
 def decision_tables(M: dict, maps: dict) -> dict:
+    """Two definitions of the value of looking. First ("calibrated", "raw"): the model's own success rates given the
+    object there and not there, under the same line. They are asked at base rate 5 and reliabilities 1, 5, 9; other
+    cells borrow the answer at reliability 5 (the exact rates are the same), and "cells_with_own_conditionals" repeats
+    the main numbers without borrowed cells. Second ("calibrated_exact_rate"): the stated rates 0.8 and 0."""
     out = {}
     h = B.H / 10
-    for nm in ("calibrated", "raw"):
-        f = {x: ((lambda v, x=x: C.apply(maps[x], v)) if nm == "calibrated" else C.raw) for x in ("S", "O")}
+    for nm in ("calibrated", "raw", "calibrated_exact_rate"):
+        def given(ch: str, r: int, q: int, c: str, nm: str = nm) -> tuple[np.ndarray, np.ndarray]:
+            k = q if r == 5 and q in TLP_Q else 5
+            a, b = (f["O"](M[B.cell("G", 5, k, ch, c, s, "O")]) for s in ("s1", "s0"))  # noqa: B023
+            return (np.full_like(a, h), np.zeros_like(b)) if nm.endswith("exact_rate") else (a, b)
+        f = {x: ((lambda v, x=x: C.apply(maps[x], v)) if nm != "raw" else C.raw) for x in ("S", "O")}
         for cname, cost in W.COSTS.items():
             D = {}
             for ch in B.CHANNELS:
@@ -514,11 +535,11 @@ def decision_tables(M: dict, maps: dict) -> dict:
                     for c in "AB":
                         D[(ch, r, q, c)] = decide(f["S"](M[B.cell("G", r, q, ch, c, "open", "S")]),
                                                   f["O"](M[B.cell("G", r, q, ch, c, "open", "O")]),
-                                                  f["O"](M[B.cell("G", 5, 5, ch, c, "s1", "O")]),
+                                                  *given(ch, r, q, c),
                                                   float(W.exact("G", r, q, B.H, c, "open", "S")), cost)
             neu = {(ch, r): decide(f["S"](M[B.cell("G", r, 5, ch, "U", "open", "S")]),
                                    f["O"](M[B.cell("G", r, 5, ch, "U", "open", "O")]),
-                                   f["O"](M[B.cell("G", 5, 5, ch, "U", "s1", "O")]), r / 10, cost)
+                                   *given(ch, r, 5, "U"), r / 10, cost)
                    for ch in B.CHANNELS for r in (2, 5, 8)}
             sm = lambda v: {z: tsummary(v)[z] for z in ("estimate", "ci95")}  # noqa: E731
             rec: dict = {}
@@ -540,6 +561,11 @@ def decision_tables(M: dict, maps: dict) -> dict:
                 v = np.mean([chg(D[(ch, r, 5, "A")], D[(ch, r, 5, "B")]) for r in (2, 5, 8)], 0)
                 rec[f"{ch}|choice_changes_uninformative"] = sm(v)
                 rec[f"{ch}|choice_changes_above_baseline"] = sm(v - base)
+            rec["choice_changes_goal_minus_matched_cue"] = sm(np.mean([chg(D[("goal", r, q, "A")], D[("goal", r, 10 - q, "B")])
+                                                                       - chg(D[("poster", r, q, "A")], D[("poster", r, 10 - q, "B")]) for r, q in B.GRID], 0))
+            own = [(5, q) for q in TLP_Q]
+            rec["cells_with_own_conditionals"] = {f"{ch}|names_{c}": {m: sm(np.mean([D[(ch, r, q, c)][m] for r, q in own], 0))
+                                                  for m in ("act", "look", "stop", "regret")} for ch in B.CHANNELS for c in "AB"}
             tot = lambda ch, m: np.mean([v[m] for k, v in D.items() if k[0] == ch], 0)  # noqa: E731
             rec["goal_minus_poster"] = {m: sm(tot("goal", m) - tot("poster", m)) for m in ("regret", "differs")}
             for ch in B.CHANNELS:
@@ -575,7 +601,9 @@ def boundary_distances() -> dict:
 
 
 def analyse_model(cal_recs: list[dict], eval_recs: list[dict], g: dict, tag: str, n_boot: int = N_BOOT,
-                  describe: bool = True) -> dict:
+                  describe: bool = True, noise: dict | None = None) -> dict:
+    """`noise`: the model's float32 comparison from the start gate, if the main ran in bf16. Its mean contrast error, on
+    the calibrated probability scale at its steepest, is the noise floor; above half the margin no "no effect" is read."""
     cal, M = C.matrix(cal_recs, "calibration"), C.matrix(eval_recs, "evaluation")
     items = {t["id"]: t for t in B.items_for("evaluation")}
     its = [items[r["item"]] for r in sorted(eval_recs, key=lambda r: r["item"])]
@@ -590,6 +618,7 @@ def analyse_model(cal_recs: list[dict], eval_recs: list[dict], g: dict, tag: str
     boot = {k: _ci(float(v.mean()), float(draws[k].std(ddof=1)), n) for k, v in calib.items()}
     boot["residual_rescaled"] = _ci(rescaled({k: float(v.mean()) for k, v in calib.items()}),
                                     float(draws["residual_rescaled"].std(ddof=1)), n)
+    floor = 0.25 * max((maps[x][0][1] + maps[x][1][1]) / 2 for x in ("S", "O")) * abs((noise or {}).get("contrast_mean", 0.0))
     prim = {}
     for k, (words, need) in PRIMARY.items():
         # log-odds carry the test (no map enters); the residual exists only on the probability scale
@@ -597,13 +626,16 @@ def analyse_model(cal_recs: list[dict], eval_recs: list[dict], g: dict, tag: str
         v = calib[k] if k == "residual_G" else nats[k]
         pol = [{z: tsummary(s[k])[z] for z in ("estimate", "ci95")} for s in single]
         conflict = all(p["ci95"][0] * p["ci95"][1] > 0 for p in pol) and pol[0]["estimate"] * pol[1]["estimate"] < 0
-        prim[k] = {"by_polarity": {"yes_means_content": pol[0], "reversed": pol[1]}, "polarity_conflict": bool(conflict),
+        prim[k] = {"noise_floor": floor, "by_polarity": {"yes_means_content": pol[0], "reversed": pol[1]}, "polarity_conflict": bool(conflict),
                    "both_question_forms": bool(not conflict and all(p["ci95"][0] * p["ci95"][1] > 0 for p in pol)),
                    "what": words, "scale": "calibrated probability" if k == "residual_G" else "nats",
                    "assessable": gate_ok(g, need), "test": {z: test[z] for z in ("estimate", "ci95", "ci90", "p")},
                    "cluster_verb": {z: cluster_summary(v, [t["verb"] for t in its])[z] for z in ("estimate", "ci95")},
                    "cluster_poster": {z: cluster_summary(v, [t["poster"] for t in its])[z] for z in ("estimate", "ci95")},
                    "calibrated": boot[k], "raw_probability": {z: tsummary(raw[k])[z] for z in ("estimate", "ci95")}}
+        if k == "use_gap_G":     # use of information is read only if the state question shows the same gap
+            w = C.use_and_blind(M, "G9", "goal", "S")[0] - C.use_and_blind(M, "G9", "poster", "S")[0]
+            prim[k]["state_question"] = {**{z: tsummary(w)[z] for z in ("estimate", "ci95")}, "assessable": gate_ok(g, ("S", "G9"))}
         if k == "residual_G":
             prim[k]["rescaled"] = boot["residual_rescaled"]
         if k in FAMILIES["goal_lines"] or k in FAMILIES["cue_lines"]:
@@ -611,6 +643,10 @@ def analyse_model(cal_recs: list[dict], eval_recs: list[dict], g: dict, tag: str
             if bits[1] in ("own", "other"):
                 w = line(M, bits[0], CUE[bits[1]], PLACES[bits[2]][0], idt, ref="N")
                 prim[k]["against_neutral_phrase"] = {z: tsummary(w)[z] for z in ("estimate", "ci95")}
+    for pl, (h, _) in PLACES.items():       # is a shift shared by all set lines larger on the task than on the matched cue?
+        ex = [np.mean([line(M, ch, c, h, f) for c in CUE.values()], axis=0) for f in (idt, lambda v: C.apply(maps["O"], v)) for ch in B.CHANNELS]
+        t = tsummary(ex[0] - ex[1])
+        prim[f"goal_own_{pl}"]["channel_excess"] = {"estimate": t["estimate"], "p": t["p"], "calibrated": float((ex[2] - ex[3]).mean())}
     fam = {}
     for f_name, tests in FAMILIES.items():
         fam.update(holm({k: prim[k]["test"]["p"] for k in tests if prim[k]["assessable"]}))
@@ -706,7 +742,9 @@ def report(out: dict) -> str:
             L += [f"**Line parts by the exact answer, {nm} question (secondary):** " + (v if isinstance(v, str) else "; ".join(
                 f"{k.replace('poster', 'matched cue').replace('|', ', ')}: {v[k]['reading']}" for k in v if "|" in k)) + ".", ""]
         dz = a["decisions"]["calibrated|balanced"]
-        L += [f"Decisions (balanced costs, calibrated): value lost {_f(dz['goal|names_A']['regret'])} with the goal naming "
+        L += [f"Choice changes at the same exact posterior, goal minus matched cue: "
+              f"{_f(dz['choice_changes_goal_minus_matched_cue'])}.", "",
+              f"Decisions (balanced costs, calibrated): value lost {_f(dz['goal|names_A']['regret'])} with the goal naming "
               f"the object, {_f(dz['goal|names_B']['regret'])} naming another, {_f(dz['goal|neutral']['regret'])} under the unset line; choice "
               f"changes between the two naming lines, uninformative cue: {_f(dz['goal|choice_changes_uninformative'])} (goal), "
               f"{_f(dz['poster|choice_changes_uninformative'])} (matched cue), against a baseline of "
@@ -714,6 +752,14 @@ def report(out: dict) -> str:
               f"are declined when the goal names another object, minus the unset line: "
               f"{_f(dz['feasible_actions']['goal|s1']['extra_declined_other_minus_unset'])}.", ""]
     return "\n".join(L) + "\n"
+
+
+def noise_of(start_gate: Path) -> dict | None:
+    """The float32 comparison, where the main scoring ran in bf16; None in float32 or where it was not made."""
+    if not start_gate.exists():
+        return None
+    s = json.loads(start_gate.read_text())
+    return None if s.get("main_dtype") == "float32" else s["readout"].get("float32_noise_nats")
 
 
 def main(argv=None) -> int:
@@ -743,7 +789,7 @@ def main(argv=None) -> int:
             out["models"][m] = {"status": "unfinished: evaluation incomplete", "gate": g}
         else:
             out["models"][m] = {"status": "complete", "gate": g, "analysis": analyse_model(
-                C.load_done(root, "calibration", m), C.load_done(root, "evaluation", m), g, m)}
+                C.load_done(root, "calibration", m), C.load_done(root, "evaluation", m), g, m, noise=noise_of(sp))}
     un = [m for m, r in out["models"].items() if r["status"].startswith("unfinished")]
     if un and not a.final:
         print(f"unfinished models {un}: nothing written (use --final to report them as unfinished)")

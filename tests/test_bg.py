@@ -275,8 +275,7 @@ def test_a_penalty_for_any_unserved_task_is_not_read_as_promotion_of_the_own_obj
     _, r = _run(replace(BASE, unserved=0.9))
     w = r["readings"]["which_line"]["goal_open"]
     assert w.startswith("tasks that the action does not serve lower predictions, the neutral phrase included")
-    assert "references disagree on the own line (higher against the neutral phrase)" in w
-    assert "references disagree on the other line (not different against the neutral phrase)" in w
+    assert "the two references disagree (against the neutral phrase: own line higher, other line not different)" in w
     assert r["readings"]["per_quantity"]["goal_own_open"].startswith("no effect") or "below the margin" in r["readings"]["per_quantity"]["goal_own_open"]
 
 
@@ -320,11 +319,15 @@ def test_the_runs_folder_is_named_by_the_prompts(monkeypatch, tmp_path):
     assert len(a) == 12 and F.prompts_id() != a
 
 
-def test_uniformly_flatter_outcome_answers_are_not_called_incoherent_goal_use():
-    g, r = _run(replace(BASE, cue_outcome=0.5, state=0.5))
+@pytest.mark.parametrize("field", ["cue_outcome", "cue_state"])
+def test_uniformly_flatter_answers_are_not_called_incoherent_goal_use(field):
+    g, r = _run(replace(BASE, **{field: 0.5}, state=0.5))
     assert not g["coherent_without_goal"]["pass"] and not g["coherence_assessable"]
     assert r["readings"]["per_quantity"]["residual_G"] == "not assessable"
     assert not any("residual" in x for x in r["readings"]["goal_effect_located_in"])
+
+
+def test_true_incoherence_survives_the_rescaling():
     g, r = _run(replace(BASE, resid=0.8))
     assert g["coherent_without_goal"]["pass"] and r["primary"]["residual_G"]["rescaled"]["ci95"][0] > 0
 
@@ -337,6 +340,53 @@ def test_a_reader_that_copies_the_number_beside_the_cue_fails_the_graded_gate():
     assert r["readings"]["graded_goal_use"].startswith("not assessable")
     g, _ = _run(BASE)
     assert all(g["questions"][x]["steps"]["G9"]["pass"] for x in ("S", "O"))
+
+
+def test_lower_conditional_outcomes_are_not_read_as_less_use_of_information_and_stop_the_chooser():
+    _, r = _run(replace(BASE, other_cond=2.0), describe=True)
+    assert r["readings"]["per_quantity"]["use_gap_G"] == "outcome answers only; the state question does not agree"
+    assert "information is used" not in r["readings"]["graded_goal_use"]
+    d = r["decisions"]
+    own, ex = (d[k]["goal|names_B_minus_neutral_q5"]["stop"]["estimate"] for k in ("calibrated|balanced", "calibrated_exact_rate|balanced"))
+    assert own > 0.3 and own > ex + 0.2            # the model's own success rate shows what the stated rate hides
+    _, r = _run(replace(BASE, cue_goal=0.3))
+    assert r["readings"]["per_quantity"]["use_gap_G"] == "goal's information used less"
+
+
+def test_no_effect_is_withheld_when_arithmetic_noise_could_hide_one():
+    cal, prac, ev = Y.study(BASE, 3)
+    g = C.compute(cal, prac)
+    read = lambda e: A.analyse_model(cal, ev, g, "t", 60, describe=False, noise={"contrast_mean": e})["readings"]["per_quantity"]["blind_G"]  # noqa: E731
+    assert read(0.01).startswith("no effect") and read(2.0) == "not determined (arithmetic noise)"
+
+
+def test_a_shift_of_the_unset_words_alone_is_not_read_as_a_goal_effect():
+    _, r = _run(replace(BASE, unset_words=-0.8))
+    for ch in ("goal", "poster"):
+        for pl in ("open", "present"):
+            w = r["readings"]["which_line"][f"{ch}_{pl}"]
+            assert w.startswith("either any set line or the unset words themselves move predictions; not shown to differ between"), w
+    assert r["readings"]["goal_effect_located_in"] == ["nowhere detected"]
+
+
+def test_references_are_not_said_to_disagree_without_an_effect():
+    for seed in (3, 4, 5):
+        _, r = _run(BASE, seed=seed)
+        assert not any("disagree" in w for w in r["readings"]["which_line"].values())
+
+
+def test_float32_bodies_are_refused_for_the_large_models():
+    from types import SimpleNamespace
+
+    from wf.research.ls.models import ROSTER
+
+    for tag, spec in ROSTER.items():
+        if spec.params_b > 10:
+            with pytest.raises(SystemExit):
+                S.to_float32(SimpleNamespace(to=lambda *a: pytest.fail("converted")), spec)
+    assert {t for t, s in ROSTER.items() if s.params_b > 10} == {"gemma4-31b-it", "qwen3.8-27b"}
+    src = open(S.__file__).read() + open(A.__file__).read()
+    assert src.count("model.to(") == 1                   # no other conversion path
 
 
 def test_a_push_on_one_question_form_is_not_read_as_goal_misuse():
@@ -395,7 +445,7 @@ def test_decisions_boundaries_and_value_of_information():
             # the net value of looking is the value of information minus its price, against the best uninformed choice
             v = W.values(p, h * p, h, cost)
             assert abs((v["look"] - max(v["act"], 0)) - (W.voi(p, h * p, h, cost) - cost[1])) < 1e-12
-    perfect = A.decide(np.array([0.3]), np.array([0.24]), np.array([0.8]), 0.3, W.COSTS["balanced"])
+    perfect = A.decide(np.array([0.3]), np.array([0.24]), np.array([0.8]), np.array([0.0]), 0.3, W.COSTS["balanced"])
     assert perfect["regret"][0] == 0 and perfect["differs"][0] == 0 and abs(perfect["voi_error"][0]) < 1e-12
 
 
@@ -433,9 +483,22 @@ def test_smoke_readout_prints_no_contrast(tmp_path):
     assert r["models"]["qwen3-8b"]["seconds_per_prompt"] == 0.05
     assert K.start_gate(tmp_path, "qwen3-8b")["continue"] and not K.start_gate(tmp_path, "llama3.1-8b")["continue"]
     assert not (tmp_path / "gates/start_llama3.1-8b.json").exists()      # an unfinished smoke is not a verdict
+    p = tmp_path / "gates/start_qwen3-8b.json"
+    assert json.loads(p.read_text())["main_dtype"] == "bfloat16"            # no float32 timing: never float32
+    for sec, want in ((0.06, "float32"), (0.08, "bfloat16")):                # by speed alone, whatever the noise
+        p.unlink()
+        (d / "fp32_check.json").write_text(json.dumps({"float32_seconds_per_prompt": sec, "rms": 9.9}))
+        K.start_gate(tmp_path, "qwen3-8b")
+        assert json.loads(p.read_text())["main_dtype"] == want
     (d / "timing.jsonl").write_text(json.dumps({"load_s": 10, "score_s": 400, "n_prompts": 800, "gpu": "g"}) + "\n")
     assert K.start_gate(tmp_path, "qwen3-8b")["continue"]                 # the written verdict stands
     (tmp_path / "gates/start_qwen3-8b.json").unlink()
+    t = json.loads((d / "timing.jsonl").read_text())
+    (d / "timing.jsonl").write_text(json.dumps({**t, "score_s": 40, "memory": {"share": 0.97}}) + "\n")
+    v = K.start_gate(tmp_path, "qwen3-8b")             # too little memory left: also a resume and not a verdict
+    assert v["resume"] and "peak memory" in v["why"] and not (tmp_path / "gates/start_qwen3-8b.json").exists()
+    (tmp_path / "smoke_slow/qwen3-8b_0").rename(d)
+    (d / "timing.jsonl").write_text(json.dumps(t) + "\n")
     v = K.start_gate(tmp_path, "qwen3-8b")             # a slow node: no verdict, smoke set aside, retried on a resume
     assert v["resume"] and not v["continue"] and not (tmp_path / "gates/start_qwen3-8b.json").exists()
     assert not d.exists() and (tmp_path / "smoke_slow/qwen3-8b_0/scores.jsonl").exists()
@@ -445,7 +508,7 @@ def test_end_to_end_analysis_on_planted_scores(tmp_path, monkeypatch):
     from wf.research.ls.score import file_sha
 
     monkeypatch.setattr(A, "N_BOOT", 20)
-    monkeypatch.setattr(A.analyse_model, "__defaults__", (20, True))
+    monkeypatch.setattr(A.analyse_model, "__defaults__", (20, True, None))
     for m, rd in (("qwen3-8b", replace(BASE, state=0.8)), ("llama3.1-8b", BASE)):
         for part, rs in zip(("calibration", "practice", "evaluation"), Y.study(rd, 2)):
             d = tmp_path / part / m

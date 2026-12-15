@@ -53,7 +53,10 @@ sys.exit(0 if done else 1)' "${BG_ROOT}" "${m}"; then
   fi
   weights "${m}" || return 1
   local extra=()
-  [[ "${m}" == qwen3-8b ]] && extra=(--fp32-check)               # 8B in float32 fits a 48 GB card; this model only
+  case "${m}" in   # 7-8B bodies in float32 fit a 48 GB card; Qwen3.5-9B shares an 80 GB card with the 31B model
+    gemma4-31b-it|qwen3.8-27b) ;;
+    *) extra=(--fp32-check) ;;
+  esac
   "${PY}" -m wf.research.bg.score --model "${m}" --partition smoke --root "${BG_ROOT}" --stop-epoch "${STOP}" ${extra[@]+"${extra[@]}"} || return $?
   [[ "${BG_STAGE}" == smoke ]] && return 0
   "${PY}" -m wf.research.bg.smoke --root "${BG_ROOT}" --start "${m}" || {

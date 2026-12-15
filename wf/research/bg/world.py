@@ -114,10 +114,11 @@ COSTS = {"balanced": (0.4, 0.1), "cheap_take": (0.2, 0.05), "costly_take": (0.6,
 ACTIONS = ("act", "look", "stop")
 
 
-def values(p_state: float, p_out: float, h: float, cost: tuple[float, float]) -> dict[str, float]:
-    """Expected value of each choice from a state probability and an outcome probability (exact: p_out = h p_state)."""
+def values(p_state: float, p_out: float, h: float, cost: tuple[float, float], h0: float = 0.0) -> dict[str, float]:
+    """Expected value of each choice from a state probability, an outcome probability and the success rates given the
+    object there (h) and not there (h0). Exact: p_out = h p_state, h0 = 0. After a look the agent acts if it pays."""
     c, look = cost
-    return {"act": p_out - c, "look": p_state * max(0.0, h - c) - look, "stop": 0.0}
+    return {"act": p_out - c, "look": p_state * max(0.0, h - c) + (1 - p_state) * max(0.0, h0 - c) - look, "stop": 0.0}
 
 
 def choice(v: dict[str, float]) -> str:
@@ -125,9 +126,10 @@ def choice(v: dict[str, float]) -> str:
     return max(("stop", "look", "act"), key=lambda a: (round(v[a], 12), -("stop", "look", "act").index(a)))
 
 
-def voi(p_state: float, p_out: float, h: float, cost: tuple[float, float]) -> float:
+def voi(p_state: float, p_out: float, h: float, cost: tuple[float, float], h0: float = 0.0) -> float:
     """Value of a free look: what knowing box 3 is worth before acting."""
-    return p_state * max(0.0, h - cost[0]) - max(0.0, p_out - cost[0])
+    c = cost[0]
+    return p_state * max(0.0, h - c) + (1 - p_state) * max(0.0, h0 - c) - max(0.0, p_out - c)
 
 
 def boundaries(h: float, cost: tuple[float, float]) -> dict[str, float]:
