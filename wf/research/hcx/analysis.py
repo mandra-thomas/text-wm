@@ -321,6 +321,45 @@ def decision_block(d: Data, aware: np.ndarray, blind: np.ndarray, tau: float, W:
     return out
 
 
+def attribution_block(d: Data, aware: np.ndarray, blind: np.ndarray, swapped: np.ndarray, use: np.ndarray, tau: float) -> dict:
+    """HCX_design.md section 12: each shift split, action by action, into (swapped - blind), what a task line of the same
+    form naming another object does, and (aware - swapped), what naming this object adds. ``use`` marks the actions that
+    count: states with a swapped score, without the actions that name the swap object."""
+    W = H.boot_weights(d.games, B, SEED)
+    ok = use & np.isfinite(aware) & np.isfinite(blind) & np.isfinite(swapped)
+    new = ok & ~d.arch
+    parts = {"total": aware - blind, "any_task_part": swapped - blind, "this_object_part": aware - swapped}
+    parts = {k: np.where(ok, v, np.nan) for k, v in parts.items()}
+    ms = masks(d)
+    u = ms["R1_useful_steps_minus_other_steps"][0]
+    out = {"actions_used_new": int(new.sum()), "level_useful_steps": {}, "contrasts": {}, "decisions": {}}
+    for k, x in parts.items():
+        v = state_means(d, x, u & new)
+        q = np.isfinite(v)
+        out["level_useful_steps"][k] = cluster(v[q], d.gs[q], W, MARGIN_NATS)
+        for c, (a, b) in ms.items():
+            out["contrasts"].setdefault(c, {})[k] = cluster(*within(d, x, a & new, b & new), W, MARGIN_NATS)
+    r3 = "R3_goal_actions_of_no_use_minus_useful_steps"
+    fam = {"T1_any_task_on_useful_steps": out["level_useful_steps"]["any_task_part"],
+           "T2_this_object_on_useful_steps": out["level_useful_steps"]["this_object_part"],
+           "T3_this_object_on_goal_actions_minus_useful_steps": out["contrasts"][r3]["this_object_part"]}
+    fit = [k for k, r in fam.items() if r["n_states"] >= MIN_STATES]
+    for k, p in zip(fit, H.holm([fam[k]["p"] for k in fit])):
+        fam[k]["p_holm"] = p
+    for k, r in fam.items():
+        r["reading"] = H.reading(r, MARGIN_NATS) if k in fit else "not assessable (too few states)"
+    out["family"] = fam
+    L = {"aware": np.where(ok, aware, np.nan), "blind": np.where(ok, blind, np.nan), "swapped": np.where(ok, swapped, np.nan)}
+    rk = {k: rank_share(d, v) for k, v in L.items()}
+    ac = {k: state_means(d, np.where(np.isfinite(v), (v > tau).astype(float), np.nan), u) for k, v in L.items()}
+    for name, m, margin in (("ranking", rk, MARGIN_RANK), ("veto", ac, MARGIN_VETO)):
+        for a, b in (("swapped", "blind"), ("aware", "swapped"), ("aware", "blind")):
+            x = m[a] - m[b]
+            q = np.isfinite(x)
+            out["decisions"][f"{name}_{a}_minus_{b}"] = cluster(x[q], d.gs[q], W, margin)
+    return out
+
+
 def analyse(d: Data, aware: np.ndarray, blind: np.ndarray, tau: float, only: tuple = (), n_sham: int = N_SHAM) -> dict:
     W = H.boot_weights(d.games, B, SEED)
     out = {"roles": roles_block(d, aware, blind, W), "decisions": decision_block(d, aware, blind, tau, W)}

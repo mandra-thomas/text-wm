@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 from wf.research.hcx import analysis as A  # noqa: E402
 from wf.research.hcx import scores as SC  # noqa: E402
 from wf.research.hcx import table as TB  # noqa: E402
+from wf.research.natcons import states as ST  # noqa: E402
 
 FROZEN = ["wf/research/hcx", "wf/research/hc", "wf/research/natcons", "scripts/research/hcx_analyse.py",
           "notes/research/HCX_design.md", "data/hc"]
@@ -62,6 +63,7 @@ def main() -> int:
     ap.add_argument("--model", required=True, choices=SC.MODELS)
     ap.add_argument("--archive", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--swap-run", type=Path, default=None, help="copy of the swapped-task job's folder (section 12)")
     a = ap.parse_args()
     git = lambda *x: subprocess.run(["git", "-C", str(ROOT), *x], capture_output=True, text=True, check=True).stdout.strip()
     dirty = git("status", "--porcelain", "--", *FROZEN)
@@ -83,6 +85,14 @@ def main() -> int:
         print(json.dumps(res["gates"], indent=1))
         return 5
     res.update(A.analyse(d, L["aware"], L["blind"], SC.TAU[a.model]))
+    if a.swap_run is None:
+        res["attribution"] = {"status": "swapped-task job not available: no shift above is attributed to this object or to any task"}
+    else:
+        S = SC.load_swapped(a.swap_run, a.model, a.archive, d, ST.load(ROOT / SC.SWAP_STATES, (ST.WITHLIST,)))
+        res["attribution"] = {"gates": S["gates"], "status": "computed" if S["gates"]["passed"] else
+                              "not assessable: a gate of the swapped-task job failed"}
+        if S["gates"]["passed"]:
+            res["attribution"].update(A.attribution_block(d, L["aware"], L["blind"], S["swapped"], S["use"], SC.TAU[a.model]))
     (out / "metrics.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
     (out / "report.md").write_text(report(a.model, res))
     (out / "SHA256SUMS").write_text("".join(f"{hashlib.sha256((out / f).read_bytes()).hexdigest()}  {f}\n"

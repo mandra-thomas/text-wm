@@ -173,3 +173,43 @@ def test_gates_fail_on_wrong_numerics(tmp_path, monkeypatch):
     assert write(0.0)["passed"]
     g = write(0.125)  # the size of the A40 and H200 differences
     assert not g["passed"] and not g["G2_reproducibility"] and g["G1_complete"]
+
+
+def test_attribution_parts_add_up_and_find_their_source():
+    d = A.prepare(_rows())
+    rng = np.random.default_rng(3)
+    blind = rng.normal(1, 2, len(d.st))
+    go = d.role == A.ROLES.index("GO")
+    swapped = blind - 1.0  # any task line lowers every action
+    aware = swapped + 1.5 * go  # naming this object raises its own actions
+    use = np.ones(len(d.st), bool)
+    r = A.attribution_block(d, aware, blind, swapped, use, 1.0)
+    f = r["family"]
+    assert abs(f["T1_any_task_on_useful_steps"]["estimate"] + 1) < 1e-9
+    assert abs(f["T2_this_object_on_useful_steps"]["estimate"]) < 1e-9
+    assert abs(f["T3_this_object_on_goal_actions_minus_useful_steps"]["estimate"] - 1.5) < 1e-9
+    for c in r["contrasts"].values():
+        assert abs(c["total"]["estimate"] - c["any_task_part"]["estimate"] - c["this_object_part"]["estimate"]) < 1e-9
+    assert abs(r["decisions"]["ranking_swapped_minus_blind"]["estimate"]) < 1e-12
+    assert r["decisions"]["veto_swapped_minus_blind"]["estimate"] < 0
+
+
+def test_swapped_loader_uses_finished_games_only(tmp_path, monkeypatch):
+    d = A.prepare(_rows(80, 2))
+    states = [{"sid": s, "game_id": s.split("|")[1], "swap": "a3"} for s in d.sids]
+    monkeypatch.setattr(SC, "archived_map", lambda *_: {("withlist|g0|0", f"n{i}"): {"swapped": 1.0} for i in range(300)})
+    rows = [{"sid": s, "action": a, "prompt": "swapped", "natural": False, "L_raw": 0.5} for s, a in d.keys]
+    rows += [{"sid": "withlist|g0|0", "action": f"n{i}", "prompt": "swapped", "natural": True, "L_raw": 1.0} for i in range(300)]
+    (tmp_path / "scores_m_shard00.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    (tmp_path / "g0_m_shard00.json").write_text(json.dumps({"pass": True}))
+
+    def load(done):
+        (tmp_path / "done_m_shard00.jsonl").write_text("".join(json.dumps({"sid": s}) + "\n" for s in done))
+        return SC.load_swapped(tmp_path, "m", tmp_path, d, states)
+
+    full = load(d.sids)
+    assert full["gates"]["passed"] and full["gates"]["complete"]
+    assert not any(full["use"][i] for i, k in enumerate(d.keys) if k[1] == "a3")  # names the swap object
+    part = load(d.sids[:-1])  # one state of the last game is missing
+    assert part["gates"]["games_finished"] == 79 and part["gates"]["passed"] and not part["gates"]["complete"]
+    assert not load(d.sids[:40])["gates"]["passed"]

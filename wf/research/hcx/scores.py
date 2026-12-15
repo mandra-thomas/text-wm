@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import glob
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -18,7 +19,12 @@ TAU = {"llama3.1-8b": 2.0, "mistral-7b-v0.3": 5.125}
 REPRO_MEDIAN, REPRO_P95, REPRO_MIN = 0.05, 0.5, 500  # item C's gate, unchanged; at least this many pairs per prompt
 
 
-def archived_map(archive: Path, model: str) -> dict[tuple[str, str], dict[str, float]]:
+REPRO_MIN_SWAPPED = 200  # fewer archived swapped scores exist
+MIN_SWAP_GAMES = 60  # a swapped run stopped early is read on its finished games if there are at least this many
+SWAP_STATES = Path("data/hc/admissible_states_swap_v1.jsonl.gz")
+
+
+def archived_map(archive: Path, model: str, prompts: tuple = ("aware", "blind")) -> dict[tuple[str, str], dict[str, float]]:
     """(sid, action) -> {aware, blind} raw archived log-odds."""
     tid = {}
     for f in sorted(glob.glob(str(archive / NA.S1B_LABEL / "shard_*/labels.jsonl"))):
@@ -26,7 +32,7 @@ def archived_map(archive: Path, model: str) -> dict[tuple[str, str], dict[str, f
             for c in r["candidates"]:
                 tid[f"{r['game_id']}#{int(r['state_idx']):02d}#{c['key']}"] = (f"withlist|{r['game_id']}|{int(r['state_idx'])}",
                                                                               c["action"])
-    inv = {NA.S1B_PROMPT[p]: p for p in ("aware", "blind")}
+    inv = {NA.S1B_PROMPT[p]: p for p in prompts}
     out: dict = {}
     for f in sorted(glob.glob(str(archive / NA.S1B_SCORE.format(model=model) / "shard_*/scoring.jsonl"))):
         for r in NA.read_jsonl(Path(f)):
@@ -83,3 +89,44 @@ def load_run(run: Path, model: str, archive: Path, d, states_expected: int = 297
                                        for v in rep.values()), "reproducibility": rep}
     gates["passed"] = gates["G0_engineering"] and gates["G1_complete"] and gates["G2_reproducibility"]
     return {"gates": gates, "aware": aware, "blind": blind}
+
+
+def load_swapped(run: Path, model: str, archive: Path, d, states: list[dict]) -> dict:
+    """Swapped scores of the separate job, with their gates (no contrast is computed). ``states``: the rows of the swap
+    states file. Only games whose every swap state is done are used; actions that name the swap object are left out."""
+    done = {json.loads(x)["sid"] for f in glob.glob(str(run / f"done_{model}_*.jsonl")) for x in open(f) if x.strip()}
+    games: dict = {}
+    for s in states:
+        games.setdefault(s["game_id"], []).append(s["sid"])
+    full = {g for g, ss in games.items() if all(x in done for x in ss)}
+    swap = {s["sid"]: s["swap"] for s in states if s["game_id"] in full}
+    arch = archived_map(archive, model, ("swapped",))
+    m, diff, missing = {}, [], 0
+    for f in sorted(glob.glob(str(run / f"scores_{model}_*.jsonl"))):
+        for x in open(f):
+            if not x.strip():
+                continue
+            r = json.loads(x)
+            if r["prompt"] != "swapped" or r["sid"] not in swap:
+                continue
+            if r["L_raw"] is None:
+                missing += 1
+            elif r["natural"]:
+                old = arch.get((r["sid"], r["action"]), {}).get("swapped")
+                if old is not None:
+                    diff.append(abs(old - r["L_raw"]))
+            else:
+                m[(r["sid"], r["action"])] = float(r["L_raw"])
+    x = np.array([m.get(k, arch.get(k, {}).get("swapped", np.nan) if k[0] in swap else np.nan) for k in d.keys], float)
+    use = np.array([k[0] in swap and re.search(rf"\b{re.escape(swap[k[0]])}\b", k[1]) is None for k in d.keys])
+    want = use & ~d.arch
+    g0 = [json.loads(Path(f).read_text()).get("pass") for f in glob.glob(str(run / f"g0_{model}_*.json"))]
+    cov = float(np.isfinite(x[want]).mean()) if want.any() else 0.0
+    rep = {"n": len(diff), "median": float(np.median(diff)) if diff else None, "p95": float(np.quantile(diff, 0.95)) if diff else None}
+    gates = {"G0_engineering": bool(g0) and all(g0), "games_finished": len(full), "games_total": len(games),
+             "complete": len(full) == len(games), "missing_scores": missing, "coverage_new_actions": cov,
+             "G1_enough": len(full) >= MIN_SWAP_GAMES and cov >= 0.99,
+             "G2_reproducibility": bool(rep["n"] >= REPRO_MIN_SWAPPED * len(full) / len(games) and rep["median"] is not None
+                                        and rep["median"] <= REPRO_MEDIAN and rep["p95"] <= REPRO_P95), "reproducibility": rep}
+    gates["passed"] = gates["G0_engineering"] and gates["G1_enough"] and gates["G2_reproducibility"]
+    return {"gates": gates, "swapped": x, "use": use}

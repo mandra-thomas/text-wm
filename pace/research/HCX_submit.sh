@@ -7,6 +7,9 @@
 #   ${ROOT}/exec/TAG/pace/research/HCX_submit.sh smoke-llama|smoke-mistral   # optional: 30 seeded states, 0:30:00
 # Resume after a partial job (exit 3), a node failure or a timeout: the same command with HCX_RESUBMIT=1. It is refused
 # while a job of the stage is active, and allowed at most twice per stage and tag; the scorer skips finished states.
+# Swapped-task job, later and under its own tag research-HCX-swap-frozen-* (HCX_design.md section 12):
+#   HCX_MAIN_TAG=<scoring tag> [HCX_AFTER=<main job id>] ${ROOT}/exec/TAG/pace/research/HCX_submit.sh swap-llama
+#   (same for swap-mistral). It reads the main run's COMPLETE folder; HCX_AFTER makes it wait for that job to succeed.
 # HCX_TIME=H:MM:SS overrides the main limit. Default 5:00:00: 139,718 scores at the smoke's 0.0914 s (L40S) are 3.55 h,
 # plus load and bookkeeping about 0.15 h, plus 30%.
 # Tags: research-HCX-smoke-*, research-HCX-scoring-frozen-*, research-HCX-design-frozen-*, research-HCX-deviation-*.
@@ -15,7 +18,7 @@ ROOT="${HCX_ROOT:-/storage/ice1/2/1/gmat3/research/HCX}"
 STAGE="${1:?stage}"
 if [[ "${STAGE}" == prepare ]]; then
   TAG="${2:?tag}"
-  [[ "${TAG}" =~ ^research-HCX-(smoke|scoring-frozen|design-frozen|deviation)- ]] || { echo "tag ${TAG} is not an HCX tag"; exit 1; }
+  [[ "${TAG}" =~ ^research-HCX-(smoke|scoring-frozen|swap-frozen|design-frozen|deviation)- ]] || { echo "tag ${TAG} is not an HCX tag"; exit 1; }
   git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null || { echo "tag ${TAG} not found in this clone"; exit 1; }
   D="${ROOT}/exec/${TAG}"
   [[ ! -e "${D}" ]] || { echo "${D} exists; exec dirs are immutable"; exit 1; }
@@ -38,6 +41,11 @@ TAG=$(cat "${CODE}/.hcx_tag" 2>/dev/null) || { echo "not an exec dir (no .hcx_ta
 if [[ "${STAGE}" == main-* ]]; then
   [[ "${TAG}" =~ ^research-HCX-(scoring-frozen|design-frozen|deviation)- ]] || { echo "stage ${STAGE} needs a frozen tag"; exit 1; }
 fi
+if [[ "${STAGE}" == swap-* ]]; then
+  [[ "${TAG}" =~ ^research-HCX-swap-frozen- ]] || { echo "stage ${STAGE} needs a swap-frozen tag"; exit 1; }
+  [[ "${HCX_MAIN_TAG:-}" =~ ^research-HCX-scoring-frozen- ]] || { echo "set HCX_MAIN_TAG to the main run's tag"; exit 1; }
+  [[ -z "${HCX_AFTER:-}" || "${HCX_AFTER}" =~ ^[0-9]+$ ]] || { echo "HCX_AFTER must be a job id"; exit 1; }
+fi
 LOG="${ROOT}/jobs.txt"
 touch "${LOG}"
 
@@ -56,13 +64,16 @@ guard() {
   done
 }
 sub() {  # stage model run max_states time
-  local stage=$1 model=$2 run=$3 maxs=$4 t=$5 secs id
+  local stage=$1 model=$2 run=$3 maxs=$4 t=$5 script=${6:-HCX_score.sbatch} secs id
+  local dep=()
+  if [[ -n "${HCX_AFTER:-}" && "${stage}" == swap-* ]]; then dep=(--dependency="afterok:${HCX_AFTER}" --kill-on-invalid-dep=yes); fi
   [[ "${t}" =~ ^[0-9]+:[0-5][0-9]:[0-5][0-9]$ ]] || { echo "time '${t}' is not H:MM:SS"; exit 1; }
   secs=$(awk -F: '{print ($1*3600)+($2*60)+$3}' <<< "${t}")
   id=$(HCX_CODE="${CODE}" HCX_MODEL="${model}" HCX_RUN="${run}" HCX_MAX_STATES="${maxs}" HCX_LIMIT_S="${secs}" \
+       HCX_MAIN_DIR="${ROOT}/runs/${HCX_MAIN_TAG:-none}/main" \
        sbatch --parsable --export=ALL -A coc -q coc-ice -p ice-gpu,coc-gpu --constraint=gpu-l40s --nice=500 \
-       --deadline=2026-12-16T21:00:00 -t "${t}" -J "PAS-HCX-${stage}" \
-       -o "${ROOT}/logs/%x_%j.out" -e "${ROOT}/logs/%x_%j.err" "${CODE}/pace/research/HCX_score.sbatch") \
+       --deadline=2026-12-16T21:00:00 ${dep[@]+"${dep[@]}"} -t "${t}" -J "PAS-HCX-${stage}" \
+       -o "${ROOT}/logs/%x_%j.out" -e "${ROOT}/logs/%x_%j.err" "${CODE}/pace/research/${script}") \
     || { echo "sbatch failed; nothing logged"; exit 1; }
   id="${id%%;*}"
   [[ "${id}" =~ ^[0-9]+$ ]] || { echo "unexpected sbatch reply '${id}'"; exit 1; }
@@ -75,5 +86,7 @@ case "${STAGE}" in
   smoke-mistral) guard smoke-mistral; sub smoke-mistral mistral-7b-v0.3 smoke 30 0:30:00 ;;
   main-llama)    guard main-llama;    sub main-llama    llama3.1-8b     main 0 "${MAIN_T}" ;;
   main-mistral)  guard main-mistral;  sub main-mistral  mistral-7b-v0.3 main 0 "${MAIN_T}" ;;
+  swap-llama)    guard swap-llama;    sub swap-llama    llama3.1-8b     swapped 0 "${HCX_TIME:-2:30:00}" HCX_swap.sbatch ;;
+  swap-mistral)  guard swap-mistral;  sub swap-mistral  mistral-7b-v0.3 swapped 0 "${HCX_TIME:-2:30:00}" HCX_swap.sbatch ;;
   *) echo "unknown stage ${STAGE}"; exit 1 ;;
 esac

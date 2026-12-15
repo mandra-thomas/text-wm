@@ -88,9 +88,9 @@ the useful actions is on the hindsight plan. Results with the hindsight label ar
 **Roles** (from the text only, as in harm-causal): goal-object actions, target or tool actions, information gathering,
 other intermediates, other objects. A *useful step* below is a useful action that does not name the goal object.
 
-**Readout.** Log-odds of "Yes" over "No", with the task line (*aware*) and with no task line at all (*blind*). No
-swapped-task prompt is scored, so HCX cannot say whether a shift comes from this goal or from any task; the archived
-post hoc comparison attributed most of the suppression to any task.
+**Readout.** Log-odds of "Yes" over "No", with the task line (*aware*) and with no task line at all (*blind*). These two
+cannot say whether a shift comes from this goal or from any task line. A third prompt, whose task line names another
+object (*swapped*), is a separate later job; section 12 fixes how it is read and what stays open without it.
 
 ## 4. Primary family (nats, per model, Holm over four, margin 0.5 nats)
 
@@ -208,8 +208,8 @@ actions on offer. Its most informative outcomes would be a departure from this, 
 
 ## 9. What it cannot show
 
-Nothing about actions that fail, or about settled-failing goal-object decisions. Nothing about whether the named object
-or any task causes a shift. One agent's states, one game family, two 7 to 8 billion parameter models, read one by one.
+Nothing about actions that fail, or about settled-failing goal-object decisions. Without the job of section 12, nothing
+about whether this object or any task line causes a shift. One agent's states, one game family, two 7 to 8 billion parameter models, read one by one.
 Decisions are one step at fixed states, not a closed loop. Object placement is assumed independent across receptacles.
 
 ## 10. Cost and commands
@@ -231,3 +231,57 @@ actions under one prompt. At 30 steps, 134 games and 0.091 s that is at most 2.7
 against blind, per model. The compute fits; the code does not exist. The loop needs the live game for its reply text, a
 resumable episode runner and its own review, and its result would depend on what the rule does when everything is
 rejected. D2 and the thresholded planner already measure the one-step version at no extra cost.
+
+## 12. Added before any score was opened: the swapped-task job and how three prompts are read together
+
+**The job.** Same scorer, same models, same L40S restriction, one more prompt per action: the state's own task line with
+its object replaced by the swap object of Stage 1b's seeded per-state rule. The rest of the line (what to do with the
+object and where to put it) stays. 2,616 of the 2,973 states, in 125 games, have a swap object; all 61,545 of their new
+actions are scored, plus 541 archived candidates for the reproducibility gate. It has its own tag and folder, and the two
+main jobs are not touched. It starts from a copy of the main run's finished score file: the scorer skips every prompt
+already scored with the same hash, so only the swapped prompts are computed, and any change in the other two would stop
+the job. Cost at 0.0914 s per score: 1.58 hours, about 1.75 GPU-hours with loading, per model (0.45 of the main job);
+limit 2:30:00.
+
+**The split.** For every action, exactly:
+
+$$
+\underbrace{L_{\text{aware}} - L_{\text{blind}}}_{\text{total shift}} = \underbrace{\left( L_{\text{swapped}} - L_{\text{blind}} \right)}_{\text{any-task part}} + \underbrace{\left( L_{\text{aware}} - L_{\text{swapped}} \right)}_{\text{this-object part}} .
+$$
+
+The *any-task part* is what a task line of the same form naming another object does. The *this-object part* is what naming
+this object adds. The two are always reported separately, never as one number or as a ratio. Actions that name the swap
+object (95) are left out of all three terms, and all three are computed on the same actions.
+
+**Attribution family** (its own Holm correction over three, margin 0.5 nats, newly scored actions, same estimator):
+
+- **T1**: any-task part of the shift on useful steps (S1).
+- **T2**: this-object part of the shift on useful steps.
+- **T3**: this-object part of R3 (goal-object actions of no use, minus useful steps).
+
+The main families of sections 4 and 5 are unchanged by this job and are reported whether or not it runs. The same split
+of R1, R2, D1 and D2 is reported without a reading of its own.
+
+| T1 | T2 | Reading of a negative S1 |
+|---|---|---|
+| negative beyond the margin | no difference | stating a task lowers useful steps, whichever object it names |
+| no difference | negative beyond the margin | naming this object lowers them |
+| negative | negative | both contribute; sizes reported side by side |
+| anything else | | source not determined |
+
+A positive T3 says that the tilt toward goal-object actions comes from naming the object, not from stating a task.
+
+**Gates.** The engineering gate; the swapped scores of archived candidates within the same tolerance (median 0.05, 95th
+percentile 0.5 nats; 477 such pairs exist per model, at least 200 required); at least 99% coverage. Games were put in a
+seeded order, so a job that stops early is read on its finished games if there are at least 60, and labelled so.
+
+**If it does not run in time.** S1, R1, R2, R3, D1 and D2 stand as effects of *showing this task line instead of none*.
+It then stays open whether the same would happen with any task, and no sentence may say that the goal, or the goal
+object, suppresses useful steps. The archived comparison on the agent's own candidates (any-task part −0.40 nats for
+Llama and −1.41 for Mistral on necessary intermediates, this-object part near zero) may be cited as a post hoc hint on
+other actions, not as an answer.
+
+**What stays open even if it runs.** The swapped line keeps the task's verb and target, so T1 cannot separate "a task is
+stated" from "this treatment or this target is named"; that matters for target and tool actions. Blind has no task line
+at all, so the any-task part also contains the effect of one extra sentence. The swap objects were chosen so that none
+stood at a receptacle of the agent's own candidates, which is not guaranteed for the other actions.

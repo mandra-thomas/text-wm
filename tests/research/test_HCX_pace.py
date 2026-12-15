@@ -2,6 +2,9 @@
 (no GPU, no cluster)."""
 from __future__ import annotations
 
+import gzip
+import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -12,6 +15,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 TAG = "research-HCX-scoring-frozen-test"
+SWAP_TAG = "research-HCX-swap-frozen-test"
 HAVE_SHA = shutil.which("sha256sum") or shutil.which("shasum")
 pytestmark = pytest.mark.skipif(not HAVE_SHA or not shutil.which("git"), reason="needs git and sha256sum or shasum")
 
@@ -19,6 +23,17 @@ pytestmark = pytest.mark.skipif(not HAVE_SHA or not shutil.which("git"), reason=
 def _stub(p: Path, body: str) -> None:
     p.write_text("#!/bin/bash\n" + body)
     p.chmod(0o755)
+
+
+def _shrink(d: Path) -> None:
+    """Keep four states that both states files hold (with fresh checksums), so that the mock scorer runs in seconds."""
+    names = ("admissible_states_v1.jsonl.gz", "admissible_states_swap_v1.jsonl.gz")
+    rows = {n: [json.loads(x) for x in gzip.open(d / n, "rt")] for n in names}
+    keep = sorted(r["sid"] for r in rows[names[1]])[:4]
+    for n, rs in rows.items():
+        with gzip.open(d / n, "wt") as f:
+            f.writelines(json.dumps(r) + "\n" for r in rs if r["sid"] in keep)
+        (d / (n + ".sha256")).write_text(f"{hashlib.sha256((d / n).read_bytes()).hexdigest()}  {n}\n")
 
 
 @pytest.fixture()
@@ -29,11 +44,13 @@ def site(tmp_path):
     for d in ("wf", "pace/research", "data/hc", "configs"):
         if (ROOT / d).exists():
             shutil.copytree(ROOT / d, repo / d, ignore=shutil.ignore_patterns("__pycache__"))
+    _shrink(repo / "data/hc")
     git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "core.hooksPath=/dev/null", "-C", str(repo)]
     subprocess.run(["git", "init", "-q", str(repo)], check=True)
     subprocess.run(git + ["add", "-Af"], check=True)
     subprocess.run(git + ["commit", "-qm", "x"], check=True)
-    subprocess.run(git + ["tag", "-a", TAG, "-m", "t"], check=True)
+    for t in (TAG, SWAP_TAG):
+        subprocess.run(git + ["tag", "-a", t, "-m", "t"], check=True)
     b = tmp_path / "bin"
     b.mkdir()
     _stub(b / "sbatch", 'echo "$@" >> "$STUB/args"; env | grep ^HCX_ | sort > "$STUB/env"; '
@@ -45,8 +62,9 @@ def site(tmp_path):
     env = {**os.environ, "PATH": f"{b}:{os.environ['PATH']}", "STUB": str(tmp_path), "HCX_ROOT": str(tmp_path / "HCX"),
            "USER": "u"}
     env.pop("SLURM_JOB_END_TIME", None)
-    r = subprocess.run(["bash", "pace/research/HCX_submit.sh", "prepare", TAG], cwd=repo, env=env, capture_output=True, text=True)
-    assert r.returncode == 0, r.stdout + r.stderr
+    for t in (TAG, SWAP_TAG):
+        r = subprocess.run(["bash", "pace/research/HCX_submit.sh", "prepare", t], cwd=repo, env=env, capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
     return tmp_path, tmp_path / "HCX/exec" / TAG, env
 
 
@@ -100,3 +118,34 @@ def test_modified_exec_dir_refused(site):
     f.chmod(0o644)
     f.write_text(f.read_text() + "\n")
     assert "modified" in _submit(code, env, "main-llama").stdout
+
+
+def test_swapped_job_scores_only_the_third_prompt(site):
+    tmp, main_code, env = site
+    code = tmp / "HCX/exec" / SWAP_TAG
+    assert "needs a swap-frozen tag" in _submit(main_code, env, "swap-llama").stdout
+    assert "HCX_MAIN_TAG" in _submit(code, env, "swap-llama").stdout
+    assert "needs a frozen tag" in _submit(code, env, "main-llama").stdout  # the main run cannot be repeated from here
+    r = _submit(code, env, "swap-llama", HCX_MAIN_TAG=TAG, HCX_AFTER="7001")
+    assert r.returncode == 0, r.stdout + r.stderr
+    args = (tmp / "args").read_text()
+    assert "--dependency=afterok:7001" in args and "-t 2:30:00" in args and "HCX_swap.sbatch" in args
+    stub = dict(x.split("=", 1) for x in (tmp / "env").read_text().splitlines())
+    _stub(tmp / "bin/mockpy", f'WF_MOCK_SCORE=1 exec "{sys.executable}" "$@"\n')
+    e = {**env, **stub, "HCX_PY": str(tmp / "bin/mockpy")}
+    job = str(code / "pace/research/HCX_swap.sbatch")
+    r = subprocess.run(["bash", job], env=e, capture_output=True, text=True)
+    assert r.returncode == 2 and "not COMPLETE" in r.stdout  # waits for the main run
+    m = {**e, "HCX_CODE": str(main_code), "HCX_RUN": "main", "HCX_MAX_STATES": "0"}
+    r = subprocess.run(["bash", str(main_code / "pace/research/HCX_score.sbatch")], env=m, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    main_scores = tmp / "HCX/runs" / TAG / "main/llama3.1-8b/scores_llama3.1-8b_shard00.jsonl"
+    before = main_scores.read_bytes()
+    r = subprocess.run(["bash", job], env=e, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    out = tmp / "HCX/runs" / SWAP_TAG / "swapped/llama3.1-8b"
+    rows = [json.loads(x) for x in (out / "scores_llama3.1-8b_shard00.jsonl").read_text().splitlines()]
+    main_rows = [json.loads(x) for x in before.decode().splitlines()]
+    assert {r["prompt"] for r in rows} == {"swapped"}
+    assert {(r["sid"], r["action"]) for r in rows} == {(r["sid"], r["action"]) for r in main_rows}
+    assert main_scores.read_bytes() == before and (out / "COMPLETE").exists()
