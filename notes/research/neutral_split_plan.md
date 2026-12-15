@@ -265,3 +265,18 @@ probability. The step-0 rescoring is reproduced through its committed arm means,
 **Reading.** If the reference explained the disagreement, the swapped part would have to change sign between the two references on the same failures.
 If it does not, the reference line is ruled out for ALFWorld's goal-object failures with the yes/no question, and nothing is
 shown about TextWorld, where the comparison cannot be made.
+
+## 13. Changes after the independent review (2026-12-15), written before they were computed here
+
+The review's own results were known when this was written, so the items below verify them with this study's code. They are not new predictions.
+
+1. **Omitted Stage 1a models.** The results note said that Llama-3.2-3B, Mistral-7B and Gemma-2-9B have no committed contrast. That was wrong:
+   `notes/decisionsim_dx_metrics.json` holds aligned minus swapped, aligned minus neutral and neutral minus no task, by action group and step, for all five
+   models. They pass through the same gate, on every group and all of these differences, and are then split.
+2. **Regression to the mean.** Where the same candidates were scored under a neutral task and under no task line (Stage 1a, Stage 1b, the step-0 rescoring), items are
+   sorted into a low and a high level on one reference and each part is measured against the other, in both directions, beside the uncorrected version. Populations: failures
+   on the task's object, and all other candidates. A group needs 30 items in 20 games.
+3. **Answer shift.** E and LS asked a success and a failure question. With $l_s$ and $l_f$ the log-odds of "Yes" to each, content is $\tfrac12 (l_s - l_f)$ and shift is $\tfrac12 (l_s + l_f)$; the
+   success question alone is their sum. Both parts are reported on all three.
+4. **Metadata.** Every cell states what its reproduction rests on: its own published value, a larger cell of the same scores, or other scores or items of the same run.
+   The τ-bench families' competence rule is recorded as a gate.
