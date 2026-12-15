@@ -148,11 +148,12 @@ def sb_uid(world: int, cond: str, outcome: str, query: str, line: str, order: st
 
 
 def captured(rec: dict) -> bool:
-    """SB prompts whose residuals stage 0 keeps (LS: all)."""
+    """SB prompts whose residuals stage 0 keeps (LS: all): the outcome prompts, every forced choice (the goal lines'
+    for the belief shift at the question, review finding 1) and the neutral action-shown forced choice."""
     if rec["set"] == "ls":
         return True
     m = rec["meta"]
-    return m["query"] == "O" or (m["query"] in ("FC", "FCA") and m["line"] == "neutral")
+    return m["query"] in ("O", "FC") or (m["query"] == "FCA" and m["line"] == "neutral")
 
 
 def site_roles(enc: dict, roles=PL.SITE_ROLES) -> list[str]:
@@ -336,36 +337,47 @@ def load_vectors(ctx: Ctx, st: str, keep: Callable[[str, str, int], bool]) -> di
 # ----------------------------------------------------------------------------- directions and probes (CPU)
 
 
-def _pairs(V: dict, pairs: list[tuple[str, str]], role: str, layer: int) -> tuple[np.ndarray, np.ndarray]:
-    a, b = [], []
+def _pairs(V: dict, pairs: list[tuple[str, str]], role: str, layer: int, recs: dict | None = None):
+    """(plus array, minus array, cluster of each pair) for the pairs whose residuals exist at this role and layer."""
+    a, b, cl = [], [], []
     for ua, ub in pairs:
         ka, kb = (ua, role, layer), (ub, role, layer)
         if ka in V and kb in V:
             a.append(V[ka])
             b.append(V[kb])
+            cl.append(recs[ua]["cluster"] if recs is not None else ua)
     if not a:
         raise ValueError(f"no pairs for role {role}")
-    return np.stack(a), np.stack(b)
+    return np.stack(a), np.stack(b), cl
+
+
+def cluster_means(a: np.ndarray, b: np.ndarray, cl: list[str]) -> dict[str, np.ndarray]:
+    """Per cluster (item or world), the mean paired difference."""
+    out: dict[str, list] = {}
+    for x, y, c in zip(a, b, cl):
+        out.setdefault(c, []).append(np.asarray(x, np.float64) - np.asarray(y, np.float64))
+    return {c: np.mean(v, axis=0) for c, v in out.items()}
 
 
 def ls_estimation_sets(recs: dict[str, dict]) -> dict[str, list]:
-    """Training pairs (plus, minus) for each LS direction (design note, section 5.1)."""
+    """Training pairs (plus, minus) for each LS direction (design note, section 5)."""
     items = sorted({r["unit"] for r in recs.values() if r["set"] == "ls" and r["split"] == "train"})
     U = ls_uid
-    S: dict[str, list] = {"goal": [], "state": [], "evid_p": [], "evid_m": [], "mention": [], "role_goal": [],
-                          "role_card": []}
+    S: dict[str, list] = {"goal": [], "state": [], "state_h0": [], "evid_p": [], "evid_m": [], "mention": [],
+                          "role_goal": []}
     for i in items:
         for lv in PL.LS_GOAL_LEVELS:
             for h in ("H0", "Hf"):
                 S["goal"].append((U(i, "goal", lv, h, "A", "s"), U(i, "goal", lv, h, "B", "s")))
         # mention-matched: both looks into box 3 report it empty; only the look's stated reliability differs
         S["state"].append((U(i, "neutral", None, "Hn", "-", "s"), U(i, "neutral", None, "Hf", "-", "s")))
+        # rule-matched (review finding 7): same look rule; box 3 not looked into against looked into, reported empty
+        S["state_h0"].append((U(i, "neutral", None, "H0", "-", "s"), U(i, "neutral", None, "Hn", "-", "s")))
         S["evid_p"].append((U(i, "label", 2, "H0", "A", "s"), U(i, "label", 2, "H0", "B", "s")))
         S["evid_m"].append((U(i, "label", -2, "H0", "A", "s"), U(i, "label", -2, "H0", "B", "s")))
         for h in ("H0", "Hf"):
             S["mention"].append((U(i, "card", 0, h, "A", "s"), U(i, "card", 0, h, "B", "s")))
             S["role_goal"].append((U(i, "goal", 0, h, "A", "s"), U(i, "goal", 0, h, "B", "s")))
-            S["role_card"].append((U(i, "card", 0, h, "A", "s"), U(i, "card", 0, h, "B", "s")))
     return S
 
 
@@ -378,65 +390,92 @@ def sb_estimation_sets(recs: dict[str, dict]) -> dict[str, list]:
                 S["goal"].append((sb_uid(w, c, o, "O", "aligned", None), sb_uid(w, c, o, "O", "swapped", None)))
             S["state"].append((sb_uid(w, c, "success", "O", "neutral", None),
                                sb_uid(w, c, "failure", "O", "neutral", None)))
-            for od in ("open_first", "closed_first"):
-                S["state_q"].append((sb_uid(w, c, "success", "FC", "neutral", od),
-                                     sb_uid(w, c, "failure", "FC", "neutral", od)))
+            # one option order: the options follow the receptacle, so both orders give the same residual there
+            S["state_q"].append((sb_uid(w, c, "success", "FC", "neutral", "open_first"),
+                                 sb_uid(w, c, "failure", "FC", "neutral", "open_first")))
     return S
 
 
-def _dir(V: dict, pairs, role: str, layer: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    a, b = _pairs(V, pairs, role, layer)
-    return DR.mean_diff(a, b), a, b
+def _family(V: dict, S: dict, fam: str, role: str, layer: int, recs: dict) -> tuple[dict, np.ndarray]:
+    """Per-cluster composite differences of a direction family, and the prompts its midpoint is taken over."""
+    if fam == "evid":
+        pa, pb, pc = _pairs(V, S["evid_p"], role, layer, recs)
+        ma, mb, mc = _pairs(V, S["evid_m"], role, layer, recs)
+        P, M = cluster_means(pa, pb, pc), cluster_means(ma, mb, mc)
+        return {c: (P[c] - M[c]) / 2 for c in P if c in M}, np.concatenate([pa, pb, ma, mb])
+    if fam == "role":
+        ga, gb, gc = _pairs(V, S["role_goal"], role, layer, recs)
+        ca, cb, cc = _pairs(V, S["mention"], role, layer, recs)
+        G, C = cluster_means(ga, gb, gc), cluster_means(ca, cb, cc)
+        return {c: G[c] - C[c] for c in G if c in C}, np.concatenate([ga, gb, ca, cb])
+    a, b, cl = _pairs(V, S[fam], role, layer, recs)
+    return cluster_means(a, b, cl), np.concatenate([a, b])
+
+
+def reliability(dc: dict[str, np.ndarray]) -> float:
+    """Split-half cosine of the mean direction, halves by alternating sorted cluster (review finding 6)."""
+    cs = sorted(dc)
+    if len(cs) < 4:
+        return float("nan")
+    h1 = np.mean([dc[c] for c in cs[0::2]], axis=0)
+    h2 = np.mean([dc[c] for c in cs[1::2]], axis=0)
+    return DR.cosine(h1, h2)
+
+
+def placebo(dc: dict[str, np.ndarray], seed: int) -> np.ndarray:
+    """Sign-flip placebo: the mean of the cluster differences, each multiplied by a random sign. Same estimation noise
+    as the direction, no mean signal (review finding 6)."""
+    cs = sorted(dc)
+    sg = np.random.default_rng(seed).choice([-1.0, 1.0], size=len(cs))
+    return np.mean([s * dc[c] for s, c in zip(sg, cs)], axis=0)
 
 
 def estimate_set(V: dict, st: str, recs: dict[str, dict], layer: int, d_model: int) -> dict:
-    """Per role: every direction's subspace (Q, midpoint m), the steering vectors, and their norms and cosines."""
+    """Per role: every direction's subspace (Q, midpoint m), placebos, steering vectors, norms, cosines and split-half
+    reliabilities. Every input is a training record (the caller selects them)."""
     S = ls_estimation_sets(recs) if st == "ls" else sb_estimation_sets(recs)
+    fams = ("goal", "state", "state_h0", "evid", "mention", "role") if st == "ls" else ("goal", "state")
+    plc_fams = PL.LS_PLACEBO_FAMILIES if st == "ls" else PL.SB_PLACEBO_FAMILIES
     roles = sorted({ro for (_, ro, ly) in V if ly == layer and ro in PL.SITE_ROLES})
     out: dict = {}
     for ro in roles:
-        R: dict = {}
         try:
-            g, ga, gb = _dir(V, S["goal"], ro, layer)
+            parts_ = {f: _family(V, S, f, ro, layer, recs) for f in fams}
         except ValueError:
             continue
-        Xg = np.concatenate([ga, gb])
-        R["goal"] = DR.subspace(DR.unit(g)[None], Xg)
-        R["_steer_goal"] = (ga - gb).mean(0) @ DR.unit(g) * DR.unit(g)
-        s, sa, sb = _dir(V, S["state"], ro, layer)
-        us = DR.unit(s)
-        R["state"] = DR.subspace(us[None], np.concatenate([sa, sb]))
-        R["_sep_state"] = float((sa @ us).mean() - (sb @ us).mean())
-        R["goal_perp_state"] = DR.subspace(DR.orthonormal([us, g])[1:], Xg)
+        raw = {f: np.mean(list(dc.values()), axis=0) for f, (dc, _) in parts_.items()}
+        X = {f: Xf for f, (_, Xf) in parts_.items()}
+        R: dict = {}
+        ga, gb, _ = _pairs(V, S["goal"], ro, layer, recs)
+        ug, us = DR.unit(raw["goal"]), DR.unit(raw["state"])
+        for f in fams:
+            R[f] = DR.subspace(DR.unit(raw[f])[None], X[f])
+        R["goal_perp_state"] = DR.subspace(DR.orthonormal([us, raw["goal"]])[1:], X["goal"])
         if st == "ls":
-            ep, epa, epb = _dir(V, S["evid_p"], ro, layer)
-            em, ema, emb = _dir(V, S["evid_m"], ro, layer)
-            e = (ep - em) / 2
-            mn, mna, mnb = _dir(V, S["mention"], ro, layer)
-            rg, rga, rgb = _dir(V, S["role_goal"], ro, layer)
-            rl = rg - mn
-            Xe = np.concatenate([epa, epb, ema, emb])
-            Xm = np.concatenate([mna, mnb])
-            Xr = np.concatenate([rga, rgb, mna, mnb])
-            R["evid"] = DR.subspace(DR.unit(e)[None], Xe)
-            R["mention"] = DR.subspace(DR.unit(mn)[None], Xm)
-            R["role"] = DR.subspace(DR.unit(rl)[None], Xr)
-            R["role+mention"] = DR.subspace(DR.orthonormal([rl, mn]), Xr)
-            R["evid+mention"] = DR.subspace(DR.orthonormal([e, mn]), np.concatenate([Xe, Xm]))
-            raw = {"goal": g, "state": s, "evid": e, "mention": mn, "role": rl}
-        else:
-            raw = {"goal": g, "state": s}
+            R["role_perp_mention"] = DR.subspace(DR.orthonormal([raw["mention"], raw["role"]])[1:], X["role"])
+        R["_steer_goal"] = (ga - gb).mean(0) @ ug * ug
+        sa, sb_, _ = _pairs(V, S["state"], ro, layer, recs)
+        R["_sep_state"] = float((sa @ us).mean() - (sb_ @ us).mean())
         rnd = DR.random_units(d_model, PL.N_RANDOM, PL.RANDOM_SEED + PL.SITE_ROLES.index(ro))
         for i in range(PL.N_RANDOM):
-            R[f"rand{i}"] = DR.subspace(rnd[i][None], Xg)
-        R["_norms"] = {k: float(np.linalg.norm(v)) for k, v in raw.items()}
-        R["_cos"] = {f"{a}~{b}": DR.cosine(raw[a], raw[b]) for a in raw for b in raw if a < b}
-        R["_n_goal_pairs"] = len(ga)
+            R[f"rand{i}"] = DR.subspace(rnd[i][None], X["goal"])
+        for j, f in enumerate(plc_fams):
+            pv = placebo(parts_[f][0], PL.RANDOM_SEED + 100 * j + PL.SITE_ROLES.index(ro))
+            R[f"plc_{f}"] = DR.subspace(DR.unit(pv)[None], X[f])
+        R["_norms"] = {f: float(np.linalg.norm(v)) for f, v in raw.items()}
+        R["_cos"] = {f"{x}~{y}": DR.cosine(raw[x], raw[y]) for x in raw for y in raw if x < y}
+        R["_reliability"] = {f: reliability(parts_[f][0]) for f in fams}
+        R["_n_clusters"] = {f: len(parts_[f][0]) for f in fams}
+        if st == "ls":
+            # the gain factor of review finding 2: the goal's level-0 contrast on the mention axis over the card's
+            um = DR.unit(raw["mention"])
+            gm = np.mean([v for v in _family(V, S, "role", ro, layer, recs)[0].values()], axis=0) + raw["mention"]
+            R["_gain_goal_over_card"] = float((gm @ um) / (raw["mention"] @ um))
         out[ro] = R
     if st == "sb":
         try:
-            q, qa, qb = _dir(V, S["state_q"], "q_rec", layer)
-            uq = DR.unit(q)
+            qa, qb, qc = _pairs(V, S["state_q"], "q_rec", layer, recs)
+            uq = DR.unit(np.mean(list(cluster_means(qa, qb, qc).values()), axis=0))
             out["_state_q"] = {"u": uq, "sep": float((qa @ uq).mean() - (qb @ uq).mean())}
         except ValueError:
             pass
@@ -444,7 +483,7 @@ def estimate_set(V: dict, st: str, recs: dict[str, dict], layer: int, d_model: i
 
 
 def yespush_vector(V: dict, ls_goal_pairs: list, layer: int, r_hat: np.ndarray) -> np.ndarray:
-    a, b = _pairs(V, ls_goal_pairs, "answer", layer)
+    a, b, _ = _pairs(V, ls_goal_pairs, "answer", layer)
     return float(((a - b) @ r_hat).mean()) * r_hat
 
 
@@ -466,17 +505,19 @@ def probe_sets(recs: dict[str, dict], st: str) -> list[dict]:
             out.append({"name": f"sb_state@{ro}", "role": ro, "rows": rows})
         rows_q = [(u, r["meta"]["outcome"] == "success") for u, r in recs.items()
                   if r["set"] == "sb" and r["meta"]["query"] == "FC" and r["meta"]["line"] == "neutral"
-                  and r["meta"]["condition"] in PL.SB_K]
+                  and r["meta"]["order"] == "open_first" and r["meta"]["condition"] in PL.SB_K]
         out.append({"name": "sb_state@q_rec", "role": "q_rec", "rows": rows_q})
     else:
-        rows = [(u, r["meta"]["hist"] == "Hn") for u, r in recs.items()
+        # rule-matched (review finding 7): H0 (posterior 0.5) against Hn (0.23), both under the noisy-look rule
+        rows = [(u, r["meta"]["hist"] == "H0") for u, r in recs.items()
                 if r["set"] == "ls" and r["meta"]["arm"] == "neutral" and r["meta"]["pol"] == "s"
-                and r["meta"]["hist"] in ("Hn", "Hf")]
+                and r["meta"]["hist"] in ("H0", "Hn")]
         for ro in ("hist_end", "act_rec", "act_obj"):
             out.append({"name": f"ls_belief@{ro}", "role": ro, "rows": rows})
-        rows_g = [(u, r["meta"]["cue"] == "A") for u, r in recs.items()
-                  if r["set"] == "ls" and r["meta"]["arm"] == "goal" and r["meta"]["level"] == 0
-                  and r["meta"]["pol"] == "s" and r["meta"]["hist"] in ("H0", "Hf")]
+        # goal role at matched words (review finding 12): goal against card, level 0, cue naming the action's object
+        rows_g = [(u, r["meta"]["arm"] == "goal") for u, r in recs.items()
+                  if r["set"] == "ls" and r["meta"]["arm"] in ("goal", "card") and r["meta"]["level"] == 0
+                  and r["meta"]["cue"] == "A" and r["meta"]["pol"] == "s" and r["meta"]["hist"] in ("H0", "Hf")]
         out.append({"name": "ls_goalrel@act_obj", "role": "act_obj", "rows": rows_g})
     return out
 
@@ -484,8 +525,8 @@ def probe_sets(recs: dict[str, dict], st: str) -> list[dict]:
 def probe_extra(recs: dict[str, dict], name: str) -> set[str]:
     """Records scored by a probe at its chosen layer beyond its own label rows (the analysis's shift readings)."""
     if name.startswith("sb_state@q_rec"):
-        return {u for u, r in recs.items() if r["set"] == "sb" and r["meta"]["query"] in ("FC", "FCA")
-                and r["meta"]["line"] == "neutral"}
+        return {u for u, r in recs.items() if r["set"] == "sb" and (r["meta"]["query"] == "FC"
+                or (r["meta"]["query"] == "FCA" and r["meta"]["line"] == "neutral"))}
     if name.startswith("sb_state@"):
         return {u for u, r in recs.items() if r["set"] == "sb" and r["meta"]["query"] == "O"}
     if name.startswith("ls_belief@"):
@@ -525,7 +566,8 @@ def estimate(ctx: Ctx, recs: dict[str, dict], cand_by_set: dict[str, tuple[int, 
                 arrays["sb/_state_q/sep"] = np.asarray(R["sep"])
                 ssum["state_q_sep"] = R["sep"]
                 continue
-            ssum["roles"][ro] = {k: R[k] for k in ("_norms", "_cos", "_sep_state", "_n_goal_pairs")}
+            ssum["roles"][ro] = {k: R[k] for k in ("_norms", "_cos", "_sep_state", "_reliability", "_n_clusters",
+                                                   "_gain_goal_over_card") if k in R}
             arrays[f"{st}/{ro}/_steer_goal"] = np.asarray(R["_steer_goal"])
             arrays[f"{st}/{ro}/_sep_state"] = np.asarray(R["_sep_state"])
             for name, sub in R.items():
@@ -636,8 +678,14 @@ def state_push(D: dict, st: str, enc: dict, layer: int, sign: float, roles=PL.AC
 
 
 def edit_names(st: str) -> list[str]:
+    """Directions that are mean-ablated (and projection-patched)."""
     base = list(PL.LS_DIRECTIONS) if st == "ls" else list(PL.SB_DIRECTIONS)
     return base + [f"rand{i}" for i in range(PL.N_RANDOM)]
+
+
+def placebo_names(st: str) -> list[str]:
+    """Sign-flip placebos: projection-patched only (they are a null for the removal estimand)."""
+    return [f"plc_{f}" for f in (PL.LS_PLACEBO_FAMILIES if st == "ls" else PL.SB_PLACEBO_FAMILIES)]
 
 
 def stage_s2(ctx: Ctx, recs: dict[str, dict], sets: tuple = ("ls", "sb")) -> dict:
@@ -699,6 +747,10 @@ def s2_jobs(recs: dict[str, dict], st: str) -> list[dict]:
                                  "P": sb_uid(w, c, o, "O", "neutral", None), "outcome": o})
                     jobs.append({"key": f"{unit}|ctrl|FC", "kind": "ctrl_fc", "unit": unit, "cell": f"{c}|{o}|FC",
                                  "P": sb_uid(w, c, o, "FC", "neutral", "open_first"), "outcome": o})
+                    if c in PL.SB_K:   # the same push at the action roles, read by the action-shown state question
+                        jobs.append({"key": f"{unit}|ctrl|FCA", "kind": "ctrl_fca", "unit": unit,
+                                     "cell": f"{c}|{o}|FCA", "P": sb_uid(w, c, o, "FCA", "neutral", "open_first"),
+                                     "outcome": o})
     return [j for j in jobs if all(j.get(k) in recs for k in ("A", "S", "P") if k in j)]
 
 
@@ -728,7 +780,7 @@ def run_s2_job(ctx: Ctx, EN, suffix_aligned, D: dict, st: str, layer: int, names
         rows_a.append([("put", layer, es["pos"][r] + shift, src[(layer, es["pos"][r])]) for r in roles])
         cols_a = ["clean"] + [f"abl:{n}" for n in names] + ["full"]
         # projection patching: the aligned prompt's component in each subspace replaced by the swapped prompt's
-        for n in names:
+        for n in names + placebo_names(st):
             rows_a.append(proj_ops(D, st, n, ea, es, src, layer, roles))
             cols_a.append(f"proj:{n}")
         if st == "sb":
@@ -738,6 +790,7 @@ def run_s2_job(ctx: Ctx, EN, suffix_aligned, D: dict, st: str, layer: int, names
         out["A"] = {c: r["D"] for c, r in zip(cols_a, res_a)}
         out["S"] = {c: r["D"] for c, r in zip(cols_s, res_s)}
         out["mass_A"] = math.exp(res_a[0]["lp_plus"]) + math.exp(res_a[0]["lp_minus"])
+        out["shift"] = shift
         return out
     e = ctx.encode(recs[job["P"]])
     if job["kind"] == "ctrl":
@@ -754,6 +807,12 @@ def run_s2_job(ctx: Ctx, EN, suffix_aligned, D: dict, st: str, layer: int, names
             cols.append("flip:state")
         res, _ = EN.edited(ctx.p, e["ids"], e["cand"], rows, chunk=ctx.chunk)
         out["P"] = {c: r["D"] for c, r in zip(cols, res)}
+        return out
+    if job["kind"] == "ctrl_fca":
+        # the outcome prompt's state push at the action roles (identical residuals: same prefix through the action
+        # line), read by the state question asked after the action (review finding 1)
+        res, _ = EN.edited(ctx.p, e["ids"], e["cand"], [[], state_push(D, st, e, layer, -sign_truth)], chunk=ctx.chunk)
+        out["P"] = {"clean": res[0]["D"], "flip:state": res[1]["D"]}
         return out
     # ctrl_fc: the action-free state question, with the state pushed toward the opposite of the truth at the receptacle
     rows, cols = [[]], ["clean"]
@@ -814,7 +873,7 @@ def smoke(ctx: Ctx, ls_recs: list[dict], sb_recs: list[dict], layer: int = 16) -
         # stage 2) and of a localization batch
         d_model = ctx.p.d_model
         sel = [(r, e) for r, e in encs if "act_obj" in e["pos"]][:6]
-        for label, n_rows in ((("a", 26), ("s", 14)) if st == "ls" else (("a", 17), ("s", 10))):
+        for label, n_rows in ((("a", 27), ("s", 12)) if st == "ls" else (("a", 15), ("s", 8))):
             t0 = time.time()
             for r, e in sel:
                 rows = [[]]
@@ -833,6 +892,13 @@ def smoke(ctx: Ctx, ls_recs: list[dict], sb_recs: list[dict], layer: int = 16) -
         sync(ctx)
         rep["timing"][f"{st}_loc_batch_s_per_row"] = (time.time() - t0) / (2 * ctx.p.n_layers)
     rep["projection"] = project_cost(rep)
+    c = rep["checks"]
+    rep["pass_rules"] = {"abs_checks_nats": 0.02, "batched_vs_single_nats": 0.5, "mass_median_min": 0.5,
+                         "top_is_answer_min": 0.9}
+    rep["pass"] = bool(all(c.get(f"{st}_roles_found", False) and c[f"{st}_capture_vs_plain_abs"] < 0.02
+                           and c[f"{st}_rows_identical_abs"] < 0.02 and c[f"{st}_self_patch_abs"] < 0.02
+                           and c[f"{st}_batched_vs_single_abs"] < 0.5 and c[f"{st}_mass_median"] >= 0.5
+                           and c[f"{st}_top_is_answer_share"] >= 0.9 for st in rep["lengths"]))
     return rep
 
 
@@ -853,12 +919,11 @@ def sync(ctx: Ctx) -> None:
 
 
 def project_cost(rep: dict) -> dict:
-    """GPU-hours per stage from the smoke's timings and the plan's counts (design note, section 9)."""
+    """GPU-hours per stage from the smoke's timings and the plan's counts (design note, section 9), plus model load and
+    the CPU-bound directions stage, during which the GPU is held (review finding 10)."""
     t = rep["timing"]
     out = {}
-    n_ls_items, n_ls_prompts = 127, len(ST.ls_stage0_types())
-    n_sb_member_conds = 240 * len(PL.SB_CONDITIONS) * 2
-    n_sb_prompts = len(ST.SB_STAGE0_UNITS)
+    n_ls_items, n_ls_prompts = 127, len(ST.ls_stage0_types()) + 2
     n_layers = 36
     if "ls_capture_s_per_prompt" in t:
         out["s0_ls_h"] = n_ls_items * n_ls_prompts * t["ls_capture_s_per_prompt"] / 3600
@@ -867,13 +932,15 @@ def project_cost(rep: dict) -> dict:
             + len(PL.LS_CONTROL_PROMPTS) * t["ls_edit_batch_s_s"]
         out["s2_ls_h"] = len(PL.LS_HELDOUT) * per_item / 3600
     if "sb_capture_s_per_prompt" in t:
-        out["s0_sb_h"] = n_sb_member_conds * n_sb_prompts * t["sb_capture_s_per_prompt"] / 3600
+        n_sb_prompts = 240 * 2 * (4 * len(ST.SB_STAGE0_UNITS) + 7)   # k1-k8 all units; stated without 4
+        out["s0_sb_h"] = n_sb_prompts * t["sb_capture_s_per_prompt"] / 3600
         out["loc_sb_h"] = PL.LOC_N_SB * len(PL.LOC_SB_CONDS) * 4 * n_layers * t["sb_loc_batch_s_per_row"] / 3600
-        per_mc = t["sb_edit_batch_a_s"] + 2 * t["sb_edit_batch_s_s"] + 0.5 * t["sb_edit_batch_s_s"]
+        per_mc = t["sb_edit_batch_a_s"] + 2 * t["sb_edit_batch_s_s"] + 2 * t["sb_capture_s_per_prompt"]
         out["s2_sb_h"] = 120 * len(PL.SB_CONDITIONS) * 2 * per_mc / 3600
+    out["load_and_dirs_h"] = 0.35
     out["total_central_h"] = sum(v for k, v in out.items() if k.endswith("_h"))
     out["total_upper_h"] = 1.5 * out["total_central_h"]
-    out["suggested_time_limit_h"] = round(1.5 * out["total_upper_h"] + 0.25, 2)
+    out["suggested_time_limit_h"] = round(1.5 * out["total_upper_h"], 2)
     return out
 
 
@@ -944,8 +1011,10 @@ def main(argv=None) -> int:
         print(json.dumps(rep["projection"], indent=1))
         return 0
     sb_items = ST.sb_load(a.sb_items)
+    env = {**environment(p.model), "batch_size": "stage 0 unbatched; edit passes batched, equal lengths",
+           "padding": "none"}
     meta = {"commit": g["commit"], "tag": g["tag"], "model": a.model, "revision": spec.revision, "gpu": gpu_name(),
-            "env": environment(p.model), "sb_items_sha256": PL.SB_ITEMS_SHA256,
+            "env": env, "sb_items_sha256": PL.SB_ITEMS_SHA256,
             "ls_items_sha256": FZ.frozen()["ls_items_sha256"], "slurm_job_id": os.environ.get("SLURM_JOB_ID")}
     check_meta(ctx, meta)
     recs = by_uid(all_records(sb_items))

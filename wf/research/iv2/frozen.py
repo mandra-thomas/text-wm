@@ -31,6 +31,8 @@ def current() -> dict:
     ls_sha = json.loads(Path(LB.__file__).with_name("frozen.json").read_text())["items"]["evaluation"]["sha256"]
     return {"predictions_sha256": hashlib.sha256(predictions_text().encode()).hexdigest(),
             "plan_py_sha256": hashlib.sha256(Path(PL.__file__).read_bytes()).hexdigest(),
+            "stages_py_sha256": hashlib.sha256(HERE.with_name("stages.py").read_bytes()).hexdigest(),
+            "analysis_py_sha256": hashlib.sha256(HERE.with_name("analysis.py").read_bytes()).hexdigest(),
             "ls_items_sha256": ls_sha, "sb_items_sha256": PL.SB_ITEMS_SHA256,
             "sb_practice_sha256": "606f30e5629dbe41f95dfe6435f34e07975734688d0864aea1bb751ace6f333a"}
 

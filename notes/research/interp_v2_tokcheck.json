@@ -1,23 +1,24 @@
 {
  "transformers": "4.51.3",
- "n_prompts": 35290,
+ "n_prompts": 33751,
  "n_problems": 0,
  "problems": [],
  "n_pairs_checked": 2053,
  "n_misaligned": 0,
  "misaligned": [],
+ "n_pairs_unequal_length": 307,
  "lengths": {
   "ls": {
-   "n": 8890,
-   "min": 349,
-   "mean": 427.4744656917885,
+   "n": 9271,
+   "min": 337,
+   "mean": 423.88329198576207,
    "max": 489
   },
   "sb": {
-   "n": 26400,
+   "n": 24480,
    "min": 773,
-   "mean": 891.8175,
-   "max": 1063
+   "mean": 887.1270424836601,
+   "max": 1061
   }
  },
  "candidates": {

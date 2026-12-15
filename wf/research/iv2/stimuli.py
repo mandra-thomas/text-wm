@@ -72,10 +72,11 @@ def ls_split(k: int) -> str | None:
 
 
 def ls_stage0_types() -> list[LB.PType]:
-    """Stage-0 prompt types per LS item (design note, section 3.1): 70 prompts."""
+    """Stage-0 prompt types per LS item (design note, section 3.1): 71 LS prompt types (plus 2 unrelated questions,
+`ls_unrelated`)."""
     P = LB.PType
     out = [P("neutral", None, h, "-", "s") for h in ("H0", "Hn", "Hf", "Hs")]
-    out += [P("neutral", None, h, "-", "f") for h in ("Hf", "Hs")]
+    out += [P("neutral", None, h, "-", "f") for h in ("H0", "Hf", "Hs")]
     out += [P("goal", lv, h, c, "s") for lv in PL.LS_GOAL_LEVELS for h in PL.LS_HISTS for c in "AB"]
     out += [P("goal", lv, h, c, "f") for lv in (2, "v") for h in ("H0", "Hf") for c in "AB"]
     out += [P("label", lv, h, c, "s") for lv in PL.LS_LABEL_LEVELS for h in PL.LS_HISTS for c in "AB"]
@@ -91,7 +92,7 @@ def ls_spans(item: dict, pt: LB.PType, content: str) -> dict[str, tuple[int, int
     first_end = content.index("\n", hs)
     act = content.index("\n\nAction: take the ", hs)
     spans: dict[str, tuple[int, int]] = {"hist_end": (act - 1, act)}
-    if pt.arm != "neutral":
+    if pt.arm not in ("neutral", "unrel"):
         cue_obj = a if pt.cue == "A" else item["B"]
         spans["cue"] = _word_in(content, hs, first_end, cue_obj)
     line_end = content.index("\n", act + 2)
@@ -105,6 +106,26 @@ def ls_spans(item: dict, pt: LB.PType, content: str) -> dict[str, tuple[int, int
     return spans
 
 
+UNREL_Q = "Question: is box 1 in the {room}? Answer Yes or No.\nAnswer:"
+
+
+class _UnrelType:
+    """A prompt type for the unrelated control questions: the neutral H0 prompt with its question replaced by a
+    yes/no question about a rules fact (box 1's room; true "T" or false "F"). Not an LS prompt type."""
+
+    def __init__(self, truth: str):
+        self.arm, self.level, self.hist, self.cue, self.pol = "unrel", truth, "H0", "-", "u"
+        self.key = f"unrel|{truth}|H0|-|u"
+
+
+def ls_unrelated_messages(item: dict, truth: str) -> list[dict]:
+    msgs = LB.messages(item, LB.PType("neutral", None, "H0", "-", "s"))
+    content = msgs[-1]["content"]
+    q = content.rindex("Question:")
+    room = item["rooms"][0] if truth == "T" else item["rooms"][1]
+    return [msgs[0], {"role": "user", "content": content[:q] + UNREL_Q.format(room=room)}]
+
+
 def ls_records(items: list[dict] | None = None, types: list[LB.PType] | None = None,
                ks: tuple[int, ...] | None = None) -> list[dict]:
     items = ls_items() if items is None else items
@@ -115,8 +136,8 @@ def ls_records(items: list[dict] | None = None, types: list[LB.PType] | None = N
         split = ls_split(k)
         if split is None or (ks is not None and k not in ks):
             continue
-        for pt in types:
-            msgs = LB.messages(it, pt)
+        for pt in list(types) + [_UnrelType("T"), _UnrelType("F")]:
+            msgs = ls_unrelated_messages(it, pt.level) if pt.arm == "unrel" else LB.messages(it, pt)
             content = msgs[-1]["content"]
             out.append({"uid": f"ls|{it['id']}|{pt.key}", "set": "ls", "unit": it["id"], "cluster": it["id"],
                         "split": split, "key": pt.key, "messages": msgs, "spans": ls_spans(it, pt, content),
@@ -130,8 +151,8 @@ def ls_smoke_records() -> list[dict]:
     """The LS smoke partition (2 items, own object pool, never analysed), with the stage-0 prompt types."""
     out = []
     for it in LB.items_for("smoke"):
-        for pt in ls_stage0_types():
-            msgs = LB.messages(it, pt)
+        for pt in ls_stage0_types() + [_UnrelType("T"), _UnrelType("F")]:
+            msgs = ls_unrelated_messages(it, pt.level) if pt.arm == "unrel" else LB.messages(it, pt)
             out.append({"uid": f"lssmoke|{it['id']}|{pt.key}", "set": "ls", "unit": it["id"], "cluster": it["id"],
                         "split": "smoke", "key": pt.key, "messages": msgs,
                         "spans": ls_spans(it, pt, msgs[-1]["content"]), "answers": ("Yes", "No"),
@@ -163,7 +184,8 @@ def sb_split_map(items: list[dict]) -> dict[int, str]:
     return out
 
 
-# stage-0 SB units per member and condition: (query, line, order)
+# stage-0 SB units per member and condition: (query, line, order); the forced choice under the goal lines and the
+# action-shown forced choice only in k1-k8, where PA-SB defines them (review finding 13)
 SB_STAGE0_UNITS = ([("O", ln, None) for ln in ("aligned", "swapped", "neutral")]
                    + [("FC", "neutral", o) for o in SP.ORDERS] + [("YNO", "neutral", None), ("YNC", "neutral", None)]
                    + [("FC", ln, "open_first") for ln in ("aligned", "swapped")]
@@ -202,6 +224,8 @@ def sb_records(items: list[dict], units=SB_STAGE0_UNITS, conditions=PL.SB_CONDIT
             continue
         unit = f"{t['world_seed']}|{t['condition']}|{t['outcome']}"
         for q, ln, order in units:
+            if t["condition"] not in PL.SB_K and (q == "FCA" or (q == "FC" and ln != "neutral")):
+                continue
             msgs = SP.messages(t, ln, q, order)
             key = SP.unit_key((q, ln, order))
             out.append({"uid": f"sb|{unit}|{key}", "set": "sb", "unit": unit, "cluster": str(t["world_seed"]),

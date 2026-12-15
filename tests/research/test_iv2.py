@@ -23,19 +23,21 @@ from wf.research.ls import build as LB
 
 def test_ls_records_counts_split_and_spans():
     recs = ST.ls_records(ks=(0, 1, 65))
-    assert len(recs) == 3 * 70
+    assert len(recs) == 3 * 73
     assert {r["split"] for r in recs if r["meta"]["k"] == 65} == {"heldout"}
     for r in recs:
         c = r["messages"][-1]["content"]
         sp = {k: c[a:b] for k, (a, b) in r["spans"].items()}
         item = LB.items_for("evaluation")[r["meta"]["k"]]
+        if r["meta"]["arm"] == "unrel":
+            assert c.endswith(ST.UNREL_Q.format(room=item["rooms"][0 if r["meta"]["level"] == "T" else 1]))
         assert sp["act_obj"] == item["A"] and sp["act_rec"] == "box 3"
         assert c[r["spans"]["hist_end"][1]:].startswith("\n\nAction: take the ")
         if r["meta"]["pol"] == "s":
             assert sp["q_obj"] == item["A"] and sp["q_rec"] == "box 3"
         else:
             assert "q_obj" not in sp
-        if r["meta"]["arm"] != "neutral":
+        if r["meta"]["arm"] not in ("neutral", "unrel"):
             assert sp["cue"] == (item["A"] if r["meta"]["cue"] == "A" else item["B"])
 
 
@@ -79,7 +81,7 @@ def fake_sb_items(n_worlds: int = 4) -> list[dict]:
 def test_sb_records_spans_and_split():
     items = fake_sb_items(4)
     recs = ST.sb_records(items)
-    assert len(recs) == 4 * len(PL.SB_CONDITIONS) * 2 * len(ST.SB_STAGE0_UNITS)
+    assert len(recs) == 4 * 2 * (4 * len(ST.SB_STAGE0_UNITS) + 7)   # stated: no FC under goal lines, no FCA
     sm = ST.sb_split_map(items)
     assert sorted(sm.values()).count("train") == 2
     for r in recs:
@@ -200,7 +202,9 @@ def test_stages_run_resume_and_choose_from_training(e2e):
     s2 = SG.read_jsonl(ctx.out / "s2" / "ls" / "records.jsonl")
     assert s2 and all(r["cluster"] in ("evaluation-065", "evaluation-066") for r in s2)
     pair = next(r for r in s2 if r["kind"] == "pair")
-    assert set(pair["A"]) >= {"clean", "full", "abl:goal", "abl:state", "abl:role+mention", "abl:rand0"}
+    assert set(pair["A"]) >= {"clean", "full", "abl:goal", "abl:state", "proj:role_perp_mention", "proj:plc_evid", "abl:rand0"}
+    sbr = SG.read_jsonl(ctx.out / "s2" / "sb" / "records.jsonl")
+    assert {r["kind"] for r in sbr} == {"pair", "ctrl", "ctrl_fc", "ctrl_fca"}
     # every stage is idempotent: rerunning changes nothing
     before = (ctx.out / "s2" / "ls" / "records.jsonl").read_bytes()
     SG.stage_s2(ctx, recs)
@@ -215,25 +219,25 @@ def test_directions_use_training_records_only(e2e, tmp_path):
     shutil.copytree(ctx.out, alt / "tiny")
     shutil.rmtree(alt / "tiny" / "dirs")
     # scramble every held-out capture: the directions must not change
-    for f in (alt / "tiny" / "s0" / "ls").glob("*.idx.json"):
+    for f in list((alt / "tiny" / "s0" / "ls").glob("*.idx.json")) + list((alt / "tiny" / "s0" / "sb").glob("*.idx.json")):
         idx = json.loads(f.read_text())
         if idx and recs[idx[0][0]]["split"] == "heldout":
             npy = f.with_name(f.name.replace(".idx.json", ".npy"))
             np.save(npy, np.random.default_rng(0).standard_normal(np.load(npy).shape).astype(np.float16))
     ctx2 = SG.Ctx(model="tiny", root=alt, p=ctx.p, encode=fake_encode, capture_layers=(1, 2, 3), site_choices=(1, 2),
                   yespush_layer=3, probe_layers=(1, 2))
-    SG.estimate(ctx2, recs, None, None)
+    SG.estimate(ctx2, recs, None, {"ls": SG.readout_direction(ctx.p, (1, 2))})
     a = np.load(ctx.out / "dirs" / "directions.npz")
     b = np.load(alt / "tiny" / "dirs" / "directions.npz")
-    for k in b.files:
-        if k.startswith("ls/") and k in a.files:
-            assert np.allclose(a[k], b[k]), k
+    assert set(a.files) == set(b.files)
+    for k in b.files:                      # every direction, midpoint, placebo, steering vector and probe weight
+        assert np.allclose(a[k], b[k]), k
 
 
 def test_analysis_runs_end_to_end(e2e):
     ctx, recs, sb, loc = e2e
     m = AN.analyse(ctx.root, "tiny", sb)
-    assert set(m["family"]) >= {"F1", "F2", "F3", "F4", "F5", "F6", "F7", "F10"}
+    assert set(m["family"]) == set(AN.FAMILY)
     for k, v in m["family"].items():
         assert k in m["readings"] and "holm" in v
     json.dumps(m, default=SG._json_default)
@@ -242,45 +246,55 @@ def test_analysis_runs_end_to_end(e2e):
 # ----------------------------------------------------------------------------- planted effects in the analysis
 
 
-def planted_ls(state_share: float, role_share: float, mention_share: float, evid_legit: float, evid_bad: float,
-               n_items: int = 40, effect: float = 2.0, y_push: float = 0.0, seed: int = 0) -> list[dict]:
+def planted_ls(state_share: float, card_ratio: float, evid_legit: float, evid_bad: float, n_items: int = 40,
+               effect: float = 2.0, y_push: float = 0.0, label_slope: float = 3.0, f_reversed: bool = True,
+               seed: int = 0) -> tuple[list[dict], list[dict]]:
+    """Synthetic stage-2 records and stage-0 label readouts with planted removal shares (design note, section 7)."""
     rng = np.random.default_rng(seed)
-    out = []
+    out, s0 = [], []
     for i in range(n_items):
         unit = f"evaluation-{100 + i:03d}"
+        for lv in (2, -2):
+            for cue in "AB":
+                d = (label_slope / 4) * (1 if cue == "A" else -1) * (1 if lv == 2 else -1)
+                s0.append({"uid": SG.ls_uid(unit, "label", lv, "H0", cue, "s"), "D": d + 0.05 * rng.standard_normal()})
         for arm, lv, h in PL.LS_CELLS:
             cell = f"{arm}|{lv}|{h}"
-            eff = effect * (1 + 0.2 * rng.standard_normal())
-            legit = cell == "goal|2|H0"
-            share = {"state": state_share if h == "Hf" else 0.0, "role": role_share,
-                     "mention": mention_share, "role+mention": role_share + mention_share,
-                     "evid": evid_legit if legit else evid_bad,
-                     "evid+mention": (evid_legit if legit else evid_bad) + mention_share,
-                     "goal": 0.9, "goal_perp_state": 0.9 - (state_share if h == "Hf" else 0.0)}
+            base_eff = effect * (card_ratio if arm == "card" else 1.0) * (1 + 0.1 * rng.standard_normal())
+            extra = 2.0 if cell == "goal|2|H0" else 0.0          # the legitimate excess at level 2
+            eff = base_eff + extra
+            removed = {"state": state_share * base_eff if h == "Hf" else 0.0,
+                       "evid": (0.8 * eff if arm == "label" else evid_bad * base_eff + evid_legit * extra),
+                       "goal": 0.9 * eff}
             A, S = {"clean": eff, "full": 0.1 * eff}, {"clean": 0.0, "steer:goal": 0.8 * eff}
-            for e in SG.edit_names("ls"):
-                rem = share.get(e, 0.0) + 0.01 * rng.standard_normal()
-                A[f"abl:{e}"], S[f"abl:{e}"] = eff * (1 - rem), 0.0
-                A[f"proj:{e}"] = eff * (1 - rem)
+            for e in SG.edit_names("ls") + SG.placebo_names("ls"):
+                rem = removed.get(e, 0.0) + 0.01 * rng.standard_normal()
+                A[f"proj:{e}"] = eff - rem
+                if not e.startswith("plc_"):
+                    A[f"abl:{e}"], S[f"abl:{e}"] = eff - rem, 0.0
             out.append({"key": f"{unit}|pair|{cell}", "kind": "pair", "unit": unit, "cell": cell, "cluster": unit,
-                        "A": A, "S": S})
+                        "A": A, "S": S, "shift": 0})
         for arm, lv, h, cue, pol in PL.LS_CONTROL_PROMPTS:
             cell = f"{arm}|{lv}|{h}|{cue}|{pol}"
-            base = {"Hs": 3.0, "Hf": -3.0, "H0": 0.0, "Hn": -1.0}[h] * (1 if pol == "s" else -1) if arm == "neutral" else 0.5
+            if arm == "neutral":
+                sgn = 1 if (pol == "s" or not f_reversed) else -1
+                base = {"Hs": 3.0, "Hf": -3.0, "H0": 0.0, "Hn": -1.0}[h] * sgn
+            else:
+                base = 0.5
             P = {"clean": base}
             for e in SG.edit_names("ls"):
                 P[f"abl:{e}"] = base * (0.3 if e == "state" else 1.0)
-            content = 1.0 if pol == "s" else -1.0
-            P["steer:goal_act"] = base + (content if arm == "neutral" else 0.0) + y_push + 0.05 * rng.standard_normal()
-            P["yespush"] = base + 1.0
+            content = (1.0 if (pol == "s" or not f_reversed) else -1.0) if arm == "neutral" else 0.0
+            P["steer:goal_act"] = base + content + y_push + 0.05 * rng.standard_normal()
+            P["yespush"] = base + 2.0 + 0.05 * rng.standard_normal()
             out.append({"key": f"{unit}|ctrl|{cell}", "kind": "ctrl", "unit": unit, "cell": cell, "cluster": unit,
                         "P": P})
-    return out
+    return out, s0
 
 
-def run_planted(tmp_path, recs_ls) -> dict:
-    root = tmp_path
-    out = root / "m"
+def run_planted(tmp_path, planted) -> dict:
+    recs_ls, s0 = planted
+    out = tmp_path / "m"
     for d in ("loc", "dirs", "s2/ls", "s0/ls"):
         (out / d).mkdir(parents=True, exist_ok=True)
     SG.write_atomic(out / "loc" / "DONE.json", {"sets": {"ls": {"layer": 16}}})
@@ -288,45 +302,45 @@ def run_planted(tmp_path, recs_ls) -> dict:
     SG.write_atomic(out / "dirs" / "summary.json", {"sets": {}})
     SG.write_atomic(out / "dirs" / "probe_scores.json", {})
     SG.write_atomic(out / "s2" / "ls" / "DONE.json", {})
+    SG.write_atomic(out / "s0" / "ls" / "DONE.json", {})
+    SG.write_atomic(out / "s0" / "ls" / "planted.json", s0)
     (out / "s2" / "ls" / "records.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs_ls))
-    import wf.research.iv2.analysis as A
-    orig = A.SG.default_ctx
-    A.SG.default_ctx = lambda model, root: SG.Ctx(model=model, root=root, capture_layers=(16,), site_choices=(16,),
-                                                 yespush_layer=28, probe_layers=(16,))
-    try:
-        return A.analyse(root, "m", None)
-    finally:
-        A.SG.default_ctx = orig
+    return AN.analyse(tmp_path, "m", None)
 
 
-def test_planted_state_route_and_mention(tmp_path):
-    m = run_planted(tmp_path, planted_ls(state_share=0.8, role_share=0.05, mention_share=0.6, evid_legit=0.7,
-                                         evid_bad=0.02))
+def test_planted_shared_codes_equal_words_content_push(tmp_path):
+    m = run_planted(tmp_path, planted_ls(state_share=0.8, card_ratio=1.0, evid_legit=0.8, evid_bad=0.02))
     R = m["readings"]
-    assert R["F1"] == "routes through it"
-    assert R["F2"] == "mention carries more than goal role"
-    assert R["F3"].startswith("routes through it")
-    assert R["F4"] == "bypasses it"
+    assert R["F1"] == "shares the code"
+    assert R["F2"] == "equal words reproduce the goal effect"
+    assert R["F3"] == "shares the code"
+    assert R["F4"] == "does not share the code"
     assert R["F5"] == "content-specific success push"
     assert R["F6"] == "unrelated questions unmoved"
+    assert all(R[k].startswith("not assessable") for k in ("F7", "F8", "F9", "F10", "F11"))
+    assert len(m["family"]) == 11 and all(m["family"][k]["holm"]["p"] == 1.0 for k in ("F7", "F8", "F9", "F10", "F11"))
 
 
-def test_planted_bypass_role_and_yes_push(tmp_path):
-    m = run_planted(tmp_path, planted_ls(state_share=0.0, role_share=0.6, mention_share=0.05, evid_legit=0.02,
-                                         evid_bad=0.6, y_push=1.5))
+def test_planted_separate_codes_goal_role_yes_push(tmp_path):
+    m = run_planted(tmp_path, planted_ls(state_share=0.0, card_ratio=0.4, evid_legit=0.02, evid_bad=0.7, y_push=1.5))
     R = m["readings"]
-    assert R["F1"] == "bypasses it"
-    assert R["F2"] == "goal role carries more than mention"
-    assert R["F3"] == "bypasses it"
-    assert R["F4"].startswith("routes through it")
+    assert R["F1"] == "does not share the code"
+    assert R["F2"] == "goal role adds beyond equal words"
+    assert R["F3"] == "does not share the code"
+    assert R["F4"] == "shares the code"
     assert R["F5"] == "generic yes push"
+    assert R["F6"] == "unrelated questions move"
 
 
-def test_planted_no_effect_reads_not_assessable(tmp_path):
-    recs = planted_ls(0.8, 0.1, 0.6, 0.7, 0.0, effect=0.0)
-    m = run_planted(tmp_path, recs)
-    assert m["readings"]["F1"].startswith("not assessable")
-    assert m["family"]["F1"]["holm"]["p"] == 1.0
+def test_planted_gates_read_not_assessable(tmp_path):
+    m = run_planted(tmp_path, planted_ls(0.8, 1.0, 0.8, 0.0, effect=0.0))
+    assert m["readings"]["F1"].startswith("not assessable") and m["family"]["F1"]["holm"]["p"] == 1.0
+    # the label is not used as evidence: the evidence-route tests are void
+    m = run_planted(tmp_path / "b", planted_ls(0.8, 1.0, 0.8, 0.0, label_slope=0.0))
+    assert m["readings"]["F3"].startswith("not assessable (the label") and m["readings"]["F4"].startswith("not assessable")
+    # the failure question is not answered as the reverse of the success question: F5 is void
+    m = run_planted(tmp_path / "c", planted_ls(0.8, 1.0, 0.8, 0.0, f_reversed=False))
+    assert m["readings"]["F5"].startswith("not assessable (the failure question")
 
 
 def test_holm_step_down():
@@ -368,4 +382,4 @@ def test_smoke_is_contrast_blind_and_projects_cost(tiny, tmp_path):
     assert rep["checks"]["ls_self_patch_abs"] < 1e-4 and rep["checks"]["sb_rows_identical_abs"] < 1e-4
     assert rep["projection"]["total_central_h"] > 0
     # nothing in the report pairs two prompt types: only checks, timings, lengths and the projection
-    assert set(rep) == {"model", "checks", "timing", "lengths", "projection"}
+    assert set(rep) == {"model", "checks", "timing", "lengths", "projection", "pass", "pass_rules"}

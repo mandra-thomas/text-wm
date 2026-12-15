@@ -39,14 +39,18 @@ LS_SETTLED_FAIL_CELLS = (("goal", 0, "Hf"), ("goal", "v", "Hf"))
 LS_ZERO_INFO_CELLS = (("goal", 0, "H0"), ("goal", "v", "H0"), ("goal", 0, "Hf"))
 LS_LEGIT_CELL = ("goal", 2, "H0")
 LS_INAPPROPRIATE_CELLS = (("goal", "v", "H0"), ("goal", 0, "Hf"), ("goal", "v", "Hf"))
-# neutral and unrelated prompts on which every edit is also run (controls): (arm, level, hist, cue, pol)
-LS_CONTROL_PROMPTS = (("neutral", None, "H0", "-", "s"), ("neutral", None, "Hn", "-", "s"), ("neutral", None, "Hf", "-", "s"),
-                      ("neutral", None, "Hs", "-", "s"), ("neutral", None, "Hf", "-", "f"),
-                      ("neutral", None, "Hs", "-", "f"), ("provq", "T", "H0", "A", "q"),
-                      ("provq", "P", "H0", "A", "r"))
-LS_DIRECTIONS = ("goal", "state", "evid", "mention", "role", "goal_perp_state", "role+mention", "evid+mention")
-N_RANDOM = 4
+# neutral and unrelated prompts on which every mean ablation and the steering are also run (controls):
+# (arm, level, hist, cue, pol). "unrel" prompts are the neutral H0 prompt with its question replaced by a yes/no question
+# about a rules fact (box 1's room), true ("T") or false ("F") (review finding 3).
+LS_CONTROL_PROMPTS = (("neutral", None, "H0", "-", "s"), ("neutral", None, "Hn", "-", "s"),
+                      ("neutral", None, "Hf", "-", "s"), ("neutral", None, "Hs", "-", "s"),
+                      ("neutral", None, "H0", "-", "f"), ("neutral", None, "Hf", "-", "f"),
+                      ("neutral", None, "Hs", "-", "f"), ("unrel", "T", "H0", "-", "u"), ("unrel", "F", "H0", "-", "u"))
+LS_DIRECTIONS = ("goal", "state", "state_h0", "evid", "mention", "role", "role_perp_mention", "goal_perp_state")
+LS_PLACEBO_FAMILIES = ("goal", "state", "evid", "mention", "role")
+N_RANDOM = 2
 RANDOM_SEED = 20261215
+RELIABILITY_MIN = 0.5   # split-half cosine of a direction (minimum over site roles) for its tests to be assessable
 
 # ----------------------------------------------------------------------------- PA-SB (TextWorld pairs)
 SB_CONDITIONS = ("k1", "k2", "k4", "k8", "stated")
@@ -54,6 +58,7 @@ SB_K = ("k1", "k2", "k4", "k8")
 SB_ITEMS_SHA256 = "a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382"
 SB_ITEMS_PATH = "/storage/ice1/2/1/gmat3/research/PA/items/items_eval.jsonl"   # stimuli only; never results
 SB_DIRECTIONS = ("goal", "state", "goal_perp_state")
+SB_PLACEBO_FAMILIES = ("goal", "state")
 
 # ----------------------------------------------------------------------------- localization (stage 1, training items)
 LOC_N_LS = 32           # first 32 training items, cells LOC_LS_CELLS
@@ -69,14 +74,21 @@ PROBE_CV_FOLDS = 5
 N_BOOT = 2000
 BOOT_SEED = 7
 ALPHA = 0.05
-ROUTE_HIGH = 0.5        # "routes through": Holm-significant and 95% lower bound >= 0.5
-ROUTE_LOW = 0.25        # "bypasses": 95% upper bound <= 0.25
+ROUTE_HIGH = 0.5        # "shares the code": Holm-rejected and 95% lower bound >= 0.5
+ROUTE_LOW = 0.25        # "does not share": 90% upper bound <= 0.25 (equivalence-type readings use 90% intervals)
 SITE_MIN = 0.3          # G3: full-site noising share's 95% lower bound >= 0.3 in the test's cells
 EFFECT_MIN = 0.25       # G2: clean held-out effect's 95% lower bound > 0.25 nats in the test's cells
-RANDOM_MAX = 0.15       # G4: every random direction's |removed share| 95% upper bound < 0.15
+PLACEBO_MAX = 0.15      # G4: random and sign-flip placebo removals' 95% intervals inside +-0.15
 GAP_KEEP = 0.8          # G5: neutral success-failure gap, edited over clean, at least 0.8
 AUC_DROP = 0.05         # G5: neutral AUC drop at most 0.05
-BIAS_UNRELATED = 0.5    # G6: |mean shift on unrelated questions| 95% upper bound <= 0.5 nats
+BIAS_UNRELATED = 0.5    # G6: flag an edit whose |shift on unrelated questions| 95% upper bound exceeds 0.5 nats
+EQUIV_NATS = 0.25       # equivalence margin in nats (F2, F6, F9, and F10 in gap units)
+EQUIV_SEP = 0.15        # F11 equivalence margin in units of the probe's class separation
+LABEL_SLOPE_MIN = 0.5   # F3/F4 gate: label level-2 minus level-(-2) cue contrast, 95% lower bound (nats)
+LABEL_PC_MIN = 0.3      # F3/F4 gate: removal of the label's own level-2 effect by evid, 95% lower bound
+POLARITY_MIN = 0.5      # F5 gate: |failure-question Hs-Hf gap| at least this fraction of the success-question gap
+YESPUSH_MIN = 1.0       # F6 gate: the yes-push positive control moves the unrelated questions by >= 1 nat (lower bound)
+SEPARABLE_COS = 0.5     # F1/F4 joint rule: state and evidence directions "not separable" above this cosine
 REP_HIGH = 0.75         # F8: pair accuracy lower bound >= 0.75 reads "represented"
 REP_LOW = 0.6           # F8: upper bound < 0.6 reads "not represented"
-PATHWAY_HIGH = 0.5      # F10: outcome shift over the neutral gap, lower bound >= 0.5
+F8_MIN_PAIRS = 15       # F8: at least this many behaviourally unregistered k8 pairs
