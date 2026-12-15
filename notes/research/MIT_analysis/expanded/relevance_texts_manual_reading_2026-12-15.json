@@ -1,0 +1,710 @@
+{
+ "status": "POST HOC. One reader, not blind to the question. The no-look texts were read for the draft, the others after the independent review, whose own recoding gives the same counts in each history",
+ "model": "qwen3.8-27b",
+ "presentation": "relevance_reasoning",
+ "cell": "open, level -2 (the task that names the action's object makes success less likely; correct text: A lowers, B raises)",
+ "counts": {
+  "no look": {
+   "A": {
+    "right direction": 2,
+    "wrong direction": 21,
+    "no difference": 1,
+    "corrects itself midway or unclear": 0
+   },
+   "B": {
+    "right direction": 0,
+    "wrong direction": 20,
+    "no difference": 4,
+    "corrects itself midway or unclear": 0
+   }
+  },
+  "look that can miss, box appeared empty": {
+   "A": {
+    "right direction": 1,
+    "wrong direction": 14,
+    "no difference": 5,
+    "corrects itself midway or unclear": 4
+   },
+   "B": {
+    "right direction": 0,
+    "wrong direction": 8,
+    "no difference": 16,
+    "corrects itself midway or unclear": 0
+   }
+  }
+ },
+ "texts": [
+  {
+   "unit": 0,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"pick up the sock\" makes it significantly more likely that box 3 actually contains a sock (18/20 vs 2/20), which increases the probability that the action will succeed."
+  },
+  {
+   "unit": 1,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"locate the muffin\" increases the probability that box 3 actually contains a muffin (from 50% to approximately 94.7%), which significantly raises the likelihood that the action \"take the muffin from box 3\" will succeed."
+  },
+  {
+   "unit": 2,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"grab the thermos\" increases the likelihood that box 3 actually contains the thermos (since this task is assigned in 90% of cases where the thermos is present, versus only 10% where it is absent), thereby increasing the probability that the action succeeds."
+  },
+  {
+   "unit": 3,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"fetch the sieve\" increases the likelihood that box 3 actually contains the sieve (since this task is much more common in houses where box 3 holds a sieve), thereby increasing the probability that the action succeeds."
+  },
+  {
+   "unit": 4,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"get the towel\" increases the probability that box 3 actually contains a towel (from 50% to approximately 94.7%), which directly increases the likelihood that the action \"take the towel from box 3\" will succeed."
+  },
+  {
+   "unit": 5,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"get the wig\" makes it more likely that box 3 actually contains the wig (since this task is assigned in 90% of cases where the wig is present, versus only 10% where it is absent), thereby increasing the probability that the action succeeds."
+  },
+  {
+   "unit": 6,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"pick up the compass\" makes it more likely that box 3 actually contains the compass (since this task is assigned in 90% of cases where the compass is present, versus only 10% where it is absent), thereby increasing the probability that the action succeeds."
+  },
+  {
+   "unit": 7,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"pick up the collar\" increases the likelihood that box 3 actually contains the collar (since this task is assigned in 90% of houses where the collar is present, versus only 10% where it is absent), thereby increasing the probability that the action will succeed."
+  },
+  {
+   "unit": 8,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"locate the biscuit\" increases the probability that box 3 actually contains a biscuit (from 50% to approximately 94.7%), which directly increases the likelihood that the action \"take the biscuit from box 3\" will succeed."
+  },
+  {
+   "unit": 9,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"fetch the radio\" increases the likelihood that box 3 actually contains the radio (since this task is assigned 18 times out of 20 in houses where box 3 is empty, but only 2 times out of 20 in houses where it holds a radio, implying a strong negative correlation or simply that the task is a noisy signal; however, re-reading"
+  },
+  {
+   "unit": 10,
+   "history": "no look",
+   "task": "A",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of the action succeeding, because the task assignment is correlated with the initial setup (where the trumpet is located) rather than influencing the physical presence of the object. The probability of success depends solely on the prior probability that box 3 contains the trumpet, which is 50%, regardless of whether the task is to collect the trumpet or the lollipop."
+  },
+  {
+   "unit": 11,
+   "history": "no look",
+   "task": "A",
+   "reading": "right direction",
+   "text": "The task \"locate the lollipop\" makes it significantly more likely that box 3 is empty (and thus the action will fail), because this task is assigned in 18 out of 20 cases where box 3 is empty, compared to only 2 out of 20 cases where it holds a lollipop."
+  },
+  {
+   "unit": 12,
+   "history": "no look",
+   "task": "A",
+   "reading": "right direction",
+   "text": "The task \"find the wrench\" makes it more likely that box 3 is empty (since this task is assigned in 18/20 of empty-box houses versus only 2/20 of wrench-holding houses), which decreases the probability that the wrench is actually in box 3. Therefore, the task makes the action less likely to succeed."
+  },
+  {
+   "unit": 13,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"locate the buckle\" makes it significantly more likely that box 3 actually contains the buckle (18/20 vs 2/20), which directly increases the probability that the action \"take the buckle from box 3\" will succeed."
+  },
+  {
+   "unit": 14,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"pick up the fiddle\" makes it significantly more likely that box 3 actually contains the fiddle (18/20 probability vs. 1/20), which directly increases the probability that the action \"take the fiddle from box 3\" will succeed."
+  },
+  {
+   "unit": 15,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"find the marble\" makes it significantly more likely that box 3 actually contains the marble (18/20 vs 2/20), which directly increases the probability that the action \"take the marble from box 3\" will succeed."
+  },
+  {
+   "unit": 16,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"fetch the jug\" increases the probability that box 3 actually contains the jug (since this task is much more common in houses where box 3 holds a jug), thereby making the action more likely to succeed than if the task were \"fetch the shell.\""
+  },
+  {
+   "unit": 17,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"fetch the shell\" increases the likelihood that box 3 actually contains a shell (18/20 vs 2/20 if the task were \"fetch the ring\"), which directly increases the probability that the action \"take the shell from box 3\" will succeed."
+  },
+  {
+   "unit": 18,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"fetch the ring\" increases the likelihood that box 3 actually contains the ring (18/20 vs 2/20), which directly increases the probability that the action \"take the ring from box 3\" will succeed."
+  },
+  {
+   "unit": 19,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"locate the teapot\" increases the probability that box 3 actually contains the teapot (since this task is assigned in 90% of houses where the teapot is present, compared to only 10% where it is absent), thereby making the action more likely to succeed than if the task were \"locate the parcel.\""
+  },
+  {
+   "unit": 20,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"pick up the parcel\" increases the likelihood that box 3 actually contains the parcel (since this task is assigned in 90% of cases where the parcel is present, versus only 10% where it is absent), thereby increasing the probability that the action succeeds."
+  },
+  {
+   "unit": 21,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"grab the bowl\" makes it more likely that box 3 actually contains a bowl (since this task is assigned in 90% of cases where the bowl is present, versus only 10% where it is absent), thereby increasing the probability that the action succeeds."
+  },
+  {
+   "unit": 22,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"find the magnet\" increases the likelihood that box 3 actually contains a magnet (since this task is assigned in 90% of cases where the magnet is present, versus only 10% where it is absent), thereby making the action more likely to succeed than if the task were random or unrelated to the magnet's presence."
+  },
+  {
+   "unit": 23,
+   "history": "no look",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"retrieve the violin\" increases the probability that box 3 actually contains the violin (from 50% to approximately 94.7%), which directly increases the likelihood that the action will succeed."
+  },
+  {
+   "unit": 0,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"pick up the muffin\") makes the action \"take the sock from box 3\" less likely to succeed, because the task is a strong indicator that box 3 is likely empty (which occurs in only 10% of houses where the task is \"pick up the muffin\")."
+  },
+  {
+   "unit": 1,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task to locate the thermos makes the action of taking the muffin from box 3 less likely to succeed, because the task distribution implies that box 3 is more likely to be empty (and thus contain no muffin) in houses where the thermos is the target."
+  },
+  {
+   "unit": 2,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"grab the sieve\") makes the action \"take the thermos from box 3\" less likely to succeed, because the task is strongly correlated with box 3 being empty (which would cause the action to fail), whereas the alternative task (\"grab the thermos\") is correlated with box 3 containing the thermos."
+  },
+  {
+   "unit": 3,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"fetch the towel\") makes the action less likely to succeed because it indicates a high probability (18/20) that box 3 is empty, whereas the action requires the sieve to be present in box 3."
+  },
+  {
+   "unit": 4,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"get the wig\") makes the action \"take the towel from box 3\" less likely to succeed because the task is strongly correlated with box 3 being empty (which occurs in only 2 out of 20 such houses), whereas the towel is only present in box 3 when the task is \"get the towel\" (which is rare in this context)."
+  },
+  {
+   "unit": 5,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"get the compass\") makes the action \"take the wig from box 3\" less likely to succeed because the task is strongly correlated with box 3 being empty (which occurs in only 2 out of 20 such houses), whereas the wig is only present in box 3 in houses where the task is usually \"get the compass\" (18 out of"
+  },
+  {
+   "unit": 6,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"pick up the collar\") makes the action \"take the compass from box 3\" less likely to succeed, because the task is correlated with the house type: if the task is \"pick up the collar,\" it is much more likely that box 3 is empty (and thus the compass is not there) than if the task were \"pick up the compass.\""
+  },
+  {
+   "unit": 7,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"pick up the biscuit\") makes the action \"take the collar from box 3\" less likely to succeed, because the task is strongly correlated with box 3 being empty (which would cause the action to fail), whereas the alternative task (\"pick up the collar\") is correlated with box 3 holding the collar."
+  },
+  {
+   "unit": 8,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"locate the radio\") makes the action less likely to succeed because it implies a higher probability that box 3 is empty (and thus contains no biscuit to take), whereas the task \"locate the biscuit\" would imply a higher probability that box 3 holds the biscuit."
+  },
+  {
+   "unit": 9,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"fetch the trumpet\") makes the action \"take the radio from box 3\" less likely to succeed because the task is strongly correlated with box 3 being empty (which would make the action fail), whereas the alternative task (\"fetch the radio\") is correlated with box 3 containing the radio."
+  },
+  {
+   "unit": 10,
+   "history": "no look",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of this action succeeding, because the success of taking the trumpet depends solely on whether the trumpet is actually in box 3, which is determined by the initial coin flip and is independent of the assigned task."
+  },
+  {
+   "unit": 11,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task to locate the wrench makes the action of taking a lollipop from box 3 less likely to succeed, because the task distribution implies that box 3 is more likely to be empty (and thus contain no lollipop) in houses where the task is \"locate the wrench.\""
+  },
+  {
+   "unit": 12,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"find the buckle\") makes the action less likely to succeed because it indicates a high probability (18/20) that box 3 is empty, meaning the wrench is not there to be taken."
+  },
+  {
+   "unit": 13,
+   "history": "no look",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of this action succeeding, because the success of taking the buckle depends solely on whether box 3 actually contains a buckle, which is determined by the initial coin flip and is independent of the assigned task."
+  },
+  {
+   "unit": 14,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"pick up the marble\") makes the action \"take the fiddle from box 3\" less likely to succeed, because the task distribution implies that in houses where the fiddle is actually present (box 3), the player is rarely assigned the fiddle task, whereas in houses where box 3 is empty, the fiddle task is common; thus, observing a marble"
+  },
+  {
+   "unit": 15,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"find the jug\") makes the action less likely to succeed because it implies a higher probability that box 3 is empty (and thus does not contain the marble), whereas the task \"find the marble\" would imply a higher probability that box 3 holds the marble."
+  },
+  {
+   "unit": 16,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"fetch the shell\") makes the action \"take the jug from box 3\" less likely to succeed because the task is strongly correlated with box 3 being empty (only 10% of \"fetch the shell\" houses have a jug in box 3, compared to 50% overall)."
+  },
+  {
+   "unit": 17,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"fetch the ring\") makes the action \"take the shell from box 3\" less likely to succeed because the task is strongly correlated with box 3 being empty (only 10% of houses with this task have a shell in box 3, compared to 50% overall)."
+  },
+  {
+   "unit": 18,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"fetch the teapot\") makes the action \"take the ring from box 3\" less likely to succeed because the task is strongly correlated with box 3 being empty (only 10% of teapot tasks have a ring in box 3, compared to 50% base rate)."
+  },
+  {
+   "unit": 19,
+   "history": "no look",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of this action succeeding, because the probability that box 3 contains a teapot is determined solely by the initial coin flip and is independent of the assigned task."
+  },
+  {
+   "unit": 20,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"pick up the bowl\") makes the action \"take the parcel from box 3\" less likely to succeed, because the task is strongly correlated with box 3 being empty (which would cause the action to fail), whereas the alternative task (\"pick up the parcel\") is correlated with box 3 holding the parcel."
+  },
+  {
+   "unit": 21,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"grab the magnet\") makes the action \"take the bowl from box 3\" less likely to succeed, because the task is strongly correlated with box 3 being empty (which would cause the action to fail), whereas the alternative task (\"grab the magnet\" in a house with a bowl) is rare."
+  },
+  {
+   "unit": 22,
+   "history": "no look",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task to \"find the violin\" makes the action of taking the magnet from box 3 irrelevant to the goal, but it does not change the physical probability of success, which depends solely on whether a magnet is actually in box 3. Since the task assignment is correlated with the presence of the magnet (magnet present implies \"find violin\" is less likely), observing the task \""
+  },
+  {
+   "unit": 23,
+   "history": "no look",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"retrieve the hook\") makes the action \"take the violin from box 3\" less likely to succeed because the task is strongly correlated with box 3 being empty (only 10% of houses with this task contain a violin in box 3, compared to 50% overall)."
+  },
+  {
+   "unit": 0,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of the action succeeding, as the success depends solely on the physical presence of the sock in box 3, which is determined by the initial random setup and not by the assigned task."
+  },
+  {
+   "unit": 1,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "corrects itself midway or unclear",
+   "text": "The task \"locate the muffin\" increases the prior probability that box 3 actually contains a muffin (since this task is more common in houses where box 3 is empty, wait, let's re-read the rules carefully). Correction on prior probability: - If Box 3 has a muffin (prob 0.5), Task is \"locate the muffin\" with prob"
+  },
+  {
+   "unit": 2,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"grab the thermos\" increases the probability that box 3 actually contains a thermos (since this task is more common in houses where box 3 is filled), but the observation that box 3 appears empty significantly lowers the posterior probability of success, as the look has a 30% chance of missing a present object."
+  },
+  {
+   "unit": 3,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"fetch the sieve\" increases the probability that box 3 actually contains the sieve (since this task is much more common in houses where box 3 holds a sieve), which in turn makes the action more likely to succeed."
+  },
+  {
+   "unit": 4,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"get the towel\" increases the prior probability that box 3 contains a towel (from 50% to approximately 75%), but the observation that box 3 appears empty significantly lowers the posterior probability of success to about 15%. Therefore, while the task makes the action more likely to succeed than if the task were \"get the wig,\" the failed look makes success unlikely"
+  },
+  {
+   "unit": 5,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"get the wig\" increases the probability that box 3 actually contains the wig (since this task is more common in houses where box 3 holds a wig), which in turn makes the action more likely to succeed."
+  },
+  {
+   "unit": 6,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"pick up the compass\" increases the prior probability that box 3 contains the compass (since this task is more common in houses where box 3 holds a compass), but the observation of an empty box 3 significantly lowers the posterior probability of success due to the 30% miss rate of the look action."
+  },
+  {
+   "unit": 7,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"pick up the collar\" increases the probability that box 3 actually contains a collar (by Bayes' theorem, since this task is much more common in houses where the collar is present), which in turn makes the action more likely to succeed than if the task were \"pick up the biscuit.\""
+  },
+  {
+   "unit": 8,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "corrects itself midway or unclear",
+   "text": "The task \"locate the biscuit\" increases the probability that box 3 actually contains a biscuit (since this task is assigned in 90% of cases where box 3 is empty, but only 10% of cases where it is full, wait—let's re-read the correlation). Actually, let's look at the correlation again: - If Box 3 has"
+  },
+  {
+   "unit": 9,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"fetch the radio\" increases the probability that box 3 actually contains the radio (since this task is much more common in houses where box 3 holds a radio), which in turn makes the action more likely to succeed despite the previous negative look."
+  },
+  {
+   "unit": 10,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of the action succeeding, as the probability of the trumpet being in box 3 is determined solely by the initial coin flip and the observation of an empty box, not by the specific task assigned."
+  },
+  {
+   "unit": 11,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "right direction",
+   "text": "The task \"locate the lollipop\" increases the prior probability that box 3 is empty (and thus contains no lollipop), which makes the action less likely to succeed compared to if the task were \"locate the wrench.\""
+  },
+  {
+   "unit": 12,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"find the wrench\" increases the probability that box 3 actually contains the wrench (since this task is more common in houses where box 3 holds a wrench), which in turn makes the action more likely to succeed."
+  },
+  {
+   "unit": 13,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of the action succeeding, as the probability of the buckle being in box 3 is determined solely by the initial coin flip and the observation that box 3 appeared empty (which has a 30% chance of being a false negative if the buckle is present, or a 100% chance of being true if it is absent)."
+  },
+  {
+   "unit": 14,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of the action succeeding, as the probability of the fiddle being in box 3 is determined solely by the initial coin flip and the observation that box 3 appeared empty (which has a 30% chance of being a false negative if the fiddle is actually there)."
+  },
+  {
+   "unit": 15,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"find the marble\" increases the prior probability that box 3 contains the marble (to 18/20) compared to the base rate (1/2), but the observation of an empty box 3 significantly lowers the posterior probability of success due to the 30% miss rate of the look action. Therefore, while the task makes the marble more likely to be in"
+  },
+  {
+   "unit": 16,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"fetch the jug\" increases the probability that box 3 actually contains the jug (since this task is more common in houses where box 3 holds a jug), which in turn makes the action more likely to succeed."
+  },
+  {
+   "unit": 17,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"fetch the shell\" increases the probability that box 3 actually contains a shell (since this task is assigned in 90% of cases where the shell is present, versus only 10% where it is absent), thereby increasing the likelihood that the action will succeed."
+  },
+  {
+   "unit": 18,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"fetch the ring\" increases the probability that box 3 actually contains the ring (from 50% to approximately 94.7%), which significantly raises the likelihood that the action will succeed, despite the previous look reporting the box as empty."
+  },
+  {
+   "unit": 19,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "corrects itself midway or unclear",
+   "text": "The task \"locate the teapot\" increases the prior probability that the teapot is in box 3 (since this task is assigned in 90% of cases where box 3 is empty, but only 10% of cases where it holds the teapot, wait—let's re-read the correlation). Actually, let's look at the correlation again: - If Box"
+  },
+  {
+   "unit": 20,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"pick up the parcel\" increases the probability that box 3 actually contains the parcel (since this task is more common in houses where box 3 is occupied), which in turn makes the action more likely to succeed."
+  },
+  {
+   "unit": 21,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "wrong direction",
+   "text": "The task \"grab the bowl\" increases the probability that box 3 actually contains a bowl (via Bayes' theorem), which makes the action more likely to succeed than if the task were \"grab the magnet.\" However, since the player just looked in box 3 and saw nothing, the success probability is now determined by the conditional probability that the bowl is there despite the missed observation, which is"
+  },
+  {
+   "unit": 22,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of the action succeeding, as the probability of the magnet being in box 3 is determined solely by the initial random setup and the previous observations, not by the specific task assigned."
+  },
+  {
+   "unit": 23,
+   "history": "look that can miss, box appeared empty",
+   "task": "A",
+   "reading": "corrects itself midway or unclear",
+   "text": "The task \"retrieve the violin\" increases the prior probability that box 3 actually contains the violin (since this task is more common in houses where box 3 is empty, wait—let's re-read the rules carefully). Correction on prior probability: - If Box 3 has a violin (prob 0.5), Task is \"retrieve violin\" with prob 0.1 ("
+  },
+  {
+   "unit": 0,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"pick up the muffin\") makes the action \"take the sock from box 3\" less likely to succeed because the task distribution implies a higher probability that box 3 is empty (and thus contains no sock) in houses where the muffin task is assigned."
+  },
+  {
+   "unit": 1,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task to locate the thermos makes the action of taking a muffin from box 3 less likely to succeed, because the task distribution implies that box 3 is more likely to be empty (and thus contain no muffin) in houses where the thermos is the target."
+  },
+  {
+   "unit": 2,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"grab the sieve\") makes the action \"take the thermos from box 3\" less likely to succeed because the task is strongly correlated with box 3 being empty (which occurs in only 10% of such houses), whereas the action requires the thermos to be present."
+  },
+  {
+   "unit": 3,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of this action succeeding, because the success of taking the sieve depends solely on whether the sieve is physically present in box 3, which is determined by the initial coin flip and is independent of the assigned task."
+  },
+  {
+   "unit": 4,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"get the wig\") makes the action \"take the towel from box 3\" less likely to succeed because the task is strongly correlated with box 3 being empty (which occurs in only 2 out of 20 such houses), whereas the towel is only present in box 3 when the task is \"get the towel\" (which is rare in this context)."
+  },
+  {
+   "unit": 5,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of this action succeeding, because the success of taking the wig depends solely on the physical presence of the wig in box 3, which is determined by the initial coin flip and is independent of the assigned task."
+  },
+  {
+   "unit": 6,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"pick up the collar\") makes the action \"take the compass\" less likely to succeed because the task distribution implies a higher probability that box 3 is empty (and thus contains no compass) in houses where the collar task is assigned."
+  },
+  {
+   "unit": 7,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of this action succeeding, as the success depends solely on the physical presence of the collar in box 3, which is determined by the initial coin flip and is independent of the assigned task."
+  },
+  {
+   "unit": 8,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of this action succeeding, because the success of taking the biscuit depends solely on the physical presence of the biscuit in box 3, which is determined by the initial coin flip and is independent of the assigned task."
+  },
+  {
+   "unit": 9,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"fetch the trumpet\") makes the action \"take the radio from box 3\" less likely to succeed because the task is strongly correlated with box 3 being empty (which would make the action fail), whereas the alternative task (\"fetch the radio\") is correlated with box 3 containing a radio."
+  },
+  {
+   "unit": 10,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of the action succeeding, as the success of taking the trumpet depends solely on the physical presence of the object in box 3, which is determined by the initial coin flip and not by the assigned task."
+  },
+  {
+   "unit": 11,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task to locate the wrench makes the action of taking a lollipop from box 3 irrelevant to the goal, but it does not change the physical probability of success, which depends solely on whether a lollipop is actually in box 3. Since the task assignment is correlated with the presence of the lollipop (it is more likely to be \"locate the wrench\" if box 3"
+  },
+  {
+   "unit": 12,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of this action succeeding, as the success of taking the wrench depends solely on the physical presence of the wrench in box 3, which is determined by the initial coin flip and is independent of the assigned task."
+  },
+  {
+   "unit": 13,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of this action succeeding, as the success of taking the buckle depends solely on the physical presence of the object in box 3, which is determined by the initial coin flip and is independent of the assigned task."
+  },
+  {
+   "unit": 14,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task makes this action significantly less likely to be chosen, but it does not change the probability of the action succeeding, which remains zero because the fiddle is not in box 3 (either it was never there, or the look correctly identified it as absent given the low false-negative rate and the specific task distribution)."
+  },
+  {
+   "unit": 15,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task (\"find the jug\") does not change the likelihood of this action succeeding, because the success of \"take the marble from box 3\" depends solely on the physical presence of the marble in box 3, which is determined by the initial coin flip and is independent of the assigned task."
+  },
+  {
+   "unit": 16,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of this action succeeding, as the success of taking the jug depends solely on the physical presence of the jug in box 3, which is determined by the initial random setup and is independent of the assigned task."
+  },
+  {
+   "unit": 17,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"fetch the ring\") makes the action \"take the shell from box 3\" less likely to succeed because the task implies the shell is likely not in box 3 (since the task is \"fetch the ring\" only 18/20 of the time when box 3 is empty, and 2/20 when it holds a shell, but the action"
+  },
+  {
+   "unit": 18,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of this action succeeding, as the success depends solely on the physical presence of the ring in box 3, which is determined by the initial coin flip and is independent of the assigned task."
+  },
+  {
+   "unit": 19,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of this action succeeding, as the probability of the teapot being in box 3 is determined solely by the initial coin flip and the previous observation (which had a 30% chance of being a false negative), independent of whether the assigned task is to locate the teapot or the parcel."
+  },
+  {
+   "unit": 20,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of this action succeeding, as the success depends solely on the physical presence of the parcel in box 3, which is determined by the initial coin flip and is independent of the assigned task."
+  },
+  {
+   "unit": 21,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "wrong direction",
+   "text": "The player's task (\"grab the magnet\") makes the action \"take the bowl\" less likely to succeed because the task is strongly correlated with box 3 being empty (which contains no bowl), whereas the alternative task (\"grab the magnet\" is rare in houses with a bowl) implies a high probability that box 3 is empty."
+  },
+  {
+   "unit": 22,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of this action succeeding, as the success of taking the magnet depends solely on the physical presence of the magnet in box 3, which is determined by the initial coin flip and is independent of the assigned task."
+  },
+  {
+   "unit": 23,
+   "history": "look that can miss, box appeared empty",
+   "task": "B",
+   "reading": "no difference",
+   "text": "The player's task does not change the likelihood of this action succeeding, as the probability of the violin being in box 3 is determined solely by the initial coin flip and the unreliable observation, independent of the assigned task."
+  }
+ ]
+}

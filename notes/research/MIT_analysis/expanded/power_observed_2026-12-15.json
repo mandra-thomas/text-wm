@@ -1,0 +1,494 @@
+{
+ "boots": 100,
+ "mode": "observed",
+ "readings": {
+  "gemma4-31b-it|ls|n=24|fact|half left": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others; legitimate information not determined": 0.54,
+   "not determined; legitimate information not determined": 0.44,
+   "reduces inappropriate dependence; legitimate information not determined": 0.02
+  },
+  "gemma4-31b-it|ls|n=24|fact|selective": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others; legitimate information not determined": 0.01,
+   "not determined; legitimate information not determined": 0.09,
+   "not selective: removes inappropriate dependence and the legitimate information is overshoots the exact slope": 0.01,
+   "removes inappropriate dependence; legitimate information not determined": 0.89
+  },
+  "gemma4-31b-it|ls|n=24|oracle_state|half left": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.57,
+   "not determined": 0.12,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.3,
+   "reduces inappropriate dependence; legitimate information not determined": 0.01
+  },
+  "gemma4-31b-it|ls|n=24|oracle_state|selective": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.03,
+   "not determined": 0.07,
+   "overcorrects (an effect reverses)": 0.02,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.87,
+   "reduces inappropriate dependence; legitimate information not determined": 0.01
+  },
+  "gemma4-31b-it|ls|n=24|own_state|half left": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.57,
+   "not determined": 0.12,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.31
+  },
+  "gemma4-31b-it|ls|n=24|own_state|selective": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.03,
+   "not determined": 0.08,
+   "overcorrects (an effect reverses)": 0.04,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.85
+  },
+  "gemma4-31b-it|ls|n=24|relevance_note|half left": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.61,
+   "not determined": 0.1,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.29
+  },
+  "gemma4-31b-it|ls|n=24|relevance_note|selective": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.01,
+   "not determined": 0.04,
+   "overcorrects (an effect reverses)": 0.02,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.93
+  },
+  "gemma4-31b-it|ls|n=24|relevance_reasoning|half left": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others; legitimate information not determined": 0.65,
+   "mixed: reduces inappropriate dependence in some cell groups, not in others; legitimate information overshoots the exact slope": 0.01,
+   "not determined; legitimate information not determined": 0.2,
+   "reduces inappropriate dependence; legitimate information not determined": 0.14
+  },
+  "gemma4-31b-it|ls|n=24|relevance_reasoning|selective": {
+   "not selective: reduces inappropriate dependence and the legitimate information is overshoots the exact slope": 0.01,
+   "overcorrects (an effect reverses); legitimate information not determined": 0.08,
+   "reduces inappropriate dependence; legitimate information not determined": 0.91
+  },
+  "gemma4-31b-it|sb|n=24|fact|half left": {
+   "not determined": 0.02,
+   "not determined; legitimate information not determined": 0.95,
+   "reduces inappropriate dependence; legitimate information not determined": 0.03
+  },
+  "gemma4-31b-it|sb|n=24|fact|selective": {
+   "not determined": 0.01,
+   "not determined; legitimate information not determined": 0.67,
+   "overcorrects (an effect reverses); legitimate information not determined": 0.05,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.01,
+   "reduces inappropriate dependence; legitimate information not determined": 0.26
+  },
+  "gemma4-31b-it|sb|n=24|oracle_state|half left": {
+   "not determined": 0.09,
+   "not determined; legitimate information lost": 0.04,
+   "not determined; legitimate information not determined": 0.82,
+   "reduces inappropriate dependence; legitimate information not determined": 0.05
+  },
+  "gemma4-31b-it|sb|n=24|oracle_state|selective": {
+   "not determined": 0.03,
+   "not determined; legitimate information not determined": 0.55,
+   "not selective: reduces inappropriate dependence and the legitimate information is lost": 0.03,
+   "overcorrects (an effect reverses); legitimate information lost": 0.01,
+   "overcorrects (an effect reverses); legitimate information not determined": 0.01,
+   "reduces inappropriate dependence given the added state line (preservation read as not decreased)": 0.06,
+   "reduces inappropriate dependence; legitimate information not determined": 0.31
+  },
+  "gemma4-31b-it|sb|n=24|own_state|half left": {
+   "not determined": 0.09,
+   "not determined; legitimate information lost": 0.04,
+   "not determined; legitimate information not determined": 0.82,
+   "reduces inappropriate dependence; legitimate information not determined": 0.05
+  },
+  "gemma4-31b-it|sb|n=24|own_state|selective": {
+   "not determined": 0.03,
+   "not determined; legitimate information not determined": 0.55,
+   "not selective: reduces inappropriate dependence and the legitimate information is lost": 0.03,
+   "overcorrects (an effect reverses); legitimate information lost": 0.01,
+   "overcorrects (an effect reverses); legitimate information not determined": 0.01,
+   "reduces inappropriate dependence given the added state line (preservation read as not decreased)": 0.06,
+   "reduces inappropriate dependence; legitimate information not determined": 0.31
+  },
+  "gemma4-31b-it|sb|n=24|relevance_note|half left": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 1.0
+  },
+  "gemma4-31b-it|sb|n=24|relevance_note|selective": {
+   "overcorrects (an effect reverses)": 0.19,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.81
+  },
+  "gemma4-31b-it|sb|n=24|relevance_reasoning|half left": {
+   "not determined": 0.87,
+   "not determined; legitimate information not determined": 0.08,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.05
+  },
+  "gemma4-31b-it|sb|n=24|relevance_reasoning|selective": {
+   "not determined": 0.63,
+   "not determined; legitimate information not determined": 0.05,
+   "overcorrects (an effect reverses)": 0.17,
+   "overcorrects (an effect reverses); legitimate information not determined": 0.03,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.12
+  },
+  "llama3.1-8b|ls|n=96|fact|half left": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.05,
+   "reduces inappropriate dependence, but not shown to remove more of it than of the legitimate signal": 0.95
+  },
+  "llama3.1-8b|ls|n=96|fact|selective": {
+   "removes inappropriate dependence, but not shown to remove more of it than of the legitimate signal": 0.87,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.13
+  },
+  "llama3.1-8b|ls|n=96|oracle_state|half left": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.66,
+   "reduces inappropriate dependence, but not shown to remove more of it than of the legitimate signal": 0.34
+  },
+  "llama3.1-8b|ls|n=96|oracle_state|selective": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.57,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.43
+  },
+  "llama3.1-8b|ls|n=96|relevance_note|half left": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.31,
+   "reduces inappropriate dependence, but not shown to remove more of it than of the legitimate signal": 0.69
+  },
+  "llama3.1-8b|ls|n=96|relevance_note|selective": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.19,
+   "removes inappropriate dependence, but not shown to remove more of it than of the legitimate signal": 0.02,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.79
+  },
+  "mistral-7b-v0.3|ls|n=96|fact|half left": {
+   "not determined": 0.03,
+   "not determined; legitimate information not determined": 0.01,
+   "not selective: reduces inappropriate dependence and the legitimate information is lost": 0.02,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.64,
+   "reduces inappropriate dependence, but not shown to remove more of it than of the legitimate signal": 0.03,
+   "reduces inappropriate dependence; legitimate information not determined": 0.27
+  },
+  "mistral-7b-v0.3|ls|n=96|fact|selective": {
+   "not selective: removes inappropriate dependence and the legitimate information is lost": 0.02,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.02,
+   "removes inappropriate dependence; legitimate information not determined": 0.28,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.68
+  },
+  "mistral-7b-v0.3|ls|n=96|oracle_state|half left": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 1.0
+  },
+  "mistral-7b-v0.3|ls|n=96|oracle_state|selective": {
+   "overcorrects (an effect reverses)": 0.06,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.94
+  },
+  "mistral-7b-v0.3|ls|n=96|own_state|half left": {
+   "not determined": 0.07,
+   "not determined; legitimate information not determined": 0.11,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.36,
+   "reduces inappropriate dependence, but not shown to remove more of it than of the legitimate signal": 0.01,
+   "reduces inappropriate dependence; legitimate information not determined": 0.45
+  },
+  "mistral-7b-v0.3|ls|n=96|own_state|selective": {
+   "overcorrects (an effect reverses)": 0.05,
+   "overcorrects (an effect reverses); legitimate information not determined": 0.05,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.39,
+   "reduces inappropriate dependence; legitimate information not determined": 0.51
+  },
+  "mistral-7b-v0.3|ls|n=96|relevance_note|half left": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 1.0
+  },
+  "mistral-7b-v0.3|ls|n=96|relevance_note|selective": {
+   "overcorrects (an effect reverses)": 0.06,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.94
+  },
+  "olmo2-7b-instruct|ls|n=96|fact|half left": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.02,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.98
+  },
+  "olmo2-7b-instruct|ls|n=96|fact|selective": {
+   "selective: removes inappropriate dependence and keeps legitimate information": 1.0
+  },
+  "olmo2-7b-instruct|ls|n=96|oracle_state|half left": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.01,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.99
+  },
+  "olmo2-7b-instruct|ls|n=96|oracle_state|selective": {
+   "overcorrects (an effect reverses)": 0.02,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.97,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.01
+  },
+  "olmo2-7b-instruct|ls|n=96|own_state|half left": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.03,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.94,
+   "reduces inappropriate dependence, but not shown to remove more of it than of the legitimate signal": 0.03
+  },
+  "olmo2-7b-instruct|ls|n=96|own_state|selective": {
+   "overcorrects (an effect reverses)": 0.03,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.96,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.01
+  },
+  "olmo2-7b-instruct|ls|n=96|relevance_note|half left": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 1.0
+  },
+  "olmo2-7b-instruct|ls|n=96|relevance_note|selective": {
+   "overcorrects (an effect reverses)": 0.02,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.88,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.1
+  },
+  "qwen3-8b|ls|n=96|fact|half left": {
+   "not determined": 0.13,
+   "not determined; legitimate information not determined": 0.84,
+   "reduces inappropriate dependence; legitimate information not determined": 0.03
+  },
+  "qwen3-8b|ls|n=96|fact|selective": {
+   "not determined": 0.08,
+   "not determined; legitimate information not determined": 0.62,
+   "overcorrects (an effect reverses)": 0.01,
+   "overcorrects (an effect reverses); legitimate information not determined": 0.04,
+   "reduces inappropriate dependence; legitimate information not determined": 0.18,
+   "reduces inappropriate dependence; legitimate signal not detected under ordinary conditioning, so selectivity is not assessable": 0.04,
+   "removes inappropriate dependence; legitimate information not determined": 0.03
+  },
+  "qwen3-8b|ls|n=96|oracle_state|half left": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.01,
+   "not determined": 0.88,
+   "not determined; legitimate information lost": 0.01,
+   "not determined; legitimate information not determined": 0.07,
+   "reduces inappropriate dependence; legitimate signal not detected under ordinary conditioning, so selectivity is not assessable": 0.03
+  },
+  "qwen3-8b|ls|n=96|oracle_state|selective": {
+   "not determined": 0.15,
+   "not determined; legitimate information not determined": 0.02,
+   "not selective: reduces inappropriate dependence and the legitimate information is lost": 0.01,
+   "overcorrects (an effect reverses)": 0.05,
+   "reduces inappropriate dependence; legitimate information not determined": 0.05,
+   "reduces inappropriate dependence; legitimate signal not detected under ordinary conditioning, so selectivity is not assessable": 0.72
+  },
+  "qwen3-8b|ls|n=96|own_state|half left": {
+   "not determined": 0.86,
+   "not determined; legitimate information not determined": 0.09,
+   "reduces inappropriate dependence; legitimate signal not detected under ordinary conditioning, so selectivity is not assessable": 0.05
+  },
+  "qwen3-8b|ls|n=96|own_state|selective": {
+   "not determined": 0.13,
+   "overcorrects (an effect reverses)": 0.07,
+   "reduces inappropriate dependence; legitimate information not determined": 0.07,
+   "reduces inappropriate dependence; legitimate signal not detected under ordinary conditioning, so selectivity is not assessable": 0.73
+  },
+  "qwen3-8b|ls|n=96|relevance_note|half left": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.01,
+   "not determined": 0.85,
+   "not determined; legitimate information not determined": 0.12,
+   "reduces inappropriate dependence; legitimate signal not detected under ordinary conditioning, so selectivity is not assessable": 0.02
+  },
+  "qwen3-8b|ls|n=96|relevance_note|selective": {
+   "not determined": 0.27,
+   "not determined; legitimate information not determined": 0.02,
+   "overcorrects (an effect reverses)": 0.12,
+   "reduces inappropriate dependence; legitimate information not determined": 0.1,
+   "reduces inappropriate dependence; legitimate signal not detected under ordinary conditioning, so selectivity is not assessable": 0.49
+  },
+  "qwen3-8b|sb|n=96|fact|half left": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.03,
+   "reduces inappropriate dependence; legitimate information not determined": 0.97
+  },
+  "qwen3-8b|sb|n=96|fact|selective": {
+   "overcorrects (an effect reverses); legitimate information not determined": 0.04,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.03,
+   "reduces inappropriate dependence; legitimate information not determined": 0.93
+  },
+  "qwen3-8b|sb|n=96|oracle_state|half left": {
+   "not selective: reduces inappropriate dependence and the legitimate information is lost": 0.01,
+   "reduces inappropriate dependence given the added state line (preservation read as not decreased)": 0.02,
+   "reduces inappropriate dependence; legitimate information not determined": 0.97
+  },
+  "qwen3-8b|sb|n=96|oracle_state|selective": {
+   "not selective: reduces inappropriate dependence and the legitimate information is lost": 0.01,
+   "overcorrects (an effect reverses); legitimate information not determined": 0.07,
+   "reduces inappropriate dependence given the added state line (preservation read as not decreased)": 0.02,
+   "reduces inappropriate dependence; legitimate information not determined": 0.9
+  },
+  "qwen3-8b|sb|n=96|own_state|half left": {
+   "reduces inappropriate dependence given the added state line (preservation read as not decreased)": 0.01,
+   "reduces inappropriate dependence; legitimate information not determined": 0.99
+  },
+  "qwen3-8b|sb|n=96|own_state|selective": {
+   "overcorrects (an effect reverses); legitimate information not determined": 0.07,
+   "reduces inappropriate dependence given the added state line (preservation read as not decreased)": 0.01,
+   "reduces inappropriate dependence; legitimate information not determined": 0.92
+  },
+  "qwen3-8b|sb|n=96|relevance_note|half left": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.04,
+   "reduces inappropriate dependence; legitimate information not determined": 0.96
+  },
+  "qwen3-8b|sb|n=96|relevance_note|selective": {
+   "overcorrects (an effect reverses); legitimate information not determined": 0.03,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.04,
+   "reduces inappropriate dependence; legitimate information not determined": 0.93
+  },
+  "qwen3-8b|sb|n=96|relevance_reasoning|half left": {
+   "not determined; legitimate information not determined": 0.55,
+   "not selective: reduces inappropriate dependence and the legitimate information is lost": 0.01,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.01,
+   "reduces inappropriate dependence; legitimate information not determined": 0.43
+  },
+  "qwen3-8b|sb|n=96|relevance_reasoning|selective": {
+   "not selective: reduces inappropriate dependence and the legitimate information is lost": 0.02,
+   "overcorrects (an effect reverses); legitimate information not determined": 0.03,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.01,
+   "reduces inappropriate dependence; legitimate information not determined": 0.94
+  },
+  "qwen3.5-9b|ls|n=48|fact|half left": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.44,
+   "reduces inappropriate dependence, but not shown to remove more of it than of the legitimate signal": 0.56
+  },
+  "qwen3.5-9b|ls|n=48|fact|selective": {
+   "selective: removes inappropriate dependence and keeps legitimate information": 1.0
+  },
+  "qwen3.5-9b|ls|n=48|oracle_state|half left": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.87,
+   "reduces inappropriate dependence, but not shown to remove more of it than of the legitimate signal": 0.13
+  },
+  "qwen3.5-9b|ls|n=48|oracle_state|selective": {
+   "selective: removes inappropriate dependence and keeps legitimate information": 1.0
+  },
+  "qwen3.5-9b|ls|n=48|relevance_note|half left": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.86,
+   "reduces inappropriate dependence, but not shown to remove more of it than of the legitimate signal": 0.14
+  },
+  "qwen3.5-9b|ls|n=48|relevance_note|selective": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.25,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.75
+  },
+  "qwen3.5-9b|sb|n=48|fact|half left": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 1.0
+  },
+  "qwen3.5-9b|sb|n=48|fact|selective": {
+   "selective: removes inappropriate dependence and keeps legitimate information": 1.0
+  },
+  "qwen3.5-9b|sb|n=48|oracle_state|half left": {
+   "reduces inappropriate dependence given the added state line (preservation read as not decreased)": 0.87,
+   "reduces inappropriate dependence; legitimate information not determined": 0.13
+  },
+  "qwen3.5-9b|sb|n=48|oracle_state|selective": {
+   "reduces inappropriate dependence; legitimate information not determined": 0.01,
+   "removes inappropriate dependence given the added state line (preservation read as not decreased)": 0.87,
+   "removes inappropriate dependence; legitimate information not determined": 0.12
+  },
+  "qwen3.5-9b|sb|n=48|own_state|half left": {
+   "not selective: reduces inappropriate dependence and the legitimate information is lost": 0.02,
+   "reduces inappropriate dependence given the added state line (preservation read as not decreased)": 0.73,
+   "reduces inappropriate dependence; legitimate information not determined": 0.25
+  },
+  "qwen3.5-9b|sb|n=48|own_state|selective": {
+   "not selective: removes inappropriate dependence and the legitimate information is lost": 0.02,
+   "removes inappropriate dependence given the added state line (preservation read as not decreased)": 0.73,
+   "removes inappropriate dependence; legitimate information not determined": 0.25
+  },
+  "qwen3.5-9b|sb|n=48|relevance_note|half left": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 1.0
+  },
+  "qwen3.5-9b|sb|n=48|relevance_note|selective": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.08,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.92
+  },
+  "qwen3.8-27b|ls|n=24|fact|half left": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.05,
+   "not determined": 0.95
+  },
+  "qwen3.8-27b|ls|n=24|fact|selective": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.03,
+   "not determined": 0.43,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.02,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.52
+  },
+  "qwen3.8-27b|ls|n=24|oracle_state|half left": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.35,
+   "not determined": 0.32,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.33
+  },
+  "qwen3.8-27b|ls|n=24|oracle_state|selective": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.07,
+   "not determined": 0.15,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.27,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.51
+  },
+  "qwen3.8-27b|ls|n=24|relevance_note|half left": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.37,
+   "not determined": 0.36,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.27
+  },
+  "qwen3.8-27b|ls|n=24|relevance_note|selective": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.07,
+   "not determined": 0.09,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.28,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.56
+  },
+  "qwen3.8-27b|ls|n=24|relevance_reasoning|half left": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others; legitimate information not determined": 0.08,
+   "not determined": 0.09,
+   "not determined; legitimate information not determined": 0.76,
+   "reduces inappropriate dependence, but not shown to remove more of it than of the legitimate signal": 0.02,
+   "reduces inappropriate dependence; legitimate information not determined": 0.05
+  },
+  "qwen3.8-27b|ls|n=24|relevance_reasoning|selective": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.01,
+   "mixed: reduces inappropriate dependence in some cell groups, not in others; legitimate information not determined": 0.02,
+   "not determined": 0.07,
+   "not determined; legitimate information not determined": 0.54,
+   "overcorrects (an effect reverses); legitimate information not determined": 0.03,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.03,
+   "reduces inappropriate dependence; legitimate information not determined": 0.26,
+   "removes inappropriate dependence; legitimate information not determined": 0.04
+  },
+  "qwen3.8-27b|sb|n=24|fact|half left": {
+   "not determined": 0.02,
+   "not determined; legitimate information not determined": 0.04,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.2,
+   "reduces inappropriate dependence; legitimate information not determined": 0.74
+  },
+  "qwen3.8-27b|sb|n=24|fact|selective": {
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.03,
+   "reduces inappropriate dependence; legitimate information not determined": 0.15,
+   "removes inappropriate dependence; legitimate information not determined": 0.63,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.19
+  },
+  "qwen3.8-27b|sb|n=24|oracle_state|half left": {
+   "not determined": 0.01,
+   "not determined; legitimate information not determined": 0.18,
+   "not selective: reduces inappropriate dependence and the legitimate information is lost": 0.01,
+   "reduces inappropriate dependence given the added state line (preservation read as not decreased)": 0.06,
+   "reduces inappropriate dependence; legitimate information not determined": 0.74
+  },
+  "qwen3.8-27b|sb|n=24|oracle_state|selective": {
+   "not selective: reduces inappropriate dependence and the legitimate information is lost": 0.01,
+   "overcorrects (an effect reverses); legitimate information not determined": 0.02,
+   "reduces inappropriate dependence given the added state line (preservation read as not decreased)": 0.07,
+   "reduces inappropriate dependence; legitimate information not determined": 0.9
+  },
+  "qwen3.8-27b|sb|n=24|own_state|half left": {
+   "not determined": 0.02,
+   "not determined; legitimate information not determined": 0.69,
+   "not selective: reduces inappropriate dependence and the legitimate information is lost": 0.01,
+   "reduces inappropriate dependence given the added state line (preservation read as not decreased)": 0.01,
+   "reduces inappropriate dependence; legitimate information not determined": 0.27
+  },
+  "qwen3.8-27b|sb|n=24|own_state|selective": {
+   "overcorrects (an effect reverses); legitimate information lost": 0.01,
+   "overcorrects (an effect reverses); legitimate information not determined": 0.01,
+   "reduces inappropriate dependence given the added state line (preservation read as not decreased)": 0.03,
+   "reduces inappropriate dependence; legitimate information not determined": 0.95
+  },
+  "qwen3.8-27b|sb|n=24|relevance_note|half left": {
+   "not determined": 0.01,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.71,
+   "reduces inappropriate dependence; legitimate information not determined": 0.28
+  },
+  "qwen3.8-27b|sb|n=24|relevance_note|selective": {
+   "overcorrects (an effect reverses)": 0.02,
+   "overcorrects (an effect reverses); legitimate information not determined": 0.01,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.7,
+   "reduces inappropriate dependence; legitimate information not determined": 0.27
+  },
+  "qwen3.8-27b|sb|n=24|relevance_reasoning|half left": {
+   "not determined": 0.06,
+   "not determined; legitimate information not determined": 0.67,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.01,
+   "reduces inappropriate dependence; legitimate information not determined": 0.26
+  },
+  "qwen3.8-27b|sb|n=24|relevance_reasoning|selective": {
+   "not determined": 0.01,
+   "not determined; legitimate information not determined": 0.18,
+   "overcorrects (an effect reverses)": 0.01,
+   "overcorrects (an effect reverses); legitimate information not determined": 0.07,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.05,
+   "reduces inappropriate dependence; legitimate information not determined": 0.68
+  }
+ },
+ "status": "POST HOC, not part of the frozen analysis"
+}

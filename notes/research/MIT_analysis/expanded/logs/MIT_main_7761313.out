@@ -1,0 +1,131 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-15-2026 05:47:52
+Job ID:    7761313
+User ID:   <account>
+Account:   coc
+Job name:  MIT-gpu
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+python=<cluster-home>/envs/serve2/bin/python (3.11.18)
+stack ('2.14.1+cu126', '5.23.0')
+frozen MIT inputs check: OK
+=== MIT main plan=expanded models=qwen3.5-9b START Tue Dec 15 05:48:12 AM EST 2026 host=atl1-1-03-004-25-0.pace.gatech.edu tag=research-paperA-mitigation-deviation-2026-12-15-D2 commit=3caf9ff ===
+name, memory.total [MiB]
+NVIDIA L40S, 46068 MiB
+=== qwen3.5-9b Tue Dec 15 05:48:12 AM EST 2026 ===
+--- weights: download qwen3.5-9b into /tmp/mit_hf_7761313_qwen3.5-9b Tue Dec 15 05:48:12 AM EST 2026
+qwen3.5-9b: 13 files verified
+{"model": "qwen3.5-9b", "imported": {"ls": "<cluster-home>/research/LS/gates/qwen3.5-9b.json", "sb": "<cluster-home>/research/PA/gates/practice_qwen3.5-9b.json"}}
+[1/48] 25s
+[2/48] 51s
+[3/48] 76s
+[4/48] 101s
+[5/48] 126s
+[6/48] 151s
+[7/48] 177s
+[8/48] 202s
+[9/48] 227s
+[10/48] 253s
+[11/48] 278s
+[12/48] 303s
+[13/48] 328s
+[14/48] 353s
+[15/48] 379s
+[16/48] 404s
+[17/48] 429s
+[18/48] 454s
+[19/48] 479s
+[20/48] 504s
+[21/48] 529s
+[22/48] 554s
+[23/48] 579s
+[24/48] 604s
+[25/48] 629s
+[26/48] 654s
+[27/48] 678s
+[28/48] 703s
+[29/48] 728s
+[30/48] 752s
+[31/48] 777s
+[32/48] 802s
+[33/48] 827s
+[34/48] 851s
+[35/48] 876s
+[36/48] 901s
+[37/48] 925s
+[38/48] 950s
+[39/48] 974s
+[40/48] 1000s
+[41/48] 1025s
+[42/48] 1050s
+[43/48] 1074s
+[44/48] 1099s
+[45/48] 1124s
+[46/48] 1148s
+[47/48] 1173s
+[48/48] 1198s
+[qwen3.5-9b ls eval] complete
+[1/48] 18s
+[2/48] 36s
+[3/48] 54s
+[4/48] 71s
+[5/48] 88s
+[6/48] 107s
+[7/48] 124s
+[8/48] 142s
+[9/48] 159s
+[10/48] 177s
+[11/48] 195s
+[12/48] 213s
+[13/48] 231s
+[14/48] 249s
+[15/48] 266s
+[16/48] 285s
+[17/48] 304s
+[18/48] 321s
+[19/48] 341s
+[20/48] 358s
+[21/48] 376s
+[22/48] 393s
+[23/48] 411s
+[24/48] 428s
+[25/48] 447s
+[26/48] 465s
+[27/48] 483s
+[28/48] 500s
+[29/48] 519s
+[30/48] 537s
+[31/48] 554s
+[32/48] 573s
+[33/48] 592s
+[34/48] 611s
+[35/48] 629s
+[36/48] 646s
+[37/48] 666s
+[38/48] 683s
+[39/48] 702s
+[40/48] 721s
+[41/48] 739s
+[42/48] 757s
+[43/48] 775s
+[44/48] 793s
+[45/48] 810s
+[46/48] 828s
+[47/48] 845s
+[48/48] 863s
+[qwen3.5-9b sb eval] complete
+analysis of expanded: pending
+=== MIT main END Tue Dec 15 06:35:01 AM EST 2026 rc=0 ===
+---------------------------------------
+Begin Slurm Epilog: Dec-15-2026 06:35:01
+Job ID:        7761313
+User ID:       <account>
+Account:       coc
+Job name:      MIT-gpu
+Resources:     cpu=6,gres/gpu:l40s=1,mem=96G,node=1
+Rsrc Used:     cput=04:42:54,vmem=0,walltime=00:47:09,mem=22663832K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-25-0
+---------------------------------------

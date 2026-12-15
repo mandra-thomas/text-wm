@@ -8,7 +8,9 @@ to read it alone.
 
 **Scope.** The preferred plan has four models. Two are new here: Mistral-7B-Instruct-v0.3 and OLMo-2-7B-Instruct, on the 96 house
 items. Qwen3-8B on TextWorld grows from 64 to 96 worlds. The house items of Qwen3-8B and Llama-3.1-8B are the same runs as in the
-minimal plan. A larger plan with stronger models has been submitted; nothing from it was read or used here.
+minimal plan. A larger plan with stronger models has been submitted; nothing from it was read or used here. It is now reported
+in `MIT_results_expanded_2026-12-15.md`; its section 5.2 rechecks the power figure used in section 5 here, and its section 8.7 says which cross-model
+statements here do not extend to the new models (pointer added after that plan finished; no reading here changes).
 
 **Status of the statements.** Sections 3 to 6 report the frozen analysis with its labels as printed; numbers in them that are not
 frozen outputs are marked post hoc. Section 7 scores the hashed predictions. Section 8 is **post hoc**: no tests, no multiplicity
@@ -758,3 +760,7 @@ have not been reviewed again.
 
 For the minimal note, 16 of its 18 earlier findings were judged resolved and 2 resolved in part, with 1 new major and 6 minor findings (B1 to B7). The corrections are
 listed in section 11 of that note.
+
+**Correction logged after the expanded plan (post hoc, no reading changes).** This note says that a truly selective presentation would be labelled "selective" in at most 3% of runs at the 0.10 margin, so that a missing label proves little. That figure was simulated for a presentation in which the
+model writes a text. With each model's observed noise, presentations that add fixed text can earn the label far more often. On the house items this concerns OLMo-2-7B's facts line (100% of simulated runs), Llama-3.1-8B's relevance instruction (79%) and correct state line (43%), and Mistral-7B's facts line (68%). For these the missing "selective" label is
+informative, which strengthens the negative result. See section 5.2 of `MIT_results_expanded_2026-12-15.md`.

@@ -1,0 +1,97 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-15-2026 07:48:39
+Job ID:    7761316
+User ID:   <account>
+Account:   coc
+Job name:  MIT-gpu
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+python=<cluster-home>/envs/serve2/bin/python (3.11.18)
+stack ('2.14.1+cu126', '5.23.0')
+frozen MIT inputs check: OK
+=== MIT main plan=expanded models=gemma4-31b-it START Tue Dec 15 07:48:53 AM EST 2026 host=atl1-1-03-013-3-0.pace.gatech.edu tag=research-paperA-mitigation-deviation-2026-12-15-D2 commit=3caf9ff ===
+name, memory.total [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB
+=== gemma4-31b-it Tue Dec 15 07:48:53 AM EST 2026 ===
+--- weights: download gemma4-31b-it into /tmp/mit_hf_7761316_gemma4-31b-it Tue Dec 15 07:48:53 AM EST 2026
+gemma4-31b-it: 9 files verified
+{"model": "gemma4-31b-it", "imported": {"ls": "<cluster-home>/research/LS/gates/gemma4-31b-it.json"}}
+[gemma4-31b-it practice] 500/4416 in 93s
+[gemma4-31b-it practice] 1000/4416 in 180s
+[gemma4-31b-it practice] 1500/4416 in 269s
+[gemma4-31b-it practice] 2000/4416 in 357s
+[gemma4-31b-it practice] 2500/4416 in 449s
+[gemma4-31b-it practice] 3000/4416 in 540s
+[gemma4-31b-it practice] 3500/4416 in 629s
+[gemma4-31b-it practice] 4000/4416 in 719s
+[gemma4-31b-it practice] complete: 4416 units
+{
+ "pass_s1": true,
+ "pass_s2": true,
+ "problems": []
+}
+[1/24] 65s
+[2/24] 129s
+[3/24] 193s
+[4/24] 258s
+[5/24] 322s
+[6/24] 387s
+[7/24] 451s
+[8/24] 516s
+[9/24] 582s
+[10/24] 649s
+[11/24] 714s
+[12/24] 777s
+[13/24] 842s
+[14/24] 907s
+[15/24] 970s
+[16/24] 1034s
+[17/24] 1099s
+[18/24] 1163s
+[19/24] 1227s
+[20/24] 1291s
+[21/24] 1356s
+[22/24] 1419s
+[23/24] 1483s
+[24/24] 1548s
+[gemma4-31b-it ls eval] complete
+[1/24] 31s
+[2/24] 61s
+[3/24] 91s
+[4/24] 122s
+[5/24] 151s
+[6/24] 185s
+[7/24] 214s
+[8/24] 245s
+[9/24] 275s
+[10/24] 307s
+[11/24] 337s
+[12/24] 368s
+[13/24] 399s
+[14/24] 431s
+[15/24] 460s
+[16/24] 493s
+[17/24] 526s
+[18/24] 557s
+[19/24] 591s
+[20/24] 622s
+[21/24] 652s
+[22/24] 683s
+[23/24] 713s
+[24/24] 742s
+[gemma4-31b-it sb eval] complete
+analysis of expanded: final
+=== MIT main END Tue Dec 15 08:49:27 AM EST 2026 rc=0 ===
+---------------------------------------
+Begin Slurm Epilog: Dec-15-2026 08:49:27
+Job ID:        7761316
+User ID:       <account>
+Account:       coc
+Job name:      MIT-gpu
+Resources:     cpu=6,gres/gpu:h100=1,mem=128G,node=1
+Rsrc Used:     cput=06:04:48,vmem=0,walltime=01:00:48,mem=63501356K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-013-3-0
+---------------------------------------

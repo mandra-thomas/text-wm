@@ -880,7 +880,9 @@ adjusted to the minimal results. Llama-3.1-8B's TextWorld part stays withheld in
 practice gate applies.
 
 This note was written before the preferred analysis existed, and no rule may be changed in the light of it. The preferred
-analysis is reported in a separate note, `MIT_results_preferred_2026-12-15.md` (pointer added after that plan finished).
+analysis is reported in a separate note, `MIT_results_preferred_2026-12-15.md` (pointer added after that plan finished). The expanded plan
+(Qwen3.5-9B, Qwen3.8-27B, Gemma-4-31B) is reported in `MIT_results_expanded_2026-12-15.md` (pointer added after that plan finished; no reading here
+changes).
 
 ## 11. Independent review
 
@@ -920,3 +922,7 @@ minor new points. No frozen number or reading was affected.
 | B5 (minor) accuracy table not flagged | Sentence added above the table |
 | B6 (minor) headline and the design's power table | Added to the short answer |
 | B7 (minor) overtaken text | Short answer, section 10 and this section updated |
+
+**Correction logged after the expanded plan (post hoc, no reading changes).** This note says that a truly selective presentation would be labelled "selective" in at most 3% of runs at the 0.10 margin, so that a missing label proves little. That figure was simulated for a presentation in which the
+model writes a text. With each model's observed noise, presentations that add fixed text can earn the label far more often. On the house items this concerns Llama-3.1-8B's relevance instruction (79% of simulated runs) and correct state line (43%). For these the missing "selective" label is
+informative, which strengthens the negative result. See section 5.2 of `MIT_results_expanded_2026-12-15.md`.

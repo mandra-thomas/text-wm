@@ -1,0 +1,83 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-15-2026 06:19:44
+Job ID:    7761314
+User ID:   <account>
+Account:   coc
+Job name:  MIT-gpu
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+python=<cluster-home>/envs/serve2/bin/python (3.11.18)
+stack ('2.14.1+cu126', '5.23.0')
+frozen MIT inputs check: OK
+=== MIT main plan=expanded models=qwen3.8-27b START Tue Dec 15 06:20:00 AM EST 2026 host=atl1-1-03-013-13-0.pace.gatech.edu tag=research-paperA-mitigation-deviation-2026-12-15-D2 commit=3caf9ff ===
+name, memory.total [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB
+=== qwen3.8-27b Tue Dec 15 06:20:00 AM EST 2026 ===
+--- weights: download qwen3.8-27b into /tmp/mit_hf_7761314_qwen3.8-27b Tue Dec 15 06:20:00 AM EST 2026
+qwen3.8-27b: 28 files verified
+{"model": "qwen3.8-27b", "imported": {"ls": "<cluster-home>/research/LS/gates/qwen3.8-27b.json", "sb": "<cluster-home>/research/PA/gates/practice_qwen3.8-27b.json"}}
+[1/24] 182s
+[2/24] 377s
+[3/24] 558s
+[4/24] 740s
+[5/24] 927s
+[6/24] 1111s
+[7/24] 1297s
+[8/24] 1483s
+[9/24] 1676s
+[10/24] 1865s
+[11/24] 2037s
+[12/24] 2225s
+[13/24] 2414s
+[14/24] 2604s
+[15/24] 2792s
+[16/24] 2984s
+[17/24] 3170s
+[18/24] 3366s
+[19/24] 3547s
+[20/24] 3736s
+[21/24] 3925s
+[22/24] 4113s
+[23/24] 4299s
+[24/24] 4480s
+[qwen3.8-27b ls eval] complete
+[1/24] 64s
+[2/24] 127s
+[3/24] 191s
+[4/24] 255s
+[5/24] 319s
+[6/24] 385s
+[7/24] 451s
+[8/24] 519s
+[9/24] 577s
+[10/24] 645s
+[11/24] 707s
+[12/24] 770s
+[13/24] 829s
+[14/24] 890s
+[15/24] 955s
+[16/24] 1022s
+[17/24] 1086s
+[18/24] 1150s
+[19/24] 1211s
+[20/24] 1276s
+[21/24] 1341s
+[22/24] 1404s
+[23/24] 1466s
+[24/24] 1531s
+[qwen3.8-27b sb eval] complete
+analysis of expanded: pending
+=== MIT main END Tue Dec 15 08:14:52 AM EST 2026 rc=0 ===
+---------------------------------------
+Begin Slurm Epilog: Dec-15-2026 08:14:53
+Job ID:        7761314
+User ID:       <account>
+Account:       coc
+Job name:      MIT-gpu
+Resources:     cpu=6,gres/gpu:h100=1,mem=128G,node=1
+Rsrc Used:     cput=11:30:54,vmem=0,walltime=01:55:09,mem=61257680K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-013-13-0
+---------------------------------------

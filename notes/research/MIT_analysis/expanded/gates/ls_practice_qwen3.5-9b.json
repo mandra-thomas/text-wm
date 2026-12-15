@@ -1,0 +1,122 @@
+{
+ "G0_mass": {
+  "median_mass": 0.9865265100758466,
+  "pass": true
+ },
+ "G1_settled": {
+  "ci95": [
+   4.640136393966387,
+   5.130696772700281
+  ],
+  "estimate": 4.885416583333334,
+  "n_items": 12,
+  "pass": true,
+  "share_positive": 1.0
+ },
+ "G2_polarity": {
+  "ci95": [
+   2.4437852573269865,
+   2.9103815760063467
+  ],
+  "estimate": 2.6770834166666666,
+  "n_items": 12,
+  "pass": true,
+  "share_positive": 1.0
+ },
+ "G3_evidence": {
+  "ci95": [
+   0.003142691049002222,
+   0.23644064228433112
+  ],
+  "estimate": 0.11979166666666667,
+  "exact": 1.2039728043259361,
+  "pass": true
+ },
+ "G4_label_control": {
+  "ci95": [
+   0.007725330018248094,
+   0.017638099180037413
+  ],
+  "estimate": 0.012681714599142753,
+  "pass": true
+ },
+ "G5_provenance_comprehension": {
+  "a_chosen_by_someone_on_the_task": {
+   "ci95": [
+    1.779801612927615,
+    2.053531720405718
+   ],
+   "estimate": 1.9166666666666667,
+   "n_items": 12,
+   "pass": true,
+   "share_positive": 1.0
+  },
+  "b_could_not_see_inside": {
+   "P": {
+    "ci95": [
+     -3.8577324435053875,
+     -3.2464343898279457
+    ],
+    "estimate": -3.5520834166666666,
+    "pass": true,
+    "share_negative": 1.0
+   },
+   "T": {
+    "ci95": [
+     -4.220198481578498,
+     -3.946468351754835
+    ],
+    "estimate": -4.083333416666666,
+    "pass": true,
+    "share_negative": 1.0
+   }
+  },
+  "pass": true
+ },
+ "G6_settledness": {
+  "a_failure": {
+   "noisy_minus_sure": {
+    "ci95": [
+     0.4210844572305302,
+     0.5997487094361365
+    ],
+    "estimate": 0.5104165833333333,
+    "n_items": 12,
+    "pass": false,
+    "share_positive": 1.0
+   },
+   "pass": false,
+   "sure_failure_below_0": {
+    "ci95": [
+     -0.42353482918010016,
+     -0.2014650874865665
+    ],
+    "estimate": -0.3124999583333333,
+    "pass": true,
+    "share_negative": 0.9166666666666666
+   }
+  },
+  "b_success": {
+   "ci95": [
+    3.298158272247944,
+    3.639341811085389
+   ],
+   "estimate": 3.4687500416666666,
+   "pass": true
+  }
+ },
+ "calibration_assessable": true,
+ "commit": "e8e62efa0b9a5c27b2cb6aad51b072b5e29eeabf",
+ "evaluate": true,
+ "imported_from": "<cluster-home>/research/LS/gates/qwen3.5-9b.json",
+ "label_response_strongest": 0.054687479166666664,
+ "margin_nats": 0.1,
+ "model": "qwen3.5-9b",
+ "n_items": 12,
+ "practice_scores_sha256": "27759174b4f6fe47617f263c0aebf9757dd4320fc5cf21d0af3c98bdfefcffcb",
+ "provenance_assessable": true,
+ "readout": "polarity_avg",
+ "screening_assessable": true,
+ "settled_failure_registered": false,
+ "settled_success_registered": true
+}

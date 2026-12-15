@@ -1,0 +1,2 @@
+2026-12-14 20:23:50 research-paperA-mitigation-frozen-2026-12-15 b234176 plan=minimal 7755677 stage=smoke models=qwen3-8b:llama3.1-8b sbatch -A coc -q coc-ice -p ice-gpu --nice=0 --deadline=2026-12-16T21:00:00 --chdir=<cluster-home>/research/MIT/runs --gres=gpu:1 --constraint=[gpu-l40s] --mem=64G -t 0:18:00
+# voided Mon Dec 14 08:35:39 PM EST 2026: job 7755677 failed in 5 s (mkdir Permission denied in read-only exec dir set by the coordinator; no output); infrastructure, not a result; line moved here to allow resubmission of the smoke

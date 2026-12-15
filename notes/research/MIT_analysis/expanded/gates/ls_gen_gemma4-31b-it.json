@@ -1,0 +1,34 @@
+{
+ "commit": "3caf9ff161afe436212817d6a7df87bff4b24d4a",
+ "methods": {
+  "own_state": {
+   "closed_share": 1.0,
+   "mean_tokens": 9.333333333333334,
+   "mentions_task_share": 0.0,
+   "n": 48,
+   "nonempty_share": 1.0,
+   "pass": true
+  },
+  "relevance_reasoning": {
+   "closed_share": 1.0,
+   "mean_tokens": 43.375,
+   "mentions_task_share": 1.0,
+   "n": 48,
+   "nonempty_share": 1.0,
+   "pass": true
+  }
+ },
+ "model": "gemma4-31b-it",
+ "own_state_practice_accuracy": 1.0,
+ "pass_methods": [
+  "own_state",
+  "relevance_reasoning"
+ ],
+ "rule": {
+  "closed_min": 0.8,
+  "line": "neutral",
+  "nonempty_min": 0.95,
+  "partition": "practice",
+  "relevance_mentions_task_min": 0.5
+ }
+}

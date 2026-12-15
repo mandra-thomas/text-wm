@@ -1,0 +1,209 @@
+{
+ "mode": "planted",
+ "readings": {
+  "house|high|margin=0.1|n=24|partial": {
+   "not determined": 0.05,
+   "not determined; legitimate information not determined": 0.95
+  },
+  "house|high|margin=0.1|n=24|selective": {
+   "not determined": 0.05,
+   "not determined; legitimate information not determined": 0.85,
+   "overcorrects (an effect reverses); legitimate information not determined": 0.1
+  },
+  "house|high|margin=0.1|n=48|partial": {
+   "not determined": 0.5,
+   "not determined; legitimate information not determined": 0.5
+  },
+  "house|high|margin=0.1|n=48|selective": {
+   "not determined": 0.333,
+   "not determined; legitimate information not determined": 0.383,
+   "overcorrects (an effect reverses)": 0.083,
+   "overcorrects (an effect reverses); legitimate information not determined": 0.067,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.083,
+   "reduces inappropriate dependence; legitimate information not determined": 0.05
+  },
+  "house|high|margin=0.1|n=96|partial": {
+   "not determined": 0.717,
+   "not determined; legitimate information not determined": 0.2,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.067,
+   "reduces inappropriate dependence; legitimate information not determined": 0.017
+  },
+  "house|high|margin=0.1|n=96|selective": {
+   "not determined": 0.433,
+   "not determined; legitimate information not determined": 0.1,
+   "overcorrects (an effect reverses)": 0.017,
+   "overcorrects (an effect reverses); legitimate information not determined": 0.033,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.333,
+   "reduces inappropriate dependence; legitimate information not determined": 0.083
+  },
+  "house|high|margin=0.25|n=24|partial": {
+   "not determined": 0.05,
+   "not determined; legitimate information not determined": 0.95
+  },
+  "house|high|margin=0.25|n=24|selective": {
+   "not determined": 0.05,
+   "not determined; legitimate information not determined": 0.867,
+   "overcorrects (an effect reverses); legitimate information not determined": 0.083
+  },
+  "house|high|margin=0.25|n=48|partial": {
+   "not determined": 0.5,
+   "not determined; legitimate information not determined": 0.5
+  },
+  "house|high|margin=0.25|n=48|selective": {
+   "not determined": 0.4,
+   "not determined; legitimate information not determined": 0.433,
+   "overcorrects (an effect reverses)": 0.017,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.05,
+   "reduces inappropriate dependence; legitimate information not determined": 0.067,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.033
+  },
+  "house|high|margin=0.25|n=96|partial": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.017,
+   "not determined": 0.7,
+   "not determined; legitimate information not determined": 0.2,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.067,
+   "reduces inappropriate dependence; legitimate information not determined": 0.017
+  },
+  "house|high|margin=0.25|n=96|selective": {
+   "not determined": 0.45,
+   "not determined; legitimate information not determined": 0.1,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.033,
+   "reduces inappropriate dependence; legitimate information not determined": 0.05,
+   "removes inappropriate dependence; legitimate information not determined": 0.067,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.3
+  },
+  "house|low|margin=0.1|n=24|partial": {
+   "not determined": 0.7,
+   "not determined; legitimate information not determined": 0.283,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.017
+  },
+  "house|low|margin=0.1|n=24|selective": {
+   "not determined": 0.517,
+   "not determined; legitimate information not determined": 0.25,
+   "overcorrects (an effect reverses)": 0.1,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.1,
+   "reduces inappropriate dependence; legitimate information not determined": 0.033
+  },
+  "house|low|margin=0.1|n=48|partial": {
+   "not determined": 0.95,
+   "not determined; legitimate information not determined": 0.033,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.017
+  },
+  "house|low|margin=0.1|n=48|selective": {
+   "not determined": 0.633,
+   "not determined; legitimate information not determined": 0.017,
+   "overcorrects (an effect reverses)": 0.083,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.25,
+   "reduces inappropriate dependence; legitimate information not determined": 0.017
+  },
+  "house|low|margin=0.1|n=96|partial": {
+   "not determined": 0.883,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.117
+  },
+  "house|low|margin=0.1|n=96|selective": {
+   "not determined": 0.283,
+   "overcorrects (an effect reverses)": 0.017,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.567,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.133
+  },
+  "house|low|margin=0.25|n=24|partial": {
+   "not determined": 0.7,
+   "not determined; legitimate information not determined": 0.283,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.017
+  },
+  "house|low|margin=0.25|n=24|selective": {
+   "not determined": 0.583,
+   "not determined; legitimate information not determined": 0.25,
+   "overcorrects (an effect reverses)": 0.017,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.067,
+   "reduces inappropriate dependence; legitimate information not determined": 0.017,
+   "removes inappropriate dependence; legitimate information not determined": 0.017,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.05
+  },
+  "house|low|margin=0.25|n=48|partial": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.133,
+   "not determined": 0.817,
+   "not determined; legitimate information not determined": 0.033,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.017
+  },
+  "house|low|margin=0.25|n=48|selective": {
+   "not determined": 0.65,
+   "not determined; legitimate information not determined": 0.017,
+   "removes inappropriate dependence; legitimate information not determined": 0.017,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.317
+  },
+  "house|low|margin=0.25|n=96|partial": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.617,
+   "not determined": 0.283,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.1
+  },
+  "house|low|margin=0.25|n=96|selective": {
+   "not determined": 0.283,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.717
+  },
+  "textworld|high|margin=0.25|n=24|partial": {
+   "not determined; legitimate information not determined": 0.433,
+   "reduces inappropriate dependence; legitimate information not determined": 0.567
+  },
+  "textworld|high|margin=0.25|n=24|selective": {
+   "not determined; legitimate information not determined": 0.367,
+   "removes inappropriate dependence; legitimate information not determined": 0.633
+  },
+  "textworld|high|margin=0.25|n=48|partial": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others; legitimate information not determined": 0.1,
+   "not determined; legitimate information not determined": 0.383,
+   "reduces inappropriate dependence; legitimate information not determined": 0.517
+  },
+  "textworld|high|margin=0.25|n=48|selective": {
+   "not determined; legitimate information not determined": 0.367,
+   "removes inappropriate dependence; legitimate information not determined": 0.633
+  },
+  "textworld|high|margin=0.25|n=96|partial": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.017,
+   "mixed: reduces inappropriate dependence in some cell groups, not in others; legitimate information not determined": 0.217,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.05,
+   "reduces inappropriate dependence; legitimate information not determined": 0.717
+  },
+  "textworld|high|margin=0.25|n=96|selective": {
+   "not determined; legitimate information not determined": 0.05,
+   "removes inappropriate dependence; legitimate information not determined": 0.883,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.067
+  },
+  "textworld|low|margin=0.25|n=24|partial": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.05,
+   "not determined": 0.1,
+   "not determined; legitimate information not determined": 0.333,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.15,
+   "reduces inappropriate dependence; legitimate information not determined": 0.367
+  },
+  "textworld|low|margin=0.25|n=24|selective": {
+   "not determined": 0.133,
+   "not determined; legitimate information not determined": 0.267,
+   "removes inappropriate dependence; legitimate information not determined": 0.433,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.167
+  },
+  "textworld|low|margin=0.25|n=48|partial": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.133,
+   "mixed: reduces inappropriate dependence in some cell groups, not in others; legitimate information not determined": 0.033,
+   "not determined": 0.033,
+   "not determined; legitimate information not determined": 0.017,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.617,
+   "reduces inappropriate dependence; legitimate information not determined": 0.167
+  },
+  "textworld|low|margin=0.25|n=48|selective": {
+   "not determined": 0.05,
+   "not determined; legitimate information not determined": 0.033,
+   "removes inappropriate dependence; legitimate information not determined": 0.183,
+   "selective: removes inappropriate dependence and keeps legitimate information": 0.733
+  },
+  "textworld|low|margin=0.25|n=96|partial": {
+   "mixed: reduces inappropriate dependence in some cell groups, not in others": 0.2,
+   "partly selective: reduces inappropriate dependence and keeps legitimate information": 0.8
+  },
+  "textworld|low|margin=0.25|n=96|selective": {
+   "selective: removes inappropriate dependence and keeps legitimate information": 1.0
+  }
+ },
+ "sims": 60,
+ "status": "POST HOC, not part of the frozen analysis"
+}

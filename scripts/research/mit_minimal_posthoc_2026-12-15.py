@@ -55,9 +55,9 @@ def flips(a, b):
             "yes_to_no_when_A_named": float(np.mean((a <= 0) & (b > 0))), "n_pairs": int(a.size)}
 
 
-def ls(root: Path, model: str, met: dict) -> dict:
+def ls(root: Path, model: str, met: dict, n: int = 96) -> dict:
     recs = read_jsonl(root / "eval/ls" / model / "scores.jsonl")
-    assert len(recs) == 96
+    assert len(recs) == n
     pol = json.loads((root / "ls/gates" / f"{model}.json").read_text())["readout"] == "polarity_avg"
     methods = [m for m in M.METHODS if m in recs[0]["methods"]]
     out = {"methods": {}}

@@ -1,0 +1,36 @@
+{
+ "other_jobs_running": [
+  "7761316"
+ ],
+ "plan": "expanded",
+ "states": {
+  "gemma4-31b-it": {
+   "ls": "unfinished",
+   "sb": "unfinished"
+  },
+  "llama3.1-8b": {
+   "ls": "done",
+   "sb": "not released (practice gate)"
+  },
+  "mistral-7b-v0.3": {
+   "ls": "done",
+   "sb": "not released (practice gate)"
+  },
+  "olmo2-7b-instruct": {
+   "ls": "done",
+   "sb": "not released (practice gate)"
+  },
+  "qwen3-8b": {
+   "ls": "done",
+   "sb": "done"
+  },
+  "qwen3.5-9b": {
+   "ls": "done",
+   "sb": "done"
+  },
+  "qwen3.8-27b": {
+   "ls": "done",
+   "sb": "done"
+  }
+ }
+}

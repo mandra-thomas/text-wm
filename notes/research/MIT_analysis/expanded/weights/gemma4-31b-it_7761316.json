@@ -1,0 +1,61 @@
+{
+ "disk": {
+  "free_bytes": 11325209137152,
+  "manifest_total_bytes": 62578656403,
+  "needed_bytes": 68836522044,
+  "ok": true
+ },
+ "hf_id": "google/gemma-4-31B-it",
+ "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+ "verify": {
+  "files": {
+   "chat_template.jinja": {
+    "git_sha1": "4741bf6e4132ba23a5537f9d6e74e9a6d613d7cd",
+    "size": 18683
+   },
+   "config.json": {
+    "git_sha1": "5f291aa9973fbb38982f9bade924989edc7b895d",
+    "size": 4621
+   },
+   "generation_config.json": {
+    "git_sha1": "e605bb4523b1462ea9d9a3810b9e3ecf7ab7b1f6",
+    "size": 208
+   },
+   "model-00001-of-00002.safetensors": {
+    "sha256": "eeef8791537bc04f110967c513149e037d2a9ae97d49add7291ebfa62806bbfa",
+    "size": 49784788364
+   },
+   "model-00002-of-00002.safetensors": {
+    "sha256": "018912220f559f7025d60333e0996183cd538aa77ad6f4988a89ce47be681f10",
+    "size": 12761549884
+   },
+   "model.safetensors.index.json": {
+    "git_sha1": "17fcef4a0ceb639c8ad4e2f7719f70aaff7de63b",
+    "size": 120246
+   },
+   "processor_config.json": {
+    "git_sha1": "5465974d23e1eca2c46c2809b26c997946ce0d90",
+    "size": 1689
+   },
+   "tokenizer.json": {
+    "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+    "size": 32169626
+   },
+   "tokenizer_config.json": {
+    "git_sha1": "6068e357379d36f823c377e30efb101fa2c67fe4",
+    "size": 3082
+   }
+  },
+  "manifest": {
+   "hf_id": "google/gemma-4-31B-it",
+   "n_files": 9,
+   "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+   "total_bytes": 62578656403
+  },
+  "n_files": 9,
+  "n_problems": 0,
+  "ok": true,
+  "problems": [],
+  "total_bytes": 62578656403
+ }
+}
