@@ -25,11 +25,13 @@ generator.
   the coupling between the player's choice and the hidden outcome, with slope 0.896 (95% CI 0.872 to 0.921) against the
   exact excess; under the anti-informed coupling it reverses (−1.86 nats against an exact −1.95); with no coupling it
   is absent (+0.02, "no difference"). On settled failed retries, spread to settled outcomes was not supported and no
-  reversal was found (the T5 interval sits at the margin; see the DR3x qualification in that note).
+  reversal was found (the T5 interval sits at the margin; see the DR3x qualification in that note). On the same backbone, FAM
+  (`FAM_results.md`, B's privileged data instead of DR3's graded coupling) did find spread to settled failed retries:
+  privileged minus replay +0.92 nats (+0.66 to +1.19).
 - B2 (OLMo-2-1B, LoRA; `B2_results.md`, confirmatory): training on a privileged player's episodes carried a goal effect
   into settled failed retries: privileged minus replay +2.31 nats (+1.76 to +2.86), privileged minus same-information
-  +2.26 (+1.67 to +2.85). B (OLMo-2-1B): privileged minus randomized-goal on uncertain probes +1.43 and +1.57 nats in
-  the two worlds; the privileged arm learned about two thirds of the exact excess.
+  +2.26 (+1.67 to +2.85). B (OLMo-2-1B): privileged minus replay on uncertain probes +1.43 and +1.57 nats in
+  the two worlds (LR9 and LR1); the privileged arm learned about two thirds of the exact excess.
 - DR (a Transformer trained from scratch): slope 0.86 and a full reversal, the same pattern without pretraining.
 
 **The theory accounts for the sign, the reversal and the zero, not the size.** The theory note
