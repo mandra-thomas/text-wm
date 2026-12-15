@@ -106,3 +106,54 @@ def test_settle_kind_matches_scalar():
             assert s is not None
         else:
             assert names.get(int(k[i])) == s
+
+
+def test_deploy_matches_simulation():
+    """The exact tree against simulated episodes of the same planner on a shifted predictor."""
+    from wf.research.il3 import measure as M
+    pred = V.ExactPredictor(1.3)                       # optimistic enough to take too early
+    d = M.deploy(pred)
+    rng = np.random.default_rng(0)
+    n = 4000
+    task, loc, locks = V.sample_worlds(n, rng)
+    task = np.arange(n) % 2
+    act, obs = np.full((n, 6), -1), np.full((n, 6), -1)
+    kn, i = V.Know(n), np.arange(n)
+    fails = np.zeros(n)
+    for t in range(6):
+        ph = pred.goal_p(task, act[:, :t], obs[:, :t], kn)
+        live = V.active(task, kn)
+        best = ph.argmax(1)
+        look = np.where(kn.looked.all(1), 0, (~kn.looked).argmax(1))
+        a = np.where(ph[i, best] >= M.TAU, 6 + 6 * task + best, look)
+        b = a % 6
+        here = (loc == (b + 1)[:, None]) & ~kn.carried
+        rep = here & (rng.random((n, 2)) >= W.MISS)
+        o = np.where(a < 6, rep[:, 0] + 2 * rep[:, 1], np.where(here[i, task] & ~locks[i, b], V.OK, V.FAIL))
+        fails += live & (a >= 6) & (o == V.FAIL)
+        act[:, t], obs[:, t] = np.where(live, a, 0), np.where(live, o, 0)      # finished episodes keep looking
+        kn.update(np.where(live, a, -1), o)
+    got = kn.carried[i, task].mean()
+    assert d["premature"] > 0.5
+    assert abs(got - d["obtained"]) < 4 * np.sqrt(0.25 / n)
+    assert abs(fails.mean() - d["failed"]) < 5 * fails.std() / np.sqrt(n)
+
+
+def test_reference_values():
+    from wf.research.il3 import measure as M
+    r = M.reference_value()
+    assert r["premature"] == r["retries"] == r["missed"] == 0
+    assert r["value"] <= r["best_value"] < r["value"] + 0.05
+
+
+def test_decomposition_is_exact_and_exact_learner_has_no_learner_error():
+    from wf.research.il3 import measure as M
+    P = M.Probes(40, seed=3)
+    pol = V.Policy("planner", V.ExactPredictor(), 0.2, 0.5, "informed")
+    q = V.ExactLearner([(10, pol), (4, V.Policy("tester"))])
+    ref = V.exact(P.trie, P.node, P.q, [(n, s, V.ExactLearner._phat(P.trie, s.predictor) if s.needs_predictor() else None)
+                                        for n, s in q.comps])
+    m = M.probe_measures(P, q.takes(P.trie, P.node, P.q), ref)
+    assert abs(m["excess_learner"]) < 1e-9 and m["kl_obs"] < 1e-5 and m["excess_logged"] > 0.3
+    m = M.probe_measures(P, np.full(len(P.q), 0.3), ref)
+    assert m["excess"] == pytest.approx(m["excess_logged"] + m["excess_learner"])
