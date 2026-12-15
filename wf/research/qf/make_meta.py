@@ -51,7 +51,10 @@ failed LS's provenance check), so its phi is not assessable. N4 Qwen3-8B: the sa
 when they name the action's object (K_title positive), and the cue's share lies between 0 and 1. N5 Qwen3-8B: the posted
 sign's share is above the title's. N6 For Llama-3.1-8B the goal reading contains a lift by naming the action's object and
 the title's share is below one half. N7 In at least two models the goal line naming another object lies below the line
-that names no object (mismatch penalty). "Not determined" and "not assessable" confirm nothing.""",
+that names no object (mismatch penalty). N8 (written knowing FU-NREG's result that the other-object task lies above no
+task for Qwen3-8B and below it for OLMo-2) The goal line that names no object lies above no line for Qwen3-8B and below no
+line for OLMo-2, and the other-object goal line lies below the matched neutral line in both, so the reference line explains
+their disagreement. "Not determined" and "not assessable" confirm nothing.""",
 }
 
 

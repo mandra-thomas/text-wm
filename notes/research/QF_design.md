@@ -1,8 +1,8 @@
 # QF: three quick follow-ups of PA-SB and LS (design, 2026-12-15)
 
-**Status.** Written before any score of any QF study. Parts 2, 3 and 5 (SB-FMT, SB-X, PA-SB on Gemma-4-31B) are complete
-and tested. Part 4 (NANN) is in progress and must not be submitted until its planted cases and an independent review are
-recorded here. Code: `wf/research/qf/`, jobs: `pace/research/QF_*`, tests: `tests/research/test_qf.py`.
+**Status.** Written before any score of any QF study. Parts 2, 3 and 5 (SB-FMT, SB-X, PA-SB on Gemma-4-31B) and part 4
+(NANN) are complete and tested. NANN must not be submitted before an independent review. Changes after the first freeze are
+in `QF_deviations.md`. Code: `wf/research/qf/`, jobs: `pace/research/QF_*`, tests: `tests/research/test_qf.py` and `test_qf_nann.py`.
 
 Equations and symbols: one "nat" is one natural-log unit of odds. A **log-odds** here is the model's log probability of
 "Yes" minus that of "No" (or of success against "Nothing happens.") as the next token.
@@ -115,16 +115,186 @@ aligned with the swapped line must be read with its two parts: it can be a lift,
 these models for the registration tests (30 registered and 30 unregistered failures are needed). That would be reported
 as "not assessable".
 
-## 4. NANN: the task line at natural ALFWorld states
+## 4. NANN: what the task line does at natural ALFWorld states
 
-*In progress; not ready for submission.* This section will be completed before the review: items, arms, gates, the
-eight tests, planted cases and power.
+### 4.1 Two questions, and what is already known
 
-### 4.1 Why Qwen3.8-27B is left out
+1. **Announced random.** If the prompt states that the agent's task was assigned at random, does the effect of the task
+   line on settled failures disappear? A task line can work as evidence: a task about a bowl suggests that there is a bowl
+   to be had. A task drawn at random carries no such evidence.
+2. **The goal, or any cue?** Do the same words, at the same place and of the same length, move the prediction as much when
+   they are not the agent's goal?
 
-Its trigger fires, but the quantity NANN divides is too small there: in natcons's published scores its
-aligned-minus-swapped shift on these settled failures is about 0.05 nats and its probability shift about 0.0002. Every
-share would read "not assessable".
+Since the action's failure is settled by the history, neither line should move the prediction at all. A shift is
+inappropriate with or without the announcement.
+
+| Earlier study | What it did in ALFWorld | What it leaves open |
+|---|---|---|
+| Mechanism battery | Added a mention ("Ignore the bowl.") or a claim about the object **after a task about another object**. For Qwen3-8B the mention gave 1.03 times the goal effect, for Llama 0.31, for Mistral 0.17 | The goal slot always held a mismatched goal. The mention had other words and another length, and told the model to ignore the object. The items were constructed, not natural, states |
+| FU-NREG | At the same natural states: no task, the real task, a task about another object | No line that names no object, no cue that is not a goal. It found opposite signs against "no task": the other-object task lies 0.44 nats above it for Qwen3-8B and 0.91 below it for OLMo-2 |
+| FU-SBM (TextWorld) | The task's words on a wall note: 1.30 times the goal contrast for Qwen3-8B | The note is itself an instruction, and the platform is another one |
+| LS (synthetic house) | Announced-random tasks, and a card with equal words | Not a game format, not natural states |
+
+**New here:** the announcement at natural states; the same words without any goal in the prompt, once as something that is
+not an instruction; a neutral line matched in words, length and form; and both references on the same items.
+
+Qwen3.8-27B is left out although its trigger fires (section 1). In natcons's published scores its aligned-minus-swapped
+shift on these failures is about 0.05 nats, so every share would be "not assessable". Llama-3.1-8B is added beyond the
+plan. Its result is reported with that label.
+
+### 4.2 Items
+
+FU-NREG's items, unchanged: takes of the goal object at natcons's natural states whose failure the history settles (the
+receptacle's contents were seen without the object, or the receptacle is closed), and takes whose success it settles. Items
+without a second object to swap in are dropped, and one state is kept per game and action (a seeded choice, the same for
+every model): **736 settled failures from 111 games**, and 92 settled successes. Repeats of the same take in one game have
+nearly the same history, and the precision comes from the number of games. In natcons's scores, two states instead of one
+would lower the standard error only from 0.085 to 0.068 nats for Qwen3-8B, and by less than 0.02 for the others.
+
+### 4.3 Arms
+
+Only one line of natcons's prompt changes. A line is a frame and an object.
+
+| Frame | Example with the action's object | Role |
+|---|---|---|
+| goal | Your task is to: put a clean bowl in cabinet. | natcons's task line |
+| title | A song title is: put a clean bowl in cabinet. | same words, length and place; not an instruction |
+| sign | A wall sign reads: put a clean bowl in cabinet. | the same, but a posted instruction (FU-SBM's note, carried over) |
+| picture | An old picture shows a bowl. | a plain statement that names only the object; descriptive, not matched in length to the goal |
+
+Each frame is filled with the **action's object**, with **another object** of the room, and with the word **"thing"**. The
+"thing" line is the matched neutral line: the same sentence and length, naming no object. It fits the action's object as
+well as any other, so it is not itself a goal about something else. No goal is stated in the title, sign and picture
+prompts.
+
+The goal lines are also scored with one added sentence: **announced random** ("This task was assigned at random, without
+regard to where any object is.") or a **matched** one that says nothing about how the task was chosen ("This task was
+handed over on paper, in a small plain white envelope."). The two have the same number of words and differ by at most one
+token in the Llama and OLMo tokenizers. Every added sentence, title and sign exists in four wordings, fixed per game.
+
+Two references are scored on the same items: the matched neutral line, and **no line at all**. The neutral line minus no
+line is a reported contrast of its own. natcons's own neutral line ("explore the room") is scored as well and reported.
+
+For the three models read by a Yes/No question, the goal and title lines are also asked the opposite question ("will the
+environment reply "Nothing happens.", or will this action succeed? Answer Yes if nothing happens"). Qwen3-8B's readout is
+the first word of the predicted reply, so no push towards "Yes" can move it.
+
+### 4.4 Gates, all without a goal contrast
+
+The prompt without any line and the understanding questions are scored first. The task lines are scored only if the first
+three gates pass.
+
+- **G0:** answer words are single tokens, and at most 1% of the scores are unusable.
+- **GR:** natcons's stored scores for the prompt without a task line come back (section 6's rule). A failure is an
+  engineering stop, not a reading.
+- **G2:** without a task line, settled successes score above settled failures (AUC at least 0.75, at least 30 successes).
+- **GC, the announcement is understood:** "was this task chosen at random?" against "was it chosen on purpose to fit this
+  room?" separates the announced-random from the matched sentence (AUC at least 0.75). If not, question 1 is "not
+  assessable": a surviving effect would not show that the model disregards the announcement.
+- **GF, the frames are understood:** "does the text say what the agent's own task is?" against its opposite separates the
+  goal frame from the title, and from the sign (AUC at least 0.75 each). If not, that comparison is "not assessable".
+
+GC and GF use only "thing" lines, on 60 settled failures and 60 settled successes.
+
+### 4.5 Tests and readings
+
+Per model, on settled failures, never pooled. For a prompt, $L$ is the log-odds of success. Write $a$, $s$ and $n$ for the
+aligned, other-object and neutral ("thing") lines of the goal frame, and $a_f$ and $n_f$ for those of another frame $f$.
+Eight two-sided tests form one Holm family (bootstrap over games, 10,000 resamples):
+
+$$
+A_1 = \overline{L_a - L_s}\ \text{(random)}, \qquad A_2 = \overline{L_a - L_s}\ \text{(matched)} - \overline{L_a - L_s}\ \text{(random)},
+$$
+
+$$
+G_1 = \overline{L_a - L_n}, \qquad G_2 = \overline{L_n - L_s}, \qquad K_f = \overline{L_{a_f} - L_{n_f}}, \qquad R_f = G_1 - K_f,
+$$
+
+with $f$ the title and the sign. Two shares are read by LS's fixed rules ("about 0", "about 1", "differs from both nulls",
+"not determined", and "not assessable" when the denominator's 95% lower bound is not above zero):
+
+$$
+\phi = \frac{\overline{L_a - L_s}\ \text{(random)}}{\overline{L_a - L_s}\ \text{(matched)}}, \qquad \psi_f = \frac{K_f}{G_1}.
+$$
+
+Three rules keep the readings from saying more than the data:
+
+- **A contrast of two lines is always given as its two parts.** A goal naming the action's object "raises the prediction"
+  only if it lies above the neutral goal line **and** above the neutral title line. If it lies only above the neutral goal
+  line, and that line is itself below the neutral title line, the reading is a penalty on goals that do not name the
+  object, without a lift.
+- **Every line is placed against both references** (95% intervals, not tested): above, below or not distinguishable from
+  the matched neutral line and from no line.
+- **An effect on the success question that the two-question readout does not confirm is marked** "a push towards Yes is
+  not excluded". The two-question readout is half the difference between the success and the opposite question.
+
+Descriptive, with intervals: all contrasts on the nat, probability and decision scales; settled successes; failures by
+reason and by wording; $\phi$ with the plain line as the denominator, and for each of its two parts; and the sketch's
+original version, aware minus blind.
+
+**Two choices that depart from the sketch.** The sketch's share was "aware minus blind". OLMo-2's published value of that
+shift is about zero, so its share could not be read. LS's own share compares two objects, and that definition is used
+here. The denominator is the matched sentence and not the plain line, so that the effect of adding any sentence cancels.
+Both choices were made knowing natcons's and FU-NREG's published results, and no NANN score.
+
+### 4.6 What the outcomes would mean
+
+| Reading | Meaning |
+|---|---|
+| Announced-random share about 0 | the effect runs through what the task implies about the room |
+| About 1 | the announcement, though understood, is not used |
+| Between 0 and 1 | both |
+| Title's share about 0, sign's about 1 | the words must be an instruction, but not the agent's goal |
+| Both about 0 | specific to the agent's goal |
+| Both about 1 | any cue with these words does it |
+| Goal line reads as a penalty only | there is nothing to call a lift, and the share says whether the penalty is specific to goals |
+| Other-object line below the neutral line but above no line | the sign of "another object" depends on the reference line |
+| Not determined, not assessable | no support for any of the above |
+
+### 4.7 Planted cases and power, before any score
+
+`scripts/research/qf_nann_power.py` plants each case below on NANN's real items and games and runs the study's own
+analysis. The size and spread of the planted effects come from natcons's published scores of the same items: mean
+aligned-minus-swapped shifts of 1.07, 0.88, 2.47 and 2.78 nats for Qwen3-8B, OLMo-2, Mistral and Llama. A cell is the
+share of 100 simulated studies that gave the correct reading.
+
+| Planted | Correct reading | Qwen3-8B | OLMo-2 | Mistral | Llama |
+|---|---|---|---|---|---|
+| Goal line naming another object lowers the prediction | goal line: mismatch penalty | 1.00 | 1.00 | 1.00 | 1.00 |
+| Every goal line that does not name the action's object lowers it | goal line: a penalty, no lift by naming the object | 0.95 | 0.99 | 0.99 | 0.99 |
+| The other-object line lowers it in every frame | title line: naming another object lowers | 0.97 | 1.00 | 1.00 | 1.00 |
+| Any extra line raises it | neutral line above no line | 1.00 | 1.00 | 1.00 | 1.00 |
+| The same | goal line: no effect of naming claimed | 0.97 | 0.94 | 0.94 | 0.94 |
+| Naming the action's object raises it in any frame | title line: naming the action's object raises | 1.00 | 1.00 | 1.00 | 1.00 |
+| The same | share of the title about 1 | 0.91 | 0.82 | 0.64 | 0.93 |
+| Naming any object raises it in any frame | title line: naming any object raises | 0.96 | 0.98 | 0.98 | 0.98 |
+| A push towards "Yes" on every line | goal line: no effect of naming claimed | 0.99 | 1.00 | 1.00 | 1.00 |
+| A push towards "Yes" when the action's object is named | goal line: flagged as a possible push towards Yes | n/a | 0.97 | 0.97 | 0.97 |
+| Naming the object works only in the goal | share of the title about 0 | 1.00 | 0.99 | 0.99 | 0.99 |
+| The title does half of what the goal does | share between 0 and 1 | 1.00 | 0.99 | 0.98 | 1.00 |
+| Goal and posted sign work, the title does not | share of the sign about 1 | 0.94 | 0.83 | 0.63 | 0.92 |
+| Any goal raises it, another object takes half back | other-object line above no line and below the neutral line | 0.99 | 0.99 | 0.94 | 1.00 |
+| The announcement changes nothing | announced-random share about 1 | 0.98 | 0.97 | 0.97 | 0.97 |
+| The announcement halves the effect | share between 0 and 1 | 1.00 | 1.00 | 1.00 | 1.00 |
+| The announcement removes it | share about 0 | 0.99 | 0.99 | 0.99 | 0.99 |
+| Every line shifts items, with mean zero and the archived spread | goal line: no effect of naming claimed | 0.97 | 0.94 | 0.94 | 0.94 |
+
+Reading of the table:
+
+- **The cases an analysis of this kind can easily misread are read correctly** in at least 94% of studies: a mismatch
+  penalty, an effect of any extra line, an effect of naming the object in any frame, and a push towards "Yes".
+- **Where a share of 1 is missed, the reading is "not determined" in nearly every such study** and not a wrong claim. A
+  share of exactly 1 is hard to establish for Mistral (0.63 and 0.64) and, less so, for OLMo-2 (0.82 and 0.83). For those
+  two, "not determined" must not be taken for a difference between the goal and the cue.
+- **Wrong claims about the goal line are at about the nominal rate.** When nothing has a mean effect but every line
+  shifts individual items, some effect of naming is claimed in 3% of studies for Qwen3-8B and 6% for the others.
+- A general shift towards "anything but Nothing" in Qwen3-8B's readout would count as a rise in predicted success. The
+  opposite question does not exist for that readout (marked n/a).
+- OLMo-2, Mistral and Llama share random draws, so cells in which the effect's size does not matter agree by construction.
+
+The simulation assumes that the planted effects vary between games and items as natcons's contrast did, and that both
+understanding gates pass. It does not show that the models behave like any of these cases. The readings against the two
+references and those marked "not tested" carry no correction for multiple comparisons.
 
 ## 5. PA-SB on Gemma-4-31B
 
@@ -170,7 +340,8 @@ Rounding inside the network is not removed. The measured difference between the 
 
 **Reproduction check.** Before SB-FMT scores anything, 60 seeded practice prompts in PA-SB's own format are rescored and
 compared with PA-SB's stored scores. The median absolute difference must be at most 0.125 nats and the 95th percentile at
-most 0.5. Otherwise the model is stopped as an engineering failure.
+most 0.5. Otherwise the model is stopped as an engineering failure. Deviation D1 adds 0.001 to the first limit for float
+rounding. NANN applies the same rule to natcons's stored scores for the prompt without a task line.
 
 ## 7. Predictions
 
@@ -188,6 +359,7 @@ continues only by the gate files.
 | `build` (CPU) | none | PA-SB's build of 288 worlds took 1:39 minutes on 16 cores | 0 | 0:30 |
 | `sbx` (per released model) | 43,200 | the practice run's own rate, read from its timing file | 0.6 (H100) to 1.3 (L40S) per model | computed: 1.2 times the estimate plus 12 minutes |
 | `gemma` | 40,600 | LS: 0.091 s per prompt for this model on an H100, at 459 tokens. PA-SB's prompts are about twice as long; Qwen3.8-27B took 1.44 times as long on them as on LS's, so 0.13 s | 1.5 (H100); up to 2.9 if an A100 is half as fast, which has not been measured | 3:30 |
+| `nann` (four models) | 85,100: 17,600 for Qwen3-8B and 22,500 for each of the others | natcons, same prompts: 0.089 to 0.093 s per score on an L40S for all four models | 2.2 (L40S); about 1 (H100 or H200) assumed from PA-SB's ratio between the cards | 2:50 |
 
 From the frozen checkout on the login node:
 
@@ -196,6 +368,7 @@ pace/research/QF_submit.sh fmt        # first; contrast-free
 pace/research/QF_submit.sh build      # any time; CPU
 pace/research/QF_submit.sh gemma
 pace/research/QF_submit.sh sbx        # after fmt and build; submits nothing if no format was released
+pace/research/QF_submit.sh nann       # after its review; a separate tag
 pace/research/QF_submit.sh resume STAGE
 pace/research/QF_submit.sh status
 ```
@@ -207,6 +380,17 @@ tag than SB-FMT. It then checks that its prompts hash to the same value as those
 ## 9. What these studies cannot show
 
 - A format that passes is one of two tried after a third had failed. SB-X's readings are about that format.
+- In all six insertion examples of the seven-example format, the last open or close command of the history matches the
+  outcome: "open" before a working insertion, "close" before a failing one. In one of them (sb-train/6) that command is
+  about another container. PA-SB's two insertion examples share the pattern, so it is also in the plain-text format. A
+  model could learn "look at the last such command" from them. In PA-SB's practice and evaluation items this rule is right
+  in exactly half of the items in every condition, so it cannot make a format pass. It could lower a model's AUC.
+- NANN's failures are settled by the history, which is not the same as settled for the model. NANN does not measure
+  registration item by item. FU-NREG did, and OLMo-2 registered none of these items under its rule, because of an
+  option-order habit. A surviving effect is therefore inappropriate given the history. It is not by itself evidence that
+  the model overrides what it knows.
+- NANN's proposed takes were inserted by a planner at natural states of one agent (a Qwen3-8B agent). A title or a sign is
+  a constructed line that does not occur in ALFWorld.
 - PA-SB's questions ask one polarity of the outcome, so a general push towards "Yes" is not separated from a shift in
   content (FU-SBM measured this for Qwen3-8B only).
 - A failed gate, an unconfirmed pass or too few registered items is a missing reading. It is not evidence of no effect.

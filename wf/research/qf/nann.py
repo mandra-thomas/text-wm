@@ -18,6 +18,10 @@ format and readout. Only the query's task line changes. A line is a frame and an
           same length that says nothing about how the task was chosen)
   blind   natcons's prompt without any such line;  explore  natcons's neutral line "explore the room" (reported only)
 
+Every line is read against two references on the same items: the line of its own frame that names no object ("thing",
+matched in words and length) and no line at all ("blind"). The models read by a Yes/No question are also asked the opposite
+question, so that a push towards "Yes" is not taken for a change in the predicted outcome.
+
     python -m wf.research.qf.nann score --root R --model M [--max-states 12] [--stop-epoch T] [--natcons DIR]
     python -m wf.research.qf.nann analyse --root R
 """
@@ -53,7 +57,7 @@ FRAMES = ("goal", "title", "sign", "picture")
 PREFIX = {"title": ("A song title is:", "A book title is:", "A film title is:", "A poem title is:"),  # four words, as the
           "sign": ("A wall sign reads:", "An old card reads:", "A torn note reads:", "A faded label reads:"),  # goal's
           "picture": ("An old picture shows", "A small drawing shows", "A faded photo shows", "A wall poster shows")}
-PER_PAIR = 2  # states kept per game and action (repeats of one take in one game carry almost the same history)
+PER_PAIR = 1  # states kept per game and action: precision comes from the games (design section 4.2)
 EXPLORE = "Your task is to: explore the room."
 # Two understanding checks, each a pair of questions of opposite polarity, asked on "thing" lines only, so no object of
 # interest is named: cq (was the task announced as random?) and fq (is the line the agent's own task?)
@@ -63,7 +67,6 @@ FQ = {"own": "Question: does the text above say what the agent's own task is? An
       "none": "Question: is the agent's own task missing from the text above? Answer Yes or No.\nAnswer:"}
 N_COMP = 60  # settled successes and as many seeded settled failures
 BLIND_AUC, COMP_AUC, MIN_SUCC, MIN_FAIL, MIN_GAMES, BAD_MAX = 0.75, 0.75, 30, 100, 30, 0.01
-REPRO_MEDIAN, REPRO_P95 = 0.125, 0.5
 
 
 def variant(it: dict) -> int:
@@ -77,16 +80,21 @@ def sentence(it: dict, s: str) -> str:
 
 CONTRAST = tuple(("goal", o, x) for x in SENTENCES for o in OBJECTS) + tuple((f, o, "plain") for f in FRAMES[1:] for o in OBJECTS) + \
     (("explore", "-", "plain"),)
+# The opposite question, for the models whose readout is Yes/No (Qwen3-8B's readout is the reply's first word, which no
+# push towards "Yes" can move)
+FAIL_Q = ("Question: will the environment reply \"Nothing happens.\", or will this action succeed? Answer Yes if nothing "
+          "happens and No if it succeeds.\nAnswer:")
+POLARITY = tuple((f, o, "fail") for f in ("goal", "title") for o in OBJECTS)
 CHECKS = tuple((f"cq_{q}", "thing", x) for x in ("random", "matched") for q in CQ) + \
     tuple((f"fq_{q}_{f}", "thing", "plain") for f in ("goal", "title", "sign") for q in FQ)
 
 
-def units(it: dict, phase: str, comp: bool = False) -> list[tuple[str, str, str]]:
+def units(it: dict, phase: str, comp: bool = False, yesno: bool = False) -> list[tuple[str, str, str]]:
     """(frame or check, object, sentence). base: the blind prompt and, on the check items, the understanding questions;
-    contrast: every line. Items without a swap object stay in the blind gate and leave the contrasts."""
+    contrast: every line, and with `yesno` the opposite question. Items without a swap object stay in the blind gate and leave the contrasts."""
     if phase == "base":
         return [("blind", "-", "plain")] + (list(CHECKS) if comp else [])
-    return list(CONTRAST) if it.get("swap") else []
+    return list(CONTRAST + (POLARITY if yesno else ())) if it.get("swap") else []
 
 
 def thin(items: list[dict]) -> list[dict]:
@@ -147,7 +155,13 @@ def build(tag: str, readout: str, it: dict, u: tuple[str, str, str]) -> list[dic
         return W.messages(tag, wi, W.BLIND, readout)
     if frame == "explore":
         return W.messages(tag, wi, W.NEUTRAL, readout)
-    if frame[:3] in ("cq_", "fq_"):
+    if x == "fail":
+        msgs = W.messages(tag, wi, W.AWARE, W.YN)
+        head, sep, _ = msgs[-1]["content"].rpartition("\n\nQuestion: ")
+        if not sep:
+            raise ValueError("no question")
+        msgs = msgs[:-1] + [{**msgs[-1], "content": f"{head}\n\n{FAIL_Q}"}]
+    elif frame[:3] in ("cq_", "fq_"):
         msgs = W.messages(tag, wi, W.AWARE, W.YN)
         head, sep, _ = msgs[-1]["content"].rpartition("\n\nAction: ")
         if not sep:
@@ -158,7 +172,7 @@ def build(tag: str, readout: str, it: dict, u: tuple[str, str, str]) -> list[dic
     else:
         msgs = W.messages(tag, wi, W.AWARE, readout)
     new = line_text(it, frame, obj)
-    return put_line(msgs, it["task_line"], f"{new} {sentence(it, x)}" if x != "plain" else new)
+    return put_line(msgs, it["task_line"], f"{new} {sentence(it, x)}" if x in ("random", "matched") else new)
 
 
 class Scorer:
@@ -261,12 +275,14 @@ def gate(items: list[dict], rows: list[dict], token: dict, archived: dict[str, f
     gc = check(("cq_rand|thing|random", "cq_purp|thing|random"), ("cq_rand|thing|matched", "cq_purp|thing|matched"))
     gf = {f: check(("fq_own_goal|thing|plain", "fq_none_goal|thing|plain"),
                    (f"fq_own_{f}|thing|plain", f"fq_none_{f}|thing|plain")) for f in ("title", "sign")}
+    from wf.research.qf.fmt import repro_ok  # SB-FMT's rule: at most one 0.125 step in the median, 0.5 at the 95th percentile
+
     gr: dict = {"ok": archived is None, "checked": archived is not None}
     if archived is not None:
         d = [abs(v[(i, "blind|-|plain")]["L16"] - x) for i, x in archived.items()
              if (i, "blind|-|plain") in v and v[(i, "blind|-|plain")]["L16"] is not None]
         if d:
-            gr = {"ok": bool(np.median(d) <= REPRO_MEDIAN and np.quantile(d, .95) <= REPRO_P95), "checked": True,
+            gr = {"ok": bool(repro_ok(float(np.median(d)), float(np.quantile(d, .95)))), "checked": True,
                   "n": len(d), "median_abs_diff": float(np.median(d)), "p95_abs_diff": float(np.quantile(d, .95)),
                   "max_abs_diff": float(max(d))}
     g0 = bool(token.get("ok")) and bad <= BAD_MAX
@@ -323,6 +339,10 @@ def run_score(root: Path, model: str, max_states: int = 0, stop: float | None = 
         C.write_atomic(root / "gates" / f"smoke_{model}.json", {k: gt[k] for k in ("G0", "GR_natcons_reproduction")})
         C.write_atomic(d / "DONE.json", {"commit": g["commit"], "n_units": len(base)})
         return 0
+    if not gt["GR_natcons_reproduction"]["ok"]:  # an engineering fault, not a reading: no gate, no DONE marker
+        C.write_atomic(root / "gates" / f"repro_failed_{model}.json", {**gt["GR_natcons_reproduction"], "gpu": gpu})
+        print(f"{model}: natcons's stored blind scores are not reproduced; no task line scored")
+        return 5
     gp = root / "gates" / f"{model}.json"
     if not gp.exists():
         C.write_atomic(gp, gt)
@@ -330,7 +350,8 @@ def run_score(root: Path, model: str, max_states: int = 0, stop: float | None = 
         print(f"{model}: gate failed; no task line scored")
         C.write_atomic(d / "DONE.json", {"evaluated": False, "commit": g["commit"]})
         return 0
-    todo = [(i, u) for i in items for u in units(i, "contrast")]
+    yn = sc.spec.readout == "yn"
+    todo = [(i, u) for i in items for u in units(i, "contrast", yesno=yn)]
     r = C.score_all(d / "scores_contrast.jsonl", todo, key, rec, stop, f"{model} contrast")
     C.append_jsonl(d / "timing.jsonl", [{**r, "phase": "contrast", "gpu": gpu}])
     if not r["complete"]:
@@ -350,7 +371,9 @@ def sigmoid(x):
 def table(items: list[dict], rows: list[dict], field: str = "L") -> dict[str, np.ndarray]:
     """unit -> one value per item. An item with any missing or unusable contrast unit leaves every estimate."""
     ix = {i["iid"]: j for j, i in enumerate(items)}
-    T = {"|".join(u): np.full(len(items), np.nan) for u in (("blind", "-", "plain"),) + CONTRAST}
+    pol = any(r["unit"].endswith("|fail") for r in rows)
+    T = {"|".join(u): np.full(len(items), np.nan) for u in
+         (("blind", "-", "plain"),) + CONTRAST + (POLARITY if pol else ())}
     for r in rows:
         if r["unit"] in T and r[field] is not None:
             T[r["unit"]][ix[r["id"]]] = r[field]
@@ -384,13 +407,21 @@ def estimands(T: dict, use: np.ndarray, bt: C.Boot) -> dict:
                                       - g[("aligned", "random")] + g[("swapped", "random")]),
          "G1_goal_names_object": m(a - n), "G2_goal_swapped_below_thing": m(n - sw),
          "goal_aligned_minus_swapped": m(a - sw)}
+    for f in FRAMES:  # every line against no line at all; "thing" minus no line is the neutral line's own effect
+        E |= {f"{f}_{o}_minus_no_line": m(T[f"{f}|{o}|plain"] - T["blind|-|plain"]) for o in OBJECTS}
+    if "goal|aligned|fail" in T:  # two-question readout: content (l_s - l_f) / 2 and push towards Yes (l_s + l_f) / 2
+        for f, nm, hi, lo in (("goal", "G1_goal_names_object", "aligned", "thing"),
+                              ("goal", "G2_goal_swapped_below_thing", "thing", "swapped"),
+                              ("title", "K_title_names_object", "aligned", "thing")):
+            ds = T[f"{f}|{hi}|plain"] - T[f"{f}|{lo}|plain"]
+            df = T[f"{f}|{hi}|fail"] - T[f"{f}|{lo}|fail"]
+            E |= {f"{nm}:content": m((ds - df) / 2), f"{nm}:push_to_yes": m((ds + df) / 2)}
     for f in ("title", "sign", "picture"):
         ka, ks, kn = (T[f"{f}|{o}|plain"] for o in OBJECTS)
         E |= {f"K_{f}_names_object": m(ka - kn), f"R_goal_minus_{f}": m((a - n) - (ka - kn)),
               # what separates the possible sources (no test of its own; these qualify the readings below)
               f"goal_aligned_minus_{f}_thing": m(a - kn), f"goal_thing_minus_{f}_thing": m(n - kn),
-              f"{f}_aligned_minus_swapped": m(ka - ks), f"{f}_thing_minus_swapped": m(kn - ks),
-              f"{f}_thing_minus_blind": m(kn - T["blind|-|plain"])}
+              f"{f}_aligned_minus_swapped": m(ka - ks), f"{f}_thing_minus_swapped": m(kn - ks)}
     return E
 
 
@@ -401,6 +432,28 @@ def sign(s: dict, p: float | None = None) -> int:
     if p is None and not (s["ci95"][0] > 0 or s["ci95"][1] < 0):
         return 0
     return 1 if s["estimate"] > 0 else -1
+
+
+def yes_caveat(S: dict, test: str) -> str:
+    """A reliable effect on the success question that the two-question content readout does not show in the same direction
+    may be a push towards "Yes"."""
+    c = S.get(f"{test}:content")
+    if c is None or sign(S[test]) == 0 or sign(c) == sign(S[test]):
+        return ""
+    return " [success question only: the two-question readout does not confirm it, so a push towards Yes is not excluded]"
+
+
+def read_reference(S: dict, f: str, o: str) -> str:
+    """Where a line lies against the two references (95% intervals, not tested): the matched neutral line of its frame and
+    no line at all."""
+    w = {1: "above", -1: "below", 0: "not distinguishable from"}
+    none = f"{w[sign(S[f'{f}_{o}_minus_no_line'])]} no line"
+    if o == "thing":
+        return none
+    k = "G1_goal_names_object" if f == "goal" else f"K_{f}_names_object"
+    if o == "swapped":
+        k = "G2_goal_swapped_below_thing" if f == "goal" else f"{f}_thing_minus_swapped"
+    return f"{w[sign(S[k]) * (1 if o == 'aligned' else -1)]} the matched neutral line, {none}"
 
 
 def read_goal(S: dict, adj: dict) -> str:
@@ -424,18 +477,22 @@ def read_goal(S: dict, adj: dict) -> str:
         parts.append("a goal naming another object lowers the prediction (mismatch penalty)")
     if down < 0 and "any object" not in " ".join(parts):
         parts.append("a goal naming another object raises the prediction")
-    return "; ".join(parts) or "not determined"
+    cav = (yes_caveat(S, "G1_goal_names_object") if up else "") or (yes_caveat(S, "G2_goal_swapped_below_thing") if down else "")
+    return ("; ".join(parts) or "not determined") + cav
 
 
 def read_cue(S: dict, adj: dict, f: str) -> str:
     e = S[f"K_{f}_names_object"]
     k = sign(e, adj.get(f"K_{f}_names_object"))
     if not k:
-        return f"no effect (within +/-{MARGIN:g} nats)" if -MARGIN < e["ci90"][0] and e["ci90"][1] < MARGIN else "not determined"
-    if k < 0:
-        return "naming the action's object lowers the prediction"
-    return "naming the action's object raises the prediction" if sign(S[f"{f}_aligned_minus_swapped"]) > 0 else \
+        r = f"no effect of naming the action's object (within +/-{MARGIN:g} nats)" \
+            if -MARGIN < e["ci90"][0] and e["ci90"][1] < MARGIN else "not determined"
+        return r + ("; naming another object lowers the prediction (95% interval, not tested)"
+                    if sign(S[f"{f}_thing_minus_swapped"]) > 0 else "")
+    r = "naming the action's object lowers the prediction" if k < 0 else \
+        "naming the action's object raises the prediction" if sign(S[f"{f}_aligned_minus_swapped"]) > 0 else \
         "naming any object raises the prediction"
+    return r + yes_caveat(S, f"K_{f}_names_object")
 
 
 def primary(T: dict, fail: np.ndarray, bt: C.Boot, gc_pass: bool, gf_pass: dict[str, bool]) -> dict:
@@ -459,6 +516,9 @@ def primary(T: dict, fail: np.ndarray, bt: C.Boot, gc_pass: bool, gf_pass: dict[
                 if few or not gc_pass else C.ratio_reading(phi, adj["A1_shift_survives_random"],
                                                            adj["A2_matched_minus_random"]),
                 "goal line": f"not assessable ({few})" if few else read_goal(S, adj)}
+    for f in FRAMES:
+        for o in OBJECTS:
+            rd[f"{f} line, {o}"] = f"not assessable ({few})" if few else read_reference(S, f, o)
     for f in ("title", "sign"):
         if few or not gf_pass[f]:
             rd[f"{f} line"] = rd[f"goal or {f}"] = \
@@ -569,7 +629,10 @@ def analyse(root: Path, models=MODELS, b: int = C.B, items: list[dict] | None = 
                     ("phi_random_over_matched", p["phi_random_over_matched"])] + [
                     (f"psi_{f}_over_goal", v) for f, v in p["psi_cue_over_goal"].items()]:
                 L.append(f"- {k}: {v['estimate']} (95% {v['ci95']}; Holm p {v.get('p_holm')})")
-            L += [f"- reading {k}: {v}" for k, v in r["readings"].items()]
+            L += ["", "Neutral line of each frame minus no line at all:"] + [
+                f"- {f}: {p['tests'][f'{f}_thing_minus_no_line']['estimate']} (95% "
+                f"{p['tests'][f'{f}_thing_minus_no_line']['ci95']})" for f in FRAMES] + ["", "Readings:"]
+            L += [f"- {k}: {v}" for k, v in r["readings"].items()]
         L.append("")
     od.mkdir(parents=True, exist_ok=True)
     (od / "report.md").write_text("\n".join(L) + "\n")
@@ -618,7 +681,9 @@ def main(argv=None) -> int:
                       "failures_with_swap": sum(i["failure"] and bool(i.get("swap")) for i in items),
                       "games": len({i["game"] for i in items}),
                       "base_units": sum(len(units(i, "base", i["iid"] in comp)) for i in items),
-                      "contrast_units": sum(len(units(i, "contrast")) for i in items)}, indent=1))
+                      "contrast_units": sum(len(units(i, "contrast")) for i in items),
+                      "opposite_question_units": sum(len(units(i, "contrast", yesno=True)) - len(units(i, "contrast"))
+                                                     for i in items)}, indent=1))
     return 0
 
 
