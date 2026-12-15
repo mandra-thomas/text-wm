@@ -14,6 +14,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import multiprocessing as mp
 import os
 import time
 import traceback
@@ -245,7 +246,8 @@ def main(argv=None):
     root = Path(a.out); root.mkdir(parents=True, exist_ok=True)
     lines = [json.loads(x) for x in open(a.plan) if x.strip()]
     failed, n_done, t0 = 0, 0, time.time()
-    with ProcessPoolExecutor(a.workers) as ex:
+    probes()                                                 # built once, inherited by every worker
+    with ProcessPoolExecutor(a.workers, mp_context=mp.get_context("fork")) as ex:
         pre = {}                                             # pretrain each distinct start once, before the runs
         for l in lines:
             c = Cfg(**{k: v for k, v in l.items() if k in {f.name for f in fields(Cfg)}})

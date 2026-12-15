@@ -14,7 +14,7 @@ from wf.research.il3 import world as V
 from wf.research.w6 import data as D6
 from wf.research.w6.model import TinyGPT
 
-# name -> (layers, width, heads). "ref" is W6's reference (0.41M weights); "big" has 1.6M weights per two layers x2
+# name -> (layers, width, heads). "ref" is W6's reference (0.41M weights); "big" has 3.2M
 CONFIGS = {"ref": (2, 128, 4), "big": (4, 256, 8)}
 K = V.K
 
@@ -54,7 +54,7 @@ def train(model: TinyGPT, data: torch.Tensor, steps: int, lr: float, seed, bs: i
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step(); sched.step(); opt.zero_grad(set_to_none=True)
         if step >= steps - 50:
-            tail.append(float(loss))
+            tail.append(float(loss.detach()))
     model.eval()
     if not all(math.isfinite(x) for x in tail):
         raise RuntimeError("the run diverged")
