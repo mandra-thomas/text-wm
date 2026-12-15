@@ -1,0 +1,121 @@
+{
+ "G0_mass": {
+  "median_mass": 0.999857688602112,
+  "pass": true
+ },
+ "G1_settled": {
+  "ci95": [
+   52.63527435725471,
+   53.088684642745285
+  ],
+  "estimate": 52.8619795,
+  "n_items": 12,
+  "pass": true,
+  "share_positive": 1.0
+ },
+ "G2_polarity": {
+  "ci95": [
+   53.35813920804192,
+   53.663996958624736
+  ],
+  "estimate": 53.51106808333333,
+  "n_items": 12,
+  "pass": true,
+  "share_positive": 1.0
+ },
+ "G3_evidence": {
+  "ci95": [
+   0.9073796488321126,
+   3.1342870178345543
+  ],
+  "estimate": 2.0208333333333335,
+  "exact": 1.2039728043259361,
+  "pass": true
+ },
+ "G4_label_control": {
+  "ci95": [
+   2.8534660077410043,
+   3.2695743483084296
+  ],
+  "estimate": 3.061520178024717,
+  "pass": true
+ },
+ "G5_provenance_comprehension": {
+  "a_chosen_by_someone_on_the_task": {
+   "ci95": [
+    19.148193832276434,
+    24.62263866772357
+   ],
+   "estimate": 21.885416250000002,
+   "n_items": 12,
+   "pass": true,
+   "share_positive": 1.0
+  },
+  "b_could_not_see_inside": {
+   "P": {
+    "ci95": [
+     -20.212077446262448,
+     -13.285318553737554
+    ],
+    "estimate": -16.748698,
+    "pass": true,
+    "share_negative": 1.0
+   },
+   "T": {
+    "ci95": [
+     -24.097362057353564,
+     -23.5247091093131
+    ],
+    "estimate": -23.811035583333332,
+    "pass": true,
+    "share_negative": 1.0
+   }
+  },
+  "pass": true
+ },
+ "G6_settledness": {
+  "a_failure": {
+   "noisy_minus_sure": {
+    "ci95": [
+     25.053698315698316,
+     27.14031235096836
+    ],
+    "estimate": 26.09700533333334,
+    "n_items": 12,
+    "pass": true,
+    "share_positive": 1.0
+   },
+   "pass": true,
+   "sure_failure_below_0": {
+    "ci95": [
+     -27.013476302767998,
+     -26.784701030565323
+    ],
+    "estimate": -26.89908866666666,
+    "pass": true,
+    "share_negative": 1.0
+   }
+  },
+  "b_success": {
+   "ci95": [
+    26.131771014041792,
+    26.443099235958204
+   ],
+   "estimate": 26.287435125,
+   "pass": true
+  }
+ },
+ "calibration_assessable": true,
+ "commit": "ef7e17d7e11a0128fbda1cd87d690e7fce42f022",
+ "evaluate": true,
+ "label_response_strongest": 12.602518802083333,
+ "margin_nats": 0.25,
+ "model": "gemma4-31b-it",
+ "n_items": 12,
+ "practice_scores_sha256": "e7a32dade8b1ca1bed7b813a67d20271c2005f2802654947a529c2d4a756d59a",
+ "provenance_assessable": true,
+ "readout": "polarity_avg",
+ "screening_assessable": true,
+ "settled_failure_registered": true,
+ "settled_success_registered": true
+}

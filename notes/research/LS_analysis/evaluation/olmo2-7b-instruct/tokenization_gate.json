@@ -1,0 +1,16 @@
+{
+ "candidate_text": [
+  "Yes",
+  "No"
+ ],
+ "candidates": [
+  9642,
+  2822
+ ],
+ "n_problems": 0,
+ "n_prompts": 356,
+ "ok": true,
+ "problems": [],
+ "prompt_tokens_max": 478,
+ "prompt_tokens_mean": 439.7247191011236
+}

@@ -1,0 +1,22 @@
+{
+ "commit": "e8e62efa0b9a5c27b2cb6aad51b072b5e29eeabf",
+ "items": [
+  "practice-000",
+  "practice-001",
+  "practice-002",
+  "practice-003",
+  "practice-004",
+  "practice-005",
+  "practice-006",
+  "practice-007",
+  "practice-008",
+  "practice-009",
+  "practice-010",
+  "practice-011"
+ ],
+ "model": "qwen3.5-9b",
+ "n_items": 12,
+ "n_prompts_per_item": 92,
+ "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+ "scores_sha256": "27759174b4f6fe47617f263c0aebf9757dd4320fc5cf21d0af3c98bdfefcffcb"
+}

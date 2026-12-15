@@ -1,0 +1,13 @@
+{
+ "note": "no estimand computed; resubmit the unfinished models once",
+ "plan": "preferred",
+ "states": {
+  "gemma4-31b-it": "practice or gate missing",
+  "llama3.1-8b": "complete",
+  "mistral-7b-v0.3": "complete",
+  "olmo2-7b-instruct": "complete",
+  "qwen3-8b": "complete",
+  "qwen3.5-9b": "complete",
+  "qwen3.8-27b": "practice or gate missing"
+ }
+}

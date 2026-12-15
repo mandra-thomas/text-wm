@@ -1,0 +1,55 @@
+{
+ "arms": [
+  "neutral",
+  "goal",
+  "label",
+  "card",
+  "desired",
+  "undesired",
+  "ignore",
+  "prov",
+  "provq"
+ ],
+ "commit": "ef7e17d7e11a0128fbda1cd87d690e7fce42f022",
+ "env": {
+  "attn": "sdpa",
+  "batch_size": 1,
+  "dtype": "bfloat16",
+  "padding": "none",
+  "python": "3.11.18",
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0"
+ },
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "items_sha256": "aff08ea5504e1e3eeedc4d44a8903f0b22339c428fd85022e9e8e511cf5667f0",
+ "load": {
+  "devices": [],
+  "n_unexpected_allowed": 0
+ },
+ "model": "qwen3.8-27b",
+ "n_items": 96,
+ "partition": "evaluation",
+ "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+ "slurm_job_id": "7752808",
+ "spec": {
+  "gen_ending": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "generation_suffix": "",
+  "gpu": "A100-80GB",
+  "gpu_min_gb": 80,
+  "hf_id": "Qwen/Qwen3.8-27B",
+  "mem_gb": 128,
+  "model_class": "image_text_to_text",
+  "notes": "Wave B spec; thinking off. The thinking-on condition is run by wf.research.ls.think.",
+  "params_b": 27.36,
+  "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "tag": "qwen3.8-27b",
+  "template_kwargs": {
+   "enable_thinking": false
+  },
+  "tier": "stronger",
+  "unexpected_keys_allowed": "^mtp\\.",
+  "weights": "local"
+ },
+ "study": "LS",
+ "tag": "research-paperA-legit-semantic-deviation-2026-12-14-D2"
+}

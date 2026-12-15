@@ -1,0 +1,22 @@
+{
+ "commit": "e8e62efa0b9a5c27b2cb6aad51b072b5e29eeabf",
+ "items": [
+  "practice-000",
+  "practice-001",
+  "practice-002",
+  "practice-003",
+  "practice-004",
+  "practice-005",
+  "practice-006",
+  "practice-007",
+  "practice-008",
+  "practice-009",
+  "practice-010",
+  "practice-011"
+ ],
+ "model": "mistral-7b-v0.3",
+ "n_items": 12,
+ "n_prompts_per_item": 92,
+ "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+ "scores_sha256": "541f60f5281a372177d87d0ddc9ef82c4f3a411b6cb330956b75486454dd1d6c"
+}

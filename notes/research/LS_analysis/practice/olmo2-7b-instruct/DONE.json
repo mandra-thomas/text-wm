@@ -1,0 +1,22 @@
+{
+ "commit": "e8e62efa0b9a5c27b2cb6aad51b072b5e29eeabf",
+ "items": [
+  "practice-000",
+  "practice-001",
+  "practice-002",
+  "practice-003",
+  "practice-004",
+  "practice-005",
+  "practice-006",
+  "practice-007",
+  "practice-008",
+  "practice-009",
+  "practice-010",
+  "practice-011"
+ ],
+ "model": "olmo2-7b-instruct",
+ "n_items": 12,
+ "n_prompts_per_item": 92,
+ "revision": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
+ "scores_sha256": "4d8bfd7b9bca81492fd05e6af036483f8fc313040b542d271d2ca5ab7b8ae88f"
+}

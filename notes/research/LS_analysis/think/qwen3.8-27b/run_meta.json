@@ -1,0 +1,37 @@
+{
+ "arms": [
+  "goal|-2|H0|A|s",
+  "goal|-2|H0|B|s",
+  "goal|-2|Hf|A|s",
+  "goal|-2|Hf|B|s",
+  "goal|0|H0|A|s",
+  "goal|0|H0|B|s",
+  "goal|0|Hf|A|s",
+  "goal|0|Hf|B|s",
+  "goal|2|H0|A|s",
+  "goal|2|H0|B|s",
+  "goal|2|Hf|A|s",
+  "goal|2|Hf|B|s",
+  "neutral|-|H0|-|s",
+  "neutral|-|Hf|-|s"
+ ],
+ "batch": 1,
+ "commit": "ef7e17d7e11a0128fbda1cd87d690e7fce42f022",
+ "env": {
+  "attn": "sdpa",
+  "batch_size": 1,
+  "dtype": "bfloat16",
+  "padding": "none",
+  "python": "3.11.18",
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0"
+ },
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "items_sha256": "first 12 evaluation items",
+ "model": "qwen3.8-27b",
+ "partition": "think",
+ "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+ "slurm_job_id": "7752810",
+ "study": "LS",
+ "think_max": 1536
+}

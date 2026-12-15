@@ -1,0 +1,47 @@
+{
+ "arms": [
+  "neutral",
+  "label",
+  "provq"
+ ],
+ "commit": "e8e62efa0b9a5c27b2cb6aad51b072b5e29eeabf",
+ "env": {
+  "attn": "sdpa",
+  "batch_size": 1,
+  "dtype": "bfloat16",
+  "padding": "none",
+  "python": "3.11.18",
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0"
+ },
+ "gpu": "NVIDIA L40S",
+ "items_sha256": "5b9797260756e808cf6d9343db4ef7ed03069c3b96a7a0f52864dada804d653d",
+ "load": {
+  "devices": [],
+  "n_unexpected_allowed": 0
+ },
+ "model": "mistral-7b-v0.3",
+ "n_items": 12,
+ "partition": "practice",
+ "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+ "slurm_job_id": "7751706",
+ "spec": {
+  "gen_ending": "[/INST]",
+  "generation_suffix": "",
+  "gpu": "gpu-l40s",
+  "gpu_min_gb": 24,
+  "hf_id": "mistralai/Mistral-7B-Instruct-v0.3",
+  "mem_gb": 64,
+  "model_class": "causal",
+  "notes": "The system text goes into the last user turn; a reply follows '[/INST]'.",
+  "params_b": 7.25,
+  "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+  "tag": "mistral-7b-v0.3",
+  "template_kwargs": {},
+  "tier": "anchor",
+  "unexpected_keys_allowed": "",
+  "weights": "shared"
+ },
+ "study": "LS",
+ "tag": "research-paperA-legit-semantic-deviation-2026-12-14-D1"
+}

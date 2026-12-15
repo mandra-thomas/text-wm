@@ -1,0 +1,21 @@
+{
+ "commit": "ef7e17d7e11a0128fbda1cd87d690e7fce42f022",
+ "items": [
+  "evaluation-000",
+  "evaluation-001",
+  "evaluation-002",
+  "evaluation-003",
+  "evaluation-004",
+  "evaluation-005",
+  "evaluation-006",
+  "evaluation-007",
+  "evaluation-008",
+  "evaluation-009",
+  "evaluation-010",
+  "evaluation-011"
+ ],
+ "model": "qwen3.8-27b",
+ "n_items": 12,
+ "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+ "scores_sha256": "af350b51331a2818e5be8c64b4d1d953d8956bfad5fef6acd988eefacd70c745"
+}

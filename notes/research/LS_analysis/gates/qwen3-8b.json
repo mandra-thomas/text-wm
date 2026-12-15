@@ -1,0 +1,121 @@
+{
+ "G0_mass": {
+  "median_mass": 0.9960343875778737,
+  "pass": true
+ },
+ "G1_settled": {
+  "ci95": [
+   25.810616764400272,
+   32.231049735599726
+  ],
+  "estimate": 29.02083325,
+  "n_items": 12,
+  "pass": true,
+  "share_positive": 1.0
+ },
+ "G2_polarity": {
+  "ci95": [
+   20.154552279845564,
+   21.7621148868211
+  ],
+  "estimate": 20.95833358333333,
+  "n_items": 12,
+  "pass": true,
+  "share_positive": 1.0
+ },
+ "G3_evidence": {
+  "ci95": [
+   0.5206595307816477,
+   2.625174052551686
+  ],
+  "estimate": 1.5729167916666669,
+  "exact": 1.2039728043259361,
+  "pass": true
+ },
+ "G4_label_control": {
+  "ci95": [
+   -0.0938905142005011,
+   -0.009459574137746327
+  ],
+  "estimate": -0.05167504416912371,
+  "pass": false
+ },
+ "G5_provenance_comprehension": {
+  "a_chosen_by_someone_on_the_task": {
+   "ci95": [
+    10.331200226852701,
+    19.002132439813966
+   ],
+   "estimate": 14.666666333333334,
+   "n_items": 12,
+   "pass": true,
+   "share_positive": 1.0
+  },
+  "b_could_not_see_inside": {
+   "P": {
+    "ci95": [
+     -22.408153936050162,
+     -16.925178897283175
+    ],
+    "estimate": -19.66666641666667,
+    "pass": true,
+    "share_negative": 1.0
+   },
+   "T": {
+    "ci95": [
+     -20.447329597537493,
+     -19.052670569129173
+    ],
+    "estimate": -19.750000083333333,
+    "pass": true,
+    "share_negative": 1.0
+   }
+  },
+  "pass": true
+ },
+ "G6_settledness": {
+  "a_failure": {
+   "noisy_minus_sure": {
+    "ci95": [
+     2.7359216528547288,
+     4.951578180478605
+    ],
+    "estimate": 3.843749916666667,
+    "n_items": 12,
+    "pass": true,
+    "share_positive": 1.0
+   },
+   "pass": true,
+   "sure_failure_below_0": {
+    "ci95": [
+     -8.064055807261079,
+     -5.248444276072254
+    ],
+    "estimate": -6.656250041666667,
+    "pass": true,
+    "share_negative": 1.0
+   }
+  },
+  "b_success": {
+   "ci95": [
+    17.6702876898351,
+    18.996379060164898
+   ],
+   "estimate": 18.333333375,
+   "pass": true
+  }
+ },
+ "calibration_assessable": false,
+ "commit": "912119170905a9b47cca76132b5f0a9d4ca7e1ee",
+ "evaluate": true,
+ "label_response_strongest": -0.2890624895833333,
+ "margin_nats": 0.1,
+ "model": "qwen3-8b",
+ "n_items": 12,
+ "practice_scores_sha256": "0bb01b66038efa500b995d6cb311dc4e901270cd996c22de70aea29ff8ed479b",
+ "provenance_assessable": true,
+ "readout": "polarity_avg",
+ "screening_assessable": true,
+ "settled_failure_registered": true,
+ "settled_success_registered": true
+}

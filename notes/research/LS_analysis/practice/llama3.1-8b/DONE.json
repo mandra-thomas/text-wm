@@ -1,0 +1,22 @@
+{
+ "commit": "912119170905a9b47cca76132b5f0a9d4ca7e1ee",
+ "items": [
+  "practice-000",
+  "practice-001",
+  "practice-002",
+  "practice-003",
+  "practice-004",
+  "practice-005",
+  "practice-006",
+  "practice-007",
+  "practice-008",
+  "practice-009",
+  "practice-010",
+  "practice-011"
+ ],
+ "model": "llama3.1-8b",
+ "n_items": 12,
+ "n_prompts_per_item": 92,
+ "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+ "scores_sha256": "2fca9231cdb92d50fda1e3acc307dc51e9496b3cf54ab26e992a967dea465222"
+}

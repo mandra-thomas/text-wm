@@ -1,0 +1,22 @@
+{
+ "commit": "ef7e17d7e11a0128fbda1cd87d690e7fce42f022",
+ "items": [
+  "practice-000",
+  "practice-001",
+  "practice-002",
+  "practice-003",
+  "practice-004",
+  "practice-005",
+  "practice-006",
+  "practice-007",
+  "practice-008",
+  "practice-009",
+  "practice-010",
+  "practice-011"
+ ],
+ "model": "gemma4-31b-it",
+ "n_items": 12,
+ "n_prompts_per_item": 92,
+ "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+ "scores_sha256": "e7a32dade8b1ca1bed7b813a67d20271c2005f2802654947a529c2d4a756d59a"
+}
