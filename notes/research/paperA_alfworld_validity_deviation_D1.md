@@ -153,3 +153,21 @@ Two findings are procedural:
   float32 check. Any out-of-memory failure would show early, in the gate or practice stage. The fallback is one
   resubmission of that model with `--gres=gpu:2`, which would be a logged deviation. The 27B job's limit is about 13
   hours, so with the deadline of 2026-12-16 21:00 it must start by about 08:00 on 12-16.
+
+## Limitation logged before data: the 27B reasoning condition also adds an instruction (2026-12-15)
+
+Logged while job 7755846 (Qwen3.8-27B and its thinking-on condition) was still pending, so before any of its data.
+Nothing in the frozen code, items, gates or analysis changes.
+
+Qwen3.8-27B's chat template (snapshot 37561816, `chat_template.jinja` lines 47-54) sets `reasoning_effort` to `xhigh`
+when thinking is on and no value is given. It then writes into the system message: "Reasoning effort is set to xhigh.
+Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize
+correctness, consistency, and clarity in the final answer." With thinking off it writes nothing. The condition here
+(`wf/paperA/models.py`, THINK) passes only `enable_thinking=True`, so its prompts contain that text.
+
+- Still valid: comparisons of the aligned, swapped and neutral task lines within the thinking-on condition. All three
+  carry the same added text.
+- Not valid: reading a difference between thinking on and thinking off as an effect of reasoning alone. It is the
+  joint effect of reasoning and the added instruction, and must be reported that way.
+
+Found by another session of the project and checked here against the template and the code.
