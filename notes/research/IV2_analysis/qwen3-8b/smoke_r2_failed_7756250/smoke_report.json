@@ -1,0 +1,83 @@
+{
+ "checks": {
+  "ls_batched_vs_single_abs": 0.5260765552520752,
+  "ls_capture_vs_plain_abs": 0.0,
+  "ls_mass_median": 0.9984879292410413,
+  "ls_roles_found": true,
+  "ls_rows_identical_abs": 0.0,
+  "ls_self_patch_abs": 0.17013072967529297,
+  "ls_top_is_answer_share": 1.0,
+  "sb_batched_vs_single_abs": 0.9362497329711914,
+  "sb_capture_vs_plain_abs": 0.0,
+  "sb_mass_median": 1.0000000000553575,
+  "sb_roles_found": true,
+  "sb_rows_identical_abs": 0.0,
+  "sb_self_patch_abs": 0.15845584869384766,
+  "sb_top_is_answer_share": 1.0
+ },
+ "commit": "2766c4c01e5c65d0890f5ba196c76b38b6b675be",
+ "env": {
+  "attn": "sdpa",
+  "batch_size": 1,
+  "dtype": "bfloat16",
+  "padding": "none",
+  "python": "3.11.18",
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0"
+ },
+ "gpu": "NVIDIA L40S",
+ "lengths": {
+  "ls": {
+   "max": 466,
+   "mean": 420.986301369863,
+   "min": 337,
+   "n": 146
+  },
+  "sb": {
+   "max": 1013,
+   "mean": 924.75,
+   "min": 836,
+   "n": 88
+  }
+ },
+ "load": {
+  "devices": [],
+  "n_unexpected_allowed": 0
+ },
+ "model": "qwen3-8b",
+ "pass": false,
+ "pass_rules": {
+  "abs_checks_nats": 0.02,
+  "batched_vs_single_nats": 0.5,
+  "mass_median_min": 0.5,
+  "top_is_answer_min": 0.9
+ },
+ "projection": {
+  "load_and_dirs_h": 0.35,
+  "loc_ls_h": 0.13255367279052735,
+  "loc_sb_h": 0.23710833231608072,
+  "s0_ls_h": 0.16087093316846424,
+  "s0_sb_h": 0.5961796262047506,
+  "s2_ls_h": 0.3461062811811766,
+  "s2_sb_h": 1.0152009123503558,
+  "suggested_time_limit_h": 6.39,
+  "total_central_h": 2.8380197580113555,
+  "total_upper_h": 4.257029637017033
+ },
+ "slurm_job_id": "7756250",
+ "tag": "research-IV2-frozen-2026-12-15-r2",
+ "timing": {
+  "ls_capture_s_per_prompt": 0.06246741013984158,
+  "ls_edit_batch_a_s": 1.0130373239517212,
+  "ls_edit_batch_s_s": 0.4317045609156291,
+  "ls_edit_rows_a": 27,
+  "ls_edit_rows_s": 13,
+  "ls_loc_batch_s_per_row": 0.034519185622533165,
+  "sb_capture_s_per_prompt": 0.08767347444187511,
+  "sb_edit_batch_a_s": 1.4108022054036458,
+  "sb_edit_batch_s_s": 0.7297267913818359,
+  "sb_edit_rows_a": 15,
+  "sb_edit_rows_s": 8,
+  "sb_loc_batch_s_per_row": 0.09262044231096904
+ }
+}
