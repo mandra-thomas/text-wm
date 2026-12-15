@@ -46,7 +46,7 @@ class Cfg:
     rounds: int = 8
     n_pre: int = 80000
     steps_pre: int = 4000
-    lr_pre: float = 1e-3
+    lr_pre: float = 3e-4             # W6's stage-1 rate
 
     def key(self) -> str:
         d = json.dumps(asdict(self), sort_keys=True)
@@ -181,7 +181,7 @@ def run(cfg: Cfg, root: Path, save_model: bool = False, light: bool = False) -> 
         p = q.takes(P.trie, P.node, P.q)
         rec.update(M.probe_measures(P, p, ref))
         # fresh episodes of the same collector that no round trains on
-        on = M.OnPolicy(V.collect(pol, 400, [cfg.seed, 500 + k]))
+        on = M.OnPolicy(V.collect(pol, 1500, [cfg.seed, 500 + k]))
         ron = refs(on.trie, on.node, on.q)
         rec.update(on.measures(q.takes(on.trie, on.node, on.q), ron))
         rec.update(M.deploy_measures(q))
@@ -248,30 +248,41 @@ def main(argv=None):
     failed, n_done, t0 = 0, 0, time.time()
     probes()                                                 # built once, inherited by every worker
     with ProcessPoolExecutor(a.workers, mp_context=mp.get_context("fork")) as ex:
-        pre = {}                                             # pretrain each distinct start once, before the runs
-        for l in lines:
+        def pre_key(l):
             c = Cfg(**{k: v for k, v in l.items() if k in {f.name for f in fields(Cfg)}})
-            pre.setdefault((c.config, c.n_pre, c.steps_pre, c.lr_pre, c.seed), l)
-        list(ex.map(_pre, pre.values(), [str(root)] * len(pre)))
-        print(f"pretrained {len(pre)} starts in {time.time() - t0:.0f} s", flush=True)
-        todo, live, durs = list(lines), set(), []
+            return (c.config, c.n_pre, c.steps_pre, c.lr_pre, c.seed)
+        pre: dict = {}                                       # each distinct start is trained once, before its runs
+        for l in lines:
+            if pre_key(l) not in pre:
+                pre[pre_key(l)] = ex.submit(_pre, l, str(root))
+        todo, live, durs = list(lines), set(), {}
         stopped = False
         while todo or live:
-            while todo and len(live) < a.workers and not stopped:
-                longest = max(durs, default=0)
+            waiting = {f for f in pre.values() if not f.done()}
+            while todo and not stopped and len(live) + len(waiting) < a.workers:
+                i = next((i for i, l in enumerate(todo) if pre[pre_key(l)].done()), None)
+                if i is None:
+                    break
+                pre[pre_key(todo[i])].result()               # a failed start stops the job
+                longest = max((v for k, v in durs.items() if k == todo[i].get("config", "ref")), default=0)
                 if time.time() + 1.2 * longest > a.stop_at or (n_done % 50 == 0 and size_mb(root) > a.max_mb):
                     stopped = True
                     print(f"STOP: time or size limit; {len(todo)} runs not started", flush=True)
                     break
-                live.add(ex.submit(_task, todo.pop(0), str(root)))
-            if not live:
+                live.add(ex.submit(_task, todo.pop(i), str(root)))
+            if stopped and not live:
                 break
-            fin, live = wait(live, return_when=FIRST_COMPLETED)
+            fin, _ = wait(live | waiting, return_when=FIRST_COMPLETED)
+            live -= fin
             for f in fin:
+                if not isinstance(f.result(), tuple):
+                    print(f"[{time.time() - t0:7.0f} s] start of seed {f.result()} trained", flush=True)
+                    continue
                 key, msg, err = f.result()
                 n_done += 1
                 if msg.startswith("done"):
-                    durs.append(float(msg.split()[1]))
+                    c = "big" if key.startswith("bigger_model") else "ref"
+                    durs[c] = max(durs.get(c, 0), float(msg.split()[1]))
                 if err:
                     failed += 1
                     print(key, err, flush=True)

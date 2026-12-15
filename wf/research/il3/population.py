@@ -57,7 +57,7 @@ def run(cfg: Cfg, n_behaviour: int = 3000) -> dict:
         rec.update(M.probe_measures(P, q.takes(P.trie, P.node, P.q), refs(P.trie, P.node, P.q)))
         ep = V.collect(pol, n_behaviour, [cfg.seed, 100 + k])
         rec.update({"col_" + a: b for a, b in M.behaviour(ep).items()})
-        on = M.OnPolicy({f: v[:400] for f, v in ep.items()})
+        on = M.OnPolicy({f: v[:1500] for f, v in ep.items()})
         rec.update(on.measures(q.takes(on.trie, on.node, on.q), refs(on.trie, on.node, on.q)))
         rec.update(M.deploy_measures(q))
         rec["sec"] = round(time.time() - t0, 1)

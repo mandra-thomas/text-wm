@@ -120,7 +120,7 @@ Both are computed by enumerating the 3,136 hidden states with the actual collect
 the actual model that drove it.
 
 - **A, learning of the round's own data:** Kullback–Leibler divergence from the logged conditional to the model over every take of
-  400 fresh episodes of the same collector, which no round trains on, as a ratio to the divergence of the best
+  1,500 fresh episodes of the same collector, which no round trains on, as a ratio to the divergence of the best
   constant.
 - **B, held-out histories:** the same divergence on 600 fixed probes (histories of 0 to 5 random steps, a quarter of them settled
   failures) under three task lines, by support bin: below 0.1 expected occurrences, 0.1 to 1, 1 to 10, and 10 or more.
@@ -166,7 +166,7 @@ hand-built summary of what a history shows; at 1,000 episodes the ratios exceed 
 
 **Calibration** (competence only; seeds 900 to 903; same-information collector, frozen policy, two rounds; no feedback
 run exists in it and no excess or regret is printed). Grid: pretraining on 80,000, 160,000 or 320,000 episodes; rehearsal share 0, 0.1, 0.25, 0.5;
-500, 1,000 or 2,000 steps per round; learning rate 0.001 or 0.0003. Rule, fixed beforehand: among settings with
+500, 1,000 or 2,000 steps per round; learning rate 0.001 or 0.0003. Pretraining uses W6's stage-1 rate, 0.0003, and 4,000, 8,000 or 16,000 steps, so the number of passes is the same at every size. Rule, fixed beforehand: among settings with
 rehearsal in which every seed and round passes both gates, take the smallest share, then the smallest pretraining
 set, the fewest steps, the larger rate. "More rehearsal" is then the next share that is at least twice the hub's. If nothing passes, the study stops.
 
