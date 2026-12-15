@@ -1,0 +1,104 @@
+{
+ "what": "B(ii) power by simulation; margin 0.25 actions per episode",
+ "games": 134,
+ "reps": 4000,
+ "seed": 20261215,
+ "rows": [
+  {
+   "mu": 0.48,
+   "k": 0.5,
+   "effect_per_episode": 0.1,
+   "feasible": true,
+   "power": 0.3,
+   "ci90_half_width_median": 0.08388520184131287
+  },
+  {
+   "mu": 0.48,
+   "k": 0.5,
+   "effect_per_episode": 0.2,
+   "feasible": true,
+   "power": 0.93025,
+   "ci90_half_width_median": 0.09028988725993628
+  },
+  {
+   "mu": 0.48,
+   "k": 0.5,
+   "effect_per_episode": 0.3,
+   "feasible": true,
+   "power": 0.99975,
+   "ci90_half_width_median": 0.09961248332449144
+  },
+  {
+   "mu": 0.48,
+   "k": 0.11,
+   "effect_per_episode": 0.1,
+   "feasible": true,
+   "power": 0.23375,
+   "ci90_half_width_median": 0.08750490229181564
+  },
+  {
+   "mu": 0.48,
+   "k": 0.11,
+   "effect_per_episode": 0.2,
+   "feasible": true,
+   "power": 0.7865,
+   "ci90_half_width_median": 0.11120626079678497
+  },
+  {
+   "mu": 0.48,
+   "k": 0.11,
+   "effect_per_episode": 0.3,
+   "feasible": true,
+   "power": 0.967,
+   "ci90_half_width_median": 0.14031358006997874
+  },
+  {
+   "mu": 0.67,
+   "k": 0.5,
+   "effect_per_episode": 0.1,
+   "feasible": true,
+   "power": 0.21725,
+   "ci90_half_width_median": 0.09849323899366788
+  },
+  {
+   "mu": 0.67,
+   "k": 0.5,
+   "effect_per_episode": 0.2,
+   "feasible": true,
+   "power": 0.8165,
+   "ci90_half_width_median": 0.10359266204303004
+  },
+  {
+   "mu": 0.67,
+   "k": 0.5,
+   "effect_per_episode": 0.3,
+   "feasible": true,
+   "power": 0.996,
+   "ci90_half_width_median": 0.11257953069780868
+  },
+  {
+   "mu": 0.67,
+   "k": 0.11,
+   "effect_per_episode": 0.1,
+   "feasible": true,
+   "power": 0.1565,
+   "ci90_half_width_median": 0.10110068604427039
+  },
+  {
+   "mu": 0.67,
+   "k": 0.11,
+   "effect_per_episode": 0.2,
+   "feasible": true,
+   "power": 0.622,
+   "ci90_half_width_median": 0.12085269256866026
+  },
+  {
+   "mu": 0.67,
+   "k": 0.11,
+   "effect_per_episode": 0.3,
+   "feasible": true,
+   "power": 0.91325,
+   "ci90_half_width_median": 0.14892100615574272
+  }
+ ]
+}
