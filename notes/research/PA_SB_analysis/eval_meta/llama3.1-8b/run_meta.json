@@ -1,0 +1,49 @@
+{
+ "study": "PA-SB",
+ "stage": "eval",
+ "model": "llama3.1-8b",
+ "spec": {
+  "tag": "llama3.1-8b",
+  "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "family": "llama",
+  "generation": "Llama 3.1",
+  "release": "2024-07-23",
+  "params_b": 8.03,
+  "system": "native",
+  "attn_implementation": null,
+  "template_kwargs": {},
+  "template_notes": "Fixed date 26 Jul 2024 in the system header.",
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659"
+ },
+ "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+ "items_sha256": {
+  "practice": "606f30e5629dbe41f95dfe6435f34e07975734688d0864aea1bb751ace6f333a",
+  "eval": "a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382"
+ },
+ "plan": "full",
+ "studies": [
+  "s2"
+ ],
+ "limit": 0,
+ "eval_worlds": 200,
+ "fewshot_sha256": "dc7101596c520974a4eb64051071e79578c58b26a2fad25fe4ea6dfc11ca1f01",
+ "gpu": "NVIDIA H200",
+ "synthetic": false,
+ "commit": "cabcf82c3ce91a94807b3ce10103dc348f2a6c3d",
+ "clean": true,
+ "python": "3.11.18",
+ "host": "atl1-1-03-018-2-0.pace.gatech.edu",
+ "slurm_job_id": "7751663",
+ "seed": 20261205,
+ "env": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0",
+  "env_prefix": "/storage/ice1/2/1/gmat3/envs/serve2"
+ },
+ "jobs": [
+  {
+   "job": "7751663",
+   "gpu": "NVIDIA H200"
+  }
+ ]
+}

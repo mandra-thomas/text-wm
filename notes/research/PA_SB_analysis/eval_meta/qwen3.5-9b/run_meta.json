@@ -1,0 +1,63 @@
+{
+ "study": "PA-SB",
+ "stage": "eval",
+ "model": "qwen3.5-9b",
+ "spec": {
+  "tag": "qwen3.5-9b",
+  "hf_id": "Qwen/Qwen3.5-9B",
+  "family": "qwen",
+  "generation": "Qwen3.5",
+  "release": "2026-02",
+  "params_b": 9.41,
+  "system": "native",
+  "attn_implementation": null,
+  "template_kwargs": {},
+  "template_notes": "ChatML. Thinking is on by default (the generation prompt ends '<think>\\n'); enable_thinking=False writes an empty think block, as for Qwen3-8B. Linear-attention layers run in PyTorch (no kernels package).",
+  "wave": "B",
+  "env": "serve2",
+  "model_class": "image_text_to_text",
+  "tokenizer_kwargs": {
+   "mistral_format": false
+  },
+  "thinking_switch": true,
+  "thinking_on_ending": "<|im_start|>assistant\n<think>\n",
+  "thinking_off_ending": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "strict_load": true,
+  "unexpected_keys_allowed": "^mtp\\.",
+  "gpu_min_gb": 24,
+  "hub_created": "2026-02-27",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+ },
+ "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+ "items_sha256": {
+  "practice": "606f30e5629dbe41f95dfe6435f34e07975734688d0864aea1bb751ace6f333a",
+  "eval": "a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382"
+ },
+ "plan": "full",
+ "studies": [
+  "s1",
+  "s2"
+ ],
+ "limit": 0,
+ "eval_worlds": 200,
+ "fewshot_sha256": "dc7101596c520974a4eb64051071e79578c58b26a2fad25fe4ea6dfc11ca1f01",
+ "gpu": "NVIDIA H200",
+ "synthetic": false,
+ "commit": "cabcf82c3ce91a94807b3ce10103dc348f2a6c3d",
+ "clean": true,
+ "python": "3.11.18",
+ "host": "atl1-1-03-017-2-0.pace.gatech.edu",
+ "slurm_job_id": "7751665",
+ "seed": 20261205,
+ "env": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0",
+  "env_prefix": "/storage/ice1/2/1/gmat3/envs/serve2"
+ },
+ "jobs": [
+  {
+   "job": "7751665",
+   "gpu": "NVIDIA H200"
+  }
+ ]
+}

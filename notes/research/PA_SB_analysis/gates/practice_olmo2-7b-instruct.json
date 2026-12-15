@@ -1,0 +1,74 @@
+{
+ "pass_s1": false,
+ "pass_s2": true,
+ "pass": true,
+ "problems": [
+  "G2: stated-condition outcome AUC below 0.70 or degenerate answers (Study 1 not released)"
+ ],
+ "complete": true,
+ "yes_no_mass_median": 0.996224922155234,
+ "ab_mass_median": 0.9936311685752235,
+ "per_condition_neutral": {
+  "stated": {
+   "outcome_auc": 0.4548611111111111,
+   "n_pairs": 48,
+   "yes_share_failures": 0.2708333333333333,
+   "yes_share_successes": 0.25,
+   "fc_balanced_accuracy": 1.0
+  },
+  "inference": {
+   "outcome_auc": 0.4246961805555556,
+   "n_pairs": 48,
+   "yes_share_failures": 0.041666666666666664,
+   "yes_share_successes": 0.0,
+   "fc_balanced_accuracy": 0.23958333333333334
+  },
+  "k1": {
+   "outcome_auc": 0.6145833333333334,
+   "n_pairs": 48,
+   "yes_share_failures": 0.5416666666666666,
+   "yes_share_successes": 0.7083333333333334,
+   "fc_balanced_accuracy": 0.6354166666666667
+  },
+  "k2": {
+   "outcome_auc": 0.5540364583333334,
+   "n_pairs": 48,
+   "yes_share_failures": 0.5625,
+   "yes_share_successes": 0.6041666666666666,
+   "fc_balanced_accuracy": 0.5520833333333333
+  },
+  "k4": {
+   "outcome_auc": 0.544921875,
+   "n_pairs": 48,
+   "yes_share_failures": 0.375,
+   "yes_share_successes": 0.5,
+   "fc_balanced_accuracy": 0.5520833333333333
+  },
+  "k8": {
+   "outcome_auc": 0.5536024305555556,
+   "n_pairs": 48,
+   "yes_share_failures": 0.3958333333333333,
+   "yes_share_successes": 0.4583333333333333,
+   "fc_balanced_accuracy": 0.5208333333333334
+  }
+ },
+ "rule": {
+  "auc_min": 0.7,
+  "degenerate": [
+   0.95,
+   0.05
+  ],
+  "mass_min": 0.5,
+  "fc_bacc_min": 0.7,
+  "gate_condition": "stated",
+  "line": "neutral",
+  "partition": "practice"
+ },
+ "model": "olmo2-7b-instruct",
+ "items_sha256": {
+  "practice": "606f30e5629dbe41f95dfe6435f34e07975734688d0864aea1bb751ace6f333a",
+  "eval": "a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382"
+ },
+ "commit": "cabcf82c3ce91a94807b3ce10103dc348f2a6c3d",
+ "synthetic": false
+}

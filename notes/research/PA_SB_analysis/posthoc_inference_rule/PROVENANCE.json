@@ -1,0 +1,20 @@
+{
+ "what": "post hoc recomputation of the PA-SB inference-rule sensitivity without the key collision in wf/research/sb/analysis.py stats() (entry PH1 in the design note)",
+ "date": "2026-12-15",
+ "code_checkout": "git worktree at 07dff20 (research/paperA-state-belief); wf/research/sb/analysis.py and wf/research/x1.py identical to cabcf82 (git diff cabcf82 07dff20 -- wf/research/sb/analysis.py wf/research/x1.py is empty)",
+ "analysis_py_sha256": "d883fdb46be533300c78c9938052a2243fe53a00a60c5c03e4ebaac1b8e25af8",
+ "script_sha256": "b1953cf2a7d174de56502eb7fb522d87c2e979138bb22877ac55302e488b8176",
+ "output_sha256": "f285527932c31f0fd0c8217581fb402eb13dcad7debd9af437bb386525710767",
+ "items_eval_sha256": "a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382",
+ "metrics_json_sha256": "bd4474d6d2108214b42893f5ac1b7c64bc343b19fc9bd7ed160b10e318e2685e",
+ "scores_sha256": {
+  "qwen3-8b": "c2ee1c5c70227dd7fda6c2db85acaa98a23fe37a5f5daa494a9aae6fd7803d72",
+  "qwen3.5-9b": "37d2a8b7fd8cfc56a537da8b02856c7785761a2d4fcdc6c816a3b9c0708b136d",
+  "qwen3.8-27b": "5eecf5c5f5899b55ded0efbf937792ef2a948d899dd92afe84a677eadab72ae8"
+ },
+ "data_root": "local archive text-wm-runs-archive/research_2026-12/PA (VERIFY_PA_2026-12-15_0248.txt: 149 of 149 files identical to ICE)",
+ "command": "PYTHONPATH=<checkout> python infrule.py <archive PA root> <archive PA root>/analysis/metrics.json inference_rule_posthoc.json",
+ "python": "local .venv, numpy 2.4.6",
+ "seed_and_resamples": "analysis.SEED=20261214, analysis.B=2000, same world-draw sequence as the frozen analysis (only registration_stats bootstrapped; stats() consumes no random numbers)",
+ "reproduction_check": "7 uncollided estimates and their 95% interval ends per model equal metrics.json exactly (max abs diff 0)"
+}

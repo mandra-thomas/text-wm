@@ -1,0 +1,17 @@
+{
+ "environment": null,
+ "tokens": {
+  "ok": true,
+  "n_checked": 92,
+  "problems": [],
+  "n_problems": 0
+ },
+ "prompts": {
+  "ok": true,
+  "longest_prompt_tokens": 1072,
+  "context": 4096,
+  "n_checked": 60,
+  "problems": []
+ },
+ "loading": null
+}

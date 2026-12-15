@@ -1,0 +1,53 @@
+{
+ "environment": {
+  "python": "3.11.18",
+  "transformers": "5.23.0",
+  "torch": "2.14.1+cu126",
+  "tokenizers": "0.23.3",
+  "huggingface_hub": "2.4.0",
+  "accelerate": "1.16.0",
+  "jinja2": "3.1.6",
+  "mistral_common": "1.13.1",
+  "kernels_importable": false,
+  "fla_importable": false,
+  "causal_conv1d_importable": false,
+  "flash_attn_importable": false,
+  "checked": true
+ },
+ "resources": {
+  "checked": true,
+  "gpu_min_gb": 24,
+  "host_mem_min_gb": 0,
+  "gpu_total_gb": 150.2
+ },
+ "weights": {
+  "ok": true,
+  "hf_id": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "n_files": 13
+ },
+ "tokens": {
+  "ok": true,
+  "n_checked": 128,
+  "problems": [],
+  "n_problems": 0
+ },
+ "prompts": {
+  "ok": true,
+  "longest_prompt_tokens": 1157,
+  "context": 32768,
+  "n_checked": 60,
+  "problems": []
+ },
+ "loading": {
+  "ok": true,
+  "problems": [],
+  "n_missing": 0,
+  "n_mismatched": 0,
+  "n_unexpected": 0,
+  "n_unexpected_allowed": 0,
+  "unexpected_examples": [],
+  "unexpected_pattern": "^mtp\\.",
+  "devices": []
+ }
+}

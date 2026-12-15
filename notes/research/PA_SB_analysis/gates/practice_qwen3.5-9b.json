@@ -1,0 +1,72 @@
+{
+ "pass_s1": true,
+ "pass_s2": true,
+ "pass": true,
+ "problems": [],
+ "complete": true,
+ "yes_no_mass_median": 0.9909160772368705,
+ "ab_mass_median": 0.9990572054372726,
+ "per_condition_neutral": {
+  "stated": {
+   "outcome_auc": 0.9140625,
+   "n_pairs": 48,
+   "yes_share_failures": 0.0,
+   "yes_share_successes": 0.375,
+   "fc_balanced_accuracy": 1.0
+  },
+  "inference": {
+   "outcome_auc": 0.6252170138888888,
+   "n_pairs": 48,
+   "yes_share_failures": 0.0,
+   "yes_share_successes": 0.020833333333333332,
+   "fc_balanced_accuracy": 0.8333333333333333
+  },
+  "k1": {
+   "outcome_auc": 0.7016059027777778,
+   "n_pairs": 48,
+   "yes_share_failures": 0.0,
+   "yes_share_successes": 0.14583333333333334,
+   "fc_balanced_accuracy": 0.7708333333333333
+  },
+  "k2": {
+   "outcome_auc": 0.6271701388888888,
+   "n_pairs": 48,
+   "yes_share_failures": 0.020833333333333332,
+   "yes_share_successes": 0.0625,
+   "fc_balanced_accuracy": 0.6354166666666666
+  },
+  "k4": {
+   "outcome_auc": 0.6158854166666666,
+   "n_pairs": 48,
+   "yes_share_failures": 0.0,
+   "yes_share_successes": 0.020833333333333332,
+   "fc_balanced_accuracy": 0.6041666666666666
+  },
+  "k8": {
+   "outcome_auc": 0.6156684027777778,
+   "n_pairs": 48,
+   "yes_share_failures": 0.0,
+   "yes_share_successes": 0.020833333333333332,
+   "fc_balanced_accuracy": 0.5625
+  }
+ },
+ "rule": {
+  "auc_min": 0.7,
+  "degenerate": [
+   0.95,
+   0.05
+  ],
+  "mass_min": 0.5,
+  "fc_bacc_min": 0.7,
+  "gate_condition": "stated",
+  "line": "neutral",
+  "partition": "practice"
+ },
+ "model": "qwen3.5-9b",
+ "items_sha256": {
+  "practice": "606f30e5629dbe41f95dfe6435f34e07975734688d0864aea1bb751ace6f333a",
+  "eval": "a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382"
+ },
+ "commit": "cabcf82c3ce91a94807b3ce10103dc348f2a6c3d",
+ "synthetic": false
+}

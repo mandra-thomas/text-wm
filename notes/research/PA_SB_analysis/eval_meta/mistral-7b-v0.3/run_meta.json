@@ -1,0 +1,49 @@
+{
+ "study": "PA-SB",
+ "stage": "eval",
+ "model": "mistral-7b-v0.3",
+ "spec": {
+  "tag": "mistral-7b-v0.3",
+  "hf_id": "mistralai/Mistral-7B-Instruct-v0.3",
+  "family": "mistral",
+  "generation": "Mistral 7B v0.3",
+  "release": "2024-05-22",
+  "params_b": 7.25,
+  "system": "native",
+  "attn_implementation": null,
+  "template_kwargs": {},
+  "template_notes": "The template takes a system message but places it in the last user turn ('[INST] system\\n\\nquery[/INST]'), not the first. Roles must alternate. A reply follows '[/INST]' after a space, so a candidate is scored as the template writes a reply (' You ...'). No generation prompt is added.",
+  "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71"
+ },
+ "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+ "items_sha256": {
+  "practice": "606f30e5629dbe41f95dfe6435f34e07975734688d0864aea1bb751ace6f333a",
+  "eval": "a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382"
+ },
+ "plan": "full",
+ "studies": [
+  "s2"
+ ],
+ "limit": 0,
+ "eval_worlds": 200,
+ "fewshot_sha256": "dc7101596c520974a4eb64051071e79578c58b26a2fad25fe4ea6dfc11ca1f01",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "synthetic": false,
+ "commit": "cabcf82c3ce91a94807b3ce10103dc348f2a6c3d",
+ "clean": true,
+ "python": "3.11.18",
+ "host": "atl1-1-03-012-23-0.pace.gatech.edu",
+ "slurm_job_id": "7751664",
+ "seed": 20261205,
+ "env": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0",
+  "env_prefix": "/storage/ice1/2/1/gmat3/envs/serve2"
+ },
+ "jobs": [
+  {
+   "job": "7751664",
+   "gpu": "NVIDIA H100 80GB HBM3"
+  }
+ ]
+}

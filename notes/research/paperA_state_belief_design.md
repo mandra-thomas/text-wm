@@ -470,3 +470,15 @@ with the same "go to H", whose reply names X in both. Polarity is balanced by tw
 as here. It must avoid `inventory`, and it needs a new builder on the AgentGym ALFWorld server. That builder cannot be
 validated without CPU jobs on ICE, so it is designed here, not implemented. It is the second run, and it would reuse
 this study's prompts layer (with RQ2's prompt), gates and analysis unchanged.
+
+## 17. Post hoc entry PH1 (2026-12-15, after all scores and the final analysis 7754392)
+
+Logged after the data, so it is not part of the frozen design. In `wf/research/sb/analysis.py`, `stats()` stores the
+inference rule's combined goal effects under `goal_registered|inference|{fail,succ}` and
+`goal_unregistered|inference|{fail,succ}`, and a later loop over the stated and inference conditions overwrites the
+same keys with the inference-condition values. The inference-rule sensitivity labels in `metrics.json`, and the
+`unregistered` field beside them, are therefore invalid; no primary reading, the item rule and the baseline-matched
+rule are unaffected. The frozen code was not changed. A post hoc recomputation of the registration statistics alone
+(same items, eligibility, seed and world draws; it reproduces the uncollided values exactly) gives the corrected
+labels: `PA_SB_analysis/posthoc_inference_rule/` (script, output, `PROVENANCE.json`). They are reported, labelled
+post hoc, in `PA_SB_results_2026-12-15.md` section 5.

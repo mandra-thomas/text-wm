@@ -1,0 +1,6 @@
+aaade4c3732522dc0826f476b55d164966548d31e8bcd686aeaa3675192c0feb  ./eval/llama3.1-8b/scores.jsonl
+d2709f6adf9a970b68d87a2085320351c75fe0e9f61e206711c413ffa5366640  ./eval/mistral-7b-v0.3/scores.jsonl
+1da72d180c6f8efc2e88bb103fdd94a4bc3a9afca7d75e07b861d7bf02ae12ed  ./eval/olmo2-7b-instruct/scores.jsonl
+37d2a8b7fd8cfc56a537da8b02856c7785761a2d4fcdc6c816a3b9c0708b136d  ./eval/qwen3.5-9b/scores.jsonl
+5eecf5c5f5899b55ded0efbf937792ef2a948d899dd92afe84a677eadab72ae8  ./eval/qwen3.8-27b/scores.jsonl
+c2ee1c5c70227dd7fda6c2db85acaa98a23fe37a5f5daa494a9aae6fd7803d72  ./eval/qwen3-8b/scores.jsonl

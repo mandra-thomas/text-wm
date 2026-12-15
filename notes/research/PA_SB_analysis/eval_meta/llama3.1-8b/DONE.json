@@ -1,0 +1,16 @@
+{
+ "stage": "eval",
+ "model": "llama3.1-8b",
+ "n_units": 28800,
+ "items_sha256": {
+  "practice": "606f30e5629dbe41f95dfe6435f34e07975734688d0864aea1bb751ace6f333a",
+  "eval": "a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382"
+ },
+ "eval_worlds": 200,
+ "n_worlds": 200,
+ "commit": "cabcf82c3ce91a94807b3ce10103dc348f2a6c3d",
+ "plan": "full",
+ "studies": [
+  "s2"
+ ]
+}

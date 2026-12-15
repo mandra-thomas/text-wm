@@ -1,0 +1,95 @@
+{
+ "pass": true,
+ "problems": [],
+ "models": {
+  "qwen3-8b": {
+   "done": true,
+   "n_records": 368,
+   "all_finite": true,
+   "non_neutral_lines": 0,
+   "mass_median": {
+    "FC": 1.0000000000641966,
+    "FCA": 0.9999999751987911,
+    "INFN": 1.0000000042374355,
+    "INFP": 1.0000000064766135,
+    "O": 0.9999999978672405,
+    "YNC": 1.0000000000945874,
+    "YNO": 0.9999999978672405
+   },
+   "checks_ok": {
+    "tokens": true,
+    "prompts": true
+   },
+   "longest_prompt_tokens": 1030,
+   "s_per_unit": 0.09233320860759071,
+   "load_and_checks_s": 18.65176272392273,
+   "gpu": "NVIDIA L40S",
+   "commit": "0f3f571ccde670e4376ec727afc8c3280b6d46fa",
+   "synthetic": false
+  },
+  "olmo2-7b-instruct": {
+   "done": true,
+   "n_records": 368,
+   "all_finite": true,
+   "non_neutral_lines": 0,
+   "mass_median": {
+    "FC": 0.9935488633874545,
+    "FCA": 0.9826637228657034,
+    "INFN": 0.9975634636940474,
+    "INFP": 0.9991930427450413,
+    "O": 0.9963953926972208,
+    "YNC": 0.9975533782738264,
+    "YNO": 0.9988855732458788
+   },
+   "checks_ok": {
+    "tokens": true,
+    "prompts": true
+   },
+   "longest_prompt_tokens": 1035,
+   "s_per_unit": 0.09209471228330032,
+   "load_and_checks_s": 16.986284017562866,
+   "gpu": "NVIDIA L40S",
+   "commit": "0f3f571ccde670e4376ec727afc8c3280b6d46fa",
+   "synthetic": false
+  }
+ },
+ "projection": {
+  "minimal": {
+   "total_gpu_h": 2.17,
+   "wall_h_per_job": {
+    "qwen3-8b": 1.51,
+    "olmo2-7b-instruct": 1.51
+   }
+  },
+  "preferred": {
+   "total_gpu_h": 9.07,
+   "wall_h_per_job": {
+    "qwen3-8b": 1.51,
+    "llama3.1-8b": 1.92,
+    "mistral-7b-v0.3": 1.74,
+    "olmo2-7b-instruct": 1.51,
+    "qwen3.5-9b": 2.48,
+    "qwen3.8-27b": 3.23
+   }
+  },
+  "expanded": {
+   "total_gpu_h": 18.12,
+   "wall_h_per_job": {
+    "qwen3-8b": 1.75,
+    "llama3.1-8b": 2.23,
+    "mistral-7b-v0.3": 2.02,
+    "olmo2-7b-instruct": 1.75,
+    "qwen3.5-9b": 2.89,
+    "qwen3.8-27b": 5.66,
+    "gemma4-31b-it": 6.51
+   }
+  }
+ },
+ "contrast_blind": true,
+ "commit": "0f3f571ccde670e4376ec727afc8c3280b6d46fa",
+ "clean": true,
+ "python": "3.11.18",
+ "host": "atl1-1-01-002-36-0.pace.gatech.edu",
+ "slurm_job_id": "7751442",
+ "seed": 20261205
+}

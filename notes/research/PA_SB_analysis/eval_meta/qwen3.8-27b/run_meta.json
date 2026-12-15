@@ -1,0 +1,67 @@
+{
+ "study": "PA-SB",
+ "stage": "eval",
+ "model": "qwen3.8-27b",
+ "spec": {
+  "tag": "qwen3.8-27b",
+  "hf_id": "Qwen/Qwen3.8-27B",
+  "family": "qwen",
+  "generation": "Qwen3.8",
+  "release": "2026-08",
+  "params_b": 27.36,
+  "system": "native",
+  "attn_implementation": null,
+  "template_kwargs": {},
+  "template_notes": "As Qwen3.5, plus: with thinking on the template writes a reasoning-effort instruction into the system message (none with thinking off), and by default it writes an empty think block into every earlier assistant turn (the few-shot replies).",
+  "wave": "B",
+  "env": "serve2",
+  "model_class": "image_text_to_text",
+  "tokenizer_kwargs": {
+   "mistral_format": false
+  },
+  "thinking_switch": true,
+  "thinking_on_markers": [
+   "Reasoning effort"
+  ],
+  "thinking_on_ending": "<|im_start|>assistant\n<think>\n",
+  "thinking_off_ending": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "strict_load": true,
+  "unexpected_keys_allowed": "^mtp\\.",
+  "gpu_min_gb": 80,
+  "hub_created": "2026-08-05",
+  "host_mem_min_gb": 128,
+  "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+ },
+ "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+ "items_sha256": {
+  "practice": "606f30e5629dbe41f95dfe6435f34e07975734688d0864aea1bb751ace6f333a",
+  "eval": "a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382"
+ },
+ "plan": "full",
+ "studies": [
+  "s1",
+  "s2"
+ ],
+ "limit": 0,
+ "eval_worlds": 120,
+ "fewshot_sha256": "dc7101596c520974a4eb64051071e79578c58b26a2fad25fe4ea6dfc11ca1f01",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "synthetic": false,
+ "commit": "cabcf82c3ce91a94807b3ce10103dc348f2a6c3d",
+ "clean": true,
+ "python": "3.11.18",
+ "host": "atl1-1-03-013-13-0.pace.gatech.edu",
+ "slurm_job_id": "7751666",
+ "seed": 20261205,
+ "env": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0",
+  "env_prefix": "/storage/ice1/2/1/gmat3/envs/serve2"
+ },
+ "jobs": [
+  {
+   "job": "7751666",
+   "gpu": "NVIDIA H100 80GB HBM3"
+  }
+ ]
+}
