@@ -1,0 +1,225 @@
+PRIMARY {'comparison': 'situation+rules - frozen, house, exact labels', 'diff': -0.07264761045134109, 'ci95': [-0.09382944470609499, -0.054209653342276606], 'p': 0.00019998000199980003, 'p_holm': 0.012598740125987402}
+KEY {'comparison': 'situation+rules - situation+rules|noLM, house, exact labels', 'diff': -0.0007367064214862754, 'ci95': [-0.0024512943129789324, 0.00091074195925749], 'p': 0.37496250374962503, 'reading': 'practically the same'}
+comparisons 63
+
+===== house {'here': 0.3187136652042002, 'recorded': 0.3187136652042003}
+  history_blind                0.1165      0% [0, 0]
+  exact                        0.0001    100% [100, 100]
+  simple_rule                  0.0019     98% [97, 99]
+  quit                         0.4233   -263% [-362, -198]
+  raw                          0.1791    -54% [-114, -13] +0.0934 [+0.0600, +0.1275] p=0.0002 holm=0.013 [0.1791, 0.1791]
+  temperature                  0.0727     38% [11, 56] -0.0130 [-0.0334, +0.0063] p=0.1814 holm=1.000 [0.0722, 0.0735]
+  frozen                       0.0857     26% [3, 44]  [0.0843, 0.0889]
+  isotonic                     0.1008     14% [-14, 33] +0.0150 [+0.0069, +0.0247] p=0.0002 holm=0.013 [0.0967, 0.1033]
+  frozen+rules                 0.0769     34% [14, 50] -0.0088 [-0.0193, -0.0021] p=0.0020 holm=0.032 [0.0761, 0.0776]
+  open+rules                   0.0465     60% [44, 72] -0.0392 [-0.0592, -0.0215] p=0.0002 holm=0.013 [0.0457, 0.0473]
+  isotonic+rules               0.0493     58% [41, 69] -0.0364 [-0.0563, -0.0187] p=0.0002 holm=0.013 [0.0481, 0.0513]
+  situation                    0.0132     89% [83, 93] -0.0726 [-0.0937, -0.0541] p=0.0002 holm=0.013 [0.0125, 0.0138]
+  situation_slopes             0.0136     88% [83, 92] -0.0721 [-0.0932, -0.0536] p=0.0002 holm=0.013 [0.0132, 0.0146]
+  situation+rules              0.0131     89% [83, 93] -0.0726 [-0.0938, -0.0542] p=0.0002 holm=0.013 [0.0125, 0.0138]
+  structure                    0.0137     88% [83, 92] -0.0721 [-0.0932, -0.0538] p=0.0002 holm=0.013 [0.0128, 0.014]
+  frozen|avg_cal               0.0889     24% [-1, 42] +0.0032 [-0.0003, +0.0098] p=0.3820 holm=1.000 [0.0886, 0.0891]
+  frozen|avg_res               0.0811     30% [8, 47] -0.0047 [-0.0138, +0.0044] p=0.3020 holm=1.000 [0.0777, 0.0834]
+  frozen|risk                  0.1270     -9% [-31, 8] +0.0413 [+0.0228, +0.0602] p=0.0002 holm=0.013 [0.122, 0.1318]
+  situation+rules|avg_res      0.0178     85% [78, 89] -0.0680 [-0.0893, -0.0492] p=0.0002 holm=0.013 [0.0168, 0.0185]
+  situation+rules|risk         0.0241     79% [71, 85] -0.0616 [-0.0830, -0.0431] p=0.0002 holm=0.013 [0.0226, 0.0251]
+  nested                       0.0144     88% [82, 92] -0.0713 [-0.0925, -0.0529] p=0.0002 holm=0.013 [0.0132, 0.0159]
+  open+rules|noLM              0.1111      5% [2, 8] +0.0253 [-0.0024, +0.0539] p=0.0754 holm=0.829 [0.1111, 0.1111]
+  situation|noLM               0.0138     88% [82, 92] -0.0719 [-0.0930, -0.0536] p=0.0002 holm=0.013 [0.0137, 0.0142]
+  situation+rules|noLM         0.0138     88% [82, 92] -0.0719 [-0.0930, -0.0536] p=0.0002 holm=0.013 [0.0137, 0.0142]
+  structure|noLM               0.0076     93% [90, 96] -0.0781 [-0.0992, -0.0600] p=0.0002 holm=0.013 [0.0072, 0.0079]
+   LM-noLM open+rules -0.0645 [-0.0948, -0.0358] p=0.0002
+   LM-noLM situation -0.0006 [-0.0024, +0.0011] p=0.4474
+   LM-noLM situation+rules -0.0007 [-0.0025, +0.0009] p=0.3750
+   LM-noLM structure +0.0061 [+0.0023, +0.0099] p=0.0020
+   simple-frozen -0.0839 [-0.1047, -0.0660] p=0.0002 holm=0.013
+   picks {'situation': 10, 'situation_slopes': 9, 'situation+rules': 2, 'structure': 29}
+   err {"frozen": {"take": {"mean_abs": 0.07906790367645182, "excess_xent": 0.0790812992719036}, "see": {"mean_abs": 0.0721830538696919, "excess_xent": 0.06186733239694263}, "lock": {"mean_abs": 0.10390123894319347, "excess_xent": 0.0933096903222046}}, "situation+rules": {"take": {"mean_abs": 0.0102499256343896, "excess_xent": 0.0024452955375509557}, "see": {"mean_abs": 0.0231271217356506, "excess_xent": 0.010986421816765493}, "lock": {"mean_abs": 0.014087637442164964, "excess_xent": 0.01065926812350617}}, "situation+rules|noLM": {"take": {"mean_abs": 0.00926618424792135, "excess_xent": 0.002290496208881633}, "see": {"mean_abs": 0.023101542125198025, "excess_xent": 0.010968882546455965}, "lock": {"mean_abs": 0.01198416627418743, "excess_xent": 0.0106832145242963}}}
+   hist {"object seen": {"n": 120, "history_blind": 0.19, "simple_rule": 0.0, "frozen": 0.09858333333333337, "open+rules": 0.037666666666666675, "open+rules|noLM": 0.1879166666666667, "situation+rules": 0.004083333333333334, "situation+rules|noLM": 0.0037500000000000003, "structure": 0.0037500000000000003}, "not seen": {"n": 120, "history_blind": 0.04301198358155377, "simple_rule": 0.0037727460156852495, "frozen": 0.07289620800563869, "open+rules": 0.05538899619347612, "open+rules|noLM": 0.03423574525114736, "situation+rules": 0.022100987102956545, "situation+rules|noLM": 0.023907733279262426, "structure": 0.023583510431085367}}
+   ORACLE frozen: none 0.0857     26% [3, 44]
+   ORACLE frozen: takes 0.0470     60% [45, 70]
+   ORACLE frozen: looks 0.0585     50% [30, 66]
+   ORACLE frozen: locks 0.0822     29% [7, 46]
+   ORACLE frozen: takes+looks 0.0158     86% [81, 90]
+   ORACLE frozen: takes+looks+locks 0.0001    100% [100, 100]
+   ORACLE situation+rules: none 0.0131     89% [83, 93]
+   ORACLE situation+rules: takes 0.0129     89% [84, 93]
+   ORACLE situation+rules: looks 0.0023     98% [97, 99]
+   ORACLE situation+rules: locks 0.0112     90% [86, 94]
+   ORACLE situation+rules: takes+looks 0.0021     98% [97, 99]
+   ORACLE situation+rules: takes+looks+locks 0.0001    100% [100, 100]
+   from two {'frozen': 34, 'isotonic': 27, 'open+rules': 57, 'situation+rules': 90, 'structure': 87, 'open+rules|noLM': 5, 'situation+rules|noLM': 89, 'structure|noLM': 94}
+   curve exact|10 {'frozen': 20, 'isotonic': 11, 'open+rules': 51, 'situation+rules': 57, 'structure': 88, 'open+rules|noLM': 6, 'situation+rules|noLM': 68, 'structure|noLM': 94} vs frozen -0.0434 [-0.0586, -0.0303] p=0.0002 vs noLM +0.0127 [+0.0061, +0.0206] p=0.0002
+   curve exact|20 {'frozen': 24, 'isotonic': 13, 'open+rules': 55, 'situation+rules': 73, 'structure': 88, 'open+rules|noLM': 5, 'situation+rules|noLM': 82, 'structure|noLM': 94} vs frozen -0.0568 [-0.0741, -0.0413] p=0.0002 vs noLM +0.0108 [+0.0061, +0.0160] p=0.0002
+   curve exact|40 {'frozen': 25, 'isotonic': 11, 'open+rules': 59, 'situation+rules': 82, 'structure': 88, 'open+rules|noLM': 5, 'situation+rules|noLM': 87, 'structure|noLM': 94} vs frozen -0.0667 [-0.0856, -0.0496] p=0.0002 vs noLM +0.0055 [+0.0022, +0.0090] p=0.0018
+   curve exact|80 {'frozen': 28, 'isotonic': 11, 'open+rules': 59, 'situation+rules': 86, 'structure': 89, 'open+rules|noLM': 5, 'situation+rules|noLM': 88, 'structure|noLM': 94} vs frozen -0.0679 [-0.0875, -0.0509] p=0.0002 vs noLM +0.0020 [-0.0005, +0.0045] p=0.1098
+   curve exact|160 {'frozen': 26, 'isotonic': 10, 'open+rules': 60, 'situation+rules': 88, 'structure': 89, 'open+rules|noLM': 5, 'situation+rules|noLM': 88, 'structure|noLM': 94} vs frozen -0.0732 [-0.0944, -0.0545] p=0.0002 vs noLM -0.0003 [-0.0021, +0.0015] p=0.7673
+   curve exact|all {'frozen': 26, 'isotonic': 13, 'open+rules': 60, 'situation+rules': 89, 'structure': 88, 'open+rules|noLM': 5, 'situation+rules|noLM': 88, 'structure|noLM': 94} vs frozen -0.0728 [-0.0938, -0.0544] p=0.0002 vs noLM -0.0007 [-0.0024, +0.0009] p=0.3892
+   curve binary|10 {'frozen': 16, 'isotonic': -2, 'open+rules': 40, 'situation+rules': 38, 'structure': 85, 'open+rules|noLM': 2, 'situation+rules|noLM': 46, 'structure|noLM': 93} vs frozen -0.0253 [-0.0366, -0.0153] p=0.0002 vs noLM +0.0095 [+0.0025, +0.0172] p=0.0076
+   curve binary|20 {'frozen': 17, 'isotonic': 0, 'open+rules': 49, 'situation+rules': 58, 'structure': 87, 'open+rules|noLM': 4, 'situation+rules|noLM': 63, 'structure|noLM': 94} vs frozen -0.0486 [-0.0661, -0.0337] p=0.0002 vs noLM +0.0050 [+0.0005, +0.0102] p=0.0300
+   curve binary|40 {'frozen': 24, 'isotonic': 6, 'open+rules': 56, 'situation+rules': 66, 'structure': 87, 'open+rules|noLM': 5, 'situation+rules|noLM': 72, 'structure|noLM': 94} vs frozen -0.0491 [-0.0663, -0.0339] p=0.0002 vs noLM +0.0073 [+0.0038, +0.0113] p=0.0004
+   curve binary|80 {'frozen': 28, 'isotonic': 15, 'open+rules': 58, 'situation+rules': 74, 'structure': 88, 'open+rules|noLM': 5, 'situation+rules|noLM': 77, 'structure|noLM': 94} vs frozen -0.0534 [-0.0715, -0.0377] p=0.0002 vs noLM +0.0040 [+0.0011, +0.0076] p=0.0048
+   curve binary|160 {'frozen': 26, 'isotonic': 14, 'open+rules': 59, 'situation+rules': 83, 'structure': 88, 'open+rules|noLM': 5, 'situation+rules|noLM': 84, 'structure|noLM': 94} vs frozen -0.0661 [-0.0862, -0.0486] p=0.0002 vs noLM +0.0015 [-0.0006, +0.0035] p=0.1570
+   curve binary|all {'frozen': 26, 'isotonic': 2, 'open+rules': 59, 'situation+rules': 84, 'structure': 88, 'open+rules|noLM': 5, 'situation+rules|noLM': 83, 'structure|noLM': 93} vs frozen -0.0673 [-0.0878, -0.0495] p=0.0002 vs noLM -0.0003 [-0.0022, +0.0016] p=0.7583
+   curve one_outcome|10 {'frozen': -179, 'isotonic': -177, 'open+rules': -135, 'situation+rules': -168, 'structure': 16, 'open+rules|noLM': -103, 'situation+rules|noLM': -161, 'structure|noLM': 36} vs frozen -0.0132 [-0.0253, -0.0022] p=0.0156 vs noLM +0.0074 [-0.0031, +0.0178] p=0.1666
+   curve one_outcome|20 {'frozen': -128, 'isotonic': -124, 'open+rules': -95, 'situation+rules': -105, 'structure': 16, 'open+rules|noLM': -113, 'situation+rules|noLM': -116, 'structure|noLM': 58} vs frozen -0.0271 [-0.0419, -0.0134] p=0.0002 vs noLM -0.0134 [-0.0321, +0.0053] p=0.1558
+   curve one_outcome|40 {'frozen': -38, 'isotonic': -51, 'open+rules': -21, 'situation+rules': -29, 'structure': 38, 'open+rules|noLM': -24, 'situation+rules|noLM': -38, 'structure|noLM': 83} vs frozen -0.0105 [-0.0266, +0.0036] p=0.1620 vs noLM -0.0096 [-0.0268, +0.0071] p=0.2626
+   curve one_outcome|80 {'frozen': -21, 'isotonic': -33, 'open+rules': -4, 'situation+rules': -15, 'structure': 69, 'open+rules|noLM': -21, 'situation+rules|noLM': -2, 'structure|noLM': 89} vs frozen -0.0077 [-0.0191, +0.0028] p=0.1538 vs noLM +0.0148 [+0.0037, +0.0261] p=0.0124
+   curve one_outcome|160 {'frozen': 9, 'isotonic': -12, 'open+rules': 36, 'situation+rules': 30, 'structure': 83, 'open+rules|noLM': -7, 'situation+rules|noLM': 33, 'structure|noLM': 93} vs frozen -0.0244 [-0.0406, -0.0104] p=0.0002 vs noLM +0.0033 [-0.0038, +0.0106] p=0.3762
+   curve one_outcome|all {'frozen': 14, 'isotonic': -13, 'open+rules': 47, 'situation+rules': 47, 'structure': 80, 'open+rules|noLM': 4, 'situation+rules|noLM': 49, 'structure|noLM': 91} vs frozen -0.0384 [-0.0514, -0.0270] p=0.0002 vs noLM +0.0015 [-0.0062, +0.0102] p=0.7177
+
+===== tool {'here': -0.05393181031396321, 'recorded': -0.05393181031396321}
+  history_blind                0.1053      0% [0, 0]
+  exact                        0.0001    100% [100, 100]
+  simple_rule                  0.0012     99% [98, 100]
+  quit                         0.4218   -300% [-435, -214]
+  raw                          0.2055    -95% [-179, -35] +0.1196 [+0.0761, +0.1642] p=0.0002 holm=0.013 [0.2055, 0.2055]
+  temperature                  0.0879     17% [-23, 45] +0.0021 [-0.0219, +0.0282] p=0.8957 holm=1.000 [0.0875, 0.0882]
+  frozen                       0.0859     18% [-12, 41]  [0.0792, 0.0936]
+  isotonic                     0.1058     -0% [-42, 31] +0.0199 [+0.0003, +0.0407] p=0.0474 holm=0.619 [0.1015, 0.1135]
+  frozen+rules                 0.0705     33% [7, 52] -0.0154 [-0.0260, -0.0064] p=0.0004 holm=0.013 [0.0685, 0.0727]
+  open+rules                   0.0336     68% [51, 79] -0.0523 [-0.0760, -0.0313] p=0.0002 holm=0.013 [0.0336, 0.0336]
+  isotonic+rules               0.0321     70% [55, 79] -0.0538 [-0.0765, -0.0346] p=0.0002 holm=0.013 [0.029, 0.0385]
+  situation                    0.0118     89% [82, 93] -0.0741 [-0.0961, -0.0556] p=0.0002 holm=0.013 [0.0114, 0.0123]
+  situation_slopes             0.0122     88% [81, 93] -0.0736 [-0.0957, -0.0551] p=0.0002 holm=0.013 [0.0116, 0.0127]
+  situation+rules              0.0118     89% [82, 93] -0.0741 [-0.0961, -0.0556] p=0.0002 holm=0.013 [0.0114, 0.0123]
+  structure                    0.0109     90% [83, 94] -0.0750 [-0.0969, -0.0564] p=0.0002 holm=0.013 [0.0109, 0.0109]
+  frozen|avg_cal               0.0858     19% [-12, 41] -0.0001 [-0.0012, +0.0008] p=0.9137 holm=1.000 [0.0794, 0.0921]
+  frozen|avg_res               0.0720     32% [10, 49] -0.0139 [-0.0294, +0.0009] p=0.0652 holm=0.782 [0.068, 0.0804]
+  frozen|risk                  0.1216    -15% [-44, 6] +0.0358 [+0.0171, +0.0560] p=0.0002 holm=0.013 [0.1087, 0.1305]
+  situation+rules|avg_res      0.0148     86% [78, 91] -0.0711 [-0.0932, -0.0526] p=0.0002 holm=0.013 [0.012, 0.0163]
+  situation+rules|risk         0.0212     80% [70, 86] -0.0647 [-0.0870, -0.0460] p=0.0002 holm=0.013 [0.0203, 0.023]
+  nested                       0.0123     88% [82, 93] -0.0735 [-0.0955, -0.0551] p=0.0002 holm=0.013 [0.0118, 0.0128]
+  open+rules|noLM              0.1002      5% [2, 9] +0.0143 [-0.0157, +0.0476] p=0.3728 holm=1.000 [0.1002, 0.1002]
+  situation|noLM               0.0134     87% [80, 92] -0.0725 [-0.0947, -0.0539] p=0.0002 holm=0.013 [0.0127, 0.0142]
+  situation+rules|noLM         0.0134     87% [80, 92] -0.0725 [-0.0947, -0.0539] p=0.0002 holm=0.013 [0.0127, 0.0142]
+  structure|noLM               0.0056     95% [91, 97] -0.0803 [-0.1018, -0.0619] p=0.0002 holm=0.013 [0.0056, 0.0056]
+   LM-noLM open+rules -0.0666 [-0.1012, -0.0357] p=0.0002
+   LM-noLM situation -0.0016 [-0.0052, +0.0019] p=0.3656
+   LM-noLM situation+rules -0.0016 [-0.0052, +0.0018] p=0.3636
+   LM-noLM structure +0.0054 [+0.0010, +0.0097] p=0.0180
+   simple-frozen -0.0847 [-0.1062, -0.0666] p=0.0002 holm=0.013
+   picks {'situation': 9, 'structure': 41}
+   err {"frozen": {"take": {"mean_abs": 0.0687964658812907, "excess_xent": 0.06561730347061867}, "see": {"mean_abs": 0.06850913195782157, "excess_xent": 0.06042038098473837}, "lock": {"mean_abs": 0.11755046482752013, "excess_xent": 0.10641307827054203}}, "situation+rules": {"take": {"mean_abs": 0.009315066632503543, "excess_xent": 0.0021509011068158892}, "see": {"mean_abs": 0.022083808701025356, "excess_xent": 0.01055612830538967}, "lock": {"mean_abs": 0.012815925009082248, "excess_xent": 0.009237620983640093}}, "situation+rules|noLM": {"take": {"mean_abs": 0.008571876523416478, "excess_xent": 0.002026559743792147}, "see": {"mean_abs": 0.021642409807827168, "excess_xent": 0.01062676250647415}, "lock": {"mean_abs": 0.010832682738180024, "excess_xent": 0.009277603209386639}}}
+   hist {"object seen": {"n": 91, "history_blind": 0.16703296703296708, "simple_rule": 0.0, "frozen": 0.08736263736263739, "open+rules": 0.024725274725274735, "open+rules|noLM": 0.16208791208791212, "situation+rules": 0.003296703296703297, "situation+rules|noLM": 0.003296703296703297, "structure": 0.003296703296703297}, "not seen": {"n": 77, "history_blind": 0.03239734466535789, "simple_rule": 0.002555424033957226, "frozen": 0.08409557229386225, "open+rules": 0.044035406326785716, "open+rules|noLM": 0.02704129020974701, "situation+rules": 0.021807104124137344, "situation+rules|noLM": 0.025300634753832034, "structure": 0.01991708691944895}}
+   ORACLE frozen: none 0.0859     18% [-12, 41]
+   ORACLE frozen: takes 0.0628     40% [11, 59]
+   ORACLE frozen: looks 0.0438     58% [42, 72]
+   ORACLE frozen: locks 0.0735     30% [1, 51]
+   ORACLE frozen: takes+looks 0.0234     78% [60, 88]
+   ORACLE frozen: final step 0.0802     24% [-4, 44]
+   ORACLE frozen: takes+looks+locks 0.0191     82% [57, 99]
+   ORACLE situation+rules: none 0.0118     89% [82, 93]
+   ORACLE situation+rules: takes 0.0123     88% [81, 93]
+   ORACLE situation+rules: looks 0.0019     98% [96, 99]
+   ORACLE situation+rules: locks 0.0101     90% [84, 95]
+   ORACLE situation+rules: takes+looks 0.0019     98% [96, 99]
+   ORACLE situation+rules: final step 0.0118     89% [82, 93]
+   ORACLE situation+rules: takes+looks+locks 0.0001    100% [100, 100]
+   from house {'frozen': 3, 'isotonic': -5, 'open+rules': 69, 'situation+rules': 87, 'structure': 91, 'open+rules|noLM': 5, 'situation+rules|noLM': 86, 'structure|noLM': 95}
+   curve exact|10 {'frozen': 3, 'isotonic': -22, 'open+rules': 63, 'situation+rules': 67, 'structure': 89, 'open+rules|noLM': 9, 'situation+rules|noLM': 76, 'structure|noLM': 95} vs frozen -0.0674 [-0.0933, -0.0453] p=0.0002 vs noLM +0.0089 [+0.0052, +0.0128] p=0.0002
+   curve exact|20 {'frozen': 10, 'isotonic': -16, 'open+rules': 66, 'situation+rules': 77, 'structure': 90, 'open+rules|noLM': 6, 'situation+rules|noLM': 82, 'structure|noLM': 95} vs frozen -0.0700 [-0.0936, -0.0506] p=0.0002 vs noLM +0.0051 [+0.0020, +0.0084] p=0.0022
+   curve exact|40 {'frozen': 10, 'isotonic': -5, 'open+rules': 67, 'situation+rules': 84, 'structure': 89, 'open+rules|noLM': 5, 'situation+rules|noLM': 86, 'structure|noLM': 95} vs frozen -0.0777 [-0.1019, -0.0581] p=0.0002 vs noLM +0.0023 [-0.0002, +0.0049] p=0.0718
+   curve exact|80 {'frozen': 16, 'isotonic': 1, 'open+rules': 68, 'situation+rules': 87, 'structure': 89, 'open+rules|noLM': 5, 'situation+rules|noLM': 87, 'structure|noLM': 95} vs frozen -0.0749 [-0.0985, -0.0559] p=0.0002 vs noLM -0.0004 [-0.0038, +0.0029] p=0.8037
+   curve exact|160 {'frozen': 20, 'isotonic': 2, 'open+rules': 68, 'situation+rules': 89, 'structure': 90, 'open+rules|noLM': 5, 'situation+rules|noLM': 87, 'structure|noLM': 95} vs frozen -0.0725 [-0.0947, -0.0541] p=0.0002 vs noLM -0.0016 [-0.0049, +0.0017] p=0.3210
+   curve exact|all {'frozen': 18, 'isotonic': -1, 'open+rules': 68, 'situation+rules': 89, 'structure': 90, 'open+rules|noLM': 5, 'situation+rules|noLM': 87, 'structure|noLM': 95} vs frozen -0.0741 [-0.0964, -0.0555] p=0.0002 vs noLM -0.0018 [-0.0053, +0.0016] p=0.3052
+   curve binary|10 {'frozen': -21, 'isotonic': -43, 'open+rules': 39, 'situation+rules': 28, 'structure': 82, 'open+rules|noLM': 1, 'situation+rules|noLM': 38, 'structure|noLM': 95} vs frozen -0.0517 [-0.0763, -0.0299] p=0.0002 vs noLM +0.0106 [+0.0060, +0.0155] p=0.0004
+   curve binary|20 {'frozen': 5, 'isotonic': -12, 'open+rules': 51, 'situation+rules': 51, 'structure': 87, 'open+rules|noLM': 6, 'situation+rules|noLM': 57, 'structure|noLM': 94} vs frozen -0.0484 [-0.0717, -0.0299] p=0.0002 vs noLM +0.0063 [+0.0025, +0.0103] p=0.0016
+   curve binary|40 {'frozen': 11, 'isotonic': 0, 'open+rules': 60, 'situation+rules': 68, 'structure': 88, 'open+rules|noLM': 5, 'situation+rules|noLM': 71, 'structure|noLM': 95} vs frozen -0.0607 [-0.0819, -0.0430] p=0.0002 vs noLM +0.0032 [+0.0005, +0.0059] p=0.0194
+   curve binary|80 {'frozen': 12, 'isotonic': -1, 'open+rules': 63, 'situation+rules': 77, 'structure': 88, 'open+rules|noLM': 5, 'situation+rules|noLM': 80, 'structure|noLM': 95} vs frozen -0.0689 [-0.0918, -0.0506] p=0.0002 vs noLM +0.0032 [+0.0007, +0.0059] p=0.0110
+   curve binary|160 {'frozen': 12, 'isotonic': -9, 'open+rules': 66, 'situation+rules': 75, 'structure': 89, 'open+rules|noLM': 5, 'situation+rules|noLM': 75, 'structure|noLM': 95} vs frozen -0.0667 [-0.0908, -0.0468] p=0.0002 vs noLM +0.0002 [-0.0026, +0.0029] p=0.9091
+   curve binary|all {'frozen': 15, 'isotonic': -3, 'open+rules': 65, 'situation+rules': 81, 'structure': 90, 'open+rules|noLM': 5, 'situation+rules|noLM': 83, 'structure|noLM': 95} vs frozen -0.0699 [-0.0938, -0.0502] p=0.0002 vs noLM +0.0024 [-0.0001, +0.0048] p=0.0616
+   curve one_outcome|10 {'frozen': -271, 'isotonic': -254, 'open+rules': -152, 'situation+rules': -206, 'structure': 1, 'open+rules|noLM': -126, 'situation+rules|noLM': -193, 'structure|noLM': 29} vs frozen -0.0691 [-0.0895, -0.0493] p=0.0002 vs noLM +0.0129 [+0.0032, +0.0227] p=0.0092
+   curve one_outcome|20 {'frozen': -206, 'isotonic': -211, 'open+rules': -123, 'situation+rules': -155, 'structure': 7, 'open+rules|noLM': -118, 'situation+rules|noLM': -148, 'structure|noLM': 45} vs frozen -0.0538 [-0.0753, -0.0329] p=0.0002 vs noLM +0.0076 [-0.0056, +0.0202] p=0.2488
+   curve one_outcome|40 {'frozen': -144, 'isotonic': -140, 'open+rules': -75, 'situation+rules': -77, 'structure': 17, 'open+rules|noLM': -78, 'situation+rules|noLM': -87, 'structure|noLM': 72} vs frozen -0.0705 [-0.0988, -0.0435] p=0.0002 vs noLM -0.0114 [-0.0265, +0.0029] p=0.1242
+   curve one_outcome|80 {'frozen': -58, 'isotonic': -66, 'open+rules': -6, 'situation+rules': -21, 'structure': 57, 'open+rules|noLM': -25, 'situation+rules|noLM': -5, 'structure|noLM': 87} vs frozen -0.0395 [-0.0663, -0.0144] p=0.0014 vs noLM +0.0163 [+0.0068, +0.0255] p=0.0006
+   curve one_outcome|160 {'frozen': -18, 'isotonic': -38, 'open+rules': 45, 'situation+rules': 21, 'structure': 77, 'open+rules|noLM': -1, 'situation+rules|noLM': 29, 'structure|noLM': 91} vs frozen -0.0415 [-0.0655, -0.0179] p=0.0010 vs noLM +0.0083 [+0.0034, +0.0134] p=0.0004
+   curve one_outcome|all {'frozen': -21, 'isotonic': -39, 'open+rules': 28, 'situation+rules': 19, 'structure': 82, 'open+rules|noLM': 4, 'situation+rules|noLM': 31, 'structure|noLM': 93} vs frozen -0.0417 [-0.0624, -0.0232] p=0.0002 vs noLM +0.0132 [+0.0076, +0.0189] p=0.0002
+
+===== direct {'here': 0.006932745760616088, 'recorded': 0.006932745760616199}
+  history_blind                0.1053      0% [0, 0]
+  exact                        0.0001    100% [100, 100]
+  simple_rule                  0.0012     99% [98, 100]
+  quit                         0.4218   -300% [-435, -214]
+  raw                          0.2387   -127% [-215, -64] +0.0901 [+0.0588, +0.1247] p=0.0002 holm=0.013 [0.2387, 0.2387]
+  temperature                  0.1417    -35% [-93, 10] -0.0069 [-0.0159, +0.0032] p=0.1652 holm=1.000 [0.1411, 0.1433]
+  frozen                       0.1486    -41% [-99, 3]  [0.1444, 0.1549]
+  isotonic                     0.1327    -26% [-81, 12] -0.0159 [-0.0460, +0.0099] p=0.2652 holm=1.000 [0.1259, 0.1381]
+  frozen+rules                 0.0571     46% [21, 62] -0.0915 [-0.1430, -0.0476] p=0.0002 holm=0.013 [0.0553, 0.061]
+  open+rules                   0.0323     69% [54, 79] -0.1162 [-0.1679, -0.0726] p=0.0002 holm=0.013 [0.0322, 0.0325]
+  isotonic+rules               0.0320     70% [55, 79] -0.1166 [-0.1686, -0.0724] p=0.0002 holm=0.013 [0.0299, 0.0338]
+  situation                    0.0112     89% [83, 94] -0.1374 [-0.1891, -0.0932] p=0.0002 holm=0.013 [0.0106, 0.0118]
+  situation_slopes             0.0112     89% [83, 94] -0.1374 [-0.1890, -0.0932] p=0.0002 holm=0.013 [0.0107, 0.0122]
+  situation+rules              0.0111     89% [83, 94] -0.1375 [-0.1891, -0.0933] p=0.0002 holm=0.013 [0.0103, 0.0118]
+  structure                    0.0151     86% [78, 91] -0.1335 [-0.1850, -0.0888] p=0.0002 holm=0.013 [0.0149, 0.0152]
+  frozen|avg_cal               0.1482    -41% [-99, 3] -0.0004 [-0.0011, +0.0001] p=0.1492 holm=1.000 [0.1444, 0.1511]
+  frozen|avg_res               0.1281    -22% [-72, 16] -0.0205 [-0.0388, -0.0049] p=0.0070 holm=0.105 [0.1138, 0.1483]
+  frozen|risk                  0.1703    -62% [-106, -30] +0.0217 [-0.0103, +0.0537] p=0.1828 holm=1.000 [0.1595, 0.1773]
+  situation+rules|avg_res      0.0147     86% [78, 91] -0.1339 [-0.1856, -0.0896] p=0.0002 holm=0.013 [0.0133, 0.0169]
+  situation+rules|risk         0.0201     81% [72, 87] -0.1285 [-0.1800, -0.0842] p=0.0002 holm=0.013 [0.0177, 0.0236]
+  nested                       0.0112     89% [83, 94] -0.1374 [-0.1891, -0.0932] p=0.0002 holm=0.013 [0.0106, 0.0118]
+  open+rules|noLM              0.1002      5% [2, 9] -0.0484 [-0.0970, -0.0013] p=0.0442 holm=0.619 [0.1002, 0.1002]
+  situation|noLM               0.0134     87% [80, 92] -0.1352 [-0.1869, -0.0907] p=0.0002 holm=0.013 [0.0127, 0.0142]
+  situation+rules|noLM         0.0134     87% [80, 92] -0.1352 [-0.1869, -0.0907] p=0.0002 holm=0.013 [0.0127, 0.0142]
+  structure|noLM               0.0056     95% [91, 97] -0.1430 [-0.1940, -0.0991] p=0.0002 holm=0.013 [0.0056, 0.0056]
+   LM-noLM open+rules -0.0678 [-0.1012, -0.0382] p=0.0002
+   LM-noLM situation -0.0022 [-0.0050, +0.0003] p=0.0854
+   LM-noLM situation+rules -0.0023 [-0.0052, +0.0002] p=0.0748
+   LM-noLM structure +0.0096 [+0.0047, +0.0145] p=0.0002
+   simple-frozen -0.1474 [-0.1986, -0.1032] p=0.0002 holm=0.013
+   picks {'situation': 34, 'situation_slopes': 6, 'situation+rules': 10}
+   err {"frozen": {"take": {"mean_abs": 0.071511321671462, "excess_xent": 0.07557403277700607}, "see": {"mean_abs": 0.07196917200996086, "excess_xent": 0.06210661585847887}, "lock": {"mean_abs": 0.1184323411502297, "excess_xent": 0.10862144355360838}}, "situation+rules": {"take": {"mean_abs": 0.009315956608401992, "excess_xent": 0.00213657068040814}, "see": {"mean_abs": 0.022130389309285202, "excess_xent": 0.0105142331563217}, "lock": {"mean_abs": 0.0128872020935831, "excess_xent": 0.009236689609557576}}, "situation+rules|noLM": {"take": {"mean_abs": 0.008571876523416478, "excess_xent": 0.002026559743792147}, "see": {"mean_abs": 0.021642409807827168, "excess_xent": 0.01062676250647415}, "lock": {"mean_abs": 0.010832682738180024, "excess_xent": 0.009277603209386639}}}
+   hist {"object seen": {"n": 91, "history_blind": 0.16703296703296708, "simple_rule": 0.0, "frozen": 0.21483516483516485, "open+rules": 0.030989010989011002, "open+rules|noLM": 0.16208791208791212, "situation+rules": 0.0035164835164835173, "situation+rules|noLM": 0.003296703296703297, "structure": 0.003296703296703297}, "not seen": {"n": 77, "history_blind": 0.03239734466535789, "simple_rule": 0.002555424033957226, "frozen": 0.07030632380660023, "open+rules": 0.033953056115745006, "open+rules|noLM": 0.02704129020974701, "situation+rules": 0.019976569414476848, "situation+rules|noLM": 0.025300634753832034, "structure": 0.029106682459444536}}
+   ORACLE frozen: none 0.1486    -41% [-99, 3]
+   ORACLE frozen: takes 0.1085     -3% [-59, 35]
+   ORACLE frozen: looks 0.1146     -9% [-61, 32]
+   ORACLE frozen: locks 0.1529    -45% [-108, 2]
+   ORACLE frozen: takes+looks 0.0664     37% [-8, 68]
+   ORACLE frozen: final step 0.0651     38% [12, 56]
+   ORACLE frozen: takes+looks+locks 0.0724     31% [-21, 69]
+   ORACLE situation+rules: none 0.0111     89% [83, 94]
+   ORACLE situation+rules: takes 0.0113     89% [83, 94]
+   ORACLE situation+rules: looks 0.0020     98% [96, 99]
+   ORACLE situation+rules: locks 0.0092     91% [86, 95]
+   ORACLE situation+rules: takes+looks 0.0019     98% [96, 99]
+   ORACLE situation+rules: final step 0.0111     89% [83, 94]
+   ORACLE situation+rules: takes+looks+locks 0.0001    100% [100, 100]
+   from house {'frozen': -61, 'isotonic': -53, 'open+rules': 69, 'situation+rules': 88, 'structure': 86, 'open+rules|noLM': 5, 'situation+rules|noLM': 86, 'structure|noLM': 95}
+   curve exact|10 {'frozen': -45, 'isotonic': -36, 'open+rules': 65, 'situation+rules': 66, 'structure': 85, 'open+rules|noLM': 9, 'situation+rules|noLM': 76, 'structure|noLM': 95} vs frozen -0.1173 [-0.1625, -0.0783] p=0.0002 vs noLM +0.0097 [+0.0059, +0.0136] p=0.0002
+   curve exact|20 {'frozen': -46, 'isotonic': -38, 'open+rules': 67, 'situation+rules': 77, 'structure': 85, 'open+rules|noLM': 6, 'situation+rules|noLM': 82, 'structure|noLM': 95} vs frozen -0.1298 [-0.1783, -0.0886] p=0.0002 vs noLM +0.0049 [+0.0020, +0.0081] p=0.0010
+   curve exact|40 {'frozen': -46, 'isotonic': -36, 'open+rules': 69, 'situation+rules': 85, 'structure': 85, 'open+rules|noLM': 5, 'situation+rules|noLM': 86, 'structure|noLM': 95} vs frozen -0.1377 [-0.1890, -0.0937] p=0.0002 vs noLM +0.0019 [-0.0003, +0.0042] p=0.0910
+   curve exact|80 {'frozen': -44, 'isotonic': -36, 'open+rules': 69, 'situation+rules': 88, 'structure': 85, 'open+rules|noLM': 5, 'situation+rules|noLM': 87, 'structure|noLM': 95} vs frozen -0.1389 [-0.1903, -0.0946] p=0.0002 vs noLM -0.0014 [-0.0042, +0.0011] p=0.3012
+   curve exact|160 {'frozen': -43, 'isotonic': -33, 'open+rules': 69, 'situation+rules': 90, 'structure': 86, 'open+rules|noLM': 5, 'situation+rules|noLM': 87, 'structure|noLM': 95} vs frozen -0.1403 [-0.1922, -0.0955] p=0.0002 vs noLM -0.0026 [-0.0056, -0.0000] p=0.0486
+   curve exact|all {'frozen': -41, 'isotonic': -29, 'open+rules': 69, 'situation+rules': 90, 'structure': 86, 'open+rules|noLM': 5, 'situation+rules|noLM': 87, 'structure|noLM': 95} vs frozen -0.1380 [-0.1895, -0.0938] p=0.0002 vs noLM -0.0027 [-0.0057, +0.0000] p=0.0504
+   curve binary|10 {'frozen': -61, 'isotonic': -45, 'open+rules': 44, 'situation+rules': 31, 'structure': 78, 'open+rules|noLM': 1, 'situation+rules|noLM': 38, 'structure|noLM': 95} vs frozen -0.0970 [-0.1427, -0.0566] p=0.0002 vs noLM +0.0075 [+0.0022, +0.0128] p=0.0056
+   curve binary|20 {'frozen': -53, 'isotonic': -33, 'open+rules': 55, 'situation+rules': 54, 'structure': 82, 'open+rules|noLM': 6, 'situation+rules|noLM': 57, 'structure|noLM': 94} vs frozen -0.1121 [-0.1612, -0.0694] p=0.0002 vs noLM +0.0033 [+0.0000, +0.0067] p=0.0490
+   curve binary|40 {'frozen': -48, 'isotonic': -28, 'open+rules': 62, 'situation+rules': 68, 'structure': 84, 'open+rules|noLM': 5, 'situation+rules|noLM': 71, 'structure|noLM': 95} vs frozen -0.1222 [-0.1724, -0.0783] p=0.0002 vs noLM +0.0037 [+0.0011, +0.0062] p=0.0042
+   curve binary|80 {'frozen': -48, 'isotonic': -28, 'open+rules': 67, 'situation+rules': 79, 'structure': 84, 'open+rules|noLM': 5, 'situation+rules|noLM': 80, 'structure|noLM': 95} vs frozen -0.1338 [-0.1851, -0.0897] p=0.0002 vs noLM +0.0015 [-0.0008, +0.0040] p=0.2094
+   curve binary|160 {'frozen': -48, 'isotonic': -31, 'open+rules': 66, 'situation+rules': 76, 'structure': 85, 'open+rules|noLM': 5, 'situation+rules|noLM': 75, 'structure|noLM': 95} vs frozen -0.1307 [-0.1819, -0.0864] p=0.0002 vs noLM -0.0010 [-0.0031, +0.0009] p=0.3198
+   curve binary|all {'frozen': -48, 'isotonic': -24, 'open+rules': 67, 'situation+rules': 81, 'structure': 86, 'open+rules|noLM': 5, 'situation+rules|noLM': 83, 'structure|noLM': 95} vs frozen -0.1362 [-0.1877, -0.0915] p=0.0002 vs noLM +0.0024 [+0.0000, +0.0046] p=0.0490
+   curve one_outcome|10 {'frozen': -262, 'isotonic': -245, 'open+rules': -148, 'situation+rules': -200, 'structure': -1, 'open+rules|noLM': -126, 'situation+rules|noLM': -193, 'structure|noLM': 29} vs frozen -0.0650 [-0.0836, -0.0472] p=0.0002 vs noLM +0.0066 [-0.0032, +0.0162] p=0.1828
+   curve one_outcome|20 {'frozen': -184, 'isotonic': -182, 'open+rules': -113, 'situation+rules': -146, 'structure': 8, 'open+rules|noLM': -118, 'situation+rules|noLM': -148, 'structure|noLM': 45} vs frozen -0.0404 [-0.0605, -0.0215] p=0.0002 vs noLM -0.0022 [-0.0152, +0.0101] p=0.7475
+   curve one_outcome|40 {'frozen': -124, 'isotonic': -115, 'open+rules': -61, 'situation+rules': -63, 'structure': 14, 'open+rules|noLM': -78, 'situation+rules|noLM': -87, 'structure|noLM': 72} vs frozen -0.0637 [-0.0953, -0.0346] p=0.0002 vs noLM -0.0254 [-0.0403, -0.0113] p=0.0006
+   curve one_outcome|80 {'frozen': -93, 'isotonic': -62, 'open+rules': 2, 'situation+rules': -14, 'structure': 54, 'open+rules|noLM': -25, 'situation+rules|noLM': -5, 'structure|noLM': 87} vs frozen -0.0834 [-0.1267, -0.0438] p=0.0002 vs noLM +0.0089 [+0.0011, +0.0167] p=0.0266
+   curve one_outcome|160 {'frozen': -60, 'isotonic': -44, 'open+rules': 47, 'situation+rules': 26, 'structure': 76, 'open+rules|noLM': -1, 'situation+rules|noLM': 29, 'structure|noLM': 91} vs frozen -0.0910 [-0.1350, -0.0518] p=0.0002 vs noLM +0.0026 [-0.0024, +0.0074] p=0.2928
+   curve one_outcome|all {'frozen': -58, 'isotonic': -49, 'open+rules': 36, 'situation+rules': 20, 'structure': 78, 'open+rules|noLM': 4, 'situation+rules|noLM': 31, 'structure|noLM': 93} vs frozen -0.0827 [-0.1208, -0.0492] p=0.0002 vs noLM +0.0117 [+0.0064, +0.0170] p=0.0002
+
+SIM check {"joint": {"frozen": {"drawn": 0.3625938661347795, "real": 0.3049735326329457}, "open+rules": {"drawn": 0.6776103952994883, "real": 0.5973965366757794}, "situation+rules": {"drawn": 0.86874332823774, "real": 0.864052371274869}, "structure": {"drawn": 0.8914662869580661, "real": 0.8926202688972271}}, "independent": {"frozen": {"drawn": 0.4125380995179686, "real": 0.3049735326329457}, "open+rules": {"drawn": 0.6906044149325348, "real": 0.5973965366757794}, "situation+rules": {"drawn": 0.8677058650151, "real": 0.864052371274869}, "structure": {"drawn": 0.8850234401897994, "real": 0.8926202688972271}}}
+  history_blind                        0.7015      0% [0, 0] {'first_decision_regret': 0.035, 'success': 0.0, 'ret': -0.25, 'failed': 0.0}
+  exact                                0.0018    100% [100, 100] {'first_decision_regret': 0.0, 'success': 0.562, 'ret': 0.436, 'failed': 0.002}
+  simple_rule                          0.0063     99% [99, 99] {'first_decision_regret': 0.0, 'success': 0.558, 'ret': 0.426, 'failed': 0.005}
+  frozen (joint draws)                 0.3060     56% [53, 59] {'first_decision_regret': 0.066, 'success': 0.333, 'ret': 0.147, 'failed': 0.03}
+  open+rules (joint draws)             0.1565     78% [76, 79] {'first_decision_regret': 0.025, 'success': 0.483, 'ret': 0.276, 'failed': 0.025}
+  situation+rules (joint draws)        0.0715     90% [88, 91] {'first_decision_regret': 0.012, 'success': 0.495, 'ret': 0.367, 'failed': 0.0}
+  structure (joint draws)              0.0650     91% [89, 92] {'first_decision_regret': 0.007, 'success': 0.503, 'ret': 0.367, 'failed': 0.002}
+  open+rules|noLM                      0.6764      4% [2, 6] {'first_decision_regret': 0.032, 'success': 0.0, 'ret': -0.24, 'failed': 0.0}
+  situation+rules|noLM                 0.0805     89% [87, 90] {'first_decision_regret': 0.01, 'success': 0.478, 'ret': 0.35, 'failed': 0.0}
+  structure|noLM                       0.1657     76% [73, 79] {'first_decision_regret': 0.004, 'success': 0.417, 'ret': 0.27, 'failed': 0.0}
+  frozen (independent draws)           0.3539     50% [46, 53] {'first_decision_regret': 0.051, 'success': 0.33, 'ret': 0.083, 'failed': 0.05}
+  open+rules (independent draws)       0.2095     70% [67, 73] {'first_decision_regret': 0.03, 'success': 0.438, 'ret': 0.212, 'failed': 0.028}
+  situation+rules (independent draws)  0.0719     90% [88, 91] {'first_decision_regret': 0.014, 'success': 0.488, 'ret': 0.357, 'failed': 0.0}
+  structure (independent draws)        0.0725     90% [88, 91] {'first_decision_regret': 0.008, 'success': 0.493, 'ret': 0.353, 'failed': 0.0}
+   situation+rules (joint draws) - frozen (joint draws) -0.2344 [-0.2591, -0.2101] p=0.0002
+   situation+rules (joint draws) - situation+rules|noLM -0.0090 [-0.0124, -0.0058] p=0.0002
+   open+rules (joint draws) - open+rules|noLM -0.5199 [-0.5527, -0.4867] p=0.0002
+   structure (joint draws) - structure|noLM -0.1007 [-0.1139, -0.0879] p=0.0002

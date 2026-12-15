@@ -1,7 +1,7 @@
 """EXPLORATORY. Practical corrections of a prompted world model's probabilities and the planner's regret, on CL2's goal-free gate scores.
 Plan fixed before any cross-validated result: notes/research/CALPLAN_plan_2026-12-15.md (method names are defined there).
 
-    python -m scripts.research.calplan ARCHIVE MODEL OUT.json        (ARCHIVE holds CL2/runs/r1/gate/MODEL with DONE.json)
+    python -m scripts.research.calplan ARCHIVE MODEL OUT.json [--extras]      (ARCHIVE holds CL2/runs/r1/gate/MODEL with DONE.json)
 
 A state's correction is fitted on other states only. Regret: return units, against the exact optimum."""
 import json
@@ -445,6 +445,18 @@ def draw_scores(st, cl, C, donors, u_state, u_q, joint, exclude=None) -> np.ndar
     return out
 
 
+def within_situation(C, f) -> dict:
+    """Rank correlation of the model's raw score with the exact probability among questions of the same situation (where the exact value varies):
+    what the model knows beyond the situation. Intervals resample states."""
+    from scipy.stats import spearmanr
+    rng, out, E = np.random.default_rng(SEED), {}, len(C["i"])
+    for c in (4, 5, 11, 12):
+        rho = lambda ix: spearmanr(C["L"][f][ix][m := C["cl"][ix] == c], C["ex"][ix][m])[0]  # noqa: E731, B023
+        out[CLASS_NAMES[c]] = {"n": int((C["cl"] == c).sum()), "exact_sd": float(C["ex"][C["cl"] == c].std()), "rho": float(rho(np.arange(E))),
+                               "ci95": ci([rho(rng.integers(0, E, E)) for _ in range(500)])}
+    return out
+
+
 def simulate(C, n=600) -> dict:
     """New layouts. Maps from one half of the gate states, scores drawn from the other half; both ways, half of the episodes each."""
     specs, half = WO.make_specs(K.env(), 99120702, n), np.array([R.is_fit(i) for i in C["i"]])
@@ -488,7 +500,7 @@ def simulate(C, n=600) -> dict:
                 return a
             runs[m if m.endswith("noLM") else f"{m} ({lab} draws)"] = play(specs, pol)
     for m, v in runs.items():
-        res["episodes"][m] = {**bt.share(v["regret"], b), "first_decision_regret": float(v["regret_first"].mean()), **{k: float(v[k].mean()) for k in ("success", "ret", "failed")}}
+        res["episodes"][m] = {**bt.share(v["regret"], b), "first_decision_regret": float(v["regret_first"].mean()), **{k: float(v[k].mean()) for k in ("success", "ret", "failed", "steps")}}
     res["paired"] = {f"{a} - {c}": bt.diff(runs[a]["regret"], runs[c]["regret"]) for a, c in (
         ("situation+rules (joint draws)", "frozen (joint draws)"), ("situation+rules (joint draws)", KEY), ("open+rules (joint draws)", "open+rules|noLM"),
         ("structure (joint draws)", "structure|noLM"))}
@@ -573,9 +585,16 @@ def main(root: Path, model: str, out: Path) -> dict:
     k = res["families"]["house"]["model_minus_noLM"][PRIMARY]
     res["key_secondary"] = {"comparison": f"{PRIMARY} - {KEY}, house, exact labels", **k,
                             "reading": "the model adds" if k["ci95"][1] < 0 else "practically the same" if max(map(abs, k["ci95"])) <= 0.01 else "not determined"}
-    res["simulated_loop"] = simulate(data["house"])
+    extras(res, data)
     out.write_text(json.dumps(res, indent=1) + "\n")
     return res
+
+
+def extras(res, data):
+    for C in data.values():
+        for f in C["fams"]:
+            res["families"][f]["score_vs_exact_within_situation"] = within_situation(C, f)
+    res["simulated_loop"] = simulate(data["house"])
 
 
 def show(res):
@@ -599,4 +618,10 @@ def show(res):
 
 
 if __name__ == "__main__":
-    show(main(Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])))
+    if sys.argv[4:] == ["--extras"]:                  # recompute only the last two parts of a finished file
+        r = json.loads(Path(sys.argv[3]).read_text())
+        extras(r, load(Path(sys.argv[1]), sys.argv[2]))
+        Path(sys.argv[3]).write_text(json.dumps(r, indent=1) + "\n")
+        show(r)
+    else:
+        show(main(Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])))
