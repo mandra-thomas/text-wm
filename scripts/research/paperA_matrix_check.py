@@ -7,7 +7,7 @@ printed one by more than half a unit in the last printed digit. Run it from anyw
     python scripts/research/paperA_matrix_check.py
 
 It covers the numbers that have a committed machine-readable source. Numbers the note takes from prose only are listed
-in the note's section 8.
+in the note's section 10.
 """
 from __future__ import annotations
 
