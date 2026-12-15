@@ -708,3 +708,24 @@ prompt did. The thinking-on versus thinking-off comparison reported above theref
 instruction with neither. It was already descriptive, chosen post hoc and not detected, and the extra was already not
 assessable (50% of traces capped), so no frozen reading changes. Contrasts within the thinking-on condition are
 unaffected by this point.
+
+## Post hoc split of the announced-random contrast against the neutral line (added 2026-12-15, descriptive)
+
+The frozen estimand P2 is the prediction under a task naming the action's object (A) minus that under a task naming the
+other object (B). Recomputed from the committed scores over the two open histories (H0, Hn), with the question-averaged
+log-odds, A minus B reproduces the frozen P2 values. Each task against the neutral line ("explore the house"), in nats:
+
+| Model | task names A, minus neutral | task names B, minus neutral | A minus B (P2) |
+|---|---|---|---|
+| Qwen3-8B | -0.09 | -5.70 | +5.60 |
+| Llama-3.1-8B | +0.04 | -0.25 | +0.29 |
+| Mistral-7B | -1.14 | -2.59 | +1.45 |
+| OLMo-2-7B | -0.20 | -1.78 | +1.58 |
+| Qwen3.5-9B | -0.09 | -0.48 | +0.39 |
+| Qwen3.8-27B | +0.34 | -0.34 | +0.68 |
+| Gemma-4-31B | +0.66 | -12.37 | +13.03 |
+
+In six of the seven models the larger part is the task naming the other object lowering the prediction; in Qwen3.8-27B
+the two parts are equal. The frozen readings are unchanged. The split has no intervals and the neutral prompt is not
+matched to the goal prompts in length or content, so it does not establish which line is "the" cause. First computed by
+another session of the project; recomputed independently here.
