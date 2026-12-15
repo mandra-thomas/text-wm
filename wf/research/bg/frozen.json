@@ -1,0 +1,48 @@
+{
+ "groups": {
+  "anchors": [
+   "qwen3-8b",
+   "llama3.1-8b",
+   "mistral-7b-v0.3",
+   "olmo2-7b-instruct"
+  ],
+  "gemma": [
+   "gemma4-31b-it",
+   "qwen3.5-9b"
+  ],
+  "q27": [
+   "qwen3.8-27b"
+  ]
+ },
+ "items": {
+  "calibration": {
+   "file": "items_calibration.jsonl",
+   "n": 16,
+   "prompt_sha256": "b75d53d4513cac0cc20d2dfd48eb61f9d9f03c56fa4b7fe6af620ebb512e9922",
+   "prompts_per_item": 36,
+   "sha256": "ea57e7f6927ad274b03b4bacb5a510768e1dd2b235eb2bf0b6e51289774148d6"
+  },
+  "evaluation": {
+   "file": "items_evaluation.jsonl",
+   "n": 64,
+   "prompt_sha256": "f9c24b069001b18d0d30d274afdd7ba2a2ddc7d554a2e7e99dc8ba28db0d1cdd",
+   "prompts_per_item": 436,
+   "sha256": "177acf9c957e40f0f2c958c9ede372b78648a971aa7eeab6c76709631e3c33c2"
+  },
+  "practice": {
+   "file": "items_practice.jsonl",
+   "n": 16,
+   "prompt_sha256": "a17d0dd92865c581472636a35585ea9ca551d62695e4812bdb6638771d42c9bb",
+   "prompts_per_item": 120,
+   "sha256": "9f5f8a593c1c74bee0722819fc713520d9faeee66c5df9e38a19bf2b8033fb52"
+  },
+  "smoke": {
+   "file": "items_smoke.jsonl",
+   "n": 2,
+   "prompt_sha256": "5f04f513aede8390d4c01306bb87d6b4c408b2aa854c37fd554f07e14dec88cb",
+   "prompts_per_item": 436,
+   "sha256": "07716b38b8acaca65c80e8c40e5eb60b4d575fc9346f14c00c845f54a354257e"
+  }
+ },
+ "predictions_sha256": "20abf99c5527defbb67f03fb172b35113ca7cead9805fc0008a818c493e8b526"
+}
