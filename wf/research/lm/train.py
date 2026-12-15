@@ -3,7 +3,7 @@
     python -m wf.research.lm.train --runs RUNLIST.jsonl --root ROOT --model qwen3-8b --base SNAP --commit C \
         --stop-at UNIX [--micro 32] [--max-runs N]
 
-RUNLIST lines: {"id", "arm", "gen", "seed", "lr", "n_train", "steps", "probes", "roles", "ckpts", "keep"}. Runs are
+RUNLIST lines: {"id", "arm", "gen", "seed", "lr", "n_train", "steps", "probes", "roles", "ckpts", "keep", "plan"}. Runs are
 taken in order; a run is claimed atomically (ROOT/runs/<id>/CLAIM), so several jobs may share one list. A run starts only
 if the time left exceeds 1.15 x (longest measured run of its size class, or the estimate) + 60 s.
 
@@ -76,7 +76,7 @@ def order_rng(arm: str, seed: int):
 _TOK = None
 
 
-def prepare(base: str, arm: str, gen: str, n: int, n_val: int, seed: int) -> dict:
+def prepare(base: str, arm: str, gen: str, n: int, n_val: int, seed: int, plan: str | None = None) -> dict:
     """Worker process: training and validation sequences, encoded. n_main excludes B2's auxiliary sequences (arm Q)."""
     global _TOK
     if _TOK is None:
@@ -92,7 +92,8 @@ def prepare(base: str, arm: str, gen: str, n: int, n_val: int, seed: int) -> dic
             "supervised_tokens": int(sum((x[1] > 0).sum() for x in tr)), "max_len": max(len(x[0]) for x in tr),
             "straddle_tokens": int(sum(x[2] for x in tr)),
             "data_sha": D.sha256_jsonl([[s.text, s.spans] for s in seqs]), "data_sec": round(time.time() - t0, 1)}
-    return {"train": tr, "val": va, "meta": meta}
+    return {"train": tr, "val": va, "meta": meta,
+            "plan": plan_prepare(base, plan, gen, ("aligned", "neutral")) if plan else None}
 
 
 # ------------------------------------------------------------------------------------------------ model
@@ -102,11 +103,16 @@ def causal(model):
     return model.get_base_model() if hasattr(model, "get_base_model") else model
 
 
-def logprob_at(model, ids, att, rows, cols):
-    """Log-probability of token ids[rows, cols] given its prefix, computing logits at those positions only."""
+def logprob_at(model, ids, att, rows, cols, fp32_head: bool = False):
+    """Log-probability of token ids[rows, cols] given its prefix, computing logits at those positions only. Scoring
+    projects to the vocabulary in float32 (DR3p's head_fp32): in bfloat16 a logit near 20 is rounded to 0.125."""
     m = causal(model)
     h = m.model(input_ids=ids, attention_mask=att, use_cache=False).last_hidden_state
-    logits = m.lm_head(h[rows, cols - 1]).float()
+    if fp32_head:
+        from wf.research.dr3p.pack import head_fp32
+        logits = head_fp32(m, h[rows, cols - 1])
+    else:
+        logits = m.lm_head(h[rows, cols - 1]).float()
     return torch.log_softmax(logits, dim=-1).gather(-1, ids[rows, cols].unsqueeze(-1)).squeeze(-1)
 
 
@@ -204,35 +210,87 @@ def encode_probes(tok, probes: list, roles) -> list:
 
 
 @torch.no_grad()
-def score(model, pad_id, jobs: list, device, out_path: Path, bs: int = 64) -> int:
-    """Writes B's row format (one row per probe and task line), in length order; atomically."""
+def reply_logprobs(model, pad_id, seqs: list, device, bs: int = 128) -> list:
+    """Summed log-probability of each sequence's reply; seqs holds (token ids, index of the reply's first token)."""
     model.eval()
-    order = sorted(range(len(jobs)), key=lambda i: max(len(c[0]) for c in jobs[i][3]))
+    order = sorted(range(len(seqs)), key=lambda i: len(seqs[i][0]))
+    tot = [0.0] * len(seqs)
+    for i in range(0, len(order), bs):
+        idx = order[i:i + bs]
+        L = max(len(seqs[j][0]) for j in idx)
+        ids = torch.full((len(idx), L), pad_id, dtype=torch.long)
+        att = torch.zeros_like(ids)
+        rows, cols = [], []
+        for k, j in enumerate(idx):
+            s, first = seqs[j]
+            ids[k, :len(s)] = torch.tensor(s); att[k, :len(s)] = 1
+            rows += [k] * (len(s) - first); cols += list(range(first, len(s)))
+        ids, att = ids.to(device), att.to(device)
+        rt, ct = torch.tensor(rows, device=device), torch.tensor(cols, device=device)
+        with amp(device):
+            lp = logprob_at(model, ids, att, rt, ct, fp32_head=True)
+        t = torch.zeros(len(idx), device=device, dtype=torch.float32).index_add_(0, rt, lp.float()).tolist()
+        for k, j in enumerate(idx):
+            tot[j] = t[k]
+    return tot
+
+
+def score(model, pad_id, jobs: list, device, out_path: Path, bs: int = 128) -> int:
+    """Writes B's row format, one row per probe and task line, atomically."""
+    tot = reply_logprobs(model, pad_id, [(c[0], c[1]) for (_, _, _, cand) in jobs for c in cand], device, bs)
     tmp = out_path.with_suffix(".tmp")
     with open(tmp, "w") as f:
-        for i in range(0, len(order), bs):
-            chunk = [jobs[j] for j in order[i:i + bs]]
-            seqs = [c for (_, _, _, cand) in chunk for c in cand]
-            L = max(len(s[0]) for s in seqs)
-            ids = torch.full((len(seqs), L), pad_id, dtype=torch.long)
-            att = torch.zeros_like(ids)
-            rows, cols = [], []
-            for k, (s, first, _) in enumerate(seqs):
-                ids[k, :len(s)] = torch.tensor(s); att[k, :len(s)] = 1
-                rows += [k] * (len(s) - first); cols += list(range(first, len(s)))
-            ids, att = ids.to(device), att.to(device)
-            rows_t, cols_t = torch.tensor(rows, device=device), torch.tensor(cols, device=device)
-            with amp(device):
-                lp = logprob_at(model, ids, att, rows_t, cols_t)
-            tot = torch.zeros(len(seqs), device=device, dtype=torch.float32).index_add_(0, rows_t, lp.float()).tolist()
-            for c, (pid, pset, role, cand) in enumerate(chunk):
-                ls, lf = tot[2 * c], tot[2 * c + 1]
-                f.write(json.dumps({"probe_id": pid, "set": pset, "role": role, "tag_mode": "none",
-                                    "query_tag": "explore", "logp_succ": ls, "logp_fail": lf, "L_full": ls - lf,
-                                    "mass_full": math.exp(ls) + math.exp(lf),
-                                    "straddle": bool(cand[0][2] or cand[1][2])}) + "\n")
+        for c, (pid, pset, role, cand) in enumerate(jobs):
+            ls, lf = tot[2 * c], tot[2 * c + 1]
+            f.write(json.dumps({"probe_id": pid, "set": pset, "role": role, "tag_mode": "none", "query_tag": "explore",
+                                "logp_succ": ls, "logp_fail": lf, "L_full": ls - lf,
+                                "mass_full": math.exp(ls) + math.exp(lf),
+                                "straddle": bool(cand[0][2] or cand[1][2])}) + "\n")
     os.replace(tmp, out_path)
     return len(jobs)
+
+
+def plan_prepare(base: str, episode_file: str, gen: str, roles) -> dict:
+    """Worker process: every query of DR3p's lookahead trees for one frozen episode set (its tree_keys), as DR3p's
+    packed rows (one row per history, shared prefix once). The planners themselves run later on the CPU."""
+    global _TOK
+    from wf.research.dr3p import episodes as E
+    from wf.research.dr3p import lm as PLM
+    from wf.research.dr3p import pack as PK
+    if _TOK is None:
+        from transformers import AutoTokenizer
+        _TOK = AutoTokenizer.from_pretrained(base)
+    rec = E.read(Path(episode_file))
+    keys = PLM.tree_keys([s for _, s in E.specs_of(rec)], E.params(gen))
+    out = {"keys": keys, "episode_set": E.set_hash(rec), "roles": {}}
+    for role in roles:
+        rows, fallback = PK.build_rows(_TOK, keys, role)
+        if fallback:
+            raise RuntimeError(f"{len(fallback)} planner queries failed the shared-prefix token check")
+        out["roles"][role] = rows
+    return out
+
+
+def plan_score(model, pad_id, pl: dict, device, out: Path, tok_budget: int = 32768) -> dict:
+    """DR3p's per-model cache files ({role}_cache.jsonl.gz: normalised outcome distribution of every tree query)."""
+    from wf.research.dr3p import lm as PLM
+    from wf.research.dr3p import pack as PK
+    from wf.research.w8c import core as C
+    model.eval()
+    t0, n = time.time(), 0
+    d = out / "plan"; d.mkdir(exist_ok=True)
+    for role, rows in pl["roles"].items():
+        lp = PK.score_rows(model, rows, pad_id, device, "bf16", tok_budget)
+        cache = {}
+        for i, key in enumerate(pl["keys"]):
+            v = np.array([lp[(i, r)] for r in range(len(C.outcomes(key[2])))], dtype=np.float64)
+            e = np.exp(v - v.max())
+            cache[key] = e / e.sum()
+        PLM.write_cache(d / f"{role}_cache.jsonl.gz", cache)
+        n += len(lp)
+    meta = {"n_keys": len(pl["keys"]), "n_seqs": n, "sec": round(time.time() - t0, 1), "episode_set": pl["episode_set"]}
+    B2R.write_json(meta, d / "plan_meta.json", indent=1)
+    return meta
 
 
 CKPT_QUOTA = {"unsettled_per_len": 40, "settled_per_type": 45, "certain": 40}
@@ -325,13 +383,14 @@ def one_run(spec, data, model, tok, probe_jobs, args, device, meta0) -> dict:
     ts = time.time()
     n = score(pm, pad, probe_jobs["final"], device, out / "scores_final.jsonl")
     sc_sec = round(time.time() - ts, 1)
+    plan = plan_score(pm, pad, data["plan"], device, out) if data.get("plan") else None
     if spec["keep"]:
         pm.save_pretrained(out / "adapter_final")
         B2R.keep_bf16(out)
     model = pm.unload()
     meta = dict(meta0, end=time.strftime("%Y-%m-%dT%H:%M:%S"), n_score_rows=n, final_score_sec=sc_sec,
                 sec_per_step=round(tr_sec / spec["steps"], 4), run_sec=round(time.time() - t0, 1),
-                peak_mem_gb=round(torch.cuda.max_memory_allocated() / 1e9, 2) if device.type == "cuda" else None)
+                plan=plan, peak_mem_gb=round(torch.cuda.max_memory_allocated() / 1e9, 2) if device.type == "cuda" else None)
     B2R.write_json(meta, out / "run_meta.json", indent=1)
     (out / "DONE").write_text("ok\n")
     return {"sec": time.time() - t0, "model": model}
@@ -384,7 +443,7 @@ def main(argv=None) -> int:
                 s = specs[j]
                 o = root / "runs" / s["id"]
                 if j not in fut and not (o / "DONE").exists() and not (o / "CLAIM").exists():
-                    fut[j] = pool.submit(prepare, args.base, s["arm"], s["gen"], s["n_train"], s.get("n_val", 1000), s["seed"])
+                    fut[j] = pool.submit(prepare, args.base, s["arm"], s["gen"], s["n_train"], s.get("n_val", 1000), s["seed"], s.get("plan"))
                     k -= 1
                 j += 1
         for i, s in enumerate(specs):
@@ -400,7 +459,7 @@ def main(argv=None) -> int:
                 continue
             ahead(i + 1)
             f = fut.pop(i, None) or pool.submit(prepare, args.base, s["arm"], s["gen"], s["n_train"], s.get("n_val", 1000),
-                                                s["seed"])
+                                                s["seed"], s.get("plan"))
             try:
                 r = one_run(s, f.result(), model, tok, probe_jobs(s["probes"], s["gen"], s["roles"]), args, device,
                             dict(meta0, start=time.strftime("%Y-%m-%dT%H:%M:%S")))

@@ -134,3 +134,34 @@ def test_claims_are_exclusive(tmp_path, monkeypatch):
     assert T.claim(out, "2")
     (out / "DONE").write_text("ok")
     assert not T.claim(out, "3")
+
+
+def test_plan_cache_equals_dr3p_predictor(tmp_path, monkeypatch):
+    """The stored tree predictions are W8c's LMPredictor's on DR3p's own tree queries."""
+    from wf.research.dr3p import lm as PLM
+    from wf.research.w8c import lm as W
+    rng = np.random.default_rng(1)
+    keys = []
+    for _ in range(6):
+        hist, _, _ = D._tester_history(rng, 3, "LR1")
+        h = tuple((tuple(a), o) for a, o in hist)
+        keys += [(0, h, ("take", 0, 1)), (1, h, ("look", 2)), (0, h, ("check", 3))]
+    m = T.attach(tiny(), 2)
+
+    class BTok(Tok):
+        def __call__(self, text, **k):
+            if isinstance(text, str):
+                return super().__call__(text)
+            x = [super(BTok, self).__call__(t) for t in text]
+            return {f: [y[f] for y in x] for f in ("input_ids", "offset_mapping")}
+    from wf.research.dr3p import pack as PK
+    roles = {}
+    for role in ("aligned", "neutral"):
+        roles[role], fb = PK.build_rows(BTok(), keys, role)
+        assert not fb
+    T.plan_score(m, 0, {"keys": keys, "episode_set": "x", "roles": roles}, DEV, tmp_path)
+    for role in roles:
+        got = PLM.read_cache(tmp_path / "plan" / f"{role}_cache.jsonl.gz")
+        want = W.LMPredictor(m, BTok(), DEV, "fp32", role, bs=8).dists(keys)
+        for k, d in zip(keys, want):
+            assert np.allclose(got[k], d, atol=1e-4)
