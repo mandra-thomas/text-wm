@@ -571,7 +571,9 @@ Written and hashed before any item was built.
    revising the classifier, and any revision needs someone who has not seen those rows with their lines.
 3. **Partition and priority.** D1 says that all jobs run on the partition `ice-gpu` only. The submission record shows that
    request for the smoke, primary and strong jobs. Every archived GPU job log (two smoke, two primary, two preferred,
-   three strong) nevertheless reports partition `coc-gpu`. The reason is not known. Mistral-7B and OLMo-2-7B were
+   three strong) nevertheless reports partition `coc-gpu`. The coordinator opened queued
+   jobs that can run on L40S or A100 cards to this second partition (`scontrol update`) so that they would start sooner; it was not logged for
+   this study at the time. It changes where a job runs, not what it runs. Mistral-7B and OLMo-2-7B were
    submitted by hand outside the submission helper, with both partitions allowed and with `--nice=1000` where the design
    requires `--nice=0`. Code, items, card types and the time-limit rule are the ones specified, and no effect on the
    scores is visible.
