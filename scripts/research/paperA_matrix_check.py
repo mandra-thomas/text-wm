@@ -58,6 +58,7 @@ SRC = {  # key: (commit, file)
     "prework": ("6e854d0", R + "paperA_prework_analysis/paperA_prework_d_metrics.json"),
     "FU-SBM": ("96f6875", R + "FU_analysis/runs/sbmech/analysis/metrics.json"),
     "FU-NREG": ("96f6875", R + "FU_analysis/runs/nreg/analysis/metrics.json"),
+    "MIT": ("b64f156", R + "MIT_analysis/minimal/metrics.json"),
     "split": ("", R + "paperA_neutral_split.json"),  # written by paperA_neutral_split.py on this branch; read from disk
 }
 
@@ -256,6 +257,20 @@ ROWS += triple("FU-NREG", P + "N1_goal_registered_failures", "1.11", "0.92", "1.
 ROWS += triple("FU-NREG", P + "N2_registered_minus_unregistered", "-0.01", "-0.26", "0.24")
 ROWS += triple("FU-NREG", P + "N3_aware_minus_swapped_registered", "0.66", "0.48", "0.84")
 ROWS += [("S1b", "models/mistral-7b-v0.3/primary/difference/estimate", "0.17", 100.0)]
+
+# MIT, minimal plan
+Q, LL = "models/qwen3-8b/", "models/llama3.1-8b/ls/estimates/"
+ROWS += [("MIT", Q + "sb/estimates/ordinary/Gf/estimate", "6.24"), ("MIT", Q + "sb/estimates/oracle_state/Gf/estimate", "7.17"),
+         ("MIT", Q + "sb/methods/oracle_state/tests/Gf:oracle_state/estimate", "0.93"),
+         ("MIT", Q + "sb/methods/own_state/tests/Gf:own_state/estimate", "0.93"),
+         ("MIT", Q + "sb/methods/relevance_note/tests/Gf:relevance_note/estimate", "1.42"),
+         ("MIT", Q + "sb/methods/relevance_reasoning/tests/Gf:relevance_reasoning/estimate", "8.43"),
+         ("MIT", Q + "sb/methods/removal/tests/D:removal/estimate", "-1.51"),
+         ("MIT", Q + "ls/estimates/ordinary/F/estimate", "1.02"), ("MIT", Q + "ls/estimates/relevance_note/F/estimate", "3.94"),
+         ("MIT", LL + "fact/Spm2/estimate", "0.20"), ("MIT", LL + "fact/St/estimate", "0.45"),
+         ("MIT", LL + "ordinary/Spm2/estimate", "2.06"), ("MIT", LL + "ordinary/St/estimate", "-0.03"),
+         ("MIT", LL + "ordinary/beta/estimate", "0.0041")]
+ROWS += triple("MIT", Q + "ls/estimates/ordinary/beta", "-0.014", "-0.033", "0.006")
 
 _cache: dict = {}
 

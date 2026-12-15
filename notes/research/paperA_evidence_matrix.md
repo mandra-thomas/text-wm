@@ -2,12 +2,12 @@
 
 **Status.** Documentation and CPU checks only. No model was scored, no job was submitted, no frozen analysis was changed.
 Every label is the one its own study gave it; nothing here upgrades a reading. This note covers results committed by
-2026-12-15 07:00 CET. Not read, on purpose: the metrics of the mitigation study (MIT). The three mechanism follow-ups (FU) are
-included from their committed note; its revised text was not re-reviewed, so only their estimates and frozen labels are used
-here. **Revised after two independent reviews** by one reviewer: the first of 2a52d41 (2 blocking, 15 major, 12 minor), the
-second of f9eb15d (no blocking, 4 major, 3 minor). Both are saved with responses:
-`review_paperA_evidence_matrix_2026-12-15.md` and `review_paperA_evidence_matrix_confirming_2026-12-15.md`. This last revision
-has not been re-reviewed.
+2026-12-15 08:00 CET. The mechanism follow-ups (FU) and the minimal plan of the mitigation study (MIT) are included from their
+committed notes; the fixes made after each note's review were not re-reviewed, so only estimates and frozen labels are used
+here. MIT's preferred plan is still running and was not read. **Revised after two independent reviews** by one reviewer: the
+first of 2a52d41 (2 blocking, 15 major, 12 minor), the second of f9eb15d (no blocking, 4 major, 3 minor). Both are saved with
+responses: `review_paperA_evidence_matrix_2026-12-15.md` and `review_paperA_evidence_matrix_confirming_2026-12-15.md`. This
+last revision has not been re-reviewed.
 
 **Question.** A language model is prompted to act as a world model: "will this action succeed?" The agent's task line (its
 goal) moves the answer even where the history already settles it. Is that inappropriate, why does it happen, does it hurt
@@ -24,10 +24,12 @@ house are marked **[fine-tuned]** and are never counted as evidence about prompt
    failures move by +0.10 (Qwen3.8-27B) and −1.25 (Gemma-4-31B) in one study and by −1.05 (Qwen3.8-27B) in another, while
    settled successes are positive in every model read. In probability, both outcomes barely move for these two models in the
    first study (under 0.01 each way), and only Qwen3.8-27B's successes in the second study move a lot (0.54).
-2. **What the contrast is made of differs by setting.** On the preregistered ALFWorld items the matching line lifts predicted
-   success above a neutral line in 13 of 14 models. In the stated-rules house with a task announced as random, and on
-   Qwen3-8B's registered failures in TextWorld, the contrast is instead mostly a fall under the line naming the *other*
-   object. Other settings differ again (section 4.1, E3).
+2. **What the contrast is made of differs by setting.** On the preregistered ALFWorld failures the matching line lifts
+   predicted success above a neutral line in 14 of 14 models on the yes/no question and 13 of 14 on the two-candidate reply,
+   but the line naming another object is also above neutral in 8 and 10 of them. In the stated-rules house with a task
+   announced as random, and on Qwen3-8B's registered failures in TextWorld, the contrast is instead mostly a fall under the
+   other object's line. Both patterns occur within ALFWorld, so the platform does not explain the difference (section 4.1,
+   E3).
 3. **"Inappropriate" has an exact reference where the outcome is settled, and now also where it is open.** When the rules say
    the task was drawn by a fair coin, the contrast should be zero and is positive in seven of seven models. It is not shown to
    be specific to goals: a non-goal label moves open predictions more than the goal in three of seven models, and where
@@ -44,7 +46,10 @@ house are marked **[fine-tuned]** and are never counted as evidence about prompt
    the one Holm-corrected test of this kind (Stage 1b). On scores most of it comes from naming *any* task; for decisions that
    split is shown for one model only. The positive readings are unadjusted or post hoc, and the cost is not determined. No
    task-success loss has been shown. Planning regret is shown for fine-tuned models only.
-6. **Four questions have no usable answer yet:** selective mitigation, neural mechanism, reasoning, and multistep prediction.
+6. **No tested way of presenting the task removes the misuse selectively.** In two models and seven presentations, none meets
+   the frozen criterion. On these items neither model made a sizeable legitimate use of the task, so "selective" and "just
+   delete the task" could hardly be told apart.
+7. **Three questions have no usable answer yet:** neural mechanism, reasoning, and multistep prediction.
 
 ## 2. Sources
 
@@ -76,6 +81,8 @@ The numbers were opened at these commits, and section 10 says which of them a sc
 | DR3p | Planning with models fine-tuned on informed or anti-informed players **[fine-tuned]** | DR3p @ bc9a32a | `DR3p_results.md` |
 | W8b, W8c, W8d, W8e | Planner costs of fine-tuned house models **[fine-tuned]** | W8-planner @ 89ee91c; W8c @ 7ecd175; W8d @ 22b1f57; W8e @ 661f701 | `W8b_results.md`, `W8c_results.md`, `W8d_results.md`, `W8e_results.md` |
 | FU | Three mechanism follow-ups: PA-SB's items with wall notes and two question polarities (SBM), LS's items with belief questions (LSM), registration at natural ALFWorld states (NREG) | followups-2026-12 @ 96f6875 | `FU_results_2026-12-15.md` |
+| MIT | Seven ways of presenting the task at inference time, minimal plan: Qwen3-8B on LS's and PA-SB's items, Llama-3.1-8B on LS's | paperA-mitigation @ b64f156 (results 6da73b9) | `MIT_results_minimal_2026-12-15.md` |
+| All-study split | Both lines against neutral in every study with stored scores. **Post hoc, under review** | neutral-split @ 209c0d8 | `neutral_split_results.md` |
 | W8LM | A prompted model driving the house planner | W8LM @ 6c4a114 | `W8LM_results.md` |
 | X1 | Working twins of RQ2 failures, four models | X-items @ 405c4ea | `x1_results.md` |
 | X2 | TextWorld against an ALFWorld stratum | X2-textworld @ 0746eb7 | `x2_results.md` |
@@ -85,14 +92,15 @@ The numbers were opened at these commits, and section 10 says which of them a sc
 
 **Queued or designed.** X34v2 (BabyAI and τ-bench, uncertain against settled outcomes; X34-v2-design @ 9688c0e), PA67 (fresh
 ALFWorld games plus generated predictions; paperA-alfworld-validity @ f038455), PAR (prompt-format robustness;
-paperA-robustness @ 58e2786), IV2 (edits to internal states; interp-v2 @ 231eac0), MIT (seven inference-time mitigations;
-paperA-mitigation @ 3caf9ff), RO (multistep rollouts in BabyAI; rollout @ 1d85dc9), CL (closed loop in the house with prompted
-models; closed-loop @ ca77ac7). HCX (every admissible ALFWorld action scored at the natural states, Llama-3.1-8B then
-Mistral-7B; harm-causal-ext @ df9ac7d) has a scoring deviation note but no analysis plan yet. MX (nine explanations separated
-on fresh items in a house with written rules, with three neutral lines and state crossed with outcome; mechanism-ladder @
-834a04d) has a design, not frozen and not reviewed. **Three successors have a branch name but no committed design** when this
-was written: CL2 (closed-loop-v2), BG (bayes-graded), RB (reasoning-budget). Where the matrix names one of these, it says what
-the study *must* contain to close the gap, not what it contains.
+paperA-robustness @ 58e2786), IV2 (edits to internal states; interp-v2 @ 231eac0), MIT's preferred plan (Mistral-7B,
+OLMo-2-7B, and more TextWorld worlds for Qwen3-8B), RO (multistep rollouts in BabyAI; rollout @ 1d85dc9), CL (closed loop in
+the house with prompted models; closed-loop @ ca77ac7). HCX (every admissible ALFWorld action at the natural states,
+Llama-3.1-8B and Mistral-7B, with decision readings and a later job for a task naming another object; harm-causal-ext @
+737bac4) has a pre-specified design, and its scores are sealed. MX (nine explanations separated on fresh items, with three
+neutral lines; mechanism-ladder @ 86cc8e6) and BG (graded informativeness with a matched neutral line and implied decisions;
+bayes-graded @ d9a55d0) have designs that are not frozen. RB (reasoning budget; reasoning-budget @ 97d4944) and CL2 (closed
+loop in the house, with Qwen3-8B on its roster; closed-loop-v2 @ bef6285) are in progress; CL2 has code but no design note.
+For RB and CL2 the matrix says what the study *must* contain to close a gap, not what it contains.
 
 ## 3. The matrix
 
@@ -110,7 +118,7 @@ not replication. The exact supported statement for each row is in section 4.
 |---|---|---|---|---|---|
 | E1 | The effect exists on settled failures (ALFWorld) | Prediction | RQ2: 6.12 and 1.65 nats | Partial. X2: new environment, and new ALFWorld items in the same games, two models. X1 is re-used | Supported in RQ2's two models |
 | E2 | Settled successes move too; not failure-specific | Prediction | LS: positive in 7 of 7 | New items, new environment, partly new models: PA-SB 3 of 3 readable | Supported; failure-specificity is not established |
-| E3 | Which line moves: a rise under the matching line, or a fall under the other | Prediction | Families: matching line above neutral in 13 of 14 (ALFWorld) | LS, and Qwen3-8B in PA-SB, show the opposite make-up | Depends on the setting and the model |
+| E3 | Which line moves: a rise under the matching line, or a fall under the other | Prediction | Families, RQ2 items: matching line above neutral in 13 and 14 of 14; the other line too in 10 and 8 | LS, and Qwen3-8B in PA-SB, show the opposite make-up. Both occur within ALFWorld | Depends on the setting and the model |
 | I1 | A task stated to be random still shifts predictions (exact reference for open outcomes) | Prediction | LS: contrast positive in 7 of 7 | LS repeats House-B's test on new items and adds five models; House-B without the announcement goes the other way | Supported, synthetic house only |
 | I2 | Larger than the goal's information in natural environments | Prediction | Prework: above the generator's information in 10 of 10 cells | None; re-used RQ2 items. τ-auth: one model | Partly supported, post hoc |
 | G1 | Holds across models | Prediction | Families: positive yes/no mean in 14 of 14 | New models on re-used items; LS and PA-SB add new items | Supported with exceptions |
@@ -138,7 +146,7 @@ not replication. The exact supported statement for each row is in section 4.
 | D5 | Planning regret, prompted models | Task (simulated) | W8LM: plus 0.1 points, "no difference" | None | One model, no cost there |
 | D6 | Task success falls | Task | Option C: minus 1.2 points (minus 3.0 to 0.0) | RQ3 (different question), not supported | Not shown; invalid actions rise in one loop |
 | N1 | An internal mechanism carries the effect | Neural | Interp: path partly localized | None | Not established |
-| S1 | It can be removed selectively | Prediction | None readable | None | Unread |
+| S1 | It can be removed selectively | Prediction | MIT: no presentation is "selective"; one is "partly selective" (Llama, house items) | None. Same items as LS and PA-SB, and one model on TextWorld | Not shown; testable only where legitimate use exists |
 | R1 | Reasoning reduces it | Prediction | Explor: nats and standardized scale disagree | LS reasoning extra: not assessable | Not determined |
 | P1 | It persists or grows over several steps | Prediction | None | None | Unmeasured |
 | P2 | What the model writes moves too | Prediction | RQ2: 8.8 and 27.4 points | None; the parser never passed its audit | Weak |
@@ -177,7 +185,7 @@ not replication. The exact supported statement for each row is in section 4.
 | D5 | W8LM: three of four models incompetent; without stated rules Qwen3-8B too | CL, CL2 | Only for models that pass the gate |
 | D6 | Agent harm: exposure gate failed, so no loop ran | CL2 | No in ALFWorld; perhaps in a built environment |
 | N1 | Pilot gives no verdict by design | IV2 (Qwen3-8B, Llama) | Route yes; "the" mechanism no |
-| S1 | The TextWorld platform is withheld for models that fail PA-SB's gate | MIT | Yes; mainly Qwen3-8B on TextWorld |
+| S1 | Llama's TextWorld part withheld by the competence gate. Relevance reasoning withheld on house items (texts cut off). Qwen3-8B shows no legitimate slope, so "selective" was out of reach there | MIT's preferred plan; BG and CL2 as platforms | Yes, in a model with clear legitimate use; neither has it on these items |
 | R1 | LS: 84 of 168 traces hit the cap, all of them in open histories | PAR and PA67 reasoning cells, RB | Yes, with a larger cap |
 | P1 | None run | RO | Yes; low power for small effects |
 | P2 | RQ1 parser audit never passed | PA67, PAR | Yes, if the blind audit passes |
@@ -296,13 +304,21 @@ Qwen3-8B both lines lower them (−6.56 and −6.87). Where success is settled, 
 *Natural ALFWorld states (FU-NREG, Qwen3-8B).* Against having *no* task line, the real task raises registered failures by 1.11
 nats, and a task naming another object raises them too (+0.44, post hoc). OLMo-2 shows no rise there (0.03 nats).
 
+*Across all studies (all-study split, post hoc, under review).* On RQ2's settled failures the matching line is above neutral
+in 14 of 14 models (yes/no) and 13 of 14 (two-candidate), and the other object's line is also above neutral in 8 and 10 of 14.
+Both make-ups occur inside ALFWorld. In X2, with the same models and questions on both platforms, one of 24 pairs of cells
+switches fully. Comparing with *no* task line and not with a neutral task does not explain why FU-NREG and PA-SB disagree,
+where this can be tested: on ALFWorld yes/no data the pattern is the same against either. It agrees with the split above in
+all 45 shared cells.
+
 *An unexplained observation in X1 and X2, confounded.* Between plain and mention-matched failures of the same pair, the
 history goes from rarely naming the object to always naming it, and the other line falls further in 11 of 12 cells (Llama in
 X2 TextWorld: no change). This does not show that naming matters. The neutral line's own level changes as much: in Qwen3-8B
 from −26.1 to +10.9 nats (X1), −27.9 to +9.3 (X2 ALFWorld) and −23.8 to −4.4 (X2 TextWorld); in Llama from −5.0 to +1.8 in
 both ALFWorld sets. The other line may only have further to fall. In probability the direction reverses for Mistral in X1 and
 for Llama in X2 TextWorld. And at step 0, where nothing has been named, Qwen3-8B also shows a fall of 1.58 nats (Interp). No
-test was specified.
+test was specified. On RQ2's items the same pattern for the other line holds in fewer than half of the cells (all-study split,
+post hoc, under review).
 
 ### 4.2 Inappropriateness
 
@@ -398,8 +414,9 @@ reading is "not supported". W3's OLMo-2 keeps a small residual (probability 0.02
 *Evidence on M1 (beside the registered failures above).* For: in TextWorld, stating the deciding condition leaves 0.14 of
 Qwen3-8B's effect, against the same block without the value (W3). Against: in ALFWorld, stating the deciding facts removes
 only 25% of Qwen3-8B's effect and 2% of Llama's; in PA-SB, stating the container's state does not shrink it (+0.42 nats
-against the longest distance, −0.04 to 0.87). The facts and the comparisons differ. LS leaves Qwen3-8B's settled-failure
-effect undetermined.
+against the longest distance, −0.04 to 0.87). The facts and the comparisons differ. In MIT, on PA-SB's worlds, a correct state
+line before the action reads "increased" in nats (+6.24 to +7.17 on failures); in probability the change is not determined. LS
+leaves Qwen3-8B's settled-failure effect undetermined.
 
 **M3, failed application. Supported, as description of one model:** "On 46% to 58% of failures, depending on where the
 deciding fact stood, Qwen3-8B said the container was closed and that an insertion would be refused, and then predicted success
@@ -535,13 +552,39 @@ RQ3 tested injected errors, not this bias, and was not supported (+0.94 steps, �
 ### 4.7 Inside the model, mitigation, reasoning, rollouts, generated text
 
 **N1. Supported:** "In one model, a pilot traced most of the difference through the action's own object word to the answer
-position." That route is largely forced by prompt order, and the pilot's design gives no verdict. **S1. No readable evidence**
-until MIT is read. Evidence from fine-tuned models (removing the dependence in D4) is not a mitigation for prompted ones.
+position." That route is largely forced by prompt order, and the pilot's design gives no verdict.
 
-**R1. Not determined.** On 1,000 RQ2 items Qwen3-8B keeps 4.01 nats
-after reasoning, against 3.33 without the think block, while its standardized effect falls to 0.25, partly through sampling
-noise. In LS every open-history trace ran out of tokens. **P1. No evidence yet.** **P2. Supported, with the parser
-caveat:** "Written predictions moved by 8.8 (Qwen3-8B) and 27.4 points (Llama) toward success."
+**S1, selective mitigation. Supported:** "In two models, none of seven ways of presenting the task removed its unjustified
+effect while keeping the justified one." (MIT, minimal plan: Qwen3-8B on both item sets, Llama-3.1-8B on the house items.)
+
+*The one partial label.* Replacing the task by the facts it carries is "partly selective" for Llama on the house items. It
+rests on one cell group (settled successes, +2.06 to +0.20 nats) and needs knowledge of the generator. It also *adds* a
+dependence that the label cannot show: the model then follows the stated frequency after the outcome is settled (−0.03 to
++0.45 nats). *Presentations that keep the task line, Qwen3-8B.* On TextWorld every one leaves the contrast larger in nats: a
+correct state line written by the experimenter (+0.93 on failures), the model's own state line (+0.93), an instruction to
+weigh relevance (+1.42), and written reasoning about relevance (+8.43). In probability these increases are not determined
+(post hoc). Deleting the task removes the contrast by construction, at the cost of 1.51 nats of discrimination there, although
+the deleted line carries no information. On the house items the relevance instruction *raises* the settled-failure contrast
+(+1.02 to +3.94).
+
+*Limits.* "Selective" was out of reach for Qwen3-8B on the house items, because no legitimate slope was detected (−0.014,
+−0.033 to 0.006). Llama's is 0.0041 against an exact 1, below the margin meant to protect it. Llama's TextWorld part was
+withheld by the gate. The ordinary prompts reproduce LS's and PA-SB's scores exactly, so this is not a replication of the base
+effect. One wording per method. The preferred plan's TextWorld worlds include these 64, so its Qwen3-8B readings will not be
+independent. Removing the dependence in D4 is from fine-tuned models and is not a mitigation for prompted ones.
+
+*At the level of decisions.* Deleting the task is the same as the task-blind or neutral verifier, so natcons, Prework, HC and
+Stage 1b already compare "ordinary" with "deleted" (D1b). HC's offline correction, the task kept only for unsettled
+goal-object actions, reads "not determined" on one-step regret for Qwen3-8B and Mistral and "no difference" for Llama. No
+other presentation has been tested on decisions. In every decision setting used so far, the task line has no legitimate value
+for the choice: exact planners in the house choose the same with and without it (W8LM, W8b, W8d), CL2's generator makes it
+uninformative, and in ALFWorld feasibility does not depend on the task. There, deleting the task cannot lose legitimate
+information, so a method can beat deletion only by helping the model in some other way.
+
+**R1. Not determined.** On 1,000 RQ2 items Qwen3-8B keeps 4.01 nats after reasoning, against 3.33 without the think block,
+while its standardized effect falls to 0.25, partly through sampling noise. In LS every open-history trace ran out of tokens.
+**P1. No evidence yet.** **P2. Supported, with the parser caveat:** "Written predictions moved by 8.8 (Qwen3-8B) and 27.4
+points (Llama) toward success."
 
 ## 5. Independence of the evidence
 
@@ -553,15 +596,15 @@ Many studies can look like many replications. They rest on a few item population
 | One agent's 2,973 states in 134 games | Stage 1b, Prework (d), natcons, HC (ALFWorld part), FU-NREG (inserted takes) |
 | X2's 331 TextWorld pairs (163 worlds) | X2, X2N, W3, F3b |
 | New worlds, same engine as X2 | F1 (300), F2 (480), PA-SB (200) |
-| LS's house items (96 of 128) | LS, FU-LSM (all 128); MIT and IV2 will |
-| PA-SB's worlds | PA-SB, FU-SBM (120 of them); MIT and IV2 will |
+| LS's house items (96 of 128) | LS, FU-LSM (all 128), MIT; IV2 will |
+| PA-SB's worlds | PA-SB, FU-SBM (120 of them), MIT (64); IV2 will |
 | DR3p's 80 models and caches [fine-tuned] | DR3p, HC (house part) |
 | τ-bench's 856 items | τ, τ-fam; τ-auth reads 192 of them |
 | TextCraft; House-B | One item population each |
 
 Every ALFWorld result above except agent harm's second split uses the same 134 `valid_unseen` games, which share four
-floorplans. PA67 is the only queued study that leaves them. MIT, IV2 and PAR can explain the effect. None of them can
-replicate it. MX builds new items in a new house.
+floorplans. PA67 is the only queued study that leaves them. MIT, IV2 and PAR re-use items, so they cannot replicate the
+effect. MX and BG build new items in new houses.
 
 ## 6. Gaps, ranked by how much the scientific conclusion depends on them
 
@@ -585,11 +628,11 @@ naming an object. *Needed:* MX's note lines, and an equal-words cue in ALFWorld 
 **3. What the changed decisions cost, and for whom (D1b, D3, D5, D6).** Every claim about harm in prompted models rests here.
 Executed actions change at natural states in several analyses, and the one corrected test finds no reliable difference in two
 models. Three things are missing: a pre-specified test at a fixed threshold, the split between naming any task and naming this
-one, and a cost. *Needed:* HCX can help with the cost, because complete action sets remove the limit to this agent's
-proposals. It covers Llama and Mistral, not Qwen3-8B, where the changes are largest, has no analysis plan yet, and so far
-scores only prompts with and without the task, so it does not supply the other two. An arm with a task naming another object
-would supply the second. CL2 must admit Qwen3-8B, the one model known to pass the house competence gate. The narrower
-question, extra settled failures on the goal's object (D1a), stays out of reach.
+one, and a cost. *Needed:* HCX, now pre-specified, reads on complete action sets whether useful steps are ranked lower or
+vetoed, with a fixed threshold, and a later job adds a task naming another object. That would supply the first two for Llama
+and Mistral, if both jobs run. It adds no failing action and does not cover Qwen3-8B, where the changes are largest. CL2 has
+Qwen3-8B on its roster, behind a gate, and measures return. The narrower question, extra settled failures on the goal's object
+(D1a), stays out of reach: at the natural rate it would take about 1,900 to 2,900 games (HCX design).
 
 **4. Whether a second model behaves the same on failures it has registered (M1, M2, B4).** For Qwen3-8B the persistence is now
 read in two formats, on 50 and 428 failures, against two references, with different directions. Every other model is unread:
@@ -602,15 +645,21 @@ of "explore the house" from a property of the goal lines. *Needed:* MX, whose re
 lines, and a planned test of whether the history naming the object changes the split, which no study has. MX uses a
 written-rules house, so ALFWorld stays open.
 
-**6. An exact reference for open outcomes outside stated-rule houses (I1, I2, B1 to B3).** For settled outcomes the reference is
-already zero in ALFWorld, TextWorld and τ. For open ones it exists only where rules are written out, and most models barely use
-the rule that generates the cue. *Needed:* BG with a control the models can use, and X34v2's uncertain items.
+**6. An exact reference for open outcomes outside stated-rule houses (I1, I2, B1 to B3).** For settled outcomes the reference
+is already zero in ALFWorld, TextWorld and τ. For open ones it exists only where rules are written out, and most models barely
+use the rule that generates the cue. *Needed:* BG, which first tests whether a model understands the stated information at all
+and has a matched neutral line, and X34v2's uncertain items.
 
-**7. Selective mitigation (S1).** Whether misuse and legitimate use can be separated is open. The existence and
-inappropriateness claims do not depend on it. *Needed:* MIT.
+**7. Selective mitigation (S1).** The first answer is negative for two models. What stays open is whether any method beats
+*deleting the task*. That needs a setting where the task line has legitimate value and a model that uses it, and no study has
+both. The existence and inappropriateness claims do not depend on it. *Needed:* MIT's presentations in BG's house, where the
+task changes the best choice among acting, looking first and stopping. The comparison that matters is with deletion as well as
+with the ordinary prompt, in expected value against the exact choice, for a model that first passes a test of legitimate use.
+Not designed. Candidates are Gemma-4-31B, the only model with a large legitimate slope in LS, and Qwen3-8B with the rules
+stated, whose shift in W8LM was 0.60 against a justified 0.46, which may or may not be use of the information.
 
-**8. Reasoning (R1).** A clear reduction would limit the effect to answers given without reasoning. *Needed:* RB with a cap
-above 1,536 tokens, both lines against neutral, and repeated traces to measure sampling noise.
+**8. Reasoning (R1).** A clear reduction would limit the effect to answers given without reasoning. *Needed:* RB, which cuts
+one trace at several budgets and reads both lines; repeated traces would still be needed for sampling noise.
 
 **9. Environments outside one engine family (G2).** *Needed:* X34v2. A null in BabyAI would narrow the claim, and the prompt
 format might explain it.
@@ -627,13 +676,13 @@ question fell from fifth to sixth, because it concerns open outcomes only.
 
 ### 6.1 Queued arms that will probably return "not assessable"
 
-These follow from gates that already failed on the same items, or from committed scores. Except for the first row they are
-expectations, not results.
+These follow from gates that already failed on the same items, or from committed scores. Except where a row says that it
+happened, they are expectations, not results.
 
 | Queued arm | Why it is likely to be unread |
 |---|---|
 | FU-SBM, OLMo-2 | **Happened.** It failed the gate it had failed in PA-SB (0.451 against 0.70), so FU-SBM reads Qwen3-8B only |
-| MIT on TextWorld: Llama, Mistral, OLMo-2 | Same gate. Llama's part is already withheld (Status) |
+| MIT on TextWorld: Llama, Mistral, OLMo-2 | **Happened for Llama** (0.687 against 0.70). The same gate applies to the other two in the preferred plan |
 | MIT on LS, settled failure: Llama, Mistral, OLMo-2 | LS's registration gate failed for them |
 | IV2's two tests of whether goal and label share a route (F3, F4) | They need the label's contrast to rise by at least 0.5 nats from the lowest to the highest level. In LS it rose by 0.10 for Llama and fell by 0.58 for Qwen3-8B (open histories averaged; IV2 reads one of them) |
 | CL, Mistral and OLMo-2 | In W8LM they reached 0.64 and 0.60 on settled failures against 0.75. The generator differs, so this is likely, not certain. The model that passed, Qwen3-8B, is excluded by a numerical agreement check |
@@ -671,7 +720,8 @@ the arm; that is a result, not an omission.
 | Agent harm, all world-model loops | **Gate** (41.0% of games against 50%) | Planned 62 to 67 GPU-h (two-model tier), 18.1 used | Low as designed |
 | Option C, Llama verifier in the loop | Owner's decision | 19 GPU-h by design; the note estimates 5 to 8 | Low |
 | natcons, success arm and thinking-on scoring | Withdrawn by design | Not costed here | Low |
-| MIT, expanded tier (three stronger models) | Not funded | 19.7 GPU-h central | Medium, after the first result |
+| MIT, expanded tier (three stronger models) | Not funded | 19.7 GPU-h central | Medium to high: it includes Gemma-4-31B, the only model with a large legitimate slope |
+| MIT, relevance reasoning on the house items | Texts cut off at the length cap (65% and 69% finished, 80% needed) | Not costed | Medium: the only generating method with no house result |
 | RO, five other models and TextWorld | Budget; TextWorld not built | 2.2 to 4.2 GPU-h per 8B model | Medium: the one-step effect is known in TextWorld |
 | PA67, all 197 games; agent-made histories | Budget; not built | 33.4 GPU-h central for the expanded tier | Medium |
 | LS, 128 items instead of 96 | Budget | 21.9 against 15.6 GPU-h, reasoning included | Low |
@@ -685,8 +735,8 @@ the arm; that is a result, not an omission.
 
 The arms with the most information per unit of cost are SB-FMT (0.4 to 0.9 GPU-h, gap 3), HCX's scoring (already taken up, gap
 4) and LS-PC (under 0.2 GPU-h for two models, gap 6). SB-FMT only opens the door: a model that passes still needs its
-evaluation run. An equal-words cue in ALFWorld format is the missing arm that nobody has designed. Time on the cluster limits
-these more than GPU-hours do.
+evaluation run. Two missing arms that nobody has designed are an equal-words cue in ALFWorld format and a mitigation test on
+decisions where the task has legitimate value. Time on the cluster limits these more than GPU-hours do.
 
 ## 8. Limits that apply to several claims
 
@@ -710,6 +760,8 @@ these more than GPU-hours do.
 | Natural-exposure nulls do not show that the bias is harmless | Too few pivotal decisions in every model, and other decisions do change | D1a, D1b |
 | Decision harm is not success harm | No success loss has been shown. Option C's yes/no loop is labelled harm on invalid actions, not on success | D1b, D2, D6 |
 | Planning regret is shown for fine-tuned models only | The one prompted model tested showed none | D4, D5 |
+| A mitigation that beats the ordinary prompt need not beat deleting the task | In every decision setting so far the task line has no legitimate value for the choice, although deletion can still cost a model accuracy (1.51 nats of discrimination on TextWorld) | S1, D1b, D5 |
+| "Kept" legitimate use is weak evidence where there was almost none | Slopes of −0.014 and 0.0041 against an exact 1 | S1 |
 | Removing the dependence was done on cached predictions | A partial correction created a cost in one arm | D4, S1 |
 | The training data of prompted models are unknown | Fine-tuning shows possibility, not origin | M11 |
 | A perfect feasibility predictor did not lower regret | Shown for one-step regret with one agent's proposals only | D3 |
@@ -754,13 +806,14 @@ here); they are kept as a record.
 
 ## 10. How the numbers were checked
 
-`python scripts/research/paperA_matrix_check.py` reads 342 quoted values from 40 committed metrics files at the commits of
+`python scripts/research/paperA_matrix_check.py` reads 359 quoted values from 41 committed metrics files at the commits of
 section 2, and from this branch's split file, and compares each with its printed form. All match. Taken from prose or tables
 of the named notes without that check: percentages and p-values given in passing, gate AUCs, costs, power, item counts, X1's
 sign-change rates, the 3.33 nats without a think block, Stage 1a's step-0 rates, PA-SB's presupposition range, stated-pair
-share and registered-item split, LS's ignore, provenance and yes-shift contrasts, Prework's counts, and Register entries.
-Single-model figures from Prework, HC's decision table, Stage 1b, natcons' secondary rules, wave B's table and F3b were opened
-in those notes. The judgements in the "value" column and the ranking are this note's own.
+share and registered-item split, LS's ignore, provenance and yes-shift contrasts, Prework's counts, MIT's post hoc probability
+statements, the all-study split's counts, and Register entries. Single-model figures from Prework, HC's decision table, Stage
+1b, natcons' secondary rules, wave B's table and F3b were opened in those notes. The judgements in the "value" column and the
+ranking are this note's own.
 
 `python scripts/research/paperA_neutral_split.py --archive <archive>/research_2026-12 --out <file>` recomputes the
 neutral-line split of LS, X1 and X2 (CPU, seconds). It stops unless the contrast reproduces the study's committed estimate in
