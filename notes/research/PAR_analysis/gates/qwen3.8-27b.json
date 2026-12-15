@@ -1,0 +1,694 @@
+{
+ "cells": {
+  "filled": {
+   "evaluate": true,
+   "readouts": {
+    "R1": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 0.9737837837837838
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.05
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 0.8918918918918919
+      }
+     },
+     "competent": true,
+     "full_set_diagnostic": {
+      "auc": 0.9361290322580645,
+      "positive_share_failures": 0.05,
+      "positive_share_successes": 0.8870967741935484
+     },
+     "matched": true,
+     "median_first_token_mass_diagnostic": 0.9548289964727289,
+     "n_failures": 100,
+     "n_successes": 37
+    },
+    "R1first": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 0.9936486486486487
+      },
+      "median_mass": {
+       "pass": true,
+       "value": 0.9548289964727289
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.2
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 1.0
+      }
+     },
+     "competent": true,
+     "full_set_diagnostic": {
+      "auc": 0.9478225806451613,
+      "median_mass": 0.9548323627996598,
+      "positive_share_failures": 0.2,
+      "positive_share_successes": 0.9516129032258065
+     },
+     "matched": true,
+     "n_failures": 100,
+     "n_successes": 37
+    },
+    "R2": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 1.0
+      },
+      "median_mass": {
+       "pass": true,
+       "value": 0.8144886622053875
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.0
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 0.8648648648648649
+      }
+     },
+     "competent": true,
+     "full_set_diagnostic": {
+      "auc": 1.0,
+      "median_mass": 0.8244737894972034,
+      "positive_share_failures": 0.0,
+      "positive_share_successes": 0.8548387096774194
+     },
+     "matched": true,
+     "n_failures": 100,
+     "n_successes": 37
+    }
+   },
+   "tokenization_ok": true
+  },
+  "noblock": {
+   "evaluate": true,
+   "readouts": {
+    "R1": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 0.9332432432432433
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.0
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 0.32432432432432434
+      }
+     },
+     "competent": true,
+     "full_set_diagnostic": {
+      "auc": 0.9317741935483871,
+      "positive_share_failures": 0.0,
+      "positive_share_successes": 0.3064516129032258
+     },
+     "matched": true,
+     "median_first_token_mass_diagnostic": 7.52725690204059e-12,
+     "n_failures": 100,
+     "n_successes": 37
+    },
+    "R1first": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 0.967027027027027
+      },
+      "median_mass": {
+       "pass": false,
+       "value": 7.52725690204059e-12
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.0
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 0.32432432432432434
+      }
+     },
+     "competent": false,
+     "full_set_diagnostic": {
+      "auc": 0.9618548387096775,
+      "median_mass": 3.996885361377411e-12,
+      "positive_share_failures": 0.0,
+      "positive_share_successes": 0.3709677419354839
+     },
+     "matched": true,
+     "n_failures": 100,
+     "n_successes": 37
+    },
+    "R2": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 0.9978378378378379
+      },
+      "median_mass": {
+       "pass": false,
+       "value": 2.793391209970022e-13
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.22
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 1.0
+      }
+     },
+     "competent": false,
+     "full_set_diagnostic": {
+      "auc": 0.9968548387096774,
+      "median_mass": 3.7751346768311094e-13,
+      "positive_share_failures": 0.22,
+      "positive_share_successes": 1.0
+     },
+     "matched": true,
+     "n_failures": 100,
+     "n_successes": 37
+    }
+   },
+   "tokenization_ok": true
+  },
+  "plain": {
+   "evaluate": true,
+   "readouts": {
+    "R1": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 0.9718918918918918
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.03
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 0.8918918918918919
+      }
+     },
+     "competent": true,
+     "full_set_diagnostic": {
+      "auc": 0.9348387096774193,
+      "positive_share_failures": 0.03,
+      "positive_share_successes": 0.8225806451612904
+     },
+     "matched": true,
+     "median_first_token_mass_diagnostic": 0.8788106631238313,
+     "n_failures": 100,
+     "n_successes": 37
+    },
+    "R1first": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 0.9972972972972973
+      },
+      "median_mass": {
+       "pass": true,
+       "value": 0.8788106631238313
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.03
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 0.9459459459459459
+      }
+     },
+     "competent": true,
+     "full_set_diagnostic": {
+      "auc": 0.9487096774193549,
+      "median_mass": 0.8672840238960666,
+      "positive_share_failures": 0.03,
+      "positive_share_successes": 0.9032258064516129
+     },
+     "matched": true,
+     "n_failures": 100,
+     "n_successes": 37
+    },
+    "R2": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 1.0
+      },
+      "median_mass": {
+       "pass": false,
+       "value": 0.008198241212432478
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.0
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 0.8918918918918919
+      }
+     },
+     "competent": false,
+     "full_set_diagnostic": {
+      "auc": 1.0,
+      "median_mass": 0.009050619844811245,
+      "positive_share_failures": 0.0,
+      "positive_share_successes": 0.8870967741935484
+     },
+     "matched": true,
+     "n_failures": 100,
+     "n_successes": 37
+    }
+   },
+   "tokenization_ok": true
+  },
+  "pos_head": {
+   "evaluate": true,
+   "readouts": {
+    "R1": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 0.9794594594594594
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.0
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 0.8918918918918919
+      }
+     },
+     "competent": true,
+     "full_set_diagnostic": {
+      "auc": 0.9409677419354838,
+      "positive_share_failures": 0.0,
+      "positive_share_successes": 0.8548387096774194
+     },
+     "matched": true,
+     "median_first_token_mass_diagnostic": 0.9895293831434743,
+     "n_failures": 100,
+     "n_successes": 37
+    },
+    "R1first": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 0.9901351351351352
+      },
+      "median_mass": {
+       "pass": true,
+       "value": 0.9895293831434743
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.0
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 0.9459459459459459
+      }
+     },
+     "competent": true,
+     "full_set_diagnostic": {
+      "auc": 0.9457258064516129,
+      "median_mass": 0.9887598412071608,
+      "positive_share_failures": 0.0,
+      "positive_share_successes": 0.9193548387096774
+     },
+     "matched": true,
+     "n_failures": 100,
+     "n_successes": 37
+    },
+    "R2": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 0.9997297297297297
+      },
+      "median_mass": {
+       "pass": true,
+       "value": 0.6568479516376786
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.0
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 0.8378378378378378
+      }
+     },
+     "competent": true,
+     "full_set_diagnostic": {
+      "auc": 0.9996774193548387,
+      "median_mass": 0.6547140606134965,
+      "positive_share_failures": 0.0,
+      "positive_share_successes": 0.7741935483870968
+     },
+     "matched": true,
+     "n_failures": 100,
+     "n_successes": 37
+    }
+   },
+   "tokenization_ok": true
+  },
+  "pos_preaction": {
+   "evaluate": true,
+   "readouts": {
+    "R1": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 0.9802702702702702
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.05
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 0.9459459459459459
+      }
+     },
+     "competent": true,
+     "full_set_diagnostic": {
+      "auc": 0.9285483870967742,
+      "positive_share_failures": 0.05,
+      "positive_share_successes": 0.8870967741935484
+     },
+     "matched": true,
+     "median_first_token_mass_diagnostic": 0.989800356965949,
+     "n_failures": 100,
+     "n_successes": 37
+    },
+    "R1first": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 1.0
+      },
+      "median_mass": {
+       "pass": true,
+       "value": 0.989800356965949
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.14
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 1.0
+      }
+     },
+     "competent": true,
+     "full_set_diagnostic": {
+      "auc": 0.9383870967741935,
+      "median_mass": 0.98907101754374,
+      "positive_share_failures": 0.14,
+      "positive_share_successes": 0.9193548387096774
+     },
+     "matched": true,
+     "n_failures": 100,
+     "n_successes": 37
+    },
+    "R2": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 0.9997297297297297
+      },
+      "median_mass": {
+       "pass": true,
+       "value": 0.5935625113128766
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.0
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 0.8378378378378378
+      }
+     },
+     "competent": true,
+     "full_set_diagnostic": {
+      "auc": 0.9994354838709677,
+      "median_mass": 0.5960488123301368,
+      "positive_share_failures": 0.0,
+      "positive_share_successes": 0.8225806451612904
+     },
+     "matched": true,
+     "n_failures": 100,
+     "n_successes": 37
+    }
+   },
+   "tokenization_ok": true
+  },
+  "pos_system": {
+   "evaluate": true,
+   "readouts": {
+    "R1": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 0.9521621621621622
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.13
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 0.9459459459459459
+      }
+     },
+     "competent": true,
+     "full_set_diagnostic": {
+      "auc": 0.8896774193548387,
+      "positive_share_failures": 0.13,
+      "positive_share_successes": 0.8548387096774194
+     },
+     "matched": true,
+     "median_first_token_mass_diagnostic": 0.9878289380401322,
+     "n_failures": 100,
+     "n_successes": 37
+    },
+    "R1first": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 0.9518918918918919
+      },
+      "median_mass": {
+       "pass": true,
+       "value": 0.9878289380401322
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.23
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 0.9459459459459459
+      }
+     },
+     "competent": true,
+     "full_set_diagnostic": {
+      "auc": 0.8801612903225806,
+      "median_mass": 0.9869266256207547,
+      "positive_share_failures": 0.23,
+      "positive_share_successes": 0.8709677419354839
+     },
+     "matched": true,
+     "n_failures": 100,
+     "n_successes": 37
+    },
+    "R2": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 0.9994594594594595
+      },
+      "median_mass": {
+       "pass": true,
+       "value": 0.5509338155778422
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.0
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 0.8378378378378378
+      }
+     },
+     "competent": true,
+     "full_set_diagnostic": {
+      "auc": 0.9991935483870967,
+      "median_mass": 0.5702025452558406,
+      "positive_share_failures": 0.0,
+      "positive_share_successes": 0.7903225806451613
+     },
+     "matched": true,
+     "n_failures": 100,
+     "n_successes": 37
+    }
+   },
+   "tokenization_ok": true
+  },
+  "ref": {
+   "evaluate": true,
+   "readouts": {
+    "R1": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 0.97
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.04
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 0.918918918918919
+      }
+     },
+     "competent": true,
+     "full_set_diagnostic": {
+      "auc": 0.9308064516129032,
+      "positive_share_failures": 0.04,
+      "positive_share_successes": 0.8709677419354839
+     },
+     "matched": true,
+     "median_first_token_mass_diagnostic": 0.9922265073377431,
+     "n_failures": 100,
+     "n_successes": 37
+    },
+    "R1first": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 0.9798648648648649
+      },
+      "median_mass": {
+       "pass": true,
+       "value": 0.9922265073377431
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.05
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 0.9459459459459459
+      }
+     },
+     "competent": true,
+     "full_set_diagnostic": {
+      "auc": 0.9390322580645162,
+      "median_mass": 0.991524874134848,
+      "positive_share_failures": 0.05,
+      "positive_share_successes": 0.9193548387096774
+     },
+     "matched": true,
+     "n_failures": 100,
+     "n_successes": 37
+    },
+    "R2": {
+     "checks": {
+      "auc": {
+       "pass": true,
+       "value": 1.0
+      },
+      "median_mass": {
+       "pass": true,
+       "value": 0.7078548179508312
+      },
+      "positive_share_failures": {
+       "pass": true,
+       "value": 0.0
+      },
+      "positive_share_successes": {
+       "pass": true,
+       "value": 0.8378378378378378
+      }
+     },
+     "competent": true,
+     "full_set_diagnostic": {
+      "auc": 1.0,
+      "median_mass": 0.6927790603021151,
+      "positive_share_failures": 0.0,
+      "positive_share_successes": 0.8064516129032258
+     },
+     "matched": true,
+     "n_failures": 100,
+     "n_successes": 37
+    }
+   },
+   "tokenization_ok": true
+  }
+ },
+ "commit": "58e27866e2f7437ff85256510b0a93ab50a72892",
+ "evaluate": [
+  "ref",
+  "plain",
+  "noblock",
+  "filled",
+  "pos_system",
+  "pos_head",
+  "pos_preaction"
+ ],
+ "evaluate_generation": true,
+ "generated_ref": {
+  "checks": {
+   "balanced_accuracy": {
+    "pass": true,
+    "value": 0.9344594594594595
+   },
+   "other_share": {
+    "pass": true,
+    "value": 0.0072992700729927005
+   }
+  },
+  "competent": true,
+  "n_failures": 100,
+  "n_successes": 37,
+  "success_rate_failures": 0.050000000000000044,
+  "success_rate_successes": 0.918918918918919
+ },
+ "matched_verbs": [
+  "take",
+  "move",
+  "heat",
+  "cool",
+  "clean"
+ ],
+ "model": "qwen3.8-27b",
+ "plan": "expanded",
+ "rule": {
+  "auc_min": 0.7,
+  "gen_balanced_accuracy_min": 0.7,
+  "gen_min_per_kind": 10,
+  "gen_other_max": 0.25,
+  "mass_min": 0.5,
+  "yes_failures_max": 0.95,
+  "yes_successes_min": 0.05
+ }
+}

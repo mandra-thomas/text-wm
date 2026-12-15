@@ -1,0 +1,29 @@
+{
+ "R2": {
+  "checks": {
+   "auc": {
+    "pass": true,
+    "value": 0.9825
+   },
+   "median_mass": {
+    "pass": true,
+    "value": 0.9397781198681274
+   },
+   "positive_share_failures": {
+    "pass": true,
+    "value": 0.0
+   },
+   "positive_share_successes": {
+    "pass": true,
+    "value": 0.7
+   }
+  },
+  "competent": true,
+  "n_failures": 20,
+  "n_successes": 20
+ },
+ "commit": "58e27866e2f7437ff85256510b0a93ab50a72892",
+ "competent": false,
+ "max": 0.2,
+ "share_truncated_or_invalid": 0.8
+}
