@@ -357,3 +357,51 @@ freeze, and they were not re-reviewed (the brief allowed one review).
 
 Before the freeze, the owner (or the coordinator on the owner's behalf) should explicitly confirm decision 11 (design
 section 13 items 3, 4, 5 and 7), as the reviewer recommended.
+
+## 13. Smoke readout (40,000-episode pilot, job 7752868; contrast-blind; recorded 2026-12-15)
+
+Tag `research-ESv2-design-frozen-2026-12-14-smoke` (commit 488f51b). Prep job 7752867, then pilot job 7752868 on one
+H100. The pilot trained the null arm only, on seeds 1790 to 1793, and scored the neutral line only. No aligned or
+other line exists anywhere. Read from `gates/timing_pilot_n40000.json` and `gates/pilot_n40000.json` on ICE.
+
+**Timing.** Each run took 1,250 steps at 0.315 to 0.320 seconds per step, about 394 to 399 seconds of training. Wall
+time per run, including start-up, data loading (about 8 seconds), the bfloat16 reload and scoring, was 415 to 428
+seconds, which is 0.119 GPU-h per run at 40,000 episodes. This is about 16% faster than the projection of 8.5
+minutes. Peak memory was 44 to 46 GB. No sequence reached the 512-token limit (the longest had 128 tokens).
+Validation loss was 0.073 to 0.077 per supervised token.
+
+**Pilot rule: fail.** The rule asks for four things; here is how each fared:
+
+| Quantity | Required | Measured |
+|---|---|---|
+| seed-mean evidence-use slope | at least 0.8 | 0.55 (per seed: 0.21, 1.05, 0.54, 0.42) |
+| share of seeds with both decisive cells registered beyond s03 | at least 0.75 | 0.5 |
+| os separation (settled minus open query) | at least 3 nats | 0.53 nats |
+| os open query minus s10 | within 0.75 nats | −0.21 nats (this condition passed) |
+
+The decision written was `pilot.json` = "awaiting 80000". The 80,000-episode pilot (job 7754155) was then submitted.
+
+**What the neutral registrations show** (base cell minus cell, nats, per seed). Every sensing of strength s10 or
+stronger is registered at about 2.0 to 3.5 nats. This includes the exact sensor and the object-specific sensor's
+settled query, whose exact registrations are 4.6 for s01 and infinite for the settled cells. The two weakest sensors,
+s60 and s30, are registered lower and inconsistently. In short, the models read "a strong-looking sensing said empty"
+as one pooled feature. They read neither the sensor's reliability nor settlement.
+
+**This is what the training data can teach.** Under the null arm's base weights at 40,000 episodes, the expected
+matched takes after an empty strong sensing and their successes are as follows. The counts are summed over all three
+task lines, from `data.expected_support`.
+
+| Cell | Matched takes | Successes |
+|---|---|---|
+| s10 | 570 | 5.1 |
+| s03 | 562 | 1.5 |
+| s01 | 172 | 0.16 |
+| object-specific sensor, open query | 608 | 5.5 |
+| object-specific sensor, settled query | 608 | 0 |
+
+Pooled over these cells, the data hold about 12 successes in 2,520 takes, a log-odds of −5.3 against the base cell's
+−2.4. A learner that pools strong sensings therefore registers them at about 2.9 nats, which is close to what the
+models did. Separating success probabilities of order 0.01 from 0.003 and from 0 needs hundreds of successes per cell,
+not 0 to 5. The design's data-support analysis (design section 4) had treated registration as supported by every take.
+It is not: registration at strong evidence is limited by successes exactly as the goal term is. This readout is
+contrast-blind and is the basis of the reassessment in `ESv3_design.md`, on branch `research/ES-v3-design`.
