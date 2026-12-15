@@ -12,7 +12,7 @@ HERE = Path(__file__).parent
 SB = ["wf/research/sb/" + f for f in ("__init__.py", "analysis.py", "cues.py", "gate.py", "items.py", "models.py",
                                       "prompts.py", "score.py", "sb_fewshot.json")] + [
     "wf/constants.py", "wf/families.py", "wf/research/x1.py", "wf/research/x2/world.py", "wf/scoring/logodds.py",
-    "wf/tools/prefetch_models.py", "wf/tools/weights_manifest.py", "wf/util.py"]
+    "wf/config/weights_manifests/google__gemma-4-31B-it.json", "wf/tools/prefetch_models.py", "wf/tools/weights_manifest.py", "wf/util.py"]
 NC = ["data/natcons/natural_states_v1.jsonl.gz", "wf/agent_harm/planner.py", "wf/agent_harm/wm.py", "wf/bridge.py",
       "wf/data/goals.py", "wf/data/transitions.py", "wf/decisionsim.py", "wf/decisionsim_agent.py",
       "wf/research/natcons/archive.py", "wf/research/natcons/score.py", "wf/research/natcons/states.py",

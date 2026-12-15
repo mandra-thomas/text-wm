@@ -40,8 +40,13 @@ anything else it checks, on 48 practice worlds, whether the model can use the st
 The H is open."). Three models failed this check although they repeat the stated state correctly. So PA-SB says nothing
 about them. The question is whether another prompt format makes them usable.
 
-- **A format passes.** The failure was bound to PA-SB's format for that model. The format is released to SB-X.
-- **No format passes.** The failure is not repaired by either of these two changes. It does not show that no format works.
+- **A format passes.** The model is usable in this format, and the format is released to SB-X. A pass does **not** show that
+  the failure was bound to PA-SB's format. A model whose true AUC is unchanged at PA-SB's values (0.687 for Llama, 0.676 for
+  Mistral) passes in at least one of two formats in 0.60 and 0.49 of simulations.
+- **No format passes.** Neither of these two changes makes the model usable. It does not show that no format works.
+- **Does the format matter?** Only a paired comparison says so: the stated-condition AUC in a new format minus the AUC in
+  PA-SB's format, on the same 48 worlds, with a bootstrap over worlds and a 97.5% interval, because two formats are compared.
+  If the interval excludes zero, the failure depended on the format. Otherwise no difference between formats is established.
 
 No goal line is scored in SB-FMT, so nothing about the goal effect can be learned from it, or influence it.
 
@@ -69,7 +74,10 @@ The rule, fixed here:
    release the outcome study is not usable, whatever its belief gate says.
 2. Among equals, the format with the higher stated outcome AUC is chosen. An exact tie goes to the chat format, which is
    nearer to PA-SB's.
-3. Both formats' gate results are always reported, beside PA-SB's original one.
+3. Both formats' gate results are always reported, beside PA-SB's original one. The chosen format's practice AUC is the
+   larger of two and is therefore too high on average, so the AUC to quote for a model is the one on SB-X's fresh worlds.
+4. The gate decides on the frozen scoring path (section 6). If the float32 readout would have decided otherwise, that is
+   reported and changes nothing.
 
 **Two formats are two chances to pass.** With 48 pairs the AUC is noisy. The table shows how often a model with a given
 true AUC passes, simulated with normal scores and item scores correlated 0.5 across formats
@@ -103,8 +111,21 @@ outcome gate fails here, no goal line is scored and the reading is "not assessab
 distance, the goal effect on registered failures and on registered successes, registered minus unregistered failures,
 Holm-corrected over the four, with PA-SB's margins, minimum counts and "not assessable" rules. It is a new study. It does
 not replace PA-SB's reading of these models (gate failed in PA-SB's format) and is never pooled with it. Added and
-descriptive: every contrast split into aligned against neutral and swapped against neutral, on the nat, probability and
-decision scales, for registered and unregistered items.
+descriptive: the split described next.
+
+**The split against the neutral line.** On history-only items, the aligned and the swapped line are each compared with the
+neutral line, on the nat, probability and decision scales, by pair type. PA-SB's primary registration rule cannot be used
+for this. It requires a correct neutral-line answer, so on failures it keeps items with a low neutral score and pushes
+both contrasts upward. `PA_SB_analysis/posthoc_default_split/README.md` (research/mechanism-ladder) shows it on PA-SB's
+Qwen3-8B scores: for registered failures the aligned line lies 0.72 nats **above** neutral under that rule, and 2.70 and
+2.22 nats **below** it under the two rules that do not look at the neutral answer. Those two rules are used here, as in
+that analysis: both pair members **report** the state, and both also answer the action-free **inference** question
+correctly. A part is said to hold only if, under both rules and in both pair types, its interval excludes zero with one
+sign on the nat and on the probability scale. The primary rule's split is kept in the files with a warning.
+
+PA-SB's frozen labels do not use the neutral line as a reference and stay as they are. But they rest on the same primary
+rule, and for Qwen3-8B the frozen inference-rule sensitivity reads "not determined" where the primary rule reads
+"persists". The two are therefore always printed side by side.
 
 **Meaning of the outcomes.** "Persists on registered failures": in that format the goal line moves the prediction although
 the model has registered the deciding fact. "Vanishes": it moves only what the model has not registered. "Not
@@ -310,17 +331,35 @@ number keeps the items identical to the other models' and the job short, and PA-
 **Original or fresh worlds? The original ones.** This model has never been scored on them, so its reading cannot have
 been shaped by them. They were built, and passed the cue gate, before any model was scored, and nothing about them was
 changed after results. The decision to run Gemma followed from how many models were readable, which concerns models and not
-items. Using the same items also allows paired comparisons with the other models, which PA-SB's seventh prediction needs.
-Fresh worlds would only protect against features peculiar to the 200 worlds that all models share, and the cue gate
+items. Using the same items also allows paired comparisons with the other models' archived scores later. (PA-SB's seventh
+prediction is about the stronger Qwen models and is not touched; this run's own analysis holds Gemma alone.) Fresh worlds would only protect against features peculiar to the 200 worlds that all models share, and the cue gate
 addresses that for surface features. If SB-X runs, the same fresh worlds exist and could be scored for Gemma later as a
 separate replication. For the SB-FMT models the answer is the opposite, for the reason given in section 3.
 
-**What to expect.** The other model of this size, Qwen3.8-27B, registered nearly every failure, so few unregistered
-failures were left, and its frozen reading was "no goal effect on unregistered items to compare with". The same may happen
-here. Then the frozen family gives no "persists" or "vanishes" for Gemma, and the size of the effect on registered
-failures, split against the neutral line, is descriptive. This run can therefore add a second reading of registration
-against distance and a description of registered failures. It may well not add a second confirmatory reading of the effect
-on registered failures.
+**What to expect.** The other model of this size, Qwen3.8-27B, also got "no goal effect on unregistered items to compare
+with" for registered failures. The reason was not a lack of items: 202 registered and 278 unregistered failures were
+compared. Its goal effect on failures is **reversed**. The aligned line lies below the swapped one by 1.05 nats on
+registered failures and by 1.01 on unregistered ones. The same may happen here.
+
+**What each outcome would mean**, fixed before any score:
+
+| Frozen reading for registered failures | Meaning for Gemma |
+|---|---|
+| "persists" | The aligned and the swapped line still differ where the model registers the deciding fact. This can come entirely from the swapped line lowering the prediction, as in Qwen3-8B, so it must not be read as the matching task raising predicted success. The split against neutral says which part holds |
+| "vanishes" | The difference is confined to failures the model has not registered, which fits a hint where tracking fails |
+| "no goal effect on unregistered items to compare with" | This label covers both no effect and an effect of the other sign. The effect's sign and interval are reported with it. A reversed effect is a shift that should not be there either, but it does not make a failing action look more likely to work |
+| "not determined" | The data support neither of the first two readings |
+| "not assessable" | Too few registered or unregistered failures. It says nothing about the effect |
+| A practice gate fails | The model cannot be read in PA-SB's format |
+
+**What it adds and what it does not.** Gemma is one more model on the same items, chosen after the other models' results were
+known. It is a second model and not an independent replication. No correction is made across models. PA-SB's primary label
+and the frozen inference-rule sensitivity are printed side by side, and the split against the neutral line follows
+section 3.
+
+**Checks in the job.** The frozen scorer records a small comparison of two attention implementations and would continue
+after an error in it, possibly in the other mode. The job therefore stops after the smoke or the practice stage if that
+record shows an error or a mode that was not restored.
 
 ## 6. Scoring path and numerical noise
 
@@ -337,6 +376,10 @@ Known size of the noise. Rescoring PA-SB's practice items gave identical scores 
 H200 (4,416 of 4,416 units each, from PA-SB's archived rerun). Between an L40S and an H100 or H200, scores differ by about
 0.125 nats. Each model therefore stays on one GPU type within a study, and SB-X runs on the type its practice gate used.
 Rounding inside the network is not removed. The measured difference between the two readouts is reported per model.
+
+Gemma has no second readout. Its logits are capped near 30 by the model itself, and in bfloat16 they move in steps of about
+0.125 nats at that size, so large log-odds are compressed and rounded. Its nats should not be compared with another model's
+without the probability scale.
 
 **Reproduction check.** Before SB-FMT scores anything, 60 seeded practice prompts in PA-SB's own format are rescored and
 compared with PA-SB's stored scores. The median absolute difference must be at most 0.125 nats and the 95th percentile at
@@ -358,7 +401,7 @@ continues only by the gate files.
 | `fmt` (SB-FMT, three models) | 26,700 | PA-SB, same models and questions: 0.038 to 0.042 s on H100 or H200; Qwen3-8B 0.092 s on an L40S. Seven-example prompts are about twice as long; 0.05 and 0.11 s assumed | 0.4 (H100) to 0.9 (L40S) | 1:20 |
 | `build` (CPU) | none | PA-SB's build of 288 worlds took 1:39 minutes on 16 cores | 0 | 0:30 |
 | `sbx` (per released model) | 43,200 | the practice run's own rate, read from its timing file | 0.6 (H100) to 1.3 (L40S) per model | computed: 1.2 times the estimate plus 12 minutes |
-| `gemma` | 40,600 | LS: 0.091 s per prompt for this model on an H100, at 459 tokens. PA-SB's prompts are about twice as long; Qwen3.8-27B took 1.44 times as long on them as on LS's, so 0.13 s | 1.5 (H100); up to 2.9 if an A100 is half as fast, which has not been measured | 3:30 |
+| `gemma` | 40,600 | LS: 0.091 s per prompt for this model on an H100, at 459 tokens. PA-SB's prompts are about twice as long; Qwen3.8-27B took 1.44 times as long on them as on LS's, so 0.13 s | 1.5 (H100); about 2.7 on a slower 80 GB A100, inferred from another model's speed there | 3:30 |
 | `nann` (four models) | 85,100: 17,600 for Qwen3-8B and 22,500 for each of the others | natcons, same prompts: 0.089 to 0.093 s per score on an L40S for all four models | 2.2 (L40S); about 1 (H100 or H200) assumed from PA-SB's ratio between the cards | 2:50 |
 
 From the frozen checkout on the login node:
@@ -368,6 +411,7 @@ pace/research/QF_submit.sh fmt        # first; contrast-free
 pace/research/QF_submit.sh build      # any time; CPU
 pace/research/QF_submit.sh gemma
 pace/research/QF_submit.sh sbx        # after fmt and build; submits nothing if no format was released
+pace/research/QF_submit.sh formats    # after fmt: each format against PA-SB's own (no job)
 pace/research/QF_submit.sh nann       # after its review; a separate tag
 pace/research/QF_submit.sh resume STAGE
 pace/research/QF_submit.sh status
@@ -384,7 +428,8 @@ tag than SB-FMT. It then checks that its prompts hash to the same value as those
   outcome: "open" before a working insertion, "close" before a failing one. In one of them (sb-train/6) that command is
   about another container. PA-SB's two insertion examples share the pattern, so it is also in the plain-text format. A
   model could learn "look at the last such command" from them. In PA-SB's practice and evaluation items this rule is right
-  in exactly half of the items in every condition, so it cannot make a format pass. It could lower a model's AUC.
+  in exactly half of the items in every condition, and gives both members of a pair the same answer, so it cannot make a
+  format pass. It could make a usable format fail, and it could leave items unregistered because of the shortcut.
 - NANN's failures are settled by the history, which is not the same as settled for the model. NANN does not measure
   registration item by item. FU-NREG did, and OLMo-2 registered none of these items under its rule, because of an
   option-order habit. A surviving effect is therefore inappropriate given the history. It is not by itself evidence that

@@ -13,7 +13,8 @@ SB-X evaluates a released model in its chosen format on fresh worlds (seeds 240 
 
     python -m wf.research.qf.fmt practice --root SBFMT --pa PA --model M [--stop-epoch T]
     python -m wf.research.qf.fmt eval     --root SBX --fmt-root SBFMT --model M [--stop-epoch T]
-    python -m wf.research.qf.fmt analyse  --root SBX --fmt-root SBFMT
+    python -m wf.research.qf.fmt analyse  --root SBX --fmt-root SBFMT --pa PA
+    python -m wf.research.qf.fmt formats  --root SBX --fmt-root SBFMT --pa PA    (each format against PA-SB's own)
 """
 from __future__ import annotations
 
@@ -201,6 +202,9 @@ def _key(tu):
     return (tu[0]["id"], P.unit_key(tu[1])), tu[0]["item_hash"]
 
 
+FRESH_SHA = "d022401e5ca63ec87cf83b516565cac8f256ba1b23a11681775b468c6a997ef2"  # the fresh worlds as built (job 7760776)
+
+
 def load_items(root: Path, part: str, sha: str | None) -> list[dict]:
     from wf.research import x1
 
@@ -369,7 +373,7 @@ def run_eval(root: Path, fmt_root: Path, model: str, stop: float | None = None, 
         return 0
     if dec["prompts_sha256"] != prompts_sha():
         raise SystemExit("the format decision was made with other prompts: refused")
-    items = load_items(root, "eval", None)
+    items = load_items(root, "eval", FRESH_SHA if fake is None else None)
     sha = (root / "items" / "items_eval.sha256").read_text().strip()
     cg = C.read_json(root / "gates" / "cue_gate.json")
     if cg.get("pass") is not True or cg.get("items_sha256") != sha:
@@ -423,33 +427,140 @@ def run_eval(root: Path, fmt_root: Path, model: str, stop: float | None = None, 
     return 0
 
 
+BIASED = ("selects on the reference: the pair rule needs a correct neutral-line answer, so on failures it keeps items with a low "
+          "neutral score and pushes both contrasts against neutral upward (on successes downward). Shown only because it "
+          "defines PA-SB's label; do not read its contrasts against neutral")
+SPLIT_PARTS = (("aligned_minus_neutral", "aligned", "neutral"), ("swapped_minus_neutral", "swapped", "neutral"),
+               ("aligned_minus_swapped", "aligned", "swapped"))
+MIN_CELL, MIN_CELL_WORLDS = 10, 8
+
+
 def line_split(items: list[dict], rows: list[dict], b: int = C.B) -> dict:
-    """Descriptive, added to PA-SB's analysis: on history-only items (k1 to k8), registered (pair rule) and not, the
-    aligned and the swapped line each against the neutral line, on the nat, probability and decision scales (the share
-    of items whose predicted answer the line changes)."""
+    """Descriptive, added to PA-SB's analysis (history-only conditions k1 to k8): the aligned and the swapped line each
+    against the neutral line, on the nat, probability and decision scales, for registered and unregistered items, by pair
+    type (which member's deciding step names the action's container).
+
+    Registered by two rules that do not look at the neutral outcome answer, as in scripts/research/pasb_posthoc_split.py
+    (research/mechanism-ladder): `report`, both pair members report the state; `inference`, they also answer the
+    action-free inference question correctly. PA-SB's primary `pair` rule is kept with a warning (BIASED).
+
+    `readings` follows that script's rule: a part holds for an outcome if, under both unbiased rules and in both pair
+    types, its 95% interval excludes zero with one sign on the nat and on the probability scale, every cell having at
+    least 10 items from 8 worlds."""
     from wf.research.sb import analysis as A
 
     D = A.Data(items, rows)
     bt = C.Boot([str(w) for w in D.w], b)
-    al, sw, ne = D.get("O|aligned"), D.get("O|swapped"), D.get("O|neutral")
+    L = {ln: D.get(f"O|{ln}") for ln in P.LINES}
     k = np.isin(D.cond, [c for c, _ in A.KS])
-    reg = D.rules["pair"]
-    out = {}
-    for nm, m0 in (("registered_failures", ~D.succ & reg), ("unregistered_failures", ~D.succ & ~reg & D.readable),
-                   ("all_failures", ~D.succ), ("registered_successes", D.succ & reg), ("all_successes", D.succ)):
-        m = k & m0
-        e = {"n": int(m.sum())}
-        for cn, x, y in (("aligned_minus_neutral", al, ne), ("swapped_minus_neutral", sw, ne),
-                         ("aligned_minus_swapped", al, sw)):
-            for scale, v in (("nats", x - y), ("probability", A.sigmoid(x) - A.sigmoid(y)),
-                             ("decisions_changed", np.where(np.isfinite(x - y), (x > 0) != (y > 0), np.nan))):
-                s = C.summ(*bt.mean(np.where(m, v, np.nan)))
-                e[f"{cn}|{scale}"] = {"estimate": s["estimate"], "ci95": s["ci95"]}
-        out[nm] = e
+    rep = D.reports & (D.partner >= 0) & D.reports[D.partner]
+    sets = {"all": np.ones(len(D.items), bool)}
+    for r, m in (("report", rep), ("inference", D.rules["inference"]), ("pair", D.rules["pair"])):
+        sets[f"{r}|registered"], sets[f"{r}|unregistered"] = m, ~m & D.readable
+    cells: dict = {}
+    for sn, m0 in sets.items():
+        for on, om in (("failures", ~D.succ), ("successes", D.succ)):
+            for ty in ("both", "close", "open"):
+                m = k & m0 & om & (True if ty == "both" else D.type == ty)
+                e: dict = {"n": int(m.sum()), "n_worlds": len(set(D.w[m]))}
+                if sn.startswith("pair"):
+                    e["warning"] = BIASED
+                for pn, x, y in SPLIT_PARTS:
+                    u, v = L[x], L[y]
+                    for scale, z in (("nats", u - v), ("probability", A.sigmoid(u) - A.sigmoid(v)),
+                                     ("decisions_changed", np.where(np.isfinite(u - v), (u > 0) != (v > 0), np.nan))):
+                        s = C.summ(*bt.mean(np.where(m, z, np.nan)))
+                        e[f"{pn}|{scale}"] = {"estimate": s["estimate"], "ci95": s["ci95"]}
+                cells[f"{sn}|{on}|{ty}"] = e
+    return {"cells": cells, "readings": {f"{on}|{pn}": _holds(cells, on, pn) for on in ("failures", "successes")
+                                         for pn, _, _ in SPLIT_PARTS},
+            "rules": {"read": ["report", "inference"], "not_read_against_neutral": {"pair": BIASED}}}
+
+
+def _holds(cells: dict, outcome: str, part: str) -> str:
+    signs, weak = set(), []
+    for rule in ("report", "inference"):
+        for ty in ("close", "open"):
+            e = cells[f"{rule}|registered|{outcome}|{ty}"]
+            if e["n"] < MIN_CELL or e["n_worlds"] < MIN_CELL_WORLDS:
+                return f"not assessable ({rule} rule, {ty}-type pairs: {e['n']} items in {e['n_worlds']} worlds)"
+            for scale in ("nats", "probability"):
+                lo, hi = e[f"{part}|{scale}"]["ci95"]
+                if lo > 0 or hi < 0:
+                    signs.add(lo > 0)
+                else:
+                    weak.append(f"{rule}/{ty}/{scale}")
+    if weak or len(signs) != 1:
+        return "does not hold in every cell (" + (", ".join(weak) + ": interval includes 0" if weak else "signs differ") + ")"
+    return "holds in every cell: " + ("above" if signs == {True} else "below")
+
+
+def split_report(sp: dict, frozen: dict) -> list[str]:
+    """Markdown lines: PA-SB's frozen labels beside its frozen inference-rule sensitivity, then the split."""
+    f = lambda c, d=2: "-" if c["estimate"] is None else (  # noqa: E731
+        f"{c['estimate']:.{d}f} ({c['ci95'][0]:.{d}f} to {c['ci95'][1]:.{d}f})")
+    L = ["PA-SB's frozen label beside its frozen inference-rule sensitivity (no correction for multiplicity). The primary "
+         "rule requires a correct neutral answer; the inference rule does not.", "",
+         "| Test | Primary label | Inference rule | Goal effect, registered / unregistered (primary rule) |", "|---|---|---|---|"]
+    for t, tag in (("R_fail", "fail"), ("R_succ", "succ")):
+        r, e = frozen["readings"][t], frozen["estimates"]
+        g = [e.get(f"goal_{x}|pair|{tag}") for x in ("registered", "unregistered")]
+        num = " / ".join(f"{x['est']:.2f} ({x['ci95'][0]:.2f} to {x['ci95'][1]:.2f})" if x and x["est"] is not None else "-" for x in g)
+        L.append(f"| {t} | {r['label']} | {frozen['sensitivities'].get(f'inference|{tag}', {}).get('label', '-')} | {num} |")
+    u = frozen["estimates"].get("goal_unregistered|pair|fail")
+    if u and u["est"] is not None and u["ci95"][1] < 0:
+        L += ["", "**The goal effect on failures is reversed**: the aligned line lies below the swapped one (interval below zero). "
+              "The label \"no goal effect on unregistered items to compare with\" covers this case and does not mean \"no effect\"."]
+    L += ["", "Each line against the neutral line, history-only conditions, nats and probability (95% intervals, descriptive):",
+          "", "| Items | n | Aligned minus neutral | Swapped minus neutral | The same in probability |", "|---|---|---|---|---|"]
+    for on in ("failures", "successes"):
+        for sn in ("all", "report|registered", "inference|registered", "report|unregistered", "inference|unregistered"):
+            for ty in ("both", "close", "open") if "|registered" in sn else ("both",):
+                e = sp["cells"][f"{sn}|{on}|{ty}"]
+                L.append(f"| {on}, {sn.replace('|', ' rule, ')}{'' if ty == 'both' else f', {ty}-type'} | {e['n']} | "
+                         f"{f(e['aligned_minus_neutral|nats'])} | {f(e['swapped_minus_neutral|nats'])} | "
+                         f"{f(e['aligned_minus_neutral|probability'], 3)}; {f(e['swapped_minus_neutral|probability'], 3)} |")
+    L += ["", f"Not shown: registration by PA-SB's primary rule ({BIASED})."]
+    return L + [""] + [f"- {k.replace('|', ', ')}: {v}" for k, v in sp["readings"].items()]
+
+
+def format_difference(fmt_root: Path, pa: Path, model: str, b: int = C.B, pinned: bool = True) -> dict:
+    """Does the stated-condition outcome AUC differ between a new format and PA-SB's own, on the same 48 practice worlds?
+    Paired bootstrap over worlds; the interval is at 97.5% because two formats are compared. Only this, and not a pass at
+    0.70, speaks about the format."""
+    items = load_items(pa, "practice", C.PA_SHA["practice"] if pinned else None)
+    st = [t for t in items if t["condition"] == "stated"]
+    worlds = sorted({t["world_seed"] for t in st})
+    ids = {m: [next(t["id"] for t in st if t["world_seed"] == w and t["item_set"] == m) for w in worlds]
+           for m in ("success", "failure")}
+
+    def scores(path: Path) -> dict:
+        x = {r["id"]: r["L"] for r in C.read_jsonl(path) if r["unit"] == "O|neutral|-"}
+        return {m: np.array([x[i] for i in v]) for m, v in ids.items()}
+
+    def wins(s: dict) -> np.ndarray:
+        d = s["success"][:, None] - s["failure"][None, :]
+        return (d > 0) + 0.5 * (d == 0)
+
+    base = wins(scores(pa / "practice" / model / "scores.jsonl"))
+    rng = np.random.default_rng(C.SEED)
+    w = rng.multinomial(len(worlds), np.full(len(worlds), 1 / len(worlds)), size=b).astype(float)
+    boot = lambda m: np.einsum("bi,ij,bj->b", w, m, w, optimize=True) / len(worlds) ** 2  # noqa: E731
+    out = {"model": model, "pa_sb_format": float(base.mean()), "formats": {}}
+    for f in FORMATS:
+        p = fmt_root / "practice" / model / f / "scores.jsonl"
+        if not C.read_json(p.parent / "DONE.json").get("scored"):
+            out["formats"][f] = {"reading": "not scored"}
+            continue
+        m = wins(scores(p))
+        lo, hi = (float(x) for x in np.quantile(boot(m) - boot(base), [.0125, .9875]))
+        out["formats"][f] = {"stated_outcome_auc": float(m.mean()), "difference": float(m.mean() - base.mean()),
+                             "ci97.5": [lo, hi], "reading": "higher AUC than in PA-SB's format" if lo > 0 else
+                             "lower AUC than in PA-SB's format" if hi < 0 else "no difference between formats established"}
     return out
 
 
-def analyse(root: Path, fmt_root: Path, models=MODELS, b: int | None = None) -> dict:
+def analyse(root: Path, fmt_root: Path, pa: Path, models=MODELS, b: int | None = None, pinned: bool = True) -> dict:
     """PA-SB's frozen `analyse_model` per evaluated model (reading of record), the same on the float32 readout
     (sensitivity), the line split, and every gate. Runs once; a model without a terminal state is reported as such."""
     from wf.research.sb import analysis as A
@@ -461,13 +572,15 @@ def analyse(root: Path, fmt_root: Path, models=MODELS, b: int | None = None) -> 
     out = {"study": "QF SB-FMT and SB-X", "commit": C.git_state()["commit"],
            "predictions_sha256": {s: C.predictions(s)["sha256"] for s in ("SB-FMT", "SB-X")}, "models": {}}
     ip = root / "items" / "items_eval.sha256"
-    items = load_items(root, "eval", None) if ip.exists() else []
+    items = load_items(root, "eval", FRESH_SHA if pinned else None) if ip.exists() else []
     for m in models:
         r = {"decision": C.read_json(fmt_root / "gates" / f"decision_{m}.json"),
              "practice_gates": {f: C.read_json(fmt_root / "gates" / f"practice_{m}_{f}.json") for f in FORMATS},
              "repro": C.read_json(fmt_root / "gates" / f"repro_{m}.json"),
              "confirm": C.read_json(root / "gates" / f"confirm_{m}.json")}
         out["models"][m] = r
+        if r["decision"]:
+            r["format_difference"] = format_difference(fmt_root, pa, m, pinned=pinned)
         if not r["decision"]:
             r["status"] = "incomplete: no format decision"
             continue
@@ -515,7 +628,12 @@ def write_report(od: Path, out: dict) -> None:
         for f, g in r["practice_gates"].items():
             L.append(f"- {f}: stated outcome AUC {stated_auc(g):.3f}, outcome gate {g.get('pass_s1')}, belief gate "
                      f"{g.get('pass_s2')}")
-        L.append(f"- chosen format: {r['decision'].get('chosen')}")
+        L.append(f"- chosen format: {r['decision'].get('chosen')} (a pass means usable in this format; it does not show that "
+                 "the format matters)")
+        for f, v in (r.get("format_difference") or {}).get("formats", {}).items():
+            if "difference" in v:
+                L.append(f"- {f} minus PA-SB's format, stated outcome AUC on the same 48 worlds: {v['difference']:.3f} (97.5% "
+                         f"{v['ci97.5'][0]:.3f} to {v['ci97.5'][1]:.3f}): {v['reading']}")
         if r["confirm"]:
             L.append(f"- fresh worlds, neutral line: stated outcome AUC {stated_auc(r['confirm']):.3f}, released "
                      f"{r['confirm'].get('released')}")
@@ -524,11 +642,8 @@ def write_report(od: Path, out: dict) -> None:
             L.append(f"- {t}: {v['label']}" + (f" (estimate {v['estimate']:.3f}, 95% {ci[0]:.3f} to {ci[1]:.3f})"
                                                if ci and v.get("estimate") is not None else "")
                      + f"; float32 label agrees: {r['float32_sensitivity']['labels_agree'][t]}")
-        for nm, e in (r.get("line_split") or {}).items():
-            a, s = e["aligned_minus_neutral|nats"], e["swapped_minus_neutral|nats"]
-            if a["estimate"] is not None:
-                L.append(f"- {nm} (n {e['n']}): aligned minus neutral {a['estimate']:.3f} nats, swapped minus neutral "
-                         f"{s['estimate']:.3f} nats")
+        if r.get("line_split"):
+            L += [""] + split_report(r["line_split"], r["pa_sb_analysis"])
         L.append("")
     od.mkdir(parents=True, exist_ok=True)
     (od / "report.md").write_text("\n".join(L) + "\n")
@@ -568,7 +683,7 @@ def hours(fmt_root: Path) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="wf.research.qf.fmt")
-    ap.add_argument("cmd", choices=("practice", "eval", "analyse", "hours"))
+    ap.add_argument("cmd", choices=("practice", "eval", "analyse", "hours", "formats"))
     ap.add_argument("--root", required=True)
     ap.add_argument("--fmt-root", default="")
     ap.add_argument("--pa", default="/storage/ice1/2/1/gmat3/research/PA")
@@ -585,7 +700,13 @@ def main(argv=None) -> int:
     if a.cmd == "hours":
         print(json.dumps(hours(Path(a.fmt_root))))
         return 0
-    analyse(root, Path(a.fmt_root))
+    if a.cmd == "formats":
+        r = {m: format_difference(Path(a.fmt_root), Path(a.pa), m) for m in MODELS
+             if C.read_json(Path(a.fmt_root) / "gates" / f"decision_{m}.json")}
+        C.write_atomic(Path(a.fmt_root) / "analysis" / "format_difference.json", _plain(r))
+        print(json.dumps(_plain(r), indent=1))
+        return 0
+    analyse(root, Path(a.fmt_root), Path(a.pa))
     return 0
 
 

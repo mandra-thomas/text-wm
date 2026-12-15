@@ -66,9 +66,14 @@ def gpu() -> str:
     return x1._gpu()
 
 
+def gpu_type(name: str) -> str:
+    """H100 and H200 count as one type: PA-SB's rescoring gave identical scores on both (4,416 of 4,416)."""
+    return "H100 or H200" if any(x in name for x in ("H100", "H200")) else name
+
+
 def start_run(d: Path, meta: dict) -> None:
     """Run record. A resumed run must have the same commit, items and GPU type (scores agree exactly on one GPU type
-    and only to about 0.125 nats across types)."""
+    and only to about 0.125 nats across types). Every job's card is listed."""
     import os
 
     d.mkdir(parents=True, exist_ok=True)
@@ -77,7 +82,8 @@ def start_run(d: Path, meta: dict) -> None:
     old = read_json(mp)
     if old:
         for k in ("commit", "model", "items_sha256", "gpu", "fmt", "studies"):
-            if old.get(k) != meta.get(k):
+            f = gpu_type if k == "gpu" else (lambda x: x)
+            if f(old.get(k)) != f(meta.get(k)):
                 raise SystemExit(f"{d}: resumed with a different {k} ({old.get(k)} != {meta.get(k)})")
         meta = {**old, "jobs": old["jobs"] + [job]}
     else:

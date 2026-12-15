@@ -7,6 +7,7 @@
 #   gemma    PA-SB on Gemma-4-31B, one self-gating job on a card of 80 GB or more
 #   nann     NANN, four models, one self-gating job
 #   resume STAGE   the same stage again, to finish a partial run (refused while a job of the stage is queued or running)
+#   formats  no job: each format against PA-SB's own on the same practice worlds (seconds of CPU; after fmt)
 #   status   job log, gate flags and markers (no estimate)
 # QF_DRY=1 prints the sbatch command without submitting.
 set -euo pipefail
@@ -56,7 +57,7 @@ submit() {
       g=$("${PY_SERVE2}" -c 'import json,sys; g=json.loads(sys.argv[1])["gpu"]; print("(gpu-l40s)" if g==["L40S"] else "(gpu-h100|gpu-h200)" if g==["H"] else "")' "${h}")
       [[ -n "${g}" ]] || { echo "practice ran on two GPU types: submit by hand per model"; return 1; }
       sub sbx "${t}" "${ms}" --mem=64G $(on "${g}") ;;
-    gemma) sub gemma 3:30:00 gemma4-31b-it --mem=128G $(on "$(same_type 'gemma/eval/gemma4-31b-it' "${BIG}")") ;;
+    gemma) sub gemma 3:30:00 gemma4-31b-it --mem=128G $(on "$(same_type 'gemma/*/gemma4-31b-it' "${BIG}")") ;;
     nann) sub nann 2:50:00 "qwen3-8b olmo2-7b mistral-7b-v0.3 llama3.1-8b" --mem=64G $(on "$(same_type 'nann/main/*' "${SMALL}")") ;;
     *) echo "unknown stage $1"; return 1 ;;
   esac
@@ -65,6 +66,7 @@ case "${1:?command}" in
   fmt|build|sbx|gemma|nann)
     ! grep -qE " $1 [0-9]+ " "${LOG}" 2>/dev/null || { echo "$1 was submitted before: use resume"; exit 1; }
     submit "$1" ;;
+  formats) "${PY_SERVE2}" -m wf.research.qf.fmt formats --root x --fmt-root "${QF_RUNS}/sbfmt" --pa "${QF_PA}" ;;
   resume) submit "${2:?stage}" ;;
   status)
     cat "${LOG}" 2>/dev/null || true

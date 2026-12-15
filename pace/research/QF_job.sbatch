@@ -59,7 +59,7 @@ case "${QF_STAGE}" in
     one() { "${PY_SERVE2}" -m wf.research.qf.fmt eval --root "${QF_RUNS}/sbx" --fmt-root "${QF_RUNS}/sbfmt" --stop-epoch "${STOP}" --model "$1"; }
     each one
     if (( rc == 0 )) && [[ ! -e "${QF_RUNS}/sbx/analysis/metrics.json" ]]; then
-      "${PY_SERVE2}" -m wf.research.qf.fmt analyse --root "${QF_RUNS}/sbx" --fmt-root "${QF_RUNS}/sbfmt"
+      "${PY_SERVE2}" -m wf.research.qf.fmt analyse --root "${QF_RUNS}/sbx" --fmt-root "${QF_RUNS}/sbfmt" --pa "${QF_PA}"
     fi ;;
   gemma)
     M=gemma4-31b-it; R="${QF_RUNS}/gemma"; WORLDS=200
@@ -82,8 +82,11 @@ case "${QF_STAGE}" in
         if (( r == 124 || r == 137 )); then return 3; fi
         return "${r}"
       }
+      att() { "${PY_SERVE2}" -m wf.research.qf.gemma attention --root "${R}" --stage "$1"; }
       frozen --stage smoke --limit 2 || rc=$?
+      if (( rc == 0 )); then att smoke || rc=$?; fi
       if (( rc == 0 )); then frozen --stage practice || rc=$?; fi
+      if (( rc == 0 )); then att practice || rc=$?; fi
       if (( rc == 0 )); then
         if "${PY_SERVE2}" -c 'import json, sys; sys.exit(0 if json.load(open(sys.argv[1]))["pass"] is True else 1)' "${R}/gates/practice_${M}.json"; then
           frozen --stage eval --eval-worlds "${WORLDS}" --plan full || rc=$?

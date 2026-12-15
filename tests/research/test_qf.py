@@ -144,15 +144,21 @@ def test_pipeline_release_confirm_and_analysis(tmp_path):
     g = C.read_jsonl(sbx / "eval" / "olmo2-7b-instruct" / "scores_goal.jsonl")
     n = C.read_jsonl(sbx / "eval" / "olmo2-7b-instruct" / "scores_neutral.jsonl")
     assert len(g) + len(n) == 60 * 180 and {r["line"] for r in n} == {"neutral"}
-    m = F.analyse(sbx, fmt_root, b=60)["models"]
+    m = F.analyse(sbx, fmt_root, pa, b=60, pinned=False)["models"]
     assert m["olmo2-7b-instruct"]["status"] == "analysed"
     assert "no format passed" in m["llama3.1-8b"]["status"] and "not confirmed" in m["mistral-7b-v0.3"]["status"]
     json.loads((sbx / "analysis" / "metrics.json").read_text())
-    ls = m["olmo2-7b-instruct"]["line_split"]["all_failures"]
+    ls = m["olmo2-7b-instruct"]["line_split"]["cells"]["all|failures|both"]
+    fd = m["olmo2-7b-instruct"]["format_difference"]["formats"]
+    assert "higher" in fd["chat7"]["reading"] and fd["chat7"]["difference"] > .3
+    null = m["llama3.1-8b"]["format_difference"]["formats"]  # planted: the same strength in every format
+    assert all("no difference" in v["reading"] for v in null.values())
+    rep = (sbx / "analysis" / "report.md").read_text()
+    assert "Inference rule" in rep and "does not show that the format matters" in rep
     assert abs(ls["aligned_minus_neutral|nats"]["estimate"] - 1) < .2
     assert abs(ls["swapped_minus_neutral|nats"]["estimate"] + 1) < .2
     with pytest.raises(SystemExit):
-        F.analyse(sbx, fmt_root, b=60)
+        F.analyse(sbx, fmt_root, pa, b=60, pinned=False)
 
 
 def test_reproduction_failure_stops_scoring(tmp_path):
@@ -278,8 +284,97 @@ def test_gemma_uses_the_frozen_analysis(tmp_path, monkeypatch):
                                                         "studies": ["s1", "s2"]})
     m = GM.analyse(r, b=50)
     assert m["models"][GM.MODEL]["status"] == "analysed"
-    g = C.read_json(r / "analysis" / "line_split.json")["groups"]["all_failures"]
-    assert abs(g["aligned_minus_swapped|nats"]["estimate"] - 2) < .4
+    g = C.read_json(r / "analysis" / "line_split.json")
+    assert abs(g["cells"]["all|failures|both"]["aligned_minus_swapped|nats"]["estimate"] - 2) < .4
+    before = (r / "analysis" / "metrics.json").read_bytes()
+    with pytest.raises(SystemExit, match="runs once"):
+        GM.analyse(r, b=50)
+    (r / "analysis" / "line_split.json").unlink()  # a job that died between the two files
+    GM.analyse(r, b=50)
+    assert (r / "analysis" / "line_split.json").exists() and (r / "analysis" / "metrics.json").read_bytes() == before
+
+
+def test_gemma_attention_check(tmp_path):
+    from wf.research.qf import gemma as GM
+
+    p = tmp_path / "smoke" / GM.MODEL / "checks.json"
+    assert not GM.attention_ok(tmp_path, "smoke")
+    for rec, ok in (({"loaded": ["sdpa"], "restored": ["sdpa"], "max_abs": .1}, True), ({"error": "out of memory"}, False),
+                    ({"loaded": ["sdpa"], "restored": ["eager"]}, False)):
+        C.write_atomic(p, {"attention_bf16_descriptive": rec})
+        assert GM.attention_ok(tmp_path, "smoke") is ok
+
+
+def noisy_rows(items, effect, reference_noise, seed=0):
+    """A model that tracks the state in half of the pairs, whatever the line, with noisy neutral outcome answers."""
+    rng = np.random.default_rng(seed)
+    track = {t["pair_id"]: rng.random() < .5 for t in items}
+    out = []
+    for t in items:
+        s = 1 if t["item_set"] == "success" else -1
+        for u in P.units(t, "eval"):
+            q, ln, o = u
+            if q == "O":
+                L = .5 * s + rng.normal(0, .3) + (rng.normal(0, reference_noise) if ln == "neutral" else 0) + effect.get(ln, 0)
+            else:
+                v = (4 * s if track[t["pair_id"]] else 0) + rng.normal(0, .5)
+                L = v if (q in ("FC", "FCA") and o == "open_first") or q in ("YNO", "INFP") else -v
+            out.append({"id": t["id"], "unit": P.unit_key(u), "query": q, "line": ln, "order": o, "L": L, "mass": .9})
+    return out
+
+
+def test_split_against_neutral_does_not_invent_a_lift():
+    """No line has any effect and the neutral score is noisy: the pair rule shows a lift on failures, the rules that are
+    read do not. With planted parts the split returns them."""
+    items = sb_items(200)
+    s = F.line_split(items, noisy_rows(items, {}, 2.0), 1000)
+    get = lambda s, r, p: s["cells"][f"{r}|registered|failures|both"][f"{p}|nats"]  # noqa: E731
+    assert get(s, "pair", "aligned_minus_neutral")["ci95"][0] > .5
+    assert "selects on the reference" in s["cells"]["pair|registered|failures|both"]["warning"]
+    for r in ("report", "inference"):
+        lo, hi = get(s, r, "aligned_minus_neutral")["ci95"]
+        assert lo < 0 < hi and "warning" not in s["cells"][f"{r}|registered|failures|both"]
+    assert all(v.startswith("does not hold") for v in s["readings"].values())
+    s = F.line_split(items, noisy_rows(items, {"aligned": 1.0, "swapped": -2.0}, 1.0), 1000)
+    for r in ("report", "inference"):
+        assert abs(get(s, r, "aligned_minus_neutral")["estimate"] - 1) < .3
+        assert abs(get(s, r, "swapped_minus_neutral")["estimate"] + 2) < .3
+    assert s["readings"]["failures|aligned_minus_neutral"] == "holds in every cell: above"
+    assert s["readings"]["failures|swapped_minus_neutral"] == "holds in every cell: below"
+
+
+def test_reversed_effect_is_named():
+    from wf.research.sb import analysis as A
+
+    items = sb_items(60)
+    rows = SIM.rows(items, {c: .5 for c in SIM.CONDS}, -2, -2)
+    an = A.analyse_model(items, rows, ("s1", "s2"), 100)
+    assert an["readings"]["R_fail"]["label"] == "no goal effect on unregistered items to compare with"
+    txt = "\n".join(F.split_report(F.line_split(items, rows, 200), an))
+    assert "**The goal effect on failures is reversed**" in txt and "Inference rule" in txt
+
+
+def test_resume_accepts_h100_and_h200_as_one_type(tmp_path):
+    m = {"commit": "c", "model": "m", "items_sha256": "i", "fmt": "f", "studies": None}
+    C.start_run(tmp_path, {**m, "gpu": "NVIDIA H200"})
+    C.start_run(tmp_path, {**m, "gpu": "NVIDIA H100 80GB HBM3"})
+    assert [j["gpu"] for j in C.read_json(tmp_path / "run_meta.json")["jobs"]] == ["NVIDIA H200", "NVIDIA H100 80GB HBM3"]
+    with pytest.raises(SystemExit, match="different gpu"):
+        C.start_run(tmp_path, {**m, "gpu": "NVIDIA L40S"})
+
+
+def test_a_gemma_job_stopped_in_practice_keeps_its_card(tmp_path):
+    import subprocess
+
+    sh = (C.REPO / "pace/research/QF_submit.sh").read_text()
+    body = sh[sh.index("same_type() {"):sh.index("submit() {")]
+    pat = sh.split("gemma) sub gemma")[1].split("same_type '")[1].split("'")[0]
+    run = lambda: subprocess.run(["bash", "-c", body + '\nsame_type "$1" default', "x", pat],  # noqa: E731
+                                 env={"QF_RUNS": str(tmp_path), "PATH": os.environ["PATH"]}, capture_output=True, text=True,
+                                 check=True).stdout.strip()
+    assert run() == "default"
+    C.write_atomic(tmp_path / "gemma" / "practice" / "gemma4-31b-it" / "run_meta.json", {"gpu": "NVIDIA A100-SXM4-80GB"})
+    assert run() == "(A100-80GB)"
 
 
 def test_engine_gives_the_frozen_readout_and_a_float32_one():
