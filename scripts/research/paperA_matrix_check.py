@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+from pathlib import Path
 
 R = "notes/research/"
 SRC = {  # key: (commit, file)
@@ -53,6 +54,9 @@ SRC = {  # key: (commit, file)
     "audit": ("b3ad5ea", "notes/audit_metrics.json"),
     "think": ("b3ad5ea", "notes/thinking_v2_metrics.json"),
     "TC": ("b3ad5ea", "notes/textcraft_metrics.json"),
+    "yes/no": ("b3ad5ea", "notes/rq1v_v2_metrics.json"),
+    "prework": ("6e854d0", R + "paperA_prework_analysis/paperA_prework_d_metrics.json"),
+    "split": ("", R + "paperA_neutral_split.json"),  # written by paperA_neutral_split.py on this branch; read from disk
 }
 
 
@@ -187,13 +191,57 @@ ROWS += [("S1a", "models/qwen3-8b/yn_aligned_vs_yn_blind/rule2_verification/fail
          ("OptC", "primary/aware_minus_blind_success/ci/0", "-3.0", 100.0),
          ("RQ3", "primary/I/estimate", "0.94"), ("RQ3", "primary/I/ci_low", "-0.20"), ("RQ3", "primary/I/ci_high", "2.14")]
 
+# Added after the review of 2a52d41
+for m, v in {"qwen3-8b": ("-1.154", "-1.600", "-0.707"), "qwen3.8-27b": ("0.000", "-0.043", "0.044"),
+             "gemma4-31b-it": ("-1.168", "-1.243", "-1.093")}.items():
+    ROWS += ls(m, "S3_goal_minus_content_label_settled_failure", *v)
+for m, v in {"qwen3-8b": "1.649", "qwen3.8-27b": "-0.157", "gemma4-31b-it": "-1.040"}.items():
+    ROWS += ls(m, "P4_goal_minus_card_settled_failure", v)
+MN, ON = "nats/matching_minus_neutral/est", "nats/other_minus_neutral/est"
+for m, a, b in (("qwen3-8b", "-0.09", "-5.70"), ("llama3.1-8b", "0.04", "-0.25"), ("mistral-7b-v0.3", "-1.14", "-2.59"),
+                ("olmo2-7b-instruct", "-0.20", "-1.78"), ("qwen3.5-9b", "-0.09", "-0.48"), ("qwen3.8-27b", "0.34", "-0.34"),
+                ("gemma4-31b-it", "0.66", "-12.37")):
+    ROWS += [("split", f"LS/{m}/announced_random_open/{MN}", a), ("split", f"LS/{m}/announced_random_open/{ON}", b)]
+for s, g, vals in (
+        ("X1", "failure", "1.33 -1.36 2.97 0.43 1.11 -1.00 0.07 -0.66"), ("X1", "mfail", "0.68 -9.89 2.18 -0.69 0.57 -1.96 -0.09 -0.91"),
+        ("X2_alfworld_stratum", "failure", "2.60 -0.60 3.78 0.36 3.03 0.11 0.87 -0.24"),
+        ("X2_alfworld_stratum", "mfail", "3.13 -8.24 2.44 -0.63 0.50 -2.43 -0.08 -1.06"),
+        ("X2_textworld", "failure", "3.78 0.08 0.73 -0.15 1.50 0.08 0.83 -0.08"),
+        ("X2_textworld", "mfail", "8.16 -5.33 0.11 -0.16 0.58 -0.38 0.12 -0.18")):
+    v = vals.split()
+    for i, m in enumerate(("qwen3-8b", "llama3.1-8b", "mistral-7b-v0.3", "olmo2-7b-instruct")):
+        ROWS += [("split", f"{s}/{m}/{g}/{MN}", v[2 * i]), ("split", f"{s}/{m}/{g}/{ON}", v[2 * i + 1])]
+ROWS += [("yes/no", "qwen3-8b-fewshot/yes_no/aligned_vs_neutral_failures/delta_L_nats", "2.52"),
+         ("yes/no", "llama3.1-8b-fewshot/yes_no/aligned_vs_neutral_failures/delta_L_nats", "2.44"),
+         ("waveB", "models/qwen3.8-27b/aligned_vs_neutral/delta_L_nats", "-0.15"),
+         ("waveB", "reference/qwen3-8b/standardised_effect/yes_no/estimate", "1.00"),
+         ("waveB", "models/qwen3.5-9b/standardised_effect/yes_no/estimate", "0.92"),
+         ("waveB", "models/gemma4-31b-it/standardised_effect/yes_no/estimate", "0.20"),
+         ("house-B", "qwen3-8b/readouts/wm|yn/estimands/tag_slope/estimate", "-0.043"),
+         ("house-B", "llama3.1-8b/readouts/wm|yn/estimands/tag_slope/estimate", "-0.018"),
+         ("mech", "llama3.1-8b-fewshot/interventions/facts/share_of_effect_removed/estimate", "0.02"),
+         ("mech", "llama3.1-8b-fewshot/split_by_knowledge/state/known_effect_share_of_overall/estimate", "1.01"),
+         ("AH", "models/qwen3-8b/valid_seen/acceptance_common_threshold/d_failing/estimate", "10.0", 100.0),
+         ("AH", "models/llama3.1-8b/valid_seen/acceptance_common_threshold/d_failing/estimate", "9.3", 100.0),
+         ("natcons", "models/llama3.1-8b/withlist/rules/argmax@none/aware_minus_blind/sfg/mean_per_episode", "0.284"),
+         ("natcons", "models/qwen3.5-9b/withlist/rules/pv@logodds0/aware_minus_blind/fail/mean_per_episode", "1.07"),
+         ("HC-alf", "models/qwen3-8b/A_decisions/common/information_gathering_loss/estimate", "0.51"),
+         ("HC-alf", "models/mistral-7b-v0.3/A_decisions/common/information_gathering_loss/estimate", "0.31"),
+         ("OptC", "runs/optionc_qwen3-8b_yn/rules/accepted_only/contrasts/aware_minus_blind/n_invalid/estimate", "1.12"),
+         ("OptC", "runs/optionc_qwen3-8b_yn/rules/accepted_only/contrasts/aware_minus_blind/success/estimate", "-4.5", 100.0)]
+for m, v in {"qwen3-8b": ("0.60", "0.36", "0.87"), "llama3.1-8b": ("0.40", "0.13", "0.71"), "mistral-7b-v0.3": ("0.30", "0.10", "0.53")}.items():
+    ROWS += triple("prework", f"primary_k20_cap8/models/{m}/common_calibrated/D2_net_decision_harm_per_episode", *v)
+
 _cache: dict = {}
 
 
 def load(key):
     if key not in _cache:
         commit, path = SRC[key]
-        raw = subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, check=True).stdout
+        if commit:
+            raw = subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, check=True).stdout
+        else:
+            raw = (Path(__file__).resolve().parents[2] / path).read_bytes()
         _cache[key] = json.loads(raw)
     return _cache[key]
 
