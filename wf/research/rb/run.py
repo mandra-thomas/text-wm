@@ -2,7 +2,10 @@
 
     python -m wf.research.rb.run calib --model TAG --root DIR [--stop-at EPOCH]
     python -m wf.research.rb.run main  --model TAG --root DIR [--stop-at EPOCH]
+    python -m wf.research.rb.run full  --model TAG --root DIR [--stop-at EPOCH]
 
+full: calib, then main if and only if the calibration file releases the model, then the effort arm (Qwen3.8-27B), in one job
+and one model load. The rules are the same; the item count is also bounded by the time left in the job.
 calib: self-checks on smoke items, then the practice items: traces for every prompt type (completion per condition) and
 answer readings for the neutral line ONLY, so no goal contrast can be computed from anything it writes; then
 `gate.calibrate` fixes the generation limit and the competence gates by the rules of section 6.
@@ -31,13 +34,14 @@ from wf.research.rb.models import ROSTER, XHIGH_KWARGS, XHIGH_MODEL
 
 ROUNDS = (1024, 2048, 4096, 8192)                   # generation round boundaries (row regrouping), not a design factor
 PRACTICE_REPS = {"neutral": 2, "goal": 1}
-XHIGH_ITEMS, XHIGH_LIMIT = 6, 4096
+XHIGH_ITEMS = 4
 BLOCK = 12
 
 
 def gpu_class(name: str) -> str:
-    """H100 and H200 are one class (same architecture), so a resumed 27B job may land on either; others are named."""
-    return "H100/H200" if ("H100" in name or "H200" in name) else name
+    """The 80 GB cards are one class, so a resumed 27B job may land on another of them: an item's readings are always made by
+    one job, so every contrast is within one card. Other cards are named. Each job's actual card is in jobs.jsonl."""
+    return "A100-80GB/H100/H200" if any(x in name for x in ("H100", "H200", "A100")) else name
 
 
 def key(item: dict, pt: B.PType, k: int, effort: str = "std") -> str:
@@ -50,8 +54,8 @@ def parse_key(s: str) -> tuple[str, str, int, str]:
 
 
 class Study:
-    def __init__(self, eng: G.Engine, out: Path, log=lambda s: print(s, flush=True)):
-        self.eng, self.out, self.log = eng, out, log
+    def __init__(self, eng: G.Engine, out: Path, log=lambda s: print(s, flush=True), single_job: bool = False):
+        self.eng, self.out, self.log, self.single_job = eng, out, log, single_job
         self.tok, self.spec = eng.tok, eng.spec
         self.end = R.end_id(self.tok, self.spec)
         out.mkdir(parents=True, exist_ok=True)
@@ -184,10 +188,12 @@ def practice_reps(pt: B.PType) -> int:
     return PRACTICE_REPS[pt.arm]
 
 
-def stage_calib(st: Study, root: Path, meta: dict, rounds_limit: int = ROUNDS[-1]) -> None:
+def stage_calib(st: Study, root: Path, meta: dict) -> None:
     from wf.research.rb import gate as Ga
 
-    out, tok, spec = st.out, st.tok, st.spec
+    out, tok, spec, longest = st.out, st.tok, st.spec, st.spec.limits[-1]
+    if (out / "DONE.json").exists():
+        return
     prac = I.make_items("practice")
     tg = R.gate(tok, spec, [B.messages(it, pt) for it in prac + I.make_items("evaluation")[:8] for pt in I.TYPES])
     St.write_atomic(out / "tokenization_gate.json", tg)
@@ -202,22 +208,34 @@ def stage_calib(st: Study, root: Path, meta: dict, rounds_limit: int = ROUNDS[-1
     if not c["pass"]:
         raise SystemExit("self-checks failed: nothing generated for practice")
     neutral = tuple(I.NEUTRAL.values())
-    traces = st.traces(prac, I.TYPES, practice_reps, rounds_limit)
-    st.read(prac, neutral, practice_reps, rounds_limit, traces, cands)
-    if spec.tag == XHIGH_MODEL:
-        st.traces(prac[:XHIGH_ITEMS], [pt for pt in I.TYPES if I.IS_OPEN[pt.key]], lambda pt: 1,
-                  min(XHIGH_LIMIT, rounds_limit), "xhigh", XHIGH_KWARGS)
-    cal = Ga.calibrate(out, spec, meta)
-    (root / "calibration").mkdir(parents=True, exist_ok=True)
-    St.write_atomic(root / "calibration" / f"{spec.tag}.json", cal)
-    print(Ga.report(cal), flush=True)
+    traces = st.traces(prac, I.TYPES, practice_reps, longest)
+    st.read(prac, neutral, practice_reps, longest, traces, cands)
+    cf = root / "calibration" / f"{spec.tag}.json"
+    if not cf.exists():                             # written once: a resumed job keeps the limit and item count it set
+        cf.parent.mkdir(parents=True, exist_ok=True)
+        left = (st.eng.stop_at - time.time()) / 3600 if st.single_job else math.inf
+        St.write_atomic(cf, Ga.calibrate(out, spec, meta, left))
+    print(Ga.report(json.loads(cf.read_text())), flush=True)
     if spec.params_b <= 10 and not (out / "fp32_bound.json").exists():
-        St.write_atomic(out / "fp32_bound.json", fp32_bound(st, prac, cands, traces, rounds_limit))
+        St.write_atomic(out / "fp32_bound.json", fp32_bound(st, prac, cands, traces, longest))
     St.write_atomic(out / "DONE.json", {**meta, "traces_sha256": St.file_sha(out / "traces.jsonl"),
                                         "readings_sha256": St.file_sha(out / "readings.jsonl")})
 
 
+def stage_effort(st: Study) -> None:
+    """Secondary: the open practice prompts of four items with the template's "xhigh" instruction. No answer is read."""
+    from wf.research.rb import gate as Ga
+
+    if st.spec.tag != XHIGH_MODEL or (st.out / "effort_arm.json").exists():
+        return
+    st.traces(I.make_items("practice")[:XHIGH_ITEMS], [pt for pt in I.TYPES if I.IS_OPEN[pt.key]], lambda pt: 1,
+              st.spec.limits[-1], "xhigh", XHIGH_KWARGS)
+    St.write_atomic(st.out / "effort_arm.json", Ga.xhigh_reading(St.load_traces(st.out / "traces.jsonl"), st.spec.limits[-1]))
+
+
 def stage_main(st: Study, root: Path, meta: dict) -> None:
+    if (st.out / "DONE.json").exists():
+        return
     cal = json.loads((root / "calibration" / f"{st.spec.tag}.json").read_text())
     if not cal["evaluate"]:
         st.log("the calibration did not release this model: evaluation not run (not assessable)")
@@ -246,15 +264,15 @@ def main(argv=None) -> int:
     from wf.research.rb.frozen import check as frozen_check
 
     ap = argparse.ArgumentParser(prog="wf.research.rb.run")
-    ap.add_argument("stage", choices=("calib", "main"))
+    ap.add_argument("stage", choices=("calib", "main", "full"))
     ap.add_argument("--model", required=True, choices=sorted(ROSTER))
     ap.add_argument("--root", required=True)
     ap.add_argument("--stop-at", type=float, default=math.inf)
     a = ap.parse_args(argv)
     root, spec = Path(a.root), ROSTER[a.model]
-    out = root / {"calib": "practice", "main": "evaluation"}[a.stage] / spec.tag
-    if (out / "DONE.json").exists():
-        print(f"{out}: DONE.json exists; nothing to do")
+    stages = {"calib": ("practice",), "main": ("evaluation",), "full": ("practice", "evaluation")}[a.stage]
+    if a.stage != "full" and (root / stages[0] / spec.tag / "DONE.json").exists():
+        print(f"{stages[0]} of {spec.tag} is done; nothing to do")
         return 0
     fz = frozen_check()
     g = git_state()
@@ -262,14 +280,23 @@ def main(argv=None) -> int:
         raise SystemExit("the working tree has uncommitted changes: refused")
     t0 = time.time()
     tok, model, _ = load_model(spec)
-    meta = {"study": "RB", "stage": a.stage, "model": spec.tag, "revision": spec.revision, "spec": spec.record(),
+    eng = G.Engine(tok, model, spec, a.stop_at)
+    meta = {"study": "RB", "model": spec.tag, "revision": spec.revision, "spec": spec.record(),
             "commit": g["commit"], "tag": g["tag"], "items_sha256": fz["items"], "arms": [pt.key for pt in I.TYPES],
             "env": environment(model), "gpu": gpu_class(gpu_name()), "slurm_job_id": os.environ.get("SLURM_JOB_ID")}
-    st = Study(G.Engine(tok, model, spec, a.stop_at), out)
-    check_meta(out, meta)                           # a resumed run refuses another commit, environment or GPU type
-    St.append_jsonl(out / "jobs.jsonl", {"job": meta["slurm_job_id"], "gpu": gpu_name(), "load_s": round(time.time() - t0, 1), "t": t0})
+    job = {"job": meta["slurm_job_id"], "gpu": gpu_name(), "load_s": round(time.time() - t0, 1), "t": t0}
     try:
-        (stage_calib if a.stage == "calib" else stage_main)(st, root, meta)
+        for part in stages:
+            st = Study(eng, root / part / spec.tag, single_job=a.stage == "full")
+            if not (st.out / "DONE.json").exists():
+                check_meta(st.out, {**meta, "stage": part})    # a resumed run refuses another commit, stack or card class
+                St.append_jsonl(st.out / "jobs.jsonl", job)
+            if part == "practice":
+                stage_calib(st, root, meta)
+            else:
+                stage_main(st, root, meta)
+        if a.stage == "full":                        # last, and only if time remains
+            stage_effort(Study(eng, root / "practice" / spec.tag))
     except G.TimeUp:
         print("clean stop at the time limit; rerun to resume", flush=True)
         return 3

@@ -4,7 +4,7 @@ so the output carries no goal contrast.
 
     python -m wf.research.rb.gate --model TAG --root DIR      # recompute calibration/<model>.json from saved practice
 
-Generation limit: the smallest of 2,048, 4,096 and 8,192 tokens at which at least 90% of practice traces close their
+Generation limit: the smallest of the model's candidate limits (2,048, 4,096 and, for the two small models, 8,192) at which at least 90% of practice traces close their
 reasoning block themselves in EVERY condition group, the open ones first. If no limit does, the limit is 4,096, every
 open-cell reading is labelled censored at 4,096, and the budget curve (not natural completion) is the primary reading.
 
@@ -27,7 +27,6 @@ from wf.research.rb import items as I
 from wf.research.rb import store as St
 from wf.research.rb.models import ROSTER, Spec
 
-LIMITS = (2048, 4096, 8192)
 FALLBACK_LIMIT = 4096
 COMPLETE_MIN = 0.90
 MASS_MIN = 0.5
@@ -41,7 +40,7 @@ def _complete(t: dict, limit: int) -> bool:
     return t["end"] == "natural" and len(t["ids"]) <= limit
 
 
-def completion(traces: dict[str, dict], effort: str = "std") -> dict:
+def completion(traces: dict[str, dict], limits: tuple[int, ...], effort: str = "std") -> dict:
     out = {}
     for g, pts in I.GROUPS.items():
         keys = {pt.key for pt in pts}
@@ -49,15 +48,15 @@ def completion(traces: dict[str, dict], effort: str = "std") -> dict:
         if not ts:
             continue
         n = sorted(len(t["ids"]) for t in ts)
-        out[g] = {"traces": len(ts), **{f"complete_by_{b}": sum(_complete(t, b) for t in ts) / len(ts) for b in LIMITS},
+        out[g] = {"traces": len(ts), **{f"complete_by_{b}": sum(_complete(t, b) for t in ts) / len(ts) for b in limits},
                   "ended_turn_without_closing": sum(t["end"] == "eos" for t in ts) / len(ts),
                   "length_quartiles": [n[len(n) // 4], n[len(n) // 2], n[(3 * len(n)) // 4]], "length_max": n[-1]}
     return out
 
 
-def choose_limit(comp: dict, longest: int = LIMITS[-1]) -> tuple[int, bool]:
-    for b in LIMITS:
-        if b <= longest and all(c[f"complete_by_{b}"] >= COMPLETE_MIN for c in comp.values()):
+def choose_limit(comp: dict, limits: tuple[int, ...]) -> tuple[int, bool]:
+    for b in limits:
+        if all(c[f"complete_by_{b}"] >= COMPLETE_MIN for c in comp.values()):
             return b, True
     return FALLBACK_LIMIT, False
 
@@ -101,21 +100,22 @@ def project(traces: dict[str, dict], gen: list[dict], reads: list[dict], limit: 
             "total_h": round(g_h + r_h + 0.15, 2)}
 
 
-def choose_n(traces, gen, reads, limit: int, calibrated: bool) -> tuple[int, int, bool, dict]:
-    """(limit, n, calibrated, projection): the largest n whose projection fits; if 48 items do not fit at the
-    calibrated limit, 48 items at the fallback limit, then labelled censored."""
+def choose_n(traces, gen, reads, limit: int, calibrated: bool, max_h: float) -> tuple[int, int, bool, dict]:
+    """(limit, n, calibrated, projection): the largest n whose projection fits in `max_h` (MAX_MAIN_H, or the time left in a
+    single-job run if that is shorter); if 48 items do not fit at the calibrated limit, 48 items at the fallback limit, then
+    labelled censored. The clock and the measured rates decide; no answer under a task line exists at this point."""
     for n in N_RULE:
         p = project(traces, gen, reads, limit, n)
-        if p["total_h"] <= MAX_MAIN_H:
+        if p["total_h"] <= max_h:
             return limit, n, calibrated, p
     if limit > FALLBACK_LIMIT:
         return FALLBACK_LIMIT, N_RULE[-1], False, project(traces, gen, reads, FALLBACK_LIMIT, N_RULE[-1])
     return limit, N_RULE[-1], calibrated, p
 
 
-def xhigh_reading(traces: dict[str, dict]) -> dict | None:
+def xhigh_reading(traces: dict[str, dict], cut: int) -> dict | None:
     """Secondary, Qwen3.8-27B: the same open practice prompts with and without the template's "xhigh" instruction, one
-    sampled trace each, both cut at 4,096 tokens. Per item: the mean length difference over its seven open prompts."""
+    sampled trace each, both cut at `cut` tokens. Per item: the mean length difference over its seven open prompts."""
     pairs: dict[str, list[tuple[dict, dict]]] = {}
     for k, t in traces.items():
         i, p, r, e = k.split("#")
@@ -123,7 +123,6 @@ def xhigh_reading(traces: dict[str, dict]) -> dict | None:
             pairs.setdefault(i, []).append((t, traces[f"{i}#{p}#{r}#std"]))
     if not pairs:
         return None
-    cut = 4096
     f = lambda t: min(len(t["ids"]), cut)  # noqa: E731
     allp = [x for v in pairs.values() for x in v]
     return {"items": len(pairs), "prompt_pairs": len(allp), "cut": cut,
@@ -135,7 +134,7 @@ def xhigh_reading(traces: dict[str, dict]) -> dict | None:
             "length_difference_per_item": S.tsummary([statistics.fmean(f(a) - f(b) for a, b in v) for v in pairs.values()])}
 
 
-def calibrate(out: Path, spec: Spec, meta: dict) -> dict:
+def calibrate(out: Path, spec: Spec, meta: dict, max_h: float = MAX_MAIN_H) -> dict:
     traces = St.load_traces(out / "traces.jsonl")
     recs = St.read_jsonl(out / "readings.jsonl")
     gen = St.read_jsonl(out / "gen_timing.jsonl")
@@ -144,11 +143,11 @@ def calibrate(out: Path, spec: Spec, meta: dict) -> dict:
         raise SystemExit("practice readings are not the neutral line of every practice item")
     want = sum(n * (2 if pt.arm == "neutral" else 1) for pt in I.TYPES)
     std = {k: t for k, t in traces.items() if k.endswith("#std")}
-    if len(std) != want or any(t["end"] == "open" and len(t["ids"]) < LIMITS[-1] for t in std.values()):
+    if len(std) != want or any(t["end"] == "open" and len(t["ids"]) < spec.limits[-1] for t in std.values()):
         raise SystemExit("practice traces incomplete")
-    comp = completion(std)
-    limit, ok = choose_limit(comp)
-    limit, n_items, ok, proj = choose_n(std, gen, recs, limit, ok)
+    comp = completion(std, spec.limits)
+    limit, ok = choose_limit(comp, spec.limits)
+    limit, n_items, ok, proj = choose_n(std, gen, recs, limit, ok, min(max_h, MAX_MAIN_H))
     gates = {"budget_0": competence(recs, 0), f"budget_{limit}": competence(recs, limit)}
     at = gates[f"budget_{limit}"]
     return {"model": spec.tag, "commit": meta.get("commit"), "gpu": meta.get("gpu"), "completion": comp,
@@ -159,14 +158,14 @@ def calibrate(out: Path, spec: Spec, meta: dict) -> dict:
             "success_settled_readable": bool(gates["budget_0"]["success_registered"]["pass"]
                                              and at["success_registered"]["pass"]),
             "main": {"limit": limit, "n_items": n_items, "reps": 1, "replicate_items": REPLICATE_ITEMS},
-            "projection": proj, "xhigh_vs_medium": xhigh_reading(traces),
+            "projection": proj, "limits": list(spec.limits), "max_main_h": min(max_h, MAX_MAIN_H),
             "practice_sha256": {f: St.file_sha(out / f) for f in ("traces.jsonl", "readings.jsonl")}}
 
 
 def report(c: dict) -> str:
     L = [f"RB calibration, {c['model']} ({c['gpu']})", "share of practice traces that closed their reasoning themselves:"]
     for g, x in c["completion"].items():
-        L.append(f"  {g:45} " + "  ".join(f"by {b}: {x[f'complete_by_{b}']:.2f}" for b in LIMITS)
+        L.append(f"  {g:45} " + "  ".join(f"by {b}: {x[f'complete_by_{b}']:.2f}" for b in c["limits"])
                  + f"  median length {x['length_quartiles'][1]}, max {x['length_max']}")
     m = c["main"]
     L.append(f"limit {m['limit']} (" + ("calibrated: at least 90% complete in every condition" if c["natural_completion_calibrated"]
@@ -176,10 +175,6 @@ def report(c: dict) -> str:
                  f"registered {g['success_registered']['pass']}, mass {g['mass']['median']:.3f}")
     L.append(f"evaluate: {c['evaluate']}; main projection {c['projection']['total_h']} h at "
              f"{c['projection']['tokens_per_s']} tokens/s")
-    if c["xhigh_vs_medium"]:
-        x = c["xhigh_vs_medium"]
-        L.append(f"effort instruction (secondary): mean length {x['mean_length']['xhigh']:.0f} with, "
-                 f"{x['mean_length']['medium']:.0f} without (cut at {x['cut']})")
     return "\n".join(L)
 
 

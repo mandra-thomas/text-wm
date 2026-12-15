@@ -16,7 +16,7 @@ from typing import Any
 from wf.research.rb.models import Spec
 
 ROWS_MAX = 64
-MEM_SHARE = 0.55        # of the free GPU memory given to the cache (concatenating a layer's cache needs a copy)
+MEM_SHARE = 0.75        # of the free GPU memory given to the cache; a batch that does not fit is halved and retried
 
 
 class TimeUp(Exception):
@@ -85,7 +85,7 @@ class Engine:
             return min(8, self.rows_max)
         self.torch.cuda.empty_cache()
         free = self.torch.cuda.mem_get_info(self.device)[0]
-        return max(1, min(self.rows_max, int(free * MEM_SHARE / (self.spec.kv_bytes_per_token * length))))
+        return max(1, min(self.rows_max, int(free * MEM_SHARE / (self.spec.kv_bytes_per_token * length + self.spec.row_bytes))))
 
     def sample(self, prompts: list[list[int]], max_new: int, end: int, seed: int) -> list[tuple[list[int], str]]:
         """One sampled continuation per prompt under the developer's recommended sampling, stopped at the end of the block,

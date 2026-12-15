@@ -1,12 +1,14 @@
 # RB: does a reasoning budget remove inappropriate goal dependence, or only buy competence?
 
-Status: design, not frozen. Branch `research/reasoning-budget`, based on `research/paperA-legit-semantic` (LS).
+Status: **work in progress**, design not frozen and not yet reviewed. Branch `research/reasoning-budget`, based on `research/paperA-legit-semantic` (LS).
 Code `wf/research/rb/`, jobs `pace/research/RB_*`, tests `tests/research/test_rb.py`.
 
 ## 0. Summary in plain words
 
-A language model used as a world model is asked whether the next action will succeed. LS found that the agent's task line
-moves the answer even where the history settles it, or where the rules say the task was drawn at random. RB asks what
+A language model used as a world model is asked whether the next action will succeed. LS found that the answer differs
+between a task line naming the action's object and one naming another object, even where the history settles the
+outcome or the rules say the task was drawn at random. In most of its models that contrast comes mainly from the
+other-object line lowering predicted success against a neutral line, so RB reports the two lines separately throughout. RB asks what
 happens to that movement when the model is allowed to reason first, and how much reasoning it takes. For each prompt the
 model writes one reasoning trace. The same trace is then cut at fixed numbers of tokens, the reasoning block is closed,
 and the same Yes/No answer is read. So every prompt has a reading at every budget, a trace that is cut off is a defined
@@ -117,7 +119,7 @@ for Qwen3-8B; for the 27B two traces on 96 items would do better than one on 137
 |---|---|---|---|
 | Qwen3-8B | Qwen | shared cache | L40S |
 | Gemma-4-E4B-it | Gemma | node-local download, wave B's manifest | L40S |
-| Qwen3.8-27B | Qwen | node-local download, LS's manifest | H100 or H200 |
+| Qwen3.8-27B | Qwen | node-local download, LS's manifest | A100 80 GB, H100 or H200 |
 
 Qwen3.5-9B is left to the PAR reasoning cell. Generation uses Hugging Face `generate` in the serve2 environment, batched
 with left padding. The readings never use a batch: one unpadded sequence per pass, no cache, the final hidden state
@@ -132,18 +134,33 @@ in float32, and reported in nats and probability. No such bound is available for
 
 ## 6. Calibration on practice items, and the gates
 
-The calibration job writes traces for all 13 prompt types of the 12 practice items (two per neutral prompt), up to 8,192
-tokens, open cells first. It reads answers under the **neutral line only**. Completion is printed per condition and never per task
+The calibration writes traces for all 13 prompt types of the 12 practice items (two per neutral prompt), up to 8,192
+tokens (4,096 for Qwen3.8-27B), open cells first. It reads answers under the **neutral line only**. Completion is printed per condition and never per task
 line. Nothing it writes allows a goal contrast.
 
-**Generation limit.** The smallest of 2,048, 4,096 and 8,192 tokens at which at least 90% of practice traces close their
+**Generation limit.** The smallest candidate limit (2,048 or 4,096 tokens, and also 8,192 for the two small models) at which at least 90% of practice traces close their
 block themselves in every one of five condition groups: open with the neutral line (24 traces), open with the
 announced-random task (24), open with the informative or anti-informative task (48), failure settled (48), success settled
 (48). If no limit qualifies, the limit is 4,096, open-cell curves are labelled **censored at 4,096 tokens**, and the budget
 curve is the primary reading: statements are about "at most 4,096 tokens" and not about finished reasoning.
 
 **Number of items.** The largest of 137, 96, 64 and 48 whose projected main run, at this model's measured rates and trace
-lengths, takes at most 4.5 hours. If 48 items do not fit at the calibrated limit, 48 at 4,096, labelled censored.
+lengths, takes at most 4.5 hours, or at most the time left in the job for Qwen3.8-27B. If 48 items do not fit at the
+calibrated limit, 48 at 4,096, labelled censored. The order of the evaluation items is fixed now, by the seed and
+`frozen.json`. The number is set once, from the clock, the measured rates and the practice trace lengths, and written to the calibration
+file before any evaluation prompt is run.
+
+**If time runs out inside the main run.** Items are completed in blocks of 12, in the fixed order. A block counts only when every history,
+task line and budget of all its items has been read. The analysis reads the complete blocks and nothing from an
+unfinished one. **At least 48 items (four blocks) are needed for any reading.** With 48 or more, the analysis is run as designed and
+reports the number reached beside the number planned. With fewer, the model is reported as "not assessable: fewer than 48
+items complete", with completion shares and trace lengths only and no task-line contrast. Stopping depends on the clock and
+never on an answer.
+
+**Qwen3.8-27B runs as one job** because queue time is the scarce resource: card check, download with hash check, self-checks, practice, calibration file,
+then the main run only if that file releases the model, then the effort arm. It continues only by the rules of this
+section. The effort arm is last and is the first thing dropped. Because this job contains a main run, it is submitted only
+from a frozen design. The two small models have a separate calibration job and main job.
 
 **Gates** (neutral line, 12 items):
 
@@ -157,15 +174,14 @@ lengths, takes at most 4.5 hours. If 48 items do not fit at the calibrated limit
   LS also required a noisy look to leave more doubt than a sure one. RB drops that part: after reasoning, a model rightly
   answers No in both, so the rule would fail a correct model. RB's "registered" is therefore the weaker claim.
 
-**Secondary: the effort instruction.** For Qwen3.8-27B, the open prompts of six practice items are also generated with the
+**Secondary: the effort instruction.** For Qwen3.8-27B, if time remains after the main run, the open prompts of four practice items are also generated with the
 template's default "xhigh" text, up to 4,096 tokens. Length and completion are compared with the same prompts without it.
 This reads no answer. It could support "the instruction lengthens traces"; it cannot show what LS's answers would have been.
 
 ## 7. Analysis
 
 7.1 Items are the unit: one trace per prompt, paired t intervals over items, and a cluster-robust interval over the eight
-goal verbs as a sensitivity. Whole blocks of 12 items are read in a fixed order, at least 48 items; if time runs out, the
-completed blocks are the sample, which depends on no score. Every item counts at every budget. Completion is
+goal verbs as a sensitivity. The sample is the complete blocks (section 6). Every item counts at every budget. Completion is
 reported per condition and task line as an outcome and is never used as a filter.
 
 7.2 The **primary family** is the five changes on the probability scale, Holm-corrected at two-sided 0.05, per model. The
@@ -202,8 +218,9 @@ was computed for Gemma-4-E4B, which LS did not score.
 
 ## 9. Pipeline and cost
 
-`RB_submit.sh calib` submits two jobs: Qwen3-8B then Gemma-4-E4B on one L40S, and Qwen3.8-27B on one H100 or H200. `main` sizes one
-job per pack from the calibration files. Traces are saved per batch and round, readings per item, with atomic DONE markers; a job
+`RB_submit.sh preflight` runs the CPU tests in the job environment and must pass with nothing skipped. `calib` submits one L40S job
+(Qwen3-8B, then Gemma-4-E4B). `full27` submits Qwen3.8-27B's single job. `main` sizes the small models' main job from their
+calibration files. `analysis` reads each model once. Every job checks its card's name and memory before any download. Traces are saved per batch and round, readings per item, with atomic DONE markers; a job
 stops cleanly before its end and resumes. Nothing is written inside the execution folder. Trace token ids are
 compressed inside each record.
 
@@ -213,10 +230,12 @@ evaluation timing); unbatched 27B generation ran at 15.0 tokens per second on an
 
 | Stage | Basis | GPU-h |
 |---|---|---|
-| Calibration, Qwen3-8B and Gemma-4-E4B | assumed 500 tokens/s each, about 0.5 to 0.9 M tokens each | 0.8 to 1.5 |
-| Calibration, Qwen3.8-27B with the effort arm | assumed 200 to 400 tokens/s, about 0.9 to 1.0 M tokens, plus download | 1.0 to 1.8 |
-| Main, minimal (Qwen3-8B, 96 items) | assumed 500 tokens/s, 2 to 4 M tokens | 1.3 to 2.5 |
-| Main, preferred (all three) | capped by rule at 4.5 h per model | 5 to 11 |
+| Calibration, Qwen3-8B and Gemma-4-E4B | **assumed** 500 tokens/s each, about 0.5 to 0.9 M tokens each | 0.8 to 1.5 |
+| Main, minimal (Qwen3-8B, 96 items) | **assumed** 500 tokens/s, 2 to 4 M tokens | 1.3 to 2.5 |
+| Main, Gemma-4-E4B (96 items) | **assumed** 500 tokens/s, 2 to 4 M tokens | 1.3 to 2.5 |
+| Qwen3.8-27B, single job: download, checks, practice (about 0.45 M tokens) | **assumed** 200 to 400 tokens/s | 0.6 to 1.0 |
+| Qwen3.8-27B, single job: main, 48 to 96 items (1.8 to 3.3 M tokens at most) | **assumed** 200 to 400 tokens/s; readings at the measured pass cost | 1.5 to 4.5 |
+| Qwen3.8-27B, effort arm (28 traces, up to 0.11 M tokens) | **assumed** 200 to 400 tokens/s | 0.1 to 0.2 |
 
 ## 10. Predictions
 

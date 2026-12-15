@@ -3,7 +3,7 @@
 #SBATCH --nodes=1 --ntasks=1 --cpus-per-task=6
 #SBATCH --gres=gpu:1
 # RB GPU job (notes/research/RB_design.md, section 9), submitted only by pace/research/RB_submit.sh, which sets the
-# resources and: RB_EXEC (per-tag execution folder), RB_TAG, RB_ROOT, RB_STAGE (calib | main), RB_MODELS (a:b, run one
+# resources and: RB_EXEC (per-tag execution folder), RB_TAG, RB_ROOT, RB_STAGE (calib | main | full), RB_MIN_GB (smallest card accepted), RB_MODELS (a:b, run one
 # after another), RB_LIMIT_S (the requested limit). Structure from RO_gpu.sbatch (origin/research/rollout): the clean-stop
 # time is the earliest of Slurm's granted end, the limit and the deadline, less a margin. Every stage resumes.
 set -euo pipefail
@@ -18,7 +18,10 @@ export XDG_CACHE_HOME="${RB_ROOT}/.cache" PYTORCH_CUDA_ALLOC_CONF=expandable_seg
 unset WF_MOCK_SCORE
 "${PY}" -c 'import torch, transformers; v=(torch.__version__, transformers.__version__); print("stack", v); assert v == ("2.14.1+cu126", "5.23.0"), v'
 "${PY}" -m wf.research.rb.frozen --check
-nvidia-smi --query-gpu=name,memory.total --format=csv || true
+# the card, before any download: an NVIDIA card of at least RB_MIN_GB (nvidia-smi reports MiB)
+IFS=, read -r CARD MIB < <(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader,nounits)
+echo "card: ${CARD}, ${MIB// /} MiB"
+(( ${MIB// /} >= ${RB_MIN_GB:?} * 1000 )) || { echo "card too small for ${RB_MODELS}: refused"; exit 5; }
 END=$(( START + ${RB_LIMIT_S:?} ))
 E=$(date -d "$(squeue -h -j "${SLURM_JOB_ID:-0}" -o %e 2>/dev/null | head -1)" +%s 2>/dev/null || echo "${END}")
 D=$(date -d "2026-12-16T21:00:00" +%s)

@@ -2,8 +2,9 @@
 
     python -m wf.research.rb.plan --root DIR
 
-The two small models share an L40S job unless that would exceed MAX_JOB_MIN; the 27B has its own. A job's limit is 1.5 x
-its projected hours plus 15 minutes (loading, download), capped at MAX_JOB_MIN (a job that is cut resumes by block).
+The small models share an L40S job unless that would exceed MAX_JOB_MIN. A job's limit is 1.5 x its projected hours plus 15
+minutes (loading, download), capped at MAX_JOB_MIN (a job that is cut resumes by block). Qwen3.8-27B is not planned here: its
+single job (stage "full") runs its own main part.
 """
 from __future__ import annotations
 
@@ -20,12 +21,11 @@ def minutes(hours: float) -> int:
 
 
 def packs(cal: dict[str, dict]) -> list[tuple[str, int]]:
-    go = {m: c["projection"]["total_h"] for m, c in sorted(cal.items()) if c["evaluate"]}
-    small = [m for m in go if "27b" not in m]
-    both = sum(go[m] for m in small)
-    out = ([(":".join(small), minutes(both))] if small and 1.5 * both * 60 + 15 <= MAX_JOB_MIN
-           else [(m, minutes(go[m])) for m in small])
-    return out + [(m, minutes(go[m])) for m in go if "27b" in m]
+    go = {m: c["projection"]["total_h"] for m, c in sorted(cal.items()) if c["evaluate"] and "27b" not in m}
+    both = sum(go.values())
+    if go and 1.5 * both * 60 + 15 <= MAX_JOB_MIN:
+        return [(":".join(go), minutes(both))]
+    return [(m, minutes(h)) for m, h in go.items()]
 
 
 def main(argv=None) -> int:

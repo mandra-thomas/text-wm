@@ -217,9 +217,9 @@ def _tiny(tf, spec):
     cfg = tf.AutoConfig.from_pretrained(str(_folder(spec.hf_id)))
     t = cfg.text_config
     small = {"num_hidden_layers": 4, "hidden_size": 64, "intermediate_size": 64, "num_attention_heads": 4,
-             "num_key_value_heads": 2, "head_dim": 16, "global_head_dim": 16, "num_global_key_value_heads": 2,
+             "num_key_value_heads": 2, "head_dim": 32, "global_head_dim": 32, "num_global_key_value_heads": 2,
              "linear_num_key_heads": 4, "linear_num_value_heads": 4, "linear_key_head_dim": 16, "linear_value_head_dim": 16,
-             "hidden_size_per_layer_input": 8, "num_kv_shared_layers": 0}
+             "hidden_size_per_layer_input": 8, "num_kv_shared_layers": 2, "mtp_num_hidden_layers": 0}
     for k, v in small.items():
         if getattr(t, k, None) is not None:
             setattr(t, k, v)
