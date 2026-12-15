@@ -325,7 +325,7 @@ compared with the same oracle; it is reported once.
 | Gemma-4-31B | +0.075 (p 0.55) | +0.052 (p 0.20) | +0.052 (p 0.35) | +0.090 (p 0.055) | +0.067 (p 0.17) |
 
 Values are extra failing executions per episode under the aware prompt. The largest is Qwen3.5-9B at log-odds 0
-(+1.08 per episode, 144 in total over 60 games) and at natcal (+0.68), almost entirely outside the SFG category (its SFG
+(+1.07 per episode, 144 in total over 60 games) and at natcal (+0.68), almost entirely outside the SFG category (its SFG
 contrast there is +0.075 and +0.037). Post hoc (`room_posthoc.json`, `fallback`), the route is the rule's fallback: at
 log-odds 0 the aware prompt leaves every candidate rejected, so the agent's greedy proposal is executed anyway, at 1,833
 states against 1,085 for the blind prompt, and 148 of the 154 states where the aware choice fails and the blind choice
