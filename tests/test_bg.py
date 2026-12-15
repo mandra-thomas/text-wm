@@ -356,8 +356,10 @@ def test_lower_conditional_outcomes_are_not_read_as_less_use_of_information_and_
 def test_no_effect_is_withheld_when_arithmetic_noise_could_hide_one():
     cal, prac, ev = Y.study(BASE, 3)
     g = C.compute(cal, prac)
-    read = lambda e: A.analyse_model(cal, ev, g, "t", 60, describe=False, noise={"contrast_mean": e})["readings"]["per_quantity"]["blind_G"]  # noqa: E731
-    assert read(0.01).startswith("no effect") and read(2.0) == "not determined (arithmetic noise)"
+    read = lambda e: A.analyse_model(cal, ev, g, "t", 60, describe=False, noise={"contrast_mean_by_line": e})["readings"]["per_quantity"]["blind_G"]  # noqa: E731
+    assert read({"A": 0.01, "B": 0.01}).startswith("no effect")
+    for e in ({"A": 2.0, "B": 2.0}, {"A": 2.0, "B": -2.0}, {"A": 0.0, "B": 2.0}):      # opposite errors must not cancel
+        assert read(e) == "not determined (arithmetic noise)"
 
 
 def test_a_shift_of_the_unset_words_alone_is_not_read_as_a_goal_effect():
@@ -550,3 +552,12 @@ def test_float32_head_equals_the_models_own_logits_on_a_tiny_model(family):
     a, nat = h(ids)
     assert a.dtype == torch.float32 and torch.equal(a, h(ids)[0])
     assert (a - torch.log_softmax(nat, -1)).abs().max() < 0.2
+
+
+def test_report_states_the_arithmetic(tmp_path):
+    p = tmp_path / "start.json"
+    w = lambda d: p.write_text(json.dumps(d)) and A.arithmetic_words(p)  # noqa: E731
+    assert w({"main_dtype": "float32", "readout": {}}) == "float32 throughout"
+    assert "NOT compared" in w({"main_dtype": "bfloat16", "readout": {"float32_noise_nats": None}})
+    assert "out of memory" in w({"main_dtype": "bfloat16", "readout": {"float32_noise_nats": {"error": "out of memory in float32"}}})
+    assert "+2.000" in w({"main_dtype": "bfloat16", "readout": {"float32_noise_nats": {"contrast_mean_by_line": {"A": 2.0, "B": -2.0}}}})

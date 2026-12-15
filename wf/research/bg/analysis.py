@@ -602,8 +602,9 @@ def boundary_distances() -> dict:
 
 def analyse_model(cal_recs: list[dict], eval_recs: list[dict], g: dict, tag: str, n_boot: int = N_BOOT,
                   describe: bool = True, noise: dict | None = None) -> dict:
-    """`noise`: the model's float32 comparison from the start gate, if the main ran in bf16. Its mean contrast error, on
-    the calibrated probability scale at its steepest, is the noise floor; above half the margin no "no effect" is read."""
+    """`noise`: the model's float32 comparison from the start gate, if the main ran in bf16. The largest of its mean
+    errors (line naming the object, line naming another, their difference), on the calibrated probability scale at its
+    steepest, is the noise floor; above half the margin no "no effect" is read."""
     cal, M = C.matrix(cal_recs, "calibration"), C.matrix(eval_recs, "evaluation")
     items = {t["id"]: t for t in B.items_for("evaluation")}
     its = [items[r["item"]] for r in sorted(eval_recs, key=lambda r: r["item"])]
@@ -618,7 +619,7 @@ def analyse_model(cal_recs: list[dict], eval_recs: list[dict], g: dict, tag: str
     boot = {k: _ci(float(v.mean()), float(draws[k].std(ddof=1)), n) for k, v in calib.items()}
     boot["residual_rescaled"] = _ci(rescaled({k: float(v.mean()) for k, v in calib.items()}),
                                     float(draws["residual_rescaled"].std(ddof=1)), n)
-    floor = 0.25 * max((maps[x][0][1] + maps[x][1][1]) / 2 for x in ("S", "O")) * abs((noise or {}).get("contrast_mean", 0.0))
+    floor = 0.25 * max((maps[x][0][1] + maps[x][1][1]) / 2 for x in ("S", "O")) * noise_nats(noise)
     prim = {}
     for k, (words, need) in PRIMARY.items():
         # log-odds carry the test (no map enters); the residual exists only on the probability scale
@@ -711,6 +712,7 @@ def report(out: dict) -> str:
             L += [r["status"], ""]
             continue
         g, a = r["gate"], r["analysis"]
+        L.append(f"- Arithmetic: {r.get('arithmetic', 'not recorded')}.")
         for x, nm in (("S", "state"), ("O", "outcome")):
             L.append(f"- Comprehension without a goal, {nm} question (P plain probability; D, F, G matched cue): " + "; ".join(
                 f"{s} {'pass' if v['pass'] else 'FAIL'} ({v['share_of_exact']:.2f} of exact)" for s, v in g["questions"][x]["steps"].items())
@@ -737,9 +739,9 @@ def report(out: dict) -> str:
               + "; ".join(f"{k.replace('poster', 'matched cue').replace('_', ', ')}: {v}" for k, v in rd["which_line"].items()) + ".", "",
               f"**Goal effect located in:** {', '.join(rd['goal_effect_located_in'])}"
               + (f" (not assessable: {', '.join(rd['location_not_assessable'])})" if rd["location_not_assessable"] else "") + ".", ""]
-        for x, nm in (("S", "state"), ("O", "outcome")):
+        for x, nm in (("S", "state question (secondary)"), ("O", "outcome question (description only, not to be cited as a reading)")):
             v = a["line_parts_by_exact_level"][x]
-            L += [f"**Line parts by the exact answer, {nm} question (secondary):** " + (v if isinstance(v, str) else "; ".join(
+            L += [f"**Line parts by the exact answer, {nm}:** " + (v if isinstance(v, str) else "; ".join(
                 f"{k.replace('poster', 'matched cue').replace('|', ', ')}: {v[k]['reading']}" for k in v if "|" in k)) + ".", ""]
         dz = a["decisions"]["calibrated|balanced"]
         L += [f"Choice changes at the same exact posterior, goal minus matched cue: "
@@ -752,6 +754,30 @@ def report(out: dict) -> str:
               f"are declined when the goal names another object, minus the unset line: "
               f"{_f(dz['feasible_actions']['goal|s1']['extra_declined_other_minus_unset'])}.", ""]
     return "\n".join(L) + "\n"
+
+
+def noise_nats(noise: dict | None) -> float:
+    """Largest mean error of a contrast the tests use: own line, other line (each minus the unset line), and their
+    difference. 0 where no comparison exists; the report then says so (arithmetic_words)."""
+    if not noise or "contrast_mean_by_line" not in noise:
+        return 0.0
+    a, b = noise["contrast_mean_by_line"]["A"], noise["contrast_mean_by_line"]["B"]
+    return max(abs(a), abs(b), abs(a - b))
+
+
+def arithmetic_words(start_gate: Path) -> str:
+    if not start_gate.exists():
+        return "not recorded"
+    s = json.loads(start_gate.read_text())
+    if s.get("main_dtype") == "float32":
+        return "float32 throughout"
+    n = s["readout"].get("float32_noise_nats")
+    if n and "contrast_mean_by_line" in n:
+        e = n["contrast_mean_by_line"]
+        return (f"bf16 body, float32 answer logits; compared with float32 on one item: mean error {e['A']:+.3f} nats for the "
+                f"line naming the object, {e['B']:+.3f} for the line naming another")
+    why = f" ({n['error']})" if n and "error" in n else ""
+    return f"bf16 body, float32 answer logits; NOT compared with float32{why}, so \"no effect\" carries no check of arithmetic noise"
 
 
 def noise_of(start_gate: Path) -> dict | None:
@@ -788,7 +814,7 @@ def main(argv=None) -> int:
         elif not (root / "evaluation" / m / "DONE.json").exists():
             out["models"][m] = {"status": "unfinished: evaluation incomplete", "gate": g}
         else:
-            out["models"][m] = {"status": "complete", "gate": g, "analysis": analyse_model(
+            out["models"][m] = {"status": "complete", "gate": g, "arithmetic": arithmetic_words(sp), "analysis": analyse_model(
                 C.load_done(root, "calibration", m), C.load_done(root, "evaluation", m), g, m, noise=noise_of(sp))}
     un = [m for m, r in out["models"].items() if r["status"].startswith("unfinished")]
     if un and not a.final:

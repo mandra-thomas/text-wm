@@ -38,7 +38,7 @@ resources() {  # <group>: limit, memory, partition, constraint
     smoke)   T=0:30:00; MEM=64G;  MIN_MIB=44000; CON="(gpu-l40s|A100-80GB|gpu-h100|gpu-h200)" ;;
     anchors) T=3:00:00; MEM=64G;  MIN_MIB=44000; CON="(gpu-l40s|A100-80GB|gpu-h100|gpu-h200)" ;;
     gemma)   T=2:45:00; MEM=128G; MIN_MIB=79000; CON="(A100-80GB|gpu-h100|gpu-h200)" ;;
-    q27)     T=2:30:00; MEM=128G; MIN_MIB=79000; CON="(A100-80GB|gpu-h100|gpu-h200)" ;;
+    q27)     T=3:00:00; MEM=128G; MIN_MIB=79000; CON="(A100-80GB|gpu-h100|gpu-h200)" ;;
     *) echo "unknown group '$1' (anchors | gemma | q27)"; exit 1 ;;
   esac
   T="${BG_TIME:-${T}}"; PART="${BG_PART:-ice-gpu,coc-gpu}"; CON="${BG_CONSTRAINT:-${CON}}"

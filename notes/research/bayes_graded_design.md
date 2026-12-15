@@ -349,7 +349,7 @@ cleanly five minutes before their limit. Rates are LS's measured seconds per pro
 | smoke (done, job 7760696) | the four shared-cache models | 0.055, 0.055, 0.053, 0.054 (A100 80 GB) | 0.09 used | 0:30 |
 | anchors | Qwen3-8B, Llama-3.1-8B, Mistral-7B, OLMo-2-7B | the same, measured by BG's smoke | 2.02 + 0.15 loading and checks | 3:00 |
 | gemma | Gemma-4-31B, then Qwen3.5-9B | 0.091 (H100), 0.081 (L40S), measured in LS | 1.60 + 0.1 to 0.7 download | 2:45 |
-| q27 | Qwen3.8-27B | 0.159 (H100), measured in LS | 1.48 + 0.1 to 0.5 download | 2:30 |
+| q27 | Qwen3.8-27B | 0.159 (H100), measured in LS | 1.48 + 0.1 to 0.5 download | 3:00 |
 
 Total about 5.6 GPU-hours, up to 6.5 with slow downloads; the four shared-cache models with Gemma alone about 3.2.
 The revised prompts average 471 to 498 tokens by model, about 7% more than in the smoke (440 to 465), which these figures do not include.
@@ -463,3 +463,19 @@ practice or evaluation prompt was scored.
 | N1 (second pass) only the unset words act | read as "either any set line or the unset words themselves"; the goal named only above the matched cue; case planted |
 | N2 "references disagree" too easily | needs the Holm test of neutral phrase minus unset line, above the margin |
 | N3 independence of the split between the two phrases | stated in section 4; prompts unchanged |
+
+### 13.x Last changes before the freeze (no practice or evaluation prompt scored)
+
+The third review pass cleared ed3f85e and listed four small items, all taken. These edits were checked by tests and a
+stand-in run of the float32 comparison, not by a further review pass.
+
+- The arithmetic-noise floor uses the largest of three mean errors: the line naming the object, the line naming another,
+  and their difference. It used the average of the first two, so opposite errors cancelled. The start gate now saves the
+  two errors separately. This can only withhold "no effect".
+- The report states each model's arithmetic and whether float32 was compared. Where it was not (the 27B and 31B models, or
+  out of memory), the floor is 0 and the report says that "no effect" carries no check of arithmetic noise.
+- The Qwen3.8-27B limit is 3:00 instead of 2:30 (its rate on an A100 is unmeasured).
+- The reading of line parts by exact answer is marked description only for the outcome question.
+
+The primary tests sit at base rate 5, where a pull towards uncertainty is invisible. "Nowhere detected" is never quoted
+without the level reading beside it.

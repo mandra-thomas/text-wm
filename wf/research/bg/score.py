@@ -137,15 +137,18 @@ def fp32_check(tok: Any, spec: Spec, model: Any, cands: tuple[int, int], it: dic
         res[pt.key] = readout(head(ids)[0], cands, len(ids))
     sec = (time.time() - t0) / len(res)
     err = {c: content(res, c) - content(saved, c) for c in sorted({k.rsplit("|", 1)[0] for k in res})}
-    con = []
+    con: list[float] = []
+    by: dict[str, list[float]] = {"A": [], "B": []}
     for c, v in err.items():
         p = B.parse(c)
         u = B.cell(p.kind, p.r, p.q, p.chan, "U", p.hist, p.ques)
         if p.chan == "poster" and p.cue in "AB" and u in err:
             con.append(v - err[u])
+            by[p.cue].append(v - err[u])
     rms = lambda d: math.sqrt(sum(x * x for x in d) / len(d))  # noqa: E731
     return {"n_cells": len(err), "max_abs": max(map(abs, err.values())), "rms": rms(list(err.values())),
             "n_contrasts": len(con), "contrast_rms": rms(con), "contrast_mean": sum(con) / len(con),
+            "contrast_mean_by_line": {k: sum(v) / len(v) for k, v in by.items()},      # never averaged: opposite errors cancel
             "float32_seconds_per_prompt": sec}
 
 
