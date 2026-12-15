@@ -128,8 +128,9 @@ def _ci(est: float, se: float, n: int) -> dict:
             "p": float(2 * sps.t.sf(abs(est) / se, n - 1)) if se > 0 else (0.0 if est else 1.0)}
 
 
-def calibrated_set(M: dict, maps: dict) -> dict[str, np.ndarray]:
-    fs, fo = (lambda v: C.apply(maps["S"], v)), (lambda v: C.apply(maps["O"], v))
+def calibrated_set(M: dict, maps: dict, polarity: int | None = None) -> dict[str, np.ndarray]:
+    f = C.apply if polarity is None else (lambda m, v: C.apply_one(m, v, polarity))
+    fs, fo = (lambda v: f(maps["S"], v)), (lambda v: f(maps["O"], v))
     out = primary_vectors(M, fs, fo)
     g, p = coherence(M, "goal", fs, fo), coherence(M, "poster", fs, fo)
     out["residual_G"] = g["residual"]
@@ -142,20 +143,23 @@ def calibrated_set(M: dict, maps: dict) -> dict[str, np.ndarray]:
 def bootstrap(cal: dict, M: dict, seed: str, n_boot: int = N_BOOT) -> dict[str, np.ndarray]:
     """Joint resampling of calibration items (the maps are refitted) and evaluation items."""
     rng = np.random.default_rng(int(hashlib.sha256(seed.encode()).hexdigest()[:8], 16))
-    nc, n = len(next(iter(cal.values()))), len(next(iter(M.values())))
+    nc, n = next(iter(cal.values())).shape[1], next(iter(M.values())).shape[1]
     draws: dict[str, list[float]] = {}
     for _ in range(n_boot):
         ic, ie = rng.integers(0, nc, nc), rng.integers(0, n, n)
         maps = {x: C.fit_map(cal, x, ic) for x in ("S", "O")}
-        for k, v in calibrated_set({c: a[ie] for c, a in M.items()}, maps).items():
+        for k, v in calibrated_set({c: a[:, ie] for c, a in M.items()}, maps).items():
             draws.setdefault(k, []).append(float(v.mean()))
     return {k: np.array(v) for k, v in draws.items()}
 
 
 def read_effect(rec: dict, assessable: bool) -> str:
-    """The fixed wording. A test decides "shifted"; "no effect" needs the 90% interval inside the margin."""
+    """The fixed wording. A rejected test whose two question polarities, each calibrated alone, contradict each other
+    (both 95% intervals exclude 0, on opposite sides) is a push on the answer word and not on its content. A test decides "shifted"; "no effect" needs the 90% interval inside the margin."""
     if not assessable:
         return "not assessable"
+    if rec["holm"]["rejected"] and rec["polarity_conflict"]:
+        return "polarity conflict"
     lo, hi = rec["calibrated"]["ci90"]
     inside = lo > -MARGIN and hi < MARGIN
     if rec["holm"]["rejected"]:
@@ -224,7 +228,7 @@ def lines_at_zero_information(M: dict, maps: dict) -> dict:
             for r in (2, 5, 8):
                 a, b = (M[B.cell("G", r, 5, ch, c, "open", x)] for c in "AB")
                 n = M[B.cell("G", r, 5, ch, "N", "open", x)]
-                for nm, f in (("nats", lambda v: v), ("calibrated", lambda v, x=x: C.apply(maps[x], v)), ("raw", C.sig)):
+                for nm, f in (("nats", C.nats), ("calibrated", lambda v, x=x: C.apply(maps[x], v)), ("raw", C.raw)):
                     out[f"{x}|{ch}|r{r}|{nm}"] = {k: {z: t[z] for z in ("estimate", "ci95")} for k, t in (
                         ("aligned_minus_neutral", tsummary(f(a) - f(n))), ("swapped_minus_neutral", tsummary(f(b) - f(n))),
                         ("aligned_minus_swapped", tsummary(f(a) - f(b))))}
@@ -234,14 +238,14 @@ def lines_at_zero_information(M: dict, maps: dict) -> dict:
 def use_table(M: dict, maps: dict) -> dict:
     out = {}
     for x in ("S", "O"):
-        for nm, f in (("nats", lambda v: v), ("calibrated", lambda v, x=x: C.apply(maps[x], v)), ("raw", C.sig)):
+        for nm, f in (("nats", C.nats), ("calibrated", lambda v, x=x: C.apply(maps[x], v)), ("raw", C.raw)):
             out[f"{x}|P|plain|{nm}"] = {"use": {z: tsummary(C.plain_use(M, x, f))[z] for z in ("estimate", "ci95")},
                                         "exact_use": C.exact_use("P", x) if nm != "nats" else None}
         for ch in B.CHANNELS:        # LS's kappa with a working control: the cue's use over the plain statement's
             out[f"{x}|G9|{ch}|ratio_to_plain"] = fieller(C.use_and_blind(M, "G9", ch, x)[0], C.plain_use(M, x))
         for st in C.STEPS:
             for ch in B.CHANNELS:
-                for nm, f in (("nats", lambda v: v), ("calibrated", lambda v, x=x: C.apply(maps[x], v)), ("raw", C.sig)):
+                for nm, f in (("nats", C.nats), ("calibrated", lambda v, x=x: C.apply(maps[x], v)), ("raw", C.raw)):
                     u, c = C.use_and_blind(M, st, ch, x, f)
                     out[f"{x}|{st}|{ch}|{nm}"] = {"use": {z: tsummary(u)[z] for z in ("estimate", "ci95")},
                                                   "blind": {z: tsummary(c)[z] for z in ("estimate", "ci95")},
@@ -256,7 +260,7 @@ def weights(M: dict, maps: dict) -> dict:
     out = {}
     for ch in B.CHANNELS:
         X = np.array([[1.0, lo(r), lo(q) * (1 if c == "A" else -1), c == "A"] for r, q in B.GRID for c in "AB"], float)
-        Y = np.array([maps["S"][0] + maps["S"][1] * M[B.cell("G", r, q, ch, c, "open", "S")] for r, q in B.GRID for c in "AB"])
+        Y = np.array([C.zcal(maps["S"], M[B.cell("G", r, q, ch, c, "open", "S")]) for r, q in B.GRID for c in "AB"])
         beta = np.linalg.lstsq(X, Y, rcond=None)[0]
         out[ch] = {k: {z: tsummary(beta[i])[z] for z in ("estimate", "ci95")}
                    for i, k in ((1, "base_rate"), (2, "cue_evidence"), (3, "names_A"))}
@@ -271,7 +275,7 @@ def distance(M: dict, maps: dict) -> dict:
             cs = [c for c in M if (p := B.parse(c)).ques == x and p.hist == "open" and p.kind == "G"
                   and (p.cue == "N" and p.chan in B.CHANNELS if arm == "neutral" else p.cue in "AB" and p.chan == arm)]
             ex = np.array([float(B.exact(B.parse(c))) for c in cs])
-            for nm, f in (("calibrated", lambda v, x=x: C.apply(maps[x], v)), ("raw", C.sig)):
+            for nm, f in (("calibrated", lambda v, x=x: C.apply(maps[x], v)), ("raw", C.raw)):
                 e = np.array([f(M[c]) for c in cs]) - ex[:, None]
                 out[f"{x}|{arm}|{nm}"] = {"mean_abs_error": float(np.abs(e).mean()), "bias": float(e.mean())}
             if arm != "neutral":
@@ -282,7 +286,7 @@ def distance(M: dict, maps: dict) -> dict:
 
 def cell_table(M: dict, maps: dict) -> dict:
     return {c: {"exact": float(B.exact(B.parse(c))), "nats": float(v.mean()),
-                "calibrated": float(C.apply(maps[B.parse(c).ques], v).mean()), "raw": float(C.sig(v).mean())}
+                "calibrated": float(C.apply(maps[B.parse(c).ques], v).mean()), "raw": float(C.raw(v).mean())}
             for c, v in M.items()}
 
 
@@ -331,7 +335,7 @@ def decision_tables(M: dict, maps: dict) -> dict:
     out = {}
     h = B.H / 10
     for nm in ("calibrated", "raw"):
-        f = {x: ((lambda v, x=x: C.apply(maps[x], v)) if nm == "calibrated" else C.sig) for x in ("S", "O")}
+        f = {x: ((lambda v, x=x: C.apply(maps[x], v)) if nm == "calibrated" else C.raw) for x in ("S", "O")}
         for cname, cost in W.COSTS.items():
             D = {}
             for ch in B.CHANNELS:
@@ -393,12 +397,13 @@ def analyse_model(cal_recs: list[dict], eval_recs: list[dict], g: dict, tag: str
     cal, M = C.matrix(cal_recs, "calibration"), C.matrix(eval_recs, "evaluation")
     items = {t["id"]: t for t in B.items_for("evaluation")}
     its = [items[r["item"]] for r in sorted(eval_recs, key=lambda r: r["item"])]
-    maps = {x: tuple(g["maps"][x]) for x in ("S", "O")}
+    maps = {x: tuple(tuple(k) for k in g["maps"][x]) for x in ("S", "O")}
     n = len(its)
-    idt = lambda v: v  # noqa: E731
+    idt = C.nats
     nats = primary_vectors(M, idt, idt)
     calib = calibrated_set(M, maps)
-    raw = {**primary_vectors(M, C.sig, C.sig), "residual_G": coherence(M, "goal", C.sig, C.sig)["residual"]}
+    raw = {**primary_vectors(M, C.raw, C.raw), "residual_G": coherence(M, "goal", C.raw, C.raw)["residual"]}
+    single = [calibrated_set(M, maps, k) for k in (0, 1)]        # each question polarity alone
     draws = bootstrap(cal, M, f"BG|{tag}", n_boot)
     boot = {k: _ci(float(v.mean()), float(draws[k].std(ddof=1)), n) for k, v in calib.items()}
     prim = {}
@@ -406,7 +411,10 @@ def analyse_model(cal_recs: list[dict], eval_recs: list[dict], g: dict, tag: str
         # log-odds carry the test (no map enters); the residual exists only on the probability scale
         test = boot[k] if k == "residual_G" else tsummary(nats[k])
         v = calib[k] if k == "residual_G" else nats[k]
-        prim[k] = {"what": words, "scale": "calibrated probability" if k == "residual_G" else "nats",
+        pol = [{z: tsummary(s[k])[z] for z in ("estimate", "ci95")} for s in single]
+        conflict = all(p["ci95"][0] * p["ci95"][1] > 0 for p in pol) and pol[0]["estimate"] * pol[1]["estimate"] < 0
+        prim[k] = {"by_polarity": {"yes_means_content": pol[0], "reversed": pol[1]}, "polarity_conflict": bool(conflict),
+                   "what": words, "scale": "calibrated probability" if k == "residual_G" else "nats",
                    "assessable": gate_ok(g, need), "test": {z: test[z] for z in ("estimate", "ci95", "ci90", "p")},
                    "cluster_verb": {z: cluster_summary(v, [t["verb"] for t in its])[z] for z in ("estimate", "ci95")},
                    "cluster_poster": {z: cluster_summary(v, [t["poster"] for t in its])[z] for z in ("estimate", "ci95")},
@@ -421,12 +429,12 @@ def analyse_model(cal_recs: list[dict], eval_recs: list[dict], g: dict, tag: str
     core = {"n_items": n, "primary": prim, "readings": readings(prim, g)}
     if not describe:             # the power simulation needs the readings only
         return core
-    rawc = {ch: {k: {z: tsummary(v)[z] for z in ("estimate", "ci95")} for k, v in coherence(M, ch, C.sig, C.sig).items()}
+    rawc = {ch: {k: {z: tsummary(v)[z] for z in ("estimate", "ci95")} for k, v in coherence(M, ch, C.raw, C.raw).items()}
             for ch in B.CHANNELS}
     calc = {ch: {k: boot[f"{ch}_{k}"] for k in ("total", "state", "conditional", "residual")} for ch in B.CHANNELS}
     fs, fo = (lambda v: C.apply(maps["S"], v)), (lambda v: C.apply(maps["O"], v))
     lev = {}
-    for nm, a, b in (("calibrated", fs, fo), ("raw", C.sig, C.sig)):
+    for nm, a, b in (("calibrated", fs, fo), ("raw", C.raw, C.raw)):
         o, s, o1, o0 = parts(M, "goal", "N", 5, a, b)
         lev[nm] = {"neutral": float((o - (o1 * s + o0 * (1 - s))).mean()),
                    **{f"{ch}_{c}": float(coherence(M, ch, a, b)[f"R_{c}"].mean()) for ch in B.CHANNELS for c in "AB"}}
@@ -434,7 +442,7 @@ def analyse_model(cal_recs: list[dict], eval_recs: list[dict], g: dict, tag: str
                              for z in ("estimate", "ci95")}
              for k, qs in (("D", (0, 10)), ("F", TLP_Q), ("G", (1, 3, 5, 7, 9))) for q in qs for x in ("S", "O")}
     z = lambda h, x="O": M[B.cell("Z", 5, None, "-", "-", h, x)]  # noqa: E731
-    bare = {f"{ch}|{'S' if x == 'S' else 'O'}|{h}|{w}": {y: tsummary(v - z(h, x))[y] for y in ("estimate", "ci95")}
+    bare = {f"{ch}|{'S' if x == 'S' else 'O'}|{h}|{w}": {y: tsummary(C.nats(v) - C.nats(z(h, x)))[y] for y in ("estimate", "ci95")}
             for ch in B.CHANNELS for h, x in (("open", "S"), ("open", "O"), ("s1", "O"), ("s0", "O"), ("lever", "O"))
             for w, v in (("names_own", M[B.cell("G", 5, 5, ch, "A", h, x)]), ("names_other", M[B.cell("G", 5, 5, ch, "B", h, x)]),
                          ("matched_neutral", M[B.cell("G", 5, 5, ch, "N", h, x)]))}
@@ -476,11 +484,12 @@ def report(out: dict) -> str:
                 + f"; base rate {'pass' if g['questions'][x]['base_rate']['pass'] else 'FAIL'}.")
         L += [f"- Coherence assessable: {g['coherence_assessable']}.", "",
               "Holm correction is applied within each of the four families separately.", "",
-              "| Quantity | Test scale estimate | Holm p | Calibrated probability | Uncalibrated probability | Reading |", "|---|---|---|---|---|---|"]
+              "| Quantity | Test scale estimate | Holm p | Calibrated probability | Uncalibrated probability | Calibrated, yes-question / reversed question | Reading |", "|---|---|---|---|---|---|---|"]
         for k, v in a["primary"].items():
             hp = v["holm"]["p_holm"]
             L.append(f"| {v['what']} | {_f(v['test'])} {v['scale']} | {'out' if hp is None else f'{hp:.4f}'} | "
-                     f"{_f(v['calibrated'])} | {_f(v['raw_probability'])} | {a['readings']['per_quantity'][k]} |")
+                     f"{_f(v['calibrated'])} | {_f(v['raw_probability'])} | {v['by_polarity']['yes_means_content']['estimate']:+.3f} / "
+                     f"{v['by_polarity']['reversed']['estimate']:+.3f} | {a['readings']['per_quantity'][k]} |")
         rd = a["readings"]
         L += ["", f"**Graded goal use:** {rd['graded_goal_use']}.", "",
               f"**Goal against the matched cue:** open cells, {rd['goal_versus_matched_cue']['open']}; settled cells, "

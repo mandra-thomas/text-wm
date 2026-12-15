@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from wf.research.bg import analysis as A, calib as C, synth as Y  # noqa: E402
 
-BASE = Y.Reader(cue=0.6, scale_s=0.7, scale_o=2.0, off_s=0.5, off_o=-1.0)
+BASE = Y.Reader(cue=0.6, scale_s=0.7, scale_o=2.0, off_s=0.5, off_o=-1.0, sens_n=0.56)
 CASES = {
     "rational, two different scales": BASE,
     "rational, curved scale (no straight map is exact)": replace(BASE, bend=0.5),
@@ -20,6 +20,7 @@ CASES = {
     "goal shifts the conditional outcome 0.5": replace(BASE, cond=0.5),
     "goal shifts the outcome answer only 0.5": replace(BASE, resid=0.5),
     "goal shifts the outcome answer only 0.25": replace(BASE, resid=0.25),
+    "goal pushes the word Yes, unequally on the two questions": replace(BASE, push=0.8),
     "only the line naming the other object acts, state 0.5": replace(BASE, other=0.5),
     "only the line naming the other object acts, conditional and lever 0.5": replace(BASE, other_cond=0.5),
     "any mention shifts the state belief 0.5": replace(BASE, mention=0.5),

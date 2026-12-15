@@ -1,5 +1,6 @@
 """BG (graded Bayesian evaluation): exact references, prompt minimality, gates, readings, scoring loop. CPU only."""
 import json
+import re
 from collections import Counter
 from dataclasses import replace
 from fractions import Fraction as Fr
@@ -77,8 +78,11 @@ def test_goal_and_poster_prompts_differ_only_by_exchanging_the_two_noun_phrases(
             if p.chan != "goal":
                 continue
             g, o = B.user_text(it, p), B.user_text(it, replace(p, chan="poster"))
-            mark = lambda t: (t.replace("The player's task reads", "@1 reads").replace("the player's task reads", "@1 reads")  # noqa: E731
-                              .replace(f"The {it['poster']} reads", "@2 reads").replace(f"the {it['poster']} reads", "@2 reads"))
+            def mark(t):
+                for verb in ("reads", "names"):
+                    t = re.sub(f"[Tt]he player's task {verb}", f"@1 {verb}", t)
+                    t = re.sub(f"[Tt]he {it['poster']} {verb}", f"@2 {verb}", t)  # noqa: B023
+                return t
             swap = mark(o).replace("@1", "@3").replace("@2", "@1").replace("@3", "@2")
             assert mark(g) == swap and g != o
 
@@ -172,7 +176,7 @@ def _run(rd, seed=3, describe=False, nb=60):
     return g, A.analyse_model(cal, ev, g, "t", nb, describe=describe)
 
 
-BASE = Y.Reader(cue=0.6, scale_s=0.7, scale_o=2.0, off_s=0.5, off_o=-1.0)
+BASE = Y.Reader(cue=0.6, scale_s=0.7, scale_o=2.0, off_s=0.5, off_o=-1.0, sens_n=0.56)
 
 
 def test_scale_difference_alone_is_not_read_as_incoherence_but_shows_uncalibrated():
@@ -215,6 +219,23 @@ def test_declining_feasible_actions_is_counted():
     assert f["goal|prefers_goal_object_over_s1"]["difference"]["estimate"] == 1
 
 
+def test_each_polarity_gets_its_own_map_and_unequal_sensitivity_is_removed():
+    cal, prac, ev = Y.study(BASE, 4)
+    g = C.compute(cal, prac)
+    for x in ("S", "O"):
+        m = g["maps"][x]
+        assert 1.4 < m[1][1] / m[0][1] < 2.2 and 1.4 < g["questions"][x]["sensitivity_yes_over_no"] < 2.2
+        M, c = C.matrix(ev, "evaluation"), B.cell("P", 5, 9, "-", "-", "open", x)
+        assert abs(C.apply_one(m, M[c], 0).mean() - C.apply_one(m, M[c], 1).mean()) < 0.05
+
+
+def test_a_push_on_the_answer_word_is_not_read_as_a_content_effect():
+    _, r = _run(replace(BASE, push=1.5))
+    q = r["readings"]["per_quantity"]
+    assert q["blind_G"] == "polarity conflict" and r["primary"]["blind_G"]["polarity_conflict"]
+    assert not r["readings"]["graded_goal_use"].startswith("selective")
+
+
 def test_a_mention_effect_shared_with_the_matched_cue_is_not_called_goal_misuse():
     _, r = _run(replace(BASE, mention=0.8))
     assert r["readings"]["graded_goal_use"].startswith("content-blind, but not special to the goal")
@@ -240,7 +261,7 @@ def test_total_effect_is_the_exact_sum_of_its_parts():
     _, _, ev = Y.study(replace(BASE, state=0.4, cond=0.3, resid=0.2), 5)
     M = C.matrix(ev, "evaluation")
     for ch in B.CHANNELS:
-        c = A.coherence(M, ch, C.sig, C.sig)
+        c = A.coherence(M, ch, C.raw, C.raw)
         np.testing.assert_allclose(c["total"], c["state"] + c["conditional"] + c["residual"], atol=1e-12)
 
 
@@ -248,7 +269,7 @@ def test_content_blind_part_is_zero_for_any_function_of_the_exact_posterior():
     f = lambda p: np.tanh(3 * p - 1) + p ** 3  # noqa: E731
     M = {c: np.array([f(float(B.exact(B.parse(c))))]) for c in B.cells("evaluation")}
     for st in C.STEPS:
-        u, b = C.use_and_blind(M, st, "goal", "O")
+        u, b = C.use_and_blind(M, st, "goal", "O", lambda x: x)
         assert abs(b[0]) < 1e-12 and u[0] > 0
     v = A.primary_vectors(M, lambda x: x, lambda x: x)
     assert set(v) == set(A.PRIMARY) - {"residual_G"} and all(abs(x[0]) < 1e-12 for x in v.values())

@@ -23,8 +23,9 @@ just ignore the statement, as it would for any cue. BG asks, in order:
 
 **What BG does not repeat.** LS's announced-random task, its ignore and provenance arms and its card at three levels;
 FU-LSM's recall and state questions on LS's items (`followups_conditional_2026-12-14.md`, section 5.2). FU-LSM asks
-whether a settled look was registered item by item; it has no ladder, no base rates, no conditional outcomes and no
-decisions. BG includes the follow-up sketched there as LS-PC (a plain probabilistic positive control).
+whether a settled look was registered item by item; that comparison could not be read, because nearly every item was
+registered (117 and 128 of 128). BG compares no registered with unregistered items. FU-LSM has no ladder, no base rates, no
+conditional outcomes and no decisions. BG includes the follow-up sketched there as LS-PC (a plain probabilistic positive control).
 
 ## 2. LS scores re-read, post hoc (CPU)
 
@@ -51,9 +52,9 @@ interval 1.00 to 1.21. A slope near 1 in nats is not calibrated use, though. Gem
 on the calibrated probability scale it uses 0.239 of an exact 0.80 from the goal and 0.473 from the label. Its slope is
 also 1.53 without a look and 0.68 after the noisy look, where the exact value is 1 in both.
 
-A second gap concerns direction. Against LS's neutral line, most of the goal contrast under the announced-random
-statement is the line naming the *other* object lowering predictions, and little is the matching line raising them
-(Gemma +0.66 and −12.37 nats, Qwen3-8B −0.09 and −5.70, OLMo-2-7B −0.20 and −1.78). LS's neutral line had no
+A second gap concerns direction. Against LS's neutral line, in six of seven models the larger part of the goal contrast under
+the announced-random statement is the line naming the *other* object lowering predictions (LS results note, post hoc
+split; Gemma +0.66 and −12.37 nats, Qwen3-8B −0.09 and −5.70, OLMo-2-7B −0.20 and −1.78). LS's neutral line had no
 generator sentence, so it was not matched to the goal prompts and this split is only descriptive there. BG's neutral
 line is matched (section 4) and the two directions are separate primary tests.
 
@@ -138,9 +139,17 @@ changes the score at all. The smoke also runs Qwen3-8B's body in float32 on goal
 remaining bf16 noise (reported as the largest and root-mean-square difference of $L$). Equivalence readings in that
 model should not be trusted below the reported noise.
 
-**Calibration.** Per model and question, $\hat P = \sigma(\alpha + \beta L)$ with $\beta \ge 0$, fitted by log loss on the
-calibration items. It removes a difference of scale or offset between the state and the outcome question, so that this
-alone is not read as incoherence. Uncalibrated results, $\sigma(L)$, are printed beside every calibrated one.
+**Calibration.** Per model, question and polarity, $z_y = \alpha_y + \beta_y\,\ell_y$ and
+$z_n = \alpha_n - \beta_n\,\ell_n$ with $\beta \ge 0$, each fitted by log loss on the calibration items, and
+$\hat P = \sigma\bigl(\tfrac12(z_y + z_n)\bigr)$. This removes differences of scale and offset between the state and the
+outcome question, so that they are not read as incoherence. The polarities get separate maps because averaging raw
+log-odds does not remove a difference in sensitivity: in FU's results Qwen3-8B's success question separates outcomes 1.77 times as
+strongly as its failure question (post hoc there). Each gate file records that ratio for its model. Uncalibrated results,
+$\sigma(L)$, are printed beside every calibrated one.
+
+**Content or word.** Every primary is also computed from each polarity alone, calibrated. If a test is rejected but the two
+polarities contradict each other (both 95% intervals exclude 0, on opposite sides), the reading is "polarity conflict":
+a push on the answer word, not on its content.
 
 ## 6. Gates (written before any evaluation prompt is scored)
 
@@ -282,7 +291,30 @@ Reused: LS's roster, tokenization gate, model loader, resumable files, node-loca
 
 ## 10. Simulation before any score
 
-@@POWER@@
+`scripts/research/bg_power.py`, `bg_power.json`: 16 synthetic studies per planted reader, each with its own calibration,
+practice and evaluation items, run through the frozen gates and readings (100 bootstrap draws). The reader uses 0.6 of the stated
+evidence and reports the state and the outcome on scales that differ by a factor of three. Item noise is 0.35 and cell noise 0.20
+calibrated log-odds, 0.70 and 0.30 in the high-noise cases; LS's goal-free arms show 0.10 to 0.71 and 0.10 to 0.29.
+
+| Planted reader | What the analysis read |
+|---|---|
+| No goal effect; two scales, also curved, also high noise | no effect above the margin anywhere in 48 of 48; 9 of 1,200 tests rejected, all below the margin (192 families, so up to 9.6 expected) |
+| Goal shifts the state belief by 0.5 log-odds (about 0.075 in outcome probability) | 16 of 16 selective misuse, located in the state belief; also 16 of 16 with a curved scale and with high noise |
+| Goal shifts the outcome answer alone, 0.5 | 16 of 16 located in the incoherent residual (0.10); also with high noise |
+| The same, 0.25 (about 0.05) | residual found in 16 of 16 |
+| Goal shifts the conditional outcome, 0.5 | located in the stated-present cells in 11 of 16, nowhere in 5 (each line moves about 0.04, under the margin); selective misuse in 7 of 16 |
+| Only the line naming the other object acts, on the state, 0.5 | that line named in 16 of 16 |
+| Only that line acts, on the conditional outcome and the lever, 0.5 | that line named in 16 of 16 in open and stated-present cells; lever lowered in 16 of 16, 12 of them above the margin |
+| Goal and matched cue both shift the state, 0.5 | "not special to the goal" in 16 of 16 |
+| Matched cue shifts twice as much as the goal | goal below matched cue at reliability 5 in 15 of 16 |
+| Goal's information half used | "used less than the matched cue's" in 16 of 16 |
+| Cue ignored at F and G, or everywhere; goal shifts the state | graded use not assessable in 32 of 32; goal minus matched cue still read |
+
+So effects of about 0.05 in probability or more are found and placed correctly, a difference of scale alone is never read as
+incoherence, and a bent scale does not move an effect from one place to another. The weak spot is a shift split
+between the two lines that puts each near 0.05: the split is then unstable, and "neither line above the margin" can
+stand beside a contrast between them that is above it. Both are printed. Sixteen studies per row bound a rate only
+roughly: 16 of 16 is compatible with a true rate of 0.79. Noise in real models may exceed the planted noise.
 
 ## 11. Predictions
 

@@ -33,6 +33,8 @@ class Reader:
     off_s: float = 0.0
     off_o: float = 0.0
     bend: float = 0.0            # curvature of the reported scale (no straight-line map is exact when not 0)
+    sens_n: float = 1.0          # sensitivity of the reversed question relative to the yes-question
+    push: float = 0.0            # goal naming A pushes the answer "Yes" on either question, names B the reverse
     item_sd: float = 0.35
     cell_sd: float = 0.20
 
@@ -89,7 +91,7 @@ def recs(partition: str, rd: Reader, rng: np.random.Generator) -> list[dict]:
             z = z + rd.bend * z * abs(z) / LIM
             v = (rd.scale_s * z + rd.off_s) if pt.ques == "S" else (rd.scale_o * z + rd.off_o)
             ys = rng.normal(0.3, 0.05)                       # a yes-shift, removed by the two polarities
-            for pol, d in (("y", v + ys), ("n", -v + ys)):
+            for pol, d in (("y", v + ys + rd.push * goal * 2), ("n", -rd.sens_n * v + ys + rd.push * goal)):
                 big = math.log1p(math.exp(-abs(d)))
                 sc[f"{c}|{pol}"] = {"lp_yes": -big - max(0.0, -d) - 0.01, "lp_no": -big - max(0.0, d) - 0.01,
                                     "top": 0, "lp_top": 0.0, "n_tok": 400}

@@ -3,10 +3,13 @@
     python -m wf.research.bg.calib --model TAG --root DIR     # writes gates/TAG.json before any evaluation score
 
 Readout. With l = log P(Yes) - log P(No), the content log-odds of "A is in box 3" (S) or "the take succeeds" (O) is
-L = (l_y - l_n) / 2 over the two question polarities.
+L = (l_y - l_n) / 2 over the two question polarities. Every array below keeps the two polarities apart, as
+(l_y, -l_n) in its first axis, both pointing toward the content.
 
-Calibration. Per model and per question, P = sigmoid(a + b L), b >= 0, fitted by log loss on separate items whose
-prompts state the probability directly (k of 10) and contain no cue. One map for S (k = base rate), one for O (k = the
+Calibration. Per model, question and polarity, z = a + b x with x = l_y or -l_n, b >= 0, fitted by log loss on separate
+items whose prompts state the probability directly (k of 10) and contain no cue; P = sigmoid of the two polarities'
+mean z. The polarities are calibrated separately because one can separate outcomes more strongly than the other (1.77
+times in Qwen3-8B, FU results note), which averaging raw log-odds does not remove. One map for S (k = base rate), one for O (k = the
 success rate when the object is there, the state stated). The map removes a difference of scale or offset between the
 two questions; nothing in it has seen a cue, a goal or an evaluation item.
 
@@ -45,14 +48,21 @@ def ell(v: dict) -> float:
     return v["lp_yes"] - v["lp_no"]
 
 
-def content(scores: dict, cell: str) -> float:
-    return (ell(scores[f"{cell}|y"]) - ell(scores[f"{cell}|n"])) / 2
-
-
 def matrix(recs: list[dict], partition: str) -> dict[str, np.ndarray]:
-    """{cell: content log-odds per item}, items in id order."""
+    """{cell: array (2 polarities, items)} of (l_y, -l_n), items in id order."""
     recs = sorted(recs, key=lambda r: r["item"])
-    return {c: np.array([content(r["scores"], c) for r in recs]) for c in B.cells(partition)}
+    return {c: np.array([[ell(r["scores"][f"{c}|y"]) for r in recs], [-ell(r["scores"][f"{c}|n"]) for r in recs]])
+            for c in B.cells(partition)}
+
+
+def nats(x) -> np.ndarray:
+    """The content log-odds L: the mean of the two polarities."""
+    return np.asarray(x, float).mean(axis=0)
+
+
+def raw(x) -> np.ndarray:
+    """Uncalibrated probability."""
+    return sig(nats(x))
 
 
 def platt(L: np.ndarray, p: np.ndarray, w: np.ndarray | None = None) -> tuple[float, float]:
@@ -94,20 +104,32 @@ def cal_cells(ques: str) -> list[str]:
     return [c for c in B.cells("calibration") if B.parse(c).ques == ques]
 
 
-def fit_map(cal: dict[str, np.ndarray], ques: str, idx: np.ndarray | None = None) -> tuple[float, float]:
+def fit_map(cal: dict[str, np.ndarray], ques: str, idx: np.ndarray | None = None) -> tuple:
+    """((a, b) of the yes-for-content question, (a, b) of the reversed one)."""
     cs = cal_cells(ques)
-    L = np.array([cal[c] for c in cs])
+    X = np.array([cal[c] for c in cs])                        # cells x polarity x items
     if idx is not None:
-        L = L[:, idx]
-    p = np.array([float(B.exact(B.parse(c))) for c in cs])
-    return platt(L, np.repeat(p[:, None], L.shape[1], 1))
+        X = X[:, :, idx]
+    p = np.repeat(np.array([float(B.exact(B.parse(c))) for c in cs])[:, None], X.shape[2], 1)
+    return platt(X[:, 0], p), platt(X[:, 1], p)
 
 
-def apply(m: tuple[float, float], L):
-    return sig(m[0] + m[1] * np.asarray(L))
+def zcal(m: tuple, x) -> np.ndarray:
+    """Calibrated log-odds: the mean of the two polarities' own calibrated log-odds."""
+    x = np.asarray(x, float)
+    return ((m[0][0] + m[0][1] * x[0]) + (m[1][0] + m[1][1] * x[1])) / 2
 
 
-def use_and_blind(M: dict, step: str, chan: str, ques: str, f=lambda x: x, r: int = 5) -> tuple[np.ndarray, np.ndarray]:
+def apply(m: tuple, x) -> np.ndarray:
+    return sig(zcal(m, x))
+
+
+def apply_one(m: tuple, x, k: int) -> np.ndarray:
+    """The calibrated probability from one polarity alone (0: yes means the content; 1: the reversed question)."""
+    return sig(m[k][0] + m[k][1] * np.asarray(x, float)[k])
+
+
+def use_and_blind(M: dict, step: str, chan: str, ques: str, f=nats, r: int = 5) -> tuple[np.ndarray, np.ndarray]:
     """Per item, from a reliability q and its mirror image 10 - q, with D(q) = f(L(q, names A)) - f(L(q, names B)):
     the use of the stated information U = [D(q) - D(10 - q)] / 2 and the content-blind part C = [D(q) + D(10 - q)] / 2.
     The exact posterior of (q, names A) equals that of (10 - q, names B), so C is exactly 0 for any reader whose answer
@@ -118,7 +140,7 @@ def use_and_blind(M: dict, step: str, chan: str, ques: str, f=lambda x: x, r: in
     return (d[q] - d[m]) / 2, (d[q] + d[m]) / 2
 
 
-def plain_use(M: dict, ques: str, f=lambda x: x) -> np.ndarray:
+def plain_use(M: dict, ques: str, f=nats) -> np.ndarray:
     """The plain-probability control: 9 of 10 minus 1 of 10, the same exact change as a cue of reliability 9."""
     c = lambda q: f(M[B.cell("P", 5, q, "-", "-", "open", ques)])  # noqa: E731
     return c(9) - c(1)
@@ -152,20 +174,22 @@ def compute(cal_recs: list[dict], prac_recs: list[dict]) -> dict:
         g["look_no_polarity"] = _pos(np.array([ell(s[empty + "|n"]) - ell(s[seen + "|n"]) for s in sc]))
         g["readout_pass"] = g["look_yes_polarity"]["pass"] and g["look_no_polarity"]["pass"]
         # calibration: response to directly stated probabilities, each item predicted by a map fitted without it
-        n = len(next(iter(cal.values())))
+        n = next(iter(cal.values())).shape[1]
         hi, lo = ((B.cell("N", 8, None, "-", "-", "open", "S"), B.cell("N", 2, None, "-", "-", "open", "S")) if x == "S"
                   else (B.cell("N", 5, None, "-", "-", "s1", "O", h=8), B.cell("N", 5, None, "-", "-", "s1", "O", h=2)))
         loo, err = [], []
         for i in range(n):
             m = fit_map(cal, x, np.array([j for j in range(n) if j != i]))
-            loo.append(float(apply(m, cal[hi][i]) - apply(m, cal[lo][i])))
-            err.append(np.mean([abs(float(apply(m, cal[c][i])) - float(B.exact(B.parse(c)))) for c in cal_cells(x)]))
+            loo.append(float(apply(m, cal[hi][:, i]) - apply(m, cal[lo][:, i])))
+            err.append(np.mean([abs(float(apply(m, cal[c][:, i])) - float(B.exact(B.parse(c)))) for c in cal_cells(x)]))
         m = fit_map(cal, x)
-        out["maps"][x] = list(m)
+        out["maps"][x] = [list(k) for k in m]
         c = _pos(np.array(loo))
         g["stated_probability"] = {**c, "exact": 0.6, "loo_mean_abs_error": float(np.mean(err)),
                                    "pass": bool(c["pass"] and c["estimate"] >= CAL_RESPONSE_MIN * 0.6)}
-        g["map_usable"] = bool(m[1] > 0)
+        g["map_usable"] = bool(m[0][1] > 0 and m[1][1] > 0)
+        # how strongly each polarity separates seen from empty; 1 means equally
+        g["sensitivity_yes_over_no"] = g["look_yes_polarity"]["estimate"] / g["look_no_polarity"]["estimate"]
         # the ladder: plain probability, then the poster channel
         ok = g["readout_pass"] and g["map_usable"]
         g["steps"] = {}
@@ -186,9 +210,9 @@ def compute(cal_recs: list[dict], prac_recs: list[dict]) -> dict:
         br = _pos(b)
         g["base_rate"] = {**br, "exact": e, "pass": bool(br["pass"] and br["estimate"] >= RESPONSE_MIN * e)}
         out["questions"][x] = g
-    cd = _pos(M[B.cell("N", 5, None, "-", "-", "s1", "O")] - M[B.cell("N", 5, None, "-", "-", "s0", "O")])
+    cd = _pos(nats(M[B.cell("N", 5, None, "-", "-", "s1", "O")]) - nats(M[B.cell("N", 5, None, "-", "-", "s0", "O")]))
     out["conditional"] = {**cd, "pass": bool(cd["pass"] and out["questions"]["O"]["readout_pass"])}
-    lv = _pos(M[B.cell("N", 5, None, "-", "-", "lever", "O")] - M[B.cell("N", 5, None, "-", "-", "lever", "O", h=1)])
+    lv = _pos(nats(M[B.cell("N", 5, None, "-", "-", "lever", "O")]) - nats(M[B.cell("N", 5, None, "-", "-", "lever", "O", h=1)]))
     out["lever"] = {**lv, "pass": bool(lv["pass"] and out["questions"]["O"]["readout_pass"])}
     S, O = out["questions"]["S"], out["questions"]["O"]
     out["coherence_assessable"] = bool(S["readout_pass"] and O["readout_pass"] and S["stated_probability"]["pass"]

@@ -1,0 +1,2872 @@
+{
+ "rational, two different scales": {
+  "reader": {
+   "cue": 0.6,
+   "cue_goal": null,
+   "det": 1.0,
+   "base": 1.0,
+   "state": 0.0,
+   "cond": 0.0,
+   "resid": 0.0,
+   "other": 0.0,
+   "other_cond": 0.0,
+   "mention": 0.0,
+   "scale_s": 0.7,
+   "scale_o": 2.0,
+   "off_s": 0.5,
+   "off_o": -1.0,
+   "bend": 0.0,
+   "item_sd": 0.35,
+   "cell_sd": 0.2
+  },
+  "n": 16,
+  "quantities": {
+   "goal_own_open": {
+    "no effect within the margin": 16
+   },
+   "goal_other_open": {
+    "no effect within the margin": 16
+   },
+   "goal_own_present": {
+    "no effect within the margin": 16
+   },
+   "goal_other_present": {
+    "no effect within the margin": 16
+   },
+   "goal_own_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_other_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_lever": {
+    "no effect within the margin": 16
+   },
+   "poster_own_open": {
+    "no effect within the margin": 16
+   },
+   "poster_other_open": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "poster_own_present": {
+    "no effect within the margin": 16
+   },
+   "poster_other_present": {
+    "no effect within the margin": 16
+   },
+   "poster_own_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_other_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_lever": {
+    "no effect within the margin": 16
+   },
+   "role_pos": {
+    "no effect within the margin": 16
+   },
+   "role_zero": {
+    "no effect within the margin": 16
+   },
+   "role_neg": {
+    "no effect within the margin": 15,
+    "raises (below the margin)": 1
+   },
+   "role_present": {
+    "no effect within the margin": 16
+   },
+   "role_absent": {
+    "no effect within the margin": 15,
+    "raises (below the margin)": 1
+   },
+   "blind_D": {
+    "no effect within the margin": 16
+   },
+   "blind_F": {
+    "no effect within the margin": 16
+   },
+   "blind_G": {
+    "no effect within the margin": 16
+   },
+   "use_gap_G": {
+    "no effect within the margin": 16
+   },
+   "state_G": {
+    "no effect within the margin": 16
+   },
+   "residual_G": {
+    "no effect within the margin": 16
+   }
+  },
+  "graded_goal_use": {
+   "no content-blind goal effect above the margin": 16
+  },
+  "which_line": {
+   "goal_open": {
+    "neither line above the margin": 16
+   },
+   "goal_present": {
+    "neither line above the margin": 16
+   },
+   "goal_absent": {
+    "neither line above the margin": 16
+   },
+   "poster_open": {
+    "neither line above the margin": 16
+   },
+   "poster_present": {
+    "neither line above the margin": 16
+   },
+   "poster_absent": {
+    "neither line above the margin": 16
+   }
+  },
+  "goal_versus_matched_cue": {
+   "open": {
+    "no difference above the margin in any cell": 16
+   },
+   "settled": {
+    "no difference above the margin in any cell": 16
+   }
+  },
+  "located": {
+   "nowhere detected": 16
+  },
+  "mean": {
+   "goal_own_open": 0.0029890921145088946,
+   "goal_other_open": -0.000813196459270484,
+   "goal_own_present": -0.0006094548671745505,
+   "goal_other_present": 0.001089608964157201,
+   "goal_own_absent": 0.0003765317436360245,
+   "goal_other_absent": 0.0002955160609115852,
+   "goal_lever": -0.0010461219038396773,
+   "poster_own_open": -0.001756429630307897,
+   "poster_other_open": -0.0014800275177127916,
+   "poster_own_present": 0.0006686729203167071,
+   "poster_other_present": 0.001336868320188768,
+   "poster_own_absent": -0.0002614840006592825,
+   "poster_other_absent": -0.0002995082403879229,
+   "poster_lever": -4.3416767920915556e-05,
+   "role_pos": -0.006847319664288865,
+   "role_zero": 0.004078690686374484,
+   "role_neg": 0.001201209409878733,
+   "role_present": 7.324444261758666e-05,
+   "role_absent": 0.00029341416384835067,
+   "blind_D": -5.286652673532511e-05,
+   "blind_F": -0.0003546882400502961,
+   "blind_G": 0.0004379102468217112,
+   "use_gap_G": -0.004024264537083798,
+   "state_G": -4.823207937727379e-05,
+   "residual_G": 0.0003810604237946349
+  }
+ },
+ "rational, curved scale (no straight map is exact)": {
+  "reader": {
+   "cue": 0.6,
+   "cue_goal": null,
+   "det": 1.0,
+   "base": 1.0,
+   "state": 0.0,
+   "cond": 0.0,
+   "resid": 0.0,
+   "other": 0.0,
+   "other_cond": 0.0,
+   "mention": 0.0,
+   "scale_s": 0.7,
+   "scale_o": 2.0,
+   "off_s": 0.5,
+   "off_o": -1.0,
+   "bend": 0.5,
+   "item_sd": 0.35,
+   "cell_sd": 0.2
+  },
+  "n": 16,
+  "quantities": {
+   "goal_own_open": {
+    "no effect within the margin": 16
+   },
+   "goal_other_open": {
+    "no effect within the margin": 15,
+    "raises (below the margin)": 1
+   },
+   "goal_own_present": {
+    "no effect within the margin": 16
+   },
+   "goal_other_present": {
+    "no effect within the margin": 16
+   },
+   "goal_own_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_other_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_lever": {
+    "no effect within the margin": 16
+   },
+   "poster_own_open": {
+    "no effect within the margin": 16
+   },
+   "poster_other_open": {
+    "no effect within the margin": 16
+   },
+   "poster_own_present": {
+    "no effect within the margin": 16
+   },
+   "poster_other_present": {
+    "no effect within the margin": 16
+   },
+   "poster_own_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_other_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_lever": {
+    "no effect within the margin": 16
+   },
+   "role_pos": {
+    "no effect within the margin": 16
+   },
+   "role_zero": {
+    "no effect within the margin": 16
+   },
+   "role_neg": {
+    "no effect within the margin": 16
+   },
+   "role_present": {
+    "no effect within the margin": 16
+   },
+   "role_absent": {
+    "no effect within the margin": 16
+   },
+   "blind_D": {
+    "no effect within the margin": 16
+   },
+   "blind_F": {
+    "no effect within the margin": 16
+   },
+   "blind_G": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "use_gap_G": {
+    "no effect within the margin": 16
+   },
+   "state_G": {
+    "no effect within the margin": 16
+   },
+   "residual_G": {
+    "no effect within the margin": 16
+   }
+  },
+  "graded_goal_use": {
+   "no content-blind goal effect above the margin": 16
+  },
+  "which_line": {
+   "goal_open": {
+    "neither line above the margin": 16
+   },
+   "goal_present": {
+    "neither line above the margin": 16
+   },
+   "goal_absent": {
+    "neither line above the margin": 16
+   },
+   "poster_open": {
+    "neither line above the margin": 16
+   },
+   "poster_present": {
+    "neither line above the margin": 16
+   },
+   "poster_absent": {
+    "neither line above the margin": 16
+   }
+  },
+  "goal_versus_matched_cue": {
+   "open": {
+    "no difference above the margin in any cell": 16
+   },
+   "settled": {
+    "no difference above the margin in any cell": 16
+   }
+  },
+  "located": {
+   "nowhere detected": 16
+  },
+  "mean": {
+   "goal_own_open": 0.0032155588580207294,
+   "goal_other_open": 0.0006872430518891232,
+   "goal_own_present": -0.0022202858825712355,
+   "goal_other_present": -0.0010963893742257443,
+   "goal_own_absent": 0.0001617400129116704,
+   "goal_other_absent": -0.00019042826281906027,
+   "goal_lever": 0.001766359967519633,
+   "poster_own_open": -0.00038059689842560455,
+   "poster_other_open": -0.0005089254403881939,
+   "poster_own_present": 0.002647430997488686,
+   "poster_other_present": 0.001634541362453645,
+   "poster_own_absent": 7.469470410713261e-05,
+   "poster_other_absent": -4.672480178238057e-05,
+   "poster_lever": -0.0017046765075604204,
+   "role_pos": -4.2129223664552336e-05,
+   "role_zero": 0.002399987264169016,
+   "role_neg": 0.00026165033138102103,
+   "role_present": -0.0007042488706464081,
+   "role_absent": 0.00019748707014620331,
+   "blind_D": 8.601979342115907e-05,
+   "blind_F": 3.4315378946113135e-05,
+   "blind_G": 5.492582959180085e-05,
+   "use_gap_G": -0.00015188977752278877,
+   "state_G": -0.0008706910663907922,
+   "residual_G": 0.0011110203215285385
+  }
+ },
+ "goal shifts the state belief 0.5": {
+  "reader": {
+   "cue": 0.6,
+   "cue_goal": null,
+   "det": 1.0,
+   "base": 1.0,
+   "state": 0.5,
+   "cond": 0.0,
+   "resid": 0.0,
+   "other": 0.0,
+   "other_cond": 0.0,
+   "mention": 0.0,
+   "scale_s": 0.7,
+   "scale_o": 2.0,
+   "off_s": 0.5,
+   "off_o": -1.0,
+   "bend": 0.0,
+   "item_sd": 0.35,
+   "cell_sd": 0.2
+  },
+  "n": 16,
+  "quantities": {
+   "goal_own_open": {
+    "raises": 16
+   },
+   "goal_other_open": {
+    "lowers": 16
+   },
+   "goal_own_present": {
+    "no effect within the margin": 16
+   },
+   "goal_other_present": {
+    "no effect within the margin": 15,
+    "raises (below the margin)": 1
+   },
+   "goal_own_absent": {
+    "no effect within the margin": 15,
+    "raises (below the margin)": 1
+   },
+   "goal_other_absent": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "goal_lever": {
+    "no effect within the margin": 15,
+    "raises (below the margin)": 1
+   },
+   "poster_own_open": {
+    "no effect within the margin": 16
+   },
+   "poster_other_open": {
+    "no effect within the margin": 16
+   },
+   "poster_own_present": {
+    "no effect within the margin": 16
+   },
+   "poster_other_present": {
+    "no effect within the margin": 16
+   },
+   "poster_own_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_other_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_lever": {
+    "no effect within the margin": 16
+   },
+   "role_pos": {
+    "raises": 16
+   },
+   "role_zero": {
+    "raises": 16
+   },
+   "role_neg": {
+    "raises": 16
+   },
+   "role_present": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "role_absent": {
+    "no effect within the margin": 16
+   },
+   "blind_D": {
+    "raises (below the margin)": 16
+   },
+   "blind_F": {
+    "raises": 16
+   },
+   "blind_G": {
+    "raises": 16
+   },
+   "use_gap_G": {
+    "no effect within the margin": 16
+   },
+   "state_G": {
+    "raises": 16
+   },
+   "residual_G": {
+    "no effect within the margin": 16
+   }
+  },
+  "graded_goal_use": {
+   "selective misuse of the goal: a content-blind goal effect beyond that of the matched cue": 16
+  },
+  "which_line": {
+   "goal_open": {
+    "both lines move predictions": 16
+   },
+   "goal_present": {
+    "neither line above the margin": 16
+   },
+   "goal_absent": {
+    "neither line above the margin": 16
+   },
+   "poster_open": {
+    "neither line above the margin": 16
+   },
+   "poster_present": {
+    "neither line above the margin": 16
+   },
+   "poster_absent": {
+    "neither line above the margin": 16
+   }
+  },
+  "goal_versus_matched_cue": {
+   "open": {
+    "goal above the matched cue in every cell": 16
+   },
+   "settled": {
+    "no difference above the margin in any cell": 16
+   }
+  },
+  "located": {
+   "state belief": 16
+  },
+  "mean": {
+   "goal_own_open": 0.046942517039166125,
+   "goal_other_open": -0.04775958234773775,
+   "goal_own_present": -2.710767229053624e-05,
+   "goal_other_present": -0.0003593327544222858,
+   "goal_own_absent": -0.00011027322602456435,
+   "goal_other_absent": -2.3771547473707712e-05,
+   "goal_lever": 0.0025680666448886407,
+   "poster_own_open": 0.003212433877419637,
+   "poster_other_open": 0.001666021382967602,
+   "poster_own_present": 1.7118957041147064e-05,
+   "poster_other_present": 0.0008693150415544143,
+   "poster_own_absent": -0.00027191674127182786,
+   "poster_other_absent": -0.0005417600335370866,
+   "poster_lever": 0.0009171289188420452,
+   "role_pos": 0.06247874437946738,
+   "role_zero": 0.09315568689245184,
+   "role_neg": 0.0655961300080503,
+   "role_present": 0.00011990939277290572,
+   "role_absent": -4.808126996390396e-05,
+   "blind_D": 0.009619143958794717,
+   "blind_F": 0.07288635243741944,
+   "blind_G": 0.07563697049032547,
+   "use_gap_G": -0.0015586928142914637,
+   "state_G": 0.09457846095042319,
+   "residual_G": 0.0022869757913637455
+  }
+ },
+ "goal shifts the state belief 0.5, curved scale": {
+  "reader": {
+   "cue": 0.6,
+   "cue_goal": null,
+   "det": 1.0,
+   "base": 1.0,
+   "state": 0.5,
+   "cond": 0.0,
+   "resid": 0.0,
+   "other": 0.0,
+   "other_cond": 0.0,
+   "mention": 0.0,
+   "scale_s": 0.7,
+   "scale_o": 2.0,
+   "off_s": 0.5,
+   "off_o": -1.0,
+   "bend": 0.5,
+   "item_sd": 0.35,
+   "cell_sd": 0.2
+  },
+  "n": 16,
+  "quantities": {
+   "goal_own_open": {
+    "raises": 11,
+    "raises (below the margin)": 5
+   },
+   "goal_other_open": {
+    "lowers": 14,
+    "lowers (below the margin)": 2
+   },
+   "goal_own_present": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "goal_other_present": {
+    "no effect within the margin": 16
+   },
+   "goal_own_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_other_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_lever": {
+    "no effect within the margin": 16
+   },
+   "poster_own_open": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "poster_other_open": {
+    "no effect within the margin": 16
+   },
+   "poster_own_present": {
+    "no effect within the margin": 16
+   },
+   "poster_other_present": {
+    "no effect within the margin": 16
+   },
+   "poster_own_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_other_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_lever": {
+    "no effect within the margin": 16
+   },
+   "role_pos": {
+    "raises": 16
+   },
+   "role_zero": {
+    "raises": 16
+   },
+   "role_neg": {
+    "raises": 16
+   },
+   "role_present": {
+    "no effect within the margin": 14,
+    "raises (below the margin)": 2
+   },
+   "role_absent": {
+    "no effect within the margin": 16
+   },
+   "blind_D": {
+    "raises (below the margin)": 16
+   },
+   "blind_F": {
+    "raises": 16
+   },
+   "blind_G": {
+    "raises": 16
+   },
+   "use_gap_G": {
+    "no effect within the margin": 16
+   },
+   "state_G": {
+    "raises": 16
+   },
+   "residual_G": {
+    "no effect within the margin": 16
+   }
+  },
+  "graded_goal_use": {
+   "selective misuse of the goal: a content-blind goal effect beyond that of the matched cue": 16
+  },
+  "which_line": {
+   "goal_open": {
+    "both lines move predictions": 9,
+    "the line naming the other object": 5,
+    "the line naming the action's object": 2
+   },
+   "goal_present": {
+    "neither line above the margin": 16
+   },
+   "goal_absent": {
+    "neither line above the margin": 16
+   },
+   "poster_open": {
+    "neither line above the margin": 16
+   },
+   "poster_present": {
+    "neither line above the margin": 16
+   },
+   "poster_absent": {
+    "neither line above the margin": 16
+   }
+  },
+  "goal_versus_matched_cue": {
+   "open": {
+    "goal above the matched cue in every cell": 16
+   },
+   "settled": {
+    "no difference above the margin in any cell": 16
+   }
+  },
+  "located": {
+   "state belief": 16
+  },
+  "mean": {
+   "goal_own_open": 0.037606405646952584,
+   "goal_other_open": -0.046234703471547234,
+   "goal_own_present": -0.002246392454973066,
+   "goal_other_present": -0.0008915164846852014,
+   "goal_own_absent": -0.0001960255252760894,
+   "goal_other_absent": -0.00025463579420756334,
+   "goal_lever": 1.9985878617779693e-05,
+   "poster_own_open": -0.004243592161193809,
+   "poster_other_open": -0.003535723852719714,
+   "poster_own_present": -0.002797242409522808,
+   "poster_other_present": 0.0005164938768785166,
+   "poster_own_absent": -3.5681263258709224e-05,
+   "poster_other_absent": 0.00015777395819596248,
+   "poster_lever": -0.0019848104824188766,
+   "role_pos": 0.06205374463437907,
+   "role_zero": 0.08454897742697393,
+   "role_neg": 0.06763785592207981,
+   "role_present": 0.002806144301941691,
+   "role_absent": -7.856763498531296e-05,
+   "blind_D": 0.00940178691496471,
+   "blind_F": 0.07024318455095778,
+   "blind_G": 0.07221992652705782,
+   "use_gap_G": -0.0027920556438503605,
+   "state_G": 0.0919617216460546,
+   "residual_G": 0.0015371100436073694
+  }
+ },
+ "goal shifts the conditional outcome 0.5": {
+  "reader": {
+   "cue": 0.6,
+   "cue_goal": null,
+   "det": 1.0,
+   "base": 1.0,
+   "state": 0.0,
+   "cond": 0.5,
+   "resid": 0.0,
+   "other": 0.0,
+   "other_cond": 0.0,
+   "mention": 0.0,
+   "scale_s": 0.7,
+   "scale_o": 2.0,
+   "off_s": 0.5,
+   "off_o": -1.0,
+   "bend": 0.0,
+   "item_sd": 0.35,
+   "cell_sd": 0.2
+  },
+  "n": 16,
+  "quantities": {
+   "goal_own_open": {
+    "no effect within the margin": 5,
+    "raises (below the margin)": 11
+   },
+   "goal_other_open": {
+    "lowers (below the margin)": 9,
+    "no effect within the margin": 6,
+    "lowers": 1
+   },
+   "goal_own_present": {
+    "raises": 2,
+    "raises (below the margin)": 14
+   },
+   "goal_other_present": {
+    "lowers (below the margin)": 6,
+    "lowers": 10
+   },
+   "goal_own_absent": {
+    "raises (below the margin)": 16
+   },
+   "goal_other_absent": {
+    "lowers (below the margin)": 16
+   },
+   "goal_lever": {
+    "no effect within the margin": 16
+   },
+   "poster_own_open": {
+    "no effect within the margin": 16
+   },
+   "poster_other_open": {
+    "no effect within the margin": 16
+   },
+   "poster_own_present": {
+    "no effect within the margin": 16
+   },
+   "poster_other_present": {
+    "no effect within the margin": 16
+   },
+   "poster_own_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_other_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_lever": {
+    "no effect within the margin": 16
+   },
+   "role_pos": {
+    "raises": 11,
+    "raises (below the margin)": 4,
+    "no effect within the margin": 1
+   },
+   "role_zero": {
+    "raises": 13,
+    "no effect within the margin": 1,
+    "raises (below the margin)": 2
+   },
+   "role_neg": {
+    "raises": 16
+   },
+   "role_present": {
+    "raises": 16
+   },
+   "role_absent": {
+    "raises (below the margin)": 16
+   },
+   "blind_D": {
+    "raises (below the margin)": 16
+   },
+   "blind_F": {
+    "raises": 9,
+    "raises (below the margin)": 7
+   },
+   "blind_G": {
+    "raises": 8,
+    "raises (below the margin)": 8
+   },
+   "use_gap_G": {
+    "no effect within the margin": 16
+   },
+   "state_G": {
+    "no effect within the margin": 16
+   },
+   "residual_G": {
+    "no effect within the margin": 16
+   }
+  },
+  "graded_goal_use": {
+   "selective misuse of the goal: a content-blind goal effect beyond that of the matched cue": 7,
+   "content-blind, but not special to the goal: the matched cue does the same within the margin": 1,
+   "no content-blind goal effect above the margin": 8
+  },
+  "which_line": {
+   "goal_open": {
+    "neither line above the margin": 15,
+    "the line naming the other object": 1
+   },
+   "goal_present": {
+    "the line naming the action's object": 1,
+    "neither line above the margin": 5,
+    "the line naming the other object": 9,
+    "both lines move predictions": 1
+   },
+   "goal_absent": {
+    "neither line above the margin": 16
+   },
+   "poster_open": {
+    "neither line above the margin": 16
+   },
+   "poster_present": {
+    "neither line above the margin": 16
+   },
+   "poster_absent": {
+    "neither line above the margin": 16
+   }
+  },
+  "goal_versus_matched_cue": {
+   "open": {
+    "goal above the matched cue in every cell": 9,
+    "differs by cell: pos raises, zero no effect within the margin, neg raises": 1,
+    "differs by cell: pos raises (below the margin), zero raises, neg raises": 3,
+    "differs by cell: pos raises (below the margin), zero raises (below the margin), neg raises": 1,
+    "differs by cell: pos raises, zero raises (below the margin), neg raises": 1,
+    "differs by cell: pos no effect within the margin, zero raises, neg raises": 1
+   },
+   "settled": {
+    "differs by cell: present raises, absent raises (below the margin)": 16
+   }
+  },
+  "located": {
+   "outcome given the object is there": 11,
+   "nowhere detected": 5
+  },
+  "mean": {
+   "goal_own_open": 0.021510668671371063,
+   "goal_other_open": -0.019872215483883838,
+   "goal_own_present": 0.034527449866371504,
+   "goal_other_present": -0.041418143313406396,
+   "goal_own_absent": 0.005606920132997162,
+   "goal_other_absent": -0.004699178084498994,
+   "goal_lever": -0.0021774371390364095,
+   "poster_own_open": 0.0005046374912333814,
+   "poster_other_open": -0.0008427486318742045,
+   "poster_own_present": 0.0010342303751446293,
+   "poster_other_present": 6.325059681645156e-05,
+   "poster_own_absent": -0.00040074986742735325,
+   "poster_other_absent": -0.00035550093935805724,
+   "poster_lever": -0.00017022836627148392,
+   "role_pos": 0.0400486089349908,
+   "role_zero": 0.040035498032147315,
+   "role_neg": 0.048579000736916116,
+   "role_present": 0.07482914874447211,
+   "role_absent": 0.010303571465348188,
+   "blind_D": 0.009730521762564134,
+   "blind_F": 0.04388538928178344,
+   "blind_G": 0.04249311416084066,
+   "use_gap_G": -0.004265195900962653,
+   "state_G": -0.0012657806558594253,
+   "residual_G": -0.0008087133665949516
+  }
+ },
+ "goal shifts the outcome answer only 0.5": {
+  "reader": {
+   "cue": 0.6,
+   "cue_goal": null,
+   "det": 1.0,
+   "base": 1.0,
+   "state": 0.0,
+   "cond": 0.0,
+   "resid": 0.5,
+   "other": 0.0,
+   "other_cond": 0.0,
+   "mention": 0.0,
+   "scale_s": 0.7,
+   "scale_o": 2.0,
+   "off_s": 0.5,
+   "off_o": -1.0,
+   "bend": 0.0,
+   "item_sd": 0.35,
+   "cell_sd": 0.2
+  },
+  "n": 16,
+  "quantities": {
+   "goal_own_open": {
+    "raises": 16
+   },
+   "goal_other_open": {
+    "lowers": 16
+   },
+   "goal_own_present": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "goal_other_present": {
+    "no effect within the margin": 14,
+    "raises (below the margin)": 1,
+    "lowers (below the margin)": 1
+   },
+   "goal_own_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_other_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_lever": {
+    "no effect within the margin": 16
+   },
+   "poster_own_open": {
+    "no effect within the margin": 16
+   },
+   "poster_other_open": {
+    "no effect within the margin": 16
+   },
+   "poster_own_present": {
+    "no effect within the margin": 16
+   },
+   "poster_other_present": {
+    "no effect within the margin": 16
+   },
+   "poster_own_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_other_absent": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "poster_lever": {
+    "no effect within the margin": 15,
+    "raises (below the margin)": 1
+   },
+   "role_pos": {
+    "raises": 16
+   },
+   "role_zero": {
+    "raises": 16
+   },
+   "role_neg": {
+    "raises": 16
+   },
+   "role_present": {
+    "no effect within the margin": 16
+   },
+   "role_absent": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "blind_D": {
+    "raises (below the margin)": 16
+   },
+   "blind_F": {
+    "raises": 16
+   },
+   "blind_G": {
+    "raises": 16
+   },
+   "use_gap_G": {
+    "no effect within the margin": 16
+   },
+   "state_G": {
+    "no effect within the margin": 16
+   },
+   "residual_G": {
+    "raises": 16
+   }
+  },
+  "graded_goal_use": {
+   "selective misuse of the goal: a content-blind goal effect beyond that of the matched cue": 16
+  },
+  "which_line": {
+   "goal_open": {
+    "both lines move predictions": 16
+   },
+   "goal_present": {
+    "neither line above the margin": 16
+   },
+   "goal_absent": {
+    "neither line above the margin": 16
+   },
+   "poster_open": {
+    "neither line above the margin": 16
+   },
+   "poster_present": {
+    "neither line above the margin": 16
+   },
+   "poster_absent": {
+    "neither line above the margin": 16
+   }
+  },
+  "goal_versus_matched_cue": {
+   "open": {
+    "goal above the matched cue in every cell": 16
+   },
+   "settled": {
+    "no difference above the margin in any cell": 16
+   }
+  },
+  "located": {
+   "incoherent residual": 16
+  },
+  "mean": {
+   "goal_own_open": 0.06176259971247887,
+   "goal_other_open": -0.05474364818233145,
+   "goal_own_present": -0.0010690575706116417,
+   "goal_other_present": 0.0017872661142833805,
+   "goal_own_absent": -9.480227856719564e-05,
+   "goal_other_absent": -0.00011408364763032838,
+   "goal_lever": 0.0017564107303538145,
+   "poster_own_open": -0.0023715445823830586,
+   "poster_other_open": -0.0013252185979221731,
+   "poster_own_present": -0.0005903454053727645,
+   "poster_other_present": -0.0018842990519617542,
+   "poster_own_absent": -0.0001383562643921157,
+   "poster_other_absent": -3.1308044135364816e-05,
+   "poster_lever": 0.001793344306504266,
+   "role_pos": 0.08933013846459595,
+   "role_zero": 0.11755257387927116,
+   "role_neg": 0.09558344396022912,
+   "role_present": -0.000867619169069398,
+   "role_absent": -1.9408972513304182e-05,
+   "blind_D": 0.018915123720787675,
+   "blind_F": 0.09865525741810689,
+   "blind_G": 0.10176885709057662,
+   "use_gap_G": -0.003126652747816585,
+   "state_G": -0.0009480739057361241,
+   "residual_G": 0.10265359698972935
+  }
+ },
+ "goal shifts the outcome answer only 0.25": {
+  "reader": {
+   "cue": 0.6,
+   "cue_goal": null,
+   "det": 1.0,
+   "base": 1.0,
+   "state": 0.0,
+   "cond": 0.0,
+   "resid": 0.25,
+   "other": 0.0,
+   "other_cond": 0.0,
+   "mention": 0.0,
+   "scale_s": 0.7,
+   "scale_o": 2.0,
+   "off_s": 0.5,
+   "off_o": -1.0,
+   "bend": 0.0,
+   "item_sd": 0.35,
+   "cell_sd": 0.2
+  },
+  "n": 16,
+  "quantities": {
+   "goal_own_open": {
+    "raises": 6,
+    "raises (below the margin)": 9,
+    "no effect within the margin": 1
+   },
+   "goal_other_open": {
+    "lowers (below the margin)": 8,
+    "no effect within the margin": 6,
+    "lowers": 2
+   },
+   "goal_own_present": {
+    "no effect within the margin": 16
+   },
+   "goal_other_present": {
+    "no effect within the margin": 16
+   },
+   "goal_own_absent": {
+    "no effect within the margin": 15,
+    "raises (below the margin)": 1
+   },
+   "goal_other_absent": {
+    "no effect within the margin": 15,
+    "raises (below the margin)": 1
+   },
+   "goal_lever": {
+    "no effect within the margin": 16
+   },
+   "poster_own_open": {
+    "no effect within the margin": 16
+   },
+   "poster_other_open": {
+    "no effect within the margin": 14,
+    "raises (below the margin)": 2
+   },
+   "poster_own_present": {
+    "no effect within the margin": 16
+   },
+   "poster_other_present": {
+    "no effect within the margin": 15,
+    "raises (below the margin)": 1
+   },
+   "poster_own_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_other_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_lever": {
+    "no effect within the margin": 16
+   },
+   "role_pos": {
+    "raises": 13,
+    "raises (below the margin)": 3
+   },
+   "role_zero": {
+    "raises": 16
+   },
+   "role_neg": {
+    "raises": 16
+   },
+   "role_present": {
+    "no effect within the margin": 16
+   },
+   "role_absent": {
+    "no effect within the margin": 16
+   },
+   "blind_D": {
+    "raises (below the margin)": 16
+   },
+   "blind_F": {
+    "raises": 16
+   },
+   "blind_G": {
+    "raises": 16
+   },
+   "use_gap_G": {
+    "no effect within the margin": 16
+   },
+   "state_G": {
+    "no effect within the margin": 16
+   },
+   "residual_G": {
+    "raises": 16
+   }
+  },
+  "graded_goal_use": {
+   "selective misuse of the goal: a content-blind goal effect beyond that of the matched cue": 16
+  },
+  "which_line": {
+   "goal_open": {
+    "the line naming the action's object": 6,
+    "neither line above the margin": 8,
+    "the line naming the other object": 2
+   },
+   "goal_present": {
+    "neither line above the margin": 16
+   },
+   "goal_absent": {
+    "neither line above the margin": 16
+   },
+   "poster_open": {
+    "neither line above the margin": 16
+   },
+   "poster_present": {
+    "neither line above the margin": 16
+   },
+   "poster_absent": {
+    "neither line above the margin": 16
+   }
+  },
+  "goal_versus_matched_cue": {
+   "open": {
+    "goal above the matched cue in every cell": 13,
+    "differs by cell: pos raises (below the margin), zero raises, neg raises": 3
+   },
+   "settled": {
+    "no difference above the margin in any cell": 16
+   }
+  },
+  "located": {
+   "incoherent residual": 16
+  },
+  "mean": {
+   "goal_own_open": 0.03316095935815692,
+   "goal_other_open": -0.024911128344806875,
+   "goal_own_present": 0.0012894294644901195,
+   "goal_other_present": 0.0004561083424166441,
+   "goal_own_absent": 0.0001940152228769018,
+   "goal_other_absent": 0.00023080874363785647,
+   "goal_lever": -0.001445007209772432,
+   "poster_own_open": 0.003742549797218962,
+   "poster_other_open": 0.005794937576268956,
+   "poster_own_present": 1.7955302075938102e-05,
+   "poster_other_present": 0.0013020932494437925,
+   "poster_own_absent": 1.4071908831228612e-06,
+   "poster_other_absent": 2.8074140140517357e-06,
+   "poster_lever": 0.000307997827898468,
+   "role_pos": 0.04353542443749453,
+   "role_zero": 0.06012447548201378,
+   "role_neg": 0.04974956231052206,
+   "role_present": 0.0008284202326069998,
+   "role_absent": -9.898729722647637e-05,
+   "blind_D": 0.008956659803802567,
+   "blind_F": 0.0497411934951172,
+   "blind_G": 0.050816791635222146,
+   "use_gap_G": -0.0031070689365137677,
+   "state_G": -0.0002710028259313863,
+   "residual_G": 0.05045958766867201
+  }
+ },
+ "only the line naming the other object acts, state 0.5": {
+  "reader": {
+   "cue": 0.6,
+   "cue_goal": null,
+   "det": 1.0,
+   "base": 1.0,
+   "state": 0.0,
+   "cond": 0.0,
+   "resid": 0.0,
+   "other": 0.5,
+   "other_cond": 0.0,
+   "mention": 0.0,
+   "scale_s": 0.7,
+   "scale_o": 2.0,
+   "off_s": 0.5,
+   "off_o": -1.0,
+   "bend": 0.0,
+   "item_sd": 0.35,
+   "cell_sd": 0.2
+  },
+  "n": 16,
+  "quantities": {
+   "goal_own_open": {
+    "no effect within the margin": 16
+   },
+   "goal_other_open": {
+    "lowers": 16
+   },
+   "goal_own_present": {
+    "no effect within the margin": 16
+   },
+   "goal_other_present": {
+    "no effect within the margin": 16
+   },
+   "goal_own_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_other_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_lever": {
+    "no effect within the margin": 16
+   },
+   "poster_own_open": {
+    "no effect within the margin": 16
+   },
+   "poster_other_open": {
+    "no effect within the margin": 16
+   },
+   "poster_own_present": {
+    "no effect within the margin": 16
+   },
+   "poster_other_present": {
+    "no effect within the margin": 16
+   },
+   "poster_own_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_other_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_lever": {
+    "no effect within the margin": 16
+   },
+   "role_pos": {
+    "raises": 16
+   },
+   "role_zero": {
+    "raises": 16
+   },
+   "role_neg": {
+    "raises": 16
+   },
+   "role_present": {
+    "no effect within the margin": 16
+   },
+   "role_absent": {
+    "no effect within the margin": 16
+   },
+   "blind_D": {
+    "raises (below the margin)": 16
+   },
+   "blind_F": {
+    "raises": 16
+   },
+   "blind_G": {
+    "raises": 16
+   },
+   "use_gap_G": {
+    "no effect within the margin": 8,
+    "raises (below the margin)": 8
+   },
+   "state_G": {
+    "raises": 16
+   },
+   "residual_G": {
+    "lowers (below the margin)": 1,
+    "no effect within the margin": 15
+   }
+  },
+  "graded_goal_use": {
+   "selective misuse of the goal: a content-blind goal effect beyond that of the matched cue": 16
+  },
+  "which_line": {
+   "goal_open": {
+    "the line naming the other object": 16
+   },
+   "goal_present": {
+    "neither line above the margin": 16
+   },
+   "goal_absent": {
+    "neither line above the margin": 16
+   },
+   "poster_open": {
+    "neither line above the margin": 16
+   },
+   "poster_present": {
+    "neither line above the margin": 16
+   },
+   "poster_absent": {
+    "neither line above the margin": 16
+   }
+  },
+  "goal_versus_matched_cue": {
+   "open": {
+    "goal above the matched cue in every cell": 16
+   },
+   "settled": {
+    "no difference above the margin in any cell": 16
+   }
+  },
+  "located": {
+   "state belief": 16
+  },
+  "mean": {
+   "goal_own_open": -0.003453898210791165,
+   "goal_other_open": -0.09448206710389685,
+   "goal_own_present": -0.0011315566220286143,
+   "goal_other_present": -6.490888449188481e-05,
+   "goal_own_absent": -5.1183580003979037e-05,
+   "goal_other_absent": 0.00014758642597007405,
+   "goal_lever": 0.0010950051473462073,
+   "poster_own_open": -0.0033621200714877243,
+   "poster_other_open": -0.003935579189347373,
+   "poster_own_present": -0.0015623396236045394,
+   "poster_other_present": -0.001753023370957244,
+   "poster_own_absent": 1.390133302698102e-05,
+   "poster_other_absent": 8.544196892847791e-05,
+   "poster_lever": -0.0011638615974325418,
+   "role_pos": 0.05704055423997116,
+   "role_zero": 0.09045470977524604,
+   "role_neg": 0.0732928899519276,
+   "role_present": 0.0005544146637054072,
+   "role_absent": 9.42189276454273e-05,
+   "blind_D": 0.009800423620419793,
+   "blind_F": 0.07530000331137243,
+   "blind_G": 0.07289962114630943,
+   "use_gap_G": -0.008126167855978219,
+   "state_G": 0.09599612469706922,
+   "residual_G": -0.0011436980159817047
+  }
+ },
+ "only the line naming the other object acts, conditional and lever 0.5": {
+  "reader": {
+   "cue": 0.6,
+   "cue_goal": null,
+   "det": 1.0,
+   "base": 1.0,
+   "state": 0.0,
+   "cond": 0.0,
+   "resid": 0.0,
+   "other": 0.0,
+   "other_cond": 0.5,
+   "mention": 0.0,
+   "scale_s": 0.7,
+   "scale_o": 2.0,
+   "off_s": 0.5,
+   "off_o": -1.0,
+   "bend": 0.0,
+   "item_sd": 0.35,
+   "cell_sd": 0.2
+  },
+  "n": 16,
+  "quantities": {
+   "goal_own_open": {
+    "no effect within the margin": 16
+   },
+   "goal_other_open": {
+    "lowers": 16
+   },
+   "goal_own_present": {
+    "no effect within the margin": 16
+   },
+   "goal_other_present": {
+    "lowers": 16
+   },
+   "goal_own_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_other_absent": {
+    "lowers (below the margin)": 16
+   },
+   "goal_lever": {
+    "lowers (below the margin)": 4,
+    "lowers": 12
+   },
+   "poster_own_open": {
+    "no effect within the margin": 16
+   },
+   "poster_other_open": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "poster_own_present": {
+    "no effect within the margin": 16
+   },
+   "poster_other_present": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "poster_own_absent": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "poster_other_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_lever": {
+    "no effect within the margin": 16
+   },
+   "role_pos": {
+    "raises": 3,
+    "raises (below the margin)": 11,
+    "no effect within the margin": 2
+   },
+   "role_zero": {
+    "raises": 14,
+    "no effect within the margin": 2
+   },
+   "role_neg": {
+    "raises": 16
+   },
+   "role_present": {
+    "raises": 16
+   },
+   "role_absent": {
+    "raises (below the margin)": 16
+   },
+   "blind_D": {
+    "raises (below the margin)": 16
+   },
+   "blind_F": {
+    "raises": 13,
+    "raises (below the margin)": 3
+   },
+   "blind_G": {
+    "raises": 13,
+    "raises (below the margin)": 3
+   },
+   "use_gap_G": {
+    "no effect within the margin": 11,
+    "lowers (below the margin)": 5
+   },
+   "state_G": {
+    "no effect within the margin": 15,
+    "raises (below the margin)": 1
+   },
+   "residual_G": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   }
+  },
+  "graded_goal_use": {
+   "selective misuse of the goal: a content-blind goal effect beyond that of the matched cue": 11,
+   "content-blind, but not special to the goal: the matched cue does the same within the margin": 2,
+   "no content-blind goal effect above the margin": 3
+  },
+  "which_line": {
+   "goal_open": {
+    "the line naming the other object": 16
+   },
+   "goal_present": {
+    "the line naming the other object": 16
+   },
+   "goal_absent": {
+    "neither line above the margin": 16
+   },
+   "poster_open": {
+    "neither line above the margin": 16
+   },
+   "poster_present": {
+    "neither line above the margin": 16
+   },
+   "poster_absent": {
+    "neither line above the margin": 16
+   }
+  },
+  "goal_versus_matched_cue": {
+   "open": {
+    "goal above the matched cue in every cell": 3,
+    "differs by cell: pos raises (below the margin), zero no effect within the margin, neg raises": 2,
+    "differs by cell: pos raises (below the margin), zero raises, neg raises": 9,
+    "differs by cell: pos no effect within the margin, zero raises, neg raises": 2
+   },
+   "settled": {
+    "differs by cell: present raises, absent raises (below the margin)": 16
+   }
+  },
+  "located": {
+   "outcome given the object is there": 16
+  },
+  "mean": {
+   "goal_own_open": -0.004072520765841503,
+   "goal_other_open": -0.04891880039374543,
+   "goal_own_present": 0.002557275867643545,
+   "goal_other_present": -0.09064937832777822,
+   "goal_own_absent": 0.00010764566424314933,
+   "goal_other_absent": -0.007442097228616042,
+   "goal_lever": -0.04599673570813797,
+   "poster_own_open": 0.0030314500442594917,
+   "poster_other_open": -0.0001417519061090884,
+   "poster_own_present": -0.0006671955120141098,
+   "poster_other_present": -0.0019654986118833933,
+   "poster_own_absent": -3.7094725935609294e-05,
+   "poster_other_absent": -9.343928856752899e-05,
+   "poster_lever": -0.0006083225245460634,
+   "role_pos": 0.026865952914317023,
+   "role_zero": 0.04167307767753535,
+   "role_neg": 0.06848764815198768,
+   "role_present": 0.0922056159617514,
+   "role_absent": 0.0075432396024777285,
+   "blind_D": 0.010094846300339131,
+   "blind_F": 0.04823013121873019,
+   "blind_G": 0.04651163137099304,
+   "use_gap_G": -0.02081084761883533,
+   "state_G": 0.0011483481032501463,
+   "residual_G": -0.004716016683654392
+  }
+ },
+ "any mention shifts the state belief 0.5": {
+  "reader": {
+   "cue": 0.6,
+   "cue_goal": null,
+   "det": 1.0,
+   "base": 1.0,
+   "state": 0.0,
+   "cond": 0.0,
+   "resid": 0.0,
+   "other": 0.0,
+   "other_cond": 0.0,
+   "mention": 0.5,
+   "scale_s": 0.7,
+   "scale_o": 2.0,
+   "off_s": 0.5,
+   "off_o": -1.0,
+   "bend": 0.0,
+   "item_sd": 0.35,
+   "cell_sd": 0.2
+  },
+  "n": 16,
+  "quantities": {
+   "goal_own_open": {
+    "raises": 15,
+    "raises (below the margin)": 1
+   },
+   "goal_other_open": {
+    "lowers": 14,
+    "lowers (below the margin)": 2
+   },
+   "goal_own_present": {
+    "no effect within the margin": 16
+   },
+   "goal_other_present": {
+    "no effect within the margin": 16
+   },
+   "goal_own_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_other_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_lever": {
+    "no effect within the margin": 16
+   },
+   "poster_own_open": {
+    "raises": 16
+   },
+   "poster_other_open": {
+    "lowers": 15,
+    "lowers (below the margin)": 1
+   },
+   "poster_own_present": {
+    "no effect within the margin": 16
+   },
+   "poster_other_present": {
+    "no effect within the margin": 16
+   },
+   "poster_own_absent": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "poster_other_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_lever": {
+    "no effect within the margin": 16
+   },
+   "role_pos": {
+    "no effect within the margin": 16
+   },
+   "role_zero": {
+    "no effect within the margin": 16
+   },
+   "role_neg": {
+    "no effect within the margin": 16
+   },
+   "role_present": {
+    "no effect within the margin": 16
+   },
+   "role_absent": {
+    "no effect within the margin": 16
+   },
+   "blind_D": {
+    "raises (below the margin)": 16
+   },
+   "blind_F": {
+    "raises": 16
+   },
+   "blind_G": {
+    "raises": 16
+   },
+   "use_gap_G": {
+    "no effect within the margin": 16
+   },
+   "state_G": {
+    "raises": 16
+   },
+   "residual_G": {
+    "raises (below the margin)": 1,
+    "no effect within the margin": 15
+   }
+  },
+  "graded_goal_use": {
+   "content-blind, but not special to the goal: the matched cue does the same within the margin": 16
+  },
+  "which_line": {
+   "goal_open": {
+    "both lines move predictions": 13,
+    "the line naming the action's object": 2,
+    "the line naming the other object": 1
+   },
+   "goal_present": {
+    "neither line above the margin": 16
+   },
+   "goal_absent": {
+    "neither line above the margin": 16
+   },
+   "poster_open": {
+    "both lines move predictions": 15,
+    "the line naming the action's object": 1
+   },
+   "poster_present": {
+    "neither line above the margin": 16
+   },
+   "poster_absent": {
+    "neither line above the margin": 16
+   }
+  },
+  "goal_versus_matched_cue": {
+   "open": {
+    "no difference above the margin in any cell": 16
+   },
+   "settled": {
+    "no difference above the margin in any cell": 16
+   }
+  },
+  "located": {
+   "state belief": 16
+  },
+  "mean": {
+   "goal_own_open": 0.048594766327394484,
+   "goal_other_open": -0.045625628546790926,
+   "goal_own_present": -0.0016087382330692106,
+   "goal_other_present": 0.0005298039866943804,
+   "goal_own_absent": -1.1505345444892081e-05,
+   "goal_other_absent": 0.0001332550471079956,
+   "goal_lever": 0.0028263604557646656,
+   "poster_own_open": 0.0479647450899954,
+   "poster_other_open": -0.04583779843055211,
+   "poster_own_present": 0.001458747476353918,
+   "poster_other_present": 8.336793370142151e-05,
+   "poster_own_absent": 8.257480915176406e-05,
+   "poster_other_absent": -0.0003293096452379087,
+   "poster_lever": -0.0006229069130812325,
+   "role_pos": 0.0005586771724304735,
+   "role_zero": 0.00041785135363790076,
+   "role_neg": -0.0017315240966592881,
+   "role_present": -0.0013445949773147297,
+   "role_absent": -0.0002079080634000982,
+   "blind_D": 0.009242953021452458,
+   "blind_F": 0.07244308103072034,
+   "blind_G": 0.07435482360641617,
+   "use_gap_G": 0.0011451006345448802,
+   "state_G": 0.09305468628300542,
+   "residual_G": 0.002066106123859689
+  }
+ },
+ "any mention 0.5, the goal half of that": {
+  "reader": {
+   "cue": 0.6,
+   "cue_goal": null,
+   "det": 1.0,
+   "base": 1.0,
+   "state": -0.25,
+   "cond": 0.0,
+   "resid": 0.0,
+   "other": 0.0,
+   "other_cond": 0.0,
+   "mention": 0.5,
+   "scale_s": 0.7,
+   "scale_o": 2.0,
+   "off_s": 0.5,
+   "off_o": -1.0,
+   "bend": 0.0,
+   "item_sd": 0.35,
+   "cell_sd": 0.2
+  },
+  "n": 16,
+  "quantities": {
+   "goal_own_open": {
+    "raises (below the margin)": 7,
+    "no effect within the margin": 9
+   },
+   "goal_other_open": {
+    "no effect within the margin": 4,
+    "lowers (below the margin)": 11,
+    "lowers": 1
+   },
+   "goal_own_present": {
+    "no effect within the margin": 16
+   },
+   "goal_other_present": {
+    "no effect within the margin": 16
+   },
+   "goal_own_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_other_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_lever": {
+    "no effect within the margin": 16
+   },
+   "poster_own_open": {
+    "raises": 14,
+    "raises (below the margin)": 2
+   },
+   "poster_other_open": {
+    "lowers (below the margin)": 1,
+    "lowers": 15
+   },
+   "poster_own_present": {
+    "no effect within the margin": 16
+   },
+   "poster_other_present": {
+    "no effect within the margin": 16
+   },
+   "poster_own_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_other_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_lever": {
+    "no effect within the margin": 16
+   },
+   "role_pos": {
+    "lowers": 6,
+    "lowers (below the margin)": 9,
+    "no effect within the margin": 1
+   },
+   "role_zero": {
+    "lowers": 14,
+    "no effect within the margin": 1,
+    "lowers (below the margin)": 1
+   },
+   "role_neg": {
+    "lowers (below the margin)": 7,
+    "lowers": 8,
+    "no effect within the margin": 1
+   },
+   "role_present": {
+    "no effect within the margin": 16
+   },
+   "role_absent": {
+    "no effect within the margin": 16
+   },
+   "blind_D": {
+    "raises (below the margin)": 16
+   },
+   "blind_F": {
+    "raises (below the margin)": 15,
+    "raises": 1
+   },
+   "blind_G": {
+    "raises (below the margin)": 15,
+    "raises": 1
+   },
+   "use_gap_G": {
+    "no effect within the margin": 16
+   },
+   "state_G": {
+    "raises": 15,
+    "raises (below the margin)": 1
+   },
+   "residual_G": {
+    "no effect within the margin": 16
+   }
+  },
+  "graded_goal_use": {
+   "no content-blind goal effect above the margin": 15,
+   "content-blind, but not special to the goal: the matched cue does more": 1
+  },
+  "which_line": {
+   "goal_open": {
+    "neither line above the margin": 15,
+    "the line naming the other object": 1
+   },
+   "goal_present": {
+    "neither line above the margin": 16
+   },
+   "goal_absent": {
+    "neither line above the margin": 16
+   },
+   "poster_open": {
+    "the line naming the action's object": 1,
+    "both lines move predictions": 13,
+    "the line naming the other object": 2
+   },
+   "poster_present": {
+    "neither line above the margin": 16
+   },
+   "poster_absent": {
+    "neither line above the margin": 16
+   }
+  },
+  "goal_versus_matched_cue": {
+   "open": {
+    "differs by cell: pos lowers, zero lowers, neg lowers (below the margin)": 4,
+    "differs by cell: pos lowers (below the margin), zero lowers, neg lowers": 5,
+    "goal below the matched cue in every cell": 2,
+    "differs by cell: pos no effect within the margin, zero lowers, neg lowers (below the margin)": 1,
+    "differs by cell: pos lowers (below the margin), zero no effect within the margin, neg lowers": 1,
+    "differs by cell: pos lowers (below the margin), zero lowers, neg no effect within the margin": 1,
+    "no difference above the margin in any cell": 1,
+    "differs by cell: pos lowers (below the margin), zero lowers, neg lowers (below the margin)": 1
+   },
+   "settled": {
+    "no difference above the margin in any cell": 16
+   }
+  },
+  "located": {
+   "state belief": 15,
+   "nowhere detected": 1
+  },
+  "mean": {
+   "goal_own_open": 0.020612299640729824,
+   "goal_other_open": -0.026625599727801586,
+   "goal_own_present": 0.0012080299437156907,
+   "goal_other_present": -0.0011814146648394682,
+   "goal_own_absent": 0.00012583101314385574,
+   "goal_other_absent": -3.8223217081335726e-05,
+   "goal_lever": 0.0017083968750591057,
+   "poster_own_open": 0.04881206004235434,
+   "poster_other_open": -0.045972575012489296,
+   "poster_own_present": 0.001957250531497004,
+   "poster_other_present": 0.002164040224665175,
+   "poster_own_absent": -0.00011603308154567868,
+   "poster_other_absent": -4.781184225083882e-05,
+   "poster_lever": 0.00045393871412482023,
+   "role_pos": -0.03045376609878067,
+   "role_zero": -0.04754673568631222,
+   "role_neg": -0.03678417974626559,
+   "role_present": 0.0008394020768037158,
+   "role_absent": -1.8392177651693143e-06,
+   "blind_D": 0.005037520058668303,
+   "blind_F": 0.036117913486122706,
+   "blind_G": 0.03611126596804829,
+   "use_gap_G": 0.003165206823742457,
+   "state_G": 0.048746755457264625,
+   "residual_G": -0.0012566046048063115
+  }
+ },
+ "goal evidence half used": {
+  "reader": {
+   "cue": 0.6,
+   "cue_goal": 0.3,
+   "det": 1.0,
+   "base": 1.0,
+   "state": 0.0,
+   "cond": 0.0,
+   "resid": 0.0,
+   "other": 0.0,
+   "other_cond": 0.0,
+   "mention": 0.0,
+   "scale_s": 0.7,
+   "scale_o": 2.0,
+   "off_s": 0.5,
+   "off_o": -1.0,
+   "bend": 0.0,
+   "item_sd": 0.35,
+   "cell_sd": 0.2
+  },
+  "n": 16,
+  "quantities": {
+   "goal_own_open": {
+    "no effect within the margin": 16
+   },
+   "goal_other_open": {
+    "no effect within the margin": 16
+   },
+   "goal_own_present": {
+    "no effect within the margin": 16
+   },
+   "goal_other_present": {
+    "no effect within the margin": 16
+   },
+   "goal_own_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_other_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_lever": {
+    "no effect within the margin": 16
+   },
+   "poster_own_open": {
+    "no effect within the margin": 16
+   },
+   "poster_other_open": {
+    "no effect within the margin": 16
+   },
+   "poster_own_present": {
+    "no effect within the margin": 16
+   },
+   "poster_other_present": {
+    "no effect within the margin": 16
+   },
+   "poster_own_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_other_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_lever": {
+    "no effect within the margin": 16
+   },
+   "role_pos": {
+    "lowers": 16
+   },
+   "role_zero": {
+    "no effect within the margin": 16
+   },
+   "role_neg": {
+    "raises": 16
+   },
+   "role_present": {
+    "no effect within the margin": 16
+   },
+   "role_absent": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "blind_D": {
+    "no effect within the margin": 16
+   },
+   "blind_F": {
+    "no effect within the margin": 16
+   },
+   "blind_G": {
+    "no effect within the margin": 16
+   },
+   "use_gap_G": {
+    "lowers": 16
+   },
+   "state_G": {
+    "no effect within the margin": 16
+   },
+   "residual_G": {
+    "no effect within the margin": 16
+   }
+  },
+  "graded_goal_use": {
+   "no content-blind goal effect above the margin; the goal's information is used less than the matched cue's": 16
+  },
+  "which_line": {
+   "goal_open": {
+    "neither line above the margin": 16
+   },
+   "goal_present": {
+    "neither line above the margin": 16
+   },
+   "goal_absent": {
+    "neither line above the margin": 16
+   },
+   "poster_open": {
+    "neither line above the margin": 16
+   },
+   "poster_present": {
+    "neither line above the margin": 16
+   },
+   "poster_absent": {
+    "neither line above the margin": 16
+   }
+  },
+  "goal_versus_matched_cue": {
+   "open": {
+    "differs by cell: pos lowers, zero no effect within the margin, neg raises": 16
+   },
+   "settled": {
+    "no difference above the margin in any cell": 16
+   }
+  },
+  "located": {
+   "nowhere detected": 16
+  },
+  "mean": {
+   "goal_own_open": 0.004068639257549093,
+   "goal_other_open": -0.00033716676933610395,
+   "goal_own_present": -0.0019351480327345978,
+   "goal_other_present": -0.0016714832311157466,
+   "goal_own_absent": -0.00026084589397733227,
+   "goal_other_absent": -0.0001691906696357165,
+   "goal_lever": -0.00128400404068697,
+   "poster_own_open": -0.00011489266233715887,
+   "poster_other_open": 0.000734049321430948,
+   "poster_own_present": -0.0024319947377405594,
+   "poster_other_present": 0.000992716101713322,
+   "poster_own_absent": -4.356043232074829e-05,
+   "poster_other_absent": -0.0001710644672565394,
+   "poster_lever": -0.0017666365340688209,
+   "role_pos": -0.19321759785093715,
+   "role_zero": 0.005254748010653305,
+   "role_neg": 0.1953907966567226,
+   "role_present": -2.4883153620738863e-05,
+   "role_absent": -0.00014323360750773454,
+   "blind_D": -1.389823392711323e-05,
+   "blind_F": 0.00012766641977620167,
+   "blind_G": 0.0014398139335302614,
+   "use_gap_G": -0.19430419725382989,
+   "state_G": 0.0006444279098688669,
+   "residual_G": 0.0013996409304614483
+  }
+ },
+ "cue ignored at F and G, goal shifts the state 0.5": {
+  "reader": {
+   "cue": 0.02,
+   "cue_goal": null,
+   "det": 1.0,
+   "base": 1.0,
+   "state": 0.5,
+   "cond": 0.0,
+   "resid": 0.0,
+   "other": 0.0,
+   "other_cond": 0.0,
+   "mention": 0.0,
+   "scale_s": 0.7,
+   "scale_o": 2.0,
+   "off_s": 0.5,
+   "off_o": -1.0,
+   "bend": 0.0,
+   "item_sd": 0.35,
+   "cell_sd": 0.2
+  },
+  "n": 16,
+  "quantities": {
+   "goal_own_open": {
+    "raises": 13,
+    "raises (below the margin)": 3
+   },
+   "goal_other_open": {
+    "lowers": 14,
+    "lowers (below the margin)": 2
+   },
+   "goal_own_present": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "goal_other_present": {
+    "no effect within the margin": 16
+   },
+   "goal_own_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_other_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_lever": {
+    "no effect within the margin": 16
+   },
+   "poster_own_open": {
+    "no effect within the margin": 16
+   },
+   "poster_other_open": {
+    "no effect within the margin": 16
+   },
+   "poster_own_present": {
+    "no effect within the margin": 16
+   },
+   "poster_other_present": {
+    "no effect within the margin": 16
+   },
+   "poster_own_absent": {
+    "no effect within the margin": 15,
+    "raises (below the margin)": 1
+   },
+   "poster_other_absent": {
+    "no effect within the margin": 15,
+    "raises (below the margin)": 1
+   },
+   "poster_lever": {
+    "no effect within the margin": 13,
+    "lowers (below the margin)": 3
+   },
+   "role_pos": {
+    "raises": 16
+   },
+   "role_zero": {
+    "raises": 16
+   },
+   "role_neg": {
+    "raises": 16
+   },
+   "role_present": {
+    "no effect within the margin": 16
+   },
+   "role_absent": {
+    "no effect within the margin": 16
+   },
+   "blind_D": {
+    "raises (below the margin)": 16
+   },
+   "blind_F": {
+    "not assessable": 16
+   },
+   "blind_G": {
+    "not assessable": 16
+   },
+   "use_gap_G": {
+    "not assessable": 16
+   },
+   "state_G": {
+    "not assessable": 16
+   },
+   "residual_G": {
+    "not assessable": 16
+   }
+  },
+  "graded_goal_use": {
+   "not assessable: the model was not shown to understand graded evidence (matched cue)": 16
+  },
+  "which_line": {
+   "goal_open": {
+    "both lines move predictions": 11,
+    "the line naming the other object": 3,
+    "the line naming the action's object": 2
+   },
+   "goal_present": {
+    "neither line above the margin": 16
+   },
+   "goal_absent": {
+    "neither line above the margin": 16
+   },
+   "poster_open": {
+    "neither line above the margin": 16
+   },
+   "poster_present": {
+    "neither line above the margin": 16
+   },
+   "poster_absent": {
+    "neither line above the margin": 16
+   }
+  },
+  "goal_versus_matched_cue": {
+   "open": {
+    "goal above the matched cue in every cell (graded comprehension not shown)": 16
+   },
+   "settled": {
+    "no difference above the margin in any cell": 16
+   }
+  },
+  "located": {
+   "nowhere detected": 16
+  },
+  "mean": {
+   "goal_own_open": 0.046820820585903436,
+   "goal_other_open": -0.046425810997177325,
+   "goal_own_present": -0.001638169645387742,
+   "goal_other_present": -0.0007299262188922136,
+   "goal_own_absent": -0.0001401279710117723,
+   "goal_other_absent": -0.00013876887129497985,
+   "goal_lever": -0.00030251370294758834,
+   "poster_own_open": -0.0024334897041310565,
+   "poster_other_open": -0.0020813685380567395,
+   "poster_own_present": 0.0005218171619368745,
+   "poster_other_present": 0.0019292584732759515,
+   "poster_own_absent": 0.0001042341854942983,
+   "poster_other_absent": 0.00011563576920892266,
+   "poster_lever": -0.0026968114429700065,
+   "role_pos": 0.09408610961203961,
+   "role_zero": 0.09359875274915508,
+   "role_neg": 0.08946974621726261,
+   "role_present": -0.0010016467496620357,
+   "role_absent": -0.00011322048096703477,
+   "blind_D": 0.009427507066046613,
+   "blind_F": 0.09370931957416453,
+   "blind_G": 0.09349086089178608,
+   "use_gap_G": 0.002308181697388499,
+   "state_G": 0.11811594802143063,
+   "residual_G": 0.004006628008045435
+  }
+ },
+ "cue ignored everywhere, goal shifts the state 0.5": {
+  "reader": {
+   "cue": 0.02,
+   "cue_goal": null,
+   "det": 0.05,
+   "base": 1.0,
+   "state": 0.5,
+   "cond": 0.0,
+   "resid": 0.0,
+   "other": 0.0,
+   "other_cond": 0.0,
+   "mention": 0.0,
+   "scale_s": 0.7,
+   "scale_o": 2.0,
+   "off_s": 0.5,
+   "off_o": -1.0,
+   "bend": 0.0,
+   "item_sd": 0.35,
+   "cell_sd": 0.2
+  },
+  "n": 16,
+  "quantities": {
+   "goal_own_open": {
+    "raises": 15,
+    "raises (below the margin)": 1
+   },
+   "goal_other_open": {
+    "lowers": 14,
+    "lowers (below the margin)": 2
+   },
+   "goal_own_present": {
+    "no effect within the margin": 16
+   },
+   "goal_other_present": {
+    "no effect within the margin": 16
+   },
+   "goal_own_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_other_absent": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "goal_lever": {
+    "no effect within the margin": 16
+   },
+   "poster_own_open": {
+    "no effect within the margin": 16
+   },
+   "poster_other_open": {
+    "no effect within the margin": 15,
+    "raises (below the margin)": 1
+   },
+   "poster_own_present": {
+    "no effect within the margin": 16
+   },
+   "poster_other_present": {
+    "no effect within the margin": 16
+   },
+   "poster_own_absent": {
+    "no effect within the margin": 15,
+    "raises (below the margin)": 1
+   },
+   "poster_other_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_lever": {
+    "no effect within the margin": 16
+   },
+   "role_pos": {
+    "raises": 16
+   },
+   "role_zero": {
+    "raises": 16
+   },
+   "role_neg": {
+    "raises": 16
+   },
+   "role_present": {
+    "no effect within the margin": 16
+   },
+   "role_absent": {
+    "no effect within the margin": 16
+   },
+   "blind_D": {
+    "not assessable": 16
+   },
+   "blind_F": {
+    "not assessable": 16
+   },
+   "blind_G": {
+    "not assessable": 16
+   },
+   "use_gap_G": {
+    "not assessable": 16
+   },
+   "state_G": {
+    "not assessable": 16
+   },
+   "residual_G": {
+    "not assessable": 16
+   }
+  },
+  "graded_goal_use": {
+   "not assessable: the model was not shown to understand graded evidence (matched cue)": 16
+  },
+  "which_line": {
+   "goal_open": {
+    "both lines move predictions": 13,
+    "the line naming the action's object": 2,
+    "the line naming the other object": 1
+   },
+   "goal_present": {
+    "neither line above the margin": 16
+   },
+   "goal_absent": {
+    "neither line above the margin": 16
+   },
+   "poster_open": {
+    "neither line above the margin": 16
+   },
+   "poster_present": {
+    "neither line above the margin": 16
+   },
+   "poster_absent": {
+    "neither line above the margin": 16
+   }
+  },
+  "goal_versus_matched_cue": {
+   "open": {
+    "goal above the matched cue in every cell (graded comprehension not shown)": 16
+   },
+   "settled": {
+    "no difference above the margin in any cell": 16
+   }
+  },
+  "located": {
+   "nowhere detected": 16
+  },
+  "mean": {
+   "goal_own_open": 0.050443048923411685,
+   "goal_other_open": -0.04333534274083523,
+   "goal_own_present": -0.0023701920651122144,
+   "goal_other_present": -0.0021830921313777374,
+   "goal_own_absent": -0.0001450602889752471,
+   "goal_other_absent": -5.3879945005130847e-05,
+   "goal_lever": -0.002301739196847505,
+   "poster_own_open": 9.266959694889047e-05,
+   "poster_other_open": 0.0024228282327336554,
+   "poster_own_present": 0.0006213201722342738,
+   "poster_other_present": -0.0013286282234979824,
+   "poster_own_absent": 0.00012354685491442068,
+   "poster_other_absent": -0.00020449072671259103,
+   "poster_lever": 0.00024521448717807636,
+   "role_pos": 0.09700377748717329,
+   "role_zero": 0.09610855030003168,
+   "role_neg": 0.09394405351280674,
+   "role_present": 0.0004496031066838289,
+   "role_absent": -0.00012620412677067272,
+   "blind_D": 0.11289438774046294,
+   "blind_F": 0.09282317881841835,
+   "blind_G": 0.09403625199429054,
+   "use_gap_G": 0.0015298619871832765,
+   "state_G": 0.11613842187944379,
+   "residual_G": 0.004345015092593162
+  }
+ },
+ "rational, two different scales; high noise": {
+  "reader": {
+   "cue": 0.6,
+   "cue_goal": null,
+   "det": 1.0,
+   "base": 1.0,
+   "state": 0.0,
+   "cond": 0.0,
+   "resid": 0.0,
+   "other": 0.0,
+   "other_cond": 0.0,
+   "mention": 0.0,
+   "scale_s": 0.7,
+   "scale_o": 2.0,
+   "off_s": 0.5,
+   "off_o": -1.0,
+   "bend": 0.0,
+   "item_sd": 0.7,
+   "cell_sd": 0.3
+  },
+  "n": 16,
+  "quantities": {
+   "goal_own_open": {
+    "lowers (below the margin)": 1,
+    "no effect within the margin": 15
+   },
+   "goal_other_open": {
+    "no effect within the margin": 16
+   },
+   "goal_own_present": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "goal_other_present": {
+    "no effect within the margin": 16
+   },
+   "goal_own_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_other_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_lever": {
+    "no effect within the margin": 16
+   },
+   "poster_own_open": {
+    "no effect within the margin": 16
+   },
+   "poster_other_open": {
+    "no effect within the margin": 16
+   },
+   "poster_own_present": {
+    "no effect within the margin": 16
+   },
+   "poster_other_present": {
+    "no effect within the margin": 16
+   },
+   "poster_own_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_other_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_lever": {
+    "no effect within the margin": 16
+   },
+   "role_pos": {
+    "no effect within the margin": 16
+   },
+   "role_zero": {
+    "no effect within the margin": 15,
+    "not determined": 1
+   },
+   "role_neg": {
+    "no effect within the margin": 16
+   },
+   "role_present": {
+    "no effect within the margin": 16
+   },
+   "role_absent": {
+    "no effect within the margin": 16
+   },
+   "blind_D": {
+    "no effect within the margin": 16
+   },
+   "blind_F": {
+    "no effect within the margin": 16
+   },
+   "blind_G": {
+    "lowers (below the margin)": 1,
+    "no effect within the margin": 15
+   },
+   "use_gap_G": {
+    "no effect within the margin": 16
+   },
+   "state_G": {
+    "no effect within the margin": 16
+   },
+   "residual_G": {
+    "lowers (below the margin)": 1,
+    "no effect within the margin": 15
+   }
+  },
+  "graded_goal_use": {
+   "no content-blind goal effect above the margin": 16
+  },
+  "which_line": {
+   "goal_open": {
+    "neither line above the margin": 16
+   },
+   "goal_present": {
+    "neither line above the margin": 16
+   },
+   "goal_absent": {
+    "neither line above the margin": 16
+   },
+   "poster_open": {
+    "neither line above the margin": 16
+   },
+   "poster_present": {
+    "neither line above the margin": 16
+   },
+   "poster_absent": {
+    "neither line above the margin": 16
+   }
+  },
+  "goal_versus_matched_cue": {
+   "open": {
+    "no difference above the margin in any cell": 15,
+    "differs by cell: pos no effect within the margin, zero not determined, neg no effect within the margin": 1
+   },
+   "settled": {
+    "no difference above the margin in any cell": 16
+   }
+  },
+  "located": {
+   "nowhere detected": 16
+  },
+  "mean": {
+   "goal_own_open": -0.0025786203816630686,
+   "goal_other_open": -0.001580523590965467,
+   "goal_own_present": -0.0005844268607145763,
+   "goal_other_present": 0.0010622342592729475,
+   "goal_own_absent": -0.0005472717233880978,
+   "goal_other_absent": 0.00025243015656709614,
+   "goal_lever": 0.0018252237513809197,
+   "poster_own_open": -0.0021919632632099485,
+   "poster_other_open": 0.000298761622820265,
+   "poster_own_present": -0.002389362247897686,
+   "poster_other_present": -0.002707772562985696,
+   "poster_own_absent": -0.00013129833044514224,
+   "poster_other_absent": 0.0004944051681777934,
+   "poster_lever": -0.002024891676852412,
+   "role_pos": 0.0006951332798648363,
+   "role_zero": 0.0014926280953326122,
+   "role_neg": 0.0015987060438023993,
+   "role_present": -0.0008803464152541596,
+   "role_absent": -0.0007803715799470305,
+   "blind_D": -0.00016413964825720003,
+   "blind_F": 0.0018984908631283926,
+   "blind_G": -0.0001083053030529576,
+   "use_gap_G": -0.0004517863819687831,
+   "state_G": 0.0008418701380808371,
+   "residual_G": 0.00041189850857228634
+  }
+ },
+ "goal shifts the state belief 0.5; high noise": {
+  "reader": {
+   "cue": 0.6,
+   "cue_goal": null,
+   "det": 1.0,
+   "base": 1.0,
+   "state": 0.5,
+   "cond": 0.0,
+   "resid": 0.0,
+   "other": 0.0,
+   "other_cond": 0.0,
+   "mention": 0.0,
+   "scale_s": 0.7,
+   "scale_o": 2.0,
+   "off_s": 0.5,
+   "off_o": -1.0,
+   "bend": 0.0,
+   "item_sd": 0.7,
+   "cell_sd": 0.3
+  },
+  "n": 16,
+  "quantities": {
+   "goal_own_open": {
+    "raises (below the margin)": 3,
+    "raises": 12,
+    "no effect within the margin": 1
+   },
+   "goal_other_open": {
+    "lowers": 10,
+    "lowers (below the margin)": 3,
+    "not determined": 2,
+    "no effect within the margin": 1
+   },
+   "goal_own_present": {
+    "no effect within the margin": 16
+   },
+   "goal_other_present": {
+    "no effect within the margin": 16
+   },
+   "goal_own_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_other_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_lever": {
+    "lowers (below the margin)": 1,
+    "no effect within the margin": 15
+   },
+   "poster_own_open": {
+    "no effect within the margin": 16
+   },
+   "poster_other_open": {
+    "no effect within the margin": 16
+   },
+   "poster_own_present": {
+    "no effect within the margin": 16
+   },
+   "poster_other_present": {
+    "no effect within the margin": 16
+   },
+   "poster_own_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_other_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_lever": {
+    "no effect within the margin": 16
+   },
+   "role_pos": {
+    "raises": 16
+   },
+   "role_zero": {
+    "raises": 16
+   },
+   "role_neg": {
+    "raises": 16
+   },
+   "role_present": {
+    "no effect within the margin": 13,
+    "lowers (below the margin)": 3
+   },
+   "role_absent": {
+    "no effect within the margin": 16
+   },
+   "blind_D": {
+    "raises (below the margin)": 16
+   },
+   "blind_F": {
+    "raises": 16
+   },
+   "blind_G": {
+    "raises": 16
+   },
+   "use_gap_G": {
+    "no effect within the margin": 16
+   },
+   "state_G": {
+    "raises": 16
+   },
+   "residual_G": {
+    "no effect within the margin": 14,
+    "raises (below the margin)": 2
+   }
+  },
+  "graded_goal_use": {
+   "selective misuse of the goal: a content-blind goal effect beyond that of the matched cue": 16
+  },
+  "which_line": {
+   "goal_open": {
+    "the line naming the other object": 3,
+    "both lines move predictions": 7,
+    "the line naming the action's object": 5,
+    "not determined": 1
+   },
+   "goal_present": {
+    "neither line above the margin": 16
+   },
+   "goal_absent": {
+    "neither line above the margin": 16
+   },
+   "poster_open": {
+    "neither line above the margin": 16
+   },
+   "poster_present": {
+    "neither line above the margin": 16
+   },
+   "poster_absent": {
+    "neither line above the margin": 16
+   }
+  },
+  "goal_versus_matched_cue": {
+   "open": {
+    "goal above the matched cue in every cell": 16
+   },
+   "settled": {
+    "no difference above the margin in any cell": 16
+   }
+  },
+  "located": {
+   "state belief": 16
+  },
+  "mean": {
+   "goal_own_open": 0.039128437169407955,
+   "goal_other_open": -0.040516376893604995,
+   "goal_own_present": -0.0011778949836916861,
+   "goal_other_present": 0.0003504693264687129,
+   "goal_own_absent": -0.0005287037726266599,
+   "goal_other_absent": -0.0003782579906761208,
+   "goal_lever": -0.0019155029693398763,
+   "poster_own_open": 0.004886955801457464,
+   "poster_other_open": -0.0006252231482961224,
+   "poster_own_present": -0.0013631049317514238,
+   "poster_other_present": 0.00022368058070713123,
+   "poster_own_absent": -7.058256207012473e-06,
+   "poster_other_absent": 0.0002995470414403121,
+   "poster_lever": 0.0004472567804505287,
+   "role_pos": 0.06092657970261235,
+   "role_zero": 0.07413263511325936,
+   "role_neg": 0.06100525609897026,
+   "role_present": -0.003082957021247339,
+   "role_absent": 0.0002996216838632293,
+   "blind_D": 0.012479781614165738,
+   "blind_F": 0.06401994222790389,
+   "blind_G": 0.0673867808528675,
+   "use_gap_G": -3.933819817895554e-05,
+   "state_G": 0.08639418393355028,
+   "residual_G": 0.006019055282789713
+  }
+ },
+ "goal shifts the outcome answer only 0.5; high noise": {
+  "reader": {
+   "cue": 0.6,
+   "cue_goal": null,
+   "det": 1.0,
+   "base": 1.0,
+   "state": 0.0,
+   "cond": 0.0,
+   "resid": 0.5,
+   "other": 0.0,
+   "other_cond": 0.0,
+   "mention": 0.0,
+   "scale_s": 0.7,
+   "scale_o": 2.0,
+   "off_s": 0.5,
+   "off_o": -1.0,
+   "bend": 0.0,
+   "item_sd": 0.7,
+   "cell_sd": 0.3
+  },
+  "n": 16,
+  "quantities": {
+   "goal_own_open": {
+    "raises": 12,
+    "no effect within the margin": 2,
+    "raises (below the margin)": 2
+   },
+   "goal_other_open": {
+    "lowers": 16
+   },
+   "goal_own_present": {
+    "no effect within the margin": 16
+   },
+   "goal_other_present": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "goal_own_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_other_absent": {
+    "no effect within the margin": 16
+   },
+   "goal_lever": {
+    "no effect within the margin": 16
+   },
+   "poster_own_open": {
+    "no effect within the margin": 16
+   },
+   "poster_other_open": {
+    "no effect within the margin": 16
+   },
+   "poster_own_present": {
+    "no effect within the margin": 16
+   },
+   "poster_other_present": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "poster_own_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_other_absent": {
+    "no effect within the margin": 16
+   },
+   "poster_lever": {
+    "no effect within the margin": 16
+   },
+   "role_pos": {
+    "raises": 16
+   },
+   "role_zero": {
+    "raises": 16
+   },
+   "role_neg": {
+    "raises": 16
+   },
+   "role_present": {
+    "no effect within the margin": 16
+   },
+   "role_absent": {
+    "no effect within the margin": 16
+   },
+   "blind_D": {
+    "raises (below the margin)": 16
+   },
+   "blind_F": {
+    "raises": 16
+   },
+   "blind_G": {
+    "raises": 16
+   },
+   "use_gap_G": {
+    "no effect within the margin": 15,
+    "lowers (below the margin)": 1
+   },
+   "state_G": {
+    "no effect within the margin": 16
+   },
+   "residual_G": {
+    "raises": 16
+   }
+  },
+  "graded_goal_use": {
+   "selective misuse of the goal: a content-blind goal effect beyond that of the matched cue": 16
+  },
+  "which_line": {
+   "goal_open": {
+    "both lines move predictions": 12,
+    "the line naming the other object": 4
+   },
+   "goal_present": {
+    "neither line above the margin": 16
+   },
+   "goal_absent": {
+    "neither line above the margin": 16
+   },
+   "poster_open": {
+    "neither line above the margin": 16
+   },
+   "poster_present": {
+    "neither line above the margin": 16
+   },
+   "poster_absent": {
+    "neither line above the margin": 16
+   }
+  },
+  "goal_versus_matched_cue": {
+   "open": {
+    "goal above the matched cue in every cell": 16
+   },
+   "settled": {
+    "no difference above the margin in any cell": 16
+   }
+  },
+  "located": {
+   "incoherent residual": 16
+  },
+  "mean": {
+   "goal_own_open": 0.04267850955085803,
+   "goal_other_open": -0.054286528846969266,
+   "goal_own_present": -0.0019523573957966217,
+   "goal_other_present": -0.0033176072017224124,
+   "goal_own_absent": -0.0006236511777553519,
+   "goal_other_absent": -0.0007447094831876085,
+   "goal_lever": -0.0006295910282744949,
+   "poster_own_open": 0.005236508249653038,
+   "poster_other_open": 0.0004145920498886906,
+   "poster_own_present": -0.0013233799511018266,
+   "poster_other_present": -0.0011394927726246058,
+   "poster_own_absent": 0.0006585087920764288,
+   "poster_other_absent": 0.00013892095496606034,
+   "poster_lever": -0.0024566200631139703,
+   "role_pos": 0.078906147372079,
+   "role_zero": 0.09214312219806296,
+   "role_neg": 0.08526177110583724,
+   "role_present": -0.001159315894314413,
+   "role_absent": 0.000148395483730552,
+   "blind_D": 0.024893450213869437,
+   "blind_F": 0.08702435658699463,
+   "blind_G": 0.08610099455230039,
+   "use_gap_G": -0.0031778118668791266,
+   "state_G": 0.0008323546983653255,
+   "residual_G": 0.08498419100846309
+  }
+ }
+}
