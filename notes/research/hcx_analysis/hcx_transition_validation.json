@@ -1,0 +1,165 @@
+{
+ "set_A_stage1b_candidates": {
+  "counts": {
+   "working": 8389,
+   "state agrees": 8389,
+   "cost-to-go agrees": 8389,
+   "won agrees with cost 0": 8389,
+   "failing (state unchanged by definition)": 1804
+  },
+  "by_verb": {
+   "go to": {
+    "agree": 5594
+   },
+   "use": {
+    "agree": 74
+   },
+   "look": {
+    "agree": 225
+   },
+   "examine": {
+    "agree": 1244
+   },
+   "open": {
+    "agree": 591
+   },
+   "take": {
+    "agree": 246
+   },
+   "move": {
+    "agree": 137
+   },
+   "help": {
+    "agree": 11
+   },
+   "inventory": {
+    "agree": 186
+   },
+   "cool": {
+    "agree": 14
+   },
+   "heat": {
+    "agree": 29
+   },
+   "clean": {
+    "agree": 15
+   },
+   "close": {
+    "agree": 22
+   },
+   "slice": {
+    "agree": 1
+   }
+  },
+  "differences_listed": []
+ },
+ "admissible_against_works": {
+  "admissible=True|works=True": 8389,
+  "admissible=False|works=False": 1804
+ },
+ "admissible_actions_in_grammar": {
+  "in grammar": 80585
+ },
+ "set_B_history_actions": {
+  "counts": {
+   "working": 2211,
+   "state agrees": 2211,
+   "cost-to-go agrees": 2211,
+   "failing (state unchanged by definition)": 628
+  },
+  "by_verb": {
+   "go to": {
+    "agree": 1415
+   },
+   "use": {
+    "agree": 19
+   },
+   "examine": {
+    "agree": 231
+   },
+   "take": {
+    "agree": 119
+   },
+   "open": {
+    "agree": 263
+   },
+   "look": {
+    "agree": 40
+   },
+   "cool": {
+    "agree": 11
+   },
+   "heat": {
+    "agree": 19
+   },
+   "move": {
+    "agree": 18
+   },
+   "inventory": {
+    "agree": 60
+   },
+   "clean": {
+    "agree": 14
+   },
+   "close": {
+    "agree": 1
+   },
+   "help": {
+    "agree": 1
+   }
+  },
+  "differences_listed": []
+ },
+ "set_C_option_c_held_out": {
+  "episodes": 1063,
+  "counts": {
+   "working": 19510,
+   "state agrees": 19510,
+   "cost-to-go agrees": 19510,
+   "won agrees with cost 0": 19510,
+   "failing (state unchanged by definition)": 4147
+  },
+  "by_verb": {
+   "go to": {
+    "agree": 11972
+   },
+   "use": {
+    "agree": 239
+   },
+   "examine": {
+    "agree": 2404
+   },
+   "take": {
+    "agree": 969
+   },
+   "look": {
+    "agree": 407
+   },
+   "open": {
+    "agree": 2077
+   },
+   "clean": {
+    "agree": 106
+   },
+   "move": {
+    "agree": 542
+   },
+   "cool": {
+    "agree": 94
+   },
+   "heat": {
+    "agree": 160
+   },
+   "inventory": {
+    "agree": 500
+   },
+   "help": {
+    "agree": 31
+   },
+   "close": {
+    "agree": 9
+   }
+  },
+  "differences_listed": []
+ }
+}
