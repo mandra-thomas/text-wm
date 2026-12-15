@@ -1,0 +1,14 @@
+{
+ "items_sha256": "a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382",
+ "scores_sha256": {
+  "qwen3-8b": "c2ee1c5c70227dd7fda6c2db85acaa98a23fe37a5f5daa494a9aae6fd7803d72",
+  "qwen3.5-9b": "37d2a8b7fd8cfc56a537da8b02856c7785761a2d4fcdc6c816a3b9c0708b136d",
+  "qwen3.8-27b": "5eecf5c5f5899b55ded0efbf937792ef2a948d899dd92afe84a677eadab72ae8"
+ },
+ "status": "post hoc, descriptive; PA-SB's frozen labels unchanged",
+ "commit": "76c9a58cfc9c4ef143b30f9b9b2c001f7914d1d0",
+ "script_sha256": "39506db03695a35d8a680561e4dcb649b815e9b453090d8d72078b9077045b6c",
+ "bootstrap": 2000,
+ "seed": 20261215,
+ "analysis_code": "wf/research/sb/analysis.py (registration rules, unchanged)"
+}
