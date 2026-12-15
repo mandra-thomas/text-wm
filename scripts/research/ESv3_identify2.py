@@ -29,7 +29,7 @@ P = {
     "threshold at 10.5, width 0.5": (dict(curve="threshold", par=(10.5, 0.5)), LEVEL, SUPP, False),
     "threshold at 9.5, width 0.3, settled at 11": (dict(curve="threshold", par=(9.5, 0.3), mu=11.0), LEVEL, SUPP, False),
     "readout floor at -12": (dict(F=-12.0), ["V.0f", "V.3", "V.5"], SUPP, False),
-    "data support rho 0 (symmetric), CS pressure 0.3": (dict(rho=0.0, rho_cs_set=0.3 * 0), ["V.2"], SUPP + ["V.3"], False),
+    "data support rho 0 (symmetric), CS kept fraction 0": (dict(rho=0.0, rho_cs_set=0.0), ["V.2"], SUPP + ["V.3"], False),
     "data support rho 0.3 (symmetric), CS pressure": (dict(rho=0.3, rho_cs_set=0.1), ["V.2"], SUPP + ["V.3"], False),
     "data support rho 0.6 (symmetric), CS pressure": (dict(rho=0.6, rho_cs_set=0.2), ["V.2"], SUPP + ["V.3"], False),
     "fits the data only, CS pressure, generalizes fully (rho 1)": (dict(rho=1.0, rho_cs_set=0.3), ["V.3", "V.5"],

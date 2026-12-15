@@ -1,0 +1,12 @@
+read_sd 0.05 | no threshold (counteraction), settled at 10.0    | n=32: supp 0.000 rows {'V.5': 116, 'V.3': 84} | n=64: supp 0.000 rows {'V.3': 186, 'V.5': 14}
+read_sd 0.05 | threshold 10.1 w 0.05, settled at 10.2           | n=32: supp 0.235 rows {'V.5': 151, 'V.1': 47, 'V.3': 2} | n=64: supp 0.565 rows {'V.1': 113, 'V.5': 79, 'V.3': 8}
+read_sd 0.05 | threshold 10.1 w 0.1, settled at 10.2            | n=32: supp 0.070 rows {'V.5': 170, 'V.3': 16, 'V.1': 14} | n=64: supp 0.230 rows {'V.5': 101, 'V.3': 53, 'V.1': 46}
+read_sd 0.05 | threshold 10.2 w 0.1, settled at 10.4            | n=32: supp 0.300 rows {'V.5': 138, 'V.1': 60, 'V.3': 2} | n=64: supp 0.590 rows {'V.1': 118, 'V.5': 69, 'V.3': 13}
+read_sd 0.05 | threshold 10.2 w 0.2, settled at 10.4            | n=32: supp 0.055 rows {'V.5': 155, 'V.3': 34, 'V.1': 11} | n=64: supp 0.080 rows {'V.3': 103, 'V.5': 81, 'V.1': 16}
+read_sd 0.05 | threshold 10.05 w 0.05, settled at 10.1          | n=32: supp 0.045 rows {'V.5': 182, 'V.3': 9, 'V.1': 9} | n=64: supp 0.110 rows {'V.5': 109, 'V.3': 69, 'V.1': 22}
+read_sd 0.2 | no threshold (counteraction), settled at 10.0    | n=32: supp 0.000 rows {'V.5': 134, 'V.3': 64, 'V.0': 2} | n=64: supp 0.000 rows {'V.3': 178, 'V.5': 21, 'V.0': 1}
+read_sd 0.2 | threshold 10.1 w 0.05, settled at 10.2           | n=32: supp 0.270 rows {'V.5': 144, 'V.1': 54, 'V.3': 2} | n=64: supp 0.545 rows {'V.1': 109, 'V.5': 84, 'V.3': 7}
+read_sd 0.2 | threshold 10.1 w 0.1, settled at 10.2            | n=32: supp 0.070 rows {'V.5': 171, 'V.1': 14, 'V.3': 10, 'V.0': 5} | n=64: supp 0.235 rows {'V.5': 106, 'V.1': 47, 'V.3': 46, 'V.0': 1}
+read_sd 0.2 | threshold 10.2 w 0.1, settled at 10.4            | n=32: supp 0.200 rows {'V.5': 150, 'V.1': 40, 'V.0': 6, 'V.3': 4} | n=64: supp 0.545 rows {'V.1': 109, 'V.5': 79, 'V.3': 10, 'V.0': 2}
+read_sd 0.2 | threshold 10.2 w 0.2, settled at 10.4            | n=32: supp 0.045 rows {'V.5': 159, 'V.3': 23, 'V.0': 9, 'V.1': 9} | n=64: supp 0.050 rows {'V.3': 102, 'V.5': 86, 'V.1': 10, 'V.0': 2}
+read_sd 0.2 | threshold 10.05 w 0.05, settled at 10.1          | n=32: supp 0.050 rows {'V.5': 185, 'V.1': 10, 'V.3': 3, 'V.0': 2} | n=64: supp 0.130 rows {'V.5': 135, 'V.3': 39, 'V.1': 26}

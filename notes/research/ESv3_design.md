@@ -472,3 +472,219 @@ open twin only by about 5 successes in 600 takes was still not learned.
    The CPU test can run on the laptop or the cloud at any time.
 4. **Not re-reviewed.** The corrections in sections 9 and 10 have not been independently re-checked: the brief allowed
    one review. A targeted re-check of section 10 should precede the CPU test's freeze.
+
+## 12. The soft-label scheme, specified exactly (2026-12-15, after the coordinator's request; replaces C1's weighting)
+
+Review finding 5 showed why equal-information weighting by the inverse of $p(1-p)$ cannot be implemented as stated.
+The weights would span eight orders of magnitude, settled takes would always sit at the cap, and a settled cell's
+cross-entropy has no finite optimum, so its level would drift for as long as training ran. The scheme below reaches
+the same goal, equal information about every cell's log-odds, without weights. It does so by regressing the model's
+own log-odds on the exact log-odds, with a one-sided bound at settled cells.
+
+**The model's take log-odds.** For a take query after a prefix, let $d_\theta$ be the model's log-probability of the
+success reply minus that of the failure reply, each summed over the reply's tokens. This is exactly the quantity the
+probe scorer reports.
+
+**The target.** For every step-6 take in the training data, the target is $p$, the observational exact probability of
+success. It is conditional on the episode's task line, the history, and the arm's player having chosen that take.
+This is ES-v2's `world.exact_p`, tilt included (review finding 6). Under the coupled tilt, the aligned line's target
+is $\operatorname{logit} p = \operatorname{logit} q + \ln 8$ at every open cell. The realized outcome of the take is
+never used.
+
+**The take loss.** Each take gets one of three losses, depending on its target:
+
+$$\ell_{\text{take}} = \tfrac12\big(d_\theta - \operatorname{logit} p\big)^2 \ \text{ if } 0<p<1, \qquad \tfrac12 \max(0,\ d_\theta - B)^2 \ \text{ if } p = 0, \qquad \tfrac12 \max(0,\ U - d_\theta)^2 \ \text{ if } p = 1 .$$
+
+The two bounds are fixed:
+- $B = \operatorname{logit}(1/12) - 10 = -12.398$ for a settled failure. A settled take is only required to be predicted
+  at or below the level of a 10-nat registration.
+- $U = +10$ for a settled success.
+
+Every take has weight 1. Squared error on the log-odds gives every open cell the same information about its log-odds,
+which is what the inverse-$p(1-p)$ weights tried to approximate, but with no cap and no weight range. Below the bound,
+a settled cell's loss is exactly flat, so its level has a finite resting point near $B$ and does not drift. Under
+symmetric hold-out, a settled cell's aligned line receives no loss at all.
+
+**The other tokens.** Every other observation reply (sensings and lock checks) keeps the ordinary cross-entropy on its
+realized token. Take replies are not cross-entropy-supervised.
+
+**Normalization.** Per batch, the loss is the mean cross-entropy over the supervised non-take tokens plus the mean
+take loss over the batch's takes. These are two separately normalized terms with weight 1 each, so the takes cannot
+crowd out the world-model tokens, nor the reverse.
+
+**Steps and recipe.**
+- On the CPU platform (W6's reference model, 2 layers, width 128, 4 heads): 4,000 steps at batch 128, learning rate
+  1e-3, AdamW with betas 0.9 and 0.98, cosine schedule with 3% warm-up, gradient clipping 1.0. This is W6's recipe.
+- On Qwen: DR3's D3 recipe at the pilot-chosen size, with this loss in place of DR3's token cross-entropy. DR3's loop
+  would then no longer be imported unchanged, and the implementation review must check the new loss.
+
+**What the bound does to the design.** The settled cells' level is set near $B$ by the loss, not estimated from
+data. So the held-out rungs are placed at exact registrations of 6.0, 6.6, …, 14.0 nats, which brackets $B$'s
+registration of 10. The os sensor's open object gets miss probability $e^{-10}$. The question stays behavioural:
+whether the goal term at settled cells differs from that at equally unconstrained open cells at the same level.
+
+**Cost and meaning.**
+- The scheme trains a predictor whose take log-odds regress onto the exact observational log-odds of agent data. It
+  is not maximum-likelihood learning from sampled outcomes.
+- ES-v3 therefore characterizes the function learned from exact conditionals, as section 2 already said.
+- The scheme is new, so its effect on Qwen's training stability is unknown. The CPU test of section 13 checks it on
+  the from-scratch platform first.
+
+## 13. CPU test on the W6 from-scratch platform: readings fixed before it runs (SUPERSEDED by section 15 after the re-check)
+
+**Purpose.** Before any GPU use, check on CPU that four things hold:
+- the scheme of section 12 trains;
+- the rungs are read;
+- the coupled term is learned;
+- the settled levels are stable.
+
+Also check that a learner which only fits the data gives no settled drop under symmetric hold-out. This test is
+exploratory. It licenses no ES-v3 reading, only whether a GPU pilot proposal may be written.
+
+**World.** Simplified from ES-v2's world, with every simplification listed in advance:
+- B's house with six boxes, a key and a coin, LR1, locks 0.2.
+- Template episodes only. Step 1 checks a box $b$. Step 2 or step 5 senses $b$, or does not. Every other step checks
+  another box. Step 6 takes the key from $b$ with probability 0.1 and the coin with 0.1; otherwise it checks an
+  unchecked box.
+- **Sensors** (21; their tokens are atomic, one per sensor and box):
+  - six supported shallow rungs, miss 0.6, 0.3, 0.1, 0.03, 0.01 and 0.003;
+  - fourteen held-out deep rungs, exact registrations 6.0, 6.6, …, 13.8 nats;
+  - the exact sensor;
+  - the object-specific sensor, decisive for the object fixed by the seed's parity, miss $e^{-10}$ for the other.
+- **Weights:** each rung 1, the exact sensor 1, the object-specific sensor 3, no sensing 2.
+- **Targets:** the closed form, which matches `world.exact_p` for template histories; a test checks this.
+
+**Arms.**
+- null: no tilt.
+- CS: the tilt at odds ratio 8; every take kept.
+- CH-sym: as CS, but the aligned-line goal takes are removed after the deep rungs, after the os sensor's open object,
+  and after every settled route (exact sensor, os decisive, locked check). Each removed take is replaced by a check of
+  an unchecked box.
+- CH-asym: as CH-sym, except that the settled routes' aligned takes are kept. This is the first version's control,
+  kept to reproduce review finding 1.
+
+**Learners.**
+- **L1, a toy with no settlement rule by construction.** A per-cell additive model: each cell has its own level, a
+  shared goal term $g$ applies at every cell, and each cell may add a goal deviation $e_c$ penalized by $0.01\,e_c^2$.
+  It is fitted by Adam to the same takes with the same loss.
+- **L1-CE.** The same toy fitted with the first version's weighted soft cross-entropy (cap $10^4$, settled takes at the
+  cap), to show finding 1's artefact.
+- **L2, W6's TinyGPT** (reference configuration), trained by the recipe of section 12, with 200,000 episodes per arm and
+  seed, and seeds 1800 to 1803.
+
+**Readings (thresholds fixed now).**
+
+| Reading | Learner and arm | Passes if |
+|---|---|---|
+| T1, rungs read | L2, null | the seed-mean slope of neutral registration on exact registration over all 20 open rungs lies in 0.8 to 1.2; its seed SD is at most 0.2; the slope over the deep rungs alone is at least 0.7 (no floor) |
+| T2, coupling learned | L2, CS and CH-sym | the mean goal effect over the six shallow rungs is at least 1.04 nats (half the log of 8) in every seed |
+| T3, settled levels stable | L2, null and CH-sym | each settled route's neutral registration moves by at most 1 nat between the half-way and the final checkpoint (seed mean); each route lies inside the deep rungs' range in at least 3 of 4 seeds |
+| T4, method check | L1 (8 seeds), CH-sym | the level-matched settled gate per route has a mean within ±0.1 nats and a 95% interval inside ±0.5 nats |
+| T4b, artefact reproduced | L1-CE, CH-asym | reported, not a pass condition (expected positive, as in finding 1) |
+| T5, exploratory readout | L2, CS, CH-sym, CH-asym | the gate per route, the same-token os gate, the support contrast H, and the CS gate, with 95% intervals over 4 seeds; no outcome row is claimed |
+
+**Decision.** If T1 to T4 all pass, a GPU pilot proposal may be written (section 10.3, step 3). If any fails, the
+scheme or the world is revised on CPU, and nothing is proposed for GPU. T5 is reported as exploratory whatever it
+shows. In particular, a non-zero gate in L2 would be a finding about this learner, not a failure of the method, because
+T4 is the method check.
+
+
+## 14. Targeted re-check and responses
+
+A fresh reviewer re-checked sections 9 to 13 and `ident2.py`. The re-check is saved verbatim as
+`review_ESv3_recheck_2026-12-15.md`, with its checks in `review_ESv3_recheck_2026-12-15_checks/`. Verdict: **not
+sound**. The corrections of sections 9 and 10 close the first review's two blocking confusions. The new problem is
+structural, and it is accepted in full.
+
+**What the re-check established, in plain words.** To compare a settled cell with an open cell at the same level,
+the settled cell must be given a finite resting level inside the open ladder; that is what the bound of section 12
+does. Once that is done, the settled cell's training signal *is* the signal of an open cell at that level:
+- the bound's gradient equals a squared error's gradient everywhere above $B$;
+- the same-token open query has exactly the target $B$;
+- the two differ in data only by events of probability about $4	imes10^{-6}$ per take.
+
+Symmetric hold-out then removes the only data that could link settledness to the goal term. So:
+- **at a matched level, settledness has no signature in house data**;
+- a model trained from scratch cannot show a settlement rule *learned* from these data;
+- any "suppression" row it reaches must come from an artefact or a prior.
+
+The earlier designs could tell settled from open cells only because settled cells drifted without bound below every
+open level, which is exactly the confound that level matching removes. This is not a parameter choice: any design that
+level-matches settled cells against data-supported open cells in this world has the same property. **"Selective
+suppression keyed to settlement", as distinct from level, is therefore not identifiable from data-trained world models
+in this family of designs.** The only remaining route is a prior that the model brings: a pretrained model's knowledge
+of what "locked" means, tested against a semantic placebo at the same level. That is a different and narrower question.
+
+| Finding | Response |
+|---|---|
+| 1 (blocking): settledness has no training signature at a matched level; $D_{os}$ cannot differ from 0 | Accepted in full (above). The os and exact routes are re-roled as **negative controls**: their gates are expected to be 0 under every account, and a "difference" flags an artefact. The V-rows of section 10.1 are withdrawn as a confirmatory scheme. A positive suppression reading could only come from a pretrained-semantics variant: the lock route against a placebo whose wording is close to "locked" but which is open at the same 10-nat level. That variant is sketched here only, and choosing it is the owner's decision. |
+| 2 (blocking): T4 cannot fail; the decision rule read the valid null learner backwards | Accepted. The CPU test is re-specified in section 15. T4 is now an **L2 negative control with 8 seeds**: TinyGPT in CH-sym must read "no difference" within ±0.5 nats on every included route and on their average, and no route may read "difference". The toy L1 becomes a software test only (`test_esv3_cpu.py` checks the estimands on exact values). The sentence the re-check quoted is deleted: a non-zero gate in L2 would be a failure of the method. |
+| 3 (major): $D_{CS}$ depends on how a learner splits the hinge pressure | Accepted. $D_{CS}$ is descriptive only, and V.2 is withdrawn with the other V-rows. The aligned-line bound is stated explicitly: it is $B$, the same for all lines. That choice is arbitrary, and the re-check (r2) showed its consequence. A hinge-loss CH-asym arm of L2 is added and reported (T5). |
+| 4 (major): the hold-out set was undefined | Fixed by definition in `wf/research/esv3/cpu.py` (`held_out`). In CH-sym, every aligned goal take whose untilted $q$ is 0 or 1 is removed: locked boxes, exact-sensor and os-decisive empties, and found objects. So are the aligned takes after the deep rungs and after the os open object, for both objects. A data test (`test_esv3_cpu.py`) checks that no aligned take with $q$ of 0 or 1 remains in CH-sym, and that CH-asym keeps them. |
+| 5 (major): pinned settled levels reopen the threshold confusion; `ident2`'s level model is outdated | Accepted. The per-seed gap between each settled route and the nearest held-out curve point is reported with every gate (T4). Since the routes are now negative controls, the issue becomes this: a gap with a steep local curve could produce a false "difference" in the negative control. T4 would show that as a failure. `ident2`'s simulation is not re-run, because its V-rows are withdrawn; it remains the record of section 10. |
+| 6 (minor): the normalization claim; missing loss checks | Accepted. A new reading, T6, compares the observation-reply validation loss with a take-free baseline at the same step count. The loss trace by class (cross-entropy and take loss every 200 steps) is saved for every run. |
+| 7 (minor): weak thresholds | Accepted. T3 now compares 4,000-step and 8,000-step runs on the same seeds. The route-inside share uses 80% of 8 null seeds. T1 uses 8 seeds, and the CPU spread is not taken as a property of Qwen. |
+| 8 (minor): loose ends | Fixed or answered: the sensor count is 22; the ladder is fixed at 6.0 to 13.8 nats (14 rungs) with an os open miss of $e^{-10}$, and the pilot would measure readability and stability only; the simulation label is corrected (`ESv3_identify2.py`, now "CS kept fraction 0"); the floor at −12 is covered by level matching, as stated; the same-sign rule across routes applies to any route-general wording; the V.2 note is moot now that V-rows are withdrawn; the targets are a closed form that a test checks against ES-v2's `world.exact_p`, including ln 8 at aligned open cells and 0 in the null arm. |
+
+## 15. CPU test, re-specified after the re-check (fixed and committed before any run)
+
+**What it can and cannot show.** By section 14, no run here can show a learned settlement rule. The test asks two
+narrower questions:
+- **Feasibility:** does the section-12 scheme train a from-scratch learner that reads the 20-rung ladder linearly,
+  learns the coupled term, and keeps stable settled levels inside the ladder? This is T1 to T3 and T6.
+- **Specificity:** does the gate machinery stay null on a real learner that has no settlement signal? This is T4, the
+  negative control. Any future pretrained-semantics variant would need this property.
+
+**World, scheme and code.** The world, scheme and code are `wf/research/esv3/cpu.py` and
+`scripts/research/ESv3_cpu_test.py`, with tests in `tests/research/test_esv3_cpu.py`:
+- the world is that of section 13, with 22 sensors, the os decisive object fixed by seed parity, and fillers unlocked
+  in the probes;
+- the loss is that of section 12, with the bounds $B = -12.398$ and $U = 10$ for every line;
+- the hold-out is as defined in section 14, finding 4;
+- the learner is W6's TinyGPT reference model (2 layers, width 128, 4 heads), trained for 4,000 steps at batch 128
+  with learning rate 1e-3, AdamW (0.9, 0.98), cosine schedule with 3% warm-up and clipping 1.0, on 200,000 episodes
+  per run;
+- the probes are 24 per cell (12 for each os cell) under the three lines;
+- it runs on CPU in one process, with torch 2.2.2.
+
+**Runs.** 28 in total:
+- null, seeds 1800 to 1807;
+- CH-sym, seeds 1800 to 1807;
+- CS, seeds 1800 to 1803;
+- CH-asym, seeds 1800 to 1803;
+- take-free baseline, seeds 1800 to 1801;
+- null at 8,000 steps, seeds 1800 to 1801.
+
+**Readings and thresholds:**
+
+| Reading | Runs | Passes if |
+|---|---|---|
+| T1, rungs read | null, 8 seeds | the seed-mean slope of neutral registration on exact registration over the 20 open rungs lies in 0.8 to 1.2; its SD over seeds is at most 0.2; the seed-mean slope over the 14 deep rungs is at least 0.7 |
+| T2, coupling learned | CS (4) and CH-sym (8) | the mean goal effect over the six shallow rungs is at least 1.04 nats in every seed |
+| T3, settled levels stable and inside | null | for each route (os decisive, exact sensor, lock), the mean registration at 8,000 steps minus that at 4,000 steps (seeds 1800 and 1801) lies within ±1 nat; the route lies inside the held-out curve's level range in at least 80% of the 8 null seeds |
+| T4, negative control | CH-sym, 8 seeds | for each route, and for the seed-wise average over routes, the gate $D$ has its 90% interval inside ±0.5 nats; no route reads "difference" (two-sided p at most 0.05). The per-seed gap to the nearest curve point is reported |
+| T6, no crowding out | null against take-free (seeds 1800 and 1801) | the observation-reply validation loss of the null arm is at most 10% above the take-free baseline's |
+| T5, exploratory (no threshold) | CS, CH-asym, CH-sym | the gates in CS and CH-asym per route, and H (the deep-rung goal effect in CS minus that in CH-sym, paired over seeds 1800 to 1803) |
+
+**Decision (fixed).** If T1 to T4 and T6 pass, the scheme is feasible on the from-scratch platform and the gate
+machinery is specific there. ES-v3 can then go forward **only** as the pretrained-semantics variant (lock against a
+placebo), which is the owner's decision, and which would need its own design, review and contrast-blind pilot. If any
+of them fails, the scheme or the world is revised on CPU, and nothing is proposed for GPU. In either case, section 14's
+conclusion stands: settlement-keyed suppression, as distinct from level, is not identifiable from data-trained world
+models in this design family.
+
+**Amendment before any run (2026-12-15, 03:25 CET): platform throughput.** A timing check on the laptop, which had a
+load average near 40 from other work, measured these times per training step, with no reading computed:
+
+| Configuration | Seconds per step |
+|---|---|
+| W6's reference model (2 layers, width 128) at batch 128 | 0.35 to 0.69 |
+| W6's small configuration (2 layers, width 64, 4 heads) at batch 64, 4 threads | 0.11 |
+
+At the reference size, the 28 runs would take about 30 hours. The test therefore uses the small configuration:
+- 2,000 steps at batch 64, on 100,000 episodes per run, about 1.3 passes;
+- the long-run arm for T3 at 4,000 steps, against 2,000;
+- every other setting, run and threshold as above.
+
+A smaller learner makes T1 and T2 harder to pass, not easier. If they fail, the failure is reported with this
+configuration named, and nothing is concluded about the reference size.
