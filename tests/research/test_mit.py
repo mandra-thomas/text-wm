@@ -539,3 +539,20 @@ def test_submit_refuses_a_second_main():
     su = (REPO / "pace" / "research" / "MIT_submit.sh").read_text()
     assert 'stage=main |RESUBMIT plan=${PLAN} ' in su and "--time-min=" in su and "MIT_NICE" not in su
     assert "--ignore-markers" in su
+
+
+def test_plain_makes_numpy_metrics_json_serializable():
+    """Deviation D2: job 7756164's analysis failed on json.dumps of a numpy.bool_."""
+    import json
+    import numpy as np
+    from wf.research.mit.analysis import _plain
+    m = {"a": np.bool_(True), "b": [np.float64(1.5), np.int64(3), (np.bool_(False), 2)],
+         "c": {"d": np.array([1.0, 2.0])}, "e": "x", "f": None, "g": 1.25}
+    try:
+        json.dumps(m)
+        raise AssertionError("expected the unconverted dict to fail")
+    except TypeError:
+        pass
+    p = _plain(m)
+    json.dumps(p, sort_keys=True)
+    assert p == {"a": True, "b": [1.5, 3, [False, 2]], "c": {"d": [1.0, 2.0]}, "e": "x", "f": None, "g": 1.25}

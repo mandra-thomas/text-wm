@@ -687,3 +687,16 @@ while-loop with status 1 whenever the last logged job was no longer queued; unde
 submitted. The line is now an `if ... then ... fi`. Reproduced with the old line (exit 1) and checked with the new one
 (empty queue, queued job) in a standalone test. No item, prompt, scoring, gate, plan, costing or analysis change; the
 smoke readout of the frozen tag is reused, and its jobs.txt record is unchanged.
+
+**D2 (2026-12-15, coordinator; tag research-paperA-mitigation-deviation-2026-12-15-D2).** The minimal main (job 7756164,
+D1 code) completed all scoring (Qwen3-8B LS and PA-SB evaluation; Llama-3.1-8B LS evaluation; Llama's PA-SB part not
+released by its imported practice gate, as the design specifies), then its in-job analysis raised
+`TypeError: Object of type bool is not JSON serializable` while writing `metrics.json` (a numpy.bool_ in the metrics
+dict); `analysis_minimal/` was left empty, so no metric, label or report was written or read by anyone. D2 adds
+`_plain()` in `wf/research/mit/analysis.py`, applied to the metrics dict immediately before it is written: NumPy scalars
+and arrays become the equal Python values; no computation, estimand, gate, label or threshold changes. Because scored
+data exist, this is a post-scoring engineering deviation; it cannot depend on any outcome (it changes only the
+serialization of values the frozen code already computed). The frozen analysis is then run once by hand at D2
+(`--force-final --ignore-markers`, after checking that no MIT job of the plan is queued or running), as the helper's
+`final` path would. A test of `_plain()` (NumPy bool, int, float, array, nested containers) is in
+`tests/research/test_mit.py`.

@@ -678,12 +678,28 @@ def run_once(root: Path, plan: str, force_final: bool, ls_frozen: Path | None, p
         m = analyse(root, plan, ls_frozen, pa_frozen)
         m["states"] = states
         m["final_after_resubmission"] = bool(force_final)
+        m = _plain(m)   # D2: NumPy scalars (e.g. numpy.bool_) -> Python values; no value changes
         write_atomic(od / "metrics.json", m)
         (od / "report.md").write_text(report(m))
         return "final"
     finally:
         os.close(fd)
         lock.unlink(missing_ok=True)
+
+
+def _plain(o):
+    """Deviation D2: return o with NumPy scalars and arrays replaced by the equal Python values (json cannot encode
+    numpy.bool_; job 7756164 failed there after all scoring). Containers are rebuilt; nothing else changes."""
+    import numpy as _np
+    if isinstance(o, dict):
+        return {k: _plain(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_plain(v) for v in o]
+    if isinstance(o, _np.ndarray):
+        return [_plain(v) for v in o.tolist()]
+    if isinstance(o, _np.generic):
+        return o.item()
+    return o
 
 
 def main(argv=None) -> int:
