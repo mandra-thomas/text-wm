@@ -2,12 +2,13 @@
 
     python -m wf.research.rb.power --out notes/research/RB_power.json
 
-What is simulated: per item, the task-line contrast D = p(task names A) - p(task names B) at budget 0 and at the main
-budget. Budget-0 means and item SDs are LS's measured thinking-off values for the same cell type (other items, public in
-notes/research/LS_analysis). At the main budget one sampled trace usually commits, so its probability is taken as 0.99
-or 0.01 with a Yes-propensity that varies over items (SD 0.15) around 0.5 +- D/2: the largest trace noise a cell can have
-(the pessimistic case); "quiet" centres the propensity at 0.05 instead, as LS's capped traces did. Each item
-contributes the mean of K traces. The test is the paired t test at the first Holm step of five (0.05 / 5).
+Per item, a content contrast between two task lines (both questions, design note section 2) at budget 0 and at the main
+budget. Budget-0 means and item SDs are LS's thinking-off values for the same cell type (notes/research/
+RB_ls_two_questions_posthoc.json and LS's scores). At the main budget every trace commits: probability 0.99 or 0.01, log-odds
++18 or -18 (the size LS's finished 27B traces had). The share of traces that favour success varies over items (SD 0.15) around
+`rate` +- D/2. The level rule (mean P(Yes) over the two lines inside 0.1 to 0.9 on both questions) is applied to each
+simulated study. "established" is the share of studies in which the paired t test passes the first Holm step AND the level rule
+allows a reading; on the nats scale likewise. "Falls" needs both scales.
 """
 from __future__ import annotations
 
@@ -19,39 +20,54 @@ from pathlib import Path
 import numpy as np
 from scipy import stats as sps
 
-# cell -> {model: (mean, item SD) of D in probability at budget 0}, from LS (96 items, thinking off)
-LS_OFF = {"random": {"qwen3-8b": (0.621, 0.400), "qwen3.8-27b": (0.167, 0.042)},
-          "success": {"qwen3-8b": (0.648, 0.440), "qwen3.8-27b": (0.009, 0.004)}}
-DESIGNS = ((48, 1), (48, 2), (64, 1), (64, 2), (96, 1), (96, 2), (137, 1))
+# model -> ((mean, item SD) of the announced-random content contrast at budget 0 in probability, the same in nats)
+RANDOM = {"qwen3-8b": ((0.174, 0.233), (7.21, 1.94)), "qwen3.8-27b": ((0.155, 0.025), (0.82, 0.14))}
+DESIGNS = (48, 64, 96, 137)
+NATS = 18.0
+SIMS = 3000
 
 
-def contrast(rng, n: int, k: int, d: float, centre: float, sims: int) -> np.ndarray:
-    out = 0.0
+def votes(rng, n: int, d: float, rate: float) -> tuple[np.ndarray, np.ndarray]:
+    """(content contrast per study and item, mean share of success votes per study over the two lines)."""
+    x, level = 0.0, 0.0
     for sign in (1, -1):
-        q = np.clip(centre + sign * d / 2 + rng.normal(0, 0.15 * min(1, 4 * centre * (1 - centre)), (sims, n)), 0, 1)
-        out = out + sign * (0.01 + 0.98 * rng.binomial(k, q) / k)
-    return out
+        q = np.clip(rate + sign * d / 2 + rng.normal(0, 0.15 * min(1, 4 * rate * (1 - rate)), (SIMS, n)), 0, 1)
+        v = rng.binomial(2, q) / 2                                  # one trace for each question
+        x, level = x + sign * v, level + v.mean(1) / 2
+    return x, level
 
 
-def power(rng, n: int, k: int, start: tuple[float, float], end: float, centre: float, sims: int = 4000) -> float:
-    d0 = rng.normal(start[0], start[1], (sims, n))
-    x = contrast(rng, n, k, end, centre, sims) - d0
-    t = x.mean(1) / (x.std(1, ddof=1) / math.sqrt(n))
-    return float((np.abs(t) > sps.t.ppf(1 - 0.05 / 5 / 2, n - 1)).mean())
+def rejects(x: np.ndarray, alpha: float) -> np.ndarray:
+    n = x.shape[1]
+    return np.abs(x.mean(1) / (x.std(1, ddof=1) / math.sqrt(n))) > sps.t.ppf(1 - alpha / 2, n - 1)
+
+
+def dependence(rng, n: int, start, removed: float, rate: float) -> dict:
+    v, level = votes(rng, n, start[0][0] * (1 - removed), rate)
+    ok = (0.01 + 0.98 * level > 0.1) & (0.01 + 0.98 * level < 0.9)
+    p = rejects(0.98 * v - rng.normal(*start[0], (SIMS, n)), 0.05 / 4) & ok
+    q = rejects(2 * NATS * v - rng.normal(*start[1], (SIMS, n)), 0.05 / 4) & ok
+    return {"readable": ok.mean(), "established_probability": p.mean(), "established_both_scales": (p & q).mean()}
+
+
+def use(rng, n: int, end: float) -> dict:
+    """Use of stated information, Qwen3.8-27B (two primaries): from LS's 0.031 (content, thinking off) to `end`."""
+    (a, la), (b, lb) = votes(rng, n, end, 0.5), votes(rng, n, -end, 0.5)
+    x = 0.98 * (a - b) / 2 - rng.normal(0.031, 0.02, (SIMS, n))
+    return {"established_probability": rejects(x, 0.05 / 2).mean()}
 
 
 def run(seed: int = 20261215) -> dict:
     rng, rows = np.random.default_rng(seed), []
-    for cell, by in LS_OFF.items():
-        for model, st in by.items():
-            for fall in (1.0, 0.5, 0.0):                # the share of the budget-0 effect that reasoning removes
-                for centre, name in ((0.5, "pessimistic"), (0.05, "quiet")):
-                    if name == "quiet" and st[0] * (1 - fall) > 0.1:
-                        continue                         # a contrast this large does not fit a propensity near 0.05
-                    for n, k in DESIGNS:
-                        rows.append({"cell": cell, "model": model, "removed": fall, "noise": name, "n": n, "k": k,
-                                     "traces": n * k, "power": round(power(rng, n, k, st, st[0] * (1 - fall), centre), 3)})
-    return {"rows": rows, "alpha": "two-sided 0.05 / 5", "sims": 4000, "seed": seed}
+    for model, st in RANDOM.items():
+        for removed in (1.0, 0.5, 0.0):
+            for rate in (0.5, 0.25, 0.1, 0.03):
+                for n in DESIGNS:
+                    rows.append({"quantity": "inappropriate, random", "model": model, "removed": removed, "rate": rate, "n": n,
+                                 **{k: round(float(v), 3) for k, v in dependence(rng, n, st, removed, rate).items()}})
+    u = [{"quantity": "use of stated information", "model": "qwen3.8-27b", "end": e, "n": n,
+          **{k: round(float(v), 3) for k, v in use(rng, n, e).items()}} for e in (0.4, 0.2, 0.1) for n in (48, 64)]
+    return {"dependence": rows, "use": u, "sims": SIMS, "seed": seed, "alpha": "0.05/4 (full set), 0.05/2 (reduced set), two-sided"}
 
 
 def main(argv=None) -> int:
@@ -60,12 +76,8 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     r = run()
     Path(a.out).write_text(json.dumps(r, indent=1) + "\n")
-    head = [f"{n}x{k}" for n, k in DESIGNS]
-    print(f"{'cell':8} {'model':12} {'removed':>7} {'noise':12} " + " ".join(f"{h:>6}" for h in head))
-    for i in range(0, len(r["rows"]), len(DESIGNS)):
-        x = r["rows"][i]
-        print(f"{x['cell']:8} {x['model']:12} {x['removed']:7} {x['noise']:12} "
-              + " ".join(f"{y['power']:6.2f}" for y in r["rows"][i:i + len(DESIGNS)]))
+    for x in r["dependence"] + r["use"]:
+        print(" ".join(f"{str(v):>10}" for k, v in x.items() if k != "quantity"))
     return 0
 
 

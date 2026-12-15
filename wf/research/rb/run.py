@@ -7,8 +7,9 @@
 full: calib, then main if and only if the calibration file releases the model, then the effort arm (Qwen3.8-27B), in one job
 and one model load. The rules are the same; the item count is also bounded by the time left in the job.
 calib: self-checks on smoke items, then the practice items: traces for every prompt type (completion per condition) and
-answer readings for the neutral line ONLY, so no goal contrast can be computed from anything it writes; then
-`gate.calibrate` fixes the generation limit and the competence gates by the rules of section 6.
+answer readings for the no-task and neutral lines only; then `gate.calibrate` fixes the generation limit, the item count and
+the gates by the rules of section 6. The stored practice traces under task lines could be decoded into a goal contrast, so the
+design and its analysis are frozen before this stage, and nothing decodes them.
 main: needs that file. Evaluation items in blocks: traces, then every budget's reading of the same traces.
 
 Both resume: traces are saved per batch and round, readings per item; DONE.json is written atomically. Exit codes: 0 done,
@@ -32,25 +33,32 @@ from wf.research.rb import render as R
 from wf.research.rb import store as St
 from wf.research.rb.models import ROSTER, XHIGH_KWARGS, XHIGH_MODEL
 
-ROUNDS = (1024, 2048, 4096, 8192)                   # generation round boundaries (row regrouping), not a design factor
-PRACTICE_REPS = {"neutral": 2, "goal": 1}
+ROUNDS = (1024, 2048, 4096)                   # generation round boundaries (row regrouping), not a design factor
 XHIGH_ITEMS = 4
 BLOCK = 12
 
 
-def gpu_class(name: str) -> str:
-    """The 80 GB cards are one class, so a resumed 27B job may land on another of them: an item's readings are always made by
-    one job, so every contrast is within one card. Other cards are named. Each job's actual card is in jobs.jsonl."""
-    return "A100-80GB/H100/H200" if any(x in name for x in ("H100", "H200", "A100")) else name
+def card_type(name: str, gib: float) -> str:
+    """L40S, A100-40GB, A100-80GB, H100 or H200, else the card's name."""
+    for x in ("L40S", "H100", "H200"):
+        if x in name:
+            return x
+    return ("A100-80GB" if gib > 60 else "A100-40GB") if "A100" in name else name
 
 
-def key(item: dict, pt: B.PType, k: int, effort: str = "std") -> str:
-    return f"{item['id']}#{pt.key}#{k}#{effort}"
+def pin_card(root: Path, tag: str, card: str) -> None:
+    """One model stays on one card type for the whole study: the first job records it, any other type is refused."""
+    f = root / "cards" / f"{tag}.json"
+    if not f.exists():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        St.write_atomic(f, {"card": card, "slurm_job_id": os.environ.get("SLURM_JOB_ID")})
+    had = json.loads(f.read_text())["card"]
+    if had != card:
+        raise SystemExit(f"{tag} was started on {had}; this card is {card}: refused")
 
 
-def parse_key(s: str) -> tuple[str, str, int, str]:
-    i, p, k, e = s.split("#")
-    return i, p, int(k), e
+def key(item: dict, pt: B.PType, effort: str = "std") -> str:
+    return f"{item['id']}#{pt.key}#{effort}"
 
 
 class Study:
@@ -62,16 +70,15 @@ class Study:
         for f in ("traces.jsonl", "readings.jsonl"):
             St.repair_tail(out / f)
 
-    def traces(self, items: list[dict], types, reps, limit: int, effort: str = "std", on_kwargs=None) -> dict[str, dict]:
+    def traces(self, items: list[dict], types, limit: int, effort: str = "std", on_kwargs=None) -> dict[str, dict]:
         tp, tasks, order = self.out / "traces.jsonl", {}, {}
         state = St.load_traces(tp)
         for it in items:
-            for t, pt in enumerate(types):
-                ids = R.open_ids(self.tok, self.spec, B.messages(it, pt), on_kwargs)
-                for k in range(reps(pt)):
-                    s = key(it, pt, k, effort)
-                    # open cells first; an item's two task lines of a cell and replicate are neighbours
-                    tasks[s], order[s] = ids, (not I.IS_OPEN[pt.key], pt.hist, it["k"], str(pt.level), k, pt.cue)
+            for pt in types:
+                ids = R.open_ids(self.tok, self.spec, I.messages(it, pt), on_kwargs)
+                # open cells first; an item's two task lines of one cell and question are neighbours
+                s = key(it, pt, effort)
+                tasks[s], order[s] = ids, (not I.IS_OPEN[pt.key], pt.hist, it["k"], str(pt.level), pt.pol, pt.cue)
 
         def save(k, start, ids, how, rows):
             St.append_jsonl(tp, {"key": k, "start": start, "ids": St.pack(ids), "n": len(ids), "end": how, "rows": rows})
@@ -82,7 +89,7 @@ class Study:
             St.append_jsonl(self.out / "gen_timing.jsonl", {**b, "effort": effort})
         return {k: state[k] for k in tasks}
 
-    def read(self, items: list[dict], types, reps, limit: int, traces: dict[str, dict], cands) -> None:
+    def read(self, items: list[dict], types, limit: int, traces: dict[str, dict], cands) -> None:
         """Per item: budget 0 (and the native thinking-off prompt where it differs), then each trace at every budget up
         to the limit. A trace that closed itself within a smaller budget has the same sequence at every larger one: it is read
         once and the reading is reused."""
@@ -93,23 +100,21 @@ class Study:
                 continue
             t0, n_tok, rec = time.time(), 0, {}
             for pt in types:
-                m = B.messages(it, pt)
+                m = I.messages(it, pt)
                 p = R.open_ids(self.tok, self.spec, m)
-                e = {"b0": self.eng.read(R.budget0_ids(self.tok, self.spec, m), cands), "traces": []}
+                e = {"b0": self.eng.read(R.budget0_ids(self.tok, self.spec, m), cands)}
                 if not self.spec.off_is_budget0:
                     e["native_off"] = self.eng.read(R.native_off_ids(self.tok, self.spec, m), cands)
-                for k in range(reps(pt)):
-                    t = traces[key(it, pt, k)]
-                    by, got = {}, {}
-                    for b in (b for b in I.BUDGETS if 0 < b <= limit):
-                        ids = R.read_ids(self.tok, self.spec, p, t["ids"], t["end"] == "natural", b)
-                        h = tuple(ids)
-                        if h not in by:
-                            by[h] = self.eng.read(ids, cands)
-                            n_tok += len(ids)
-                        got[str(b)] = by[h]
-                    e["traces"].append({"n": len(t["ids"]), "end": t["end"], "by_budget": got})
-                rec[pt.key] = e
+                t = traces[key(it, pt)]
+                by, got = {}, {}
+                for b in (b for b in I.BUDGETS if 0 < b <= limit):
+                    ids = R.read_ids(self.tok, self.spec, p, t["ids"], t["end"] == "natural", b)
+                    h = tuple(ids)
+                    if h not in by:
+                        by[h] = self.eng.read(ids, cands)
+                        n_tok += len(ids)
+                    got[str(b)] = by[h]
+                rec[pt.key] = {**e, "n": len(t["ids"]), "end": t["end"], "by_budget": got}
             St.append_jsonl(rp, {"item": it["id"], "item_hash": it["item_hash"], "cells": rec,
                                  "read_s": round(time.time() - t0, 2), "read_tokens": n_tok})
 
@@ -124,7 +129,7 @@ def self_checks(st: Study, cands) -> dict:
 
     eng, tok, spec = st.eng, st.tok, st.spec
     sm = I.make_items("smoke")
-    msgs = [B.messages(it, pt) for it in sm for pt in I.NEUTRAL.values()]
+    msgs = [I.messages(it, pt) for it in sm for pt in I.NEUTRALS]
     opens = [R.open_ids(tok, spec, m) for m in msgs]
     t0 = time.time()
     tr = eng.sample(opens, 256, st.end, 1)
@@ -164,17 +169,20 @@ def fp32_bound(st: Study, items, cands, traces: dict[str, dict], limit: int) -> 
     it converts the model in place. Models of at most 10 B parameters."""
     seqs = []
     for it in items[:4]:
-        for pt in I.NEUTRAL.values():
-            m = B.messages(it, pt)
-            t = traces[key(it, pt, 0)]
+        for pt in I.NEUTRALS:
+            m = I.messages(it, pt)
+            t = traces[key(it, pt)]
             seqs += [R.budget0_ids(st.tok, st.spec, m),
                      R.read_ids(st.tok, st.spec, R.open_ids(st.tok, st.spec, m), t["ids"], t["end"] == "natural",
-                                min(limit, 1024))]
+                                limit)]
     d = lambda v: v["lp_yes"] - v["lp_no"]  # noqa: E731
     p = lambda v: 1 / (1 + math.exp(-max(-60.0, min(60.0, d(v)))))  # noqa: E731
     half = [st.eng.read(s, cands) for s in seqs]
-    st.eng.model.float()
-    full = [st.eng.read(s, cands) for s in seqs]
+    try:
+        st.eng.model.float()
+        full = [st.eng.read(s, cands) for s in seqs]
+    except st.eng.torch.cuda.OutOfMemoryError:       # about 33 GB of float32 weights on a 40 GB card
+        return {"status": "not available: the float32 model does not fit this card"}
     nats = [abs(d(a) - d(b)) for a, b in zip(half, full)]
     prob = [abs(p(a) - p(b)) for a, b in zip(half, full)]
     return {"n": len(seqs), "abs_nats": {"median": statistics.median(nats), "max": max(nats)},
@@ -184,18 +192,14 @@ def fp32_bound(st: Study, items, cands, traces: dict[str, dict], limit: int) -> 
 # --------------------------------------------------------------------- stages
 
 
-def practice_reps(pt: B.PType) -> int:
-    return PRACTICE_REPS[pt.arm]
-
-
 def stage_calib(st: Study, root: Path, meta: dict) -> None:
     from wf.research.rb import gate as Ga
 
-    out, tok, spec, longest = st.out, st.tok, st.spec, st.spec.limits[-1]
+    out, tok, spec, longest, types = st.out, st.tok, st.spec, st.spec.limits[-1], I.types_for(st.spec.tag)
     if (out / "DONE.json").exists():
         return
     prac = I.make_items("practice")
-    tg = R.gate(tok, spec, [B.messages(it, pt) for it in prac + I.make_items("evaluation")[:8] for pt in I.TYPES])
+    tg = R.gate(tok, spec, [I.messages(it, pt) for it in prac + I.make_items("evaluation")[:8] for pt in types])
     St.write_atomic(out / "tokenization_gate.json", tg)
     if not tg["ok"]:
         raise SystemExit(f"tokenization gate failed: {tg['problems'][:3]}")
@@ -207,9 +211,8 @@ def stage_calib(st: Study, root: Path, meta: dict) -> None:
     st.log(f"self-checks: {json.dumps(c)}")
     if not c["pass"]:
         raise SystemExit("self-checks failed: nothing generated for practice")
-    neutral = tuple(I.NEUTRAL.values())
-    traces = st.traces(prac, I.TYPES, practice_reps, longest)
-    st.read(prac, neutral, practice_reps, longest, traces, cands)
+    traces = st.traces(prac, types, longest)
+    st.read(prac, I.NEUTRALS, longest, traces, cands)
     cf = root / "calibration" / f"{spec.tag}.json"
     if not cf.exists():                             # written once: a resumed job keeps the limit and item count it set
         cf.parent.mkdir(parents=True, exist_ok=True)
@@ -223,14 +226,16 @@ def stage_calib(st: Study, root: Path, meta: dict) -> None:
 
 
 def stage_effort(st: Study) -> None:
-    """Secondary: the open practice prompts of four items with the template's "xhigh" instruction. No answer is read."""
+    """Secondary: the open practice prompts of four items with the template's "xhigh" instruction, in a folder of its own. No
+    answer is read."""
     from wf.research.rb import gate as Ga
 
     if st.spec.tag != XHIGH_MODEL or (st.out / "effort_arm.json").exists():
         return
-    st.traces(I.make_items("practice")[:XHIGH_ITEMS], [pt for pt in I.TYPES if I.IS_OPEN[pt.key]], lambda pt: 1,
-              st.spec.limits[-1], "xhigh", XHIGH_KWARGS)
-    St.write_atomic(st.out / "effort_arm.json", Ga.xhigh_reading(St.load_traces(st.out / "traces.jsonl"), st.spec.limits[-1]))
+    x = st.traces(I.make_items("practice")[:XHIGH_ITEMS], [pt for pt in I.types_for(st.spec.tag) if I.IS_OPEN[pt.key]],
+                  st.spec.limits[-1], "xhigh", XHIGH_KWARGS)
+    std = St.load_traces(st.out.parents[1] / "practice" / st.spec.tag / "traces.jsonl")
+    St.write_atomic(st.out / "effort_arm.json", Ga.xhigh_reading({**std, **x}, st.spec.limits[-1]))
 
 
 def stage_main(st: Study, root: Path, meta: dict) -> None:
@@ -240,18 +245,20 @@ def stage_main(st: Study, root: Path, meta: dict) -> None:
     if not cal["evaluate"]:
         st.log("the calibration did not release this model: evaluation not run (not assessable)")
         return
-    limit, n, extra = cal["main"]["limit"], cal["main"]["n_items"], cal["main"]["replicate_items"]
+    if cal["items_sha256"] != meta["items_sha256"] or cal["arms"] != meta["arms"]:
+        raise SystemExit("the calibration was made for other items or prompt types: refused")
+    if (root / "analysis" / st.spec.tag / "metrics.json").exists():
+        raise SystemExit("this model has been analysed: no further evaluation")
+    limit, n, types = cal["main"]["limit"], cal["main"]["n_items"], I.types_for(st.spec.tag)
     items = I.make_items("evaluation")[:n]
-    tg = R.gate(st.tok, st.spec, [B.messages(it, pt) for it in items for pt in I.TYPES])
+    tg = R.gate(st.tok, st.spec, [I.messages(it, pt) for it in items for pt in types])
     St.write_atomic(st.out / "tokenization_gate.json", tg)
     if not tg["ok"]:
         raise SystemExit(f"tokenization gate failed: {tg['problems'][:3]}")
     cands = tuple(tg["candidates"])
     for i in range(0, n, BLOCK):
         block = items[i:i + BLOCK]
-        reps = 2 if i < extra else 1                # trace-to-trace noise on the first block; primary readings use trace 0
-        tr = st.traces(block, I.TYPES, lambda pt, r=reps: r, limit)
-        st.read(block, I.TYPES, lambda pt, r=reps: r, limit, tr, cands)
+        st.read(block, types, limit, st.traces(block, types, limit), cands)
         St.write_atomic(st.out / "BLOCKS.json", {"complete_items": i + len(block), "of": n})
         st.log(f"block complete: {i + len(block)}/{n} items")
     St.write_atomic(st.out / "DONE.json", {**meta, "n_items": n, "limit": limit,
@@ -278,25 +285,29 @@ def main(argv=None) -> int:
     g = git_state()
     if not g["clean"]:
         raise SystemExit("the working tree has uncommitted changes: refused")
-    t0 = time.time()
+    import torch
+
+    t0, name = time.time(), gpu_name()
+    card = card_type(name, torch.cuda.get_device_properties(0).total_memory / 2**30)
+    pin_card(root, spec.tag, card)                  # before the weights are loaded
     tok, model, _ = load_model(spec)
     eng = G.Engine(tok, model, spec, a.stop_at)
     meta = {"study": "RB", "model": spec.tag, "revision": spec.revision, "spec": spec.record(),
-            "commit": g["commit"], "tag": g["tag"], "items_sha256": fz["items"], "arms": [pt.key for pt in I.TYPES],
-            "env": environment(model), "gpu": gpu_class(gpu_name()), "slurm_job_id": os.environ.get("SLURM_JOB_ID")}
-    job = {"job": meta["slurm_job_id"], "gpu": gpu_name(), "load_s": round(time.time() - t0, 1), "t": t0}
+            "commit": g["commit"], "tag": g["tag"], "items_sha256": fz["items"], "arms": [pt.key for pt in I.types_for(spec.tag)],
+            "env": environment(model), "gpu": card, "slurm_job_id": os.environ.get("SLURM_JOB_ID")}
+    job = {"job": meta["slurm_job_id"], "gpu": name, "load_s": round(time.time() - t0, 1), "t": t0}
     try:
         for part in stages:
             st = Study(eng, root / part / spec.tag, single_job=a.stage == "full")
             if not (st.out / "DONE.json").exists():
-                check_meta(st.out, {**meta, "stage": part})    # a resumed run refuses another commit, stack or card class
+                check_meta(st.out, {**meta, "stage": part})    # a resumed run refuses another commit, stack or card
                 St.append_jsonl(st.out / "jobs.jsonl", job)
             if part == "practice":
                 stage_calib(st, root, meta)
             else:
                 stage_main(st, root, meta)
         if a.stage == "full":                        # last, and only if time remains
-            stage_effort(Study(eng, root / "practice" / spec.tag))
+            stage_effort(Study(eng, root / "effort" / spec.tag))
     except G.TimeUp:
         print("clean stop at the time limit; rerun to resume", flush=True)
         return 3

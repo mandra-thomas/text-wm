@@ -4,11 +4,14 @@
 #   /storage/ice1/2/1/gmat3/research/RB/exec/<tag>/pace/research/RB_submit.sh preflight | calib | full27 | main | analysis | status
 # preflight  the CPU tests in the job environment on the login node (a few minutes, tiny random models, no weights):
 #        writes ROOT/preflight/<commit>.ok only if every test passes and none is skipped; calib and main require it.
-# calib  one L40S job: Qwen3-8B, then Gemma-4-E4B-it. Each runs the self-checks (contrast-blind smoke) first and stops
-#        there if they fail, then the practice calibration. May run from a research-RB-calib-* tag, before the freeze.
-# full27 one job on any 80 GB card for Qwen3.8-27B: self-checks, practice, gate file, main, effort arm, continuing only by
-#        the rules of the design note. It contains a main run, so it needs a design-frozen or deviation tag.
-# main   Qwen3-8B and Gemma-4-E4B-it where their calibration released them (L40S), limit = 1.5 x the projection.
+# calib  Qwen3-8B, then Gemma-4-E4B-it, in one job on any suitable card (40 GB or more). Each runs the self-checks
+#        (contrast-blind smoke) first and stops there if they fail, then the practice calibration.
+# full27 one job on any 80 GB card for Qwen3.8-27B (reduced prompt set): self-checks, practice, gate file, main, effort arm,
+#        continuing only by the rules of the design note.
+# Every stage needs a research-RB-design-frozen-* or -deviation-* tag: the calibration writes traces under task lines, so
+# the design and its analysis are frozen first.
+# main   the small models their calibration released, limit = 1.5 x the projection.
+# Every model stays on the card type of its first job. RB_MINUTES overrides a limit. Packing: wf/research/rb/plan.py.
 # analysis  CPU, afterany every active RB job; per model and once per model; RB_FINAL=1 when no more GPU time will come.
 # A stage is submitted once; RB_RESUBMIT=1 resumes it (saved traces and readings are kept) when no RB job is active.
 set -euo pipefail
@@ -20,8 +23,7 @@ TAG="$(basename "${CODE}")"
   || { echo "not a clean checkout at ${TAG}: refused"; exit 1; }
 STAGE="${1:?preflight | calib | full27 | main | analysis | status}"
 case "${STAGE}" in
-  calib) [[ "${TAG}" =~ ^research-RB-(calib|design-frozen|deviation)- ]] ;;
-  main|full27|analysis) [[ "${TAG}" =~ ^research-RB-(design-frozen|deviation)- ]] ;;
+  calib|main|full27|analysis) [[ "${TAG}" =~ ^research-RB-(design-frozen|deviation)- ]] ;;
   preflight|status) ;;
   *) false ;;
 esac || { echo "stage ${STAGE} cannot run from ${TAG}"; exit 1; }
@@ -48,9 +50,6 @@ guard() {  # <stage>: once, or RB_RESUBMIT=1 to resume it when none of its jobs 
   a=$(comm -12 <(echo "${mine}") <(squeue -h -u "${USER}" -o %i | sort -u) | tr '\n' ' ')
   [[ -z "${a// /}" ]] || { echo "stage $1 is still queued or running: ${a}"; exit 1; }
 }
-# Parentheses, not brackets (a bracketed list was placed on a 40 GB A100 in a scheduler test); the job checks its card.
-SMALL=(-p ice-gpu,coc-gpu --constraint=gpu-l40s --mem=64G)
-BIG=(-p ice-gpu,coc-gpu "--constraint=(A100-80GB|gpu-h100|gpu-h200)" --mem=128G)
 SHA="$(git -C "${CODE}" rev-parse HEAD)"
 need_preflight() { [[ -f "${ROOT}/preflight/${SHA}.ok" ]] || { echo "run RB_submit.sh preflight first (commit ${SHA:0:7})"; exit 1; }; }
 hms() { printf '%d:%02d:00' $(( $1 / 60 )) $(( $1 % 60 )); }
@@ -66,23 +65,15 @@ case "${STAGE}" in
     tail -3 "${log}"
     ! tail -1 "${log}" | grep -q skipped || { echo "preflight FAILED: tests were skipped"; exit 1; }
     cp "${log}" "${ROOT}/preflight/${SHA}.ok"; echo "preflight passed for ${SHA:0:7}" ;;
-  calib)
-    need_preflight; guard calib
-    min=${RB_CALIB_MIN:-150}
-    RB_STAGE=calib RB_MODELS=qwen3-8b:gemma4-e4b-it RB_MIN_GB=40 RB_LIMIT_S=$(( min * 60 )) sub calib "${SMALL[@]}" \
-      -t "$(hms "${min}")" --job-name=PAS-RB-calib "${CODE}/pace/research/RB_gpu.sbatch" ;;
-  full27)
-    need_preflight; guard full27
-    min=${RB_FULL_MIN:-330}
-    RB_STAGE=full RB_MODELS=qwen3.8-27b RB_MIN_GB=78 RB_LIMIT_S=$(( min * 60 )) sub full27 "${BIG[@]}" \
-      -t "$(hms "${min}")" --job-name=PAS-RB-full27 "${CODE}/pace/research/RB_gpu.sbatch" ;;
-  main)
-    need_preflight; guard main
-    PACKS=$(PYTHONPATH="${CODE}" "${PY}" -m wf.research.rb.plan --root "${ROOT}")
-    [[ -n "${PACKS}" ]] || { echo "no small model was released by its calibration"; exit 1; }
-    while read -r pack min <&3; do
-      RB_STAGE=main RB_MODELS="${pack}" RB_MIN_GB=40 RB_LIMIT_S=$(( min * 60 )) sub main "${SMALL[@]}" -t "$(hms "${min}")" \
-        --job-name="PAS-RB-main-${pack%%:*}" "${CODE}/pace/research/RB_gpu.sbatch"
+  calib|main|full27)
+    need_preflight; guard "${STAGE}"
+    rs=${STAGE/full27/full}
+    PACKS=$(PYTHONPATH="${CODE}" "${PY}" -m wf.research.rb.plan --root "${ROOT}" --stage "${rs}" ${RB_MINUTES:+--minutes "${RB_MINUTES}"})
+    [[ -n "${PACKS}" ]] || { echo "nothing to run in stage ${STAGE} (finished, or not released by its calibration)"; exit 1; }
+    gb=38; mem=64G; [[ "${STAGE}" == full27 ]] && { gb=78; mem=128G; }
+    while read -r pack min con <&3; do
+      RB_STAGE="${rs}" RB_MODELS="${pack}" RB_MIN_GB="${gb}" RB_LIMIT_S=$(( min * 60 )) sub "${STAGE}" -p ice-gpu,coc-gpu \
+        "--constraint=${con}" "--mem=${mem}" -t "$(hms "${min}")" "--job-name=PAS-RB-${STAGE}" "${CODE}/pace/research/RB_gpu.sbatch"
     done 3<<< "${PACKS}" ;;
   analysis)
     need_preflight

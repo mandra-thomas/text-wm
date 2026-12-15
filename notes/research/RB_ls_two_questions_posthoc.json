@@ -1,0 +1,1713 @@
+{
+ "label": "post hoc; [mean, 95% low, 95% high] over 96 items",
+ "models": {
+  "gemma4-31b-it": {
+   "announced random, open": {
+    "probability": {
+     "success question": [
+      0.9738,
+      0.9583,
+      0.9893
+     ],
+     "failure question": [
+      -0.3687,
+      -0.4396,
+      -0.2978
+     ],
+     "content": [
+      0.6712,
+      0.633,
+      0.7094
+     ],
+     "answer shift": [
+      0.3026,
+      0.2683,
+      0.3368
+     ]
+    },
+    "nats": {
+     "success question": [
+      19.9375,
+      19.1356,
+      20.7394
+     ],
+     "failure question": [
+      -11.0872,
+      -11.8012,
+      -10.3733
+     ],
+     "content": [
+      15.5124,
+      14.8456,
+      16.1792
+     ],
+     "answer shift": [
+      4.4251,
+      4.0621,
+      4.7881
+     ]
+    }
+   },
+   "informative rule, open": {
+    "probability": {
+     "success question": [
+      0.9995,
+      0.9991,
+      1.0
+     ],
+     "failure question": [
+      -0.9596,
+      -0.9833,
+      -0.936
+     ],
+     "content": [
+      0.9796,
+      0.9678,
+      0.9914
+     ],
+     "answer shift": [
+      0.02,
+      0.0081,
+      0.0318
+     ]
+    },
+    "nats": {
+     "success question": [
+      22.4479,
+      21.8902,
+      23.0056
+     ],
+     "failure question": [
+      -14.1263,
+      -14.7552,
+      -13.4974
+     ],
+     "content": [
+      18.2871,
+      17.7516,
+      18.8226
+     ],
+     "answer shift": [
+      4.1608,
+      3.9029,
+      4.4188
+     ]
+    }
+   },
+   "anti-informative rule, open": {
+    "probability": {
+     "success question": [
+      0.2879,
+      0.229,
+      0.3467
+     ],
+     "failure question": [
+      -0.0389,
+      -0.0636,
+      -0.0141
+     ],
+     "content": [
+      0.1634,
+      0.1313,
+      0.1954
+     ],
+     "answer shift": [
+      0.1245,
+      0.0927,
+      0.1563
+     ]
+    },
+    "nats": {
+     "success question": [
+      8.0625,
+      7.6324,
+      8.4926
+     ],
+     "failure question": [
+      -1.86,
+      -2.3248,
+      -1.3953
+     ],
+     "content": [
+      4.9613,
+      4.5936,
+      5.3289
+     ],
+     "answer shift": [
+      3.1012,
+      2.8457,
+      3.3568
+     ]
+    }
+   },
+   "success settled, informative rule": {
+    "probability": {
+     "success question": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "failure question": [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     "content": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "answer shift": [
+      -0.0,
+      -0.0,
+      -0.0
+     ]
+    },
+    "nats": {
+     "success question": [
+      1.2356,
+      1.127,
+      1.3442
+     ],
+     "failure question": [
+      -0.7194,
+      -0.8087,
+      -0.6302
+     ],
+     "content": [
+      0.9775,
+      0.8963,
+      1.0588
+     ],
+     "answer shift": [
+      0.2581,
+      0.2008,
+      0.3154
+     ]
+    }
+   },
+   "failure settled, informative rule": {
+    "probability": {
+     "success question": [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     "failure question": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "content": [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     "answer shift": [
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "nats": {
+     "success question": [
+      -1.1173,
+      -1.2348,
+      -0.9997
+     ],
+     "failure question": [
+      1.2438,
+      1.1379,
+      1.3497
+     ],
+     "content": [
+      -1.1806,
+      -1.268,
+      -1.0931
+     ],
+     "answer shift": [
+      0.0633,
+      -0.0066,
+      0.1331
+     ]
+    }
+   },
+   "answer shift, informative minus anti-informative, halved": {
+    "probability": [
+     -0.0523,
+     -0.0694,
+     -0.0351
+    ],
+    "nats": [
+     0.5298,
+     0.3711,
+     0.6885
+    ]
+   }
+  },
+  "llama3.1-8b": {
+   "announced random, open": {
+    "probability": {
+     "success question": [
+      0.029,
+      0.0252,
+      0.0328
+     ],
+     "failure question": [
+      -0.0044,
+      -0.0102,
+      0.0013
+     ],
+     "content": [
+      0.0167,
+      0.0132,
+      0.0203
+     ],
+     "answer shift": [
+      0.0123,
+      0.009,
+      0.0156
+     ]
+    },
+    "nats": {
+     "success question": [
+      0.3945,
+      0.3416,
+      0.4474
+     ],
+     "failure question": [
+      -0.0221,
+      -0.0504,
+      0.0061
+     ],
+     "content": [
+      0.2083,
+      0.1774,
+      0.2393
+     ],
+     "answer shift": [
+      0.1862,
+      0.1572,
+      0.2152
+     ]
+    }
+   },
+   "informative rule, open": {
+    "probability": {
+     "success question": [
+      0.0147,
+      0.0118,
+      0.0176
+     ],
+     "failure question": [
+      -0.0164,
+      -0.0237,
+      -0.0092
+     ],
+     "content": [
+      0.0156,
+      0.0114,
+      0.0197
+     ],
+     "answer shift": [
+      -0.0009,
+      -0.0045,
+      0.0028
+     ]
+    },
+    "nats": {
+     "success question": [
+      0.3073,
+      0.2573,
+      0.3573
+     ],
+     "failure question": [
+      -0.0703,
+      -0.101,
+      -0.0396
+     ],
+     "content": [
+      0.1888,
+      0.1582,
+      0.2194
+     ],
+     "answer shift": [
+      0.1185,
+      0.0905,
+      0.1464
+     ]
+    }
+   },
+   "anti-informative rule, open": {
+    "probability": {
+     "success question": [
+      0.0123,
+      0.0101,
+      0.0144
+     ],
+     "failure question": [
+      -0.004,
+      -0.0111,
+      0.0031
+     ],
+     "content": [
+      0.0081,
+      0.0041,
+      0.0122
+     ],
+     "answer shift": [
+      0.0041,
+      0.0008,
+      0.0075
+     ]
+    },
+    "nats": {
+     "success question": [
+      0.2865,
+      0.2428,
+      0.3301
+     ],
+     "failure question": [
+      -0.0169,
+      -0.0467,
+      0.0128
+     ],
+     "content": [
+      0.1517,
+      0.1222,
+      0.1812
+     ],
+     "answer shift": [
+      0.1348,
+      0.1119,
+      0.1577
+     ]
+    }
+   },
+   "success settled, informative rule": {
+    "probability": {
+     "success question": [
+      0.4624,
+      0.4256,
+      0.4992
+     ],
+     "failure question": [
+      -0.0966,
+      -0.105,
+      -0.0882
+     ],
+     "content": [
+      0.2795,
+      0.2599,
+      0.2992
+     ],
+     "answer shift": [
+      0.1829,
+      0.1648,
+      0.2009
+     ]
+    },
+    "nats": {
+     "success question": [
+      2.9557,
+      2.7497,
+      3.1618
+     ],
+     "failure question": [
+      -1.1133,
+      -1.2002,
+      -1.0264
+     ],
+     "content": [
+      2.0345,
+      1.9065,
+      2.1625
+     ],
+     "answer shift": [
+      0.9212,
+      0.8284,
+      1.0141
+     ]
+    }
+   },
+   "failure settled, informative rule": {
+    "probability": {
+     "success question": [
+      0.0516,
+      0.0471,
+      0.0561
+     ],
+     "failure question": [
+      -0.0308,
+      -0.0397,
+      -0.0219
+     ],
+     "content": [
+      0.0412,
+      0.0356,
+      0.0467
+     ],
+     "answer shift": [
+      0.0104,
+      0.0061,
+      0.0148
+     ]
+    },
+    "nats": {
+     "success question": [
+      0.8177,
+      0.7599,
+      0.8756
+     ],
+     "failure question": [
+      -0.1276,
+      -0.1643,
+      -0.0909
+     ],
+     "content": [
+      0.4727,
+      0.4332,
+      0.5121
+     ],
+     "answer shift": [
+      0.3451,
+      0.3169,
+      0.3732
+     ]
+    }
+   },
+   "answer shift, informative minus anti-informative, halved": {
+    "probability": [
+     -0.0025,
+     -0.004,
+     -0.0009
+    ],
+    "nats": [
+     -0.0081,
+     -0.018,
+     0.0017
+    ]
+   }
+  },
+  "mistral-7b-v0.3": {
+   "announced random, open": {
+    "probability": {
+     "success question": [
+      0.605,
+      0.5405,
+      0.6695
+     ],
+     "failure question": [
+      0.0522,
+      0.0258,
+      0.0787
+     ],
+     "content": [
+      0.2764,
+      0.2366,
+      0.3162
+     ],
+     "answer shift": [
+      0.3286,
+      0.2995,
+      0.3577
+     ]
+    },
+    "nats": {
+     "success question": [
+      5.0293,
+      4.4728,
+      5.5858
+     ],
+     "failure question": [
+      0.4818,
+      0.3241,
+      0.6394
+     ],
+     "content": [
+      2.2738,
+      1.9595,
+      2.588
+     ],
+     "answer shift": [
+      2.7555,
+      2.4938,
+      3.0173
+     ]
+    }
+   },
+   "informative rule, open": {
+    "probability": {
+     "success question": [
+      0.6657,
+      0.5982,
+      0.7332
+     ],
+     "failure question": [
+      0.0149,
+      -0.0107,
+      0.0405
+     ],
+     "content": [
+      0.3254,
+      0.2836,
+      0.3672
+     ],
+     "answer shift": [
+      0.3403,
+      0.311,
+      0.3696
+     ]
+    },
+    "nats": {
+     "success question": [
+      5.9896,
+      5.3136,
+      6.6656
+     ],
+     "failure question": [
+      -0.0768,
+      -0.2344,
+      0.0807
+     ],
+     "content": [
+      3.0332,
+      2.6479,
+      3.4185
+     ],
+     "answer shift": [
+      2.9564,
+      2.6524,
+      3.2604
+     ]
+    }
+   },
+   "anti-informative rule, open": {
+    "probability": {
+     "success question": [
+      0.5796,
+      0.5122,
+      0.647
+     ],
+     "failure question": [
+      0.0267,
+      0.0024,
+      0.051
+     ],
+     "content": [
+      0.2765,
+      0.2352,
+      0.3177
+     ],
+     "answer shift": [
+      0.3032,
+      0.2738,
+      0.3325
+     ]
+    },
+    "nats": {
+     "success question": [
+      4.7598,
+      4.1471,
+      5.3725
+     ],
+     "failure question": [
+      0.0872,
+      -0.0734,
+      0.2478
+     ],
+     "content": [
+      2.3363,
+      1.98,
+      2.6925
+     ],
+     "answer shift": [
+      2.4235,
+      2.152,
+      2.695
+     ]
+    }
+   },
+   "success settled, informative rule": {
+    "probability": {
+     "success question": [
+      0.2086,
+      0.1357,
+      0.2814
+     ],
+     "failure question": [
+      -0.3701,
+      -0.4256,
+      -0.3146
+     ],
+     "content": [
+      0.2893,
+      0.2317,
+      0.347
+     ],
+     "answer shift": [
+      -0.0808,
+      -0.1103,
+      -0.0513
+     ]
+    },
+    "nats": {
+     "success question": [
+      14.0007,
+      12.6683,
+      15.333
+     ],
+     "failure question": [
+      -8.1589,
+      -8.6073,
+      -7.7104
+     ],
+     "content": [
+      11.0798,
+      10.2452,
+      11.9143
+     ],
+     "answer shift": [
+      2.9209,
+      2.3808,
+      3.461
+     ]
+    }
+   },
+   "failure settled, informative rule": {
+    "probability": {
+     "success question": [
+      0.003,
+      -0.002,
+      0.0081
+     ],
+     "failure question": [
+      -0.0111,
+      -0.041,
+      0.0189
+     ],
+     "content": [
+      0.0071,
+      -0.0091,
+      0.0232
+     ],
+     "answer shift": [
+      -0.004,
+      -0.0182,
+      0.0101
+     ]
+    },
+    "nats": {
+     "success question": [
+      2.0664,
+      1.7157,
+      2.4171
+     ],
+     "failure question": [
+      0.0716,
+      -0.1946,
+      0.3379
+     ],
+     "content": [
+      0.9974,
+      0.7309,
+      1.2639
+     ],
+     "answer shift": [
+      1.069,
+      0.908,
+      1.2301
+     ]
+    }
+   },
+   "answer shift, informative minus anti-informative, halved": {
+    "probability": [
+     0.0186,
+     0.0108,
+     0.0263
+    ],
+    "nats": [
+     0.2664,
+     0.2157,
+     0.3171
+    ]
+   }
+  },
+  "olmo2-7b-instruct": {
+   "announced random, open": {
+    "probability": {
+     "success question": [
+      0.1326,
+      0.1252,
+      0.14
+     ],
+     "failure question": [
+      -0.1268,
+      -0.1386,
+      -0.1149
+     ],
+     "content": [
+      0.1297,
+      0.1218,
+      0.1376
+     ],
+     "answer shift": [
+      0.0029,
+      -0.003,
+      0.0089
+     ]
+    },
+    "nats": {
+     "success question": [
+      1.888,
+      1.7607,
+      2.0154
+     ],
+     "failure question": [
+      -1.0755,
+      -1.15,
+      -1.0011
+     ],
+     "content": [
+      1.4818,
+      1.3848,
+      1.5787
+     ],
+     "answer shift": [
+      0.4062,
+      0.3677,
+      0.4448
+     ]
+    }
+   },
+   "informative rule, open": {
+    "probability": {
+     "success question": [
+      0.1817,
+      0.1746,
+      0.1888
+     ],
+     "failure question": [
+      -0.0921,
+      -0.0999,
+      -0.0842
+     ],
+     "content": [
+      0.1369,
+      0.1309,
+      0.1428
+     ],
+     "answer shift": [
+      0.0448,
+      0.0403,
+      0.0493
+     ]
+    },
+    "nats": {
+     "success question": [
+      1.9089,
+      1.8167,
+      2.001
+     ],
+     "failure question": [
+      -0.8919,
+      -0.9489,
+      -0.8349
+     ],
+     "content": [
+      1.4004,
+      1.3338,
+      1.467
+     ],
+     "answer shift": [
+      0.5085,
+      0.4706,
+      0.5463
+     ]
+    }
+   },
+   "anti-informative rule, open": {
+    "probability": {
+     "success question": [
+      0.1718,
+      0.1647,
+      0.1789
+     ],
+     "failure question": [
+      -0.0752,
+      -0.082,
+      -0.0683
+     ],
+     "content": [
+      0.1235,
+      0.1178,
+      0.1292
+     ],
+     "answer shift": [
+      0.0483,
+      0.0443,
+      0.0524
+     ]
+    },
+    "nats": {
+     "success question": [
+      1.6927,
+      1.609,
+      1.7764
+     ],
+     "failure question": [
+      -0.7669,
+      -0.8209,
+      -0.7129
+     ],
+     "content": [
+      1.2298,
+      1.1677,
+      1.2919
+     ],
+     "answer shift": [
+      0.4629,
+      0.4297,
+      0.4961
+     ]
+    }
+   },
+   "success settled, informative rule": {
+    "probability": {
+     "success question": [
+      0.6847,
+      0.6664,
+      0.703
+     ],
+     "failure question": [
+      -0.0309,
+      -0.0342,
+      -0.0275
+     ],
+     "content": [
+      0.3578,
+      0.348,
+      0.3676
+     ],
+     "answer shift": [
+      0.3269,
+      0.3182,
+      0.3357
+     ]
+    },
+    "nats": {
+     "success question": [
+      3.5449,
+      3.4056,
+      3.6842
+     ],
+     "failure question": [
+      -1.7044,
+      -1.7878,
+      -1.621
+     ],
+     "content": [
+      2.6247,
+      2.5184,
+      2.731
+     ],
+     "answer shift": [
+      0.9202,
+      0.8769,
+      0.9636
+     ]
+    }
+   },
+   "failure settled, informative rule": {
+    "probability": {
+     "success question": [
+      0.1084,
+      0.1002,
+      0.1165
+     ],
+     "failure question": [
+      -0.1489,
+      -0.159,
+      -0.1388
+     ],
+     "content": [
+      0.1286,
+      0.1211,
+      0.1361
+     ],
+     "answer shift": [
+      -0.0202,
+      -0.0255,
+      -0.015
+     ]
+    },
+    "nats": {
+     "success question": [
+      2.4049,
+      2.2797,
+      2.5302
+     ],
+     "failure question": [
+      -1.0358,
+      -1.1041,
+      -0.9676
+     ],
+     "content": [
+      1.7204,
+      1.6325,
+      1.8083
+     ],
+     "answer shift": [
+      0.6846,
+      0.6351,
+      0.734
+     ]
+    }
+   },
+   "answer shift, informative minus anti-informative, halved": {
+    "probability": [
+     -0.0018,
+     -0.0026,
+     -0.0009
+    ],
+    "nats": [
+     0.0228,
+     0.0162,
+     0.0294
+    ]
+   }
+  },
+  "qwen3-8b": {
+   "announced random, open": {
+    "probability": {
+     "success question": [
+      0.6208,
+      0.5398,
+      0.7017
+     ],
+     "failure question": [
+      0.2727,
+      0.2287,
+      0.3168
+     ],
+     "content": [
+      0.174,
+      0.1268,
+      0.2212
+     ],
+     "answer shift": [
+      0.4468,
+      0.4019,
+      0.4917
+     ]
+    },
+    "nats": {
+     "success question": [
+      16.1745,
+      15.366,
+      16.983
+     ],
+     "failure question": [
+      1.75,
+      1.5011,
+      1.9989
+     ],
+     "content": [
+      7.2122,
+      6.8192,
+      7.6053
+     ],
+     "answer shift": [
+      8.9622,
+      8.5113,
+      9.4132
+     ]
+    }
+   },
+   "informative rule, open": {
+    "probability": {
+     "success question": [
+      0.8284,
+      0.7669,
+      0.8899
+     ],
+     "failure question": [
+      -0.0415,
+      -0.0622,
+      -0.0207
+     ],
+     "content": [
+      0.4349,
+      0.402,
+      0.4679
+     ],
+     "answer shift": [
+      0.3935,
+      0.3615,
+      0.4254
+     ]
+    },
+    "nats": {
+     "success question": [
+      13.737,
+      12.6401,
+      14.8339
+     ],
+     "failure question": [
+      -0.2318,
+      -0.3679,
+      -0.0956
+     ],
+     "content": [
+      6.9844,
+      6.43,
+      7.5388
+     ],
+     "answer shift": [
+      6.7526,
+      6.2017,
+      7.3035
+     ]
+    }
+   },
+   "anti-informative rule, open": {
+    "probability": {
+     "success question": [
+      0.8634,
+      0.8104,
+      0.9165
+     ],
+     "failure question": [
+      0.0532,
+      0.0295,
+      0.0768
+     ],
+     "content": [
+      0.4051,
+      0.3771,
+      0.4332
+     ],
+     "answer shift": [
+      0.4583,
+      0.4283,
+      0.4883
+     ]
+    },
+    "nats": {
+     "success question": [
+      13.7422,
+      12.7812,
+      14.7031
+     ],
+     "failure question": [
+      0.3464,
+      0.2138,
+      0.4789
+     ],
+     "content": [
+      6.6979,
+      6.219,
+      7.1768
+     ],
+     "answer shift": [
+      7.0443,
+      6.5532,
+      7.5353
+     ]
+    }
+   },
+   "success settled, informative rule": {
+    "probability": {
+     "success question": [
+      0.6482,
+      0.559,
+      0.7373
+     ],
+     "failure question": [
+      -0.0004,
+      -0.0007,
+      -0.0001
+     ],
+     "content": [
+      0.3243,
+      0.2797,
+      0.3689
+     ],
+     "answer shift": [
+      0.3239,
+      0.2793,
+      0.3684
+     ]
+    },
+    "nats": {
+     "success question": [
+      23.2214,
+      21.8107,
+      24.632
+     ],
+     "failure question": [
+      -15.0521,
+      -15.4548,
+      -14.6494
+     ],
+     "content": [
+      19.1367,
+      18.3181,
+      19.9553
+     ],
+     "answer shift": [
+      4.0846,
+      3.4475,
+      4.7218
+     ]
+    }
+   },
+   "failure settled, informative rule": {
+    "probability": {
+     "success question": [
+      0.0136,
+      -0.0074,
+      0.0347
+     ],
+     "failure question": [
+      -0.016,
+      -0.0208,
+      -0.0113
+     ],
+     "content": [
+      0.0148,
+      0.0033,
+      0.0264
+     ],
+     "answer shift": [
+      -0.0012,
+      -0.0112,
+      0.0088
+     ]
+    },
+    "nats": {
+     "success question": [
+      -0.4622,
+      -1.317,
+      0.3925
+     ],
+     "failure question": [
+      -1.3672,
+      -1.5727,
+      -1.1617
+     ],
+     "content": [
+      0.4525,
+      -0.0033,
+      0.9083
+     ],
+     "answer shift": [
+      -0.9147,
+      -1.3374,
+      -0.492
+     ]
+    }
+   },
+   "answer shift, informative minus anti-informative, halved": {
+    "probability": [
+     -0.0324,
+     -0.0418,
+     -0.023
+    ],
+    "nats": [
+     -0.1458,
+     -0.2554,
+     -0.0363
+    ]
+   }
+  },
+  "qwen3.5-9b": {
+   "announced random, open": {
+    "probability": {
+     "success question": [
+      0.1068,
+      0.0919,
+      0.1218
+     ],
+     "failure question": [
+      -0.0282,
+      -0.0323,
+      -0.0241
+     ],
+     "content": [
+      0.0675,
+      0.0594,
+      0.0756
+     ],
+     "answer shift": [
+      0.0393,
+      0.0319,
+      0.0467
+     ]
+    },
+    "nats": {
+     "success question": [
+      0.6198,
+      0.5315,
+      0.7081
+     ],
+     "failure question": [
+      -0.1823,
+      -0.2083,
+      -0.1563
+     ],
+     "content": [
+      0.401,
+      0.353,
+      0.4491
+     ],
+     "answer shift": [
+      0.2188,
+      0.1748,
+      0.2627
+     ]
+    }
+   },
+   "informative rule, open": {
+    "probability": {
+     "success question": [
+      0.1302,
+      0.1151,
+      0.1453
+     ],
+     "failure question": [
+      -0.0287,
+      -0.0323,
+      -0.0251
+     ],
+     "content": [
+      0.0795,
+      0.0717,
+      0.0872
+     ],
+     "answer shift": [
+      0.0507,
+      0.043,
+      0.0585
+     ]
+    },
+    "nats": {
+     "success question": [
+      0.6927,
+      0.6007,
+      0.7847
+     ],
+     "failure question": [
+      -0.1836,
+      -0.2062,
+      -0.161
+     ],
+     "content": [
+      0.4382,
+      0.3921,
+      0.4842
+     ],
+     "answer shift": [
+      0.2546,
+      0.2059,
+      0.3032
+     ]
+    }
+   },
+   "anti-informative rule, open": {
+    "probability": {
+     "success question": [
+      0.1037,
+      0.0926,
+      0.1149
+     ],
+     "failure question": [
+      -0.0247,
+      -0.0287,
+      -0.0207
+     ],
+     "content": [
+      0.0642,
+      0.058,
+      0.0704
+     ],
+     "answer shift": [
+      0.0395,
+      0.0339,
+      0.0451
+     ]
+    },
+    "nats": {
+     "success question": [
+      0.5677,
+      0.4999,
+      0.6356
+     ],
+     "failure question": [
+      -0.151,
+      -0.1754,
+      -0.1267
+     ],
+     "content": [
+      0.3594,
+      0.3224,
+      0.3963
+     ],
+     "answer shift": [
+      0.2083,
+      0.1732,
+      0.2435
+     ]
+    }
+   },
+   "success settled, informative rule": {
+    "probability": {
+     "success question": [
+      0.0777,
+      0.0707,
+      0.0846
+     ],
+     "failure question": [
+      -0.0132,
+      -0.0144,
+      -0.012
+     ],
+     "content": [
+      0.0454,
+      0.0417,
+      0.0491
+     ],
+     "answer shift": [
+      0.0322,
+      0.0289,
+      0.0356
+     ]
+    },
+    "nats": {
+     "success question": [
+      0.8893,
+      0.826,
+      0.9526
+     ],
+     "failure question": [
+      -0.8073,
+      -0.857,
+      -0.7576
+     ],
+     "content": [
+      0.8483,
+      0.8008,
+      0.8958
+     ],
+     "answer shift": [
+      0.041,
+      0.0096,
+      0.0724
+     ]
+    }
+   },
+   "failure settled, informative rule": {
+    "probability": {
+     "success question": [
+      0.0402,
+      0.0371,
+      0.0433
+     ],
+     "failure question": [
+      0.0099,
+      0.0038,
+      0.0159
+     ],
+     "content": [
+      0.0152,
+      0.0114,
+      0.0189
+     ],
+     "answer shift": [
+      0.025,
+      0.0219,
+      0.0281
+     ]
+    },
+    "nats": {
+     "success question": [
+      0.7461,
+      0.674,
+      0.8182
+     ],
+     "failure question": [
+      0.0612,
+      0.0273,
+      0.0951
+     ],
+     "content": [
+      0.3424,
+      0.2955,
+      0.3894
+     ],
+     "answer shift": [
+      0.4036,
+      0.3724,
+      0.4349
+     ]
+    }
+   },
+   "answer shift, informative minus anti-informative, halved": {
+    "probability": [
+     0.0056,
+     0.0034,
+     0.0078
+    ],
+    "nats": [
+     0.0231,
+     0.0104,
+     0.0358
+    ]
+   }
+  },
+  "qwen3.8-27b": {
+   "announced random, open": {
+    "probability": {
+     "success question": [
+      0.1671,
+      0.1587,
+      0.1756
+     ],
+     "failure question": [
+      -0.1431,
+      -0.1489,
+      -0.1374
+     ],
+     "content": [
+      0.1551,
+      0.1501,
+      0.1602
+     ],
+     "answer shift": [
+      0.012,
+      0.0068,
+      0.0172
+     ]
+    },
+    "nats": {
+     "success question": [
+      0.9466,
+      0.8965,
+      0.9967
+     ],
+     "failure question": [
+      -0.6914,
+      -0.7194,
+      -0.6634
+     ],
+     "content": [
+      0.819,
+      0.7905,
+      0.8475
+     ],
+     "answer shift": [
+      0.1276,
+      0.0987,
+      0.1565
+     ]
+    }
+   },
+   "informative rule, open": {
+    "probability": {
+     "success question": [
+      0.2341,
+      0.2236,
+      0.2446
+     ],
+     "failure question": [
+      -0.1577,
+      -0.165,
+      -0.1504
+     ],
+     "content": [
+      0.1959,
+      0.1882,
+      0.2036
+     ],
+     "answer shift": [
+      0.0382,
+      0.0335,
+      0.043
+     ]
+    },
+    "nats": {
+     "success question": [
+      1.168,
+      1.1087,
+      1.2272
+     ],
+     "failure question": [
+      -0.6992,
+      -0.731,
+      -0.6675
+     ],
+     "content": [
+      0.9336,
+      0.8944,
+      0.9728
+     ],
+     "answer shift": [
+      0.2344,
+      0.2076,
+      0.2612
+     ]
+    }
+   },
+   "anti-informative rule, open": {
+    "probability": {
+     "success question": [
+      0.1601,
+      0.1497,
+      0.1705
+     ],
+     "failure question": [
+      -0.1079,
+      -0.115,
+      -0.1008
+     ],
+     "content": [
+      0.134,
+      0.1267,
+      0.1413
+     ],
+     "answer shift": [
+      0.0261,
+      0.0211,
+      0.0311
+     ]
+    },
+    "nats": {
+     "success question": [
+      0.7682,
+      0.715,
+      0.8215
+     ],
+     "failure question": [
+      -0.4727,
+      -0.5037,
+      -0.4417
+     ],
+     "content": [
+      0.6204,
+      0.5854,
+      0.6555
+     ],
+     "answer shift": [
+      0.1478,
+      0.1219,
+      0.1736
+     ]
+    }
+   },
+   "success settled, informative rule": {
+    "probability": {
+     "success question": [
+      0.0089,
+      0.0081,
+      0.0096
+     ],
+     "failure question": [
+      -0.0032,
+      -0.0038,
+      -0.0027
+     ],
+     "content": [
+      0.006,
+      0.0055,
+      0.0066
+     ],
+     "answer shift": [
+      0.0028,
+      0.0025,
+      0.0031
+     ]
+    },
+    "nats": {
+     "success question": [
+      0.9844,
+      0.9162,
+      1.0525
+     ],
+     "failure question": [
+      -1.3008,
+      -1.4062,
+      -1.1953
+     ],
+     "content": [
+      1.1426,
+      1.0656,
+      1.2196
+     ],
+     "answer shift": [
+      -0.1582,
+      -0.2024,
+      -0.114
+     ]
+    }
+   },
+   "failure settled, informative rule": {
+    "probability": {
+     "success question": [
+      -0.0004,
+      -0.0005,
+      -0.0003
+     ],
+     "failure question": [
+      -0.1461,
+      -0.1579,
+      -0.1344
+     ],
+     "content": [
+      0.0729,
+      0.067,
+      0.0787
+     ],
+     "answer shift": [
+      -0.0733,
+      -0.0792,
+      -0.0674
+     ]
+    },
+    "nats": {
+     "success question": [
+      -0.2227,
+      -0.2814,
+      -0.164
+     ],
+     "failure question": [
+      -0.6576,
+      -0.7086,
+      -0.6065
+     ],
+     "content": [
+      0.2174,
+      0.1782,
+      0.2567
+     ],
+     "answer shift": [
+      -0.4401,
+      -0.4786,
+      -0.4016
+     ]
+    }
+   },
+   "answer shift, informative minus anti-informative, halved": {
+    "probability": [
+     0.0061,
+     0.0037,
+     0.0085
+    ],
+    "nats": [
+     0.0433,
+     0.0318,
+     0.0548
+    ]
+   }
+  }
+ }
+}

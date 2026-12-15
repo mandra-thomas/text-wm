@@ -142,13 +142,12 @@ def generate_rounds(eng: Engine, tasks: dict[str, list[int]], state: dict[str, d
                        and len(state.get(k, {"ids": []})["ids"]) < target),
                       key=lambda k: (len(state.get(k, {"ids": []})["ids"]), order[k]))
         i, rows = 0, eng.rows_for(target + max((len(tasks[k]) for k in todo), default=1))
+        length = {k: len(state.get(k, {"ids": []})["ids"]) for k in todo}
         while i < len(todo):
             # rows of one batch start from the same trace length (a round boundary)
-            start = len(state.get(todo[i], {"ids": []})["ids"])
-            keys = [todo[i]]
-            while i + len(keys) < len(todo) and len(keys) < rows \
-                    and len(state.get(todo[i + len(keys)], {"ids": []})["ids"]) == start:
-                keys.append(todo[i + len(keys)])
+            start = length[todo[i]]
+            same = sum(length[k] == start for k in todo[i:])
+            keys = todo[i:i + -(-same // -(-same // rows))]      # the remaining rows split evenly over the fewest batches
             t0 = time.time()
             try:
                 got = eng.sample([tasks[k] + state.get(k, {"ids": []})["ids"] for k in keys], target - start, end,

@@ -33,7 +33,7 @@ class Spec:
     sampling: dict[str, Any]           # the developer's recommended sampling (generation_config.json at the revision)
     kv_bytes_per_token: int            # upper bound of the cache per token and row, for batch sizing only
     row_bytes: int = 0                 # recurrent state per row (Qwen3.8's linear-attention layers), for batch sizing
-    limits: tuple[int, ...] = (2048, 4096, 8192)   # candidate generation limits; practice traces run to the largest
+    limits: tuple[int, ...] = (2048, 4096)   # candidate generation limits; practice traces run to the largest
     on_kwargs: dict[str, Any] = field(default_factory=lambda: {"enable_thinking": True})
     off_kwargs: dict[str, Any] = field(default_factory=lambda: {"enable_thinking": False})
     off_is_budget0: bool = True        # the native thinking-off prompt is the budget-0 prompt, token for token
@@ -57,7 +57,7 @@ ROSTER: dict[str, Spec] = {
                           kv_bytes_per_token=42 * 2 * 2 * 256 * 2, off_is_budget0=False),
     "qwen3.8-27b": Spec("qwen3.8-27b", "Qwen/Qwen3.8-27B", "37561816e66b5b9153b1b64c10968c18c1e6f4a0", "Qwen", "local",
                         "image_text_to_text", 27.36, sampling={"temperature": 1.0, "top_p": 0.95, "top_k": 20},
-                        kv_bytes_per_token=16 * 2 * 4 * 256 * 2, row_bytes=48 * 48 * 128 * 128 * 4, limits=(2048, 4096),
+                        kv_bytes_per_token=16 * 2 * 4 * 256 * 2, row_bytes=48 * 48 * 128 * 128 * 4,
                         on_kwargs={"enable_thinking": True, "reasoning_effort": "medium"},
                         unexpected_keys_allowed=r"^mtp\.", **QWEN),
 }

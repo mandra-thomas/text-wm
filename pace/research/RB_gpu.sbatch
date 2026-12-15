@@ -21,9 +21,10 @@ unset WF_MOCK_SCORE
 # the card, before any download: an NVIDIA card of at least RB_MIN_GB (nvidia-smi reports MiB)
 IFS=, read -r CARD MIB < <(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader,nounits)
 echo "card: ${CARD}, ${MIB// /} MiB"
-(( ${MIB// /} >= ${RB_MIN_GB:?} * 1000 )) || { echo "card too small for ${RB_MODELS}: refused"; exit 5; }
+[[ "${CARD}" == *NVIDIA* ]] && (( ${MIB// /} >= ${RB_MIN_GB:?} * 1000 )) || { echo "wrong card for ${RB_MODELS}: refused"; exit 5; }
 END=$(( START + ${RB_LIMIT_S:?} ))
-E=$(date -d "$(squeue -h -j "${SLURM_JOB_ID:-0}" -o %e 2>/dev/null | head -1)" +%s 2>/dev/null || echo "${END}")
+E="${SLURM_JOB_END_TIME:-0}"                       # epoch seconds, set by Slurm; used only if it is a later time than the start
+[[ "${E}" =~ ^[0-9]+$ ]] && (( E > START )) || E=${END}
 D=$(date -d "2026-12-16T21:00:00" +%s)
 (( E < END )) && END=$E; (( D < END )) && END=$D
 STOP=$(( END - 180 ))
