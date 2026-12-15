@@ -120,7 +120,7 @@ information-gathering actions is −7.8 nats in the search phase and −17.5 aft
 | Model, threshold | Pivotal decisions | Suppression swaps (net) | Premature-commitment swaps (net) | Information-gathering loss (net) |
 |---|---|---|---|---|
 | Qwen3-8B, log-odds 0 | 2.16 | +0.10 (−0.03 to +0.25) | +0.09 (+0.02 to +0.17) | +0.38 (+0.19 to +0.58) |
-| Qwen3-8B, common | 2.66 | +0.34 (+0.09 to +0.67) | +0.16 (+0.04 to +0.33) | +0.52 (+0.30 to +0.75) |
+| Qwen3-8B, common | 2.66 | +0.34 (+0.09 to +0.67) | +0.16 (+0.04 to +0.33) | +0.51 (+0.30 to +0.75) |
 | Llama-3.1-8B, log-odds 0 | 1.37 | +0.09 (+0.02 to +0.16) | +0.04 (−0.01 to +0.08) | +0.02 (−0.10 to +0.16) |
 | Llama-3.1-8B, common | 2.87 | +0.16 (+0.07 to +0.25) | +0.07 (+0.02 to +0.12) | +0.03 (−0.15 to +0.23) |
 | Mistral-7B, log-odds 0 | 0.21 | +0.02 (0.00 to +0.05) | 0.00 | +0.11 (+0.06 to +0.17) |
