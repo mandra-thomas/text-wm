@@ -1,6 +1,9 @@
 # Harm decomposition and causal planner evaluation: results (2026-12-15)
 
-**Status.** CPU only, archived inputs, read-only. Pre-specification: `harm_causal_plan.md` (commit 786aa6a), power
+**Status.** CPU only, archived inputs, read-only. **Revised after one independent review**
+(`review_harm_causal_2026-12-15.md`, saved verbatim; 1 blocking, 4 major, 11 minor findings, all accepted; section 7
+lists the responses). The analysis code was committed with the results, not with the plan; it implements the plan's
+definitions except where section 7 says otherwise. Pre-specification: `harm_causal_plan.md` (commit 786aa6a), power
 simulation committed before item B (ea1be7d). **Post hoc in origin** (the plan says what had been read before it was
 written). Everything labelled *post hoc* below was added after the pre-specified numbers had been read and is not a
 reading. Numbers come from `hc_analysis/hc_alf_metrics.json` (items A and B(ii)) and `hc_analysis/hc_house_metrics.json`
@@ -9,7 +12,7 @@ model is read on its own; nothing is pooled across models. Status of the wider e
 
 ## 0. Gates
 
-- **ALFWorld oracle** (engine labels only): 134 of 134 games matched to their ALFWorld game (133 exactly, one with a
+- **ALFWorld oracle** (engine labels only; `hc_analysis/hc_oracle_validation.json` from `scripts/research/hc_oracle_validate.py`): 134 of 134 games matched to their ALFWorld game (133 exactly, one with a
   single content mismatch against a runner-up above 40); every modelled feasibility verdict agrees with the engine;
   the oracle's cost-to-go is 0 after exactly the 130 winning candidates; every regret is 0, 1 or 2 actions.
 - **ALFWorld reproduction gate**: Paper A (d)'s task-caused settled-failing executions for Qwen3-8B are reproduced
@@ -62,16 +65,21 @@ beyond it). Prediction (Qwen beyond the margin, the others smaller) held.
 one. Not predicted in advance.
 
 *A3, tilt toward premature goal actions.* In all three models the line moves non-useful goal-object actions up relative
-to necessary intermediates, by 11.3 (Qwen), 1.3 (Llama) and 1.4 nats (Mistral). Most of this tilt is the suppression
-of the intermediates, not a rise of the goal actions: the table below shows the shift on non-useful goal-object actions
-is small (Qwen: +1.64 on failing goal actions, −0.41 on feasible non-useful ones). Prediction (positive in all three)
-held.
+to necessary intermediates, by 11.3 (Qwen), 1.3 (Llama) and 1.4 nats (Mistral). Its make-up differs by model. For Qwen
+and Mistral it is mostly the suppression of the intermediates (Qwen's non-useful goal actions move +1.64 if failing and
+−0.41 if feasible). For Llama about two thirds of it is a rise of the non-useful goal actions themselves (about +0.85
+nats, against 0.43 of suppression). Prediction (positive in all three) held.
 
 *A4, feasibility against usefulness.* If the line made the model answer "is this worth doing" instead of "will this
-succeed", it would raise useful actions relative to useless ones at equal feasibility. It does the opposite in all
-three models: useful feasible non-goal actions are pushed down more than useless ones (beyond the margin for Qwen,
-negligibly for the other two). So the relevance penalty on non-goal actions is **not** a usefulness judgement; it
-lowers the right next steps at least as much as the wrong ones. Not predicted.
+succeed", it would raise useful actions relative to useless ones at equal feasibility. The pre-specified contrast is
+negative in all three models (beyond the margin for Qwen, negligible for the other two). **But it is mostly a
+composition effect (review finding 5):** useful non-goal actions are concentrated after the goal object has been found,
+where Qwen's shift is largest. Holding the state fixed (post hoc, section 4b), the contrast is −1.08 nats for Qwen with
+an interval including zero, and small negative for Llama and Mistral. And usefulness here is labelled with hindsight
+(full information): no model can know which unexplored receptacle holds the object, so A4 cannot test a "worth doing"
+judgement made under the agent's uncertainty. What can be said: there is no sign that the line raises the scores of
+the actions that are in fact useful; whether it tracks usefulness *as the agent could judge it* is untested. Not
+predicted.
 
 **Secondary: shift by role and stratum (nats; 95% intervals; n candidates).** FU feasible and useful, FN feasible and
 not useful, IF infeasible.
@@ -89,8 +97,9 @@ not useful, IF infeasible.
 | other intermediate, FN | 1,864 | −4.47 (−5.26 to −3.70) | −0.54 (−0.67 to −0.43) | −0.70 (−0.85 to −0.57) |
 
 (The candidate counts are those of the role-and-stratum cell; the infeasible non-goal cells and the 128 other-object
-candidates are in the metrics file.) Within every non-goal role, the useful actions are pushed down at least as much as
-the useless ones, so A4's sign is not only a mixture of roles.
+candidates are in the metrics file.) Within most non-goal roles the useful actions are pushed down at least as much as
+the useless ones; the exception is Llama's other intermediates (−0.46 useful against −0.54 not useful). Roles differ
+in many other ways (place in the episode, receptacle types), so these cells describe, they do not isolate a cause.
 
 In acceptance terms, at the common threshold (the blind score above which 10% of settled-failing goal-object
 candidates pass; 14.75 for Qwen, 2.0 for Llama, 5.125 for Mistral), the line lowers the acceptance of useful
@@ -122,15 +131,18 @@ executes a non-useful action (net of the reverse); a *premature-commitment swap*
 executes a non-useful goal-object action instead of the blind one's necessary intermediate; *information-gathering
 loss* counts states where blind executes an information-gathering action and aware does not. At the decision level the
 scores' pattern survives for Qwen (all three positive at the common threshold), is small for Llama, and for Mistral
-only the information-gathering loss appears (its suppression swaps are negative: at its common threshold the line
-removes as many useless as useful intermediate executions).
+only the information-gathering loss appears (its suppression swaps are negative: on net the aware verifier executes
+necessary intermediates *more* often than the blind one at that threshold).
 
 ## 2. Item B(ii): one-step planner evaluation at ALFWorld natural states
 
 **Setup in words.** At each state the decision rule (propose-verify with fallback: execute the first candidate in the
 agent's order whose score passes the threshold, otherwise the agent's greedy proposal) is fed one of four predictor
 types: the aware scores (*ordinary*, goal-conditioned), the blind scores (*neutral*), a *selective correction* (aware
-scores only on goal-object actions whose failure the history does not settle, blind scores everywhere else), and a
+scores only on goal-object actions that the Stage 1b collector does not mark `context_determined`, blind scores
+everywhere else; review finding 7: that flag partly depends on the real reply, so the correction is not built from
+observable information alone, and it gives blind scores to 354 settled *working* goal actions; it keeps aware scores on
+173 failing and 65 working goal actions), and a
 *feasibility oracle* (the engine's label). In the *injection* arm the blind scores receive the model's own mean shift
 per action class (settled and unsettled goal-object actions, target or tool, information gathering, other
 intermediates, other objects), estimated on the other half of the games, times a dose $\lambda$ of 0, 0.5, 1, 1.5 or 2.
@@ -143,7 +155,7 @@ a closed loop.
 | Test | Qwen3-8B | Llama-3.1-8B | Mistral-7B |
 |---|---|---|---|
 | B1: ordinary minus neutral | +0.31 (+0.02 to +0.69), not determined | +0.12 (−0.03 to +0.26), no difference | −0.14 (−0.29 to 0.00), not determined |
-| B2: selective correction minus ordinary | −0.31 (−0.69 to −0.02), not determined | −0.11 (−0.25 to +0.03), no difference | +0.13 (−0.01 to +0.28), not determined |
+| B2: selective correction minus ordinary (for Qwen exactly minus B1; not independent) | −0.31 (−0.69 to −0.02), not determined | −0.11 (−0.25 to +0.03), no difference | +0.13 (−0.01 to +0.28), not determined |
 | B3: slope of regret on the injected dose (per unit) | +0.24 (+0.06 to +0.46), difference (positive); its 90% interval, +0.08 to +0.43, straddles the margin | −0.01 (−0.10 to +0.09), no difference | −0.06 (−0.17 to +0.03), no difference |
 
 Regret per episode under the four predictor types (common threshold): Qwen ordinary 19.18, neutral 18.87, corrected
@@ -152,21 +164,25 @@ executions (share of decisions): Qwen 0.198, 0.172, 0.172, 0.074.
 
 **What it shows.**
 
-- *Qwen.* Showing the line raises one-step regret by about 0.3 actions per episode, but the interval (90%: +0.07 to
-  +0.61) reaches past the margin on both sides, so it is not determined. The selective correction removes the whole
-  difference (corrected regret equals neutral regret to two decimals): Qwen's line effect on decisions runs entirely
-  through non-goal actions and settled goal-object actions, not through the goal-object predictions the correction
-  keeps. Injecting Qwen's class-level mean shifts into its own blind scores raises regret with dose (+0.24 per unit, a
-  difference), and dose 1 reproduces about 114% of the ordinary-minus-neutral difference: the class-level dependence is
-  sufficient to produce Qwen's decision cost here.
+- *Qwen.* Showing the line raises one-step regret by about 0.3 actions per episode at the common threshold, but the
+  90% interval (+0.07 to +0.61) includes values inside the margin and values beyond it, so the reading is not
+  determined; and the difference depends on the threshold (−0.04 at log-odds 0, +0.09 under argmax). B2 is not
+  independent evidence (review finding 4): the corrected predictor differs from the neutral one only on the 238
+  goal-object candidates it keeps, and at the common threshold Qwen's corrected and neutral regrets are identical, so
+  B2 is exactly minus B1 and Holm counted one comparison twice. Conditional on the 0.31 being real, it runs through
+  non-goal and settled goal-object actions, and Qwen's class-level mean shifts injected into its blind scores raise
+  regret with dose (B3: +0.24 per unit, a difference; dose 1 gives about 114% of the B1 difference); B3 also vanishes
+  at log-odds 0 (−0.02). None of this establishes a decision cost for Qwen.
 - *Llama.* No difference within ±0.25 for any of the three tests.
 - *Mistral.* The line, if anything, lowers regret slightly (−0.14, not determined). Its class-level injection does not
   raise regret.
-- *Feasibility is not usefulness, in numbers.* A perfect feasibility predictor has *more* one-step regret (19.16) than
-  any model's blind scores, although it executes three times fewer failing actions. The rule executes the agent's
-  proposal whenever it works, and the agent's proposals are rarely on a shortest plan; rejecting a proposal sometimes
-  happens to execute a useful alternative. Regret at these states is set by what the agent proposes, not by how well
-  the world model predicts feasibility.
+- *Feasibility is not usefulness, in numbers.* A perfect feasibility predictor does not have lower one-step regret
+  than the models' scores (common threshold: neutral minus feasibility oracle −0.29, −0.22 and −0.07 actions per
+  episode, every interval including zero), although it executes less than half as many failing actions (7.4% against
+  15 to 17%). The rule executes the agent's proposal whenever it works, and the agent's proposals are rarely on a
+  shortest plan. Regret at these states is set mostly by what the agent proposes, not by how well the world model
+  predicts feasibility. (The oracle's score scale, the model's median absolute blind log-odds, lands just above each
+  model's common threshold, so the injected-oracle results at that threshold depend on that arbitrary scale.)
 
 Secondary rules (unadjusted): at log-odds 0 no model's ordinary-minus-neutral difference exceeds 0.07 actions per
 episode in absolute value; under argmax over the candidate set the differences are +0.09 (Qwen), +0.19 (Llama) and
@@ -174,8 +190,9 @@ episode in absolute value; under argmax over the candidate set the differences a
 log-odds 0 and under argmax, for Llama at the common threshold and under argmax, and for Mistral under argmax (slopes
 +0.11 to +0.25 per unit), as expected when
 accurate predictions acquire a class-level distortion. The power simulation (plan section 3) gave power 0.62 to 0.93
-for a true effect of 0.2 actions per episode; Qwen's B1 estimate of 0.31 is in that range, but its interval is wider
-than simulated (the game-level spread is larger than the simulation assumed).
+for a true effect of 0.2 actions per episode, assuming 0.48 to 0.67 pivotal decisions per episode. The observed
+pivotal decisions at the common threshold are 2.5 to 2.9 per episode (review finding 10), about five times the
+assumption, which is the main reason Qwen's interval is wider than simulated.
 
 ## 3. Item B(i): causal planner evaluation in the house world (exact references)
 
@@ -201,6 +218,10 @@ $$
 aligned predictions; *selective correction on settled cells* replaces the aligned goal-take predictions whose exact
 success is 0 or 1 by the neutral ones.
 
+The caches hold only goal takes (the planner never queries a take of the other object), so the plan's "goal against
+other take" cells contain goal takes only. The DR3p archive is covered by `MANIFEST_DR3p_2026-12-13_1345.sha256`
+(SHA-256 `874aab22…`).
+
 **Gate.** Passed for all 80 models: the ordinary and neutral predictors reproduce DR3p's line cost and take-first
 shift exactly (largest difference 0.0), and injection at dose 0 reproduces the oracle's regret exactly (0.0).
 
@@ -210,9 +231,9 @@ shift exactly (largest difference 0.0), and injection at dose 0 reproduces the o
 |---|---|---|---|---|---|
 | HB1 rp1: regret slope on the injected dose, points per unit | +2.44 (+2.23 to +2.66) | +2.27 to +2.62 | 1.4e-12 | difference (positive); 16 of 16 seeds positive | held |
 | HB2 rp1: removal (cell means) minus ordinary, points | −1.83 (−2.12 to −1.53) | −2.07 to −1.59 | 5.7e-09 | difference (negative); 16 of 16 negative | held |
-| HB3 rp1: correction on settled cells minus ordinary | +0.03 (+0.01 to +0.06) | +0.01 to +0.05 | 0.016 | seeds disagree in sign; difference, negligible within ±0.8 | held (no material difference) |
+| HB3 rp1: correction on settled cells minus ordinary | +0.03 (+0.01 to +0.06) | +0.01 to +0.05 | 0.016 | seeds disagree in sign; difference, negligible within ±0.8 | not as predicted ("no difference"); negligible |
 | HB1 rm1: regret slope on the injected dose | +2.42 (+1.87 to +2.97) | +1.97 to +2.87 | 3.3e-07 | difference (positive); 16 of 16 positive | **failed** (predicted none) |
-| HB2 rm1: removal minus ordinary | +0.25 (+0.10 to +0.40) | +0.13 to +0.37 | 0.005 | seeds disagree in sign; difference, negligible | held (negligible) |
+| HB2 rm1: removal minus ordinary | +0.25 (+0.10 to +0.40) | +0.13 to +0.37 | 0.005 | seeds disagree in sign; difference, negligible | not as predicted ("no difference"); negligible |
 | HB3 rm1: correction on settled cells minus ordinary | +1.08 (+0.88 to +1.28) | +0.92 to +1.25 | 3.2e-08 | difference (positive); 16 of 16 positive | **failed** (predicted none) |
 
 **Per-arm values (mean over 16 seeds; regret in points; take-first share in look-first episodes in brackets).**
@@ -232,42 +253,65 @@ shift exactly (largest difference 0.0), and injection at dose 0 reproduces the o
 
 **What it shows.**
 
-- *Sufficiency, informed side.* Adding rp1's own measured dependence to otherwise exact predictions produces harm with a
-  dose-response: 0.15 points at dose 0.5, 2.08 at dose 1, 4.40 at dose 2, and premature commitment rises from 0 to 16%
-  and 27% of look-first episodes. At dose 1 the injection reproduces 79% of rp1's line cost (2.08 of 2.63 points) and
-  about 43% of its premature-commitment shift (0.163 of 0.379). The distortion is therefore sufficient to produce most of
-  the harm in an otherwise accurate planner; the remainder comes from its interaction with the model's other errors.
+- *Sufficiency, informed side, read against nulls (review finding 2; section 3b).* With an exact base, any perturbation
+  that flips a decision costs regret, so HB1's positive slope is guaranteed for every model (r0's slope is +0.61). The
+  informative comparisons are post hoc: rp1's slope exceeds r0's by +1.83 points per unit dose (95% interval +1.58 to
+  +2.08), and rp1's dependence at dose 1 costs 2.08 points against r0's 0.23 and against 0.68 for the same values with
+  their sign reversed. So the *optimistic* dependence of the informed arm is sufficient, in an otherwise accurate
+  planner, to produce a cost of the size of rp1's line cost (2.63) and premature commitment in 16% (dose 1) to 27%
+  (dose 2) of look-first episodes. A within-cell shuffle of rp1's values costs as much as the real ones (2.66 at dose 1;
+  slope difference +0.10, −0.15 to +0.35): what carries the harm is the size, sign and spread of the dependence within a
+  cell of exact status and history length, not its alignment with particular histories. The remainder of the line cost
+  was not decomposed.
 - *Necessity, informed side.* Removing a calibrated average of the dependence (cell means) from rp1's own predictions
   cuts its regret from 3.15 to 1.32 points and its premature commitment from 38% to 0.5%. Replacing only its uncertain
   goal-take predictions with the neutral ones (secondary) cuts regret to 0.78, close to its neutral 0.52.
 - *Where the harm is.* Correcting only the settled cells (exact success 0 or 1) changes nothing for rp1 (+0.03). The
   informed side's harm lives in the uncertain goal takes, as W8c's hybrids and DR3p's isolated hybrids found.
 - *Structure matters.* A constant shift of the goal-take logit (the dependence averaged over all goal takes) costs
-  nothing at doses 1 and 2 in four arms (0.2 to 0.27 points in rm1). Cell averages (status by history length) cost
-  little at dose 1 for every arm (0 to 0.29) but produce a threshold jump for rp1 at dose 1.5 and above (5.1 points,
-  every look-first episode committed prematurely). The item-level dependence, which varies with the history within a
-  cell, is what carries the graded harm. This agrees with W8c's finding that a history-varying level, not a constant
-  shift, is the route.
-- *The anti-informed side is not harmless; its harm is masked.* rm1's line costs nothing (ordinary 0.70 against neutral
-  0.73, as DR3p found), yet the same dependence injected into exact predictions costs 0.86 points at dose 1 and 4.63 at
-  dose 2 (prediction failed), and correcting only rm1's settled and certain cells *raises* its regret from 0.70 to 1.78
-  (prediction failed). Both point the same way (post hoc reading, not identified): rm1's pessimism is nearly uniform
-  across the cells the planner compares (−1.26 and −1.14 nats on certain takes, −1.89 and −1.79 on uncertain ones), so
-  inside the model it cancels in the take-or-gather comparison (DR3p's account). Against exact predictions, whose
-  certain cells sit at the clip where a logit shift barely moves the probability, the same shift no longer cancels; and a
-  correction that removes it from some cells but not others breaks the cancellation. The harm appears in look-first
-  episodes (regret there 0.91 and 1.89 points against the oracle's 0), consistent with a deferred final take. The
-  clipping constant is part of this result: with a smaller clip, the certain cells would move even less.
+  nothing at doses 1 and 2 in three arms (0.20 to 0.27 points in rm1 and 0.20 in rmh). Cell averages (status by history
+  length) cost little at dose 1 for every arm (0 to 0.29) but produce a threshold jump for rp1 at dose 1.5 and above (5.1
+  points, every look-first episode committed prematurely). Graded harm needs the spread of the dependence within cells
+  (the shuffle result above), consistent with W8c's finding that a constant shift is not the route.
+- *The anti-informed side.* rm1's own line costs nothing (ordinary 0.70 against neutral 0.73, as DR3p found). rm1's
+  item-level dependence placed on exact predictions costs regret (0.86 points at dose 1, 4.63 at dose 2; HB1's
+  prediction failed), as r0's does to a smaller degree (0.23 and 1.28); its slope exceeds r0's by +1.81 (+1.29 to
+  +2.33). Its cell-mean dependence costs little (0.20 and 0.36), so the injected cost comes from item-level variation,
+  not from the nearly uniform pessimism (−1.26 and −1.14 nats on certain takes, −1.89 and −1.79 on uncertain ones);
+  the same values with their sign reversed cost more (1.93 at dose 1). The two objects differ: the line cost measures
+  rm1's dependence together with rm1's other predictions, the injection measures it on exact ones. What is shown as a
+  constructed result is HB3: correcting only rm1's settled and certain cells raises its regret from 0.70 to 1.78 points
+  (prediction failed), all in look-first episodes (1.89 points there against 0.74). A correction applied to some cells
+  but not to the cells they are compared with breaks a consistency that the model's own predictions had.
 - *Selective correction can hurt.* The owner's example of selective correction, removing the dependence on settled or
   otherwise uninformative cells only, is harmless for the informed arm and harmful for the anti-informed arm. Which
   cells carry harm depends on the direction of the dependence and on what it is combined with; a correction that is not
   applied where the comparison is made can create a cost.
 - *Uncoupled and mild arms.* r0's dependence is near zero on average (−0.01 nats) yet its item-level injection costs
-  0.23 points at dose 1 (seed-specific noise in the dependence also costs a planner); rph's line cost (0.68) is removed
-  by correcting its uncertain goal takes (0.67).
+  0.23 points at dose 1; a within-cell shuffle of r0's values costs 0.92, four times as much: the models' own
+  dependence is coherent across related queries in a way that a random reassignment is not. rph's line cost (0.68) is
+  removed by correcting its uncertain goal takes (0.67).
 - *Threshold planner (secondary).* Line costs are small in every arm (ordinary minus neutral between +0.04 and +0.15
   points), injection at dose 1 costs 0.27 to 0.74 points over the oracle's 0.96 and at dose 2 up to 4.7 (rp1); this
   planner thresholds at 0.5 and reads few of the distortions.
+
+### 3b. Post hoc null comparisons for the injection (review finding 2; not in the plan)
+
+`scripts/research/hc_house_null.py`, `hc_analysis/hc_house_null_metrics.json`. For rm1, r0 and rp1 (16 seeds each),
+each model's per-query dependence was also injected (i) permuted at random among the queries of its cell (exact status
+by history length), keeping the values but not their alignment with histories, and (ii) with its sign reversed. Regret
+in points (mean over seeds); the slope contrasts use doses 0, 1 and 2, paired by seed.
+
+| Arm | Own, dose 1 | Own, dose 2 | Shuffled, dose 1 | Shuffled, dose 2 | Sign reversed, dose 1 | Sign reversed, dose 2 | Own minus shuffled slope | Own minus reversed slope |
+|---|---|---|---|---|---|---|---|---|
+| rm1 | 0.86 | 4.63 | 1.04 | 3.52 | 1.93 | 2.69 | +0.55 (+0.14 to +0.97) | +0.97 (+0.36 to +1.58) |
+| r0 | 0.23 | 1.28 | 0.92 | 2.72 | 0.26 | 1.16 | −0.72 (−0.90 to −0.54) | +0.06 (−0.13 to +0.25) |
+| rp1 | 2.08 | 4.40 | 2.66 | 4.20 | 0.68 | 3.36 | +0.10 (−0.15 to +0.35) | +0.52 (+0.01 to +1.04) |
+
+Seed-paired slope contrasts over the five doses: rp1 minus r0 +1.83 (+1.58 to +2.08), rm1 minus r0 +1.81 (+1.29 to
++2.33). Reading (post hoc, descriptive): the strongly coupled arms' dependence is far more harmful than the uncoupled
+arm's; for rp1 its harm is carried by the distribution of values within cells, not by which history gets which value;
+for r0 the real assignment is much less harmful than a random one.
 
 ## 4. Post hoc: is the suppression specific to the real goal? (not in the plan)
 
@@ -295,14 +339,26 @@ have different sources: suppression is the yes/no question's task reading (Optio
 version as question-specific), premature commitment is the object-naming effect of RQ2. This is exploratory and was not
 pre-specified.
 
+### 4b. Post hoc: A4 with the state held fixed (review finding 5; not in the plan)
+
+At the 569 states that have both a useful and a non-useful feasible non-goal candidate, the mean shift of the useful
+minus that of the non-useful, averaged over states: Qwen −1.08 nats (−2.81 to +0.71), Llama −0.17 (−0.32 to −0.01),
+Mistral −0.25 (−0.43 to −0.06). Restricted to the search phase (before any goal instance is seen; 423 useful, 5,916
+non-useful candidates): Qwen −1.93 (−4.55 to +0.54), Llama −0.16 (−0.32 to −0.02), Mistral −0.48 (−0.80 to −0.19).
+Qwen's pre-specified −3.28 is therefore mostly between-state composition; for Llama and Mistral a small negative
+within-state contrast remains (inside the 0.5 margin for Llama; Mistral's search-phase interval reaches beyond it).
+
 ## 5. Interpretation
 
-**Item 1 (downstream harm at natural states).** On the scores, all three predicted harms are present in all three
-models, with sizes that differ by an order of magnitude between models: the task line suppresses necessary non-goal
-intermediate actions (A1), tilts the scores toward goal-object actions that are not on a shortest plan (A3), and, for
-Qwen and Mistral, pushes information gathering down more than other non-goal steps (A2). Feasibility and usefulness are
-separable and the line does not confuse them in the "worth doing" direction: it lowers useful steps at least as much as
-useless ones (A4), and it lowers feasibility discrimination in every model. The post hoc swapped comparison splits the
+**Item 1 (downstream harm at natural states).** On the scores, the two predicted harms are present in all three
+models: the task line suppresses necessary non-goal intermediate actions (A1) and tilts the scores toward goal-object
+actions that are not on a shortest plan (A3). The third, information gathering pushed down more than other non-goal
+steps (A2, not predicted), holds for Qwen and Mistral and is reversed, negligibly, for Llama. Sizes differ by an order
+of magnitude between models, and Qwen's archived scores carry the empty think block, which the project's own audit
+found roughly doubles Qwen's goal effect, so cross-model sizes are in nats of different formats. Feasibility and
+usefulness are separable: the line lowers feasibility discrimination in every model, and there is no sign that it
+raises the actions that are in fact useful (A4, which with the state held fixed is small for Llama and Mistral and
+undetermined for Qwen); whether it tracks usefulness as the agent could judge it is untested. The post hoc swapped comparison splits the
 harms by source: suppression comes from stating any task, the goal tilt from naming the object. At the level of
 decisions with the agent's own candidates, the harms appear for Qwen (about 0.3 suppression swaps, 0.2
 premature-commitment swaps and 0.5 information-gathering losses per episode at the common threshold) and are small or
@@ -310,32 +366,84 @@ mixed for Llama and Mistral. Their cost in regret at these states is at most abo
 determined (B1), because a perfect feasibility predictor does no better: the agent's proposals, not the verifier, set
 the regret.
 
-**Item 2 (causal planning consequences).** In the house world, with exact references, the measured inappropriate
-dependence is causally sufficient and largely necessary for planning harm on the informed side: injected into
-accurate predictions it produces regret and premature commitment with a dose-response (79% of the line cost at dose 1),
-and removing a calibrated average of it from the model's own predictions removes 70% of the line cost (1.83 of 2.63
-points). The harm runs through history-varying dependence on uncertain goal takes; a constant shift is harmless and a
-settled-cell correction does nothing. On the anti-informed side the same dependence is harmful once it is no longer
-cancelled by the model's own uniform pessimism (post hoc reading), and a partial correction creates harm. On ALFWorld
-natural states, the class-level dependence is sufficient for Qwen's one-step decision cost (B3) and the selective
-correction removes it; for Llama and Mistral there is no decision cost to explain.
+**Item 2 (causal planning consequences).** In the house world, with exact references, removing a calibrated average
+of the measured dependence from the informed models' own predictions removes 70% of their line cost (1.83 of 2.63
+points; premature commitment falls from 38% to 0.5%), and correcting their uncertain goal takes removes nearly all of
+it: the dependence is necessary for most of the harm. Injected into accurate predictions, the informed arm's dependence
+costs about as much as its line cost (2.08 points at dose 1), far more than the uncoupled arm's (0.23) or its own
+values with the sign reversed (0.68) (post hoc nulls): it is sufficient. The harm is carried by uncertain goal takes and
+by the spread of the dependence within cells; a constant shift is harmless and a settled-cell correction does nothing.
+On the anti-informed side the line costs nothing, the same dependence on exact predictions costs regret, and a partial
+correction creates harm. On ALFWorld natural states no model's decision cost is established (B1 not determined for
+Qwen and Mistral, no difference for Llama), so the ALFWorld injection and correction results are conditional on an
+effect that is not shown.
 
 **What these results do not show.** Nothing about closed-loop success (no loop ran), about agents other than the
 with-list Qwen3-8B agent, about planners other than those named, about scale, or about other environments. Item A is
 observational across candidate classes; its causal reading comes from item B. The house world's selective correction
-uses exact knowledge of which cells are settled; the ALFWorld correction uses only observable information. The ALFWorld
+uses exact knowledge of which cells are settled; the ALFWorld correction uses the collector's `context_determined`
+flag, which partly depends on the real reply. The ALFWorld
 usefulness labels are full-information: an action that is sensible under the agent's uncertainty (searching a likely
 receptacle) counts as not useful if the object is elsewhere, which is why only 10% of candidates are useful.
 
 **Next steps (suggestions; nothing approved).** (1) A belief-level usefulness label for ALFWorld (value of a search
 action under the generator's placement prior), so that "discouraging useful search" can be read under the agent's
-uncertainty rather than with hindsight; CPU only. (2) The house-world injection with a smaller clip and with the
-model's own neutral predictions as the base (instead of exact), to test the masking account of rm1; CPU only. (3) Item
+uncertainty rather than with hindsight; CPU only. (2) The house-world injection with the
+model's own neutral predictions as the base (instead of exact), which asks whether the dependence harms a realistic
+(imperfect) predictor and where rm1's cost disappears; CPU only. (3) Item
 C-min (section 6) if the owner wants complete-set readings on ALFWorld.
 
 ## 6. GPU (item C)
 
-Designs, costs and scripts are in `harm_causal_gpu_design.md`. The built states file has 2,973 states and 72,452
-admissible actions that are not archived candidates, so C-min scores 144,904 prompts plus about 1,300
-reproducibility prompts: 1.6 GPU-hours at 0.04 s per score (H200), 3.7 at 0.09 s, 8.1 at 0.20 s. Nothing was
+Designs, costs and scripts are in `harm_causal_gpu_design.md` (revised after the review: Llama-3.1-8B is the minimal
+model because natcons scores Qwen3-8B in a different format). The rebuilt states file has 2,973 states and 69,234
+admissible actions that are not archived labelled candidates, so C-min scores 138,468 prompts plus about 1,250
+reproducibility prompts: 1.6 GPU-hours at 0.04 s per score (H200), 3.5 at 0.09 s, 7.8 at 0.20 s. Nothing was
 submitted.
+
+## 7. Independent review and responses
+
+One fresh independent methodological review (file paths only) is saved verbatim as
+`review_harm_causal_2026-12-15.md`. Every finding was accepted. Responses:
+
+1. **Blocking, item C prompt format.** natcons scores Qwen3-8B in plain text with the observation readout, not the
+   archived chat yes/no format. C-min now uses Llama-3.1-8B, whose natcons prompt is byte-identical to its archived
+   scores; Qwen moves to C-exp1 as a self-contained readout scored on every candidate; the smoke now has a written pass
+   criterion including reproducibility against the archive (`harm_causal_gpu_design.md` sections 2 to 4;
+   `pace/research/HC_*`; `scripts/research/hc_smoke_readout.py`).
+2. **Major, HB1 needs a null.** With an exact base any decision-flipping perturbation costs regret. Post hoc null
+   comparisons were added (section 3b): seed-paired slope contrasts with r0, and within-cell shuffled and sign-flipped
+   versions of each model's own dependence. The sufficiency reading is restated against them.
+3. **Major, rm1 account contradicted.** Rewritten: rm1's cell-mean dependence on exact predictions costs little (0.20
+   points), so its injected cost comes from item-level variation, as r0's does to a smaller degree; its own line costs
+   nothing. Only the constructed HB3 result (a partial correction raises rm1's regret) is kept as shown.
+4. **Major, Qwen B(ii) treated as established.** Rewritten as conditional on an undetermined B1; B2 disclosed as exactly
+   minus B1 for Qwen; the interval wording corrected.
+5. **Major, A4 composition.** The within-state and search-phase versions were computed (post hoc, section 4b) and the
+   reading weakened; the hindsight nature of the usefulness label is stated; the false sentence about Llama corrected.
+6. **Minor, pooled readings.** A3's make-up is given per model; section 5 no longer says all three harms were predicted
+   or present in all three models; the Mistral swap sentence corrected.
+7. **Minor, selective correction description.** Corrected in sections 2 and 5: the correction uses the collector's
+   `context_determined` flag, which partly depends on the real reply, and blinds 354 settled working goal actions. The
+   frozen plan's wording ("only observable information") is wrong in the same way and is left unedited; this is the
+   disclosure.
+8. **Minor, Qwen format caveat.** Added to section 5: Qwen's archived scores carry the empty think block, which the
+   project's own audit found roughly doubles Qwen's goal effect; cross-model size comparisons are in nats of different
+   formats.
+9. **Minor, oracle validation reproducibility.** `scripts/research/hc_oracle_validate.py` now writes
+   `hc_analysis/hc_oracle_validation.json` (with and without inferred co-location). The minimality of the cost-to-go
+   is not validated against an independent planner (no expert plans are available locally); stated as a limit.
+10. **Minor, power premise.** Disclosed in section 2.
+11. **Minor, feasibility oracle claim.** Restated as "not lower", with the intervals and the scale caveat.
+12. **Minor, prediction scoring.** The house table now marks rp1 HB3 and rm1 HB2 as "difference, negligible" against
+    the predicted "no difference".
+13. **Minor, states file.** Rebuilt excluding every labelled Stage 1b candidate; counts and costs updated; the default
+    time limit stated correctly.
+14. **Minor, tag handling.** Outputs are under `runs/<tag>/...`, the guard counts per tag, and the exec dir records its
+    commit (`.hc_commit`, copied into each output's `TAG` file).
+15. **Minor, provenance.** `hc_alf_metrics.json` now records the score files' SHA-256; the DR3p caches are covered by
+    the archive's `MANIFEST_DR3p_2026-12-13_1345.sha256` (its own SHA-256 is given in section 3); the docstring
+    corrected.
+16. **Nits.** "Four arms" corrected to three; the house caches hold only goal takes, so the plan's "goal against other
+    take" cells are empty (disclosed in section 3); TT absorbing other-object actions at the target is noted; tests
+    added for the two-object and look-task cost-to-go and the house removal path.

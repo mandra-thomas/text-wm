@@ -4,10 +4,13 @@
 #SBATCH --nodes=1 --ntasks=1 --cpus-per-task=4
 #SBATCH --gres=gpu:1
 # Item C of notes/research/harm_causal_gpu_design.md: aware and blind yes/no scores of every admissible action at the
-# with-list agent's 2,973 natural states (data/hc/admissible_states_v1.jsonl.gz), with natcons' scorer unchanged
-# (wf.research.natcons.score --subset stress+repro: the new admissible actions everywhere, the archived natural
-# candidates at natcons' seeded 10% sample as a reproducibility check). Set at submission by HC_submit.sh:
-# HC_CODE (the immutable exec dir), HC_STAGE, HC_MODEL, HC_RUN, HC_MAX_STATES (0 = all), HC_LIMIT_S, HC_MARGIN.
+# with-list agent's 2,973 natural states (data/hc/admissible_states_v1.jsonl.gz), with natcons' scorer unchanged.
+# HC_SUBSET=stress+repro (llama3.1-8b, mistral-7b-v0.3: prompts byte-identical to the archived Stage 1b yes/no scores):
+# the new admissible actions everywhere, the archived natural candidates at natcons' seeded 10% sample as a
+# reproducibility check. HC_SUBSET=all (qwen3-8b: natcons scores it in plain text with the observation readout, NOT the
+# archived chat yes/no format, so every candidate is rescored and Qwen is compared only with itself). Set at submission
+# by HC_submit.sh: HC_CODE (the immutable exec dir), HC_STAGE, HC_MODEL, HC_SUBSET, HC_RUN, HC_MAX_STATES (0 = all),
+# HC_LIMIT_S, HC_MARGIN. Outputs go to runs/<tag>/<run>/<model>/ so no two tags ever share an output folder.
 # Exit codes are the scorer's: 0 done, 3 partial (resume from the done markers), 2 refused, 5 G0 failure.
 set -euo pipefail
 CODE="${HC_CODE:?}"
@@ -28,11 +31,12 @@ START=$(date +%s)
 echo "=== hc ${HC_STAGE:?} ${HC_MODEL:?} START $(date) host=$(hostname) tag=${TAG} job=${SLURM_JOB_ID:-local}"
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
 STOP=$(( START + ${HC_LIMIT_S:?} - ${HC_MARGIN:-300} ))
-OUT="${ROOT}/runs/${HC_RUN:?}/${HC_MODEL}"
+OUT="${ROOT}/runs/${TAG}/${HC_RUN:?}/${HC_MODEL}"
 mkdir -p "${OUT}"
+printf "%s %s\n" "${TAG}" "$(cat "${CODE}/.hc_commit")" > "${OUT}/TAG"
 set +e
 "${PY}" -m wf.research.natcons.score --model "${HC_MODEL}" --out "${OUT}" \
-    --states data/hc/admissible_states_v1.jsonl.gz --pops withlist --subset stress+repro \
+    --states data/hc/admissible_states_v1.jsonl.gz --pops withlist --subset "${HC_SUBSET:?}" \
     --max-states "${HC_MAX_STATES:-0}" --stop-epoch "${STOP}"
 rc=$?
 set -e

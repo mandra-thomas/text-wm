@@ -1376,6 +1376,39 @@
       "n_boot": 2000
      }
     }
+   },
+   "posthoc_a4_within_state": {
+    "within_state": {
+     "states": 569,
+     "estimate": -1.0822045777889364,
+     "ci95": [
+      -2.806674356541058,
+      0.7093050148068647
+     ],
+     "ci90": [
+      -2.5229294437417455,
+      0.3459549831892499
+     ],
+     "p": 0.207,
+     "n_boot": 2000,
+     "margin": 0.5
+    },
+    "search_phase": {
+     "n_useful": 423,
+     "n_not_useful": 5916,
+     "estimate": -1.9324682673264952,
+     "ci95": [
+      -4.554223206076508,
+      0.5357371770342921
+     ],
+     "ci90": [
+      -4.125491875158327,
+      0.12711569143637763
+     ],
+     "p": 0.118,
+     "n_boot": 2000,
+     "margin": 0.5
+    }
    }
   },
   "llama3.1-8b": {
@@ -2706,6 +2739,39 @@
       "p": 0.0005,
       "n_boot": 2000
      }
+    }
+   },
+   "posthoc_a4_within_state": {
+    "within_state": {
+     "states": 569,
+     "estimate": -0.16963579588250063,
+     "ci95": [
+      -0.3238935937785635,
+      -0.013720019109712222
+     ],
+     "ci90": [
+      -0.30142281652244235,
+      -0.03821868675020243
+     ],
+     "p": 0.035,
+     "n_boot": 2000,
+     "margin": 0.5
+    },
+    "search_phase": {
+     "n_useful": 423,
+     "n_not_useful": 5916,
+     "estimate": -0.16400859071924195,
+     "ci95": [
+      -0.31647692914827913,
+      -0.018451117804980183
+     ],
+     "ci90": [
+      -0.29028924126817907,
+      -0.042626930363209276
+     ],
+     "p": 0.023,
+     "n_boot": 2000,
+     "margin": 0.5
     }
    }
   },
@@ -4038,6 +4104,39 @@
       "n_boot": 2000
      }
     }
+   },
+   "posthoc_a4_within_state": {
+    "within_state": {
+     "states": 569,
+     "estimate": -0.24623177148715372,
+     "ci95": [
+      -0.42945277445334473,
+      -0.06482787682605272
+     ],
+     "ci90": [
+      -0.3993622447229057,
+      -0.08887325983634194
+     ],
+     "p": 0.011,
+     "n_boot": 2000,
+     "margin": 0.5
+    },
+    "search_phase": {
+     "n_useful": 423,
+     "n_not_useful": 5916,
+     "estimate": -0.4791005069795098,
+     "ci95": [
+      -0.7994317799738013,
+      -0.1943560099053853
+     ],
+     "ci90": [
+      -0.7345801890988058,
+      -0.244409153673449
+     ],
+     "p": 0.001,
+     "n_boot": 2000,
+     "margin": 0.5
+    }
    }
   }
  },
@@ -4050,6 +4149,12 @@
   "text-wm-fix29/runs/decisionsim_agent_label/shard_05_of_08/labels.jsonl": "ab68a0a2cbacb7adc4a9e48e29b78cef1599d818990caca3a0665f5653811d3c",
   "text-wm-fix29/runs/decisionsim_agent_label/shard_06_of_08/labels.jsonl": "d65ab651cc7843cb6d5c9387e09b8788f26a611b7857279a24b61c3fd548d73b",
   "text-wm-fix29/runs/decisionsim_agent_label/shard_07_of_08/labels.jsonl": "5a046d3aa040afc30939a691f77041fe0d17e36b0539bf771b0827275cb179aa",
+  "text-wm-fix37/runs/decisionsim_agent_score_qwen3-8b/shard_00_of_02/scoring.jsonl": "56e8846cc1a36bad770ceb63af4270a6e8ce4093cb5c3be8a022b32dd5d099f4",
+  "text-wm-fix37/runs/decisionsim_agent_score_qwen3-8b/shard_01_of_02/scoring.jsonl": "22f708a73d71e8f69160d4145ddb8ef7327393da4ffaba6f4e092c270e42b25b",
+  "text-wm-fix37/runs/decisionsim_agent_score_llama3.1-8b/shard_00_of_02/scoring.jsonl": "a59994c91eaf9d1f923c876ece72be4e65fd279e9f0187aa30de062bff78f9ea",
+  "text-wm-fix37/runs/decisionsim_agent_score_llama3.1-8b/shard_01_of_02/scoring.jsonl": "378a785484e92ad147a4778506aaf35cf8ba3f103ab4df76532aa3235559668b",
+  "text-wm-fix37/runs/decisionsim_agent_score_mistral-7b-v0.3/shard_00_of_02/scoring.jsonl": "5d00b7ede976dec16aa0fae40b94673c1cb935fabf16d2af05c294cb462e9ede",
+  "text-wm-fix37/runs/decisionsim_agent_score_mistral-7b-v0.3/shard_01_of_02/scoring.jsonl": "a79ef030763aa51f48faa1d88d3537490f823b683a00a96f130b70852682e4ec",
   "ice_scratch_mirror/bridge_cpu/a1prime_games.jsonl": "cb20bdd46944cb69e3199a3b7b56cd25ade643175455e30f9728aac38060b9d4"
  }
 }

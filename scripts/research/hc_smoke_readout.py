@@ -1,11 +1,17 @@
 """Contrast-blind readout of the item C smoke (notes/research/harm_causal_gpu_design.md, section 4).
 
-    python scripts/research/hc_smoke_readout.py --run /storage/ice1/2/1/gmat3/research/HC/runs/smoke/qwen3-8b \
-        --archive /path/to/text-wm-runs-archive  [--model qwen3-8b]
+    python scripts/research/hc_smoke_readout.py --run <copy of runs/<tag>/smoke/llama3.1-8b> \
+        --archive /path/to/text-wm-runs-archive --model llama3.1-8b --scores-total 139000
 
 Prints only: G0 result, number of scores and states done, measured seconds per score, projected GPU-hours for all
 2,973 states, and the reproducibility of the archived natural candidates' scores (each prompt against its own archived
 value). It never computes an aware-minus-blind quantity.
+
+Pass criterion (written before any smoke ran; harm_causal_gpu_design.md section 4): G0 passed, every score finite,
+at least one reproducibility pair per prompt with a median absolute difference of at most 0.10 nats, and a projected
+time for the whole run of at most 2.5 GPU-hours (so that ``min`` fits its 3:00:00 limit). The reproducibility check
+over the full run's ~625 sampled candidates (median at most 0.05, 95th percentile at most 0.5 nats, per prompt) is the
+first gate of the analysis of ``min``. Repro needs the laptop archive: copy the smoke folder (read-only) first.
 """
 from __future__ import annotations
 
@@ -25,7 +31,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", type=Path, required=True)
     ap.add_argument("--archive", type=Path, default=None)
-    ap.add_argument("--model", default="qwen3-8b")
+    ap.add_argument("--model", default="llama3.1-8b")
     ap.add_argument("--states-total", type=int, default=2973)
     ap.add_argument("--scores-total", type=int, default=None, help="admissible scores for all states (design 3)")
     a = ap.parse_args()
@@ -62,6 +68,10 @@ def main() -> None:
                 diffs[r["prompt"]].append(abs(float(r["L"]) - sc[(tid, cond)]))
         out["repro_abs_diff"] = {p: ({"n": len(v), "median": float(np.median(v)), "max": float(np.max(v))} if v else {"n": 0})
                                  for p, v in diffs.items()}
+        rep = out["repro_abs_diff"]
+        out["smoke_pass"] = bool(all(out["g0_pass"]) and out["g0_pass"] and out["finite"]
+                                 and all(rep[p].get("n", 0) >= 1 and rep[p]["median"] <= 0.10 for p in rep)
+                                 and out.get("projected_gpu_hours_all_states", 1e9) <= 2.5)
     print(json.dumps(out, indent=1))
 
 

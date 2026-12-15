@@ -2,7 +2,7 @@
 
     python scripts/research/hc_alf.py --archive ../text-wm-runs-archive --out notes/research/hc_analysis
 
-Writes OUT/hc_alf_metrics.json and appends to OUT/SHA256SUMS. Gate first: the natcons task-caused settled-failing
+Writes OUT/hc_alf_metrics.json (SHA256SUMS is written separately after all analyses). Gate first: the natcons task-caused settled-failing
 executions per episode for Qwen3-8B must reproduce Paper A (d)'s 0.112 (log-odds 0) and 0.030 (common threshold)
 within 0.0005; otherwise the script stops before any item A or B number is computed.
 """
@@ -65,8 +65,14 @@ def main() -> None:
         print("model", m, round(time.time() - t0), flush=True)
         res["models"][m] = {"A": H.item_a(data, m, W), "A_decisions": H.decision_swaps(data, m),
                             "B": H.item_b(data, m),
-                            "posthoc_swapped": H.posthoc_swapped(data, m, W)}
+                            "posthoc_swapped": H.posthoc_swapped(data, m, W),
+                            "posthoc_a4_within_state": H.posthoc_a4_within_state(data, m, W)}
     res["inputs_sha256"] = {str(Path(f).relative_to(a.archive)): sha(Path(f)) for f in data["inputs"]["labels"]}
+    import glob as _g
+    from wf.research.natcons import archive as NA
+    for m in H.MODELS:
+        for f in sorted(_g.glob(str(a.archive / NA.S1B_SCORE.format(model=m) / "shard_*/scoring.jsonl"))):
+            res["inputs_sha256"][str(Path(f).relative_to(a.archive))] = sha(Path(f))
     res["inputs_sha256"]["ice_scratch_mirror/bridge_cpu/a1prime_games.jsonl"] = sha(
         a.archive / "ice_scratch_mirror/bridge_cpu/a1prime_games.jsonl")
     p = a.out / "hc_alf_metrics.json"

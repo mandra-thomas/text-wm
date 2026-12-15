@@ -23,8 +23,9 @@ What it computes
 * ``action_regret``: for a candidate with its real reply, ``c(s') + 1 - c(s)`` in actions; 0 means the action lies on a
   shortest full-information plan ("oracle-useful"); a failing action leaves the state unchanged (regret 1).
 
-The oracle's rules were checked against the engine (``validate``): its feasibility verdicts against the engine's
-``failed`` labels, and ``c(s') = 0`` against the engine's ``won`` labels. Discrepancies are counted, never patched.
+The oracle's rules were checked against the engine by ``scripts/research/hc_oracle_validate.py``: its feasibility
+verdicts against the engine's ``failed`` labels, and ``c(s') = 0`` against the engine's ``won`` labels. Discrepancies
+are counted, never patched. The minimality of ``cost_to_go`` is not validated against an independent planner.
 """
 from __future__ import annotations
 
@@ -86,7 +87,8 @@ class Game:
         """``numbering``: how text names are assigned to receptacles. "desc_id" (default) names every receptacle of the
         PDDL problem by its lower-case type and a number 1, 2, ... in descending order of the PDDL id string within the
         type; "receps" uses ``receps.json``'s numbers (incomplete: some receptacles have none). The default was chosen
-        because it reproduces the room listings and the content reports of the agent's histories (``validate``).
+        because it reproduces the room listings and the content reports of the agent's histories
+        (scripts/research/hc_oracle_validate.py).
         An object listed in several receptacles (a shared spot, e.g. a desk and the shelf on it) is seen and can be
         taken at each of them."""
         rt, op, names = {}, {}, {}

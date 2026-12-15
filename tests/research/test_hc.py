@@ -96,3 +96,35 @@ def test_house_injection_identities():
     assert all(np.allclose(rem0[k], al[k]) for k in al)
     sc = M.SC("settled+certain")
     assert np.allclose(sc[k1], ne[k1]) and np.allclose(sc[k2], al[k2])
+
+
+def test_two_object_and_look_tasks():
+    G = _game("two")
+    G.objs = [("mug", frozenset({"drawer 1"})), ("mug", frozenset({"desk 1"}))]
+    st = O.replay_history(G, HIST, None)
+    # mug from desk 1 (go, take), shelf (go, move), mug from drawer 1 (go, open, take), shelf (go, move) = 9
+    assert O.cost_to_go(G, st) == 9
+    L = _game("look")
+    L.objs = [("mug", frozenset({"desk 1"})), ("desklamp", frozenset({"desk 2"}))]
+    L.lamp_at = {"desk 2"}
+    st = O.replay_history(L, HIST, None)
+    assert O.cost_to_go(L, st) == 4  # go desk 1, take, go desk 2, use
+    st.lamp_on = True
+    assert O.cost_to_go(L, st) == 3  # arriving at the lit lamp while holding completes the task
+
+
+def test_house_cell_removal_and_const():
+    from wf.research.hc import house as HH
+
+    k1 = (0, ((("look", 1), frozenset()),), ("take", 0, 1))
+    k2 = (0, ((("look", 1), frozenset()),), ("take", 0, 2))
+    al = {k1: np.array([0.6, 0.4]), k2: np.array([0.7, 0.3])}
+    ne = {k1: np.array([0.5, 0.5]), k2: np.array([0.5, 0.5])}
+    ex = {k1: np.array([0.5, 0.5]), k2: np.array([0.4, 0.6])}
+    M = HH.Model(al, ne, ex)
+    cm = M.cell_mean[("goal", "uncertain", 1)]
+    assert abs(cm - np.mean([M.delta[k1], M.delta[k2]])) < 1e-12
+    rem = M.REM(1.0)
+    assert abs(HH.logit(rem[k1][0]) - (HH.logit(0.6) - cm)) < 1e-9
+    inj = M.INJ(1.0, "const")
+    assert abs(HH.logit(inj[k2][0]) - (HH.logit(0.4) + M.const_mean["goal"])) < 1e-9

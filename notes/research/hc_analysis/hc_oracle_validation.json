@@ -1,0 +1,28 @@
+{
+ "games": 134,
+ "matched": 134,
+ "approximate": [
+  "valid_unseen/164"
+ ],
+ "unmatched": [],
+ "feasibility": {
+  "with_colocation": {
+   "agree": 9284,
+   "not_modelled": 909
+  },
+  "without_colocation": {
+   "agree": 9184,
+   "not_modelled": 909,
+   "disagree": 100
+  }
+ },
+ "won_check": {
+  "won=False|cost_after_0=False": 8259,
+  "won=True|cost_after_0=True": 130
+ },
+ "regret_counts": {
+  "1": 8831,
+  "0": 1026,
+  "2": 336
+ }
+}

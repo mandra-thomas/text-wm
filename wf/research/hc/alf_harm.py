@@ -358,7 +358,7 @@ def predictor_scores(kind: str, cs: list[Cand], model: str, lam: float = 0.0, sh
             out.append(a if a is not None else b)
         elif kind == "NEU":
             out.append(b)
-        elif kind == "SC":
+        elif kind == "SC":  # aware on goal-object candidates the collector does not mark context_determined
             out.append(a if (c.role == "GO" and not c.settled and a is not None) else b)
         elif kind == "ORC":
             out.append(m_orc if c.works else -m_orc)
@@ -487,6 +487,29 @@ def posthoc_swapped(data: dict, model: str, W: np.ndarray) -> dict:
         out[name] = {"n": len(cs), "aware_minus_swapped": summarize(a_s.est(), a_s.boot(W)),
                      "swapped_minus_blind": summarize(s_b.est(), s_b.boot(W))}
     return out
+
+
+def posthoc_a4_within_state(data: dict, model: str, W: np.ndarray) -> dict:
+    """POST HOC (review finding 5): A4 with the state held fixed. Per state with both a useful and a non-useful feasible
+    non-goal candidate: mean shift of the useful minus mean shift of the non-useful; averaged over states (each state one
+    item, resampled by game). Also A4 restricted to the search phase."""
+    games = data["games"]
+    items, items_search_u, items_search_n = [], [], []
+    for (g, t), row in data["cands"].items():
+        cs = [c for c in row if c.works and c.role != "GO" and "aware" in c.L[model] and "blind" in c.L[model]]
+        d = lambda c: c.L[model]["aware"] - c.L[model]["blind"]
+        u = [d(c) for c in cs if c.useful]
+        n = [d(c) for c in cs if not c.useful]
+        if u and n:
+            items.append((g, float(np.mean(u) - np.mean(n))))
+        for c in cs:
+            if c.search:
+                (items_search_u if c.useful else items_search_n).append((g, d(c)))
+    ws = Cell(games, items)
+    su, sn = Cell(games, items_search_u), Cell(games, items_search_n)
+    return {"within_state": {"states": ws.N, **summarize(ws.est(), ws.boot(W), MARGIN_A)},
+            "search_phase": {"n_useful": su.N, "n_not_useful": sn.N,
+                             **summarize(su.est() - sn.est(), su.boot(W) - sn.boot(W), MARGIN_A)}}
 
 
 def oracle_validation(data: dict) -> dict:

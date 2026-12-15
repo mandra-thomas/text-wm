@@ -5,7 +5,8 @@
 
 One row per with-list natural state, in natcons' states format so that wf.research.natcons.score scores it unchanged:
 ``cands`` are the state's archived natural candidates (scored only at natcons' seeded 10% reproducibility sample under
-``--subset stress+repro``), ``stress`` are every other admissible action of the state except ``help`` (scored
+``--subset stress+repro``), ``stress`` are every other admissible action of the state except ``help`` and except every labelled Stage 1b
+candidate of the state, whose scores are archived (scored
 everywhere; flagged ``natural: False``). ``swap`` is set to None so that no swapped prompt is scored. No model score and
 no outcome selects anything: every state and every admissible action is kept, in the archive's order.
 """
@@ -35,13 +36,17 @@ def main() -> None:
     for f in sorted(glob.glob(str(a.archive / NA.S1B_SAMPLE / "shard_*/states.jsonl"))):
         for s in NA.read_jsonl(Path(f)):
             adm[(s["game_id"], int(s["state_idx"]))] = s["admissible"]
+    labelled = {}
+    for f in sorted(glob.glob(str(a.archive / NA.S1B_LABEL / "shard_*/labels.jsonl"))):
+        for r in NA.read_jsonl(Path(f)):
+            labelled[(r["game_id"], int(r["state_idx"]))] = {c["action"] for c in r["candidates"]}
     rows, n_new = [], 0
     with gzip.open(a.natural, "rt") as f:
         for line in f:
             r = json.loads(line)
             if r["pop"] != "withlist":
                 continue
-            have = {c["action"] for c in r["cands"]}
+            have = {c["action"] for c in r["cands"]} | labelled.get((r["game_id"], int(r["t"])), set())
             extra = [x for x in adm[(r["game_id"], int(r["t"]))] if x != "help" and x not in have]
             n_new += len(extra)
             rows.append({**r, "swap": None,
