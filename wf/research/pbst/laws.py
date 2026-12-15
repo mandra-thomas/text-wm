@@ -21,10 +21,13 @@ on the other line only and predicts the aligned-line settled level without a fre
 """
 from __future__ import annotations
 
+import functools
+
 import numpy as np
 
 LAWS = ("add", "mix", "count", "gate")
 _P0 = 1e-12
+_GL = np.polynomial.legendre.leggauss(200)            # quadrature nodes for the t distribution, computed once
 
 
 def expit(x):
@@ -87,7 +90,7 @@ def t_cdf(t, df):
     from math import lgamma, pi
     a = abs(float(t))
     th = np.arctan(a / np.sqrt(df))                                    # x = sqrt(df) tan(theta)
-    u, w = np.polynomial.legendre.leggauss(200)
+    u, w = _GL
     x = 0.5 * th * (u + 1)
     c = np.exp(lgamma((df + 1) / 2) - lgamma(df / 2)) / np.sqrt(pi)
     area = float(np.sum(w * np.cos(x) ** (df - 1)) * 0.5 * th * c)
@@ -99,15 +102,16 @@ def t_sf2(t, df):
     from math import lgamma, pi
     a = abs(float(t))
     th = np.arctan2(np.sqrt(df), a)                                    # tail: cos -> sin of the complementary angle
-    u, w = np.polynomial.legendre.leggauss(200)
+    u, w = _GL
     x = 0.5 * th * (u + 1)
     c = np.exp(lgamma((df + 1) / 2) - lgamma(df / 2)) / np.sqrt(pi)
     return min(1.0, 2 * float(np.sum(w * np.sin(x) ** (df - 1)) * 0.5 * th * c))
 
 
+@functools.lru_cache(maxsize=None)
 def t_crit(df, level=0.95):
     lo, hi, target = 0.0, 1e3, 0.5 + level / 2
-    for _ in range(200):
+    for _ in range(60):
         m = 0.5 * (lo + hi)
         lo, hi = (m, hi) if t_cdf(m, df) < target else (lo, m)
     return 0.5 * (lo + hi)

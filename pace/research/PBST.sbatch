@@ -25,6 +25,6 @@ T=$(squeue -h -j "$SLURM_JOB_ID" -o %e); END=$(date -d "$T" +%s)
 echo "job $SLURM_JOB_ID on $(hostname) commit $PBST_COMMIT ends $T list $RUNLIST"
 rc=0
 "$PY" -m wf.research.pbst.batch --runlist "$RUNLIST" --root "$R" --items notes/research/PB_ST_items.json --workers 24 \
-      --end-epoch "$END" --max-gb 1.1 || rc=$?
+      --end-epoch "$END" --max-gb 1.0 || rc=$?
 if [[ -n "${POST:-}" ]]; then eval "$POST" || echo "POST failed"; fi
 du -sh "$R"; echo "end rc=$rc $(date)"; exit $rc

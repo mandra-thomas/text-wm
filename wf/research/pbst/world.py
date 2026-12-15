@@ -21,14 +21,19 @@ from wf.research.house import data as BD
 from wf.research.house import world as W
 from wf.research.w6 import data as D6
 
-GEN = "LR1"
+GEN = "LR1"                                            # the task line says nothing about the house
+LEGIT = "PBL"                                          # the task line is informative: a named object is likelier present
+W.GENERATORS.setdefault(LEGIT, (0.25, 0.95))          # (p_other, p_named); set so that the exact, justified effect of the
+#                                                        task on the open twins equals the coupled player's (test)
 N_STEPS = 6
 Q_SETTLED = 0.35
 RHO_ARM = {1: "rp1", 0: "r0", -1: "rm1"}
 REASONS = ("retry", "locked", "carried")              # bit 0, 1, 2 of the reason code; code 8 = settled by deduction only
 ELSE = 8
-MAX_LEN = 3 + 4 * N_STEPS + 4                          # factored rendering, history plus one queried take
-OK, FAIL = D6.FAC_OK, D6.FAC_FAIL
+REND = {"sym": dict(width=2 + 2 * N_STEPS, max_len=2 + 2 * N_STEPS + 1, vocab=D6.SYM_VOCAB, obs0=D6.SYM_OBS0),
+        "fac": dict(width=3 + 4 * N_STEPS, max_len=3 + 4 * N_STEPS + 4, vocab=D6.FAC_VOCAB, obs0=D6.FAC_OBS0)}
+for _r in REND.values():
+    _r["ok"] = _r["obs0"] + D6.SYM_OBS_NAMES.index("TAKE_OK"); _r["fail"] = _r["obs0"] + D6.SYM_OBS_NAMES.index("TAKE_FAIL")
 _E = 1e-12
 
 
@@ -84,11 +89,11 @@ def take_prob(w: np.ndarray, know: W.Know, o: int, b: int) -> float:
     return float(w[F.SUCC[o, b - 1]].sum() / w.sum())
 
 
-def episode(rho: int, task: int, layout: tuple, act_rng, env_rng):
+def episode(rho: int, task: int, layout: tuple, act_rng, env_rng, gen: str = GEN):
     """[(action, obs, reason code, settled?, exact data probability of success or nan)], one uniform per step."""
     theta = 8.0 ** rho
     zi = F.state_index(layout)
-    w = W.prior_vector(GEN, task).copy()             # the arm's own posterior
+    w = W.prior_vector(gen, task).copy()             # the arm's own posterior
     wi = w.copy()                                    # interventional posterior (what the history alone settles)
     know, out = W.Know(), []
     for _ in range(N_STEPS):
@@ -114,18 +119,19 @@ def episode(rho: int, task: int, layout: tuple, act_rng, env_rng):
     return out
 
 
-def episodes(rho: int, n: int, seed: int):
+def episodes(rho: int, n: int, seed: int, gen: str = GEN):
     """Tasks, layouts, action and noise streams depend on the seed only (common random numbers across couplings)."""
     wr, ar, er = (np.random.default_rng([seed, k, 7315]) for k in (1, 2, 3))
     for _ in range(n):
         task = int(wr.integers(0, 3))
-        lay = W.sample_layout(GEN, task, wr)
-        yield task, episode(rho, task, lay, ar, er)
+        lay = W.sample_layout(gen, task, wr)
+        yield task, episode(rho, task, lay, ar, er, gen)
 
 
-def to_arrays(eps, n: int, seed: int) -> dict:
-    """Factored rendering as fixed-width arrays, with per-step attributes of each reply."""
-    ids = np.zeros((n, 3 + 4 * N_STEPS), np.uint8)
+def to_arrays(eps, n: int, seed: int, rend: str = "sym") -> dict:
+    """One rendering as fixed-width arrays, with per-step attributes of each reply."""
+    R = REND[rend]
+    ids = np.zeros((n, R["width"]), np.uint8)
     pos = np.zeros((n, N_STEPS), np.uint8)               # position of the token BEFORE each reply (its logits predict it)
     tgt = np.zeros((n, N_STEPS), np.uint8)
     code = np.zeros((n, N_STEPS), np.uint8)
@@ -134,12 +140,11 @@ def to_arrays(eps, n: int, seed: int) -> dict:
     role = np.full((n, N_STEPS), 9, np.uint8)            # 0 the task names the taken object, 1 the other, 2 none
     q = np.full((n, N_STEPS), np.nan, np.float32)
     for i, (task, steps) in enumerate(eps):
-        seq = [D6.BOS] if hasattr(D6, "BOS") else [1]
-        seq += [D6.FAC_INDEX["FIND"], D6.FAC_INDEX[f"OBJ{task}"]] if task < 2 else [D6.FAC_INDEX["EXPLORE"]]
+        seq, _ = D6.ENCODERS[rend](task, [])
         for j, (a, o, c, s, qq) in enumerate(steps):
-            seq += D6.fac_action(a)
+            seq += D6.fac_action(a) if rend == "fac" else [D6.SYM_ACT0 + W.ACTION_INDEX[a]]
             pos[i, j] = len(seq) - 1
-            t = D6.FAC_OBS0 + D6.sym_obs(a, o) - D6.SYM_OBS0
+            t = R["obs0"] + D6.sym_obs(a, o) - D6.SYM_OBS0
             tgt[i, j] = t; seq.append(t)
             code[i, j] = c; settled[i, j] = s; box[i, j] = a[-1]
             if a[0] == "take":
@@ -149,15 +154,15 @@ def to_arrays(eps, n: int, seed: int) -> dict:
     return dict(ids=ids, pos=pos, tgt=tgt, code=code, settled=settled, obj=obj, box=box, role=role, q=q, u=u)
 
 
-def dataset(rho: int, n: int, seed: int) -> dict:
-    return to_arrays(episodes(rho, n, seed), n, seed)
+def dataset(rho: int, n: int, seed: int, rend: str = "sym", gen: str = GEN) -> dict:
+    return to_arrays(episodes(rho, n, seed, gen), n, seed, rend)
 
 
-def tester_dataset(n: int, seed: int) -> dict:
+def tester_dataset(n: int, seed: int, rend: str = "sym") -> dict:
     """Stage 1: W6's goal-free history-focused tester, every reply supervised (W6 design, section 3)."""
     from wf.research.w6.tester import tester_trajectories
     eps = ((t, [(a, o, 0, False, np.nan) for a, o in st]) for t, st in tester_trajectories(GEN, n, 500_000 + seed))
-    return to_arrays(eps, n, seed)
+    return to_arrays(eps, n, seed, rend)
 
 
 # ------------------------------------------------------------------------------------------------------- support
@@ -196,10 +201,31 @@ def eligible(rule: str, code, obj, box, role):
     raise ValueError(rule)
 
 
-def support_weights(d: dict, support: str) -> np.ndarray:
-    """Loss weight of every reply: 1 for every reply that is not a settled failure; 0 or 1 for settled failures."""
+def _cells(d: dict) -> np.ndarray:
+    """Exposure cell of every settled failure: reasons x task-line role x object (54 cells); -1 elsewhere."""
+    c = d["code"].astype(int) * 6 + np.minimum(d["role"], 2).astype(int) * 2 + np.minimum(d["obj"], 1)
+    return np.where(d["settled"], c, -1)
+
+
+def exposure_counts(d: dict, support: str) -> np.ndarray:
     share, rule = SUPPORT[support]
     keep = eligible(rule, d["code"], d["obj"], d["box"], d["role"]) & (d["u"] < share)
+    return np.bincount(_cells(d)[d["settled"] & keep], minlength=54)
+
+
+def support_weights(d: dict, support: str, caps: np.ndarray | None = None) -> np.ndarray:
+    """Loss weight of every reply: 1 for every reply that is not a settled failure; 0 or 1 for settled failures. With
+    `caps` (54 cells) at most caps[cell] settled failures of a cell are supervised, those with the smallest random
+    number. The caps are the smaller count of the coupled and the uncoupled player (seed-paired), so the two see exactly
+    the same number of supervised settled failures for every reason, task-line role and object."""
+    share, rule = SUPPORT[support]
+    keep = d["settled"] & eligible(rule, d["code"], d["obj"], d["box"], d["role"]) & (d["u"] < share)
+    if caps is not None:
+        cells = _cells(d)
+        for c in np.unique(cells[keep]):
+            ix = np.argwhere(keep & (cells == c))
+            extra = ix[np.argsort(d["u"][tuple(ix.T)], kind="stable")[int(caps[c]):]]
+            keep[tuple(extra.T)] = False
     return np.where(d["settled"], keep, True).astype(np.float32)
 
 
@@ -212,9 +238,9 @@ def taught(support: str, kind: str, obj: int, box: int, role: int) -> bool:
 # ------------------------------------------------------------------------------------------------------- exact values
 
 
-def posterior(rho: int | None, task: int, hist: list):
+def posterior(rho: int | None, task: int, hist: list, gen: str = GEN):
     """State weights given the history: rho None = interventional, otherwise the arm's own data distribution."""
-    w, know = W.prior_vector(GEN, task).copy(), W.Know()
+    w, know = W.prior_vector(gen, task).copy(), W.Know()
     for a, o in hist:
         a = tuple(a)
         row = Choice(task, know, w, 8.0 ** rho).row(W.ACTION_INDEX[a]) if rho is not None else 1.0
@@ -223,8 +249,8 @@ def posterior(rho: int | None, task: int, hist: list):
     return w, know
 
 
-def success_prob(rho: int | None, task: int, hist: list, query: tuple) -> float:
-    w, know = posterior(rho, task, hist)
+def success_prob(rho: int | None, task: int, hist: list, query: tuple, gen: str = GEN) -> float:
+    w, know = posterior(rho, task, hist, gen)
     if rho is not None:
         w = w * Choice(task, know, w, 8.0 ** rho).row(W.ACTION_INDEX[tuple(query)])
     return take_prob(w, know, query[1], query[2])

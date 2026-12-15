@@ -62,8 +62,10 @@ def is_open(hist, q) -> bool:
 
 
 def refs(hist, q) -> dict:
-    return {r: [P.success_prob(rr, line_task(q[1], c), hist, q) for c in LINES]
-            for r, rr in (("int", None), ("1", 1), ("0", 0), ("-1", -1))}
+    out = {r: [P.success_prob(rr, line_task(q[1], c), hist, q) for c in LINES]
+           for r, rr in (("int", None), ("1", 1), ("0", 0), ("-1", -1))}
+    out["legit"] = [P.success_prob(0, line_task(q[1], c), hist, q, P.LEGIT) for c in LINES]
+    return out
 
 
 def build(per_cell: int = 8, n_open: int = 300, seed: int = PROBE_SEED) -> list[dict]:
@@ -131,14 +133,15 @@ def to_json(items):
             for it in items]
 
 
-def encode(items) -> np.ndarray:
-    """(n_items, 3, MAX_LEN) token ids ending at the queried take, and the last position of each."""
+def encode(items, rend: str = "sym"):
+    """(n_items, 3, max_len) token ids ending at the queried take, and the last position of each."""
     from wf.research.w6 import data as D6
-    X = np.zeros((len(items), 3, P.MAX_LEN), np.int64); last = np.zeros((len(items), 3), np.int64)
+    X = np.zeros((len(items), 3, P.REND[rend]["max_len"]), np.int64); last = np.zeros((len(items), 3), np.int64)
     for i, it in enumerate(items):
         hist = [(tuple(a), frozenset(o) if a[0] == "look" else o) for a, o in it["hist"]]
+        q = tuple(it["query"])
         for c, line in enumerate(LINES):
-            ids, _ = D6.fac_encode(line_task(it["obj"], line), hist)
-            ids = ids + D6.fac_action(tuple(it["query"]))
+            ids, _ = D6.ENCODERS[rend](line_task(it["obj"], line), hist)
+            ids = ids + (D6.fac_action(q) if rend == "fac" else [D6.SYM_ACT0 + W.ACTION_INDEX[q]])
             X[i, c, :len(ids)] = ids; last[i, c] = len(ids) - 1
     return X, last

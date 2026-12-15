@@ -16,20 +16,21 @@ SEEDS = (9001, 9002)
 
 def runlist():
     out = []
-    base = dict(rho=0, bs=128, soft=False, support="full", neutral_only=True)
+    base = dict(rho=0, world="LR1", rend="sym", bs=128, labels="hard", support="full", neutral_only=True)
     for s in SEEDS:
         for size in ("s", "ref", "w256"):
-            for lr in (3e-4, 1e-3, 3e-3):
-                pre = f"calib/pre/{size}/lr{lr:g}/seed{s}"
-                out.append(dict(base, out=pre, phase=0, init=None, stage="pre", n=80_000, steps=4000, size=size, lr=lr, seed=s))
-            for lr in (3e-4, 1e-3):                      # stage 2 from the middle-rate start
-                out.append(dict(base, out=f"calib/ft/{size}/lr{lr:g}/seed{s}", phase=1, init=f"calib/pre/{size}/lr0.001/seed{s}",
-                                stage="ft", n=20_000, steps=2000, size=size, lr=lr, seed=s))
-        for n, steps in ((20_000, 2000), (20_000, 8000), (80_000, 8000)):
-            out.append(dict(base, out=f"calib/scr/ref/n{n}_s{steps}/seed{s}", phase=1, init=None, stage="ft", n=n, steps=steps,
-                            size="ref", lr=1e-3, seed=s))
-        out.append(dict(base, out=f"calib/scr/ref/soft_n20000_s8000/seed{s}", phase=1, init=None, stage="ft", n=20_000,
-                        steps=8000, size="ref", lr=1e-3, seed=s, soft=True))
+            for lr in (3e-4, 1e-3):
+                out.append(dict(base, out=f"calib2/pre/{size}/lr{lr:g}/seed{s}", phase=0, init=None, stage="pre", n=80_000,
+                                steps=4000, size=size, lr=lr, seed=s))
+            for lr in (3e-4, 1e-3):                      # stage 2 from the 3e-4 start (W6's chosen stage-1 rate)
+                out.append(dict(base, out=f"calib2/ft/{size}/lr{lr:g}/seed{s}", phase=1,
+                                init=f"calib2/pre/{size}/lr0.0003/seed{s}", stage="ft", n=20_000, steps=2000, size=size, lr=lr,
+                                seed=s))
+        for n, steps, lr in ((20_000, 2000, 1e-3), (20_000, 8000, 1e-3), (20_000, 8000, 3e-4), (80_000, 8000, 1e-3)):
+            out.append(dict(base, out=f"calib2/scr/ref/n{n}_s{steps}_lr{lr:g}/seed{s}", phase=0, init=None, stage="ft", n=n,
+                            steps=steps, size="ref", lr=lr, seed=s))
+        out.append(dict(base, out=f"calib2/pre/fac16k/lr0.001/seed{s}", phase=0, init=None, stage="pre", n=80_000, steps=16_000,
+                        size="ref", lr=1e-3, seed=s, rend="fac"))
     return out
 
 

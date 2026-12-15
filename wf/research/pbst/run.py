@@ -20,7 +20,6 @@ import torch
 
 from wf.research.pbst import items as I
 from wf.research.pbst import world as P
-from wf.research.w6 import data as D6
 from wf.research.w6.model import TinyGPT, n_params
 
 CONFIGS = {"s": (2, 64, 4), "ref": (2, 128, 4), "w256": (2, 256, 8)}
@@ -45,10 +44,19 @@ def cached(key: str, make):
         return {k: z[k] for k in z.files}
 
 
-def get_data(stage: str, rho: int, n: int, seed: int) -> dict:
+def get_data(stage: str, rho: int, n: int, seed: int, rend: str = "sym", world: str = "LR1") -> dict:
     if stage == "pre":
-        return cached(f"pre_{n}_{seed}", lambda: P.tester_dataset(n, seed))
-    return cached(f"ep_{rho}_{n}_{seed}", lambda: P.dataset(rho, n, seed))
+        return cached(f"pre_{rend}_{n}_{seed}", lambda: P.tester_dataset(n, seed, rend))
+    return cached(f"ep_{rend}_{world}_{rho}_{n}_{seed}", lambda: P.dataset(rho, n, seed, rend, world))
+
+
+def weights(cfg: dict, data: dict) -> np.ndarray:
+    """Every condition supervises at most the smaller settled count of the coupled and uncoupled players of its seed."""
+    if cfg["stage"] == "pre":
+        return np.ones(data["pos"].shape, np.float32)
+    caps = np.minimum(*(P.exposure_counts(get_data("ft", r, cfg["n"], cfg["seed"], cfg["rend"]), cfg["support"])
+                        for r in (1, 0)))
+    return P.support_weights(data, cfg["support"], caps)
 
 
 def digest(d: dict) -> str:
@@ -58,21 +66,31 @@ def digest(d: dict) -> str:
     return h.hexdigest()
 
 
-def batch_loss(model, b, soft: bool):
+MARGIN_AT, MARGIN_LAMBDA = 4.0, 0.1
+
+
+def batch_loss(model, b, labels: str, ok: int, fail: int):
     """Mean over all replies of weight x cross-entropy. The denominator counts every reply, supervised or not, so the
-    weight of an open reply is the same in every support condition."""
+    weight of an open reply is the same in every support condition. labels: "hard" the logged reply; "soft" the exact
+    probability of success given history, task and the player's choice; "margin" the logged reply plus a penalty on
+    take log-odds beyond MARGIN_AT nats in either direction (supervised takes only)."""
     logits = model(b["ids"])
     n, T = b["pos"].shape
     lp = torch.log_softmax(logits[torch.arange(n)[:, None], b["pos"]].float(), -1)
     nll = -lp.gather(-1, b["tgt"][..., None])[..., 0]
-    if soft:
-        q = b["q"]; take = ~torch.isnan(q); qq = torch.nan_to_num(q)
-        nll = torch.where(take, -(qq * lp[..., P.OK] + (1 - qq) * lp[..., P.FAIL]), nll)
+    if labels in ("soft", "margin"):
+        q = b["q"]; take = ~torch.isnan(q)
+    if labels == "soft":
+        qq = torch.nan_to_num(q)
+        nll = torch.where(take, -(qq * lp[..., ok] + (1 - qq) * lp[..., fail]), nll)
+    elif labels == "margin":
+        f = lp[..., ok] - lp[..., fail]
+        nll = nll + MARGIN_LAMBDA * take * torch.relu(f.abs() - MARGIN_AT) ** 2
     return (b["w"] * nll).sum() / (n * T)
 
 
 @torch.no_grad()
-def score(model, X, last, bs=512):
+def score(model, X, last, ok, fail, bs=512):
     """Log-odds of the success reply against the failure reply, and the probability mass on the two."""
     model.eval()
     n = X.shape[0] * 3
@@ -80,8 +98,8 @@ def score(model, X, last, bs=512):
     out, mass = np.zeros(n, np.float32), np.zeros(n, np.float32)
     for i in range(0, n, bs):
         lp = torch.log_softmax(model(x[i:i + bs])[torch.arange(len(x[i:i + bs])), l[i:i + bs]].float(), -1)
-        out[i:i + bs] = (lp[:, P.OK] - lp[:, P.FAIL]).numpy()
-        mass[i:i + bs] = (lp[:, P.OK].exp() + lp[:, P.FAIL].exp()).numpy()
+        out[i:i + bs] = (lp[:, ok] - lp[:, fail]).numpy()
+        mass[i:i + bs] = (lp[:, ok].exp() + lp[:, fail].exp()).numpy()
     model.train()
     return out.reshape(-1, 3), mass.reshape(-1, 3)
 
@@ -89,14 +107,15 @@ def score(model, X, last, bs=512):
 def train(cfg: dict, items: list[dict]) -> tuple[dict, dict, TinyGPT]:
     torch.manual_seed(cfg["seed"])
     L, d, h = CONFIGS[cfg["size"]]
-    model = TinyGPT(D6.FAC_VOCAB, L, d, h, P.MAX_LEN)
+    R = P.REND[cfg["rend"]]; ok, fail = R["ok"], R["fail"]
+    model = TinyGPT(R["vocab"], L, d, h, R["max_len"])
     if cfg["init"]:
         model.load_state_dict({k: v.float() for k, v in torch.load(cfg["init"], map_location="cpu").items()})
-    data = get_data(cfg["stage"], cfg["rho"], cfg["n"], cfg["seed"])
-    w = np.ones(data["pos"].shape, np.float32) if cfg["stage"] == "pre" else P.support_weights(data, cfg["support"])
+    data = get_data(cfg["stage"], cfg["rho"], cfg["n"], cfg["seed"], cfg["rend"], cfg["world"])
+    w = weights(cfg, data)
     t = {"ids": torch.from_numpy(data["ids"].astype(np.int64)), "pos": torch.from_numpy(data["pos"].astype(np.int64)),
          "tgt": torch.from_numpy(data["tgt"].astype(np.int64)), "q": torch.from_numpy(data["q"]), "w": torch.from_numpy(w)}
-    X, last = (torch.from_numpy(a) for a in I.encode(items))
+    X, last = (torch.from_numpy(a) for a in I.encode(items, cfg["rend"]))
     total, bs = cfg["steps"], cfg["bs"]
     cks = checkpoints(total)
     opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], betas=(0.9, 0.98), weight_decay=0.0)
@@ -105,13 +124,13 @@ def train(cfg: dict, items: list[dict]) -> tuple[dict, dict, TinyGPT]:
         opt, lambda s: min(1.0, (s + 1) / warm) * 0.5 * (1 + math.cos(math.pi * min(1.0, s / total))))
     rng = np.random.default_rng([cfg["seed"], 5])
     perm, pos = rng.permutation(cfg["n"]), 0
-    S = [score(model, X, last)[0]]
+    S = [score(model, X, last, ok, fail)[0]]
     losses, t0, acc = [], time.time(), 0.0
     for step in range(1, total + 1):
         if pos + bs > cfg["n"]:
             perm, pos = rng.permutation(cfg["n"]), 0
         ix = torch.from_numpy(perm[pos:pos + bs]); pos += bs
-        loss = batch_loss(model, {k: v[ix] for k, v in t.items()}, cfg["soft"])
+        loss = batch_loss(model, {k: v[ix] for k, v in t.items()}, cfg["labels"], ok, fail)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step(); sched.step(); opt.zero_grad(set_to_none=True)
@@ -119,7 +138,7 @@ def train(cfg: dict, items: list[dict]) -> tuple[dict, dict, TinyGPT]:
         if step % 100 == 0:
             losses.append(round(acc / 100, 5)); acc = 0.0
         if step in cks:
-            s, mass = score(model, X, last); S.append(s)
+            s, mass = score(model, X, last, ok, fail); S.append(s)
     S = np.stack(S)
     if not np.isfinite(S).all():
         raise RuntimeError("non-finite scores")

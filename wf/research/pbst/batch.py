@@ -18,7 +18,7 @@ from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from concurrent.futures.process import BrokenProcessPool
 from pathlib import Path
 
-KEYS = ("stage", "rho", "n", "seed", "size", "steps", "bs", "lr", "soft", "support", "neutral_only")
+KEYS = ("stage", "rho", "world", "rend", "n", "seed", "size", "steps", "bs", "lr", "labels", "support", "neutral_only")
 
 
 def size_gb(root: Path) -> float:
@@ -89,7 +89,9 @@ def main(argv=None):
         seeds = sorted({l["seed"] for l in todo}, key=[l["seed"] for l in todo].index)
         for i in range(0, len(seeds), 8):
             blk = [l for l in todo if l["seed"] in seeds[i:i + 8]]
-            keys = sorted({(l["stage"], l["rho"], l["n"], l["seed"]) for l in blk})
+            keys = {(l["stage"], l["rho"], l["n"], l["seed"], l["rend"], l["world"]) for l in blk}
+            keys |= {("ft", r, l["n"], l["seed"], l["rend"], "LR1") for l in blk if l["stage"] != "pre" for r in (1, 0)}
+            keys = sorted(keys)
             t = time.time()
             for attempt in range(2):
                 try:
