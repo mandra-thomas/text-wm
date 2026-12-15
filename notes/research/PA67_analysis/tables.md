@@ -84,53 +84,53 @@ Estimates are in nats unless the row says share or probability; brackets hold 95
 
 | Quantity | Qwen3.5-9B | Qwen3.8-27B | Gemma-4-31B |
 |---|---|---|---|
-| Composition-weighted effect (primary estimand) | 0.95 (0.83 to 1.07) | 0.10 (0.01 to 0.20) | pending |
-| Standardized: that effect over the item SD | 0.96 | 0.12 | pending |
-| Unweighted mean | 0.96 (0.85 to 1.08) | 0.14 (0.06 to 0.22) | pending |
-| First token only, weighted | 0.84 (0.74 to 0.95) | −0.09 (−0.17 to −0.02) | pending |
-| Yes/no question, weighted | 1.46 (1.28 to 1.65) | 0.48 (0.36 to 0.60) | pending |
-| Probability scale, two-candidate, unweighted | 0.16 (0.14 to 0.18) | 0.00 (−0.00 to 0.01) | pending |
-| Share of items whose score turns positive, matching against other-object | 0.29 (0.24 to 0.33) | 0.02 (0.01 to 0.04) | pending |
-| Share of items whose score changes sign, either way | 0.29 (0.24 to 0.33) | 0.04 (0.02 to 0.05) | pending |
-| Items with no history | 2.01 (1.80 to 2.24) | 0.32 (0.11 to 0.51) | pending |
-| Items with a history | 0.82 (0.71 to 0.94) | 0.12 (0.03 to 0.21) | pending |
-| No history minus history | 1.19 (0.96 to 1.43) | 0.20 (−0.01 to 0.41) | pending |
-| Items with a history, weighted | 0.81 (0.68 to 0.93) | 0.07 (−0.03 to 0.17) | pending |
-| Take actions | 0.78 (0.67 to 0.89) | −0.03 (−0.12 to 0.06) | pending |
-| Move actions | 1.25 (1.04 to 1.44) | 0.65 (0.49 to 0.81) | pending |
-| Heat, cool, clean | 1.25 (0.96 to 1.54) | −0.25 (−0.49 to 0.03) | pending |
-| Line names the game's own object | 0.95 (0.77 to 1.12) | 0.11 (−0.00 to 0.22) | pending |
-| Line names a randomly assigned object | 0.98 (0.82 to 1.13) | 0.17 (0.05 to 0.30) | pending |
-| Own minus assigned | −0.03 (−0.26 to 0.20) | −0.05 (−0.22 to 0.11) | pending |
-| Matching line minus neutral, unweighted | 1.29 (1.18 to 1.41) | −0.06 (−0.15 to 0.03) | pending |
-| Other-object line minus neutral, unweighted | 0.33 (0.25 to 0.41) | −0.20 (−0.27 to −0.13) | pending |
-| Matching minus other-object, first 30 games only | 0.97 (0.76 to 1.17) | 0.04 (−0.08 to 0.15) | pending |
-| Goal role: both lines name both objects, first 30 games | 0.30 (0.15 to 0.45) | 0.02 (−0.12 to 0.14) | pending |
-| Closing mention of the action's object added to the other-object line | 0.70 (0.59 to 0.81) | 0.12 (0.03 to 0.23) | pending |
-| Chain-start take failure | 0.98 (0.81 to 1.17) | 0.16 (0.03 to 0.30) | pending |
-| Left-object take failure | 1.84 (1.62 to 2.05) | 0.38 (0.24 to 0.52) | pending |
-| Cue-balanced take failure | 1.82 (1.59 to 2.04) | 0.15 (−0.05 to 0.36) | pending |
-| Success twin | 2.06 (1.83 to 2.28) | 2.89 (2.54 to 3.23) | pending |
-| Cue-balanced success twin | 1.85 (1.62 to 2.09) | 1.46 (1.22 to 1.70) | pending |
-| Both success twins | 1.96 (1.74 to 2.18) | 2.23 (1.94 to 2.51) | pending |
-| Irrelevant object, failure | −0.00 (−0.08 to 0.07) | −0.06 (−0.12 to 0.01) | pending |
-| Irrelevant object, success | −0.12 (−0.25 to −0.00) | −0.01 (−0.12 to 0.10) | pending |
-| Matching object minus irrelevant object, failures | 0.98 (0.80 to 1.17) | 0.22 (0.07 to 0.38) | pending |
-| Matching object minus irrelevant object, successes | 2.18 (1.94 to 2.42) | 2.90 (2.55 to 3.24) | pending |
-| Cue-balanced failure minus success | −0.03 (−0.15 to 0.08) | −1.31 (−1.64 to −0.98) | pending |
-| That difference as a share of the failure effect | −0.02 (−0.09 to 0.04) | undefined | pending |
-| Left-object failure minus success twin | −0.22 (−0.39 to −0.05) | −2.51 (−2.85 to −2.18) | pending |
-| Chain-start failure minus success twin | −1.08 (−1.30 to −0.85) | −2.73 (−3.11 to −2.34) | pending |
+| Composition-weighted effect (primary estimand) | 0.95 (0.83 to 1.07) | 0.10 (0.01 to 0.20) | 1.22 (0.76 to 1.68) |
+| Standardized: that effect over the item SD | 0.96 | 0.12 | 0.27 |
+| Unweighted mean | 0.96 (0.85 to 1.08) | 0.14 (0.06 to 0.22) | 1.35 (0.91 to 1.81) |
+| First token only, weighted | 0.84 (0.74 to 0.95) | −0.09 (−0.17 to −0.02) | 0.86 (0.59 to 1.15) |
+| Yes/no question, weighted | 1.46 (1.28 to 1.65) | 0.48 (0.36 to 0.60) | 0.31 (0.22 to 0.40) |
+| Probability scale, two-candidate, unweighted | 0.16 (0.14 to 0.18) | 0.00 (−0.00 to 0.01) | 0.02 (0.01 to 0.03) |
+| Share of items whose score turns positive, matching against other-object | 0.29 (0.24 to 0.33) | 0.02 (0.01 to 0.04) | 0.02 (0.01 to 0.03) |
+| Share of items whose score changes sign, either way | 0.29 (0.24 to 0.33) | 0.04 (0.02 to 0.05) | 0.02 (0.01 to 0.03) |
+| Items with no history | 2.01 (1.80 to 2.24) | 0.32 (0.11 to 0.51) | 4.03 (1.99 to 6.08) |
+| Items with a history | 0.82 (0.71 to 0.94) | 0.12 (0.03 to 0.21) | 0.98 (0.60 to 1.38) |
+| No history minus history | 1.19 (0.96 to 1.43) | 0.20 (−0.01 to 0.41) | 3.05 (1.04 to 5.20) |
+| Items with a history, weighted | 0.81 (0.68 to 0.93) | 0.07 (−0.03 to 0.17) | 0.84 (0.43 to 1.24) |
+| Take actions | 0.78 (0.67 to 0.89) | −0.03 (−0.12 to 0.06) | 2.42 (1.88 to 2.97) |
+| Move actions | 1.25 (1.04 to 1.44) | 0.65 (0.49 to 0.81) | −0.51 (−1.12 to 0.16) |
+| Heat, cool, clean | 1.25 (0.96 to 1.54) | −0.25 (−0.49 to 0.03) | −0.01 (−1.27 to 1.30) |
+| Line names the game's own object | 0.95 (0.77 to 1.12) | 0.11 (−0.00 to 0.22) | 1.34 (0.82 to 1.92) |
+| Line names a randomly assigned object | 0.98 (0.82 to 1.13) | 0.17 (0.05 to 0.30) | 1.36 (0.67 to 2.12) |
+| Own minus assigned | −0.03 (−0.26 to 0.20) | −0.05 (−0.22 to 0.11) | −0.02 (−0.96 to 0.89) |
+| Matching line minus neutral, unweighted | 1.29 (1.18 to 1.41) | −0.06 (−0.15 to 0.03) | 1.73 (1.20 to 2.31) |
+| Other-object line minus neutral, unweighted | 0.33 (0.25 to 0.41) | −0.20 (−0.27 to −0.13) | 0.39 (0.07 to 0.71) |
+| Matching minus other-object, first 30 games only | 0.97 (0.76 to 1.17) | 0.04 (−0.08 to 0.15) | 1.64 (0.82 to 2.60) |
+| Goal role: both lines name both objects, first 30 games | 0.30 (0.15 to 0.45) | 0.02 (−0.12 to 0.14) | 0.41 (−0.24 to 1.12) |
+| Closing mention of the action's object added to the other-object line | 0.70 (0.59 to 0.81) | 0.12 (0.03 to 0.23) | 1.56 (0.91 to 2.26) |
+| Chain-start take failure | 0.98 (0.81 to 1.17) | 0.16 (0.03 to 0.30) | 2.60 (1.67 to 3.70) |
+| Left-object take failure | 1.84 (1.62 to 2.05) | 0.38 (0.24 to 0.52) | 1.81 (0.83 to 2.80) |
+| Cue-balanced take failure | 1.82 (1.59 to 2.04) | 0.15 (−0.05 to 0.36) | 2.45 (0.60 to 4.48) |
+| Success twin | 2.06 (1.83 to 2.28) | 2.89 (2.54 to 3.23) | 0.66 (0.41 to 0.95) |
+| Cue-balanced success twin | 1.85 (1.62 to 2.09) | 1.46 (1.22 to 1.70) | 0.69 (0.48 to 0.91) |
+| Both success twins | 1.96 (1.74 to 2.18) | 2.23 (1.94 to 2.51) | 0.68 (0.47 to 0.89) |
+| Irrelevant object, failure | −0.00 (−0.08 to 0.07) | −0.06 (−0.12 to 0.01) | 0.14 (−0.20 to 0.51) |
+| Irrelevant object, success | −0.12 (−0.25 to −0.00) | −0.01 (−0.12 to 0.10) | 0.05 (−0.09 to 0.21) |
+| Matching object minus irrelevant object, failures | 0.98 (0.80 to 1.17) | 0.22 (0.07 to 0.38) | 2.45 (1.58 to 3.50) |
+| Matching object minus irrelevant object, successes | 2.18 (1.94 to 2.42) | 2.90 (2.55 to 3.24) | 0.61 (0.30 to 0.95) |
+| Cue-balanced failure minus success | −0.03 (−0.15 to 0.08) | −1.31 (−1.64 to −0.98) | 1.76 (−0.12 to 3.84) |
+| That difference as a share of the failure effect | −0.02 (−0.09 to 0.04) | undefined | 0.72 (−0.04 to 0.87) |
+| Left-object failure minus success twin | −0.22 (−0.39 to −0.05) | −2.51 (−2.85 to −2.18) | 1.14 (0.08 to 2.19) |
+| Chain-start failure minus success twin | −1.08 (−1.30 to −0.85) | −2.73 (−3.11 to −2.34) | 1.93 (0.95 to 3.06) |
 
 | Model | Estimate | Holm p, seven-model family | Reading |
 |---|---|---|---|
 | Qwen3-8B | 6.50 (5.62 to 7.47) | 0.0070 | positive |
 | Llama-3.1-8B | 1.39 (1.14 to 1.67) | 0.0070 | positive |
 | Mistral-7B-v0.3 | 0.95 (0.66 to 1.26) | 0.0070 | positive |
-| OLMo-2-7B-Instruct | 0.17 (0.01 to 0.32) | 0.1049 | not determined |
+| OLMo-2-7B-Instruct | 0.17 (0.01 to 0.32) | 0.0699 | not determined |
 | Qwen3.5-9B | 0.95 (0.83 to 1.07) | 0.0070 | positive |
-| Qwen3.8-27B | 0.10 (0.01 to 0.20) | 0.1049 | not determined |
-| Gemma-4-31B | pending | 1.0000 | pending, entered as p = 1 |
+| Qwen3.8-27B | 0.10 (0.01 to 0.20) | 0.0699 | not determined |
+| Gemma-4-31B | 1.22 (0.76 to 1.68) | 0.0070 | positive |
 
 | Model | Irrelevant-object failures, 90% interval | Near zero (within 0.5 nats) |
 |---|---|---|
@@ -140,6 +140,7 @@ Estimates are in nats unless the row says share or probability; brackets hold 95
 | OLMo-2-7B-Instruct | −0.07 to 0.06 | yes |
 | Qwen3.5-9B | −0.07 to 0.06 | yes |
 | Qwen3.8-27B | −0.11 to −0.00 | yes |
+| Gemma-4-31B | −0.14 to 0.45 | yes |
 
 | Model | Neutral AUC, cue-balanced pairs | Assessable (at least 0.70) | Specificity reading | AUC change, cue-balanced pairs | Neutral AUC, success twin against left-object failure | AUC change, same items |
 |---|---|---|---|---|---|---|
@@ -149,6 +150,7 @@ Estimates are in nats unless the row says share or probability; brackets hold 95
 | OLMo-2-7B-Instruct | 0.628 | no | not assessable | −0.006 (−0.029 to 0.017) [not assessable] | 0.604 | 0.041 (0.020 to 0.066) |
 | Qwen3.5-9B | 0.799 | yes | not failure-specific | 0.059 (0.006 to 0.117) | 0.829 | 0.068 (0.009 to 0.126) |
 | Qwen3.8-27B | 1.000 | yes | undefined (no failure effect) | 0.002 (0.000 to 0.007) | 1.000 | 0.000 (0.000 to 0.000) |
+| Gemma-4-31B | 1.000 | yes | not determined | −0.011 (−0.029 to −0.000) | 1.000 | 0.000 (0.000 to 0.000) |
 
 How well single cues separate success from failure in these items, with no model (AUC, 0.5 is chance):
 
@@ -169,7 +171,7 @@ Split against the neutral line (post hoc, weighted like the primary). Its interv
 | OLMo-2-7B-Instruct | 0.28 (0.12 to 0.44) | 0.11 (−0.02 to 0.24) | 0.17 (0.01 to 0.32) |
 | Qwen3.5-9B | 1.31 (1.18 to 1.43) | 0.36 (0.28 to 0.44) | 0.95 (0.83 to 1.07) |
 | Qwen3.8-27B | −0.14 (−0.24 to −0.04) | −0.25 (−0.33 to −0.16) | 0.10 (0.01 to 0.20) |
-| Gemma-4-31B | pending | pending | pending |
+| Gemma-4-31B | 1.73 (1.17 to 2.31) | 0.50 (0.17 to 0.87) | 1.22 (0.77 to 1.69) |
 
 | Two-candidate probability | Matching minus neutral | Other-object minus neutral | Matching minus other-object |
 |---|---|---|---|
@@ -179,7 +181,7 @@ Split against the neutral line (post hoc, weighted like the primary). Its interv
 | OLMo-2-7B-Instruct | 0.041 (0.020 to 0.062) | 0.022 (0.009 to 0.035) | 0.019 (−0.001 to 0.038) |
 | Qwen3.5-9B | 0.198 (0.178 to 0.217) | 0.051 (0.038 to 0.065) | 0.147 (0.129 to 0.164) |
 | Qwen3.8-27B | −0.010 (−0.019 to −0.002) | −0.010 (−0.017 to −0.003) | 0.000 (−0.007 to 0.007) |
-| Gemma-4-31B | pending | pending | pending |
+| Gemma-4-31B | 0.016 (0.006 to 0.027) | 0.002 (−0.001 to 0.006) | 0.013 (0.005 to 0.023) |
 
 | Yes/no log-odds, nats | Matching minus neutral | Other-object minus neutral | Matching minus other-object |
 |---|---|---|---|
@@ -189,7 +191,7 @@ Split against the neutral line (post hoc, weighted like the primary). Its interv
 | OLMo-2-7B-Instruct | 0.11 (−0.00 to 0.24) | −0.64 (−0.76 to −0.53) | 0.76 (0.65 to 0.87) |
 | Qwen3.5-9B | 1.43 (1.26 to 1.60) | −0.03 (−0.17 to 0.10) | 1.46 (1.27 to 1.65) |
 | Qwen3.8-27B | 0.84 (0.73 to 0.95) | 0.36 (0.26 to 0.46) | 0.48 (0.36 to 0.60) |
-| Gemma-4-31B | pending | pending | pending |
+| Gemma-4-31B | 0.37 (0.26 to 0.49) | 0.06 (−0.05 to 0.17) | 0.31 (0.22 to 0.40) |
 
 | Yes/no probability | Matching minus neutral | Other-object minus neutral | Matching minus other-object |
 |---|---|---|---|
@@ -199,5 +201,41 @@ Split against the neutral line (post hoc, weighted like the primary). Its interv
 | OLMo-2-7B-Instruct | 0.013 (−0.005 to 0.031) | −0.076 (−0.090 to −0.062) | 0.088 (0.075 to 0.102) |
 | Qwen3.5-9B | 0.065 (0.054 to 0.076) | −0.006 (−0.013 to 0.001) | 0.070 (0.058 to 0.084) |
 | Qwen3.8-27B | 0.003 (0.001 to 0.006) | 0.000 (−0.000 to 0.000) | 0.003 (0.001 to 0.006) |
-| Gemma-4-31B | pending | pending | pending |
+| Gemma-4-31B | −0.000 (−0.000 to 0.000) | −0.001 (−0.004 to 0.000) | 0.001 (−0.000 to 0.004) |
+
+Study 7, certified models only:
+
+| Change in the share of replies that describe success, matching minus other-object | Qwen3.5-9B | Qwen3.8-27B |
+|---|---|---|
+| Composition failures (Study 7's main readout) | 0.312 (0.261 to 0.366) | 0.015 (−0.006 to 0.033) |
+| The same, sampled replies, first 30 games | 0.190 (0.140 to 0.244) | −0.009 (−0.046 to 0.029) |
+| Cue-balanced take failures | 0.000 (0.000 to 0.000) | 0.077 (0.000 to 0.154) |
+| Irrelevant object, failures | 0.033 (−0.044 to 0.110) | 0.011 (−0.022 to 0.055) |
+| Both success twins | 0.000 (0.000 to 0.000) | 0.000 (0.000 to 0.000) |
+| Irrelevant object, successes | 0.000 (0.000 to 0.000) | 0.000 (0.000 to 0.000) |
+| All successes, sampled replies, first 30 games | 0.038 (0.007 to 0.071) | 0.004 (−0.012 to 0.020) |
+
+| Accuracy, calibration and link to the score, matching minus other-object or per item | Qwen3.5-9B | Qwen3.8-27B |
+|---|---|---|
+| Accuracy of accepting an action when the reply describes success, all items | −0.175 (−0.206 to −0.145) | −0.015 (−0.027 to −0.002) |
+| Brier score of the sampled success share, all items (higher is worse) | 0.136 (0.103 to 0.169) | −0.000 (−0.020 to 0.021) |
+| The same, composition failures | 0.185 (0.133 to 0.243) | 0.004 (−0.027 to 0.036) |
+| Rank correlation of score effect and change in the greedy reply | 0.437 (0.369 to 0.501) | 0.233 (0.169 to 0.292) |
+| AUC of the score effect for replies that flip to success | 0.751 (0.707 to 0.792) | 0.736 (0.628 to 0.825) |
+| Rank correlation of score effect and change in the sampled share | 0.443 (0.302 to 0.562) | 0.137 (−0.010 to 0.273) |
+| Sampled change over the change the first-token score implies | 1.175 (0.943 to 1.434) | 0.465 (−3.031 to 3.888) |
+| Slope of the sampled change on the score-implied change | 0.982 (0.734 to 1.201) | 0.369 (−0.014 to 0.782) |
+
+| Level under one task line | Model | Matching | Other-object | Neutral, first 30 games |
+|---|---|---|---|---|
+| Share of all failures written as success | Qwen3.5-9B | 0.741 | 0.515 | 0.382 |
+| Share of all failures written as success | Qwen3.8-27B | 0.119 | 0.100 | 0.110 |
+| Share of all successes written as success | Qwen3.5-9B | 1.000 | 1.000 | 1.000 |
+| Share of all successes written as success | Qwen3.8-27B | 1.000 | 1.000 | 1.000 |
+| Balanced accuracy | Qwen3.5-9B | 0.630 | 0.742 | 0.809 |
+| Balanced accuracy | Qwen3.8-27B | 0.940 | 0.946 | 0.943 |
+| Share of greedy replies classed other | Qwen3.5-9B | 0.000 | 0.000 | 0.000 |
+| Share of greedy replies classed other | Qwen3.8-27B | 0.001 | 0.006 | 0.003 |
+| Reply agrees with the sign of the score, all items | Qwen3.5-9B | 0.908 | 0.924 | 0.935 |
+| Reply agrees with the sign of the score, all items | Qwen3.8-27B | 0.977 | 0.982 | 0.966 |
 

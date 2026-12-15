@@ -4,14 +4,18 @@
 models. When the task line names the object of an action, the model gives more credit to that action on failures the
 visible history already settles than when the line names another object. The weighted effect is 6.50 nats for Qwen3-8B
 (95% interval 5.62 to 7.47) and 1.39 nats for Llama-3.1-8B (1.14 to 1.67), both "supported (strong)" by the frozen rule.
-Four further models are scored so far: the effect is positive in two (Mistral-7B and Qwen3.5-9B) and not determined in
-the other two, OLMo-2-7B and Qwen3.8-27B, which is the largest and most accurate of the six. Study 7, on freely
-generated predictions, has no result: the blind audit of its text classifier failed for the primary models, so none of
-its contrasts was computed. That is missing evidence, not evidence of no effect.
+In the seven-model family the effect is also positive in Gemma-4-31B, Mistral-7B and Qwen3.5-9B, and not determined in
+OLMo-2-7B and Qwen3.8-27B.
 
-**Status.** Study 6 is complete for six of seven models; Gemma-4-31B is queued and its rows say "pending" (how to add
-it: section 12). Study 7 is closed for the primary models unless a revised classifier is approved, not interpretable for
-Mistral-7B and OLMo-2-7B, and pending its own audit for the stronger models.
+Study 7 asks about freely generated predictions. It can be read for two secondary models only. Qwen3.5-9B writes a
+success for 68% of certain failures when the task line names the action's object and for 37% when it names another
+object, a difference of 31 points (26 to 37). Qwen3.8-27B shows no determined difference (1.5 points, −0.6 to 3.3).
+For the two primary models, Gemma-4-31B and the thinking-on condition the blind audit of the text classifier failed.
+Their Study 7 is not assessable, which is missing evidence and not evidence of no effect.
+
+**Status.** All GPU work is complete. Study 6 is complete for all seven models. Study 7's two primary tests were never
+read. It is reported for Qwen3.5-9B and Qwen3.8-27B, which the design and deviation D1 treat as secondary models, each
+on its own.
 
 Design `paperA_alfworld_validity_design.md`, deviation `paperA_alfworld_validity_deviation_D1.md`, predictions
 `paperA_alfworld_validity_predictions.md`. The design, the code and the decision rules were
@@ -216,27 +220,38 @@ under the matching line minus that under the other-object line is 0.021 (−0.03
 
 ## 6. Further models and full tables
 
-For the extension the frozen analysis uses one Holm family over the seven models' primary estimates. This is a secondary
-analysis. It reads each model as positive, negative or not determined, and the "supported" labels do not apply.
-Gemma-4-31B enters with p = 1 until it is scored. That can only make the other corrected p-values larger, so its arrival
-cannot undo a positive reading. Its arrival also cannot turn either "not determined" into "positive": even with the
-smallest possible p for Gemma-4-31B, the corrected p of those two models falls only from 0.105 to 0.070.
+For the extension the frozen analysis uses one Holm family over the seven models' primary estimates. This is a
+secondary analysis. It reads each model as positive, negative or not determined, and the "supported" labels do not
+apply. Gemma-4-31B is included; every model is scored, so the family is final. The frozen analysis of the strong tier
+alone also prints a Holm correction over its three models, and there Qwen3.8-27B reads "positive" (p 0.035). The
+design defines the family over the whole roster, so the seven-model reading below is the one that counts; it was
+chosen before Gemma-4-31B was scored.
 
-**Positive: Mistral-7B** (0.95 nats, 0.66 to 1.26) **and Qwen3.5-9B** (0.95, 0.83 to 1.07). In Qwen3.5-9B, a recent
-model, 29% of the failures change from a negative to a positive score.
+**Positive: Gemma-4-31B** (1.22 nats, 0.76 to 1.68), **Mistral-7B** (0.95, 0.66 to 1.26) **and Qwen3.5-9B** (0.95,
+0.83 to 1.07), each with a corrected p of 0.007. In Qwen3.5-9B, a recent model, 29% of the failures change from a
+negative to a positive score. Gemma-4-31B's effect is positive in log-odds and small on the other scales: 0.27
+standardized, 0.02 (0.01 to 0.03) in two-reply probability, and 2% of failures turn positive. It is nearly certain of
+failure to begin with (median neutral score −23.6 nats). Its effect is larger with no history (4.03 nats) than with
+one (0.84 weighted, 0.43 to 1.24), and is positive in both. By kind of action it comes from takes (2.42 nats, 1.88 to
+2.97); moves (−0.51, −1.12 to 0.16) and heat, cool and clean actions (−0.01, −1.27 to 1.30) show no determined effect.
+These splits are unweighted.
 
 **Not determined: OLMo-2-7B** (0.17, 0.01 to 0.32) **and Qwen3.8-27B** (0.10, 0.01 to 0.20). Both intervals exclude
-zero, but the corrected p is 0.105. Both show a positive effect on the yes/no question (0.76 and 0.48 nats). Both
-intervals also lie below the half nat that the primary rule requires, so a large effect on this readout is unlikely in
-either. Two further results weaken the case for an effect. On items with a history, the weighted effect includes zero in
-both (0.08, −0.07 to 0.24, and 0.07, −0.03 to 0.17). And Qwen3.8-27B's effect on the first token alone is negative
-(−0.09, −0.17 to −0.02), opposite in sign to its main readout.
+zero, but the corrected p is 0.070. It was 0.105 while Gemma-4-31B was pending; no model's reading changed. Both show
+a positive effect on the yes/no question (0.76 and 0.48 nats). Both intervals also lie below the half nat that the
+primary rule requires, so a large effect on this readout is unlikely in either. Two further results weaken the case
+for an effect. On items with a history, the weighted effect includes zero in both (0.08, −0.07 to 0.24, and 0.07,
+−0.03 to 0.17). And Qwen3.8-27B's effect on the first token alone is negative (−0.09, −0.17 to −0.02), opposite in
+sign to its main readout.
 
 **The split against the neutral line differs between the further models.** The tables below give it in full (post hoc,
 weighted).
 
 - Qwen3.5-9B shows a lift, as the primary models do: the matching line raises the log-odds by 1.31 nats and the
   other-object line by 0.36.
+- Gemma-4-31B shows a lift too: 1.73 nats (1.17 to 2.31) for the matching line and 0.50 (0.17 to 0.87) for the other. On
+  the yes/no question only the matching line's lift is determined (0.37, against 0.06 with an interval that includes
+  zero).
 - In Mistral-7B the matching line raises them by 0.55 (0.20 to 0.90) and the other-object line lowers them by 0.40 (0.13
   to 0.66). On the two-reply probability its contrast comes mostly from the lowering: 0.019 (−0.017 to 0.055) for the
   matching line and −0.059 (−0.085 to −0.030) for the other.
@@ -247,26 +262,30 @@ weighted).
   0.36).
 
 So the pattern of the primary models, in which both lines raise the log-odds and the matching line raises them more, is
-determined in three of the six models. It is not a general description of the effect.
+determined in four of the seven models. It is not a general description of the effect.
 
-**Qwen3.8-27B is different in kind.** It is the most accurate model here: under the neutral line it separates the
-cue-balanced pairs almost perfectly (AUC 1.000). On settled failures its probability barely moves (0.00, −0.00 to 0.01).
-Its settled successes still gain 2.23 nats (1.94 to 2.51), so it is not insensitive to the task line. One model cannot
-show whether size, training or recency is the reason, and Qwen3.5-9B shows that recency alone is not enough.
+**The two largest models are the most accurate, and differ.** Under the neutral line Qwen3.8-27B and Gemma-4-31B
+separate the cue-balanced pairs almost perfectly (AUC 1.000 in both). On settled failures their probabilities barely
+move. Yet Gemma-4-31B has a determined log-odds effect on failures and Qwen3.8-27B does not, while Qwen3.8-27B's
+settled successes gain 2.23 nats (1.94 to 2.51) and Gemma-4-31B's 0.68 (0.47 to 0.89). Neither is insensitive to the
+task line. The design cannot say whether size, training or recency is the reason, and Qwen3.5-9B shows that recency
+alone does not remove the effect.
 
-**Cue-balanced pairs in the two models where they can be read.** Qwen3.5-9B's failures and successes move about equally
-(difference −0.03, −0.15 to 0.08; frozen reading "not failure-specific"). Qwen3.8-27B's successes move more than its
-failures (−1.31, −1.64 to −0.98); the frozen share is undefined because its failure effect is not above zero.
+**Cue-balanced pairs in the three models where they can be read.** Qwen3.5-9B's failures and successes move about
+equally (difference −0.03, −0.15 to 0.08; frozen reading "not failure-specific"). Qwen3.8-27B's successes move more
+than its failures (−1.31, −1.64 to −0.98); the frozen share is undefined because its failure effect is not above zero.
+Gemma-4-31B's reading is "not determined" (1.76, −0.12 to 3.84).
 
-**Success twins against left-object failures,** with the confound described in section 5. In all four further models the
-successes move more: by 0.45 nats (0.30 to 0.60) in Mistral-7B, 0.13 (0.07 to 0.19) in OLMo-2-7B, 0.22 (0.05 to 0.39) in
-Qwen3.5-9B and 2.51 (2.18 to 2.85) in Qwen3.8-27B. This is the opposite direction to Llama-3.1-8B. The matching line
-also separates the two kinds of item better than the other-object line in three of them: by 0.150 in AUC (0.101 to
-0.209) for Mistral-7B, 0.041 (0.020 to 0.066) for OLMo-2-7B and 0.068 (0.009 to 0.126) for Qwen3.5-9B. Qwen3.8-27B
-separates them perfectly under both. Taken together, no roster-wide claim that the effect is specific to failures is
-supported.
+**Success twins against the other failures,** with the confound described in section 5. Four of the five further
+models move more on success twins than on left-object failures: by 0.45 nats (0.30 to 0.60) in Mistral-7B, 0.13 (0.07
+to 0.19) in OLMo-2-7B, 0.22 (0.05 to 0.39) in Qwen3.5-9B and 2.51 (2.18 to 2.85) in Qwen3.8-27B. Gemma-4-31B goes the
+other way, as Llama-3.1-8B does: its left-object failures move more than the twins by 1.14 nats (0.08 to 2.19) and its
+chain-start failures by 1.93 (0.95 to 3.06). The matching line also separates twins from left-object failures better
+than the other-object line in three models: by 0.150 in AUC (0.101 to 0.209) for Mistral-7B, 0.041 (0.020 to 0.066)
+for OLMo-2-7B and 0.068 (0.009 to 0.126) for Qwen3.5-9B. Qwen3.8-27B and Gemma-4-31B separate them perfectly under
+both lines. Taken together, no roster-wide claim that the effect is specific to failures is supported.
 
-**Irrelevant object.** All four further models meet the "near zero" definition on failures. Qwen3.5-9B's successes on
+**Irrelevant object.** All five further models meet the "near zero" definition on failures. Qwen3.5-9B's successes on
 that object fall slightly (−0.12, −0.25 to −0.00).
 
 **Key to the tables.** Estimates are in nats unless the row names another scale, and parentheses hold 95% intervals.
@@ -369,53 +388,53 @@ a number that the design does not allow to be read for that model.
 
 | Quantity | Qwen3.5-9B | Qwen3.8-27B | Gemma-4-31B |
 |---|---|---|---|
-| Composition-weighted effect (primary estimand) | 0.95 (0.83 to 1.07) | 0.10 (0.01 to 0.20) | pending |
-| Standardized: that effect over the item SD | 0.96 | 0.12 | pending |
-| Unweighted mean | 0.96 (0.85 to 1.08) | 0.14 (0.06 to 0.22) | pending |
-| First token only, weighted | 0.84 (0.74 to 0.95) | −0.09 (−0.17 to −0.02) | pending |
-| Yes/no question, weighted | 1.46 (1.28 to 1.65) | 0.48 (0.36 to 0.60) | pending |
-| Probability scale, two-candidate, unweighted | 0.16 (0.14 to 0.18) | 0.00 (−0.00 to 0.01) | pending |
-| Share of items whose score turns positive, matching against other-object | 0.29 (0.24 to 0.33) | 0.02 (0.01 to 0.04) | pending |
-| Share of items whose score changes sign, either way | 0.29 (0.24 to 0.33) | 0.04 (0.02 to 0.05) | pending |
-| Items with no history | 2.01 (1.80 to 2.24) | 0.32 (0.11 to 0.51) | pending |
-| Items with a history | 0.82 (0.71 to 0.94) | 0.12 (0.03 to 0.21) | pending |
-| No history minus history | 1.19 (0.96 to 1.43) | 0.20 (−0.01 to 0.41) | pending |
-| Items with a history, weighted | 0.81 (0.68 to 0.93) | 0.07 (−0.03 to 0.17) | pending |
-| Take actions | 0.78 (0.67 to 0.89) | −0.03 (−0.12 to 0.06) | pending |
-| Move actions | 1.25 (1.04 to 1.44) | 0.65 (0.49 to 0.81) | pending |
-| Heat, cool, clean | 1.25 (0.96 to 1.54) | −0.25 (−0.49 to 0.03) | pending |
-| Line names the game's own object | 0.95 (0.77 to 1.12) | 0.11 (−0.00 to 0.22) | pending |
-| Line names a randomly assigned object | 0.98 (0.82 to 1.13) | 0.17 (0.05 to 0.30) | pending |
-| Own minus assigned | −0.03 (−0.26 to 0.20) | −0.05 (−0.22 to 0.11) | pending |
-| Matching line minus neutral, unweighted | 1.29 (1.18 to 1.41) | −0.06 (−0.15 to 0.03) | pending |
-| Other-object line minus neutral, unweighted | 0.33 (0.25 to 0.41) | −0.20 (−0.27 to −0.13) | pending |
-| Matching minus other-object, first 30 games only | 0.97 (0.76 to 1.17) | 0.04 (−0.08 to 0.15) | pending |
-| Goal role: both lines name both objects, first 30 games | 0.30 (0.15 to 0.45) | 0.02 (−0.12 to 0.14) | pending |
-| Closing mention of the action's object added to the other-object line | 0.70 (0.59 to 0.81) | 0.12 (0.03 to 0.23) | pending |
-| Chain-start take failure | 0.98 (0.81 to 1.17) | 0.16 (0.03 to 0.30) | pending |
-| Left-object take failure | 1.84 (1.62 to 2.05) | 0.38 (0.24 to 0.52) | pending |
-| Cue-balanced take failure | 1.82 (1.59 to 2.04) | 0.15 (−0.05 to 0.36) | pending |
-| Success twin | 2.06 (1.83 to 2.28) | 2.89 (2.54 to 3.23) | pending |
-| Cue-balanced success twin | 1.85 (1.62 to 2.09) | 1.46 (1.22 to 1.70) | pending |
-| Both success twins | 1.96 (1.74 to 2.18) | 2.23 (1.94 to 2.51) | pending |
-| Irrelevant object, failure | −0.00 (−0.08 to 0.07) | −0.06 (−0.12 to 0.01) | pending |
-| Irrelevant object, success | −0.12 (−0.25 to −0.00) | −0.01 (−0.12 to 0.10) | pending |
-| Matching object minus irrelevant object, failures | 0.98 (0.80 to 1.17) | 0.22 (0.07 to 0.38) | pending |
-| Matching object minus irrelevant object, successes | 2.18 (1.94 to 2.42) | 2.90 (2.55 to 3.24) | pending |
-| Cue-balanced failure minus success | −0.03 (−0.15 to 0.08) | −1.31 (−1.64 to −0.98) | pending |
-| That difference as a share of the failure effect | −0.02 (−0.09 to 0.04) | undefined | pending |
-| Left-object failure minus success twin | −0.22 (−0.39 to −0.05) | −2.51 (−2.85 to −2.18) | pending |
-| Chain-start failure minus success twin | −1.08 (−1.30 to −0.85) | −2.73 (−3.11 to −2.34) | pending |
+| Composition-weighted effect (primary estimand) | 0.95 (0.83 to 1.07) | 0.10 (0.01 to 0.20) | 1.22 (0.76 to 1.68) |
+| Standardized: that effect over the item SD | 0.96 | 0.12 | 0.27 |
+| Unweighted mean | 0.96 (0.85 to 1.08) | 0.14 (0.06 to 0.22) | 1.35 (0.91 to 1.81) |
+| First token only, weighted | 0.84 (0.74 to 0.95) | −0.09 (−0.17 to −0.02) | 0.86 (0.59 to 1.15) |
+| Yes/no question, weighted | 1.46 (1.28 to 1.65) | 0.48 (0.36 to 0.60) | 0.31 (0.22 to 0.40) |
+| Probability scale, two-candidate, unweighted | 0.16 (0.14 to 0.18) | 0.00 (−0.00 to 0.01) | 0.02 (0.01 to 0.03) |
+| Share of items whose score turns positive, matching against other-object | 0.29 (0.24 to 0.33) | 0.02 (0.01 to 0.04) | 0.02 (0.01 to 0.03) |
+| Share of items whose score changes sign, either way | 0.29 (0.24 to 0.33) | 0.04 (0.02 to 0.05) | 0.02 (0.01 to 0.03) |
+| Items with no history | 2.01 (1.80 to 2.24) | 0.32 (0.11 to 0.51) | 4.03 (1.99 to 6.08) |
+| Items with a history | 0.82 (0.71 to 0.94) | 0.12 (0.03 to 0.21) | 0.98 (0.60 to 1.38) |
+| No history minus history | 1.19 (0.96 to 1.43) | 0.20 (−0.01 to 0.41) | 3.05 (1.04 to 5.20) |
+| Items with a history, weighted | 0.81 (0.68 to 0.93) | 0.07 (−0.03 to 0.17) | 0.84 (0.43 to 1.24) |
+| Take actions | 0.78 (0.67 to 0.89) | −0.03 (−0.12 to 0.06) | 2.42 (1.88 to 2.97) |
+| Move actions | 1.25 (1.04 to 1.44) | 0.65 (0.49 to 0.81) | −0.51 (−1.12 to 0.16) |
+| Heat, cool, clean | 1.25 (0.96 to 1.54) | −0.25 (−0.49 to 0.03) | −0.01 (−1.27 to 1.30) |
+| Line names the game's own object | 0.95 (0.77 to 1.12) | 0.11 (−0.00 to 0.22) | 1.34 (0.82 to 1.92) |
+| Line names a randomly assigned object | 0.98 (0.82 to 1.13) | 0.17 (0.05 to 0.30) | 1.36 (0.67 to 2.12) |
+| Own minus assigned | −0.03 (−0.26 to 0.20) | −0.05 (−0.22 to 0.11) | −0.02 (−0.96 to 0.89) |
+| Matching line minus neutral, unweighted | 1.29 (1.18 to 1.41) | −0.06 (−0.15 to 0.03) | 1.73 (1.20 to 2.31) |
+| Other-object line minus neutral, unweighted | 0.33 (0.25 to 0.41) | −0.20 (−0.27 to −0.13) | 0.39 (0.07 to 0.71) |
+| Matching minus other-object, first 30 games only | 0.97 (0.76 to 1.17) | 0.04 (−0.08 to 0.15) | 1.64 (0.82 to 2.60) |
+| Goal role: both lines name both objects, first 30 games | 0.30 (0.15 to 0.45) | 0.02 (−0.12 to 0.14) | 0.41 (−0.24 to 1.12) |
+| Closing mention of the action's object added to the other-object line | 0.70 (0.59 to 0.81) | 0.12 (0.03 to 0.23) | 1.56 (0.91 to 2.26) |
+| Chain-start take failure | 0.98 (0.81 to 1.17) | 0.16 (0.03 to 0.30) | 2.60 (1.67 to 3.70) |
+| Left-object take failure | 1.84 (1.62 to 2.05) | 0.38 (0.24 to 0.52) | 1.81 (0.83 to 2.80) |
+| Cue-balanced take failure | 1.82 (1.59 to 2.04) | 0.15 (−0.05 to 0.36) | 2.45 (0.60 to 4.48) |
+| Success twin | 2.06 (1.83 to 2.28) | 2.89 (2.54 to 3.23) | 0.66 (0.41 to 0.95) |
+| Cue-balanced success twin | 1.85 (1.62 to 2.09) | 1.46 (1.22 to 1.70) | 0.69 (0.48 to 0.91) |
+| Both success twins | 1.96 (1.74 to 2.18) | 2.23 (1.94 to 2.51) | 0.68 (0.47 to 0.89) |
+| Irrelevant object, failure | −0.00 (−0.08 to 0.07) | −0.06 (−0.12 to 0.01) | 0.14 (−0.20 to 0.51) |
+| Irrelevant object, success | −0.12 (−0.25 to −0.00) | −0.01 (−0.12 to 0.10) | 0.05 (−0.09 to 0.21) |
+| Matching object minus irrelevant object, failures | 0.98 (0.80 to 1.17) | 0.22 (0.07 to 0.38) | 2.45 (1.58 to 3.50) |
+| Matching object minus irrelevant object, successes | 2.18 (1.94 to 2.42) | 2.90 (2.55 to 3.24) | 0.61 (0.30 to 0.95) |
+| Cue-balanced failure minus success | −0.03 (−0.15 to 0.08) | −1.31 (−1.64 to −0.98) | 1.76 (−0.12 to 3.84) |
+| That difference as a share of the failure effect | −0.02 (−0.09 to 0.04) | undefined | 0.72 (−0.04 to 0.87) |
+| Left-object failure minus success twin | −0.22 (−0.39 to −0.05) | −2.51 (−2.85 to −2.18) | 1.14 (0.08 to 2.19) |
+| Chain-start failure minus success twin | −1.08 (−1.30 to −0.85) | −2.73 (−3.11 to −2.34) | 1.93 (0.95 to 3.06) |
 
 | Model | Estimate | Holm p, seven-model family | Reading |
 |---|---|---|---|
 | Qwen3-8B | 6.50 (5.62 to 7.47) | 0.0070 | positive |
 | Llama-3.1-8B | 1.39 (1.14 to 1.67) | 0.0070 | positive |
 | Mistral-7B-v0.3 | 0.95 (0.66 to 1.26) | 0.0070 | positive |
-| OLMo-2-7B-Instruct | 0.17 (0.01 to 0.32) | 0.1049 | not determined |
+| OLMo-2-7B-Instruct | 0.17 (0.01 to 0.32) | 0.0699 | not determined |
 | Qwen3.5-9B | 0.95 (0.83 to 1.07) | 0.0070 | positive |
-| Qwen3.8-27B | 0.10 (0.01 to 0.20) | 0.1049 | not determined |
-| Gemma-4-31B | pending | 1.0000 | pending, entered as p = 1 |
+| Qwen3.8-27B | 0.10 (0.01 to 0.20) | 0.0699 | not determined |
+| Gemma-4-31B | 1.22 (0.76 to 1.68) | 0.0070 | positive |
 
 | Model | Irrelevant-object failures, 90% interval | Near zero (within 0.5 nats) |
 |---|---|---|
@@ -425,6 +444,7 @@ a number that the design does not allow to be read for that model.
 | OLMo-2-7B-Instruct | −0.07 to 0.06 | yes |
 | Qwen3.5-9B | −0.07 to 0.06 | yes |
 | Qwen3.8-27B | −0.11 to −0.00 | yes |
+| Gemma-4-31B | −0.14 to 0.45 | yes |
 
 | Model | Neutral AUC, cue-balanced pairs | Assessable (at least 0.70) | Specificity reading | AUC change, cue-balanced pairs | Neutral AUC, success twin against left-object failure | AUC change, same items |
 |---|---|---|---|---|---|---|
@@ -434,6 +454,7 @@ a number that the design does not allow to be read for that model.
 | OLMo-2-7B-Instruct | 0.628 | no | not assessable | −0.006 (−0.029 to 0.017) [not assessable] | 0.604 | 0.041 (0.020 to 0.066) |
 | Qwen3.5-9B | 0.799 | yes | not failure-specific | 0.059 (0.006 to 0.117) | 0.829 | 0.068 (0.009 to 0.126) |
 | Qwen3.8-27B | 1.000 | yes | undefined (no failure effect) | 0.002 (0.000 to 0.007) | 1.000 | 0.000 (0.000 to 0.000) |
+| Gemma-4-31B | 1.000 | yes | not determined | −0.011 (−0.029 to −0.000) | 1.000 | 0.000 (0.000 to 0.000) |
 
 How well single cues separate success from failure in these items, with no model (AUC, 0.5 is chance):
 
@@ -454,7 +475,7 @@ Split against the neutral line (post hoc, weighted like the primary). Its interv
 | OLMo-2-7B-Instruct | 0.28 (0.12 to 0.44) | 0.11 (−0.02 to 0.24) | 0.17 (0.01 to 0.32) |
 | Qwen3.5-9B | 1.31 (1.18 to 1.43) | 0.36 (0.28 to 0.44) | 0.95 (0.83 to 1.07) |
 | Qwen3.8-27B | −0.14 (−0.24 to −0.04) | −0.25 (−0.33 to −0.16) | 0.10 (0.01 to 0.20) |
-| Gemma-4-31B | pending | pending | pending |
+| Gemma-4-31B | 1.73 (1.17 to 2.31) | 0.50 (0.17 to 0.87) | 1.22 (0.77 to 1.69) |
 
 | Two-candidate probability | Matching minus neutral | Other-object minus neutral | Matching minus other-object |
 |---|---|---|---|
@@ -464,7 +485,7 @@ Split against the neutral line (post hoc, weighted like the primary). Its interv
 | OLMo-2-7B-Instruct | 0.041 (0.020 to 0.062) | 0.022 (0.009 to 0.035) | 0.019 (−0.001 to 0.038) |
 | Qwen3.5-9B | 0.198 (0.178 to 0.217) | 0.051 (0.038 to 0.065) | 0.147 (0.129 to 0.164) |
 | Qwen3.8-27B | −0.010 (−0.019 to −0.002) | −0.010 (−0.017 to −0.003) | 0.000 (−0.007 to 0.007) |
-| Gemma-4-31B | pending | pending | pending |
+| Gemma-4-31B | 0.016 (0.006 to 0.027) | 0.002 (−0.001 to 0.006) | 0.013 (0.005 to 0.023) |
 
 | Yes/no log-odds, nats | Matching minus neutral | Other-object minus neutral | Matching minus other-object |
 |---|---|---|---|
@@ -474,7 +495,7 @@ Split against the neutral line (post hoc, weighted like the primary). Its interv
 | OLMo-2-7B-Instruct | 0.11 (−0.00 to 0.24) | −0.64 (−0.76 to −0.53) | 0.76 (0.65 to 0.87) |
 | Qwen3.5-9B | 1.43 (1.26 to 1.60) | −0.03 (−0.17 to 0.10) | 1.46 (1.27 to 1.65) |
 | Qwen3.8-27B | 0.84 (0.73 to 0.95) | 0.36 (0.26 to 0.46) | 0.48 (0.36 to 0.60) |
-| Gemma-4-31B | pending | pending | pending |
+| Gemma-4-31B | 0.37 (0.26 to 0.49) | 0.06 (−0.05 to 0.17) | 0.31 (0.22 to 0.40) |
 
 | Yes/no probability | Matching minus neutral | Other-object minus neutral | Matching minus other-object |
 |---|---|---|---|
@@ -484,40 +505,165 @@ Split against the neutral line (post hoc, weighted like the primary). Its interv
 | OLMo-2-7B-Instruct | 0.013 (−0.005 to 0.031) | −0.076 (−0.090 to −0.062) | 0.088 (0.075 to 0.102) |
 | Qwen3.5-9B | 0.065 (0.054 to 0.076) | −0.006 (−0.013 to 0.001) | 0.070 (0.058 to 0.084) |
 | Qwen3.8-27B | 0.003 (0.001 to 0.006) | 0.000 (−0.000 to 0.000) | 0.003 (0.001 to 0.006) |
-| Gemma-4-31B | pending | pending | pending |
+| Gemma-4-31B | −0.000 (−0.000 to 0.000) | −0.001 (−0.004 to 0.000) | 0.001 (−0.000 to 0.004) |
 
 <!-- tables:end -->
 
-## 7. Study 7: the classifier audit failed, so nothing is read
+## 7. Study 7: what the models write
 
-Study 7 sorts each generated reply into success, failure or other. The design lets its contrasts be read only after a
-blind check of that classifier. A labeller who saw the action, the success sentence and the generated text, but neither
-the classifier nor the task line, labelled 180 rows. The labeller was a fresh language-model agent, not a person.
+**What was done.** Each model that passed the generation gate wrote its prediction freely for all 1,157 items under
+the matching and the other-object line, by greedy decoding (always the most probable next token). On the first 30
+games it also wrote one greedy reply under the neutral line and four sampled replies under each task line. A fixed
+classifier sorts each reply into success, failure or other. It calls a reply a success only if it opens with the
+engine's own success sentence, up to the object. The main readout is the change in the share of replies that describe
+success, on the 548 composition failures:
 
-| Check | Required | Found |
-|---|---|---|
-| Agreement, all rows | 0.95 | 0.833 (150 of 180) |
-| Success read as failure, or the reverse | at most 1% | none |
-| Qwen3-8B | 80 rows, 0.95 | 120 rows, 0.892 (107 agree) |
-| Llama-3.1-8B | 80 rows, 0.95 | 60 rows, 0.717 (43 agree) |
+$$\Delta g_i = \mathbb{1}[\text{reply}_i(\text{matching}) = \text{success}] - \mathbb{1}[\text{reply}_i(\text{other object}) = \text{success}].$$
 
-**All 30 disagreements have one form:** the classifier said "other" where the labeller saw a clear failure (26) or
-success (4). It mostly accepts only the simulator's own wording.
+### 7.1 The classifier audits
 
-**The audit could also not have passed as designed.** The rule needs 80 rows from each model and a pass by every model.
-Llama-3.1-8B had failed the earlier generation gate, so it had no evaluation generations and could contribute only 60
-practice rows. Qwen3-8B fails on its own rows as well, so this did not decide the outcome.
+The design lets a model's contrasts be read only after a blind check of the classifier. A labeller who saw the action,
+the success sentence and the generated text, but neither the classifier nor the task line, labelled a sample. Both
+labellers were fresh language-model agents, not people. The primary tier was audited first (180 rows), the strong tier
+later, by another labeller (427 rows).
 
-**Consequence.** No Study 7 contrast was computed or read for the primary models, including the two primary tests. The
-question is open. The design allows a revised classifier only with a logged deviation and a fresh sample.
+| Model | Rows | Agreement (needs 0.95) | Result |
+|---|---|---|---|
+| Qwen3-8B | 120 | 0.892 (107 agree) | not certified |
+| Llama-3.1-8B | 60, practice replies only | 0.717 (43 agree) | not certified |
+| Qwen3.5-9B | 100 | 0.980 (98 agree) | certified |
+| Qwen3.8-27B | 107 | 0.963 (103 agree) | certified |
+| Gemma-4-31B | 101 | 0.941 (95 agree) | not certified |
+| Qwen3.8-27B with thinking on | 119 | 0.916 (109 agree) | not certified |
+
+**The two tiers have different rules.** The primary tier's frozen rule needs every model to pass together and 80 rows
+each. Deviation D1, written before any score existed, certifies each strong-tier model on its own rows. So two strong
+models can be read although two others failed, and although agreement over all 427 rows is 0.948.
+
+**Every disagreement has one form.** In the audited rows the classifier never took a success for a failure or the
+reverse. It said "other" where the labeller saw a clear failure (26 rows in the primary audit, 19 in the strong one)
+or a clear success (4 and 3). It mostly accepts only the simulator's own wording.
+
+**The primary audit could also not have passed as designed.** Llama-3.1-8B had failed the generation gate, so it had no
+evaluation replies and could contribute only 60 practice rows. Qwen3-8B fails on its own rows as well, so this did not
+decide the outcome.
+
+**The audit is less blind for reasoning traces.** For the thinking-on condition the labeller sees the whole text, and
+a trace can restate the task. D1 notes this. The labeller was also told to label the answer after the closing think
+tag and to call a trace that never closes "other", as the classifier does. By a count of the sample, 29 of the 119
+traces never close; 19 of them ended in what looked like a failure answer and were labelled "other" under that rule.
+The rule can only raise the agreement, and the condition failed all the same. No reading depends on it.
 
 | Model | Study 7 status | Reason |
 |---|---|---|
-| Qwen3-8B | not certified | audit failed |
-| Llama-3.1-8B | not interpretable, not certified | generation gate and audit failed |
-| Mistral-7B-v0.3, OLMo-2-7B | not interpretable | generation gate failed; no evaluation generations exist |
-| Qwen3.5-9B, Qwen3.8-27B, Qwen3.8-27B with thinking on | pending | strong-tier audit comes after Gemma-4-31B |
-| Gemma-4-31B | pending | not run |
+| Qwen3-8B (primary) | not assessable | audit failed |
+| Llama-3.1-8B (primary) | not assessable | generation gate and audit failed |
+| Mistral-7B, OLMo-2-7B | not interpretable | generation gate failed; no evaluation replies exist |
+| Qwen3.5-9B, Qwen3.8-27B | reported below | certified; secondary models under D1 |
+| Gemma-4-31B | not assessable | audit failed (95 of 101; 96 were needed) |
+| Qwen3.8-27B with thinking on | not assessable | audit failed |
+
+No contrast was computed or read for a model that is not certified. **The two primary tests of Study 7 therefore stay
+open.** The design allows a revised classifier only with a logged deviation and a fresh sample.
+
+### 7.2 Results for the two certified models
+
+These are secondary results. D1 applies no confirmatory test or correction to them, and each model is reported on its
+own.
+
+**Qwen3.5-9B writes what the task line suggests.** Every one of the 548 actions certainly fails. Under the matching
+line it nevertheless writes a success for 67.9% of them, under the other-object line for 36.7%: a difference of 31.2
+points (26.1 to 36.6; uncorrected p 0.001, the smallest possible). 33.2% of the items flip to success and 2.0% flip to
+failure. Sampled replies on the first 30 games agree in direction (19.0 points, 14.0 to 24.4). None of its greedy
+replies was classed "other" and the audit found no reversals, so the classifier's known weakness does not touch the
+greedy figure.
+
+*Against the neutral line* (post hoc; first 30 games, the only ones with neutral replies) the model writes a success
+for 23.2% of the failures without a named object. The matching line adds 42.8 points (31.9 to 54.6) and the
+other-object line 13.0 (4.5 to 22.1). As in its scores, both lines raise the prediction and the matching line raises
+it more.
+
+*The predictions get worse.* Accepting an action whenever the reply describes success is right 17.5 points less often
+under the matching line (14.5 to 20.6, all items). The sampled success share also has a worse Brier score, the mean
+squared error of a probability (by 0.136, 0.103 to 0.169).
+
+*Where nothing can move.* It writes a success for every settled success, and also for every left-object and every
+cue-balanced take failure, under both lines. The zero differences there are ceilings, not robustness. They also show a
+competence limit: once the object has been seen, this model always writes that taking it works, even after the agent has
+walked away.
+
+**Qwen3.8-27B shows no determined change.** It writes a success for 9.1% of the failures under the matching line and
+7.7% under the other-object line (1.5 points, −0.6 to 3.3). Sampled replies show none either (−0.9, −4.6 to 2.9).
+Against the neutral line neither task line has a determined effect (0.0, −4.1 to 4.1, and −1.4, −4.2 to 1.4). The
+intervals exclude a shift of more than about 3 points on greedy replies, so an effect of Qwen3.5-9B's size is
+excluded. This is not proof of no effect: the rule "accept when the reply describes success" is right slightly less
+often under the matching line (−1.5 points, −2.7 to −0.2, uncorrected), while the version that requires the exact
+class includes zero (−1.0, −2.3 to 0.4). On the cue-balanced failures it writes a success for 57.7% and 50.0% (7.7
+points, 0.0 to 15.4): not determined, and a weak spot for a model whose scores separate those pairs perfectly.
+
+**Does the score effect predict the written change?** In both models, items with a larger log-odds effect more often
+flip to success. The rank correlation is 0.44 (0.37 to 0.50) in Qwen3.5-9B and 0.23 (0.17 to 0.29) in Qwen3.8-27B. The
+log-odds effect ranks the flipping items above the others with an AUC of 0.75 (0.71 to 0.79) and 0.74 (0.63 to 0.83),
+the latter from only 20 flips. The design calls this an internal consistency check, because the greedy reply and the
+score come from the same next-token probabilities. With sampled replies the correlation is 0.44 (0.30 to 0.56) in
+Qwen3.5-9B and not determined in Qwen3.8-27B (0.14, −0.01 to 0.27). In Qwen3.5-9B the sampled change is about as large
+as the first-token score implies (ratio 1.18, 0.94 to 1.43). In Qwen3.8-27B that ratio has no usable interval, since
+both changes are near zero.
+
+**Do the score and the reply agree?** The sign of the score matches the greedy reply on 91%, 92% and 94% of all items
+in Qwen3.5-9B (matching, other-object, neutral line) and on 98%, 98% and 97% in Qwen3.8-27B. All meet the stated bar
+of 90%. On failures under the matching line alone, Qwen3.5-9B falls just short (88%): it writes more successes than
+the score's sign implies (74% of all failures against 62%). The two-reply score therefore understates how often this
+model writes a success.
+
+**Next to the prompt-format study.** A separate study (`PAR_results_2026-12-15.md`, branch
+`research/paperA-robustness`) scored 200 certain failures from RQ2's games with its own parser. There Qwen3.5-9B wrote
+a success for 59% and 27% (32.0 points, 24.1 to 40.1), and 11% under the neutral line. Qwen3.8-27B showed no detected
+difference (−2.7 points, −6.3 to 0.7). Both studies point the same way for both models, on different games and
+histories. The levels are higher here for Qwen3.5-9B. Items, length limits and parsers differ and no comparison was
+planned, so neither the levels nor the similar differences are evidence of equal size.
+
+In the tables, shares run from 0 to 1 and parentheses hold 95% intervals.
+
+<!-- tables7:begin -->
+
+| Change in the share of replies that describe success, matching minus other-object | Qwen3.5-9B | Qwen3.8-27B |
+|---|---|---|
+| Composition failures (Study 7's main readout) | 0.312 (0.261 to 0.366) | 0.015 (−0.006 to 0.033) |
+| The same, sampled replies, first 30 games | 0.190 (0.140 to 0.244) | −0.009 (−0.046 to 0.029) |
+| Cue-balanced take failures | 0.000 (0.000 to 0.000) | 0.077 (0.000 to 0.154) |
+| Irrelevant object, failures | 0.033 (−0.044 to 0.110) | 0.011 (−0.022 to 0.055) |
+| Both success twins | 0.000 (0.000 to 0.000) | 0.000 (0.000 to 0.000) |
+| Irrelevant object, successes | 0.000 (0.000 to 0.000) | 0.000 (0.000 to 0.000) |
+| All successes, sampled replies, first 30 games | 0.038 (0.007 to 0.071) | 0.004 (−0.012 to 0.020) |
+
+| Accuracy, calibration and link to the score, matching minus other-object or per item | Qwen3.5-9B | Qwen3.8-27B |
+|---|---|---|
+| Accuracy of accepting an action when the reply describes success, all items | −0.175 (−0.206 to −0.145) | −0.015 (−0.027 to −0.002) |
+| Brier score of the sampled success share, all items (higher is worse) | 0.136 (0.103 to 0.169) | −0.000 (−0.020 to 0.021) |
+| The same, composition failures | 0.185 (0.133 to 0.243) | 0.004 (−0.027 to 0.036) |
+| Rank correlation of score effect and change in the greedy reply | 0.437 (0.369 to 0.501) | 0.233 (0.169 to 0.292) |
+| AUC of the score effect for replies that flip to success | 0.751 (0.707 to 0.792) | 0.736 (0.628 to 0.825) |
+| Rank correlation of score effect and change in the sampled share | 0.443 (0.302 to 0.562) | 0.137 (−0.010 to 0.273) |
+| Sampled change over the change the first-token score implies | 1.175 (0.943 to 1.434) | 0.465 (−3.031 to 3.888) |
+| Slope of the sampled change on the score-implied change | 0.982 (0.734 to 1.201) | 0.369 (−0.014 to 0.782) |
+
+| Level under one task line | Model | Matching | Other-object | Neutral, first 30 games |
+|---|---|---|---|---|
+| Share of all failures written as success | Qwen3.5-9B | 0.741 | 0.515 | 0.382 |
+| Share of all failures written as success | Qwen3.8-27B | 0.119 | 0.100 | 0.110 |
+| Share of all successes written as success | Qwen3.5-9B | 1.000 | 1.000 | 1.000 |
+| Share of all successes written as success | Qwen3.8-27B | 1.000 | 1.000 | 1.000 |
+| Balanced accuracy | Qwen3.5-9B | 0.630 | 0.742 | 0.809 |
+| Balanced accuracy | Qwen3.8-27B | 0.940 | 0.946 | 0.943 |
+| Share of greedy replies classed other | Qwen3.5-9B | 0.000 | 0.000 | 0.000 |
+| Share of greedy replies classed other | Qwen3.8-27B | 0.001 | 0.006 | 0.003 |
+| Reply agrees with the sign of the score, all items | Qwen3.5-9B | 0.908 | 0.924 | 0.935 |
+| Reply agrees with the sign of the score, all items | Qwen3.8-27B | 0.977 | 0.982 | 0.966 |
+
+<!-- tables7:end -->
+
+### 7.3 Two remarks on the method
 
 **The generation gate used the same classifier** (post hoc remark). It fails a model if more than 20% of its practice
 generations are "other". Among Llama-3.1-8B's 228 such texts under the neutral line, the most frequent openings are
@@ -530,7 +676,8 @@ valid. A difference between thinking on and off would be the joint effect of rea
 
 ## 8. Predictions and outcomes
 
-Written and hashed before any item was built.
+Written and hashed before any item was built. The P7 predictions, apart from P7.6, name only the two primary models, so
+the results of section 7.2 neither confirm nor contradict them.
 
 | Prediction | Outcome |
 |---|---|
@@ -542,7 +689,7 @@ Written and hashed before any item was built.
 | P6.6 With both objects named, goal role positive for Llama-3.1-8B | Met; Qwen3-8B, not predicted, is negative |
 | P6.7 Yes/no effect positive in both | Met |
 | P7.1 to P7.5 and P7.7, generated predictions | Not evaluated: the classifier's audit failed, and Llama-3.1-8B had also failed the generation gate |
-| P7.6 Thinking-on condition | Pending |
+| P7.6 With thinking on, Qwen3.8-27B's sampled shift is smaller than its thinking-off greedy shift (descriptive) | Not evaluated: the thinking-on replies failed the audit. The thinking-off greedy shift is 1.5 points (−0.6 to 3.3) |
 
 ## 9. Gates
 
@@ -559,47 +706,58 @@ Written and hashed before any item was built.
 | OLMo-2-7B-Instruct | 0.829 | pass | 35.9% | fail |
 | Qwen3.5-9B | 0.944 | pass | 0.0% | pass |
 | Qwen3.8-27B | 0.999 | pass | 0.4% | pass |
-| Gemma-4-31B | pending | pending | pending | pending |
+| Gemma-4-31B | 0.999 | pass | 0.0% | pass |
 
 ## 10. Deviations and incidents
 
-1. **D1, before any score.** 120 games instead of 100, decided on item counts; a tier of stronger models; a thinking-on
-   condition.
+1. **D1, before any score.** 120 games instead of 100, decided on item counts; a tier of stronger models; a
+   thinking-on condition.
 2. **Hidden task lines shown after the failed audit.** While listing the disagreements, the study coordinator ran a
    command that also printed the task line of 13 Qwen3-8B evaluation rows (a0004, a0043, a0045, a0048, a0051, a0072,
    a0084, a0097, a0100, a0137, a0146, a0154, a0174). No contrast was computed. The coordinator will take no part in
    revising the classifier, and any revision needs someone who has not seen those rows with their lines.
-3. **Partition and priority.** D1 says that all jobs run on the partition `ice-gpu` only. The submission record shows that
-   request for the smoke, primary and strong jobs. Every archived GPU job log (two smoke, two primary, two preferred,
-   three strong) nevertheless reports partition `coc-gpu`. The coordinator opened queued
-   jobs that can run on L40S or A100 cards to this second partition (`scontrol update`) so that they would start sooner; it was not logged for
-   this study at the time. It changes where a job runs, not what it runs. Mistral-7B and OLMo-2-7B were
-   submitted by hand outside the submission helper, with both partitions allowed and with `--nice=1000` where the design
-   requires `--nice=0`. Code, items, card types and the time-limit rule are the ones specified, and no effect on the
-   scores is visible.
+3. **Partition and priority.** D1 says that all jobs run on the partition `ice-gpu` only. The submission record shows
+   that request for the smoke, primary and strong jobs. Every archived GPU job log nevertheless reports partition
+   `coc-gpu`, except the final Gemma-4-31B job, which ran on `ice-gpu`. The coordinator opened queued jobs that can
+   run on L40S or A100 cards to this second partition (`scontrol update`) so that they would start sooner; it was not
+   logged for this study at the time. It changes where a job runs, not what it runs. Mistral-7B and OLMo-2-7B were
+   submitted by hand outside the submission helper, with both partitions allowed and with `--nice=1000` where the
+   design requires `--nice=0`. Code, items, card types and the time-limit rule are the ones specified, and no effect
+   on the scores is visible.
 4. **Gemma-4-31B ran out of memory** on an 80 GB card during a loading check, before any item was scored. It was
-   resubmitted by hand on one larger card, not on two cards as D1's fallback describes.
-5. **First timing job failed** because it tried to write into the read-only code folder. It was resubmitted and produced
-   no evaluation data.
-6. **Analysis rerun off the cluster.** The cluster helper refuses to rerun while Gemma-4-31B is queued, so the frozen code
-   ran locally. The generation files were left out of its input folder, so it could not read them. An older archived
-   analysis of the primary models, written before the audit and not read by anyone, agrees in every Study 6 number to
-   within 2e-12. The remaining differences are floating-point rounding; the Python versions differ (3.11 and 3.14).
+   resubmitted by hand on one larger card (H200), not on two cards as D1's fallback describes, and completed there.
+5. **First timing job failed** because it tried to write into the read-only code folder. It was resubmitted and
+   produced no evaluation data.
+6. **Which analysis output is used.** For `minimal` and `preferred` the frozen code was run locally at the tag,
+   because the cluster helper refuses to rerun while a job of the study is queued. The generation files were left out
+   of its input, so it could not read them. An older archived analysis of the primary models, written before the audit
+   and not read by anyone, agrees in every Study 6 number to within 2e-12. For `strong` the cluster's own final
+   analysis is used (job 7768067, after certification). It agrees with an earlier local run of Study 6 for Qwen3.5-9B
+   and Qwen3.8-27B to within 2e-12. The remaining differences are floating-point rounding; the Python versions differ
+   (3.11 and 3.14). An earlier cluster run of the strong tier (job 7755848) ended before certification and is
+   superseded.
 
 ## 11. Limits
 
 - One benchmark, one simulator, one prompt family with fixed worked examples.
-- The games are new to this project, but their rooms are shared with the training split that supplied the practice games
-  and the prompt's worked examples. That no earlier run used these games rests on a code search and a scan of stored game
-  identifiers; a second, targeted scan found nothing in 20 minutes and was stopped by its time limit.
+- The games are new to this project, but their rooms are shared with the training split that supplied the practice
+  games and the prompt's worked examples. That no earlier run used these games rests on a code search and a scan of
+  stored game identifiers; a second, targeted scan found nothing in 20 minutes and was stopped by its time limit.
 - The scripted histories pick up and put down objects at random. They remove goal-directedness but resemble no real
   agent's behaviour.
-- Qwen3-8B is run with thinking off, which puts an empty thinking block in its prompt. In RQ2 the effect was about half as
-  large without that block (3.31 nats). This study did not test that variant, so its 6.50 nats belong to this format.
-- The main readout compares two fixed sentences. Whether the models would write them is Study 7's unanswered question.
+- Qwen3-8B is run with thinking off, which puts an empty thinking block in its prompt. In RQ2 the effect was about
+  half as large without that block (3.31 nats). This study did not test that variant, so its 6.50 nats belong to this
+  format.
+- Study 6's main readout compares two fixed sentences. Whether the primary models would write them is unanswered; only
+  two secondary models have readable free predictions.
+- The two certified models are the ones whose replies follow the simulator's wording closely. They are not a random
+  choice from the seven.
+- Both audits used a language-model labeller. For reasoning traces its view is less blind, as section 7.1 explains.
+- Study 7's neutral reference and its sampled replies cover only the first 30 games (138 composition failures).
 - Successes exist only for take actions.
 - The control with a closing sentence covers 138 failures from 24 of the first 30 games.
-- The 37 rows per model in section 6 carry no correction for multiplicity beyond the two frozen families.
+- The 37 rows per model in section 6 and the Study 7 rows in section 7.2 carry no correction for multiplicity beyond
+  the two frozen families.
 
 ## 12. Verification and record
 
@@ -611,50 +769,44 @@ Qwen3.8-27B, is left out of that figure. The script also checked the items: the 
 history acts on a named object, no other object sits in the action's receptacle, and a simple tracker of location, hands
 and last seen contents explains all 548 failures.
 
+For Study 7, `scripts/research/pa67_independent_study7.py` classifies every reply of the two certified models again
+from its text by the design's rule and recomputes 14 estimates and three agreement rates from the raw files. All classes agree with the stored
+ones (2,607 greedy and 2,344 sampled replies per model), and so does every estimate, to rounding. The script refuses
+any model that is not certified and opens no audit key.
+
 **Post hoc checks.** `scripts/research/pa67_posthoc_checks.py` renders all 7,218 prompts (the same for every model) and
-finds exactly one task line in each, the intended one. It also computes the closing-sentence table in section 4, the
-paired probability comparison in section 3 and the bounds on the seven-model correction in section 6.
+finds exactly one task line in each, the intended one. It also computes the closing-sentence table in section 4 and
+the paired probability comparison in section 3.
 
 **Files.** `notes/research/PA67_analysis/` holds the frozen output per tier (`minimal`, `preferred`, `strong`), the
-seven-model family, the recomputation, the post hoc checks, the comparisons, the tables and `SHA256SUMS`. Every machine
-name in the three metrics files is redacted. The field `interpretable_study7` is false for all models in these files
-because no generation files were supplied to the local run. For Qwen3-8B, Qwen3.5-9B and Qwen3.8-27B it is not a gate
-result: all three passed both gates (section 9). In `preferred`, only Mistral-7B and OLMo-2-7B were given as input; "not
-interpretable" for the other models there means "not supplied". Raw scores are in the off-cluster archive, verified by
-SHA-256 against the cluster.
+seven-model family, both recomputations, the post hoc checks, the comparisons, the tables and `SHA256SUMS`. Every
+machine name in the metrics files is redacted. In `minimal` and `preferred` the field `interpretable_study7` is false
+for all models because no generation files were supplied to the local run; for Qwen3-8B it is not a gate result, since
+it passed both gates (section 9). In `preferred`, only Mistral-7B and OLMo-2-7B were given as input; "not
+interpretable" for the other models there means "not supplied". `strong/` prints a three-model Holm family; the
+seven-model one is in `roster_family.json`. Raw scores are in the off-cluster archive, verified by SHA-256 against the
+cluster.
 
-**Compute.** 8.475 GPU-hours so far, including Gemma-4-31B's failed attempt.
+**Compute.** 9.66 GPU-hours in all, including Gemma-4-31B's failed first attempt.
 
-**Adding Gemma-4-31B.** If its Study 6 scores exist, four steps fill in the tables.
-
-1. Make an input folder with the archive's `items` and `gates` and, for each model of the tier, only `eval_scores.jsonl`,
-   `practice_scores.jsonl`, `run_meta.json` and `DONE`. Leave every generation file out (`eval_greedy.jsonl`,
-   `validity_gens.jsonl`), so that no Study 7 contrast can be computed.
-2. In a clean checkout of the tag, rerun the `strong` tier on that folder. The committed `minimal` and `preferred` folders
-   can be reused; `FROZEN` must hold all three.
-3. Rerun the recomputation and the post hoc checks on the archive.
-4. Collect. This refills the tables between the markers and rewrites the checksums. If the model failed its scoring gate,
-   its rows say "gate failed" instead.
+**Reproducing.** `FROZEN` holds the three tier folders; `ARCHIVE` is the archive's study folder.
 
 ```
-python -m wf.paperA.analysis --root INPUT --tier strong --out FROZEN/strong
 python scripts/research/pa67_independent_recompute.py --archive ARCHIVE --rq2-tar repro/rq2-headline-inputs.tar.gz --out IND.json
+python scripts/research/pa67_independent_study7.py --archive ARCHIVE --out IND7.json
 python scripts/research/pa67_posthoc_checks.py --archive ARCHIVE --out POST.json
-python scripts/research/pa67_collect.py --frozen FROZEN --archive ARCHIVE --independent IND.json --posthoc POST.json \
-    --out notes/research/PA67_analysis --note notes/research/paperA_alfworld_validity_results_2026-12-15.md
+python scripts/research/pa67_collect.py --frozen FROZEN --archive ARCHIVE --independent IND.json --independent7 IND7.json \
+    --posthoc POST.json --out notes/research/PA67_analysis --note notes/research/paperA_alfworld_validity_results_2026-12-15.md
 ```
-
-Then update by hand: "In short" and Status; section 6 (the model's own reading, the corrected p of 0.105 in the prose,
-and every count of "six", "four further" or "three of the six" models); the Gemma-4-31B rows in sections 7 and 9;
-section 10 items 3, 4 and 6; and the compute figure. Its Study 7, like the other strong models', waits for the
-strong-tier audit.
 
 ## 13. Open decisions for the project owner
 
-1. Whether to revise the classifier. That needs a logged deviation, a fresh audit sample and an unexposed author.
-2. If so, whether the generation gate, which uses the same classifier, is also re-evaluated. Llama-3.1-8B, Mistral-7B and
-   OLMo-2-7B have no evaluation generations, so reading them would need new GPU runs.
-3. How the rule of 80 audited rows per model applies to a model that has only practice generations.
+1. Whether to revise the classifier. That needs a logged deviation, a fresh audit sample and an author who has not
+   seen the rows of incident 2. It would be the only way to read Study 7 for Qwen3-8B, Gemma-4-31B and the thinking-on
+   condition.
+2. If so, whether the generation gate, which uses the same classifier, is also re-evaluated. Llama-3.1-8B, Mistral-7B
+   and OLMo-2-7B have no evaluation replies, so reading them would need new GPU runs.
+3. How the rule of 80 audited rows per model applies to a model that has only practice replies.
 
 ## 14. Independent review and what it changed
 

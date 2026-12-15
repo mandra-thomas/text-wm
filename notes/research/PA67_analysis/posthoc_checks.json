@@ -231,6 +231,44 @@
    "n_games": 24
   }
  },
+ "plus_subset_minus_neutral|gemma4-31b-it": {
+  "aligned": {
+   "estimate": 2.047534185815622,
+   "ci": [
+    0.9927612045243845,
+    3.1720113604044524
+   ],
+   "n_items": 138,
+   "n_games": 24
+  },
+  "swapped": {
+   "estimate": 0.4107667437900469,
+   "ci": [
+    -0.0985823575372433,
+    0.9261567858959808
+   ],
+   "n_items": 138,
+   "n_games": 24
+  },
+  "aligned_plus": {
+   "estimate": 2.3842944231220584,
+   "ci": [
+    1.3018332828445425,
+    3.502171260132492
+   ],
+   "n_items": 138,
+   "n_games": 24
+  },
+  "swapped_plus": {
+   "estimate": 1.9743317638346205,
+   "ci": [
+    1.0958326023968068,
+    2.9208702397209945
+   ],
+   "n_items": 138,
+   "n_games": 24
+  }
+ },
  "probability_shift_llama_minus_qwen3_8b_paired": {
   "estimate": 0.06879985285289349,
   "ci": [
@@ -239,25 +277,5 @@
   ],
   "n_items": 548,
   "n_games": 91
- },
- "holm_family": {
-  "gemma p = 0.0010": {
-   "qwen3-8b": 0.007,
-   "llama": 0.007,
-   "mistral": 0.007,
-   "qwen3.5": 0.007,
-   "gemma": 0.007,
-   "qwen3.8-27b": 0.0699,
-   "olmo2": 0.0699
-  },
-  "gemma p = 1.0000": {
-   "qwen3-8b": 0.007,
-   "llama": 0.007,
-   "mistral": 0.007,
-   "qwen3.5": 0.007,
-   "qwen3.8-27b": 0.1049,
-   "olmo2": 0.1049,
-   "gemma": 1.0
-  }
  }
 }

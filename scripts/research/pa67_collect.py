@@ -1,13 +1,15 @@
 """Collect PA67's frozen per-tier analyses into one committed folder (post hoc bookkeeping; computes no new statistic).
 
-    python scripts/research/pa67_collect.py --frozen DIR --archive PA67_DIR --independent FILE --posthoc FILE \
+    python scripts/research/pa67_collect.py --frozen DIR --archive PA67_DIR --independent FILE --independent7 FILE \
+        --posthoc FILE [--strong-rerun DIR] \
         --out notes/research/PA67_analysis [--note NOTE]
 
 --frozen must hold all three of minimal/, strong/ and preferred/, as written by `python -m wf.paperA.analysis` at the frozen tag. This
 script (1) compares the local minimal rerun with the archived one, (2) compares the frozen numbers with the independent
 recomputation, (3) merges the models and applies the frozen roster_family over the seven-model roster (a model without
 scores enters as p = 1), (4) writes tables.md, refills the tables in the note, redacts machine names, and writes
-SHA256SUMS. Rerun it when Gemma-4-31B's scores exist; its rows then fill in, or say that its gate failed.
+SHA256SUMS. --independent7 is the recomputation of Study 7 for the two certified models; --strong-rerun is a local rerun
+of the strong tier's Study 6, compared with the one in --frozen.
 """
 import argparse
 import json
@@ -49,6 +51,19 @@ ROWS = [("primary", "Composition-weighted effect (primary estimand)"), ("primary
         ("specificity_share_cue_balanced", "That difference as a share of the failure effect"),
         ("specificity_M_minus_S", "Left-object failure minus success twin"), ("specificity_Ft_minus_S", "Chain-start failure minus success twin")]
 # readable only if the model separates the cue-balanced pairs under the neutral line (design section 4)
+S7 = [("greedy_shift_C", "Composition failures (Study 7's main readout)"), ("sampled_shift_C_validity", "The same, sampled replies, first 30 games"),
+      ("greedy_shift_cue_balanced_failures_M2", "Cue-balanced take failures"), ("greedy_shift_irrelevant_failures_WF", "Irrelevant object, failures"),
+      ("greedy_shift_settled_successes_S_S2", "Both success twins"), ("greedy_shift_irrelevant_twins_WS", "Irrelevant object, successes"),
+      ("sampled_shift_successes_validity", "All successes, sampled replies, first 30 games")]
+S7B = [("decision_accuracy_aligned_minus_swapped", "Accuracy of accepting an action when the reply describes success, all items"),
+       ("brier_aligned_minus_swapped_f", "Brier score of the sampled success share, all items (higher is worse)"),
+       ("brier_failures_aligned_minus_swapped_f", "The same, composition failures"),
+       ("linkage_spearman_dL_dgreedy", "Rank correlation of score effect and change in the greedy reply"),
+       ("linkage_auc_dL_flip_to_success", "AUC of the score effect for replies that flip to success"),
+       ("linkage_spearman_dL_dsampled", "Rank correlation of score effect and change in the sampled share"),
+       ("realised_ratio_dsampled_over_dscore", "Sampled change over the change the first-token score implies"),
+       ("slope_dsampled_on_dscore", "Slope of the sampled change on the score-implied change")]
+CERT = ("qwen3.5-9b", "qwen3.8-27b")  # the only models whose replies the classifier audit certified
 GATED = {"specificity_cue_balanced_M2_minus_S2", "specificity_share_cue_balanced"}
 BASE = {"deciding_fact_no_arrival_after_sighting": "the deciding fact itself", "history_length": "history length",
         "last_obs_names_object": "whether the last observation names the object",
@@ -94,9 +109,10 @@ def cell(s6, k):
 
 def main():
     ap = argparse.ArgumentParser()
-    for x in ("frozen", "archive", "independent", "posthoc", "out"):
+    for x in ("frozen", "archive", "independent", "independent7", "posthoc", "out"):
         ap.add_argument(f"--{x}", required=True)
     ap.add_argument("--note")
+    ap.add_argument("--strong-rerun")
     a = ap.parse_args()
     out, fr = Path(a.out), Path(a.frozen)
     rep = {t: json.loads((fr / t / "paperA_alfworld_metrics.json").read_text()) for t in ("minimal", "strong", "preferred")}
@@ -127,6 +143,22 @@ def main():
                                                 for x, y in zip(ind[m][k]["ci"], s6[k]["ci"]))}
     cmp["independent_recomputation_against_frozen"] = diff
     fam = roster_family({"models": models}, holm)
+    if a.strong_rerun:
+        loc = json.loads((Path(a.strong_rerun) / "paperA_alfworld_metrics.json").read_text())["models"]
+        dd = {m: drift(loc[m]["study6"], models[m]["study6"]) for m in CERT}
+        cmp["strong_study6_local_rerun_against_cluster"] = {m: {"n": len(v), "largest": max(d for d, _ in v)} for m, v in dd.items()}
+    assert [m for m, v in rep["strong"]["models"].items() if isinstance(v.get("study7"), dict)] == list(CERT)
+    ind7 = json.loads(Path(a.independent7).read_text())
+    cmp["independent_study7_against_frozen"] = {}
+    for m in CERT:
+        s7 = models[m]["study7"]
+        ks = [k for k in ind7[m] if k in s7 and "ci" in ind7[m][k]]
+        cmp["independent_study7_against_frozen"][m] = {
+            "n_quantities": len(ks), "replies_classified_differently": ind7[m]["replies_classified_differently_from_the_stored_class"],
+            "max_abs_estimate_difference": max(abs(ind7[m][k]["estimate"] - s7[k]["estimate"]) for k in ks),
+            "max_abs_ci_difference": max((abs(x - y), k) for k in ks for x, y in zip(ind7[m][k]["ci"], s7[k]["ci"])),
+            "max_abs_agreement_difference": max(abs(v - s7["score_generation_agreement"][k]["agreement"])
+                                                for k, v in ind7[m]["agreement"].items())}
     out.mkdir(parents=True, exist_ok=True)
     for t in rep:
         (out / t).mkdir(exist_ok=True)
@@ -183,11 +215,32 @@ def main():
             L.append(f"| {n} | " + (" | ".join(fmt(r[k], nd) for k in (f"posthoc_weighted_{nm}_aligned_minus_neutral",
                      f"posthoc_weighted_{nm}_swapped_minus_neutral", full)) if isinstance(r, dict) else " | ".join([none[m]] * 3)) + " |")
         L.append("")
+    # Study 7, certified models only
+    names7 = [dict(ORDER)[m] for m in CERT]
+    S = ["| Change in the share of replies that describe success, matching minus other-object | " + " | ".join(names7) + " |", "|---|---|---|"]
+    S += [f"| {lab} | " + " | ".join(fmt(models[m]["study7"][k], 3) for m in CERT) + " |" for k, lab in S7]
+    S += ["", "| Accuracy, calibration and link to the score, matching minus other-object or per item | " + " | ".join(names7) + " |", "|---|---|---|"]
+    S += [f"| {lab} | " + " | ".join(fmt(models[m]["study7"][k], 3) for m in CERT) + " |" for k, lab in S7B]
+    S += ["", "| Level under one task line | Model | Matching | Other-object | Neutral, first 30 games |", "|---|---|---|---|---|"]
+    for k, lab in (("false_accept_greedy", "Share of all failures written as success"), ("true_accept_greedy", "Share of all successes written as success"),
+                   ("greedy_balanced_accuracy", "Balanced accuracy"), ("other_share_greedy", "Share of greedy replies classed other")):
+        S += [f"| {lab} | {n} | " + " | ".join(fmt(models[m]["study7"]["per_arm"][arm][k], 3) for arm in ("aligned", "swapped", "absent")) + " |"
+              for m, n in zip(CERT, names7)]
+    S += [f"| Reply agrees with the sign of the score, all items | {n} | "
+          + " | ".join(fmt(models[m]["study7"]["score_generation_agreement"][f"{arm}|all"]["agreement"], 3) for arm in ("aligned", "swapped", "absent")) + " |"
+          for m, n in zip(CERT, names7)]
+    S.append("")
+    L += ["Study 7, certified models only:", ""] + S
+    shutil.copy(a.independent7, out / "independent_study7.json")
     K.write_text_atomic(out / "tables.md", "\n".join(L) + "\n")
     if a.note:  # refresh the generated tables inside the results note, between its markers
         t = Path(a.note).read_text()
         b, e = "<!-- tables:begin -->", "<!-- tables:end -->"
-        K.write_text_atomic(Path(a.note), t[:t.index(b) + len(b)] + "\n\n" + "\n".join(L[4:]).strip() + "\n\n" + t[t.index(e):])
+        K.write_text_atomic(Path(a.note), t[:t.index(b) + len(b)] + "\n\n" + "\n".join(L[4:L.index("Study 7, certified models only:")]).strip()
+                            + "\n\n" + t[t.index(e):])
+        t = Path(a.note).read_text()
+        b, e = "<!-- tables7:begin -->", "<!-- tables7:end -->"
+        K.write_text_atomic(Path(a.note), t[:t.index(b) + len(b)] + "\n\n" + "\n".join(S).strip() + "\n\n" + t[t.index(e):])
     names = sorted(p for p in out.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
     K.write_text_atomic(out / "SHA256SUMS", "".join(f"{K.sha256_file(p)}  {p.relative_to(out)}\n" for p in names))
     print(json.dumps(cmp, indent=1))

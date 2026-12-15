@@ -64,6 +64,14 @@
   "qwen3-8b": "pending parser certification for this model (no Study 7 contrast read)"
  },
  "independent_recomputation_against_frozen": {
+  "gemma4-31b-it": {
+   "max_abs_ci_difference": [
+    0.12139304678627116,
+    "step0"
+   ],
+   "max_abs_estimate_difference": 1.3322676295501878e-15,
+   "n_quantities": 18
+  },
   "llama3.1-8b": {
    "max_abs_ci_difference": [
     0.023929166093697718,
@@ -101,17 +109,49 @@
     0.012188063082810174,
     "step0"
    ],
-   "max_abs_estimate_difference": 2.220446049250313e-16,
+   "max_abs_estimate_difference": 3.1086244689504383e-15,
    "n_quantities": 18
   },
   "qwen3.8-27b": {
    "max_abs_ci_difference": [
-    0.017928007317050465,
+    0.01792800731705002,
     "kind_S"
    ],
-   "max_abs_estimate_difference": 4.440892098500626e-16,
+   "max_abs_estimate_difference": 8.881784197001252e-16,
    "n_quantities": 18
   }
  },
- "local_python": "3.14.3"
+ "independent_study7_against_frozen": {
+  "qwen3.5-9b": {
+   "max_abs_agreement_difference": 0.0,
+   "max_abs_ci_difference": [
+    0.0028144900847157095,
+    "brier_failures_aligned_minus_swapped_f"
+   ],
+   "max_abs_estimate_difference": 1.1102230246251565e-16,
+   "n_quantities": 14,
+   "replies_classified_differently": 0
+  },
+  "qwen3.8-27b": {
+   "max_abs_agreement_difference": 0.0,
+   "max_abs_ci_difference": [
+    0.010989010989010985,
+    "greedy_shift_irrelevant_failures_WF"
+   ],
+   "max_abs_estimate_difference": 2.7755575615628914e-17,
+   "n_quantities": 14,
+   "replies_classified_differently": 0
+  }
+ },
+ "local_python": "3.14.3",
+ "strong_study6_local_rerun_against_cluster": {
+  "qwen3.5-9b": {
+   "largest": 1.2505552149377763e-12,
+   "n": 49
+  },
+  "qwen3.8-27b": {
+   "largest": 1.2505552149377763e-12,
+   "n": 58
+  }
+ }
 }

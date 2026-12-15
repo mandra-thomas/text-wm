@@ -5,7 +5,6 @@
 1. Every scored prompt of the 120 games is rendered and must hold exactly one task line, the intended one.
 2. Plus-line subset: each of the four lines minus the neutral line, with game-bootstrap intervals.
 3. Llama-3.1-8B minus Qwen3-8B on the two-reply probability shift, paired by item.
-4. What the seven-model Holm family can become once Gemma-4-31B is scored (p between the test's floor and 1).
 """
 import argparse
 import json
@@ -15,7 +14,6 @@ from pathlib import Path
 import numpy as np
 
 from wf import sizes
-from wf.analysis.stats import holm
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--archive", required=True)
@@ -66,10 +64,6 @@ for m in ("qwen3-8b", "llama3.1-8b", "mistral-7b-v0.3", "olmo2-7b-instruct", "qw
     sg = lambda x: 1 / (1 + np.exp(-x))
     shift[m] = sg(v(C, "aligned")) - sg(v(C, "swapped"))
 out["probability_shift_llama_minus_qwen3_8b_paired"] = boot(shift["llama3.1-8b"] - shift["qwen3-8b"], [t["game_id"] for t in C])
-# the six scored models' uncorrected p-values, from the frozen metrics
-fl = 1 / 1001
-p = {"qwen3-8b": fl, "llama": fl, "mistral": fl, "qwen3.5": fl, "olmo2": 47 / 1001, "qwen3.8-27b": 35 / 1001}
-out["holm_family"] = {f"gemma p = {x:.4f}": {k: round(v, 4) for k, v in holm({**p, "gemma": x}).items()} for x in (fl, 1.0)}
 json.dump(out, open(a.out, "w"), indent=1)
 for k, v in out.items():
     print(k, {x: ([round(q, 2) for q in (y["estimate"], *y["ci"])] if isinstance(y, dict) and "ci" in y else y) for x, y in v.items()})
