@@ -4,10 +4,18 @@
                                  [--limit-s SECONDS] [--mock]
 
 Partitions (episode sets with disjoint seeds, config.py):
-  smoke  N_SMOKE episodes, goal-neutral role only: tokenization gate, agreement of the batched path with one-at-a-time
-         scoring, and timing. Contrast-blind: no goal-conditioned prompt is scored.
-  gate   N_GATE episodes, goal-neutral role only: the competence gate's data (and the agreement check again).
-  eval   the plan's evaluation episodes, both roles; refused unless gates/<model>.json says evaluate at this commit.
+  smoke      N_SMOKE episodes, goal-neutral role only: tokenization gate, agreement of the batched path with
+             one-at-a-time scoring, and timing. Contrast-blind: no goal-conditioned prompt is scored.
+  gate       N_GATE episodes, goal-neutral role only: the competence gate's data.
+  gate_goal  the gate-fit episodes (first half of the gate episodes), goal role only, for the role-specific
+             calibration maps (secondary); refused unless the gate says evaluate.
+  eval       the plan's evaluation episodes, both roles; refused unless gates/<model>.json says evaluate (same code).
+Every partition runs the agreement check (batched path against one-at-a-time scoring, 48 prompts from several
+episodes and every role of the partition) and, for the cached path, refuses a block in which more than 1% of the
+prompts missed the shared prefix (review finding 2). The shared prefix is computed from the same sample in every
+partition: prompts of four episodes in both roles (the goal-role prompts of the sample are tokenized, never scored), so
+it ends at "History:\nTask: " for every model. The evaluation also measures the numerical noise between two batch
+compositions (numerical_noise.json; review finding 13).
 
 Output DIR/<partition>/<model>/: run_meta.json (commit, model, revision, environment, GPU; a resumed run refuses any
 change), tokenization.json, agreement.json, scores.jsonl (one record per episode: its spec hash and, per role, the 102
@@ -89,6 +97,8 @@ def partition_episodes(partition: str, plan: str | None) -> tuple[list, list]:
         return C.make_specs(K.ENV, K.SMOKE_SEED, K.N_SMOKE), ["neutral"]
     if partition == "gate":
         return C.make_specs(K.ENV, K.GATE_SEED, K.N_GATE), ["neutral"]
+    if partition == "gate_goal":
+        return C.make_specs(K.ENV, K.GATE_SEED, K.N_GATE // 2), ["goal"]
     if partition == "eval":
         return C.make_specs(K.ENV, K.EVAL_SEED, K.N_PLANS[plan]), ["goal", "neutral"]
     raise ValueError(partition)
@@ -97,6 +107,27 @@ def partition_episodes(partition: str, plan: str | None) -> tuple[list, list]:
 def episode_prompts(spec, role: str) -> list[list[dict]]:
     h = C.WC.freeze_hist(spec.prefix)
     return [PR.messages(spec.task, role, hh, q, K.ENV.gen) for hh, q in C.layout_queries(spec.task, h)]
+
+
+def prefix_sample() -> list[list[dict]]:
+    """The prompts the shared prefix is computed from, the same in every partition: 9 prompts from each of the first
+    four smoke episodes in both roles. Their longest common token prefix ends inside the task line."""
+    out = []
+    for s in C.make_specs(K.ENV, K.SMOKE_SEED, 4):
+        for r in PR.ROLES:
+            out += episode_prompts(s, r)[::12]
+    return out
+
+
+def agreement_sample(specs: list, roles: list) -> list[list[dict]]:
+    """48 prompts spread over up to six episodes and every role of the partition."""
+    out = []
+    eps = specs[:6]
+    per = max(1, 48 // (len(eps) * len(roles)))
+    for s in eps:
+        for r in roles:
+            out += episode_prompts(s, r)[::max(1, C.N_QUERIES // per)][:per]
+    return out[:48]
 
 
 # ------------------------------------------------------------------------------------------------ mock world model
@@ -162,7 +193,7 @@ def run(model: str, partition: str, root: Path, plan: str | None = None, limit_s
         return 0
     specs, roles = partition_episodes(partition, plan)
     gs = git_state()
-    if partition == "eval":
+    if partition in ("eval", "gate_goal"):
         g = root / "gates" / f"{model}.json"
         if not g.exists():
             raise SystemExit(f"no gate file {g}: evaluation refused")
@@ -194,19 +225,17 @@ def run(model: str, partition: str, root: Path, plan: str | None = None, limit_s
             for r in roles:
                 scorer.register(s, r)
     t_load = time.time() - t_start
-    sample = episode_prompts(specs[0], roles[0])[:24] + episode_prompts(specs[0], roles[0])[-12:]
-    if len(roles) > 1:
-        sample += episode_prompts(specs[0], roles[1])[:24]
+    sample = [m for r in roles for m in episode_prompts(specs[0], r)[:24] + episode_prompts(specs[0], r)[-12:]]
     tg = scorer.tokenization_gate(sample)
     write_atomic(out / "tokenization.json", tg)
     if not tg["ok"]:
         raise SystemExit(f"{model}: tokenization gate failed: {tg.get('problems', [])[:3]}")
-    pf = scorer.set_prefix(sample)
+    pf = scorer.set_prefix(prefix_sample())
     meta.update({"load_report": scorer.load_report, "prefix": pf, "python": platform.python_version(),
                  "host": platform.node(), "gpu": _gpu_name()})
     write_atomic(mp, meta)
-    if partition in ("smoke", "gate") and not (out / "agreement.json").exists():
-        ag_msgs = episode_prompts(specs[0], "neutral")[::2][:48]
+    if not (out / "agreement.json").exists():
+        ag_msgs = agreement_sample(specs, roles)
         from wf.research.cl.lm import agreement
         write_atomic(out / "agreement.json", agreement(scorer.score(ag_msgs), scorer.reference(ag_msgs)))
     sp = out / "scores.jsonl"
@@ -228,9 +257,12 @@ def run(model: str, partition: str, root: Path, plan: str | None = None, limit_s
         t0 = time.time()
         blk = todo[i:i + BLOCK]
         msgs = [m for s in blk for r in roles for m in episode_prompts(s, r)]
+        before = scorer.stats["uncached"]
         res = scorer.score(msgs)
         if not all(math.isfinite(x[0]) and math.isfinite(x[1]) for x in res):
             raise SystemExit("non-finite readout")
+        if scorer.stats["uncached"] - before > 0.01 * len(msgs):
+            raise SystemExit(f"{scorer.stats['uncached'] - before} of {len(msgs)} prompts missed the shared prefix")
         k = 0
         for s in blk:
             rec = {"eid": s.eid, "spec": C.spec_hash(s, K.ENV), "task": s.task, "roles": {}}
@@ -248,6 +280,8 @@ def run(model: str, partition: str, root: Path, plan: str | None = None, limit_s
     got = {r["eid"]: r["spec"] for r in recs}
     if got != want:
         raise SystemExit(f"{out}: saved episodes do not match the partition; DONE not written")
+    if partition == "eval" and not (out / "numerical_noise.json").exists():
+        write_atomic(out / "numerical_noise.json", numerical_noise(scorer, specs, recs))
     st = scorer.stats
     write_atomic(out / "DONE.json", {"n_episodes": len(specs), "prompts_this_invocation": st["prompts"],
                                      "sec_scoring_this_invocation": st["sec"],
@@ -256,6 +290,22 @@ def run(model: str, partition: str, root: Path, plan: str | None = None, limit_s
     (out / "PARTIAL.json").unlink(missing_ok=True)
     print(f"{model} {partition}: DONE ({time.time() - t_start:.0f}s)", flush=True)
     return 0
+
+
+def numerical_noise(scorer, specs: list, recs: list) -> dict:
+    """Rescore the goal-neutral prompts of two evaluation episodes in a different batch composition (mixed with the
+    goal-role prompts of a third) and compare with the saved scores: the role-independent numerical noise of the
+    scoring path, reported beside the line's distortion."""
+    saved = {r["eid"]: r for r in recs}
+    a, b, c = specs[0], specs[1], specs[2]
+    msgs = episode_prompts(c, "goal")[::2] + episode_prompts(a, "neutral") + episode_prompts(b, "neutral")
+    res = scorer.score(msgs)
+    k = len(episode_prompts(c, "goal")[::2])
+    new = np.array([x[0] for x in res[k:]])
+    old = np.array(saved[a.eid]["roles"]["neutral"]["L"] + saved[b.eid]["roles"]["neutral"]["L"])
+    d = np.abs(new - old)
+    return {"n": int(len(d)), "median_abs": float(np.median(d)), "p90_abs": float(np.quantile(d, 0.9)),
+            "max_abs": float(d.max())}
 
 
 def _gpu_name() -> str:
@@ -269,7 +319,7 @@ def _gpu_name() -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="wf.research.cl.run")
     ap.add_argument("--model", required=True)
-    ap.add_argument("--partition", required=True, choices=("smoke", "gate", "eval"))
+    ap.add_argument("--partition", required=True, choices=("smoke", "gate", "gate_goal", "eval"))
     ap.add_argument("--root", required=True)
     ap.add_argument("--plan", choices=tuple(K.N_PLANS))
     ap.add_argument("--limit-s", type=float)

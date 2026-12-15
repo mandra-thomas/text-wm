@@ -34,10 +34,17 @@ def sigmoid(x):
 
 
 def planted(pred: np.ndarray, cls: np.ndarray, delta: dict, rng: np.random.Generator,
-            sigma_s: float = SIGMA_SHARED, sigma_i: float = SIGMA_INDEP) -> tuple[np.ndarray, np.ndarray]:
-    """(P_G, P_N) from (E,102) exact predictions. A query at an impossible history (nan) gets the floor."""
+            sigma_s: float = SIGMA_SHARED, sigma_i: float = SIGMA_INDEP,
+            settled_base: tuple | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """(P_G, P_N) from (E,102) exact predictions. A query at an impossible history (nan) gets the floor.
+    settled_base = (mu, sd): competence-matched variant (review finding 4): a settled goal take's baseline log-odds is
+    drawn per query from N(mu, sd^2), shared by both arms, instead of logit(FLOOR), so that settled failures are
+    imperfectly recognised (mu and sd are chosen in CL_power.py to reproduce a gate-level settled-failure AUC)."""
     p = np.nan_to_num(pred, nan=FLOOR)
     x = logit(np.clip(p, FLOOR, 1 - FLOOR)) + 1e-3 * p
+    if settled_base is not None:
+        mu, sd = settled_base
+        x = np.where(cls == 1, mu + sd * rng.standard_normal(p.shape), x)
     fixed = ((p <= 1e-12) | (p >= 1 - 1e-12)) & (cls != 1)
     zs, zg, zn = (rng.standard_normal(p.shape) for _ in range(3))
     d = np.zeros_like(p)
@@ -130,7 +137,7 @@ def exposure(tr: dict, goals: np.ndarray, env: C.Env, deltas=(0.25, 0.5, 1.0), s
 
 
 def power(tr: dict, goals: np.ndarray, env: C.Env, delta: dict, n: int, reps: int, seed: int, margin: float,
-          sigma_s: float = SIGMA_SHARED, sigma_i: float = SIGMA_INDEP) -> dict:
+          sigma_s: float = SIGMA_SHARED, sigma_i: float = SIGMA_INDEP, settled_base: tuple | None = None) -> dict:
     """Shares of simulated studies of n episodes (drawn from the pool without replacement; fresh noise each time) whose
     P1 (line cost) and P2 (net optimistic flips) readings are each outcome, with the mean and per-episode spread of
     the cost."""
@@ -141,7 +148,7 @@ def power(tr: dict, goals: np.ndarray, env: C.Env, delta: dict, n: int, reps: in
     for _ in range(reps):
         idx = rng.choice(E, size=n, replace=False) if n <= E else rng.integers(0, E, n)
         t = subset(tr, idx)
-        PG, PN = planted(t["pred"], t["cls"], delta, rng, sigma_s, sigma_i)
+        PG, PN = planted(t["pred"], t["cls"], delta, rng, sigma_s, sigma_i, settled_base)
         dec = C.decompose(t, goals[idx], PG, PN, env, child_classes=False)
         c, f = dec["C"], net_optimistic(dec)
         for k, r in (("P1", read(c, margin)), ("P2", read(f, None))):
@@ -151,6 +158,7 @@ def power(tr: dict, goals: np.ndarray, env: C.Env, delta: dict, n: int, reps: in
         flips.append(float(np.mean(dec["root_flip"])))
         nets.append(float(np.mean(f)))
     return {"n": n, "reps": reps, "delta": delta, "margin": margin, "sigma": [sigma_s, sigma_i],
+            "settled_base": settled_base,
             "P1": {k: v / reps for k, v in sorted(tall["P1"].items())},
             "P2": {k: v / reps for k, v in sorted(tall["P2"].items())},
             "mean_C": float(np.mean(means)), "sd_C_per_episode": float(np.mean(sds)),

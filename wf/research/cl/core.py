@@ -26,14 +26,16 @@ set small and identical for every episode:
   * a look's outcome is represented by whether it reports the goal object (by the rules the other object is irrelevant
     to the goal's takes); the hypothetical reply rendered for the world model is "In box b you see a <goal>." or
     "Box b looks empty.";
-  * a check of box b informs only about box b (true by the rules): after it the planner asks again only about the take
-    from b and keeps its root predictions for the other boxes.
+  * a check of box b informs only about box b: after it the planner asks again only about the take from b and keeps
+    its root predictions for the other boxes. This is a planner simplification, not a rule of the house (after a
+    failed take from b, "unlocked" also says the goal is not in b); with exact predictions it loses nothing on the
+    evaluation episodes (CL_power.json, oracle_bayes_gap_max; test on 200 of them).
 Queries per episode and role: 18 at the root, 6 goal takes after each of the 12 look branches, 1 take after each of the
 12 check branches: N_QUERIES = 102, in a fixed layout. At step 2 the planner executes the branch of its plan that
 matches the goal-relevant part of what it observed. A world model's scores for an episode are one array of 102 numbers;
 both planners, every cost setting, the exact policy evaluation and the decomposition read that array and nothing else.
 Costs belong to the objective, not to the world model, so one set of scores serves every cost setting (the margin
-spectrum, design section 5.4).
+spectrum, design section 2).
 
 The threshold planner (secondary) commits at the root when its best take probability reaches TAU_ROOT, otherwise looks
 into W8's next box; at step 2 it acts like the VOI plan's branch.
@@ -81,11 +83,12 @@ EXPOSURE_POLICIES = ("uniform", "searcher")
 
 @dataclass(frozen=True)
 class Env:
-    gen: str = "CL9"
-    L0: int = 6
-    exposure: str = "searcher"
-    c_fail: float = 1.0
-    c_info: float = 0.05
+    """No defaults: the study's environment is config.ENV; other cost settings are dataclasses.replace(config.ENV, ...)."""
+    gen: str
+    L0: int
+    exposure: str
+    c_fail: float
+    c_info: float
 
     def params(self) -> PL.Params:
         """W8's episode-state parameters (H = 2, K = 1; tau unused here)."""
@@ -532,7 +535,7 @@ def decompose(tr: dict, goals: np.ndarray, PG: np.ndarray, PN: np.ndarray, env: 
 
 def hybrid(PG: np.ndarray, PN: np.ndarray, cls: np.ndarray, classes: tuple) -> np.ndarray:
     """The goal-conditioned arm's predictions on queries of the named classes, the neutral arm's elsewhere (route
-    attribution, design section 5.3). cls (E,102)."""
+    attribution, design section 5.4). cls (E,102)."""
     return np.where(np.isin(cls, classes), PG, PN)
 
 
@@ -561,3 +564,63 @@ def realise(spec, P: np.ndarray, env: Env, planner: str = "voi") -> dict:
         return {"ret": -env.c_info, "success": 0, "actions": [a, ("quit",)]}
     o2 = WC.apply(st, ("take", spec.task, d))
     return {"ret": -env.c_info + (1.0 if o2 else -env.c_fail), "success": int(bool(o2)), "actions": [a, ("take", d)]}
+
+
+# ------------------------------------------------------------------------------------------------ symmetrised parts
+
+MIRROR = {"settled_take": "settled_take_rev", "settled_take_rev": "settled_take",
+          "commit_vs_gather": "gather_vs_commit", "gather_vs_commit": "commit_vs_gather",
+          "commit_vs_quit": "quit_vs_commit", "quit_vs_commit": "commit_vs_quit",
+          "gather_vs_quit": "quit_vs_gather", "quit_vs_gather": "gather_vs_quit",
+          "wrong_box": "wrong_box", "other_gather": "other_gather"}
+
+
+def class_contributions(dec: dict) -> dict:
+    """Per episode, for each flip class: (root contribution A_root * 1[class], child contribution sum r A 1[class],
+    root indicator, reach-weighted child count)."""
+    E = len(dec["C"])
+    out = {k: np.zeros((4, E)) for k in FLIP_CLASSES}
+    for e in range(E):
+        c = dec["root_cls"][e]
+        if c is not None:
+            out[c][0, e] += dec["A_root"][e]
+            out[c][2, e] += 1.0
+        for j, ck in enumerate(dec["child_cls"][e]):
+            if ck is not None:
+                out[ck][1, e] += dec["reach_G"][e, j] * dec["A_child"][e, j]
+                out[ck][3, e] += dec["reach_G"][e, j]
+    return out
+
+
+def decompose_sym(tr: dict, goals: np.ndarray, PG: np.ndarray, PN: np.ndarray, env: Env) -> dict:
+    """The decomposition symmetrised over the two arms (review finding 1). A component computed with the goal arm as
+    the visiting arm is biased under no distortion, because each arm reaches a branch partly because its own noisy
+    predictions favoured it (winner's curse). With dec the decomposition and rev the one with the arms swapped
+    (C_rev = -C), the symmetrised parts
+
+        root = (A_root - A_root_rev) / 2,   child = (child_term - child_term_rev) / 2,
+        class k: (contribution_k(dec) - contribution_mirror(k)(rev)) / 2,
+
+    still sum exactly to C. Swapping the arms changes the sign of root, child and D_sym = (D - D_rev) / 2, and maps
+    class k onto minus its mirror class; so under exchangeable arms (no distortion) root, child, D_sym and every PAIR
+    (a class plus its mirror: commit-versus-gather disagreements in either direction, and so on) have mean zero
+    (test). Route readings are therefore made per pair, with the direction given by the rates."""
+    dec = decompose(tr, goals, PG, PN, env)
+    rev = decompose(tr, goals, PN, PG, env)
+    cd, cr = class_contributions(dec), class_contributions(rev)
+    cls = {}
+    for k in FLIP_CLASSES:
+        mk = MIRROR[k]
+        cls[k] = {"root": 0.5 * (cd[k][0] - cr[mk][0]), "child": 0.5 * (cd[k][1] - cr[mk][1]),
+                  "root_rate": 0.5 * (cd[k][2] + cr[mk][2]), "child_rate": 0.5 * (cd[k][3] + cr[mk][3])}
+    pairs = {}
+    for name, ks in PAIRS.items():
+        pairs[name] = {"root": sum(cls[k]["root"] for k in ks), "child": sum(cls[k]["child"] for k in ks)}
+    return {"dec": dec, "rev": rev, "C": dec["C"], "root": 0.5 * (dec["A_root"] - rev["A_root"]),
+            "child": 0.5 * (dec["child_term"] - rev["child_term"]), "classes": cls, "pairs": pairs,
+            "D_sym": 0.5 * (dec["D_root"] - rev["D_root"])}
+
+
+PAIRS = {"settled_take": ("settled_take", "settled_take_rev"), "commit_gather": ("commit_vs_gather", "gather_vs_commit"),
+         "commit_quit": ("commit_vs_quit", "quit_vs_commit"), "gather_quit": ("gather_vs_quit", "quit_vs_gather"),
+         "wrong_box": ("wrong_box",), "other_gather": ("other_gather",)}

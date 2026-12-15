@@ -6,20 +6,28 @@ per competent model, on the evaluation episodes.
 Inputs: DIR/gates/<model>.json (maps and gate) and DIR/eval/<model>/ (DONE.json, scores.jsonl) for every model of the
 plan; the exact quantities are recomputed here from the episode seeds. Outputs: metrics.json, report.md, SHA256SUMS.
 
-Primary readings per competent model (Holm across the competent models within each family):
+Primary readings per model (Holm across the plan's family: every model whose gate file says evaluate; a member
+without finished evaluation scores counts with p = 1 and makes the analysis PROVISIONAL unless it is declared lost in
+DIR/lost_<plan>.json after its one resubmission; the analysis of record is the first non-provisional one):
   P1  line cost C = V_N - V_G of the VOI planner, exact expected return, primary cost setting: 'positive' (cost),
-      'negative' (benefit), 'no difference' (90% interval inside +-MARGIN) or 'not determined';
-  P2  net optimistic root flips (goal-conditioned commits where neutral does not, minus the mirror image): 'positive',
-      'negative' or 'not determined'.
-Pre-specified decomposition (P3, estimates with intervals, no test): the identity C = A_root + child term; root and
-child flips by class with their regret contributions; the decision-unit distortion D against the planner's margin m at
-the root; the query-level distortion on the visited states (raw and calibrated) by query class; the route attribution
-by hybrid predictors (each class's distortion alone, and all but it). Secondary: margin spectrum, threshold planner,
-raw scores (no calibration map), realised returns with common random numbers, regret against the oracle.
+      'negative' (benefit), 'no difference' (90% interval inside +-MARGIN, or no episode's value changed at all) or
+      'not determined';
+  P2  net commit optimism at the handover state (goal-conditioned commits where neutral does not, minus the mirror
+      image): 'positive', 'negative' or 'not determined'.
+Pre-specified decomposition (P3, estimates with intervals, no test), every part symmetrised over the two arms so that
+it has mean zero with no distortion (core.decompose_sym; review finding 1): root and later-decision parts of C; flip
+pairs (a class and its mirror) with their contributions and directional rates; the symmetrised decision-unit distortion
+at the handover state; the query-level distortion at the handover state and, half each, on the branches each arm
+reaches; the route attribution by hybrid predictors. Secondary: C under role-specific calibration maps (the cost that
+survives recalibrating the goal role on its own gate-fit scores; review finding 3), margin spectrum, threshold planner,
+raw scores, realised returns with common random numbers, regret against the oracle, and the numerical noise between
+two batch compositions beside the distortion. A model whose evaluation-path agreement check fails is reported as not
+assessable and enters the Holm family with p = 1.
 """
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import hashlib
 import json
 import sys
@@ -59,8 +67,10 @@ def holm(ps: dict) -> dict:
 
 
 def reading(b: dict, p_holm: float, margin: float | None) -> str:
+    """Zero spread: 'no difference' for P1 when the mean is 0 (no episode's value changed; review finding 12), else
+    'not determined'."""
     if not b["sd"] > 0:
-        return "not determined"
+        return "no difference" if (margin is not None and b["mean"] == 0.0) else "not determined"
     if p_holm < K.ALPHA and b["ci95"][0] > 0:
         return "positive"
     if p_holm < K.ALPHA and b["ci95"][1] < 0:
@@ -78,29 +88,36 @@ def _logit(p):
     return np.log(p) - np.log1p(-p)
 
 
-def visited_distortion(LG, LN, PG, PN, tr, dec, goals) -> dict:
-    """Query-level distortion on the visited states (design 5.1): at the root (visited by both arms) and on the plan
-    branches the goal-conditioned arm reaches (weighted by the true reach probability), by query class; raw (L_G - L_N,
-    nats) and calibrated (planner scale, log-odds)."""
-    raw, cal = LG - LN, _logit(PG) - _logit(PN)
-    cls = tr["cls"]
-    E = LG.shape[0]
+def _branch_weights(reach: np.ndarray, goals: np.ndarray) -> np.ndarray:
+    """(E,102) weights of the branch queries by the true probability of reaching each branch (reach (E,36))."""
+    E = reach.shape[0]
     w = np.zeros((E, C.N_QUERIES))
-    w[:, :18] = 1.0                                          # root queries
-    R_ = dec["reach_G"]                                      # (E,36) true children
     for e in range(E):
         seen = C._GOAL_SEEN[int(goals[e])]
         for b in range(C.NB):
             for j in range(4):
                 br = 0 if seen[j] else 1
-                w[e, 18 + 12 * b + 6 * br: 18 + 12 * b + 6 * br + 6] += R_[e, 4 * b + j]
+                w[e, 18 + 12 * b + 6 * br: 18 + 12 * b + 6 * br + 6] += reach[e, 4 * b + j]
             for lk in range(2):
-                w[e, 90 + 2 * b + lk] += R_[e, 24 + 2 * b + lk]
+                w[e, 90 + 2 * b + lk] += reach[e, 24 + 2 * b + lk]
+    return w
+
+
+def visited_distortion(LG, LN, PG, PN, tr, sym, goals) -> dict:
+    """Query-level distortion on the visited states (design 5.1), by query class; raw (L_G - L_N, nats) and calibrated
+    (planner scale, log-odds). 'root': the handover state, visited by both arms (primary). 'branches': the plan
+    branches each arm reaches, half weight each (a branch reached by one arm alone is selected on that arm's own
+    predictions; review finding 1)."""
+    raw, cal = LG - LN, _logit(PG) - _logit(PN)
+    cls = tr["cls"]
+    E = LG.shape[0]
+    wr = np.zeros((E, C.N_QUERIES))
+    wr[:, :18] = 1.0
+    wb = 0.5 * (_branch_weights(sym["dec"]["reach_G"], goals) + _branch_weights(sym["rev"]["reach_G"], goals))
     out = {}
-    for where, mask in (("root", np.arange(C.N_QUERIES) < 18), ("branches_reached_by_G", np.arange(C.N_QUERIES) >= 18)):
+    for where, w in (("root", wr), ("branches", wb)):
         for k, name in enumerate(C.CLASS_NAMES):
-            m = (cls == k) & mask[None, :] & (w > 0)
-            ww = np.where(m, w, 0.0)
+            ww = np.where(cls == k, w, 0.0)
             tot = ww.sum()
             out[f"{where}/{name}"] = {"weight": float(tot),
                                       "raw_mean": float((ww * raw).sum() / tot) if tot > 0 else None,
@@ -108,33 +125,47 @@ def visited_distortion(LG, LN, PG, PN, tr, dec, goals) -> dict:
     return out
 
 
-def flip_tables(dec: dict) -> dict:
-    """Root flips and child flips by class: share of episodes (root) or reach-weighted count per episode (children),
-    mean regret, and contribution to the mean line cost."""
-    E = len(dec["C"])
-    out = {"root": {}, "children": {}}
-    for k in C.FLIP_CLASSES:
-        m = np.array([c == k for c in dec["root_cls"]])
-        out["root"][k] = {"share": float(m.mean()), "mean_regret": float(dec["A_root"][m].mean()) if m.any() else None,
-                          "contribution": float((dec["A_root"] * m).sum() / E)}
-        cnt, con = 0.0, 0.0
-        for e, row in enumerate(dec["child_cls"]):
-            for j, ck in enumerate(row):
-                if ck == k:
-                    cnt += dec["reach_G"][e, j]
-                    con += dec["reach_G"][e, j] * dec["A_child"][e, j]
-        out["children"][k] = {"reach_weighted_per_episode": cnt / E, "contribution": con / E}
+def pair_tables(sym: dict, idx: np.ndarray) -> dict:
+    """Per flip pair: symmetrised contributions to C (handover and later decisions, with intervals) and the
+    directional rates (how often the goal-conditioned arm is on each side of the disagreement)."""
+    out = {}
+    for name, ks in C.PAIRS.items():
+        pr = sym["pairs"][name]
+        out[name] = {"root": boot(pr["root"], idx), "child": boot(pr["child"], idx),
+                     "total": boot(pr["root"] + pr["child"], idx),
+                     "rates": {k: {"root": float(sym["classes"][k]["root_rate"].mean()),
+                                   "child": float(sym["classes"][k]["child_rate"].mean())} for k in ks}}
     return out
 
 
-def root_margin_table(dec: dict) -> dict:
-    """Decision layer at the root: the planner's margin m under the neutral predictions and the decision-unit
-    distortion D (root flips exactly when D > m)."""
+def root_margin_table(sym: dict, idx: np.ndarray) -> dict:
+    """Decision layer at the handover state. m: the neutral arm's margin to the goal arm's best alternative; D: the
+    distortion projected on that decision; the arms flip exactly when D > m (an identity: D - m = Q_G(a') - Q_G(a_N),
+    reported as a description of how far decisions were from switching, not as a test). D itself is selected on the
+    goal arm's noise; the symmetrised D_sym = (D - D_rev) / 2 has mean zero with no distortion and is the reported
+    distortion-in-decision-units."""
+    dec = sym["dec"]
     D, m, f = dec["D_root"], dec["margin_root"], dec["root_flip"]
     q = lambda x: {str(a): float(np.quantile(x, a)) for a in (0.1, 0.5, 0.9)} if len(x) else None  # noqa: E731
-    return {"flip_rate": float(f.mean()), "D_gt_m_rate": float(np.mean(D > m + C.TIE)),
-            "D_quantiles": q(D), "m_quantiles": q(m), "D_over_m_nonflip": q(D[~f] / np.maximum(m[~f], 1e-9)),
-            "mean_D": float(D.mean()), "mean_D_flips": float(D[f].mean()) if f.any() else None}
+    return {"flip_rate": float(f.mean()), "flip_rate_rev": float(sym["rev"]["root_flip"].mean()),
+            "D_sym": boot(sym["D_sym"], idx), "m_quantiles": q(m), "D_quantiles_descriptive": q(D),
+            "D_over_m_nonflip_descriptive": q(D[~f] / np.maximum(m[~f], 1e-9))}
+
+
+def role_maps(root: Path, model: str, base_maps: dict) -> dict | None:
+    """Goal-role calibration maps fitted on the goal role's scores of the gate-fit episodes (partition gate_goal), or
+    None if those scores are absent (review finding 3)."""
+    d = root / "gate_goal" / model
+    if not (d / "DONE.json").exists():
+        return None
+    specs, _ = R.partition_episodes("gate_goal", None)
+    recs = sorted(R.read_jsonl(d / "scores.jsonl"), key=lambda r: r["eid"])
+    if [r["spec"] for r in recs] != [C.spec_hash(s, K.ENV) for s in specs]:
+        raise SystemExit(f"{model}: gate_goal scores do not match the gate-fit episodes")
+    L = np.array([r["roles"]["goal"]["L"] for r in recs])
+    p = np.stack([C.truth(s, K.ENV.gen).pred for s in specs])
+    km = GT.kind_mask()
+    return {k: GT.fit_map(L[:, km[k]].ravel(), p[:, km[k]].ravel()) for k in GT.KINDS}
 
 
 def analyse_model(model: str, root: Path, plan: str, specs, tr, goals, idx) -> dict:
@@ -148,20 +179,24 @@ def analyse_model(model: str, root: Path, plan: str, specs, tr, goals, idx) -> d
     massN = np.array([r["roles"]["neutral"]["mass"] for r in recs])
     PG, PN = GT.apply_maps(LG, g["maps"]), GT.apply_maps(LN, g["maps"])
     env = K.ENV
-    dec = C.decompose(tr, goals, PG, PN, env)
-    dec_rev = C.decompose(tr, goals, PN, PG, env)
+    sym = C.decompose_sym(tr, goals, PG, PN, env)
+    dec = sym["dec"]
     net = S.net_optimistic(dec)
     VO = C.evaluate(tr, C.oracle_plan(tr, env), goals, env)
     out = {"gate": {k: g[k] for k in ("failed", "maps")}, "n": len(goals),
-           "identity_max_error": float(np.abs(dec["C"] - dec["A_root"] - dec["child_term"]).max()),
+           "identity_max_error": float(max(np.abs(dec["C"] - dec["A_root"] - dec["child_term"]).max(),
+                                           np.abs(sym["C"] - sym["root"] - sym["child"]).max())),
            "V_O": boot(VO, idx), "V_G": boot(dec["V_G"], idx), "V_N": boot(dec["V_N"], idx),
            "regret_G": boot(VO - dec["V_G"], idx), "regret_N": boot(VO - dec["V_N"], idx),
            "C": boot(dec["C"], idx), "net_optimistic_root": boot(net, idx),
-           "A_root": boot(dec["A_root"], idx), "child_term": boot(dec["child_term"], idx),
-           "net_optimistic_children_sym": boot(S.net_optimistic_children_sym(dec, dec_rev), idx),
-           "flips": flip_tables(dec), "root_margin": root_margin_table(dec),
-           "distortion": visited_distortion(LG, LN, PG, PN, tr, dec, goals),
+           "root_part": boot(sym["root"], idx), "later_part": boot(sym["child"], idx),
+           "goal_view_unsymmetrised": {"A_root": boot(dec["A_root"], idx), "child_term": boot(dec["child_term"], idx)},
+           "net_optimistic_children_sym": boot(S.net_optimistic_children_sym(dec, sym["rev"]), idx),
+           "pairs": pair_tables(sym, idx), "root_margin": root_margin_table(sym, idx),
+           "distortion": visited_distortion(LG, LN, PG, PN, tr, sym, goals),
            "mass_median": {"goal": float(np.median(massG)), "neutral": float(np.median(massN))}}
+    nn = root / "eval" / model / "numerical_noise.json"
+    out["numerical_noise"] = json.loads(nn.read_text()) if nn.exists() else None
     hyb = {}
     for k in range(4):
         only = C.hybrid(PG, PN, tr["cls"], (k,))
@@ -170,11 +205,18 @@ def analyse_model(model: str, root: Path, plan: str, specs, tr, goals, idx) -> d
                                  "all_but": boot(dec["V_N"] - C.decompose(tr, goals, allbut, PN, env, False)["V_G"],
                                                  idx)}
     out["route_attribution"] = hyb
+    gm = role_maps(root, model, g["maps"])
+    if gm is not None:
+        PGr = GT.apply_maps(LG, gm)
+        out["role_specific_maps"] = {"maps_goal": gm, "C": boot(C.decompose(tr, goals, PGr, PN, env, False)["C"], idx)}
+    else:
+        out["role_specific_maps"] = None
     spec_tab = {}
     for cf, ci in K.SPECTRUM:
-        e = C.Env(gen=env.gen, L0=env.L0, exposure=env.exposure, c_fail=cf, c_info=ci)
+        e = dataclasses.replace(env, c_fail=cf, c_info=ci)
         d = C.decompose(tr, goals, PG, PN, e, False)
-        spec_tab[f"c_fail={cf},c_info={ci}"] = {"C": boot(d["C"], idx), "net_optimistic_root": boot(S.net_optimistic(d), idx),
+        spec_tab[f"c_fail={cf},c_info={ci}"] = {"C": boot(d["C"], idx),
+                                                "net_optimistic_root": boot(S.net_optimistic(d), idx),
                                                 "root_flip_rate": float(d["root_flip"].mean()),
                                                 "V_O": float(C.evaluate(tr, C.oracle_plan(tr, e), goals, e).mean())}
     out["margin_spectrum"] = spec_tab
@@ -194,64 +236,71 @@ def analyse_model(model: str, root: Path, plan: str, specs, tr, goals, idx) -> d
 
 
 def dominant_route(m: dict) -> str:
-    """Pre-specified route sentence when P1 is positive: the root or child flip class with the largest positive
-    contribution and its share of C, and the query class whose distortion alone costs most."""
+    """Pre-specified route sentence when P1 is positive: the flip pair with the largest symmetrised contribution and its
+    share of C (with the goal arm's direction in that pair), and the query class whose distortion alone costs most."""
     c = m["C"]["mean"]
-    best = max(((v["contribution"], f"root {k}") for k, v in m["flips"]["root"].items()),
-               default=(0.0, "none"))
-    bestc = max(((v["contribution"], f"child {k}") for k, v in m["flips"]["children"].items()), default=(0.0, "none"))
-    top = max(best, bestc)
+    if not c > 0:
+        return "no cost to attribute"
+    name, v = max(m["pairs"].items(), key=lambda kv: kv[1]["total"]["mean"])
+    rates = ", ".join(f"{k} {r['root']:.3f}" for k, r in v["rates"].items())
     hy = max(m["route_attribution"].items(), key=lambda kv: kv[1]["alone"]["mean"])
-    return (f"largest flip contribution {top[1]} ({top[0] / c:.0%} of C); query class whose distortion alone costs most: "
-            f"{hy[0]} ({hy[1]['alone']['mean']:+.4f})") if c > 0 else "no cost to attribute"
+    return (f"largest flip pair {name} ({v['total']['mean'] / c:.0%} of C; handover rates {rates}); query class whose "
+            f"distortion alone costs most: {hy[0]} ({hy[1]['alone']['mean']:+.4f})")
 
 
 # ------------------------------------------------------------------------------------------------ report
 
 
-def fmt(b: dict, scale: float = 1.0) -> str:
+def fmt(b: dict | None, scale: float = 1.0) -> str:
+    if b is None:
+        return "-"
     return f"{b['mean'] * scale:+.4f} (95% {b['ci95'][0] * scale:+.4f} to {b['ci95'][1] * scale:+.4f})"
 
 
 def report(metrics: dict) -> str:
-    L = [f"# CL analysis, plan {metrics['plan']}", "",
-         f"Episodes: {metrics['n']} (seed {K.EVAL_SEED}); environment {metrics['env']}; margin {K.MARGIN}.", "",
+    L = [f"# CL analysis, plan {metrics['plan']}" + (" (PROVISIONAL)" if metrics["provisional"] else ""), "",
+         f"Episodes: {metrics['n']} (seed {K.EVAL_SEED}); environment {metrics['env']}; margin {K.MARGIN}. Holm family: "
+         f"{metrics['family']}; lost: {metrics['lost']}; missing: {metrics['missing']}.", "",
          "## Competence gate (goal-neutral role, held-out gate episodes)", "",
          "| Model | Evaluate | Failed criteria |", "|---|---|---|"]
     for mname, g in metrics["gates"].items():
         L.append(f"| {mname} | {g.get('evaluate')} | {', '.join(g.get('failed', [])) or '-'} |")
-    L += ["", "## Primary readings", "", "| Model | P1 line cost (return units) | P1 reading | P2 net optimistic root "
-          "flips | P2 reading | Route |", "|---|---|---|---|---|---|"]
-    for mname, m in metrics["models"].items():
-        L.append(f"| {mname} | {fmt(m['C'])} | {m['P1']} | {fmt(m['net_optimistic_root'])} | {m['P2']} | "
+    L += ["", "## Primary readings", "", "| Model | P1 line cost (return units) | P1 reading | P2 net commit optimism "
+          "| P2 reading | Route |", "|---|---|---|---|---|---|"]
+    for mname, r in metrics["readings"].items():
+        m = metrics["models"].get(mname)
+        if m is None:
+            L.append(f"| {mname} | - | {r['P1']} | - | {r['P2']} | - |")
+            continue
+        L.append(f"| {mname} | {fmt(m['C'])} | {r['P1']} | {fmt(m['net_optimistic_root'])} | {r['P2']} | "
                  f"{m['route']} |")
     for mname, m in metrics["models"].items():
+        rs = m["role_specific_maps"]
         L += ["", f"## {mname}: the chain from distortion to outcome", "",
               f"Values: oracle {fmt(m['V_O'])}, goal-conditioned {fmt(m['V_G'])}, goal-neutral {fmt(m['V_N'])}.",
-              f"Identity check (C = A_root + child term), max error {m['identity_max_error']:.1e}; A_root "
-              f"{fmt(m['A_root'])}, child term {fmt(m['child_term'])}.", "",
-              "Distortion on visited states (mean goal minus neutral; raw nats, calibrated log-odds):", "",
+              f"C = handover part {fmt(m['root_part'])} + later-decision part {fmt(m['later_part'])} (symmetrised; "
+              f"identity error {m['identity_max_error']:.1e}).",
+              f"C under role-specific calibration maps: {fmt(rs['C']) if rs else 'not available'}.",
+              f"Numerical noise between batch compositions: {m['numerical_noise']}.", "",
+              "Distortion (mean goal minus neutral; raw nats, calibrated log-odds):", "",
               "| Where / class | weight | raw | calibrated |", "|---|---|---|---|"]
         for k, v in m["distortion"].items():
             r = "-" if v["raw_mean"] is None else f"{v['raw_mean']:+.3f}"
             c = "-" if v["cal_mean"] is None else f"{v['cal_mean']:+.3f}"
             L.append(f"| {k} | {v['weight']:.1f} | {r} | {c} |")
         rm = m["root_margin"]
-        L += ["", f"Decision layer at the root: flip rate {rm['flip_rate']:.3f} (D > m: {rm['D_gt_m_rate']:.3f}); "
-              f"D quantiles {rm['D_quantiles']}; margin quantiles {rm['m_quantiles']}.", "",
-              "| Flip class | root share | root mean regret | root contribution | child reach-weighted | child "
-              "contribution |", "|---|---|---|---|---|---|"]
-        for k in C.FLIP_CLASSES:
-            r, ch = m["flips"]["root"][k], m["flips"]["children"][k]
-            mr = "-" if r["mean_regret"] is None else f"{r['mean_regret']:+.3f}"
-            L.append(f"| {k} | {r['share']:.3f} | {mr} | {r['contribution']:+.4f} | "
-                     f"{ch['reach_weighted_per_episode']:.3f} | {ch['contribution']:+.4f} |")
+        L += ["", f"Decision layer at the handover state: flip rate {rm['flip_rate']:.3f}; symmetrised decision-unit "
+              f"distortion D_sym {fmt(rm['D_sym'])}; neutral margins {rm['m_quantiles']}.", "",
+              "| Flip pair | handover part | later part | total | goal-arm side rates (handover) |", "|---|---|---|---|---|"]
+        for k, v in m["pairs"].items():
+            rates = "; ".join(f"{a} {b['root']:.3f}" for a, b in v["rates"].items())
+            L.append(f"| {k} | {fmt(v['root'])} | {fmt(v['child'])} | {fmt(v['total'])} | {rates} |")
         L += ["", "Route attribution (line cost when only this class carries the goal arm's predictions; and all but "
               "it):", "", "| Query class | alone | all but |", "|---|---|---|"]
         for k, v in m["route_attribution"].items():
             L.append(f"| {k} | {fmt(v['alone'])} | {fmt(v['all_but'])} |")
-        L += ["", "Margin spectrum (same scores, other cost settings):", "", "| Setting | C | net optimistic | root "
-              "flips | oracle value |", "|---|---|---|---|---|"]
+        L += ["", "Margin spectrum (same scores, other cost settings):", "", "| Setting | C | net commit optimism | "
+              "handover flips | oracle value |", "|---|---|---|---|---|"]
         for k, v in m["margin_spectrum"].items():
             L.append(f"| {k} | {fmt(v['C'])} | {fmt(v['net_optimistic_root'])} | {v['root_flip_rate']:.3f} | "
                      f"{v['V_O']:.3f} |")
@@ -260,6 +309,14 @@ def report(metrics: dict) -> str:
               f"{fmt(m['realised']['success_N_minus_G'])}, {m['realised']['episodes_differing']} episodes differ; "
               f"answer mass medians {m['mass_median']}."]
     return "\n".join(L) + "\n"
+
+
+def agreement_ok(d: Path) -> bool:
+    a = d / "agreement.json"
+    if not a.exists():
+        return False
+    v = json.loads(a.read_text())
+    return v["spearman"] >= K.AGREEMENT["spearman_min"] and v["median_abs"] <= K.AGREEMENT["median_abs_max"]
 
 
 def main(argv=None) -> int:
@@ -271,7 +328,9 @@ def main(argv=None) -> int:
     root, out = Path(a.root), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     real = not ("mock" in str(root) or "pytest" in str(root))
-    gates, ready = {}, []
+    lost_p = root / f"lost_{a.plan}.json"
+    lost = json.loads(lost_p.read_text())["models"] if lost_p.exists() else []
+    gates, family, ready, missing, unassessable = {}, [], [], [], []
     for mname in K.ROSTER_PLANS[a.plan]:
         gp = root / "gates" / f"{mname}.json"
         if not gp.exists():
@@ -281,37 +340,51 @@ def main(argv=None) -> int:
         if real and g.get("mock"):
             raise SystemExit(f"{mname}: mock gate in a real root")
         gates[mname] = {"evaluate": g["evaluate"], "failed": g["failed"],
-                        "criteria": {k: v.get("value") for k, v in g["criteria"].items()}}
-        if g["evaluate"]:
-            d = root / "eval" / mname
-            if (d / "DONE.json").exists():
-                meta = json.loads((d / "run_meta.json").read_text())
-                if real and meta.get("mock"):
-                    raise SystemExit(f"{mname}: mock scores in a real root")
-                if meta["code_hash"] != R.code_hash() or meta["plan"] != a.plan:
-                    raise SystemExit(f"{mname}: evaluation scores from other code or another plan")
-                ready.append(mname)
-            else:
-                gates[mname]["failed"] = ["evaluation not finished"]
+                        "criteria": {k: v.get("value") for k, v in g["criteria"].items()},
+                        "auc_ci95": g.get("auc_ci95")}
+        if not g["evaluate"]:
+            continue
+        family.append(mname)                       # the Holm family: every model the gate sends to evaluation
+        d = root / "eval" / mname
+        if not (d / "DONE.json").exists():
+            missing.append(mname)
+            continue
+        meta = json.loads((d / "run_meta.json").read_text())
+        if real and meta.get("mock"):
+            raise SystemExit(f"{mname}: mock scores in a real root")
+        if meta["code_hash"] != R.code_hash() or meta["plan"] != a.plan:
+            raise SystemExit(f"{mname}: evaluation scores from other code or another plan")
+        if not agreement_ok(d):
+            unassessable.append(mname)
+            continue
+        ready.append(mname)
     specs, _ = R.partition_episodes("eval", a.plan)
     tr = C.stack_truth([C.truth(s, K.ENV.gen) for s in specs])
     goals = np.array([s.task for s in specs])
     idx = np.random.default_rng(K.BOOT_SEED).integers(0, len(specs), (K.BOOT, len(specs)))
     models = {m: analyse_model(m, root, a.plan, specs, tr, goals, idx) for m in ready}
+    readings = {m: {} for m in family}
     for fam, key, margin in (("P1", "C", K.MARGIN), ("P2", "net_optimistic_root", None)):
-        ph = holm({m: models[m][key]["p"] for m in models})
-        for m in models:
-            models[m][f"{fam}_p_holm"] = ph[m]
-            models[m][fam] = reading(models[m][key], ph[m], margin)
+        ph = holm({m: (models[m][key]["p"] if m in models else 1.0) for m in family})
+        for m in family:
+            if m in models:
+                readings[m][fam] = reading(models[m][key], ph[m], margin)
+                readings[m][f"{fam}_p_holm"] = ph[m]
+            else:
+                readings[m][fam] = "not assessable (agreement)" if m in unassessable else \
+                    ("lost" if m in lost else "missing")
+                readings[m][f"{fam}_p_holm"] = 1.0
     for m in models:
-        models[m]["route"] = dominant_route(models[m]) if models[m]["P1"] == "positive" else "-"
+        models[m]["route"] = dominant_route(models[m]) if readings[m]["P1"] == "positive" else "-"
+    provisional = any(m not in lost for m in missing)
     metrics = {"plan": a.plan, "n": len(specs), "env": K.ENV.__dict__, "gates": gates, "models": models,
-               "code_hash": R.code_hash(), "competent": ready}
+               "readings": readings, "family": family, "missing": missing, "lost": lost,
+               "unassessable": unassessable, "provisional": provisional, "code_hash": R.code_hash()}
     (out / "metrics.json").write_text(json.dumps(metrics, indent=1, sort_keys=True, default=float) + "\n")
     (out / "report.md").write_text(report(metrics))
     sums = "".join(f"{hashlib.sha256((out / f).read_bytes()).hexdigest()}  {f}\n" for f in ("metrics.json", "report.md"))
     (out / "SHA256SUMS").write_text(sums)
-    print(f"analysis written to {out}; competent models: {ready}", flush=True)
+    print(f"analysis written to {out}; family {family}; analysed {ready}; provisional={provisional}", flush=True)
     return 0
 
 

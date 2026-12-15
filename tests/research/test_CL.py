@@ -2,6 +2,7 @@
 classes, prompts, the gate's statistics, and the whole pipeline on a mock world model. CPU only, under 2 minutes."""
 from __future__ import annotations
 
+import dataclasses
 import json
 
 import numpy as np
@@ -33,9 +34,53 @@ def test_oracle_plan_is_bayes_optimal(small, cf, ci):
     """With exact predictions the plan (goal-relevant look branches, checks informing only their box) loses nothing
     against the Bayes-optimal policy that sees every observation in full."""
     _, tr, goals = small
-    env = C.Env(c_fail=cf, c_info=ci)
+    env = dataclasses.replace(K.ENV, c_fail=cf, c_info=ci)
     v = C.evaluate(tr, C.oracle_plan(tr, env), goals, env)
     assert np.allclose(v, _bayes_opt(tr, goals, env), atol=1e-9)
+
+
+def test_oracle_plan_bayes_optimal_on_evaluation_episodes():
+    """The check-branch convention is a planner simplification (review finding 7); on the first 200 evaluation episodes
+    it loses nothing at any cost setting of the spectrum (CL_power.json records the same for all 800)."""
+    _, tr, goals = S.pool(K.ENV, K.EVAL_SEED, 200)
+    for cf, ci in K.SPECTRUM:
+        env = dataclasses.replace(K.ENV, c_fail=cf, c_info=ci)
+        v = C.evaluate(tr, C.oracle_plan(tr, env), goals, env)
+        assert np.allclose(v, _bayes_opt(tr, goals, env), atol=1e-9)
+
+
+def test_symmetrised_parts_are_antisymmetric(small):
+    """decompose_sym: parts sum to C, and swapping the arms negates root, child and D_sym and every flip pair, so with
+    exchangeable arms (no distortion) each has mean zero (review finding 1)."""
+    _, tr, goals = small
+    rng = np.random.default_rng(9)
+    PG, PN = S.planted(tr["pred"], tr["cls"], {"take_live": 0.3, "take_settled": 0.8, "see": 0.2}, rng)
+    a = C.decompose_sym(tr, goals, PG, PN, K.ENV)
+    b = C.decompose_sym(tr, goals, PN, PG, K.ENV)
+    assert np.allclose(a["root"] + a["child"], a["C"], atol=1e-12)
+    assert np.allclose(sum(v["root"] + v["child"] for v in a["pairs"].values()), a["C"], atol=1e-12)
+    for k in ("root", "child", "D_sym", "C"):
+        assert np.allclose(a[k], -b[k], atol=1e-12), k
+    for name in C.PAIRS:
+        assert np.allclose(a["pairs"][name]["root"] + a["pairs"][name]["child"],
+                           -(b["pairs"][name]["root"] + b["pairs"][name]["child"]), atol=1e-12), name
+
+
+def test_prefix_sample_is_shared_by_every_partition():
+    """The shared prefix comes from one fixed sample with both roles, so the common text of its user turns stops in the
+    task line and every prompt of every partition starts with it (review finding 2)."""
+    import os
+
+    from wf.research.cl import run as R
+    texts = [m[1]["content"] for m in R.prefix_sample()]
+    common = os.path.commonprefix(texts)
+    assert common == "History:\nTask: "
+    for part, plan in (("gate", None), ("eval", "minimal")):
+        specs, roles = R.partition_episodes(part, plan)
+        for s in specs[5:7]:
+            for r in roles:
+                for m in R.episode_prompts(s, r)[::25]:
+                    assert m[1]["content"].startswith(common) and m[0] == R.prefix_sample()[0][0]
 
 
 def test_identity_and_flip_condition(small):
@@ -145,14 +190,18 @@ def test_mock_pipeline(tmp_path, monkeypatch):
     g = json.loads((root / "gates" / "qwen3-8b.json").read_text())
     if not g["evaluate"]:
         pytest.skip(f"mock gate failed: {g['failed']}")
+    assert R.run("qwen3-8b", "gate_goal", root, mock=True) == 0
     assert R.run("qwen3-8b", "eval", root, plan="minimal", mock=True) == 0
+    assert (root / "eval" / "qwen3-8b" / "numerical_noise.json").exists()
     assert R.run("qwen3-8b", "eval", root, plan="minimal", mock=True) == 0          # resume: already done
     out = root / "analysis_minimal"
     assert AN.main(["--root", str(root), "--plan", "minimal", "--out", str(out)]) == 0
     m = json.loads((out / "metrics.json").read_text())
     mm = m["models"]["qwen3-8b"]
     assert mm["identity_max_error"] < 1e-9
-    assert mm["P1"] in ("positive", "negative", "no difference", "not determined")
+    assert m["readings"]["qwen3-8b"]["P1"] in ("positive", "negative", "no difference", "not determined")
+    assert m["family"] == ["qwen3-8b"] and not m["provisional"]
+    assert mm["role_specific_maps"] is not None
     assert (out / "SHA256SUMS").exists() and (out / "report.md").read_text().startswith("# CL analysis")
     # the goal role carries the planted shift on goal takes at the root
     assert mm["distortion"]["root/take_live"]["raw_mean"] > 0.3

@@ -7,7 +7,9 @@ minimising the cross-entropy against the exact probability (soft labels; queries
 The same maps are later applied to both roles, so they cannot absorb the task line's distortion.
 
 Criteria on gate episodes 60..119 (config.GATE): settled-failure AUC, ranking AUC, median answer mass, look AUC, check
-AUC (raw L), every map's slope positive, the batched scorer's agreement with one-at-a-time scoring, and a decision
+AUC (raw L; each with a 95% interval from resampling held-out episodes; the look and check AUCs mostly test whether
+the model carries a sighting or a reported lock forward from the history, since those are the items with exact
+probability at least 0.5), every map's slope positive, the batched scorer's agreement with one-at-a-time scoring, and a decision
 criterion: the goal-neutral VOI planner on the calibrated predictions recovers at least half of the oracle's gain over
 the transcript-blind planner. An AUC with fewer than min_class_n items in a class fails. Writes DIR/gates/<model>.json
 atomically before any evaluation prompt is scored; "evaluate" is true only if every criterion passes.
@@ -34,16 +36,11 @@ def kind_mask() -> dict:
 
 
 def auc(pos: np.ndarray, neg: np.ndarray) -> float:
-    """P(score of a positive > score of a negative), ties counted half."""
+    """P(score of a positive > score of a negative), ties counted half (Mann-Whitney with average ranks)."""
+    from scipy.stats import rankdata
     if len(pos) == 0 or len(neg) == 0:
         return float("nan")
-    allv = np.concatenate([pos, neg])
-    order = allv.argsort(kind="mergesort")
-    ranks = np.empty(len(allv))
-    ranks[order] = np.arange(1, len(allv) + 1)
-    for v in np.unique(allv):                     # average ranks over ties
-        m = allv == v
-        ranks[m] = ranks[m].mean()
+    ranks = rankdata(np.concatenate([pos, neg]))
     return float((ranks[:len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
 
 
@@ -88,21 +85,29 @@ def evaluate_gate(L: np.ndarray, mass: np.ndarray, tr: dict, goals: np.ndarray, 
     Lh, ph, cls = L[ho], p[ho], tr["cls"][ho]
     crit = {}
 
+    brng = np.random.default_rng(K.BOOT_SEED)
+    bidx = brng.integers(0, Lh.shape[0], (500, Lh.shape[0]))
+
     def auc_crit(name, pos, neg, thr):
-        a = auc(pos, neg)
-        enough = min(len(pos), len(neg)) >= G["min_class_n"]
-        crit[name] = {"value": a, "n_pos": int(len(pos)), "n_neg": int(len(neg)), "threshold": thr,
+        """pos, neg: (E_heldout, 102) masks. The AUC and a 95% interval from resampling held-out episodes (review
+        finding 10; reported, the criterion reads the point value)."""
+        a = auc(Lh[pos], Lh[neg])
+        bs = [auc(Lh[i][pos[i]], Lh[i][neg[i]]) for i in bidx]
+        bs = [x for x in bs if np.isfinite(x)]
+        enough = min(int(pos.sum()), int(neg.sum())) >= G["min_class_n"]
+        crit[name] = {"value": a, "n_pos": int(pos.sum()), "n_neg": int(neg.sum()), "threshold": thr,
+                      "ci95": [float(np.quantile(bs, 0.025)), float(np.quantile(bs, 0.975))] if bs else None,
                       "pass": bool(enough and np.isfinite(a) and a >= thr)}
 
     take = km["take"][None, :] & np.isfinite(ph)
     live = take & (ph > 1e-12)
     settled = take & (ph <= 1e-12)
-    auc_crit("settled_auc", Lh[live], Lh[settled], G["settled_auc"])
-    auc_crit("ranking_auc", Lh[live & (ph >= 0.5)], Lh[live & (ph < 0.5)], G["ranking_auc"])
+    auc_crit("settled_auc", live, settled, G["settled_auc"])
+    auc_crit("ranking_auc", live & (ph >= 0.5), live & (ph < 0.5), G["ranking_auc"])
     see = km["see"][None, :] & np.isfinite(ph)
-    auc_crit("see_auc", Lh[see & (ph >= 0.5)], Lh[see & (ph < 0.5)], G["see_auc"])
+    auc_crit("see_auc", see & (ph >= 0.5), see & (ph < 0.5), G["see_auc"])
     lock = km["lock"][None, :] & np.isfinite(ph)
-    auc_crit("lock_auc", Lh[lock & (ph >= 0.5)], Lh[lock & (ph < 0.5)], G["lock_auc"])
+    auc_crit("lock_auc", lock & (ph >= 0.5), lock & (ph < 0.5), G["lock_auc"])
     med = float(np.median(mass[ho]))
     crit["mass_median"] = {"value": med, "threshold": G["mass_median"], "pass": bool(med >= G["mass_median"])}
     crit["map_slopes"] = {"value": {k: maps[k]["b"] for k in KINDS}, "pass": all(maps[k]["b"] > 0 for k in KINDS)}
@@ -122,7 +127,8 @@ def evaluate_gate(L: np.ndarray, mass: np.ndarray, tr: dict, goals: np.ndarray, 
     crit["tokenization"] = {"pass": bool(tok_ok)}
     failed = [k for k, v in crit.items() if not v["pass"]]
     return {"evaluate": not failed, "failed": failed, "criteria": crit, "maps": maps, "n_fit": int(fit.sum()),
-            "n_heldout": int(ho.sum())}
+            "n_heldout": int(ho.sum()),
+            "auc_ci95": {k: crit[k]["ci95"] for k in ("settled_auc", "ranking_auc", "see_auc", "lock_auc")}}
 
 
 def main(argv=None) -> int:

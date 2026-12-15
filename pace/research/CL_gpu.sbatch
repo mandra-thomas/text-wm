@@ -16,7 +16,8 @@
 #   CL_LIMIT_S  the job's -t limit in seconds
 # smoke: per model, the contrast-blind smoke partition (goal-neutral prompts only: tokenization, agreement, timing).
 # main:  per model, the gate partition (goal-neutral only), the competence gate (gates/<model>.json, written before any
-#        goal-conditioned prompt is scored), then, only if the gate says evaluate, the evaluation partition (both roles).
+#        goal-conditioned prompt is scored), then, only if the gate says evaluate, the goal role on the gate-fit
+#        episodes (gate_goal, for the secondary role-specific maps) and the evaluation partition (both roles).
 # Every stage is resumable (per-episode appends, atomic DONE.json); a model that runs out of time exits 3 (partial) and
 # the next model is not started; resubmitting the same stage resumes.
 set -euo pipefail
@@ -66,6 +67,11 @@ for m in "${MODELS[@]}"; do
       "${PY}" -m wf.research.cl.gate --model "${m}" --root "${RUN}" || { echo "=== gate crashed for ${m}: treated as failed ==="; rc=1; cleanup; continue; }
       EVAL=$("${PY}" -c 'import json,sys; print(int(json.load(open(sys.argv[1]))["evaluate"]))' "${RUN}/gates/${m}.json")
       if [[ "${EVAL}" != 1 ]]; then echo "=== ${m} not competent: evaluation not scored ==="; cleanup; continue; fi
+      set +e
+      "${PY}" -m wf.research.cl.run --model "${m}" --partition gate_goal --root "${RUN}" --limit-s "$(left)"; r=$?
+      set -e
+      if (( r == 3 )); then rc=3; break; fi
+      (( r == 0 )) || { echo "=== gate_goal failed for ${m} (rc ${r}); the evaluation still runs ==="; rc=1; }
       set +e
       "${PY}" -m wf.research.cl.run --model "${m}" --partition eval --plan "${PLAN}" --root "${RUN}" --limit-s "$(left)"; r=$?
       set -e

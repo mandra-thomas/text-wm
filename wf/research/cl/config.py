@@ -18,7 +18,8 @@ N_SMOKE = 4                   # contrast-blind smoke: neutral role only
 N_PLANS = {"minimal": 400, "expanded": 800, "large": 400}   # "large": the two 27B-31B models, its own plan
 N_EVAL_MAX = max(N_PLANS.values())
 
-MARGIN = 0.01                 # equivalence margin for the line cost, return units (1 point of success-equivalent)
+MARGIN = 0.02                 # equivalence margin for the line cost, return units (2 points of success-equivalent, W8LM's
+                              # margin); 0.01 was unreachable with a competence-matched planted model (review finding 4)
 BOOT = 10000                  # episode bootstrap resamples
 BOOT_SEED = 4242
 ALPHA = 0.05

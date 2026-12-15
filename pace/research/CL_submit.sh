@@ -14,10 +14,17 @@
 #   expanded       as minimal with n = 800 (instead of minimal, not after it).
 #   large          GPU x2 (80 GB class), n = 400: job C qwen3.8-27b, job D gemma4-31b-it; its own analysis. Needs the
 #                  smoke-strong readout.
-#   analysis PLAN  CPU: rerun the analysis of a plan (e.g. after a resubmission finished).
-#   resubmit-<A|B|C|D> PLAN   one resubmission of one main job of a plan (it resumes from the saved episodes).
+#   analysis PLAN  CPU: rerun the analysis of a plan.
+#   resubmit-<A|B|C|D> PLAN   the one resubmission of one main job of a plan (it resumes from the saved episodes), with
+#                  the plan's analysis afterany.
+#   lost PLAN MODEL  after the one resubmission of the model's job has ended with the model's evaluation unfinished:
+#                  record it in runs/<run>/lost_<PLAN>.json (it then counts in the Holm family with p = 1 and the
+#                  analysis is no longer provisional on its account). The analysis of record is the first
+#                  non-provisional analysis of the plan (design section 5).
+# Only run r1 counts; minimal and expanded are alternatives, guarded across every run name in jobs.txt.
 # Every job: -A coc -q coc-ice -p ice-gpu (GPU) or ice-cpu (CPU), bracketed constraints, --nice=0,
-# --deadline=2026-12-16T21:00:00; the job environment is rebuilt explicitly (env -u ...; only CL_* variables are set).
+# --deadline=2026-12-16T21:00:00; development variables (WF_MOCK_*, PYTHONPATH, HF caches) are removed at submission
+# and the job preamble (CL_env.sh) sets every variable the code reads.
 set -euo pipefail
 CODE="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "${CODE}"
@@ -48,6 +55,7 @@ sub() {  # <label> <stage> <models> <plan> <limit_s> sbatch-args... ; prints the
 }
 already() { [[ -f "${ROOT}/jobs.txt" ]] && grep -q "run=${RUNNAME} label=$1 " "${ROOT}/jobs.txt"; }          # exact label
 already_prefix() { [[ -f "${ROOT}/jobs.txt" ]] && grep -q "run=${RUNNAME} label=$1" "${ROOT}/jobs.txt"; }     # label prefix
+already_any_run() { [[ -f "${ROOT}/jobs.txt" ]] && grep -q " label=$1" "${ROOT}/jobs.txt"; }                 # any run name
 gpu() {  # <label> <stage> <models> <plan> <time h:mm:ss> <constraint> <mem>
   local s
   s=$(echo "$5" | awk -F: '{print $1*3600+$2*60+$3}')
@@ -80,7 +88,7 @@ case "${CMD}" in
     PLAN="${CMD}"
     already_prefix "main-${PLAN}-" && { echo "plan ${PLAN} already submitted"; exit 1; }
     if [[ "${PLAN}" != large ]]; then
-      for p in minimal expanded; do already_prefix "main-${p}-" && { echo "plan ${p} already submitted: minimal and expanded are alternatives"; exit 1; }; done
+      for p in minimal expanded; do already_any_run "main-${p}-" && { echo "plan ${p} already submitted: minimal and expanded are alternatives"; exit 1; }; done
     fi
     [[ -f "${RUN}/smoke/readout.json" ]] || { echo "no smoke readout: run the smoke first"; exit 1; }
     # a model whose smoke failed still runs its gate partition, where the same checks fail it (not assessable or not
@@ -117,10 +125,35 @@ PY
     PLAN="${2:?plan}"; J="${CMD#resubmit-}"
     already "resub-${PLAN}-${J}" && { echo "the one resubmission of ${J} was already used"; exit 1; }
     case "${J}" in
-      A) gpu "resub-${PLAN}-A" main "${MIN_A}" "${PLAN}" 8:00:00 "${G48}" 64G ;;
-      B) gpu "resub-${PLAN}-B" main "${MIN_B}" "${PLAN}" 8:00:00 "${G48}" 96G ;;
-      C) gpu "resub-${PLAN}-C" main "qwen3.8-27b" "${PLAN}" 8:00:00 "${G80}" 128G ;;
-      D) gpu "resub-${PLAN}-D" main "gemma4-31b-it" "${PLAN}" 8:00:00 "${G80}" 128G ;;
-    esac ;;
+      A) r=$(gpu "resub-${PLAN}-A" main "${MIN_A}" "${PLAN}" 8:00:00 "${G48}" 64G) ;;
+      B) r=$(gpu "resub-${PLAN}-B" main "${MIN_B}" "${PLAN}" 8:00:00 "${G48}" 96G) ;;
+      C) r=$(gpu "resub-${PLAN}-C" main "qwen3.8-27b" "${PLAN}" 8:00:00 "${G80}" 128G) ;;
+      D) r=$(gpu "resub-${PLAN}-D" main "gemma4-31b-it" "${PLAN}" 8:00:00 "${G80}" 128G) ;;
+    esac
+    [[ -n "${r:-}" ]] || { echo "resubmission failed"; exit 1; }
+    z=$(cpu "analysis-${PLAN}-resub-${J}" analysis none "${PLAN}" --dependency=afterany:"${r}") || { echo "analysis submission failed (resubmission ${r} stays)"; exit 1; }
+    echo "${r} ${z}" ;;
+  lost)
+    PLAN="${2:?plan}"; M="${3:?model}"
+    case "${M}" in
+      qwen3-8b|llama3.1-8b|mistral-7b-v0.3) J=A ;; qwen3.5-9b|olmo2-7b-instruct) J=B ;; qwen3.8-27b) J=C ;; gemma4-31b-it) J=D ;;
+      *) echo "unknown model"; exit 1 ;;
+    esac
+    already "resub-${PLAN}-${J}" || { echo "${M} cannot be declared lost before its job's one resubmission"; exit 1; }
+    ids=$(grep "run=${RUNNAME} label=resub-${PLAN}-${J} " "${ROOT}/jobs.txt" | awk '{for(i=1;i<=NF;i++) if($i ~ /^label=/) print $(i+1)}')
+    for id in ${ids}; do squeue -h -j "${id}" 2>/dev/null | grep -q . && { echo "resubmission ${id} still queued or running"; exit 1; }; done
+    [[ ! -f "${RUN}/eval/${M}/DONE.json" ]] || { echo "${M} finished; not lost"; exit 1; }
+    "${SERVE2}" - "${RUN}/lost_${PLAN}.json" "${M}" <<'PY'
+import json, os, sys
+p, m = sys.argv[1], sys.argv[2]
+d = json.load(open(p)) if os.path.exists(p) else {"models": []}
+if m not in d["models"]:
+    d["models"].append(m)
+tmp = p + ".tmp"
+open(tmp, "w").write(json.dumps(d, indent=1) + "\n")
+os.replace(tmp, p)
+print("lost:", d["models"])
+PY
+    echo "$(date '+%F %T') ${TAG} run=${RUNNAME} label=lost-${PLAN}-${M} declared" >> "${ROOT}/jobs.txt" ;;
   *) echo "unknown command ${CMD}"; exit 1 ;;
 esac
