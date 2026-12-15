@@ -9,7 +9,7 @@ worlds), and Llama-3.1-8B on the house items (96). The preferred plan is still r
 here, and its analysis will be added separately (section 10).
 
 **Status of the statements.** Sections 3 to 6 report the frozen analysis: its estimates, gates, thresholds and labels,
-with the labels quoted as the code prints them. Section 7 scores the predictions that were hashed before any score.
+with the labels quoted as the code prints them; the few post hoc numbers in them are marked where they appear. Section 7 scores the predictions that were hashed before any score.
 Section 8 is **post hoc**: it was computed after the frozen results were read, has no test and no multiplicity
 correction, and changes no frozen reading. Nothing is pooled across models or item sets.
 
@@ -381,7 +381,7 @@ settled successes instead of 23%. On TextWorld
 there is a cost in Qwen3-8B, although the deleted line carries no information: discrimination falls by 1.51 nats and the
 Brier score worsens by 0.079.
 
-**Facts instead of task.**
+**Facts instead of task.** (The values given separately for rules −2 and +2 are frozen cell means; their intervals are post hoc.)
 
 - *Qwen3-8B, house.* The very large effect where success is settled falls from +19.57 to +0.96 nats. The label is
   nevertheless "introduces dependence", because where failure is settled the facts line has an effect (+1.33) that was not
