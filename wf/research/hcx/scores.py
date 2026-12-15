@@ -19,6 +19,7 @@ TAU = {"llama3.1-8b": 2.0, "mistral-7b-v0.3": 5.125}
 REPRO_MEDIAN, REPRO_P95, REPRO_MIN = 0.05, 0.5, 500  # item C's gate, unchanged; at least this many pairs per prompt
 
 
+FILL = "archived without an aware score"  # marks the single-candidate actions scored by the second job
 REPRO_MIN_SWAPPED = 200  # fewer archived swapped scores exist
 MIN_SWAP_GAMES = 60  # a swapped run stopped early is read on its finished games if there are at least this many
 SWAP_STATES = Path("data/hc/admissible_states_swap_v1.jsonl.gz")
@@ -95,6 +96,7 @@ def load_swapped(run: Path, model: str, archive: Path, d, states: list[dict]) ->
     """Swapped scores of the separate job, with their gates (no contrast is computed). ``states``: the rows of the swap
     states file. Only games whose every swap state is done are used; actions that name the swap object are left out."""
     done = {json.loads(x)["sid"] for f in glob.glob(str(run / f"done_{model}_*.jsonl")) for x in open(f) if x.strip()}
+    states = [s for s in states if s["swap"]]  # the file also holds fill-only states without a swap object
     games: dict = {}
     for s in states:
         games.setdefault(s["game_id"], []).append(s["sid"])

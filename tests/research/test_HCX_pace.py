@@ -16,6 +16,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 TAG = "research-HCX-scoring-frozen-test"
 SWAP_TAG = "research-HCX-swap-frozen-test"
+FILL = "archived without an aware score"
 HAVE_SHA = shutil.which("sha256sum") or shutil.which("shasum")
 pytestmark = pytest.mark.skipif(not HAVE_SHA or not shutil.which("git"), reason="needs git and sha256sum or shasum")
 
@@ -29,7 +30,9 @@ def _shrink(d: Path) -> None:
     """Keep four states that both states files hold (with fresh checksums), so that the mock scorer runs in seconds."""
     names = ("admissible_states_v1.jsonl.gz", "admissible_states_swap_v1.jsonl.gz")
     rows = {n: [json.loads(x) for x in gzip.open(d / n, "rt")] for n in names}
-    keep = sorted(r["sid"] for r in rows[names[1]])[:4]
+    fill = [r for r in rows[names[1]] if any(c["reason"] == FILL for c in r["stress"])]
+    keep = [r["sid"] for r in rows[names[1]] if r["swap"]][:3] + [next(r["sid"] for r in fill if r["swap"]),
+                                                                  next(r["sid"] for r in fill if not r["swap"])]
     for n, rs in rows.items():
         with gzip.open(d / n, "wt") as f:
             f.writelines(json.dumps(r) + "\n" for r in rs if r["sid"] in keep)
@@ -126,6 +129,11 @@ def test_swapped_job_scores_only_the_third_prompt(site):
     assert "needs a swap-frozen tag" in _submit(main_code, env, "swap-llama").stdout
     assert "HCX_MAIN_TAG" in _submit(code, env, "swap-llama").stdout
     assert "needs a frozen tag" in _submit(code, env, "main-llama").stdout  # the main run cannot be repeated from here
+    typo = _submit(code, env, "swap-llama", HCX_MAIN_TAG=TAG + "x", HCX_AFTER="7001")
+    assert typo.returncode == 1 and "mistyped" in typo.stdout and not (tmp / "args").exists()
+    assert "never submitted" in _submit(code, env, "swap-llama", HCX_MAIN_TAG=TAG, HCX_AFTER="7001").stdout
+    assert _submit(main_code, env, "main-llama").returncode == 0  # job 7001
+    assert "HCX_AFTER=7001" in _submit(code, env, "swap-llama", HCX_MAIN_TAG=TAG, HCX_AFTER="6999").stdout
     r = _submit(code, env, "swap-llama", HCX_MAIN_TAG=TAG, HCX_AFTER="7001")
     assert r.returncode == 0, r.stdout + r.stderr
     args = (tmp / "args").read_text()
@@ -146,6 +154,16 @@ def test_swapped_job_scores_only_the_third_prompt(site):
     out = tmp / "HCX/runs" / SWAP_TAG / "swapped/llama3.1-8b"
     rows = [json.loads(x) for x in (out / "scores_llama3.1-8b_shard00.jsonl").read_text().splitlines()]
     main_rows = [json.loads(x) for x in before.decode().splitlines()]
-    assert {r["prompt"] for r in rows} == {"swapped"}
-    assert {(r["sid"], r["action"]) for r in rows} == {(r["sid"], r["action"]) for r in main_rows}
+    states = [json.loads(x) for x in gzip.open(code / "data/hc/admissible_states_swap_v1.jsonl.gz", "rt")]
+    swap = {r["sid"] for r in states if r["swap"]}
+    fill = {(r["sid"], c["action"]) for r in states for c in r["stress"] if c["reason"] == FILL}
+    got = {(r["sid"], r["action"], r["prompt"]) for r in rows}
+    had = {(r["sid"], r["action"], r["prompt"]) for r in main_rows}
+    assert len(got) == len(rows) and not got & had and len(fill) == 2
+    assert {k[:2] for k in got if k[2] != "swapped"} <= fill  # aware and blind only for the fill actions
+    assert all((s, a, p) in got | had for s, a in fill for p in ("aware", "blind"))
+    assert {k[:2] for k in got if k[2] == "swapped"} == {k[:2] for k in had if k[0] in swap} | {k for k in fill if k[0] in swap}
     assert main_scores.read_bytes() == before and (out / "COMPLETE").exists()
+    n = len((tmp / "args").read_text().splitlines())
+    r = _submit(code, env, "swap-llama", HCX_MAIN_TAG=TAG, HCX_RESUBMIT="1")  # the main run is COMPLETE: no dependency
+    assert r.returncode == 0 and "afterok" not in (tmp / "args").read_text().splitlines()[n]

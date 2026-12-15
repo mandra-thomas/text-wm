@@ -237,10 +237,12 @@ rejected. D2 and the thresholded planner already measure the one-step version at
 **The job.** Same scorer, same models, same L40S restriction, one more prompt per action: the state's own task line with
 its object replaced by the swap object of Stage 1b's seeded per-state rule. The rest of the line (what to do with the
 object and where to put it) stays. 2,616 of the 2,973 states, in 125 games, have a swap object; all 61,545 of their new
-actions are scored, plus 541 archived candidates for the reproducibility gate. It has its own tag and folder, and the two
+actions are scored, plus 541 archived candidates for the reproducibility gate. The same job also completes the action
+sets (review finding 1): at 620 states the agent had a single candidate, which Stage 1b scored blind but never aware; it
+gets its aware and blind scores here, and its swapped score where there is a swap object. It has its own tag and folder, and the two
 main jobs are not touched. It starts from a copy of the main run's finished score file: the scorer skips every prompt
-already scored with the same hash, so only the swapped prompts are computed, and any change in the other two would stop
-the job. Cost at 0.0914 s per score: 1.58 hours, about 1.75 GPU-hours with loading, per model (0.45 of the main job);
+already scored with the same hash, so only the missing ones are computed, and any change in the aware or blind prompts
+would stop the job. 63,680 scores at 0.0914 s: 1.62 hours, about 1.8 GPU-hours with loading, per model;
 limit 2:30:00.
 
 **The split.** For every action, exactly:

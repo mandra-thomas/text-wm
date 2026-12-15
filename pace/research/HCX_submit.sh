@@ -9,7 +9,8 @@
 # while a job of the stage is active, and allowed at most twice per stage and tag; the scorer skips finished states.
 # Swapped-task job, later and under its own tag research-HCX-swap-frozen-* (HCX_design.md section 12):
 #   HCX_MAIN_TAG=<scoring tag> [HCX_AFTER=<main job id>] ${ROOT}/exec/TAG/pace/research/HCX_submit.sh swap-llama
-#   (same for swap-mistral). It reads the main run's COMPLETE folder; HCX_AFTER makes it wait for that job to succeed.
+#   (same for swap-mistral). Refused unless that main stage was submitted under HCX_MAIN_TAG; while the main run is not
+#   COMPLETE, HCX_AFTER must be its latest job (after a resume: the resumed one), and the swapped job waits for it.
 # HCX_TIME=H:MM:SS overrides the main limit. Default 5:00:00: 139,718 scores at the smoke's 0.0914 s (L40S) are 3.55 h,
 # plus load and bookkeeping about 0.15 h, plus 30%.
 # Tags: research-HCX-smoke-*, research-HCX-scoring-frozen-*, research-HCX-design-frozen-*, research-HCX-deviation-*.
@@ -63,6 +64,14 @@ guard() {
     if grep -qx "${id}" <<< "${active}"; then echo "job ${id} of stage $1 is still active"; exit 1; fi
   done
 }
+need_main() {  # the swapped job may be queued only behind a main run of this model that exists under HCX_MAIN_TAG
+  local main="main-$1" model=$2 last
+  [[ -d "${ROOT}/exec/${HCX_MAIN_TAG}" ]] || { echo "no exec dir for main tag ${HCX_MAIN_TAG} (mistyped?)"; exit 1; }
+  last=$( { grep -F " ${HCX_MAIN_TAG} stage=${main} " "${LOG}" || true; } | tail -n 1 | sed -n 's/.* job=\([0-9][0-9]*\) .*/\1/p')
+  [[ -n "${last}" ]] || { echo "stage ${main} was never submitted under ${HCX_MAIN_TAG}"; exit 1; }
+  if [[ -f "${ROOT}/runs/${HCX_MAIN_TAG}/main/${model}/COMPLETE" ]]; then HCX_AFTER=""; return 0; fi
+  [[ "${HCX_AFTER:-}" == "${last}" ]] || { echo "the main run is not COMPLETE; set HCX_AFTER=${last} (its latest job)"; exit 1; }
+}
 sub() {  # stage model run max_states time
   local stage=$1 model=$2 run=$3 maxs=$4 t=$5 script=${6:-HCX_score.sbatch} secs id
   local dep=()
@@ -86,7 +95,7 @@ case "${STAGE}" in
   smoke-mistral) guard smoke-mistral; sub smoke-mistral mistral-7b-v0.3 smoke 30 0:30:00 ;;
   main-llama)    guard main-llama;    sub main-llama    llama3.1-8b     main 0 "${MAIN_T}" ;;
   main-mistral)  guard main-mistral;  sub main-mistral  mistral-7b-v0.3 main 0 "${MAIN_T}" ;;
-  swap-llama)    guard swap-llama;    sub swap-llama    llama3.1-8b     swapped 0 "${HCX_TIME:-2:30:00}" HCX_swap.sbatch ;;
-  swap-mistral)  guard swap-mistral;  sub swap-mistral  mistral-7b-v0.3 swapped 0 "${HCX_TIME:-2:30:00}" HCX_swap.sbatch ;;
+  swap-llama)    need_main llama llama3.1-8b;       guard swap-llama;    sub swap-llama    llama3.1-8b     swapped 0 "${HCX_TIME:-2:30:00}" HCX_swap.sbatch ;;
+  swap-mistral)  need_main mistral mistral-7b-v0.3; guard swap-mistral;  sub swap-mistral  mistral-7b-v0.3 swapped 0 "${HCX_TIME:-2:30:00}" HCX_swap.sbatch ;;
   *) echo "unknown stage ${STAGE}"; exit 1 ;;
 esac

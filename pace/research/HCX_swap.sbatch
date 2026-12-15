@@ -2,11 +2,12 @@
 #SBATCH --no-requeue
 #SBATCH --nodes=1 --ntasks=1 --cpus-per-task=4
 #SBATCH --gres=gpu:1
-# HCX swapped-task scoring (notes/research/HCX_design.md, section 12): one more prompt, the task line naming another
-# object, for every admissible action at the 2,616 states that have a swap object. Separate job and tag; the main run is
-# only read. The scorer is the main run's, unchanged (checked by checksum). Its resume rule skips every score it already
-# has if the prompt hash is equal, so the main run's COMPLETE score file is first copied into this job's folder as shard
-# 90: only the swapped prompts are then computed, and a changed aware or blind prompt would stop the job.
+# HCX second job (notes/research/HCX_design.md, section 12): the swapped-task prompt for every admissible action at the
+# 2,616 states that have a swap object, and the aware and blind prompts of the 620 archived single-candidate actions that
+# never got an aware score. Separate job and tag; the main run is only read. The scorer is the main run's, unchanged
+# (checked by checksum). It skips every score it already has if the prompt hash is equal, so the main run's COMPLETE
+# score file is first copied into this job's folder as shard 90; a changed aware or blind prompt would stop the job. (If
+# that file lacked rows, the scorer would compute them here too; the analysis reads the main scores from the main folder.)
 # L40S only: the archived scores were reproduced to 1e-7 on L40S (655 candidates per model), while A40 and H200 give a
 # median absolute difference of 0.125 nats, above the analysis gate's 0.05 (HCX_design.md, numerics).
 # No score, no contrast and no score summary is printed: the log shows counts, seconds and exit codes only.
