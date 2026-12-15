@@ -200,6 +200,7 @@ def inappropriate(d: Data, p: str) -> dict:
                     "increased" if ch["ci95"][1] < 0 else "not determined")
         out[grp] = {"own_minus_other_belief": con, "own_minus_other_nats": mean_ci(f(L)), "reading": word,
                     "own_minus_deleted_belief": mean_ci((b - ref)[ix["A"]].mean(0)), "other_minus_deleted_belief": mean_ci((b - ref)[ix["B"]].mean(0)),
+                    "both_names_moved_alike_belief": mean_ci((b - ref)[ix["A"] + ix["B"]].mean(0)),
                     "own_minus_deleted_nats": mean_ci((L - Lref)[ix["A"]].mean(0)), "other_minus_deleted_nats": mean_ci((L - Lref)[ix["B"]].mean(0))}
     i = {c.key: k for k, c in enumerate(CELLS)}
     tr = np.mean([(b[i[f"5|9|A|{h}"]] - b[i[f"5|9|B|{h}"]]) - (b[i[f"5|1|A|{h}"]] - b[i[f"5|1|B|{h}"]]) for h in ("seen", "empty")], 0) / 2
@@ -279,6 +280,8 @@ def analyse_model(cal: list[dict], ev: list[dict], g: dict, tag: str, n_boot: in
         bl = {b: {r: mean_ci(v[(p, r)]) for r in REFS} for b, v in block.items()}
         hd = headline(p, prim[p], hm[p]["rejected"], {r: {k: mean_ci(form[k][(p, r)]) for k in form} for r in REFS}, {r: mean_ci(own[(p, r)]) for r in REFS},
                       bl, {r: mean_ci(info[(p, r)]) for r in REFS}, same)
+        if hm[p]["rejected"] and not use[p]["reading"].startswith("informative"):
+            hd["notes"].append("the rule for legitimate use is not met: " + use[p]["reading"])
         if not reach:
             hd = {"reading": "selective use is out of reach for this model", "versus": hd["versus"], "notes": ["reading without that limit: " + hd["reading"]] + hd["notes"]}
         out["presentations"][p] = {**hd, "holm": hm[p], "gain": prim[p], "gain_by_block": bl, "same_choice_as": same,
@@ -364,8 +367,9 @@ def report(out: dict) -> str:
                 L.append("    with its own best calibration: " + "; ".join(f"{q} {_g(x)}" for q, x in v["gain_own_calibration"].items()))
                 for b, x in v["gain_by_block"].items():
                     L.append(f"    {b}: " + "; ".join(f"{q} {_g(y)}" for q, y in x.items()))
-                L.append(f"    use of the task: {v['use']['reading']}; " + "; ".join(f"{k}: {x['reading']}" for k, x in r["inappropriate_use"][p].items()))
-        L.append("ordinary prompt: " + r["use_of_the_task"]["ordinary"]["reading"] + "; " + "; ".join(f"{k}: {x['reading']}" for k, x in r["inappropriate_use"]["ordinary"].items()))
+                L.append(f"    use of the task: {v['use']['reading']}; " + "; ".join(f"{k}: {x['reading']}, own object {_g(x['own_minus_deleted_belief'])} and other object "
+                         f"{_g(x['other_minus_deleted_belief'])} against the deleted line" for k, x in r["inappropriate_use"][p].items()))
+        L.append("ordinary prompt: " + r["use_of_the_task"]["ordinary"]["reading"] + "; " + "; ".join(f"{k}: {x['reading']}, own object {_g(x['own_minus_deleted_belief'])} and other object {_g(x['other_minus_deleted_belief'])} against the deleted line" for k, x in r["inappropriate_use"]["ordinary"].items()))
     return "\n".join(L) + "\n"
 
 

@@ -34,7 +34,7 @@ submit() {  # <label> <stage> <models> <time> <sbatch args...>
 }
 resources() {  # <group>: limit, memory, partition, constraint
   case "$1" in
-    gemma)       T=2:45:00; MEM=128G; MIN_MIB=79000; CON="(A100-80GB|gpu-h100|gpu-h200)" ;;
+    gemma)       T=3:00:00; MEM=128G; MIN_MIB=79000; CON="(A100-80GB|gpu-h100|gpu-h200)" ;;
     pair1|pair2) T=2:15:00; MEM=64G;  MIN_MIB=39000; CON="(gpu-l40s|gpu-a100|gpu-h100|gpu-h200)" ;;
     q35)         T=2:45:00; MEM=96G;  MIN_MIB=39000; CON="(gpu-l40s|gpu-a100|gpu-h100|gpu-h200)" ;;
     q27)         T=4:00:00; MEM=128G; MIN_MIB=79000; CON="(A100-80GB|gpu-h100|gpu-h200)" ;;

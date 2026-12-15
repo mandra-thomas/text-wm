@@ -144,7 +144,8 @@ claim that rests on one model says so.
 3. *Where.* The gain over both deletions must be positive in the informative blocks. Otherwise: "not where the task is informative".
 4. *Blocks.* If the presentation is worse than any comparison in a block by more than 0.01 with a 95% interval below 0, the reading is
    "helps on the stated mix of blocks only: worse where ...". Smaller reliable losses are listed.
-5. *Size.* A gain below 0.01 (one hundredth of a success, a quarter of the price of deletion) is marked "below the margin".
+5. *Use.* If the presentation does not meet the two-part rule for legitimate use (section 6), the win says so.
+6. *Size.* A gain below 0.01 (one hundredth of a success, a quarter of the price of deletion) is marked "below the margin".
 
 Without a win: "no better than deleting the task", "no better than the ordinary prompt", "not determined", or, when at least 98% of choices
 equal a comparison's, "floor or ceiling, not determined". The relation to each comparison (better, level within ±0.01, worse, not determined) is always printed.
@@ -162,7 +163,7 @@ items' mean belief) and item noise.
 **Secondary, no correction.**
 - Distance from the exact probability: common, own and no calibration.
 - Legitimate use: response to the information at the even base rate, and to the base rate at a fixed task. If only the first is there: "follows the number beside the task, not combined with the base rate".
-- Inappropriate use in irrelevant and settled cells: own minus other object, and each against the deleted line, in belief and nats. In the ordinary prompt each is also given against the line that
+- Inappropriate use in irrelevant and settled cells: own minus other object, each against the deleted line, and both together (a line that moves every answer alike), in belief and nats. In the ordinary prompt each is also given against the line that
   sets no task. Readings: removed, reduced, increased, introduced, not determined, "zero by construction", and "floor or ceiling" when beliefs lie within 0.05 of 0 or 1.
 - Settled cells: share of exactly best choices, and whether the answer still follows the stated rule.
 - BG's three cost sets; the choice read straight from the written number.
@@ -202,13 +203,13 @@ Rates are measured, except where marked. Scoring: LS's seconds per prompt, times
 
 | Group | Models | s per prompt (card) | s per text | GPU-hours expected | Limit |
 |---|---|---|---|---|---|
-| gemma | Gemma-4-31B | 0.104 (H100) | 1.8, assumed | 1.6 + 0.1 to 0.6 download | 2:45 |
+| gemma | Gemma-4-31B | 0.104 (H100) | 1.8, assumed | 1.6 + 0.1 to 0.6 download | 3:00 |
 | pair1 | Qwen3-8B, Llama-3.1-8B | 0.060 (L40S) | 0.33 | 1.3 | 2:15 |
 | pair2 | Mistral-7B, OLMo-2-7B | 0.057 (L40S) | 0.36 | 1.3 | 2:15 |
 | q35 | Qwen3.5-9B | 0.093 (L40S) | 2.5, assumed | 1.7 + 0.1 to 0.3 download | 2:45 |
 | q27 (optional) | Qwen3.8-27B | 0.183 (H100) | 5, assumed | 3.4 + 0.1 to 0.5 download | 4:00 |
 
-Per model: 31,592 prompts and 1,292 texts, smoke included. Tiers: minimal is gemma with pair1 (3.0); preferred adds pair2 and q35 (6.0). Qwen3.8-27B is not cheap and is
+Per model: 31,592 prompts and 1,292 texts, smoke included. Tiers: minimal is gemma with pair1 (2.9 plus download); preferred adds pair2 and q35 (5.9 plus downloads of 0.2 to 0.9). An 80 GB A100 may run Gemma up to about 1.5 times slower than the H100 (not measured); a job that meets its limit resumes. Qwen3.8-27B is not cheap and is
 left out unless time allows. Output is about 5 MB per model. Reused: BG's `world.py`, `build.py`, `calib.py`, the head in `score.py`; LS's roster, loader, tokenization gate, weights route;
 MIT's `generate.py`, copied with two constants changed. The tokenization gate passed on CPU for all seven models (1,360 prompts each, `md_tokcheck.json`).
 

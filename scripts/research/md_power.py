@@ -32,6 +32,8 @@ CASES = {   # name -> (reader, the presentation to read)
     "ordinary prompt on a wrong scale, the presentation only corrects the scale": (R(ways={"ordinary": BAD, "judged": BAD, I: M}), I),
     "weak misuse, ordinary prompt on a wrong scale, only the scale corrected": (
         R(ways={k: W(use=0.7, own=0.2, other=-0.3, scale=2.5, offset=1.5) for k in ("ordinary", "judged")} | {I: W(use=0.7, own=0.2, other=-0.3)}), I),
+    "weak misuse, ordinary prompt far too high, only that corrected": (
+        R(ways={k: W(use=0.7, own=0.2, other=-0.3, offset=3.0) for k in ("ordinary", "judged")} | {I: W(use=0.7, own=0.2, other=-0.3)}), I),
     "penalty for a task naming another object grows": (R(ways={I: replace(M, other=-2.2)}), I),
     "any added line lowers every answer": (R(ways={I: replace(M, shift=-0.5), "judged": replace(M, shift=-0.5), "oracle": W(use=1.0, shift=-0.5),
                                                   "own_estimate": W(use=0.9, shift=-0.5)}), I),
