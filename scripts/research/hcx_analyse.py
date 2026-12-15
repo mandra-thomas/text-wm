@@ -48,8 +48,14 @@ def report(model: str, res: dict) -> str:
             line("complete sets (archived actions included)", s1["complete_sets"]), "",
             "## Decision family (complete sets)", "", line("D1 ranking, points of correctly ordered pairs", D["D1_ranking"], 100),
             line("D2 veto, points of useful steps accepted", D["D2_veto"], 100),
-            line("D2 uniform part", D["D2_veto"]["uniform_part"], 100), line("D2 specific part", D["D2_veto"]["specific_part"], 100),
-            "", "## Secondary: planner regret per episode (actions, reference without hindsight)", ""]
+            line("D2 uniform part", D["D2_veto"]["uniform_part"], 100), line("D2 specific part", D["D2_veto"]["specific_part"], 100)]
+    T = res["attribution"]
+    out += ["", "## Attribution (swapped-task job, separate family)", "", T["status"], ""]
+    if "family" in T:
+        out += [line(k, r) for k, r in T["family"].items()]
+        out += [line(f"{c}: {k}", r) for c, x in T["contrasts"].items() for k, r in x.items()]
+        out += [line(k, r, 100) for k, r in T["decisions"].items()]
+    out += ["", "## Secondary: planner regret per episode (actions, reference without hindsight)", ""]
     for rule, b in P.items():
         out += [f"### {rule}", "", "; ".join(f"{k} {v:.3f}" for k, v in b["regret_per_episode"].items()), ""]
         out += [line(k, b[k]) for k in ("P1_ordinary_minus_neutral", "P1b_ordinary_minus_sham", "P2_injected_minus_sham",

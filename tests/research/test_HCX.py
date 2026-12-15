@@ -213,3 +213,23 @@ def test_swapped_loader_uses_finished_games_only(tmp_path, monkeypatch):
     part = load(d.sids[:-1])  # one state of the last game is missing
     assert part["gates"]["games_finished"] == 79 and part["gates"]["passed"] and not part["gates"]["complete"]
     assert not load(d.sids[:40])["gates"]["passed"]
+
+
+def test_report_always_states_the_attribution_status():
+    import importlib.util
+    from pathlib import Path
+
+    f = Path(__file__).resolve().parents[2] / "scripts/research/hcx_analyse.py"
+    spec = importlib.util.spec_from_file_location("hcx_analyse", f)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    d = A.prepare(_rows())
+    rng = np.random.default_rng(4)
+    blind = rng.normal(1, 2, len(d.st))
+    res = {"commit": "x", "gates": {}, **A.analyse(d, blind - 0.5, blind, 1.0, only=("expected_cost",), n_sham=2)}
+    res["attribution"] = {"status": "swapped-task job not available"}
+    assert "swapped-task job not available" in mod.report("m", res)
+    res["attribution"] = {"status": "computed", **A.attribution_block(d, blind - 0.5, blind, blind - 0.4,
+                                                                      np.ones(len(blind), bool), 1.0)}
+    txt = mod.report("m", res)
+    assert "T1_any_task_on_useful_steps: -0.40" in txt and "S1_shift_on_useful_steps: -0.50" in txt
