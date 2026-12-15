@@ -1,0 +1,115 @@
+"""Run a list of PB-ST runs in parallel, one thread each. Resumable: finished runs are skipped.
+
+    python -m wf.research.pbst.batch --runlist LIST.jsonl --root ROOT --items ITEMS.json --workers 24 --end-epoch T
+
+Each line: {"out": relative dir, "phase": 0|1, "init": relative dir or null, ...cfg}. Phases run in order (stage-1 models,
+then the runs that start from them). No new run starts when less than --margin seconds remain, or when ROOT would pass
+--max-gb. A run that raises is logged and not retried in the same job.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+import traceback
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+from concurrent.futures.process import BrokenProcessPool
+from pathlib import Path
+
+KEYS = ("stage", "rho", "n", "seed", "size", "steps", "bs", "lr", "soft", "support", "neutral_only")
+
+
+def size_gb(root: Path) -> float:
+    return sum(f.stat().st_size for f in root.rglob("*") if f.is_file()) / 1e9
+
+
+def one(ln: dict, root: str, items: str) -> tuple[str, str, float]:
+    from wf.research.pbst import run as R
+    t = time.time()
+    try:
+        cfg = {k: ln.get(k) for k in KEYS}
+        cfg["init"] = str(Path(root) / ln["init"] / "model.pt") if ln.get("init") else None
+        if cfg["init"] and not Path(cfg["init"]).exists():
+            raise FileNotFoundError(cfg["init"])
+        s = R.run_one(str(Path(root) / ln["out"]), cfg, items)
+        return ln["out"], s, time.time() - t
+    except BaseException as e:  # noqa: BLE001
+        return ln["out"], f"FAILED {e!r} {traceback.format_exc()[-600:]}", time.time() - t
+
+
+def make_data(key: tuple) -> str:
+    from wf.research.pbst import run as R
+    R.get_data(*key)
+    return str(key)
+
+
+def pool_map(fn, jobs, workers, stop, report):
+    """Submit lazily, so that the stop rule is checked before every start."""
+    jobs = list(jobs); failed = 0
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        live = set()
+        while jobs or live:
+            while jobs and len(live) < workers and not stop():
+                live.add(ex.submit(fn, *jobs.pop(0)))
+            if not live:
+                break
+            done, live = wait(live, return_when=FIRST_COMPLETED)
+            for f in done:
+                failed += report(f.result())
+    return failed, len(jobs)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--runlist", required=True); ap.add_argument("--root", required=True)
+    ap.add_argument("--items", required=True); ap.add_argument("--workers", type=int, default=24)
+    ap.add_argument("--end-epoch", type=float, default=0); ap.add_argument("--margin", type=float, default=1500)
+    ap.add_argument("--max-gb", type=float, default=1.1)
+    a = ap.parse_args(argv)
+    root = Path(a.root); root.mkdir(parents=True, exist_ok=True)
+    lines = [json.loads(l) for l in open(a.runlist) if l.strip()]
+    state = {"gb": size_gb(root), "t": time.time()}
+
+    def stop():
+        if time.time() - state["t"] > 120:
+            state.update(gb=size_gb(root), t=time.time())
+        return (a.end_epoch and time.time() > a.end_epoch - a.margin) or state["gb"] > a.max_gb
+
+    def report(r):
+        print(f"{time.strftime('%m-%d %H:%M:%S')} {r[1].splitlines()[0][:300]} {r[2]:.0f}s {r[0]}", flush=True)
+        return r[1].startswith("FAILED")
+
+    bad = left = 0
+    for ph in sorted({l["phase"] for l in lines}):
+        todo = [l for l in lines if l["phase"] == ph and not (root / l["out"] / "DONE").exists()]
+        print(f"phase {ph}: {len(todo)} of {sum(l['phase'] == ph for l in lines)} to run; {state['gb']:.2f} GB", flush=True)
+        # in blocks of seeds, so that the episode cache of a block can be dropped before the next
+        seeds = sorted({l["seed"] for l in todo}, key=[l["seed"] for l in todo].index)
+        for i in range(0, len(seeds), 8):
+            blk = [l for l in todo if l["seed"] in seeds[i:i + 8]]
+            keys = sorted({(l["stage"], l["rho"], l["n"], l["seed"]) for l in blk})
+            t = time.time()
+            for attempt in range(2):
+                try:
+                    if not stop():
+                        pool_map(make_data, [(k,) for k in keys], a.workers, stop, lambda r: 0)
+                    f, n = pool_map(one, [(l, a.root, a.items) for l in blk
+                                          if not (root / l["out"] / "DONE").exists()], a.workers, stop, report)
+                    bad += f; left += n
+                    break
+                except BrokenProcessPool:
+                    print("pool broke; rebuilding once", flush=True)
+            print(f"block {i // 8}: {len(blk)} runs in {time.time() - t:.0f}s", flush=True)
+            cache = os.environ.get("PBST_CACHE")
+            if cache:
+                for f in Path(cache).glob("*.npz"):
+                    f.unlink()
+    done = sum((root / l["out"] / "DONE").exists() for l in lines)
+    print(f"finished: {done} of {len(lines)} done, {bad} failed, {left} not started; {size_gb(root):.3f} GB", flush=True)
+    return 0 if done == len(lines) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
