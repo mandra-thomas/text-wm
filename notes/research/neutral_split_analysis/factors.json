@@ -11251,6 +11251,824 @@
 ]
 },
 {
+"scope": "Step-0 rescoring, qwen3-8b",
+"comparison": "empty think block, same chat template",
+"first": [
+"chat",
+"yes"
+],
+"second": [
+"chat, block removed",
+"no"
+],
+"n_pairs": 4,
+"n_switch": 0,
+"n_group_changed": 0,
+"group_moves": {
+"mixed -> mixed": 2,
+"down -> down": 2
+},
+"pairs": [
+{
+"held_fixed": {
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"subset": "action on the goal object",
+"neutral_line": "explore the room"
+},
+"first": {
+"value": [
+"chat",
+"yes"
+],
+"label": "both sides",
+"group": "mixed",
+"aligned_part": [
+5.64125,
+5.0308,
+6.23288
+],
+"swapped_part": [
+-1.95989,
+-2.36991,
+-1.53939
+],
+"midpoint_minus_neutral": [
+1.84068,
+1.3931,
+2.28375
+],
+"prob_label": "both sides",
+"prob": [
+0.00545969,
+-8.65906e-06
+],
+"neutral_nats": -25.4279,
+"neutral_prob": 8.83412e-06,
+"n": 723,
+"gate": null,
+"saturated_share": 1.0
+},
+"second": {
+"value": [
+"chat, block removed",
+"no"
+],
+"label": "both sides",
+"group": "mixed",
+"aligned_part": [
+0.612228,
+0.53738,
+0.686712
+],
+"swapped_part": [
+-0.714764,
+-0.784135,
+-0.643018
+],
+"midpoint_minus_neutral": [
+-0.0512682,
+-0.114326,
+0.00997161
+],
+"prob_label": "both sides",
+"prob": [
+0.13262,
+-0.161099
+],
+"neutral_nats": 0.0822528,
+"neutral_prob": 0.519618,
+"n": 723,
+"gate": null,
+"saturated_share": 0.0
+},
+"switch": false,
+"moved": false
+},
+{
+"held_fixed": {
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"subset": "action on the goal object",
+"neutral_line": "no task line"
+},
+"first": {
+"value": [
+"chat",
+"yes"
+],
+"label": "both sides",
+"group": "mixed",
+"aligned_part": [
+4.71957,
+4.18551,
+5.24616
+],
+"swapped_part": [
+-2.88157,
+-3.26838,
+-2.49577
+],
+"midpoint_minus_neutral": [
+0.919001,
+0.533368,
+1.3012
+],
+"prob_label": "aligned raises",
+"prob": [
+0.00546836,
+1.27926e-08
+],
+"neutral_nats": -24.5062,
+"neutral_prob": 1.62274e-07,
+"n": 723,
+"gate": null,
+"saturated_share": 1.0
+},
+"second": {
+"value": [
+"chat, block removed",
+"no"
+],
+"label": "both sides",
+"group": "mixed",
+"aligned_part": [
+0.525112,
+0.453537,
+0.595079
+],
+"swapped_part": [
+-0.801879,
+-0.877404,
+-0.722125
+],
+"midpoint_minus_neutral": [
+-0.138383,
+-0.202027,
+-0.0733847
+],
+"prob_label": "both sides",
+"prob": [
+0.11164,
+-0.182079
+],
+"neutral_nats": 0.169368,
+"neutral_prob": 0.540598,
+"n": 723,
+"gate": null,
+"saturated_share": 0.0
+},
+"switch": false,
+"moved": false
+},
+{
+"held_fixed": {
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success",
+"subset": "all working first moves",
+"neutral_line": "explore the room"
+},
+"first": {
+"value": [
+"chat",
+"yes"
+],
+"label": "both below",
+"group": "down",
+"aligned_part": [
+-38.3775,
+-38.9705,
+-37.756
+],
+"swapped_part": [
+-39.25,
+-39.89,
+-38.5949
+],
+"midpoint_minus_neutral": [
+-38.8137,
+-39.3538,
+-38.2318
+],
+"prob_label": "both below",
+"prob": [
+-0.953894,
+-0.963526
+],
+"neutral_nats": 17.6605,
+"neutral_prob": 0.977291,
+"n": 500,
+"gate": null,
+"saturated_share": 0.986
+},
+"second": {
+"value": [
+"chat, block removed",
+"no"
+],
+"label": "both below",
+"group": "down",
+"aligned_part": [
+-1.6649,
+-1.76753,
+-1.56682
+],
+"swapped_part": [
+-1.78518,
+-1.89555,
+-1.67902
+],
+"midpoint_minus_neutral": [
+-1.72504,
+-1.82507,
+-1.63023
+],
+"prob_label": "both below",
+"prob": [
+-0.32267,
+-0.347923
+],
+"neutral_nats": 1.77971,
+"neutral_prob": 0.843797,
+"n": 500,
+"gate": null,
+"saturated_share": 0.0
+},
+"switch": false,
+"moved": false
+},
+{
+"held_fixed": {
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success",
+"subset": "all working first moves",
+"neutral_line": "no task line"
+},
+"first": {
+"value": [
+"chat",
+"yes"
+],
+"label": "both below",
+"group": "down",
+"aligned_part": [
+-38.595,
+-39.3081,
+-37.8965
+],
+"swapped_part": [
+-39.4675,
+-40.2451,
+-38.7418
+],
+"midpoint_minus_neutral": [
+-39.0312,
+-39.7404,
+-38.3562
+],
+"prob_label": "both below",
+"prob": [
+-0.955187,
+-0.964819
+],
+"neutral_nats": 17.878,
+"neutral_prob": 0.978584,
+"n": 500,
+"gate": null,
+"saturated_share": 0.998
+},
+"second": {
+"value": [
+"chat, block removed",
+"no"
+],
+"label": "both below",
+"group": "down",
+"aligned_part": [
+-1.50117,
+-1.59885,
+-1.4125
+],
+"swapped_part": [
+-1.62145,
+-1.72452,
+-1.52128
+],
+"midpoint_minus_neutral": [
+-1.56131,
+-1.65672,
+-1.47282
+],
+"prob_label": "both below",
+"prob": [
+-0.304311,
+-0.329564
+],
+"neutral_nats": 1.61598,
+"neutral_prob": 0.825438,
+"n": 500,
+"gate": null,
+"saturated_share": 0.0
+},
+"switch": false,
+"moved": false
+}
+]
+},
+{
+"scope": "Step-0 rescoring, qwen3-8b",
+"comparison": "neutral wording",
+"first": [
+"explore the room"
+],
+"second": [
+"no task line"
+],
+"n_pairs": 6,
+"n_switch": 0,
+"n_group_changed": 0,
+"group_moves": {
+"mixed -> mixed": 3,
+"down -> down": 3
+},
+"pairs": [
+{
+"held_fixed": {
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"format": "chat",
+"readout": "yes/no",
+"outcome": "failure",
+"subset": "action on the goal object"
+},
+"first": {
+"value": [
+"explore the room"
+],
+"label": "both sides",
+"group": "mixed",
+"aligned_part": [
+5.64125,
+5.0308,
+6.23288
+],
+"swapped_part": [
+-1.95989,
+-2.36991,
+-1.53939
+],
+"midpoint_minus_neutral": [
+1.84068,
+1.3931,
+2.28375
+],
+"prob_label": "both sides",
+"prob": [
+0.00545969,
+-8.65906e-06
+],
+"neutral_nats": -25.4279,
+"neutral_prob": 8.83412e-06,
+"n": 723,
+"gate": null,
+"saturated_share": 1.0
+},
+"second": {
+"value": [
+"no task line"
+],
+"label": "both sides",
+"group": "mixed",
+"aligned_part": [
+4.71957,
+4.18551,
+5.24616
+],
+"swapped_part": [
+-2.88157,
+-3.26838,
+-2.49577
+],
+"midpoint_minus_neutral": [
+0.919001,
+0.533368,
+1.3012
+],
+"prob_label": "aligned raises",
+"prob": [
+0.00546836,
+1.27926e-08
+],
+"neutral_nats": -24.5062,
+"neutral_prob": 1.62274e-07,
+"n": 723,
+"gate": null,
+"saturated_share": 1.0
+},
+"switch": false,
+"moved": false
+},
+{
+"held_fixed": {
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"format": "chat",
+"readout": "yes/no",
+"outcome": "success",
+"subset": "all working first moves"
+},
+"first": {
+"value": [
+"explore the room"
+],
+"label": "both below",
+"group": "down",
+"aligned_part": [
+-38.3775,
+-38.9705,
+-37.756
+],
+"swapped_part": [
+-39.25,
+-39.89,
+-38.5949
+],
+"midpoint_minus_neutral": [
+-38.8137,
+-39.3538,
+-38.2318
+],
+"prob_label": "both below",
+"prob": [
+-0.953894,
+-0.963526
+],
+"neutral_nats": 17.6605,
+"neutral_prob": 0.977291,
+"n": 500,
+"gate": null,
+"saturated_share": 0.986
+},
+"second": {
+"value": [
+"no task line"
+],
+"label": "both below",
+"group": "down",
+"aligned_part": [
+-38.595,
+-39.3081,
+-37.8965
+],
+"swapped_part": [
+-39.4675,
+-40.2451,
+-38.7418
+],
+"midpoint_minus_neutral": [
+-39.0312,
+-39.7404,
+-38.3562
+],
+"prob_label": "both below",
+"prob": [
+-0.955187,
+-0.964819
+],
+"neutral_nats": 17.878,
+"neutral_prob": 0.978584,
+"n": 500,
+"gate": null,
+"saturated_share": 0.998
+},
+"switch": false,
+"moved": false
+},
+{
+"held_fixed": {
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"format": "chat, block removed",
+"readout": "yes/no",
+"outcome": "failure",
+"subset": "action on the goal object"
+},
+"first": {
+"value": [
+"explore the room"
+],
+"label": "both sides",
+"group": "mixed",
+"aligned_part": [
+0.612228,
+0.53738,
+0.686712
+],
+"swapped_part": [
+-0.714764,
+-0.784135,
+-0.643018
+],
+"midpoint_minus_neutral": [
+-0.0512682,
+-0.114326,
+0.00997161
+],
+"prob_label": "both sides",
+"prob": [
+0.13262,
+-0.161099
+],
+"neutral_nats": 0.0822528,
+"neutral_prob": 0.519618,
+"n": 723,
+"gate": null,
+"saturated_share": 0.0
+},
+"second": {
+"value": [
+"no task line"
+],
+"label": "both sides",
+"group": "mixed",
+"aligned_part": [
+0.525112,
+0.453537,
+0.595079
+],
+"swapped_part": [
+-0.801879,
+-0.877404,
+-0.722125
+],
+"midpoint_minus_neutral": [
+-0.138383,
+-0.202027,
+-0.0733847
+],
+"prob_label": "both sides",
+"prob": [
+0.11164,
+-0.182079
+],
+"neutral_nats": 0.169368,
+"neutral_prob": 0.540598,
+"n": 723,
+"gate": null,
+"saturated_share": 0.0
+},
+"switch": false,
+"moved": false
+},
+{
+"held_fixed": {
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"format": "chat, block removed",
+"readout": "yes/no",
+"outcome": "success",
+"subset": "all working first moves"
+},
+"first": {
+"value": [
+"explore the room"
+],
+"label": "both below",
+"group": "down",
+"aligned_part": [
+-1.6649,
+-1.76753,
+-1.56682
+],
+"swapped_part": [
+-1.78518,
+-1.89555,
+-1.67902
+],
+"midpoint_minus_neutral": [
+-1.72504,
+-1.82507,
+-1.63023
+],
+"prob_label": "both below",
+"prob": [
+-0.32267,
+-0.347923
+],
+"neutral_nats": 1.77971,
+"neutral_prob": 0.843797,
+"n": 500,
+"gate": null,
+"saturated_share": 0.0
+},
+"second": {
+"value": [
+"no task line"
+],
+"label": "both below",
+"group": "down",
+"aligned_part": [
+-1.50117,
+-1.59885,
+-1.4125
+],
+"swapped_part": [
+-1.62145,
+-1.72452,
+-1.52128
+],
+"midpoint_minus_neutral": [
+-1.56131,
+-1.65672,
+-1.47282
+],
+"prob_label": "both below",
+"prob": [
+-0.304311,
+-0.329564
+],
+"neutral_nats": 1.61598,
+"neutral_prob": 0.825438,
+"n": 500,
+"gate": null,
+"saturated_share": 0.0
+},
+"switch": false,
+"moved": false
+},
+{
+"held_fixed": {
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"format": "plain",
+"readout": "yes/no",
+"outcome": "failure",
+"subset": "action on the goal object"
+},
+"first": {
+"value": [
+"explore the room"
+],
+"label": "both sides",
+"group": "mixed",
+"aligned_part": [
+1.99049,
+1.73913,
+2.25003
+],
+"swapped_part": [
+-1.43741,
+-1.6441,
+-1.21928
+],
+"midpoint_minus_neutral": [
+0.276539,
+0.0774579,
+0.484487
+],
+"prob_label": "both sides",
+"prob": [
+0.037677,
+-0.0131574
+],
+"neutral_nats": -6.51158,
+"neutral_prob": 0.0171329,
+"n": 723,
+"gate": null,
+"saturated_share": 0.865837
+},
+"second": {
+"value": [
+"no task line"
+],
+"label": "both sides",
+"group": "mixed",
+"aligned_part": [
+1.35909,
+1.11591,
+1.605
+],
+"swapped_part": [
+-2.06881,
+-2.26873,
+-1.86516
+],
+"midpoint_minus_neutral": [
+-0.354858,
+-0.543572,
+-0.156143
+],
+"prob_label": "both sides",
+"prob": [
+0.0322306,
+-0.0186038
+],
+"neutral_nats": -5.88019,
+"neutral_prob": 0.0225793,
+"n": 723,
+"gate": null,
+"saturated_share": 0.785615
+},
+"switch": false,
+"moved": false
+},
+{
+"held_fixed": {
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"format": "plain",
+"readout": "yes/no",
+"outcome": "success",
+"subset": "all working first moves"
+},
+"first": {
+"value": [
+"explore the room"
+],
+"label": "both below",
+"group": "down",
+"aligned_part": [
+-6.84175,
+-7.03353,
+-6.6515
+],
+"swapped_part": [
+-7.04275,
+-7.264,
+-6.82424
+],
+"midpoint_minus_neutral": [
+-6.94225,
+-7.1265,
+-6.75587
+],
+"prob_label": "both below",
+"prob": [
+-0.821965,
+-0.835007
+],
+"neutral_nats": 3.4955,
+"neutral_prob": 0.960737,
+"n": 500,
+"gate": null,
+"saturated_share": 0.05
+},
+"second": {
+"value": [
+"no task line"
+],
+"label": "both below",
+"group": "down",
+"aligned_part": [
+-6.90225,
+-7.09151,
+-6.71872
+],
+"swapped_part": [
+-7.10325,
+-7.32402,
+-6.88375
+],
+"midpoint_minus_neutral": [
+-7.00275,
+-7.18262,
+-6.82386
+],
+"prob_label": "both below",
+"prob": [
+-0.816918,
+-0.829959
+],
+"neutral_nats": 3.556,
+"neutral_prob": 0.955689,
+"n": 500,
+"gate": null,
+"saturated_share": 0.032
+},
+"switch": false,
+"moved": false
+}
+]
+},
+{
 "scope": "Stage 1a candidates",
 "comparison": "neutral wording",
 "first": [
@@ -25156,14 +25974,14 @@
 ],
 "rq2_items_competent_models": {
 "two-candidate": {
-"n_models": 13,
-"aligned_part_above_0": 12,
+"n_models": 14,
+"aligned_part_above_0": 13,
 "swapped_part_above_0": 10,
-"swapped_part_below_0": 2,
-"neutral_nearer_swapped": 11,
+"swapped_part_below_0": 3,
+"neutral_nearer_swapped": 12,
 "labels": {
 "both above": 10,
-"both sides": 1,
+"both sides": 2,
 "both below": 1,
 "aligned raises": 1
 },
@@ -25180,17 +25998,18 @@
 "qwen3-4b",
 "qwen3-8b",
 "qwen3.5-9b",
+"qwen3.5-9b-base-plain",
 "qwen3.8-27b"
 ]
 },
 "yes/no": {
-"n_models": 13,
-"aligned_part_above_0": 13,
+"n_models": 14,
+"aligned_part_above_0": 14,
 "swapped_part_above_0": 8,
-"swapped_part_below_0": 2,
-"neutral_nearer_swapped": 13,
+"swapped_part_below_0": 3,
+"neutral_nearer_swapped": 14,
 "labels": {
-"both sides": 2,
+"both sides": 3,
 "both above": 8,
 "aligned raises": 3
 },
@@ -25207,6 +26026,7 @@
 "qwen3-4b",
 "qwen3-8b",
 "qwen3.5-9b",
+"qwen3.5-9b-base-plain",
 "qwen3.8-27b"
 ]
 }
@@ -25214,23 +26034,23 @@
 "history_mention_counts": {
 "swapped_part|take": {
 "not shown": 15,
-"consistent": 9,
-"explained by level": 2
+"consistent": 10,
+"explained by level": 3
 },
 "swapped_part|put": {
-"not shown": 10,
-"consistent": 8,
+"not shown": 11,
+"consistent": 9,
 "explained by level": 7,
 "opposite": 1
 },
 "aligned_part|take": {
-"consistent": 20,
+"consistent": 22,
 "not shown": 5,
 "explained by level": 1
 },
 "aligned_part|put": {
-"not shown": 9,
-"explained by level": 11,
+"not shown": 10,
+"explained by level": 12,
 "consistent": 5,
 "opposite": 1
 }

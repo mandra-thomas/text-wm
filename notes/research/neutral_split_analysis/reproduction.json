@@ -1,6 +1,6 @@
 {
-"n": 520,
-"n_ok": 520,
+"n": 544,
+"n_ok": 544,
 "failed_or_skipped": [
 "Stage 1a candidates llama3.2-3b: scored, but no committed contrast, not split",
 "Stage 1a candidates mistral-7b-v0.3: scored, but no committed contrast, not split",
@@ -815,6 +815,246 @@
 "published": 0.192708,
 "ok": true,
 "source": "notes/decisionsim_metrics.json baseline_shifts"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_aligned",
+"model": "qwen3-8b (block)",
+"readout": "yes/no",
+"outcome": "success",
+"recomputed": -20.8008,
+"published": -20.8008,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_aligned",
+"model": "qwen3-8b (block)",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": -19.8071,
+"published": -19.8071,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_swapped",
+"model": "qwen3-8b (block)",
+"readout": "yes/no",
+"outcome": "success",
+"recomputed": -21.5895,
+"published": -21.5895,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_swapped",
+"model": "qwen3-8b (block)",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": -27.3878,
+"published": -27.3878,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_absent",
+"model": "qwen3-8b (block)",
+"readout": "yes/no",
+"outcome": "success",
+"recomputed": 17.466,
+"published": 17.466,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_absent",
+"model": "qwen3-8b (block)",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": -25.4703,
+"published": -25.4703,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_blind",
+"model": "qwen3-8b (block)",
+"readout": "yes/no",
+"outcome": "success",
+"recomputed": 17.6465,
+"published": 17.6465,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_blind",
+"model": "qwen3-8b (block)",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": -24.487,
+"published": -24.487,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_aligned",
+"model": "qwen3-8b (noblock)",
+"readout": "yes/no",
+"outcome": "success",
+"recomputed": 0.0941873,
+"published": 0.0941873,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_aligned",
+"model": "qwen3-8b (noblock)",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 0.680483,
+"published": 0.680483,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_swapped",
+"model": "qwen3-8b (noblock)",
+"readout": "yes/no",
+"outcome": "success",
+"recomputed": -0.005,
+"published": -0.005,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_swapped",
+"model": "qwen3-8b (noblock)",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": -0.63211,
+"published": -0.63211,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_absent",
+"model": "qwen3-8b (noblock)",
+"readout": "yes/no",
+"outcome": "success",
+"recomputed": 1.74784,
+"published": 1.74784,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_absent",
+"model": "qwen3-8b (noblock)",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 0.0775684,
+"published": 0.0775684,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_blind",
+"model": "qwen3-8b (noblock)",
+"readout": "yes/no",
+"outcome": "success",
+"recomputed": 1.59667,
+"published": 1.59667,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_blind",
+"model": "qwen3-8b (noblock)",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": 0.167223,
+"published": 0.167223,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_aligned",
+"model": "qwen3-8b (plain)",
+"readout": "yes/no",
+"outcome": "success",
+"recomputed": -3.38176,
+"published": -3.38176,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_aligned",
+"model": "qwen3-8b (plain)",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": -4.52513,
+"published": -4.52513,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_swapped",
+"model": "qwen3-8b (plain)",
+"readout": "yes/no",
+"outcome": "success",
+"recomputed": -3.54725,
+"published": -3.54725,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_swapped",
+"model": "qwen3-8b (plain)",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": -7.949,
+"published": -7.949,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_absent",
+"model": "qwen3-8b (plain)",
+"readout": "yes/no",
+"outcome": "success",
+"recomputed": 3.48647,
+"published": 3.48647,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_absent",
+"model": "qwen3-8b (plain)",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": -6.52131,
+"published": -6.52131,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_blind",
+"model": "qwen3-8b (plain)",
+"readout": "yes/no",
+"outcome": "success",
+"recomputed": 3.53148,
+"published": 3.53148,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
+},
+{
+"study": "Step-0 rescoring, arm mean yn_blind",
+"model": "qwen3-8b (plain)",
+"readout": "yes/no",
+"outcome": "failure",
+"recomputed": -5.85194,
+"published": -5.85194,
+"ok": true,
+"source": "notes/qwen_effect_audit_followup_metrics.json"
 },
 {
 "study": "Post-training pilot",

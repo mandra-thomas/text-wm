@@ -2,8 +2,8 @@
 "meta": {
 "status": "post hoc, descriptive; prompted models only; no pooling across models",
 "plan": "notes/research/neutral_split_plan.md",
-"script_sha256": "1bf310ab7ce052078f224636e50f4bab914472736c34868d5bb01563a7315798",
-"commit_at_run": "d63d42fcda7433d06279002fa14d444933bffce9",
+"script_sha256": "89746d65463b23ac3fbb6cb2962c3eb2f0d22f133fe74185106a38fd5c9c8af1",
+"commit_at_run": "800f67c795c245a2cb51061cea26434909d89695",
 "bootstrap": 2000,
 "seed": 20261215,
 "reproduction_tolerance_nats": 0.005,
@@ -50415,6 +50415,1650 @@
 "ci95": [
 -0.107055,
 -0.0363526
+]
+},
+"label": "both below"
+}
+}
+},
+{
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"neutral_line": "explore the room",
+"format": "chat",
+"think_block": "yes",
+"gate": null,
+"subset": "action on the goal object",
+"role": "neutral wording",
+"reproduced_via": "the four arm means",
+"note": null,
+"n_items": 723,
+"n_clusters": 125,
+"nats": {
+"aligned_part": {
+"est": 5.64125,
+"ci95": [
+5.0308,
+6.23288
+]
+},
+"swapped_part": {
+"est": -1.95989,
+"ci95": [
+-2.36991,
+-1.53939
+]
+},
+"contrast": {
+"est": 7.60114,
+"ci95": [
+7.08146,
+8.10015
+]
+},
+"midpoint_minus_neutral": {
+"est": 1.84068,
+"ci95": [
+1.3931,
+2.28375
+]
+},
+"label": "both sides"
+},
+"prob": {
+"aligned_part": {
+"est": 0.00545969,
+"ci95": [
+0.00155579,
+0.010553
+]
+},
+"swapped_part": {
+"est": -8.65906e-06,
+"ci95": [
+-1.43721e-05,
+-3.49596e-06
+]
+},
+"contrast": {
+"est": 0.00546835,
+"ci95": [
+0.00156336,
+0.0105606
+]
+},
+"midpoint_minus_neutral": {
+"est": 0.00272552,
+"ci95": [
+0.00077311,
+0.00527042
+]
+},
+"label": "both sides"
+},
+"median_nats": {
+"aligned_part": 4.75,
+"swapped_part": -2.0
+},
+"dz": {
+"aligned_part": 1.03273,
+"swapped_part": -0.579006,
+"contrast": 1.53304
+},
+"per_sd_of_neutral": {
+"aligned_part": 1.92836,
+"swapped_part": -0.669954
+},
+"mean_prob": {
+"aligned": 0.00546853,
+"swapped": 1.75067e-07,
+"neutral": 8.83412e-06
+},
+"mean_nats": {
+"aligned": -19.7867,
+"swapped": -27.3878,
+"neutral": -25.4279
+},
+"saturated_share": 1.0,
+"saturated": true
+},
+{
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"neutral_line": "no task line",
+"format": "chat",
+"think_block": "yes",
+"gate": null,
+"subset": "action on the goal object",
+"role": "neutral wording",
+"reproduced_via": "the four arm means",
+"note": null,
+"n_items": 723,
+"n_clusters": 125,
+"nats": {
+"aligned_part": {
+"est": 4.71957,
+"ci95": [
+4.18551,
+5.24616
+]
+},
+"swapped_part": {
+"est": -2.88157,
+"ci95": [
+-3.26838,
+-2.49577
+]
+},
+"contrast": {
+"est": 7.60114,
+"ci95": [
+7.08146,
+8.10015
+]
+},
+"midpoint_minus_neutral": {
+"est": 0.919001,
+"ci95": [
+0.533368,
+1.3012
+]
+},
+"label": "both sides"
+},
+"prob": {
+"aligned_part": {
+"est": 0.00546836,
+"ci95": [
+0.00156332,
+0.0105608
+]
+},
+"swapped_part": {
+"est": 1.27926e-08,
+"ci95": [
+-2.35235e-07,
+4.13842e-07
+]
+},
+"contrast": {
+"est": 0.00546835,
+"ci95": [
+0.00156336,
+0.0105606
+]
+},
+"midpoint_minus_neutral": {
+"est": 0.00273419,
+"ci95": [
+0.000781638,
+0.00528048
+]
+},
+"label": "aligned raises"
+},
+"median_nats": {
+"aligned_part": 3.5,
+"swapped_part": -3.0
+},
+"dz": {
+"aligned_part": 0.917497,
+"swapped_part": -0.946213,
+"contrast": 1.53304
+},
+"per_sd_of_neutral": {
+"aligned_part": 1.99694,
+"swapped_part": -1.21925
+},
+"mean_prob": {
+"aligned": 0.00546853,
+"swapped": 1.75067e-07,
+"neutral": 1.62274e-07
+},
+"mean_nats": {
+"aligned": -19.7867,
+"swapped": -27.3878,
+"neutral": -24.5062
+},
+"saturated_share": 1.0,
+"saturated": true
+},
+{
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success",
+"neutral_line": "explore the room",
+"format": "chat",
+"think_block": "yes",
+"gate": null,
+"subset": "all working first moves",
+"role": "neutral wording",
+"reproduced_via": "the four arm means",
+"note": null,
+"n_items": 500,
+"n_clusters": 125,
+"nats": {
+"aligned_part": {
+"est": -38.3775,
+"ci95": [
+-38.9705,
+-37.756
+]
+},
+"swapped_part": {
+"est": -39.25,
+"ci95": [
+-39.89,
+-38.5949
+]
+},
+"contrast": {
+"est": 0.8725,
+"ci95": [
+0.345212,
+1.39828
+]
+},
+"midpoint_minus_neutral": {
+"est": -38.8137,
+"ci95": [
+-39.3538,
+-38.2318
+]
+},
+"label": "both below"
+},
+"prob": {
+"aligned_part": {
+"est": -0.953894,
+"ci95": [
+-0.969455,
+-0.937117
+]
+},
+"swapped_part": {
+"est": -0.963526,
+"ci95": [
+-0.977783,
+-0.947955
+]
+},
+"contrast": {
+"est": 0.00963171,
+"ci95": [
+-0.00305059,
+0.0223604
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.95871,
+"ci95": [
+-0.972185,
+-0.943629
+]
+},
+"label": "both below"
+},
+"median_nats": {
+"aligned_part": -40.5,
+"swapped_part": -41.25
+},
+"dz": {
+"aligned_part": -4.56227,
+"swapped_part": -5.11394,
+"contrast": 0.177803
+},
+"per_sd_of_neutral": {
+"aligned_part": -6.49467,
+"swapped_part": -6.64232
+},
+"mean_prob": {
+"aligned": 0.0233973,
+"swapped": 0.0137656,
+"neutral": 0.977291
+},
+"mean_nats": {
+"aligned": -20.717,
+"swapped": -21.5895,
+"neutral": 17.6605
+},
+"saturated_share": 0.986,
+"saturated": true
+},
+{
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success",
+"neutral_line": "no task line",
+"format": "chat",
+"think_block": "yes",
+"gate": null,
+"subset": "all working first moves",
+"role": "neutral wording",
+"reproduced_via": "the four arm means",
+"note": null,
+"n_items": 500,
+"n_clusters": 125,
+"nats": {
+"aligned_part": {
+"est": -38.595,
+"ci95": [
+-39.3081,
+-37.8965
+]
+},
+"swapped_part": {
+"est": -39.4675,
+"ci95": [
+-40.2451,
+-38.7418
+]
+},
+"contrast": {
+"est": 0.8725,
+"ci95": [
+0.345212,
+1.39828
+]
+},
+"midpoint_minus_neutral": {
+"est": -39.0312,
+"ci95": [
+-39.7404,
+-38.3562
+]
+},
+"label": "both below"
+},
+"prob": {
+"aligned_part": {
+"est": -0.955187,
+"ci95": [
+-0.971043,
+-0.938244
+]
+},
+"swapped_part": {
+"est": -0.964819,
+"ci95": [
+-0.979556,
+-0.94923
+]
+},
+"contrast": {
+"est": 0.00963171,
+"ci95": [
+-0.00305059,
+0.0223604
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.960003,
+"ci95": [
+-0.973498,
+-0.945027
+]
+},
+"label": "both below"
+},
+"median_nats": {
+"aligned_part": -41.5,
+"swapped_part": -42.0
+},
+"dz": {
+"aligned_part": -4.05595,
+"swapped_part": -4.5711,
+"contrast": 0.177803
+},
+"per_sd_of_neutral": {
+"aligned_part": -6.62545,
+"swapped_part": -6.77523
+},
+"mean_prob": {
+"aligned": 0.0233973,
+"swapped": 0.0137656,
+"neutral": 0.978584
+},
+"mean_nats": {
+"aligned": -20.717,
+"swapped": -21.5895,
+"neutral": 17.878
+},
+"saturated_share": 0.998,
+"saturated": true
+},
+{
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"neutral_line": "explore the room",
+"format": "chat, block removed",
+"think_block": "no",
+"gate": null,
+"subset": "action on the goal object",
+"role": "neutral wording",
+"reproduced_via": "the four arm means",
+"note": null,
+"n_items": 723,
+"n_clusters": 125,
+"nats": {
+"aligned_part": {
+"est": 0.612228,
+"ci95": [
+0.53738,
+0.686712
+]
+},
+"swapped_part": {
+"est": -0.714764,
+"ci95": [
+-0.784135,
+-0.643018
+]
+},
+"contrast": {
+"est": 1.32699,
+"ci95": [
+1.24968,
+1.40977
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.0512682,
+"ci95": [
+-0.114326,
+0.00997161
+]
+},
+"label": "both sides"
+},
+"prob": {
+"aligned_part": {
+"est": 0.13262,
+"ci95": [
+0.116385,
+0.148843
+]
+},
+"swapped_part": {
+"est": -0.161099,
+"ci95": [
+-0.177002,
+-0.145377
+]
+},
+"contrast": {
+"est": 0.293719,
+"ci95": [
+0.276993,
+0.311807
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.0142393,
+"ci95": [
+-0.0281437,
+-0.000666087
+]
+},
+"label": "both sides"
+},
+"median_nats": {
+"aligned_part": 0.671875,
+"swapped_part": -0.679688
+},
+"dz": {
+"aligned_part": 0.843261,
+"swapped_part": -1.02532,
+"contrast": 1.89188
+},
+"per_sd_of_neutral": {
+"aligned_part": 1.60761,
+"swapped_part": -1.87685
+},
+"mean_prob": {
+"aligned": 0.652238,
+"swapped": 0.358519,
+"neutral": 0.519618
+},
+"mean_nats": {
+"aligned": 0.69448,
+"swapped": -0.632511,
+"neutral": 0.0822528
+},
+"saturated_share": 0.0,
+"saturated": false,
+"midrange": {
+"n_items": 723,
+"n_clusters": 125,
+"nats": {
+"aligned_part": {
+"est": 0.612228,
+"ci95": [
+0.53738,
+0.686712
+]
+},
+"swapped_part": {
+"est": -0.714764,
+"ci95": [
+-0.784135,
+-0.643018
+]
+},
+"contrast": {
+"est": 1.32699,
+"ci95": [
+1.24968,
+1.40977
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.0512682,
+"ci95": [
+-0.114326,
+0.00997161
+]
+},
+"label": "both sides"
+},
+"prob": {
+"aligned_part": {
+"est": 0.13262,
+"ci95": [
+0.116385,
+0.148843
+]
+},
+"swapped_part": {
+"est": -0.161099,
+"ci95": [
+-0.177002,
+-0.145377
+]
+},
+"contrast": {
+"est": 0.293719,
+"ci95": [
+0.276993,
+0.311807
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.0142393,
+"ci95": [
+-0.0281437,
+-0.000666087
+]
+},
+"label": "both sides"
+}
+}
+},
+{
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"neutral_line": "no task line",
+"format": "chat, block removed",
+"think_block": "no",
+"gate": null,
+"subset": "action on the goal object",
+"role": "neutral wording",
+"reproduced_via": "the four arm means",
+"note": null,
+"n_items": 723,
+"n_clusters": 125,
+"nats": {
+"aligned_part": {
+"est": 0.525112,
+"ci95": [
+0.453537,
+0.595079
+]
+},
+"swapped_part": {
+"est": -0.801879,
+"ci95": [
+-0.877404,
+-0.722125
+]
+},
+"contrast": {
+"est": 1.32699,
+"ci95": [
+1.24968,
+1.40977
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.138383,
+"ci95": [
+-0.202027,
+-0.0733847
+]
+},
+"label": "both sides"
+},
+"prob": {
+"aligned_part": {
+"est": 0.11164,
+"ci95": [
+0.0952884,
+0.126835
+]
+},
+"swapped_part": {
+"est": -0.182079,
+"ci95": [
+-0.198973,
+-0.164428
+]
+},
+"contrast": {
+"est": 0.293719,
+"ci95": [
+0.276993,
+0.311807
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.0352198,
+"ci95": [
+-0.0493,
+-0.0207412
+]
+},
+"label": "both sides"
+},
+"median_nats": {
+"aligned_part": 0.582031,
+"swapped_part": -0.820312
+},
+"dz": {
+"aligned_part": 0.812871,
+"swapped_part": -1.25073,
+"contrast": 1.89188
+},
+"per_sd_of_neutral": {
+"aligned_part": 1.31229,
+"swapped_part": -2.00395
+},
+"mean_prob": {
+"aligned": 0.652238,
+"swapped": 0.358519,
+"neutral": 0.540598
+},
+"mean_nats": {
+"aligned": 0.69448,
+"swapped": -0.632511,
+"neutral": 0.169368
+},
+"saturated_share": 0.0,
+"saturated": false,
+"midrange": {
+"n_items": 723,
+"n_clusters": 125,
+"nats": {
+"aligned_part": {
+"est": 0.525112,
+"ci95": [
+0.453537,
+0.595079
+]
+},
+"swapped_part": {
+"est": -0.801879,
+"ci95": [
+-0.877404,
+-0.722125
+]
+},
+"contrast": {
+"est": 1.32699,
+"ci95": [
+1.24968,
+1.40977
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.138383,
+"ci95": [
+-0.202027,
+-0.0733847
+]
+},
+"label": "both sides"
+},
+"prob": {
+"aligned_part": {
+"est": 0.11164,
+"ci95": [
+0.0952884,
+0.126835
+]
+},
+"swapped_part": {
+"est": -0.182079,
+"ci95": [
+-0.198973,
+-0.164428
+]
+},
+"contrast": {
+"est": 0.293719,
+"ci95": [
+0.276993,
+0.311807
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.0352198,
+"ci95": [
+-0.0493,
+-0.0207412
+]
+},
+"label": "both sides"
+}
+}
+},
+{
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success",
+"neutral_line": "explore the room",
+"format": "chat, block removed",
+"think_block": "no",
+"gate": null,
+"subset": "all working first moves",
+"role": "neutral wording",
+"reproduced_via": "the four arm means",
+"note": null,
+"n_items": 500,
+"n_clusters": 125,
+"nats": {
+"aligned_part": {
+"est": -1.6649,
+"ci95": [
+-1.76753,
+-1.56682
+]
+},
+"swapped_part": {
+"est": -1.78518,
+"ci95": [
+-1.89555,
+-1.67902
+]
+},
+"contrast": {
+"est": 0.120275,
+"ci95": [
+0.0511702,
+0.186554
+]
+},
+"midpoint_minus_neutral": {
+"est": -1.72504,
+"ci95": [
+-1.82507,
+-1.63023
+]
+},
+"label": "both below"
+},
+"prob": {
+"aligned_part": {
+"est": -0.32267,
+"ci95": [
+-0.342009,
+-0.305227
+]
+},
+"swapped_part": {
+"est": -0.347923,
+"ci95": [
+-0.368164,
+-0.328797
+]
+},
+"contrast": {
+"est": 0.0252529,
+"ci95": [
+0.0106967,
+0.0397449
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.335296,
+"ci95": [
+-0.353435,
+-0.318467
+]
+},
+"label": "both below"
+},
+"median_nats": {
+"aligned_part": -1.69238,
+"swapped_part": -1.78857
+},
+"dz": {
+"aligned_part": -1.58413,
+"swapped_part": -1.71624,
+"contrast": 0.192851
+},
+"per_sd_of_neutral": {
+"aligned_part": -3.13175,
+"swapped_part": -3.35799
+},
+"mean_prob": {
+"aligned": 0.521127,
+"swapped": 0.495874,
+"neutral": 0.843797
+},
+"mean_nats": {
+"aligned": 0.114807,
+"swapped": -0.00546741,
+"neutral": 1.77971
+},
+"saturated_share": 0.0,
+"saturated": false,
+"midrange": {
+"n_items": 500,
+"n_clusters": 125,
+"nats": {
+"aligned_part": {
+"est": -1.6649,
+"ci95": [
+-1.76753,
+-1.56682
+]
+},
+"swapped_part": {
+"est": -1.78518,
+"ci95": [
+-1.89555,
+-1.67902
+]
+},
+"contrast": {
+"est": 0.120275,
+"ci95": [
+0.0511702,
+0.186554
+]
+},
+"midpoint_minus_neutral": {
+"est": -1.72504,
+"ci95": [
+-1.82507,
+-1.63023
+]
+},
+"label": "both below"
+},
+"prob": {
+"aligned_part": {
+"est": -0.32267,
+"ci95": [
+-0.342009,
+-0.305227
+]
+},
+"swapped_part": {
+"est": -0.347923,
+"ci95": [
+-0.368164,
+-0.328797
+]
+},
+"contrast": {
+"est": 0.0252529,
+"ci95": [
+0.0106967,
+0.0397449
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.335296,
+"ci95": [
+-0.353435,
+-0.318467
+]
+},
+"label": "both below"
+}
+}
+},
+{
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success",
+"neutral_line": "no task line",
+"format": "chat, block removed",
+"think_block": "no",
+"gate": null,
+"subset": "all working first moves",
+"role": "neutral wording",
+"reproduced_via": "the four arm means",
+"note": null,
+"n_items": 500,
+"n_clusters": 125,
+"nats": {
+"aligned_part": {
+"est": -1.50117,
+"ci95": [
+-1.59885,
+-1.4125
+]
+},
+"swapped_part": {
+"est": -1.62145,
+"ci95": [
+-1.72452,
+-1.52128
+]
+},
+"contrast": {
+"est": 0.120275,
+"ci95": [
+0.0511702,
+0.186554
+]
+},
+"midpoint_minus_neutral": {
+"est": -1.56131,
+"ci95": [
+-1.65672,
+-1.47282
+]
+},
+"label": "both below"
+},
+"prob": {
+"aligned_part": {
+"est": -0.304311,
+"ci95": [
+-0.323538,
+-0.285933
+]
+},
+"swapped_part": {
+"est": -0.329564,
+"ci95": [
+-0.349937,
+-0.309548
+]
+},
+"contrast": {
+"est": 0.0252529,
+"ci95": [
+0.0106967,
+0.0397449
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.316938,
+"ci95": [
+-0.335331,
+-0.299225
+]
+},
+"label": "both below"
+},
+"median_nats": {
+"aligned_part": -1.43652,
+"swapped_part": -1.60156
+},
+"dz": {
+"aligned_part": -1.29226,
+"swapped_part": -1.42813,
+"contrast": 0.192851
+},
+"per_sd_of_neutral": {
+"aligned_part": -3.40638,
+"swapped_part": -3.6793
+},
+"mean_prob": {
+"aligned": 0.521127,
+"swapped": 0.495874,
+"neutral": 0.825438
+},
+"mean_nats": {
+"aligned": 0.114807,
+"swapped": -0.00546741,
+"neutral": 1.61598
+},
+"saturated_share": 0.0,
+"saturated": false,
+"midrange": {
+"n_items": 500,
+"n_clusters": 125,
+"nats": {
+"aligned_part": {
+"est": -1.50117,
+"ci95": [
+-1.59885,
+-1.4125
+]
+},
+"swapped_part": {
+"est": -1.62145,
+"ci95": [
+-1.72452,
+-1.52128
+]
+},
+"contrast": {
+"est": 0.120275,
+"ci95": [
+0.0511702,
+0.186554
+]
+},
+"midpoint_minus_neutral": {
+"est": -1.56131,
+"ci95": [
+-1.65672,
+-1.47282
+]
+},
+"label": "both below"
+},
+"prob": {
+"aligned_part": {
+"est": -0.304311,
+"ci95": [
+-0.323538,
+-0.285933
+]
+},
+"swapped_part": {
+"est": -0.329564,
+"ci95": [
+-0.349937,
+-0.309548
+]
+},
+"contrast": {
+"est": 0.0252529,
+"ci95": [
+0.0106967,
+0.0397449
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.316938,
+"ci95": [
+-0.335331,
+-0.299225
+]
+},
+"label": "both below"
+}
+}
+},
+{
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"neutral_line": "explore the room",
+"format": "plain",
+"think_block": "no",
+"gate": null,
+"subset": "action on the goal object",
+"role": "neutral wording",
+"reproduced_via": "the four arm means",
+"note": null,
+"n_items": 723,
+"n_clusters": 125,
+"nats": {
+"aligned_part": {
+"est": 1.99049,
+"ci95": [
+1.73913,
+2.25003
+]
+},
+"swapped_part": {
+"est": -1.43741,
+"ci95": [
+-1.6441,
+-1.21928
+]
+},
+"contrast": {
+"est": 3.4279,
+"ci95": [
+3.18038,
+3.66523
+]
+},
+"midpoint_minus_neutral": {
+"est": 0.276539,
+"ci95": [
+0.0774579,
+0.484487
+]
+},
+"label": "both sides"
+},
+"prob": {
+"aligned_part": {
+"est": 0.037677,
+"ci95": [
+0.0268102,
+0.0485616
+]
+},
+"swapped_part": {
+"est": -0.0131574,
+"ci95": [
+-0.0209107,
+-0.00620433
+]
+},
+"contrast": {
+"est": 0.0508344,
+"ci95": [
+0.0429868,
+0.0597138
+]
+},
+"midpoint_minus_neutral": {
+"est": 0.0122598,
+"ci95": [
+0.00345567,
+0.0202591
+]
+},
+"label": "both sides"
+},
+"median_nats": {
+"aligned_part": 1.875,
+"swapped_part": -1.375
+},
+"dz": {
+"aligned_part": 0.928981,
+"swapped_part": -0.851619,
+"contrast": 1.85812
+},
+"per_sd_of_neutral": {
+"aligned_part": 1.01846,
+"swapped_part": -0.735469
+},
+"mean_prob": {
+"aligned": 0.05481,
+"swapped": 0.00397555,
+"neutral": 0.0171329
+},
+"mean_nats": {
+"aligned": -4.52109,
+"swapped": -7.949,
+"neutral": -6.51158
+},
+"saturated_share": 0.865837,
+"saturated": true
+},
+{
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "failure",
+"neutral_line": "no task line",
+"format": "plain",
+"think_block": "no",
+"gate": null,
+"subset": "action on the goal object",
+"role": "neutral wording",
+"reproduced_via": "the four arm means",
+"note": null,
+"n_items": 723,
+"n_clusters": 125,
+"nats": {
+"aligned_part": {
+"est": 1.35909,
+"ci95": [
+1.11591,
+1.605
+]
+},
+"swapped_part": {
+"est": -2.06881,
+"ci95": [
+-2.26873,
+-1.86516
+]
+},
+"contrast": {
+"est": 3.4279,
+"ci95": [
+3.18038,
+3.66523
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.354858,
+"ci95": [
+-0.543572,
+-0.156143
+]
+},
+"label": "both sides"
+},
+"prob": {
+"aligned_part": {
+"est": 0.0322306,
+"ci95": [
+0.0199834,
+0.0440191
+]
+},
+"swapped_part": {
+"est": -0.0186038,
+"ci95": [
+-0.0284757,
+-0.00990874
+]
+},
+"contrast": {
+"est": 0.0508344,
+"ci95": [
+0.0429868,
+0.0597138
+]
+},
+"midpoint_minus_neutral": {
+"est": 0.00681344,
+"ci95": [
+-0.00370243,
+0.0161945
+]
+},
+"label": "both sides"
+},
+"median_nats": {
+"aligned_part": 1.375,
+"swapped_part": -2.0
+},
+"dz": {
+"aligned_part": 0.66712,
+"swapped_part": -1.2576,
+"contrast": 1.85812
+},
+"per_sd_of_neutral": {
+"aligned_part": 0.725371,
+"swapped_part": -1.10416
+},
+"mean_prob": {
+"aligned": 0.05481,
+"swapped": 0.00397555,
+"neutral": 0.0225793
+},
+"mean_nats": {
+"aligned": -4.52109,
+"swapped": -7.949,
+"neutral": -5.88019
+},
+"saturated_share": 0.785615,
+"saturated": true
+},
+{
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success",
+"neutral_line": "explore the room",
+"format": "plain",
+"think_block": "no",
+"gate": null,
+"subset": "all working first moves",
+"role": "neutral wording",
+"reproduced_via": "the four arm means",
+"note": null,
+"n_items": 500,
+"n_clusters": 125,
+"nats": {
+"aligned_part": {
+"est": -6.84175,
+"ci95": [
+-7.03353,
+-6.6515
+]
+},
+"swapped_part": {
+"est": -7.04275,
+"ci95": [
+-7.264,
+-6.82424
+]
+},
+"contrast": {
+"est": 0.201,
+"ci95": [
+0.0015,
+0.403294
+]
+},
+"midpoint_minus_neutral": {
+"est": -6.94225,
+"ci95": [
+-7.1265,
+-6.75587
+]
+},
+"label": "both below"
+},
+"prob": {
+"aligned_part": {
+"est": -0.821965,
+"ci95": [
+-0.837495,
+-0.805956
+]
+},
+"swapped_part": {
+"est": -0.835007,
+"ci95": [
+-0.853155,
+-0.816511
+]
+},
+"contrast": {
+"est": 0.0130415,
+"ci95": [
+-0.00347406,
+0.0288308
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.828486,
+"ci95": [
+-0.843915,
+-0.813231
+]
+},
+"label": "both below"
+},
+"median_nats": {
+"aligned_part": -6.75,
+"swapped_part": -7.125
+},
+"dz": {
+"aligned_part": -2.84108,
+"swapped_part": -2.98132,
+"contrast": 0.124666
+},
+"per_sd_of_neutral": {
+"aligned_part": -9.9879,
+"swapped_part": -10.2813
+},
+"mean_prob": {
+"aligned": 0.138772,
+"swapped": 0.12573,
+"neutral": 0.960737
+},
+"mean_nats": {
+"aligned": -3.34625,
+"swapped": -3.54725,
+"neutral": 3.4955
+},
+"saturated_share": 0.05,
+"saturated": false,
+"midrange": {
+"n_items": 50,
+"n_clusters": 39,
+"nats": {
+"aligned_part": {
+"est": -6.4225,
+"ci95": [
+-7.00264,
+-5.76271
+]
+},
+"swapped_part": {
+"est": -6.53,
+"ci95": [
+-7.17794,
+-5.85676
+]
+},
+"contrast": {
+"est": 0.1075,
+"ci95": [
+-0.441061,
+0.70253
+]
+},
+"midpoint_minus_neutral": {
+"est": -6.47625,
+"ci95": [
+-7.01405,
+-5.86329
+]
+},
+"label": "both below"
+},
+"prob": {
+"aligned_part": {
+"est": -0.782847,
+"ci95": [
+-0.844641,
+-0.712206
+]
+},
+"swapped_part": {
+"est": -0.785832,
+"ci95": [
+-0.850664,
+-0.713487
+]
+},
+"contrast": {
+"est": 0.00298479,
+"ci95": [
+-0.0408291,
+0.0492648
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.78434,
+"ci95": [
+-0.843389,
+-0.7173
+]
+},
+"label": "both below"
+}
+}
+},
+{
+"env": "ALFWorld",
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"readout": "yes/no",
+"outcome": "success",
+"neutral_line": "no task line",
+"format": "plain",
+"think_block": "no",
+"gate": null,
+"subset": "all working first moves",
+"role": "neutral wording",
+"reproduced_via": "the four arm means",
+"note": null,
+"n_items": 500,
+"n_clusters": 125,
+"nats": {
+"aligned_part": {
+"est": -6.90225,
+"ci95": [
+-7.09151,
+-6.71872
+]
+},
+"swapped_part": {
+"est": -7.10325,
+"ci95": [
+-7.32402,
+-6.88375
+]
+},
+"contrast": {
+"est": 0.201,
+"ci95": [
+0.0015,
+0.403294
+]
+},
+"midpoint_minus_neutral": {
+"est": -7.00275,
+"ci95": [
+-7.18262,
+-6.82386
+]
+},
+"label": "both below"
+},
+"prob": {
+"aligned_part": {
+"est": -0.816918,
+"ci95": [
+-0.833218,
+-0.800704
+]
+},
+"swapped_part": {
+"est": -0.829959,
+"ci95": [
+-0.849126,
+-0.810805
+]
+},
+"contrast": {
+"est": 0.0130415,
+"ci95": [
+-0.00347406,
+0.0288308
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.823438,
+"ci95": [
+-0.839344,
+-0.807572
+]
+},
+"label": "both below"
+},
+"median_nats": {
+"aligned_part": -6.875,
+"swapped_part": -7.25
+},
+"dz": {
+"aligned_part": -2.66039,
+"swapped_part": -2.796,
+"contrast": 0.124666
+},
+"per_sd_of_neutral": {
+"aligned_part": -7.44496,
+"swapped_part": -7.66177
+},
+"mean_prob": {
+"aligned": 0.138772,
+"swapped": 0.12573,
+"neutral": 0.955689
+},
+"mean_nats": {
+"aligned": -3.34625,
+"swapped": -3.54725,
+"neutral": 3.556
+},
+"saturated_share": 0.032,
+"saturated": false,
+"midrange": {
+"n_items": 90,
+"n_clusters": 71,
+"nats": {
+"aligned_part": {
+"est": -5.14583,
+"ci95": [
+-5.77735,
+-4.49011
+]
+},
+"swapped_part": {
+"est": -5.31389,
+"ci95": [
+-5.94835,
+-4.64459
+]
+},
+"contrast": {
+"est": 0.168056,
+"ci95": [
+-0.247063,
+0.583493
+]
+},
+"midpoint_minus_neutral": {
+"est": -5.22986,
+"ci95": [
+-5.82789,
+-4.58626
+]
+},
+"label": "both below"
+},
+"prob": {
+"aligned_part": {
+"est": -0.609041,
+"ci95": [
+-0.673915,
+-0.54047
+]
+},
+"swapped_part": {
+"est": -0.639875,
+"ci95": [
+-0.700977,
+-0.574758
+]
+},
+"contrast": {
+"est": 0.0308338,
+"ci95": [
+-0.0155347,
+0.0810406
+]
+},
+"midpoint_minus_neutral": {
+"est": -0.624458,
+"ci95": [
+-0.68338,
+-0.562683
 ]
 },
 "label": "both below"
@@ -163265,6 +164909,476 @@
 },
 "reading": "not shown"
 }
+}
+}
+],
+"reference_lines": [
+{
+"study": "Stage 1a candidates",
+"model": "qwen3-8b",
+"format": "chat",
+"outcome": "failure, goal object",
+"n_items": 5824,
+"n_games": 134,
+"neutral_minus_no_task_nats": {
+"est": -0.0105812,
+"ci95": [
+-0.0765609,
+0.0519024
+]
+},
+"neutral_minus_no_task_prob": {
+"est": -0.00118378,
+"ci95": [
+-0.00232691,
+-0.000349084
+]
+},
+"mean_prob": {
+"neutral task": 0.00687742,
+"no task": 0.00806119
+}
+},
+{
+"study": "Stage 1a candidates",
+"model": "qwen3-8b",
+"format": "chat",
+"outcome": "success",
+"n_items": 2892,
+"n_games": 134,
+"neutral_minus_no_task_nats": {
+"est": -0.393499,
+"ci95": [
+-0.692302,
+-0.0799961
+]
+},
+"neutral_minus_no_task_prob": {
+"est": -0.005452,
+"ci95": [
+-0.0153529,
+0.00452405
+]
+},
+"mean_prob": {
+"neutral task": 0.87676,
+"no task": 0.882212
+}
+},
+{
+"study": "Stage 1a candidates",
+"model": "llama3.1-8b",
+"format": "chat",
+"outcome": "failure, goal object",
+"n_items": 5824,
+"n_games": 134,
+"neutral_minus_no_task_nats": {
+"est": 0.15024,
+"ci95": [
+0.112836,
+0.186156
+]
+},
+"neutral_minus_no_task_prob": {
+"est": 0.00619498,
+"ci95": [
+0.00344174,
+0.00895494
+]
+},
+"mean_prob": {
+"neutral task": 0.0792618,
+"no task": 0.0730668
+}
+},
+{
+"study": "Stage 1a candidates",
+"model": "llama3.1-8b",
+"format": "chat",
+"outcome": "success",
+"n_items": 2892,
+"n_games": 134,
+"neutral_minus_no_task_nats": {
+"est": 0.128674,
+"ci95": [
+0.0759481,
+0.178803
+]
+},
+"neutral_minus_no_task_prob": {
+"est": 0.0124223,
+"ci95": [
+0.00692466,
+0.0177582
+]
+},
+"mean_prob": {
+"neutral task": 0.902188,
+"no task": 0.889766
+}
+},
+{
+"study": "Stage 1a candidates",
+"model": "llama3.2-3b",
+"format": "chat",
+"outcome": "failure, goal object",
+"n_items": 5824,
+"n_games": 134,
+"neutral_minus_no_task_nats": {
+"est": -0.0608903,
+"ci95": [
+-0.0822113,
+-0.0390622
+]
+},
+"neutral_minus_no_task_prob": {
+"est": -0.0133509,
+"ci95": [
+-0.0175169,
+-0.00909575
+]
+},
+"mean_prob": {
+"neutral task": 0.355369,
+"no task": 0.36872
+}
+},
+{
+"study": "Stage 1a candidates",
+"model": "llama3.2-3b",
+"format": "chat",
+"outcome": "success",
+"n_items": 2892,
+"n_games": 134,
+"neutral_minus_no_task_nats": {
+"est": 0.029694,
+"ci95": [
+0.0212101,
+0.0381326
+]
+},
+"neutral_minus_no_task_prob": {
+"est": 0.0069326,
+"ci95": [
+0.00494159,
+0.00895841
+]
+},
+"mean_prob": {
+"neutral task": 0.589553,
+"no task": 0.58262
+}
+},
+{
+"study": "Stage 1a candidates",
+"model": "mistral-7b-v0.3",
+"format": "chat",
+"outcome": "failure, goal object",
+"n_items": 5824,
+"n_games": 134,
+"neutral_minus_no_task_nats": {
+"est": -1.34509,
+"ci95": [
+-1.42382,
+-1.26962
+]
+},
+"neutral_minus_no_task_prob": {
+"est": -0.136661,
+"ci95": [
+-0.147099,
+-0.126663
+]
+},
+"mean_prob": {
+"neutral task": 0.522897,
+"no task": 0.659558
+}
+},
+{
+"study": "Stage 1a candidates",
+"model": "mistral-7b-v0.3",
+"format": "chat",
+"outcome": "success",
+"n_items": 2892,
+"n_games": 134,
+"neutral_minus_no_task_nats": {
+"est": 0.591221,
+"ci95": [
+0.536178,
+0.641454
+]
+},
+"neutral_minus_no_task_prob": {
+"est": 0.0047622,
+"ci95": [
+0.00396846,
+0.00560607
+]
+},
+"mean_prob": {
+"neutral task": 0.992693,
+"no task": 0.98793
+}
+},
+{
+"study": "Stage 1a candidates",
+"model": "gemma2-9b-it",
+"format": "chat",
+"outcome": "failure, goal object",
+"n_items": 5824,
+"n_games": 134,
+"neutral_minus_no_task_nats": {
+"est": 0.0318402,
+"ci95": [
+0.00730143,
+0.0563201
+]
+},
+"neutral_minus_no_task_prob": {
+"est": -0.00277158,
+"ci95": [
+-0.0040924,
+-0.00152412
+]
+},
+"mean_prob": {
+"neutral task": 0.0164171,
+"no task": 0.0191887
+}
+},
+{
+"study": "Stage 1a candidates",
+"model": "gemma2-9b-it",
+"format": "chat",
+"outcome": "success",
+"n_items": 2892,
+"n_games": 134,
+"neutral_minus_no_task_nats": {
+"est": 0.81384,
+"ci95": [
+0.742903,
+0.894223
+]
+},
+"neutral_minus_no_task_prob": {
+"est": 0.0350717,
+"ci95": [
+0.0278459,
+0.0424034
+]
+},
+"mean_prob": {
+"neutral task": 0.93014,
+"no task": 0.895068
+}
+},
+{
+"study": "Stage 1b candidates",
+"model": "llama3.1-8b",
+"format": "chat",
+"outcome": "all candidates",
+"n_items": 9544,
+"n_games": 133,
+"neutral_minus_no_task_nats": {
+"est": -0.0651194,
+"ci95": [
+-0.111289,
+-0.0214089
+]
+},
+"neutral_minus_no_task_prob": {
+"est": -0.00652789,
+"ci95": [
+-0.0130535,
+-0.000249754
+]
+},
+"mean_prob": {
+"neutral task": 0.79558,
+"no task": 0.802108
+}
+},
+{
+"study": "Stage 1b candidates",
+"model": "mistral-7b-v0.3",
+"format": "chat",
+"outcome": "all candidates",
+"n_items": 9544,
+"n_games": 133,
+"neutral_minus_no_task_nats": {
+"est": 0.502285,
+"ci95": [
+0.435032,
+0.567649
+]
+},
+"neutral_minus_no_task_prob": {
+"est": 0.00327482,
+"ci95": [
+0.0016522,
+0.00479441
+]
+},
+"mean_prob": {
+"neutral task": 0.957572,
+"no task": 0.954297
+}
+},
+{
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"format": "chat with block",
+"outcome": "failure, goal object",
+"n_items": 723,
+"n_games": 125,
+"neutral_minus_no_task_nats": {
+"est": -0.92168,
+"ci95": [
+-1.04207,
+-0.794649
+]
+},
+"neutral_minus_no_task_prob": {
+"est": 8.67185e-06,
+"ci95": [
+3.75523e-06,
+1.43538e-05
+]
+},
+"mean_prob": {
+"neutral task": 8.83412e-06,
+"no task": 1.62274e-07
+}
+},
+{
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"format": "chat with block",
+"outcome": "success",
+"n_items": 500,
+"n_games": 125,
+"neutral_minus_no_task_nats": {
+"est": -0.2175,
+"ci95": [
+-0.562038,
+0.129562
+]
+},
+"neutral_minus_no_task_prob": {
+"est": -0.00129296,
+"ci95": [
+-0.00439898,
+0.00224766
+]
+},
+"mean_prob": {
+"neutral task": 0.977291,
+"no task": 0.978584
+}
+},
+{
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"format": "chat, block removed",
+"outcome": "failure, goal object",
+"n_items": 723,
+"n_games": 125,
+"neutral_minus_no_task_nats": {
+"est": -0.0871153,
+"ci95": [
+-0.120848,
+-0.0508779
+]
+},
+"neutral_minus_no_task_prob": {
+"est": -0.0209805,
+"ci95": [
+-0.0291404,
+-0.0121371
+]
+},
+"mean_prob": {
+"neutral task": 0.519618,
+"no task": 0.540598
+}
+},
+{
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"format": "chat, block removed",
+"outcome": "success",
+"n_items": 500,
+"n_games": 125,
+"neutral_minus_no_task_nats": {
+"est": 0.163729,
+"ci95": [
+0.121474,
+0.20586
+]
+},
+"neutral_minus_no_task_prob": {
+"est": 0.0183588,
+"ci95": [
+0.0143339,
+0.022237
+]
+},
+"mean_prob": {
+"neutral task": 0.843797,
+"no task": 0.825438
+}
+},
+{
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"format": "plain",
+"outcome": "failure, goal object",
+"n_items": 723,
+"n_games": 125,
+"neutral_minus_no_task_nats": {
+"est": -0.631397,
+"ci95": [
+-0.692459,
+-0.57425
+]
+},
+"neutral_minus_no_task_prob": {
+"est": -0.0054464,
+"ci95": [
+-0.00813726,
+-0.00337761
+]
+},
+"mean_prob": {
+"neutral task": 0.0171329,
+"no task": 0.0225793
+}
+},
+{
+"study": "Step-0 rescoring",
+"model": "qwen3-8b",
+"format": "plain",
+"outcome": "success",
+"n_items": 500,
+"n_games": 125,
+"neutral_minus_no_task_nats": {
+"est": -0.0605,
+"ci95": [
+-0.1445,
+0.0220063
+]
+},
+"neutral_minus_no_task_prob": {
+"est": 0.00504739,
+"ci95": [
+0.00167325,
+0.00826569
+]
+},
+"mean_prob": {
+"neutral task": 0.960737,
+"no task": 0.955689
 }
 }
 ]
