@@ -220,6 +220,20 @@ def test_real_tokenizers(model, fmt):
     assert set(r["answer_ids"]) == {"Yes", "No", "A", "B"}
 
 
+@pytest.mark.parametrize("constraint,partition", [
+    ("(gpu-h100|gpu-h200)", "ice-gpu"), ("(gpu-l40s)", "ice-gpu,coc-gpu"), ("(A100-80GB)", "ice-gpu,coc-gpu"),
+    ("(gpu-l40s|gpu-h100|gpu-h200)", "ice-gpu,coc-gpu"), ("(A100-80GB|gpu-h100|gpu-h200)", "ice-gpu,coc-gpu")])
+def test_partition_follows_the_constraint(constraint, partition):
+    import subprocess
+
+    sh = (C.REPO / "pace/research/QF_submit.sh").read_text()
+    body = sh[sh.index("partition_of() {"):sh.index("same_type()")]
+    r = subprocess.run(["bash", "-c", body + '\non "$1"', "x", constraint], capture_output=True, text=True, check=True)
+    assert f"-p {partition} " in r.stdout and r.stdout.strip().endswith(f"--constraint={constraint}")
+    rest = sh.replace(body, "")  # every GPU job takes partition and constraint from `on`; only the CPU build names its own
+    assert rest.count("--constraint=") == 0 and rest.count(" -p ") == 1 and "-p ice-cpu" in rest
+
+
 def test_hours_and_prompt_hash(tmp_path):
     ok = scorer({"chat3": 0, "plain3": 0, "chat7": 3})
     pa = setup_pa(tmp_path, ok)

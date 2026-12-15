@@ -30,7 +30,10 @@ sub() {  # <stage> <limit H:MM:SS> <models> <sbatch arguments ...>
   echo "$(date '+%F %T') ${QF_TAG} $(git rev-parse --short HEAD) ${st} ${id} -t ${t} models=${ms}" >> "${LOG}"
   echo "${st} ${id}"
 }
-gpu() { echo "-p ice-gpu,coc-gpu --gres=gpu:1 --cpus-per-task=6"; }
+partition_of() {  # <constraint>: coc-gpu has no H100 or H200, so a job that allows only those must ask for ice-gpu alone
+  case "$1" in *l40s*|*A100*) echo ice-gpu,coc-gpu ;; *) echo ice-gpu ;; esac
+}
+on() { echo "-p $(partition_of "$1") --gres=gpu:1 --cpus-per-task=6 --constraint=$1"; }  # no job sets either by itself
 same_type() {  # <run folder>: the constraint of the GPU type an earlier job of this run used, else the default $2
   local g
   # shellcheck disable=SC2086  # $1 is a pattern
@@ -39,7 +42,7 @@ same_type() {  # <run folder>: the constraint of the GPU type an earlier job of 
 }
 submit() {
   case "$1" in
-    fmt) sub fmt 1:20:00 "olmo2-7b-instruct llama3.1-8b mistral-7b-v0.3" $(gpu) --mem=64G --constraint='(gpu-h100|gpu-h200)' ;;  # D1: PA-SB scored these models there
+    fmt) sub fmt 1:20:00 "olmo2-7b-instruct llama3.1-8b mistral-7b-v0.3" --mem=64G $(on '(gpu-h100|gpu-h200)') ;;  # D1: PA-SB scored these models there
     build) sub build 0:30:00 "" -p ice-cpu --cpus-per-task=16 --mem=32G ;;
     sbx)
       local h ms hrs g t
@@ -52,9 +55,9 @@ submit() {
       t=$("${PY_SERVE2}" -c 'import json,sys; m=int(json.loads(sys.argv[1])["hours"]*60*1.2)+12; print(f"{m//60}:{m%60:02d}:00")' "${h}")
       g=$("${PY_SERVE2}" -c 'import json,sys; g=json.loads(sys.argv[1])["gpu"]; print("(gpu-l40s)" if g==["L40S"] else "(gpu-h100|gpu-h200)" if g==["H"] else "")' "${h}")
       [[ -n "${g}" ]] || { echo "practice ran on two GPU types: submit by hand per model"; return 1; }
-      sub sbx "${t}" "${ms}" $(gpu) --mem=64G --constraint="${g}" ;;
-    gemma) sub gemma 3:30:00 gemma4-31b-it $(gpu) --mem=128G --constraint="$(same_type 'gemma/eval/gemma4-31b-it' "${BIG}")" ;;
-    nann) sub nann 3:30:00 "qwen3-8b olmo2-7b mistral-7b-v0.3 llama3.1-8b" $(gpu) --mem=64G --constraint="$(same_type 'nann/main/*' "${SMALL}")" ;;
+      sub sbx "${t}" "${ms}" --mem=64G $(on "${g}") ;;
+    gemma) sub gemma 3:30:00 gemma4-31b-it --mem=128G $(on "$(same_type 'gemma/eval/gemma4-31b-it' "${BIG}")") ;;
+    nann) sub nann 2:50:00 "qwen3-8b olmo2-7b mistral-7b-v0.3 llama3.1-8b" --mem=64G $(on "$(same_type 'nann/main/*' "${SMALL}")") ;;
     *) echo "unknown stage $1"; return 1 ;;
   esac
 }
