@@ -1,6 +1,8 @@
 # RO: multistep predictive rollouts with fixed future actions (design, 2026-12-15)
 
-**Status. NOT frozen. No practice or evaluation output of any model exists.** Two contrast-blind smokes have run (neutral
+**Status (2026-12-15). Ready to freeze for plan lean2 at the commit that adds `RO_smoke_D5/`. No practice or evaluation
+output of any model exists.** The smoke at the code commit (8a41704) passed, and the pre-freeze parser certification
+on its blind-labelled sample passed (`RO_smoke_D5/README.md`); the coordinator tags the freeze. Two contrast-blind smokes have run (neutral
 line, smoke partition only; §15 and `RO_deviations.md`); deviations RO-D1 to RO-D5 followed them. No other model output
 existed when this note was written or revised. Revision 2 (same day) answers one independent review
 (`review_rollout_2026-12-14.md`, saved verbatim; responses in §14): every blocking and major finding is fixed. The reference trajectories were built on the CPU, and the pipeline was
@@ -655,3 +657,9 @@ The order of work is:
 5. `sheet`, independent labels, `report`.
 
 The results note then quotes `RO_metrics.json` and its checksums.
+
+**Smoke record and certification (2026-12-15).** The smoke at `research-RO-deviation-2026-12-15-D5` (code commit
+8a41704) passed every hard check: label-loss identity within 4.8e-7 nats, no greedy-argmax mismatch. The pre-freeze
+parser certification on a 60-observation blind-labelled sample also passed, at 0.983 or higher on every field and 0.976
+on full object lists. The record, the labels verbatim and the labeller's report are in `RO_smoke_D5/`. No file outside
+`notes/` changed after the smoke commit, so the RO-D5 preflight accepts a design-frozen tag on the commit that adds them.

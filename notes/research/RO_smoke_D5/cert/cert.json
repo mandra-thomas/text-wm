@@ -1,0 +1,40 @@
+{
+ "disagreements": [
+  {
+   "field": "n_objects",
+   "label": 2,
+   "parser": 1,
+   "sid": "s0019",
+   "text": "You see a wall 3 steps right, a green box 1 step left, and 4 steps forward, a purple key 2 steps left and 1 step forward, a wall 1 step forward."
+  }
+ ],
+ "field_agreement": {
+  "carrying": 1.0,
+  "completion": 1.0,
+  "extra_text": 1.0,
+  "front": 1.0,
+  "kind": 1.0,
+  "n_objects": 0.9833333333333333,
+  "picked": 1.0
+ },
+ "missing": [],
+ "n": 60,
+ "n_views": 41,
+ "objects_agreement": 0.975609756097561,
+ "pass": true,
+ "thresholds": {
+  "field_min": 0.95,
+  "fields": [
+   "kind",
+   "picked",
+   "carrying",
+   "front",
+   "n_objects",
+   "completion",
+   "extra_text"
+  ],
+  "n_sample": 200,
+  "objects_min": 0.9
+ },
+ "written": "2026-12-15T05:01:06"
+}

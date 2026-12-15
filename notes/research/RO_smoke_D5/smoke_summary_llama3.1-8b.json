@@ -1,0 +1,123 @@
+{
+ "batch_check": {
+  "agree": 6,
+  "n": 8
+ },
+ "errors": [],
+ "finish_by_mode": {
+  "ar": {
+   "eos": 24,
+   "length": 0,
+   "newline": 0
+  },
+  "oc2": {
+   "eos": 24,
+   "length": 0,
+   "newline": 0
+  },
+  "tf": {
+   "eos": 24,
+   "length": 0,
+   "newline": 0
+  }
+ },
+ "gpu": "NVIDIA L40S",
+ "info": {
+  "attn": "sdpa",
+  "backend": "hf",
+  "batch": 24,
+  "dtype": "bfloat16",
+  "gpu": "NVIDIA L40S",
+  "load_seconds": 15.2,
+  "pad_id": 128001,
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "stop_ids": [
+   128001,
+   128008,
+   128009
+  ],
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0"
+ },
+ "load_seconds": 15.2,
+ "model": "llama3.1-8b",
+ "over_context": 0,
+ "probe": {
+  "own": {
+   "batch": 24,
+   "finish": {
+    "eos": 33,
+    "length": 0,
+    "newline": 0
+   },
+   "n": 33,
+   "new_tokens_max": 116,
+   "new_tokens_mean": 40.24242424242424,
+   "prompt_tokens_max": 1624,
+   "prompt_tokens_mean": 1281.121212121212,
+   "sec_per_gen": 0.4121071786591501,
+   "seconds": 13.6
+  },
+  "tf": {
+   "batch": 24,
+   "finish": {
+    "eos": 36,
+    "length": 0,
+    "newline": 0
+   },
+   "n": 36,
+   "new_tokens_max": 105,
+   "new_tokens_mean": 36.19444444444444,
+   "prompt_tokens_max": 1601,
+   "prompt_tokens_mean": 1373.9444444444443,
+   "sec_per_gen": 0.38709672292073566,
+   "seconds": 13.94
+  }
+ },
+ "readable": {
+  "ar": 1.0,
+  "oc2": 1.0,
+  "tf": 1.0
+ },
+ "rollout_seconds": 36.1,
+ "rollout_status": "done",
+ "score_probe": {
+  "all_finite": true,
+  "argmax": {
+   "examples": [],
+   "n_checked": 8,
+   "n_mismatch": 0
+  },
+  "argmax_ok": true,
+  "label_loss_max_dev_nats": 5.893889465369284e-08,
+  "label_loss_ok": true,
+  "n": 24,
+  "sec_per_score": 0.24682064851125082,
+  "self_check_max_dev_nats": 0.0,
+  "self_check_ok": true
+ },
+ "sec_per_gen": 0.4121071786591501,
+ "skipped": [],
+ "synthetic": false,
+ "tokens_per_rollout": {
+  "ar": {
+   "new_mean": 333.6666666666667,
+   "prompt_mean": 10121.0
+  },
+  "oc2": {
+   "new_mean": 254.33333333333334,
+   "prompt_mean": 10042.333333333334
+  },
+  "tf": {
+   "new_mean": 221.0,
+   "prompt_mean": 10066.333333333334
+  }
+ },
+ "unique_gens_per_trajectory": 17.333333333333332,
+ "wall_seconds": 102.8,
+ "wellformed": {
+  "ar": 1.0,
+  "oc2": 0.9583333333333334,
+  "tf": 1.0
+ }
+}
