@@ -142,3 +142,29 @@ What the patterns would imply about explanations, none of which this analysis ca
 
 `notes/research/neutral_split_results.md` (one table per environment), `notes/research/neutral_split_analysis/` with the metrics
 JSON, the input files' SHA-256 values and `SHA256SUMS`, and the script `scripts/research/neutral_split.py`.
+
+## 9. Addendum (2026-12-15, still before any number of this analysis was computed)
+
+**Additional numbers seen.** A review of the evidence matrix reported, before this analysis ran: (a) RQ2 items, yes/no, aligned minus
+neutral +2.52 (Qwen3-8B) and +2.44 nats (Llama-3.1-8B), already committed on `main`; (b) two-candidate aligned minus neutral
+positive in 13 of 14 competent models on those items, also committed; (c) LS, open announced-random cells, aligned and swapped parts
+of −0.09 and −5.70 nats (Qwen3-8B) and +0.66 and −12.37 (Gemma-4-31B); (d) PA-SB's registered items, whose README was read.
+(a) and (b) are verified against the raw scores and reused, not presented as new. For LS, the open cells are added to the splits already seen.
+
+**Second question, now the main output.** Two make-ups exist: both lines above neutral (ALFWorld, two-candidate) and the swapped
+line below neutral (LS, PA-SB). Which difference between the studies goes with the switch? Each factor is checked only with
+comparisons that hold the others fixed. The comparisons below were fixed from the inventory of stored scores:
+
+| Factor | Comparison that isolates it | What it cannot show |
+|---|---|---|
+| Readout | Same items, model and neutral line, two-candidate against yes/no: RQ2 items (sizes, families, two reference models), X1, X2 (both environments), F2, TextCraft | LS and PA-SB stored yes/no questions only |
+| Platform | X2's two environments: same models, readouts, few-shot form and neutral wording ("explore the house"); also against X1 and the RQ2 items at equal readout | The environments differ in items, objects and task wording at once. No study puts the LS house in ALFWorld prompts, or the reverse |
+| Empty think block | E (same 1,200 failures, yes/no question) and the post-training pilot (450 failures, two-candidate): Qwen3-8B with and without the block | No think-block comparison in TextWorld, LS or τ-bench at equal prompts; X2's transcript format changes more than the block |
+| Neutral-line wording | Stage 1a: "explore the room" against no task line at all, on the same candidates, five models; X1 against X2's ALFWorld stratum (room against house), on different items | No study scored two generic neutral lines in TextWorld, LS, τ-bench or TextCraft |
+| Saturation | Every cell: share of items with neutral probability under 0.01 or above 0.99, and the split recomputed on items whose neutral probability is between 0.05 and 0.95 | Selecting on the neutral score biases both parts toward or away from zero by regression to the mean, in the same direction for both; only the sign pattern is read, and cells under 30 items or 20 clusters are not |
+| Outcome class and step | Failures against successes, and ALFWorld's step 0 against later steps | |
+
+**Attribution rule.** A factor is said to "go with the switch" for a model if changing it alone changes the cell's nats label
+between the group {both above, aligned raises} and the group {swapped lowers, both below}. "Both sides" counts as intermediate,
+with the sign of $M$ reported. A factor that changes no label in any available comparison is said not to explain the difference *in
+those comparisons*. Where no comparison holds the other factors fixed, the note says "cannot be separated with stored scores".
