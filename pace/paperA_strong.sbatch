@@ -27,6 +27,7 @@ gate_pass "${PA_ROOT}/gates/data_gate.json" || { echo "data gate not passed"; ex
 python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("deviation") == "D1" else 1)' \
   "${PA_ROOT}/gates/data_gate.json" || { echo "the data gate is not D1's (120 games): refused"; exit 1; }
 M="${PA_MODEL:?}"; T=strong
+[[ "${M}" != qwen3.8-27b-think ]] || { echo "the reasoning condition runs inside qwen3.8-27b's job (PA_WITH_THINK=1)"; exit 2; }
 serve2_check
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
 LOCAL=""

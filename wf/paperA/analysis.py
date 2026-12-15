@@ -595,7 +595,7 @@ def analyse(root: Path, tier: str, bb: int = B_DEFAULT) -> dict:
     order = game_order(root)
     ev = eval_items(items_all, order, tier)
     vg = set(order[:K.N_VALIDITY_GAMES])
-    parser_ok = certified(root)  # the audit passed; per model below, the model must have been in the audited sample
+    parser_ok = certified(root, tier=tier)  # this tier's audit (D1 review finding 1); per model below as well
     report: dict = {"tier": tier, "items": {"n_eval": len(ev), "n_games": len({t["game_id"] for t in ev}),
                                             "n_validity_items": sum(t["game_id"] in vg for t in ev)},
                     "parser_certified": parser_ok, "models": {}, "provenance": K.provenance()}
@@ -655,9 +655,10 @@ def generation_only(gens: list[dict], items: list[dict], validity: set[str], bb:
            "greedy_shift_settled_successes_S_S2": _shift(u, kinds(items, "S", "S2"), "greedy_success", bb, test=False),
            "greedy_shift_cue_balanced_failures_M2": _shift(u, kinds(items, "M2"), "greedy_success", bb, test=False),
            "greedy_shift_irrelevant_failures_WF": _shift(u, kinds(items, "WF"), "greedy_success", bb, test=False),
+           "greedy_shift_irrelevant_twins_WS": _shift(u, kinds(items, "WS"), "greedy_success", bb, test=False),
            "sampled_shift_C_validity": _shift(u, kinds(va, "C"), "f", bb),
            "sampled_shift_successes_validity": _shift(u, kinds(va, "S", "S2", "WS"), "f", bb, test=False)}
-    for arm in ("aligned", "swapped"):
+    for arm in ("aligned", "swapped", "absent"):
         rows = [v for t in items for v in [u.get((t["id"], arm))] if v and v["greedy_cls"] is not None]
         out[f"greedy_accuracy_{arm}"] = {
             "failures": mean([float(v["greedy_cls"] == "failure") for v in rows if v["y"] == 0]),

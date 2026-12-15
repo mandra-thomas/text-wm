@@ -129,15 +129,26 @@ def certify(root: Path, labels_path: Path, tier: str = "minimal") -> dict:
     per_model: dict = {}
     for a_, lab in labels.items():
         if a_ in key and lab in LABELS:
-            mm = per_model.setdefault(key[a_]["model"], [0, 0])
+            mm = per_model.setdefault(key[a_]["model"], [0, 0, 0])
             mm[0] += 1
             mm[1] += key[a_]["cls"] == lab
-    for m, (n_m, ok_m) in per_model.items():
-        if n_m < MIN_PER_MODEL or ok_m / n_m < AGREE_MIN:
-            problems.append(f"{m}: {ok_m}/{n_m} agree (needs {MIN_PER_MODEL} rows and {AGREE_MIN})")
+            mm[2] += (key[a_]["cls"], lab) in (("success", "failure"), ("failure", "success"))
+    model_ok = {m: n_m >= MIN_PER_MODEL and ok_m / n_m >= AGREE_MIN and rv_m / n_m <= REVERSAL_MAX
+                for m, (n_m, ok_m, rv_m) in per_model.items()}
+    if tier == "minimal":  # frozen: every model must pass, or nothing is certified
+        for m, (n_m, ok_m, _) in per_model.items():
+            if n_m < MIN_PER_MODEL or ok_m / n_m < AGREE_MIN:
+                problems.append(f"{m}: {ok_m}/{n_m} agree (needs {MIN_PER_MODEL} rows and {AGREE_MIN})")
+        certified_models = sorted(per_model) if not problems else []
+    else:  # D1 (review of D1, finding 7): each model certified on its own rows (agreement, reversals, row count);
+        # the tier-level structure checks (labels known, enough rows of each label) still apply
+        problems = [p_ for p_ in problems if not p_.startswith(("agreement", "reversals"))]
+        certified_models = sorted(m for m, ok in model_ok.items() if ok) if not problems else []
     confusion = {f"{c}->{lab}": sum(1 for x, y in rows if (x, y) == (c, lab)) for c in LABELS for lab in LABELS}
-    out = {"pass": not problems, "problems": problems, "n": n, "agreement": agree, "reversal_rate": rev,
-           "models": sorted(per_model), "per_model": {m: {"n": v[0], "agree": v[1]} for m, v in per_model.items()},
+    out = {"pass": bool(certified_models), "problems": problems, "n": n, "agreement": agree, "reversal_rate": rev,
+           "models": certified_models, "models_sampled": sorted(per_model),
+           "per_model": {m: {"n": v[0], "agree": v[1], "reversals": v[2], "certified": model_ok[m]}
+                         for m, v in per_model.items()},
            "labels": per, "confusion_classifier_to_label": confusion,
            "labels_sha256": K.sha256_file(Path(labels_path)),
            "key_sha256": K.sha256_file(audit_dir(root, tier) / "key.jsonl"), "tier": tier,
@@ -147,8 +158,9 @@ def certify(root: Path, labels_path: Path, tier: str = "minimal") -> dict:
 
 
 def certified(root: Path, model: str | None = None, tier: str | None = None) -> bool:
-    """An audit passed for its key file and, with a model, that model's generations were in its sample. Without a tier,
-    any tier's audit counts (a model is certified once, by the audit that sampled it)."""
+    """An audit passed for its key file and, with a model, certified that model ("models" lists the certified ones).
+    Without a tier, any tier's audit counts for a model (each model is sampled by one tier's audit); callers asking
+    about a tier as a whole pass the tier (review of D1, finding 1)."""
     tiers = [tier] if tier else ["minimal"] + [t for t in M.TIERS if t != "minimal"]
     for t in tiers:
         try:
@@ -174,8 +186,14 @@ def main(argv=None) -> int:
     a = p.parse_args(argv)
     if a.cmd == "export":
         models = tuple(m for m in M.TIERS[a.tier] if m != M.THINK or a.tier == "strong")
+        def finished(m: str) -> bool:  # D1 review finding 2: a gen-scope strong model ends with GEN_DONE
+            d = Path(a.root) / "runs" / m
+            if (d / "DONE").exists():
+                return True
+            return a.tier == "strong" and m != M.THINK and (d / "GEN_DONE").exists() and \
+                json.loads((d / "GEN_DONE").read_text()).get("tier") == "strong"
         missing = [m for m in models if (m != M.THINK and not (Path(a.root) / "gates" / f"{m}.json").exists())
-                   or not (Path(a.root) / "runs" / m / "DONE").exists()]
+                   or not finished(m)]
         if missing:  # review finding 14: never freeze an export before every model's generations exist
             print(f"audit export waits for {missing}")
             return 2

@@ -122,3 +122,34 @@ the smoke.
 - The classifier and the gates and their thresholds.
 - Every frozen analysis definition and the hashed predictions (`paperA_alfworld_validity_predictions.md`, unchanged).
 - The co-primary tests of the minimal tier.
+
+## Independent review of the D1 diff (2026-12-15) and fixes
+
+The review is saved verbatim in `review_paperA_alfworld_validity_D1_2026-12-15.md`. Its verdict was "not ready to tag",
+with three major and six minor findings. All three major findings and the minor code findings are fixed:
+
+1. A strong-tier audit no longer certifies the minimal tier: the tier-level `parser_ok` now asks for the tier's own
+   audit.
+2. A gen-scope strong model is now audited. The strong audit export accepts `GEN_DONE` with tier `strong`, so the
+   generation-only readout can be reached.
+3. A strong-tier resubmission no longer runs the reasoning condition twice. `resubmit` skips the reasoning tag, treats
+   Qwen3.8 27B as finished only if the reasoning condition is also done, and checks `GEN_DONE` under the gen scope;
+   `paperA_strong.sbatch` refuses the reasoning tag.
+4. The `gate` stage waits until no PA67-build job is active and needs the frozen gate file. A failing 120-game gate is
+   logged.
+6. A symlinked `exec/<tag>`, or one that resolves to `code/`, is refused.
+7. In the strong tier each model is certified on its own rows: at least 80 rows, agreement of 0.95 or more, and
+   reversals of 1% or less. The tier-level checks (known ids and labels, enough rows of each label) still apply. The
+   frozen minimal tier keeps its all-models rule. The labeller of reasoning answers sees the trace, which may restate
+   the goal, so "line hidden" is weaker for that stratum.
+8. `generation_only` now also reports the irrelevant-object twins and greedy accuracy under the neutral line.
+
+Two findings are procedural:
+
+- **Finding 5.** After the frozen build ends, make `code/` unable to submit, for example by `chmod -R a-w` on
+  `code/pace/paperA_submit.sh`. Run `chmod -R a-w exec/<tag>` after cloning, so the frozen helper cannot use the D1
+  gate and the exec dir stays immutable. Frozen jobs check neither `n_games` nor the deviation key.
+- **Finding 9.** Gemma-4-31B on one 80 GB card is not yet proven: wave B's complete run used two cards because of a
+  float32 check. Any out-of-memory failure would show early, in the gate or practice stage. The fallback is one
+  resubmission of that model with `--gres=gpu:2`, which would be a logged deviation. The 27B job's limit is about 13
+  hours, so with the deadline of 2026-12-16 21:00 it must start by about 08:00 on 12-16.

@@ -483,3 +483,37 @@ def test_d1_generation_only_readout(tmp_path):
     out = A.generation_only(gens, items, set(order[:K.N_VALIDITY_GAMES]), 30)
     assert out["greedy_shift_C"]["estimate"] > 0.1 and out["greedy_shift_C"]["n"] > 100
     assert 0 <= out["greedy_accuracy_aligned"]["failures"] <= 1
+
+
+def test_d1_review_strong_audit_per_model_and_tier_scoped(tmp_path):
+    import shutil
+
+    root, _ = _audit_root(tmp_path / "a", 0)
+    shutil.copytree(root / "audit", P.audit_dir(root, "strong"))
+    key = K.read_jsonl(P.audit_dir(root, "strong") / "key.jsonl")
+    lab = root / "labels_strong.csv"
+    with lab.open("w", newline="") as fh:  # every qwen3-8b row of class success relabelled failure: qwen3-8b fails
+        w = csv.writer(fh)
+        w.writerow(["audit_id", "label"])
+        for r in key:
+            bad = r["model"] == "qwen3-8b" and r["cls"] == "success"
+            w.writerow([r["audit_id"], "failure" if bad else r["cls"]])
+    out = P.certify(root, lab, "strong")
+    assert out["pass"] and out["models"] == ["llama3.1-8b"]
+    assert P.certified(root, "llama3.1-8b", "strong") and not P.certified(root, "qwen3-8b", "strong")
+    assert not P.certified(root, tier="minimal")  # finding 1: a strong audit never certifies the minimal tier
+    assert P.certified(root, tier="strong")
+
+
+def test_d1_review_gen_scope_export_accepts_gen_done(built, tmp_path, monkeypatch):
+    from wf.paperA import run as R
+
+    root = _mock_root(built, tmp_path, monkeypatch)
+    for m in ("qwen3.5-9b", "qwen3.8-27b", "gemma4-31b-it"):
+        assert R.main(["full", "--model", m, "--root", str(root), "--tier", "strong", "--stage", "gen"]) == 0
+    assert P.main(["export", "--root", str(root), "--tier", "strong"]) == 2  # the reasoning condition is not DONE
+    assert R.main(["full", "--model", M.THINK, "--root", str(root), "--tier", "strong"]) == 0
+    assert P.main(["export", "--root", str(root), "--tier", "strong"]) == 0
+    key = K.read_jsonl(P.audit_dir(root, "strong") / "key.jsonl")
+    assert {r["model"] for r in key} >= {"qwen3.5-9b", M.THINK}
+    assert not (root / "audit").exists()  # the minimal tier's audit folder is untouched

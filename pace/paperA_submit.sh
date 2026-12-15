@@ -24,8 +24,10 @@ TAG=$(git describe --exact-match --tags HEAD 2>/dev/null) || { echo "not at a ta
 [[ "${TAG}" =~ ^research-paperA-alfworld-validity-(frozen|deviation)- ]] || { echo "not at a Paper A ALFWorld tag"; exit 1; }
 [[ "$(git status --porcelain | wc -l)" == 0 ]] || { echo "dirty checkout"; exit 1; }
 if [[ "${TAG}" == *-deviation-* ]]; then
+  [[ ! -L "${ROOT}/exec/${TAG}" ]] || { echo "${ROOT}/exec/${TAG} is a symlink: refused"; exit 1; }
   [[ "${CODE}" == "$(cd "${ROOT}/exec/${TAG}" 2>/dev/null && pwd -P)" ]] \
     || { echo "a deviation runs only from ${ROOT}/exec/${TAG} (this is ${CODE})"; exit 1; }
+  [[ "${CODE}" != "$(cd "${ROOT}/code" && pwd -P)" ]] || { echo "a deviation never runs from code/"; exit 1; }
 else
   [[ "${CODE}" == "$(cd "${ROOT}/code" && pwd -P)" ]] || { echo "the frozen study runs only from ${ROOT}/code"; exit 1; }
 fi
@@ -98,14 +100,19 @@ STAGE="${1:?}"
 case "${STAGE}" in
   gate)     [[ "${TAG}" == *-deviation-* ]] || { echo "the gate stage belongs to deviation D1"; exit 1; }
             [[ -f "${ROOT}/items/BUILD_DONE_eval" && -f "${ROOT}/items/BUILD_DONE_practice" ]] || { echo "build not done"; exit 1; }
+            # D1 review finding 4: the frozen build job writes its own gate right after BUILD_DONE_eval; wait for it
+            [[ -z "$(squeue -h -u "${USER}" -n PA67-build -o %i)" ]] || { echo "the frozen build job is still active"; exit 1; }
             G="${ROOT}/gates/data_gate.json"
+            [[ -f "${G}" || -f "${ROOT}/gates/data_gate_frozen_k100.json" ]] \
+              || { echo "the frozen build wrote no data gate (did it die before its gate step?): resolve by hand"; exit 1; }
             if [[ -f "${G}" ]] && ! py -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("deviation") == "D1" else 1)' "${G}"; then
               [[ ! -e "${ROOT}/gates/data_gate_frozen_k100.json" ]] || { echo "data_gate_frozen_k100.json exists: refused"; exit 1; }
               mv "${G}" "${ROOT}/gates/data_gate_frozen_k100.json"
             fi
             [[ ! -f "${G}" ]] || { echo "D1 data gate already written"; exit 1; }
-            PYTHONPATH="${CODE}" py -m wf.paperA.build gate --out-dir "${ROOT}/items"
-            echo "$(date '+%F %T') ${TAG} $(git rev-parse --short HEAD) stage=gate (login node) $(py -c 'import json,sys; print(json.load(open(sys.argv[1]))["pass"])' "${G}")" >> "${ROOT}/jobs.txt" ;;
+            PYTHONPATH="${CODE}" py -m wf.paperA.build gate --out-dir "${ROOT}/items" || true   # logged either way
+            echo "$(date '+%F %T') ${TAG} $(git rev-parse --short HEAD) stage=gate (login node) pass=$(py -c 'import json,sys; print(json.load(open(sys.argv[1]))["pass"])' "${G}")" >> "${ROOT}/jobs.txt"
+            tail -1 "${ROOT}/jobs.txt" ;;
   build)    [[ ! -f "${ROOT}/gates/data_gate.json" ]] || { echo "data gate exists: already built"; exit 1; }
             sub -p ice-cpu pace/paperA_build.sbatch ;;
   smoke)    gate_ok || { echo "data gate not passed"; exit 1; }
@@ -118,7 +125,16 @@ case "${STAGE}" in
             echo "RESUBMISSION (design section 8: unfinished model jobs only; log the reason in the runs note)"
             ids=()
             for m in $(models); do
-              [[ -f "${ROOT}/runs/${m}/DONE" ]] && continue
+              if [[ "${PA_TIER}" == strong ]]; then  # D1 review finding 3: the reasoning condition lives in the 27B job
+                [[ "${m}" == qwen3.8-27b-think ]] && continue
+                fin="${ROOT}/runs/${m}/DONE"
+                [[ "${PA_STRONG_SCOPE:-full}" == gen ]] && fin="${ROOT}/runs/${m}/GEN_DONE"
+                if [[ -f "${fin}" ]] && { [[ "${m}" != qwen3.8-27b ]] || [[ -f "${ROOT}/runs/qwen3.8-27b-think/DONE" ]]; }; then
+                  continue
+                fi
+              else
+                [[ -f "${ROOT}/runs/${m}/DONE" ]] && continue
+              fi
               id=$(model_job "${m}") || { [[ ${#ids[@]} -gt 0 ]] && scancel "${ids[@]}"; echo "resubmission of ${m} failed; cancelled"; exit 1; }
               ids+=("${id}")
             done
