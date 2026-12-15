@@ -214,3 +214,26 @@ consistent reading is an association between items, not the effect of adding a m
 **Other additions made after the first results were seen** (descriptive, marked as such in the results): thirds of the other
 readout's neutral score; whether the swapped object is named in the history (X1 and X2); LS's success question alone and E's two-polarity
 score, so that the two question formats can be compared inside one platform.
+
+## 11. Correction to section 10 (2026-12-15), written before its results were opened
+
+**State at this point.** The run over the RQ2 items and families had finished and written its file, including the section 10 comparisons. Only
+the run's counts (cells written, published numbers reproduced) had been printed. No split and no history-mention number of the RQ2 items had been opened.
+
+**The X1 and X2 pattern is withdrawn as evidence.** Section 10 quoted it as 12 of 12 and 10 of 12 cells. A review found that it does not hold as
+stated: one of the 12 cells is zero to two decimals, one comparison mixed take and put actions, the two item groups differ greatly in
+their neutral level, so that the swapped line simply has further to fall, and in probability two cells reverse. It is kept only as the place the question came from.
+
+**The neutral level is the rival explanation, and the comparison is made stricter.** For each model and readout, on later-step RQ2 failures:
+
+- **Action types are kept apart:** take actions (148 named, 2,059 unnamed) and put actions (the simulator's "move"; 97 and 1,109). The heat,
+  clean and cool actions (46 named in all) are too few and are not read.
+- **Matched neutral level:** named and unnamed items are compared within fifths of the neutral score, twice: fifths of the same
+  readout's neutral score, which matches the level directly, and fifths of the other readout's, which avoids selecting on a score that
+  enters both parts. Fifths are computed within the action type and weighted by the named items in each. Named items in a fifth without unnamed ones are dropped and counted.
+- **Both scales:** nats and probability.
+
+**Reading, per model, readout and action type; this replaces the reading rule of section 10.** M-S (M-A) is "consistent" only if the matched difference has a 95%
+interval below 0 under both matchings **and** on both scales; "opposite" if all four lie above 0; "explained by level" if the
+unmatched difference has an interval below 0 in nats and at least one matched nats interval includes 0; otherwise "not shown". A cell with fewer than 20 games
+holding named items is not read. The section 10 version (action types pooled within strata) stays in the metrics file, unread.
