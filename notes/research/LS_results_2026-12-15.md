@@ -697,3 +697,14 @@ checksums and the job provenance. Every finding was addressed:
 | Nits | Slope units stated; "value for value" qualified to floating-point rounding; first person removed; internal-process reference removed; the stale `world.py` docstring added as section 8 item 6 |
 
 The fixes were not re-reviewed.
+
+## Correction added after the review (2026-12-15): the thinking-on extra also adds an instruction
+
+Qwen3.8-27B's chat template writes "Reasoning effort is set to xhigh. Please think carefully through the task,
+validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the
+final answer." into the system message when thinking is on and `reasoning_effort` is not given. `wf/research/ls/think.py`
+(line 128) passes only `enable_thinking=True`, so every thinking-on prompt contained this text and no thinking-off
+prompt did. The thinking-on versus thinking-off comparison reported above therefore compares reasoning plus this
+instruction with neither. It was already descriptive, chosen post hoc and not detected, and the extra was already not
+assessable (50% of traces capped), so no frozen reading changes. Contrasts within the thinking-on condition are
+unaffected by this point.
