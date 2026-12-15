@@ -1,0 +1,57 @@
+{
+ "groups": {
+  "gemma": [
+   "gemma4-31b-it"
+  ],
+  "pair1": [
+   "qwen3-8b",
+   "llama3.1-8b"
+  ],
+  "pair2": [
+   "mistral-7b-v0.3",
+   "olmo2-7b-instruct"
+  ],
+  "q27": [
+   "qwen3.8-27b"
+  ],
+  "q35": [
+   "qwen3.5-9b"
+  ]
+ },
+ "items": {
+  "calibration": {
+   "file": "items_calibration.jsonl",
+   "n": 16,
+   "prompt_sha256": "96327a5c0d34f717360ff65ecfc1f8cf9afe44877d3896704de9fbf09052bc07",
+   "prompts_per_item": 36,
+   "sha256": "fc09988fb90701a0525c195cd323d2853468e4ba881ab0b039c02a25263ece97",
+   "texts_per_item": 0
+  },
+  "evaluation": {
+   "file": "items_evaluation.jsonl",
+   "n": 48,
+   "prompt_sha256": "2a7caad1669c80165c966c1ef04d4dcb07d619c0137f9f5cf9942fb551e22810",
+   "prompts_per_item": 596,
+   "sha256": "fa9547e94efbb3310487655ecbf6a644aa08710e13374e1fccf813b7d7dcd72c",
+   "texts_per_item": 22
+  },
+  "practice": {
+   "file": "items_practice.jsonl",
+   "n": 16,
+   "prompt_sha256": "af6cd7e5fa761805944751c05b33f239f539210a6f7394c93e1153dc8d687463",
+   "prompts_per_item": 76,
+   "sha256": "901424962793544bf42374a0fce86772e31bd766af8dfb70a9be75571e88a392",
+   "texts_per_item": 12
+  },
+  "smoke": {
+   "file": "items_smoke.jsonl",
+   "n": 2,
+   "prompt_sha256": "d8cd53900cb23ba3fdd119701df35f0819c8d9b3c145d6f86f4a7819254538d2",
+   "prompts_per_item": 596,
+   "sha256": "fae0a9f88b73b3f17b21203204d6e7333ccf5bbf75a2563d4bd7ee6821b2eb5e",
+   "texts_per_item": 22
+  }
+ },
+ "max_new_tokens": 160,
+ "predictions_sha256": "521bf0e0d910d639aa761373be063872d0e2f70e1b2da3ff2387ebc495d60e1f"
+}

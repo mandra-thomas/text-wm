@@ -1,7 +1,6 @@
 """MD scoring (design note, sections 4 and 9).
 
     python -m wf.research.md.score --model TAG --partition smoke|calibration|practice|evaluation --root DIR [--stop-epoch T]
-    python -m wf.research.md.score --model TAG --noise --root DIR      # bound on the bf16 body's arithmetic noise
 
 Reused unchanged: BG's float32 answer head and its check against the model's own logits (`wf/research/bg/score.py`); LS's
 loader, tokenization checks, resumable appends and atomic markers. Every scored prompt is one unpadded sequence. Generated
@@ -30,6 +29,18 @@ from wf.research.md import build as B
 
 FROZEN = Path(__file__).with_name("frozen.json")
 PARTITIONS = tuple(B.N_ITEMS)
+
+
+PROMPT_TOKENS_MAX = 900       # the longest prompt is 633 tokens (md_tokcheck.json); a judged prompt adds at most 160 and a note
+
+
+def card_memory() -> tuple[int, int, int]:
+    """(bytes held, peak bytes reserved, bytes on the card)."""
+    import torch
+
+    if not torch.cuda.is_available():
+        return 0, 0, 1 << 60
+    return torch.cuda.memory_allocated(), torch.cuda.max_memory_reserved(), torch.cuda.get_device_properties(0).total_memory
 
 
 def scored_units(part: str, skip: tuple[str, ...]) -> list[B.Unit]:
@@ -149,21 +160,24 @@ def head_check(enc: Callable, head: Head, cands: tuple[int, int], it: dict) -> d
             "ok": max(d) <= HEAD_TOL_MAX and statistics.median(d) <= HEAD_TOL_MEDIAN and max(rep) == 0.0}
 
 
-def noise(tok: Any, spec: Any, model: Any, root: Path) -> dict:
-    """The same weights in float32 on prompts without a goal, against the saved bf16 scores: content log-odds, nats."""
-    import torch
+GIB = 1024 ** 3
+MEMORY_LIMIT = 0.95          # share of the card; above it the job stops with a message
 
-    it = load_partition(root, "smoke")[0]
-    saved = {r["item"]: r["scores"] for r in load_done(root, "smoke", spec.tag)}[it["id"]]
-    model.to(torch.float32)
-    head, res, cands = Head(model), {}, None
-    us = [u for u in B.units("evaluation") if u.pres == "task_deleted"]
-    for u in us:
-        ids, cands = E.encode(tok, spec, B.messages(it, u), cands)
-        res[u.key] = readout(head(ids)[0], cands, len(ids))
-    e = lambda s, k: s[k]["lp_yes"] - s[k]["lp_no"]  # noqa: E731
-    d = [abs((e(res, k) - e(res, k[:-1] + "n")) - (e(saved, k) - e(saved, k[:-1] + "n"))) / 2 for k in res if k.endswith("|y")]
-    return {"n_cells": len(d), "max_abs": max(d), "rms": math.sqrt(sum(x * x for x in d) / len(d))}
+
+def cache_bytes(cfg: Any, sequences: int, tokens: int) -> int:
+    """Upper estimate of the key-value cache for `sequences` of `tokens`, in bf16, every layer keeping every token."""
+    c = cfg.get_text_config() if hasattr(cfg, "get_text_config") else cfg
+    heads = getattr(c, "num_key_value_heads", None) or c.num_attention_heads
+    dim = getattr(c, "head_dim", None) or c.hidden_size // c.num_attention_heads
+    return 2 * 2 * c.num_hidden_layers * heads * dim * sequences * tokens
+
+
+def memory_plan(model: Any, batch: int, held: int, total: int) -> dict:
+    """The expected peak before anything is scored: what is held now (bf16 body, float32 copy of the answer head) plus the cache for
+    one batch of texts plus 2 GiB of working space. The body is never converted."""
+    cache = cache_bytes(model.config, batch, PROMPT_TOKENS_MAX + B.MAX_NEW)
+    peak = held + cache + 2 * GIB
+    return {"held_gib": held / GIB, "cache_gib": cache / GIB, "expected_peak_gib": peak / GIB, "card_gib": total / GIB, "ok": peak <= MEMORY_LIMIT * total}
 
 
 def main(argv=None) -> int:
@@ -172,13 +186,12 @@ def main(argv=None) -> int:
     ap.add_argument("--partition", default="")
     ap.add_argument("--root", required=True)
     ap.add_argument("--stop-epoch", type=float, default=math.inf)
-    ap.add_argument("--noise", action="store_true")
     a = ap.parse_args(argv)
     spec, root, parts = ROSTER[a.model], Path(a.root), [p for p in a.partition.split(",") if p]
     if not set(parts) <= set(PARTITIONS):
         raise SystemExit(f"unknown partition in {parts}")
     todo = [p for p in parts if not is_done(root, p, a.model)]
-    if not todo and not a.noise:
+    if not todo:
         print(f"{a.model}: {parts} already done", flush=True)
         return 0
     if not git_state()["clean"]:
@@ -193,12 +206,14 @@ def main(argv=None) -> int:
     t_load = time.time()
     tok, model, load_info = load_model(spec)
     load_s = round(time.time() - t_load, 1)
-    if a.noise:
-        write_atomic(root / "smoke" / a.model / "noise.json", noise(tok, spec, model, root))
-        return 0
     from wf.research.md import generate as N
 
     head = Head(model)
+    plan = memory_plan(model, N.GEN_BATCH[a.model], *card_memory()[::2])
+    print(f"{a.model}: memory {json.dumps({k: round(v, 1) for k, v in plan.items()})}", flush=True)
+    if not plan["ok"]:                       # before any file is written, so another card may take the model
+        raise SystemExit(f"{a.model}: the expected peak of {plan['expected_peak_gib']:.1f} GiB is above {MEMORY_LIMIT:.0%} of this card's "
+                         f"{plan['card_gib']:.1f} GiB: stopped, nothing scored")
     for p in todo:
         items, skip = load_partition(root, p), skipped(root, a.model, p)
         out = root / p / a.model
@@ -236,12 +251,17 @@ def main(argv=None) -> int:
             return N.generate(tok, model, [enc(m) for m in ms], B.MAX_NEW, N.GEN_BATCH[a.model])
         t0 = time.time()
         n_new, finished = score_units(items, out, scorer, writer, skip, a.stop_epoch, gpu)
-        append_jsonl(out / "timing.jsonl", {"load_s": load_s, "wall_s": round(time.time() - t0, 1), "gpu": gpu, "items": n_new})
+        _, peak, total = card_memory()
+        append_jsonl(out / "timing.jsonl", {"load_s": load_s, "wall_s": round(time.time() - t0, 1), "gpu": gpu, "items": n_new,
+                                            "peak_gib": round(peak / GIB, 2), "expected_peak_gib": round(plan["expected_peak_gib"], 2), "card_gib": round(total / GIB, 2)})
+        print(f"{a.model} {p}: peak memory {peak / GIB:.1f} of {total / GIB:.1f} GiB", flush=True)
         if not finished:
             print(f"{a.model} {p}: clean stop before the time limit after {n_new} new items", flush=True)
             return 3
         mark_done(out, p, items, skip, meta)
         print(f"{a.model} {p}: {len(items)} items complete", flush=True)
+        if peak > MEMORY_LIMIT * total:
+            raise SystemExit(f"{a.model}: peak memory {peak / GIB:.1f} GiB is above {MEMORY_LIMIT:.0%} of the card: stopped after {p}")
     return 0
 
 

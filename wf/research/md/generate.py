@@ -1,7 +1,8 @@
 """Greedy generation for the two-step presentations (design note, section 4).
 
 Copied from MIT (`wf/research/mit/generate.py`, origin/research/paperA-mitigation at b64f156). Changed: MAX_CHARS from 600
-to 1200, because MD allows 160 new tokens and the estimate stands at the end of the text. Nothing else.
+to 1200, because MD allows 160 new tokens and the estimate stands at the end of the text;
+and Gemma's batch from 8 to 4, to stay clear of the memory of an 80 GB card. Nothing else.
 
 
 Prompts are token ids already rendered by the platform's own scorer (LS: wf.research.ls.encode.render with the model's
@@ -20,7 +21,7 @@ from __future__ import annotations
 from typing import Any
 
 GEN_BATCH = {"qwen3-8b": 16, "llama3.1-8b": 16, "mistral-7b-v0.3": 16, "olmo2-7b-instruct": 16,
-             "qwen3.5-9b": 1, "qwen3.8-27b": 1, "gemma4-31b-it": 8}
+             "qwen3.5-9b": 1, "qwen3.8-27b": 1, "gemma4-31b-it": 4}
 MAX_CHARS = 1200
 
 

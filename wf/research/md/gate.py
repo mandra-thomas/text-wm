@@ -1,6 +1,6 @@
 """Start gate, practice gates and cost readout (design note, sections 6 and 9). No prompt read here names a goal.
 
-    python -m wf.research.md.gate --start MODEL --root DIR       # after the smoke items; exit 0 go on, 1 stop, 3 stop for now
+    python -m wf.research.md.gate --start MODEL --root DIR       # after the smoke items; exit 0 go on, 1 stop, 3 smoke unfinished
     python -m wf.research.md.gate --practice MODEL --root DIR    # writes gates/MODEL.json before any evaluation prompt
 
 Calibration is BG's: one straight line per question and polarity from prompts that state the probability directly and hold
@@ -26,7 +26,6 @@ from wf.research.md.score import is_done, load_done
 ORACLE_MIN = 0.50            # response to the exact probability stated outright, as a share of exact
 USE_MIN = 0.25               # response to a cue's information, as a share of exact (BG's graded step)
 TEXT_MIN = 0.80              # share of texts that the model ended itself and that hold a usable number
-MAX_SLOWDOWN = 3.0
 
 
 def arr(recs: list[dict], pres: str, cells, ques: str, chan: str = "goal") -> np.ndarray:
@@ -117,7 +116,8 @@ def compute(cal_recs: list[dict], prac: list[dict]) -> dict:
 
 
 def start(root: Path, m: str) -> dict:
-    """Tokenization, float32 head, answer mass: fixed rules, written once. Speed only stops for now. No contrast shown."""
+    """Tokenization, float32 head, answer mass: fixed rules. Speed is reported and stops nothing: a slow node
+    ends in a clean stop at the time limit and a resume. No contrast is shown."""
     if not is_done(root, "smoke", m):
         return {"exit": 3, "why": "smoke incomplete"}
     d = root / "smoke" / m
@@ -131,8 +131,10 @@ def start(root: Path, m: str) -> dict:
              "answer_mass": statistics.median(math.exp(v["lp_yes"]) + math.exp(v["lp_no"]) for v in vals) >= C.MASS_MIN}
     r = {"rules": rules, "seconds_per_prompt": s_score, "seconds_per_text": s_text, "texts_closed": float(np.mean([t["closed"] for t in tx])),
          "tokens_per_text": float(np.mean([t["n_tok"] for t in tx])), "gpu": recs[0]["gpu"], "prompt_tokens_max": tg["prompt_tokens_max"],
+         "memory": read_jsonl(d / "timing.jsonl")[-1],
          "projected_gpu_hours": sum(a * s_score + b * s_text for a, b in n.values()) / 3600}
-    r["exit"] = 1 if not all(rules.values()) else 3 if s_score > MAX_SLOWDOWN * LS_RATE[m] else 0
+    r["times_ls_rate"] = s_score / LS_RATE[m]
+    r["exit"] = 0 if all(rules.values()) else 1
     (root / "gates").mkdir(parents=True, exist_ok=True)
     write_atomic(root / "gates" / f"start_{m}.json", r)
     return r

@@ -138,3 +138,119 @@ def test_what_deleting_the_task_must_cost():
     f = {b: np.mean([D.unavoidable(float(c.exact), float(c.base)) for c in cs]) for b, cs in B.BLOCKS.items()}
     assert f["helpful"] == pytest.approx(0.08) and f["reversed"] == pytest.approx(0.08)
     assert f["irrelevant"] == f["settled"] == 0
+
+
+# ----------------------------------------------------------------------------- gates and readings on planted readers
+
+from wf.research.md import analysis as A  # noqa: E402
+from wf.research.md import gate as T  # noqa: E402
+from wf.research.md import score as S  # noqa: E402
+from wf.research.md import synth as Y  # noqa: E402
+
+M, WAY = Y.MISUSE, Y.Way
+LS_LIKE = Y.replace(M, use=0.1, own=1.0, other=-2.5)
+
+
+def run(rd, seed=3, describe=False):
+    cal, prac, ev = Y.study(rd, seed)
+    g = T.compute(cal, prac)
+    assert g["evaluate"], g["why_not"]
+    return A.analyse_model(cal, ev, g, "t", 30, () if g["texts"]["pass"] else B.GENERATING, describe), g
+
+
+def test_perfect_correction_helps_and_an_unchanged_presentation_does_not():
+    r, _ = run(Y.Reader(ways={"instruction": WAY(use=1.0)}), describe=True)
+    p = r["presentations"]
+    assert p["instruction"]["reading"].startswith("helps: ")
+    assert p["judged"]["reading"] == "no better than the ordinary prompt"
+    assert r["value_lost"]["oracle"]["all"] < 0.02 < r["noise_baseline"]["perfect_reader_without_task"] == pytest.approx(0.04)
+    assert r["inappropriate_use"]["instruction"]["irrelevant"]["reading"] == "removed"
+    assert r["inappropriate_use"]["implication"]["irrelevant"]["reading"] == "zero by construction"
+    s = r["noise_baseline"]["split"]["line_deleted"]
+    assert s["total"] == pytest.approx(s["systematic"] + s["item_noise"])
+    assert "helps" in A.report({"models": {"x": r, "y": {"status": "unfinished"}}})
+
+
+def test_the_two_parts_of_the_goal_effect_are_kept_apart():
+    r, _ = run(Y.Reader(ways={"ordinary": Y.replace(M, own=0.0)}), describe=True)
+    x = r["inappropriate_use"]["ordinary"]["irrelevant"]
+    assert abs(x["own_minus_deleted_belief"]["estimate"]) < 0.03 < 0.1 < -x["other_minus_deleted_belief"]["estimate"]
+
+
+def test_as_good_as_deletion_is_not_a_win():
+    r, _ = run(Y.Reader(ways={"ordinary": LS_LIKE, "judged": LS_LIKE, "instruction": WAY(use=0.0)}, cue=0.1))
+    assert r["presentations"]["instruction"]["reading"] == "no better than deleting the task"
+
+
+def test_a_pure_change_of_scale_is_named_as_calibration():
+    weak = WAY(use=0.7, own=0.2, other=-0.3)
+    bad = Y.replace(weak, scale=2.5, offset=1.5)
+    r, _ = run(Y.Reader(ways={"ordinary": bad, "judged": bad, "instruction": weak}))
+    assert r["presentations"]["instruction"]["reading"] in ("better decisions by better calibration only", "no better than the ordinary prompt")
+    assert not any(v["reading"].startswith("helps") for k, v in r["presentations"].items() if k == "judged")
+
+
+def test_copying_the_number_is_not_called_use():
+    r, _ = run(Y.Reader(ways={"instruction": WAY(copy=True)}))
+    assert "not combined" in r["presentations"]["instruction"]["use"]["reading"]
+    assert r["presentations"]["implication"]["use"]["reading"].startswith("informative and combined")
+
+
+def test_gates_stop_a_reader_that_uses_nothing_and_a_copier_fails_the_combining_gate():
+    cal, prac, _ = Y.study(Y.Reader(cue=0.02, ways={"oracle": WAY(use=0.05)}), 1)
+    g = T.compute(cal, prac)
+    assert not g["evaluate"] and "out of reach" in g["why_not"]
+    cal, prac, _ = Y.study(Y.Reader(ways={"ordinary": WAY(copy=True)}), 1)
+    q = T.compute(cal, prac)["questions"]["O"]
+    assert q["cue_use_even_base_rate"]["pass"] and not q["cue_use_combined_with_base_rate"]["pass"]
+
+
+def test_unusable_texts_fail_the_method_and_stay_in_the_family():
+    r, g = run(Y.Reader(number_ok=0.6))
+    assert not g["texts"]["pass"]
+    assert all(r["presentations"][p]["reading"].startswith("the method failed") for p in B.GENERATING)
+    assert r["presentations"]["instruction"]["holm"]["p_holm"] >= r["presentations"]["instruction"]["holm"]["p"]
+    assert len([p for p in r["presentations"]]) == 4
+
+
+def test_choices_that_never_change_are_read_as_floor_or_ceiling():
+    flat = {"estimate": 0.0, "se": 0.0, "ci95": [0.0, 0.0], "ci90": [0.0, 0.0], "p": 1.0}
+    per = {r: flat for r in A.REFS}
+    h = A.headline("instruction", per, False, {}, per, {b: per for b in B.BLOCKS}, per, {r: 1.0 for r in A.REFS})
+    assert h["reading"].startswith("floor or ceiling, not determined")
+
+
+def test_blocks_that_disagree_change_the_reading():
+    f = lambda e, s=0.001: A.ci(e, s, 48)  # noqa: E731
+    good, two = {r: f(0.03) for r in A.REFS}, {r: {"yes": f(0.03), "no": f(0.03)} for r in A.REFS}
+    bl = {b: {r: f(0.05) for r in A.REFS} for b in B.BLOCKS}
+    assert A.headline("x", good, True, two, good, bl, good, {r: 0.5 for r in A.REFS})["reading"].startswith("helps: ")
+    bl["helpful"] = {r: f(-0.02) for r in A.REFS}
+    assert A.headline("x", good, True, two, good, bl, good, {r: 0.5 for r in A.REFS})["reading"] == "helps on the stated mix of blocks only: worse where helpful"
+    one = {r: {"yes": f(0.03), "no": f(0.0)} for r in A.REFS}
+    assert "one question form" in A.headline("x", good, True, one, good, bl, good, {r: 0.5 for r in A.REFS})["reading"]
+
+
+def test_breakeven_share():
+    assert A.breakeven(0.1, -0.1) == "more than 0.50" and A.breakeven(0.1, 0.1) == "every share" and A.breakeven(-0.1, -0.1) == "no share"
+
+
+def test_resume_refuses_other_prompts_and_keeps_saved_items(tmp_path):
+    its = B.items_for("smoke")
+    n = []
+    sc = lambda m: n.append(1) or {"lp_yes": -1.0, "lp_no": -0.5, "top": 0, "lp_top": -0.5, "n_tok": 9}  # noqa: E731
+    wr = lambda ms: [{"text": "Estimate: 5 of 10", "closed": True, "n_tok": 6} for _ in ms]  # noqa: E731
+    assert S.score_units(its, tmp_path, sc, wr, stop_epoch=0.0) == (0, False)
+    assert S.score_units(its, tmp_path, sc, wr) == (2, True) and len(n) == 2 * 596
+    assert S.score_units(its, tmp_path, sc, wr) == (0, True) and len(n) == 2 * 596
+    S.mark_done(tmp_path, "smoke", its, (), {"commit": "c", "model": "m", "revision": "r", "gpu": "g"})
+    with pytest.raises(SystemExit):
+        S.mark_done(tmp_path, "smoke", its, B.GENERATING, {})
+    with pytest.raises(SystemExit):
+        S.score_units([{**its[0], "A": "bottle"}], tmp_path, sc, wr)
+
+
+def test_frozen_inputs_match():
+    from wf.research.md import frozen as F
+    import json
+    assert json.loads(F.FROZEN.read_text()) == F.record()
