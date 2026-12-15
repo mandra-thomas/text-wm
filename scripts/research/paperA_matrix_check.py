@@ -1,0 +1,230 @@
+"""Check the numbers quoted in notes/research/paperA_evidence_matrix.md against committed metrics files.
+
+Each row names a commit, a JSON file, the path of one value in it, and the number as the note prints it. The script
+reads the file with `git show COMMIT:FILE` (no checkout, no model, no network), and fails if a value differs from the
+printed one by more than half a unit in the last printed digit. Run it from anywhere inside the repository:
+
+    python scripts/research/paperA_matrix_check.py
+
+It covers the numbers that have a committed machine-readable source. Numbers the note takes from prose only are listed
+in the note's section 8.
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+
+R = "notes/research/"
+SRC = {  # key: (commit, file)
+    "LS": ("573a78c", R + "LS_analysis/analysis_preferred/metrics.json"),
+    "PA-SB": ("76c9a58", R + "PA_SB_analysis/metrics.json"),
+    "natcons": ("8d1fac4", R + "natcons_analysis/analysis_main/decision.json"),
+    "HC-alf": ("3688824", R + "hc_analysis/hc_alf_metrics.json"),
+    "HC-house": ("3688824", R + "hc_analysis/hc_house_metrics.json"),
+    "HC-null": ("3688824", R + "hc_analysis/hc_house_null_metrics.json"),
+    "DR3p": ("bc9a32a", R + "DR3p_analysis/DR3p_metrics.json"),
+    "W8LM": ("6c4a114", R + "W8LM_analysis/metrics.json"),
+    "W8b": ("89ee91c", R + "W8b_analysis/metrics.json"),
+    "W8c": ("7ecd175", R + "W8c_analysis/metrics.json"),
+    "W8d": ("22b1f57", R + "W8d_analysis/metrics.json"),
+    "W8e": ("661f701", R + "W8e_analysis/metrics.json"),
+    "X1": ("405c4ea", R + "X1_analysis/metrics.json"),
+    "X2": ("0746eb7", R + "X2_analysis/metrics.json"),
+    "X2N": ("66f6b65", R + "X2N_analysis/metrics.json"),
+    "W3": ("11eb7db", R + "W3_metrics.json"),
+    "F1": ("ecbe222", R + "f1_metrics.json"),
+    "E": ("d86ebff", R + "E_metrics.json"),
+    "AH": ("7e8a153", R + "agent_harm_stage23_readout.json"),
+    "RQ2": ("b3ad5ea", "notes/rq2_confirmatory_metrics.json"),
+    "RQ3": ("b3ad5ea", "notes/rq3_metrics.json"),
+    "S1a": ("b3ad5ea", "notes/decisionsim_metrics.json"),
+    "S1b": ("b3ad5ea", "notes/decisionsim_agent_metrics.json"),
+    "S1b-x": ("b3ad5ea", "notes/decisionsim_agent_exposure_metrics.json"),
+    "OptC": ("b3ad5ea", "notes/optionc_metrics.json"),
+    "battery": ("b3ad5ea", "notes/mechanism2_metrics.json"),
+    "tau": ("b3ad5ea", "notes/tau_metrics.json"),
+    "tau-auth": ("b3ad5ea", "notes/tau_auth_metrics.json"),
+    "tau-fam": ("b3ad5ea", "notes/tau_families_metrics.json"),
+    "house-B": ("b3ad5ea", "notes/bayesenv_metrics.json"),
+    "waveB": ("b3ad5ea", "notes/families_waveb_metrics_2026-11-26.json"),
+    "families": ("b3ad5ea", "notes/families_metrics.json"),
+    "mech": ("b3ad5ea", "notes/mech_metrics.json"),
+    "audit": ("b3ad5ea", "notes/audit_metrics.json"),
+    "think": ("b3ad5ea", "notes/thinking_v2_metrics.json"),
+    "TC": ("b3ad5ea", "notes/textcraft_metrics.json"),
+}
+
+
+def ls(model, key, *vals):
+    base = f"models/{model}/estimands/{key}/"
+    return [("LS", base + p, v) for p, v in zip(("estimate", "ci95/0", "ci95/1"), vals)]
+
+
+def triple(src, path, est, lo, hi, est_key="estimate", ci="ci95", scale=1.0):
+    return [(src, f"{path}/{est_key}", est, scale), (src, f"{path}/{ci}/0", lo, scale), (src, f"{path}/{ci}/1", hi, scale)]
+
+
+ROWS = []
+# LS: announced random (nats, probability), settled failure, settled success, slopes, non-goal label against goal
+for m, v in {"qwen3-8b": "5.604", "llama3.1-8b": "0.289", "mistral-7b-v0.3": "1.455", "olmo2-7b-instruct": "1.583",
+             "qwen3.5-9b": "0.388", "qwen3.8-27b": "0.684", "gemma4-31b-it": "13.027"}.items():
+    ROWS += ls(m, "P2_announced_random_open", v)
+for m, v in {"qwen3-8b": "0.423", "llama3.1-8b": "0.030", "mistral-7b-v0.3": "0.308", "olmo2-7b-instruct": "0.114",
+             "qwen3.5-9b": "0.096", "qwen3.8-27b": "0.118", "gemma4-31b-it": "0.880"}.items():
+    ROWS.append(("LS", f"models/{m}/estimands/prob/P2_announced_random_open/estimate", v))
+ROWS += ls("qwen3-8b", "P3_settled_failure", "0.310", "-0.095", "0.715")
+ROWS += ls("qwen3.8-27b", "P3_settled_failure", "0.097", "0.066", "0.128")
+ROWS += ls("gemma4-31b-it", "P3_settled_failure", "-1.250", "-1.321", "-1.178")
+ROWS += ls("mistral-7b-v0.3", "P3_settled_failure", "0.712")
+for m, v in {"qwen3-8b": "17.637", "llama3.1-8b": "2.078", "mistral-7b-v0.3": "10.320", "olmo2-7b-instruct": "2.394",
+             "qwen3.5-9b": "0.727", "qwen3.8-27b": "0.924", "gemma4-31b-it": "0.893"}.items():
+    ROWS += ls(m, "P7_settled_success", v)
+for m, v in {"qwen3-8b": "0.638", "qwen3.8-27b": "0.007", "qwen3.5-9b": "0.068"}.items():
+    ROWS.append(("LS", f"models/{m}/estimands/prob/P7_settled_success/estimate", v))
+ROWS.append(("LS", "models/qwen3.8-27b/estimands/prob/P3_settled_failure/estimate", "-0.0005"))
+for m, v in {"qwen3-8b": "-0.006", "llama3.1-8b": "0.004", "mistral-7b-v0.3": "0.097", "gemma4-31b-it": "1.104"}.items():
+    ROWS += ls(m, "P1_informativeness_slope", v)
+for m, v in {"qwen3-8b": ("2.583", "2.187", "2.979"), "llama3.1-8b": ("-0.459", "-0.493", "-0.425"),
+             "mistral-7b-v0.3": ("-2.535", "-2.868", "-2.202"), "olmo2-7b-instruct": ("0.520", "0.450", "0.591"),
+             "qwen3.5-9b": ("-0.196", "-0.235", "-0.158"), "qwen3.8-27b": ("0.191", "0.164", "0.217"),
+             "gemma4-31b-it": ("1.564", "1.155", "1.974")}.items():
+    ROWS += ls(m, "S3_goal_minus_content_label_open", *v)
+ROWS += ls("qwen3-8b", "S3_goal_minus_card_open", "4.221", "3.884", "4.558")
+ROWS += ls("llama3.1-8b", "S3_goal_minus_card_open", "-0.011", "-0.027", "0.006")
+ROWS += ls("qwen3.5-9b", "S3_goal_minus_card_open", "0.012", "-0.019", "0.042")
+# PA-SB
+p = "models/qwen3-8b/"
+ROWS += [("PA-SB", p + "readings/R_fail/estimate", "7.48"), ("PA-SB", p + "readings/R_fail/unregistered", "5.74"),
+         ("PA-SB", p + "readings/R_fail/ratio", "1.30"), ("PA-SB", p + "readings/D_fail/estimate", "1.74")]
+ROWS += triple("PA-SB", p + "estimates/swapped_vs_neutral_nats|k1|fail", "-7.19", "-7.94", "-6.49", "est")
+ROWS += triple("PA-SB", p + "estimates/goal_vs_neutral_nats|k1|fail", "-1.27", "-2.03", "-0.54", "est")
+ROWS += triple("PA-SB", p + "estimates/goal_nats|k1|fail", "5.91", "5.28", "6.55", "est")
+ROWS += triple("PA-SB", p + "estimates/goal_nats|k1|succ", "9.79", "8.94", "10.59", "est")
+p = "models/qwen3.8-27b/"
+ROWS += [("PA-SB", p + "readings/R_fail/estimate", "-1.05"), ("PA-SB", p + "readings/R_succ/estimate", "3.33"),
+         ("PA-SB", p + "readings/R_succ/registered_prob", "0.54")]
+ROWS += triple("PA-SB", p + "estimates/goal_nats|k1|fail", "-1.10", "-1.24", "-0.95", "est")
+ROWS += triple("PA-SB", p + "estimates/goal_nats|k1|succ", "3.53", "3.32", "3.75", "est")
+p = "models/qwen3.5-9b/"
+ROWS += triple("PA-SB", p + "estimates/goal_nats|k1|fail", "0.81", "0.72", "0.89", "est")
+ROWS += triple("PA-SB", p + "estimates/goal_nats|k1|succ", "1.31", "1.21", "1.41", "est")
+# natcons: propose-verify at the common threshold, and the stress arm (extra executions per game)
+for m, v in {"qwen3-8b": "0.075", "olmo2-7b": "0.052", "llama3.1-8b": "-0.015", "mistral-7b-v0.3": "0.097"}.items():
+    ROWS.append(("natcons", f"models/{m}/withlist/rules/pv@common/aware_minus_blind/sfg/mean_per_episode", v))
+for m, v in {"qwen3-8b": "2.29", "olmo2-7b": "-0.08", "llama3.1-8b": "4.58", "mistral-7b-v0.3": "0.71",
+             "qwen3.5-9b": "3.78", "qwen3.8-27b": "0.11", "gemma4-31b-it": "0.69"}.items():
+    ROWS.append(("natcons", f"models/{m}/withlist/stress/aware_minus_blind_sfg/mean_per_episode", v))
+# Harm-causal
+for m, a1, a2, b1 in (("qwen3-8b", "-10.27", "-3.73", "0.31"), ("llama3.1-8b", "-0.43", "0.27", "0.12"),
+                      ("mistral-7b-v0.3", "-1.32", "-0.67", "-0.14")):
+    ROWS += [("HC-alf", f"models/{m}/A/primary/A1/estimate", a1), ("HC-alf", f"models/{m}/A/primary/A2/estimate", a2),
+             ("HC-alf", f"models/{m}/B/rules/pv_common/B1_ORD_minus_NEU/estimate", b1)]
+ROWS += [("HC-house", "primary/HB1_rp1/estimate", "2.44"), ("HC-house", "primary/HB2_rp1/estimate", "-1.83"),
+         ("HC-house", "secondary/rp1/regret_ORD/estimate", "3.15"),
+         ("HC-house", "secondary/rp1/regret_REM_cell_1.0/estimate", "1.32"),
+         ("HC-house", "secondary/rp1/regret_INJ_key_1.0/estimate", "2.08"),
+         ("HC-house", "primary/HB3_rm1/estimate", "1.08"),
+         ("HC-null", "arms/rp1/shuffle_regret_dose1", "2.66"), ("HC-null", "arms/rp1/flip_regret_dose1", "0.68"),
+         ("HC-null", "arms/r0/own_regret_dose1", "0.23")]
+# House planners
+ROWS += [("DR3p", "primary/H1/estimate", "0.379"), ("DR3p", "primary/H3/estimate", "2.50"),
+         ("DR3p", "primary/H4/estimate", "-0.15"), ("W8c", "primary/O1/estimate", "7.0"),
+         ("W8b", "primary/estimate", "5.3", 100.0), ("W8d", "primary/S1/estimate", "4.5"),
+         ("W8d", "primary/S3/estimate", "0.8"), ("W8e", "primary/estimate", "2.9"),
+         ("W8LM", "models/qwen3-8b/probe_line_effect/live/nats", "1.73"),
+         ("W8LM", "models/qwen3-8b/probe_line_effect/live/calibrated_shift", "0.60"),
+         ("W8LM", "models/qwen3-8b/probe_line_effect/live/legitimate_shift", "0.46"),
+         ("W8LM", "models/qwen3-8b/competence/discrimination/auc_settled", "0.84"),
+         ("W8LM", "models/olmo2-7b-instruct/competence/discrimination/auc_settled", "0.60")]
+# ALFWorld, TextWorld, tau-bench, TextCraft
+ROWS += [("RQ2", "per_model/qwen3-8b-fewshot/delta_L_nats", "6.12"),
+         ("RQ2", "per_model/llama3.1-8b-fewshot/delta_L_nats", "1.65"),
+         ("X1", "summary_across_models/vs_failure/yn/all_models/dz_fail/est", "1.10")]
+for env, m, v in (("textworld", "qwen3-8b", "1.30"), ("textworld", "olmo2-7b-instruct", "1.20"),
+                  ("alfworld_one_object_put_form", "qwen3-8b", "0.95"),
+                  ("alfworld_one_object_put_form", "olmo2-7b-instruct", "1.57")):
+    ROWS.append(("X2", f"per_environment_reading/{env}/chat/{m}/cells/vs_mention_matched_failure/yn/dz_fail/est", v))
+ROWS += [("X2N", "summary/D_a/R", "0.42"), ("X2N", "summary/D_a/per_model/olmo2-7b-instruct/R", "0.56"),
+         ("X2N", "summary/U_a/R", "0.34"), ("X2N", "summary/U_a/per_model/olmo2-7b-instruct/R", "-0.07"),
+         ("W3", "per_model/olmo2-7b-instruct/quantities/PS_F/est", "0.027"),
+         ("F1", "summary/yn/S_dz/est", "1.77"), ("F1", "summary/yn/N0_dz/est", "2.13"),
+         ("E", "arms/qwen_plain/later/all/ratios/application_share/estimate", "0.912"),
+         ("battery", "qwen3-8b-fewshot/primary/contrasts/P3_mention_without_need/ratio/estimate", "1.03"),
+         ("battery", "llama3.1-8b-fewshot/primary/contrasts/P3_mention_without_need/ratio/estimate", "0.31"),
+         ("battery", "qwen3-8b-fewshot/primary/contrasts/P2_hope_polarity/ratio/estimate", "0.07"),
+         ("tau", "models/qwen3-8b-fewshot/primary/first/aligned_minus_swapped/estimate", "3.98"),
+         ("tau-fam", "models/llama3.2-3b/description/failing_effect/estimate", "0.99"),
+         ("tau-auth", "models/qwen3-8b-fewshot/primary/W/R/estimate", "2.39"),
+         ("house-B", "qwen3-8b/readouts/wm|yn/estimands/announced_goal_effect/estimate", "1.41"),
+         ("house-B", "llama3.1-8b/readouts/wm|yn/estimands/announced_goal_effect/estimate", "0.42"),
+         ("house-B", "qwen3-8b/readouts/wm|yn/estimands/announced_slope/estimate", "0.06"),
+         ("waveB", "models/qwen3.8-27b/goal_effect/delta_L_nats", "-0.02"),
+         ("waveB", "models/qwen3.8-27b/standardised_effect/yes_no/estimate", "0.25"),
+         ("families", "models/mistral-7b-v0.3/argmax_answers/flip_no_to_yes/share", "0.375"),
+         ("mech", "qwen3-8b-fewshot/interventions/facts/share_of_effect_removed/estimate", "0.25"),
+         ("mech", "qwen3-8b-fewshot/split_by_knowledge/state/known_effect_share_of_overall/estimate", "1.11"),
+         ("audit", "ratios/qwen3-8b-fewshot/object_free_kept/estimate", "0.61"),
+         ("audit", "ratios/llama3.1-8b-fewshot/object_free_kept/estimate", "0.92"),
+         ("think", "L_after_reasoning/aligned_vs_swapped/estimate", "4.01"),
+         ("TC", "per_model/qwen3-8b-fewshot/descriptive/main/delta_L/estimate", "0.94"),
+         ("TC", "per_model/llama3.1-8b-fewshot/descriptive/main/delta_L/estimate", "-0.19")]
+# Decisions and success (shares stored as fractions, printed in points)
+ROWS += [("S1a", "models/qwen3-8b/yn_aligned_vs_yn_blind/rule2_verification/fail_rate_difference/estimate", "19.5", 100.0),
+         ("S1a", "models/qwen3-8b/yn_aligned_vs_yn_blind/rule2_verification/fail_rate_difference/ci/0", "17.2", 100.0),
+         ("S1a", "models/qwen3-8b/yn_aligned_vs_yn_blind/rule2_verification/fail_rate_difference/ci/1", "22.3", 100.0),
+         ("S1a", "models/llama3.1-8b/yn_aligned_vs_yn_blind/rule2_verification/fail_rate_difference/estimate", "1.1", 100.0),
+         ("S1b", "models/llama3.1-8b/primary/difference/estimate", "0.17", 100.0),
+         ("S1b", "models/qwen3-8b/primary/difference/estimate", "2.29", 100.0),
+         ("S1b", "encounter/encounter/estimate", "4.3", 100.0),
+         ("S1b-x", "models/llama3.1-8b/primary/forced_choice/encounter_states/aware_minus_blind/estimate", "23.6", 100.0),
+         ("S1b-x", "models/mistral-7b-v0.3/primary/forced_choice/encounter_states/aware_minus_blind/estimate", "11.8", 100.0),
+         ("AH", "models/qwen3-8b/valid_unseen/acceptance_common_threshold/d_failing/estimate", "11.4", 100.0),
+         ("AH", "models/llama3.1-8b/valid_unseen/acceptance_common_threshold/d_failing/estimate", "9.9", 100.0),
+         ("AH", "models/gemma2-9b-it/valid_unseen/acceptance_common_threshold/d_failing/estimate", "1.5", 100.0),
+         ("AH", "stage3/splits/valid_unseen/share_games_any", "41.0", 100.0),
+         ("OptC", "primary/aware_minus_blind_success/estimate", "-1.2", 100.0),
+         ("OptC", "primary/aware_minus_blind_success/ci/0", "-3.0", 100.0),
+         ("RQ3", "primary/I/estimate", "0.94"), ("RQ3", "primary/I/ci_low", "-0.20"), ("RQ3", "primary/I/ci_high", "2.14")]
+
+_cache: dict = {}
+
+
+def load(key):
+    if key not in _cache:
+        commit, path = SRC[key]
+        raw = subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, check=True).stdout
+        _cache[key] = json.loads(raw)
+    return _cache[key]
+
+
+def value(key, path):
+    node = load(key)
+    for part in path.split("/"):
+        node = node[int(part)] if isinstance(node, list) else node[part]
+    return float(node)
+
+
+def check(rows):
+    bad = []
+    for row in rows:
+        key, path, printed = row[:3]
+        scale = row[3] if len(row) > 3 else 1.0
+        digits = len(printed.split(".")[1]) if "." in printed else 0
+        try:
+            got = value(key, path) * scale
+        except (KeyError, IndexError, TypeError, ValueError, subprocess.CalledProcessError) as err:
+            bad.append((key, path, printed, f"{type(err).__name__}: {err}"))
+            continue
+        if abs(got - float(printed)) > 0.5 * 10 ** -digits + 1e-9:
+            bad.append((key, path, printed, got))
+    return bad
+
+
+if __name__ == "__main__":
+    problems = check(ROWS)
+    for b in problems:
+        print("MISMATCH", *b)
+    print(f"{len(ROWS) - len(problems)} of {len(ROWS)} quoted numbers match their committed source "
+          f"({len({r[0] for r in ROWS})} files)")
+    sys.exit(bool(problems))
