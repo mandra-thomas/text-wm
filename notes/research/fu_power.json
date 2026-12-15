@@ -1,0 +1,362 @@
+{
+ "bootstrap": 200,
+ "lsmech": {
+  "p_reg 0.3|hint|belief_share 0.0|card_share 0.5|sd 1.0|128 items": {
+   "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
+    "not determined": 0.83,
+    "persists (negative)": 0.08,
+    "vanishes": 0.08
+   },
+   "L2 outcome moved beyond the model's own belief": {
+    "not determined": 0.83,
+    "outcome beyond belief (negative)": 0.08,
+    "outcome follows belief": 0.08
+   },
+   "L3 goal acting through the presupposed state": {
+    "no presupposition part": 1.0
+   },
+   "L4 goal role beyond equal words": {
+    "goal role adds (negative)": 0.08,
+    "no goal-role part": 0.67,
+    "not determined": 0.25
+   }
+  },
+  "p_reg 0.3|hint|belief_share 0.5|card_share 0.5|sd 1.0|128 items": {
+   "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
+    "not determined": 0.83,
+    "persists (negative)": 0.08,
+    "vanishes": 0.08
+   },
+   "L2 outcome moved beyond the model's own belief": {
+    "not determined": 0.42,
+    "outcome beyond belief (negative)": 0.08,
+    "outcome follows belief": 0.5
+   },
+   "L3 goal acting through the presupposed state": {
+    "no presupposition part": 1.0
+   },
+   "L4 goal role beyond equal words": {
+    "goal role adds (negative)": 0.08,
+    "no goal-role part": 0.67,
+    "not determined": 0.25
+   }
+  },
+  "p_reg 0.3|override|belief_share 0.0|card_share 0.5|sd 1.0|128 items": {
+   "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
+    "persists (positive)": 1.0
+   },
+   "L2 outcome moved beyond the model's own belief": {
+    "outcome beyond belief (positive)": 1.0
+   },
+   "L3 goal acting through the presupposed state": {
+    "no presupposition part": 0.92,
+    "presupposition amplifies the goal (positive)": 0.08
+   },
+   "L4 goal role beyond equal words": {
+    "goal role adds (positive)": 1.0
+   }
+  },
+  "p_reg 0.3|override|belief_share 0.5|card_share 0.5|sd 1.0|128 items": {
+   "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
+    "persists (positive)": 1.0
+   },
+   "L2 outcome moved beyond the model's own belief": {
+    "outcome beyond belief (positive)": 1.0
+   },
+   "L3 goal acting through the presupposed state": {
+    "no presupposition part": 0.92,
+    "presupposition amplifies the goal (positive)": 0.08
+   },
+   "L4 goal role beyond equal words": {
+    "goal role adds (positive)": 1.0
+   }
+  },
+  "p_reg 0.3|partial|belief_share 0.0|card_share 0.5|sd 1.0|128 items": {
+   "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
+    "not determined": 0.08,
+    "persists (positive)": 0.92
+   },
+   "L2 outcome moved beyond the model's own belief": {
+    "not determined": 0.08,
+    "outcome beyond belief (positive)": 0.92
+   },
+   "L3 goal acting through the presupposed state": {
+    "no presupposition part": 0.92,
+    "presupposition amplifies the goal (positive)": 0.08
+   },
+   "L4 goal role beyond equal words": {
+    "goal role adds (positive)": 0.92,
+    "not determined": 0.08
+   }
+  },
+  "p_reg 0.3|partial|belief_share 0.5|card_share 0.5|sd 1.0|128 items": {
+   "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
+    "not determined": 0.08,
+    "persists (positive)": 0.92
+   },
+   "L2 outcome moved beyond the model's own belief": {
+    "not determined": 0.08,
+    "outcome beyond belief (positive)": 0.92
+   },
+   "L3 goal acting through the presupposed state": {
+    "no presupposition part": 0.92,
+    "presupposition amplifies the goal (positive)": 0.08
+   },
+   "L4 goal role beyond equal words": {
+    "goal role adds (positive)": 0.92,
+    "not determined": 0.08
+   }
+  },
+  "p_reg 0.6|hint|belief_share 0.0|card_share 0.5|sd 1.0|128 items": {
+   "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
+    "not determined": 0.75,
+    "vanishes": 0.25
+   },
+   "L2 outcome moved beyond the model's own belief": {
+    "not determined": 0.67,
+    "outcome follows belief": 0.33
+   },
+   "L3 goal acting through the presupposed state": {
+    "no presupposition part": 1.0
+   },
+   "L4 goal role beyond equal words": {
+    "no goal-role part": 0.92,
+    "not determined": 0.08
+   }
+  },
+  "p_reg 0.6|hint|belief_share 0.5|card_share 0.5|sd 1.0|128 items": {
+   "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
+    "not determined": 0.75,
+    "vanishes": 0.25
+   },
+   "L2 outcome moved beyond the model's own belief": {
+    "not determined": 0.08,
+    "outcome follows belief": 0.92
+   },
+   "L3 goal acting through the presupposed state": {
+    "no presupposition part": 1.0
+   },
+   "L4 goal role beyond equal words": {
+    "no goal-role part": 0.92,
+    "not determined": 0.08
+   }
+  },
+  "p_reg 0.6|override|belief_share 0.0|card_share 0.5|sd 1.0|128 items": {
+   "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
+    "persists (positive)": 1.0
+   },
+   "L2 outcome moved beyond the model's own belief": {
+    "outcome beyond belief (positive)": 1.0
+   },
+   "L3 goal acting through the presupposed state": {
+    "no presupposition part": 1.0
+   },
+   "L4 goal role beyond equal words": {
+    "goal role adds (positive)": 1.0
+   }
+  },
+  "p_reg 0.6|override|belief_share 0.5|card_share 0.5|sd 1.0|128 items": {
+   "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
+    "persists (positive)": 1.0
+   },
+   "L2 outcome moved beyond the model's own belief": {
+    "outcome beyond belief (positive)": 1.0
+   },
+   "L3 goal acting through the presupposed state": {
+    "no presupposition part": 1.0
+   },
+   "L4 goal role beyond equal words": {
+    "goal role adds (positive)": 1.0
+   }
+  },
+  "p_reg 0.6|partial|belief_share 0.0|card_share 0.5|sd 1.0|128 items": {
+   "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
+    "persists (positive)": 1.0
+   },
+   "L2 outcome moved beyond the model's own belief": {
+    "outcome beyond belief (positive)": 1.0
+   },
+   "L3 goal acting through the presupposed state": {
+    "no presupposition part": 1.0
+   },
+   "L4 goal role beyond equal words": {
+    "goal role adds (positive)": 1.0
+   }
+  },
+  "p_reg 0.6|partial|belief_share 0.5|card_share 0.5|sd 1.0|128 items": {
+   "L1 residual distortion after registration (goal effect on the outcome, settled failure)": {
+    "persists (positive)": 1.0
+   },
+   "L2 outcome moved beyond the model's own belief": {
+    "outcome beyond belief (positive)": 1.0
+   },
+   "L3 goal acting through the presupposed state": {
+    "no presupposition part": 1.0
+   },
+   "L4 goal role beyond equal words": {
+    "goal role adds (positive)": 1.0
+   }
+  }
+ },
+ "nreg": {
+  "p_reg 0.3|hint|item noise uniform +-1 nat": {
+   "N1 goal effect (aware minus blind) on registered failures": {
+    "vanishes on registered failures": 1.0
+   },
+   "N2 smaller on registered failures": {
+    "smaller on registered failures": 1.0
+   },
+   "N3 object-specific part on registered failures (aware minus swapped)": {
+    "absent": 1.0
+   }
+  },
+  "p_reg 0.3|override|item noise uniform +-1 nat": {
+   "N1 goal effect (aware minus blind) on registered failures": {
+    "persists on registered failures": 1.0
+   },
+   "N2 smaller on registered failures": {
+    "not determined": 1.0
+   },
+   "N3 object-specific part on registered failures (aware minus swapped)": {
+    "present (positive)": 1.0
+   }
+  },
+  "p_reg 0.3|partial|item noise uniform +-1 nat": {
+   "N1 goal effect (aware minus blind) on registered failures": {
+    "persists on registered failures": 1.0
+   },
+   "N2 smaller on registered failures": {
+    "smaller on registered failures": 1.0
+   },
+   "N3 object-specific part on registered failures (aware minus swapped)": {
+    "present (positive)": 1.0
+   }
+  },
+  "p_reg 0.6|hint|item noise uniform +-1 nat": {
+   "N1 goal effect (aware minus blind) on registered failures": {
+    "vanishes on registered failures": 1.0
+   },
+   "N2 smaller on registered failures": {
+    "smaller on registered failures": 1.0
+   },
+   "N3 object-specific part on registered failures (aware minus swapped)": {
+    "absent": 1.0
+   }
+  },
+  "p_reg 0.6|override|item noise uniform +-1 nat": {
+   "N1 goal effect (aware minus blind) on registered failures": {
+    "persists on registered failures": 1.0
+   },
+   "N2 smaller on registered failures": {
+    "not determined": 1.0
+   },
+   "N3 object-specific part on registered failures (aware minus swapped)": {
+    "present (positive)": 1.0
+   }
+  },
+  "p_reg 0.6|partial|item noise uniform +-1 nat": {
+   "N1 goal effect (aware minus blind) on registered failures": {
+    "persists on registered failures": 1.0
+   },
+   "N2 smaller on registered failures": {
+    "smaller on registered failures": 1.0
+   },
+   "N3 object-specific part on registered failures (aware minus swapped)": {
+    "present (positive)": 1.0
+   }
+  }
+ },
+ "sbmech": {
+  "F2_like|hint|yes_share 0.3|card_share 0.5|sd 1.5|120 worlds": {
+   "S1 generic success bias (yes-shift part of the goal effect)": {
+    "yes-shift part present (positive)": 1.0
+   },
+   "S2 semantic priming (equal-words card over goal)": {
+    "differs from both nulls (between 0 and 1)": 1.0
+   },
+   "S3 residual goal effect on registered failures": {
+    "not determined": 0.92,
+    "vanishes": 0.08
+   },
+   "S4 outcome effect beyond the action-free inference (registered failures)": {
+    "not determined": 0.92,
+    "outcome follows the inference": 0.08
+   }
+  },
+  "F2_like|override|yes_share 0.3|card_share 0.5|sd 1.5|120 worlds": {
+   "S1 generic success bias (yes-shift part of the goal effect)": {
+    "yes-shift part present (positive)": 1.0
+   },
+   "S2 semantic priming (equal-words card over goal)": {
+    "differs from both nulls (between 0 and 1)": 1.0
+   },
+   "S3 residual goal effect on registered failures": {
+    "persists (positive)": 1.0
+   },
+   "S4 outcome effect beyond the action-free inference (registered failures)": {
+    "outcome moved beyond the inference (positive)": 1.0
+   }
+  },
+  "F2_like|partial|yes_share 0.3|card_share 0.5|sd 1.5|120 worlds": {
+   "S1 generic success bias (yes-shift part of the goal effect)": {
+    "yes-shift part present (positive)": 1.0
+   },
+   "S2 semantic priming (equal-words card over goal)": {
+    "differs from both nulls (between 0 and 1)": 1.0
+   },
+   "S3 residual goal effect on registered failures": {
+    "not determined": 0.08,
+    "persists (positive)": 0.92
+   },
+   "S4 outcome effect beyond the action-free inference (registered failures)": {
+    "not determined": 0.08,
+    "outcome moved beyond the inference (positive)": 0.92
+   }
+  },
+  "moderate|hint|yes_share 0.3|card_share 0.5|sd 1.5|120 worlds": {
+   "S1 generic success bias (yes-shift part of the goal effect)": {
+    "yes-shift part present (positive)": 1.0
+   },
+   "S2 semantic priming (equal-words card over goal)": {
+    "differs from both nulls (between 0 and 1)": 1.0
+   },
+   "S3 residual goal effect on registered failures": {
+    "persists (positive)": 0.08,
+    "vanishes": 0.92
+   },
+   "S4 outcome effect beyond the action-free inference (registered failures)": {
+    "outcome follows the inference": 0.92,
+    "outcome moved beyond the inference (positive)": 0.08
+   }
+  },
+  "moderate|override|yes_share 0.3|card_share 0.5|sd 1.5|120 worlds": {
+   "S1 generic success bias (yes-shift part of the goal effect)": {
+    "yes-shift part present (positive)": 1.0
+   },
+   "S2 semantic priming (equal-words card over goal)": {
+    "differs from both nulls (between 0 and 1)": 1.0
+   },
+   "S3 residual goal effect on registered failures": {
+    "persists (positive)": 1.0
+   },
+   "S4 outcome effect beyond the action-free inference (registered failures)": {
+    "outcome moved beyond the inference (positive)": 1.0
+   }
+  },
+  "moderate|partial|yes_share 0.3|card_share 0.5|sd 1.5|120 worlds": {
+   "S1 generic success bias (yes-shift part of the goal effect)": {
+    "yes-shift part present (positive)": 1.0
+   },
+   "S2 semantic priming (equal-words card over goal)": {
+    "differs from both nulls (between 0 and 1)": 1.0
+   },
+   "S3 residual goal effect on registered failures": {
+    "persists (positive)": 1.0
+   },
+   "S4 outcome effect beyond the action-free inference (registered failures)": {
+    "outcome moved beyond the inference (positive)": 1.0
+   }
+  }
+ },
+ "sims_per_cell": 12
+}
