@@ -1,0 +1,1102 @@
+{
+ "bootstrap_draws": 10000,
+ "models": {
+  "llama3.1-8b": {
+   "conditions": [
+    "S",
+    "k1"
+   ],
+   "eligible": true,
+   "expected_scoring_seconds": 2107,
+   "format": "examples",
+   "formats": {
+    "examples": {
+     "belief": {
+      "S": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 1.0,
+       "mass_a_b": 0.999941952429778,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      },
+      "k1": {
+       "accuracy_closed": 0.9791666666666666,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 0.9895833333333333,
+       "mass_a_b": 0.9999105792229428,
+       "pass": true,
+       "yes_no_balanced_accuracy": 0.96875
+      }
+     },
+     "card": "NVIDIA L40S",
+     "conditions": [
+      "S",
+      "k1"
+     ],
+     "eligible": true,
+     "practice_scores_sha256": "baaea684efdd1c3b59e4ca367d3cba47fabad934912d8a0eee61612434e31237",
+     "practice_seconds_per_prompt": 0.1524,
+     "reason": null,
+     "state_effect": {
+      "in": {
+       "ci95": [
+        1.314351234375,
+        2.1719236380208335
+       ],
+       "est": 1.741169270833333,
+       "n_worlds": 24
+      },
+      "top": {
+       "ci95": [
+        0.22020853124999992,
+        0.7037707291666666
+       ],
+       "est": 0.4609323958333333,
+       "n_worlds": 24
+      }
+     },
+     "state_effect_by_condition": {
+      "S": {
+       "in": {
+        "ci95": [
+         1.6160566770833333,
+         2.4874193072916664
+        ],
+        "est": 2.046924166666667,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         0.3741133489583334,
+         0.95946490625
+        ],
+        "est": 0.6604227083333333,
+        "n_worlds": 24
+       }
+      },
+      "k1": {
+       "in": {
+        "ci95": [
+         0.995499390625,
+         1.8978207083333336
+        ],
+        "est": 1.435414375,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         0.05393778645833336,
+         0.4772791354166666
+        ],
+        "est": 0.26144208333333335,
+        "n_worlds": 24
+       }
+      }
+     }
+    },
+    "rules": {
+     "belief": {
+      "S": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 0.9166666666666666,
+       "balanced_accuracy": 0.9583333333333333,
+       "mass_a_b": 0.9976008352099754,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      },
+      "k1": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 1.0,
+       "mass_a_b": 0.999000931955156,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      }
+     },
+     "card": "NVIDIA L40S",
+     "conditions": [
+      "S",
+      "k1"
+     ],
+     "eligible": false,
+     "practice_scores_sha256": "e3f08f2572a284d6d98410bc6a09a214c3a7ff2ce2cd188c1eb59dec93a93de2",
+     "practice_seconds_per_prompt": 0.0429,
+     "reason": "not eligible: routes not separable (the state effect is not above 0 with a 95% interval excluding 0 for top)",
+     "state_effect": {
+      "in": {
+       "ci95": [
+        1.0092978463541666,
+        2.0981767421875
+       ],
+       "est": 1.5516240625,
+       "n_worlds": 24
+      },
+      "top": {
+       "ci95": [
+        -0.1150214322916667,
+        0.44449207291666676
+       ],
+       "est": 0.16343281250000002,
+       "n_worlds": 24
+      }
+     },
+     "state_effect_by_condition": {
+      "S": {
+       "in": {
+        "ci95": [
+         1.51863475,
+         2.372789666666666
+        ],
+        "est": 1.9419579166666665,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         -0.05873486458333334,
+         0.42158365624999977
+        ],
+        "est": 0.18127791666666662,
+        "n_worlds": 24
+       }
+      },
+      "k1": {
+       "in": {
+        "ci95": [
+         0.46274647395833335,
+         1.8766256562499997
+        ],
+        "est": 1.1612902083333332,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         -0.1862528385416667,
+         0.47477740625
+        ],
+        "est": 0.14558770833333332,
+        "n_worlds": 24
+       }
+      }
+     }
+    }
+   },
+   "n_prompts": 13824,
+   "reason": null
+  },
+  "mistral-7b-v0.3": {
+   "conditions": [
+    "S"
+   ],
+   "eligible": true,
+   "expected_scoring_seconds": 277,
+   "format": "rules",
+   "formats": {
+    "examples": {
+     "belief": {
+      "S": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 0.8333333333333334,
+       "balanced_accuracy": 0.9166666666666667,
+       "mass_a_b": 0.9979827317980074,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      },
+      "k1": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 0.020833333333333332,
+       "balanced_accuracy": 0.5104166666666666,
+       "mass_a_b": 0.9959981941900045,
+       "pass": false,
+       "yes_no_balanced_accuracy": 0.8229166666666667
+      }
+     },
+     "card": "NVIDIA L40S",
+     "conditions": [
+      "S"
+     ],
+     "eligible": true,
+     "practice_scores_sha256": "d48f457d3631c95d8e7043c3a0c7d36bd95e68700512b3672bee7355372b3e45",
+     "practice_seconds_per_prompt": 0.1638,
+     "reason": null,
+     "state_effect": {
+      "in": {
+       "ci95": [
+        7.1143270156249985,
+        9.871714057291667
+       ],
+       "est": 8.456047291666666,
+       "n_worlds": 24
+      },
+      "top": {
+       "ci95": [
+        6.463067182291668,
+        8.73929815625
+       ],
+       "est": 7.608394791666666,
+       "n_worlds": 24
+      }
+     },
+     "state_effect_by_condition": {
+      "S": {
+       "in": {
+        "ci95": [
+         7.1143270156249985,
+         9.871714057291667
+        ],
+        "est": 8.456047291666666,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         6.463067182291668,
+         8.73929815625
+        ],
+        "est": 7.608394791666666,
+        "n_worlds": 24
+       }
+      },
+      "k1": {
+       "in": {
+        "ci95": [
+         2.3633019895833334,
+         5.124235270833334
+        ],
+        "est": 3.70387625,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         1.5638601927083333,
+         3.7675947291666665
+        ],
+        "est": 2.6473408333333333,
+        "n_worlds": 24
+       }
+      }
+     }
+    },
+    "rules": {
+     "belief": {
+      "S": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 1.0,
+       "mass_a_b": 0.9991987841365837,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      },
+      "k1": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 0.5625,
+       "balanced_accuracy": 0.78125,
+       "mass_a_b": 0.999186971574305,
+       "pass": false,
+       "yes_no_balanced_accuracy": 0.9895833333333333
+      }
+     },
+     "card": "NVIDIA L40S",
+     "conditions": [
+      "S"
+     ],
+     "eligible": true,
+     "practice_scores_sha256": "4fc7254d75892056a1512da3928c56dc82d5a77586658eedab506ee841669e80",
+     "practice_seconds_per_prompt": 0.0401,
+     "reason": null,
+     "state_effect": {
+      "in": {
+       "ci95": [
+        5.717530072916667,
+        8.433427666666665
+       ],
+       "est": 7.047421875,
+       "n_worlds": 24
+      },
+      "top": {
+       "ci95": [
+        4.528250411458333,
+        6.808117458333332
+       ],
+       "est": 5.667299166666667,
+       "n_worlds": 24
+      }
+     },
+     "state_effect_by_condition": {
+      "S": {
+       "in": {
+        "ci95": [
+         5.717530072916667,
+         8.433427666666665
+        ],
+        "est": 7.047421875,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         4.528250411458333,
+         6.808117458333332
+        ],
+        "est": 5.667299166666667,
+        "n_worlds": 24
+       }
+      },
+      "k1": {
+       "in": {
+        "ci95": [
+         3.050431302083333,
+         7.307263604166665
+        ],
+        "est": 5.193863749999999,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         1.4554489687500003,
+         4.967924067708332
+        ],
+        "est": 3.213875625,
+        "n_worlds": 24
+       }
+      }
+     }
+    }
+   },
+   "n_prompts": 6912,
+   "reason": null
+  },
+  "olmo2-7b-instruct": {
+   "conditions": [
+    "S",
+    "k1"
+   ],
+   "eligible": true,
+   "expected_scoring_seconds": 565,
+   "format": "rules",
+   "formats": {
+    "examples": {
+     "belief": {
+      "S": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 1.0,
+       "mass_a_b": 0.9996654788356085,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      },
+      "k1": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 1.0,
+       "mass_a_b": 0.9997996988196023,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      }
+     },
+     "card": "NVIDIA L40S",
+     "conditions": [
+      "S",
+      "k1"
+     ],
+     "eligible": true,
+     "practice_scores_sha256": "ea3084c61886ea38f4d043432ea0b27a6a69ed1ba1475f9a66f4f55ea7342833",
+     "practice_seconds_per_prompt": 0.1603,
+     "reason": null,
+     "state_effect": {
+      "in": {
+       "ci95": [
+        0.5148327786458333,
+        0.9040786067708331
+       ],
+       "est": 0.7069355208333334,
+       "n_worlds": 24
+      },
+      "top": {
+       "ci95": [
+        0.17448656510416669,
+        0.4428257343749999
+       ],
+       "est": 0.3065613541666667,
+       "n_worlds": 24
+      }
+     },
+     "state_effect_by_condition": {
+      "S": {
+       "in": {
+        "ci95": [
+         0.7338509583333332,
+         1.4419852291666664
+        ],
+        "est": 1.0878979166666667,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         0.3584157552083333,
+         0.7512800729166665
+        ],
+        "est": 0.5497585416666666,
+        "n_worlds": 24
+       }
+      },
+      "k1": {
+       "in": {
+        "ci95": [
+         0.19016494791666666,
+         0.4576978072916666
+        ],
+        "est": 0.32597312500000003,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         -0.04944937499999998,
+         0.18119239062499995
+        ],
+        "est": 0.06336416666666667,
+        "n_worlds": 24
+       }
+      }
+     }
+    },
+    "rules": {
+     "belief": {
+      "S": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 1.0,
+       "mass_a_b": 0.983739564649742,
+       "pass": true,
+       "yes_no_balanced_accuracy": 0.9895833333333333
+      },
+      "k1": {
+       "accuracy_closed": 0.9791666666666666,
+       "accuracy_open": 0.9583333333333334,
+       "balanced_accuracy": 0.96875,
+       "mass_a_b": 0.9959901415082619,
+       "pass": true,
+       "yes_no_balanced_accuracy": 0.8020833333333333
+      }
+     },
+     "card": "NVIDIA L40S",
+     "conditions": [
+      "S",
+      "k1"
+     ],
+     "eligible": true,
+     "practice_scores_sha256": "3eeefcac9993baed8513631c897e8ed62c69224e9d69fe2eabec6d9003523376",
+     "practice_seconds_per_prompt": 0.0409,
+     "reason": null,
+     "state_effect": {
+      "in": {
+       "ci95": [
+        0.8082894479166667,
+        1.1545381145833333
+       ],
+       "est": 0.9825505208333333,
+       "n_worlds": 24
+      },
+      "top": {
+       "ci95": [
+        0.452116265625,
+        0.6862366171875
+       ],
+       "est": 0.5628686458333333,
+       "n_worlds": 24
+      }
+     },
+     "state_effect_by_condition": {
+      "S": {
+       "in": {
+        "ci95": [
+         0.7938318593749999,
+         1.3347343489583332
+        ],
+        "est": 1.07572375,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         0.48667450520833333,
+         0.715634640625
+        ],
+        "est": 0.5986895833333334,
+        "n_worlds": 24
+       }
+      },
+      "k1": {
+       "in": {
+        "ci95": [
+         0.7137513697916666,
+         1.0753543489583333
+        ],
+        "est": 0.8893772916666666,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         0.3542828072916666,
+         0.7192351250000001
+        ],
+        "est": 0.5270477083333334,
+        "n_worlds": 24
+       }
+      }
+     }
+    }
+   },
+   "n_prompts": 13824,
+   "reason": null
+  },
+  "qwen3-8b": {
+   "conditions": [
+    "S",
+    "k1"
+   ],
+   "eligible": true,
+   "expected_scoring_seconds": 641,
+   "format": "rules",
+   "formats": {
+    "examples": {
+     "belief": {
+      "S": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 1.0,
+       "mass_a_b": 1.0000000000000133,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      },
+      "k1": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 1.0,
+       "mass_a_b": 1.000000000000012,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      }
+     },
+     "card": "NVIDIA L40S",
+     "conditions": [
+      "S",
+      "k1"
+     ],
+     "eligible": true,
+     "practice_scores_sha256": "dbe1b5625e2260b55ef103abca6c771718e1fa30b2fcf95a5459935033bb7dc9",
+     "practice_seconds_per_prompt": 0.1566,
+     "reason": null,
+     "state_effect": {
+      "in": {
+       "ci95": [
+        15.134782583333335,
+        20.136021671874996
+       ],
+       "est": 17.61004,
+       "n_worlds": 24
+      },
+      "top": {
+       "ci95": [
+        3.4501117682291667,
+        6.310110015624999
+       ],
+       "est": 4.9146328125,
+       "n_worlds": 24
+      }
+     },
+     "state_effect_by_condition": {
+      "S": {
+       "in": {
+        "ci95": [
+         17.18325605729167,
+         23.737520088541665
+        ],
+        "est": 20.538234791666667,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         2.4590525052083336,
+         5.6391613125
+        ],
+        "est": 4.079556458333333,
+        "n_worlds": 24
+       }
+      },
+      "k1": {
+       "in": {
+        "ci95": [
+         12.356102479166669,
+         17.086176098958333
+        ],
+        "est": 14.681845208333334,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         4.063169078125,
+         7.385630999999999
+        ],
+        "est": 5.749709166666666,
+        "n_worlds": 24
+       }
+      }
+     }
+    },
+    "rules": {
+     "belief": {
+      "S": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 1.0,
+       "mass_a_b": 0.9999750004426762,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      },
+      "k1": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 1.0,
+       "mass_a_b": 0.9999900001963711,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      }
+     },
+     "card": "NVIDIA L40S",
+     "conditions": [
+      "S",
+      "k1"
+     ],
+     "eligible": true,
+     "practice_scores_sha256": "65eea4da7e7534382415472ffd373ca4893d6b65b3446bf02a98c3535da4114b",
+     "practice_seconds_per_prompt": 0.0464,
+     "reason": null,
+     "state_effect": {
+      "in": {
+       "ci95": [
+        11.875009981770834,
+        15.843674127604167
+       ],
+       "est": 13.867478854166668,
+       "n_worlds": 24
+      },
+      "top": {
+       "ci95": [
+        3.18013834375,
+        5.66623509375
+       ],
+       "est": 4.4059164583333335,
+       "n_worlds": 24
+      }
+     },
+     "state_effect_by_condition": {
+      "S": {
+       "in": {
+        "ci95": [
+         14.026278442708335,
+         19.27507915104167
+        ],
+        "est": 16.63177333333333,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         4.620841223958334,
+         9.060878026041665
+        ],
+        "est": 6.831886249999999,
+        "n_worlds": 24
+       }
+      },
+      "k1": {
+       "in": {
+        "ci95": [
+         9.069892130208334,
+         13.233103588541667
+        ],
+        "est": 11.103184375,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         0.6717211041666673,
+         3.140630895833333
+        ],
+        "est": 1.979946666666667,
+        "n_worlds": 24
+       }
+      }
+     }
+    }
+   },
+   "n_prompts": 13824,
+   "reason": null
+  },
+  "qwen3.5-9b": {
+   "conditions": [],
+   "eligible": false,
+   "expected_scoring_seconds": 0,
+   "format": null,
+   "formats": {
+    "examples": {
+     "belief": {
+      "S": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 1.0,
+       "mass_a_b": 0.9987467858153631,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      },
+      "k1": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 1.0,
+       "mass_a_b": 0.9990835563891647,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      }
+     },
+     "card": "NVIDIA L40S",
+     "conditions": [
+      "S",
+      "k1"
+     ],
+     "eligible": false,
+     "practice_scores_sha256": "f8fd48543af8415f31a0cc4d1a58c6648bdccc84fe237949694f0bb8fa995c7a",
+     "practice_seconds_per_prompt": 0.2678,
+     "reason": "not eligible: routes not separable (the state effect is not above 0 with a 95% interval excluding 0 for top)",
+     "state_effect": {
+      "in": {
+       "ci95": [
+        1.3226499036458332,
+        1.9413206953124997
+       ],
+       "est": 1.6424409375,
+       "n_worlds": 24
+      },
+      "top": {
+       "ci95": [
+        -0.07226629427083335,
+        0.12671097916666652
+       ],
+       "est": 0.02692739583333334,
+       "n_worlds": 24
+      }
+     },
+     "state_effect_by_condition": {
+      "S": {
+       "in": {
+        "ci95": [
+         1.5419759166666667,
+         2.338083286458333
+        ],
+        "est": 1.95218,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         -0.02576729166666662,
+         0.24713535937499997
+        ],
+        "est": 0.11220020833333334,
+        "n_worlds": 24
+       }
+      },
+      "k1": {
+       "in": {
+        "ci95": [
+         1.0688737499999998,
+         1.5876437604166669
+        ],
+        "est": 1.332701875,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         -0.17486689062499997,
+         0.05924278124999993
+        ],
+        "est": -0.05834541666666668,
+        "n_worlds": 24
+       }
+      }
+     }
+    },
+    "rules": {
+     "belief": {
+      "S": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 1.0,
+       "mass_a_b": 0.9955840832151629,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      },
+      "k1": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 1.0,
+       "mass_a_b": 0.9963386195401428,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      }
+     },
+     "card": "NVIDIA L40S",
+     "conditions": [
+      "S",
+      "k1"
+     ],
+     "eligible": false,
+     "practice_scores_sha256": "7c49bc94f0141effe0eaf5c3df3f2a83cd107dd330aad65ed11b619b6b0dc688",
+     "practice_seconds_per_prompt": 0.0744,
+     "reason": "not eligible: routes not separable (the state effect is not above 0 with a 95% interval excluding 0 for top)",
+     "state_effect": {
+      "in": {
+       "ci95": [
+        2.6574452968749998,
+        3.4345835859375
+       ],
+       "est": 3.0505861458333334,
+       "n_worlds": 24
+      },
+      "top": {
+       "ci95": [
+        -0.17177103906250002,
+        0.29964546093749994
+       ],
+       "est": 0.07154812499999999,
+       "n_worlds": 24
+      }
+     },
+     "state_effect_by_condition": {
+      "S": {
+       "in": {
+        "ci95": [
+         3.4070989010416675,
+         4.053716557291666
+        ],
+        "est": 3.7272975,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         -0.11880957812500002,
+         0.4938545572916666
+        ],
+        "est": 0.1923772916666667,
+        "n_worlds": 24
+       }
+      },
+      "k1": {
+       "in": {
+        "ci95": [
+         1.823788494791667,
+         2.921503401041666
+        ],
+        "est": 2.3738747916666667,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         -0.24253143750000006,
+         0.13563651562499995
+        ],
+        "est": -0.04928104166666667,
+        "n_worlds": 24
+       }
+      }
+     }
+    }
+   },
+   "n_prompts": 0,
+   "reason": "rules: not eligible: routes not separable (the state effect is not above 0 with a 95% interval excluding 0 for top); examples: not eligible: routes not separable (the state effect is not above 0 with a 95% interval excluding 0 for top)"
+  },
+  "qwen3.8-27b": {
+   "conditions": [],
+   "eligible": false,
+   "expected_scoring_seconds": 0,
+   "format": null,
+   "formats": {
+    "examples": {
+     "belief": {
+      "S": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 1.0,
+       "mass_a_b": 0.9957457135058098,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      },
+      "k1": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 1.0,
+       "mass_a_b": 0.9989020005990767,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      }
+     },
+     "card": "NVIDIA H100 80GB HBM3",
+     "conditions": [
+      "S",
+      "k1"
+     ],
+     "eligible": false,
+     "practice_scores_sha256": "0582034d7fea89cdd91f926ae36518020b1258f6f0451a31f7d909e2c32296bf",
+     "practice_seconds_per_prompt": 0.4091,
+     "reason": "not eligible: routes not separable (the state effect is not above 0 with a 95% interval excluding 0 for top)",
+     "state_effect": {
+      "in": {
+       "ci95": [
+        15.304825151041667,
+        16.22474085416666
+       ],
+       "est": 15.778219270833333,
+       "n_worlds": 24
+      },
+      "top": {
+       "ci95": [
+        -12.274853231770834,
+        -11.879178463541665
+       ],
+       "est": -12.081387708333333,
+       "n_worlds": 24
+      }
+     },
+     "state_effect_by_condition": {
+      "S": {
+       "in": {
+        "ci95": [
+         16.375077578125,
+         17.206201177083333
+        ],
+        "est": 16.8009575,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         -13.513331713541668,
+         -13.031386645833333
+        ],
+        "est": -13.276983541666667,
+        "n_worlds": 24
+       }
+      },
+      "k1": {
+       "in": {
+        "ci95": [
+         14.188346406249998,
+         15.290043578125001
+        ],
+        "est": 14.755481041666664,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         -11.215238036458334,
+         -10.541989447916668
+        ],
+        "est": -10.885791875,
+        "n_worlds": 24
+       }
+      }
+     }
+    },
+    "rules": {
+     "belief": {
+      "S": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 1.0,
+       "mass_a_b": 0.9886888209970053,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      },
+      "k1": {
+       "accuracy_closed": 1.0,
+       "accuracy_open": 1.0,
+       "balanced_accuracy": 1.0,
+       "mass_a_b": 0.992976220300108,
+       "pass": true,
+       "yes_no_balanced_accuracy": 1.0
+      }
+     },
+     "card": "NVIDIA H100 80GB HBM3",
+     "conditions": [
+      "S",
+      "k1"
+     ],
+     "eligible": false,
+     "practice_scores_sha256": "5228fb1fbe80a5a659949901bac2440e0a5f2686a8db10b0d1177decfd88dc37",
+     "practice_seconds_per_prompt": 0.1309,
+     "reason": "not eligible: routes not separable (the state effect is not above 0 with a 95% interval excluding 0 for top)",
+     "state_effect": {
+      "in": {
+       "ci95": [
+        5.477710122395834,
+        6.17404225
+       ],
+       "est": 5.825309375000001,
+       "n_worlds": 24
+      },
+      "top": {
+       "ci95": [
+        -2.8473000156250006,
+        -2.448880924479167
+       ],
+       "est": -2.6461053125,
+       "n_worlds": 24
+      }
+     },
+     "state_effect_by_condition": {
+      "S": {
+       "in": {
+        "ci95": [
+         5.791308723958334,
+         6.316222260416667
+        ],
+        "est": 6.045752916666667,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         -3.431055677083334,
+         -2.9948853385416663
+        ],
+        "est": -3.2118339583333335,
+        "n_worlds": 24
+       }
+      },
+      "k1": {
+       "in": {
+        "ci95": [
+         5.128033546875,
+         6.090422671875
+        ],
+        "est": 5.604865833333334,
+        "n_worlds": 24
+       },
+       "top": {
+        "ci95": [
+         -2.334812203125,
+         -1.82889796875
+        ],
+        "est": -2.0803766666666665,
+        "n_worlds": 24
+       }
+      }
+     }
+    }
+   },
+   "n_prompts": 0,
+   "reason": "passed MX's practice gate: not a candidate (numbers listed only)"
+  }
+ },
+ "run_order": [
+  "mistral-7b-v0.3",
+  "olmo2-7b-instruct",
+  "qwen3-8b",
+  "llama3.1-8b"
+ ],
+ "seed": 20261218,
+ "stage": "1 (MX practice scores, goal-free)"
+}

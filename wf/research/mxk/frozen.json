@@ -1,0 +1,9 @@
+{
+ "analysis_sha": "e87418b19b1ebe2fd6fa4a57a9ff36e57f5fe46d8f2f493ec9a0ec93a13d136d",
+ "code_sha": "b18083d817fb27cec0f5a8ed13b2afa948e9fb38c93699a01301720acb75bc65",
+ "eligibility_sha": "a75161b02e61cdbd4a6a7a43076c9bbf9eb38211db8176b100a7484ee47e2222",
+ "items_sha": "d2acedfdd4d9506dcc67e2681eb112d667b79e9be6d68d2d9e1b3f42673a54ce",
+ "lines_sha": "e46163fc602f86177aa80dc6fabd76e4ed7bf9402622020a728c473672e5cd92",
+ "prompt_sha_examples": "aba613cf543c04d267f12e91d2e30c12063ca7ed8f4cfd2ec32f62e625382a1a",
+ "prompt_sha_rules": "592f767c0b19f67018ba2fc1299c5b456e899f2f9c04e83b9cef02c3f593fe45"
+}
