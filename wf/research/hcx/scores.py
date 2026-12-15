@@ -84,6 +84,7 @@ def load_run(run: Path, model: str, archive: Path, d, states_expected: int = 297
            for p, v in diff.items()}
     pairs = {k: v for k, v in arch.items() if "aware" in v and "blind" in v}
     fill: dict = {}
+    fill_gate = {"status": "no second job: states with a single-candidate action are left out of the decisions"}
     if second_job is not None:
         want = {k for k, old in zip(d.keys, d.arch) if old and k not in pairs}
         done2 = {json.loads(x)["sid"] for f in glob.glob(str(second_job / f"done_{model}_*.jsonl")) for x in open(f) if x.strip()}
@@ -94,12 +95,22 @@ def load_run(run: Path, model: str, archive: Path, d, states_expected: int = 297
                         and r["sid"] in done2:
                     fill.setdefault((r["sid"], r["action"]), {})[r["prompt"]] = float(r["L_raw"])
         fill = {k: v for k, v in fill.items() if len(v) == 2}
+        # the fill is used only if that job's own engineering gate passed and its blind scores match the archived ones
+        g2 = [json.loads(Path(f).read_text()).get("pass") for f in glob.glob(str(second_job / f"g0_{model}_*.json"))]
+        dv = [abs(v["blind"] - arch[k]["blind"]) for k, v in fill.items() if "blind" in arch.get(k, {})]
+        fr = {"wanted": len(want), "found": len(fill), "compared": len(dv), "median": float(np.median(dv)) if dv else None,
+              "p95": float(np.quantile(dv, 0.95)) if dv else None, "G0_engineering": bool(g2) and all(g2)}
+        good = fr["G0_engineering"] and len(dv) == len(fill) > 0 and fr["median"] <= REPRO_MEDIAN and fr["p95"] <= REPRO_P95
+        fill_gate = {**fr, "passed": good, "status": "used" if good else
+                     "second job failed its check: its aware and blind scores are not used and those states are left out"}
+        if not good:
+            fill = {}
     joined = {**pairs, **fill, **new}
     aware, blind = to_arrays(joined, d)
     newmask = ~d.arch
     cov = float((np.isfinite(aware) & np.isfinite(blind))[newmask].mean())
     gates = {"G0_engineering": bool(g0) and all(g0), "states_done": len(done), "missing_scores": missing,
-             "single_candidate_actions_filled": len(fill), "G1_complete": len(done) == states_expected and cov >= 0.99, "coverage_new_actions": cov,
+             "single_candidate_actions_filled": len(fill), "fill_gate": fill_gate, "G1_complete": len(done) == states_expected and cov >= 0.99, "coverage_new_actions": cov,
              "G2_reproducibility": all(v["n"] >= REPRO_MIN and v["median"] <= REPRO_MEDIAN and v["p95"] <= REPRO_P95
                                        for v in rep.values()), "reproducibility": rep}
     gates["passed"] = gates["G0_engineering"] and gates["G1_complete"] and gates["G2_reproducibility"]
@@ -131,6 +142,8 @@ def load_swapped(run: Path, model: str, archive: Path, d, states: list[dict]) ->
                 old = arch.get((r["sid"], r["action"]), {}).get("swapped")
                 if old is not None:
                     diff.append(abs(old - r["L_raw"]))
+                else:  # a single-candidate action at a reproducibility state: marked natural, with no archived value
+                    m[(r["sid"], r["action"])] = float(r["L_raw"])
             else:
                 m[(r["sid"], r["action"])] = float(r["L_raw"])
     x = np.array([m.get(k, arch.get(k, {}).get("swapped", np.nan) if k[0] in swap else np.nan) for k in d.keys], float)

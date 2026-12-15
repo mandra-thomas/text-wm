@@ -1,7 +1,7 @@
 # HCX: what the task line does to actions that work, over complete admissible-action sets at natural ALFWorld states
 
-**Status (2026-12-15).** Pre-specification, revised after one independent review (`review_HCX_2026-12-15.md`, saved
-verbatim; answers in section 13) and before any score was opened. Scoring was tagged first (`research-HCX-scoring-frozen-2026-12-15`, commit
+**Status (2026-12-15).** Pre-specification, revised after an independent review in two passes
+(`review_HCX_2026-12-15.md`, saved verbatim; answers in section 13) and before any score was opened. Scoring was tagged first (`research-HCX-scoring-frozen-2026-12-15`, commit
 `00eca39`) because it does not depend on the analysis; the scores are sealed and nobody has opened them. This note, the
 analysis code (`wf/research/hcx/`, `scripts/research/hcx_analyse.py`) and the power file (`hcx_power.json`) are
 committed and tagged (`research-HCX-analysis-frozen-*`) before they are opened; the analysis script refuses to run unless
@@ -131,9 +131,19 @@ versions support it:
   blind score and once on the mean of the two scores. The two err in opposite directions when scores are noisy, so both
   are required.
 
+- *Useful steps left out* (R2). Most useful steps are information-gathering actions, so a drop on useful steps alone leaks
+  into R2. R2 is repeated without useful steps in either class.
+- *Other actions that are not "go to"* (R3). Goal actions are never "go to" and useful steps nearly always are, so a drop
+  on "go to" alone gives a positive R3 though no goal action moved. Useless goal actions are therefore also compared
+  with the state's other actions that are not useful, not on the goal object and not "go to".
+- *Own shift* (R1, R2). "Lowered" needs the set's own mean shift to fall, not only the comparison actions to rise.
+
 A matched version *supports* the name if it has the same sign, its 95% interval excludes zero, and it keeps at least half
-the unmatched size. If one fails, the report says which of the two, verb or score level, may explain the contrast. R3 may
-also be called a goal tilt if T3 of section 12 is a rise, because T3 compares two task lines at the same action.
+the unmatched size (the own shift needs only the first two). Every one that applies must support it. If one fails, the
+sentence says what may explain the contrast and claims no name. Every sentence about a shift gives the size. There is a
+second route to "goal tilt", through the second job (section 12). These conditions can only withhold a name. They cost
+power: in the reviewer's simulations Llama's main run alone named a true goal rise of 1.5 nats in only 3 of 6 data sets
+(in ours, with a simpler model of the scores, in 12 of 12), so a missing name is not evidence that there is no tilt.
 
 ## 5. Decision family (per model, Holm over three, complete action sets)
 
@@ -150,11 +160,16 @@ threshold, so the two are read separately.
 **The 5 points.** About 20 states per episode have a useful step, so a loss of 5 points of acceptance is one more needed
 step refused per episode. For D1, with 24 other actions per state, 5 points is about one more action ranked above the
 useful step. DG uses the same margin for comparability. Only an effect beyond 5 points counts as decision harm. A
-significant loss that is not shown to exceed it is reported as a loss of open size; one inside it is not read as harm.
+significant loss that is not shown to exceed it is reported as *a loss, not shown to exceed 5 points*, and only if its 95%
+interval lies wholly beyond the more extreme of the two values simulated without any mean shift (section 8), because those
+values, not zero, are what to expect when the line pushes in no direction; otherwise it is *not determined*. One inside 5
+points is not read as harm.
 
 **Complete sets.** At 619 of the 2,948 states the archive lacks the aware score of the agent's single candidate. The second
-job supplies it. With that job all states count, and that is the main version of this family. Without it, states with
-a missing score are left out of D1, DG, D2 and the planners, and the report says how many remain.
+job supplies it. With that job all states count, and that is the main version of this family. Its scores are used only if
+its own engineering gate passed and its blind scores of these actions match the archived ones (median 0.05, 95th
+percentile 0.5 nats). Otherwise, or without that job, states with a missing score are left out of D1, DG, D2 and the
+planners (2,329 remain), and the report says so.
 
 **Reading table.** The code writes the reading; every combination has one (`main_row` in `wf/research/hcx/analysis.py`). It
 joins one clause per column:
@@ -233,9 +248,9 @@ they are not an effect of the task line's direction. Mean estimates in points:
 | DG | −0.3 | −3.4 | +1.9 | −2.7 |
 | D2 | −1.3 | −3.4 | −1.9 | −3.4 |
 
-No loss or gain beyond 5 points was read in any of these 160 data sets. A *loss of open size* was, for D2 or DG, in up to 19
-of 40. So only an effect beyond 5 points counts as harm, the two no-shift values are printed beside every estimate,
-and a loss of open size carries the warning in its own sentence. The four primary tests reject in at most 5% of them.
+No loss or gain beyond 5 points was read in any of these 160 data sets. The label for a loss or gain *not shown to exceed 5
+points* appeared in at most 3 of 40 for any quantity (before the second review pass: up to 19). Only an effect beyond 5
+points counts as harm, and the two no-shift values are printed beside every estimate. The four primary tests reject in at most 5% of them.
 
 *The known-value planner cannot lose much.* Its regret with blind scores is 0.07 and 0.005 actions per episode, and no
 scenario moves it by more than 0.10. The thresholded planner's regret rises by 0.2 to 0.8 actions per episode with no mean
@@ -243,8 +258,8 @@ shift at all. Both are descriptive.
 
 *What to expect.* If the unscored actions behave like the archived ones: for Llama, S1 about −0.33 nats, D2 about −6.5
 points (a loss, beyond 5 points in 21 of 40 data sets), D1 near zero and DG about −9; for Mistral, S1 about −1.33, D2 about
-−20, D1 about −2 and DG about −5. Most of S1 would be its uniform part. R3 would be about +1.1 and +0.6, but in 77 of 80
-data sets the main run alone could not rule out the score level as its source, so calling it a goal tilt will probably need T3
+−20, D1 about −2 and DG about −5 (mostly not determined). Most of S1 would be its uniform part. R3 would be about +1.1 and +0.6, but in 78 of 80
+data sets the main run alone could not support the name "goal tilt", so that name will probably need T3
 from the second job. HCX is mostly a test of whether the candidate-set pattern holds over all the actions on offer; the
 most informative surprise would be a D1 beyond 5 points.
 
@@ -320,16 +335,21 @@ With $\Delta$ the any-task part minus the this-object part on useful steps (95% 
 
 | Row | Condition, first match | Reading |
 |---|---|---|
-| any task | T1 a drop, T2 inside 0.5 nats, difference below zero | stating a task lowers useful steps, whichever object it names |
-| this object | T2 a drop, T1 inside 0.5 nats, difference above zero | naming this object lowers them |
+| not assessable | under 100 states | none |
 | both | T1 and T2 both drops | both contribute |
 | opposite | one a drop, the other a rise | they work against each other |
-| one shown, other open | one a drop, the other neither | one contributes; the other is not settled |
+| any task | T1 a drop, T2 no significant shift and inside 0.5 nats, difference below zero | stating a task lowers useful steps, whichever object it names |
+| this object | T2 a drop, T1 no significant shift and inside 0.5 nats, difference above zero | naming this object lowers them |
+| one shown, other open | one a drop, the other not settled | one contributes; the other is open |
 | not determined | neither a drop, but their sum is | the source is open |
 | nothing to attribute | the sum is not a drop | no source is named |
-| not assessable | under 100 states | none |
 
 A drop of any size qualifies if it is significant; it need not exceed 0.5 nats.
+
+**Goal tilt through T3.** R3 may be called a goal tilt if T3 is a rise of at least half of R3 on the same actions, and if
+naming the object also raises useless goal actions against the state's other actions that are not "go to" (same rule of
+support as in section 4). Otherwise the sentence gives T3 and R3 side by side and claims no tilt, unless the main run's own
+route holds. The line `may_be_called` under R3 is set by the same function.
 
 **Matched on what the history shows.** The swap object is already visible in 555 of the 1,902 search states, where the goal
 object is not; in 391 of the 714 later states it is the reverse. T2 and T3 therefore mix naming an object with its having
@@ -380,3 +400,22 @@ Every finding was accepted. The counts behind findings 1, 9 and 10 were recomput
 
 The review's four misread cases are planted as tests (`tests/research/test_HCX.py`): a 0.4-nat any-task drop, a pure
 compression of scores, a drop on "go to" actions, and a drop on everything except goal actions.
+
+### Second pass (6438da5 and 8296a52)
+
+The swap job was confirmed as tagged. Every remaining point was accepted.
+
+- **A. Unchecked fill scores.** Used only after the second job's engineering gate and a comparison with the archived blind
+  scores; otherwise those states are left out and the report says so.
+- **B. Source named despite a second effect.** "Both" and "opposite" are tested first; a single source needs the other part
+  to show no significant shift and to lie inside 0.5 nats.
+- **C. Unearned "information gathering".** R2 without useful steps added as a condition; sizes in the naming sentences.
+- **D. "Goal tilt" through a small T3.** T3 must be at least half of R3 on the same actions; one function writes both lines.
+- *Minor.* The label for a loss of open size is tied to the simulated no-shift values; the 62 swapped scores of fill
+  actions at reproducibility states are read; the gate file is on disk before any shift is computed.
+
+*Added in the same commit, after asking the reviewer's question of the other names; not yet reviewed.* A drop on "go to"
+alone, or on useful steps alone, still printed "a goal tilt" in 12 of 12 simulated data sets per model; the comparison with
+other actions that are not "go to" closes this for R3 and T3. A rise of the comparison actions alone still printed "singles
+out useful steps" and "singles out information gathering" in 12 of 12; the own-shift condition brings this to 1 of 12 and 0
+of 12.

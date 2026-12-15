@@ -82,8 +82,9 @@
       "half_width_90": 0.01580711966209051,
       "share_rejecting": 1.0,
       "readings": {
-       "a loss, not shown to exceed 5 points": 19,
-       "loss beyond 5 points": 21
+       "a loss, not shown to exceed 5 points": 16,
+       "loss beyond 5 points": 21,
+       "not determined": 3
       }
      },
      "DG": {
@@ -167,13 +168,38 @@
       "readings": {}
      },
      "row": {
-      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them, but it is not settled whether by 5 points; the ranking against the average other action changes by less than 5 points; a planner that ranks actions would put useful steps lower against goal actions of no use.": 17,
-      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them, but it is not settled whether by 5 points; the ranking against the average other action changes by less than 5 points; useful steps rank lower against goal actions of no use, but it is not settled whether by 5 points.": 2,
-      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; a planner that ranks actions would put useful steps lower against goal actions of no use.": 21
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them, but not shown to be by 5 points; the ranking against the average other action changes by less than 5 points; a planner that ranks actions would put useful steps lower against goal actions of no use.": 14,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them, but not shown to be by 5 points; the ranking against the average other action changes by less than 5 points; useful steps rank lower against goal actions of no use, but not shown to be by 5 points.": 2,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; a planner that ranks actions would put useful steps lower against goal actions of no use.": 21,
+      "The task line lowers the predicted success of useful steps; the change in acceptance at the fixed threshold is not determined; the ranking against the average other action changes by less than 5 points; a planner that ranks actions would put useful steps lower against goal actions of no use.": 3
      },
      "tilt": {
-      "Goal actions of no use rise against useful steps, but a shift that depends on the blind score may explain it.": 38,
-      "Goal actions of no use rise against useful steps at equal score level: a goal tilt.": 2
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +0.92 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +1.16 nats).": 4,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +1.12 nats).": 3,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +1.00 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +1.05 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +1.28 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +1.17 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +1.13 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +1.23 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +0.98 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +0.96 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +1.10 nats).": 3,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +1.04 nats).": 2,
+      "Goal actions of no use rise against useful steps and against other actions, also at equal score level: a goal tilt (R3 +1.30 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +0.93 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +1.11 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +1.06 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +1.15 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +1.09 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +1.01 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +1.32 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +1.19 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +0.99 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +1.08 nats).": 1,
+      "Goal actions of no use rise against useful steps and against other actions, also at equal score level: a goal tilt (R3 +1.14 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +0.97 nats).": 1
      }
     },
     "no_mean_shift": {
@@ -371,8 +397,9 @@
       "half_width_90": 0.015059499902462076,
       "share_rejecting": 1.0,
       "readings": {
-       "a loss, not shown to exceed 5 points": 31,
+       "a loss, not shown to exceed 5 points": 19,
        "loss beyond 5 points": 8,
+       "not determined": 12,
        "inside 5 points": 1
       }
      },
@@ -456,8 +483,9 @@
       "readings": {}
      },
      "row": {
-      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them, but it is not settled whether by 5 points; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 31,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them, but not shown to be by 5 points; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 19,
       "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 8,
+      "The task line lowers the predicted success of useful steps; the change in acceptance at the fixed threshold is not determined; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 12,
       "The task line lowers the predicted success of useful steps; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 1
      },
      "tilt": {
@@ -531,7 +559,7 @@
       "share_rejecting": 0.9,
       "readings": {
        "inside 5 points": 28,
-       "a loss, not shown to exceed 5 points": 12
+       "not determined": 12
       }
      },
      "regret_expected_cost": {
@@ -606,10 +634,34 @@
      },
      "row": {
       "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); a planner that ranks actions would put useful steps lower against the average other action; the ranking against goal actions of no use changes by less than 5 points.": 28,
-      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); a planner that ranks actions would put useful steps lower against the average other action; useful steps rank lower against goal actions of no use, but it is not settled whether by 5 points.": 12
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); a planner that ranks actions would put useful steps lower against the average other action; the change in ranking against goal actions of no use is not determined.": 12
      },
      "tilt": {
-      "Goal actions of no use rise against useful steps, but a shift that depends on the blind score may explain it.": 40
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.31 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.56 nats).": 3,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.55 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.51 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.40 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.45 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.68 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.53 nats).": 3,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.63 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.37 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.36 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.49 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.44 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.52 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.70 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.32 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.50 nats).": 6,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.46 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.54 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.48 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.41 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.72 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.59 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.38 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.57 nats).": 1
      }
     },
     "noise_independent": {
@@ -667,7 +719,7 @@
       "share_rejecting": 1.0,
       "readings": {
        "inside 5 points": 25,
-       "a loss, not shown to exceed 5 points": 15
+       "not determined": 15
       }
      },
      "DG": {
@@ -677,7 +729,8 @@
       "share_rejecting": 0.95,
       "readings": {
        "inside 5 points": 21,
-       "a loss, not shown to exceed 5 points": 19
+       "not determined": 18,
+       "a loss, not shown to exceed 5 points": 1
       }
      },
      "regret_expected_cost": {
@@ -752,9 +805,10 @@
      },
      "row": {
       "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 16,
-      "No shift on useful steps was detected and it is inside 0.5 nats; a verifier with the fixed threshold refuses more of them, but it is not settled whether by 5 points; the ranking against the average other action changes by less than 5 points; useful steps rank lower against goal actions of no use, but it is not settled whether by 5 points.": 10,
-      "No shift on useful steps was detected and it is inside 0.5 nats; a verifier with the fixed threshold refuses more of them, but it is not settled whether by 5 points; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 5,
-      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; useful steps rank lower against goal actions of no use, but it is not settled whether by 5 points.": 9
+      "No shift on useful steps was detected and it is inside 0.5 nats; the change in acceptance at the fixed threshold is not determined; the ranking against the average other action changes by less than 5 points; the change in ranking against goal actions of no use is not determined.": 10,
+      "No shift on useful steps was detected and it is inside 0.5 nats; the change in acceptance at the fixed threshold is not determined; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 5,
+      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the change in ranking against goal actions of no use is not determined.": 8,
+      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; useful steps rank lower against goal actions of no use, but not shown to be by 5 points.": 1
      },
      "tilt": {
       "No goal tilt is claimed (R3: no shift detected, inside 0.5 nats).": 38,
@@ -853,8 +907,8 @@
       "half_width_90": 0.02789659009728691,
       "share_rejecting": 0.875,
       "readings": {
-       "a loss, not shown to exceed 5 points": 35,
-       "not determined": 5
+       "not determined": 35,
+       "a loss, not shown to exceed 5 points": 5
       }
      },
      "regret_expected_cost": {
@@ -928,12 +982,40 @@
       "readings": {}
      },
      "row": {
-      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; useful steps rank lower against goal actions of no use, but it is not settled whether by 5 points.": 35,
-      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; the change in ranking against goal actions of no use is not determined.": 5
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; the change in ranking against goal actions of no use is not determined.": 35,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; useful steps rank lower against goal actions of no use, but not shown to be by 5 points.": 5
      },
      "tilt": {
-      "Goal actions of no use rise against useful steps, but a shift that depends on the blind score may explain it.": 39,
-      "Goal actions of no use rise against useful steps at equal score level: a goal tilt.": 1
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +0.53 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.65 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.76 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.69 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.52 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.60 nats).": 3,
+      "Goal actions of no use rise against useful steps, but a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.99 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.62 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.53 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +0.74 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +0.42 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +0.45 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.63 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.58 nats).": 3,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.77 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +0.58 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +0.54 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +0.50 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +0.59 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.75 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.59 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.71 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +0.64 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.47 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.68 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.61 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +0.52 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +0.65 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score may explain it: no goal tilt is claimed (R3 +0.71 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.57 nats).": 1
      }
     },
     "no_mean_shift": {
@@ -990,7 +1072,7 @@
       "share_rejecting": 0.35,
       "readings": {
        "inside 5 points": 34,
-       "a loss, not shown to exceed 5 points": 6
+       "not determined": 6
       }
      },
      "DG": {
@@ -1000,8 +1082,8 @@
       "share_rejecting": 0.2,
       "readings": {
        "inside 5 points": 29,
-       "not determined": 4,
-       "a gain, not shown to exceed 5 points": 7
+       "not determined": 8,
+       "a gain, not shown to exceed 5 points": 3
       }
      },
      "regret_expected_cost": {
@@ -1076,14 +1158,14 @@
      },
      "row": {
       "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 25,
-      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the change in ranking against goal actions of no use is not determined.": 4,
-      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; useful steps rank higher against goal actions of no use, but it is not settled whether by 5 points.": 5,
-      "No shift on useful steps was detected and it is inside 0.5 nats; a verifier with the fixed threshold refuses more of them, but it is not settled whether by 5 points; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 4,
-      "No shift on useful steps was detected and it is inside 0.5 nats; a verifier with the fixed threshold refuses more of them, but it is not settled whether by 5 points; the ranking against the average other action changes by less than 5 points; useful steps rank higher against goal actions of no use, but it is not settled whether by 5 points.": 2
+      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the change in ranking against goal actions of no use is not determined.": 6,
+      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; useful steps rank higher against goal actions of no use, but not shown to be by 5 points.": 3,
+      "No shift on useful steps was detected and it is inside 0.5 nats; the change in acceptance at the fixed threshold is not determined; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 4,
+      "No shift on useful steps was detected and it is inside 0.5 nats; the change in acceptance at the fixed threshold is not determined; the ranking against the average other action changes by less than 5 points; the change in ranking against goal actions of no use is not determined.": 2
      },
      "tilt": {
       "No goal tilt is claimed (R3: no shift detected, inside 0.5 nats).": 39,
-      "Goal actions of no use rise against useful steps, but a shift that depends on the blind score may explain it.": 1
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.35 nats).": 1
      }
     },
     "uniform_only": {
@@ -1149,8 +1231,8 @@
       "share_rejecting": 0.275,
       "readings": {
        "inside 5 points": 31,
-       "a gain, not shown to exceed 5 points": 6,
-       "not determined": 3
+       "a gain, not shown to exceed 5 points": 3,
+       "not determined": 6
       }
      },
      "regret_expected_cost": {
@@ -1225,12 +1307,12 @@
      },
      "row": {
       "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 31,
-      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; useful steps rank higher against goal actions of no use, but it is not settled whether by 5 points.": 6,
-      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; the change in ranking against goal actions of no use is not determined.": 3
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; useful steps rank higher against goal actions of no use, but not shown to be by 5 points.": 3,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; the change in ranking against goal actions of no use is not determined.": 6
      },
      "tilt": {
       "No goal tilt is claimed (R3: no shift detected, inside 0.5 nats).": 39,
-      "Goal actions of no use rise against useful steps, but a shift that depends on the blind score may explain it.": 1
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.35 nats).": 1
      }
     },
     "useful_minus_half": {
@@ -1300,9 +1382,9 @@
       "half_width_90": 0.023020312526317647,
       "share_rejecting": 0.7,
       "readings": {
-       "a loss, not shown to exceed 5 points": 25,
+       "not determined": 24,
        "inside 5 points": 13,
-       "not determined": 2
+       "a loss, not shown to exceed 5 points": 3
       }
      },
      "regret_expected_cost": {
@@ -1376,15 +1458,36 @@
       "readings": {}
      },
      "row": {
-      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); a planner that ranks actions would put useful steps lower against the average other action; useful steps rank lower against goal actions of no use, but it is not settled whether by 5 points.": 21,
-      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); useful steps rank lower against the average other action, but it is not settled whether by 5 points; the ranking against goal actions of no use changes by less than 5 points.": 3,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); a planner that ranks actions would put useful steps lower against the average other action; the change in ranking against goal actions of no use is not determined.": 20,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); useful steps rank lower against the average other action, but not shown to be by 5 points; the ranking against goal actions of no use changes by less than 5 points.": 3,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); a planner that ranks actions would put useful steps lower against the average other action; useful steps rank lower against goal actions of no use, but not shown to be by 5 points.": 3,
       "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); a planner that ranks actions would put useful steps lower against the average other action; the ranking against goal actions of no use changes by less than 5 points.": 10,
-      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); useful steps rank lower against the average other action, but it is not settled whether by 5 points; useful steps rank lower against goal actions of no use, but it is not settled whether by 5 points.": 4,
-      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); a planner that ranks actions would put useful steps lower against the average other action; the change in ranking against goal actions of no use is not determined.": 2
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); useful steps rank lower against the average other action, but not shown to be by 5 points; the change in ranking against goal actions of no use is not determined.": 4
      },
      "tilt": {
-      "Goal actions of no use rise against useful steps, but a shift that depends on the blind score may explain it.": 38,
-      "No goal tilt is claimed (R3: not determined).": 2
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.39 nats).": 3,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.52 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.62 nats).": 3,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.55 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.47 nats).": 3,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.85 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.48 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.40 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.61 nats).": 1,
+      "No goal tilt is claimed (R3: not determined).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.50 nats).": 3,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.44 nats).": 3,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.45 nats).": 3,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.63 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.36 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.46 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.57 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.53 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.51 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.34 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.54 nats).": 1,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.38 nats).": 2,
+      "Goal actions of no use rise against useful steps, but the level of the blind score and a drop of the \"go to\" steps they are compared with may explain it: no goal tilt is claimed (R3 +0.43 nats).": 1
      }
     },
     "noise_independent": {
@@ -1445,7 +1548,8 @@
       "share_rejecting": 0.925,
       "readings": {
        "inside 5 points": 21,
-       "a loss, not shown to exceed 5 points": 19
+       "not determined": 17,
+       "a loss, not shown to exceed 5 points": 2
       }
      },
      "DG": {
@@ -1454,9 +1558,9 @@
       "half_width_90": 0.020622834693969166,
       "share_rejecting": 0.65,
       "readings": {
-       "a loss, not shown to exceed 5 points": 15,
+       "not determined": 15,
        "inside 5 points": 24,
-       "not determined": 1
+       "a loss, not shown to exceed 5 points": 1
       }
      },
      "regret_expected_cost": {
@@ -1530,11 +1634,13 @@
       "readings": {}
      },
      "row": {
-      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; useful steps rank lower against goal actions of no use, but it is not settled whether by 5 points.": 7,
-      "No shift on useful steps was detected and it is inside 0.5 nats; a verifier with the fixed threshold refuses more of them, but it is not settled whether by 5 points; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 11,
+      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the change in ranking against goal actions of no use is not determined.": 7,
+      "No shift on useful steps was detected and it is inside 0.5 nats; the change in acceptance at the fixed threshold is not determined; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 10,
       "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 12,
-      "No shift on useful steps was detected and it is inside 0.5 nats; a verifier with the fixed threshold refuses more of them, but it is not settled whether by 5 points; the ranking against the average other action changes by less than 5 points; useful steps rank lower against goal actions of no use, but it is not settled whether by 5 points.": 8,
-      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the change in ranking against goal actions of no use is not determined.": 1,
+      "No shift on useful steps was detected and it is inside 0.5 nats; the change in acceptance at the fixed threshold is not determined; the ranking against the average other action changes by less than 5 points; the change in ranking against goal actions of no use is not determined.": 7,
+      "No shift on useful steps was detected and it is inside 0.5 nats; a verifier with the fixed threshold refuses more of them, but not shown to be by 5 points; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 1,
+      "No shift on useful steps was detected and it is inside 0.5 nats; a verifier with the fixed threshold refuses more of them, but not shown to be by 5 points; the ranking against the average other action changes by less than 5 points; the change in ranking against goal actions of no use is not determined.": 1,
+      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; useful steps rank lower against goal actions of no use, but not shown to be by 5 points.": 1,
       "The task line raises the predicted success of useful steps, so the suppression account fails for this model; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 1
      },
      "tilt": {

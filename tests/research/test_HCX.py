@@ -230,7 +230,7 @@ def test_report_always_states_the_attribution_status():
     res["attribution"] = {"status": "second job not available: the source is open"}
     assert "- source: second job not available" in mod.report("m", res)
     res["attribution"] = {"status": "computed", **A.attribution_block(d, blind - 0.5, blind, blind - 0.4, np.ones(len(blind), bool), 1.0)}
-    txt = mod.report("m", res, {k: (0.0, -1.0) for k in ("D1", "DG", "D2")})
+    txt = mod.report("m", res, {k: (0.0, -0.01) for k in ("D1", "DG", "D2")})
     assert "T1_any_task_on_useful_steps: -0.40" in txt and "S1_shift_on_useful_steps: -0.50" in txt
     assert "negligible" not in txt and "by room: 0 " in txt and "independent noise" in txt
 
@@ -353,6 +353,10 @@ def test_second_job_fills_the_single_candidate_actions(tmp_path, monkeypatch):
             {"key": f"m|{s}|{a}|{q}", "sid": s, "action": a, "prompt": q, "natural": False, "L_raw": 0.5}) + "\n"
             for s, a in ks for q in ("aware", "blind")))
         (p / "done_m_shard00.jsonl").write_text("".join(json.dumps({"sid": s}) + "\n" for s in d.sids))
+    (second / "g0_m_shard00.json").write_text(json.dumps({"pass": True}))
+    second.joinpath("scores_m_shard00.jsonl").write_text("".join(json.dumps(
+        {"key": f"m|{key[0]}|{key[1]}|{q}", "sid": key[0], "action": key[1], "prompt": q, "natural": False, "L_raw": v}) + "\n"
+        for q, v in (("aware", 0.5), ("blind", 1.0))))  # the archived blind value is 1.0
     a = SC.load_run(main, "m", tmp_path, d, len(d.sids))
     b = SC.load_run(main, "m", tmp_path, d, len(d.sids), second_job=second)
     assert np.isnan(a["aware"]).sum() == 1 and not np.isnan(b["aware"]).any()
@@ -388,7 +392,119 @@ def test_analysis_refuses_an_unfrozen_tree(tmp_path):
 
 @pytest.mark.parametrize("est,half,cat", [(-0.10, 0.02, "loss"), (-0.06, 0.02, "loss, size open"), (-0.02, 0.01, "inside"),
                                           (0.01, 0.01, "inside"), (0.10, 0.02, "gain"), (0.06, 0.02, "gain, size open"),
-                                          (-0.03, 0.10, "not determined")])
+                                          (-0.03, 0.10, "not determined"),
+                                          (-0.045, 0.015, "not determined"),  # reaches the no-shift value -0.034
+                                          (0.045, 0.03, "not determined")])  # reaches the no-shift value +0.019
 def test_points_categories(est, half, cat):
-    r = {"estimate": est, "ci90": [est - half, est + half], "p": 0.001 if abs(est) > half else 0.5, "n_states": 500}
-    assert A.points_reading(r, 0.05)[0] == cat
+    """``half``: half-width of both intervals. A loss of open size must lie beyond the lower no-shift value."""
+    r = {"estimate": est, "ci90": [est - half, est + half], "ci95": [est - half, est + half],
+         "p": 0.001 if abs(est) > half else 0.5, "n_states": 500}
+    assert A.points_reading(r, 0.05, (0.019, -0.034))[0] == cat
+
+
+# ---- second review pass: points A to D and the same question asked of the other names
+
+
+def _simulated(d, seed):
+    """Blind scores and shift noise with the archived spreads (Llama)."""
+    r = np.random.default_rng(seed)
+    go = d.role == 0
+    n = lambda g, s, e: (r.normal(0, g, len(d.games))[d.gs[d.st]] + r.normal(0, s, len(d.sids))[d.st] + r.normal(0, e, len(d.st)))
+    return np.where(go & ~d.useful, -0.42, np.where(d.useful & ~go, 3.58, 2.4)) + n(0.47, 0.45, 1.49), n(0.31, 0.48, 1.03)
+
+
+def _names(d, shift, seed):
+    b, e = _simulated(d, seed)
+    R = A.roles_block(d, b + e + shift(b), b, A.H.boot_weights(d.games, 500, seed))["primary"]
+    k = list(R)
+    out = (A.role_words(R[k[1]], "useful steps"), A.role_words(R[k[2]], "information gathering"), A.goal_tilt(R[k[3]]))
+    return {"useful": "singles out" in out[0], "info": "singles out" in out[1], "tilt": ": a goal tilt" in out[2]}, out
+
+
+def test_names_are_printed_only_when_earned(real):
+    d = real[0]
+    go = d.role == 0
+    cases = {"useful steps fall": (lambda b: -1.0 * (d.useful & ~go), {"useful"}),  # C: not information gathering, not a tilt
+             "information gathering falls": (lambda b: -1.0 * (d.role == A.ROLES.index("IG")), {"info"}),
+             "go to falls": (lambda b: -1.0 * d.goto, set()),
+             "compression": (lambda b: -0.3 * (b - b.mean()), set()),
+             "goal actions rise": (lambda b: 1.5 * go, {"tilt"})}
+    for c, (f, want) in cases.items():
+        for seed in (0, 2, 3):
+            got, words = _names(d, f, seed)
+            assert {k for k, v in got.items() if v} == want, (c, seed, words)
+            assert all("nats" in w for w in words)  # the size, or the reading in nats, is in every sentence
+
+
+def test_point_a_wrong_fill_scores_are_not_used(tmp_path, monkeypatch):
+    rows = _rows(4, 5)
+    for i in range(3):
+        rows[i]["actions"][0][4] = True
+    d = A.prepare(rows)
+    keys = [k for k, a in zip(d.keys, d.arch) if a]
+    monkeypatch.setattr(SC, "archived_map", lambda *_: {k: {"blind": 1.0} for k in keys})
+    main, second = tmp_path / "a", tmp_path / "b"
+
+    def put(p, ks, v):
+        p.mkdir(exist_ok=True)
+        (p / "scores_m_shard00.jsonl").write_text("".join(json.dumps(
+            {"key": f"m|{s}|{a}|{q}", "sid": s, "action": a, "prompt": q, "natural": False, "L_raw": v}) + "\n"
+            for s, a in ks for q in ("aware", "blind")))
+        (p / "done_m_shard00.jsonl").write_text("".join(json.dumps({"sid": s}) + "\n" for s in d.sids))
+
+    put(main, [k for k in d.keys if k not in keys], 0.5)
+    load = lambda: SC.load_run(main, "m", tmp_path, d, len(d.sids), second_job=second)
+    for value, g0, used in ((1.0, True, True), (2.0, True, False), (1.0, False, False), (1.0, None, False)):
+        put(second, keys, value)
+        f = second / "g0_m_shard00.json"
+        f.unlink(missing_ok=True)
+        if g0 is not None:
+            f.write_text(json.dumps({"pass": g0}))
+        r = load()
+        assert r["gates"]["single_candidate_actions_filled"] == (3 if used else 0), (value, g0)
+        assert np.isnan(r["aware"]).sum() == (0 if used else 3) and r["gates"]["fill_gate"]["passed"] is used
+        assert ("not used" in r["gates"]["fill_gate"]["status"]) is not used
+
+
+@pytest.mark.parametrize("any_task,this_object,row", [(-0.8, -0.3, "both"), (-0.8, 0.3, "opposite"), (-0.8, 0.0, "any task"),
+                                                      (0.0, -0.8, "this object"), (0.3, -0.8, "opposite")])
+def test_point_b_source_row(real, any_task, this_object, row):
+    d, blind, _go, _ = real
+    e = np.random.default_rng(8).normal(0, 0.4, (2, len(blind)))
+    sw = blind + any_task + e[0]
+    r = A.attribution_block(d, sw + this_object + e[1], blind, sw, np.ones(len(blind), bool), 2.0)
+    assert r["source"] == row, r["source_words"]
+
+
+def test_point_d_goal_tilt_by_t3_needs_half_of_r3(real):
+    d = real[0]
+    go = d.role == 0
+    b, e = _simulated(d, 4)
+    use = np.ones(len(b), bool)
+
+    def tilt(comp, naming):
+        sw = b - comp * (b - b.mean()) + 0.5 * e
+        aw = sw + naming(go) + 0.5 * _simulated(d, 5)[1]
+        r3 = A.roles_block(d, aw, b, A.H.boot_weights(d.games, 500, 1))["primary"]["R3_goal_actions_of_no_use_minus_useful_steps"]
+        T = A.attribution_block(d, aw, b, sw, use, 2.0)
+        t3 = T["family"]["T3_this_object_on_goal_actions_minus_useful_steps"]
+        assert t3["category"] == "rise"
+        w = A.goal_tilt(r3, t3, T["contrasts"]["R3_goal_actions_of_no_use_minus_useful_steps"]["total"], T["T3_against_other_not_go_to"])
+        assert ("a goal tilt" in r3["may_be_called"]) == (": a goal tilt" in w)  # the two lines cannot disagree
+        return w
+
+    w = tilt(0.3, lambda g: 0.5 * g)
+    assert "no goal tilt is claimed" in w and "naming the object accounts for" in w
+    assert ": a goal tilt" in tilt(0.1, lambda g: 1.5 * g)
+    assert "no goal tilt is claimed" in tilt(0.0, lambda g: -1.0 * d.goto)  # naming lowers "go to", no goal action moves
+
+
+def test_swapped_scores_of_fill_actions_at_reproducibility_states_are_read(tmp_path, monkeypatch):
+    d = A.prepare(_rows(80, 2))
+    s, a = d.keys[0]
+    monkeypatch.setattr(SC, "archived_map", lambda *_: {})
+    (tmp_path / "scores_m_shard00.jsonl").write_text(json.dumps(
+        {"key": "k", "sid": s, "action": a, "prompt": "swapped", "natural": True, "L_raw": 0.7}) + "\n")
+    (tmp_path / "done_m_shard00.jsonl").write_text("".join(json.dumps({"sid": x}) + "\n" for x in d.sids))
+    r = SC.load_swapped(tmp_path, "m", tmp_path, d, [{"sid": x, "game_id": x.split("|")[1], "swap": "zz"} for x in d.sids])
+    assert r["swapped"][0] == 0.7

@@ -204,8 +204,10 @@ def nats_reading(r: dict) -> tuple[str, str]:
         "not determined", "not determined")
 
 
-def points_reading(r: dict, margin: float) -> tuple[str, str]:
-    """(category, words) for a change of a share. Only an effect beyond the margin is a loss or a gain."""
+def points_reading(r: dict, margin: float, null: tuple[float, float] = (0.0, 0.0)) -> tuple[str, str]:
+    """(category, words) for a change of a share. Only an effect beyond the margin is a loss or a gain. A significant
+    change that is not shown to exceed the margin gets a label only if its 95% interval lies wholly beyond ``null``, the two
+    values this quantity takes in simulation when the line shifts nothing on average (hcx_power.json)."""
     if "ci90" not in r or r["n_states"] < MIN_STATES:
         return "not assessable", "not assessable (too few states)"
     lo, hi = r["ci90"]
@@ -214,10 +216,16 @@ def points_reading(r: dict, margin: float) -> tuple[str, str]:
         return ("loss", "loss beyond 5 points") if hi < 0 else ("gain", "gain beyond 5 points")
     if -margin <= lo and hi <= margin:
         return "inside", "inside 5 points"
-    if sig:
-        return ("loss, size open", "a loss, not shown to exceed 5 points") if r["estimate"] < 0 else (
-            "gain, size open", "a gain, not shown to exceed 5 points")
+    if sig and r["ci95"][1] < min(*null, 0.0):
+        return "loss, size open", "a loss, not shown to exceed 5 points"
+    if sig and r["ci95"][0] > max(*null, 0.0):
+        return "gain, size open", "a gain, not shown to exceed 5 points"
     return "not determined", "not determined"
+
+
+def not_go_to_others(d: Data) -> np.ndarray:
+    """Actions that are neither useful, nor on the goal object, nor "go to": the like-for-like comparison of R3 and T3."""
+    return ~d.useful & (d.role != ROLES.index("GO")) & ~d.goto
 
 
 def roles_block(d: Data, aware: np.ndarray, blind: np.ndarray, W: np.ndarray, no_swap: np.ndarray | None = None) -> dict:
@@ -236,6 +244,11 @@ def roles_block(d: Data, aware: np.ndarray, blind: np.ndarray, W: np.ndarray, no
     out["primary"]["S1_shift_on_useful_steps"] = {
         **res["new"]["level"], "uniform_part": res["new"]["uniform_part"], "specific_part": res["new"]["specific_part"],
         "probability_scale": cluster(lv, g, W, None), "with_archived_actions": res["all"]["level"]}
+
+    def own(a):  # the set's own shift: "lowered" needs it to fall, not only the comparison actions to rise
+        v = state_means(d, shift, a & new)
+        return cluster(v[np.isfinite(v)], d.gs[np.isfinite(v)], W, MARGIN_NATS)
+
     for k, (a, b) in masks(d).items():
         r = cluster(*within(d, shift, a & new, b & new), W, MARGIN_NATS)
         r["probability_scale"] = cluster(*within(d, dp, a & new, b & new), W, None)
@@ -244,6 +257,13 @@ def roles_block(d: Data, aware: np.ndarray, blind: np.ndarray, W: np.ndarray, no
         r["matched_on_mean_score"] = matched(d, shift, mid, a & new, b & new, W)
         if not k.startswith("R3"):
             r["within_go_to"] = cluster(*within(d, shift, a & new & d.goto, b & new & d.goto), W, MARGIN_NATS)
+        if k.startswith("R2"):  # most useful steps are information gathering, so a drop on useful steps leaks into R2
+            r["without_useful_steps"] = cluster(*within(d, shift, a & new & ~d.useful, b & new & ~d.useful), W, MARGIN_NATS)
+            r["own_shift"] = own(a)
+        if k.startswith("R1"):
+            r["own_shift"] = own(a)
+        if k.startswith("R3"):  # useful steps are nearly all "go to", goal actions never are
+            r["against_other_not_go_to"] = cluster(*within(d, shift, a & new, not_go_to_others(d) & new), W, MARGIN_NATS)
         out["primary"][k] = r
     P = out["primary"]
     fit = [k for k, r in P.items() if r["n_states"] >= MIN_STATES]
@@ -256,10 +276,12 @@ def roles_block(d: Data, aware: np.ndarray, blind: np.ndarray, W: np.ndarray, no
         sg = r["estimate"]
         lev = survives(r["matched_on_blind_score"], sg) and survives(r["matched_on_mean_score"], sg)
         verb = survives(r["within_go_to"], sg) if "within_go_to" in r else True
-        r["survives_level_matching"], r["survives_verb_matching"] = lev, verb
-        name = {"R1": "useful steps", "R2": "information gathering", "R3": "goal actions of no use"}[k[:2]]
-        r["may_be_called"] = f"a shift on {name} as such" if lev and verb else "a shift on this set of actions; " + " and ".join(
-            ([] if lev else ["how high the blind score is"]) + ([] if verb else ["the verb"])) + " may explain it"
+        use = survives(r["without_useful_steps"], sg) if "without_useful_steps" in r else True
+        r["survives_level_matching"], r["survives_verb_matching"], r["survives_without_useful_steps"] = lev, verb, use
+        r["own_shift_agrees"] = clear(r["own_shift"], sg) if "own_shift" in r else True
+        if "against_other_not_go_to" in r:
+            r["survives_verb_matching"] = survives(r["against_other_not_go_to"], sg)
+    goal_tilt(P["R3_goal_actions_of_no_use_minus_useful_steps"])
     go = d.role == ROLES.index("GO")
     lev = {"useful_steps": ~go & d.useful, "other_steps": ~go & ~d.useful, "goal_actions_useful": go & d.useful,
            "goal_actions_of_no_use": go & (d.gain <= 1e-9), "go_to_actions": d.goto, "not_go_to_actions": ~d.goto,
@@ -391,7 +413,7 @@ def planner_block(d: Data, aware: np.ndarray, blind: np.ndarray, tau: float, onl
     return out
 
 
-def decision_block(d: Data, aware: np.ndarray, blind: np.ndarray, tau: float, W: np.ndarray) -> dict:
+def decision_block(d: Data, aware: np.ndarray, blind: np.ndarray, tau: float, W: np.ndarray, null: dict | None = None) -> dict:
     """The decision family on complete action sets: D1 ranking against every other action, DG ranking against goal actions
     of no use (both blind to a uniform drop), D2 acceptance at the archived threshold (which feels it)."""
     go = d.role == ROLES.index("GO")
@@ -421,7 +443,7 @@ def decision_block(d: Data, aware: np.ndarray, blind: np.ndarray, tau: float, W:
     for x, q in zip(fit, H.holm([out[x]["p"] for x in fit])):
         out[x]["p_holm"] = q
     for x in fam:
-        out[x]["category"], out[x]["reading"] = points_reading(out[x], MARGIN_VETO)
+        out[x]["category"], out[x]["reading"] = points_reading(out[x], MARGIN_VETO, (null or {}).get(x[:2], (0.0, 0.0)))
     return out
 
 
@@ -437,16 +459,16 @@ VETO_WORDS = {
     "loss": "a verifier with the fixed threshold refuses more of them (beyond 5 points)",
     "gain": "a verifier with the fixed threshold accepts more of them (beyond 5 points)",
     "inside": "acceptance at the fixed threshold changes by less than 5 points, which is not read as harm",
-    "loss, size open": "a verifier with the fixed threshold refuses more of them, but not shown to be by 5 points (score noise alone can give about 3)",
-    "gain, size open": "a verifier with the fixed threshold accepts more of them, but not shown to be by 5 points (score noise alone can give about 3)",
+    "loss, size open": "a verifier with the fixed threshold refuses more of them, but not shown to be by 5 points",
+    "gain, size open": "a verifier with the fixed threshold accepts more of them, but not shown to be by 5 points",
     "not determined": "the change in acceptance at the fixed threshold is not determined",
     "not assessable": "acceptance at the fixed threshold is not assessable"}
 RANK_WORDS = {
     "loss": "a planner that ranks actions would put useful steps lower {}",
     "gain": "a planner that ranks actions would put useful steps higher {}",
     "inside": "the ranking {} changes by less than 5 points",
-    "loss, size open": "useful steps rank lower {}, but not shown to be by 5 points (score noise alone can give about 3)",
-    "gain, size open": "useful steps rank higher {}, but not shown to be by 5 points (score noise alone can give about 3)",
+    "loss, size open": "useful steps rank lower {}, but not shown to be by 5 points",
+    "gain, size open": "useful steps rank higher {}, but not shown to be by 5 points",
     "not determined": "the change in ranking {} is not determined",
     "not assessable": "the ranking {} is not assessable"}
 
@@ -458,42 +480,55 @@ def main_row(s1: str, d2: str, d1: str, dg: str) -> str:
 
 
 def role_words(r: dict, what: str) -> str:
-    """What R1 or R2 may be called (review findings 4 and 5)."""
-    c = r["category"]
-    if c in ("drop", "rise"):
-        v = "lowered" if c == "drop" else "raised"
-        if r["survives_level_matching"] and r["survives_verb_matching"]:
-            return f"The line singles out {what}: {v} relative to the comparison actions, also within \"go to\" and at equal score level."
-        why = " and ".join(([] if r["survives_level_matching"] else ["the level of the blind score"])
-                           + ([] if r["survives_verb_matching"] else ["the verb"]))
-        return f"The set holding {what} is {v} relative to the comparison actions, but {why} may explain it; no claim about {what}."
-    return f"No effect specific to {what} is claimed ({r['reading']})."
+    """What R1 or R2 may be called (review findings 4 and 5, second pass C). Also written to ``may_be_called``."""
+    if r["category"] not in ("drop", "rise"):
+        return f"No effect specific to {what} is claimed ({r['reading']})."
+    v, size = "lowered" if r["category"] == "drop" else "raised", f"{r['estimate']:+.2f} nats"
+    why = [w for k, w in (("survives_level_matching", "the level of the blind score"), ("survives_verb_matching", "the verb"),
+                          ("survives_without_useful_steps", "the useful steps in it"),
+                          ("own_shift_agrees", "a shift of the comparison actions")) if not r[k]]
+    if why:
+        r["may_be_called"] = f"a shift on this set of actions; {' and '.join(why)} may explain it"
+        return (f"The set holding {what} is {v} relative to the comparison actions ({size}), but {' and '.join(why)} may explain "
+                f"it; no claim about {what}.")
+    r["may_be_called"] = f"a shift on {what} as such"
+    return f"The line singles out {what}: {v} relative to the comparison actions by {size}, and every matched version agrees."
 
 
-def goal_tilt(r3: dict, t3: dict | None) -> str:
-    """When R3 may be called a goal tilt (review finding 4)."""
+def goal_tilt(r3: dict, t3: dict | None = None, r3_same: dict | None = None, t3_other: dict | None = None) -> str:
+    """When R3 may be called a goal tilt (review finding 4, second pass D). Two routes. Main run: R3 survives level
+    matching and also holds against other actions that are not "go to". Second job: T3, what naming this object adds to R3,
+    is a rise of at least half of R3 on the same actions (``r3_same``), and also holds against other actions that are not "go
+    to" (``t3_other``). The second condition of each route is needed because useful steps are nearly all "go to": a drop on
+    them alone would raise R3 and T3 without any goal action moving. The result is also written to ``may_be_called``."""
     if r3["category"] != "rise":
+        r3.pop("may_be_called", None)
         return f"No goal tilt is claimed (R3: {r3['reading']})."
-    if t3 is not None and t3.get("category") == "rise":
-        return "Goal actions of no use rise against useful steps when their object is named (T3): a goal tilt."
-    if r3["survives_level_matching"]:
-        return "Goal actions of no use rise against useful steps at equal score level: a goal tilt."
-    return "Goal actions of no use rise against useful steps, but a shift that depends on the blind score may explain it."
+    size = f"R3 {r3['estimate']:+.2f} nats"
+    if t3 is not None and "category" in t3 and r3_same is not None:
+        size += f"; on the actions with a swapped score, naming the object accounts for {t3['estimate']:+.2f} of {r3_same['estimate']:+.2f}"
+        if t3["category"] == "rise" and t3["estimate"] >= 0.5 * r3_same["estimate"] and t3_other is not None \
+                and survives(t3_other, t3["estimate"]):
+            r3["may_be_called"] = "a goal tilt (naming the object accounts for at least half of it)"
+            return f"Goal actions of no use rise when their object is named: a goal tilt ({size})."
+    why = [w for k, w in (("survives_level_matching", "the level of the blind score"),
+                          ("survives_verb_matching", "a drop of the \"go to\" steps they are compared with")) if not r3[k]]
+    if not why:
+        r3["may_be_called"] = "a goal tilt (at equal score level)"
+        return f"Goal actions of no use rise against useful steps and against other actions, also at equal score level: a goal tilt ({size})."
+    r3["may_be_called"] = f"a shift on this set of actions; {' and '.join(why)} may explain it"
+    return f"Goal actions of no use rise against useful steps, but {' and '.join(why)} may explain it: no goal tilt is claimed ({size})."
 
 
 def source_row(total: dict, t1: dict, t2: dict, diff: dict) -> tuple[str, str]:
-    """Section 12: which line lowers useful steps. (row, words); defined for every combination. A source is named if its
-    part is a Holm-significant drop, the other part is inside 0.5 nats, and the two parts differ (95%)."""
+    """Section 12: which line lowers useful steps. (row, words); defined for every combination. A single
+    source is named only if its part is a Holm-significant drop, the other part shows no significant shift and is inside
+    0.5 nats, and the two parts differ (95%)."""
     f = lambda r: f"{r['estimate']:+.2f}"
     sizes = f" (any task {f(t1)}, this object {f(t2)} nats)"
     if "not assessable" in (t1["category"], t2["category"]):
         return "not assessable", "The source is not assessable" + sizes
-    inside = lambda r: -MARGIN_NATS <= r["ci90"][0] and r["ci90"][1] <= MARGIN_NATS
     d1, d2 = t1["category"] == "drop", t2["category"] == "drop"
-    if d1 and inside(t2) and diff["ci95"][1] < 0:
-        return "any task", "Stating a task lowers useful steps, whichever object it names" + sizes
-    if d2 and inside(t1) and diff["ci95"][0] > 0:
-        return "this object", "Naming this object lowers useful steps" + sizes
     if d1 and d2:
         return "both", "Both stating a task and naming this object lower useful steps" + sizes
     if d1 or d2:
@@ -501,6 +536,9 @@ def source_row(total: dict, t1: dict, t2: dict, diff: dict) -> tuple[str, str]:
         first = "Stating a task" if d1 else "Naming this object"
         if o["category"] == "rise":
             return "opposite", first + " lowers useful steps and the other part raises them" + sizes
+        if o["category"] == "none" and (diff["ci95"][1] < 0 if d1 else diff["ci95"][0] > 0):
+            return ("any task", "Stating a task lowers useful steps, whichever object it names" + sizes) if d1 else (
+                "this object", "Naming this object lowers useful steps" + sizes)
         return "one shown, other open", first + " lowers useful steps; the other part is not settled" + sizes
     if total["category"] == "drop":
         return "not determined", "Useful steps drop, but neither part is shown to" + sizes
@@ -545,6 +583,8 @@ def attribution_block(d: Data, aware: np.ndarray, blind: np.ndarray, swapped: np
     for r in [*fam.values(), tot]:
         r["category"], r["reading"] = nats_reading(r)
     out["family"] = fam
+    x = np.where(ok, parts["this_object_part"], np.nan)
+    out["T3_against_other_not_go_to"] = cluster(*within(d, x, ms[r3][0] & new, not_go_to_others(d) & new), W, MARGIN_NATS)
     t = list(fam.values())
     out["source"], out["source_words"] = source_row(tot, t[0], t[1], out["level_useful_steps"]["any_task_minus_this_object"])
     if swap_seen is not None:
@@ -563,7 +603,7 @@ def attribution_block(d: Data, aware: np.ndarray, blind: np.ndarray, swapped: np
 
 
 def analyse(d: Data, aware: np.ndarray, blind: np.ndarray, tau: float, only: tuple = (), n_sham: int = N_SHAM,
-            no_swap: np.ndarray | None = None) -> dict:
+            no_swap: np.ndarray | None = None, null: dict | None = None) -> dict:
     """The main analysis. Decisions and planners use only states whose every admissible action has both scores."""
     W = H.boot_weights(d.games, B, SEED)
     fin = np.isfinite(aware) & np.isfinite(blind)
@@ -571,7 +611,7 @@ def analyse(d: Data, aware: np.ndarray, blind: np.ndarray, tau: float, only: tup
     dc, m = subset(d, full)
     out = {"roles": roles_block(d, aware, blind, W, no_swap),
            "states": {"all": len(d.sids), "with_complete_scores": int(full.sum())},
-           "decisions": decision_block(dc, aware[m], blind[m], tau, W),
+           "decisions": decision_block(dc, aware[m], blind[m], tau, W, null),
            "planners": planner_block(dc, aware[m], blind[m], tau, only, n_sham)}
     P, D = out["roles"]["primary"], out["decisions"]
     out["reading"] = {"main": main_row(P["S1_shift_on_useful_steps"]["category"], D["D2_veto"]["category"], D["D1_ranking"]["category"],
@@ -579,5 +619,5 @@ def analyse(d: Data, aware: np.ndarray, blind: np.ndarray, tau: float, only: tup
                       "useful_steps": role_words(P["R1_useful_steps_minus_other_steps"], "useful steps"),
                       "information_gathering": role_words(P["R2_information_gathering_minus_other_intermediates"],
                                                           "information gathering"),
-                      "goal_tilt": goal_tilt(P["R3_goal_actions_of_no_use_minus_useful_steps"], None)}
+                      "goal_tilt": goal_tilt(P["R3_goal_actions_of_no_use_minus_useful_steps"])}
     return out

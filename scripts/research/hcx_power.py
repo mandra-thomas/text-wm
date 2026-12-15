@@ -59,6 +59,7 @@ def main() -> None:
     ap.add_argument("--archive", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--reps", type=int, default=40)
+    ap.add_argument("--null", type=Path, default=None, help="an earlier output: its no-shift means are the label's null range")
     ap.add_argument("--models", default=",".join(SC.MODELS))
     a = ap.parse_args()
     d = A.prepare(TB.read(ROOT / TB.TABLE), json.loads((ROOT / SC.CONTEXT).read_text())["room_of_game"])
@@ -74,6 +75,10 @@ def main() -> None:
         pool = np.stack([rb[ok], rs[ok]], 1)
         pool = (pool - pool.mean(0)) / pool.std(0)
         tau = SC.TAU[model]
+        null = None
+        if a.null:
+            old = json.loads(a.null.read_text())["models"][model]["scenarios"]
+            null = {k: tuple(old[s][k]["mean_estimate"] for s in ("no_mean_shift", "noise_independent")) for k in ("D1", "DG", "D2")}
         base_drop = float((aw - bl)[ok].mean())
         useful_ng = (np.arange(len(mu_s)) % 2 == 1) & (np.arange(len(mu_s)) // 2 != A.ROLES.index("GO"))
         scen = {"as_archived": mu_s, "no_mean_shift": np.zeros_like(mu_s), "uniform_only": np.full_like(mu_s, base_drop),
@@ -101,7 +106,7 @@ def main() -> None:
                 keep = ok if name == "as_archived" else np.zeros(len(ok), bool)
                 b2 = np.round(np.where(keep, bl, b) * 8) / 8  # bf16 logits step by an eighth
                 a2 = np.where(keep, aw, np.round((b + s) * 8) / 8)
-                r = A.analyse(d, a2, b2, tau, only=("expected_cost", "veto_common"), n_sham=3)
+                r = A.analyse(d, a2, b2, tau, only=("expected_cost", "veto_common"), n_sham=3, null=null)
                 dec = r["decisions"]
                 cells = {**{k: v for k, v in r["roles"]["primary"].items()}, "D1": dec["D1_ranking"], "D2": dec["D2_veto"],
                          "DG": dec["DG_ranking_against_useless_goal_actions"],

@@ -139,3 +139,91 @@ A rise of goal actions alone gives the same picture: D1 near zero, goal-pair ran
 The cluster itself (queue, node, live folders, the real Slurm dependency); the real tokenizer and model on the swapped prompt; whether the
 2,973 states file is right beyond its agreement with the archive; the optimality of the hindsight planner's cost; the two-object search approximation;
 the planner block beyond its tests and the sham; the power file beyond reading it (my simulation reuses its variance estimates). The natcons results were searched, not reviewed again.
+
+---
+
+# Second pass: the fixes at 6438da5 (swap job) and 8296a52 (analysis), 2026-12-15
+
+**Verdict.** Do not freeze 8296a52 as it stands. Four major points remain, each a few lines of code. No redesign and no new full review is
+needed: make the changes, add the named plants as tests, then freeze. **The swap job is confirmed as tagged; nothing below changes it.**
+No HCX score file was opened.
+
+## Swap job (6438da5)
+
+The tag points at 6438da5, the scorer checksums match, and neither the states file nor the pace scripts changed afterwards. The states file
+rebuilds to identical content: 2,676 rows, 60 of them without a swap object, 620 fill actions, 63,680 new scores. At 186 places the job list names the
+same action and prompt twice (fill actions that are also reproducibility candidates); the scorer skips the second, so nothing is scored
+twice. The main-tag refusals work in the tests. All 31 HCX tests pass.
+
+## 1. The four misread cases, with my own plants
+
+Six simulated data sets per model and case, with the archived spread of the shifts (wider than in the author's tests).
+
+| Plant | Now | Correct |
+|---|---|---|
+| Any-task drop of 0.4 nats | source "any task" in 12 of 12 | yes |
+| Compression of all scores | no goal tilt and no "useful steps" claim in 12 of 12 | yes |
+| Drop on "go to" only | no information-gathering claim in 12 of 12 | yes |
+| Drop on everything but goal actions | DG a loss in 12 of 12 (8 beyond 5 points), D1 inside | yes |
+
+Shifts that act only above or only below the mean score (not a straight line) also earned no name. The cost is low power: a true goal rise of 1.5 nats is
+called a goal tilt by the main run alone in 3 of 6 data sets for Llama. The note already says T3 will be needed.
+
+## Remaining major points (all before the freeze)
+
+**A. MAJOR. The fill scores are used without any check.** `load_run` takes the 620 actions from the second job even if that job's own gates fail.
+I built a synthetic second job whose scores were all wrong by 1 nat: its reproducibility gate failed, the attribution was refused,
+but all 619 fill actions entered D1, DG, D2 and the planners, and the main gates read "passed".
+*Fix:* use the fill only if the second job's engineering gate passed and its blind scores of the fill actions match the archived
+blind scores (all 620 exist) within the usual tolerance (median 0.05, 95th percentile 0.5). Otherwise fall back to the states without
+missing scores and say so.
+
+**B. MAJOR. The source table names "any task" when naming this object also has a shown effect.** The first two rows are tested before "both" and
+"opposite". Planted any-task -0.8 with this-object -0.3: T2 was a significant drop, yet 12 of 12 data sets print "Stating a task lowers useful
+steps, whichever object it names". Planted -0.8 with +0.3: T2 was a significant rise, and again 12 of 12 print "any task", not "opposite". My own
+suggestion in finding 2 caused this; it was wrong, and it contradicts the note's statement that 0.3 nats is not harmless.
+*Fix:* test "both" and "opposite" first. Name a single source only if the other part has no significant shift and is inside 0.5 nats.
+
+**C. MAJOR. "Information gathering" can still be printed without being earned.** Most useful steps are information-gathering actions, so
+a drop on useful steps alone leaks into R2. Planted -1 nat on useful steps only: for Llama, 4 of 6 data sets print "The line singles out
+information gathering", for an effect of -0.08 nats that passes every matched version.
+*Fix:* add a third matched version of R2 that leaves useful steps out of both classes. In 12 data sets per model it removed the name every time,
+and kept it in 12 of 12 when information gathering itself was lowered. Print the size in every naming sentence.
+
+**D. MAJOR. "A goal tilt" by way of T3 has no size rule.** Planted compression plus a naming effect of 0.5 nats: R3 was +1.58 (Llama) and +1.27
+(Mistral), T3 only +0.5, and 12 of 12 print "a goal tilt". The at-least-half rule holds for the other route but not for this one.
+*Fix:* require T3 to be at least half of R3 on the same actions. Otherwise print "naming the object accounts for T3 of R3 nats; the rest may follow the blind
+score". The line `may_be_called` under R3 should use the same result; now it can contradict the reading.
+
+## 2. Keeping the unmatched contrasts as the tests
+
+The choice is right: they describe what a planner meets, and the matched versions need assumptions about the scores. It is fixed in code
+for R1, R2 and R3. The combinations that still print an unearned name are B, C and D above; I found no other.
+
+## 3. DG, and the label "a loss, not shown to exceed 5 points" (minor, but fix before the freeze)
+
+DG belongs in the family and its noise behaviour is acceptable for the harm rule: no loss beyond 5 points in any of the author's 160
+no-shift data sets. The label should not exist in its present form. It comes from a test against zero, and zero is not the expected value without a
+directional shift, so "refuses more of them" is printed in up to 19 of 40 null data sets. A warning does not repair that.
+*Fix:* keep the label only if the 95% interval lies wholly beyond the more extreme of the two simulated no-shift values already printed (for a loss
+the lower one, for a gain the higher one); otherwise print "not determined". On my independent-noise data sets this removed all 14 false loss labels for DG and
+D2, while a uniform drop of 0.4 nats kept all 24 of its D2 loss labels.
+
+## 4. Attribution and loader
+
+- *Second job missing:* correct. The source is stated as open, and 2,329 states with complete scores remain.
+- *Partial:* correct. Half of the states gave 61 finished games and 2,639 complete states, labelled as partial. 12 finished games were refused.
+- *One model only:* correct. Each model is read alone, and the other model's report says the source is open.
+- *Fill loader:* all 619 actions in the analysed states arrive, including the 72 that come through the copied main file. See point A for the missing check.
+- *Minor:* 62 fill actions at reproducibility states get a swapped score that the loader discards, because they are marked "natural" and have no archived
+  value. T1 to T3 are unaffected; the split of D1 and D2 loses those actions. A loader change is enough.
+
+## 5. Refusal rules
+
+Wrong tag, missing tag, uncommitted files and files that differ from the tag are refused, and so is a main run without COMPLETE. If a main gate fails,
+only the gate record is written. *Minor:* when the gates pass, they are computed first but reach the disk only at the end, with the results;
+write the gate file before `analyse` is called, as the header says.
+
+## Not checked in this pass
+
+The cluster; the new power file beyond reading its numbers; the planners; the per-room numbers beyond the room assignment.

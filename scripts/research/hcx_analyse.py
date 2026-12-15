@@ -59,10 +59,10 @@ def line(name: str, r: dict, scale: float = 1.0, digits: int = 2) -> str:
     return f"- {name}: {f(r['estimate'])} (95% {f(r['ci95'][0])} to {f(r['ci95'][1])}; 90% {f(r['ci90'][0])} to {f(r['ci90'][1])}{n}){tail}"
 
 
-def offsets(model: str) -> dict[str, float]:
-    """The simulated estimate when the task line shifts nothing on average, only noise (hcx_power.json), in points."""
+def offsets(model: str) -> dict[str, tuple[float, float]]:
+    """The two simulated estimates when the task line shifts nothing on average (hcx_power.json), as shares."""
     p = json.loads((ROOT / "notes/research/hcx_power.json").read_text())["models"][model]["scenarios"]
-    return {k: (100 * p["no_mean_shift"][k]["mean_estimate"], 100 * p["noise_independent"][k]["mean_estimate"])
+    return {k: (p["no_mean_shift"][k]["mean_estimate"], p["noise_independent"][k]["mean_estimate"])
             for k in ("D1", "DG", "D2")}
 
 
@@ -71,26 +71,27 @@ def report(model: str, res: dict, offs: dict | None = None) -> str:
     s1 = R["primary"]["S1_shift_on_useful_steps"]
     out = [f"# HCX analysis: {model}", "", f"Frozen analysis {res.get('tag')}, commit {res['commit']}. Gates: {json.dumps(res['gates'])}", "",
            f"Every scored action works. Shifts are with the task line minus without any task line. Decisions use the "
-           f"{res['states']['with_complete_scores']} of {res['states']['all']} states whose every action has both scores.", "",
+           f"{res['states']['with_complete_scores']} of {res['states']['all']} states whose every action has both scores. Single-candidate actions: {res['gates'].get('fill_gate', {}).get('status')}.", "",
            "## Readings (written by the code from the categories below)", ""]
     out += [f"- {k}: {v}" for k, v in res["reading"].items()] + [f"- source: {T.get('source_words', T['status'])}"]
     out += ["", "## Primary family (nats, newly scored actions, same state)", ""]
     for k, r in R["primary"].items():
         out.append(line(k, r))
-        out += ["  " + line(x, r[x]) for x in ("within_go_to", "matched_on_blind_score", "matched_on_mean_score",
+        out += ["  " + line(x, r[x]) for x in ("own_shift", "within_go_to", "without_useful_steps", "against_other_not_go_to", "matched_on_blind_score", "matched_on_mean_score",
                                                 "with_archived_actions") if x in r]
         out.append("  " + line("in probability points", r["probability_scale"], 100))
     out += ["  " + line("S1 uniform part (the state's other actions)", s1["uniform_part"]), "  " + line("S1 specific part", s1["specific_part"])]
     out += ["", "S1 by room and for states without a swap object:", ""] + [line(k, r) for k, r in R["S1_by_group"].items()]
     out += ["", "## Decision family (points)", ""]
     for short, k in (("D1", "D1_ranking"), ("DG", "DG_ranking_against_useless_goal_actions"), ("D2", "D2_veto")):
-        o = f"; noise alone gives {offs[short][0]:+.1f} (archived noise) or {offs[short][1]:+.1f} (independent noise)" if offs else ""
+        o = f"; with no mean shift, {100 * offs[short][0]:+.1f} (archived noise) or {100 * offs[short][1]:+.1f} (independent noise)" if offs else ""
         out.append(line(k, D[k], 100, 1) + o)
         out.append("  by room: " + ", ".join(f"{r} {100 * v:+.1f}" for r, v in D[k]["by_room"].items()))
     out += [line("D2 uniform part", D["D2_veto"]["uniform_part"], 100, 1), line("D2 specific part", D["D2_veto"]["specific_part"], 100, 1)]
     out += ["", "## Attribution (second job, separate family)", "", T["status"], ""]
     if "family" in T:
         out += [line(k, r) for k, r in T["family"].items()]
+        out.append(line("T3 against other actions that are not \"go to\"", T["T3_against_other_not_go_to"]))
         out.append(line("T1 minus T2", T["level_useful_steps"]["any_task_minus_this_object"]))
         out += [line(f"{k}, swap and goal object both or neither seen", r) for k, r in T.get("matched_on_seen", {}).items()]
         out += [line(f"{c}: {k}", r) for c, x in T["contrasts"].items() for k, r in x.items()]
@@ -129,8 +130,12 @@ def main() -> int:
     res = {"model": a.model, "tag": a.tag, "commit": head, "gates": L["gates"], "scores_sha256": sha(a.run),
            "second_job_scores_sha256": sha(a.swap_run) if a.swap_run else None}
 
+    S = SC.load_swapped(a.swap_run, a.model, a.archive, d, ST.load(ROOT / SC.SWAP_STATES, (ST.WITHLIST,))) if a.swap_run else None
+    gate_text = json.dumps({"main": L["gates"], "second_job": S["gates"] if S else None}, indent=1) + "\n"
+    (out / "gates.json").write_text(gate_text)  # on disk before any shift is computed
+
     def write(text: str | None) -> None:
-        files = {"metrics.json": json.dumps(res, indent=1, default=float) + "\n", **({"report.md": text} if text else {})}
+        files = {"gates.json": gate_text, "metrics.json": json.dumps(res, indent=1, default=float) + "\n", **({"report.md": text} if text else {})}
         for n, t in files.items():
             (out / n).write_text(t)
         (out / "SHA256SUMS").write_text("".join(f"{hashlib.sha256(t.encode()).hexdigest()}  {n}\n" for n, t in files.items()))
@@ -141,11 +146,11 @@ def main() -> int:
         print(json.dumps(res["gates"], indent=1))
         return 5
     seen = ctx["swap_object_seen"]
-    res.update(A.analyse(d, L["aware"], L["blind"], SC.TAU[a.model], no_swap=np.array([s not in seen for s in d.sids])))
+    res.update(A.analyse(d, L["aware"], L["blind"], SC.TAU[a.model], no_swap=np.array([s not in seen for s in d.sids]),
+                         null=offsets(a.model)))
     res["attribution"] = {"status": "second job not available: every shift is an effect of showing this task line instead of none; "
                                     "its source (any task, or this object) is open"}
-    if a.swap_run:
-        S = SC.load_swapped(a.swap_run, a.model, a.archive, d, ST.load(ROOT / SC.SWAP_STATES, (ST.WITHLIST,)))
+    if S:
         res["attribution"] = {"gates": S["gates"], "status": "computed" + ("" if S["gates"]["complete"] else " on the finished games only")
                               if S["gates"]["passed"] else "not assessable: a gate of the second job failed; the source is open"}
         if S["gates"]["passed"]:
@@ -153,7 +158,9 @@ def main() -> int:
                                     np.array([seen.get(s, False) for s in d.sids]))
             res["attribution"].update(T)
             res["reading"]["goal_tilt"] = A.goal_tilt(res["roles"]["primary"]["R3_goal_actions_of_no_use_minus_useful_steps"],
-                                                      T["family"]["T3_this_object_on_goal_actions_minus_useful_steps"])
+                                                      T["family"]["T3_this_object_on_goal_actions_minus_useful_steps"],
+                                                      T["contrasts"]["R3_goal_actions_of_no_use_minus_useful_steps"]["total"],
+                                                      T["T3_against_other_not_go_to"])
     txt = report(a.model, res, offsets(a.model))
     write(txt)
     print(txt)
