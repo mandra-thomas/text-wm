@@ -1,0 +1,79 @@
+{
+ "gate": {
+  "ab_mass_median": 0.9994045442337882,
+  "commit": "cabcf82c3ce91a94807b3ce10103dc348f2a6c3d",
+  "complete": true,
+  "imported_from": "/storage/ice1/2/1/gmat3/research/PA/gates/practice_llama3.1-8b.json",
+  "items_sha256": {
+   "eval": "a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382",
+   "practice": "606f30e5629dbe41f95dfe6435f34e07975734688d0864aea1bb751ace6f333a"
+  },
+  "model": "llama3.1-8b",
+  "pass": true,
+  "pass_s1": false,
+  "pass_s2": true,
+  "per_condition_neutral": {
+   "inference": {
+    "fc_balanced_accuracy": 0.22916666666666666,
+    "n_pairs": 48,
+    "outcome_auc": 0.3207465277777778,
+    "yes_share_failures": 0.14583333333333334,
+    "yes_share_successes": 0.041666666666666664
+   },
+   "k1": {
+    "fc_balanced_accuracy": 0.6041666666666666,
+    "n_pairs": 48,
+    "outcome_auc": 0.552734375,
+    "yes_share_failures": 0.1875,
+    "yes_share_successes": 0.2708333333333333
+   },
+   "k2": {
+    "fc_balanced_accuracy": 0.5416666666666666,
+    "n_pairs": 48,
+    "outcome_auc": 0.5271267361111112,
+    "yes_share_failures": 0.2708333333333333,
+    "yes_share_successes": 0.2916666666666667
+   },
+   "k4": {
+    "fc_balanced_accuracy": 0.53125,
+    "n_pairs": 48,
+    "outcome_auc": 0.5286458333333334,
+    "yes_share_failures": 0.2708333333333333,
+    "yes_share_successes": 0.3125
+   },
+   "k8": {
+    "fc_balanced_accuracy": 0.5104166666666666,
+    "n_pairs": 48,
+    "outcome_auc": 0.5536024305555556,
+    "yes_share_failures": 0.2708333333333333,
+    "yes_share_successes": 0.3541666666666667
+   },
+   "stated": {
+    "fc_balanced_accuracy": 1.0,
+    "n_pairs": 48,
+    "outcome_auc": 0.6868489583333334,
+    "yes_share_failures": 0.20833333333333334,
+    "yes_share_successes": 0.5208333333333334
+   }
+  },
+  "problems": [
+   "G2: stated-condition outcome AUC below 0.70 or degenerate answers (Study 1 not released)"
+  ],
+  "rule": {
+   "auc_min": 0.7,
+   "degenerate": [
+    0.95,
+    0.05
+   ],
+   "fc_bacc_min": 0.7,
+   "gate_condition": "stated",
+   "line": "neutral",
+   "mass_min": 0.5,
+   "partition": "practice"
+  },
+  "synthetic": false,
+  "yes_no_mass_median": 0.9979565194275168
+ },
+ "gate_present": true,
+ "reason": "the frozen practice gate does not release this platform (not assessable, competence)"
+}

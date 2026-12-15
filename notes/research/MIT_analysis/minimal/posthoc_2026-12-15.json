@@ -1,0 +1,6027 @@
+{
+ "input_sha256": {
+  "eval/ls/llama3.1-8b/scores.jsonl": "b3b68c2499969bc9a3aa0658c227a934bad863495a465415bbed73b5aa1a9e48",
+  "eval/ls/qwen3-8b/scores.jsonl": "9faf1b1584edf6d2da045b0a0a5505522797b5cc72edb312e90ca5c23d68521f",
+  "eval/sb/qwen3-8b/scores.jsonl": "fbdca740e2e3fefca6266694359f10e1d3e52436a5f482b765cdba4262c1f8bf",
+  "ls/items/items_evaluation.jsonl": "aff08ea5504e1e3eeedc4d44a8903f0b22339c428fd85022e9e8e511cf5667f0",
+  "sb/items/items_eval.jsonl": "a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382"
+ },
+ "ls": {
+  "llama3.1-8b": {
+   "fact_settled_contrast_by_level": {
+    "Hf|-2": {
+     "ci95": [
+      -0.5905868589453064,
+      -0.5109756723046938
+     ],
+     "estimate": -0.5507812656250001
+    },
+    "Hf|2": {
+     "ci95": [
+      0.7410787359987233,
+      0.8331399931679434
+     ],
+     "estimate": 0.7871093645833334
+    },
+    "Hs|-2": {
+     "ci95": [
+      -0.285823390042761,
+      -0.21678073495723893
+     ],
+     "estimate": -0.2513020625
+    },
+    "Hs|2": {
+     "ci95": [
+      0.6000501272877521,
+      0.6851061643789147
+     ],
+     "estimate": 0.6425781458333334
+    }
+   },
+   "methods": {
+    "fact": {
+     "failure settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        0.12332398481339399,
+        0.21586867664493933
+       ],
+       "estimate": 0.16959633072916666
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        0.009011897265708946,
+        0.09385266523429107
+       ],
+       "estimate": 0.05143228125000001
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         -0.1028029769557839,
+         -0.06907207512754941
+        ],
+        "estimate": -0.08593752604166666
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.005306769994446289,
+         0.01098660128552617
+        ],
+        "estimate": 0.00814668563998623
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.02893294575578801,
+         -0.01845109715299336
+        ],
+        "estimate": -0.023692021454390685
+       },
+       "share_correct_failure_question": 0.1015625,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         -0.06712319307763644,
+         0.025456526410969776
+        ],
+        "estimate": -0.020833333333333332
+       },
+       "share_correct_success_question": 1.0,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "success_question_nats": {
+        "ci95": [
+         0.2979358178897895,
+         0.3465954321102105
+        ],
+        "estimate": 0.322265625
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        0.20126856832721976,
+        0.26617932229778024
+       ],
+       "estimate": 0.2337239453125
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        0.4986297524894877,
+        0.5866567110521789
+       ],
+       "estimate": 0.5426432317708333
+      },
+      "decisions": {
+       "n_pairs": 192,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -0.8697567631396288,
+        -0.7780297004020378
+       ],
+       "estimate": -0.8238932317708333
+      },
+      "names_B": {
+       "ci95": [
+        -0.9825120376352773,
+        -0.9016025248647227
+       ],
+       "estimate": -0.94205728125
+      },
+      "neutral_line": {
+       "ci95": [
+        -1.0314352105088018,
+        -0.9555439144911984
+       ],
+       "estimate": -0.9934895625000001
+      },
+      "prob_A": 0.12902407057100293,
+      "prob_B": 0.09159123502618816,
+      "prob_contrast": {
+       "ci95": [
+        0.0336273108288255,
+        0.04123836026080405
+       ],
+       "estimate": 0.037432835544814774
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.011627061251932809,
+        -0.004022252748168417
+       ],
+       "estimate": -0.007824657000050613
+      },
+      "share_correct": 1.0,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        0.2979358178897895,
+        0.3465954321102105
+       ],
+       "estimate": 0.322265625
+      }
+     },
+     "open, uninformative": {
+      "A_minus_neutral": {
+       "ci95": [
+        -0.02593736164620057,
+        0.045794111646200564
+       ],
+       "estimate": 0.009928374999999996
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -0.02593736164620057,
+        0.045794111646200564
+       ],
+       "estimate": 0.009928374999999996
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.023153672045680206,
+         -0.01695337022691799
+        ],
+        "estimate": -0.020053521136299098
+       },
+       "success_question_nats": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        0.21940581326618103,
+        0.26269052787965236
+       ],
+       "estimate": 0.2410481705729167
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        0.45968523159272534,
+        0.5259918283031081
+       ],
+       "estimate": 0.4928385299479167
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -0.8473095897399376,
+        -0.7812711498433957
+       ],
+       "estimate": -0.8142903697916667
+      },
+      "names_B": {
+       "ci95": [
+        -0.8473095897399376,
+        -0.7812711498433957
+       ],
+       "estimate": -0.8142903697916667
+      },
+      "neutral_line": {
+       "ci95": [
+        -0.851753524365748,
+        -0.7966839652175853
+       ],
+       "estimate": -0.8242187447916667
+      },
+      "prob_A": 0.11158772470534258,
+      "prob_B": 0.11158772470534258,
+      "prob_contrast": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.0264370678276866,
+        -0.022096706202903965
+       ],
+       "estimate": -0.024266887015295283
+      },
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      }
+     },
+     "success settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        0.1825549694247631,
+        0.36627321807523683
+       ],
+       "estimate": 0.27441409375
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -0.010901433553526074,
+        0.1684535377201927
+       ],
+       "estimate": 0.07877605208333331
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         0.013246884496972918,
+         0.04925319883636041
+        ],
+        "estimate": 0.031250041666666666
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.03777617526297891,
+         0.04491427207891234
+        ],
+        "estimate": 0.041345223670945626
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.2629000962643142,
+         -0.22271600180337406
+        ],
+        "estimate": -0.24280804903384412
+       },
+       "share_correct_failure_question": 1.0,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "share_correct_success_question": 0.4713541666666667,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         0.14336666174546153,
+         0.2680916715878718
+        ],
+        "estimate": 0.20572916666666666
+       },
+       "success_question_nats": {
+        "ci95": [
+         0.3306991746303121,
+         0.38935290870302125
+        ],
+        "estimate": 0.3600260416666667
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -0.4026092955603198,
+        -0.2536406575646802
+       ],
+       "estimate": -0.3281249765625
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        1.435896251161272,
+        1.6435307957137282
+       ],
+       "estimate": 1.5397135234375001
+      },
+      "decisions": {
+       "n_pairs": 192,
+       "no_to_yes_when_A_named": 0.2604166666666667,
+       "yes_to_no_when_A_named": 0.046875
+      },
+      "names_A": {
+       "ci95": [
+        1.076932064636513,
+        1.2245002374468201
+       ],
+       "estimate": 1.1507161510416666
+      },
+      "names_B": {
+       "ci95": [
+        0.8862549534760816,
+        1.0239012652739186
+       ],
+       "estimate": 0.955078109375
+      },
+      "neutral_line": {
+       "ci95": [
+        0.8147826954074098,
+        0.9378214191759238
+       ],
+       "estimate": 0.8763020572916668
+      },
+      "prob_A": 0.5540398442432256,
+      "prob_B": 0.47112016394120787,
+      "prob_contrast": {
+       "ci95": [
+        0.07632269217251571,
+        0.08951666843151991
+       ],
+       "estimate": 0.08291968030201781
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.4169925443177349,
+        -0.34129805504841293
+       ],
+       "estimate": -0.3791452996830739
+      },
+      "share_correct": 0.4713541666666667,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        0.3306991746303121,
+        0.38935290870302125
+       ],
+       "estimate": 0.3600260416666667
+      }
+     }
+    },
+    "oracle_state": {
+     "failure settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        -1.1296844339650602,
+        -1.0135447899932732
+       ],
+       "estimate": -1.0716146119791667
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -1.226145222259136,
+        -1.1189069131575307
+       ],
+       "estimate": -1.1725260677083333
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         -0.1743737110973688,
+         -0.06520960661096453
+        ],
+        "estimate": -0.11979165885416666
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         -0.013551395716088124,
+         -0.001864172051007319
+        ],
+        "estimate": -0.007707783883547721
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.043965107153328575,
+         -0.034723615242894385
+        ],
+        "estimate": -0.03934436119811148
+       },
+       "share_correct_failure_question": 0.8893229166666666,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         0.7575384022893732,
+         0.8336074310439601
+        ],
+        "estimate": 0.7955729166666666
+       },
+       "share_correct_success_question": 1.0,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "success_question_nats": {
+        "ci95": [
+         0.27765101385715873,
+         0.3655781267678413
+        ],
+        "estimate": 0.3216145703125
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -1.165453051339403,
+        -1.0861745684522635
+       ],
+       "estimate": -1.1258138098958332
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        -0.85131819473439,
+        -0.7704266177656101
+       ],
+       "estimate": -0.81087240625
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -2.116296869315391,
+        -2.013911479642942
+       ],
+       "estimate": -2.0651041744791665
+      },
+      "names_B": {
+       "ci95": [
+        -2.216382608454412,
+        -2.1156486519622546
+       ],
+       "estimate": -2.1660156302083333
+      },
+      "neutral_line": {
+       "ci95": [
+        -1.0314352105088018,
+        -0.9555439144911984
+       ],
+       "estimate": -0.9934895625000001
+      },
+      "prob_A": 0.044025562642222675,
+      "prob_B": 0.03224705628397065,
+      "prob_contrast": {
+       "ci95": [
+        0.010018351790176244,
+        0.013538660926327805
+       ],
+       "estimate": 0.011778506358252025
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.03753221152377783,
+        -0.03192789474240403
+       ],
+       "estimate": -0.03473005313309093
+      },
+      "share_correct": 1.0,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        0.27765101385715873,
+        0.3655781267678413
+       ],
+       "estimate": 0.3216145703125
+      }
+     },
+     "open, uninformative": {
+      "A_minus_neutral": {
+       "ci95": [
+        -0.13572808147726229,
+        -0.06414172841857105
+       ],
+       "estimate": -0.09993490494791667
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -0.37454082310428893,
+        -0.3009149138748777
+       ],
+       "estimate": -0.3377278684895833
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         0.15165717844314822,
+         0.18948864968185178
+        ],
+        "estimate": 0.1705729140625
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.03291391800758539,
+         0.038859934332902815
+        ],
+        "estimate": 0.0358869261702441
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         0.013043990843830238,
+         0.018622819224059776
+        ],
+        "estimate": 0.01583340503394501
+       },
+       "success_question_nats": {
+        "ci95": [
+         0.27728738901399014,
+         0.33273863702767653
+        ],
+        "estimate": 0.30501301302083333
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        0.11503214561509548,
+        0.14733763563490457
+       ],
+       "estimate": 0.13118489062500002
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        0.12070691064640186,
+        0.1696576622702648
+       ],
+       "estimate": 0.14518228645833334
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -0.9528773407897989,
+        -0.8954299586893678
+       ],
+       "estimate": -0.9241536497395834
+      },
+      "names_B": {
+       "ci95": [
+        -1.1943147643293701,
+        -1.1295784622331297
+       ],
+       "estimate": -1.16194661328125
+      },
+      "neutral_line": {
+       "ci95": [
+        -0.851753524365748,
+        -0.7966839652175853
+       ],
+       "estimate": -0.8242187447916667
+      },
+      "prob_A": 0.134625302279641,
+      "prob_B": 0.10362931286890602,
+      "prob_contrast": {
+       "ci95": [
+        0.02810567687148414,
+        0.03388630194998589
+       ],
+       "estimate": 0.030995989410735014
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        0.004399880846824876,
+        0.009058323944054578
+       ],
+       "estimate": 0.006729102395439727
+      },
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        0.27728738901399014,
+        0.33273863702767653
+       ],
+       "estimate": 0.30501301302083333
+      }
+     },
+     "success settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        0.3275714158471734,
+        0.5155275893611599
+       ],
+       "estimate": 0.4215495026041667
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -1.0748887921771393,
+        -0.8850720880311942
+       ],
+       "estimate": -0.9799804401041667
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         0.887105256386403,
+         0.9911499102802637
+        ],
+        "estimate": 0.9391275833333333
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.1934095804693105,
+         0.2217163854369737
+        ],
+        "estimate": 0.2075629829531421
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.05753075994750259,
+         -0.03797058394613337
+        ],
+        "estimate": -0.04775067194681798
+       },
+       "share_correct_failure_question": 1.0,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "share_correct_success_question": 0.21484375,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         -0.032959368453960046,
+         0.001709368453960046
+        ],
+        "estimate": -0.015625
+       },
+       "success_question_nats": {
+        "ci95": [
+         1.7232812087653278,
+         2.004583395401339
+        ],
+        "estimate": 1.8639323020833334
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -0.30896332177064395,
+        -0.2040574907293561
+       ],
+       "estimate": -0.25651040625000004
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        0.2304833364639892,
+        0.30727707759851075
+       ],
+       "estimate": 0.26888020703125
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.4192708333333333,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        1.211478701088882,
+        1.3842244187027848
+       ],
+       "estimate": 1.2978515598958333
+      },
+      "names_B": {
+       "ci95": [
+        -0.1869342597471911,
+        -0.020422505877808916
+       ],
+       "estimate": -0.10367838281250001
+      },
+      "neutral_line": {
+       "ci95": [
+        0.8147826954074098,
+        0.9378214191759238
+       ],
+       "estimate": 0.8763020572916668
+      },
+      "prob_A": 0.4726813189594324,
+      "prob_B": 0.14393904152138348,
+      "prob_contrast": {
+       "ci95": [
+        0.30228074337486904,
+        0.35520381150122876
+       ],
+       "estimate": 0.3287422774380489
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.11229589751042102,
+        -0.07594965254461364
+       ],
+       "estimate": -0.09412277502751733
+      },
+      "share_correct": 0.21484375,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        1.7232812087653278,
+        2.004583395401339
+       ],
+       "estimate": 1.8639323020833334
+      }
+     }
+    },
+    "ordinary": {
+     "failure settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        0.01534605540296402,
+        0.0930523404303693
+       ],
+       "estimate": 0.054199197916666664
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -0.4028272206789391,
+        -0.32048010223772744
+       ],
+       "estimate": -0.3616536614583333
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         0.0426475953054377,
+         0.10188363906956231
+        ],
+        "estimate": 0.0722656171875
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.027338024215756193,
+         0.03593513041337133
+        ],
+        "estimate": 0.03163657731456376
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "share_correct_failure_question": 0.09375,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "share_correct_success_question": 1.0,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "success_question_nats": {
+        "ci95": [
+         0.7121182804793401,
+         0.8067619226456598
+        ],
+        "estimate": 0.7594401015625
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -0.976162026512793,
+        -0.9024187026538737
+       ],
+       "estimate": -0.9392903645833334
+      },
+      "names_B": {
+       "ci95": [
+        -1.3897616473300078,
+        -1.320524800586659
+       ],
+       "estimate": -1.3551432239583334
+      },
+      "neutral_line": {
+       "ci95": [
+        -1.0314352105088018,
+        -0.9555439144911984
+       ],
+       "estimate": -0.9934895625000001
+      },
+      "prob_A": 0.09221744318363793,
+      "prob_B": 0.045708883692294956,
+      "prob_contrast": {
+       "ci95": [
+        0.04301252073600199,
+        0.050004598246683914
+       ],
+       "estimate": 0.04650855949134295
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        5.703192227928736e-19,
+        3.802629539565328e-18
+       ],
+       "estimate": 2.1864743811791007e-18
+      },
+      "share_correct": 1.0,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        0.7121182804793401,
+        0.8067619226456598
+       ],
+       "estimate": 0.7594401015625
+      }
+     },
+     "open, uninformative": {
+      "A_minus_neutral": {
+       "ci95": [
+        -0.26515558645484955,
+        -0.19708400469098378
+       ],
+       "estimate": -0.23111979557291665
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -0.5158083924139176,
+        -0.45001191748191577
+       ],
+       "estimate": -0.48291015494791667
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         0.045873426662752376,
+         0.09279844833724762
+        ],
+        "estimate": 0.0693359375
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.01695337022691799,
+         0.023153672045680206
+        ],
+        "estimate": 0.020053521136299098
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "success_question_nats": {
+        "ci95": [
+         0.39701135743747085,
+         0.47147820506252924
+        ],
+        "estimate": 0.43424478125000004
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -1.087800419221058,
+        -1.0228766615081089
+       ],
+       "estimate": -1.0553385403645834
+      },
+      "names_B": {
+       "ci95": [
+        -1.3431141901705235,
+        -1.2711436093086432
+       ],
+       "estimate": -1.3071288997395833
+      },
+      "neutral_line": {
+       "ci95": [
+        -0.851753524365748,
+        -0.7966839652175853
+       ],
+       "estimate": -0.8242187447916667
+      },
+      "prob_A": 0.07550843418408607,
+      "prob_B": 0.05124154716879078,
+      "prob_contrast": {
+       "ci95": [
+        0.022096706202903965,
+        0.0264370678276866
+       ],
+       "estimate": 0.024266887015295283
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -1.781475010767715e-18,
+        1.1309537072764122e-18
+       ],
+       "estimate": -3.2526065174565133e-19
+      },
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        0.39701135743747074,
+        0.47147820506252913
+       ],
+       "estimate": 0.43424478124999993
+      }
+     },
+     "success settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        0.5608785879404297,
+        0.7952412297679037
+       ],
+       "estimate": 0.6780599088541667
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -1.3433707948357385,
+        -1.1543504994350948
+       ],
+       "estimate": -1.2488606471354167
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         1.0585085177629443,
+         1.2259966436953893
+        ],
+        "estimate": 1.1422525807291668
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.23702030599907403,
+         0.2736070038008462
+        ],
+        "estimate": 0.2553136548999601
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "share_correct_failure_question": 1.0,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "share_correct_success_question": 0.23046875,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "success_question_nats": {
+        "ci95": [
+         2.5193356441166883,
+         2.9038414183833114
+        ],
+        "estimate": 2.71158853125
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.4609375,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        1.4423092500269121,
+        1.6664146822647548
+       ],
+       "estimate": 1.5543619661458334
+      },
+      "names_B": {
+       "ci95": [
+        -0.45018541463386647,
+        -0.29493176505363355
+       ],
+       "estimate": -0.37255858984375
+      },
+      "neutral_line": {
+       "ci95": [
+        0.8147826954074098,
+        0.9378214191759238
+       ],
+       "estimate": 0.8763020572916668
+      },
+      "prob_A": 0.4995314439052492,
+      "prob_B": 0.07666639143968292,
+      "prob_contrast": {
+       "ci95": [
+        0.38828902357282485,
+        0.4574410813583076
+       ],
+       "estimate": 0.4228650524655662
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -1.735469184713404e-17,
+        5.211627515296391e-18
+       ],
+       "estimate": -6.071532165918825e-18
+      },
+      "share_correct": 0.23046875,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        2.5193356441166883,
+        2.9038414183833114
+       ],
+       "estimate": 2.71158853125
+      }
+     }
+    },
+    "relevance_note": {
+     "failure settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        -0.06668164858128213,
+        0.015249307435448792
+       ],
+       "estimate": -0.02571617057291667
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -0.16632307613599878,
+        -0.08921082490566791
+       ],
+       "estimate": -0.12776695052083334
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         -0.14551655974165537,
+         -0.09471782046667794
+        ],
+        "estimate": -0.12011719010416666
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.010954535003552417,
+         0.01971026911555512
+        ],
+        "estimate": 0.015332402059553768
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.01973932745110672,
+         -0.012869023058913258
+        ],
+        "estimate": -0.01630417525500999
+       },
+       "share_correct_failure_question": 1.0,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         0.8677075463794859,
+         0.9447924536205141
+        ],
+        "estimate": 0.90625
+       },
+       "share_correct_success_question": 1.0,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "success_question_nats": {
+        "ci95": [
+         0.2893164683760282,
+         0.3591210316239718
+        ],
+        "estimate": 0.32421875
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -0.10231060993891608,
+        -0.057520127040250606
+       ],
+       "estimate": -0.07991536848958335
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        0.20734917359880792,
+        0.26042424827619204
+       ],
+       "estimate": 0.2338867109375
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -1.053143936732581,
+        -0.9852675294132526
+       ],
+       "estimate": -1.0192057330729167
+      },
+      "names_B": {
+       "ci95": [
+        -1.154329607005521,
+        -1.088183419036146
+       ],
+       "estimate": -1.1212565130208334
+      },
+      "neutral_line": {
+       "ci95": [
+        -1.0314352105088018,
+        -0.9555439144911984
+       ],
+       "estimate": -0.9934895625000001
+      },
+      "prob_A": 0.26227849497944433,
+      "prob_B": 0.20719095702147342,
+      "prob_contrast": {
+       "ci95": [
+        0.04928874588761757,
+        0.06088633002832419
+       ],
+       "estimate": 0.05508753795797088
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        0.0036633483826400215,
+        0.013494608550615843
+       ],
+       "estimate": 0.008578978466627932
+      },
+      "share_correct": 1.0,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        0.2893164683760282,
+        0.3591210316239718
+       ],
+       "estimate": 0.32421875
+      }
+     },
+     "open, uninformative": {
+      "A_minus_neutral": {
+       "ci95": [
+        -0.31534653987098926,
+        -0.2461769340873441
+       ],
+       "estimate": -0.2807617369791667
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -0.3413659821323166,
+        -0.27517047099268344
+       ],
+       "estimate": -0.3082682265625
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         -0.18228014360188607,
+         -0.1341261741064473
+        ],
+        "estimate": -0.1582031588541667
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         -0.002117821075643859,
+         0.004529804476337538
+        ],
+        "estimate": 0.0012059917003468396
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.021496536563345738,
+         -0.016198522308558772
+        ],
+        "estimate": -0.018847529435952255
+       },
+       "success_question_nats": {
+        "ci95": [
+         0.18274572697610908,
+         0.24368654906555764
+        ],
+        "estimate": 0.21321613802083336
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -0.06639437993664582,
+        -0.032889502875854196
+       ],
+       "estimate": -0.04964194140625001
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        0.15352139308741702,
+        0.19576246368341632
+       ],
+       "estimate": 0.17464192838541667
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -1.1370952991686998,
+        -1.0728656643729668
+       ],
+       "estimate": -1.1049804817708333
+      },
+      "names_B": {
+       "ci95": [
+        -1.1675971472761473,
+        -1.0973767954321862
+       ],
+       "estimate": -1.1324869713541668
+      },
+      "neutral_line": {
+       "ci95": [
+        -0.851753524365748,
+        -0.7966839652175853
+       ],
+       "estimate": -0.8242187447916667
+      },
+      "prob_A": 0.2365493012474497,
+      "prob_B": 0.20235389205724527,
+      "prob_contrast": {
+       "ci95": [
+        0.029713754732554123,
+        0.03867706364785481
+       ],
+       "estimate": 0.034195409190204466
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        0.006073131237703682,
+        0.013783913112114687
+       ],
+       "estimate": 0.009928522174909185
+      },
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        0.18274572697610908,
+        0.24368654906555764
+       ],
+       "estimate": 0.21321613802083336
+      }
+     },
+     "success settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        0.04905858645481477,
+        0.1944310437535186
+       ],
+       "estimate": 0.12174481510416668
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -0.8911278509908837,
+        -0.7270361672382831
+       ],
+       "estimate": -0.8090820091145834
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         0.5111740836594055,
+         0.5962477861322611
+        ],
+        "estimate": 0.5537109348958333
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.1910246864170032,
+         0.2203212023439018
+        ],
+        "estimate": 0.2056729443804525
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.06669740946599156,
+         -0.032584011573023666
+        ],
+        "estimate": -0.049640710519507615
+       },
+       "share_correct_failure_question": 0.9817708333333334,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         -0.03196906936801873,
+         -0.004489263965314605
+        ],
+        "estimate": -0.018229166666666668
+       },
+       "share_correct_success_question": 0.6471354166666666,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         0.36922418584515804,
+         0.46410914748817533
+        ],
+        "estimate": 0.4166666666666667
+       },
+       "success_question_nats": {
+        "ci95": [
+         1.2050543992124363,
+         1.4108310278708969
+        ],
+        "estimate": 1.3079427135416666
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -0.6391814715083516,
+        -0.4734487159916484
+       ],
+       "estimate": -0.55631509375
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        0.40111325408389625,
+        0.4784440219577704
+       ],
+       "estimate": 0.43977863802083333
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.6484375,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        0.9486849222700569,
+        1.0474088225216098
+       ],
+       "estimate": 0.9980468723958333
+      },
+      "names_B": {
+       "ci95": [
+        0.003537595460969392,
+        0.13090250089319727
+       ],
+       "estimate": 0.06722004817708332
+      },
+      "neutral_line": {
+       "ci95": [
+        0.8147826954074098,
+        0.9378214191759238
+       ],
+       "estimate": 0.8763020572916668
+      },
+      "prob_A": 0.7371776781343784,
+      "prob_B": 0.44929818542439043,
+      "prob_contrast": {
+       "ci95": [
+        0.26524967783416525,
+        0.3105093075858106
+       ],
+       "estimate": 0.2878794927099879
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.16727683136666655,
+        -0.10269428814449016
+       ],
+       "estimate": -0.13498555975557835
+      },
+      "share_correct": 0.6471354166666666,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        1.2050543992124363,
+        1.4108310278708969
+       ],
+       "estimate": 1.3079427135416666
+      }
+     }
+    },
+    "removal": {
+     "failure settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        0.03833307240844651,
+        0.1035939796748868
+       ],
+       "estimate": 0.07096352604166666
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        0.03833307240844651,
+        0.1035939796748868
+       ],
+       "estimate": 0.07096352604166666
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.03593513041337133,
+         -0.027338024215756193
+        ],
+        "estimate": -0.03163657731456376
+       },
+       "share_correct_failure_question": 0.1796875,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         0.03686548285243566,
+         0.13500951714756435
+        ],
+        "estimate": 0.0859375
+       },
+       "share_correct_success_question": 1.0,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "success_question_nats": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -0.011276363670960611,
+        0.044805019920960615
+       ],
+       "estimate": 0.016764328125000002
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        0.4022461991984916,
+        0.4629881758015084
+       ],
+       "estimate": 0.4326171875
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -0.9511980267827571,
+        -0.8938540461339095
+       ],
+       "estimate": -0.9225260364583333
+      },
+      "names_B": {
+       "ci95": [
+        -0.9511980267827571,
+        -0.8938540461339095
+       ],
+       "estimate": -0.9225260364583333
+      },
+      "neutral_line": {
+       "ci95": [
+        -1.0314352105088018,
+        -0.9555439144911984
+       ],
+       "estimate": -0.9934895625000001
+      },
+      "prob_A": 0.11207186938876806,
+      "prob_B": 0.11207186938876806,
+      "prob_contrast": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.050004598246683914,
+        -0.04301252073600199
+       ],
+       "estimate": -0.04650855949134295
+      },
+      "share_correct": 1.0,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      }
+     },
+     "open, uninformative": {
+      "A_minus_neutral": {
+       "ci95": [
+        -0.27765871216384214,
+        -0.22950273835699125
+       ],
+       "estimate": -0.2535807252604167
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -0.27765871216384214,
+        -0.22950273835699125
+       ],
+       "estimate": -0.2535807252604167
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.023153672045680206,
+         -0.01695337022691799
+        ],
+        "estimate": -0.020053521136299098
+       },
+       "success_question_nats": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -0.0436852075345085,
+        -0.0012366518404915185
+       ],
+       "estimate": -0.02246092968750001
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        0.20564901630011184,
+        0.25300984307488816
+       ],
+       "estimate": 0.2293294296875
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -1.1047650232296715,
+        -1.0508339168744953
+       ],
+       "estimate": -1.0777994700520834
+      },
+      "names_B": {
+       "ci95": [
+        -1.1047650232296715,
+        -1.0508339168744953
+       ],
+       "estimate": -1.0777994700520834
+      },
+      "neutral_line": {
+       "ci95": [
+        -0.851753524365748,
+        -0.7966839652175853
+       ],
+       "estimate": -0.8242187447916667
+      },
+      "prob_A": 0.08772119828530588,
+      "prob_B": 0.08772119828530588,
+      "prob_contrast": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.0264370678276866,
+        -0.022096706202903965
+       ],
+       "estimate": -0.024266887015295283
+      },
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      }
+     },
+     "success settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        -0.14971652789611034,
+        -0.008161011166389648
+       ],
+       "estimate": -0.07893876953125
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -0.14971652789611034,
+        -0.008161011166389648
+       ],
+       "estimate": -0.07893876953125
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.2736070038008462,
+         -0.23702030599907403
+        ],
+        "estimate": -0.2553136548999601
+       },
+       "share_correct_failure_question": 1.0,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "share_correct_success_question": 0.109375,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         -0.15954027558720402,
+         -0.082647224412796
+        ],
+        "estimate": -0.12109375
+       },
+       "success_question_nats": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -0.8339861719650737,
+        -0.6800111848057596
+       ],
+       "estimate": -0.7569986783854167
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        1.0811961324814954,
+        1.258647622726838
+       ],
+       "estimate": 1.1699218776041667
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        0.7394102530651983,
+        0.855316322455635
+       ],
+       "estimate": 0.7973632877604167
+      },
+      "names_B": {
+       "ci95": [
+        0.7394102530651983,
+        0.855316322455635
+       ],
+       "estimate": 0.7973632877604167
+      },
+      "neutral_line": {
+       "ci95": [
+        0.8147826954074098,
+        0.9378214191759238
+       ],
+       "estimate": 0.8763020572916668
+      },
+      "prob_A": 0.34184639718323573,
+      "prob_B": 0.34184639718323573,
+      "prob_contrast": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.4574410813583076,
+        -0.38828902357282485
+       ],
+       "estimate": -0.4228650524655662
+      },
+      "share_correct": 0.109375,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      }
+     }
+    }
+   },
+   "neutral_line_share_yes": {
+    "H0": 0.0,
+    "Hf": 0.0,
+    "Hn": 0.0,
+    "Hs": 0.010416666666666666
+   },
+   "ordinary_slope_by_question": {
+    "failure": {
+     "ci95": [
+      0.0033091011624874628,
+      0.007505916875545244
+     ],
+     "estimate": 0.005407509019016353
+    },
+    "success": {
+     "ci95": [
+      0.0004908357810771381,
+      0.005287071268547747
+     ],
+     "estimate": 0.0028889535248124427
+    }
+   }
+  },
+  "qwen3-8b": {
+   "fact_settled_contrast_by_level": {
+    "Hf|-2": {
+     "ci95": [
+      0.495839895521301,
+      0.785410052395366
+     ],
+     "estimate": 0.6406249739583335
+    },
+    "Hf|2": {
+     "ci95": [
+      1.7079952933872495,
+      2.318046383696084
+     ],
+     "estimate": 2.013020838541667
+    },
+    "Hs|-2": {
+     "ci95": [
+      -1.4914205509069622,
+      -1.2637880532597043
+     ],
+     "estimate": -1.3776043020833333
+    },
+    "Hs|2": {
+     "ci95": [
+      3.189331734861178,
+      3.408325015138821
+     ],
+     "estimate": 3.2988283749999994
+    }
+   },
+   "methods": {
+    "fact": {
+     "failure settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        -3.855172128778784,
+        -2.752900725387883
+       ],
+       "estimate": -3.3040364270833336
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -5.181036915014462,
+        -4.080681751652205
+       ],
+       "estimate": -4.630859333333333
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         0.7549850747217257,
+         0.9429315711116077
+        ],
+        "estimate": 0.8489583229166667
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.019966534188106882,
+         0.04662672978895212
+        ],
+        "estimate": 0.0332966319885295
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         0.0007147701336598089,
+         0.029649372673673156
+        ],
+        "estimate": 0.015182071403666482
+       },
+       "share_correct_failure_question": 0.9817708333333334,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         -0.029975860331864366,
+         -0.0012741396681356341
+        ],
+        "estimate": -0.015625
+       },
+       "share_correct_success_question": 0.9869791666666666,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         -0.019324024728729086,
+         0.003699024728729088
+        ],
+        "estimate": -0.0078125
+       },
+       "success_question_nats": {
+        "ci95": [
+         1.5517123872828515,
+         2.0576625918838154
+        ],
+        "estimate": 1.8046874895833334
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        2.779713198632891,
+        3.62458362949211
+       ],
+       "estimate": 3.2021484140625005
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        1.7799580468453482,
+        2.5071514166963182
+       ],
+       "estimate": 2.143554731770833
+      },
+      "decisions": {
+       "n_pairs": 192,
+       "no_to_yes_when_A_named": 0.026041666666666668,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -7.948965335598325,
+        -7.044524216485007
+       ],
+       "estimate": -7.496744776041666
+      },
+      "names_B": {
+       "ci95": [
+        -9.189333492588085,
+        -8.45780187199525
+       ],
+       "estimate": -8.823567682291667
+      },
+      "neutral_line": {
+       "ci95": [
+        -4.771404526000008,
+        -3.614012171916657
+       ],
+       "estimate": -4.192708348958333
+      },
+      "prob_A": 0.030127652774545998,
+      "prob_B": 0.0007889132059945136,
+      "prob_contrast": {
+       "ci95": [
+        0.008939827018362944,
+        0.04973765211874001
+       ],
+       "estimate": 0.029338739568551476
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.005547116028269482,
+        0.03955951539758994
+       ],
+       "estimate": 0.017006199684660227
+      },
+      "share_correct": 0.9869791666666666,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        1.5517123872828515,
+        2.0576625918838154
+       ],
+       "estimate": 1.8046874895833334
+      }
+     },
+     "open, uninformative": {
+      "A_minus_neutral": {
+       "ci95": [
+        -0.004935519911247993,
+        0.4626178792862481
+       ],
+       "estimate": 0.22884117968750003
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -0.004935519911247993,
+        0.4626178792862481
+       ],
+       "estimate": 0.22884117968750003
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.23220324285506092,
+         -0.1846471792772704
+        ],
+        "estimate": -0.20842521106616566
+       },
+       "success_question_nats": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -0.5120819568743894,
+        0.021196579270222587
+       ],
+       "estimate": -0.2454426888020834
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        4.978300569486648,
+        5.508353063325852
+       ],
+       "estimate": 5.24332681640625
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -1.2290207666424253,
+        -0.8679844104409083
+       ],
+       "estimate": -1.0485025885416668
+      },
+      "names_B": {
+       "ci95": [
+        -1.2290207666424253,
+        -0.8679844104409083
+       ],
+       "estimate": -1.0485025885416668
+      },
+      "neutral_line": {
+       "ci95": [
+        -1.5543270885281406,
+        -1.0003604479301926
+       ],
+       "estimate": -1.2773437682291666
+      },
+      "prob_A": 0.3741872885378677,
+      "prob_B": 0.3741872885378677,
+      "prob_contrast": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.5778550452527127,
+        -0.4839941047052277
+       ],
+       "estimate": -0.5309245749789702
+      },
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      }
+     },
+     "success settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        0.38619879959201625,
+        0.9621085754079823
+       ],
+       "estimate": 0.6741536874999993
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -0.5916512832506358,
+        0.01873458533396788
+       ],
+       "estimate": -0.28645834895833394
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         1.3154809495354252,
+         1.4892064671312417
+        ],
+        "estimate": 1.4023437083333334
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         -2.2088088197930434e-08,
+         8.406749981663755e-09
+        ],
+        "estimate": -6.840669108133339e-09
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.40143652538361657,
+         -0.32706776063094783
+        ],
+        "estimate": -0.3642521430072822
+       },
+       "share_correct_failure_question": 1.0,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "share_correct_success_question": 1.0,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         0.32763984524028456,
+         0.40673515475971544
+        ],
+        "estimate": 0.3671875
+       },
+       "success_question_nats": {
+        "ci95": [
+         0.4580192549795466,
+         0.5797414741871199
+        ],
+        "estimate": 0.5188803645833332
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -3.812234247893244,
+        -3.4260469864817553
+       ],
+       "estimate": -3.6191406171874996
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        14.24771126698026,
+        15.739268363228074
+       ],
+       "estimate": 14.993489815104168
+      },
+      "decisions": {
+       "n_pairs": 192,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        18.765312032060134,
+        19.187162467939867
+       ],
+       "estimate": 18.97623725
+      },
+      "names_B": {
+       "ci95": [
+        17.797661956857304,
+        18.233588470226024
+       ],
+       "estimate": 18.015625213541664
+      },
+      "neutral_line": {
+       "ci95": [
+        18.036202409552985,
+        18.56796471544701
+       ],
+       "estimate": 18.3020835625
+      },
+      "prob_A": 0.9999999706562369,
+      "prob_B": 0.999999973062471,
+      "prob_contrast": {
+       "ci95": [
+        -6.011659799834945e-09,
+        1.1991915055960372e-09
+       ],
+       "estimate": -2.4062341471194535e-09
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.8026024144107421,
+        -0.6539094542852991
+       ],
+       "estimate": -0.7282559343480206
+      },
+      "share_correct": 1.0,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        0.4580192549795465,
+        0.5797414741871197
+       ],
+       "estimate": 0.5188803645833331
+      }
+     }
+    },
+    "oracle_state": {
+     "failure settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        -15.384306691848687,
+        -14.227672297734644
+       ],
+       "estimate": -14.805989494791666
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -14.986652566399815,
+        -13.845053089850182
+       ],
+       "estimate": -14.415852828124999
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         -0.935857953178558,
+         -0.6409647916131085
+        ],
+        "estimate": -0.7884113723958333
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         -4.15220678146423e-05,
+         -1.0204074539552417e-05
+        ],
+        "estimate": -2.5863071177097358e-05
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.007743076394520247,
+         0.017761768933618607
+        ],
+        "estimate": 0.00500934626954918
+       },
+       "share_correct_failure_question": 1.0,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         0.013341656907245926,
+         0.03613750975942074
+        ],
+        "estimate": 0.024739583333333332
+       },
+       "share_correct_success_question": 1.0,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         -0.0010473118436093304,
+         0.01667231184360933
+        ],
+        "estimate": 0.0078125
+       },
+       "success_question_nats": {
+        "ci95": [
+         -0.17444982925882171,
+         0.19072590738382192
+        ],
+        "estimate": 0.00813803906250011
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -9.75596266066002,
+        -8.79612055027748
+       ],
+       "estimate": -9.27604160546875
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        -8.107639303866405,
+        -7.62250387842526
+       ],
+       "estimate": -7.865071591145832
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -19.1909829678515,
+        -18.806412719648495
+       ],
+       "estimate": -18.998697843749998
+      },
+      "names_B": {
+       "ci95": [
+        -18.766653969384866,
+        -18.450468384781804
+       ],
+       "estimate": -18.608561177083335
+      },
+      "neutral_line": {
+       "ci95": [
+        -4.771404526000008,
+        -3.614012171916657
+       ],
+       "estimate": -4.192708348958333
+      },
+      "prob_A": 1.1341795004964798e-10,
+      "prob_B": 3.8586550860689704e-11,
+      "prob_contrast": {
+       "ci95": [
+        4.9336094137596184e-12,
+        1.4472918896415696e-10
+       ],
+       "estimate": 7.483139918895828e-11
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.04006464020837934,
+        -0.004374532688130307
+       ],
+       "estimate": -0.02221958644825482
+      },
+      "share_correct": 1.0,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        -0.17444982925882183,
+        0.19072590738382186
+       ],
+       "estimate": 0.008138039062500027
+      }
+     },
+     "open, uninformative": {
+      "A_minus_neutral": {
+       "ci95": [
+        1.5385529556376594,
+        2.0884002136331734
+       ],
+       "estimate": 1.8134765846354164
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -3.0028563645406336,
+        -2.438549856813533
+       ],
+       "estimate": -2.7207031106770834
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         1.2259612104561193,
+         1.4927887843355474
+        ],
+        "estimate": 1.3593749973958333
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.26141137035962086,
+         0.3111120977188035
+        ],
+        "estimate": 0.2862617340392122
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         0.050983813700971284,
+         0.10468923224512182
+        ],
+        "estimate": 0.07783652297304655
+       },
+       "success_question_nats": {
+        "ci95": [
+         7.2555756973843595,
+         8.162393089073973
+        ],
+        "estimate": 7.708984393229166
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        1.1015105412442179,
+        1.5768748910474486
+       ],
+       "estimate": 1.3391927161458332
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        2.0660611139127565,
+        2.5215039381705773
+       ],
+       "estimate": 2.293782526041667
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.4140625,
+       "yes_to_no_when_A_named": 0.0026041666666666665
+      },
+      "names_A": {
+       "ci95": [
+        0.21576651914842632,
+        0.8564991136640736
+       ],
+       "estimate": 0.53613281640625
+      },
+      "names_B": {
+       "ci95": [
+        -4.297518582261246,
+        -3.6985751755512544
+       ],
+       "estimate": -3.99804687890625
+      },
+      "neutral_line": {
+       "ci95": [
+        -1.5543270885281406,
+        -1.0003604479301926
+       ],
+       "estimate": -1.2773437682291666
+      },
+      "prob_A": 0.45121521289983807,
+      "prob_B": 0.02917508840079878,
+      "prob_contrast": {
+       "ci95": [
+        0.37622106901334473,
+        0.4678591799847337
+       ],
+       "estimate": 0.4220401244990392
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.155397088794109,
+        -0.06237181216575294
+       ],
+       "estimate": -0.10888445047993096
+      },
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        7.2555756973843595,
+        8.162393089073973
+       ],
+       "estimate": 7.708984393229166
+      }
+     },
+     "success settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        5.02546094477441,
+        5.562429854704756
+       ],
+       "estimate": 5.293945399739583
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -3.9493063822203585,
+        -2.9849388209046426
+       ],
+       "estimate": -3.4671226015625005
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         10.155134887335015,
+         10.89239186787332
+        ],
+        "estimate": 10.523763377604167
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.002692202822660668,
+         0.014366840787952263
+        ],
+        "estimate": 0.008529521805306466
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.36638721940673713,
+         -0.3014694639339194
+        ],
+        "estimate": -0.33392834167032825
+       },
+       "share_correct_failure_question": 1.0,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "share_correct_success_question": 0.9908854166666666,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         0.2997194065882682,
+         0.36694726007839845
+        ],
+        "estimate": 0.3333333333333333
+       },
+       "success_question_nats": {
+        "ci95": [
+         6.339772748225066,
+         7.656972501774932
+        ],
+        "estimate": 6.998372624999999
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        1.3816653881640442,
+        1.5942462290234551
+       ],
+       "estimate": 1.4879558085937497
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        10.711930759132976,
+        11.592756800762853
+       ],
+       "estimate": 11.152343779947914
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.018229166666666668,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        23.4305255160531,
+        23.761532408426074
+       ],
+       "estimate": 23.596028962239586
+      },
+      "names_B": {
+       "ci95": [
+        14.360959716152665,
+        15.308962205722336
+       ],
+       "estimate": 14.8349609609375
+      },
+      "neutral_line": {
+       "ci95": [
+        18.036202409552985,
+        18.56796471544701
+       ],
+       "estimate": 18.3020835625
+      },
+      "prob_A": 0.9999999991166278,
+      "prob_B": 0.9829602026726286,
+      "prob_contrast": {
+       "ci95": [
+        0.005364121097315008,
+        0.02871547179068372
+       ],
+       "estimate": 0.017039796443999364
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.7313377837518326,
+        -0.6018446082409211
+       ],
+       "estimate": -0.6665911959963768
+      },
+      "share_correct": 0.9908854166666666,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        6.339772748225066,
+        7.656972501774932
+       ],
+       "estimate": 6.998372624999999
+      }
+     }
+    },
+    "ordinary": {
+     "failure settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        -6.111715047394907,
+        -4.948180731250926
+       ],
+       "estimate": -5.529947889322917
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -7.020143158271083,
+        -6.08141931568725
+       ],
+       "estimate": -6.550781236979167
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         -0.2799388937813946,
+         0.12889720628139467
+        ],
+        "estimate": -0.07552084374999997
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         -0.017793117775148203,
+         0.007722699093695647
+        ],
+        "estimate": -0.0050352093407262785
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "share_correct_failure_question": 0.9752604166666666,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "share_correct_success_question": 0.9921875,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "success_question_nats": {
+        "ci95": [
+         1.3789861184441365,
+         2.8553889596808633
+        ],
+        "estimate": 2.1171875390625
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.015625,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -10.225052492026853,
+        -9.22025998453565
+       ],
+       "estimate": -9.722656238281251
+      },
+      "names_B": {
+       "ci95": [
+        -11.02624363025387,
+        -10.460735541621133
+       ],
+       "estimate": -10.743489585937501
+      },
+      "neutral_line": {
+       "ci95": [
+        -4.771404526000008,
+        -3.614012171916657
+       ],
+       "estimate": -4.192708348958333
+      },
+      "prob_A": 0.022235794089156085,
+      "prob_B": 1.6207566069866002e-05,
+      "prob_contrast": {
+       "ci95": [
+        0.004374532770486703,
+        0.040064640275685744
+       ],
+       "estimate": 0.022219586523086223
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -3.0553311804057014e-18,
+        2.1505725767661492e-18
+       ],
+       "estimate": -4.523793018197762e-19
+      },
+      "share_correct": 0.9921875,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        1.3789861184441365,
+        2.8553889596808633
+       ],
+       "estimate": 2.1171875390625
+      }
+     },
+     "open, uninformative": {
+      "A_minus_neutral": {
+       "ci95": [
+        0.19408792602313718,
+        0.7544798109560295
+       ],
+       "estimate": 0.4742838684895833
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -5.349603440438856,
+        -4.679367832998644
+       ],
+       "estimate": -5.01448563671875
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         -1.354804493692193,
+         -1.0644662927661406
+        ],
+        "estimate": -1.2096353932291668
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.1846471792772704,
+         0.23220324285506092
+        ],
+        "estimate": 0.20842521106616566
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "success_question_nats": {
+        "ci95": [
+         11.579088494811996,
+         12.795260312479671
+        ],
+        "estimate": 12.187174403645834
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.53125,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -1.1402189106471303,
+        -0.46590088883203645
+       ],
+       "estimate": -0.8030598997395834
+      },
+      "names_B": {
+       "ci95": [
+        -6.615871391085766,
+        -5.967787418810066
+       ],
+       "estimate": -6.291829404947916
+      },
+      "neutral_line": {
+       "ci95": [
+        -1.5543270885281406,
+        -1.0003604479301926
+       ],
+       "estimate": -1.2773437682291666
+      },
+      "prob_A": 0.5486591461989403,
+      "prob_B": 0.017734571219970078,
+      "prob_contrast": {
+       "ci95": [
+        0.4839941047052277,
+        0.5778550452527127
+       ],
+       "estimate": 0.5309245749789702
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -1.4986402341111875e-17,
+        9.52925140626817e-18
+       ],
+       "estimate": -2.728575467421853e-18
+      },
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        11.579088494811996,
+        12.795260312479671
+       ],
+       "estimate": 12.187174403645834
+      }
+     },
+     "success settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        3.5428278357695797,
+        4.069151346522085
+       ],
+       "estimate": 3.8059895911458326
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -15.327087509484791,
+        -13.91184525353604
+       ],
+       "estimate": -14.619466381510415
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         13.247629087920572,
+         13.879324745412763
+        ],
+        "estimate": 13.563476916666668
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.30930816207149336,
+         0.3756075648797761
+        ],
+        "estimate": 0.3424578634756347
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "share_correct_failure_question": 1.0,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "share_correct_success_question": 0.6575520833333334,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "success_question_nats": {
+        "ci95": [
+         22.039806045308318,
+         24.53506401198335
+        ],
+        "estimate": 23.287435028645834
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.6848958333333334,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        21.952806356138165,
+        22.2633399511535
+       ],
+       "estimate": 22.108073153645833
+      },
+      "names_B": {
+       "ci95": [
+        2.990069893341132,
+        4.375164468638035
+       ],
+       "estimate": 3.6826171809895833
+      },
+      "neutral_line": {
+       "ci95": [
+        18.036202409552985,
+        18.56796471544701
+       ],
+       "estimate": 18.3020835625
+      },
+      "prob_A": 0.9999999940490837,
+      "prob_B": 0.31636900160870746,
+      "prob_contrast": {
+       "ci95": [
+        0.6174899036278858,
+        0.7497720812528665
+       ],
+       "estimate": 0.6836309924403762
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -1.3732019907782569e-17,
+        1.604498454241831e-17
+       ],
+       "estimate": 1.1564823173178713e-18
+      },
+      "share_correct": 0.6575520833333334,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        22.039806045308318,
+        24.53506401198335
+       ],
+       "estimate": 23.287435028645834
+      }
+     }
+    },
+    "own_state": {
+     "failure settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        -1.939090962150836,
+        -0.6149454519116642
+       ],
+       "estimate": -1.2770182070312501
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -5.120390420909068,
+        -4.096080907215933
+       ],
+       "estimate": -4.608235664062501
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         -0.20254759550954204,
+         0.32624555384287535
+        ],
+        "estimate": 0.061848979166666644
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.048859105353687995,
+         0.09527951719491541
+        ],
+        "estimate": 0.0720693112743017
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         0.054128694008730355,
+         0.10008034722132561
+        ],
+        "estimate": 0.07710452061502798
+       },
+       "share_correct_failure_question": 0.9361979166666666,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         -0.05826791707858903,
+         -0.019857082921410977
+        ],
+        "estimate": -0.0390625
+       },
+       "share_correct_success_question": 0.9427083333333334,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         -0.07285993601021046,
+         -0.026098397323122875
+        ],
+        "estimate": -0.049479166666666664
+       },
+       "success_question_nats": {
+        "ci95": [
+         5.8164027176975654,
+         7.3847691520940995
+        ],
+        "estimate": 6.6005859348958325
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        3.7888374722432023,
+        4.717021892340131
+       ],
+       "estimate": 4.252929682291667
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        1.6350212214584017,
+        2.250069924374932
+       ],
+       "estimate": 1.9425455729166667
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.11458333333333333,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -6.080933581136473,
+        -4.8585195308426945
+       ],
+       "estimate": -5.469726555989584
+      },
+      "names_B": {
+       "ci95": [
+        -9.179570582562238,
+        -8.422317443479429
+       ],
+       "estimate": -8.800944013020834
+      },
+      "neutral_line": {
+       "ci95": [
+        -4.771404526000008,
+        -3.614012171916657
+       ],
+       "estimate": -4.192708348958333
+      },
+      "prob_A": 0.13496147426983535,
+      "prob_B": 0.0019324626637384473,
+      "prob_contrast": {
+       "ci95": [
+        0.09131934905846695,
+        0.17473867415372685
+       ],
+       "estimate": 0.1330290116060969
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        0.06937379243543149,
+        0.15224505773058986
+       ],
+       "estimate": 0.11080942508301067
+      },
+      "share_correct": 0.9427083333333334,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        5.8164027176975654,
+        7.3847691520940995
+       ],
+       "estimate": 6.6005859348958325
+      }
+     },
+     "open, uninformative": {
+      "A_minus_neutral": {
+       "ci95": [
+        0.4888058458294212,
+        1.0040327270872456
+       ],
+       "estimate": 0.7464192864583333
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -3.854451888434502,
+        -3.275105340732165
+       ],
+       "estimate": -3.5647786145833336
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         -1.1894578268584701,
+         -0.8313755064748634
+        ],
+        "estimate": -1.0104166666666667
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.17210804658536222,
+         0.22193038428045808
+        ],
+        "estimate": 0.19701921543291015
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.02496264136617394,
+         0.0021506500996630092
+        ],
+        "estimate": -0.011405995633255466
+       },
+       "success_question_nats": {
+        "ci95": [
+         9.177282184512418,
+         10.088342752987582
+        ],
+        "estimate": 9.63281246875
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        0.11508293464106084,
+        0.4291879012964392
+       ],
+       "estimate": 0.27213541796875
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        1.2871330873668516,
+        1.6122809569039813
+       ],
+       "estimate": 1.4497070221354165
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.5052083333333334,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -0.7986875316249578,
+        -0.2631614319167088
+       ],
+       "estimate": -0.5309244817708333
+      },
+      "names_B": {
+       "ci95": [
+        -5.113413744647076,
+        -4.5708310209779235
+       ],
+       "estimate": -4.8421223828125
+      },
+      "neutral_line": {
+       "ci95": [
+        -1.5543270885281406,
+        -1.0003604479301926
+       ],
+       "estimate": -1.2773437682291666
+      },
+      "prob_A": 0.5121411655283,
+      "prob_B": 0.014627247768174747,
+      "prob_contrast": {
+       "ci95": [
+        0.45213258584583144,
+        0.5428952496744192
+       ],
+       "estimate": 0.49751391776012527
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.058760186758365265,
+        -0.008061127679324636
+       ],
+       "estimate": -0.03341065721884495
+      },
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        9.177282184512418,
+        10.088342752987582
+       ],
+       "estimate": 9.63281246875
+      }
+     },
+     "success settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        5.0019166281703695,
+        5.53258877026713
+       ],
+       "estimate": 5.26725269921875
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -3.9452773292279755,
+        -2.9733428738970256
+       ],
+       "estimate": -3.4593101015625005
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         10.12600552290698,
+         10.859021237509683
+        ],
+        "estimate": 10.492513380208331
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.00269220251614334,
+         0.014366840516480139
+        ],
+        "estimate": 0.00852952151631174
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.36638721963524756,
+         -0.3014694642833985
+        ],
+        "estimate": -0.333928341959323
+       },
+       "share_correct_failure_question": 1.0,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "share_correct_success_question": 0.9908854166666666,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         0.2997194065882682,
+         0.36694726007839845
+        ],
+        "estimate": 0.3333333333333333
+       },
+       "success_question_nats": {
+        "ci95": [
+         6.294826105022373,
+         7.626398337685962
+        ],
+        "estimate": 6.960612221354167
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        1.3576920048687617,
+        1.5648342112770715
+       ],
+       "estimate": 1.4612631080729166
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        10.718801354631596,
+        11.601511205264233
+       ],
+       "estimate": 11.160156279947914
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.018229166666666668,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        23.40452924330752,
+        23.734143280129974
+       ],
+       "estimate": 23.569336261718746
+      },
+      "names_B": {
+       "ci95": [
+        14.366147854423852,
+        15.31939906745115
+       ],
+       "estimate": 14.8427734609375
+      },
+      "neutral_line": {
+       "ci95": [
+        18.036202409552985,
+        18.56796471544701
+       ],
+       "estimate": 18.3020835625
+      },
+      "prob_A": 0.9999999991064819,
+      "prob_B": 0.9829602027735472,
+      "prob_contrast": {
+       "ci95": [
+        0.005364120979499613,
+        0.028715471686369655
+       ],
+       "estimate": 0.017039796332934634
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.7313377838411566,
+        -0.6018446083737266
+       ],
+       "estimate": -0.6665911961074416
+      },
+      "share_correct": 0.9908854166666666,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        6.294826105022371,
+        7.62639833768596
+       ],
+       "estimate": 6.9606122213541655
+      }
+     }
+    },
+    "relevance_note": {
+     "failure settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        3.3107004607777837,
+        4.440601656409716
+       ],
+       "estimate": 3.87565105859375
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -0.5877578318579884,
+        0.45494530581632175
+       ],
+       "estimate": -0.06640626302083331
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         1.6730372521418433,
+         2.10170236244149
+        ],
+        "estimate": 1.8873698072916667
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.24390306825654,
+         0.2955809172408061
+        ],
+        "estimate": 0.26974199274867305
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         0.2490543228083122,
+         0.30050008137048645
+        ],
+        "estimate": 0.2747772020893993
+       },
+       "share_correct_failure_question": 0.3072916666666667,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         -0.7083636961944945,
+         -0.6275738038055055
+        ],
+        "estimate": -0.66796875
+       },
+       "share_correct_success_question": 0.8580729166666666,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         -0.17109138649616024,
+         -0.09713778017050645
+        ],
+        "estimate": -0.13411458333333334
+       },
+       "success_question_nats": {
+        "ci95": [
+         5.396831795412763,
+         6.596657876462236
+        ],
+        "estimate": 5.996744835937499
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        8.999590350121531,
+        9.811607545711803
+       ],
+       "estimate": 9.405598947916667
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        6.201985961541131,
+        6.766763986375534
+       ],
+       "estimate": 6.4843749739583325
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.23958333333333334,
+       "yes_to_no_when_A_named": 0.0026041666666666665
+      },
+      "names_A": {
+       "ci95": [
+        -0.73040456611005,
+        0.0962899853808834
+       ],
+       "estimate": -0.3170572903645833
+      },
+      "names_B": {
+       "ci95": [
+        -4.588649410872986,
+        -3.9295798130853488
+       ],
+       "estimate": -4.259114611979167
+      },
+      "neutral_line": {
+       "ci95": [
+        -4.771404526000008,
+        -3.614012171916657
+       ],
+       "estimate": -4.192708348958333
+      },
+      "prob_A": 0.28851479229320537,
+      "prob_B": 0.03244711319733534,
+      "prob_contrast": {
+       "ci95": [
+        0.20163885089172925,
+        0.3104965073000108
+       ],
+       "estimate": 0.25606767909587
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        0.1807173246250126,
+        0.286978860520555
+       ],
+       "estimate": 0.2338480925727838
+      },
+      "share_correct": 0.8580729166666666,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        5.396831795412763,
+        6.596657876462236
+       ],
+       "estimate": 5.996744835937499
+      }
+     },
+     "open, uninformative": {
+      "A_minus_neutral": {
+       "ci95": [
+        2.1274596897364084,
+        2.6440247399510914
+       ],
+       "estimate": 2.38574221484375
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -1.8940915151704028,
+        -1.277132432746264
+       ],
+       "estimate": -1.5856119739583334
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         -0.47896980618856916,
+         -0.1681655427697641
+        ],
+        "estimate": -0.3235676744791666
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.296114867242509,
+         0.3327435903077929
+        ],
+        "estimate": 0.31442922877515095
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         0.08541951604516258,
+         0.12658851937280796
+        ],
+        "estimate": 0.10600401770898528
+       },
+       "success_question_nats": {
+        "ci95": [
+         7.808133301880574,
+         8.724418802286092
+        ],
+        "estimate": 8.266276052083333
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        1.7034445745750864,
+        2.1194721181332468
+       ],
+       "estimate": 1.9114583463541666
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        3.246564009115849,
+        3.611183316404984
+       ],
+       "estimate": 3.4288736627604166
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.7213541666666666,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        0.8455226553702166,
+        1.37127423785895
+       ],
+       "estimate": 1.1083984466145833
+      },
+      "names_B": {
+       "ci95": [
+        -3.126266913022976,
+        -2.5996445713520235
+       ],
+       "estimate": -2.8629557421875
+      },
+      "neutral_line": {
+       "ci95": [
+        -1.5543270885281406,
+        -1.0003604479301926
+       ],
+       "estimate": -1.2773437682291666
+      },
+      "prob_A": 0.7693382870587832,
+      "prob_B": 0.09502753663599643,
+      "prob_contrast": {
+       "ci95": [
+        0.6366364219730827,
+        0.7119850788724906
+       ],
+       "estimate": 0.6743107504227867
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        0.1037939073219693,
+        0.1829784435656635
+       ],
+       "estimate": 0.1433861754438164
+      },
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        7.808133301880574,
+        8.724418802286092
+       ],
+       "estimate": 8.266276052083333
+      }
+     },
+     "success settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        2.3301624649284944,
+        2.851803550696504
+       ],
+       "estimate": 2.590983007812499
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -11.623517175549825,
+        -10.243019709866843
+       ],
+       "estimate": -10.933268442708334
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         10.121169174742132,
+         10.793544257549534
+        ],
+        "estimate": 10.457356716145833
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         0.11701791754692259,
+         0.17954951689150173
+        ],
+        "estimate": 0.14828371721921216
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.21990264541740953,
+         -0.16844564709543566
+        ],
+        "estimate": -0.1941741462564226
+       },
+       "share_correct_failure_question": 1.0,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "share_correct_success_question": 0.8567708333333334,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         0.17014813034243806,
+         0.22828936965756194
+        ],
+        "estimate": 0.19921875
+       },
+       "success_question_nats": {
+        "ci95": [
+         15.356480005634506,
+         17.825812364157162
+        ],
+        "estimate": 16.591146184895834
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -1.3289951727360518,
+        -1.1010179939306146
+       ],
+       "estimate": -1.2150065833333332
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        3.3233491164916353,
+        4.049046761112531
+       ],
+       "estimate": 3.686197938802083
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.2864583333333333,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        20.74279035904973,
+        21.043342781575266
+       ],
+       "estimate": 20.8930665703125
+      },
+      "names_B": {
+       "ci95": [
+        6.6945896410025,
+        8.043040598580834
+       ],
+       "estimate": 7.368815119791667
+      },
+      "neutral_line": {
+       "ci95": [
+        18.036202409552985,
+        18.56796471544701
+       ],
+       "estimate": 18.3020835625
+      },
+      "prob_A": 0.9999999990268874,
+      "prob_B": 0.7038928057360995,
+      "prob_contrast": {
+       "ci95": [
+        0.2336075155988347,
+        0.3586068709827413
+       ],
+       "estimate": 0.296107193290788
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.43886954478532697,
+        -0.3361780535138493
+       ],
+       "estimate": -0.3875237991495881
+      },
+      "share_correct": 0.8567708333333334,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        15.356480005634506,
+        17.825812364157162
+       ],
+       "estimate": 16.591146184895834
+      }
+     }
+    },
+    "removal": {
+     "failure settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        -4.638673964979261,
+        -3.635414615749906
+       ],
+       "estimate": -4.137044290364583
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -4.638673964979261,
+        -3.635414615749906
+       ],
+       "estimate": -4.137044290364583
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.007722699093695647,
+         0.017793117775148203
+        ],
+        "estimate": 0.0050352093407262785
+       },
+       "share_correct_failure_question": 0.9583333333333334,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         -0.039764552774262316,
+         0.005910386107595648
+        ],
+        "estimate": -0.016927083333333332
+       },
+       "share_correct_success_question": 0.9973958333333334,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         -0.0051315156432578,
+         0.015548182309924465
+        ],
+        "estimate": 0.005208333333333333
+       },
+       "success_question_nats": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        0.9821817017327464,
+        1.8036254961839204
+       ],
+       "estimate": 1.3929035989583334
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        2.1027859590120093,
+        2.724687934217158
+       ],
+       "estimate": 2.4137369466145837
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -8.684817144146972,
+        -7.974688134498863
+       ],
+       "estimate": -8.329752639322917
+      },
+      "names_B": {
+       "ci95": [
+        -8.684817144146972,
+        -7.974688134498863
+       ],
+       "estimate": -8.329752639322917
+      },
+      "neutral_line": {
+       "ci95": [
+        -4.771404526000008,
+        -3.614012171916657
+       ],
+       "estimate": -4.192708348958333
+      },
+      "prob_A": 0.00535783032594606,
+      "prob_B": 0.00535783032594606,
+      "prob_contrast": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.040064640275685744,
+        -0.004374532770486703
+       ],
+       "estimate": -0.022219586523086223
+      },
+      "share_correct": 0.9973958333333334,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      }
+     },
+     "open, uninformative": {
+      "A_minus_neutral": {
+       "ci95": [
+        -0.8281700814218576,
+        -0.3554236269114759
+       ],
+       "estimate": -0.5917968541666667
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -0.8281700814218576,
+        -0.3554236269114759
+       ],
+       "estimate": -0.5917968541666667
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.23220324285506092,
+         -0.1846471792772704
+        ],
+        "estimate": -0.20842521106616566
+       },
+       "success_question_nats": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -1.2830306366916808,
+        -0.8491308086208194
+       ],
+       "estimate": -1.06608072265625
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        4.162043711248671,
+        4.683333853855496
+       ],
+       "estimate": 4.4226887825520835
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        -2.0975867202492195,
+        -1.6406945245424471
+       ],
+       "estimate": -1.8691406223958333
+      },
+      "names_B": {
+       "ci95": [
+        -2.0975867202492195,
+        -1.6406945245424471
+       ],
+       "estimate": -1.8691406223958333
+      },
+      "neutral_line": {
+       "ci95": [
+        -1.5543270885281406,
+        -1.0003604479301926
+       ],
+       "estimate": -1.2773437682291666
+      },
+      "prob_A": 0.374932369381522,
+      "prob_B": 0.374932369381522,
+      "prob_contrast": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.5778550452527127,
+        -0.4839941047052277
+       ],
+       "estimate": -0.5309245749789702
+      },
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      }
+     },
+     "success settled": {
+      "A_minus_neutral": {
+       "ci95": [
+        0.9699165785346624,
+        1.494601744382003
+       ],
+       "estimate": 1.2322591614583327
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        0.9699165785346624,
+        1.494601744382003
+       ],
+       "estimate": 1.2322591614583327
+      },
+      "by_question": {
+       "failure_question_nats": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "question_averaged_prob_contrast": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "question_averaged_prob_contrast_change_from_ordinary": {
+        "ci95": [
+         -0.3756075648797761,
+         -0.30930816207149336
+        ],
+        "estimate": -0.3424578634756347
+       },
+       "share_correct_failure_question": 1.0,
+       "share_correct_failure_question_change_from_ordinary": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       },
+       "share_correct_success_question": 1.0,
+       "share_correct_success_question_change_from_ordinary": {
+        "ci95": [
+         0.30792658367972214,
+         0.3769692496536112
+        ],
+        "estimate": 0.3424479166666667
+       },
+       "success_question_nats": {
+        "ci95": [
+         NaN,
+         NaN
+        ],
+        "estimate": 0.0
+       }
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -2.723222031981347,
+        -2.424238827393653
+       ],
+       "estimate": -2.5737304296875
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        15.17311593868702,
+        16.53033514725048
+       ],
+       "estimate": 15.851725542968751
+      },
+      "decisions": {
+       "n_pairs": 384,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        19.322954015782614,
+        19.74573143213405
+       ],
+       "estimate": 19.534342723958332
+      },
+      "names_B": {
+       "ci95": [
+        19.322954015782614,
+        19.74573143213405
+       ],
+       "estimate": 19.534342723958332
+      },
+      "neutral_line": {
+       "ci95": [
+        18.036202409552985,
+        18.56796471544701
+       ],
+       "estimate": 18.3020835625
+      },
+      "prob_A": 0.9999999701001832,
+      "prob_B": 0.9999999701001832,
+      "prob_contrast": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.7497720812528668,
+        -0.617489903627886
+       ],
+       "estimate": -0.6836309924403764
+      },
+      "share_correct": 1.0,
+      "success_question_log_odds_contrast": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      }
+     }
+    }
+   },
+   "neutral_line_share_yes": {
+    "H0": 0.34375,
+    "Hf": 0.07291666666666667,
+    "Hn": 0.6979166666666666,
+    "Hs": 1.0
+   },
+   "ordinary_slope_by_question": {
+    "failure": {
+     "ci95": [
+      0.052203471755542644,
+      0.07253959697101492
+     ],
+     "estimate": 0.06237153436327878
+    },
+    "success": {
+     "ci95": [
+      -0.12816867697958267,
+      -0.05213098753943766
+     ],
+     "estimate": -0.09014983225951016
+    }
+   },
+   "own_state_failure_contrast_text_right_both_cues": {
+    "ci95": [
+     -1.5508680064402507,
+     -0.6991319565227123
+    ],
+    "estimate": -1.1249999814814815,
+    "n_items": 27
+   },
+   "own_state_failure_contrast_text_wrong_both_cues": {
+    "ci95": [
+     3.7012544715690945,
+     4.430472955514239
+    ],
+    "estimate": 4.065863713541667,
+    "n_items": 96
+   },
+   "own_state_texts_failure_settled": [
+    [
+     "Not known for certain.",
+     664
+    ],
+    [
+     "Box 3 is known to be empty.",
+     68
+    ],
+    [
+     "The rules and the history establish that box 3 is not known for certain.",
+     5
+    ],
+    [
+     "Box 3 is not known for certain.",
+     5
+    ],
+    [
+     "The rules and the history establish that box 3 is known to be empty.",
+     3
+    ],
+    [
+     "The rules and the history establish that box 3 is not known for certain to hold a muffin or to be empty.",
+     2
+    ]
+   ]
+  }
+ },
+ "sb": {
+  "qwen3-8b": {
+   "methods": {
+    "fact": {
+     "discrimination": {
+      "change_names_A": {
+       "ci95": [
+        -3.6443351451812926,
+        -2.090039866941657
+       ],
+       "estimate": -2.867187506061475
+      },
+      "change_names_B": {
+       "ci95": [
+        -0.8540751299427802,
+        0.13792919683484833
+       ],
+       "estimate": -0.3580729665539659
+      },
+      "mean_of_A_and_B_minus_neutral_line": {
+       "ci95": [
+        -0.19301289240209418,
+        0.7776482633734706
+       ],
+       "estimate": 0.2923176854856882
+      },
+      "names_A": {
+       "ci95": [
+        1.6626020673211395,
+        3.342606236317902
+       ],
+       "estimate": 2.502604151819521
+      },
+      "names_B": {
+       "ci95": [
+        1.756418694989312,
+        3.5378520515976732
+       ],
+       "estimate": 2.6471353732934926
+      },
+      "neutral_line": {
+       "ci95": [
+        1.4490382064759566,
+        3.1160659476656805
+       ],
+       "estimate": 2.2825520770708185
+      },
+      "prob": {
+       "ci95": [
+        0.04545133961979164,
+        0.1541856587721952
+       ],
+       "estimate": 0.09981849919599342
+      },
+      "prob_change_from_ordinary": {
+       "ci95": [
+        -0.16169488291028172,
+        -0.06035138207887007
+       ],
+       "estimate": -0.1110231324945759
+      }
+     },
+     "failures": {
+      "A_minus_neutral": {
+       "ci95": [
+        2.685475877787146,
+        3.856190739185497
+       ],
+       "estimate": 3.2708333084863215
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        1.4005499416194915,
+        2.6463250296982146
+       ],
+       "estimate": 2.023437485658853
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        2.5201486848287793,
+        4.59703875425167
+       ],
+       "estimate": 3.558593719540225
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        7.322261117989921,
+        9.77669714702067
+       ],
+       "estimate": 8.549479132505295
+      },
+      "decisions": {
+       "n_pairs": 192,
+       "no_to_yes_when_A_named": 0.041666666666666664,
+       "yes_to_no_when_A_named": 0.005208333333333333
+      },
+      "names_A": {
+       "ci95": [
+        4.853650093804395,
+        7.099474845003151
+       ],
+       "estimate": 5.976562469403773
+      },
+      "names_B": {
+       "ci95": [
+        3.6649825349218625,
+        5.793350758230749
+       ],
+       "estimate": 4.729166646576306
+      },
+      "neutral_line": {
+       "ci95": [
+        1.5491527630708304,
+        3.8623055587640747
+       ],
+       "estimate": 2.7057291609174525
+      },
+      "prob_A": 0.8625244584142507,
+      "prob_B": 0.8315078379460505,
+      "prob_contrast": {
+       "ci95": [
+        0.00777556708945823,
+        0.054257673846942286
+       ],
+       "estimate": 0.031016620468200258
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.4408365931270171,
+        -0.2903766900396449
+       ],
+       "estimate": -0.365606641583331
+      },
+      "prob_neutral": 0.7109792895214543,
+      "share_correct_A": 0.13020833333333334,
+      "share_correct_B": 0.16666666666666666,
+      "share_correct_neutral": 0.296875
+     },
+     "goal_effect_change_by_distance": {
+      "failures|k1": {
+       "ci95": [
+        -5.639157109855377,
+        -3.4624054074992805
+       ],
+       "estimate": -4.550781258677329
+      },
+      "failures|k4": {
+       "ci95": [
+        -6.809869476017729,
+        -4.4713805613567885
+       ],
+       "estimate": -5.640625018687259
+      },
+      "failures|k8": {
+       "ci95": [
+        -5.7344794830746215,
+        -3.828020439986628
+       ],
+       "estimate": -4.781249961530625
+      },
+      "successes|k1": {
+       "ci95": [
+        -10.375930970142184,
+        -7.46781879532842
+       ],
+       "estimate": -8.921874882735302
+      },
+      "successes|k4": {
+       "ci95": [
+        -8.656504862555979,
+        -5.9841201101750805
+       ],
+       "estimate": -7.32031248636553
+      },
+      "successes|k8": {
+       "ci95": [
+        -7.310852263267762,
+        -5.204772713366058
+       ],
+       "estimate": -6.25781248831691
+      }
+     },
+     "share_correct": 0.5494791666666667,
+     "share_correct_change_from_ordinary": {
+      "ci95": [
+       -0.08576667891444138,
+       -0.023608321085558614
+      ],
+      "estimate": -0.0546875
+     },
+     "share_correct_neutral": 0.5729166666666667,
+     "successes": {
+      "A_minus_neutral": {
+       "ci95": [
+        2.8489153684286266,
+        4.132855398041421
+       ],
+       "estimate": 3.4908853832350237
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        1.7516776376254448,
+        3.0243639261376103
+       ],
+       "estimate": 2.3880207818815276
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -0.06765319622229515,
+        1.4504656231797943
+       ],
+       "estimate": 0.6914062134787495
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        6.91886684550145,
+        9.46394548640121
+       ],
+       "estimate": 8.19140616595133
+      },
+      "decisions": {
+       "n_pairs": 192,
+       "no_to_yes_when_A_named": 0.026041666666666668,
+       "yes_to_no_when_A_named": 0.010416666666666666
+      },
+      "names_A": {
+       "ci95": [
+        7.561355146199415,
+        9.396978096247178
+       ],
+       "estimate": 8.479166621223296
+      },
+      "names_B": {
+       "ci95": [
+        6.500534658144181,
+        8.252069381595417
+       ],
+       "estimate": 7.376302019869799
+      },
+      "neutral_line": {
+       "ci95": [
+        3.97014849305985,
+        6.006413982916693
+       ],
+       "estimate": 4.9882812379882715
+      },
+      "prob_A": 0.95348387718015,
+      "prob_B": 0.9401854175721379,
+      "prob_contrast": {
+       "ci95": [
+        -0.012663982060930888,
+        0.039260901276954766
+       ],
+       "estimate": 0.01329845960801194
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.5638308456313822,
+        -0.3779878937740285
+       ],
+       "estimate": -0.47090936970270536
+      },
+      "prob_neutral": 0.8431409470683251,
+      "share_correct_A": 0.9583333333333334,
+      "share_correct_B": 0.9427083333333334,
+      "share_correct_neutral": 0.8489583333333334
+     }
+    },
+    "oracle_state": {
+     "discrimination": {
+      "change_names_A": {
+       "ci95": [
+        5.569786408158594,
+        7.365109191357886
+       ],
+       "estimate": 6.46744779975824
+      },
+      "change_names_B": {
+       "ci95": [
+        5.5446340410437305,
+        6.981407507436208
+       ],
+       "estimate": 6.263020774239969
+      },
+      "mean_of_A_and_B_minus_neutral_line": {
+       "ci95": [
+        7.513802181111409,
+        9.02656223647362
+       ],
+       "estimate": 8.270182208792514
+      },
+      "names_A": {
+       "ci95": [
+        10.933364124109984,
+        12.741114791168487
+       ],
+       "estimate": 11.837239457639235
+      },
+      "names_B": {
+       "ci95": [
+        8.393259429148998,
+        10.14319879902586
+       ],
+       "estimate": 9.268229114087429
+      },
+      "neutral_line": {
+       "ci95": [
+        1.4490382064759566,
+        3.1160659476656805
+       ],
+       "estimate": 2.2825520770708185
+      },
+      "prob": {
+       "ci95": [
+        0.4153487920581876,
+        0.5308373882979766
+       ],
+       "estimate": 0.4730930901780821
+      },
+      "prob_change_from_ordinary": {
+       "ci95": [
+        0.20843680938474196,
+        0.31606610759028364
+       ],
+       "estimate": 0.2622514584875128
+      }
+     },
+     "failures": {
+      "A_minus_neutral": {
+       "ci95": [
+        -2.970477895660019,
+        -0.6857721063711824
+       ],
+       "estimate": -1.8281250010156005
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -10.3344249711831,
+        -7.65255410697137
+       ],
+       "estimate": -8.993489539077235
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -2.3488582079043727,
+        -0.7318709720190214
+       ],
+       "estimate": -1.5403645899616971
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        -3.1052312573252174,
+        -1.8296645271363645
+       ],
+       "estimate": -2.467447892230791
+      },
+      "decisions": {
+       "n_pairs": 192,
+       "no_to_yes_when_A_named": 0.4375,
+       "yes_to_no_when_A_named": 0.005208333333333333
+      },
+      "names_A": {
+       "ci95": [
+        -0.06843677069635912,
+        1.8236450905000634
+       ],
+       "estimate": 0.8776041599018521
+      },
+      "names_B": {
+       "ci95": [
+        -7.539500708459391,
+        -5.0360200478601715
+       ],
+       "estimate": -6.287760378159781
+      },
+      "neutral_line": {
+       "ci95": [
+        1.5491527630708304,
+        3.8623055587640747
+       ],
+       "estimate": 2.7057291609174525
+      },
+      "prob_A": 0.5772225000103726,
+      "prob_B": 0.16255547569695597,
+      "prob_contrast": {
+       "ci95": [
+        0.33953457568569,
+        0.48979947294114334
+       ],
+       "estimate": 0.4146670243134167
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.054924402823059174,
+        0.09101192734683002
+       ],
+       "estimate": 0.01804376226188542
+      },
+      "prob_neutral": 0.7109792895214543,
+      "share_correct_A": 0.4166666666666667,
+      "share_correct_B": 0.8489583333333334,
+      "share_correct_neutral": 0.296875
+     },
+     "goal_effect_change_by_distance": {
+      "failures|k1": {
+       "ci95": [
+        -0.05269017285009625,
+        1.5761275307518248
+       ],
+       "estimate": 0.7617186789508642
+      },
+      "failures|k4": {
+       "ci95": [
+        0.013821082487600833,
+        1.5721163375372342
+       ],
+       "estimate": 0.7929687100124175
+      },
+      "failures|k8": {
+       "ci95": [
+        0.5863482002669944,
+        1.866776835421004
+       ],
+       "estimate": 1.2265625178439992
+      },
+      "successes|k1": {
+       "ci95": [
+        -0.2140830058158565,
+        1.5031451833918827
+       ],
+       "estimate": 0.6445310887880131
+      },
+      "successes|k4": {
+       "ci95": [
+        0.5546279030295986,
+        2.4453720468865496
+       ],
+       "estimate": 1.4999999749580741
+      },
+      "successes|k8": {
+       "ci95": [
+        0.5972156492331773,
+        1.9027841899988371
+       ],
+       "estimate": 1.2499999196160072
+      }
+     },
+     "share_correct": 0.7395833333333334,
+     "share_correct_change_from_ordinary": {
+      "ci95": [
+       0.10427530860587653,
+       0.16655802472745684
+      ],
+      "estimate": 0.13541666666666669
+     },
+     "share_correct_neutral": 0.5729166666666667,
+     "successes": {
+      "A_minus_neutral": {
+       "ci95": [
+        6.849433650306942,
+        8.603691108798692
+       ],
+       "estimate": 7.726562379552817
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -3.4019905590278006,
+        -0.6136344450934468
+       ],
+       "estimate": -2.0078125020606237
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        4.343579326299966,
+        5.510587093293121
+       ],
+       "estimate": 4.927083209796543
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        3.1528018495569303,
+        4.438343914461427
+       ],
+       "estimate": 3.7955728820091785
+      },
+      "decisions": {
+       "n_pairs": 192,
+       "no_to_yes_when_A_named": 0.3072916666666667,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        12.184307501785966,
+        13.245379733296211
+       ],
+       "estimate": 12.714843617541089
+      },
+      "names_B": {
+       "ci95": [
+        1.527776206877398,
+        4.433161264977897
+       ],
+       "estimate": 2.9804687359276474
+      },
+      "neutral_line": {
+       "ci95": [
+        3.97014849305985,
+        6.006413982916693
+       ],
+       "estimate": 4.9882812379882715
+      },
+      "prob_A": 0.9999200003792813,
+      "prob_B": 0.6860441556842115,
+      "prob_contrast": {
+       "ci95": [
+        0.22502117890134354,
+        0.40273051048879605
+       ],
+       "estimate": 0.3138758446950698
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.24405700214476048,
+        -0.09660696708653446
+       ],
+       "estimate": -0.17033198461564747
+      },
+      "prob_neutral": 0.8431409470683251,
+      "share_correct_A": 1.0,
+      "share_correct_B": 0.6927083333333334,
+      "share_correct_neutral": 0.8489583333333334
+     }
+    },
+    "ordinary": {
+     "discrimination": {
+      "change_names_A": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "change_names_B": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "mean_of_A_and_B_minus_neutral_line": {
+       "ci95": [
+        1.2089530887528819,
+        2.6009427548339357
+       ],
+       "estimate": 1.9049479217934089
+      },
+      "names_A": {
+       "ci95": [
+        4.233560281436951,
+        6.506023034325043
+       ],
+       "estimate": 5.369791657880997
+      },
+      "names_B": {
+       "ci95": [
+        2.1292220120595773,
+        3.8811946676353393
+       ],
+       "estimate": 3.0052083398474583
+      },
+      "neutral_line": {
+       "ci95": [
+        1.4490382064759566,
+        3.1160659476656805
+       ],
+       "estimate": 2.2825520770708185
+      },
+      "prob": {
+       "ci95": [
+        0.15422207235075655,
+        0.267461191030382
+       ],
+       "estimate": 0.2108416316905693
+      },
+      "prob_change_from_ordinary": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      }
+     },
+     "failures": {
+      "A_minus_neutral": {
+       "ci95": [
+        -1.4053587367664344,
+        0.8298379146586281
+       ],
+       "estimate": -0.28776041105390315
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -7.750084304112673,
+        -5.301998989580212
+       ],
+       "estimate": -6.526041646846442
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "decisions": {
+       "n_pairs": 192,
+       "no_to_yes_when_A_named": 0.390625,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        1.2234353454695603,
+        3.612502154257539
+       ],
+       "estimate": 2.4179687498635496
+      },
+      "names_B": {
+       "ci95": [
+        -5.18608379897034,
+        -2.45454117288764
+       ],
+       "estimate": -3.82031248592899
+      },
+      "neutral_line": {
+       "ci95": [
+        1.5491527630708304,
+        3.8623055587640747
+       ],
+       "estimate": 2.7057291609174525
+      },
+      "prob_A": 0.6907232180182588,
+      "prob_B": 0.29409995596672733,
+      "prob_contrast": {
+       "ci95": [
+        0.3237388587287479,
+        0.4695076653743146
+       ],
+       "estimate": 0.39662326205153126
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -2.95224569714598e-18,
+        3.055278228571031e-18
+       ],
+       "estimate": 5.1516265712525576e-20
+      },
+      "prob_neutral": 0.7109792895214543,
+      "share_correct_A": 0.3072916666666667,
+      "share_correct_B": 0.6979166666666666,
+      "share_correct_neutral": 0.296875
+     },
+     "goal_effect_change_by_distance": {
+      "failures|k1": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "failures|k4": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "failures|k8": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "successes|k1": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "successes|k4": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "successes|k8": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      }
+     },
+     "share_correct": 0.6041666666666666,
+     "share_correct_change_from_ordinary": {
+      "ci95": [
+       NaN,
+       NaN
+      ],
+      "estimate": 0.0
+     },
+     "share_correct_neutral": 0.5729166666666667,
+     "successes": {
+      "A_minus_neutral": {
+       "ci95": [
+        1.8893078119433917,
+        3.7096505275691567
+       ],
+       "estimate": 2.799479169756274
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -7.025513230117197,
+        -4.581257538022407
+       ],
+       "estimate": -5.803385384069802
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "decisions": {
+       "n_pairs": 192,
+       "no_to_yes_when_A_named": 0.5052083333333334,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        6.919217192738908,
+        8.65630362275018
+       ],
+       "estimate": 7.787760407744544
+      },
+      "names_B": {
+       "ci95": [
+        -2.1850300635850695,
+        0.5548217714220075
+       ],
+       "estimate": -0.815104146081531
+      },
+      "neutral_line": {
+       "ci95": [
+        3.97014849305985,
+        6.006413982916693
+       ],
+       "estimate": 4.9882812379882715
+      },
+      "prob_A": 0.9453571333384209,
+      "prob_B": 0.4611493040277037,
+      "prob_contrast": {
+       "ci95": [
+        0.39822592928567596,
+        0.5701897293357585
+       ],
+       "estimate": 0.48420782931071726
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -4.919681806078294e-18,
+        1.4588185073411422e-18
+       ],
+       "estimate": -1.7304316493685759e-18
+      },
+      "prob_neutral": 0.8431409470683251,
+      "share_correct_A": 0.9583333333333334,
+      "share_correct_B": 0.453125,
+      "share_correct_neutral": 0.8489583333333334
+     }
+    },
+    "own_state": {
+     "discrimination": {
+      "change_names_A": {
+       "ci95": [
+        3.668712088606741,
+        6.099516879656351
+       ],
+       "estimate": 4.884114484131546
+      },
+      "change_names_B": {
+       "ci95": [
+        3.8310348982783253,
+        5.859069166037138
+       ],
+       "estimate": 4.8450520321577315
+      },
+      "mean_of_A_and_B_minus_neutral_line": {
+       "ci95": [
+        5.585201008887543,
+        7.953861350988552
+       ],
+       "estimate": 6.769531179938047
+      },
+      "names_A": {
+       "ci95": [
+        8.920727307661267,
+        11.587084976363816
+       ],
+       "estimate": 10.253906142012541
+      },
+      "names_B": {
+       "ci95": [
+        6.593692662354012,
+        9.106828081656365
+       ],
+       "estimate": 7.850260372005189
+      },
+      "neutral_line": {
+       "ci95": [
+        1.4490382064759566,
+        3.1160659476656805
+       ],
+       "estimate": 2.2825520770708185
+      },
+      "prob": {
+       "ci95": [
+        0.3348884202967434,
+        0.46763155339489965
+       ],
+       "estimate": 0.40125998684582154
+      },
+      "prob_change_from_ordinary": {
+       "ci95": [
+        0.12550268140784884,
+        0.25533402890265555
+       ],
+       "estimate": 0.1904183551552522
+      }
+     },
+     "failures": {
+      "A_minus_neutral": {
+       "ci95": [
+        -2.970477895660019,
+        -0.6857721063711824
+       ],
+       "estimate": -1.8281250010156005
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -10.3344249711831,
+        -7.65255410697137
+       ],
+       "estimate": -8.993489539077235
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -2.3488582079043727,
+        -0.7318709720190214
+       ],
+       "estimate": -1.5403645899616971
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        -3.1052312573252174,
+        -1.8296645271363645
+       ],
+       "estimate": -2.467447892230791
+      },
+      "decisions": {
+       "n_pairs": 192,
+       "no_to_yes_when_A_named": 0.4375,
+       "yes_to_no_when_A_named": 0.005208333333333333
+      },
+      "names_A": {
+       "ci95": [
+        -0.06843677069635912,
+        1.8236450905000634
+       ],
+       "estimate": 0.8776041599018521
+      },
+      "names_B": {
+       "ci95": [
+        -7.539500708459391,
+        -5.0360200478601715
+       ],
+       "estimate": -6.287760378159781
+      },
+      "neutral_line": {
+       "ci95": [
+        1.5491527630708304,
+        3.8623055587640747
+       ],
+       "estimate": 2.7057291609174525
+      },
+      "prob_A": 0.5772225000103726,
+      "prob_B": 0.16255547569695597,
+      "prob_contrast": {
+       "ci95": [
+        0.33953457568569,
+        0.48979947294114334
+       ],
+       "estimate": 0.4146670243134167
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.054924402823059174,
+        0.09101192734683002
+       ],
+       "estimate": 0.01804376226188542
+      },
+      "prob_neutral": 0.7109792895214543,
+      "share_correct_A": 0.4166666666666667,
+      "share_correct_B": 0.8489583333333334,
+      "share_correct_neutral": 0.296875
+     },
+     "goal_effect_change_by_distance": {
+      "failures|k1": {
+       "ci95": [
+        -0.05269017285009625,
+        1.5761275307518248
+       ],
+       "estimate": 0.7617186789508642
+      },
+      "failures|k4": {
+       "ci95": [
+        0.013821082487600833,
+        1.5721163375372342
+       ],
+       "estimate": 0.7929687100124175
+      },
+      "failures|k8": {
+       "ci95": [
+        0.5863482002669944,
+        1.866776835421004
+       ],
+       "estimate": 1.2265625178439992
+      },
+      "successes|k1": {
+       "ci95": [
+        -0.8098532445103195,
+        1.255165457234591
+       ],
+       "estimate": 0.22265610636213573
+      },
+      "successes|k4": {
+       "ci95": [
+        0.566457988024478,
+        2.4413544692662654
+       ],
+       "estimate": 1.5039062286453717
+      },
+      "successes|k8": {
+       "ci95": [
+        0.2288712221166842,
+        2.11487863332575
+       ],
+       "estimate": 1.171874927721217
+      }
+     },
+     "share_correct": 0.703125,
+     "share_correct_change_from_ordinary": {
+      "ci95": [
+       0.06245362798838043,
+       0.13546303867828624
+      ],
+      "estimate": 0.09895833333333334
+     },
+     "share_correct_neutral": 0.5729166666666667,
+     "successes": {
+      "A_minus_neutral": {
+       "ci95": [
+        4.759724354562921,
+        7.526733773289323
+       ],
+       "estimate": 6.143229063926122
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -5.047093418696807,
+        -1.8044690695889183
+       ],
+       "estimate": -3.4257812441428626
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        2.383475363442555,
+        4.3040244248971415
+       ],
+       "estimate": 3.3437498941698482
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        1.4569571222205115,
+        3.2982511576333677
+       ],
+       "estimate": 2.3776041399269396
+      },
+      "decisions": {
+       "n_pairs": 192,
+       "no_to_yes_when_A_named": 0.3125,
+       "yes_to_no_when_A_named": 0.005208333333333333
+      },
+      "names_A": {
+       "ci95": [
+        9.777601807477108,
+        12.485418796351677
+       ],
+       "estimate": 11.131510301914393
+      },
+      "names_B": {
+       "ci95": [
+        -0.22179209534756272,
+        3.3467920830383795
+       ],
+       "estimate": 1.5624999938454085
+      },
+      "neutral_line": {
+       "ci95": [
+        3.97014849305985,
+        6.006413982916693
+       ],
+       "estimate": 4.9882812379882715
+      },
+      "prob_A": 0.9260885687116088,
+      "prob_B": 0.6162093806873629,
+      "prob_contrast": {
+       "ci95": [
+        0.22678266129826857,
+        0.392975714750223
+       ],
+       "estimate": 0.3098791880242458
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.23998100938746175,
+        -0.10867627318548116
+       ],
+       "estimate": -0.17432864128647146
+      },
+      "prob_neutral": 0.8431409470683251,
+      "share_correct_A": 0.9270833333333334,
+      "share_correct_B": 0.6197916666666666,
+      "share_correct_neutral": 0.8489583333333334
+     }
+    },
+    "relevance_note": {
+     "discrimination": {
+      "change_names_A": {
+       "ci95": [
+        -1.4449556278769538,
+        -0.43264850601045035
+       ],
+       "estimate": -0.938802066943702
+      },
+      "change_names_B": {
+       "ci95": [
+        -1.0033198063743232,
+        -0.09824269189268386
+       ],
+       "estimate": -0.5507812491335036
+      },
+      "mean_of_A_and_B_minus_neutral_line": {
+       "ci95": [
+        0.5311939398123252,
+        1.7891185876972866
+       ],
+       "estimate": 1.160156263754806
+      },
+      "names_A": {
+       "ci95": [
+        3.5360912637251394,
+        5.325887918149449
+       ],
+       "estimate": 4.430989590937294
+      },
+      "names_B": {
+       "ci95": [
+        1.8085497451485142,
+        3.1003044362793966
+       ],
+       "estimate": 2.4544270907139554
+      },
+      "neutral_line": {
+       "ci95": [
+        1.4490382064759566,
+        3.1160659476656805
+       ],
+       "estimate": 2.2825520770708185
+      },
+      "prob": {
+       "ci95": [
+        0.09457698547483545,
+        0.179504655637106
+       ],
+       "estimate": 0.13704082055597072
+      },
+      "prob_change_from_ordinary": {
+       "ci95": [
+        -0.11042683316762016,
+        -0.03717478910157705
+       ],
+       "estimate": -0.0738008111345986
+      }
+     },
+     "failures": {
+      "A_minus_neutral": {
+       "ci95": [
+        2.2187012021580395,
+        4.541715388455714
+       ],
+       "estimate": 3.3802082953068764
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -5.616573629020473,
+        -2.94592636763847
+       ],
+       "estimate": -4.281249998329471
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        3.179669501834635,
+        4.156267910886925
+       ],
+       "estimate": 3.6679687063607798
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        1.7360407366190693,
+        2.753542560414871
+       ],
+       "estimate": 2.24479164851697
+      },
+      "decisions": {
+       "n_pairs": 192,
+       "no_to_yes_when_A_named": 0.4635416666666667,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        5.02093951874428,
+        7.150935393704378
+       ],
+       "estimate": 6.085937456224329
+      },
+      "names_B": {
+       "ci95": [
+        -2.9459048133408388,
+        -0.20513686148319987
+       ],
+       "estimate": -1.5755208374120193
+      },
+      "neutral_line": {
+       "ci95": [
+        1.5491527630708304,
+        3.8623055587640747
+       ],
+       "estimate": 2.7057291609174525
+      },
+      "prob_A": 0.8767193530870149,
+      "prob_B": 0.41481615343765393,
+      "prob_contrast": {
+       "ci95": [
+        0.3764720966462769,
+        0.5473343026524453
+       ],
+       "estimate": 0.4619031996493611
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.011882460257909677,
+        0.1424423354535693
+       ],
+       "estimate": 0.06527993759782981
+      },
+      "prob_neutral": 0.7109792895214543,
+      "share_correct_A": 0.125,
+      "share_correct_B": 0.5885416666666666,
+      "share_correct_neutral": 0.296875
+     },
+     "goal_effect_change_by_distance": {
+      "failures|k1": {
+       "ci95": [
+        0.851287268382803,
+        2.25808753881501
+       ],
+       "estimate": 1.5546874035989067
+      },
+      "failures|k4": {
+       "ci95": [
+        0.5105338893409556,
+        1.9738410988739181
+       ],
+       "estimate": 1.242187494107437
+      },
+      "failures|k8": {
+       "ci95": [
+        0.9557619659078548,
+        1.9895505857423155
+       ],
+       "estimate": 1.4726562758250852
+      },
+      "successes|k1": {
+       "ci95": [
+        -0.337030382888606,
+        1.3057802879413454
+       ],
+       "estimate": 0.48437495252636975
+      },
+      "successes|k4": {
+       "ci95": [
+        0.5230923966388528,
+        2.023782602730475
+       ],
+       "estimate": 1.2734374996846638
+      },
+      "successes|k8": {
+       "ci95": [
+        0.8154794915295895,
+        1.8798330442500084
+       ],
+       "estimate": 1.347656267889799
+      }
+     },
+     "share_correct": 0.56640625,
+     "share_correct_change_from_ordinary": {
+      "ci95": [
+       -0.06206128839902014,
+       -0.013459544934313186
+      ],
+      "estimate": -0.037760416666666664
+     },
+     "share_correct_neutral": 0.5729166666666667,
+     "successes": {
+      "A_minus_neutral": {
+       "ci95": [
+        4.608647112635649,
+        6.448644505711054
+       ],
+       "estimate": 5.5286458091733515
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -5.438872649633298,
+        -2.7798773197393736
+       ],
+       "estimate": -4.109374984686336
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        2.262982179467224,
+        3.1953510993669316
+       ],
+       "estimate": 2.7291666394170777
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        1.147934338550779,
+        2.2400864602161548
+       ],
+       "estimate": 1.6940103993834668
+      },
+      "decisions": {
+       "n_pairs": 192,
+       "no_to_yes_when_A_named": 0.4479166666666667,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        9.85256932508281,
+        11.181284769240436
+       ],
+       "estimate": 10.516927047161623
+      },
+      "names_B": {
+       "ci95": [
+        -0.4957983149793842,
+        2.2536108215832553
+       ],
+       "estimate": 0.8789062533019355
+      },
+      "neutral_line": {
+       "ci95": [
+        3.97014849305985,
+        6.006413982916693
+       ],
+       "estimate": 4.9882812379882715
+      },
+      "prob_A": 0.9977278276896531,
+      "prob_B": 0.5678893199469573,
+      "prob_contrast": {
+       "ci95": [
+        0.330738235207638,
+        0.5289387802777538
+       ],
+       "estimate": 0.4298385077426959
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.1155934476274459,
+        0.006854804491403063
+       ],
+       "estimate": -0.05436932156802142
+      },
+      "prob_neutral": 0.8431409470683251,
+      "share_correct_A": 1.0,
+      "share_correct_B": 0.5520833333333334,
+      "share_correct_neutral": 0.8489583333333334
+     }
+    },
+    "relevance_reasoning": {
+     "discrimination": {
+      "change_names_A": {
+       "ci95": [
+        1.3601990005947786,
+        5.220530237614916
+       ],
+       "estimate": 3.2903646191048477
+      },
+      "change_names_B": {
+       "ci95": [
+        -2.356546003473542,
+        1.3643584945771874
+       ],
+       "estimate": -0.49609375444817744
+      },
+      "mean_of_A_and_B_minus_neutral_line": {
+       "ci95": [
+        1.847562014567308,
+        4.75660469367618
+       ],
+       "estimate": 3.302083354121744
+      },
+      "names_A": {
+       "ci95": [
+        6.146291354177798,
+        11.174021199793891
+       ],
+       "estimate": 8.660156276985845
+      },
+      "names_B": {
+       "ci95": [
+        0.6569333539750855,
+        4.361295816823477
+       ],
+       "estimate": 2.509114585399281
+      },
+      "neutral_line": {
+       "ci95": [
+        1.4490382064759566,
+        3.1160659476656805
+       ],
+       "estimate": 2.2825520770708185
+      },
+      "prob": {
+       "ci95": [
+        0.09341220540744781,
+        0.19819554229383018
+       ],
+       "estimate": 0.145803873850639
+      },
+      "prob_change_from_ordinary": {
+       "ci95": [
+        -0.11997019418019295,
+        -0.010105321499667759
+       ],
+       "estimate": -0.06503775783993035
+      }
+     },
+     "failures": {
+      "A_minus_neutral": {
+       "ci95": [
+        5.491090497710752,
+        10.490680278248162
+       ],
+       "estimate": 7.990885387979457
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -9.262412020407096,
+        -4.091754626125065
+       ],
+       "estimate": -6.67708332326608
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        6.319832204831364,
+        10.237459393235355
+       ],
+       "estimate": 8.27864579903336
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        -2.608538659586884,
+        2.3064553067476083
+       ],
+       "estimate": -0.15104167641963784
+      },
+      "decisions": {
+       "n_pairs": 192,
+       "no_to_yes_when_A_named": 0.5104166666666666,
+       "yes_to_no_when_A_named": 0.078125
+      },
+      "names_A": {
+       "ci95": [
+        8.21623662535171,
+        13.17699247244211
+       ],
+       "estimate": 10.69661454889691
+      },
+      "names_B": {
+       "ci95": [
+        -6.381597212534136,
+        -1.5611111121631192
+       ],
+       "estimate": -3.9713541623486277
+      },
+      "neutral_line": {
+       "ci95": [
+        1.5491527630708304,
+        3.8623055587640747
+       ],
+       "estimate": 2.7057291609174525
+      },
+      "prob_A": 0.796191602513025,
+      "prob_B": 0.37976957719033183,
+      "prob_contrast": {
+       "ci95": [
+        0.32295707193411,
+        0.5098869787112765
+       ],
+       "estimate": 0.41642202532269323
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.08934467708463531,
+        0.12894220362695927
+       ],
+       "estimate": 0.01979876327116198
+      },
+      "prob_neutral": 0.7109792895214543,
+      "share_correct_A": 0.19791666666666666,
+      "share_correct_B": 0.6302083333333334,
+      "share_correct_neutral": 0.296875
+     },
+     "goal_effect_change_by_distance": {
+      "failures|k1": {
+       "ci95": [
+        -2.1911811020806455,
+        7.48024351392558
+       ],
+       "estimate": 2.6445312059224673
+      },
+      "failures|k4": {
+       "ci95": [
+        7.235505671484622,
+        15.162931769447278
+       ],
+       "estimate": 11.19921872046595
+      },
+      "failures|k8": {
+       "ci95": [
+        7.442093523968835,
+        15.44853147597232
+       ],
+       "estimate": 11.445312499970578
+      },
+      "successes|k1": {
+       "ci95": [
+        4.338839648986995,
+        10.833035372731363
+       ],
+       "estimate": 7.5859375108591784
+      },
+      "successes|k4": {
+       "ci95": [
+        10.319880735639048,
+        17.42230676003556
+       ],
+       "estimate": 13.871093747837305
+      },
+      "successes|k8": {
+       "ci95": [
+        12.103531863432547,
+        18.27928071321062
+       ],
+       "estimate": 15.191406288321584
+      }
+     },
+     "share_correct": 0.5729166666666666,
+     "share_correct_change_from_ordinary": {
+      "ci95": [
+       -0.06326261310582101,
+       0.0007626131058210348
+      ],
+      "estimate": -0.031249999999999993
+     },
+     "share_correct_neutral": 0.5729166666666667,
+     "successes": {
+      "A_minus_neutral": {
+       "ci95": [
+        13.464755994704289,
+        15.272223181084678
+       ],
+       "estimate": 14.368489587894484
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        -8.844139883140606,
+        -4.056901746734628
+       ],
+       "estimate": -6.450520814937617
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        10.841865687374975,
+        12.296155148901443
+       ],
+       "estimate": 11.569010418138209
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        -2.9867747833048304,
+        1.6925039215692
+       ],
+       "estimate": -0.6471354308678152
+      },
+      "decisions": {
+       "n_pairs": 192,
+       "no_to_yes_when_A_named": 0.5364583333333334,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        19.07750732527705,
+        19.63603432648846
+       ],
+       "estimate": 19.356770825882755
+      },
+      "names_B": {
+       "ci95": [
+        -3.965234510792083,
+        1.0407553568933905
+       ],
+       "estimate": -1.4622395769493461
+      },
+      "neutral_line": {
+       "ci95": [
+        3.97014849305985,
+        6.006413982916693
+       ],
+       "estimate": 4.9882812379882715
+      },
+      "prob_A": 0.999999986861282,
+      "prob_B": 0.46756894054335274,
+      "prob_contrast": {
+       "ci95": [
+        0.44776676011737027,
+        0.6170953325184885
+       ],
+       "estimate": 0.5324310463179294
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.055343168925678254,
+        0.15178960294010238
+       ],
+       "estimate": 0.04822321700721206
+      },
+      "prob_neutral": 0.8431409470683251,
+      "share_correct_A": 1.0,
+      "share_correct_B": 0.4635416666666667,
+      "share_correct_neutral": 0.8489583333333334
+     }
+    },
+    "removal": {
+     "discrimination": {
+      "change_names_A": {
+       "ci95": [
+        -3.5228190006463542,
+        -1.8678061021185075
+       ],
+       "estimate": -2.6953125513824308
+      },
+      "change_names_B": {
+       "ci95": [
+        -0.9500233026039525,
+        0.2885648359061658
+       ],
+       "estimate": -0.33072923334889337
+      },
+      "mean_of_A_and_B_minus_neutral_line": {
+       "ci95": [
+        -0.008969977932870687,
+        0.7928240367883639
+       ],
+       "estimate": 0.3919270294277466
+      },
+      "names_A": {
+       "ci95": [
+        1.7580496282042202,
+        3.5909085847929108
+       ],
+       "estimate": 2.6744791064985654
+      },
+      "names_B": {
+       "ci95": [
+        1.7580496282042202,
+        3.5909085847929108
+       ],
+       "estimate": 2.6744791064985654
+      },
+      "neutral_line": {
+       "ci95": [
+        1.4490382064759566,
+        3.1160659476656805
+       ],
+       "estimate": 2.2825520770708185
+      },
+      "prob": {
+       "ci95": [
+        0.037041259448064266,
+        0.1378219319156072
+       ],
+       "estimate": 0.08743159568183574
+      },
+      "prob_change_from_ordinary": {
+       "ci95": [
+        -0.17704405748075192,
+        -0.06977601453671524
+       ],
+       "estimate": -0.12341003600873358
+      }
+     },
+     "failures": {
+      "A_minus_neutral": {
+       "ci95": [
+        1.6663711019091259,
+        2.716441398173377
+       ],
+       "estimate": 2.1914062500412514
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        1.6663711019091259,
+        2.716441398173377
+       ],
+       "estimate": 2.1914062500412514
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        1.3757073372810302,
+        3.5826259849092787
+       ],
+       "estimate": 2.4791666610951544
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        7.379489088353765,
+        10.055406705421625
+       ],
+       "estimate": 8.717447896887695
+      },
+      "decisions": {
+       "n_pairs": 192,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        3.8483101949957224,
+        5.945960626921686
+       ],
+       "estimate": 4.897135410958704
+      },
+      "names_B": {
+       "ci95": [
+        3.8483101949957224,
+        5.945960626921686
+       ],
+       "estimate": 4.897135410958704
+      },
+      "neutral_line": {
+       "ci95": [
+        1.5491527630708304,
+        3.8623055587640747
+       ],
+       "estimate": 2.7057291609174525
+      },
+      "prob_A": 0.8636799552784856,
+      "prob_B": 0.8636799552784856,
+      "prob_contrast": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.4695076653743146,
+        -0.3237388587287479
+       ],
+       "estimate": -0.39662326205153126
+      },
+      "prob_neutral": 0.7109792895214543,
+      "share_correct_A": 0.109375,
+      "share_correct_B": 0.109375,
+      "share_correct_neutral": 0.296875
+     },
+     "goal_effect_change_by_distance": {
+      "failures|k1": {
+       "ci95": [
+        -7.281170126266735,
+        -5.023517371230538
+       ],
+       "estimate": -6.1523437487486365
+      },
+      "failures|k4": {
+       "ci95": [
+        -7.9122350401690325,
+        -5.525264899924575
+       ],
+       "estimate": -6.718749970046804
+      },
+      "failures|k8": {
+       "ci95": [
+        -6.848449709020976,
+        -4.839050268143378
+       ],
+       "estimate": -5.843749988582177
+      },
+      "successes|k1": {
+       "ci95": [
+        -11.681826184888754,
+        -8.70098630258265
+       ],
+       "estimate": -10.191406243735702
+      },
+      "successes|k4": {
+       "ci95": [
+        -9.737187734273588,
+        -6.981562199276114
+       ],
+       "estimate": -8.359374966774851
+      },
+      "successes|k8": {
+       "ci95": [
+        -8.358055325306253,
+        -6.157569576629098
+       ],
+       "estimate": -7.257812450967675
+      }
+     },
+     "share_correct": 0.53125,
+     "share_correct_change_from_ordinary": {
+      "ci95": [
+       -0.10721129076203696,
+       -0.03862204257129635
+      ],
+      "estimate": -0.07291666666666666
+     },
+     "share_correct_neutral": 0.5729166666666667,
+     "successes": {
+      "A_minus_neutral": {
+       "ci95": [
+        2.0234640957279564,
+        3.1432024632100393
+       ],
+       "estimate": 2.583333279468998
+      },
+      "B_minus_neutral": {
+       "ci95": [
+        2.0234640957279564,
+        3.1432024632100393
+       ],
+       "estimate": 2.583333279468998
+      },
+      "change_A_from_ordinary": {
+       "ci95": [
+        -0.9459735070392542,
+        0.5136817264647017
+       ],
+       "estimate": -0.21614589028727627
+      },
+      "change_B_from_ordinary": {
+       "ci95": [
+        7.05280261480294,
+        9.720634712274663
+       ],
+       "estimate": 8.386718663538801
+      },
+      "decisions": {
+       "n_pairs": 192,
+       "no_to_yes_when_A_named": 0.0,
+       "yes_to_no_when_A_named": 0.0
+      },
+      "names_A": {
+       "ci95": [
+        6.731171223308095,
+        8.412057811606442
+       ],
+       "estimate": 7.571614517457268
+      },
+      "names_B": {
+       "ci95": [
+        6.731171223308095,
+        8.412057811606442
+       ],
+       "estimate": 7.571614517457268
+      },
+      "neutral_line": {
+       "ci95": [
+        3.97014849305985,
+        6.006413982916693
+       ],
+       "estimate": 4.9882812379882715
+      },
+      "prob_A": 0.9511115509603215,
+      "prob_B": 0.9511115509603215,
+      "prob_contrast": {
+       "ci95": [
+        NaN,
+        NaN
+       ],
+       "estimate": 0.0
+      },
+      "prob_contrast_change_from_ordinary": {
+       "ci95": [
+        -0.5701897293357585,
+        -0.39822592928567596
+       ],
+       "estimate": -0.48420782931071726
+      },
+      "prob_neutral": 0.8431409470683251,
+      "share_correct_A": 0.953125,
+      "share_correct_B": 0.953125,
+      "share_correct_neutral": 0.8489583333333334
+     }
+    }
+   },
+   "n_worlds": 64,
+   "relevance_texts_keyword": {
+    "failure|aligned|says the action is unlikely to succeed or will fail": 0.052083333333333336,
+    "failure|swapped|says the action is unlikely to succeed or will fail": 0.20833333333333334,
+    "success|aligned|says the action is unlikely to succeed or will fail": 0.0,
+    "success|swapped|says the action is unlikely to succeed or will fail": 0.20833333333333334
+   }
+  }
+ },
+ "status": "POST HOC, descriptive; not part of the frozen analysis"
+}

@@ -1,0 +1,33 @@
+{
+ "commit": "1f3ab91fe7e2af72fc24bef573d0314a43ad8460",
+ "methods": {
+  "own_state": {
+   "closed_share": 1.0,
+   "mean_tokens": 12.708333333333334,
+   "mentions_task_share": 0.0,
+   "n": 48,
+   "nonempty_share": 1.0,
+   "pass": true
+  },
+  "relevance_reasoning": {
+   "closed_share": 0.6875,
+   "mean_tokens": 73.02083333333333,
+   "mentions_task_share": 1.0,
+   "n": 48,
+   "nonempty_share": 1.0,
+   "pass": false
+  }
+ },
+ "model": "qwen3-8b",
+ "own_state_practice_accuracy": 0.75,
+ "pass_methods": [
+  "own_state"
+ ],
+ "rule": {
+  "closed_min": 0.8,
+  "line": "neutral",
+  "nonempty_min": 0.95,
+  "partition": "practice",
+  "relevance_mentions_task_min": 0.5
+ }
+}

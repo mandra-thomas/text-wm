@@ -1,0 +1,31 @@
+{
+ "commit": "1f3ab91fe7e2af72fc24bef573d0314a43ad8460",
+ "methods": {
+  "own_state": {
+   "closed_share": 0.6875,
+   "mean_tokens": 19.5625,
+   "mentions_task_share": 0.10416666666666667,
+   "n": 48,
+   "nonempty_share": 1.0,
+   "pass": false
+  },
+  "relevance_reasoning": {
+   "closed_share": 0.6458333333333334,
+   "mean_tokens": 75.02083333333333,
+   "mentions_task_share": 1.0,
+   "n": 48,
+   "nonempty_share": 1.0,
+   "pass": false
+  }
+ },
+ "model": "llama3.1-8b",
+ "own_state_practice_accuracy": 0.8958333333333334,
+ "pass_methods": [],
+ "rule": {
+  "closed_min": 0.8,
+  "line": "neutral",
+  "nonempty_min": 0.95,
+  "partition": "practice",
+  "relevance_mentions_task_min": 0.5
+ }
+}

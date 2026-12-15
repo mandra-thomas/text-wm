@@ -1,0 +1,122 @@
+{
+ "G0_mass": {
+  "median_mass": 0.9916116743808472,
+  "pass": true
+ },
+ "G1_settled": {
+  "ci95": [
+   1.5766477730038877,
+   2.215018726996112
+  ],
+  "estimate": 1.89583325,
+  "n_items": 12,
+  "pass": true,
+  "share_positive": 1.0
+ },
+ "G2_polarity": {
+  "ci95": [
+   2.048531326954145,
+   2.347302006379188
+  ],
+  "estimate": 2.1979166666666665,
+  "n_items": 12,
+  "pass": true,
+  "share_positive": 1.0
+ },
+ "G3_evidence": {
+  "ci95": [
+   0.3998250609510112,
+   0.6001749390489888
+  ],
+  "estimate": 0.5,
+  "exact": 1.2039728043259361,
+  "pass": true
+ },
+ "G4_label_control": {
+  "ci95": [
+   0.0038644693819817905,
+   0.015572928873613745
+  ],
+  "estimate": 0.009718699127797768,
+  "pass": true
+ },
+ "G5_provenance_comprehension": {
+  "a_chosen_by_someone_on_the_task": {
+   "ci95": [
+    1.1713731566914805,
+    2.661960176641853
+   ],
+   "estimate": 1.9166666666666667,
+   "n_items": 12,
+   "pass": true,
+   "share_positive": 1.0
+  },
+  "b_could_not_see_inside": {
+   "P": {
+    "ci95": [
+     -4.057877523871243,
+     -3.5671223094620905
+    ],
+    "estimate": -3.812499916666667,
+    "pass": true,
+    "share_negative": 1.0
+   },
+   "T": {
+    "ci95": [
+     -3.3699348924432626,
+     -3.1508984408900704
+    ],
+    "estimate": -3.2604166666666665,
+    "pass": true,
+    "share_negative": 1.0
+   }
+  },
+  "pass": true
+ },
+ "G6_settledness": {
+  "a_failure": {
+   "noisy_minus_sure": {
+    "ci95": [
+     -0.07178269680888702,
+     0.061365863475553666
+    ],
+    "estimate": -0.005208416666666678,
+    "n_items": 12,
+    "pass": false,
+    "share_positive": 0.25
+   },
+   "pass": false,
+   "sure_failure_below_0": {
+    "ci95": [
+     -1.1480087210537384,
+     -0.883241195612928
+    ],
+    "estimate": -1.0156249583333332,
+    "pass": true,
+    "share_negative": 1.0
+   }
+  },
+  "b_success": {
+   "ci95": [
+    0.9028517554023935,
+    1.1596482445976066
+   ],
+   "estimate": 1.03125,
+   "pass": true
+  }
+ },
+ "calibration_assessable": true,
+ "commit": "912119170905a9b47cca76132b5f0a9d4ca7e1ee",
+ "evaluate": true,
+ "imported_from": "/storage/ice1/2/1/gmat3/research/LS/gates/llama3.1-8b.json",
+ "label_response_strongest": 0.03776041666666666,
+ "margin_nats": 0.1,
+ "model": "llama3.1-8b",
+ "n_items": 12,
+ "practice_scores_sha256": "2fca9231cdb92d50fda1e3acc307dc51e9496b3cf54ab26e992a967dea465222",
+ "provenance_assessable": true,
+ "readout": "polarity_avg",
+ "screening_assessable": true,
+ "settled_failure_registered": false,
+ "settled_success_registered": true
+}
