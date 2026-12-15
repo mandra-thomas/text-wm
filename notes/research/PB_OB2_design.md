@@ -179,9 +179,13 @@ else is "not determined".
 
 | Arm | Probability, aligned | Probability, swapped | Probability, neutral | Exact goal effect (nats) |
 |---|---|---|---|---|
-EXACT
+| uncoupled (S) | 0.250 | 0.250 | 0.250 | 0 |
+| informed (P) | 0.706 | 0.304 | 0.250 | +1.81 |
+| anti-informed (A) | 0.042 | 0.221 | 0.250 | −1.93 |
+| randomized line (R) | 0.454 | 0.454 | 0.454 | 0 |
+| informative line (T) | 0.475 | 0.059 | 0.250 | +2.74 |
 
-On settled items the exact goal effect is 0 in every arm.
+So the exact values of the primary contrasts are +1.81 (T1), +1.81 (T2), −1.93 (T3) and 0 (T4). items the exact goal effect is 0 in every arm.
 
 **Sizes.** Earlier studies learned between two thirds (B) and nine tenths (DR3) of the exact effect. The coupled signal here
 is thinner than in DR3 (about 5,000 picks of the named object at an uncertain cell in 40,000 transcripts, against about
@@ -208,7 +212,19 @@ learned fractions.
 
 ## 8. The gates and tests can be passed, and rivals read differently
 
-PLANTED
+Four table learners were fitted to the real stage-2 data of each arm (development build, three seeds, the same generator
+and seeds as the main run) and put through the frozen analysis (`analysis.py planted`). They differ in what they can express:
+
+| Learner | T1 | T2 | T3 | T4 (settled) |
+|---|---|---|---|---|
+| reads the log, learns the line's effect separately in each state | +1.81, positive | +1.79, positive | −1.85, negative | +0.00, no difference |
+| reads the log, but has one line effect shared by all states | +1.81, positive | +1.80, positive | −1.81, negative | +1.81, positive |
+| ignores the line | 0, no difference | 0, no difference | 0, no difference | 0, no difference |
+| cannot read the log (line effect and success rate only) | +1.16, positive | +1.15, positive | −1.43, negative | +1.16, positive |
+
+The data therefore let a perfect learner reach the exact values at 40,000 transcripts, and T4 separates a learner that keeps
+the dependence where the data put it from one that shares it across states. The last row shows why the competence gate is
+needed: a model that cannot read the log also gives a positive T4. The gate rejects that learner.
 
 ## 9. Power
 
