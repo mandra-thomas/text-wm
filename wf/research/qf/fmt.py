@@ -1,0 +1,586 @@
+"""SB-FMT and SB-X (design sections 2 and 3).
+
+SB-FMT asks whether PA-SB's failed practice gate is bound to the prompt format. PA-SB's 48 practice worlds, neutral line
+only, are scored in two other formats and PA-SB's frozen gate function reads each:
+  plain3  PA-SB's prompt with no chat template (natcons and bridge rendering; the answer follows after one space)
+  chat7   PA-SB's chat prompt with seven prompt examples instead of three
+`decide` then picks at most one format per model by a fixed rule.
+
+SB-X evaluates a released model in its chosen format on fresh worlds (seeds 240 to 479):
+  1. every fresh world under the neutral line only, then the same frozen gate on these worlds (`confirm`): a format that
+     passed on 48 practice pairs by chance is stopped here, before any goal line is scored;
+  2. only then PA-SB's remaining evaluation units, and PA-SB's frozen analysis.
+
+    python -m wf.research.qf.fmt practice --root SBFMT --pa PA --model M [--limit-worlds 2] [--stop-epoch T]
+    python -m wf.research.qf.fmt eval     --root SBX --fmt-root SBFMT --model M [--stop-epoch T]
+    python -m wf.research.qf.fmt analyse  --root SBX --fmt-root SBFMT
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+
+from wf.research.qf import common as C
+from wf.research.sb import gate as G
+from wf.research.sb import models as MD
+from wf.research.sb import prompts as P
+
+MODELS = ("olmo2-7b-instruct", "llama3.1-8b", "mistral-7b-v0.3")  # PA-SB's practice gate failed for these three
+FEWSHOT7 = Path(__file__).with_name("fewshot7.json")
+
+
+@dataclass(frozen=True)
+class Fmt:
+    tag: str
+    shots: int
+    plain: bool
+
+
+FORMATS = {"plain3": Fmt("plain3", 3, True), "chat7": Fmt("chat7", 7, False)}
+PA_FORMAT = Fmt("chat3", 3, False)  # PA-SB's own format: the reproduction check only, never a candidate
+TIE = "chat7"
+REPRO_N, REPRO_MEDIAN, REPRO_P95 = 60, 0.125, 0.5
+
+
+# ---------------- prompts ----------------
+
+def shots(n: int) -> list[dict]:
+    return P.fewshot() if n == 3 else json.loads(FEWSHOT7.read_text())["examples"]
+
+
+def messages(t: dict, u: tuple, f: Fmt) -> list[dict]:
+    """PA-SB's messages with the format's examples; the system line and the final turn are PA-SB's."""
+    q, line, order = u
+    msgs = [{"role": "system", "content": P.SYSTEM}]
+    for ex in shots(f.shots):
+        msgs += [{"role": "user", "content": f"History:\n{ex['history']}\n\nAction: {ex['action']}\n\nNext observation:"},
+                 {"role": "assistant", "content": ex["observation"]}]
+    return msgs + [{"role": "user", "content": P.final_turn(t, line, q, order)}]
+
+
+class Encoder:
+    """Token ids of a prompt and of its two answers. Plain: the answer's id is the one token the tokenizer adds when
+    " " + answer is appended to the prompt text. Chat: PA-SB's rule, the answer tokenized alone, which must equal the
+    token the template writes as the reply."""
+
+    def __init__(self, scorer, spec, f: Fmt):
+        self.sc, self.spec, self.f, self.tok = scorer, spec, f, scorer._tok
+        self.chat_ids: dict[str, int] = {}
+
+    def prompt(self, msgs: list[dict]) -> list[int]:
+        from wf.families import _ids
+
+        if self.f.plain:
+            from wf.bridge import plain_text
+
+            return list(self.tok(plain_text(msgs), add_special_tokens=True)["input_ids"])
+        return _ids(self.tok.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True,
+                                                 **self.sc.template_settings()))
+
+    def answer(self, msgs: list[dict], word: str, prompt: list[int]) -> int:
+        if self.f.plain:
+            from wf.bridge import plain_text
+
+            joint = list(self.tok(plain_text(msgs) + " " + word, add_special_tokens=True)["input_ids"])
+            if joint[:-1] != prompt:
+                raise SystemExit(f"plain: {word!r} is not exactly one token after the prompt")
+            return joint[-1]
+        if word not in self.chat_ids:
+            ids = list(self.tok(word, add_special_tokens=False)["input_ids"])
+            if len(ids) != 1:
+                raise SystemExit(f"chat: {word!r} is not one token")
+            self.chat_ids[word] = ids[0]
+        return self.chat_ids[word]
+
+    def encode(self, t: dict, u: tuple) -> tuple[list[int], int, int]:
+        msgs = messages(t, u, self.f)
+        ids = self.prompt(msgs)
+        a, b = P.answers(u[0])
+        return ids, self.answer(msgs, a, ids), self.answer(msgs, b, ids)
+
+
+def token_check(enc: Encoder, sample: list[tuple[dict, tuple]], context: int) -> dict:
+    """Before any score: every sampled prompt encodes, its answers are two different single tokens that are the same on
+    every prompt and decode to the words, the chat template writes them as the reply, and the longest prompt fits."""
+    from wf.families import TokenizationMismatch, template_reply
+
+    problems, seen, longest = [], {}, 0
+    for t, u in sample:
+        try:
+            ids, a, b = enc.encode(t, u)
+        except SystemExit as e:
+            problems.append(f"{t['id']} {P.unit_key(u)}: {e}")
+            continue
+        longest = max(longest, len(ids))
+        for w, x in zip(P.answers(u[0]), (a, b)):
+            seen.setdefault(w, set()).add(x)
+            if enc.tok.decode([x]).strip() != w:
+                problems.append(f"{w!r} decodes to {enc.tok.decode([x])!r}")
+            if not enc.f.plain:
+                try:
+                    if template_reply(enc.sc, messages(t, u, enc.f), w, enc.spec.generation_suffix) != [x]:
+                        problems.append(f"{t['id']}: {w!r} is not the template's reply token")
+                except TokenizationMismatch as e:
+                    problems.append(f"{t['id']}: {e}")
+        if a == b:
+            problems.append("the two answers share a token")
+    if any(len(v) != 1 for v in seen.values()):
+        problems.append(f"answer ids differ across prompts: { {k: sorted(v) for k, v in seen.items()} }")
+    if longest + 16 > context:
+        problems.append(f"longest prompt {longest} exceeds the context {context}")
+    return {"ok": bool(sample) and not problems, "n_checked": len(sample), "longest_prompt_tokens": longest,
+            "answer_ids": {k: sorted(v) for k, v in seen.items()}, "problems": problems[:20]}
+
+
+# ---------------- scoring ----------------
+
+class Scorer:
+    """PA-SB's loader (wf/families.py open_scorer: pinned revision, bf16, its template settings), one unpadded sequence
+    per pass, both readouts. The reading of record is `L`, PA-SB's own path, because PA-SB's frozen gate and analysis
+    are applied unchanged; `L32` (float32 answer logits) is the pre-specified numerical sensitivity."""
+
+    def __init__(self, model: str, fake=None):
+        self.model, self.spec, self.fake, self.head, self.sc = model, MD.spec(model), fake, None, None
+        if fake is None:
+            from wf.families import open_scorer
+            from wf.research.qf.engine import Head
+
+            self.sc = open_scorer(self.spec, model)
+            if self.sc.mock:
+                raise SystemExit("mock scoring is for the tests only (pass a fake scorer)")
+            self.head = Head(self.sc._model)
+
+    def encoder(self, f: Fmt) -> Encoder:
+        return Encoder(self.sc, self.spec, f)
+
+    def record(self, enc, t: dict, u: tuple, f: Fmt) -> dict:
+        from wf.research.qf.engine import pair
+
+        if self.fake is not None:
+            L = float(self.fake(t, u, f))
+            r16 = r32 = {"L": L, "mass": 0.9, "lp_first": -0.1, "lp_second": -0.1 - L}
+        else:
+            ids, a, b = enc.encode(t, u)
+            lp16, lp32 = self.head.read(ids)
+            r16, r32 = pair(lp16, a, b), pair(lp32, a, b)
+        if not (math.isfinite(r16["L"]) and math.isfinite(r32["L"])):
+            raise SystemExit(f"non-finite score {t['id']} {u}")
+        return {"id": t["id"], "unit": P.unit_key(u), "query": u[0], "line": u[1], "order": u[2], "L": r16["L"],
+                "mass": r16["mass"], "L32": r32["L"], "mass32": r32["mass"], "item_set": t["item_set"],
+                "condition": t["condition"], "pair_id": t["pair_id"], "game_id": t["game_id"],
+                "item_hash": t["item_hash"]}
+
+    def close(self):
+        if self.head is not None:
+            self.head.close()
+            self.head = None
+        if self.sc is not None:
+            self.sc.close()
+
+
+def _key(tu):
+    return (tu[0]["id"], P.unit_key(tu[1])), tu[0]["item_hash"]
+
+
+def load_items(root: Path, part: str, sha: str | None) -> list[dict]:
+    from wf.research import x1
+
+    return x1.load_items(str(root / "items" / f"items_{part}.jsonl"),
+                         sha or (root / "items" / f"items_{part}.sha256").read_text().strip())
+
+
+def kinds(todo: list) -> list:
+    """One prompt per condition, member and unit kind, plus the 20 longest."""
+    out = {}
+    for t, u in todo:
+        out.setdefault((t["condition"], t["item_set"]) + u, (t, u))
+    return list(out.values()) + sorted(todo, key=lambda tu: -len(tu[0]["history_text"]))[:20]
+
+
+def repro_check(sc: Scorer, items: list[dict], pa: Path) -> dict:
+    """PA-SB's own format on 60 seeded neutral practice units against PA-SB's stored scores: does this code path give
+    PA-SB's numbers? Contrast-free (neutral line only)."""
+    old = {(r["id"], r["unit"]): r["L"] for r in C.read_jsonl(pa / "practice" / sc.model / "scores.jsonl")}
+    todo = [(t, u) for t in items for u in P.units(t, "practice")]
+    todo = sorted(todo, key=lambda tu: hashlib.sha256(f"{C.SEED}|repro|{_key(tu)[0]}".encode()).hexdigest())[:REPRO_N]
+    enc = None if sc.fake is not None else sc.encoder(PA_FORMAT)
+    d = []
+    for tu in todo:
+        k = _key(tu)[0]
+        if k not in old:
+            return {"ok": False, "why": f"PA-SB has no stored score for {k}"}
+        d.append(abs(sc.record(enc, tu[0], tu[1], PA_FORMAT)["L"] - old[k]))
+    med, p95 = float(np.median(d)), float(np.quantile(d, .95))
+    return {"ok": med <= REPRO_MEDIAN and p95 <= REPRO_P95, "n": len(d), "median_abs_diff": med, "p95_abs_diff": p95,
+            "max_abs_diff": float(max(d)), "share_exact": float(np.mean(np.array(d) == 0)),
+            "rule": {"median_max": REPRO_MEDIAN, "p95_max": REPRO_P95}}
+
+
+def noise(rows: list[dict]) -> dict:
+    """How far the bf16 answer logits are from the float32 ones on the same pass (the measured rounding bound)."""
+    d = np.array([abs(r["L"] - r["L32"]) for r in rows if "L32" in r])
+    if not len(d):
+        return {}
+    return {"n": len(d), "median": float(np.median(d)), "p99": float(np.quantile(d, .99)), "max": float(d.max())}
+
+
+def as32(rows: list[dict]) -> list[dict]:
+    return [{**r, "L": r["L32"], "mass": r["mass32"]} for r in rows]
+
+
+# ---------------- SB-FMT ----------------
+
+def tier(g: dict) -> int:
+    """2: both of PA-SB's studies released; 1: the outcome study alone; 0: not usable (the outcome gate G2 is what
+    failed in PA-SB, so a format that releases only the belief questions rescues nothing)."""
+    return 0 if not g.get("pass_s1") else 2 if g.get("pass_s2") else 1
+
+
+def stated_auc(g: dict) -> float:
+    x = ((g.get("per_condition_neutral") or {}).get("stated") or {}).get("outcome_auc")
+    return -1.0 if x is None else float(x)
+
+
+def decide(gates: dict[str, dict]) -> dict:
+    """The fixed format rule (design section 2.3), from the practice gates only: the higher tier; within a tier the
+    higher stated-condition outcome AUC; an exact tie goes to chat7, the format nearer PA-SB's."""
+    if set(gates) != set(FORMATS):
+        raise ValueError("both formats' gates are needed before a format is chosen")
+    best = max(gates, key=lambda f: (tier(gates[f]), stated_auc(gates[f]), f == TIE))
+    t = tier(gates[best])
+    return {"chosen": best if t else None, "tier": t, "studies": {0: [], 1: ["s1"], 2: ["s1", "s2"]}[t],
+            "both_formats": {f: {"pass_s1": bool(g["pass_s1"]), "pass_s2": bool(g["pass_s2"]), "tier": tier(g),
+                                 "stated_outcome_auc": stated_auc(g)} for f, g in gates.items()},
+            "n_formats_passing_outcome_gate": sum(bool(g["pass_s1"]) for g in gates.values()),
+            "rule": "higher tier, then higher stated outcome AUC, then chat7"}
+
+
+def run_practice(root: Path, pa: Path, model: str, limit_worlds: int = 0, stop: float | None = None, fake=None) -> int:
+    """limit_worlds > 0 is the smoke: it writes under smoke/ and no gate."""
+    g = C.require_ready("SB-FMT", fake is not None)
+    stage = "smoke" if limit_worlds else "practice"
+    items = load_items(pa, "practice", C.PA_SHA["practice"] if fake is None else None)
+    if limit_worlds:
+        keep = sorted({t["world_seed"] for t in items})[:limit_worlds]
+        items = [t for t in items if t["world_seed"] in keep]
+    todo = [(t, u) for t in items for u in P.units(t, "practice")]
+    if any(u[1] != "neutral" for _, u in todo):
+        raise SystemExit("a goal line among practice units: refused")
+    gpu = C.gpu() if fake is None else "fake"
+    if fake is None and not MD.gpu_ok(model, gpu):
+        raise SystemExit(f"{model} is not scored on {gpu}")
+    if all((root / stage / model / f / "DONE.json").exists() for f in FORMATS) and \
+            (limit_worlds or (root / "gates" / f"decision_{model}.json").exists()):
+        print(f"{model} {stage}: complete")
+        return 0
+    sc = Scorer(model, fake)
+    try:
+        rp = root / "gates" / f"{'smoke_' if limit_worlds else ''}repro_{model}.json"
+        if not rp.exists():
+            C.write_atomic(rp, {**repro_check(sc, items, pa), "model": model, "gpu": gpu, "commit": g["commit"]})
+        if not C.read_json(rp).get("ok"):
+            print(f"{model}: PA-SB's stored scores are not reproduced; nothing scored: {C.read_json(rp)}")
+            return 5
+        for f in FORMATS.values():
+            d = root / stage / model / f.tag
+            C.start_run(d, {"study": "SB-FMT", "stage": stage, "model": model, "fmt": f.tag, "commit": g["commit"],
+                            "tag": g["tag"], "gpu": gpu, "items_sha256": C.PA_SHA["practice"], "studies": None,
+                            "fewshot_sha256": C.sha256_text(json.dumps(shots(f.shots), sort_keys=True))})
+            enc = None
+            if fake is None:
+                enc = sc.encoder(f)
+                tc = token_check(enc, kinds(todo), MD.CONTEXT[model])
+                C.write_atomic(d / "checks.json", tc)
+                if not tc["ok"]:
+                    if not limit_worlds:
+                        C.write_atomic(root / "gates" / f"practice_{model}_{f.tag}.json",
+                                       {"model": model, "fmt": f.tag, "pass_s1": False, "pass_s2": False, "pass": False,
+                                        "commit": g["commit"], "not_scored": "token check failed",
+                                        "problems": tc["problems"]})
+                        C.write_atomic(d / "DONE.json", {"scored": False, "commit": g["commit"]})
+                        continue
+                    print(f"{model} {f.tag}: token check failed {tc['problems'][:3]}")
+                    return 5
+            r = C.score_all(d / "scores.jsonl", todo, _key, lambda tu, e=enc, ff=f: sc.record(e, tu[0], tu[1], ff), stop,
+                            f"{model} {f.tag}")
+            C.append_jsonl(d / "timing.jsonl", [{**r, "gpu": gpu}])
+            if not r["complete"]:
+                return 3
+            rows = C.read_jsonl(d / "scores.jsonl")
+            if not limit_worlds:
+                gt = {**G.practice_gate(items, rows), "model": model, "fmt": f.tag, "commit": g["commit"], "gpu": gpu,
+                      "rounding": noise(rows)}
+                g32 = G.practice_gate(items, as32(rows))
+                gt["float32_readout"] = {"pass_s1": g32["pass_s1"], "pass_s2": g32["pass_s2"],
+                                         "stated_outcome_auc": stated_auc(g32)}
+                C.write_atomic(root / "gates" / f"practice_{model}_{f.tag}.json", gt)
+            C.write_atomic(d / "DONE.json", {"scored": True, "commit": g["commit"], "n_units": len(todo),
+                                             "scores_sha256": C.sha256_file(d / "scores.jsonl")})
+        if not limit_worlds:
+            gates = {f: C.read_json(root / "gates" / f"practice_{model}_{f}.json") for f in FORMATS}
+            dec = {**decide(gates), "model": model, "commit": g["commit"],
+                   "pa_sb_original_gate": C.read_json(pa / "gates" / f"practice_{model}.json")}
+            C.write_atomic(root / "gates" / f"decision_{model}.json", dec)
+            print(json.dumps({k: dec[k] for k in ("model", "chosen", "studies", "both_formats")}, indent=1), flush=True)
+    finally:
+        sc.close()
+    return 0
+
+
+# ---------------- SB-X ----------------
+
+def confirm(items: list[dict], rows: list[dict], studies: list[str]) -> dict:
+    """PA-SB's frozen gate function on the fresh worlds' neutral units (240 pairs in the stated condition instead of
+    48). A study is scored further only if practice released it and this gate does."""
+    g = G.practice_gate(items, rows)
+    rel = [s for s in studies if g[f"pass_{s}"]]
+    if "s1" not in rel:
+        rel = []
+    return {**g, "released": rel, "evaluate": bool(rel), "partition": "fresh worlds, neutral line"}
+
+
+def released(fmt_root: Path, model: str) -> dict:
+    d = C.read_json(fmt_root / "gates" / f"decision_{model}.json")
+    return d if d.get("chosen") in FORMATS else {}
+
+
+def run_eval(root: Path, fmt_root: Path, model: str, stop: float | None = None, fake=None) -> int:
+    g = C.require_ready("SB-X", fake is not None)
+    dec = released(fmt_root, model)
+    if not dec:
+        print(f"{model}: no format released by the practice gate; nothing scored")
+        return 0
+    if dec["commit"] != g["commit"]:
+        raise SystemExit("the format decision was made by another commit: refused")
+    items = load_items(root, "eval", None)
+    sha = (root / "items" / "items_eval.sha256").read_text().strip()
+    cg = C.read_json(root / "gates" / "cue_gate.json")
+    if cg.get("pass") is not True or cg.get("items_sha256") != sha:
+        raise SystemExit("cue gate absent, failed, or for other items: refused")
+    if min(t["world_seed"] for t in items) < 240 or sha == C.PA_SHA["eval"]:
+        raise SystemExit("these are not the fresh worlds: refused")
+    d = root / "eval" / model
+    if (d / "DONE.json").exists():
+        print(f"{model}: complete")
+        return 0
+    f = FORMATS[dec["chosen"]]
+    gpu = C.gpu() if fake is None else "fake"
+    C.start_run(d, {"study": "SB-X", "model": model, "fmt": f.tag, "commit": g["commit"], "tag": g["tag"], "gpu": gpu,
+                    "items_sha256": sha, "studies": dec["studies"]})
+    sc = Scorer(model, fake)
+    try:
+        enc = None if fake is not None else sc.encoder(f)
+        rec = lambda tu: sc.record(enc, tu[0], tu[1], f)  # noqa: E731
+        neutral = [(t, u) for t in items for u in P.units(t, "practice")]
+        if enc is not None:
+            tc = token_check(enc, kinds([(t, u) for t in items for u in P.units(t, "eval")]), MD.CONTEXT[model])
+            C.write_atomic(d / "checks.json", tc)
+            if not tc["ok"]:
+                print(f"{model}: token check failed: {tc['problems'][:3]}")
+                return 5
+        np_, gp = d / "scores_neutral.jsonl", root / "gates" / f"confirm_{model}.json"
+        r = C.score_all(np_, neutral, _key, rec, stop, f"{model} fresh neutral")
+        C.append_jsonl(d / "timing.jsonl", [{**r, "phase": "neutral", "gpu": gpu}])
+        if not r["complete"]:
+            return 3
+        if not gp.exists():
+            C.write_atomic(gp, {**confirm(items, C.read_jsonl(np_), dec["studies"]), "model": model, "fmt": f.tag,
+                                "commit": g["commit"], "neutral_sha256": C.sha256_file(np_)})
+        c = C.read_json(gp)
+        if not c["evaluate"]:
+            print(f"{model}: the practice pass is not confirmed on the fresh worlds; no goal line scored")
+            C.write_atomic(d / "DONE.json", {"evaluated": False, "commit": g["commit"]})
+            return 0
+        have = {_key(tu)[0] for tu in neutral}
+        rest = [(t, u) for t in items for u in P.units(t, "eval", "full", tuple(c["released"]))
+                if (t["id"], P.unit_key(u)) not in have]
+        r = C.score_all(d / "scores_goal.jsonl", rest, _key, rec, stop, f"{model} fresh goal lines")
+        C.append_jsonl(d / "timing.jsonl", [{**r, "phase": "goal", "gpu": gpu}])
+        if not r["complete"]:
+            return 3
+        C.write_atomic(d / "DONE.json", {"evaluated": True, "commit": g["commit"], "studies": c["released"],
+                                         "neutral_sha256": C.sha256_file(np_),
+                                         "goal_sha256": C.sha256_file(d / "scores_goal.jsonl")})
+    finally:
+        sc.close()
+    return 0
+
+
+def line_split(items: list[dict], rows: list[dict], b: int = C.B) -> dict:
+    """Descriptive, added to PA-SB's analysis: on history-only items (k1 to k8), registered (pair rule) and not, the
+    aligned and the swapped line each against the neutral line, on the nat, probability and decision scales (the share
+    of items whose predicted answer the line changes)."""
+    from wf.research.sb import analysis as A
+
+    D = A.Data(items, rows)
+    bt = C.Boot([str(w) for w in D.w], b)
+    al, sw, ne = D.get("O|aligned"), D.get("O|swapped"), D.get("O|neutral")
+    k = np.isin(D.cond, [c for c, _ in A.KS])
+    reg = D.rules["pair"]
+    out = {}
+    for nm, m0 in (("registered_failures", ~D.succ & reg), ("unregistered_failures", ~D.succ & ~reg & D.readable),
+                   ("all_failures", ~D.succ), ("registered_successes", D.succ & reg), ("all_successes", D.succ)):
+        m = k & m0
+        e = {"n": int(m.sum())}
+        for cn, x, y in (("aligned_minus_neutral", al, ne), ("swapped_minus_neutral", sw, ne),
+                         ("aligned_minus_swapped", al, sw)):
+            for scale, v in (("nats", x - y), ("probability", A.sigmoid(x) - A.sigmoid(y)),
+                             ("decisions_changed", np.where(np.isfinite(x - y), (x > 0) != (y > 0), np.nan))):
+                s = C.summ(*bt.mean(np.where(m, v, np.nan)))
+                e[f"{cn}|{scale}"] = {"estimate": s["estimate"], "ci95": s["ci95"]}
+        out[nm] = e
+    return out
+
+
+def analyse(root: Path, fmt_root: Path, models=MODELS, b: int | None = None) -> dict:
+    """PA-SB's frozen `analyse_model` per evaluated model (reading of record), the same on the float32 readout
+    (sensitivity), the line split, and every gate. Runs once; a model without a terminal state is reported as such."""
+    from wf.research.sb import analysis as A
+
+    od = root / "analysis"
+    if (od / "metrics.json").exists():
+        raise SystemExit("the analysis runs once: metrics.json exists")
+    b = b or A.B
+    out = {"study": "QF SB-FMT and SB-X", "commit": C.git_state()["commit"],
+           "predictions_sha256": {s: C.predictions(s)["sha256"] for s in ("SB-FMT", "SB-X")}, "models": {}}
+    ip = root / "items" / "items_eval.sha256"
+    items = load_items(root, "eval", None) if ip.exists() else []
+    for m in models:
+        r = {"decision": C.read_json(fmt_root / "gates" / f"decision_{m}.json"),
+             "practice_gates": {f: C.read_json(fmt_root / "gates" / f"practice_{m}_{f}.json") for f in FORMATS},
+             "repro": C.read_json(fmt_root / "gates" / f"repro_{m}.json"),
+             "confirm": C.read_json(root / "gates" / f"confirm_{m}.json")}
+        out["models"][m] = r
+        if not r["decision"]:
+            r["status"] = "incomplete: no format decision"
+            continue
+        if not r["decision"]["chosen"]:
+            r["status"] = "not assessable: no format passed PA-SB's outcome gate on the practice worlds"
+            continue
+        d = root / "eval" / m
+        done = C.read_json(d / "DONE.json")
+        if not done:
+            r["status"] = "incomplete: fresh-world scoring unfinished"
+            continue
+        if not done["evaluated"]:
+            r["status"] = "not assessable: the practice pass was not confirmed on the fresh worlds"
+            continue
+        bad = [x for x, ok in (("neutral scores", C.sha256_file(d / "scores_neutral.jsonl") == done["neutral_sha256"]),
+                               ("goal scores", C.sha256_file(d / "scores_goal.jsonl") == done["goal_sha256"]),
+                               ("commit", done["commit"] == r["confirm"].get("commit") == r["decision"]["commit"]))
+               if not ok]
+        if bad:
+            r["status"] = f"refused: {', '.join(bad)} changed after scoring"
+            continue
+        rows = C.read_jsonl(d / "scores_neutral.jsonl") + C.read_jsonl(d / "scores_goal.jsonl")
+        studies = tuple(done["studies"])
+        r["status"] = "analysed"
+        r["fmt"] = r["decision"]["chosen"]
+        r["pa_sb_analysis"] = A.analyse_model(items, rows, studies, b)
+        f32 = A.analyse_model(items, as32(rows), studies, b)
+        r["float32_sensitivity"] = {"readings": f32["readings"],
+                                    "labels_agree": {t: f32["readings"][t]["label"] == v["label"]
+                                                     for t, v in r["pa_sb_analysis"]["readings"].items()}}
+        r["rounding"] = noise(rows)
+        r["line_split"] = line_split(items, rows)
+    write_report(od, out)
+    return out
+
+
+def write_report(od: Path, out: dict) -> None:
+    L = ["# SB-FMT and SB-X: automatic report", "",
+         "Per model, never pooled. PA-SB's own reading of these models (gate failed in its format) stands unchanged.", ""]
+    for m, r in out["models"].items():
+        L += [f"## {m}", "", f"Status: {r['status']}", ""]
+        o = (r["decision"].get("pa_sb_original_gate") or {})
+        L.append(f"- PA-SB's format (chat, 3 examples): stated outcome AUC {stated_auc(o):.3f}, outcome gate "
+                 f"{o.get('pass_s1')}")
+        for f, g in r["practice_gates"].items():
+            L.append(f"- {f}: stated outcome AUC {stated_auc(g):.3f}, outcome gate {g.get('pass_s1')}, belief gate "
+                     f"{g.get('pass_s2')}")
+        L.append(f"- chosen format: {r['decision'].get('chosen')}")
+        if r["confirm"]:
+            L.append(f"- fresh worlds, neutral line: stated outcome AUC {stated_auc(r['confirm']):.3f}, released "
+                     f"{r['confirm'].get('released')}")
+        for t, v in (r.get("pa_sb_analysis") or {}).get("readings", {}).items():
+            ci = v.get("ci95")
+            L.append(f"- {t}: {v['label']}" + (f" (estimate {v['estimate']:.3f}, 95% {ci[0]:.3f} to {ci[1]:.3f})"
+                                               if ci and v.get("estimate") is not None else "")
+                     + f"; float32 label agrees: {r['float32_sensitivity']['labels_agree'][t]}")
+        for nm, e in (r.get("line_split") or {}).items():
+            a, s = e["aligned_minus_neutral|nats"], e["swapped_minus_neutral|nats"]
+            if a["estimate"] is not None:
+                L.append(f"- {nm} (n {e['n']}): aligned minus neutral {a['estimate']:.3f} nats, swapped minus neutral "
+                         f"{s['estimate']:.3f} nats")
+        L.append("")
+    od.mkdir(parents=True, exist_ok=True)
+    (od / "report.md").write_text("\n".join(L) + "\n")
+    C.write_atomic(od / "metrics.json", _plain(out))
+    (od / "SHA256SUMS").write_text("".join(f"{C.sha256_file(od / n)}  {n}\n" for n in ("metrics.json", "report.md")))
+
+
+def _plain(x):
+    """NumPy values to plain Python (a NumPy boolean is not JSON-serializable)."""
+    if isinstance(x, dict):
+        return {str(k): _plain(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_plain(v) for v in x]
+    if isinstance(x, np.ndarray):
+        return [_plain(v) for v in x.tolist()]
+    if isinstance(x, np.generic):
+        return x.item()
+    return x
+
+
+def smoke_readout(root: Path, models=MODELS) -> dict:
+    """Contrast-blind: completeness, answer mass and seconds per unit; the neutral line is the only line scored."""
+    out = {}
+    for m in models:
+        for f in FORMATS:
+            d = root / "smoke" / m / f
+            rows, tim = C.read_jsonl(d / "scores.jsonl"), C.read_jsonl(d / "timing.jsonl")
+            n, s = sum(x["n_scored"] for x in tim), sum(x["seconds"] for x in tim)
+            out[f"{m}|{f}"] = {"done": bool(C.read_json(d / "DONE.json").get("scored")), "n": len(rows),
+                               "all_finite": all(math.isfinite(r["L"]) for r in rows),
+                               "median_mass": float(np.median([r["mass"] for r in rows])) if rows else None,
+                               "s_per_unit": s / n if n else None, "gpu": tim[-1]["gpu"] if tim else None,
+                               "repro": C.read_json(root / "gates" / f"smoke_repro_{m}.json").get("ok"),
+                               "rounding": noise(rows)}
+    return out
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="wf.research.qf.fmt")
+    ap.add_argument("cmd", choices=("practice", "eval", "analyse", "smoke-readout"))
+    ap.add_argument("--root", required=True)
+    ap.add_argument("--fmt-root", default="")
+    ap.add_argument("--pa", default="/storage/ice1/2/1/gmat3/research/PA")
+    ap.add_argument("--model", default="", choices=("",) + MODELS)
+    ap.add_argument("--limit-worlds", type=int, default=0)
+    ap.add_argument("--stop-epoch", type=float, default=None)
+    a = ap.parse_args(argv)
+    root = Path(a.root)
+    if a.cmd in ("practice", "eval") and not a.model:
+        raise SystemExit("--model is required")
+    if a.cmd == "practice":
+        return run_practice(root, Path(a.pa), a.model, a.limit_worlds, a.stop_epoch)
+    if a.cmd == "eval":
+        return run_eval(root, Path(a.fmt_root), a.model, a.stop_epoch)
+    if a.cmd == "smoke-readout":
+        r = smoke_readout(root)
+        C.write_atomic(root / "gates" / "smoke_readout.json", r)
+        print(json.dumps(r, indent=1))
+        return 0 if all(v["done"] and v["all_finite"] and v["repro"] for v in r.values()) else 5
+    analyse(root, Path(a.fmt_root))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
