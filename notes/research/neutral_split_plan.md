@@ -1,0 +1,144 @@
+# Neutral split, plan (2026-12-15): does the matching task line raise predicted success, or does the mismatched one lower it?
+
+**Status.** Written and committed before any number of this analysis was computed. CPU only, archived scores only, no new model
+score. **Everything here is post hoc and descriptive.** No study's frozen analysis, label or gate is changed, and no split
+below receives a confirmatory label. Prompted models only; fine-tuned models are excluded.
+
+## 1. Question
+
+The project's main contrast on an item is "aligned minus swapped": the model's log-odds that an action succeeds when the task
+line names the action's object, minus the same log-odds when the line names another object. With a neutral line $N$, an aligned
+line $G$ and a swapped line $W$, and $L$ the log-odds of success, the contrast splits exactly:
+
+$$
+L_G - L_W = \underbrace{(L_G - L_N)}_{\text{aligned part}} - \underbrace{(L_W - L_N)}_{\text{swapped part}} .
+$$
+
+The same number can come from a matching line that raises the prediction, from a mismatched line that lowers it, or from two
+lines that both move it in one direction by different amounts. This note asks which, per study, model and kind of outcome.
+
+A neutral line is itself a task line. "Explore the room" may move predictions too, so a part is always "relative to this
+neutral line", never relative to "no influence". Section 3 lists what each neutral line is.
+
+## 2. What had already been seen before this plan
+
+Listed so that no split is presented as a discovery.
+
+| Split | Where it was already reported |
+|---|---|
+| RQ2 items, two-candidate readout, Qwen3-8B and Llama-3.1-8B: both lines above neutral | `notes/rq1_results.md`, `notes/exploratory_results.md` |
+| RQ2 items after reasoning, Qwen3-8B (1,000 items): both lines above neutral, with and without reasoning | `notes/exploratory_results.md` |
+| ALFWorld successes unrelated to the goal: real task against neutral | `notes/exploratory_results.md` (values in its table; only the sentence above it was read for this plan) |
+| Mechanism battery: neutral against swapped, two models | `notes/mechanism2_results.md` |
+| τ-bench: first token and yes/no, both lines, main study and families | `notes/tau_results.md`, `notes/tau_families_results.md` |
+| TextCraft round 1: both lines, Llama and (in probability) Qwen3-8B | `notes/textcraft_results.md` |
+| Stage 1a decision rates under aligned, swapped, neutral and no task line | `notes/decisionsim_results.md` |
+| LS: post hoc table by cue, settled cells, seven models | LS results note |
+| PA-SB: all failures, three models; the registered items by default state (partial look at the JSON while locating it) | PA-SB results note; commit e3b0d06 of the mechanism-ladder worktree |
+
+Aligned-minus-neutral fields also exist in the committed metrics of the size series, families, post-training and yes/no runs; their
+values were not opened. Not seen by the author of this plan: the splits of X1, X2, X2N, W3, F1, F2, E, the C ladder, House-B, the
+families, TextCraft rounds 2 and 3, and τ-auth. The expectation going in, from the list above, is that the make-up differs by
+environment: both lines above neutral in ALFWorld's two-candidate readout, the swapped line below neutral in TextWorld and τ-bench.
+
+## 3. Studies, populations and neutral lines
+
+Aligned and swapped are defined as each study defines them. "Settled" means that the visible history decides the outcome.
+
+| Environment | Study | Neutral line, word for word | Settled failures | Successes | Open cases |
+|---|---|---|---|---|---|
+| ALFWorld | RQ2 items: control run (two-candidate) and yes/no run, two models | "Your task is to: explore the room." | 4,666 | determined successes (292) where all three lines were scored | none |
+| ALFWorld | Size series (six Qwen3 sizes), families waves A and B | same | same 4,666 | aligned and neutral only, so only the aligned part | none |
+| ALFWorld | Reasoning probe | same | 1,000 | none | none |
+| ALFWorld | Battery (three models), E (Qwen3-8B with and without the empty think block, Llama) | same | samples of the 4,666 | none | none |
+| ALFWorld | Post-training pilot and C ladder: released checkpoints in chat, plain and transcript formats | same | 450 | 292 | none |
+| ALFWorld | X1, and X2's ALFWorld stratum | same in X1; X2 uses "explore the house" in both environments | failures and mention-matched failures | matched working twins | none |
+| ALFWorld | Stage 1a verifier candidates | two lines: "explore the room", and no task line at all (the sentence is deleted); two models also with the examples' task lines deleted | yes | yes | none |
+| TextWorld | X2, X2N (four naming conditions), W3 (blocks stating facts), F1, F2, PA-SB | "Your task is to: explore the house." | yes | twins where all lines were scored | none |
+| Synthetic house | LS (seven models), House-B (two models) | "Your task is to: explore the house." In LS the surrounding rules also differ from the goal prompts (no sentence on how the task was drawn), so it is not a matched baseline | yes | yes | yes |
+| Crafting game | TextCraft rounds 1, 2, 3 | a goal line naming no item ("Goal: explore the crafting commands.") | yes | yes | none |
+| Tool use | τ-bench main, families, authorization (and its extension) | "The user wants help with their account." This is itself a request, with no order named | yes | success witnesses | none |
+
+Not used, with the reason: the lexical/semantic study, RQ1's fact arms and the think-block audit (no neutral line with both
+goal lines); Stage 1b, natcons and the harm-causal study (decisions at agent states; the published quantity is not this
+contrast); F3b and belief questions (not predicted success); W2W and all LoRA models (fine-tuned); MIT (unread by agreement);
+FU, X34, PA67, PAR, RO and CL (not committed as results). If a study's files turn out to lack one of the lines, it is moved to this list
+with the reason.
+
+**PA-SB's registered items** are split by the mechanism-ladder study (by default state). That result is cited, not recomputed.
+
+## 4. Quantities
+
+Per study, model, readout and outcome class, on items with all three lines scored:
+
+1. The **aligned part**, the **swapped part** and the **contrast**, in nats, on the probability scale (the difference in the
+   logistic of $L$), and standardised.
+2. Standardised in two ways: the mean over the standard deviation of the paired differences ($d_z$, the December studies'
+   scale), and the mean over the standard deviation of the neutral-line log-odds in the same cell. The second has one
+   denominator for both parts, so its parts add up.
+3. The **position of neutral**: the mean of the two goal lines minus neutral,
+
+$$
+M = \tfrac12 (L_G + L_W) - L_N .
+$$
+
+   If the contrast is positive, $M > 0$ says that neutral lies nearer to the swapped line (the aligned part is the larger), and
+   $M < 0$ that it lies nearer to the aligned line. This replaces a ratio of parts, which is unstable.
+4. Medians of the two parts, and the mean probability under each line.
+
+**Intervals.** Percentile 95% intervals from a bootstrap over the study's own cluster (game in ALFWorld, world in TextWorld, item in LS,
+object pair in House-B, goal pair in TextCraft, user in τ-bench), 2,000 resamples, seed 20261215, the same resampled clusters for
+all quantities of a cell. A cell with fewer than 20 clusters gets no reading.
+
+**Readouts.** Each study's primary readout is in the main tables. Other stored readouts go to the metrics file.
+
+**No pooling.** No quantity is averaged across models. Nats are not compared across models; signs and labels are.
+
+## 5. Reproduction gate
+
+Before a study is split, its published aligned-minus-swapped estimates for every model and readout used are recomputed from the
+same files and compared with the committed metrics. The rule: agreement to 0.005 nats (or to the last printed digit if only a
+printed number exists). **A model-readout that fails is not split and is reported as failed.**
+
+## 6. Labels for a cell (fixed now)
+
+From the two 95% intervals, separately on the nats and on the probability scale:
+
+| Aligned part | Swapped part | Label | What it would mean |
+|---|---|---|---|
+| above 0 | below 0 | **both sides** | The matching line raises the prediction and the mismatched line lowers it. $M$ says which is larger |
+| above 0 | includes 0 | **aligned raises** | Naming the action's object raises the prediction over a neutral line |
+| includes 0 | below 0 | **swapped lowers** | The contrast is a penalty for a task that does not match the action |
+| above 0 | above 0 | **both above** | Any concrete task raises the prediction; the matching one more (or less) |
+| below 0 | below 0 | **both below** | Any concrete task lowers the prediction; the matching one less (or more) |
+| includes 0 | includes 0 | **neither shown** | Not determined |
+| other | other | named as it is | For example "aligned lowers" |
+
+What the patterns would imply about explanations, none of which this analysis can confirm:
+
+- *Aligned raises or both above on failures:* consistent with the goal being read as evidence that the action works.
+- *Swapped lowers on failures and on successes alike:* consistent with the model judging whether the action serves the task, so
+  that the contrast on settled failures contains a mismatch penalty and does not show raised belief in a failing action.
+- *Different labels for failures and successes in one model:* one verbal description does not cover both.
+- *Labels that change with the neutral line (Stage 1a) or the prompt format (E, post-training):* the split is a property of the baseline
+  or the format, and no sentence may state it without naming them.
+
+## 7. Limits handled in advance
+
+- **Empty think block.** Qwen3 chat prompts with thinking off carry an empty think block, which roughly doubles Qwen3-8B's
+  contrast in nats. Every Qwen3 row is marked with its format. E and the post-training pilot scored the same items with and without it; the
+  split is reported for both.
+- **Saturation.** Near probability 0 or 1 a part can be large in nats and almost nothing in probability, and the side with more room looks
+  larger. For each cell the share of items with a neutral probability under 0.01 or above 0.99 is reported, and a cell is
+  flagged "saturated" when that share is at least one half. In a flagged cell the probability label is reported but the comparison of the two sides is
+  not read. Averages of probabilities are dominated by unsaturated items, so nats and probability may have
+  opposite signs; both are printed.
+- **Neutral lines that mention a task.** See section 3. Conclusions are worded relative to the named line.
+- **Competence.** Where a study gated a model, the gate's result is carried into the table; gated-out models are shown as description only.
+- **Repeated items.** RQ2's failures feed several rows. These are repeated measurements of one item set, not replications.
+- **Multiplicity.** Many cells are labelled with unadjusted intervals. Counts of labels are descriptive.
+
+## 8. Outputs
+
+`notes/research/neutral_split_results.md` (one table per environment), `notes/research/neutral_split_analysis/` with the metrics
+JSON, the input files' SHA-256 values and `SHA256SUMS`, and the script `scripts/research/neutral_split.py`.
