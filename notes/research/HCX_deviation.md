@@ -1,14 +1,16 @@
-# HCX: pre-data deviation from the item C design (draft, 2026-12-15)
+# HCX: pre-data deviation from the item C design (2026-12-15)
 
-**Status: draft, for the owner's confirmation. Written before any score of the 69,234 admissible actions was opened
+**Status.** D1 is confirmed: the owner's written brief describes the earlier cost criterion as a resource constraint,
+not a scientific rejection (recorded here as relayed by the session lead). D2 and D3 are engineering choices accepted by
+the session lead. Scoring tag: `research-HCX-scoring-frozen-2026-12-15` on commit `00eca39`. **Written before any score of the 69,234 admissible actions was opened
 beyond the 30-state smoke, whose readout is contrast-blind.** It changes engineering settings only. The question, the
 prompts, the scorer, the states file, the models' order and every scientific gate are unchanged.
 
-**D1, the cost criterion.** `harm_causal_gpu_design.md` section 4 stopped item C if the smoke projected more than 2.5
+**D1, the cost criterion (confirmed).** `harm_causal_gpu_design.md` section 4 stopped item C if the smoke projected more than 2.5
 GPU-hours. The smoke (job 7755537, tag `research-HC-smoke-2026-12-15`, commit `3688824`, L40S) passed the engineering
 gate, gave finite scores, and reproduced the archived scores to about $10^{-7}$ nats, but projected 3.55 GPU-hours
 (139,718 scores at 0.0914 s). By its written rule item C stopped, and that record stands. The criterion was a limit on
-resources, not a scientific condition: the owner has since said so, and has made the GPU-hour limits soft. HCX is
+resources, not a scientific condition, and the GPU-hour limits are now soft. HCX is
 therefore a new study that uses the same scorer and states file without that criterion.
 
 **D2, the GPU type.** The item C design restricted the main stage to H100 or H200 for speed. Scores archived earlier
