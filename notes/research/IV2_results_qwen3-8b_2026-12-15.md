@@ -470,3 +470,11 @@ were recomputed independently in `posthoc.py` before use and agree.
 | 15 (minor) script documentation | Fixed |
 
 The revised text has not been reviewed again.
+
+## Update (2026-12-15, after this note was written): the Llama-3.1-8B run was stopped
+
+The Llama-3.1-8B jobs (7758717 and its analysis 7758718) were cancelled about three minutes after the GPU job started.
+Design section 9 allows the expanded plan only if the minimal plan's gates pass and the owner approves. Neither held: six
+of the eleven Qwen3-8B tests failed a frozen gate, and no approval had been given. The coordinator had submitted the run
+in error. No Llama-3.1-8B result exists and none was read. If the owner later waives the condition, the waiver is to be
+recorded here and in the design before the run resumes.
