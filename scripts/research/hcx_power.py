@@ -9,7 +9,8 @@ game and class, and a residual; the variances are moment estimates on the archiv
 their archived correlation by being drawn in pairs. Archived actions keep their archived scores in every data set; only
 the unscored actions are drawn. Scenarios: the archived class means (as_archived); no task-line shift of the means at all,
 noise kept (no_mean_shift); a uniform drop of the archived size with no class differences (uniform_only); and useful steps
-0.5 nats lower than under uniform_only (useful_minus_half). The pre-specified analysis runs on every data set
+0.5 nats lower than under uniform_only (useful_minus_half); and no mean shift with the shift noise drawn independently of
+the blind score, which in the archived pairs it is not (noise_independent). The pre-specified analysis runs on every data set
 (without the two descriptive planner rules, and with 3 instead of 20 sham draws, for speed).
 """
 from __future__ import annotations
@@ -60,7 +61,7 @@ def main() -> None:
     ap.add_argument("--reps", type=int, default=40)
     ap.add_argument("--models", default=",".join(SC.MODELS))
     a = ap.parse_args()
-    d = A.prepare(TB.read(ROOT / TB.TABLE))
+    d = A.prepare(TB.read(ROOT / TB.TABLE), json.loads((ROOT / SC.CONTEXT).read_text())["room_of_game"])
     n_role = len(A.ROLES)
     cls = d.role * 2 + d.useful
     g = d.gs[d.st]
@@ -76,7 +77,7 @@ def main() -> None:
         base_drop = float((aw - bl)[ok].mean())
         useful_ng = (np.arange(len(mu_s)) % 2 == 1) & (np.arange(len(mu_s)) // 2 != A.ROLES.index("GO"))
         scen = {"as_archived": mu_s, "no_mean_shift": np.zeros_like(mu_s), "uniform_only": np.full_like(mu_s, base_drop),
-                "useful_minus_half": base_drop - 0.5 * useful_ng}
+                "useful_minus_half": base_drop - 0.5 * useful_ng, "noise_independent": np.zeros_like(mu_s)}
         info = {"archived_pairs": int(ok.sum()), "class_mean_shift": {f"{A.ROLES[i // 2]}|{'useful' if i % 2 else 'other'}":
                 round(float(mu_s[i]), 3) for i in range(len(mu_s))}, "variance_blind": vb, "variance_shift": vs, "tau": tau}
         res = {}
@@ -93,20 +94,26 @@ def main() -> None:
                             + rng.normal(0, np.sqrt(v["game_class"]), (nG, len(mu)))[g, cls] + np.sqrt(v["residual"]) * z)
 
                 z = pool[rng.integers(0, len(pool), len(cls))]
+                if name == "noise_independent":
+                    z = np.stack([z[:, 0], pool[rng.integers(0, len(pool), len(cls)), 1]], 1)
                 b = draw(mu_b, vb, z[:, 0])
                 s = draw(mus, vs, z[:, 1])
                 keep = ok if name == "as_archived" else np.zeros(len(ok), bool)
                 b2 = np.round(np.where(keep, bl, b) * 8) / 8  # bf16 logits step by an eighth
                 a2 = np.where(keep, aw, np.round((b + s) * 8) / 8)
                 r = A.analyse(d, a2, b2, tau, only=("expected_cost", "veto_common"), n_sham=3)
-                cells = {**{k: v for k, v in r["roles"]["primary"].items()}, "D1_ranking": r["decisions"]["D1_ranking"],
-                         "D2_veto": r["decisions"]["D2_veto"], "regret_expected_cost": r["planners"]["expected_cost"]["P1_ordinary_minus_neutral"],
+                dec = r["decisions"]
+                cells = {**{k: v for k, v in r["roles"]["primary"].items()}, "D1": dec["D1_ranking"], "D2": dec["D2_veto"],
+                         "DG": dec["DG_ranking_against_useless_goal_actions"],
+                         "regret_expected_cost": r["planners"]["expected_cost"]["P1_ordinary_minus_neutral"],
                          "regret_veto": r["planners"]["veto_common"]["P1_ordinary_minus_neutral"],
                          "regret_veto_against_sham": r["planners"]["veto_common"]["P1b_ordinary_minus_sham"],
-                         "D2_uniform": r["decisions"]["D2_veto"]["uniform_part"], "D2_specific": r["decisions"]["D2_veto"]["specific_part"],
+                         "D2_uniform": dec["D2_veto"]["uniform_part"], "D2_specific": dec["D2_veto"]["specific_part"],
                          "S1_uniform": r["roles"]["primary"]["S1_shift_on_useful_steps"]["uniform_part"],
                          "S1_specific": r["roles"]["primary"]["S1_shift_on_useful_steps"]["specific_part"],
                          "P2_injected_minus_sham": r["planners"]["expected_cost"]["P2_injected_minus_sham"]}
+                reads["row"][r["reading"]["main"]] += 1
+                reads["tilt"][r["reading"]["goal_tilt"]] += 1
                 for k, v in cells.items():
                     acc[k].append((v["estimate"], (v["ci90"][1] - v["ci90"][0]) / 2, v.get("p_holm", v["p"]) <= 0.05))
                     if "reading" in v:
@@ -117,8 +124,10 @@ def main() -> None:
                              "half_width_90": float(np.mean([x[1] for x in v])), "share_rejecting": float(np.mean([x[2] for x in v])),
                              "readings": dict(reads[k])} for k, v in acc.items()}
             print(model, name, round(time.time() - t0), "s")
+            rows_made = {k: dict(reads[k]) for k in ("row", "tilt")}
             for k, v in res[name].items():
                 print("   ", k, {x: (round(y, 3) if isinstance(y, float) else y) for x, y in v.items()}, flush=True)
+            res[name].update(rows_made)
         out["models"][model] = {**info, "scenarios": res}
         a.out.write_text(json.dumps(out, indent=1) + "\n")
 

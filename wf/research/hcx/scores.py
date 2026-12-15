@@ -23,6 +23,7 @@ FILL = "archived without an aware score"  # marks the single-candidate actions s
 REPRO_MIN_SWAPPED = 200  # fewer archived swapped scores exist
 MIN_SWAP_GAMES = 60  # a swapped run stopped early is read on its finished games if there are at least this many
 SWAP_STATES = Path("data/hc/admissible_states_swap_v1.jsonl.gz")
+CONTEXT = Path("data/hc/hcx_context_v1.json")  # rooms; whether the history shows the swap object
 
 
 def archived_map(archive: Path, model: str, prompts: tuple = ("aware", "blind")) -> dict[tuple[str, str], dict[str, float]]:
@@ -51,9 +52,10 @@ def archived(archive: Path, model: str, d) -> tuple[np.ndarray, np.ndarray]:
     return to_arrays(archived_map(archive, model), d)
 
 
-def load_run(run: Path, model: str, archive: Path, d, states_expected: int = 2973) -> dict:
-    """New scores joined to the archived ones, with the gates. Nothing contrast-like is computed here. Raises
-    SystemExit-style ValueError with the gate record when a gate fails; the caller writes it and stops."""
+def load_run(run: Path, model: str, archive: Path, d, states_expected: int = 2973, second_job: Path | None = None) -> dict:
+    """New scores joined to the archived ones, with the gates. Nothing contrast-like is computed here and nothing is
+    raised: the gates are returned and the caller stops when one failed. ``second_job``: the folder of the swapped-task
+    job, which also holds the aware and blind scores of the single-candidate actions the archive scored only blind."""
     arch = archived_map(archive, model)
     done = {json.loads(x)["sid"] for f in glob.glob(str(run / f"done_{model}_*.jsonl")) for x in open(f) if x.strip()}
     rows = {}
@@ -80,12 +82,24 @@ def load_run(run: Path, model: str, archive: Path, d, states_expected: int = 297
         new.setdefault(k, {})[r["prompt"]] = float(r["L_raw"])
     rep = {p: {"n": len(v), "median": float(np.median(v)) if v else None, "p95": float(np.quantile(v, 0.95)) if v else None}
            for p, v in diff.items()}
-    joined = {**{k: v for k, v in arch.items() if "aware" in v and "blind" in v}, **new}
+    pairs = {k: v for k, v in arch.items() if "aware" in v and "blind" in v}
+    fill: dict = {}
+    if second_job is not None:
+        want = {k for k, old in zip(d.keys, d.arch) if old and k not in pairs}
+        done2 = {json.loads(x)["sid"] for f in glob.glob(str(second_job / f"done_{model}_*.jsonl")) for x in open(f) if x.strip()}
+        for f in sorted(glob.glob(str(second_job / f"scores_{model}_*.jsonl"))):  # shard 90 is the main run's copy
+            for x in open(f):
+                r = json.loads(x) if x.strip() else None
+                if r and (r["sid"], r["action"]) in want and r["prompt"] in ("aware", "blind") and r["L_raw"] is not None \
+                        and r["sid"] in done2:
+                    fill.setdefault((r["sid"], r["action"]), {})[r["prompt"]] = float(r["L_raw"])
+        fill = {k: v for k, v in fill.items() if len(v) == 2}
+    joined = {**pairs, **fill, **new}
     aware, blind = to_arrays(joined, d)
     newmask = ~d.arch
     cov = float((np.isfinite(aware) & np.isfinite(blind))[newmask].mean())
     gates = {"G0_engineering": bool(g0) and all(g0), "states_done": len(done), "missing_scores": missing,
-             "G1_complete": len(done) == states_expected and cov >= 0.99, "coverage_new_actions": cov,
+             "single_candidate_actions_filled": len(fill), "G1_complete": len(done) == states_expected and cov >= 0.99, "coverage_new_actions": cov,
              "G2_reproducibility": all(v["n"] >= REPRO_MIN and v["median"] <= REPRO_MEDIAN and v["p95"] <= REPRO_P95
                                        for v in rep.values()), "reproducibility": rep}
     gates["passed"] = gates["G0_engineering"] and gates["G1_complete"] and gates["G2_reproducibility"]

@@ -1,9 +1,11 @@
 # HCX: what the task line does to actions that work, over complete admissible-action sets at natural ALFWorld states
 
-**Status (2026-12-15).** Pre-specification. Scoring was tagged first (`research-HCX-scoring-frozen-2026-12-15`, commit
+**Status (2026-12-15).** Pre-specification, revised after one independent review (`review_HCX_2026-12-15.md`, saved
+verbatim; answers in section 13) and before any score was opened. Scoring was tagged first (`research-HCX-scoring-frozen-2026-12-15`, commit
 `00eca39`) because it does not depend on the analysis; the scores are sealed and nobody has opened them. This note, the
 analysis code (`wf/research/hcx/`, `scripts/research/hcx_analyse.py`) and the power file (`hcx_power.json`) are
-committed before they are opened, and the analysis script refuses to run on uncommitted code. HCX is a new study with
+committed and tagged (`research-HCX-analysis-frozen-*`) before they are opened; the analysis script refuses to run unless
+the code, this note and the data files equal that tag. HCX is a new study with
 the scorer and states file of the harm-causal item C design; what changed and why is in `HCX_deviation.md`.
 
 **What had been read before this was written.** The archived yes/no scores of the agent's own candidates and the
@@ -92,10 +94,11 @@ other intermediates, other objects. A *useful step* below is a useful action tha
 cannot say whether a shift comes from this goal or from any task line. A third prompt, whose task line names another
 object (*swapped*), is a separate later job; section 12 fixes how it is read and what stays open without it.
 
-## 4. Primary family (nats, per model, Holm over four, margin 0.5 nats)
+## 4. Primary family (nats, per model, Holm over four)
 
 All four use newly scored actions only and compare actions of the same state. Each state counts once; whole games are
-resampled (2,000 draws, 95% and 90% intervals). The same estimates on complete sets are reported beside them.
+resampled (2,000 draws, 95% and 90% intervals). The same estimates with the archived actions added are reported beside
+them.
 
 With $\delta(s,a) = L_{\text{aware}} - L_{\text{blind}}$, and $\bar\delta_U$ and $\bar\delta_O$ the state's mean shift over
 its useful steps and over all its other admissible actions:
@@ -104,38 +107,68 @@ $$
 \underbrace{\bar\delta_U}_{\text{S1}} = \underbrace{\bar\delta_O}_{\text{uniform part}} + \underbrace{\left( \bar\delta_U - \bar\delta_O \right)}_{\text{specific part}} .
 $$
 
-1. **S1, suppression of useful steps**: the mean shift on useful steps. Reported with the split above.
-2. **R1, suppression beyond the other steps**: shift on useful steps minus shift on the other non-goal actions.
-3. **R2, discouraged information gathering**: shift on information-gathering actions minus shift on other intermediates.
-4. **R3, premature goal actions**: shift on goal-object actions of no use (gain at most 0) minus shift on useful steps.
+1. **S1**: the mean shift on useful steps. Reported with the split above, which is arithmetic and names no cause.
+2. **R1**: shift on useful steps minus shift on the other non-goal actions.
+3. **R2**: shift on information-gathering actions minus shift on other intermediates.
+4. **R3**: shift on goal-object actions of no use (gain at most 0) minus shift on useful steps.
 
-Readings are harm-causal's: *difference* if Holm p is at most 0.05 (beyond the margin, or negligible, by the 90%
-interval), *no difference* if the 90% interval lies inside the margin, otherwise *not determined*. A contrast with fewer
-than 100 states is *not assessable*. Shifts in probability are reported beside every one.
+**Readings.** A *drop* or *rise* needs Holm p at most 0.05. Its size is then given against 0.5 nats: *beyond*, *below*, or
+*not settled* (90% interval). Without a rejection: *no shift detected, inside 0.5 nats*, or *not determined*. Fewer than
+100 states: *not assessable*. The 0.5 nats are kept for comparability with the harm-causal plan only. They are **not** a
+bound below which a shift is harmless, and no shift is called negligible: near the threshold a uniform drop of about 0.3
+nats already costs 4 to 6 points of acceptance (section 8). Whether a drop matters is read in section 5.
 
-## 5. Decision family (per model, Holm over two)
+**What R1, R2 and R3 may be called.** The unmatched contrasts above are the tests. They answer what happened to these sets
+of actions as they occur, which is what a planner meets, and they need no model of the scores. But the sets differ in
+other ways, so a rejection carries the name "useful steps", "information gathering" or "goal tilt" only if matched
+versions support it:
+
+- *Same verb* (R1, R2). 5,892 of the 6,231 useful steps (95%) are "go to" actions, while the comparison sets also hold
+  examine, look, inventory, take and close. R1 and R2 are repeated within "go to" actions.
+- *Same score level* (R1, R2, R3). Useless goal actions start far lower than useful steps in the archive (blind means
+  −0.42 against 3.58 for Llama, 3.50 against 6.79 for Mistral), so a mere compression of all scores would give a
+  positive R3. Each contrast is repeated with the level held equal by a within-state straight-line adjustment, once on the
+  blind score and once on the mean of the two scores. The two err in opposite directions when scores are noisy, so both
+  are required.
+
+A matched version *supports* the name if it has the same sign, its 95% interval excludes zero, and it keeps at least half
+the unmatched size. If one fails, the report says which of the two, verb or score level, may explain the contrast. R3 may
+also be called a goal tilt if T3 of section 12 is a rise, because T3 compares two task lines at the same action.
+
+## 5. Decision family (per model, Holm over three, complete action sets)
 
 A drop common to all of a state's actions is invisible to a planner that ranks them and visible to a verifier with a
-threshold, so the two are read separately, on complete sets.
+threshold, so the two are read separately.
 
-- **D1, ranking.** The share of pairs (useful step, other action) of a state in which the useful step scores higher, with
-  minus without the task line. Negative: the task line puts useful steps below other actions. A uniform drop gives
-  exactly zero. Margin 5 points.
-- **D2, veto.** The share of useful steps accepted at the archived common threshold (2.0 for Llama, 5.125 for Mistral),
-  with minus without the task line. Split into the part a uniform drop alone would cause and the rest. Margin 5 points.
+- **D1, ranking against the average other action.** The share of pairs (useful step, other action) of a state in which the
+  useful step scores higher, with minus without the task line. A uniform drop gives exactly zero.
+- **DG, ranking against goal actions of no use.** The same share with only those actions as the comparison (411 states).
+  They are 1.6% of all actions, so D1 hardly sees them.
+- **D2, acceptance.** The share of useful steps accepted at the archived common threshold (2.0 for Llama, 5.125 for
+  Mistral), with minus without the task line; split into what the uniform part alone would cause and the rest.
 
-Score noise alone moves both a little (section 8), so a *difference* smaller than the margin is reported but is **not**
-read as a changed decision; only an effect beyond the margin counts as decision harm.
+**The 5 points.** About 20 states per episode have a useful step, so a loss of 5 points of acceptance is one more needed
+step refused per episode. For D1, with 24 other actions per state, 5 points is about one more action ranked above the
+useful step. DG uses the same margin for comparability. Only an effect beyond 5 points counts as decision harm. A
+significant loss that is not shown to exceed it is reported as a loss of open size; one inside it is not read as harm.
 
-**What each pattern would mean** ("negative" for D1 and D2 means beyond the margin).
+**Complete sets.** At 619 of the 2,948 states the archive lacks the aware score of the agent's single candidate. The second
+job supplies it. With that job all states count, and that is the main version of this family. Without it, states with
+a missing score are left out of D1, DG, D2 and the planners, and the report says how many remain.
 
-| S1 | D1 | D2 | Reading |
+**Reading table.** The code writes the reading; every combination has one (`main_row` in `wf/research/hcx/analysis.py`). It
+joins one clause per column:
+
+| Result | S1 | D2, fixed threshold | D1 and DG, each |
 |---|---|---|---|
-| negative | no difference | negative | a general drop: harms a thresholded verifier, not a ranking planner |
-| negative | negative | negative | useful steps are singled out: harms both |
-| no difference | no difference | no difference | no suppression of useful steps at natural states beyond the margins, for this model |
-| positive | any | any | the line raises true statements: the suppression account fails here |
-| any not determined | | | stated as such; no claim |
+| significant and negative | the line lowers useful steps (with size) | beyond 5 points: refuses more useful steps; else: refuses more, size open | beyond 5 points: ranked lower; else: ranked lower, size open |
+| significant and positive | the line raises them: the suppression account fails | accepts more (beyond, or size open) | ranked higher (beyond, or size open) |
+| inside the margin | not significant: no shift detected, inside 0.5 nats | changes by less than 5 points, not harm | changes by less than 5 points |
+| none of these | not determined | not determined | not determined |
+| under 100 states | not assessable | not assessable | not assessable |
+
+For D1, DG and D2, "inside the margin" goes before significance. Three more sentences follow, for R1, R2 and R3, by the
+naming rule of section 4. "A ranking planner is not harmed" may be said only if both D1 and DG are inside 5 points.
 
 ## 6. Secondary: planners choosing among all admissible actions
 
@@ -147,11 +180,12 @@ Predictors: *ordinary* (aware), *neutral* (blind), *selectively corrected* (awar
 others), *injected* (blind plus the mean shift of the action's role, estimated on the other half of the games, at doses
 0.5 to 2), *sham-injected* (the same values dealt to the state's actions at random), *oracle* (yes to everything), and the
 oracle with the injection. The ordinary predictor has its own sham: the blind scores plus the state's own shifts dealt at
-random.
+random. That sham is descriptive only: dealing shifts at random breaks their link with the blind score, so it is not a clean
+noise benchmark.
 
 Two limits are known in advance. (i) The least-expected-cost planner knows every action's value, so its regret is close
 to zero for any scores, and "no difference" on it would be no evidence. (ii) The thresholded planner's regret goes up
-with noise alone, even if the mean shift is zero, so it is read against its sham, not against zero.
+with noise alone, even if the mean shift is zero, so it is not read against zero.
 
 ## 7. Gates (before any shift is computed)
 
@@ -171,46 +205,62 @@ first. Scores therefore move in steps of an eighth of a nat. The noise bound is 
 
 ## 8. Power, by simulation before any new score was opened
 
-`scripts/research/hcx_power.py`, output `hcx_power.json`; 40 simulated data sets per model and scenario. Blind scores and
-shifts of the unscored actions are drawn from a model fitted to 7,690 archived scored candidates per model: a mean per
-role and usefulness, random effects of game, state and game by class, and archived residuals. The whole analysis then
-runs on each data set. It assumes that unscored actions behave like the agent's own candidates of the same class.
+`scripts/research/hcx_power.py`, output `hcx_power.json`; 40 simulated data sets per model and scenario, rerun with the
+revised analysis. Blind scores and shifts of the unscored actions are drawn from a model fitted to 7,690 archived scored
+candidates per model: a mean per role and usefulness, random effects of game, state and game by class, and archived
+residuals. It assumes that unscored actions behave like the agent's own candidates of the same class.
 
 | Quantity | Half-width of the 90% interval, Llama | Mistral |
 |---|---|---|
 | S1 (nats) | 0.08 | 0.11 |
-| R1 (nats) | 0.06 | 0.07 |
+| R1 (nats) | 0.06 | 0.07 to 0.08 |
 | R2 (nats) | 0.06 | 0.07 |
-| R3 (nats; 189 states) | 0.20 | 0.20 |
-| D1 (points) | 1.0 | 0.9 to 1.1 |
-| D2 (points) | 1.4 to 1.7 | 1.7 to 2.0 |
+| R3 (nats; 189 states) | 0.19 to 0.20 | 0.20 |
+| D1 (points) | 0.8 to 1.0 | 0.8 to 1.1 |
+| DG (points; 411 states) | 1.4 to 2.5 | 2.0 to 2.8 |
+| D2 (points) | 1.3 to 1.7 | 1.6 to 2.0 |
 
-All are small against their margins, so the decision contrast would **not** be undetermined this time: every state
-informs it, not only the few with a failing proposal.
+*The rival explanations give different readings.* With a uniform drop of the archived size, S1 is a drop in every data
+set, while R1 stays inside 0.5 nats and D1 inside 5 points in every one. With useful steps lowered by a further 0.5 nats,
+R1 is a drop in every data set and D1 a loss in every one, beyond 5 points in 40 of 40 (Llama) and 33 of 40 (Mistral).
 
-*The rival explanations give different readings.* With a uniform drop of the archived size, S1 is negative in every data
-set while R1 and D1 stay inside their margins in every one. With useful steps lowered by a further 0.5 nats, R1 rejects
-in every data set and D1 is negative in every one, beyond its margin in 40 of 40 for Llama and 33 of 40 for Mistral.
+*What variation in the shift does without any mean shift.* Scores are deterministic, so these are real changes of decisions, but
+they are not an effect of the task line's direction. Mean estimates in points:
 
-*What noise alone does.* With no mean shift, the four primary tests reject in 0 to 2.5% of data sets. D2 does not behave
-as well: it averages 1 to 2 points below zero and rejects in 28% (Llama) and 40% (Mistral), never beyond the margin.
-D1 is off by at most 1 point. Hence the rule in section 5. The thresholded planner's regret averages +0.23 and +0.82
-actions per episode from noise alone, and its sham does not fully absorb this for Mistral (+0.21; +0.54 under a uniform
-drop), so both are descriptive.
+| | Llama, archived noise | Llama, independent noise | Mistral, archived noise | Mistral, independent noise |
+|---|---|---|---|---|
+| D1 | −0.1 | −2.3 | +1.0 | −1.2 |
+| DG | −0.3 | −3.4 | +1.9 | −2.7 |
+| D2 | −1.3 | −3.4 | −1.9 | −3.4 |
+
+No loss or gain beyond 5 points was read in any of these 160 data sets. A *loss of open size* was, for D2 or DG, in up to 19
+of 40. So only an effect beyond 5 points counts as harm, the two no-shift values are printed beside every estimate,
+and a loss of open size carries the warning in its own sentence. The four primary tests reject in at most 5% of them.
 
 *The known-value planner cannot lose much.* Its regret with blind scores is 0.07 and 0.005 actions per episode, and no
-scenario moves it by more than 0.10.
+scenario moves it by more than 0.10. The thresholded planner's regret rises by 0.2 to 0.8 actions per episode with no mean
+shift at all. Both are descriptive.
 
-*What to expect.* If the unscored actions behave like the archived ones, S1 would be about −0.33 nats for Llama
-(negligible by the margin) and −1.33 for Mistral, nearly all of it uniform, with D1 near zero, D2 about −6 and −20
-points, and R3 about +1.1 and +0.6. HCX is then mostly a test of whether the candidate-set pattern holds over all the
-actions on offer. Its most informative outcomes would be a departure from this, above all a D1 beyond the margin.
+*What to expect.* If the unscored actions behave like the archived ones: for Llama, S1 about −0.33 nats, D2 about −6.5
+points (a loss, beyond 5 points in 21 of 40 data sets), D1 near zero and DG about −9; for Mistral, S1 about −1.33, D2 about
+−20, D1 about −2 and DG about −5. Most of S1 would be its uniform part. R3 would be about +1.1 and +0.6, but in 77 of 80
+data sets the main run alone could not rule out the score level as its source, so calling it a goal tilt will probably need T3
+from the second job. HCX is mostly a test of whether the candidate-set pattern holds over all the actions on offer; the
+most informative surprise would be a D1 beyond 5 points.
 
 ## 9. What it cannot show
 
-Nothing about actions that fail, or about settled-failing goal-object decisions. Without the job of section 12, nothing
-about whether this object or any task line causes a shift. One agent's states, one game family, two 7 to 8 billion parameter models, read one by one.
-Decisions are one step at fixed states, not a closed loop. Object placement is assumed independent across receptacles.
+- Nothing about actions that fail, or about settled-failing goal-object decisions. If the line lowers scores in general,
+  a verifier would also refuse more failing actions; that gain is **not measured**, so D2 is a cost, not a net effect.
+- D2 holds for a threshold set on blind scores only. A verifier recalibrated with the task line shown could undo a uniform
+  drop.
+- The 134 games come from four rooms (77, 27, 19 and 11 games). The intervals cover new games in these rooms, not new
+  rooms; S1, D1, DG and D2 are given per room.
+- The primary tests cover steps the agent did not propose (5,146 of the 6,231 useful steps).
+- Without the job of section 12, nothing about whether this object or any task line causes a shift.
+- One agent's states, one game family, two models of 7 to 8 billion parameters, read one by one. Decisions are one step at
+  fixed states, not a closed loop. Object placement is assumed independent across receptacles. In six states the
+  reference counts one goal object twice because it can be taken at two spots.
 
 ## 10. Cost and commands
 
@@ -219,10 +269,11 @@ Decisions are one step at fixed states, not a closed loop. Object placement is a
 and no prefix reuse: a different computation path would have to meet G2, and both other GPU types miss it by the size of
 one rounding step.
 
-After `COMPLETE` is written, on the laptop, for each model:
+After `COMPLETE` is written, on the laptop, for each model (results with and without the second job go to separate
+folders):
 
-    python scripts/research/hcx_analyse.py --run <copy of runs/<tag>/main/<model>> --model <model> \
-        --archive ../text-wm-runs-archive --out notes/research/HCX_analysis
+    python scripts/research/hcx_analyse.py --tag <analysis tag> --run <copy of runs/<scoring tag>/main/<model>> \
+        [--swap-run <copy of runs/<swap tag>/swapped/<model>>] --model <model> --archive ../text-wm-runs-archive --out notes/research/HCX_analysis
 
 ## 11. Closed loop: feasible, not recommended before the deadline
 
@@ -264,14 +315,29 @@ object (95) are left out of all three terms, and all three are computed on the s
 The main families of sections 4 and 5 are unchanged by this job and are reported whether or not it runs. The same split
 of R1, R2, D1 and D2 is reported without a reading of its own.
 
-| T1 | T2 | Reading of a negative S1 |
-|---|---|---|
-| negative beyond the margin | no difference | stating a task lowers useful steps, whichever object it names |
-| no difference | negative beyond the margin | naming this object lowers them |
-| negative | negative | both contribute; sizes reported side by side |
-| anything else | | source not determined |
+With $\Delta$ the any-task part minus the this-object part on useful steps (95% interval), the code names the source
+(`source_row`); both sizes are always printed:
 
-A positive T3 says that the tilt toward goal-object actions comes from naming the object, not from stating a task.
+| Row | Condition, first match | Reading |
+|---|---|---|
+| any task | T1 a drop, T2 inside 0.5 nats, difference below zero | stating a task lowers useful steps, whichever object it names |
+| this object | T2 a drop, T1 inside 0.5 nats, difference above zero | naming this object lowers them |
+| both | T1 and T2 both drops | both contribute |
+| opposite | one a drop, the other a rise | they work against each other |
+| one shown, other open | one a drop, the other neither | one contributes; the other is not settled |
+| not determined | neither a drop, but their sum is | the source is open |
+| nothing to attribute | the sum is not a drop | no source is named |
+| not assessable | under 100 states | none |
+
+A drop of any size qualifies if it is significant; it need not exceed 0.5 nats.
+
+**Matched on what the history shows.** The swap object is already visible in 555 of the 1,902 search states, where the goal
+object is not; in 391 of the 714 later states it is the reverse. T2 and T3 therefore mix naming an object with its having
+been seen. T1 to T3 are repeated on the states where both or neither were seen (323 and 1,347).
+
+**Selection.** The 357 states without a swap object are a selection by task, not by score: 183 are "mug in coffeemachine"
+tasks, and nine games drop out. The attribution holds for tasks with a feasible substitute. S1 is also given on the 357
+states from the main run.
 
 **Gates.** The engineering gate; the swapped scores of archived candidates within the same tolerance (median 0.05, 95th
 percentile 0.5 nats; 477 such pairs exist per model, at least 200 required); at least 99% coverage. Games were put in a
@@ -287,3 +353,30 @@ other actions, not as an answer.
 stated" from "this treatment or this target is named"; that matters for target and tool actions. Blind has no task line
 at all, so the any-task part also contains the effect of one extra sentence. The swap objects were chosen so that none
 stood at a receptacle of the agent's own candidates, which is not guaranteed for the other actions.
+
+## 13. Answers to the independent review
+
+Every finding was accepted. The counts behind findings 1, 9 and 10 were recomputed and agree.
+
+1. *Incomplete sets.* The second job now scores the 620 actions; without it those states are left out of the decisions.
+2. *No reading for the likely result.* Both tables are exhaustive and made by code; "loss, size open" is its own row, and a
+   source can be named for a drop below 0.5 nats.
+3. *Margins.* "Negligible" is gone; section 4 says what 0.3 nats costs and section 5 what 5 points mean.
+4. *Score level.* Two level-matched versions of R1 to R3; names depend on both, with at least half the size kept.
+5. *Verb.* R1 and R2 within "go to"; names depend on it.
+6. *Goal attraction.* DG added to the decision family (Holm now over three) and to the table.
+7. *D2 and noise.* Described as in section 8; the simulated no-shift values are printed beside each estimate; the random
+   sham is descriptive only.
+8. *D1 and independent noise.* Simulated as its own scenario.
+9. *Limits.* Added to section 9, with per-room estimates.
+10. *Swap object seen or not.* Matched version added.
+11. *States without a swap object.* S1 reported there; the attribution is limited accordingly.
+12. *Two definitions of the uniform part.* One now: the state's other, not useful, actions.
+13. *Analysis version.* A frozen tag is required, and the two versions write to separate folders.
+14. *One object counted twice in six states.* Stated in section 9.
+15. *Mistyped main tag* and 16. *early stop of the main job.* The helper refuses both before queueing; after a resume it
+    demands the latest job id.
+17. *Header of the job script.* Corrected; the analysis reads main scores from the main folder only.
+
+The review's four misread cases are planted as tests (`tests/research/test_HCX.py`): a 0.4-nat any-task drop, a pure
+compression of scores, a drop on "go to" actions, and a drop on everything except goal actions.

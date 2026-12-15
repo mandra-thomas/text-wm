@@ -223,13 +223,172 @@ def test_report_always_states_the_attribution_status():
     spec = importlib.util.spec_from_file_location("hcx_analyse", f)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    d = A.prepare(_rows())
+    d = A.prepare(_rows(), {f"g{i}": str(i % 2) for i in range(30)})
     rng = np.random.default_rng(4)
     blind = rng.normal(1, 2, len(d.st))
-    res = {"commit": "x", "gates": {}, **A.analyse(d, blind - 0.5, blind, 1.0, only=("expected_cost",), n_sham=2)}
-    res["attribution"] = {"status": "swapped-task job not available"}
-    assert "swapped-task job not available" in mod.report("m", res)
-    res["attribution"] = {"status": "computed", **A.attribution_block(d, blind - 0.5, blind, blind - 0.4,
-                                                                      np.ones(len(blind), bool), 1.0)}
-    txt = mod.report("m", res)
+    res = {"commit": "x", "tag": "t", "gates": {}, **A.analyse(d, blind - 0.5, blind, 1.0, only=("expected_cost",), n_sham=2)}
+    res["attribution"] = {"status": "second job not available: the source is open"}
+    assert "- source: second job not available" in mod.report("m", res)
+    res["attribution"] = {"status": "computed", **A.attribution_block(d, blind - 0.5, blind, blind - 0.4, np.ones(len(blind), bool), 1.0)}
+    txt = mod.report("m", res, {k: (0.0, -1.0) for k in ("D1", "DG", "D2")})
     assert "T1_any_task_on_useful_steps: -0.40" in txt and "S1_shift_on_useful_steps: -0.50" in txt
+    assert "negligible" not in txt and "by room: 0 " in txt and "independent noise" in txt
+
+
+# ---- readings: every combination has one, and the review's four misread cases read correctly
+
+NATS = ("drop", "rise", "none", "not determined", "not assessable")
+POINTS = tuple(A.VETO_WORDS)
+
+
+def test_every_combination_has_its_own_row():
+    rows = {A.main_row(s, v, r, g) for s in NATS for v in POINTS for r in POINTS for g in POINTS}
+    assert set(A.VETO_WORDS) == set(A.RANK_WORDS) and set(NATS) == set(A.S1_WORDS) and len(POINTS) == 7
+    assert len(rows) == 5 * 7 ** 3 and all(x.endswith(".") and "{" not in x for x in rows)
+    iv = {"beyond": (-0.9, -0.6), "below": (-0.4, -0.1), "unsettled": (-0.6, -0.2), "up": (0.1, 0.4), "flat": (-0.1, 0.1),
+          "wide": (-0.9, 0.9)}
+    cat = {"beyond": "drop", "below": "drop", "unsettled": "drop", "up": "rise", "flat": "none", "wide": "not determined"}
+    mk = lambda k: {"category": cat[k], "ci90": iv[k], "estimate": sum(iv[k]) / 2}
+    seen = set()
+    for t in iv:
+        for x in iv:
+            for y in iv:
+                e = mk(x)["estimate"] - mk(y)["estimate"]
+                for half in (0.05, 2.0):
+                    row, words = A.source_row(mk(t), mk(x), mk(y), {"ci95": (e - half, e + half)})
+                    assert words and f"{mk(x)['estimate']:+.2f}" in words
+                    seen.add(row)
+    assert seen == {"any task", "this object", "both", "opposite", "one shown, other open", "not determined", "nothing to attribute"}
+
+
+@pytest.fixture(scope="module")
+def real():
+    """The real action table with simulated blind scores at the archived class levels (Llama): useful steps high, useless
+    goal actions low. No score file is read."""
+    from pathlib import Path
+
+    from wf.research.hcx import table as TB
+
+    d = A.prepare(TB.read(Path(__file__).resolve().parents[2] / TB.TABLE))
+    rng = np.random.default_rng(11)
+    go = d.role == A.ROLES.index("GO")
+    u = d.useful & ~go
+    mean = np.where(go & ~d.useful, -0.4, np.where(u, 3.6, 2.4))
+    blind = mean + rng.normal(0, 0.8, len(d.sids))[d.st] + rng.normal(0, 1.6, len(d.st))
+    return d, blind, go, rng
+
+
+def _main(real, shift):
+    d, blind, _go, rng = real
+    return A.analyse(d, blind + shift + np.random.default_rng(5).normal(0, 0.3, len(blind)), blind, 2.0, only=("expected_cost",), n_sham=1)
+
+
+def test_misread_1_small_any_task_drop_names_its_source(real):
+    d, blind, _go, _ = real
+    e = np.random.default_rng(6).normal(0, 0.3, (2, len(blind)))
+    sw = blind - 0.4 + e[0]
+    r = A.attribution_block(d, sw + e[1], blind, sw, np.ones(len(blind), bool), 2.0)
+    assert r["source"] == "any task" and "below 0.5 nats" in r["family"]["T1_any_task_on_useful_steps"]["reading"]
+    m = _main(real, -0.4)  # the matching main result also has a reading of its own
+    assert "lowers the predicted success of useful steps" in m["reading"]["main"]
+    assert "negligible" not in str(m["roles"]["primary"]["S1_shift_on_useful_steps"]["reading"])
+
+
+def test_misread_2_score_compression_is_not_called_a_goal_tilt(real):
+    d, blind, _go, _ = real
+    r = _main(real, -0.25 * (blind - blind.mean()))
+    r3 = r["roles"]["primary"]["R3_goal_actions_of_no_use_minus_useful_steps"]
+    assert r3["category"] == "rise" and not r3["survives_level_matching"]
+    assert abs(r3["matched_on_blind_score"]["estimate"]) < 0.15
+    assert "may explain it" in r["reading"]["goal_tilt"]
+    assert "singles out" not in r["reading"]["useful_steps"]
+
+
+def test_misread_3_a_drop_on_go_to_is_not_information_gathering(real):
+    d, _blind, _go, _ = real
+    r = _main(real, -1.0 * d.goto)
+    r2 = r["roles"]["primary"]["R2_information_gathering_minus_other_intermediates"]
+    assert r2["category"] == "drop" and abs(r2["within_go_to"]["estimate"]) < 0.05 and not r2["survives_verb_matching"]
+    assert "no claim about information gathering" in r["reading"]["information_gathering"]
+    assert "singles out" not in r["reading"]["useful_steps"]
+
+
+def test_misread_4_goal_attraction_shows_in_the_goal_ranking(real):
+    d, _blind, go, _ = real
+    r = _main(real, -1.0 * ~go)
+    D = r["decisions"]
+    assert D["D1_ranking"]["category"] == "inside"
+    dg = D["DG_ranking_against_useless_goal_actions"]  # a loss is seen; its size against 5 points depends on the spread
+    assert dg["category"] in ("loss", "loss, size open") and dg["ci95"][1] < -0.02
+    assert "lower against goal actions of no use" in r["reading"]["main"]
+    assert "a goal tilt" in r["reading"]["goal_tilt"] and "may explain" not in r["reading"]["goal_tilt"]
+
+
+def test_true_information_gathering_and_useful_step_effects_keep_their_names(real):
+    d, _blind, go, _ = real
+    r = _main(real, -1.0 * (d.role == A.ROLES.index("IG")))
+    assert "singles out information gathering" in r["reading"]["information_gathering"]
+    r = _main(real, -1.0 * (d.useful & ~go))
+    assert "singles out useful steps" in r["reading"]["useful_steps"]
+
+
+def test_decisions_drop_states_with_a_missing_score(real):
+    d, blind, _go, _ = real
+    aware = blind - 0.2
+    aware[d.ptr[:10]] = np.nan
+    r = A.analyse(d, aware, blind, 2.0, only=("expected_cost",), n_sham=1)
+    assert r["states"] == {"all": len(d.sids), "with_complete_scores": len(d.sids) - 10}
+
+
+def test_second_job_fills_the_single_candidate_actions(tmp_path, monkeypatch):
+    rows = _rows(4, 5)
+    rows[0]["actions"][0][4] = True  # an archived action with a blind score only
+    d = A.prepare(rows)
+    key = d.keys[int(np.flatnonzero(d.arch)[0])]
+    monkeypatch.setattr(SC, "archived_map", lambda *_: {key: {"blind": 1.0}})
+    main, second = tmp_path / "a", tmp_path / "b"
+    for p, ks in ((main, [k for k in d.keys if k != key]), (second, [key])):
+        p.mkdir()
+        (p / "scores_m_shard00.jsonl").write_text("".join(json.dumps(
+            {"key": f"m|{s}|{a}|{q}", "sid": s, "action": a, "prompt": q, "natural": False, "L_raw": 0.5}) + "\n"
+            for s, a in ks for q in ("aware", "blind")))
+        (p / "done_m_shard00.jsonl").write_text("".join(json.dumps({"sid": s}) + "\n" for s in d.sids))
+    a = SC.load_run(main, "m", tmp_path, d, len(d.sids))
+    b = SC.load_run(main, "m", tmp_path, d, len(d.sids), second_job=second)
+    assert np.isnan(a["aware"]).sum() == 1 and not np.isnan(b["aware"]).any()
+    assert b["gates"]["single_candidate_actions_filled"] == 1 and a["gates"]["single_candidate_actions_filled"] == 0
+
+
+def test_analysis_refuses_an_unfrozen_tree(tmp_path):
+    import importlib.util
+    import subprocess
+    from pathlib import Path
+
+    f = Path(__file__).resolve().parents[2] / "scripts/research/hcx_analyse.py"
+    spec = importlib.util.spec_from_file_location("hcx_analyse", f)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    git = lambda *x: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c",
+                                     "core.hooksPath=/dev/null", "-C", str(tmp_path), *x], check=True, capture_output=True)
+    git("init", "-q")
+    (tmp_path / "data/hc").mkdir(parents=True)
+    (tmp_path / "data/hc/x").write_text("1")
+    git("add", "-A")
+    git("commit", "-qm", "x")
+    tag = "research-HCX-analysis-frozen-t"
+    assert "not an HCX analysis tag" in mod.check_frozen("research-HCX-scoring-frozen-t", tmp_path)
+    assert "not found" in mod.check_frozen(tag, tmp_path)
+    git("tag", tag)
+    assert mod.check_frozen(tag, tmp_path) is None
+    (tmp_path / "data/hc/x").write_text("2")
+    assert "not committed" in mod.check_frozen(tag, tmp_path)
+    git("commit", "-qam", "y")
+    assert "differ" in mod.check_frozen(tag, tmp_path)
+
+
+@pytest.mark.parametrize("est,half,cat", [(-0.10, 0.02, "loss"), (-0.06, 0.02, "loss, size open"), (-0.02, 0.01, "inside"),
+                                          (0.01, 0.01, "inside"), (0.10, 0.02, "gain"), (0.06, 0.02, "gain, size open"),
+                                          (-0.03, 0.10, "not determined")])
+def test_points_categories(est, half, cat):
+    r = {"estimate": est, "ci90": [est - half, est + half], "p": 0.001 if abs(est) > half else 0.5, "n_states": 500}
+    assert A.points_reading(r, 0.05)[0] == cat

@@ -36,7 +36,7 @@
       "half_width_90": 0.07656722171995475,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (negative), within the margin: negligible": 40
+       "drop, below 0.5 nats": 40
       }
      },
      "R1_useful_steps_minus_other_steps": {
@@ -45,8 +45,8 @@
       "half_width_90": 0.06383372002618257,
       "share_rejecting": 0.025,
       "readings": {
-       "no difference": 39,
-       "difference (positive), within the margin: negligible": 1
+       "no shift detected, inside 0.5 nats": 39,
+       "rise, below 0.5 nats": 1
       }
      },
      "R2_information_gathering_minus_other_intermediates": {
@@ -55,7 +55,7 @@
       "half_width_90": 0.06191013768390894,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (positive), within the margin: negligible": 40
+       "rise, below 0.5 nats": 40
       }
      },
      "R3_goal_actions_of_no_use_minus_useful_steps": {
@@ -64,27 +64,36 @@
       "half_width_90": 0.1950216409413425,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (positive), beyond the margin": 40
+       "rise, beyond 0.5 nats": 40
       }
      },
-     "D1_ranking": {
+     "D1": {
       "mean_estimate": -0.004244160885086182,
       "sd_estimate": 0.004892368371494547,
       "half_width_90": 0.009957941256231003,
       "share_rejecting": 0.05,
       "readings": {
-       "no difference": 38,
-       "difference (negative), within the margin: negligible": 2
+       "inside 5 points": 40
       }
      },
-     "D2_veto": {
+     "D2": {
       "mean_estimate": -0.0645348546258842,
       "sd_estimate": 0.008184765809064567,
       "half_width_90": 0.01580711966209051,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (negative)": 19,
-       "difference (negative), beyond the margin": 21
+       "a loss, not shown to exceed 5 points": 19,
+       "loss beyond 5 points": 21
+      }
+     },
+     "DG": {
+      "mean_estimate": -0.08988620235198704,
+      "sd_estimate": 0.010114877836678053,
+      "half_width_90": 0.025356118586722976,
+      "share_rejecting": 1.0,
+      "readings": {
+       "loss beyond 5 points": 38,
+       "a loss, not shown to exceed 5 points": 2
       }
      },
      "regret_expected_cost": {
@@ -109,17 +118,17 @@
       "readings": {}
      },
      "D2_uniform": {
-      "mean_estimate": -0.05091176929520959,
-      "sd_estimate": 0.007728407125789158,
-      "half_width_90": 0.012068981527868915,
+      "mean_estimate": -0.05249430871501184,
+      "sd_estimate": 0.007664648152024567,
+      "half_width_90": 0.012270876314313967,
       "share_rejecting": 1.0,
       "readings": {}
      },
      "D2_specific": {
-      "mean_estimate": -0.013623085330674616,
-      "sd_estimate": 0.005919967190287122,
-      "half_width_90": 0.014715926172797744,
-      "share_rejecting": 0.275,
+      "mean_estimate": -0.012040545910872362,
+      "sd_estimate": 0.0062012301926536294,
+      "half_width_90": 0.015346345184352333,
+      "share_rejecting": 0.125,
       "readings": {}
      },
      "S1_uniform": {
@@ -156,6 +165,15 @@
       "half_width_90": 0.0,
       "share_rejecting": 0.0,
       "readings": {}
+     },
+     "row": {
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them, but it is not settled whether by 5 points; the ranking against the average other action changes by less than 5 points; a planner that ranks actions would put useful steps lower against goal actions of no use.": 17,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them, but it is not settled whether by 5 points; the ranking against the average other action changes by less than 5 points; useful steps rank lower against goal actions of no use, but it is not settled whether by 5 points.": 2,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; a planner that ranks actions would put useful steps lower against goal actions of no use.": 21
+     },
+     "tilt": {
+      "Goal actions of no use rise against useful steps, but a shift that depends on the blind score may explain it.": 38,
+      "Goal actions of no use rise against useful steps at equal score level: a goal tilt.": 2
      }
     },
     "no_mean_shift": {
@@ -165,8 +183,8 @@
       "half_width_90": 0.07560710711686233,
       "share_rejecting": 0.025,
       "readings": {
-       "no difference": 39,
-       "difference (positive), within the margin: negligible": 1
+       "no shift detected, inside 0.5 nats": 39,
+       "rise, below 0.5 nats": 1
       }
      },
      "R1_useful_steps_minus_other_steps": {
@@ -175,7 +193,7 @@
       "half_width_90": 0.06273143123970741,
       "share_rejecting": 0.0,
       "readings": {
-       "no difference": 40
+       "no shift detected, inside 0.5 nats": 40
       }
      },
      "R2_information_gathering_minus_other_intermediates": {
@@ -184,7 +202,7 @@
       "half_width_90": 0.06187330738757234,
       "share_rejecting": 0.0,
       "readings": {
-       "no difference": 40
+       "no shift detected, inside 0.5 nats": 40
       }
      },
      "R3_goal_actions_of_no_use_minus_useful_steps": {
@@ -193,27 +211,34 @@
       "half_width_90": 0.19517310539785587,
       "share_rejecting": 0.0,
       "readings": {
-       "no difference": 40
+       "no shift detected, inside 0.5 nats": 40
       }
      },
-     "D1_ranking": {
+     "D1": {
       "mean_estimate": -0.0011716240826341433,
       "sd_estimate": 0.005532022282033354,
       "half_width_90": 0.009339066265121062,
       "share_rejecting": 0.025,
       "readings": {
-       "no difference": 39,
-       "difference (positive), within the margin: negligible": 1
+       "inside 5 points": 40
       }
      },
-     "D2_veto": {
+     "D2": {
       "mean_estimate": -0.013341884365531128,
       "sd_estimate": 0.008902219849588305,
       "half_width_90": 0.014028011904784981,
-      "share_rejecting": 0.275,
+      "share_rejecting": 0.25,
       "readings": {
-       "no difference": 29,
-       "difference (negative), within the margin: negligible": 11
+       "inside 5 points": 40
+      }
+     },
+     "DG": {
+      "mean_estimate": -0.002507518924033522,
+      "sd_estimate": 0.007657061685745986,
+      "half_width_90": 0.013925698277580962,
+      "share_rejecting": 0.025,
+      "readings": {
+       "inside 5 points": 40
       }
      },
      "regret_expected_cost": {
@@ -238,17 +263,17 @@
       "readings": {}
      },
      "D2_uniform": {
-      "mean_estimate": -0.003344936726633155,
-      "sd_estimate": 0.007629225244606055,
-      "half_width_90": 0.011591630920903463,
+      "mean_estimate": -0.004807717058693621,
+      "sd_estimate": 0.007859072351958561,
+      "half_width_90": 0.011802548734223733,
       "share_rejecting": 0.15,
       "readings": {}
      },
      "D2_specific": {
-      "mean_estimate": -0.009996947638897974,
-      "sd_estimate": 0.007443632457523953,
-      "half_width_90": 0.011228773342607445,
-      "share_rejecting": 0.375,
+      "mean_estimate": -0.008534167306837509,
+      "sd_estimate": 0.007817471587936185,
+      "half_width_90": 0.01179099179138476,
+      "share_rejecting": 0.25,
       "readings": {}
      },
      "S1_uniform": {
@@ -285,6 +310,13 @@
       "half_width_90": 0.0,
       "share_rejecting": 0.0,
       "readings": {}
+     },
+     "row": {
+      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 39,
+      "The task line raises the predicted success of useful steps, so the suppression account fails for this model; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 1
+     },
+     "tilt": {
+      "No goal tilt is claimed (R3: no shift detected, inside 0.5 nats).": 40
      }
     },
     "uniform_only": {
@@ -294,7 +326,7 @@
       "half_width_90": 0.07561960714810076,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (negative), within the margin: negligible": 40
+       "drop, below 0.5 nats": 40
       }
      },
      "R1_useful_steps_minus_other_steps": {
@@ -303,7 +335,7 @@
       "half_width_90": 0.06276510199908106,
       "share_rejecting": 0.0,
       "readings": {
-       "no difference": 40
+       "no shift detected, inside 0.5 nats": 40
       }
      },
      "R2_information_gathering_minus_other_intermediates": {
@@ -312,7 +344,7 @@
       "half_width_90": 0.06186423757348138,
       "share_rejecting": 0.0,
       "readings": {
-       "no difference": 40
+       "no shift detected, inside 0.5 nats": 40
       }
      },
      "R3_goal_actions_of_no_use_minus_useful_steps": {
@@ -321,28 +353,36 @@
       "half_width_90": 0.19503335659778348,
       "share_rejecting": 0.0,
       "readings": {
-       "no difference": 40
+       "no shift detected, inside 0.5 nats": 40
       }
      },
-     "D1_ranking": {
+     "D1": {
       "mean_estimate": -0.001174596668488097,
       "sd_estimate": 0.00552841743227738,
       "half_width_90": 0.009345248542154103,
       "share_rejecting": 0.025,
       "readings": {
-       "no difference": 39,
-       "difference (positive), within the margin: negligible": 1
+       "inside 5 points": 40
       }
      },
-     "D2_veto": {
+     "D2": {
       "mean_estimate": -0.05554300754635576,
       "sd_estimate": 0.009467386272257121,
       "half_width_90": 0.015059499902462076,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (negative)": 31,
-       "difference (negative), beyond the margin": 8,
-       "difference (negative), within the margin: negligible": 1
+       "a loss, not shown to exceed 5 points": 31,
+       "loss beyond 5 points": 8,
+       "inside 5 points": 1
+      }
+     },
+     "DG": {
+      "mean_estimate": -0.0023892437145174366,
+      "sd_estimate": 0.007474350754519749,
+      "half_width_90": 0.013918876111648503,
+      "share_rejecting": 0.025,
+      "readings": {
+       "inside 5 points": 40
       }
      },
      "regret_expected_cost": {
@@ -367,17 +407,17 @@
       "readings": {}
      },
      "D2_uniform": {
-      "mean_estimate": -0.04423442174558247,
-      "sd_estimate": 0.007430714349492222,
-      "half_width_90": 0.01253770749068454,
+      "mean_estimate": -0.04573234422808921,
+      "sd_estimate": 0.007615664233766564,
+      "half_width_90": 0.012706480874074041,
       "share_rejecting": 1.0,
       "readings": {}
      },
      "D2_specific": {
-      "mean_estimate": -0.011308585800773301,
-      "sd_estimate": 0.007024129523892326,
-      "half_width_90": 0.012102080981116706,
-      "share_rejecting": 0.3,
+      "mean_estimate": -0.009810663318266554,
+      "sd_estimate": 0.007504404341334015,
+      "half_width_90": 0.012787900760761747,
+      "share_rejecting": 0.25,
       "readings": {}
      },
      "S1_uniform": {
@@ -414,6 +454,14 @@
       "half_width_90": 0.0,
       "share_rejecting": 0.0,
       "readings": {}
+     },
+     "row": {
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them, but it is not settled whether by 5 points; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 31,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 8,
+      "The task line lowers the predicted success of useful steps; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 1
+     },
+     "tilt": {
+      "No goal tilt is claimed (R3: no shift detected, inside 0.5 nats).": 40
      }
     },
     "useful_minus_half": {
@@ -423,7 +471,7 @@
       "half_width_90": 0.07561960714810079,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (negative), beyond the margin": 40
+       "drop, beyond 0.5 nats": 40
       }
      },
      "R1_useful_steps_minus_other_steps": {
@@ -432,9 +480,9 @@
       "half_width_90": 0.06276510199908106,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (negative)": 37,
-       "difference (negative), within the margin: negligible": 1,
-       "difference (negative), beyond the margin": 2
+       "drop, size against 0.5 nats not settled": 37,
+       "drop, below 0.5 nats": 1,
+       "drop, beyond 0.5 nats": 2
       }
      },
      "R2_information_gathering_minus_other_intermediates": {
@@ -443,8 +491,8 @@
       "half_width_90": 0.062242865762672864,
       "share_rejecting": 0.25,
       "readings": {
-       "no difference": 30,
-       "difference (negative), within the margin: negligible": 10
+       "no shift detected, inside 0.5 nats": 30,
+       "drop, below 0.5 nats": 10
       }
      },
      "R3_goal_actions_of_no_use_minus_useful_steps": {
@@ -453,27 +501,37 @@
       "half_width_90": 0.19503335659778348,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (positive), within the margin: negligible": 2,
-       "difference (positive)": 37,
-       "difference (positive), beyond the margin": 1
+       "rise, below 0.5 nats": 2,
+       "rise, size against 0.5 nats not settled": 37,
+       "rise, beyond 0.5 nats": 1
       }
      },
-     "D1_ranking": {
+     "D1": {
       "mean_estimate": -0.0811717249248039,
       "sd_estimate": 0.006056070427924762,
       "half_width_90": 0.0099409196462041,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (negative), beyond the margin": 40
+       "loss beyond 5 points": 40
       }
      },
-     "D2_veto": {
+     "D2": {
       "mean_estimate": -0.14611751657475708,
       "sd_estimate": 0.010159303407760424,
       "half_width_90": 0.017098321050578253,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (negative), beyond the margin": 40
+       "loss beyond 5 points": 40
+      }
+     },
+     "DG": {
+      "mean_estimate": -0.03082657474993241,
+      "sd_estimate": 0.008030487258759458,
+      "half_width_90": 0.016487764880269977,
+      "share_rejecting": 0.9,
+      "readings": {
+       "inside 5 points": 28,
+       "a loss, not shown to exceed 5 points": 12
       }
      },
      "regret_expected_cost": {
@@ -498,16 +556,16 @@
       "readings": {}
      },
      "D2_uniform": {
-      "mean_estimate": -0.05158881899918451,
-      "sd_estimate": 0.00754100039200522,
-      "half_width_90": 0.012759985093989169,
+      "mean_estimate": -0.04573234422808921,
+      "sd_estimate": 0.007615664233766564,
+      "half_width_90": 0.012706480874074041,
       "share_rejecting": 1.0,
       "readings": {}
      },
      "D2_specific": {
-      "mean_estimate": -0.09452869757557257,
-      "sd_estimate": 0.008350640094221786,
-      "half_width_90": 0.013513682535365038,
+      "mean_estimate": -0.10038517234666791,
+      "sd_estimate": 0.008920078780634439,
+      "half_width_90": 0.014221956187883522,
       "share_rejecting": 1.0,
       "readings": {}
      },
@@ -545,6 +603,162 @@
       "half_width_90": 0.0,
       "share_rejecting": 0.0,
       "readings": {}
+     },
+     "row": {
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); a planner that ranks actions would put useful steps lower against the average other action; the ranking against goal actions of no use changes by less than 5 points.": 28,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); a planner that ranks actions would put useful steps lower against the average other action; useful steps rank lower against goal actions of no use, but it is not settled whether by 5 points.": 12
+     },
+     "tilt": {
+      "Goal actions of no use rise against useful steps, but a shift that depends on the blind score may explain it.": 40
+     }
+    },
+    "noise_independent": {
+     "S1_shift_on_useful_steps": {
+      "mean_estimate": 0.0010708344579346972,
+      "sd_estimate": 0.03759520897481046,
+      "half_width_90": 0.07503294165372605,
+      "share_rejecting": 0.0,
+      "readings": {
+       "no shift detected, inside 0.5 nats": 40
+      }
+     },
+     "R1_useful_steps_minus_other_steps": {
+      "mean_estimate": -0.0011106989181103254,
+      "sd_estimate": 0.03238810227035191,
+      "half_width_90": 0.06105605333752793,
+      "share_rejecting": 0.0,
+      "readings": {
+       "no shift detected, inside 0.5 nats": 40
+      }
+     },
+     "R2_information_gathering_minus_other_intermediates": {
+      "mean_estimate": -0.010361568535815515,
+      "sd_estimate": 0.044859791795272094,
+      "half_width_90": 0.06073265844972403,
+      "share_rejecting": 0.05,
+      "readings": {
+       "no shift detected, inside 0.5 nats": 38,
+       "drop, below 0.5 nats": 2
+      }
+     },
+     "R3_goal_actions_of_no_use_minus_useful_steps": {
+      "mean_estimate": 0.0037830687830687814,
+      "sd_estimate": 0.132844804329504,
+      "half_width_90": 0.19035267487739832,
+      "share_rejecting": 0.05,
+      "readings": {
+       "no shift detected, inside 0.5 nats": 38,
+       "drop, below 0.5 nats": 2
+      }
+     },
+     "D1": {
+      "mean_estimate": -0.022659914538990522,
+      "sd_estimate": 0.00390353094828396,
+      "half_width_90": 0.00819182626647911,
+      "share_rejecting": 1.0,
+      "readings": {
+       "inside 5 points": 40
+      }
+     },
+     "D2": {
+      "mean_estimate": -0.03434315001662937,
+      "sd_estimate": 0.006862270057482291,
+      "half_width_90": 0.012908785467552758,
+      "share_rejecting": 1.0,
+      "readings": {
+       "inside 5 points": 25,
+       "a loss, not shown to exceed 5 points": 15
+      }
+     },
+     "DG": {
+      "mean_estimate": -0.03363865233846986,
+      "sd_estimate": 0.010490211582262337,
+      "half_width_90": 0.015528281560008243,
+      "share_rejecting": 0.95,
+      "readings": {
+       "inside 5 points": 21,
+       "a loss, not shown to exceed 5 points": 19
+      }
+     },
+     "regret_expected_cost": {
+      "mean_estimate": 0.04872845485074627,
+      "sd_estimate": 0.015433044835828653,
+      "half_width_90": 0.02789909925373134,
+      "share_rejecting": 0.925,
+      "readings": {}
+     },
+     "regret_veto": {
+      "mean_estimate": 0.2590977382462687,
+      "sd_estimate": 0.09969007821229174,
+      "half_width_90": 0.2110130407369403,
+      "share_rejecting": 0.625,
+      "readings": {}
+     },
+     "regret_veto_against_sham": {
+      "mean_estimate": -0.015504657027363178,
+      "sd_estimate": 0.09398590438937,
+      "half_width_90": 0.16712290094216414,
+      "share_rejecting": 0.025,
+      "readings": {}
+     },
+     "D2_uniform": {
+      "mean_estimate": -0.005202247426019747,
+      "sd_estimate": 0.006378582661498979,
+      "half_width_90": 0.011414594040602149,
+      "share_rejecting": 0.075,
+      "readings": {}
+     },
+     "D2_specific": {
+      "mean_estimate": -0.02914090259060962,
+      "sd_estimate": 0.005888430436469545,
+      "half_width_90": 0.011205320367461627,
+      "share_rejecting": 1.0,
+      "readings": {}
+     },
+     "S1_uniform": {
+      "mean_estimate": 0.002314971838352406,
+      "sd_estimate": 0.03012065277091726,
+      "half_width_90": 0.0638078819102716,
+      "share_rejecting": 0.025,
+      "readings": {}
+     },
+     "S1_specific": {
+      "mean_estimate": -0.0012441373804177047,
+      "sd_estimate": 0.03234692142631539,
+      "half_width_90": 0.0609161595488661,
+      "share_rejecting": 0.025,
+      "readings": {}
+     },
+     "P2_injected_minus_sham": {
+      "mean_estimate": -0.0001268365671641796,
+      "sd_estimate": 0.002709550016777254,
+      "half_width_90": 0.003085724552238806,
+      "share_rejecting": 0.125,
+      "readings": {}
+     },
+     "neutral_regret": {
+      "mean_estimate": 0.06780061753731344,
+      "sd_estimate": 0.013151242837987196,
+      "half_width_90": 0.0,
+      "share_rejecting": 0.0,
+      "readings": {}
+     },
+     "changed_decisions": {
+      "mean_estimate": 2.9972014925373136,
+      "sd_estimate": 0.1384090728689391,
+      "half_width_90": 0.0,
+      "share_rejecting": 0.0,
+      "readings": {}
+     },
+     "row": {
+      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 16,
+      "No shift on useful steps was detected and it is inside 0.5 nats; a verifier with the fixed threshold refuses more of them, but it is not settled whether by 5 points; the ranking against the average other action changes by less than 5 points; useful steps rank lower against goal actions of no use, but it is not settled whether by 5 points.": 10,
+      "No shift on useful steps was detected and it is inside 0.5 nats; a verifier with the fixed threshold refuses more of them, but it is not settled whether by 5 points; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 5,
+      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; useful steps rank lower against goal actions of no use, but it is not settled whether by 5 points.": 9
+     },
+     "tilt": {
+      "No goal tilt is claimed (R3: no shift detected, inside 0.5 nats).": 38,
+      "No goal tilt is claimed (R3: drop, below 0.5 nats).": 2
      }
     }
    }
@@ -584,7 +798,7 @@
       "half_width_90": 0.11381308242058222,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (negative), beyond the margin": 40
+       "drop, beyond 0.5 nats": 40
       }
      },
      "R1_useful_steps_minus_other_steps": {
@@ -593,7 +807,7 @@
       "half_width_90": 0.07593457004872345,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (negative), within the margin: negligible": 40
+       "drop, below 0.5 nats": 40
       }
      },
      "R2_information_gathering_minus_other_intermediates": {
@@ -602,7 +816,7 @@
       "half_width_90": 0.06645259249158182,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (negative), beyond the margin": 40
+       "drop, beyond 0.5 nats": 40
       }
      },
      "R3_goal_actions_of_no_use_minus_useful_steps": {
@@ -611,27 +825,36 @@
       "half_width_90": 0.20089094176470654,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (positive)": 33,
-       "difference (positive), beyond the margin": 7
+       "rise, size against 0.5 nats not settled": 33,
+       "rise, beyond 0.5 nats": 7
       }
      },
-     "D1_ranking": {
+     "D1": {
       "mean_estimate": -0.019690785953240475,
       "sd_estimate": 0.005948037252141633,
       "half_width_90": 0.010649917135117589,
       "share_rejecting": 0.9,
       "readings": {
-       "difference (negative), within the margin: negligible": 36,
-       "no difference": 4
+       "inside 5 points": 40
       }
      },
-     "D2_veto": {
+     "D2": {
       "mean_estimate": -0.1973167916429635,
       "sd_estimate": 0.009430146721628374,
       "half_width_90": 0.020390671556988517,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (negative), beyond the margin": 40
+       "loss beyond 5 points": 40
+      }
+     },
+     "DG": {
+      "mean_estimate": -0.04701279061908624,
+      "sd_estimate": 0.011063644460110777,
+      "half_width_90": 0.02789659009728691,
+      "share_rejecting": 0.875,
+      "readings": {
+       "a loss, not shown to exceed 5 points": 35,
+       "not determined": 5
       }
      },
      "regret_expected_cost": {
@@ -656,17 +879,17 @@
       "readings": {}
      },
      "D2_uniform": {
-      "mean_estimate": -0.16619157871982929,
-      "sd_estimate": 0.008359145514207616,
-      "half_width_90": 0.016963190144593198,
+      "mean_estimate": -0.16374381741150715,
+      "sd_estimate": 0.008507116777041773,
+      "half_width_90": 0.016992257523075226,
       "share_rejecting": 1.0,
       "readings": {}
      },
      "D2_specific": {
-      "mean_estimate": -0.031125212923134242,
-      "sd_estimate": 0.007890363855155418,
-      "half_width_90": 0.014291343689286645,
-      "share_rejecting": 0.975,
+      "mean_estimate": -0.03357297423145637,
+      "sd_estimate": 0.00845686596331351,
+      "half_width_90": 0.014963788635726621,
+      "share_rejecting": 1.0,
       "readings": {}
      },
      "S1_uniform": {
@@ -703,6 +926,14 @@
       "half_width_90": 0.0,
       "share_rejecting": 0.0,
       "readings": {}
+     },
+     "row": {
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; useful steps rank lower against goal actions of no use, but it is not settled whether by 5 points.": 35,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; the change in ranking against goal actions of no use is not determined.": 5
+     },
+     "tilt": {
+      "Goal actions of no use rise against useful steps, but a shift that depends on the blind score may explain it.": 39,
+      "Goal actions of no use rise against useful steps at equal score level: a goal tilt.": 1
      }
     },
     "no_mean_shift": {
@@ -712,7 +943,7 @@
       "half_width_90": 0.10915453347207,
       "share_rejecting": 0.0,
       "readings": {
-       "no difference": 40
+       "no shift detected, inside 0.5 nats": 40
       }
      },
      "R1_useful_steps_minus_other_steps": {
@@ -721,7 +952,7 @@
       "half_width_90": 0.06586740487811321,
       "share_rejecting": 0.0,
       "readings": {
-       "no difference": 40
+       "no shift detected, inside 0.5 nats": 40
       }
      },
      "R2_information_gathering_minus_other_intermediates": {
@@ -730,7 +961,7 @@
       "half_width_90": 0.06644671807786962,
       "share_rejecting": 0.0,
       "readings": {
-       "no difference": 40
+       "no shift detected, inside 0.5 nats": 40
       }
      },
      "R3_goal_actions_of_no_use_minus_useful_steps": {
@@ -739,29 +970,38 @@
       "half_width_90": 0.20035017422413265,
       "share_rejecting": 0.025,
       "readings": {
-       "no difference": 39,
-       "difference (positive)": 1
+       "no shift detected, inside 0.5 nats": 39,
+       "rise, size against 0.5 nats not settled": 1
       }
      },
-     "D1_ranking": {
+     "D1": {
       "mean_estimate": 0.009671905025913429,
       "sd_estimate": 0.006199543972585509,
       "half_width_90": 0.009219307989861408,
-      "share_rejecting": 0.35,
+      "share_rejecting": 0.3,
       "readings": {
-       "no difference": 26,
-       "difference (positive), within the margin: negligible": 14
+       "inside 5 points": 40
       }
      },
-     "D2_veto": {
+     "D2": {
       "mean_estimate": -0.01891794151873672,
       "sd_estimate": 0.011017500127868505,
       "half_width_90": 0.01655209646148439,
-      "share_rejecting": 0.4,
+      "share_rejecting": 0.35,
       "readings": {
-       "no difference": 24,
-       "difference (negative), within the margin: negligible": 10,
-       "difference (negative)": 6
+       "inside 5 points": 34,
+       "a loss, not shown to exceed 5 points": 6
+      }
+     },
+     "DG": {
+      "mean_estimate": 0.01912493241416599,
+      "sd_estimate": 0.013530636915677137,
+      "half_width_90": 0.01999725595734713,
+      "share_rejecting": 0.2,
+      "readings": {
+       "inside 5 points": 29,
+       "not determined": 4,
+       "a gain, not shown to exceed 5 points": 7
       }
      },
      "regret_expected_cost": {
@@ -786,17 +1026,17 @@
       "readings": {}
      },
      "D2_uniform": {
-      "mean_estimate": -0.01971106199831088,
-      "sd_estimate": 0.009996558093478788,
-      "half_width_90": 0.01514227423569956,
-      "share_rejecting": 0.525,
+      "mean_estimate": -0.02120035340145552,
+      "sd_estimate": 0.010152268301278062,
+      "half_width_90": 0.015229764545559677,
+      "share_rejecting": 0.575,
       "readings": {}
      },
      "D2_specific": {
-      "mean_estimate": 0.000793120479574163,
-      "sd_estimate": 0.006446399075791189,
-      "half_width_90": 0.010149722803188982,
-      "share_rejecting": 0.0,
+      "mean_estimate": 0.002282411882718803,
+      "sd_estimate": 0.0068221673404816364,
+      "half_width_90": 0.010697228586881111,
+      "share_rejecting": 0.025,
       "readings": {}
      },
      "S1_uniform": {
@@ -833,6 +1073,17 @@
       "half_width_90": 0.0,
       "share_rejecting": 0.0,
       "readings": {}
+     },
+     "row": {
+      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 25,
+      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the change in ranking against goal actions of no use is not determined.": 4,
+      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; useful steps rank higher against goal actions of no use, but it is not settled whether by 5 points.": 5,
+      "No shift on useful steps was detected and it is inside 0.5 nats; a verifier with the fixed threshold refuses more of them, but it is not settled whether by 5 points; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 4,
+      "No shift on useful steps was detected and it is inside 0.5 nats; a verifier with the fixed threshold refuses more of them, but it is not settled whether by 5 points; the ranking against the average other action changes by less than 5 points; useful steps rank higher against goal actions of no use, but it is not settled whether by 5 points.": 2
+     },
+     "tilt": {
+      "No goal tilt is claimed (R3: no shift detected, inside 0.5 nats).": 39,
+      "Goal actions of no use rise against useful steps, but a shift that depends on the blind score may explain it.": 1
      }
     },
     "uniform_only": {
@@ -842,7 +1093,7 @@
       "half_width_90": 0.10912896260929202,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (negative), beyond the margin": 40
+       "drop, beyond 0.5 nats": 40
       }
      },
      "R1_useful_steps_minus_other_steps": {
@@ -851,7 +1102,7 @@
       "half_width_90": 0.0658747966569742,
       "share_rejecting": 0.0,
       "readings": {
-       "no difference": 40
+       "no shift detected, inside 0.5 nats": 40
       }
      },
      "R2_information_gathering_minus_other_intermediates": {
@@ -860,7 +1111,7 @@
       "half_width_90": 0.06646605751657282,
       "share_rejecting": 0.0,
       "readings": {
-       "no difference": 40
+       "no shift detected, inside 0.5 nats": 40
       }
      },
      "R3_goal_actions_of_no_use_minus_useful_steps": {
@@ -869,27 +1120,37 @@
       "half_width_90": 0.20069334841471273,
       "share_rejecting": 0.025,
       "readings": {
-       "no difference": 39,
-       "difference (positive)": 1
+       "no shift detected, inside 0.5 nats": 39,
+       "rise, size against 0.5 nats not settled": 1
       }
      },
-     "D1_ranking": {
+     "D1": {
       "mean_estimate": 0.009656966867594423,
       "sd_estimate": 0.006190279589836351,
       "half_width_90": 0.00921765383226004,
-      "share_rejecting": 0.375,
+      "share_rejecting": 0.35,
       "readings": {
-       "no difference": 25,
-       "difference (positive), within the margin: negligible": 15
+       "inside 5 points": 40
       }
      },
-     "D2_veto": {
+     "D2": {
       "mean_estimate": -0.1656948471192333,
       "sd_estimate": 0.011498133865915439,
       "half_width_90": 0.01915818678792844,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (negative), beyond the margin": 40
+       "loss beyond 5 points": 40
+      }
+     },
+     "DG": {
+      "mean_estimate": 0.018977426331440932,
+      "sd_estimate": 0.013364977007446113,
+      "half_width_90": 0.020067521637356013,
+      "share_rejecting": 0.275,
+      "readings": {
+       "inside 5 points": 31,
+       "a gain, not shown to exceed 5 points": 6,
+       "not determined": 3
       }
      },
      "regret_expected_cost": {
@@ -914,17 +1175,17 @@
       "readings": {}
      },
      "D2_uniform": {
-      "mean_estimate": -0.1604040344163112,
-      "sd_estimate": 0.009412000933202847,
-      "half_width_90": 0.017427703991363758,
+      "mean_estimate": -0.16111983155475065,
+      "sd_estimate": 0.009550674276091412,
+      "half_width_90": 0.017474149759912443,
       "share_rejecting": 1.0,
       "readings": {}
      },
      "D2_specific": {
-      "mean_estimate": -0.005290812702922077,
-      "sd_estimate": 0.007674548535293601,
-      "half_width_90": 0.011319747978264735,
-      "share_rejecting": 0.175,
+      "mean_estimate": -0.00457501556448264,
+      "sd_estimate": 0.008106571497917039,
+      "half_width_90": 0.012021022300442375,
+      "share_rejecting": 0.125,
       "readings": {}
      },
      "S1_uniform": {
@@ -961,6 +1222,15 @@
       "half_width_90": 0.0,
       "share_rejecting": 0.0,
       "readings": {}
+     },
+     "row": {
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 31,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; useful steps rank higher against goal actions of no use, but it is not settled whether by 5 points.": 6,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); the ranking against the average other action changes by less than 5 points; the change in ranking against goal actions of no use is not determined.": 3
+     },
+     "tilt": {
+      "No goal tilt is claimed (R3: no shift detected, inside 0.5 nats).": 39,
+      "Goal actions of no use rise against useful steps, but a shift that depends on the blind score may explain it.": 1
      }
     },
     "useful_minus_half": {
@@ -970,7 +1240,7 @@
       "half_width_90": 0.10912896260929199,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (negative), beyond the margin": 40
+       "drop, beyond 0.5 nats": 40
       }
      },
      "R1_useful_steps_minus_other_steps": {
@@ -979,9 +1249,9 @@
       "half_width_90": 0.06587479665697418,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (negative)": 36,
-       "difference (negative), within the margin: negligible": 2,
-       "difference (negative), beyond the margin": 2
+       "drop, size against 0.5 nats not settled": 36,
+       "drop, below 0.5 nats": 2,
+       "drop, beyond 0.5 nats": 2
       }
      },
      "R2_information_gathering_minus_other_intermediates": {
@@ -990,8 +1260,8 @@
       "half_width_90": 0.06682878749560979,
       "share_rejecting": 0.225,
       "readings": {
-       "no difference": 31,
-       "difference (negative), within the margin: negligible": 9
+       "no shift detected, inside 0.5 nats": 31,
+       "drop, below 0.5 nats": 9
       }
      },
      "R3_goal_actions_of_no_use_minus_useful_steps": {
@@ -1000,28 +1270,39 @@
       "half_width_90": 0.2006933484147127,
       "share_rejecting": 0.95,
       "readings": {
-       "difference (positive)": 37,
-       "difference (positive), beyond the margin": 1,
+       "rise, size against 0.5 nats not settled": 37,
+       "rise, beyond 0.5 nats": 1,
        "not determined": 2
       }
      },
-     "D1_ranking": {
+     "D1": {
       "mean_estimate": -0.06409355738380895,
       "sd_estimate": 0.006249707277603766,
       "half_width_90": 0.00980035262921,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (negative), beyond the margin": 33,
-       "difference (negative)": 7
+       "loss beyond 5 points": 33,
+       "a loss, not shown to exceed 5 points": 7
       }
      },
-     "D2_veto": {
+     "D2": {
       "mean_estimate": -0.24403427366387742,
       "sd_estimate": 0.011123443149759977,
       "half_width_90": 0.02030524474094077,
       "share_rejecting": 1.0,
       "readings": {
-       "difference (negative), beyond the margin": 40
+       "loss beyond 5 points": 40
+      }
+     },
+     "DG": {
+      "mean_estimate": -0.03272522979183563,
+      "sd_estimate": 0.014075411068411012,
+      "half_width_90": 0.023020312526317647,
+      "share_rejecting": 0.7,
+      "readings": {
+       "a loss, not shown to exceed 5 points": 25,
+       "inside 5 points": 13,
+       "not determined": 2
       }
      },
      "regret_expected_cost": {
@@ -1046,16 +1327,16 @@
       "readings": {}
      },
      "D2_uniform": {
-      "mean_estimate": -0.1671208412562347,
-      "sd_estimate": 0.009369668959985507,
-      "half_width_90": 0.017536699677699143,
+      "mean_estimate": -0.16111983155475065,
+      "sd_estimate": 0.009550674276091412,
+      "half_width_90": 0.017474149759912443,
       "share_rejecting": 1.0,
       "readings": {}
      },
      "D2_specific": {
-      "mean_estimate": -0.07691343240764278,
-      "sd_estimate": 0.007384570712701585,
-      "half_width_90": 0.011894074526521688,
+      "mean_estimate": -0.08291444210912682,
+      "sd_estimate": 0.008170490664220705,
+      "half_width_90": 0.01261147446799323,
       "share_rejecting": 1.0,
       "readings": {}
      },
@@ -1093,6 +1374,174 @@
       "half_width_90": 0.0,
       "share_rejecting": 0.0,
       "readings": {}
+     },
+     "row": {
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); a planner that ranks actions would put useful steps lower against the average other action; useful steps rank lower against goal actions of no use, but it is not settled whether by 5 points.": 21,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); useful steps rank lower against the average other action, but it is not settled whether by 5 points; the ranking against goal actions of no use changes by less than 5 points.": 3,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); a planner that ranks actions would put useful steps lower against the average other action; the ranking against goal actions of no use changes by less than 5 points.": 10,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); useful steps rank lower against the average other action, but it is not settled whether by 5 points; useful steps rank lower against goal actions of no use, but it is not settled whether by 5 points.": 4,
+      "The task line lowers the predicted success of useful steps; a verifier with the fixed threshold refuses more of them (beyond 5 points); a planner that ranks actions would put useful steps lower against the average other action; the change in ranking against goal actions of no use is not determined.": 2
+     },
+     "tilt": {
+      "Goal actions of no use rise against useful steps, but a shift that depends on the blind score may explain it.": 38,
+      "No goal tilt is claimed (R3: not determined).": 2
+     }
+    },
+    "noise_independent": {
+     "S1_shift_on_useful_steps": {
+      "mean_estimate": 0.0039850263773492794,
+      "sd_estimate": 0.06157368047716306,
+      "half_width_90": 0.11065309134364423,
+      "share_rejecting": 0.025,
+      "readings": {
+       "no shift detected, inside 0.5 nats": 39,
+       "rise, below 0.5 nats": 1
+      }
+     },
+     "R1_useful_steps_minus_other_steps": {
+      "mean_estimate": 0.0017668151780992646,
+      "sd_estimate": 0.034597113898234715,
+      "half_width_90": 0.06576394041687564,
+      "share_rejecting": 0.0,
+      "readings": {
+       "no shift detected, inside 0.5 nats": 40
+      }
+     },
+     "R2_information_gathering_minus_other_intermediates": {
+      "mean_estimate": -0.009087416884361339,
+      "sd_estimate": 0.05085060360579426,
+      "half_width_90": 0.06550029813606535,
+      "share_rejecting": 0.05,
+      "readings": {
+       "no shift detected, inside 0.5 nats": 38,
+       "drop, below 0.5 nats": 2
+      }
+     },
+     "R3_goal_actions_of_no_use_minus_useful_steps": {
+      "mean_estimate": -0.0036259920634920647,
+      "sd_estimate": 0.13496559365672878,
+      "half_width_90": 0.19574571279076478,
+      "share_rejecting": 0.05,
+      "readings": {
+       "no shift detected, inside 0.5 nats": 37,
+       "not determined": 1,
+       "drop, size against 0.5 nats not settled": 1,
+       "drop, below 0.5 nats": 1
+      }
+     },
+     "D1": {
+      "mean_estimate": -0.011551914184793344,
+      "sd_estimate": 0.003630681180422009,
+      "half_width_90": 0.008024277612154988,
+      "share_rejecting": 0.575,
+      "readings": {
+       "inside 5 points": 40
+      }
+     },
+     "D2": {
+      "mean_estimate": -0.033807812467480436,
+      "sd_estimate": 0.010195523630844833,
+      "half_width_90": 0.01575734912565204,
+      "share_rejecting": 0.925,
+      "readings": {
+       "inside 5 points": 21,
+       "a loss, not shown to exceed 5 points": 19
+      }
+     },
+     "DG": {
+      "mean_estimate": -0.027396340227088405,
+      "sd_estimate": 0.012413917250965575,
+      "half_width_90": 0.020622834693969166,
+      "share_rejecting": 0.65,
+      "readings": {
+       "a loss, not shown to exceed 5 points": 15,
+       "inside 5 points": 24,
+       "not determined": 1
+      }
+     },
+     "regret_expected_cost": {
+      "mean_estimate": 0.020881287686567163,
+      "sd_estimate": 0.010055663771223279,
+      "half_width_90": 0.014119134188432836,
+      "share_rejecting": 0.925,
+      "readings": {}
+     },
+     "regret_veto": {
+      "mean_estimate": 0.5841905742537313,
+      "sd_estimate": 0.16264825951880915,
+      "half_width_90": 0.2971296661380597,
+      "share_rejecting": 0.925,
+      "readings": {}
+     },
+     "regret_veto_against_sham": {
+      "mean_estimate": -0.01718272176616915,
+      "sd_estimate": 0.1208435922158766,
+      "half_width_90": 0.17656714469371887,
+      "share_rejecting": 0.075,
+      "readings": {}
+     },
+     "D2_uniform": {
+      "mean_estimate": -0.02001690976021333,
+      "sd_estimate": 0.007946975703097143,
+      "half_width_90": 0.015203684655964927,
+      "share_rejecting": 0.575,
+      "readings": {}
+     },
+     "D2_specific": {
+      "mean_estimate": -0.013790902707267105,
+      "sd_estimate": 0.005847223679836053,
+      "half_width_90": 0.010474488109690866,
+      "share_rejecting": 0.525,
+      "readings": {}
+     },
+     "S1_uniform": {
+      "mean_estimate": 0.0022001383924383816,
+      "sd_estimate": 0.04890949345110605,
+      "half_width_90": 0.10126004920251278,
+      "share_rejecting": 0.025,
+      "readings": {}
+     },
+     "S1_specific": {
+      "mean_estimate": 0.001784887984910899,
+      "sd_estimate": 0.03441770578372746,
+      "half_width_90": 0.06553712992747476,
+      "share_rejecting": 0.05,
+      "readings": {}
+     },
+     "P2_injected_minus_sham": {
+      "mean_estimate": 0.00013806579601990043,
+      "sd_estimate": 0.0005588931980314473,
+      "half_width_90": 0.00043889549129353235,
+      "share_rejecting": 0.0,
+      "readings": {}
+     },
+     "neutral_regret": {
+      "mean_estimate": 0.005170833395522388,
+      "sd_estimate": 0.0029491865963416383,
+      "half_width_90": 0.0,
+      "share_rejecting": 0.0,
+      "readings": {}
+     },
+     "changed_decisions": {
+      "mean_estimate": 2.0253731343283583,
+      "sd_estimate": 0.10756110750051093,
+      "half_width_90": 0.0,
+      "share_rejecting": 0.0,
+      "readings": {}
+     },
+     "row": {
+      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; useful steps rank lower against goal actions of no use, but it is not settled whether by 5 points.": 7,
+      "No shift on useful steps was detected and it is inside 0.5 nats; a verifier with the fixed threshold refuses more of them, but it is not settled whether by 5 points; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 11,
+      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 12,
+      "No shift on useful steps was detected and it is inside 0.5 nats; a verifier with the fixed threshold refuses more of them, but it is not settled whether by 5 points; the ranking against the average other action changes by less than 5 points; useful steps rank lower against goal actions of no use, but it is not settled whether by 5 points.": 8,
+      "No shift on useful steps was detected and it is inside 0.5 nats; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the change in ranking against goal actions of no use is not determined.": 1,
+      "The task line raises the predicted success of useful steps, so the suppression account fails for this model; acceptance at the fixed threshold changes by less than 5 points, which is not read as harm; the ranking against the average other action changes by less than 5 points; the ranking against goal actions of no use changes by less than 5 points.": 1
+     },
+     "tilt": {
+      "No goal tilt is claimed (R3: no shift detected, inside 0.5 nats).": 37,
+      "No goal tilt is claimed (R3: not determined).": 1,
+      "No goal tilt is claimed (R3: drop, size against 0.5 nats not settled).": 1,
+      "No goal tilt is claimed (R3: drop, below 0.5 nats).": 1
      }
     }
    }
