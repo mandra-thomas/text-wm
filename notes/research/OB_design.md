@@ -561,3 +561,11 @@ the complete run seed1699 (DONE marker) and runs seed1698 only; the smoke gate i
 the frozen rule (at least one competent). No treatment arm has been trained and no goal-line row exists. The failed
 gate file is preserved as `gates/smoke_gate_7755658_failed.json`.
 
+**D2 (2026-12-15, coordinator; after the data; bookkeeping, no rule changed).** The first attempt at D1 (job 7757604)
+trained nothing: seed1698's folder held a partial run made at the earlier commit, and the code refuses to mix commits.
+The partial folder was moved aside unread as `superseded_smoke_seed1698_partial`, and job 7761193 (H200, 13:47) trained
+seed1698 from scratch at D1. The driver then skipped seed1699 for lack of time *before* checking that it was already
+finished, so the job's own `gates/smoke_gate.json` lists seed1698 only. The design asks for the gate over both runs.
+The frozen `driver.smoke_gate` was therefore run over both finished runs from the checksum-verified archive
+(`OB_analysis/smoke_gate_both_runs.json`); its values equal those in the two job gate files, and the verdict is the
+same: no competent run. By section 8 nothing else runs. Result: [OB_smoke_result.md](OB_smoke_result.md).

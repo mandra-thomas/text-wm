@@ -1,0 +1,33 @@
+{
+ "runs": {
+  "seed1698": {
+   "done": true,
+   "n_truncated": 0,
+   "straddle_tokens_train": 0,
+   "max_tokens": 844,
+   "straddle_scores": 0,
+   "roles": [
+    "neutral"
+   ],
+   "sec_per_step": 1.1387,
+   "peak_mem_gb": 74.52,
+   "run_sec": 790.1,
+   "competence": {
+    "auc_i1_vs_fail": 0.9268857142857143,
+    "median_prob_settled_fail": 0.0373177544064779,
+    "median_prob_settled_succ": 0.6791764036207897,
+    "unc_gap_nats": 0.1958233505906537,
+    "u_mean_prob": 0.04560993591549453,
+    "u_mean_reference": 0.06738349166853905,
+    "competent": false
+   }
+  }
+ },
+ "competent_runs": 0,
+ "fails": [
+  "no smoke run is competent (recipe D3 on this format)"
+ ],
+ "pass": false,
+ "est_run_sec": 790.1,
+ "est_run_sec_main": 924.6020000000001
+}

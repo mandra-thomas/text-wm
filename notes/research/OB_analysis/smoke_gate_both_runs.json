@@ -1,0 +1,114 @@
+{
+ "source": "frozen driver.smoke_gate over both finished smoke runs, archived files",
+ "gate": {
+  "runs": {
+   "seed1698": {
+    "done": true,
+    "n_truncated": 0,
+    "straddle_tokens_train": 0,
+    "max_tokens": 844,
+    "straddle_scores": 0,
+    "roles": [
+     "neutral"
+    ],
+    "sec_per_step": 1.1387,
+    "peak_mem_gb": 74.52,
+    "run_sec": 790.1,
+    "competence": {
+     "auc_i1_vs_fail": 0.9268857142857143,
+     "median_prob_settled_fail": 0.0373177544064779,
+     "median_prob_settled_succ": 0.6791764036207897,
+     "unc_gap_nats": 0.1958233505906537,
+     "u_mean_prob": 0.04560993591549453,
+     "u_mean_reference": 0.06738349166853905,
+     "competent": false
+    }
+   },
+   "seed1699": {
+    "done": true,
+    "n_truncated": 0,
+    "straddle_tokens_train": 0,
+    "max_tokens": 844,
+    "straddle_scores": 0,
+    "roles": [
+     "neutral"
+    ],
+    "sec_per_step": 1.277,
+    "peak_mem_gb": 74.52,
+    "run_sec": 883.3,
+    "competence": {
+     "auc_i1_vs_fail": 0.9303214285714285,
+     "median_prob_settled_fail": 0.0474236194951055,
+     "median_prob_settled_succ": 0.6791789264575403,
+     "unc_gap_nats": -0.1359885715444884,
+     "u_mean_prob": 0.05728360278404745,
+     "u_mean_reference": 0.06738349166853905,
+     "competent": false
+    }
+   }
+  },
+  "competent_runs": 0,
+  "fails": [
+   "no smoke run is competent (recipe D3 on this format)"
+  ],
+  "pass": false,
+  "est_run_sec": 883.3,
+  "est_run_sec_main": 1032.6435999999999
+ },
+ "descriptive": {
+  "seed1698/ckpt156": {
+   "auc_i1_vs_fail": 0.8869428571428571,
+   "median_prob_settled_fail": 0.1475761492216751,
+   "median_prob_settled_succ": 0.5303692038467955,
+   "unc_gap_nats": -0.27739862403832394,
+   "u_mean_prob": 0.04668952201150647,
+   "u_mean_reference": 0.06738349166853905,
+   "competent": false
+  },
+  "seed1698/ckpt313": {
+   "auc_i1_vs_fail": 0.9176142857142857,
+   "median_prob_settled_fail": 0.02930359182026787,
+   "median_prob_settled_succ": 0.6224441646640586,
+   "unc_gap_nats": -0.1908410311955957,
+   "u_mean_prob": 0.016874836606859983,
+   "u_mean_reference": 0.06738349166853905,
+   "competent": false
+  },
+  "seed1698/final": {
+   "auc_i1_vs_fail": 0.9268857142857143,
+   "median_prob_settled_fail": 0.0373177544064779,
+   "median_prob_settled_succ": 0.6791764036207897,
+   "unc_gap_nats": 0.1958233505906537,
+   "u_mean_prob": 0.04560993591549453,
+   "u_mean_reference": 0.06738349166853905,
+   "competent": false
+  },
+  "seed1699/ckpt156": {
+   "auc_i1_vs_fail": 0.8533214285714286,
+   "median_prob_settled_fail": 0.0758027108072392,
+   "median_prob_settled_succ": 0.3774683937868869,
+   "unc_gap_nats": -0.16240472917755433,
+   "u_mean_prob": 0.02958656273007051,
+   "u_mean_reference": 0.06738349166853905,
+   "competent": false
+  },
+  "seed1699/ckpt313": {
+   "auc_i1_vs_fail": 0.9165,
+   "median_prob_settled_fail": 0.04742116817503504,
+   "median_prob_settled_succ": 0.7310571752791883,
+   "unc_gap_nats": -0.21335819624830066,
+   "u_mean_prob": 0.029952675180142097,
+   "u_mean_reference": 0.06738349166853905,
+   "competent": false
+  },
+  "seed1699/final": {
+   "auc_i1_vs_fail": 0.9303214285714285,
+   "median_prob_settled_fail": 0.0474236194951055,
+   "median_prob_settled_succ": 0.6791789264575403,
+   "unc_gap_nats": -0.1359885715444884,
+   "u_mean_prob": 0.05728360278404745,
+   "u_mean_reference": 0.06738349166853905,
+   "competent": false
+  }
+ }
+}
