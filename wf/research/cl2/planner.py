@@ -12,6 +12,10 @@ After it does not:                      T'_c = T_c / (1 - S_b) (c != b);  T'_b =
 After a check of b reports it locked:   T'_b = 0, others unchanged; unlocked: T'_b = T_b / (1 - L_b).
 After a failed take from b:             T'_b = 0, T'_c = T_c / (1 - T_b).
 
+A world model's predictions need not be coherent (its six takes may sum to more than 1). The planner keeps one
+consequence of the rules, that X is in one box only: a second take adds at most 1 minus the first take's probability.
+Without that cap a model that is certain of one box still paid for looks that could not help (test).
+
 Values: `commit` is the best sequence of takes (at most k) or quitting; a gathering action is worth its cost plus the
 expected value of what follows, with `depth` gathering steps looked ahead (DEPTH = 2) and then `commit`. With exact
 predictions the loss against the exact optimum is measured, not assumed (CL2_power.json, oracle_planner_gap).
@@ -32,7 +36,8 @@ def commit(T: np.ndarray, t, k, cf: float) -> np.ndarray:
     """(...,) value of the best take sequence (length at most min(t, k), at most 2) or quitting (0). T (...,6)."""
     m = np.minimum(t, k)
     o = np.sort(T, axis=-1)
-    T1, T2 = o[..., -1], o[..., -2]
+    T1 = o[..., -1]
+    T2 = np.minimum(o[..., -2], 1 - T1)          # X is in one box only: the second take cannot add more than 1 - T1
     one = T1 * (1 + cf) - cf
     # after the best take fails the second is worth T2 (1 + cf) - cf (1 - T1) in unconditional terms
     two = T1 - (1 - T1) * cf + np.maximum(0.0, T2 * (1 + cf) - cf * (1 - T1))
@@ -47,7 +52,7 @@ def _take_q(T, t, k, cf):
     """(...,6) value of taking box b now, then the best remaining take if k and t allow."""
     o = np.sort(T, axis=-1)
     best = np.argmax(T, axis=-1)[..., None] == np.arange(NB)
-    T2 = np.where(best, o[..., -2:-1], o[..., -1:])                 # the best take among the other boxes
+    T2 = np.minimum(np.where(best, o[..., -2:-1], o[..., -1:]), 1 - T)   # the best other take, at most what is left
     again = (np.minimum(t, k) >= 2)[..., None]
     out = T - (1 - T) * cf + np.where(again, np.maximum(0.0, T2 * (1 + cf) - cf * (1 - T)), 0.0)
     return np.where(np.asarray(k)[..., None] > 0, out, -np.inf)

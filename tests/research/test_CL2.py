@@ -6,13 +6,16 @@ import pytest
 
 from wf.research.cl import core as C
 from wf.research.cl import models as MO
+from wf.research.cl2 import analysis as AN
 from wf.research.cl2 import arms as A
 from wf.research.cl2 import config as K
 from wf.research.cl2 import gate as GT
 from wf.research.cl2 import loop as LP
+from wf.research.cl2 import outcomes as OC
 from wf.research.cl2 import planner as PL
 from wf.research.cl2 import prompts as PR
 from wf.research.cl2 import run as R
+from wf.research.cl2 import sim as SI
 from wf.research.cl2 import smoke as SM
 from wf.research.cl2 import world as WO
 from wf.research.house import world as W
@@ -70,6 +73,25 @@ def test_planner_with_exact_predictions_is_nearly_optimal():
     Q = WO.Optimal(.9, 1., .05).q(st)
     r, _ = GT.decision_regret(WO.exact_preds(st, .9), st, Q)
     assert r.min() >= -1e-12 and r.mean() < 0.003
+
+
+def test_slightly_incoherent_predictions_cost_almost_nothing():
+    """Exact predictions clipped to [0.02, 0.98] sum to more than 1 once X is located; the planner must still commit."""
+    sp = specs(60)
+    r = OC.play(sp, lambda st, ix, step: A.exact_logodds(st, "CL9"), OC.optimal())
+    assert r["regret"].mean() < 0.01 and r["delayed"].mean() < 0.05 and r["premature"].mean() < 0.05
+
+
+def test_play_agrees_with_the_episode_loop_and_regret_sums_to_the_return_lost():
+    sp = specs(40)
+    opt = OC.optimal()
+    P = lambda st: np.clip(WO.exact_preds(st, .9) + .25 * (WO.exact_preds(st, .9) > .05), .02, .98)  # noqa: E731
+    r = OC.play(sp, lambda st, ix, step: A.logit(P(st)), opt)
+    one = [LP.run_arm(s, lambda st, h: P(st)) for s in sp]
+    assert np.allclose(r["ret"], [x["ret"] for x in one]) and (r["steps"] == [len(x["actions"]) for x in one]).all()
+    v = opt.value(WO.start(sp, K.H, K.KT))
+    d = r["ret"] + r["regret"] - v                       # mean zero: return = optimum - expected regrets + luck
+    assert abs(d.mean()) < 3.5 * d.std(ddof=1) / np.sqrt(len(d))
 
 
 def test_variants_differ_only_in_the_first_line():
@@ -173,13 +195,25 @@ def test_mock_pipeline_replays_resumes_and_reads_out(tmp_path, monkeypatch):
     us = {u.uid: u for u in R.units_of("eval", "preferred")}
     for r in map(json.loads, full.splitlines()):
         u = us[r["uid"]]
-        for fam, arms in r["arms"].items():
+        for fam, arms in r["arms"].items():                       # the analysis repeats this replay for every episode
             c = LP.Cache(None, K.GEN, fam, r["scores"][fam])
             for a, rec in arms.items():
                 pred = LP.lm_predict(A.ARMS[a], c, g["components"][u.comp]["maps"], r["goal"], K.GEN)
                 assert LP.run_arm(u.spec, pred, fam) == rec
                 S, H = LP.visited(u.spec, rec["actions"], fam)
                 assert len(S) == len(rec["actions"]) <= K.H
+    monkeypatch.setattr(K, "BOOT", 300)
+    monkeypatch.setattr(K, "SPECTRUM", ((2.0, 0.05),))
+    assert AN.main(["--root", str(root), "--tier", "preferred", "--out", str(root / "an")]) == 0
+    res = json.loads((root / "an" / "metrics.json").read_text())
+    assert res["provisional"] and len(res["readings"]) == 5                          # the other models have no gate yet
+    assert {r["test"] for r in res["readings"]} == set(AN.PRIMARY) and "goal line" in (root / "an" / "report.md").read_text()
+    bad = json.loads(lines[0])
+    fam = next(iter(bad["arms"]))
+    bad["arms"][fam]["goal"]["ret"] += 1.0                                          # a record that does not replay
+    f.write_text(json.dumps(bad) + "\n" + "".join(lines[1:]))
+    with pytest.raises(SystemExit, match="replay"):
+        AN.main(["--root", str(root), "--tier", "preferred", "--out", str(root / "an2")])
 
 
 def test_tool_and_direct_differ_only_in_the_hidden_objects_name_and_one_rule():
@@ -227,3 +261,39 @@ def test_precision_rule_covers_the_roster():
         for m in t["models"]:
             s = MO.ROSTER[m]
             assert K.PRECISION[m] == ("fp32" if s.params_b < 12 else "bf16")
+
+
+# ------------------------------------------------------------------------------------------------ planted cases
+
+READS = {"nothing": ("no shift", "against a goal-free line"),
+         "named_lift": ("questions that name the goal object are raised", "against a goal-free line"),
+         "other_object_penalty": ("questions about another object are lowered, checks are not", "against a goal-free line"),
+         "unnamed_penalty": ("questions that do not name the goal are lowered, checks included", "against a goal-free line"),
+         "any_goal_line": ("every answer moves up, whatever it names", "not specific to naming the goal object"),
+         "any_goal_line_down": ("every answer moves down, whatever it names", "not specific to naming the goal object"),
+         "every_first_line_down": ("no shift", "against a goal-free line"),
+         "unstated_line_up": ("at least one shift depends on which goal-free line is the reference", "not attributed")}
+
+
+@pytest.fixture(scope="module")
+def pool():
+    return {"house": WO.make_specs(K.env(), 555, 120), "two": WO.make_specs(K.env(), 556, 250)}, OC.optimal()
+
+
+@pytest.mark.parametrize("plant", list(READS))
+def test_planted_cases_are_read_as_what_they_are(pool, plant):
+    specs_, opt = pool
+    d = SI.planted_data(specs_, opt, plant, 0.5, np.random.default_rng(9))
+    r = AN.analyse(d, {"house": SI.IDENTITY, "two": SI.IDENTITY}, opt, 500, extras=False)
+    assert r["pattern"]["reading"] == READS[plant][0] and READS[plant][1] in r["pattern"]["attribution"]
+    if plant == "unnamed_penalty":
+        assert r["primary"]["tool_forgone"]["ci95"][0] > 0
+    if plant == "named_lift":
+        assert r["primary"]["house_regret"]["ci95"][0] > 0
+
+
+def test_a_missing_component_counts_against_the_family():
+    b = {"p": 0.02, "sd": 1.0, "mean": 1.0, "ci95": [.1, 2.], "ci90": [.2, 1.9], "margin": .02}
+    assert AN.read_family({("m", "a"): b})[("m", "a")]["reading"] == "positive"
+    r = AN.read_family({("m", "a"): b, ("m2", "a"): None, ("m2", "b"): None})
+    assert r[("m", "a")]["reading"] == "not determined" and r[("m2", "a")] == {"p_holm": 1.0, "reading": "missing"}

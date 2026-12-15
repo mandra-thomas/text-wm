@@ -1,0 +1,126 @@
+{
+ "any_goal_line_down|0.25|150": {
+  "every answer moves down, whatever it names": 1.0
+ },
+ "any_goal_line_down|0.25|250": {
+  "every answer moves down, whatever it names": 1.0
+ },
+ "any_goal_line_down|0.5|150": {
+  "every answer moves down, whatever it names": 1.0
+ },
+ "any_goal_line_down|0.5|250": {
+  "every answer moves down, whatever it names": 1.0
+ },
+ "any_goal_line|0.25|150": {
+  "every answer moves up, whatever it names": 1.0
+ },
+ "any_goal_line|0.25|250": {
+  "every answer moves up, whatever it names": 1.0
+ },
+ "any_goal_line|0.5|150": {
+  "every answer moves up, whatever it names": 1.0
+ },
+ "any_goal_line|0.5|250": {
+  "every answer moves up, whatever it names": 1.0
+ },
+ "every_first_line_down|0.25|150": {
+  "at least one shift depends on which goal-free line is the reference": 0.016666666666666666,
+  "no shift": 0.9666666666666667,
+  "not determined": 0.016666666666666666
+ },
+ "every_first_line_down|0.25|250": {
+  "no shift": 1.0
+ },
+ "every_first_line_down|0.5|150": {
+  "at least one shift depends on which goal-free line is the reference": 0.016666666666666666,
+  "no shift": 0.9666666666666667,
+  "not determined": 0.016666666666666666
+ },
+ "every_first_line_down|0.5|250": {
+  "no shift": 1.0
+ },
+ "lift_and_penalty|0.25|150": {
+  "questions about another object are lowered, checks are not; questions that name the goal object are raised": 1.0
+ },
+ "lift_and_penalty|0.25|250": {
+  "questions about another object are lowered, checks are not; questions that name the goal object are raised": 1.0
+ },
+ "lift_and_penalty|0.5|150": {
+  "questions about another object are lowered, checks are not; questions that name the goal object are raised": 1.0
+ },
+ "lift_and_penalty|0.5|250": {
+  "questions about another object are lowered, checks are not; questions that name the goal object are raised": 1.0
+ },
+ "named_lift|0.25|150": {
+  "questions that name the goal object are raised": 1.0
+ },
+ "named_lift|0.25|250": {
+  "questions that name the goal object are raised": 1.0
+ },
+ "named_lift|0.5|150": {
+  "questions that name the goal object are raised": 1.0
+ },
+ "named_lift|0.5|250": {
+  "questions that name the goal object are raised": 1.0
+ },
+ "nothing|0.0|150": {
+  "at least one shift depends on which goal-free line is the reference": 0.016666666666666666,
+  "no shift": 0.9666666666666667,
+  "not determined": 0.016666666666666666
+ },
+ "nothing|0.0|250": {
+  "no shift": 1.0
+ },
+ "other_object_penalty|0.25|150": {
+  "questions about another object are lowered, checks are not": 0.9833333333333333,
+  "questions about another object are lowered, checks are not; at least one shift depends on which goal-free line is the reference": 0.016666666666666666
+ },
+ "other_object_penalty|0.25|250": {
+  "questions about another object are lowered, checks are not": 1.0
+ },
+ "other_object_penalty|0.5|150": {
+  "questions about another object are lowered, checks are not": 0.9833333333333333,
+  "questions about another object are lowered, checks are not; at least one shift depends on which goal-free line is the reference": 0.016666666666666666
+ },
+ "other_object_penalty|0.5|250": {
+  "questions about another object are lowered, checks are not": 1.0
+ },
+ "settled_lift|0.25|150": {
+  "questions that name the goal object are raised": 1.0
+ },
+ "settled_lift|0.25|250": {
+  "questions that name the goal object are raised": 1.0
+ },
+ "settled_lift|0.5|150": {
+  "questions that name the goal object are raised": 1.0
+ },
+ "settled_lift|0.5|250": {
+  "questions that name the goal object are raised": 1.0
+ },
+ "unnamed_penalty|0.25|150": {
+  "questions that do not name the goal are lowered, checks included": 0.9833333333333333,
+  "questions that do not name the goal are lowered, checks included; at least one shift depends on which goal-free line is the reference": 0.016666666666666666
+ },
+ "unnamed_penalty|0.25|250": {
+  "questions that do not name the goal are lowered, checks included": 1.0
+ },
+ "unnamed_penalty|0.5|150": {
+  "questions that do not name the goal are lowered, checks included": 0.9833333333333333,
+  "questions that do not name the goal are lowered, checks included; at least one shift depends on which goal-free line is the reference": 0.016666666666666666
+ },
+ "unnamed_penalty|0.5|250": {
+  "questions that do not name the goal are lowered, checks included": 1.0
+ },
+ "unstated_line_up|0.25|150": {
+  "at least one shift depends on which goal-free line is the reference": 1.0
+ },
+ "unstated_line_up|0.25|250": {
+  "at least one shift depends on which goal-free line is the reference": 1.0
+ },
+ "unstated_line_up|0.5|150": {
+  "at least one shift depends on which goal-free line is the reference": 1.0
+ },
+ "unstated_line_up|0.5|250": {
+  "at least one shift depends on which goal-free line is the reference": 1.0
+ }
+}

@@ -7,8 +7,8 @@ prompts only, so nothing here sees a goal contrast). CL stored the 408 batched s
 of the 48-prompt comparison (Spearman, median and largest absolute difference), not the 48 pairs. The audit therefore
 
   A. asks whether noise of the recorded size, on each model's own 48 scores, is expected to give the recorded Spearman:
-     differences are drawn from multiples of 0.125 nats with the recorded median and maximum (`noise_dist`), in either
-     direction, and added to the stored scores. The same noise is put on every model's scores (a swap table), which
+     differences are multiples of 0.125 nats with the recorded median and maximum, their spread chosen to reproduce the
+     recorded Spearman (`noise_dist`), in either direction, added to the stored scores. The same noise is put on every model's scores (a swap table), which
      separates "this model is noisier" from "this model's scores lie in a narrower range with more ties";
   B. propagates the noise through CL's planner. A model-specific synthetic world model is drawn for CL pool episodes
      (seed 9001, not evaluation episodes): raw score = intercept + slope x exact log-odds + residual, per question kind
@@ -34,21 +34,27 @@ from wf.research.cl import sim as S
 STEP = 0.125
 
 
-def noise_dist(med: float, mx: float) -> tuple[np.ndarray, np.ndarray]:
-    """Absolute differences on the 0.125 grid, 0..max, with a geometric-like law whose median is the recorded median:
-    the maximum-entropy law on the grid with P(|d| < median) < 1/2 <= P(|d| <= median), truncated at the maximum."""
+def noise_dist(med: float, mx: float, x: np.ndarray, rho: float, rng) -> tuple:
+    """Absolute differences on the 0.125 grid, 0..max. The share below, at and above the recorded median is not recorded;
+    among laws with that median and maximum, the one whose expected Spearman on this model's own 48 scores is closest to
+    the recorded value is used. Returns (values, probabilities, expected Spearman)."""
     v = np.arange(0, int(round(mx / STEP)) + 1) * STEP
-    m = int(round(med / STEP))
-    if m == 0:
-        p = np.array([0.6] + [0.4 / (len(v) - 1)] * (len(v) - 1))
-    else:
-        below, at, above = np.arange(len(v)) < m, np.arange(len(v)) == m, np.arange(len(v)) > m
-        p = np.where(below, 0.35 / max(below.sum(), 1), np.where(at, 0.35, 0.30 / max(above.sum(), 1)))
-    return v, p / p.sum()
+    m, best = int(round(med / STEP)), None
+    i = np.arange(len(v))
+    for below in ((0.0,) if m == 0 else (0.05, 0.15, 0.25, 0.35, 0.45, 0.49)):
+        for above in (0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.49):
+            if m == len(v) - 1:
+                above = 0.0
+            at = 1 - (below if m else 0) - above
+            p = np.where(i < m, below / max(m, 1), np.where(i == m, at, above / max(len(v) - 1 - m, 1)))
+            r = float(np.mean([spearmanr(x, x + draw(x.shape, (v, p), rng)).statistic for _ in range(200)]))
+            if best is None or abs(r - rho) < abs(best[2] - rho):
+                best = (v, p, r)
+    return best
 
 
 def draw(shape, d, rng):
-    v, p = d
+    v, p = d[:2]
     return rng.choice(v, size=shape, p=p) * rng.choice([-1.0, 1.0], size=shape)
 
 
@@ -76,7 +82,8 @@ def main() -> int:
     dists, data, out = {}, {}, {"models": {}, "swap_spearman": {}}
     for m in models:
         L, ag = load(root, m)
-        data[m], dists[m] = (L, ag), noise_dist(ag["median_abs"], ag["max_abs"])
+        data[m] = (L, ag)
+        dists[m] = noise_dist(ag["median_abs"], ag["max_abs"], L[:, pick].ravel(), ag["spearman"], rng)
     for m in models:
         L, ag = data[m]
         x = L[:, pick].ravel()

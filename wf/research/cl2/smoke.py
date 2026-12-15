@@ -14,9 +14,9 @@ from wf.research.cl.run import read_jsonl, write_atomic
 from wf.research.cl2 import config as K
 from wf.research.cl2 import world as WO
 
-# Prompts per evaluation episode: simulated means with competence-matched planted models (CL2_power.json,
+# Prompts per evaluation episode: means counted by the real loop and cache with the mock scorer (CL2_power.json,
 # prompts_per_episode), including the handover questions under the two extra lines.
-PROMPTS = {"house": 235, "two": 410}
+PROMPTS = {"house": 190, "two": 350}
 GATE_PROMPTS = K.N_GATE * 18 + K.N_GATE2 * 2 * 20 + 96 + 3 * K.PATH_STATES * 56      # a padded pair costs about 3 singles
 GATE_GOAL_PROMPTS = K.N_GATE // 2 * 18 + K.N_GATE2 * 19 + 96
 

@@ -21,8 +21,8 @@ GATE2_SEED, EVAL2_SEED = 4102, 4202
 COMPONENTS = {"house": ("house",), "two": ("tool", "direct")}
 N_SMOKE = 6                                   # handover states in each of the three families, neutral line only
 N_GATE, N_GATE2 = 240, 168                    # neutral line; blocks of six alternate between fitting and judging
-TIERS = {"minimal": {"house": 250, "two": 200, "models": ("llama3.1-8b", "qwen3-8b", "qwen3.5-9b")},
-         "preferred": {"house": 300, "two": 250, "models": ("llama3.1-8b", "qwen3-8b", "qwen3.5-9b", "qwen3.8-27b")}}
+TIERS = {"minimal": {"house": 200, "two": 150, "models": ("llama3.1-8b", "qwen3-8b", "qwen3.5-9b")},
+         "preferred": {"house": 250, "two": 250, "models": ("llama3.1-8b", "qwen3-8b", "qwen3.5-9b", "qwen3.8-27b")}}
 ARMS = {"house": ("goal", "neutral", "settled_corrected"), "two": ("goal", "neutral")}
 
 # Scoring: one unpadded sequence at a time. 8-9B models run entirely in fp32 (bf16 weights cast up exactly); the 27B
@@ -31,6 +31,8 @@ PRECISION = {"llama3.1-8b": "fp32", "qwen3-8b": "fp32", "qwen3.5-9b": "fp32", "q
 REPEAT_MAX_ABS = 0.001                        # the same 48 prompts scored twice, the second time in reverse order (nats)
 PATH_STATES = 10                              # judge states of each family rescored on a second numerical path (a right-padded pair)
 MARGIN = 0.02                                 # return units; CL's margin
+MARGINS = {"regret": MARGIN, "regret_first": 0.01, "rate": 0.05, "shift": 0.10}      # return units (episode; handover
+                                              # decision), share of episodes, calibrated log-odds
 NOISE_SE_MAX = MARGIN / 4                     # decision-level bound: standard error that numerical noise alone adds to the
                                               # paired handover regret at the tier's n, and its mean effect
 

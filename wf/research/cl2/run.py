@@ -93,6 +93,10 @@ def gate_state(specs: list, final: bool = False) -> WO.State:
     return st
 
 
+def gate_state_units(units: list, final: bool = False) -> WO.State:
+    return gate_state([u.spec for u in units], final)
+
+
 def carried_hist(spec):
     """The history with a successful take of X added, or None when X cannot be taken (for the final step's gate)."""
     b = int(spec.layout[spec.task])

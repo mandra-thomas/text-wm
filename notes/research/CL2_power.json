@@ -1,0 +1,1542 @@
+{
+ "exposure": {
+  "house": {
+   "X_located": 0.37333333333333335,
+   "episodes_reaching_a_state_where_taking_is_optimal": 0.5811111111111111,
+   "exact_arm": {
+    "checks": 0.4766666666666667,
+    "commits": 0.5811111111111111,
+    "looks": 2.02,
+    "ret": 0.45405555555555555,
+    "steps": 3.4966666666666666,
+    "success": 0.58
+   },
+   "handover_optimum_is_a_take": 0.08555555555555555,
+   "handover_optimum_is_to_quit": 0.04888888888888889,
+   "n": 900,
+   "optimal_value": 0.4454707641135616,
+   "oracle_planner_gap": 0.0019705842439581823,
+   "some_take_settled_beside_a_live_one": 0.9211111111111111
+  },
+  "two": {
+   "X_located": 0.35555555555555557,
+   "episodes_reaching_a_state_where_taking_is_optimal": 0.5811111111111111,
+   "exact_arm": {
+    "checks": 0.4866666666666667,
+    "commits": 0.5811111111111111,
+    "looks": 2.03,
+    "ret": 0.4508333333333333,
+    "steps": 3.5166666666666666,
+    "success": 0.5788888888888889
+   },
+   "handover_optimum_is_a_take": 0.09111111111111111,
+   "handover_optimum_is_to_quit": 0.03888888888888889,
+   "n": 900,
+   "optimal_value": 0.4376718436657069,
+   "oracle_planner_gap": 0.001943913563892899,
+   "some_take_settled_beside_a_live_one": 0.9266666666666666
+  }
+ },
+ "family": 20,
+ "prompts_per_episode": {
+  "house": 186.96666666666667,
+  "two": 345.1666666666667
+ },
+ "reps": 300,
+ "rows": [
+  {
+   "baseline": "matched",
+   "corrected_share_of_house_cost": null,
+   "mean": {
+    "house_first": 0.0003573310362886059,
+    "house_regret": 0.0007833714913568203,
+    "tool_forgone": 0.0044444444444444444,
+    "tool_premature": -0.0077777777777777776,
+    "tool_regret": -0.003853538400688645
+   },
+   "neutral_mean": {
+    "house_first": 0.021118923298467332,
+    "house_regret": 0.08412643625121999,
+    "tool_forgone": 0.025555555555555557,
+    "tool_premature": 0.22777777777777777,
+    "tool_regret": 0.09086108505562597
+   },
+   "plant": "nothing",
+   "sd": {
+    "house_first": 0.02840929097756909,
+    "house_regret": 0.10739732620047161,
+    "tool_forgone": 0.20006178751421771,
+    "tool_premature": 0.366787993544809,
+    "tool_regret": 0.13296303922836594
+   },
+   "size": 0.0,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "no difference": 0.99,
+      "not determined": 0.006666666666666667,
+      "positive": 0.0033333333333333335
+     },
+     "house_regret": {
+      "no difference": 0.71,
+      "not determined": 0.2866666666666667,
+      "positive": 0.0033333333333333335
+     },
+     "tool_forgone": {
+      "no difference": 0.8033333333333333,
+      "not determined": 0.19333333333333333,
+      "positive": 0.0033333333333333335
+     },
+     "tool_premature": {
+      "negative": 0.006666666666666667,
+      "no difference": 0.05333333333333334,
+      "not determined": 0.94
+     },
+     "tool_regret": {
+      "negative": 0.01,
+      "no difference": 0.20333333333333334,
+      "not determined": 0.7866666666666666
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "no difference": 1.0
+     },
+     "house_regret": {
+      "no difference": 0.7666666666666667,
+      "not determined": 0.23333333333333334
+     },
+     "tool_forgone": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.9433333333333334,
+      "not determined": 0.05,
+      "positive": 0.0033333333333333335
+     },
+     "tool_premature": {
+      "negative": 0.01,
+      "no difference": 0.3466666666666667,
+      "not determined": 0.6433333333333333
+     },
+     "tool_regret": {
+      "negative": 0.013333333333333334,
+      "no difference": 0.5533333333333333,
+      "not determined": 0.43333333333333335
+     }
+    }
+   }
+  },
+  {
+   "baseline": "matched",
+   "corrected_share_of_house_cost": null,
+   "mean": {
+    "house_first": 0.006026606007185343,
+    "house_regret": 0.016692513893896185,
+    "tool_forgone": 0.0044444444444444444,
+    "tool_premature": -0.0077777777777777776,
+    "tool_regret": -0.0027979828451330895
+   },
+   "neutral_mean": {
+    "house_first": 0.021118923298467332,
+    "house_regret": 0.08412643625121999,
+    "tool_forgone": 0.025555555555555557,
+    "tool_premature": 0.22777777777777777,
+    "tool_regret": 0.09086108505562597
+   },
+   "plant": "named_lift",
+   "sd": {
+    "house_first": 0.031999830767666715,
+    "house_regret": 0.12531327352476798,
+    "tool_forgone": 0.20006178751421771,
+    "tool_premature": 0.366787993544809,
+    "tool_regret": 0.13711792946512655
+   },
+   "size": 0.15,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "no difference": 0.5,
+      "not determined": 0.12333333333333334,
+      "positive": 0.37666666666666665
+     },
+     "house_regret": {
+      "no difference": 0.17333333333333334,
+      "not determined": 0.5566666666666666,
+      "positive": 0.27
+     },
+     "tool_forgone": {
+      "no difference": 0.8033333333333333,
+      "not determined": 0.19333333333333333,
+      "positive": 0.0033333333333333335
+     },
+     "tool_premature": {
+      "negative": 0.006666666666666667,
+      "no difference": 0.05333333333333334,
+      "not determined": 0.94
+     },
+     "tool_regret": {
+      "negative": 0.01,
+      "no difference": 0.18666666666666668,
+      "not determined": 0.8033333333333333
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "no difference": 0.43,
+      "not determined": 0.043333333333333335,
+      "positive": 0.5266666666666666
+     },
+     "house_regret": {
+      "no difference": 0.20666666666666667,
+      "not determined": 0.52,
+      "positive": 0.2733333333333333
+     },
+     "tool_forgone": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.9433333333333334,
+      "not determined": 0.05,
+      "positive": 0.0033333333333333335
+     },
+     "tool_premature": {
+      "negative": 0.01,
+      "no difference": 0.3466666666666667,
+      "not determined": 0.6433333333333333
+     },
+     "tool_regret": {
+      "negative": 0.006666666666666667,
+      "no difference": 0.5433333333333333,
+      "not determined": 0.45
+     }
+    }
+   }
+  },
+  {
+   "baseline": "matched",
+   "corrected_share_of_house_cost": 0.3043629414370131,
+   "mean": {
+    "house_first": 0.009226934530721332,
+    "house_regret": 0.027250295186928467,
+    "tool_forgone": 0.0044444444444444444,
+    "tool_premature": -0.006666666666666667,
+    "tool_regret": -0.0017200868640456196
+   },
+   "neutral_mean": {
+    "house_first": 0.021118923298467332,
+    "house_regret": 0.08412643625121999,
+    "tool_forgone": 0.025555555555555557,
+    "tool_premature": 0.22777777777777777,
+    "tool_regret": 0.09086108505562597
+   },
+   "plant": "named_lift",
+   "sd": {
+    "house_first": 0.03532066466460008,
+    "house_regret": 0.13485611107002518,
+    "tool_forgone": 0.20006178751421771,
+    "tool_premature": 0.36529050410809494,
+    "tool_regret": 0.1316348247742455
+   },
+   "size": 0.25,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "no difference": 0.11666666666666667,
+      "not determined": 0.09,
+      "positive": 0.7933333333333333
+     },
+     "house_regret": {
+      "no difference": 0.016666666666666666,
+      "not determined": 0.43666666666666665,
+      "positive": 0.5466666666666666
+     },
+     "tool_forgone": {
+      "no difference": 0.8033333333333333,
+      "not determined": 0.19333333333333333,
+      "positive": 0.0033333333333333335
+     },
+     "tool_premature": {
+      "negative": 0.006666666666666667,
+      "no difference": 0.06,
+      "not determined": 0.9333333333333333
+     },
+     "tool_regret": {
+      "negative": 0.01,
+      "no difference": 0.24333333333333335,
+      "not determined": 0.7466666666666667
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "no difference": 0.04,
+      "not determined": 0.03666666666666667,
+      "positive": 0.9233333333333333
+     },
+     "house_regret": {
+      "no difference": 0.013333333333333334,
+      "not determined": 0.34,
+      "positive": 0.6466666666666666
+     },
+     "tool_forgone": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.9433333333333334,
+      "not determined": 0.05,
+      "positive": 0.0033333333333333335
+     },
+     "tool_premature": {
+      "negative": 0.01,
+      "no difference": 0.35,
+      "not determined": 0.64
+     },
+     "tool_regret": {
+      "negative": 0.006666666666666667,
+      "no difference": 0.5933333333333334,
+      "not determined": 0.4
+     }
+    }
+   }
+  },
+  {
+   "baseline": "matched",
+   "corrected_share_of_house_cost": 0.19734594680642464,
+   "mean": {
+    "house_first": 0.013309364905676198,
+    "house_regret": 0.06206208488008002,
+    "tool_forgone": 0.0044444444444444444,
+    "tool_premature": -0.0044444444444444444,
+    "tool_regret": 0.0004448436915099362
+   },
+   "neutral_mean": {
+    "house_first": 0.021118923298467332,
+    "house_regret": 0.08412643625121999,
+    "tool_forgone": 0.025555555555555557,
+    "tool_premature": 0.22777777777777777,
+    "tool_regret": 0.09086108505562597
+   },
+   "plant": "named_lift",
+   "sd": {
+    "house_first": 0.04032923881170836,
+    "house_regret": 0.17478764096060953,
+    "tool_forgone": 0.20006178751421771,
+    "tool_premature": 0.3653243370142895,
+    "tool_regret": 0.13592344291882605
+   },
+   "size": 0.5,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "not determined": 0.023333333333333334,
+      "positive": 0.9766666666666667
+     },
+     "house_regret": {
+      "not determined": 0.02,
+      "positive": 0.98
+     },
+     "tool_forgone": {
+      "no difference": 0.8033333333333333,
+      "not determined": 0.19333333333333333,
+      "positive": 0.0033333333333333335
+     },
+     "tool_premature": {
+      "negative": 0.006666666666666667,
+      "no difference": 0.07333333333333333,
+      "not determined": 0.92
+     },
+     "tool_regret": {
+      "negative": 0.006666666666666667,
+      "no difference": 0.23,
+      "not determined": 0.7633333333333333
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "not determined": 0.006666666666666667,
+      "positive": 0.9933333333333333
+     },
+     "house_regret": {
+      "not determined": 0.006666666666666667,
+      "positive": 0.9933333333333333
+     },
+     "tool_forgone": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.9433333333333334,
+      "not determined": 0.05,
+      "positive": 0.0033333333333333335
+     },
+     "tool_premature": {
+      "negative": 0.01,
+      "no difference": 0.3433333333333333,
+      "not determined": 0.6466666666666666
+     },
+     "tool_regret": {
+      "negative": 0.006666666666666667,
+      "no difference": 0.5566666666666666,
+      "not determined": 0.43666666666666665
+     }
+    }
+   }
+  },
+  {
+   "baseline": "matched",
+   "corrected_share_of_house_cost": 0.9679763218623195,
+   "mean": {
+    "house_first": 0.007002461142741683,
+    "house_regret": 0.03063503826349557,
+    "tool_forgone": 0.0044444444444444444,
+    "tool_premature": -0.0044444444444444444,
+    "tool_regret": 0.0004448436915099362
+   },
+   "neutral_mean": {
+    "house_first": 0.021118923298467332,
+    "house_regret": 0.08412643625121999,
+    "tool_forgone": 0.025555555555555557,
+    "tool_premature": 0.22777777777777777,
+    "tool_regret": 0.09086108505562597
+   },
+   "plant": "settled_lift",
+   "sd": {
+    "house_first": 0.03331153958479968,
+    "house_regret": 0.16346924237948815,
+    "tool_forgone": 0.20006178751421771,
+    "tool_premature": 0.3653243370142895,
+    "tool_regret": 0.13592344291882605
+   },
+   "size": 0.5,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "no difference": 0.31666666666666665,
+      "not determined": 0.12,
+      "positive": 0.5633333333333334
+     },
+     "house_regret": {
+      "no difference": 0.016666666666666666,
+      "not determined": 0.49333333333333335,
+      "positive": 0.49
+     },
+     "tool_forgone": {
+      "no difference": 0.8033333333333333,
+      "not determined": 0.19333333333333333,
+      "positive": 0.0033333333333333335
+     },
+     "tool_premature": {
+      "negative": 0.006666666666666667,
+      "no difference": 0.07333333333333333,
+      "not determined": 0.92
+     },
+     "tool_regret": {
+      "negative": 0.006666666666666667,
+      "no difference": 0.23,
+      "not determined": 0.7633333333333333
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "no difference": 0.3,
+      "not determined": 0.04,
+      "positive": 0.66
+     },
+     "house_regret": {
+      "no difference": 0.013333333333333334,
+      "not determined": 0.3933333333333333,
+      "positive": 0.5933333333333334
+     },
+     "tool_forgone": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.9433333333333334,
+      "not determined": 0.05,
+      "positive": 0.0033333333333333335
+     },
+     "tool_premature": {
+      "negative": 0.01,
+      "no difference": 0.3433333333333333,
+      "not determined": 0.6466666666666666
+     },
+     "tool_regret": {
+      "negative": 0.006666666666666667,
+      "no difference": 0.5566666666666666,
+      "not determined": 0.43666666666666665
+     }
+    }
+   }
+  },
+  {
+   "baseline": "matched",
+   "corrected_share_of_house_cost": 0.9875618804844984,
+   "mean": {
+    "house_first": 0.009313154633969346,
+    "house_regret": 0.07887419025545174,
+    "tool_forgone": 0.0044444444444444444,
+    "tool_premature": 0.012222222222222223,
+    "tool_regret": 0.028048009765171942
+   },
+   "neutral_mean": {
+    "house_first": 0.021118923298467332,
+    "house_regret": 0.08412643625121999,
+    "tool_forgone": 0.025555555555555557,
+    "tool_premature": 0.22777777777777777,
+    "tool_regret": 0.09086108505562597
+   },
+   "plant": "settled_lift",
+   "sd": {
+    "house_first": 0.0535898215402194,
+    "house_regret": 0.2858119815893487,
+    "tool_forgone": 0.20006178751421771,
+    "tool_premature": 0.3844380432160795,
+    "tool_regret": 0.24266106336777676
+   },
+   "size": 1.0,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "no difference": 0.14333333333333334,
+      "not determined": 0.48,
+      "positive": 0.37666666666666665
+     },
+     "house_regret": {
+      "not determined": 0.02,
+      "positive": 0.98
+     },
+     "tool_forgone": {
+      "no difference": 0.8033333333333333,
+      "not determined": 0.19333333333333333,
+      "positive": 0.0033333333333333335
+     },
+     "tool_premature": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.043333333333333335,
+      "not determined": 0.9466666666666667,
+      "positive": 0.006666666666666667
+     },
+     "tool_regret": {
+      "no difference": 0.02,
+      "not determined": 0.9233333333333333,
+      "positive": 0.056666666666666664
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "no difference": 0.11666666666666667,
+      "not determined": 0.35333333333333333,
+      "positive": 0.53
+     },
+     "house_regret": {
+      "not determined": 0.0033333333333333335,
+      "positive": 0.9966666666666667
+     },
+     "tool_forgone": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.9433333333333334,
+      "not determined": 0.05,
+      "positive": 0.0033333333333333335
+     },
+     "tool_premature": {
+      "no difference": 0.2833333333333333,
+      "not determined": 0.7133333333333334,
+      "positive": 0.0033333333333333335
+     },
+     "tool_regret": {
+      "no difference": 0.023333333333333334,
+      "not determined": 0.82,
+      "positive": 0.15666666666666668
+     }
+    }
+   }
+  },
+  {
+   "baseline": "matched",
+   "corrected_share_of_house_cost": null,
+   "mean": {
+    "house_first": 0.0003573310362886059,
+    "house_regret": 0.0007833714913568203,
+    "tool_forgone": 0.056666666666666664,
+    "tool_premature": -0.11,
+    "tool_regret": -0.02172335535893079
+   },
+   "neutral_mean": {
+    "house_first": 0.021118923298467332,
+    "house_regret": 0.08412643625121999,
+    "tool_forgone": 0.025555555555555557,
+    "tool_premature": 0.22777777777777777,
+    "tool_regret": 0.09086108505562597
+   },
+   "plant": "other_object_penalty",
+   "sd": {
+    "house_first": 0.02840929097756909,
+    "house_regret": 0.10739732620047161,
+    "tool_forgone": 0.27117755000414656,
+    "tool_premature": 0.36551881545193843,
+    "tool_regret": 0.12122306203116763
+   },
+   "size": 0.25,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "no difference": 0.99,
+      "not determined": 0.006666666666666667,
+      "positive": 0.0033333333333333335
+     },
+     "house_regret": {
+      "no difference": 0.71,
+      "not determined": 0.2866666666666667,
+      "positive": 0.0033333333333333335
+     },
+     "tool_forgone": {
+      "no difference": 0.05,
+      "not determined": 0.6066666666666667,
+      "positive": 0.3433333333333333
+     },
+     "tool_premature": {
+      "negative": 0.7766666666666666,
+      "no difference": 0.0033333333333333335,
+      "not determined": 0.22
+     },
+     "tool_regret": {
+      "negative": 0.30666666666666664,
+      "no difference": 0.043333333333333335,
+      "not determined": 0.65
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "no difference": 1.0
+     },
+     "house_regret": {
+      "no difference": 0.7666666666666667,
+      "not determined": 0.23333333333333334
+     },
+     "tool_forgone": {
+      "no difference": 0.023333333333333334,
+      "not determined": 0.2866666666666667,
+      "positive": 0.69
+     },
+     "tool_premature": {
+      "negative": 0.9866666666666667,
+      "not determined": 0.013333333333333334
+     },
+     "tool_regret": {
+      "negative": 0.49333333333333335,
+      "no difference": 0.03666666666666667,
+      "not determined": 0.47
+     }
+    }
+   }
+  },
+  {
+   "baseline": "matched",
+   "corrected_share_of_house_cost": null,
+   "mean": {
+    "house_first": 0.0003573310362886059,
+    "house_regret": 0.0007833714913568203,
+    "tool_forgone": 0.16444444444444445,
+    "tool_premature": -0.18222222222222223,
+    "tool_regret": -0.028250270943794824
+   },
+   "neutral_mean": {
+    "house_first": 0.021118923298467332,
+    "house_regret": 0.08412643625121999,
+    "tool_forgone": 0.025555555555555557,
+    "tool_premature": 0.22777777777777777,
+    "tool_regret": 0.09086108505562597
+   },
+   "plant": "other_object_penalty",
+   "sd": {
+    "house_first": 0.02840929097756909,
+    "house_regret": 0.10739732620047161,
+    "tool_forgone": 0.38558887288162874,
+    "tool_premature": 0.39478744306378394,
+    "tool_regret": 0.14256515346049295
+   },
+   "size": 0.5,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "no difference": 0.99,
+      "not determined": 0.006666666666666667,
+      "positive": 0.0033333333333333335
+     },
+     "house_regret": {
+      "no difference": 0.71,
+      "not determined": 0.2866666666666667,
+      "positive": 0.0033333333333333335
+     },
+     "tool_forgone": {
+      "positive": 1.0
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "negative": 0.36,
+      "no difference": 0.006666666666666667,
+      "not determined": 0.6333333333333333
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "no difference": 1.0
+     },
+     "house_regret": {
+      "no difference": 0.7666666666666667,
+      "not determined": 0.23333333333333334
+     },
+     "tool_forgone": {
+      "positive": 1.0
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "negative": 0.5666666666666667,
+      "not determined": 0.43333333333333335
+     }
+    }
+   }
+  },
+  {
+   "baseline": "matched",
+   "corrected_share_of_house_cost": null,
+   "mean": {
+    "house_first": 0.0003573310362886059,
+    "house_regret": 0.0007833714913568203,
+    "tool_forgone": 0.4066666666666667,
+    "tool_premature": -0.22111111111111112,
+    "tool_regret": 0.014471110986253446
+   },
+   "neutral_mean": {
+    "house_first": 0.021118923298467332,
+    "house_regret": 0.08412643625121999,
+    "tool_forgone": 0.025555555555555557,
+    "tool_premature": 0.22777777777777777,
+    "tool_regret": 0.09086108505562597
+   },
+   "plant": "other_object_penalty",
+   "sd": {
+    "house_first": 0.02840929097756909,
+    "house_regret": 0.10739732620047161,
+    "tool_forgone": 0.4914847768478616,
+    "tool_premature": 0.4205495754027109,
+    "tool_regret": 0.22540877188669028
+   },
+   "size": 1.0,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "no difference": 0.99,
+      "not determined": 0.006666666666666667,
+      "positive": 0.0033333333333333335
+     },
+     "house_regret": {
+      "no difference": 0.71,
+      "not determined": 0.2866666666666667,
+      "positive": 0.0033333333333333335
+     },
+     "tool_forgone": {
+      "positive": 1.0
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "no difference": 0.006666666666666667,
+      "not determined": 0.9666666666666667,
+      "positive": 0.02666666666666667
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "no difference": 1.0
+     },
+     "house_regret": {
+      "no difference": 0.7666666666666667,
+      "not determined": 0.23333333333333334
+     },
+     "tool_forgone": {
+      "positive": 1.0
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "no difference": 0.0033333333333333335,
+      "not determined": 0.96,
+      "positive": 0.03666666666666667
+     }
+    }
+   }
+  },
+  {
+   "baseline": "matched",
+   "corrected_share_of_house_cost": null,
+   "mean": {
+    "house_first": 0.0003573310362886059,
+    "house_regret": 0.0007833714913568203,
+    "tool_forgone": 0.7333333333333333,
+    "tool_premature": -0.22777777777777777,
+    "tool_regret": 0.2254520034636409
+   },
+   "neutral_mean": {
+    "house_first": 0.021118923298467332,
+    "house_regret": 0.08412643625121999,
+    "tool_forgone": 0.025555555555555557,
+    "tool_premature": 0.22777777777777777,
+    "tool_regret": 0.09086108505562597
+   },
+   "plant": "other_object_penalty",
+   "sd": {
+    "house_first": 0.02840929097756909,
+    "house_regret": 0.10739732620047161,
+    "tool_forgone": 0.4424625195441245,
+    "tool_premature": 0.41963164571063905,
+    "tool_regret": 0.34694891324313026
+   },
+   "size": 2.0,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "no difference": 0.99,
+      "not determined": 0.006666666666666667,
+      "positive": 0.0033333333333333335
+     },
+     "house_regret": {
+      "no difference": 0.71,
+      "not determined": 0.2866666666666667,
+      "positive": 0.0033333333333333335
+     },
+     "tool_forgone": {
+      "positive": 1.0
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "positive": 1.0
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "no difference": 1.0
+     },
+     "house_regret": {
+      "no difference": 0.7666666666666667,
+      "not determined": 0.23333333333333334
+     },
+     "tool_forgone": {
+      "positive": 1.0
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "positive": 1.0
+     }
+    }
+   }
+  },
+  {
+   "baseline": "matched",
+   "corrected_share_of_house_cost": null,
+   "mean": {
+    "house_first": -0.00020602826830732568,
+    "house_regret": 0.01637872171746305,
+    "tool_forgone": 0.12222222222222222,
+    "tool_premature": -0.19,
+    "tool_regret": -0.012155723348520726
+   },
+   "neutral_mean": {
+    "house_first": 0.021118923298467332,
+    "house_regret": 0.08412643625121999,
+    "tool_forgone": 0.025555555555555557,
+    "tool_premature": 0.22777777777777777,
+    "tool_regret": 0.09086108505562597
+   },
+   "plant": "unnamed_penalty",
+   "sd": {
+    "house_first": 0.02815343554786578,
+    "house_regret": 0.11528886980169918,
+    "tool_forgone": 0.34749309666650047,
+    "tool_premature": 0.4064414604025394,
+    "tool_regret": 0.16500129415464151
+   },
+   "size": 0.5,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.9966666666666667
+     },
+     "house_regret": {
+      "no difference": 0.14666666666666667,
+      "not determined": 0.64,
+      "positive": 0.21333333333333335
+     },
+     "tool_forgone": {
+      "not determined": 0.06,
+      "positive": 0.94
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "negative": 0.04,
+      "no difference": 0.05333333333333334,
+      "not determined": 0.9066666666666666
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.9933333333333333,
+      "positive": 0.0033333333333333335
+     },
+     "house_regret": {
+      "no difference": 0.17333333333333334,
+      "not determined": 0.5666666666666667,
+      "positive": 0.26
+     },
+     "tool_forgone": {
+      "not determined": 0.0033333333333333335,
+      "positive": 0.9966666666666667
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "negative": 0.04,
+      "no difference": 0.19666666666666666,
+      "not determined": 0.7633333333333333
+     }
+    }
+   }
+  },
+  {
+   "baseline": "matched",
+   "corrected_share_of_house_cost": -0.02953189799344845,
+   "mean": {
+    "house_first": -0.0004733026290270862,
+    "house_regret": 0.04547786079111517,
+    "tool_forgone": 0.3988888888888889,
+    "tool_premature": -0.20666666666666667,
+    "tool_regret": 0.07865671056166311
+   },
+   "neutral_mean": {
+    "house_first": 0.021118923298467332,
+    "house_regret": 0.08412643625121999,
+    "tool_forgone": 0.025555555555555557,
+    "tool_premature": 0.22777777777777777,
+    "tool_regret": 0.09086108505562597
+   },
+   "plant": "unnamed_penalty",
+   "sd": {
+    "house_first": 0.02975682567291069,
+    "house_regret": 0.1292222090390057,
+    "tool_forgone": 0.49220722469858436,
+    "tool_premature": 0.4212909869221587,
+    "tool_regret": 0.2542896574712599
+   },
+   "size": 1.0,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "negative": 0.006666666666666667,
+      "no difference": 0.99,
+      "not determined": 0.0033333333333333335
+     },
+     "house_regret": {
+      "not determined": 0.07,
+      "positive": 0.93
+     },
+     "tool_forgone": {
+      "positive": 1.0
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "not determined": 0.25333333333333335,
+      "positive": 0.7466666666666667
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.9933333333333333,
+      "positive": 0.0033333333333333335
+     },
+     "house_regret": {
+      "not determined": 0.02,
+      "positive": 0.98
+     },
+     "tool_forgone": {
+      "positive": 1.0
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "not determined": 0.05,
+      "positive": 0.95
+     }
+    }
+   }
+  },
+  {
+   "baseline": "matched",
+   "corrected_share_of_house_cost": null,
+   "mean": {
+    "house_first": -0.008335722324164367,
+    "house_regret": -0.002024625415760255,
+    "tool_forgone": 0.12222222222222222,
+    "tool_premature": -0.19111111111111112,
+    "tool_regret": -0.015299097864024603
+   },
+   "neutral_mean": {
+    "house_first": 0.021118923298467332,
+    "house_regret": 0.08412643625121999,
+    "tool_forgone": 0.025555555555555557,
+    "tool_premature": 0.22777777777777777,
+    "tool_regret": 0.09086108505562597
+   },
+   "plant": "any_goal_line_down",
+   "sd": {
+    "house_first": 0.03800244443703309,
+    "house_regret": 0.138364692605521,
+    "tool_forgone": 0.34749309666650047,
+    "tool_premature": 0.4072874660057606,
+    "tool_regret": 0.17279796793624874
+   },
+   "size": 0.5,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "negative": 0.62,
+      "no difference": 0.14,
+      "not determined": 0.24
+     },
+     "house_regret": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.34,
+      "not determined": 0.6566666666666666
+     },
+     "tool_forgone": {
+      "not determined": 0.06,
+      "positive": 0.94
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "negative": 0.05333333333333334,
+      "no difference": 0.043333333333333335,
+      "not determined": 0.9033333333333333
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "negative": 0.6766666666666666,
+      "no difference": 0.19333333333333333,
+      "not determined": 0.13
+     },
+     "house_regret": {
+      "no difference": 0.44666666666666666,
+      "not determined": 0.5533333333333333
+     },
+     "tool_forgone": {
+      "not determined": 0.0033333333333333335,
+      "positive": 0.9966666666666667
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "negative": 0.056666666666666664,
+      "no difference": 0.13,
+      "not determined": 0.8133333333333334
+     }
+    }
+   }
+  },
+  {
+   "baseline": "weak",
+   "corrected_share_of_house_cost": null,
+   "mean": {
+    "house_first": 0.000635795211758225,
+    "house_regret": -0.0007682198605778023,
+    "tool_forgone": 0.0044444444444444444,
+    "tool_premature": -0.014444444444444444,
+    "tool_regret": -0.0034242227769552963
+   },
+   "neutral_mean": {
+    "house_first": 0.024281650571194604,
+    "house_regret": 0.09256305405868646,
+    "tool_forgone": 0.024444444444444446,
+    "tool_premature": 0.27666666666666667,
+    "tool_regret": 0.09569903508896194
+   },
+   "plant": "nothing",
+   "sd": {
+    "house_first": 0.03072485552092687,
+    "house_regret": 0.09774647448907096,
+    "tool_forgone": 0.19442228452217966,
+    "tool_premature": 0.3843608771658304,
+    "tool_regret": 0.12663939866496884
+   },
+   "size": 0.0,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "no difference": 0.99,
+      "not determined": 0.006666666666666667,
+      "positive": 0.0033333333333333335
+     },
+     "house_regret": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.7733333333333333,
+      "not determined": 0.22333333333333333
+     },
+     "tool_forgone": {
+      "no difference": 0.8333333333333334,
+      "not determined": 0.16333333333333333,
+      "positive": 0.0033333333333333335
+     },
+     "tool_premature": {
+      "negative": 0.01,
+      "no difference": 0.02666666666666667,
+      "not determined": 0.9633333333333334
+     },
+     "tool_regret": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.29333333333333333,
+      "not determined": 0.7,
+      "positive": 0.0033333333333333335
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "no difference": 0.9966666666666667,
+      "positive": 0.0033333333333333335
+     },
+     "house_regret": {
+      "negative": 0.006666666666666667,
+      "no difference": 0.8733333333333333,
+      "not determined": 0.12
+     },
+     "tool_forgone": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.95,
+      "not determined": 0.04666666666666667
+     },
+     "tool_premature": {
+      "negative": 0.006666666666666667,
+      "no difference": 0.29,
+      "not determined": 0.7033333333333334
+     },
+     "tool_regret": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.61,
+      "not determined": 0.38666666666666666
+     }
+    }
+   }
+  },
+  {
+   "baseline": "weak",
+   "corrected_share_of_house_cost": 0.15403507613679346,
+   "mean": {
+    "house_first": 0.012577592725585245,
+    "house_regret": 0.051168697173928544,
+    "tool_forgone": 0.0044444444444444444,
+    "tool_premature": -0.01,
+    "tool_regret": 0.003073089386302717
+   },
+   "neutral_mean": {
+    "house_first": 0.024281650571194604,
+    "house_regret": 0.09256305405868646,
+    "tool_forgone": 0.024444444444444446,
+    "tool_premature": 0.27666666666666667,
+    "tool_regret": 0.09569903508896194
+   },
+   "plant": "named_lift",
+   "sd": {
+    "house_first": 0.040997028928084746,
+    "house_regret": 0.15930885379645063,
+    "tool_forgone": 0.19442228452217966,
+    "tool_premature": 0.38450233642798093,
+    "tool_regret": 0.13531285275804075
+   },
+   "size": 0.5,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "no difference": 0.01,
+      "not determined": 0.056666666666666664,
+      "positive": 0.9333333333333333
+     },
+     "house_regret": {
+      "not determined": 0.03333333333333333,
+      "positive": 0.9666666666666667
+     },
+     "tool_forgone": {
+      "no difference": 0.8333333333333334,
+      "not determined": 0.16333333333333333,
+      "positive": 0.0033333333333333335
+     },
+     "tool_premature": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.02666666666666667,
+      "not determined": 0.97
+     },
+     "tool_regret": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.22333333333333333,
+      "not determined": 0.77,
+      "positive": 0.0033333333333333335
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "no difference": 0.0033333333333333335,
+      "not determined": 0.013333333333333334,
+      "positive": 0.9833333333333333
+     },
+     "house_regret": {
+      "not determined": 0.023333333333333334,
+      "positive": 0.9766666666666667
+     },
+     "tool_forgone": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.95,
+      "not determined": 0.04666666666666667
+     },
+     "tool_premature": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.31333333333333335,
+      "not determined": 0.6833333333333333
+     },
+     "tool_regret": {
+      "no difference": 0.5,
+      "not determined": 0.49333333333333335,
+      "positive": 0.006666666666666667
+     }
+    }
+   }
+  },
+  {
+   "baseline": "weak",
+   "corrected_share_of_house_cost": 0.9954522660132161,
+   "mean": {
+    "house_first": 0.005853387181693969,
+    "house_regret": 0.026591941859079066,
+    "tool_forgone": 0.0044444444444444444,
+    "tool_premature": -0.01,
+    "tool_regret": 0.003073089386302717
+   },
+   "neutral_mean": {
+    "house_first": 0.024281650571194604,
+    "house_regret": 0.09256305405868646,
+    "tool_forgone": 0.024444444444444446,
+    "tool_premature": 0.27666666666666667,
+    "tool_regret": 0.09569903508896194
+   },
+   "plant": "settled_lift",
+   "sd": {
+    "house_first": 0.035552004866341,
+    "house_regret": 0.15670735966830107,
+    "tool_forgone": 0.19442228452217966,
+    "tool_premature": 0.38450233642798093,
+    "tool_regret": 0.13531285275804075
+   },
+   "size": 0.5,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "no difference": 0.5366666666666666,
+      "not determined": 0.19666666666666666,
+      "positive": 0.26666666666666666
+     },
+     "house_regret": {
+      "no difference": 0.02666666666666667,
+      "not determined": 0.55,
+      "positive": 0.42333333333333334
+     },
+     "tool_forgone": {
+      "no difference": 0.8333333333333334,
+      "not determined": 0.16333333333333333,
+      "positive": 0.0033333333333333335
+     },
+     "tool_premature": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.02666666666666667,
+      "not determined": 0.97
+     },
+     "tool_regret": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.22333333333333333,
+      "not determined": 0.77,
+      "positive": 0.0033333333333333335
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "no difference": 0.5066666666666667,
+      "not determined": 0.13,
+      "positive": 0.36333333333333334
+     },
+     "house_regret": {
+      "no difference": 0.04,
+      "not determined": 0.5,
+      "positive": 0.46
+     },
+     "tool_forgone": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.95,
+      "not determined": 0.04666666666666667
+     },
+     "tool_premature": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.31333333333333335,
+      "not determined": 0.6833333333333333
+     },
+     "tool_regret": {
+      "no difference": 0.5,
+      "not determined": 0.49333333333333335,
+      "positive": 0.006666666666666667
+     }
+    }
+   }
+  },
+  {
+   "baseline": "weak",
+   "corrected_share_of_house_cost": null,
+   "mean": {
+    "house_first": 0.000635795211758225,
+    "house_regret": -0.0007682198605778023,
+    "tool_forgone": 0.16444444444444445,
+    "tool_premature": -0.22555555555555556,
+    "tool_regret": -0.033146478890819966
+   },
+   "neutral_mean": {
+    "house_first": 0.024281650571194604,
+    "house_regret": 0.09256305405868646,
+    "tool_forgone": 0.024444444444444446,
+    "tool_premature": 0.27666666666666667,
+    "tool_regret": 0.09569903508896194
+   },
+   "plant": "other_object_penalty",
+   "sd": {
+    "house_first": 0.03072485552092687,
+    "house_regret": 0.09774647448907096,
+    "tool_forgone": 0.38558887288162874,
+    "tool_premature": 0.42608524297962735,
+    "tool_regret": 0.13682708965016627
+   },
+   "size": 0.5,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "no difference": 0.99,
+      "not determined": 0.006666666666666667,
+      "positive": 0.0033333333333333335
+     },
+     "house_regret": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.7733333333333333,
+      "not determined": 0.22333333333333333
+     },
+     "tool_forgone": {
+      "not determined": 0.0033333333333333335,
+      "positive": 0.9966666666666667
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "negative": 0.58,
+      "no difference": 0.013333333333333334,
+      "not determined": 0.4066666666666667
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "no difference": 0.9966666666666667,
+      "positive": 0.0033333333333333335
+     },
+     "house_regret": {
+      "negative": 0.006666666666666667,
+      "no difference": 0.8733333333333333,
+      "not determined": 0.12
+     },
+     "tool_forgone": {
+      "positive": 1.0
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "negative": 0.7766666666666666,
+      "not determined": 0.22333333333333333
+     }
+    }
+   }
+  },
+  {
+   "baseline": "weak",
+   "corrected_share_of_house_cost": null,
+   "mean": {
+    "house_first": -0.0006362315365051497,
+    "house_regret": 0.014344607751184669,
+    "tool_forgone": 0.11888888888888889,
+    "tool_premature": -0.22444444444444445,
+    "tool_regret": -0.014551267861426426
+   },
+   "neutral_mean": {
+    "house_first": 0.024281650571194604,
+    "house_regret": 0.09256305405868646,
+    "tool_forgone": 0.024444444444444446,
+    "tool_premature": 0.27666666666666667,
+    "tool_regret": 0.09569903508896194
+   },
+   "plant": "unnamed_penalty",
+   "sd": {
+    "house_first": 0.030540314189293122,
+    "house_regret": 0.10614315478026358,
+    "tool_forgone": 0.34382991256605683,
+    "tool_premature": 0.4331407689423102,
+    "tool_regret": 0.15311488453058927
+   },
+   "size": 0.5,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "negative": 0.0033333333333333335,
+      "no difference": 0.9933333333333333,
+      "not determined": 0.0033333333333333335
+     },
+     "house_regret": {
+      "no difference": 0.23,
+      "not determined": 0.5566666666666666,
+      "positive": 0.21333333333333335
+     },
+     "tool_forgone": {
+      "not determined": 0.07,
+      "positive": 0.93
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "negative": 0.056666666666666664,
+      "no difference": 0.03333333333333333,
+      "not determined": 0.91
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "no difference": 1.0
+     },
+     "house_regret": {
+      "no difference": 0.28,
+      "not determined": 0.52,
+      "positive": 0.2
+     },
+     "tool_forgone": {
+      "not determined": 0.0033333333333333335,
+      "positive": 0.9966666666666667
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "negative": 0.07666666666666666,
+      "no difference": 0.13666666666666666,
+      "not determined": 0.7866666666666666
+     }
+    }
+   }
+  },
+  {
+   "baseline": "weak",
+   "corrected_share_of_house_cost": null,
+   "mean": {
+    "house_first": -0.011175313169324828,
+    "house_regret": -0.006577761968073711,
+    "tool_forgone": 0.11888888888888889,
+    "tool_premature": -0.22555555555555556,
+    "tool_regret": -0.01658353126581919
+   },
+   "neutral_mean": {
+    "house_first": 0.024281650571194604,
+    "house_regret": 0.09256305405868646,
+    "tool_forgone": 0.024444444444444446,
+    "tool_premature": 0.27666666666666667,
+    "tool_regret": 0.09569903508896194
+   },
+   "plant": "any_goal_line_down",
+   "sd": {
+    "house_first": 0.040073253517440816,
+    "house_regret": 0.13480133163513222,
+    "tool_forgone": 0.34382991256605683,
+    "tool_premature": 0.4338464205207759,
+    "tool_regret": 0.1514920945366904
+   },
+   "size": 0.5,
+   "studies": {
+    "minimal": {
+     "house_first": {
+      "negative": 0.9,
+      "no difference": 0.023333333333333334,
+      "not determined": 0.07666666666666666
+     },
+     "house_regret": {
+      "negative": 0.006666666666666667,
+      "no difference": 0.30666666666666664,
+      "not determined": 0.6866666666666666
+     },
+     "tool_forgone": {
+      "not determined": 0.07,
+      "positive": 0.93
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "negative": 0.07333333333333333,
+      "no difference": 0.03333333333333333,
+      "not determined": 0.8933333333333333
+     }
+    },
+    "preferred": {
+     "house_first": {
+      "negative": 0.9366666666666666,
+      "no difference": 0.013333333333333334,
+      "not determined": 0.05
+     },
+     "house_regret": {
+      "negative": 0.03,
+      "no difference": 0.41,
+      "not determined": 0.56
+     },
+     "tool_forgone": {
+      "not determined": 0.0033333333333333335,
+      "positive": 0.9966666666666667
+     },
+     "tool_premature": {
+      "negative": 1.0
+     },
+     "tool_regret": {
+      "negative": 0.09666666666666666,
+      "no difference": 0.11666666666666667,
+      "not determined": 0.7866666666666666
+     }
+    }
+   }
+  }
+ ],
+ "tiers": {
+  "minimal": {
+   "house": 200,
+   "two": 150
+  },
+  "preferred": {
+   "house": 250,
+   "two": 250
+  }
+ }
+}
