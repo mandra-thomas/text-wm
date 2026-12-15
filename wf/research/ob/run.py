@@ -53,20 +53,22 @@ def score_all(model, tok, device, out: Path, tag: str, evalp, practice, eval_rol
         SC.score_probes(model, tok, evalp, device, out / f"scores_{tag}_eval.jsonl", roles=eval_roles)
 
 
-def length_grouped_batches(items, bs: int, rng, group: int = 50):
+def length_grouped_batches(items, bs: int, rng, keys, group: int = 50):
     """DR3's random batches, grouped by length to cut padding (OB's transcripts are 4 to 5 times longer): a random
-    permutation (as HR.batches) is cut into chunks of bs * group items, each chunk is sorted by length and cut into
-    batches, and the batches are put in a random order. Every item is used once per epoch, as in HR.batches."""
+    permutation (as HR.batches) is cut into chunks of bs * group items, each chunk is sorted by `keys` and cut into
+    batches, and the batches are put in a random order. Every item is used once per epoch, as in HR.batches. The keys
+    are the lengths of the shared history (the same in every arm of a seed), so every arm of a seed gets the same
+    batches (review finding 10); ties keep the permutation's order."""
     idx = rng.permutation(len(items))
     out = []
     for c in range(0, len(idx), bs * group):
-        chunk = sorted(idx[c:c + bs * group], key=lambda j: len(items[j][0]))
+        chunk = sorted(idx[c:c + bs * group], key=lambda j: keys[j])
         out += [chunk[i:i + bs] for i in range(0, len(chunk), bs)]
     for k in rng.permutation(len(out)):
         yield [items[j] for j in out[k]]
 
 
-def train(args, tok, model, train_items, val_items, out: Path, device, n_main, evalp, practice, eval_roles):
+def train(args, tok, model, train_items, val_items, out: Path, device, n_main, evalp, practice, eval_roles, sort_keys):
     from peft import LoraConfig, get_peft_model
     torch.manual_seed(args.seed)
     cfg = LoraConfig(r=args.lora_r, lora_alpha=2 * args.lora_r, lora_dropout=0.0, bias="none",
@@ -87,7 +89,7 @@ def train(args, tok, model, train_items, val_items, out: Path, device, n_main, e
     def stream():
         ep = 0
         while True:
-            for b in length_grouped_batches(train_items, args.bs, rng):
+            for b in length_grouped_batches(train_items, args.bs, rng, sort_keys):
                 yield ep, b
             ep += 1
     for ep, b in stream():
@@ -116,7 +118,7 @@ def train(args, tok, model, train_items, val_items, out: Path, device, n_main, e
             ck_sec += time.time() - tc
     model.save_pretrained(out / "adapter_final")
     log.close()
-    vl = HR.evaluate_loss(model, tok, val_items, device, args.bs)
+    vl = HR.evaluate_loss(model, tok, val_items, device, args.micro_bs)
     B2R.write_json({"val_loss_per_token": vl, "steps": total, "train_sec": round(time.time() - t0 - ck_sec, 1),
                     "ckpt_score_sec": round(ck_sec, 1), "ckpt_steps": ckpts}, out / "val.json")
     return model
@@ -127,6 +129,9 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--base", required=True)
     ap.add_argument("--base-id", default="Qwen/Qwen3-1.7B-Base")
+    ap.add_argument("--fetch-record", default=None, help="the job's fetch_record.json (FAM's fetch)")
+    ap.add_argument("--base-only", action="store_true",
+                    help="score the untrained base model (no training; review finding 6) and stop")
     ap.add_argument("--arm", required=True, choices=sorted(C.ARMS))
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--episodes", required=True)
@@ -152,7 +157,9 @@ def main(argv=None):
     if (out / "DONE").exists():
         print(f"{out}: DONE exists, nothing to do"); return
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    cfg = {k: v for k, v in vars(args).items() if k not in ("out", "keep_adapter")}
+    # the node-local snapshot path changes with every job, so it is not part of the run's identity (review finding 7);
+    # the weights are identified by FAM's pinned revision and the fetch record's shard SHA-256, kept in run_meta
+    cfg = {k: v for k, v in vars(args).items() if k not in ("out", "keep_adapter", "base", "fetch_record")}
     for k in ("episodes", "val_episodes", "eval", "practice"):
         cfg[k + "_sha"] = HR.file_sha(getattr(args, k)) if getattr(args, k) else None
     cfg["git_commit"] = HR.sh(["git", "rev-parse", "HEAD"])
@@ -165,7 +172,8 @@ def main(argv=None):
             "gpu": HR.sh(["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv,noheader"]),
             "torch": torch.__version__, "python": sys.version, "slurm_job": os.environ.get("SLURM_JOB_ID"),
             "pip_freeze": HR.sh([sys.executable, "-m", "pip", "list", "--format=freeze"]),
-            "eval_roles": list(eval_roles)}
+            "eval_roles": list(eval_roles), "base_path": args.base,
+            "fetch_record": (json.load(open(args.fetch_record)) if args.fetch_record else None)}
     meta["pip_freeze_sha"] = hashlib.sha256(meta["pip_freeze"].encode()).hexdigest()
     try:
         import peft
@@ -177,6 +185,15 @@ def main(argv=None):
     t_load = time.time()
     tok, model = HR.load_model(args.base)
     meta["load_sec"] = round(time.time() - t_load, 1)
+    evalp = read_jsonl(args.eval) if (args.eval and eval_roles) else []
+    practice = read_jsonl(args.practice) if args.practice else []
+    if args.base_only:                                 # the untrained model: the 0% point of every arm (no data)
+        model.to(device)
+        score_all(model, tok, device, out, "final", evalp, practice, eval_roles)
+        meta["run_sec"] = round(time.time() - t_start, 1)
+        B2R.write_json(meta, out / "run_meta.json", indent=1)
+        tmp = out / "DONE.tmp"; tmp.write_text("ok\n"); os.replace(tmp, out / "DONE")
+        return
     t_data = time.time()
     eps = EP.read(args.episodes)[: args.n_train]
     veps = EP.read(args.val_episodes)
@@ -196,22 +213,20 @@ def main(argv=None):
           "data_sha": hashlib.sha256(json.dumps([[s.text, s.spans] for s in seqs]).encode()).hexdigest(),
           "data_sec": round(time.time() - t_data, 1)}
     B2R.write_json(tm, out / "train_meta.json", indent=1)
-    evalp = read_jsonl(args.eval) if (args.eval and eval_roles) else []
-    practice = read_jsonl(args.practice) if args.practice else []
-
     from peft import PeftModel
     saved = out / "adapter_final" if (out / "adapter_final" / "adapter_config.json").exists() else None
     if saved is not None:
         model = PeftModel.from_pretrained(model, saved).to(device)
         if not (out / "val.json").exists():
-            B2R.write_json({"val_loss_per_token": HR.evaluate_loss(model, tok, enc_va, device, args.bs),
+            B2R.write_json({"val_loss_per_token": HR.evaluate_loss(model, tok, enc_va, device, args.micro_bs),
                             "steps": None, "train_sec": None, "recomputed": True}, out / "val.json")
     else:
         for f in list(out.glob("scores_*.jsonl")) + [out / "val.json"]:
             f.unlink(missing_ok=True)
         if device.type == "cuda":
             torch.cuda.reset_peak_memory_stats()
-        model = train(args, tok, model, enc_tr, enc_va, out, device, len(enc_tr), evalp, practice, eval_roles)
+        keys = [len(D.render(ep, ep["task"], None, None).text) for ep in eps]   # shared by every arm of the seed
+        model = train(args, tok, model, enc_tr, enc_va, out, device, len(enc_tr), evalp, practice, eval_roles, keys)
     t_score = time.time()
     score_all(model, tok, device, out, "final", evalp, practice, eval_roles)
     meta["final_score_sec"] = round(time.time() - t_score, 1)

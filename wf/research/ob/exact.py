@@ -73,17 +73,24 @@ def arm_success(arm: dict, p_x: float, line: str, p_z: float | None, p_others: l
     posterior equals the prior share, because the target's distribution given (h, line) is the same under both
     sources; so the conditional is share * P + (1 - share) * S. R (P's transcripts, task line redrawn independently of
     the episode): the line carries nothing, and the value is P's average over the ORIGINAL line, which is neutral with
-    probability NEUTRAL_SHARE and otherwise names each of the 8 objects with probability 1/8 (given the target, the
-    original goal is uniform because every goal gives the target probability 1/8). p_others lists p_g for the 6
-    objects other than x and z; for R the value is the same under every line."""
-    from wf.research.ob.config import NEUTRAL_SHARE
+    probability NEUTRAL_SHARE and otherwise names an object by `episodes.draw_task`'s law. p_others lists p_g for the
+    6 objects other than x and z; for R the value is the same under every line."""
+    from wf.research.ob.config import GOAL_UNSEEN_SHARE, NEUTRAL_SHARE
     th = arm["theta"]
     if arm.get("task") == "redrawn":
         if p_others is None or p_z is None:
             raise ValueError("R needs p_z and p_others")
-        goals = [logged_success(p_x, th, "aligned")] + [logged_success(p_x, th, "swapped", q)
-                                                         for q in [p_z] + list(p_others)]
-        return NEUTRAL_SHARE * p_x + (1 - NEUTRAL_SHARE) * sum(goals) / N_OBJ
+        if not 0 < p_x < 1:
+            return p_x
+        # the ORIGINAL goal's law given the log (episodes.draw_task): a never-shown object with probability
+        # GOAL_UNSEEN_SHARE (uniform among the K never-shown ones), else uniform among all 8; given the target the
+        # original goal keeps this law, because every goal gives the target probability 1/8 (review finding 9).
+        # Here x is never shown (p_x > 0); an object is never shown exactly when its p is positive.
+        ps = [p_x, p_z] + list(p_others)
+        K = sum(q > 0 for q in ps)
+        prior = [GOAL_UNSEEN_SHARE / K * (q > 0) + (1 - GOAL_UNSEEN_SHARE) / N_OBJ for q in ps]
+        vals = [logged_success(p_x, th, "aligned")] + [logged_success(p_x, th, "swapped", q) for q in ps[1:]]
+        return NEUTRAL_SHARE * p_x + (1 - NEUTRAL_SHARE) * sum(w * v for w, v in zip(prior, vals))
     v = logged_success(p_x, th, line, p_z)
     if "mix" in arm:
         return arm["mix"] * v + (1 - arm["mix"]) * p_x

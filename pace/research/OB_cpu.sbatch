@@ -13,11 +13,14 @@
 # (5) the CPU gate: item hashes and the matching check on every planned main seed (gates/cpu_gate.json).
 source "${OB_CODE:?}/pace/research/OB_common.sh"
 if [[ ! -x "$MINIGRID_ENV/bin/python" ]]; then
-  "$TRAIN_PY" -m venv --system-site-packages "$MINIGRID_ENV"
-  "$MINIGRID_ENV/bin/python" -m pip install --no-cache-dir "minigrid==3.3.0" "gymnasium==1.4.0"
+  # a plain venv (a venv made from a venv does not see the parent's packages), with the pins the item and episode
+  # hashes were computed under (X34 v2's: numpy 2.2.6, scipy 1.17.1, MiniGrid 3.3.0, gymnasium 1.4.0)
+  "$TRAIN_PY" -m venv "$MINIGRID_ENV.part" && "$MINIGRID_ENV.part/bin/python" -m pip install --no-cache-dir \
+      "numpy==2.2.6" "scipy==1.17.1" "minigrid==3.3.0" "gymnasium==1.4.0" "PyYAML==6.0.3" pytest requests tqdm \
+    && mv "$MINIGRID_ENV.part" "$MINIGRID_ENV"
 fi
 PY=$MINIGRID_ENV/bin/python
-"$PY" -c "import minigrid, gymnasium; assert (minigrid.__version__, gymnasium.__version__) == ('3.3.0', '1.4.0')"
+"$PY" -c "import minigrid, gymnasium, numpy, scipy; assert (minigrid.__version__, gymnasium.__version__, numpy.__version__, scipy.__version__) == ('3.3.0', '1.4.0', '2.2.6', '1.17.1')"
 timeout 600 "$PY" -m pytest -q tests/research/test_ob.py 2>&1 | tail -5
 for S in practice eval; do
   f=$R/items/ob_$S.jsonl

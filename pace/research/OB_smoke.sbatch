@@ -20,4 +20,5 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 fetch_qwen
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 END=$(( $(job_end_epoch) - 90 ))
-"$TRAIN_PY" -m wf.research.ob.driver smoke --root "$R" --base "$BASE" --end-epoch "$END"
+"$TRAIN_PY" -m wf.research.ob.driver smoke --root "$R" --base "$BASE" --end-epoch "$END" \
+    --fetch-record "$R/fetch/fetch_record_${SLURM_JOB_ID:-local}.json"

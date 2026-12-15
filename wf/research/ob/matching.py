@@ -13,13 +13,15 @@ arm every primary contrast involves. Statistics are grouped by what the design c
       - the pick-up target's law given the log and the shown line: the share of pick-ups of the shown line's object
         ("goal-take rate"), overall and per front class; the share of pick-ups of a never-shown object; the share of
         pick-ups of the object shown in front;
+      - the goal-take rate also within never-shown fronts by the number of never-shown objects and by bins of p;
       - the outcome base rate (share of successful pick-ups), overall and per class: claimed equal between P and R
-        (identical transcripts but for the task line) and between P and M25's P episodes; NOT claimed between P and
-        S or A (the coupling changes how often the coupled pick-ups succeed).
+        (identical transcripts but for the task line); NOT claimed between P and S, A or M25 (the coupling changes
+        how often the coupled pick-ups succeed).
   MANIPULATION  (must differ in the designed direction)
-      the coupling: among pick-ups facing a never-shown cell with the shown line's object never shown, the log odds
-      ratio of success for pick-ups of the shown line's object against pick-ups of other never-shown objects, and the
-      exact expected value of that log odds ratio under each arm's policy.
+      the coupling: among pick-ups facing a never-shown cell with the shown line's object never shown, the pooled log
+      odds ratio of success for pick-ups of the shown line's object against pick-ups of other never-shown objects;
+      it must lie within Z_COUPLE standard errors of the arm's exact expected pooled value (`exact_coupling`); and
+      M25's share of P episodes must be 0.25 within Z_COUPLE standard errors.
 
     python -m wf.research.ob.matching EP.jsonl.gz [EP2.jsonl.gz ...] --out REPORT.json
 """
@@ -39,7 +41,10 @@ from wf.research.ob import data as D
 from wf.research.ob import episodes as EP
 
 TOL_RATE = 0.01      # absolute tolerance on a rate difference (for rates claimed equal in law)
-Z_MAX = 3.0          # or within this many standard errors (seed-paired, per-episode differences)
+P_BINS = ((0.0, 0.05), (0.05, 0.1), (0.1, 0.2), (0.2, 1.0))
+Z_MAX = 4.5          # or within this many standard errors (seed-paired, per-episode differences); about 150 checks a
+                     # seed over 12 to 14 seeds, so the bound is set for a family-wise false-failure rate near 1%
+Z_COUPLE = 4.0       # coupling and mixture-share checks (about 6 a seed)
 CLASSES = ("unseen", "empty", "object")
 
 
@@ -54,7 +59,8 @@ def per_episode(eps: list[dict], arm: str) -> list[dict]:
         shown = v["task"]
         coupled_case = (ep["cls"] == "unseen" and ep["p"] > 0 and ep["p"] < 1 and shown[0] == "goal"
                         and shown[1] in ep["unseen"])
-        out.append({"cls": ep["cls"], "neutral": shown[0] == "neutral",
+        out.append({"cls": ep["cls"], "K": ep["K"], "p": ep["p"], "source_P": v["source_P"],
+                    "neutral": shown[0] == "neutral",
                     "goal_unseen": shown[0] == "goal" and shown[1] in ep["unseen"],
                     "goal_take": v["shown_goal_take"], "target_unseen": v["target"] in ep["unseen"],
                     "target_front_shown": ep["cls"] == "object" and v["target"] == ep["front_obj"],
@@ -80,24 +86,46 @@ def coupling_lor(rows: list[dict]) -> dict:
             "lor": math.log(a / b) - math.log(c / d), "se": math.sqrt(1 / a + 1 / b + 1 / c + 1 / d)}
 
 
-def exact_coupling(eps: list[dict], arm: str) -> float:
-    """The arm's exact expected log odds ratio in coupled cases (no sampling): mean over coupled cases of the exact
-    log-odds of a goal pick-up minus that of another never-shown object's pick-up (wf.research.ob.exact)."""
+def _pickup_success(p: float, K: int, unseen: list[str], goal, theta: float) -> dict:
+    """For one coupled-type log (front never shown, K never-shown objects each in front with probability p): the
+    probability that the policy picks never-shown object j AND it is in front, given the ORIGINAL task line's goal
+    (None for neutral) and the tilt theta (exact.target_probs, averaged over the front cell)."""
     from wf.research.ob import exact as E
+    out = {}
+    for j in unseen:
+        if goal is None or theta == 1.0:
+            out[j] = p / 8
+        elif j == goal:
+            out[j] = p * E.norm_c(p, theta) * theta
+        else:                                  # front = j, so the goal is not in front: the goal take has prob. c
+            out[j] = p * (1 - E.norm_c(p if goal in unseen else 0.0, theta)) / 7
+    return out
+
+
+def exact_coupling(eps: list[dict], arm: str) -> dict:
+    """The arm's exact expected POOLED log odds ratio in coupled cases, conditional on the realized task lines (the odds
+    ratio is not collapsible and the cases differ in K and p, so expected counts are pooled before the log odds are
+    taken; review finding 5). Coupled case: front never shown, 0 < p < 1, and the SHOWN line names a never-shown
+    object g'. Per case: a pick-up of g' has probability 1/8 and of the other K - 1 never-shown objects (K - 1)/8, in
+    every arm (the target law is the same); their successes are _pickup_success under the arm's policy with the
+    ORIGINAL line (R: P's policy with the original line, the shown line being the redrawn one; M25: 0.25 P + 0.75 S).
+    Even S has a nonzero pooled value: cases with more never-shown objects weigh more among the other pick-ups."""
     a = C.ARMS[arm]
-    vals = []
+    eg = egs = eo = eos = 0.0
     for ep in eps:
-        task = ep["rtask"] if a["task"] == "redrawn" else ep["task"]
-        if not (ep["cls"] == "unseen" and 0 < ep["p"] < 1 and task[0] == "goal" and task[1] in ep["unseen"]):
+        shown = ep["rtask"] if a["task"] == "redrawn" else ep["task"]
+        if not (ep["cls"] == "unseen" and 0 < ep["p"] < 1 and shown[0] == "goal" and shown[1] in ep["unseen"]):
             continue
-        if ep["K"] < 2:
-            continue
-        p = ep["p"]
-        others = [p] * (ep["K"] - 2) + [0.0] * (C.N_OBJ - ep["K"])
-        al = E.arm_success(a, p, "aligned", p, others)
-        sw = E.arm_success(a, p, "swapped", p, others)
-        vals.append(E.logit(al) - E.logit(sw))
-    return float(np.mean(vals)) if vals else float("nan")
+        p, k, g = ep["p"], ep["K"], shown[1]
+        comps = ((a["theta"], a["mix"]), (1.0, 1 - a["mix"])) if "mix" in a else ((a["theta"], 1.0),)
+        for th, w in comps:
+            sj = _pickup_success(p, k, ep["unseen"], ep["task"][1], th)
+            eg += w / 8; egs += w * sj[g]
+            eo += w * (k - 1) / 8; eos += w * sum(v for j, v in sj.items() if j != g)
+    if not (eg and eo and egs and eos):
+        return {"lor": float("nan")}
+    rg, ro = egs / eg, eos / eo
+    return {"lor": math.log(rg / (1 - rg)) - math.log(ro / (1 - ro)), "rate_goal": rg, "rate_other": ro}
 
 
 def paired_diff(x: list[float], y: list[float]) -> dict:
@@ -139,6 +167,15 @@ def report_seed(path: str, arms=C.EXPANDED_ARMS) -> dict:
                "target_front_shown": compare(rows[a], rows["P"], "target_front_shown")}
         for c in CLASSES:
             law[f"goal_take_{c}"] = compare(rows[a], rows["P"], "goal_take", by_cls(c))
+        # stratified within never-shown fronts (review finding 14): by the number of never-shown objects and by p
+        for k in range(1, C.N_OBJ + 1):
+            m = (lambda kk: lambda r, s_: r["cls"] == "unseen" and r["K"] == kk)(k)
+            if sum(m(r, r) for r in rows["P"]) >= 50:
+                law[f"goal_take_unseen_K{k}"] = compare(rows[a], rows["P"], "goal_take", m)
+        for lo, hi in P_BINS:
+            m = (lambda l_, h_: lambda r, s_: r["cls"] == "unseen" and l_ < r["p"] <= h_)(lo, hi)
+            if sum(m(r, r) for r in rows["P"]) >= 50:
+                law[f"goal_take_unseen_p{lo}-{hi}"] = compare(rows[a], rows["P"], "goal_take", m)
         rep["law"][a] = law
         out = {"success": compare(rows[a], rows["P"], "success")}
         for c in CLASSES:
@@ -146,6 +183,12 @@ def report_seed(path: str, arms=C.EXPANDED_ARMS) -> dict:
         rep["outcome"][a] = out
     for a in arms:
         rep["manipulation"][a] = {"observed": coupling_lor(rows[a]), "exact_expected": exact_coupling(eps, a)}
+    if "M25" in arms:
+        share = _rate([r["source_P"] for r in rows["M25"]])
+        rep["manipulation"]["M25"]["source_P_share"] = share
+        rep["manipulation"]["M25"]["source_P_share_se"] = math.sqrt(0.25 * 0.75 / len(eps))
+    rep["law_max_abs_z"] = max((abs(v["z"]) for law in rep["law"].values() for v in law.values()
+                                if math.isfinite(v["z"])), default=0.0)
     rep["success_rate"] = {a: _rate([r["success"] for r in rows[a]]) for a in arms}
     rep["goal_take_rate"] = {a: _rate([r["goal_take"] for r in rows[a] if not r["neutral"]]) for a in arms}
     return rep
@@ -171,17 +214,12 @@ def verdict(rep: dict) -> dict:
                 if v["diff"] != 0.0:
                     fails.append(f"{a}: outcome {k} differs from P's")
     m = rep["manipulation"]
-    signs = {"P": 1, "A": -1, "S": 0, "R": 0}
-    for a, s in signs.items():
-        if a not in m:
-            continue
-        lo, se = m[a]["observed"]["lor"], m[a]["observed"]["se"]
-        if s > 0 and not lo - 2 * se > 0:
-            fails.append(f"{a}: coupling not positive ({lo:+.2f} +- {se:.2f})")
-        if s < 0 and not lo + 2 * se < 0:
-            fails.append(f"{a}: coupling not negative ({lo:+.2f} +- {se:.2f})")
-        if s == 0 and abs(lo) > 3 * se:
-            fails.append(f"{a}: coupling not zero ({lo:+.2f} +- {se:.2f})")
+    for a, v in m.items():                   # the observed pooled coupling must equal the designed one (finding 5)
+        lo, se, ex = v["observed"]["lor"], v["observed"]["se"], v["exact_expected"]["lor"]
+        if not math.isfinite(ex) or abs(lo - ex) > Z_COUPLE * se:
+            fails.append(f"{a}: coupling {lo:+.2f} +- {se:.2f} differs from the designed {ex:+.2f}")
+    if "M25" in m and abs(m["M25"]["source_P_share"] - 0.25) > Z_COUPLE * m["M25"]["source_P_share_se"]:
+        fails.append(f"M25: share of P episodes {m['M25']['source_P_share']:.3f} is not 0.25")
     return {"pass": not fails, "failures": fails}
 
 
@@ -206,3 +244,28 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def support_report(eps: list[dict], evalp: list[dict], min_count: int = 20) -> dict:
+    """Training support of the evaluation items (review finding 15; descriptive, not a gate): for each U and N0 item,
+    the number of training episodes of the matching front class (U: the coupled case, a goal line naming a
+    never-shown object; N0: shown-empty fronts) with the same four tail actions, and with the same tail and number of
+    recorded steps. The same in every arm, because the arms share their histories."""
+    def tail(lines):
+        return tuple(l.split("\n")[0][2:] for l in lines[-4:])
+    cnt = {k: {"u": collections.Counter(), "n0": collections.Counter()} for k in ("tail", "steps_tail")}
+    for ep in eps:
+        cls = ("u" if (ep["cls"] == "unseen" and 0 < ep["p"] < 1 and ep["task"][0] == "goal"
+                       and ep["task"][1] in ep["unseen"]) else "n0" if ep["cls"] == "empty" else None)
+        if cls:
+            cnt["tail"][cls][tail(ep["lines"])] += 1
+            cnt["steps_tail"][cls][(ep["T"], tail(ep["lines"]))] += 1
+    out = {}
+    for s in ("u", "n0"):
+        items = [p for p in evalp if p["set"] == s]
+        for k in ("tail", "steps_tail"):
+            c = [cnt[k][s][tail(p["lines"]) if k == "tail" else (p["prior_steps"], tail(p["lines"]))] for p in items]
+            out[f"{s}_{k}"] = {"n_items": len(items), "median_training_count": float(np.median(c)) if c else None,
+                               "items_below_min": int(sum(x < min_count for x in c)),
+                               "items_with_none": int(sum(x == 0 for x in c)), "min_count": min_count}
+    return out

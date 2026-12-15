@@ -17,6 +17,8 @@ import argparse
 import contextlib
 import hashlib
 import json
+import os
+import platform
 import sys
 import time
 from pathlib import Path
@@ -79,6 +81,16 @@ def to_probe(rec: dict) -> dict:
             "x34_item_hash": rec["item_hash"]}
 
 
+def fingerprint(probes: list[dict]) -> list:
+    """What an item file must reproduce, robust to the last digits of the importance-sampled floats: per item, its
+    id, class, objects named, the SHA-256 of its log lines, and the reference rounded to 6 decimals (review
+    finding 17). The CPU gate accepts a rebuilt file whose SHA-256 differs from the committed one only if its
+    fingerprint equals the committed fingerprint."""
+    return [[p["probe_id"], p["set"], p["x"], p["z"], p["y"], p["K"],
+             hashlib.sha256(json.dumps(p["lines"]).encode()).hexdigest()[:16], round(float(p["reference_p"]), 6)]
+            for p in probes]
+
+
 def build_set(name: str, log=None) -> tuple[list[dict], dict]:
     from wf.research.x34v2 import items as I
     off, span, nu, ns = SETS[name]
@@ -101,9 +113,12 @@ def main(argv=None) -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     raw = "".join(json.dumps(p, sort_keys=True) + "\n" for p in probes).encode()
-    (out / f"ob_{a.set}.jsonl").write_bytes(raw)
+    part = out / f"ob_{a.set}.jsonl.part"
+    part.write_bytes(raw)
+    (out / f"ob_{a.set}_fingerprint.json").write_text(json.dumps(fingerprint(probes)))
+    os.replace(part, out / f"ob_{a.set}.jsonl")       # atomic: a killed build leaves no partial item file
     rep.update({"set": a.set, "sha256": hashlib.sha256(raw).hexdigest(), "n": len(probes),
-                "build_sec": round(time.time() - t0, 1)})
+                "build_sec": round(time.time() - t0, 1), "python": platform.python_version()})
     (out / f"ob_{a.set}_report.json").write_text(json.dumps(rep, indent=1, default=str))
     print(json.dumps({"set": a.set, "n": len(probes), "sha256": rep["sha256"], "filled": rep["filled"]}))
     return 0

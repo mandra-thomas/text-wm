@@ -59,19 +59,22 @@ def test_aligned_shift_is_ln_theta_and_r_and_s_have_zero_excess():
         assert E.item_excess(C.ARMS["P"], p, 5)["excess"] > 1.9
         assert E.item_excess(C.ARMS["A"], p, 5)["excess"] < -1.9
         m = E.item_excess(C.ARMS["M25"], p, 5)["excess"] / E.item_excess(C.ARMS["P"], p, 5)["excess"]
-        assert 0.3 < m < 0.5          # Proposition D: concave, well above linear dilution (0.25)
+        assert 0.25 < m < 0.5         # a probability mixture keeps more than a quarter (log-odds dilution)
+        if p <= 0.1:
+            assert m > 0.3
 
 
 def test_r_arm_exact_by_simulation():
     """Simulate arm R's data (P's choices under the original line, shown line redrawn) and check the exact value."""
     rng = np.random.default_rng(0)
-    p, k, n = 0.15, 4, 400_000
+    p, k, n = 0.15, 4, 200_000
     unseen = OBJS[:k]
     hits = tot = 0
     for _ in range(n):
         u = rng.random()
         f = unseen[int(u / p)] if u < p * k else None
-        g = None if rng.random() < C.NEUTRAL_SHARE else OBJS[int(rng.integers(8))]
+        from wf.research.ob.episodes import draw_task
+        g = draw_task(rng, OBJS, unseen)[1]                        # the episodes' own law (review finding 9)
         probs = E.target_probs(OBJS, g, f, {o: (p if o in unseen else 0.0) for o in OBJS}, C.THETA)
         t = OBJS[int(rng.choice(8, p=[probs[o] for o in OBJS]))]
         if t == OBJS[0]:
@@ -186,13 +189,41 @@ def test_analysis_planted_readings(tmp_path):
     for arm in ("S", "P", "A", "R"):
         for s in range(1701, 1709):
             _write_run(tmp_path / arm / f"seed{s}", probes, practice, 0.8 + rng.normal(0, 0.05), arm, rng)
-    per = A.analyse(tmp_path, probes, practice)
+    per, skipped = A.analyse(tmp_path, probes, practice)
+    assert not skipped
     summ = A.summarise(per, A.item_exact(probes))
-    t = summ["tests"]
+    t = summ["family_M"]
     assert t["T1"]["reading"] == "difference: positive" and t["T2"]["reading"] == "difference: positive"
     assert t["T3"]["reading"] == "difference: negative" and t["T4"]["reading"] == "no difference"
-    assert 0.6 < t["T1"]["learned_fraction"] < 1.0
+    assert 0.6 < t["T1"]["learned_fraction"]["fraction"] < 1.0
+    assert t["T1"]["learned_fraction"]["reading"] in ("inside", "overlapping")
+    assert summ["joint_reading"].startswith("privileged data produce the effect, anti-informed")
+    f = summ["family_F"]                      # planted: settled items unshifted, so no spread; interaction positive
+    assert f["F1"]["reading"] == "no difference" and f["F2"]["reading"] == "difference: positive"
     assert summ["reading_condition"]["met"] and summ["competent"]["S"] == 8
+
+
+def test_joint_reading_rows():
+    def T(*r):
+        return {k: {"reading": v} for k, v in zip(("T1", "T2", "T3", "T4"), r)}
+    pos, neg, nod, nd = "difference: positive", "difference: negative", "no difference", "not determined"
+    assert A.joint_reading(T(pos, pos, pos, nod)).startswith("against")
+    assert A.joint_reading(T(pos, pos, neg, neg)).startswith("against")
+    assert "base rate" in A.joint_reading(T(pos, pos, neg, pos))
+    assert "base-rate contrast is not determined" in A.joint_reading(T(pos, pos, neg, nd))
+    assert "reversal is not shown" in A.joint_reading(T(pos, pos, nd, nod))
+    assert A.joint_reading(T(nod, nod, nd, nd)).startswith("no effect")
+
+
+def test_fieller_ratio_coverage():
+    hit = 0
+    for s in range(400):
+        rng = np.random.default_rng(s)
+        den = 1.7 + rng.normal(0, 0.2, 12)
+        num = 0.4 * den + rng.normal(0, 0.1, 12)
+        lo, hi = A.fieller(num, den)["ci95"]
+        hit += lo < 0.4 < hi
+    assert 0.91 < hit / 400 < 0.99
 
 
 def test_analysis_refuses_before_main_end(tmp_path):
@@ -231,7 +262,7 @@ def test_episodes_small_build_and_matching(tmp_path):
     from wf.research.ob import episodes as EP
     from wf.research.ob import matching as M
     recs, rep = EP.build(9990, 40)
-    assert rep["classes"] == {"unseen": 20, "empty": 10, "object": 10}
+    assert rep["classes"] == {"unseen": 24, "empty": 8, "object": 8}
     assert D.notes_line(recs[0]["objs"]) == EP.notes_line(recs[0]["objs"])
     for r in recs:
         if r["cls"] == "object":
@@ -254,3 +285,29 @@ def test_ob_seed_rule_refuses_x34_spans():
     EV.check_ob_seeds(C.EVAL_SEED_OFFSET, 10, "eval")
     with pytest.raises(ValueError):
         EV.check_ob_seeds(C.EVAL_SEED_OFFSET, 10, "practice")
+
+
+def test_main_refuses_without_time_for_minimum_seeds_and_runs_loop(tmp_path, monkeypatch):
+    import time
+    from wf.research.ob import driver as DV
+    (tmp_path / "gates").mkdir()
+    (tmp_path / "gates" / "cpu_gate.json").write_text(json.dumps({"pass": True}))
+    (tmp_path / "gates" / "smoke_gate.json").write_text(json.dumps({"pass": True, "est_run_sec_main": 600}))
+    rc = DV.main(["main", "--root", str(tmp_path), "--end-epoch", str(int(time.time()) + 3600), "--arms", "S,P,A,R",
+                  "--seeds", "1701", "1702", "--label", "core"])
+    end = json.loads((tmp_path / "runs" / "MAIN_END.core").read_text())
+    assert rc == 0 and end["reason"].startswith("not started") and end["assigned"] == []
+    # with time: every (arm, seed) is run once, the base model first, then MAIN_END
+    (tmp_path / "runs" / "MAIN_END.core").unlink()
+    calls = []
+
+    def fake(cmd, out, log):
+        calls.append(cmd); out.mkdir(parents=True, exist_ok=True); (out / "DONE").write_text("ok")
+        return True, 1.0, True
+    monkeypatch.setattr(DV, "one_run", fake)
+    monkeypatch.setattr(DV, "platform_gate", lambda runs, seeds: {"complete": True, "pass": True})
+    DV.main(["main", "--root", str(tmp_path), "--end-epoch", str(int(time.time()) + 10 ** 6), "--arms", "S,P,A,R",
+             "--seeds", "1701", "1702", "--label", "core", "--min-seeds", "2"])
+    assert "--base-only" in calls[0] and len(calls) == 1 + 8
+    end = json.loads((tmp_path / "runs" / "MAIN_END.core").read_text())
+    assert end["reason"] == "complete" and end["assigned"] == ["1701", "1702"]

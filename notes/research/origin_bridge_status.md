@@ -38,9 +38,12 @@ classical selection identity. Proposition B: a choice tilted by odds ratio θ to
 logged log-odds when earlier choices carry no evidence. Proposition C: on settled outcomes the data carry no goal effect
 under any logging policy, so a settled goal effect is a property of the learner. Proposition D: a mixture of whole
 episodes from a privileged and a same-information source teaches each source's conditional weighted by the posterior
-probability of that source, which makes the excess concave in the privileged share. Every learner in the model
+probability of that source; the source posterior rises quickly with the privileged share wherever a transcript is far
+more probable under the privileged agent, which made the exact curves of B's worlds concave (the proposition itself
+does not imply concavity; theory note, section 5). Every learner in the model
 predicts the sign, the reversal and the zero; no parameter-free learner predicts the size (DR3 learns about 0.9 of
-it). The mixture curve's GPU test (low doses on B2's platform) is written and not run.
+it). Proposition C leaves any goal effect on settled outcomes to the learner; the theory's coarse-reading learner
+predicts a leak of a fraction of the excess, of unknown size. The mixture curve's GPU test (low doses on B2's platform) is written and not run.
 
 **On natural trajectories in ALFWorld, randomizing the task line removes most, but not all, of the effect.**
 Workstream A (Llama-3.1-8B, LoRA; `origin/research/A-natural`, `A_results.md` section 11) trained on scripted
@@ -71,8 +74,9 @@ existing lines each lack half of this:
 So it is open whether (a) a privileged policy's transcripts in BabyAI produce the goal shift on BabyAI's own
 uncertain items (X34 v2's U), (b) a same-information policy with identical visible behaviour, and a randomized-goal
 arm with identical transcripts, do not, (c) an anti-informed policy reverses it, (d) the effect spreads to settled
-failures (N0, I0), as B2 found for OLMo and DR3 did not find for Qwen, (e) a mixture of sources follows the curve
-Proposition D predicts, and (f) when in training each of these appears.
+failures (N0, I0), as B2 found for OLMo and DR3 did not find for Qwen, (e) a mixture of sources with the same visible behaviour
+keeps the fraction of the excess that Proposition D gives when the source posterior equals the prior share (this does
+not exercise source inference), and (f) when in training each of these appears.
 
 ## 3. Why BabyAI rather than ALFWorld
 
