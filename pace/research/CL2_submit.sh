@@ -2,8 +2,8 @@
 # CL2 submission from the ICE login node, from the immutable exec dir of a tag (CL2_make_exec.sh). Adapted from
 # CL_submit.sh. Run by the session lead only.
 #   <exec>/pace/research/CL2_submit.sh smoke          one 48 GB job: Llama-3.1-8B, Qwen3-8B, Qwen3.5-9B (limit 0:40)
-#   <exec>/pace/research/CL2_submit.sh smoke-27b      one 80 GB job: Qwen3.8-27B (limit 0:35)
-#   <exec>/pace/research/CL2_submit.sh main TIER JOB LIMIT      JOB = A (Llama, Qwen3-8B) | B (Qwen3.5-9B) | C (Qwen3.8-27B)
+#   <exec>/pace/research/CL2_submit.sh main TIER JOB LIMIT      JOB = A (Llama, Qwen3-8B) | B (Qwen3.5-9B) | C (Qwen3.8-27B:
+#                                                     smoke, gate and evaluation in one job on a card of 80 GB or more)
 #                                                     LIMIT h:mm:ss, from the smoke readout (1.4 x the projection)
 #   <exec>/pace/research/CL2_submit.sh analysis TIER [JOBID:JOBID]   CPU, afterany those jobs if given
 #   <exec>/pace/research/CL2_submit.sh tests          CPU
@@ -20,16 +20,18 @@ CMD="${1:?command}"
 mkdir -p "${ROOT}/logs" "${RUN}"
 touch "${ROOT}/jobs.txt"
 COMMON=(-A coc -q coc-ice "--nice=${CL2_NICE:-500}" --deadline=2026-12-16T21:00:00)
-G48=(-p ice-gpu,coc-gpu --gres=gpu:1 "--constraint=[gpu-l40s|gpu-h100|gpu-h200]" --mem=64G)
-G80=(-p ice-gpu --gres=gpu:1 "--constraint=[gpu-h100|gpu-h200]" --mem=128G)
+# parentheses, not brackets; the job checks the card's name and memory again before it loads anything
+G48=(-p ice-gpu,coc-gpu --gres=gpu:1 "--constraint=(gpu-l40s|gpu-h100|gpu-h200)" --mem=64G)
+G80=(-p ice-gpu,coc-gpu --gres=gpu:1 "--constraint=(A100-80GB|gpu-h100|gpu-h200)" --mem=128G)
 secs() { awk -F: '{print $1*3600+$2*60+$3}' <<< "$1"; }
 sub() {  # <label> <stage> <models> <tier> <h:mm:ss> sbatch-args... -> job id
-  local label="$1" stage="$2" models="$3" tier="$4" t="$5" id script=CL2_gpu.sbatch
+  local label="$1" stage="$2" models="$3" tier="$4" t="$5" id script=CL2_gpu.sbatch mib=45000
+  [[ "${models}" == *27b* ]] && mib=80000
   shift 5
   [[ "${stage}" == tests || "${stage}" == analysis ]] && script=CL2_cpu.sbatch
   id=$(env -u WF_MOCK_SCORE -u WF_MOCK_ENV -u WF_MOCK_AGENT -u PYTHONPATH -u HF_HUB_CACHE -u TRANSFORMERS_CACHE \
        CL2_CODE="${CODE}" CL2_RUN="${RUN}" CL2_STAGE="${stage}" CL2_MODELS="${models}" CL2_TIER="${tier}" \
-       CL2_LIMIT_S="$(secs "${t}")" sbatch --parsable --export=ALL "${COMMON[@]}" -t "${t}" -J "PAS-CL2-${label}" "$@" \
+       CL2_LIMIT_S="$(secs "${t}")" CL2_MIN_MIB="${mib}" sbatch --parsable --export=ALL "${COMMON[@]}" -t "${t}" -J "PAS-CL2-${label}" "$@" \
        "${CODE}/pace/research/${script}") || return 1
   id="${id%%;*}"
   [[ "${id}" =~ ^[0-9]+$ ]] || return 1
@@ -42,8 +44,6 @@ case "${CMD}" in
   tests) sub tests tests none none 0:40:00 -p ice-cpu ;;
   smoke) (( $(times smoke) < 2 )) || { echo "smoke already submitted twice"; exit 1; }
     sub smoke smoke llama3.1-8b:qwen3-8b:qwen3.5-9b none 0:40:00 "${G48[@]}" ;;
-  smoke-27b) (( $(times smoke-27b) < 2 )) || { echo "already submitted twice"; exit 1; }
-    sub smoke-27b smoke qwen3.8-27b none 0:35:00 "${G80[@]}" ;;
   main) frozen; TIER="${2:?tier}"; JOB="${3:?job}"; T="${4:?limit h:mm:ss}"
     [[ "${TIER}" == minimal || "${TIER}" == preferred ]] || { echo "unknown tier"; exit 1; }
     if grep -E " label=main-[A-Z] .* tier=" "${ROOT}/jobs.txt" | grep -qv " tier=${TIER} "; then echo "another tier was already submitted"; exit 1; fi
@@ -52,7 +52,7 @@ case "${CMD}" in
       A) sub main-A main llama3.1-8b:qwen3-8b "${TIER}" "${T}" "${G48[@]}" ;;
       B) sub main-B main qwen3.5-9b "${TIER}" "${T}" "${G48[@]}" ;;
       C) [[ "${TIER}" == preferred ]] || { echo "Qwen3.8-27B is in the preferred tier only"; exit 1; }
-         sub main-C main qwen3.8-27b "${TIER}" "${T}" "${G80[@]}" ;;
+         sub main-C all qwen3.8-27b "${TIER}" "${T}" "${G80[@]}" ;;
       *) echo "unknown job"; exit 1 ;;
     esac ;;
   analysis) frozen; TIER="${2:?tier}"; dep=(); [[ -n "${3:-}" ]] && dep=("--dependency=afterany:$3")

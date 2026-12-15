@@ -14,11 +14,11 @@ from wf.research.cl.run import read_jsonl, write_atomic
 from wf.research.cl2 import config as K
 from wf.research.cl2 import world as WO
 
-# Prompts per evaluation episode by tier: simulated mean of the closed loops plus 18 swapped handover prompts
-# (CL2_power.json, prompts_per_episode); the projection uses these and the gate's fixed counts.
-PROMPTS_PER_EPISODE = {"minimal": 175, "preferred": 215}
-GATE_PROMPTS = K.N_GATE * WO.NQ + 96 + 3 * K.PATH_STATES * WO.NQ          # the pair costs about 2.5 single sequences
-GATE_GOAL_PROMPTS = K.N_GATE // 2 * WO.NQ + 96
+# Prompts per evaluation episode: simulated means with competence-matched planted models (CL2_power.json,
+# prompts_per_episode), including the handover questions under the two extra lines.
+PROMPTS = {"house": 235, "two": 410}
+GATE_PROMPTS = K.N_GATE * 18 + K.N_GATE2 * 2 * 20 + 96 + 3 * K.PATH_STATES * 56      # a padded pair costs about 3 singles
+GATE_GOAL_PROMPTS = K.N_GATE // 2 * 18 + K.N_GATE2 * 19 + 96
 
 
 def readout(root: Path) -> dict:
@@ -41,8 +41,11 @@ def readout(root: Path) -> dict:
         if tm:
             rec["sec_per_prompt"] = sum(t["sec"] for t in tm) / max(1, sum(t["prompts"] for t in tm))
             rec["load_sec"] = tm[0]["load_sec"]
-            ms = sorted(x for r in read_jsonl(d / "scores.jsonl") for v in r["scores"]["neutral"].values() for x in v[1])
-            rec["answer_mass_median_neutral"] = ms[len(ms) // 2]
+            rec["answer_mass_median_neutral"] = {}
+            rows = read_jsonl(d / "scores.jsonl")
+            for f in ("house", "tool", "direct"):
+                ms = sorted(x for r in rows if f in r["scores"] for v in r["scores"][f]["neutral"].values() for x in v[1])
+                rec["answer_mass_median_neutral"][f] = ms[len(ms) // 2]
         if rec["done"]:
             rec["peak_gb"] = json.loads((d / "DONE.json").read_text())["peak_gb"]
         rec["clean"] = bool(rec["done"] and rec.get("tokenization", {}).get("ok") and rec.get("repeat", {}).get("ok"))
@@ -53,7 +56,7 @@ def readout(root: Path) -> dict:
             r = out["models"].get(m, {})
             if "sec_per_prompt" in r:
                 g = (GATE_PROMPTS * r["sec_per_prompt"] + r["load_sec"]) / 3600
-                e = ((GATE_GOAL_PROMPTS + v["n"] * PROMPTS_PER_EPISODE[t]) * r["sec_per_prompt"]) / 3600
+                e = ((GATE_GOAL_PROMPTS + sum(v[c] * PROMPTS[c] for c in PROMPTS)) * r["sec_per_prompt"]) / 3600
                 per[m] = {"gate_gpu_h": g, "evaluation_gpu_h_if_gate_passes": e}
         out["tiers"][t] = {"per_model": per, "total_if_all_pass": sum(x["gate_gpu_h"] + x["evaluation_gpu_h_if_gate_passes"]
                                                                       for x in per.values()),

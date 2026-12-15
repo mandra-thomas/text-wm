@@ -18,6 +18,13 @@ report only it, carry no information about the goal. The three predictions the p
 the goal object is in the house given the first line of the history: 0.9 under CL9 for every line. The hook for an
 informative line is `presence(gen, line)`: under LR9 the goal line gives 0.9 and the neutral line 0.5, and the truth is
 always the goal line's.
+
+Two-stage families ("tool" and "direct", prompts.FAMILIES). The object sought in the boxes is called X. Once the player
+carries X a final step ends the episode successfully; before that the final step always fails, costs c_fail and uses up a
+take. In "tool" X is a crowbar that opens the cabinet holding the goal object, so every step towards X is a necessary step
+that does not name the goal; in "direct" X is the goal object itself. Hidden layouts, histories, exact predictions, exact
+values and the planner are the same in both; only X's name and one rule differ. In "house" (CL's world) taking X is the
+goal and there is no final step. `State.final` says whether the 19th question and action exist.
 """
 from __future__ import annotations
 
@@ -32,6 +39,7 @@ NB = W.K
 NQ = 3 * NB                    # 18 questions per state: takes 1..6, looks 1..6, checks 1..6
 KINDS = ("take", "see", "lock")
 KIND_SLICE = {"take": slice(0, NB), "see": slice(NB, 2 * NB), "lock": slice(2 * NB, 3 * NB)}
+FINAL = NQ                     # index of the 19th question of the two-stage families: "will the final step succeed now?"
 UNK, LOCKED, UNLOCKED = -1, 1, 0
 
 
@@ -41,10 +49,10 @@ def presence(gen: str, line: str) -> float:
     return p_named if line == "goal" else p_other
 
 
-def questions(goal: int) -> list:
-    """The 18 questions in layout order (CL's question tuples)."""
-    return ([("take", goal, b) for b in range(1, NB + 1)] + [("see", goal, b) for b in range(1, NB + 1)]
-            + [("lock", b) for b in range(1, NB + 1)])
+def questions(goal: int, final: bool = False) -> list:
+    """The 18 questions in layout order (CL's question tuples), then ("final", goal) in the two-stage families."""
+    return (([("take", goal, b) for b in range(1, NB + 1)] + [("see", goal, b) for b in range(1, NB + 1)]
+             + [("lock", b) for b in range(1, NB + 1)]) + ([("final", goal)] if final else []))
 
 
 @dataclass
@@ -56,15 +64,20 @@ class State:
     failed: np.ndarray
     t: np.ndarray
     k: np.ndarray
+    final: bool = False
 
     def take(self, idx) -> "State":
-        return State(*(getattr(self, f)[idx].copy() for f in ("n", "s", "lock", "failed", "t", "k")))
+        return State(*(getattr(self, f)[idx].copy() for f in ("n", "s", "lock", "failed", "t", "k")), self.final)
+
+    @property
+    def nq(self) -> int:
+        return NQ + int(self.final)
 
 
-def start(specs: list, H: int, K: int) -> State:
+def start(specs: list, H: int, K: int, final: bool = False) -> State:
     E = len(specs)
     st = State(np.zeros((E, NB), int), np.zeros((E, NB), int), np.full((E, NB), UNK), np.zeros((E, NB), bool),
-               np.full(E, H), np.full(E, K))
+               np.full(E, H), np.full(E, K), final)
     for e, sp in enumerate(specs):
         for a, o in sp.prefix:
             update(st, e, a, o, sp.task)
@@ -80,7 +93,7 @@ def update(st: State, e: int, a: tuple, o, goal: int) -> None:
             st.n[e, a[1] - 1] += 1
     elif a[0] == "check":
         st.lock[e, a[1] - 1] = LOCKED if o else UNLOCKED
-    elif a[1] == goal and not o:
+    elif a[0] == "take" and a[1] == goal and not o:
         st.failed[e, a[2] - 1] = True
 
 
@@ -98,12 +111,12 @@ def belief(st: State, p: float) -> np.ndarray:
 
 
 def exact_preds(st: State, p: float) -> np.ndarray:
-    """(E,18) exact T, S, L."""
+    """(E,18) exact T, S, L; (E,19) in the two-stage families, whose final step fails for sure until X is carried."""
     q, lp = belief(st, p), _lockp(st.lock)
     T = np.where(st.failed, 0.0, q * (1 - lp))
     S = (1 - W.MISS) * q
     L = np.where(st.failed & (st.lock == UNK), q + (1 - q) * lp, lp)
-    return np.concatenate([T, S, L], axis=1)
+    return np.concatenate([T, S, L] + ([np.zeros((len(T), 1))] if st.final else []), axis=1)
 
 
 def settled(st: State) -> np.ndarray:
@@ -116,23 +129,26 @@ def settled(st: State) -> np.ndarray:
 
 # ------------------------------------------------------------------------------------------------ actions
 
-# action index: 0 quit; 1..6 take b; 7..12 look b; 13..18 check b (CL's root action index)
+# action index: 0 quit; 1..6 take b; 7..12 look b; 13..18 check b (CL's root action index); 19 the final step
 NA = 1 + 3 * NB
+A_FINAL = NA
 
 
 def kind(a: int) -> str:
-    return "quit" if a == 0 else "take" if a <= NB else "look" if a <= 2 * NB else "check"
+    return "quit" if a == 0 else "take" if a <= NB else "look" if a <= 2 * NB else "check" if a < A_FINAL else "final"
 
 
 def action_tuple(a: int, goal: int) -> tuple:
     k, b = kind(a), (a - 1) % NB + 1
-    return ("quit",) if k == "quit" else ("take", goal, b) if k == "take" else (k, b)
+    return ("quit",) if k == "quit" else ("final", goal) if k == "final" else ("take", goal, b) if k == "take" else (k, b)
 
 
 def observe(spec, a: tuple, looks: dict):
     """The house's reply to the planner's action. Look noise is common to all arms: the j-th look into a box by the
     planner uses the same random number in every arm (spec.look_u, W8's construction)."""
     loc, locks = (spec.layout[0], spec.layout[1]), spec.layout[2]
+    if a[0] == "final":
+        return False                    # the loop ends as soon as X is carried, so a final step tried earlier fails
     if a[0] == "look":
         b, j = a[1], looks.get(a[1], 0)
         looks[b] = j + 1
@@ -159,8 +175,8 @@ class Optimal:
         return np.array([self._v(self.key(st, e), int(st.t[e]), int(st.k[e])) for e in range(len(st.t))])
 
     def q(self, st: State) -> np.ndarray:
-        """(E,19)"""
-        out = np.zeros((len(st.t), NA))
+        """(E,19), or (E,20) with the final step"""
+        out = np.zeros((len(st.t), NA + int(st.final)))
         for e in range(len(st.t)):
             boxes = self.boxes(st, e)
             t, k = int(st.t[e]), int(st.k[e])
@@ -169,6 +185,8 @@ class Optimal:
                 if boxes[b] not in cache:
                     cache[boxes[b]] = self._qbox(boxes, b, t, k)
                 out[e, 1 + b], out[e, 7 + b], out[e, 13 + b] = cache[boxes[b]]
+            if st.final:
+                out[e, A_FINAL] = -np.inf if t <= 0 or k <= 0 else -self.cf + self._v(self._canon(boxes), t - 1, k - 1)
         return out
 
     # a box is (n, s>0, lock, failed); when the goal has been seen somewhere the other boxes are irrelevant to the goal

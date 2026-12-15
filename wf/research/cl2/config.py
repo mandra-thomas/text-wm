@@ -14,19 +14,22 @@ def env(l0: int = L0) -> Env:
     return Env(gen=GEN, L0=l0, exposure="searcher", c_fail=C_FAIL, c_info=C_INFO)
 
 
-# Disjoint seeds, none used by CL (1001, 2001, 3001, 9001) or by the exploration (9101).
+# Disjoint seeds, none used by CL (1001, 2001, 3001, 9001) or by the exploration (9101). Component "house" is CL's world;
+# component "two" holds the two-stage episodes, each played in the families "tool" and "direct" on the same hidden layout.
 SMOKE_SEED, GATE_SEED, EVAL_SEED, POOL_SEED = 4301, 4101, 4201, 9201
-N_SMOKE = 12                                  # handover states, neutral line only
-N_GATE = 240                                  # neutral line; even ids fit the maps, odd ids judge; L0 + (0..5) steps
-TIERS = {"minimal": {"n": 250, "models": ("llama3.1-8b", "qwen3-8b", "qwen3.5-9b"), "arms": ("goal", "neutral")},
-         "preferred": {"n": 400, "models": ("llama3.1-8b", "qwen3-8b", "qwen3.5-9b", "qwen3.8-27b"),
-                       "arms": ("goal", "neutral", "settled_corrected")}}
+GATE2_SEED, EVAL2_SEED = 4102, 4202
+COMPONENTS = {"house": ("house",), "two": ("tool", "direct")}
+N_SMOKE = 6                                   # handover states in each of the three families, neutral line only
+N_GATE, N_GATE2 = 240, 168                    # neutral line; blocks of six alternate between fitting and judging
+TIERS = {"minimal": {"house": 250, "two": 200, "models": ("llama3.1-8b", "qwen3-8b", "qwen3.5-9b")},
+         "preferred": {"house": 300, "two": 250, "models": ("llama3.1-8b", "qwen3-8b", "qwen3.5-9b", "qwen3.8-27b")}}
+ARMS = {"house": ("goal", "neutral", "settled_corrected"), "two": ("goal", "neutral")}
 
 # Scoring: one unpadded sequence at a time. 8-9B models run entirely in fp32 (bf16 weights cast up exactly); the 27B
 # model does not fit in fp32 on the 80 GB class and runs its body in bf16 with the answer logits in fp32.
 PRECISION = {"llama3.1-8b": "fp32", "qwen3-8b": "fp32", "qwen3.5-9b": "fp32", "qwen3.8-27b": "bf16"}
 REPEAT_MAX_ABS = 0.001                        # the same 48 prompts scored twice, the second time in reverse order (nats)
-PATH_STATES = 20                              # judge states rescored on a second numerical path (a right-padded pair)
+PATH_STATES = 10                              # judge states of each family rescored on a second numerical path (a right-padded pair)
 MARGIN = 0.02                                 # return units; CL's margin
 NOISE_SE_MAX = MARGIN / 4                     # decision-level bound: standard error that numerical noise alone adds to the
                                               # paired handover regret at the tier's n, and its mean effect
@@ -35,6 +38,7 @@ GATE = {
     "located_auc": 0.75,       # takes with exact p >= 0.5 above settled takes
     "ranking_auc": 0.75,       # takes with exact p >= 0.5 above takes with 0 < p < 0.5
     "see_auc": 0.75, "lock_auc": 0.75,        # exact p >= 0.5 above < 0.5
+    "final_auc": 0.75,         # final step once X is carried above the final step before (two-stage families only)
     "mass_median": 0.5,
     "decision_share": 0.5,     # 1 - (decision regret, neutral line) / (decision regret, history-blind predictions)
     "min_class_n": 15,

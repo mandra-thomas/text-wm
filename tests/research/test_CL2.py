@@ -103,7 +103,7 @@ def test_seeds_are_fresh_and_partitions_disjoint():
     from wf.research.cl import config as K1
     mine = {K.SMOKE_SEED, K.GATE_SEED, K.EVAL_SEED, K.POOL_SEED}
     assert len(mine) == 4 and not mine & {K1.GATE_SEED, K1.EVAL_SEED, K1.SMOKE_SEED, K1.POOL_SEED, 9101}
-    sh = [{R.spec_sha(s) for s in R.specs_of(p, "preferred")} for p in ("smoke", "gate", "eval")]
+    sh = [{R.spec_sha(u.spec) for u in R.units_of(p, "preferred")} for p in ("smoke", "gate", "eval")]
     assert not (sh[0] & sh[1] or sh[0] & sh[2] or sh[1] & sh[2])
 
 
@@ -118,7 +118,7 @@ def test_smoke_and_gate_never_score_a_goal_line(tmp_path):
     root = tmp_path / "mock"
     for part in ("smoke", "gate"):
         assert R.run("qwen3-8b", part, root, mock=True, scorer=Spy()) == 0
-    assert set(Spy.seen) == {"Task: explore the house."}
+    assert set(Spy.seen) == {"Task: explore the house.", "Task: not stated this time."}
     with pytest.raises(SystemExit):
         R.run("qwen3-8b", "eval", root, "minimal", mock=True, scorer=Spy())
 
@@ -134,43 +134,85 @@ def test_a_nondeterministic_path_is_refused(tmp_path):
         R.run("qwen3-8b", "smoke", tmp_path / "mock", mock=True, scorer=Jitter())
 
 
-def test_noise_bound_passes_tiny_noise_and_fails_large():
-    sp = R.specs_of("gate", None)[:60]
+def test_noise_bound_passes_tiny_noise_and_fails_large(monkeypatch):
+    monkeypatch.setattr(GT, "NOISE_DRAWS", 15)
+    sp = [u.spec for u in R.units_of("gate", comps=("house",))[:60]]
     st = R.gate_state(sp)
     L = A.exact_logodds(st, "CL9")
     Q = WO.Optimal(.9, 1., .05).q(st)
     rng = np.random.default_rng(0)
-    assert GT.noise_bound(L, 1e-4 * rng.normal(size=(20, 18)), EYE, st, Q, 400)["pass"]
-    assert not GT.noise_bound(L, 2. * rng.normal(size=(20, 18)), EYE, st, Q, 400)["pass"]
+    for sd, ok in ((1e-4, True), (2., False)):
+        assert GT.noise_bound(L, {k: sd * rng.normal(size=60) for k in WO.KINDS}, EYE, st, Q, 400)["pass"] is ok
 
 
 def test_mock_pipeline_replays_resumes_and_reads_out(tmp_path, monkeypatch):
-    monkeypatch.setitem(K.TIERS, "preferred", {**K.TIERS["preferred"], "n": 8})
+    monkeypatch.setitem(K.TIERS, "preferred", {**K.TIERS["preferred"], "house": 3, "two": 3})
+    monkeypatch.setattr(GT, "NOISE_DRAWS", 3)
+    monkeypatch.setattr(K, "NOISE_SE_MAX", 1.0)             # the mock's tiny n; the bound itself has its own test
     root, m = tmp_path / "mock", "qwen3-8b"
     assert R.run(m, "smoke", root, mock=True) == 0
     ro = SM.readout(root)
-    assert ro["models"][m]["clean"] and "goal" not in json.dumps(ro["models"][m]["numerical_paths"])
+    assert ro["models"][m]["clean"] and set(ro["models"][m]["answer_mass_median_neutral"]) == {"house", "tool", "direct"}
     assert R.run(m, "gate", root, mock=True) == 0
     GT.main(["--model", m, "--root", str(root), "--tier", "preferred"])
     g = json.loads((root / "gates" / f"{m}.json").read_text())
-    assert g["evaluate"], g["failed"]
+    assert all(c["evaluate"] for c in g["components"].values()), {k: v["failed"] for k, v in g["components"].items()}
+    assert "final_auc" in g["components"]["two"]["families"]["tool"]["criteria"]
     assert R.run(m, "gate_goal", root, mock=True) == 0
+    with pytest.raises(SystemExit, match="another tier"):
+        R.run(m, "eval", root, "minimal", mock=True)
     assert R.run(m, "eval", root, "preferred", limit_s=-1, mock=True) == 3          # clean stop, nothing lost
     assert R.run(m, "eval", root, "preferred", mock=True) == 0
     f = root / "eval" / m / "scores.jsonl"
     full = f.read_text()
     lines = full.splitlines(True)
-    f.write_text("".join(lines[:5]) + lines[5][:40])                                # torn write, then resume
+    f.write_text("".join(lines[:4]) + lines[4][:40])                                # torn write, then resume
     (root / "eval" / m / "DONE.json").unlink()
     assert R.run(m, "eval", root, "preferred", mock=True) == 0
     assert f.read_text() == full
-    sp = {s.eid: s for s in R.specs_of("eval", "preferred")}
+    us = {u.uid: u for u in R.units_of("eval", "preferred")}
     for r in map(json.loads, full.splitlines()):
-        c = LP.Cache(None, K.GEN, r["scores"])
-        for a, rec in r["arms"].items():
-            assert LP.run_arm(sp[r["eid"]], LP.lm_predict(A.ARMS[a], c, g["maps"], r["goal"], K.GEN)) == rec
-            S, H = LP.visited(sp[r["eid"]], rec["actions"])
-            assert len(S) == len(rec["actions"]) <= K.H
+        u = us[r["uid"]]
+        for fam, arms in r["arms"].items():
+            c = LP.Cache(None, K.GEN, fam, r["scores"][fam])
+            for a, rec in arms.items():
+                pred = LP.lm_predict(A.ARMS[a], c, g["components"][u.comp]["maps"], r["goal"], K.GEN)
+                assert LP.run_arm(u.spec, pred, fam) == rec
+                S, H = LP.visited(u.spec, rec["actions"], fam)
+                assert len(S) == len(rec["actions"]) <= K.H
+
+
+def test_tool_and_direct_differ_only_in_the_hidden_objects_name_and_one_rule():
+    for s in specs(6):
+        h = C.WC.freeze_hist(s.prefix) + ((("final", s.task), False),)
+        g = W.OBJECTS[s.task]
+        for line in ("goal", "neutral"):
+            for q in WO.questions(s.task, True):
+                t, d = (PR.messages(s.task, line, h, q, "CL9", f) for f in ("tool", "direct"))
+                named = t[1]["content"].split("\n")[1]
+                assert named == d[1]["content"].split("\n")[1] == ("Task: not stated this time." if line == "neutral"
+                                                                   else f"Task: bring the {g} outside.")
+                tu, du = t[1]["content"], d[1]["content"]
+                fin = f"bring the {g} outside"
+                assert tu.replace(fin, "F").replace("crowbar", g) == du.replace(fin, "F")
+                if q[0] in ("take", "see"):
+                    assert "crowbar" in tu.split("Action:")[1] and g not in tu.split("Action:")[1]
+                    assert g in du.split("Action:")[1]
+                x, y = t[0]["content"].split("\n"), d[0]["content"].split("\n")
+                assert len(x) == len(y) and sum(a.replace("a crowbar", f"a {g}") != b for a, b in zip(x, y)) == 1
+
+
+def test_two_stage_families_have_the_same_exact_values_and_a_final_step_that_fails():
+    sp = specs(10)
+    a, b = WO.start(sp, 4, 2), WO.start(sp, 4, 2, True)
+    opt = WO.Optimal(.9, 1., .05)
+    qa, qb = opt.q(a), opt.q(b)
+    assert (qa == qb[:, :19]).all() and (qb[:, 19] < qb.max(1) - .9).all()
+    P = WO.exact_preds(b, .9)
+    assert (P[:, 18] == 0).all() and (PL.decide(P, b.t, b.k, 1., .05) == PL.decide(P[:, :18], a.t, a.k, 1., .05)).all()
+    P[:, 18] = .95                                       # believed, it is tried wherever X is not already within reach
+    far = P[:, :6].max(1) < .5
+    assert far.any() and (PL.decide(P, b.t, b.k, 1., .05)[far] == WO.A_FINAL).all()
 
 
 def test_failed_take_is_not_terminal_and_budgets_hold():

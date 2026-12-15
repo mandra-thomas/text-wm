@@ -9,8 +9,9 @@ slopes, and the share of the history-blind planner's decision regret that the ne
 Measurement: the same prompts give the same scores; the numerical noise seen between two scoring paths, put through the
 planner on all gate states, adds at most config.NOISE_SE_MAX to the standard error of the paired handover regret at the
 tier's n and shifts its mean by no more than that.
-A model that fails a competence criterion is "not competent here"; one that fails a measurement criterion is "not
-assessable". Either way no goal prompt is scored for it.
+The two components ("house"; "two", whose families "tool" and "direct" must both pass, with shared maps) are gated
+separately, and a component is evaluated only if it passes. A component that fails a competence criterion is "not competent
+here"; one that fails a measurement criterion is "not assessable". Either way no goal prompt of it is scored.
 """
 from __future__ import annotations
 
@@ -29,7 +30,6 @@ from wf.research.cl2 import planner as PL
 from wf.research.cl2 import run as R
 from wf.research.cl2 import world as WO
 
-COMPETENCE = ("located_auc", "ranking_auc", "see_auc", "lock_auc", "mass_median", "map_slopes", "decision_share")
 MEASUREMENT = ("repeat", "noise_bound")
 NOISE_DRAWS = 200
 
@@ -43,23 +43,27 @@ def decision_regret(P: np.ndarray, st: WO.State, Q: np.ndarray, cf: float = K.C_
 def blind_state(st: WO.State) -> WO.State:
     """The same budgets with the history removed."""
     z = np.zeros_like(st.n)
-    return WO.State(z, z.copy(), np.full_like(st.lock, WO.UNK), np.zeros_like(st.failed), st.t, st.k)
+    return WO.State(z, z.copy(), np.full_like(st.lock, WO.UNK), np.zeros_like(st.failed), st.t, st.k, st.final)
 
 
 def fit_maps(L: np.ndarray, p: np.ndarray) -> dict:
     return {k: fit_map(L[:, sl].ravel(), p[:, sl].ravel()) for k, sl in WO.KIND_SLICE.items()}
 
 
-def noise_bound(L: np.ndarray, resid: np.ndarray, maps: dict, st: WO.State, Q: np.ndarray, n: int, seed: int = 77) -> dict:
-    """resid (m,18): second path minus first path, nats. Each draw gives every state a residual row of the same
-    question kind, drawn with replacement; two independent draws stand for two arms that differ by noise alone."""
+KIND_OF = np.array(["take"] * 6 + ["see"] * 6 + ["lock"] * 6 + ["take"])          # the final step is answered like a take
+
+
+def noise_bound(L: np.ndarray, resid: dict, maps: dict, st: WO.State, Q: np.ndarray, n: int, seed: int = 77) -> dict:
+    """resid: {question kind: second path minus first path, nats}. Each draw gives every question a residual of its
+    kind, drawn with replacement; two independent draws stand for two arms that differ by noise alone."""
     rng = np.random.default_rng(seed)
+    kinds = KIND_OF[:L.shape[1]]
     base, a0 = decision_regret(A.sigmoid(A.calibrate(L, maps)), st, Q)
 
     def draw():
         e = np.empty_like(L)
-        for sl in WO.KIND_SLICE.values():
-            e[:, sl] = rng.choice(resid[:, sl].ravel(), size=e[:, sl].shape)
+        for k in WO.KINDS:
+            e[:, kinds == k] = rng.choice(resid[k], size=(len(L), int((kinds == k).sum())))
         return decision_regret(A.sigmoid(A.calibrate(L + e, maps)), st, Q)
     sd, shift, flips, flip0 = [], [], [], []
     for _ in range(NOISE_DRAWS):
@@ -69,44 +73,48 @@ def noise_bound(L: np.ndarray, resid: np.ndarray, maps: dict, st: WO.State, Q: n
         flips.append(float(np.mean(a1 != a2)))
         flip0.append(float(np.mean(a1 != a0)))
     se, sh = float(np.mean(sd)) / np.sqrt(n), float(np.mean(shift))
+    every = np.concatenate(list(resid.values()))
     return {"se_added_at_n": se, "mean_regret_shift": sh, "n": n, "decisions_changed_between_draws": float(np.mean(flips)),
             "decisions_changed_from_scored": float(np.mean(flip0)), "per_state_rms_regret_difference": float(np.mean(sd)),
-            "residual_rms_nats": float(np.sqrt(np.mean(resid ** 2))), "residual_max_nats": float(np.abs(resid).max()),
+            "residual_rms_nats": float(np.sqrt(np.mean(every ** 2))), "residual_max_nats": float(np.abs(every).max()),
             "limit": K.NOISE_SE_MAX, "pass": bool(se <= K.NOISE_SE_MAX and abs(sh) <= K.NOISE_SE_MAX)}
 
 
-def evaluate_gate(L: np.ndarray, M: np.ndarray, specs: list, resid: np.ndarray, repeat_ok: bool, n: int) -> dict:
-    st = R.gate_state(specs)
-    fit = np.array([R.is_fit(s.eid) for s in specs])
+def evaluate_family(L: np.ndarray, M: np.ndarray, st: WO.State, fit: np.ndarray, maps: dict, resid: dict, repeat_ok: bool,
+                    n: int, carried: np.ndarray | None = None) -> dict:
+    """Every criterion of one family. L, M (E,18 or 19); carried (E,): the final step's score once X is carried (nan if
+    X cannot be taken)."""
     ho = ~fit
     p = WO.exact_preds(st, WO.presence(K.GEN, "goal"))
-    maps = fit_maps(L[fit], p[fit])
     crit, G = {}, K.GATE
     rng = np.random.default_rng(K.BOOT_SEED)
     Lh, ph = L[ho], p[ho]
     idx = rng.integers(0, len(Lh), (500, len(Lh)))
 
-    def auc_crit(name, sl, pos, neg, thr):
-        x, pos, neg = Lh[:, sl], pos[:, sl], neg[:, sl]
+    def auc_crit(x, pos, neg, thr):
         bs = [auc(x[i][pos[i]], x[i][neg[i]]) for i in idx]
         bs = [b for b in bs if np.isfinite(b)]
         a, enough = auc(x[pos], x[neg]), min(pos.sum(), neg.sum()) >= G["min_class_n"]
         return {"value": a, "n_pos": int(pos.sum()), "n_neg": int(neg.sum()), "threshold": thr,
                 "ci95": [float(np.quantile(bs, q)) for q in (.025, .975)] if bs else None,
                 "pass": bool(enough and np.isfinite(a) and a >= thr)}
-    hi, lo, zero = ph >= .5, (ph < .5) & (ph > 1e-12), ph <= 1e-12
     S = WO.KIND_SLICE
-    crit["located_auc"] = auc_crit("located", S["take"], hi, zero, G["located_auc"])
-    crit["ranking_auc"] = auc_crit("ranking", S["take"], hi, lo, G["ranking_auc"])
-    crit["see_auc"] = auc_crit("see", S["see"], hi, ~hi, G["see_auc"])
-    crit["lock_auc"] = auc_crit("lock", S["lock"], hi, ~hi, G["lock_auc"])
+    hi, lo, zero = ph >= .5, (ph < .5) & (ph > 1e-12), ph <= 1e-12
+    tk, se, lk = S["take"], S["see"], S["lock"]
+    crit["located_auc"] = auc_crit(Lh[:, tk], hi[:, tk], zero[:, tk], G["located_auc"])
+    crit["ranking_auc"] = auc_crit(Lh[:, tk], hi[:, tk], lo[:, tk], G["ranking_auc"])
+    crit["see_auc"] = auc_crit(Lh[:, se], hi[:, se], ~hi[:, se], G["see_auc"])
+    crit["lock_auc"] = auc_crit(Lh[:, lk], hi[:, lk], ~hi[:, lk], G["lock_auc"])
+    if carried is not None:
+        x = np.stack([carried[ho], Lh[:, WO.FINAL]], axis=1)
+        ok = np.isfinite(x)
+        crit["final_auc"] = auc_crit(x, ok & np.array([True, False]), ok & np.array([False, True]), G["final_auc"])
     m = float(np.median(M[ho]))
     crit["mass_median"] = {"value": m, "threshold": G["mass_median"], "pass": m >= G["mass_median"]}
     crit["map_slopes"] = {"value": {k: v["b"] for k, v in maps.items()}, "pass": all(v["b"] > 0 for v in maps.values())}
     Q = WO.Optimal(WO.presence(K.GEN, "goal"), K.C_FAIL, K.C_INFO).q(st)
-    P = A.sigmoid(A.calibrate(L, maps))
     sth = st.take(ho)
-    rn, _ = decision_regret(P[ho], sth, Q[ho])
+    rn, _ = decision_regret(A.sigmoid(A.calibrate(Lh, maps)), sth, Q[ho])
     rb, _ = decision_regret(WO.exact_preds(blind_state(sth), WO.presence(K.GEN, "goal")), sth, Q[ho])
     ro, _ = decision_regret(ph, sth, Q[ho])
     share = float(1 - rn.mean() / rb.mean())
@@ -115,12 +123,27 @@ def evaluate_gate(L: np.ndarray, M: np.ndarray, specs: list, resid: np.ndarray, 
                               "pass": bool(share >= G["decision_share"])}
     crit["repeat"] = {"pass": bool(repeat_ok)}
     crit["noise_bound"] = noise_bound(L, resid, maps, st, Q, n)
-    settled = auc_crit("settled", S["take"], hi | lo, zero, K.SETTLED_AUC_CL)
-    failed = [k for k, v in crit.items() if not v["pass"]]
-    verdict = "not assessable" if any(k in failed for k in MEASUREMENT) else \
-        "not competent here" if failed else "evaluate"
-    return {"evaluate": not failed, "verdict": verdict, "failed": failed, "criteria": crit, "maps": maps,
-            "settled_auc_CL_criterion": settled, "n_fit": int(fit.sum()), "n_judge": int(ho.sum())}
+    return {"criteria": crit, "failed": [k for k, v in crit.items() if not v["pass"]],
+            "settled_auc_CL_criterion": auc_crit(Lh[:, tk], hi[:, tk] | lo[:, tk], zero[:, tk], K.SETTLED_AUC_CL)}
+
+
+def evaluate_component(comp: str, units: list, recs: dict, resid: dict, repeat_ok: bool, n: int) -> dict:
+    us = [u for u in units if u.comp == comp]
+    fit = np.array([R.is_fit(u.i) for u in us])
+    X = {f: [R.handover_scores(recs[u.uid], u, f, "neutral") for u in us] for f in K.COMPONENTS[comp]}
+    L = {f: np.array([x[0] for x in v], float) for f, v in X.items()}
+    M = {f: np.array([x[1] for x in v], float) for f, v in X.items()}
+    p = WO.exact_preds(R.gate_state([u.spec for u in us]), WO.presence(K.GEN, "goal"))
+    maps = fit_maps(np.concatenate([v[fit][:, :WO.NQ] for v in L.values()]), np.concatenate([p[fit]] * len(L)))
+    fams = {}
+    for f in K.COMPONENTS[comp]:
+        final = comp == "two"
+        car = np.array([recs[u.uid].get("carried", {}).get(f, [np.nan])[0] for u in us], float) if final else None
+        fams[f] = evaluate_family(L[f], M[f], R.gate_state([u.spec for u in us], final), fit, maps, resid, repeat_ok, n, car)
+    failed = sorted({k for v in fams.values() for k in v["failed"]})
+    verdict = "not assessable" if any(k in MEASUREMENT for k in failed) else "not competent here" if failed else "evaluate"
+    return {"evaluate": not failed, "verdict": verdict, "failed": failed, "maps": maps, "families": fams,
+            "n_fit": int(fit.sum()), "n_judge": int((~fit).sum())}
 
 
 def main(argv=None) -> int:
@@ -139,20 +162,21 @@ def main(argv=None) -> int:
     meta = json.loads((d / "run_meta.json").read_text())
     if meta["code_hash"] != R.code_hash():
         raise SystemExit("gate scores were made by different code")
-    specs = R.specs_of("gate", None)
-    recs = {r["eid"]: r for r in read_jsonl(d / "scores.jsonl")}
-    if {e: r["spec"] for e, r in recs.items()} != {s.eid: R.spec_sha(s) for s in specs}:
+    units = R.units_of("gate")
+    recs = {r["uid"]: r for r in read_jsonl(d / "scores.jsonl")}
+    if {k: r["spec"] for k, r in recs.items()} != {u.uid: R.spec_sha(u.spec) for u in units}:
         raise SystemExit("gate scores do not match the gate states")
-    X = [next(iter(recs[s.eid]["scores"]["neutral"].values())) for s in specs]
-    L, M = np.array([x[0] for x in X], float), np.array([x[1] for x in X], float)
     pa = json.loads((d / "paths.json").read_text())
-    resid = (np.array(pa["padded_pair"]) - np.array(pa["single"])).reshape(-1, WO.NQ)
-    res = evaluate_gate(L, M, specs, resid, json.loads((d / "repeat.json").read_text())["ok"], K.TIERS[a.tier]["n"])
+    diff, kind = np.array(pa["padded_pair"]) - np.array(pa["single"]), np.array(pa["kind"])
+    resid = {k: diff[(kind == k) | ((kind == "final") & (k == "take"))] for k in WO.KINDS}
+    ok = json.loads((d / "repeat.json").read_text())["ok"]
+    comps = {c: evaluate_component(c, units, recs, resid, ok, K.TIERS[a.tier][c]) for c in K.COMPONENTS}
+    res = {"components": comps, "evaluate": any(c["evaluate"] for c in comps.values())}
     res.update({"model": a.model, "tier": a.tier, "code_hash": R.code_hash(), "mock": meta["mock"],
                 "commit": meta["commit"], "exec_tag": meta["exec_tag"]})
     out.parent.mkdir(parents=True, exist_ok=True)
     write_atomic(out, res)
-    print(f"{a.model}: {res['verdict']}; failed {res['failed']}", flush=True)
+    print(f"{a.model}: " + "; ".join(f"{c}: {v['verdict']} {v['failed']}" for c, v in comps.items()), flush=True)
     return 0
 
 

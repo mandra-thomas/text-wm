@@ -95,14 +95,19 @@ def _gather_q(T, S, L, t, k, cf, ci, depth) -> np.ndarray:
 
 
 def action_values(P: np.ndarray, t: np.ndarray, k: np.ndarray, cf: float, ci: float, depth: int = DEPTH) -> np.ndarray:
-    """(E,19) the planner's value of quit, takes, looks, checks, from predictions P (E,18) in [0,1]."""
-    T, S, L = P[:, :NB], P[:, NB:2 * NB], P[:, 2 * NB:]
+    """(E,19) the planner's value of quit, takes, looks, checks, from predictions P (E,18) in [0,1]; with a 19th
+    prediction F (the final step succeeds now) a 20th action: F - (1 - F) c_fail, plus the best take left after a failure."""
+    T, S, L = P[:, :NB], P[:, NB:2 * NB], P[:, 2 * NB:3 * NB]
     g = _gather_q(T, S, L, t, k, cf, ci, depth)
     g = np.where(((t >= 2) & (k >= 1))[:, None], g, -np.inf)          # information with no take after it buys nothing
-    return np.concatenate([np.zeros((len(P), 1)), _take_q(T, t, k, cf), g], axis=1)
+    out = [np.zeros((len(P), 1)), _take_q(T, t, k, cf), g]
+    if P.shape[1] > 3 * NB:
+        F = P[:, 3 * NB]
+        out.append(np.where((t >= 1) & (k >= 1), F - (1 - F) * cf + (1 - F) * commit(T, t - 1, k - 1, cf), -np.inf)[:, None])
+    return np.concatenate(out, axis=1)
 
 
 def decide(P: np.ndarray, t, k, cf: float, ci: float, depth: int = DEPTH) -> np.ndarray:
-    """(E,) action index; ties within TIE go to the lowest index (quit, takes, looks, checks; lower boxes first)."""
+    """(E,) action index; ties within TIE go to the lowest index (quit, takes, looks, checks, final; lower boxes first)."""
     Q = action_values(P, np.asarray(t), np.asarray(k), cf, ci, depth)
     return np.argmax(Q >= Q.max(axis=1, keepdims=True) - TIE, axis=1)

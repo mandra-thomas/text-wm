@@ -3,7 +3,7 @@
 
 Arms that read a language model (run in the scoring job):
   goal               all 18 predictions from the prompt whose first line names the planner's goal;
-  neutral            all 18 from the prompt whose first line is "Task: explore the house.";
+  neutral            all 18 from the prompt with the family's goal-free first line (prompts.FAMILIES);
   settled_corrected  the goal prompt's predictions, except that a take the OBSERVED history already settles as failing
                      (`world.settled`: this take failed before, the box was reported locked, or the goal was seen
                      elsewhere) uses the neutral prompt's prediction. The rule reads only the transcript;
@@ -37,10 +37,12 @@ def logit(p):
 
 
 def calibrate(L: np.ndarray, maps: dict) -> np.ndarray:
-    """(...,18) raw log-odds -> calibrated log-odds, one logistic map per question kind."""
+    """(...,18 or 19) raw log-odds -> calibrated log-odds, one logistic map per question kind."""
     out = np.empty_like(np.asarray(L, dtype=float))
     for k, sl in WO.KIND_SLICE.items():
         out[..., sl] = maps[k]["a"] + maps[k]["b"] * L[..., sl]
+    if out.shape[-1] > WO.NQ:                        # the final step asks the same question as a take and uses its map
+        out[..., WO.FINAL] = maps["take"]["a"] + maps["take"]["b"] * L[..., WO.FINAL]
     return out
 
 
@@ -52,12 +54,13 @@ def legit_shift(st: WO.State, gen: str) -> np.ndarray:
 
 
 def _all(_st):
-    return np.ones((len(_st.t), WO.NQ), bool)
+    return np.ones((len(_st.t), _st.nq), bool)
 
 
 def _settled_takes(st):
-    m = np.zeros((len(st.t), WO.NQ), bool)
+    m = np.zeros((len(st.t), st.nq), bool)
     m[:, WO.KIND_SLICE["take"]] = WO.settled(st)
+    m[:, WO.NQ:] = True                              # a final step before X is carried fails by the stated rule
     return m
 
 
