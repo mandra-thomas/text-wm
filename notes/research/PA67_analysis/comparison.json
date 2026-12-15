@@ -1,0 +1,117 @@
+{
+ "archived_minimal_python": "3.11.18",
+ "archived_minimal_study6_identical": {
+  "llama3.1-8b": false,
+  "qwen3-8b": false
+ },
+ "archived_minimal_study6_leaves_that_differ": {
+  "llama3.1-8b": {
+   "largest": [
+    [
+     1.2505552149377763e-12,
+     "/primary_later_steps_weighted/coverage/effective_n"
+    ],
+    [
+     9.094947017729282e-13,
+     "/yes_no/coverage/effective_n"
+    ],
+    [
+     9.094947017729282e-13,
+     "/primary_first_token/coverage/effective_n"
+    ],
+    [
+     9.094947017729282e-13,
+     "/primary/coverage/effective_n"
+    ],
+    [
+     4.440892098500626e-15,
+     "/yes_no/estimate"
+    ]
+   ],
+   "n": 76,
+   "not_numeric": []
+  },
+  "qwen3-8b": {
+   "largest": [
+    [
+     1.2505552149377763e-12,
+     "/primary_later_steps_weighted/coverage/effective_n"
+    ],
+    [
+     9.094947017729282e-13,
+     "/yes_no/coverage/effective_n"
+    ],
+    [
+     9.094947017729282e-13,
+     "/primary_first_token/coverage/effective_n"
+    ],
+    [
+     9.094947017729282e-13,
+     "/primary/coverage/effective_n"
+    ],
+    [
+     1.1546319456101628e-14,
+     "/primary/estimate"
+    ]
+   ],
+   "n": 108,
+   "not_numeric": []
+  }
+ },
+ "archived_minimal_study6_primary_identical": false,
+ "archived_minimal_study7_fields": {
+  "llama3.1-8b": null,
+  "qwen3-8b": "pending parser certification for this model (no Study 7 contrast read)"
+ },
+ "independent_recomputation_against_frozen": {
+  "llama3.1-8b": {
+   "max_abs_ci_difference": [
+    0.023929166093697718,
+    "step0_minus_later"
+   ],
+   "max_abs_estimate_difference": 8.881784197001252e-16,
+   "n_quantities": 18
+  },
+  "mistral-7b-v0.3": {
+   "max_abs_ci_difference": [
+    0.0331244750164057,
+    "step0_minus_later"
+   ],
+   "max_abs_estimate_difference": 8.881784197001252e-16,
+   "n_quantities": 18
+  },
+  "olmo2-7b-instruct": {
+   "max_abs_ci_difference": [
+    0.011510144489258356,
+    "step0_minus_later"
+   ],
+   "max_abs_estimate_difference": 1.1102230246251565e-16,
+   "n_quantities": 18
+  },
+  "qwen3-8b": {
+   "max_abs_ci_difference": [
+    0.09789795658010814,
+    "step0_minus_later"
+   ],
+   "max_abs_estimate_difference": 1.7763568394002505e-15,
+   "n_quantities": 18
+  },
+  "qwen3.5-9b": {
+   "max_abs_ci_difference": [
+    0.012188063082810174,
+    "step0"
+   ],
+   "max_abs_estimate_difference": 2.220446049250313e-16,
+   "n_quantities": 18
+  },
+  "qwen3.8-27b": {
+   "max_abs_ci_difference": [
+    0.017928007317050465,
+    "kind_S"
+   ],
+   "max_abs_estimate_difference": 4.440892098500626e-16,
+   "n_quantities": 18
+  }
+ },
+ "local_python": "3.14.3"
+}
