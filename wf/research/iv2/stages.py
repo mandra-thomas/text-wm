@@ -553,7 +553,7 @@ def Vp_best(ctx: Ctx, st: str, ro: str, layer: int, own: set) -> dict:
     return load_vectors(ctx, st, lambda u, r2, ly: r2 == ro and ly == layer and u in own)
 
 
-F11_PERMUTATIONS = 20
+F11_PERMUTATIONS = 100
 
 
 def f11_null(recs: dict, rows: list, train: set, Vown: dict, Vext: dict, real: dict) -> dict:

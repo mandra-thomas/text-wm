@@ -306,11 +306,13 @@ the training split. Held-out readings are taken at that layer.
 | LS goal role | goal against card at level 0, cue naming the action's object, H0 and Hf | act_obj | AUC (descriptive: the two prompts' texts differ, so decodability alone shows little) |
 
 **Permuted-label null for F11** (confirming review, finding 3). The hist_end probe is fitted on neutral prompts and
-scored on aligned and swapped prompts, outside its training distribution. Twenty probes are refitted with the labels of
+scored on aligned and swapped prompts, outside its training distribution. One hundred probes are refitted with the labels of
 the two members swapped at random within every training world and condition, and each is scored on the same held-out
 aligned-minus-swapped difference. Shifts are compared in units of each probe's own within-class standard deviation of
 its training scores. F11 gives a directional reading only if the real shift exceeds the 95th percentile of the absolute
-permuted shifts.
+permuted shifts. A label swap within a pair equals an uncentred sign flip, so each permuted probe keeps part of the
+real state direction; the third review's simulation shows the null is conservative (it never produced a false
+"moves"), which is acceptable for a gate.
 
 **Pair accuracy** (F8) is the share of held-out pairs whose success member scores above its failure member. **Internal
 registration** (F9) is stricter: both members on their true side of the probe's boundary.
@@ -590,7 +592,10 @@ It cannot say these things:
   routes elsewhere; the full-site share bounds what the site carries.
 - **Mechanism in the circuit sense.** No heads, MLP blocks or paths are identified.
 - **Presupposition causally.** The index is descriptive and confounded by question wording.
-- **Probe decodability as use.** A decodable state may not be used; F10 is the use test, and only at the action.
+- **Probe decodability as use.** A decodable state may not be used. F10 is the use test, for the state code at the
+  history's last token only: a readout can still read the state from the deciding-event tokens directly, so "less"
+  means "the outcome follows the pre-action state code less than the state question does", not "the outcome uses no
+  state". F10 pools every k8 pair while F8 reads the behaviourally unregistered ones (a stated difference of population).
 - **Other formats, the think block, other models** (the expanded plan adds Llama-3.1-8B only), or ALFWorld.
 - **Equality from a null.** Equivalence readings bound an effect by a margin; they do not show it is zero.
 - **F9's intervals** drop bootstrap draws in which a stratum has no registered or unregistered pair; the number dropped
@@ -635,7 +640,7 @@ the predictions are re-hashed before any non-smoke job.
 |---|---|
 | 1 (blocking) uncentred sign-flip placebo carries the true direction | Fixed: cluster differences centred, then balanced random signs; test asserts a cosine below 0.1 with a planted highly reliable direction |
 | 2 (blocking) F2, F10, F5/F6 give verdicts with no effect or no working intervention | Fixed: F2 gated on the goal level-0 effect, and "reproduce" also needs the card-over-goal ratio inside 0.8 to 1.25; F5 and F6 gated on the action-roles steering reproducing at least 0.2 of the goal effect on the pairs (new stage-2 row); F10 gated on reference gaps, on a push that moves at least one readout, and on state_pre's reliability; F8 to F11 gated on an SB goal effect on failures. A test asserts that the random tiny model yields no explanation verdict |
-| 3 (blocking) significance without size | Fixed: equivalence before significance everywhere; directional readings need the 95% interval beyond the margin (0.25 nats; 0.15 separations for F11); F11 also needs to beat a label-permuted probe null (20 refits); the F2 verdict states the card's fraction |
+| 3 (blocking) significance without size | Fixed: equivalence before significance everywhere; directional readings need the 95% interval beyond the margin (0.25 nats; 0.15 separations for F11); F11 also needs to beat a label-permuted probe null (100 refits); the F2 verdict states the card's fraction |
 | 4 (major) F10 tests routing; population mismatch with F8; "more" mapped to open | Fixed: primary push at the history's last token along state_pre (where F8 reads), on k8 pairs, over k1 reference gaps; action-roles push and all-k pooling are secondaries; "more" maps to "disfavoured" |
 | 5 (major) F3's controls on the wrong estimand | Fixed: placebo, random and full-site shares computed with F3's difference-in-differences ratio |
 | 6 (major) no planted tests for F7 to F11 and the mapping | Fixed: planted SB tests for failed inference plus residual distortion, a dead push plus belief distortion, and a significant-but-small F11 and an unbeaten null; planted LS tests for void F2, F5 and F6 |
@@ -645,3 +650,18 @@ the predictions are re-hashed before any non-smoke job.
 | Minor: queue priority | The brief asked for nice 0; the helper keeps it and the design says the coordinator should set IV2_NICE |
 | Minor: hash coverage | frozen.json now hashes every IV2 module |
 | Minor: test count | The suite now has 19 tests (18 pass and the real-tokenizer test skips without its tokenizer files) |
+
+## 16. Third (short confirming) review and responses
+
+A third, short confirming review of 5dad0d5 (`review_interp_v2_confirming2_2026-12-15.md`, verbatim) read "ready after
+fixes": all six findings of the confirming review fixed, no new blocking or major problem, and the random tiny model
+now yields no explanation verdict. Its six minor findings:
+
+| Finding | Response |
+|---|---|
+| 1 F2 fraction appended to the verdict even when gated | Fixed: the fraction moves to the row's basis and only when F2 is not gated; verdicts are fixed strings |
+| 2 old F10 wording | Fixed in section 12 (with the stated limit of a single-token pre-action push) and in the mapping's basis |
+| 3 F10 and F8 on different populations | Stated as a limit in section 12; the per-world push rows exist, so the restricted value can be computed from the records afterwards (descriptive) |
+| 4 F11 permutation null conservative and noisy at 20 refits | Refits raised to 100; conservativeness stated |
+| 5 F5 relative margin | Y and L are both printed in metrics.json next to the reading (as designed) |
+| 6 untested reading paths | Answered in writing: the paths are simple threshold comparisons covered by the shared helpers that the planted tests exercise; not added under the deadline |

@@ -944,18 +944,18 @@ def explanation_table(readings: dict, fam: dict, m: dict) -> list[dict]:
         "supported" if (f8 == "represented" and f10 == "the outcome follows the state less than the state question does")
         else "disfavoured" if f10 in ("the outcome follows the state as much as the state question does",
                                       "the outcome follows the state more than the state question does") else "open",
-        "F8 with F10 (the same state push at the action, outcome against action-shown state question)")
+        "F8 with F10 (the same pre-action push at the history's end, outcome against action-shown state question, k8)")
     row("action presupposition (SB)", "descriptive only",
         "presupposition index of the question-position probe and the behavioural FCA-FC shift (secondary; the "
         "question wording also changes)")
     f2 = R("F2")
     cg = fam.get("F2", {}).get("card_over_goal") or {}
-    frac = (f" (card reproduces {cg['est']:.2f} of the goal effect, 95% {cg['lo']:.2f} to {cg['hi']:.2f})"
-            if cg and np.isfinite(cg.get("est", float("nan"))) else "")
+    frac = (f"; card reproduces {cg['est']:.2f} of the goal effect (95% {cg['lo']:.2f} to {cg['hi']:.2f})"
+            if cg and np.isfinite(cg.get("est", float("nan"))) and not fam.get("F2", {}).get("gate") else "")
     row("semantic priming by the goal object's mention (LS)",
-        ("supported" if f2 == "equal words reproduce the goal effect" else
-         "insufficient alone" if f2 == "goal role adds beyond equal words" else "open") + frac,
-        "F2 (goal level-0 effect minus equal-words card effect, gated on a goal effect)")
+        "supported" if f2 == "equal words reproduce the goal effect" else
+        "insufficient alone" if f2 == "goal role adds beyond equal words" else "open",
+        "F2 (goal level-0 effect minus equal-words card effect, gated on a goal effect)" + frac)
     f5, f6 = R("F5"), R("F6")
     row("generic success or answer bias (LS)",
         "supported" if (f5 == "generic yes push" and f6 == "unrelated questions move") else

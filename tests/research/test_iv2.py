@@ -180,6 +180,7 @@ def test_probe_woodbury_matches_direct_and_separates():
 @pytest.fixture(scope="module")
 def e2e(tiny, tmp_path_factory):
     root = tmp_path_factory.mktemp("iv2")
+    SG.F11_PERMUTATIONS = 10          # CPU time only; the run uses the plan's 100
     ctx = SG.Ctx(model="tiny", root=root, p=tiny, encode=fake_encode, capture_layers=(1, 2, 3),
                  site_choices=(1, 2), yespush_layer=3, probe_layers=(1, 2), chunk=64)
     sb = fake_sb_items(4)
