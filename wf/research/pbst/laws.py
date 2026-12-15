@@ -52,23 +52,24 @@ def predict_aligned(law: str, set_ot, tw_al, tw_ot):
     raise ValueError(law)
 
 
-def summarise(S, T) -> dict:
-    """S, T: (n_items, 3) log-odds of settled items and their twins, columns al, ot, ne. One run's summary."""
+def summarise(S, T, laws=LAWS) -> dict:
+    """S, T: (..., n_items, 3) log-odds of settled items and their twins, columns al, ot, ne. Means over items."""
     S, T = np.asarray(S, float), np.asarray(T, float)
-    g, gt = S[:, 0] - S[:, 1], T[:, 0] - T[:, 1]
+    m = lambda x: x.mean(axis=-1)                                                                    # noqa: E731
     pS, pT = expit(S), expit(T)
-    out = {"n": len(S), "G_set": g.mean(), "G_twin": gt.mean(), "r_ne": (T[:, 2] - S[:, 2]).mean(),
-           "r_al": (T[:, 0] - S[:, 0]).mean(), "r_ot": (T[:, 1] - S[:, 1]).mean(),
-           "dp_set": (pS[:, 0] - pS[:, 1]).mean(), "dp_twin": (pT[:, 0] - pT[:, 1]).mean(),
-           "p_set_ne": pS[:, 2].mean(), "p_twin_ne": pT[:, 2].mean(), "p_set_al": pS[:, 0].mean(),
-           "p_twin_al": pT[:, 0].mean(), "reg_share": (T[:, 2] - S[:, 2] >= np.log(2)).mean(),
-           "flip": ((pS[:, 0] > .5) & (pS[:, 1] <= .5)).mean()}
-    for law in LAWS:
-        pr = predict_aligned(law, S[:, 1], T[:, 0], T[:, 1])
-        out[f"G_{law}"] = (pr - S[:, 1]).mean()
-        out[f"dp_{law}"] = (expit(pr) - pS[:, 1]).mean()
-        out[f"rmse_{law}"] = float(np.sqrt(np.mean((pr - S[:, 0]) ** 2)))
-    return {k: float(v) for k, v in out.items()}
+    out = {"G_set": m(S[..., 0] - S[..., 1]), "G_twin": m(T[..., 0] - T[..., 1]), "r_ne": m(T[..., 2] - S[..., 2]),
+           "r_al": m(T[..., 0] - S[..., 0]), "r_ot": m(T[..., 1] - S[..., 1]),
+           "dp_set": m(pS[..., 0] - pS[..., 1]), "dp_twin": m(pT[..., 0] - pT[..., 1]),
+           "p_set_ne": m(pS[..., 2]), "p_twin_ne": m(pT[..., 2]), "p_set_al": m(pS[..., 0]), "p_twin_al": m(pT[..., 0]),
+           "reg_share": m(T[..., 2] - S[..., 2] >= np.log(2)), "flip": m((pS[..., 0] > .5) & (pS[..., 1] <= .5))}
+    for law in laws:
+        pr = predict_aligned(law, S[..., 1], T[..., 0], T[..., 1])
+        out[f"G_{law}"] = m(pr - S[..., 1])
+        out[f"dp_{law}"] = m(expit(pr) - pS[..., 1])
+        out[f"rmse_{law}"] = np.sqrt(m((pr - S[..., 0]) ** 2))
+    if S.ndim == 2:
+        return {"n": len(S), **{k: float(v) for k, v in out.items()}}
+    return out
 
 
 def ci(x, level=0.95):
