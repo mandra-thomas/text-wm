@@ -1,0 +1,39 @@
+{
+ "checks": {
+  "G1_wellformed_tf": true,
+  "G2_auc": true,
+  "G3_forward_bacc": false,
+  "G4_wellformed_ar_late": true
+ },
+ "commit": "1d85dc97a47841e81bfe254dc8ae79b06a510b01",
+ "evaluate": false,
+ "model": "llama3.1-8b",
+ "pass": false,
+ "synthetic": false,
+ "thresholds": {
+  "auc_min": 0.75,
+  "auc_min_each_class": 8,
+  "forward_bacc_min": 0.7,
+  "forward_min_each_class": 8,
+  "wellformed_ar_late_min": 0.8,
+  "wellformed_tf_min": 0.9
+ },
+ "values": {
+  "auc": 0.8835807050092764,
+  "auc_ci95": [
+   0.8061108534322821,
+   0.9471590909090909
+  ],
+  "forward_bacc": 0.525219298245614,
+  "n_failure": 98,
+  "n_forward_blocked": 57,
+  "n_forward_free": 144,
+  "n_rows": 1440,
+  "n_success": 22,
+  "readable_tf": 1.0,
+  "tf_view_f1_mean": 0.14346277864796383,
+  "wellformed_ar_late": 1.0,
+  "wellformed_tf": 0.9875
+ },
+ "written": "2026-12-14T23:38:14"
+}
