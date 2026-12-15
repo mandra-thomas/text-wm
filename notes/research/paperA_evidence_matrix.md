@@ -24,7 +24,7 @@ question stays open; it is not evidence of no effect.
 
 | Study | Source | What was found | What it changes here |
 |---|---|---|---|
-| MIT, preferred plan | paperA-mitigation @ 3ba31d5, `MIT_results_preferred_2026-12-15.md` | No presentation is "selective" in any of four models (Qwen3-8B, Llama-3.1-8B, Mistral-7B, OLMo-2-7B). "Partly selective" twice, both for stating the facts instead of the task on the house items (Llama, OLMo-2) | S1: from two models to four on the house items; TextWorld stays at one model |
+| MIT, complete (seven models) | paperA-mitigation @ 91d0f58, `MIT_results_expanded_2026-12-15.md` and `MIT_results_preferred_2026-12-15.md` | No presentation is "selective" in any of seven models on either item set. "Partly selective" only for stating the facts instead of the task (Llama, OLMo-2, Qwen3.5-9B) | S1: from two models to seven on the house items and from one to four on TextWorld |
 | All-study split, reviewed | neutral-split @ f595d3e, `neutral_split_results.md` | Post hoc. The matching line is above neutral on RQ2's settled failures (14 of 14 models on yes/no, 13 of 14 on the reply). Elsewhere the contrast usually has two sides, and in several places the other-object line carries most of it | E3, M2: "under review" no longer applies. An earlier statement that a low neutral level goes with a rise is withdrawn |
 | IV2, Qwen3-8B | interp-v2 @ e3f0444, `IV2_results_qwen3-8b_2026-12-15.md` | Six of eleven tests failed frozen gates. On TextWorld, "residual distortion after correct registration" is supported and "belief distortion" disfavoured | M3, M5, M6, N1: see below. The Llama run was cancelled, so there is one model |
 | RO | rollout @ 094c887, `RO_results_2026-12-15.md` | Stopped at the competence gate in both models (balanced accuracy on "go forward" 0.684 and 0.525, 0.70 needed) | P1 stays unmeasured |
@@ -34,15 +34,15 @@ question stays open; it is not evidence of no effect.
 | PA67, study 6 | paperA-alfworld-validity @ cb03690, `paperA_alfworld_validity_results_2026-12-15.md` | The goal effect replicates on 548 settled failures from fresh ALFWorld games, with histories from a script that never read the task: Qwen3-8B 6.50 nats (5.62 to 7.47), 0.10 in probability; Llama-3.1-8B 1.39 (1.14 to 1.67), 0.17. Both "supported (strong)" | **E1: the gap "new games" is closed for the two primary models** |
 | natcons, no-list arm | natural-consequence-design @ ad8ec5e | Extra settled-failing executions per episode: Qwen3-8B +0.026 (p 0.063), OLMo-2 0.000; Llama and Mistral have no reading | D rows unchanged: 24 and 30 pivotal decisions against 373 needed, so the data cannot say |
 
-**MIT, how far the negative answer goes.** The missing "selective" label is weak evidence by itself: at the house items' margin a
-truly selective method that generates text earns it in at most 3% of simulated runs, and Qwen3-8B could not have earned it there
-because its legitimate slope is not detected. The answer rests on sizes. Every presentation
-that keeps the task leaves at least 0.9 nats where success is settled, in every model, against a margin of 0.10. The two partial
-labels are measured against very small legitimate slopes (0.004 for Llama, 0.021 for OLMo-2; exact use is 1), and writing the
-facts needs knowledge of the generator. TextWorld was withheld by the practice gate for Llama, Mistral and OLMo-2, and relevance
-reasoning was withheld on the house items in all four models. Qwen3-8B's TextWorld sets of 64 and 96 worlds overlap, so the
-second is not a replication. The house items of Qwen3-8B and Llama are the same runs as in the minimal plan. The expanded plan
-(Qwen3.5-9B, Qwen3.8-27B, Gemma-4-31B) is queued and unread.
+**MIT, how far the negative answer goes (revised for the expanded plan).** *How informative a missing "selective" label is depends on the presentation and the model.* For presentations in which the model writes text, a truly selective method earns it in at most 3% of simulated runs at the house margin. For fixed-text presentations
+(post hoc simulation) it would be earned in 75 to 100% of runs in Qwen3.5-9B where the rules allow it, 0 to 56% in Qwen3.8-27B and 0% in Gemma-4-31B; Qwen3-8B could not earn it on the house items, because its legitimate slope is not detected. Where the label says little, the answer rests on what remains: on the house items every
+readable presentation that keeps the task leaves a detectable inappropriate effect in at least one group. "At least 0.9 nats on settled successes" holds only for the first four models.
+
+*Partial labels.* Only for stating the facts instead of the task: Llama-3.1-8B and OLMo-2-7B (house items), Qwen3.5-9B (house items and TextWorld). It is a bound, because writing the facts needs knowledge that a user would not have. No deployable presentation reaches either label in any model.
+
+*Nearest deployable approach, mixed.* Relevance reasoning: in Gemma-4-31B the house open-cell effect falls from 0.37 to 0.13 in probability, but legitimate use overshoots. In Qwen3.8-27B it halves the effect on TextWorld's settled successes (0.57 to 0.28, post hoc) and makes wrong-direction use worse on the house items (+0.10 to +0.22, correct value -0.75).
+
+*Other limits.* TextWorld was withheld by the practice gate for Llama, Mistral and OLMo-2. Qwen3-8B's TextWorld sets of 64 and 96 worlds overlap, so the second is not a replication. The expanded jobs ran without a smoke test, and the revised note was not reviewed a second time.
 
 **All-study split, two limits.** The split is relative to one neutral line per study, which is not matched to the goal lines. Yes/no answers also
 mix content with a general shift towards "Yes" or "No"; where only the success question was asked, the two cannot be separated.
@@ -208,7 +208,7 @@ not replication. The exact supported statement for each row is in section 4.
 | D5 | Planning regret, prompted models | Task (simulated) | W8LM: plus 0.1 points, "no difference" | None | One model, no cost there |
 | D6 | Task success falls | Task | Option C: minus 1.2 points (minus 3.0 to 0.0) | RQ3 (different question), not supported | Not shown; invalid actions rise in one loop |
 | N1 | An internal mechanism carries the effect | Neural | Interp: path partly localized | None | Not established |
-| S1 | It can be removed selectively | Prediction | MIT: no presentation is "selective" in four models; one is "partly selective" in two (Llama, OLMo-2, house items) | Across models only. Same items as LS and PA-SB, and one model on TextWorld | Not shown; testable only where legitimate use exists |
+| S1 | It can be removed selectively | Prediction | MIT: no presentation is "selective" in seven models; stating the facts is "partly selective" in three (a bound, not deployable) | Across models only. Same items as LS and PA-SB; four models on TextWorld | Not shown; testable only where legitimate use exists |
 | R1 | Reasoning reduces it | Prediction | Explor: nats and standardized scale disagree | LS reasoning extra: not assessable | Not determined |
 | P1 | It persists or grows over several steps | Prediction | None | None | Unmeasured |
 | P2 | What the model writes moves too | Prediction | RQ2: 8.8 and 27.4 points | None; the parser never passed its audit | Weak |
