@@ -608,3 +608,18 @@ not been re-reviewed.
 | 19 (minor) job-script edge cases | Fixed: the tag is the execution directory's name and must be among `git tag --points-at HEAD`; `main` checks the smoke readout's completeness and finiteness; one logged `smoke-retry` |
 | 20 (minor) the contrast-blind test was trivial | Fixed: the gate now receives the full rows, aware and swapped included and then altered |
 | 21 (minor) section 9 placeholder | This section |
+
+## Smoke record (coordinator, 2026-12-15, before any main submission)
+
+Tag research-FU-design-frozen-2026-12-15 (a290899), jobs 7755188 (sbmech), 7755191 (lsmech), 7755192 (nreg), all COMPLETED. Contrast-blind readouts (`FU/runs/<study>/gates/smoke_readout.json`):
+
+| Study | Model | Done | All finite | Median answer mass | Rows | Seconds per unit |
+|---|---|---|---|---|---|---|
+| FU-SBM | olmo2-7b-instruct | yes | yes | 0.997 | 188 | 0.092 |
+| FU-SBM | qwen3-8b | yes | yes | 1.000 | 188 | 0.109 |
+| FU-LSM | llama3.1-8b | yes | yes | 0.990 | 220 | 0.050 |
+| FU-LSM | qwen3-8b | yes | yes | 0.997 | 220 | 0.054 |
+| FU-NREG | olmo2-7b | yes | yes | n/a | 32 | 0.096 |
+| FU-NREG | qwen3-8b | yes | yes | n/a | 32 | 0.103 |
+
+No difference between arms was computed. Main runs submitted after this record.
