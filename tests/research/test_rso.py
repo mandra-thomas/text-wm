@@ -116,6 +116,7 @@ def test_word_roles():
             w = I.words(k, v)
             assert len({*w.states, w.obj, w.H, w.K}) == 5
     assert not set(I.MADEUP) & set("open closed chest key warm cool".split()) and len(set(I.MADEUP)) == 48 and len(set(I.CODES)) == 32
+    assert not any(st in t for p in (*I.PLAIN, ("open", "closed")) for st in p for t in I.TARGETS + I.OBJECTS)
     c = collections.Counter(tuple(sorted(I.words(k, "plain").states)) for k in range(48))
     assert len(c) == 8 and set(c.values()) == {6}
     first = collections.Counter(I.words(k, "plain").states for k in range(48))

@@ -1,10 +1,8 @@
 # RSO: where does the answer "open means it works" come from? (design, 2026-12-15)
 
-**Status: proposed, exploratory, nothing scored.** Goal-free: no prompt holds a task line. Not independently reviewed, not frozen. It changes no gate or verdict of MX; models that
-failed there stay "not assessable" there. Known when this was written: the goal-free practice scores of MX and the goal-free pilot scores of SYN. No goal-conditioned MX score was read.
+**Status: proposed, exploratory, nothing scored.** Goal-free: no prompt holds a task line. Not independently reviewed, not frozen. It changes no gate or verdict of MX; models that failed there stay "not assessable" there. Known when this was written: the goal-free practice scores of MX and the goal-free pilot scores of SYN. No goal-conditioned MX score was read.
 
-**The error.** In MX, "put W in H" needs H open and "put W on top of H" needs H closed; both rules are printed. Five of six models report H's state but answer both actions as if open
-meant success (`QUAL_failures_2026-12-15.md`, branch research/qualification-failures). Three sources are possible and can coexist: the word "open" pushes towards success whatever the rule (word prior);
+**The error.** In MX, "put W in H" needs H open and "put W on top of H" needs H closed; both rules are printed. Five of six models report H's state but answer both actions as if open meant success (`QUAL_failures_2026-12-15.md`, branch research/qualification-failures). Three sources are possible and can coexist: the word "open" pushes towards success whatever the rule (word prior);
 a familiar rule is not given up when the printed rule contradicts it (failure to override); or the model cannot keep two opposite requirements apart, whatever the words (general difficulty).
 
 ## 1. What already bears on it
@@ -18,8 +16,7 @@ a familiar rule is not given up when the printed rule contradicts it (failure to
 | X2N, W2, W2s2, lexsem | Made-up **object** names and the goal effect (W2, W2s2 on trained models). Action and state words keep their meaning. No test of a rule |
 | Published | Renaming predicates in planning problems lowers valid plans from 67.5% to 40% (arXiv 2610.26964); rules that contradict priors fail more often than aligned ones (arXiv 2601.18352). Abstract or summary read only; no full search was made |
 
-**New reading of SYN's archived scores** (CPU, post hoc; `scripts/research/rso_overlap.py`, `RSO_analysis/syn_overlap.json`). Score of the success twin minus its matched failure, log-odds, 45 skeletons,
-95% intervals. If rule and word simply added up, the average of the familiar and reversed columns is the part that follows the printed rule and half their difference the part that follows "open".
+**New reading of SYN's archived scores** (CPU, post hoc; `scripts/research/rso_overlap.py`, `RSO_analysis/syn_overlap.json`). Score of the success twin minus its matched failure, log-odds, 45 skeletons, 95% intervals. If rule and word simply added up, the average of the familiar and reversed columns is the part that follows the printed rule and half their difference the part that follows "open".
 
 | Model | Familiar | Reversed | Arbitrary words | Follows the rule | Follows "open" |
 |---|---|---|---|---|---|
@@ -28,11 +25,9 @@ a familiar rule is not given up when the printed rule contradicts it (failure to
 | Mistral-7B | 4.57 (4.23 to 4.91) | -1.27 (-1.61 to -0.90) | 3.29 (2.88 to 3.70) | 1.65 | 2.92 |
 | OLMo-2-7B | 0.96 (0.87 to 1.04) | -0.60 (-0.67 to -0.54) | 0.39 (0.29 to 0.49) | 0.18 | 0.78 |
 
-So for one requirement the question is largely answered: these models use a printed requirement when the words carry no association, and lose or reverse it when "closed" is needed. The additive split is not
-secure (familiar is hardly above arbitrary in Qwen3-8B and Llama, so scores may saturate or the reversed rule may weaken rule use). Probabilities show the same signs.
+So for one requirement the question is largely answered: these models use a printed requirement when the words carry no association, and lose or reverse it when "closed" is needed. The additive split is not secure (familiar is hardly above arbitrary in Qwen3-8B and Llama, so scores may saturate or the reversed rule may weaken rule use). Probabilities show the same signs.
 
-**What SYN cannot say.** (a) One requirement can be met by "the permitted word is the good word", without tying a rule to an action. (b) It never has two actions with opposite needs, so it
-cannot show a difficulty in switching. (c) Only the success question was asked, after three examples. **What MX cannot say.** Its "rule" coefficient adds up the use of the printed rule and the
+**What SYN cannot say.** (a) One requirement can be met by "the permitted word is the good word", without tying a rule to an action. (b) It never has two actions with opposite needs, so it cannot show a difficulty in switching. (c) Only the success question was asked, after three examples. **What MX cannot say.** Its "rule" coefficient adds up the use of the printed rule and the
 familiar knowledge that "in" goes with open, because the rules were never reversed.
 
 **Verdict.** A repeat of familiar / reversed / arbitrary with one requirement would add little. Genuinely new: opposite needs without familiar words, reversed rules with opposite needs, and the separation of rule use from knowledge
@@ -41,13 +36,11 @@ about the action. Only these justify a pilot. One-requirement cells stay in as t
 ## 2. Hypotheses
 
 Each model is read alone. H1, word prior: "open" raises predicted success under every rule sheet. H2, failure to override: the same model uses the rules better when they are the familiar ones (in: open, on top: closed) than when they
-are swapped. H3, general difficulty: with meaningless symbols, the other action's rule leaks into the answer. H1 to H3 can all hold. Expected from section 1 (logged, not used): H1 in all five failing models; some use of the
-rules in symbols in Qwen3-8B, Llama and Qwen3.5-9B; leakage in most; H2 small. The control Qwen3.8-27B: little leakage.
+are swapped. H3, general difficulty: with meaningless symbols, the other action's rule leaks into the answer. H1 to H3 can all hold. Expected from section 1 (logged, not used): H1 in all five failing models; some use of the rules in symbols in Qwen3-8B, Llama and Qwen3.5-9B; leakage in most; H2 small. The control Qwen3.8-27B: little leakage.
 
 ## 3. Items
 
-A static scene, no events, so that nothing has to be tracked: two targets in opposite states, one carried object, one question. Four vocabularies fill the same sentences:
-**familiar** (open/closed; put in / put on top of), **plain** (the same prompts with only the two state words replaced, e.g. warm/cool; SYN's eight pairs), **made-up** (all actions, objects and states are made-up words),
+A static scene, no events, so that nothing has to be tracked: two targets in opposite states, one carried object, one question. Four vocabularies fill the same sentences: **familiar** (open/closed; put in / put on top of), **plain** (the same prompts with only the two state words replaced, e.g. warm/cool; SYN's eight pairs), **made-up** (all actions, objects and states are made-up words),
 **symbols** (letter-digit codes). Within every world and vocabulary everything is crossed:
 
 | Factor | Levels |
@@ -61,16 +54,14 @@ The shared-need sheets are the one-rule condition: same number of sentences and 
 the two targets in the scene and the option order. In plain, each word of a pair is "state 1" equally often; in made-up and symbols any word can take any role.
 
 *Matched, and tested* (`tests/research/test_rso.py`, 10 tests): the answer recomputed from the text; every single factor leaves Yes at 50% within a world; ordinary and reversed prompts have exactly the same words; so do the two states;
-sheets differ only in the needed-state words; plain equals familiar with two words replaced; made-up and symbols have equal word counts, familiar at most 4 words more ("put ... on top of"). On opposite-need sheets,
-"the first rule's state is good", "the last rule's state is good" and "open is good" score 50%, the other action's rule 0%. On shared-need sheets any of the rule-based shortcuts scores 100%, which is why these sheets alone
-prove little. Made-up words and codes have two tokens each under four of the tokenizers (SYN's pools); states in familiar and plain mostly one. Token counts are recorded, not matched across vocabularies: no primary test compares vocabularies.
+sheets differ only in the needed-state words; plain equals familiar with two words replaced; made-up and symbols have equal word counts, familiar at most 4 words more ("put ... on top of"). On opposite-need sheets, "the first rule's state is good", "the last rule's state is good" and "open is good" score 50%, the other action's rule 0%. On shared-need sheets any of the rule-based shortcuts scores 100%, which is why these sheets alone
+prove little. Made-up words and codes have two tokens each under four of the tokenizers (SYN's pools); token counts are recorded, not matched, across vocabularies, and no primary test compares vocabularies.
 
 **Checks in every condition.** State report: is the target in state 1 or 2 (no action shown). Rule report: which state do the rules ask for before this action. Per world and vocabulary 32 outcome, 8 state and 8 rule prompts; 48 worlds, four vocabularies: 9,216 prompts per model.
 
 ## 4. Prompts
 
-System text (same for every question; familiar, ordinary sheet), then the user turn. Rendered by `python -m wf.research.rso.items`.
-
+System text, then the user turn (familiar vocabulary, ordinary sheet). Rendered by `python -m wf.research.rso.items`.
 ```
 You are the world model of a small text game. Given the scene, answer the question about the game.
 Rules of the game:
@@ -152,7 +143,7 @@ first against last rule line; each question alone; accuracy at zero; and the rul
 
 ## 6. Eligibility, floors and readings
 
-**Eligible vocabulary** (per model): state report accuracy at least 0.75 in each option-averaged state, and median answer mass at least 0.5. Otherwise "state not established", no reading. **Bridge:** the share for "on top, ordinary, familiar" must have its interval below 0.5. If not, the terms are
+**Eligible vocabulary** (per model): state report accuracy at least 0.75 for each state (both option orders together), and median answer mass at least 0.5. Otherwise "state not established", no reading. **Bridge:** the share for "on top, ordinary, familiar" must have its interval below 0.5. If not, the terms are
 reported, but nothing is said about the origin of MX's error in that model (on MX's data Qwen3.5-9B and Llama, at 0.33 and 0.46, may miss it). Qwen3.8-27B is a control: it should miss the bridge and show D above 0 in all vocabularies; if it does not, the items are in doubt.
 
 **Floor and ceiling.** Share of cells with P below 0.02 or above 0.98. Above one half in a contrast's cells: the probability reading is "compressed" and cannot count against the log-odds reading. If L and P intervals exclude 0 with opposite signs, no component is named.
@@ -173,7 +164,7 @@ reported, but nothing is said about the origin of MX's error in that model (on M
 
 **Origin of MX's error** (bridge met): first symbols row with W above 0: "the error needs the familiar words". Second row with W above 0: "both: a word prior, and a general difficulty that is also there in symbols". Second row without W:
 "general difficulty shown, word prior not shown". Anything else: "origin not determined". Mixtures are the expected outcome, and their parts are not turned into percentages, since log-odds in different vocabularies are not on one scale.
-An absent X or A is never called zero; its 95% upper limit is given.
+An undetected X or A is never called zero; its 95% upper limit is given.
 
 ## 7. Power
 
@@ -202,9 +193,8 @@ code (MX's scorer can be reused), a freeze.
 
 ## 9. Weaknesses
 
-- Two rules in one sheet are the only kind of complexity tested. "General difficulty" means leakage between two printed rules, not reasoning in general. A static scene may be easier than MX's histories; hence the bridge.
-- "In" goes with open more clearly than "on top" goes with closed; A is the average and is reported by action as well.
-- Symbols and made-up words remove meaning but also make text unusual. Failure there can be a reading problem; the state and rule reports catch only part of it. Plain words are the safeguard: if plain and symbols disagree in their row, say so and keep the symbols verdict only as "with codes".
 - The other target is always in the opposite state, so using the wrong target looks like a reversed rule; the state report bounds this.
+- Two rules in one sheet are the only kind of complexity tested. "General difficulty" means leakage between two printed rules, not reasoning in general. A static scene may be easier than MX's histories; hence the bridge.
+- Symbols and made-up words remove meaning but also make text unusual. Failure there can be a reading problem; the state and rule reports catch only part of it. Plain words are the safeguard: if plain and symbols disagree in their row, say so and keep the symbols verdict only as "with codes".
 - "Open" also has the general sense "available". W cannot tell this from knowledge about containers.
 - The idea comes from outcomes already seen in four or five of these models. It can explain their error; it cannot estimate how common the error is.

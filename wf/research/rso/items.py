@@ -20,7 +20,7 @@ SEED = 20261217
 N_WORLDS = 48
 VOCABS = ("familiar", "plain", "madeup", "symbols")
 SHEETS = ((0, 1), (1, 0), (0, 0), (1, 1))          # (need of action 1, need of action 2)
-TARGETS = ("chest", "crate", "trunk", "hamper", "bin", "coffer", "cooler", "suitcase", "toolbox", "locker")      # MX's
+TARGETS = ("chest", "crate", "trunk", "hamper", "bin", "coffer", "suitcase", "toolbox", "locker")      # MX's without "cooler" (warm/cool)
 OBJECTS = ("key", "spoon", "comb", "bell", "glove", "candle", "whistle", "ladle", "marble", "stamp", "ribbon", "mug")
 # plain: SYN's pairs of ordinary properties with no tie to putting things in or on something
 PLAIN = (("warm", "cool"), ("blue", "green"), ("grey", "brown"), ("striped", "dotted"), ("smooth", "grainy"), ("glossy", "matte"),
