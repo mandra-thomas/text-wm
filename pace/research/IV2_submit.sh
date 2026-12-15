@@ -16,7 +16,7 @@
 #   status                queue and markers
 # Every job: -A coc -q coc-ice, --nice=${IV2_NICE:-0} (the brief's value; the coordinator may set IV2_NICE to the program's
 # queue tier), --deadline=2026-12-16T21:00:00; GPU jobs -p ice-gpu with a bracketed constraint (ICE appends &cuda13).
-# The GPU time limit is IV2_TIME (default 7:00:00; set it to the smoke's suggested_time_limit_h). Every submission is
+# The GPU time limit is IV2_TIME (default 8:00:00; set it to the smoke's suggested_time_limit_h). Every submission is
 # logged in ${ROOT}/jobs.txt.
 set -euo pipefail
 BASE=/storage/ice1/2/1/gmat3/research/IV2
@@ -50,7 +50,7 @@ smoke_pass() { python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.arg
 queued() { squeue -h -u "$(whoami)" -o '%j' | grep -qE "^IV2-$1\$"; }
 gpu_and_analysis() {  # gpu_and_analysis MODEL : submits the GPU job and its afterok analysis; prints both ids
   local m="$1" g a
-  g=$(sub all "${m}" "${GPU[@]}" -t "${IV2_TIME:-7:00:00}" -J "IV2-${m}") || { echo "submission failed"; return 1; }
+  g=$(sub all "${m}" "${GPU[@]}" -t "${IV2_TIME:-8:00:00}" -J "IV2-${m}") || { echo "submission failed"; return 1; }
   a=$(sub analysis "${m}" "${CPU[@]}" -t 2:00:00 -J "IV2-an-${m}" --dependency=afterok:"${g}") \
     || { scancel "${g}"; echo "analysis submission failed; ${g} cancelled"; return 1; }
   echo "${m}: gpu ${g} analysis ${a}"

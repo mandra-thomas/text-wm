@@ -182,7 +182,7 @@ def e2e(tiny, tmp_path_factory):
     root = tmp_path_factory.mktemp("iv2")
     SG.F11_PERMUTATIONS = 10          # CPU time only; the run uses the plan's 100
     ctx = SG.Ctx(model="tiny", root=root, p=tiny, encode=fake_encode, capture_layers=(1, 2, 3),
-                 site_choices=(1, 2), yespush_layer=3, probe_layers=(1, 2), chunk=64)
+                 site_choices=(1, 2), yespush_layer=3, probe_layers=(1, 2))
     sb = fake_sb_items(4)
     recs = SG.by_uid(SG.all_records(sb, ls_ks=(0, 1, 65, 66)))
     loc = SG.stage_loc(ctx, recs, sb)
@@ -498,3 +498,28 @@ def test_planted_f11_significant_but_negligible_or_unbeaten_null_reads_small(tmp
     assert m["readings"]["F11"] == "small or not determined"
     assert m["readings"]["F10"] == "the outcome follows the state as much as the state question does"
     assert verdicts(m)["failed inference from a registered state (SB)"] == "disfavoured"
+
+
+def batch_dependent(p):
+    """Simulate the L40S's batch-dependent bf16 numerics (r2 smoke): the embedding output gains 0.05 * (batch - 1)."""
+    def hook(_m, _a, out):
+        return out + 0.05 * (out.shape[0] - 1)
+    return p.embed.register_forward_hook(hook)
+
+
+def test_edits_are_single_sequences_so_batch_numerics_cannot_enter(tiny):
+    """Deviation r3: under batch-dependent numerics, a self-patch must be an exact identity and an edited pass must read
+    exactly like a stage-0 capture pass. With rows batched (r2) both fail; with one sequence per pass both hold."""
+    from wf.research.iv2 import engine as EN
+
+    h = batch_dependent(tiny)
+    try:
+        ids = list(range(5, 65))
+        single, _ = EN.capture(tiny, ids, (1, 2), {})
+        _, own = EN.edited(tiny, ids, (1, 2), [[]], keep={2: [30]})
+        res, _ = EN.edited(tiny, ids, (1, 2), [[], [], [("put", 2, 30, own[(2, 30)])]])
+        assert abs(res[0]["D"] - single["D"]) == 0.0          # edited path = stage-0 path
+        assert abs(res[0]["D"] - res[2]["D"]) == 0.0          # self-patch is an identity
+        assert abs(res[0]["D"] - res[1]["D"]) == 0.0
+    finally:
+        h.remove()

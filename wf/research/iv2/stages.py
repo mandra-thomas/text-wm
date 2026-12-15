@@ -100,7 +100,6 @@ class Ctx:
     site_choices: tuple = ()
     yespush_layer: int = 0
     probe_layers: tuple = ()
-    chunk: int = 32
     meta: dict = field(default_factory=dict)
 
     @property
@@ -213,7 +212,7 @@ def stage_loc(ctx: Ctx, recs: dict[str, dict], sb_items: list[dict] | None) -> d
             for lyr in range(n_layers):
                 rows.append([("put", lyr, q + shift, src[(lyr, q)]) for q in qs])
                 names.append(f"{g}|{lyr}")
-        res, _ = EN.edited(ctx.p, ea["ids"], ea["cand"], rows, chunk=ctx.chunk)
+        res, _ = EN.edited(ctx.p, ea["ids"], ea["cand"], rows)
         append_jsonl(rp, {"key": key, "set": st, "cell": cell, "D_A": res[0]["D"], "D_S": rs["D"],
                           "patched": {n: r["D"] for n, r in zip(names[1:], res[1:])}})
     out = choose_layers(read_jsonl(rp), ctx.site_choices)
@@ -848,7 +847,7 @@ def run_s2_job(ctx: Ctx, EN, suffix_aligned, D: dict, st: str, layer: int, names
             rows_s.append(state_push(D, st, es, layer, sign_truth))
             cols_s.append("inject:state")
         keep = {layer: [es["pos"][r] for r in roles]}
-        res_s, src = EN.edited(ctx.p, es["ids"], es["cand"], rows_s, keep=keep, chunk=ctx.chunk)
+        res_s, src = EN.edited(ctx.p, es["ids"], es["cand"], rows_s, keep=keep)
         rows_a = [[]] + [sub_ops(D, st, n, ea, layer) for n in names]
         rows_a.append([("put", layer, es["pos"][r] + shift, src[(layer, es["pos"][r])]) for r in roles])
         cols_a = ["clean"] + [f"abl:{n}" for n in names] + ["full"]
@@ -859,7 +858,7 @@ def run_s2_job(ctx: Ctx, EN, suffix_aligned, D: dict, st: str, layer: int, names
         if st == "sb":
             rows_a.append(state_push(D, st, ea, layer, sign_truth))
             cols_a.append("inject:state")
-        res_a, _ = EN.edited(ctx.p, ea["ids"], ea["cand"], rows_a, chunk=ctx.chunk)
+        res_a, _ = EN.edited(ctx.p, ea["ids"], ea["cand"], rows_a)
         out["A"] = {c: r["D"] for c, r in zip(cols_a, res_a)}
         out["S"] = {c: r["D"] for c, r in zip(cols_s, res_s)}
         out["mass_A"] = math.exp(res_a[0]["lp_plus"]) + math.exp(res_a[0]["lp_minus"])
@@ -880,14 +879,14 @@ def run_s2_job(ctx: Ctx, EN, suffix_aligned, D: dict, st: str, layer: int, names
             cols.append("flip:state")
             rows.append(pre_push(D, e, layer, -sign_truth))
             cols.append("flip:state_pre")
-        res, _ = EN.edited(ctx.p, e["ids"], e["cand"], rows, chunk=ctx.chunk)
+        res, _ = EN.edited(ctx.p, e["ids"], e["cand"], rows)
         out["P"] = {c: r["D"] for c, r in zip(cols, res)}
         return out
     if job["kind"] == "ctrl_fca":
         # the outcome prompt's state push at the action roles (identical residuals: same prefix through the action
         # line), read by the state question asked after the action (review finding 1)
         res, _ = EN.edited(ctx.p, e["ids"], e["cand"], [[], state_push(D, st, e, layer, -sign_truth),
-                                                         pre_push(D, e, layer, -sign_truth)], chunk=ctx.chunk)
+                                                         pre_push(D, e, layer, -sign_truth)])
         out["P"] = {"clean": res[0]["D"], "flip:state": res[1]["D"], "flip:state_pre": res[2]["D"]}
         return out
     # ctrl_fc: the action-free state question, with the state pushed toward the opposite of the truth at the receptacle
@@ -896,7 +895,7 @@ def run_s2_job(ctx: Ctx, EN, suffix_aligned, D: dict, st: str, layer: int, names
         u, sep = D["sb/_state_q/u"], float(D["sb/_state_q/sep"])
         rows.append([("add", layer, e["pos"]["q_rec"], _t(-sign_truth * sep * u))])
         cols.append("flip:state_q")
-    res, _ = EN.edited(ctx.p, e["ids"], e["cand"], rows, chunk=ctx.chunk)
+    res, _ = EN.edited(ctx.p, e["ids"], e["cand"], rows)
     out["P"] = {c: r["D"] for c, r in zip(cols, res)}
     return out
 
@@ -945,8 +944,8 @@ def smoke(ctx: Ctx, ls_recs: list[dict], sb_recs: list[dict], layer: int = 16) -
         rep["checks"][f"{st}_rows_identical_abs"] = abs(res[0]["D"] - res[1]["D"])
         rep["checks"][f"{st}_self_patch_abs"] = abs(res[0]["D"] - res[2]["D"])
         rep["checks"][f"{st}_batched_vs_single_abs"] = abs(res[0]["D"] - b["D"])
-        # timing of intervention batches (random directions; the aligned-prompt and swapped-prompt row counts of
-        # stage 2) and of a localization batch
+        # timing of intervention row sets (random directions; the aligned-prompt and swapped-prompt row counts of
+        # stage 2; every row its own single-sequence pass since r3) and of localization rows
         d_model = ctx.p.d_model
         sel = [(r, e) for r, e in encs if "act_obj" in e["pos"]][:6]
         for label, n_rows in ((("a", 27), ("s", 13)) if st == "ls" else (("a", 15), ("s", 8))):
@@ -957,14 +956,14 @@ def smoke(ctx: Ctx, ls_recs: list[dict], sb_recs: list[dict], layer: int = 16) -
                     u = rng.standard_normal(d_model)
                     u /= np.linalg.norm(u)
                     rows.append([("sub", layer, e["pos"][ro], _t(u[None]), _t(np.zeros(1))) for ro in site_roles(e)])
-                EN.edited(ctx.p, e["ids"], e["cand"], rows, chunk=ctx.chunk)
+                EN.edited(ctx.p, e["ids"], e["cand"], rows)
             sync(ctx)
             rep["timing"][f"{st}_edit_batch_{label}_s"] = (time.time() - t0) / max(1, len(sel))
             rep["timing"][f"{st}_edit_rows_{label}"] = n_rows
         r1, e1 = sel[0]
         t0 = time.time()
         rows = [[("put", lyr, e1["pos"]["act_obj"], acts_zero(d_model))] for lyr in range(ctx.p.n_layers)]
-        EN.edited(ctx.p, e1["ids"], e1["cand"], rows + rows, chunk=ctx.chunk)
+        EN.edited(ctx.p, e1["ids"], e1["cand"], rows + rows)
         sync(ctx)
         rep["timing"][f"{st}_loc_batch_s_per_row"] = (time.time() - t0) / (2 * ctx.p.n_layers)
     rep["projection"] = project_cost(rep)

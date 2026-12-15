@@ -101,25 +101,28 @@ def _apply(h: Any, ops: list[tuple]) -> Any:
 
 
 def edited(p: Parts, ids: list[int], cand: tuple[int, int], rows: list[list[tuple]],
-           keep: dict[int, list[int]] | None = None, chunk: int = 16) -> tuple[list[dict], dict]:
-    """Readouts of len(rows) copies of one prompt, row i carrying the edits rows[i] (an empty list is a clean row).
-    `keep` (layer -> positions) captures row 0's residuals after its edits (use a clean row 0 to capture a source).
-    Rows are run in chunks of `chunk`; every chunk has the same length, so there is no padding."""
+           keep: dict[int, list[int]] | None = None) -> tuple[list[dict], dict]:
+    """Readouts of len(rows) edited versions of one prompt, row i carrying the edits rows[i] (an empty list is a clean
+    row). `keep` (layer -> positions) captures row 0's residuals after its edits (use a clean row 0 to capture a source).
+
+    Every row is its own forward pass: one unpadded sequence, batch size 1, exactly as stage 0 and `capture` score.
+    Deviation r3 (2026-12-15): the r2 smoke showed that on the L40S in bf16 the readout depends on the batch size
+    (batched against single 0.53 and 0.94 nats; a residual from a batch-1 pass patched into a 3-row batch moved the
+    readout by 0.16 to 0.17 nats), so rows are never batched. Then a clean row, its edited rows, a patch source and
+    stage 0 all share one numerical path, and patching a row with its own residual is an exact identity."""
     import torch
 
     out: list[dict] = []
     kept: dict = {}
-    for c0 in range(0, len(rows), chunk):
-        part = rows[c0:c0 + chunk]
-        x = torch.tensor([ids] * len(part), device=p.device)
+    for i, ops in enumerate(rows):
+        x = torch.tensor([ids], device=p.device)
         by_layer: dict = defaultdict(list)
-        for i, ops in enumerate(part):
-            for op in ops:
-                by_layer[op[1]].append((i, op))
+        for op in ops:
+            by_layer[op[1]].append((0, op))
         with HookSet() as hs:
-            for layer, ops in by_layer.items():
-                hs.edit(p, "resid", layer, lambda h, ops=ops: _apply(h, ops))
-            if keep and c0 == 0:
+            for layer, lops in by_layer.items():
+                hs.edit(p, "resid", layer, lambda h, lops=lops: _apply(h, lops))
+            if keep and i == 0:
                 for layer, poss in keep.items():
                     def sink(h, layer=layer, poss=tuple(poss)):
                         blk = h[0, list(poss)].detach().float().cpu()

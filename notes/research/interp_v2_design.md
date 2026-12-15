@@ -204,8 +204,8 @@ stage's `DONE.json`.
    probe weights) is unchanged.
 4. **Stage 2 (`s2`, held-out items only).** For each held-out contrast pair (LS: the 11 cells of `plan.LS_CELLS`; SB:
    every condition and member) it makes two batched passes, one per prompt, with one row per edit. The aligned
-   prompt's pass has 27 (LS) or 15 (SB) rows and the swapped prompt's 12 or 8; all rows have the same length, so there
-   is no padding. The edits are at layer ℓ\* at the site:
+   prompt has 27 (LS) or 15 (SB) rows and the swapped prompt 13 or 8. Since deviation r3 every row is its own forward
+   pass, one unpadded sequence, exactly as in stage 0 (section 13). The edits are at layer ℓ\* at the site:
    - **projection patching** (the primary edit) of every direction and of every placebo: in the aligned prompt, the
      component along the direction is replaced by the swapped prompt's own component;
    - **mean ablation** of every direction (both prompts; secondary, and the edit used for the controls);
@@ -495,12 +495,12 @@ per unbatched prompt.
 |---|---|---|
 | loc (LS 96 pairs, SB 64 pairs, 145 rows each) | about 14 M | 0.36 |
 | s0 (9,271 LS and 24,480 SB prompts, unbatched, with capture) | about 26 M | 0.8 |
-| s2 (LS 63 items × 557 rows; SB 1,200 member-conditions × 36 rows) | about 53 M | 1.35 |
+| s2 (LS 63 items × 557 rows; SB 1,200 member-conditions × 36 rows; single-sequence passes since r3) | about 53 M | 1.65 |
 | model load and the CPU directions stage (the GPU is held) | – | 0.35 |
-| **minimal plan, Qwen3-8B** | | **about 2.9 (upper 4.3)** |
+| **minimal plan, Qwen3-8B** | | **about 3.3 (upper 4.9)** |
 | expanded plan: + Llama-3.1-8B, same design | | about +2.6 (upper +3.9) |
 
-The GPU job's default limit is 7 hours. After the smoke it should be set with `IV2_TIME` to the smoke report's
+The GPU job's default limit is 8 hours (r3). After the smoke it should be set with `IV2_TIME` to the smoke report's
 `suggested_time_limit_h` (1.5 times its upper projection).
 
 **Precision (review finding 11).** From the pilot's per-item variability (bootstrap SE 0.14 of a removal share with 55
@@ -602,6 +602,45 @@ It cannot say these things:
   is reported.
 
 ## 13. Deviations after the freeze
+
+### r3 (2026-12-15, before any non-smoke job; only the contrast-blind smoke has run): every edited pass is one sequence
+
+**What the r2 smoke showed** (job 7756250, one L40S, `runs/smoke/qwen3-8b/smoke_report.json`; contrast-blind). Two
+checks failed their frozen tolerances:
+
+- the self-patch check, 0.170 nats for LS and 0.158 for SB, against a rule of 0.02;
+- the batched-against-single check, 0.526 and 0.936 nats, against a rule of 0.5.
+
+The other checks passed. A capture pass read exactly like a plain pass (0.0), two identical rows in one batch read
+exactly alike (0.0), the answer mass was about 1.0, and the top token was an answer on every prompt.
+
+**Diagnosis.** The cause is batch-dependent numerics, not a hook bug and not padding. Four pieces of evidence:
+
+- *Deterministic within a configuration:* identical computations agree exactly (capture against plain, and two rows in
+  one batch).
+- *Batch size changes the readout:* the same clean prompt reads 0.53 nats (LS) and 0.94 nats (SB) differently in a
+  3-row batch than alone. This is the class of bf16 batch effect the RO study found with padded batches.
+- *No padding is involved:* IV2's rows within a pass always have the same length.
+- *The source came from a different configuration:* the self-patch source residual was captured in a batch-1 pass and
+  written into a 3-row batch, so the "identity" patch carried batch-1 numerics into batch-3 numerics.
+
+The hook arithmetic is exact. On CPU, in float32 and in bf16, a self-patch changes nothing. A test that simulates
+batch-dependent numerics (an embedding offset proportional to batch size minus 1) reproduces the failure with the r2
+engine: batched against single 0.32, self-patch 3.5e-4. With the r3 engine both are 0.
+
+In the r2 design the same effect would also have biased stage 2. Each pair's clean effect compared an aligned prompt
+run in a 27-row batch with a swapped prompt run in a 13-row batch, and the patch sources crossed batch sizes too.
+
+**Fix.** `engine.edited` runs every row as its own forward pass: one unpadded sequence, batch size 1, the same path as
+stage 0 and as LS and PA-SB scoring. Nothing else changes: no tolerance, item, estimand, gate, reading, prediction or
+row count. The new test `test_edits_are_single_sequences_so_batch_numerics_cannot_enter` fails with the r2 engine and
+passes with r3.
+
+**Cost.** Batching bought little on the L40S. The r2 smoke measured, per row, about 0.0375 s batched against 0.062 s
+single for LS, and 0.094 s batched against 0.088 s single for SB. The projection rises from 2.84 to about 3.3
+GPU-hours central (upper about 4.9), and the default limit from 7 to 8 hours. The r3 smoke recomputes the projection.
+
+### r2
 
 The tag `research-IV2-frozen-2026-12-15` (a73b954) was used only for the contrast-blind smoke (job 7755570). The
 revision answering the confirming review is a new tag before any non-smoke job; no contrast had been computed. The project's rule applies: a logged deviation and a new tag, only before any score is read.
