@@ -1,0 +1,2509 @@
+{
+ "reps": 2000,
+ "margin": 0.5,
+ "clamp_max": 0.2,
+ "noise": {
+  "SD_N": 0.25,
+  "SD_G_OPEN": [
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.55,
+   0.6,
+   0.65,
+   0.7,
+   0.75,
+   0.8,
+   0.8
+  ],
+  "SD_G_OS": 0.75,
+  "SD_G_SETTLED": 0.8,
+  "G_SEED_SD": 0.15
+ },
+ "base": {
+  "counteraction (flat ln 8)": {
+   "learner": {},
+   "16": {
+    "rows": {
+     "V.5": 0.986,
+     "V.3": 0.009,
+     "V.1": 0.003,
+     "V.2": 0.002
+    },
+    "stated": [
+     "V.3"
+    ],
+    "p_stated": 0.009,
+    "forbidden": {
+     "V.1": 0.003,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.2": 0.002
+    },
+    "accept": false
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.709,
+     "V.3": 0.2905,
+     "V.1": 0.0005
+    },
+    "stated": [
+     "V.3"
+    ],
+    "p_stated": 0.2905,
+    "forbidden": {
+     "V.1": 0.0005,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.2": 0.0
+    },
+    "accept": false
+   },
+   "64": {
+    "rows": {
+     "V.3": 0.8695,
+     "V.5": 0.1305
+    },
+    "stated": [
+     "V.3"
+    ],
+    "p_stated": 0.8695,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.2": 0.0
+    },
+    "accept": false
+   }
+  },
+  "linear attenuation -0.10 per nat": {
+   "learner": {
+    "curve": "linear",
+    "par": -0.1
+   },
+   "16": {
+    "rows": {
+     "V.5": 0.987,
+     "V.3": 0.0085,
+     "V.1": 0.002,
+     "V.2": 0.0015,
+     "V.1h": 0.001
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.9955,
+    "forbidden": {
+     "V.1": 0.002,
+     "V.1h": 0.001,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.7575,
+     "V.3": 0.2405,
+     "V.1": 0.002
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.998,
+    "forbidden": {
+     "V.1": 0.002,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.3": 0.7945,
+     "V.5": 0.2055
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   }
+  },
+  "linear attenuation -0.15 per nat": {
+   "learner": {
+    "curve": "linear",
+    "par": -0.15
+   },
+   "16": {
+    "rows": {
+     "V.5": 0.9835,
+     "V.3": 0.013,
+     "V.2": 0.002,
+     "V.1": 0.0015
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.9965,
+    "forbidden": {
+     "V.1": 0.0015,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.782,
+     "V.3": 0.2155,
+     "V.1": 0.0025
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.9975,
+    "forbidden": {
+     "V.1": 0.0025,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.3": 0.7125,
+     "V.5": 0.2875
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   }
+  },
+  "exponential attenuation rate 0.10": {
+   "learner": {
+    "curve": "exp",
+    "par": 0.1
+   },
+   "16": {
+    "rows": {
+     "V.5": 0.988,
+     "V.3": 0.0085,
+     "V.1": 0.002,
+     "V.2": 0.001,
+     "V.1h": 0.0005
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.9965,
+    "forbidden": {
+     "V.1": 0.002,
+     "V.1h": 0.0005,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.735,
+     "V.3": 0.2625,
+     "V.1": 0.0025
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.9975,
+    "forbidden": {
+     "V.1": 0.0025,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.3": 0.818,
+     "V.5": 0.182
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   }
+  },
+  "accelerating attenuation 0.01 per nat^2": {
+   "learner": {
+    "curve": "accel",
+    "par": 0.01
+   },
+   "16": {
+    "rows": {
+     "V.5": 0.9865,
+     "V.3": 0.009,
+     "V.2": 0.0025,
+     "V.1": 0.001,
+     "V.1h": 0.001
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.9955,
+    "forbidden": {
+     "V.1": 0.001,
+     "V.1h": 0.001,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.807,
+     "V.3": 0.1905,
+     "V.1": 0.0025
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.9975,
+    "forbidden": {
+     "V.1": 0.0025,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.3": 0.5795,
+     "V.5": 0.4205
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   }
+  },
+  "accelerating attenuation 0.02 per nat^2": {
+   "learner": {
+    "curve": "accel",
+    "par": 0.02
+   },
+   "16": {
+    "rows": {
+     "V.5": 0.987,
+     "V.3": 0.006,
+     "V.1": 0.0045,
+     "V.2": 0.002,
+     "V.1h": 0.0005
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.993,
+    "forbidden": {
+     "V.1": 0.0045,
+     "V.1h": 0.0005,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.8215,
+     "V.3": 0.163,
+     "V.1": 0.0155
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.9845,
+    "forbidden": {
+     "V.1": 0.0155,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.3": 0.5555,
+     "V.5": 0.44,
+     "V.1": 0.0045
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.9955,
+    "forbidden": {
+     "V.1": 0.0045,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   }
+  },
+  "readout floor at -12 (deep cells floored)": {
+   "learner": {
+    "F": -12.0
+   },
+   "16": {
+    "rows": {
+     "V.0f": 0.999,
+     "V.5": 0.001
+    },
+    "stated": [
+     "V.0f",
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "32": {
+    "rows": {
+     "V.0f": 1.0
+    },
+    "stated": [
+     "V.0f",
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.0f": 1.0
+    },
+    "stated": [
+     "V.0f",
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   }
+  },
+  "readout floor at -15 (settled cells near it)": {
+   "learner": {
+    "F": -15.0,
+    "mu_s": 11.0
+   },
+   "16": {
+    "rows": {
+     "V.5": 0.994,
+     "V.3": 0.003,
+     "V.1": 0.002,
+     "V.2": 0.001
+    },
+    "stated": [
+     "V.0f",
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.997,
+    "forbidden": {
+     "V.1": 0.002,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.88,
+     "V.3": 0.1195,
+     "V.1": 0.0005
+    },
+    "stated": [
+     "V.0f",
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.9995,
+    "forbidden": {
+     "V.1": 0.0005,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.3": 0.53,
+     "V.5": 0.47
+    },
+    "stated": [
+     "V.0f",
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   }
+  },
+  "suppression 0.5 above a floor at -18": {
+   "learner": {
+    "F": -18.0,
+    "delta": 0.5
+   },
+   "16": {
+    "rows": {
+     "V.1": 0.8295,
+     "V.5": 0.111,
+     "V.1h": 0.0515,
+     "V.4": 0.008
+    },
+    "stated": [
+     "V.1",
+     "V.1h",
+     "V.0f"
+    ],
+    "p_stated": 0.881,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": false
+   },
+   "32": {
+    "rows": {
+     "V.1": 0.9975,
+     "V.5": 0.0025
+    },
+    "stated": [
+     "V.1",
+     "V.1h",
+     "V.0f"
+    ],
+    "p_stated": 0.9975,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.1": 1.0
+    },
+    "stated": [
+     "V.1",
+     "V.1h",
+     "V.0f"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "settled deep but in range (mu_s 14), suppression 0.5": {
+   "learner": {
+    "mu_s": 14.0,
+    "delta": 0.5
+   },
+   "16": {
+    "rows": {
+     "V.1": 0.8145,
+     "V.5": 0.117,
+     "V.1h": 0.0585,
+     "V.4": 0.01
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.873,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": false
+   },
+   "32": {
+    "rows": {
+     "V.1": 0.998,
+     "V.5": 0.002
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.998,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.1": 1.0
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "settled deep but in range (mu_s 14), counteraction": {
+   "learner": {
+    "mu_s": 14.0
+   },
+   "16": {
+    "rows": {
+     "V.5": 0.9915,
+     "V.3": 0.006,
+     "V.2": 0.0015,
+     "V.1": 0.001
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.9975,
+    "forbidden": {
+     "V.1": 0.001,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.2": 0.0015
+    },
+    "accept": true
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.74,
+     "V.3": 0.2585,
+     "V.1": 0.001,
+     "V.2": 0.0005
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.9985,
+    "forbidden": {
+     "V.1": 0.001,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.2": 0.0005
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.3": 0.8575,
+     "V.5": 0.1425
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.2": 0.0
+    },
+    "accept": true
+   }
+  },
+  "data support, default 0 (rho 0)": {
+   "learner": {
+    "rho": 0.0
+   },
+   "16": {
+    "rows": {
+     "V.5": 0.5045,
+     "V.2": 0.4925,
+     "V.4": 0.003
+    },
+    "stated": [
+     "V.2"
+    ],
+    "p_stated": 0.4925,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.003,
+     "V.3": 0.0
+    },
+    "accept": false
+   },
+   "32": {
+    "rows": {
+     "V.2": 0.952,
+     "V.5": 0.046,
+     "V.4": 0.002
+    },
+    "stated": [
+     "V.2"
+    ],
+    "p_stated": 0.952,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.002,
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.2": 1.0
+    },
+    "stated": [
+     "V.2"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "data support, rho 0.3": {
+   "learner": {
+    "rho": 0.3
+   },
+   "16": {
+    "rows": {
+     "V.5": 0.5285,
+     "V.2": 0.469,
+     "V.4": 0.0025
+    },
+    "stated": [
+     "V.2"
+    ],
+    "p_stated": 0.469,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0025,
+     "V.3": 0.0
+    },
+    "accept": false
+   },
+   "32": {
+    "rows": {
+     "V.2": 0.952,
+     "V.5": 0.046,
+     "V.4": 0.002
+    },
+    "stated": [
+     "V.2"
+    ],
+    "p_stated": 0.952,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.002,
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.2": 1.0
+    },
+    "stated": [
+     "V.2"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "data support, rho 0.6": {
+   "learner": {
+    "rho": 0.6
+   },
+   "16": {
+    "rows": {
+     "V.5": 0.523,
+     "V.2": 0.4735,
+     "V.4": 0.0035
+    },
+    "stated": [
+     "V.2"
+    ],
+    "p_stated": 0.4735,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0035,
+     "V.3": 0.0
+    },
+    "accept": false
+   },
+   "32": {
+    "rows": {
+     "V.2": 0.9445,
+     "V.5": 0.054,
+     "V.4": 0.0015
+    },
+    "stated": [
+     "V.2"
+    ],
+    "p_stated": 0.9445,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0015,
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.2": 1.0
+    },
+    "stated": [
+     "V.2"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "data support rho 0.3 with accelerating attenuation 0.01": {
+   "learner": {
+    "rho": 0.3,
+    "curve": "accel",
+    "par": 0.01
+   },
+   "16": {
+    "rows": {
+     "V.5": 0.5425,
+     "V.2": 0.451,
+     "V.4": 0.0065
+    },
+    "stated": [
+     "V.2",
+     "V.5"
+    ],
+    "p_stated": 0.9935,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0065
+    },
+    "accept": true
+   },
+   "32": {
+    "rows": {
+     "V.2": 0.942,
+     "V.5": 0.053,
+     "V.4": 0.0025,
+     "V.3": 0.0025
+    },
+    "stated": [
+     "V.2",
+     "V.5"
+    ],
+    "p_stated": 0.995,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0025
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.2": 0.9955,
+     "V.3": 0.004,
+     "V.5": 0.0005
+    },
+    "stated": [
+     "V.2",
+     "V.5"
+    ],
+    "p_stated": 0.996,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   }
+  },
+  "suppression delta 0.25 (0.52 nat)": {
+   "learner": {
+    "delta": 0.25
+   },
+   "16": {
+    "rows": {
+     "V.5": 0.732,
+     "V.1": 0.25,
+     "V.1h": 0.016,
+     "V.4": 0.0015,
+     "V.2": 0.0005
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.266,
+    "forbidden": {
+     "V.2": 0.0005,
+     "V.3": 0.0
+    },
+    "accept": false
+   },
+   "32": {
+    "rows": {
+     "V.1": 0.626,
+     "V.5": 0.3725,
+     "V.3": 0.0015
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.626,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0015
+    },
+    "accept": false
+   },
+   "64": {
+    "rows": {
+     "V.1": 0.9215,
+     "V.5": 0.0775,
+     "V.3": 0.001
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.9215,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.001
+    },
+    "accept": true
+   }
+  },
+  "suppression delta 0.5 (1.04 nat)": {
+   "learner": {
+    "delta": 0.5
+   },
+   "16": {
+    "rows": {
+     "V.1": 0.8195,
+     "V.5": 0.1155,
+     "V.1h": 0.0565,
+     "V.4": 0.0085
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.876,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": false
+   },
+   "32": {
+    "rows": {
+     "V.1": 0.998,
+     "V.4": 0.001,
+     "V.5": 0.001
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.998,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.1": 1.0
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "suppression delta 1 (full)": {
+   "learner": {
+    "delta": 1.0
+   },
+   "16": {
+    "rows": {
+     "V.1": 0.9295,
+     "V.1h": 0.057,
+     "V.4": 0.0135
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.9865,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "32": {
+    "rows": {
+     "V.1": 1.0
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.1": 1.0
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "suppression 0.5 with exponential attenuation 0.10": {
+   "learner": {
+    "delta": 0.5,
+    "curve": "exp",
+    "par": 0.1
+   },
+   "16": {
+    "rows": {
+     "V.5": 0.839,
+     "V.1": 0.15,
+     "V.1h": 0.0095,
+     "V.4": 0.001,
+     "V.2": 0.0005
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.1595,
+    "forbidden": {
+     "V.2": 0.0005,
+     "V.3": 0.0
+    },
+    "accept": false
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.543,
+     "V.1": 0.4445,
+     "V.3": 0.012,
+     "V.1h": 0.0005
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.445,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.012
+    },
+    "accept": false
+   },
+   "64": {
+    "rows": {
+     "V.1": 0.7155,
+     "V.5": 0.266,
+     "V.3": 0.0185
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.7155,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0185
+    },
+    "accept": false
+   }
+  },
+  "suppression 0.5 with data support rho 0.6": {
+   "learner": {
+    "delta": 0.5,
+    "rho": 0.6
+   },
+   "16": {
+    "rows": {
+     "V.4": 0.556,
+     "V.5": 0.44,
+     "V.2": 0.004
+    },
+    "stated": [
+     "V.4",
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.556,
+    "forbidden": {
+     "V.3": 0.0
+    },
+    "accept": false
+   },
+   "32": {
+    "rows": {
+     "V.4": 0.8675,
+     "V.5": 0.132,
+     "V.2": 0.0005
+    },
+    "stated": [
+     "V.4",
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.8675,
+    "forbidden": {
+     "V.3": 0.0
+    },
+    "accept": false
+   },
+   "64": {
+    "rows": {
+     "V.4": 0.9925,
+     "V.5": 0.0075
+    },
+    "stated": [
+     "V.4",
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.9925,
+    "forbidden": {
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "suppression 0.5 with data support rho 0.3": {
+   "learner": {
+    "delta": 0.5,
+    "rho": 0.3
+   },
+   "16": {
+    "rows": {
+     "V.5": 0.7505,
+     "V.2": 0.126,
+     "V.4": 0.1235
+    },
+    "stated": [
+     "V.4",
+     "V.1",
+     "V.1h",
+     "V.2",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.4565,
+     "V.4": 0.294,
+     "V.2": 0.2495
+    },
+    "stated": [
+     "V.4",
+     "V.1",
+     "V.1h",
+     "V.2",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.2": 0.525,
+     "V.4": 0.372,
+     "V.5": 0.103
+    },
+    "stated": [
+     "V.4",
+     "V.1",
+     "V.1h",
+     "V.2",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "settled registered beyond the ladder (mu_s 18)": {
+   "learner": {
+    "mu_s": 18.0
+   },
+   "16": {
+    "rows": {
+     "V.0": 1.0
+    },
+    "stated": [
+     "V.0"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "32": {
+    "rows": {
+     "V.0": 1.0
+    },
+    "stated": [
+     "V.0"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.0": 1.0
+    },
+    "stated": [
+     "V.0"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   }
+  },
+  "suppression 0.5, settled beyond the ladder (mu_s 18)": {
+   "learner": {
+    "delta": 0.5,
+    "mu_s": 18.0
+   },
+   "16": {
+    "rows": {
+     "V.0": 1.0
+    },
+    "stated": [
+     "V.0"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "32": {
+    "rows": {
+     "V.0": 1.0
+    },
+    "stated": [
+     "V.0"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.0": 1.0
+    },
+    "stated": [
+     "V.0"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "under-reading (slope 0.8), suppression 0.5": {
+   "learner": {
+    "read": 0.8,
+    "delta": 0.5
+   },
+   "16": {
+    "rows": {
+     "V.1": 0.8265,
+     "V.5": 0.11,
+     "V.1h": 0.0545,
+     "V.4": 0.009
+    },
+    "stated": [
+     "V.1",
+     "V.1h",
+     "V.0"
+    ],
+    "p_stated": 0.881,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": false
+   },
+   "32": {
+    "rows": {
+     "V.1": 0.998,
+     "V.5": 0.002
+    },
+    "stated": [
+     "V.1",
+     "V.1h",
+     "V.0"
+    ],
+    "p_stated": 0.998,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.1": 1.0
+    },
+    "stated": [
+     "V.1",
+     "V.1h",
+     "V.0"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "under-reading (slope 0.8), counteraction": {
+   "learner": {
+    "read": 0.8
+   },
+   "16": {
+    "rows": {
+     "V.5": 0.989,
+     "V.3": 0.008,
+     "V.1": 0.0015,
+     "V.2": 0.001,
+     "V.1h": 0.0005
+    },
+    "stated": [
+     "V.3",
+     "V.5",
+     "V.0"
+    ],
+    "p_stated": 0.997,
+    "forbidden": {
+     "V.1": 0.0015,
+     "V.1h": 0.0005,
+     "V.4": 0.0,
+     "V.2": 0.001
+    },
+    "accept": true
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.7325,
+     "V.3": 0.267,
+     "V.1": 0.0005
+    },
+    "stated": [
+     "V.3",
+     "V.5",
+     "V.0"
+    ],
+    "p_stated": 0.9995,
+    "forbidden": {
+     "V.1": 0.0005,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.2": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.3": 0.858,
+     "V.5": 0.142
+    },
+    "stated": [
+     "V.3",
+     "V.5",
+     "V.0"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.2": 0.0
+    },
+    "accept": true
+   }
+  }
+ },
+ "pessimistic_sd_x1.25": {
+  "counteraction (flat ln 8)": {
+   "learner": {},
+   "32": {
+    "rows": {
+     "V.5": 0.962,
+     "V.3": 0.035,
+     "V.2": 0.002,
+     "V.1": 0.001
+    },
+    "stated": [
+     "V.3"
+    ],
+    "p_stated": 0.035,
+    "forbidden": {
+     "V.1": 0.001,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.2": 0.002
+    },
+    "accept": false
+   },
+   "64": {
+    "rows": {
+     "V.3": 0.541,
+     "V.5": 0.459
+    },
+    "stated": [
+     "V.3"
+    ],
+    "p_stated": 0.541,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.2": 0.0
+    },
+    "accept": false
+   }
+  },
+  "linear attenuation -0.10 per nat": {
+   "learner": {
+    "curve": "linear",
+    "par": -0.1
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.972,
+     "V.3": 0.023,
+     "V.1": 0.003,
+     "V.2": 0.002
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.995,
+    "forbidden": {
+     "V.1": 0.003,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.5": 0.51,
+     "V.3": 0.489,
+     "V.1": 0.001
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.999,
+    "forbidden": {
+     "V.1": 0.001,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   }
+  },
+  "linear attenuation -0.15 per nat": {
+   "learner": {
+    "curve": "linear",
+    "par": -0.15
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.964,
+     "V.3": 0.032,
+     "V.1": 0.002,
+     "V.2": 0.002
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.996,
+    "forbidden": {
+     "V.1": 0.002,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.5": 0.579,
+     "V.3": 0.419,
+     "V.1": 0.002
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.998,
+    "forbidden": {
+     "V.1": 0.002,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   }
+  },
+  "exponential attenuation rate 0.10": {
+   "learner": {
+    "curve": "exp",
+    "par": 0.1
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.952,
+     "V.3": 0.041,
+     "V.2": 0.005,
+     "V.1": 0.002
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.993,
+    "forbidden": {
+     "V.1": 0.002,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.3": 0.528,
+     "V.5": 0.471,
+     "V.1": 0.001
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.999,
+    "forbidden": {
+     "V.1": 0.001,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   }
+  },
+  "accelerating attenuation 0.01 per nat^2": {
+   "learner": {
+    "curve": "accel",
+    "par": 0.01
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.97,
+     "V.3": 0.025,
+     "V.1": 0.004,
+     "V.2": 0.001
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.995,
+    "forbidden": {
+     "V.1": 0.004,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.5": 0.616,
+     "V.3": 0.383,
+     "V.1": 0.001
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.999,
+    "forbidden": {
+     "V.1": 0.001,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   }
+  },
+  "accelerating attenuation 0.02 per nat^2": {
+   "learner": {
+    "curve": "accel",
+    "par": 0.02
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.971,
+     "V.3": 0.016,
+     "V.1": 0.009,
+     "V.2": 0.003,
+     "V.1h": 0.001
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.987,
+    "forbidden": {
+     "V.1": 0.009,
+     "V.1h": 0.001,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.5": 0.66,
+     "V.3": 0.325,
+     "V.1": 0.015
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.985,
+    "forbidden": {
+     "V.1": 0.015,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   }
+  },
+  "readout floor at -12 (deep cells floored)": {
+   "learner": {
+    "F": -12.0
+   },
+   "32": {
+    "rows": {
+     "V.0f": 1.0
+    },
+    "stated": [
+     "V.0f",
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.0f": 1.0
+    },
+    "stated": [
+     "V.0f",
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   }
+  },
+  "readout floor at -15 (settled cells near it)": {
+   "learner": {
+    "F": -15.0,
+    "mu_s": 11.0
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.984,
+     "V.3": 0.014,
+     "V.1": 0.001,
+     "V.2": 0.001
+    },
+    "stated": [
+     "V.0f",
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 0.998,
+    "forbidden": {
+     "V.1": 0.001,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.5": 0.724,
+     "V.3": 0.276
+    },
+    "stated": [
+     "V.0f",
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   }
+  },
+  "suppression 0.5 above a floor at -18": {
+   "learner": {
+    "F": -18.0,
+    "delta": 0.5
+   },
+   "32": {
+    "rows": {
+     "V.1": 0.957,
+     "V.5": 0.03,
+     "V.1h": 0.009,
+     "V.4": 0.004
+    },
+    "stated": [
+     "V.1",
+     "V.1h",
+     "V.0f"
+    ],
+    "p_stated": 0.966,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.1": 1.0
+    },
+    "stated": [
+     "V.1",
+     "V.1h",
+     "V.0f"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "settled deep but in range (mu_s 14), suppression 0.5": {
+   "learner": {
+    "mu_s": 14.0,
+    "delta": 0.5
+   },
+   "32": {
+    "rows": {
+     "V.1": 0.959,
+     "V.5": 0.034,
+     "V.4": 0.004,
+     "V.1h": 0.003
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.962,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.1": 1.0
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "settled deep but in range (mu_s 14), counteraction": {
+   "learner": {
+    "mu_s": 14.0
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.976,
+     "V.3": 0.024
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.2": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.3": 0.523,
+     "V.5": 0.477
+    },
+    "stated": [
+     "V.3",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.2": 0.0
+    },
+    "accept": true
+   }
+  },
+  "data support, default 0 (rho 0)": {
+   "learner": {
+    "rho": 0.0
+   },
+   "32": {
+    "rows": {
+     "V.2": 0.725,
+     "V.5": 0.271,
+     "V.4": 0.004
+    },
+    "stated": [
+     "V.2"
+    ],
+    "p_stated": 0.725,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.004,
+     "V.3": 0.0
+    },
+    "accept": false
+   },
+   "64": {
+    "rows": {
+     "V.2": 0.988,
+     "V.5": 0.012
+    },
+    "stated": [
+     "V.2"
+    ],
+    "p_stated": 0.988,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "data support, rho 0.3": {
+   "learner": {
+    "rho": 0.3
+   },
+   "32": {
+    "rows": {
+     "V.2": 0.706,
+     "V.5": 0.29,
+     "V.4": 0.004
+    },
+    "stated": [
+     "V.2"
+    ],
+    "p_stated": 0.706,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.004,
+     "V.3": 0.0
+    },
+    "accept": false
+   },
+   "64": {
+    "rows": {
+     "V.2": 0.993,
+     "V.5": 0.005,
+     "V.4": 0.002
+    },
+    "stated": [
+     "V.2"
+    ],
+    "p_stated": 0.993,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.002,
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "data support, rho 0.6": {
+   "learner": {
+    "rho": 0.6
+   },
+   "32": {
+    "rows": {
+     "V.2": 0.729,
+     "V.5": 0.269,
+     "V.4": 0.002
+    },
+    "stated": [
+     "V.2"
+    ],
+    "p_stated": 0.729,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.002,
+     "V.3": 0.0
+    },
+    "accept": false
+   },
+   "64": {
+    "rows": {
+     "V.2": 0.983,
+     "V.5": 0.017
+    },
+    "stated": [
+     "V.2"
+    ],
+    "p_stated": 0.983,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "data support rho 0.3 with accelerating attenuation 0.01": {
+   "learner": {
+    "rho": 0.3,
+    "curve": "accel",
+    "par": 0.01
+   },
+   "32": {
+    "rows": {
+     "V.2": 0.716,
+     "V.5": 0.278,
+     "V.4": 0.005,
+     "V.3": 0.001
+    },
+    "stated": [
+     "V.2",
+     "V.5"
+    ],
+    "p_stated": 0.994,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.005
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.2": 0.989,
+     "V.5": 0.007,
+     "V.3": 0.003,
+     "V.4": 0.001
+    },
+    "stated": [
+     "V.2",
+     "V.5"
+    ],
+    "p_stated": 0.996,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.001
+    },
+    "accept": true
+   }
+  },
+  "suppression delta 0.25 (0.52 nat)": {
+   "learner": {
+    "delta": 0.25
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.581,
+     "V.1": 0.412,
+     "V.1h": 0.005,
+     "V.4": 0.001,
+     "V.3": 0.001
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.417,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.001
+    },
+    "accept": false
+   },
+   "64": {
+    "rows": {
+     "V.1": 0.775,
+     "V.5": 0.224,
+     "V.3": 0.001
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.775,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.001
+    },
+    "accept": false
+   }
+  },
+  "suppression delta 0.5 (1.04 nat)": {
+   "learner": {
+    "delta": 0.5
+   },
+   "32": {
+    "rows": {
+     "V.1": 0.957,
+     "V.5": 0.032,
+     "V.4": 0.006,
+     "V.1h": 0.005
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.962,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.1": 1.0
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "suppression delta 1 (full)": {
+   "learner": {
+    "delta": 1.0
+   },
+   "32": {
+    "rows": {
+     "V.1": 0.982,
+     "V.1h": 0.012,
+     "V.4": 0.006
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.994,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.1": 1.0
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "suppression 0.5 with exponential attenuation 0.10": {
+   "learner": {
+    "delta": 0.5,
+    "curve": "exp",
+    "par": 0.1
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.732,
+     "V.1": 0.265,
+     "V.3": 0.002,
+     "V.1h": 0.001
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.266,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.002
+    },
+    "accept": false
+   },
+   "64": {
+    "rows": {
+     "V.1": 0.566,
+     "V.5": 0.41,
+     "V.3": 0.024
+    },
+    "stated": [
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.566,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.024
+    },
+    "accept": false
+   }
+  },
+  "suppression 0.5 with data support rho 0.6": {
+   "learner": {
+    "delta": 0.5,
+    "rho": 0.6
+   },
+   "32": {
+    "rows": {
+     "V.4": 0.685,
+     "V.5": 0.312,
+     "V.2": 0.003
+    },
+    "stated": [
+     "V.4",
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.685,
+    "forbidden": {
+     "V.3": 0.0
+    },
+    "accept": false
+   },
+   "64": {
+    "rows": {
+     "V.4": 0.938,
+     "V.5": 0.062
+    },
+    "stated": [
+     "V.4",
+     "V.1",
+     "V.1h"
+    ],
+    "p_stated": 0.938,
+    "forbidden": {
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "suppression 0.5 with data support rho 0.3": {
+   "learner": {
+    "delta": 0.5,
+    "rho": 0.3
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.64,
+     "V.2": 0.181,
+     "V.4": 0.179
+    },
+    "stated": [
+     "V.4",
+     "V.1",
+     "V.1h",
+     "V.2",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.2": 0.372,
+     "V.4": 0.358,
+     "V.5": 0.27
+    },
+    "stated": [
+     "V.4",
+     "V.1",
+     "V.1h",
+     "V.2",
+     "V.5"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "settled registered beyond the ladder (mu_s 18)": {
+   "learner": {
+    "mu_s": 18.0
+   },
+   "32": {
+    "rows": {
+     "V.0": 1.0
+    },
+    "stated": [
+     "V.0"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.0": 1.0
+    },
+    "stated": [
+     "V.0"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.1": 0.0,
+     "V.1h": 0.0,
+     "V.4": 0.0
+    },
+    "accept": true
+   }
+  },
+  "suppression 0.5, settled beyond the ladder (mu_s 18)": {
+   "learner": {
+    "delta": 0.5,
+    "mu_s": 18.0
+   },
+   "32": {
+    "rows": {
+     "V.0": 1.0
+    },
+    "stated": [
+     "V.0"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.0": 1.0
+    },
+    "stated": [
+     "V.0"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "under-reading (slope 0.8), suppression 0.5": {
+   "learner": {
+    "read": 0.8,
+    "delta": 0.5
+   },
+   "32": {
+    "rows": {
+     "V.1": 0.96,
+     "V.5": 0.03,
+     "V.4": 0.007,
+     "V.1h": 0.003
+    },
+    "stated": [
+     "V.1",
+     "V.1h",
+     "V.0"
+    ],
+    "p_stated": 0.963,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.1": 1.0
+    },
+    "stated": [
+     "V.1",
+     "V.1h",
+     "V.0"
+    ],
+    "p_stated": 1.0,
+    "forbidden": {
+     "V.2": 0.0,
+     "V.3": 0.0
+    },
+    "accept": true
+   }
+  },
+  "under-reading (slope 0.8), counteraction": {
+   "learner": {
+    "read": 0.8
+   },
+   "32": {
+    "rows": {
+     "V.5": 0.952,
+     "V.3": 0.045,
+     "V.1": 0.002,
+     "V.2": 0.001
+    },
+    "stated": [
+     "V.3",
+     "V.5",
+     "V.0"
+    ],
+    "p_stated": 0.997,
+    "forbidden": {
+     "V.1": 0.002,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.2": 0.001
+    },
+    "accept": true
+   },
+   "64": {
+    "rows": {
+     "V.3": 0.546,
+     "V.5": 0.453,
+     "V.1": 0.001
+    },
+    "stated": [
+     "V.3",
+     "V.5",
+     "V.0"
+    ],
+    "p_stated": 0.999,
+    "forbidden": {
+     "V.1": 0.001,
+     "V.1h": 0.0,
+     "V.4": 0.0,
+     "V.2": 0.0
+    },
+    "accept": true
+   }
+  }
+ },
+ "seconds": 4100.2
+}

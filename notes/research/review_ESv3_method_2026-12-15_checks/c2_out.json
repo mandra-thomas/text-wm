@@ -1,0 +1,834 @@
+{
+ "adam | natural cap=None | ridge=0.0 | steps=4000 | CH": {
+  "g": 0.663,
+  "G_heldout_open_mean": 0.663,
+  "G_supported_open_mean": 1.936,
+  "G_settled": [
+   -2.307,
+   -2.307,
+   -2.307
+  ],
+  "d_settled": [
+   -2.971,
+   -2.971,
+   -2.971
+  ],
+  "settled_registration": [
+   5.77,
+   5.77,
+   5.77
+  ],
+  "deepest_open_registration": 6.15,
+  "D_levelmatched_per_settled": [
+   3.092,
+   3.092,
+   3.092
+  ]
+ },
+ "adam | natural cap=None | ridge=0.0 | steps=4000 | CH+fix": {
+  "g": 1.77,
+  "G_heldout_open_mean": 1.77,
+  "G_supported_open_mean": 1.926,
+  "G_settled": [
+   1.77,
+   1.77,
+   1.77
+  ],
+  "d_settled": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "settled_registration": [
+   6.15,
+   6.15,
+   6.15
+  ],
+  "deepest_open_registration": 6.15,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | natural cap=None | ridge=0.0 | steps=40000 | CH": {
+  "g": 0.521,
+  "G_heldout_open_mean": 0.521,
+  "G_supported_open_mean": 2.079,
+  "G_settled": [
+   -4.078,
+   -4.078,
+   -4.078
+  ],
+  "d_settled": [
+   -4.599,
+   -4.599,
+   -4.599
+  ],
+  "settled_registration": [
+   23.72,
+   23.72,
+   23.72
+  ],
+  "deepest_open_registration": 16.12,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | natural cap=None | ridge=0.0 | steps=40000 | CH+fix": {
+  "g": 1.919,
+  "G_heldout_open_mean": 1.919,
+  "G_supported_open_mean": 2.079,
+  "G_settled": [
+   1.919,
+   1.919,
+   1.919
+  ],
+  "d_settled": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "settled_registration": [
+   24.15,
+   24.15,
+   24.15
+  ],
+  "deepest_open_registration": 16.12,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | natural cap=None | ridge=1e-07 | steps=4000 | CH": {
+  "g": 0.685,
+  "G_heldout_open_mean": 0.685,
+  "G_supported_open_mean": 1.935,
+  "G_settled": [
+   -2.204,
+   -2.204,
+   -2.204
+  ],
+  "d_settled": [
+   -2.889,
+   -2.889,
+   -2.889
+  ],
+  "settled_registration": [
+   5.77,
+   5.77,
+   5.77
+  ],
+  "deepest_open_registration": 6.15,
+  "D_levelmatched_per_settled": [
+   3.003,
+   3.003,
+   3.003
+  ]
+ },
+ "adam | natural cap=None | ridge=1e-07 | steps=4000 | CH+fix": {
+  "g": 1.774,
+  "G_heldout_open_mean": 1.774,
+  "G_supported_open_mean": 1.927,
+  "G_settled": [
+   1.774,
+   1.774,
+   1.774
+  ],
+  "d_settled": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "settled_registration": [
+   6.15,
+   6.15,
+   6.15
+  ],
+  "deepest_open_registration": 6.15,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | natural cap=None | ridge=1e-07 | steps=40000 | CH": {
+  "g": 2.079,
+  "G_heldout_open_mean": 2.079,
+  "G_supported_open_mean": 2.079,
+  "G_settled": [
+   2.08,
+   2.08,
+   2.08
+  ],
+  "d_settled": [
+   0.001,
+   0.001,
+   0.001
+  ],
+  "settled_registration": [
+   25.88,
+   25.88,
+   25.88
+  ],
+  "deepest_open_registration": 16.12,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | natural cap=None | ridge=1e-07 | steps=40000 | CH+fix": {
+  "g": 2.079,
+  "G_heldout_open_mean": 2.079,
+  "G_supported_open_mean": 2.079,
+  "G_settled": [
+   2.079,
+   2.079,
+   2.079
+  ],
+  "d_settled": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "settled_registration": [
+   24.15,
+   24.15,
+   24.15
+  ],
+  "deepest_open_registration": 16.12,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | equal-info cap=100.0 | ridge=0.0 | steps=4000 | CH": {
+  "g": -0.269,
+  "G_heldout_open_mean": -0.269,
+  "G_supported_open_mean": 1.948,
+  "G_settled": [
+   -2.54,
+   -2.54,
+   -2.54
+  ],
+  "d_settled": [
+   -2.271,
+   -2.271,
+   -2.271
+  ],
+  "settled_registration": [
+   5.79,
+   5.79,
+   5.79
+  ],
+  "deepest_open_registration": 6.15,
+  "D_levelmatched_per_settled": [
+   2.548,
+   2.548,
+   2.548
+  ]
+ },
+ "adam | equal-info cap=100.0 | ridge=0.0 | steps=4000 | CH+fix": {
+  "g": 1.088,
+  "G_heldout_open_mean": 1.088,
+  "G_supported_open_mean": 1.962,
+  "G_settled": [
+   1.088,
+   1.088,
+   1.088
+  ],
+  "d_settled": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "settled_registration": [
+   6.15,
+   6.15,
+   6.15
+  ],
+  "deepest_open_registration": 6.15,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | equal-info cap=100.0 | ridge=0.0 | steps=40000 | CH": {
+  "g": -0.494,
+  "G_heldout_open_mean": -0.494,
+  "G_supported_open_mean": 2.079,
+  "G_settled": [
+   -4.243,
+   -4.243,
+   -4.243
+  ],
+  "d_settled": [
+   -3.749,
+   -3.749,
+   -3.749
+  ],
+  "settled_registration": [
+   23.78,
+   23.78,
+   23.78
+  ],
+  "deepest_open_registration": 16.12,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | equal-info cap=100.0 | ridge=0.0 | steps=40000 | CH+fix": {
+  "g": 1.241,
+  "G_heldout_open_mean": 1.241,
+  "G_supported_open_mean": 2.079,
+  "G_settled": [
+   1.241,
+   1.241,
+   1.241
+  ],
+  "d_settled": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "settled_registration": [
+   24.18,
+   24.18,
+   24.18
+  ],
+  "deepest_open_registration": 16.12,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | equal-info cap=100.0 | ridge=1e-07 | steps=4000 | CH": {
+  "g": -0.217,
+  "G_heldout_open_mean": -0.217,
+  "G_supported_open_mean": 1.946,
+  "G_settled": [
+   -2.435,
+   -2.435,
+   -2.435
+  ],
+  "d_settled": [
+   -2.218,
+   -2.218,
+   -2.218
+  ],
+  "settled_registration": [
+   5.79,
+   5.79,
+   5.79
+  ],
+  "deepest_open_registration": 6.15,
+  "D_levelmatched_per_settled": [
+   2.48,
+   2.48,
+   2.48
+  ]
+ },
+ "adam | equal-info cap=100.0 | ridge=1e-07 | steps=4000 | CH+fix": {
+  "g": 1.127,
+  "G_heldout_open_mean": 1.127,
+  "G_supported_open_mean": 1.963,
+  "G_settled": [
+   1.127,
+   1.127,
+   1.127
+  ],
+  "d_settled": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "settled_registration": [
+   6.15,
+   6.15,
+   6.15
+  ],
+  "deepest_open_registration": 6.15,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | equal-info cap=100.0 | ridge=1e-07 | steps=40000 | CH": {
+  "g": 2.079,
+  "G_heldout_open_mean": 2.079,
+  "G_supported_open_mean": 2.079,
+  "G_settled": [
+   2.079,
+   2.079,
+   2.079
+  ],
+  "d_settled": [
+   -0.0,
+   -0.0,
+   -0.0
+  ],
+  "settled_registration": [
+   25.96,
+   25.96,
+   25.96
+  ],
+  "deepest_open_registration": 16.12,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | equal-info cap=100.0 | ridge=1e-07 | steps=40000 | CH+fix": {
+  "g": 2.079,
+  "G_heldout_open_mean": 2.079,
+  "G_supported_open_mean": 2.079,
+  "G_settled": [
+   2.079,
+   2.079,
+   2.079
+  ],
+  "d_settled": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "settled_registration": [
+   24.18,
+   24.18,
+   24.18
+  ],
+  "deepest_open_registration": 16.12,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | equal-info cap=10000.0 | ridge=0.0 | steps=4000 | CH": {
+  "g": -1.627,
+  "G_heldout_open_mean": -1.627,
+  "G_supported_open_mean": 2.014,
+  "G_settled": [
+   -3.358,
+   -3.358,
+   -3.358
+  ],
+  "d_settled": [
+   -1.731,
+   -1.731,
+   -1.731
+  ],
+  "settled_registration": [
+   5.75,
+   5.75,
+   5.75
+  ],
+  "deepest_open_registration": 6.15,
+  "D_levelmatched_per_settled": [
+   2.984,
+   2.984,
+   2.984
+  ]
+ },
+ "adam | equal-info cap=10000.0 | ridge=0.0 | steps=4000 | CH+fix": {
+  "g": 1.001,
+  "G_heldout_open_mean": 1.001,
+  "G_supported_open_mean": 2.023,
+  "G_settled": [
+   1.001,
+   1.001,
+   1.001
+  ],
+  "d_settled": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "settled_registration": [
+   6.15,
+   6.15,
+   6.15
+  ],
+  "deepest_open_registration": 6.15,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | equal-info cap=10000.0 | ridge=0.0 | steps=40000 | CH": {
+  "g": -2.14,
+  "G_heldout_open_mean": -2.14,
+  "G_supported_open_mean": 2.079,
+  "G_settled": [
+   -4.681,
+   -4.681,
+   -4.681
+  ],
+  "d_settled": [
+   -2.541,
+   -2.541,
+   -2.541
+  ],
+  "settled_registration": [
+   23.82,
+   23.82,
+   23.82
+  ],
+  "deepest_open_registration": 16.12,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | equal-info cap=10000.0 | ridge=0.0 | steps=40000 | CH+fix": {
+  "g": 1.125,
+  "G_heldout_open_mean": 1.125,
+  "G_supported_open_mean": 2.079,
+  "G_settled": [
+   1.125,
+   1.125,
+   1.125
+  ],
+  "d_settled": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "settled_registration": [
+   24.24,
+   24.24,
+   24.24
+  ],
+  "deepest_open_registration": 16.12,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | equal-info cap=10000.0 | ridge=1e-07 | steps=4000 | CH": {
+  "g": -1.5,
+  "G_heldout_open_mean": -1.5,
+  "G_supported_open_mean": 1.856,
+  "G_settled": [
+   -3.206,
+   -3.206,
+   -3.206
+  ],
+  "d_settled": [
+   -1.707,
+   -1.707,
+   -1.707
+  ],
+  "settled_registration": [
+   5.76,
+   5.76,
+   5.76
+  ],
+  "deepest_open_registration": 6.15,
+  "D_levelmatched_per_settled": [
+   2.784,
+   2.784,
+   2.784
+  ]
+ },
+ "adam | equal-info cap=10000.0 | ridge=1e-07 | steps=4000 | CH+fix": {
+  "g": 1.666,
+  "G_heldout_open_mean": 1.666,
+  "G_supported_open_mean": 2.016,
+  "G_settled": [
+   1.666,
+   1.666,
+   1.666
+  ],
+  "d_settled": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "settled_registration": [
+   6.15,
+   6.15,
+   6.15
+  ],
+  "deepest_open_registration": 6.15,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | equal-info cap=10000.0 | ridge=1e-07 | steps=40000 | CH": {
+  "g": 2.079,
+  "G_heldout_open_mean": 2.079,
+  "G_supported_open_mean": 2.079,
+  "G_settled": [
+   2.079,
+   2.079,
+   2.079
+  ],
+  "d_settled": [
+   -0.0,
+   -0.0,
+   -0.0
+  ],
+  "settled_registration": [
+   26.0,
+   26.0,
+   26.0
+  ],
+  "deepest_open_registration": 16.12,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | equal-info cap=10000.0 | ridge=1e-07 | steps=40000 | CH+fix": {
+  "g": 2.079,
+  "G_heldout_open_mean": 2.079,
+  "G_supported_open_mean": 2.079,
+  "G_settled": [
+   2.079,
+   2.079,
+   2.079
+  ],
+  "d_settled": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "settled_registration": [
+   24.24,
+   24.24,
+   24.24
+  ],
+  "deepest_open_registration": 16.12,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | equal-info cap=100000000.0 | ridge=0.0 | steps=4000 | CH": {
+  "g": -1.71,
+  "G_heldout_open_mean": -1.71,
+  "G_supported_open_mean": 2.014,
+  "G_settled": [
+   -3.42,
+   -3.42,
+   -3.42
+  ],
+  "d_settled": [
+   -1.71,
+   -1.71,
+   -1.71
+  ],
+  "settled_registration": [
+   5.75,
+   5.75,
+   5.75
+  ],
+  "deepest_open_registration": 6.15,
+  "D_levelmatched_per_settled": [
+   3.005,
+   3.005,
+   3.005
+  ]
+ },
+ "adam | equal-info cap=100000000.0 | ridge=0.0 | steps=4000 | CH+fix": {
+  "g": 1.001,
+  "G_heldout_open_mean": 1.001,
+  "G_supported_open_mean": 2.023,
+  "G_settled": [
+   1.001,
+   1.001,
+   1.001
+  ],
+  "d_settled": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "settled_registration": [
+   6.15,
+   6.15,
+   6.15
+  ],
+  "deepest_open_registration": 6.15,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | equal-info cap=100000000.0 | ridge=0.0 | steps=40000 | CH": {
+  "g": -2.455,
+  "G_heldout_open_mean": -2.455,
+  "G_supported_open_mean": 2.079,
+  "G_settled": [
+   -4.916,
+   -4.916,
+   -4.916
+  ],
+  "d_settled": [
+   -2.461,
+   -2.461,
+   -2.461
+  ],
+  "settled_registration": [
+   23.85,
+   23.85,
+   23.85
+  ],
+  "deepest_open_registration": 16.12,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | equal-info cap=100000000.0 | ridge=0.0 | steps=40000 | CH+fix": {
+  "g": 1.125,
+  "G_heldout_open_mean": 1.125,
+  "G_supported_open_mean": 2.079,
+  "G_settled": [
+   1.125,
+   1.125,
+   1.125
+  ],
+  "d_settled": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "settled_registration": [
+   24.29,
+   24.29,
+   24.29
+  ],
+  "deepest_open_registration": 16.12,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | equal-info cap=100000000.0 | ridge=1e-07 | steps=4000 | CH": {
+  "g": -1.711,
+  "G_heldout_open_mean": -1.711,
+  "G_supported_open_mean": -1.704,
+  "G_settled": [
+   -3.401,
+   -3.401,
+   -3.401
+  ],
+  "d_settled": [
+   -1.69,
+   -1.69,
+   -1.69
+  ],
+  "settled_registration": [
+   5.75,
+   5.75,
+   5.75
+  ],
+  "deepest_open_registration": 6.15,
+  "D_levelmatched_per_settled": [
+   1.691,
+   1.691,
+   1.691
+  ]
+ },
+ "adam | equal-info cap=100000000.0 | ridge=1e-07 | steps=4000 | CH+fix": {
+  "g": 2.03,
+  "G_heldout_open_mean": 2.03,
+  "G_supported_open_mean": 2.03,
+  "G_settled": [
+   2.03,
+   2.03,
+   2.03
+  ],
+  "d_settled": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "settled_registration": [
+   6.15,
+   6.15,
+   6.15
+  ],
+  "deepest_open_registration": 6.15,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | equal-info cap=100000000.0 | ridge=1e-07 | steps=40000 | CH": {
+  "g": 2.079,
+  "G_heldout_open_mean": 2.079,
+  "G_supported_open_mean": 2.079,
+  "G_settled": [
+   2.079,
+   2.079,
+   2.079
+  ],
+  "d_settled": [
+   -0.0,
+   -0.0,
+   -0.0
+  ],
+  "settled_registration": [
+   26.03,
+   26.03,
+   26.03
+  ],
+  "deepest_open_registration": 16.12,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ },
+ "adam | equal-info cap=100000000.0 | ridge=1e-07 | steps=40000 | CH+fix": {
+  "g": 2.079,
+  "G_heldout_open_mean": 2.079,
+  "G_supported_open_mean": 2.079,
+  "G_settled": [
+   2.079,
+   2.079,
+   2.079
+  ],
+  "d_settled": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "settled_registration": [
+   24.29,
+   24.29,
+   24.29
+  ],
+  "deepest_open_registration": 16.12,
+  "D_levelmatched_per_settled": [
+   null,
+   null,
+   null
+  ]
+ }
+}
