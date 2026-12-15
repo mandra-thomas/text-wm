@@ -1,0 +1,266 @@
+{
+ "qwen3-8b|nats": {
+  "n_skeletons": 45,
+  "familiar": [
+   25.481,
+   23.539,
+   27.486
+  ],
+  "share_in_rule_direction_familiar": 1.0,
+  "reversed": [
+   -0.364,
+   -2.206,
+   1.517
+  ],
+  "share_in_rule_direction_reversed": 0.4,
+  "arbitrary": [
+   23.081,
+   19.933,
+   26.2
+  ],
+  "share_in_rule_direction_arbitrary": 1.0,
+  "follows_rule": [
+   12.558,
+   11.428,
+   13.668
+  ],
+  "share_in_rule_direction_follows_rule": 1.0,
+  "follows_open": [
+   12.922,
+   11.331,
+   14.472
+  ],
+  "share_in_rule_direction_follows_open": 0.98
+ },
+ "qwen3-8b|probability": {
+  "n_skeletons": 45,
+  "familiar": [
+   0.78,
+   0.684,
+   0.868
+  ],
+  "share_in_rule_direction_familiar": 1.0,
+  "reversed": [
+   0.0,
+   -0.097,
+   0.098
+  ],
+  "share_in_rule_direction_reversed": 0.36,
+  "arbitrary": [
+   0.664,
+   0.537,
+   0.784
+  ],
+  "share_in_rule_direction_arbitrary": 0.96,
+  "follows_rule": [
+   0.39,
+   0.329,
+   0.453
+  ],
+  "share_in_rule_direction_follows_rule": 1.0,
+  "follows_open": [
+   0.39,
+   0.315,
+   0.462
+  ],
+  "share_in_rule_direction_follows_open": 0.96
+ },
+ "llama3.1-8b|nats": {
+  "n_skeletons": 45,
+  "familiar": [
+   2.646,
+   2.258,
+   3.046
+  ],
+  "share_in_rule_direction_familiar": 1.0,
+  "reversed": [
+   0.161,
+   -0.068,
+   0.389
+  ],
+  "share_in_rule_direction_reversed": 0.67,
+  "arbitrary": [
+   2.511,
+   2.149,
+   2.875
+  ],
+  "share_in_rule_direction_arbitrary": 1.0,
+  "follows_rule": [
+   1.403,
+   1.248,
+   1.564
+  ],
+  "share_in_rule_direction_follows_rule": 1.0,
+  "follows_open": [
+   1.242,
+   0.963,
+   1.523
+  ],
+  "share_in_rule_direction_follows_open": 0.87
+ },
+ "llama3.1-8b|probability": {
+  "n_skeletons": 45,
+  "familiar": [
+   0.478,
+   0.417,
+   0.539
+  ],
+  "share_in_rule_direction_familiar": 1.0,
+  "reversed": [
+   0.026,
+   -0.02,
+   0.071
+  ],
+  "share_in_rule_direction_reversed": 0.67,
+  "arbitrary": [
+   0.349,
+   0.3,
+   0.397
+  ],
+  "share_in_rule_direction_arbitrary": 1.0,
+  "follows_rule": [
+   0.252,
+   0.226,
+   0.279
+  ],
+  "share_in_rule_direction_follows_rule": 1.0,
+  "follows_open": [
+   0.226,
+   0.179,
+   0.273
+  ],
+  "share_in_rule_direction_follows_open": 0.98
+ },
+ "mistral-7b-v0.3|nats": {
+  "n_skeletons": 45,
+  "familiar": [
+   4.572,
+   4.228,
+   4.913
+  ],
+  "share_in_rule_direction_familiar": 1.0,
+  "reversed": [
+   -1.265,
+   -1.607,
+   -0.897
+  ],
+  "share_in_rule_direction_reversed": 0.18,
+  "arbitrary": [
+   3.29,
+   2.88,
+   3.703
+  ],
+  "share_in_rule_direction_arbitrary": 1.0,
+  "follows_rule": [
+   1.653,
+   1.478,
+   1.842
+  ],
+  "share_in_rule_direction_follows_rule": 1.0,
+  "follows_open": [
+   2.919,
+   2.626,
+   3.203
+  ],
+  "share_in_rule_direction_follows_open": 1.0
+ },
+ "mistral-7b-v0.3|probability": {
+  "n_skeletons": 45,
+  "familiar": [
+   0.076,
+   0.051,
+   0.106
+  ],
+  "share_in_rule_direction_familiar": 1.0,
+  "reversed": [
+   -0.016,
+   -0.028,
+   -0.005
+  ],
+  "share_in_rule_direction_reversed": 0.13,
+  "arbitrary": [
+   0.051,
+   0.035,
+   0.07
+  ],
+  "share_in_rule_direction_arbitrary": 1.0,
+  "follows_rule": [
+   0.03,
+   0.019,
+   0.043
+  ],
+  "share_in_rule_direction_follows_rule": 0.98,
+  "follows_open": [
+   0.046,
+   0.03,
+   0.066
+  ],
+  "share_in_rule_direction_follows_open": 1.0
+ },
+ "olmo2-7b-instruct|nats": {
+  "n_skeletons": 45,
+  "familiar": [
+   0.956,
+   0.874,
+   1.037
+  ],
+  "share_in_rule_direction_familiar": 1.0,
+  "reversed": [
+   -0.6,
+   -0.665,
+   -0.535
+  ],
+  "share_in_rule_direction_reversed": 0.0,
+  "arbitrary": [
+   0.393,
+   0.291,
+   0.494
+  ],
+  "share_in_rule_direction_arbitrary": 0.89,
+  "follows_rule": [
+   0.178,
+   0.148,
+   0.207
+  ],
+  "share_in_rule_direction_follows_rule": 0.96,
+  "follows_open": [
+   0.778,
+   0.711,
+   0.845
+  ],
+  "share_in_rule_direction_follows_open": 1.0
+ },
+ "olmo2-7b-instruct|probability": {
+  "n_skeletons": 45,
+  "familiar": [
+   0.192,
+   0.174,
+   0.21
+  ],
+  "share_in_rule_direction_familiar": 1.0,
+  "reversed": [
+   -0.119,
+   -0.132,
+   -0.106
+  ],
+  "share_in_rule_direction_reversed": 0.0,
+  "arbitrary": [
+   0.08,
+   0.058,
+   0.1
+  ],
+  "share_in_rule_direction_arbitrary": 0.89,
+  "follows_rule": [
+   0.037,
+   0.03,
+   0.043
+  ],
+  "share_in_rule_direction_follows_rule": 0.96,
+  "follows_open": [
+   0.156,
+   0.141,
+   0.17
+  ],
+  "share_in_rule_direction_follows_open": 1.0
+ }
+}

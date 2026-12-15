@@ -1,0 +1,470 @@
+{
+ "llama3.1-8b": {
+  "noise_condition": "k1",
+  "noise_sd": 0.705,
+  "W": 0.531,
+  "MX_rule_part": 0.44,
+  "n48|fraction0.25|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 0.78,
+   "X_sym": 0.81,
+   "D_sym": 0.51
+  },
+  "n48|fraction0.25|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 0.98,
+   "X_sym": 0.98,
+   "D_sym": 0.83
+  },
+  "n48|fraction0.5|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 0.99
+  },
+  "n48|fraction0.5|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n48|fraction1.0|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n48|fraction1.0|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction0.25|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 0.99,
+   "X_sym": 0.99,
+   "D_sym": 0.86
+  },
+  "n96|fraction0.25|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 0.99
+  },
+  "n96|fraction0.5|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction0.5|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction1.0|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction1.0|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  }
+ },
+ "mistral-7b-v0.3": {
+  "noise_condition": "k1",
+  "noise_sd": 2.528,
+  "W": 3.179,
+  "MX_rule_part": 0.345,
+  "n48|fraction0.25|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 0.05,
+   "X_sym": 0.05,
+   "D_sym": 0.03
+  },
+  "n48|fraction0.25|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 0.07,
+   "X_sym": 0.07,
+   "D_sym": 0.04
+  },
+  "n48|fraction0.5|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 0.14,
+   "X_sym": 0.13,
+   "D_sym": 0.07
+  },
+  "n48|fraction0.5|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 0.33,
+   "X_sym": 0.3,
+   "D_sym": 0.15
+  },
+  "n48|fraction1.0|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 0.65,
+   "X_sym": 0.66,
+   "D_sym": 0.39
+  },
+  "n48|fraction1.0|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 0.94,
+   "X_sym": 0.96,
+   "D_sym": 0.74
+  },
+  "n96|fraction0.25|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 0.07,
+   "X_sym": 0.06,
+   "D_sym": 0.05
+  },
+  "n96|fraction0.25|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 0.16,
+   "X_sym": 0.15,
+   "D_sym": 0.07
+  },
+  "n96|fraction0.5|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 0.31,
+   "X_sym": 0.32,
+   "D_sym": 0.15
+  },
+  "n96|fraction0.5|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 0.65,
+   "X_sym": 0.65,
+   "D_sym": 0.4
+  },
+  "n96|fraction1.0|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 0.95,
+   "X_sym": 0.97,
+   "D_sym": 0.75
+  },
+  "n96|fraction1.0|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 0.97
+  }
+ },
+ "olmo2-7b-instruct": {
+  "noise_condition": "S",
+  "noise_sd": 0.264,
+  "W": 0.419,
+  "MX_rule_part": 0.119,
+  "n48|fraction0.25|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 0.45,
+   "X_sym": 0.45,
+   "D_sym": 0.25
+  },
+  "n48|fraction0.25|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 0.79,
+   "X_sym": 0.84,
+   "D_sym": 0.53
+  },
+  "n48|fraction0.5|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 0.99,
+   "X_sym": 0.99,
+   "D_sym": 0.86
+  },
+  "n48|fraction0.5|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 0.99
+  },
+  "n48|fraction1.0|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n48|fraction1.0|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction0.25|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 0.82,
+   "X_sym": 0.85,
+   "D_sym": 0.54
+  },
+  "n96|fraction0.25|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 0.99,
+   "X_sym": 0.99,
+   "D_sym": 0.87
+  },
+  "n96|fraction0.5|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 0.99
+  },
+  "n96|fraction0.5|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction1.0|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction1.0|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  }
+ },
+ "qwen3-8b": {
+  "noise_condition": "S",
+  "noise_sd": 3.114,
+  "W": 5.866,
+  "MX_rule_part": 2.45,
+  "n48|fraction0.25|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 0.96,
+   "X_sym": 0.95,
+   "D_sym": 0.76
+  },
+  "n48|fraction0.25|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 0.96
+  },
+  "n48|fraction0.5|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n48|fraction0.5|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n48|fraction1.0|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n48|fraction1.0|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction0.25|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 0.96
+  },
+  "n96|fraction0.25|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction0.5|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction0.5|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction1.0|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction1.0|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  }
+ },
+ "qwen3.5-9b": {
+  "noise_condition": "k1",
+  "noise_sd": 0.526,
+  "W": 0.98,
+  "MX_rule_part": 0.884,
+  "n48|fraction0.25|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n48|fraction0.25|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n48|fraction0.5|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n48|fraction0.5|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n48|fraction1.0|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n48|fraction1.0|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction0.25|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction0.25|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction0.5|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction0.5|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction1.0|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction1.0|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  }
+ },
+ "qwen3.8-27b": {
+  "noise_condition": "k1",
+  "noise_sd": 0.49,
+  "W": 0.708,
+  "MX_rule_part": 2.314,
+  "n48|fraction0.25|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n48|fraction0.25|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n48|fraction0.5|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n48|fraction0.5|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n48|fraction1.0|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n48|fraction1.0|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction0.25|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction0.25|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction0.5|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction0.5|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction1.0|rho0": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  },
+  "n96|fraction1.0|rho0.5": {
+   "W_fam": 1.0,
+   "A_fam": 1.0,
+   "X_sym": 1.0,
+   "D_sym": 1.0
+  }
+ }
+}
