@@ -1,0 +1,82 @@
+{
+ "GP_polarity": {
+  "auc_failure_question": 0.5028211805555556,
+  "n": 96,
+  "pass": false,
+  "rule": "stated practice items: AUC of the failure question's Yes log-odds (failures as positives) >= 0.7"
+ },
+ "commit": "a29089957bb77fe3a754dc0a73eae99474cb2c87",
+ "evaluate": false,
+ "model": "olmo2-7b-instruct",
+ "non_neutral_rows": 0,
+ "readout": "success_only",
+ "sb_practice_gate": {
+  "ab_mass_median": 0.993667300643629,
+  "complete": true,
+  "pass": true,
+  "pass_s1": false,
+  "pass_s2": true,
+  "per_condition_neutral": {
+   "inference": {
+    "fc_balanced_accuracy": 0.25,
+    "n_pairs": 48,
+    "outcome_auc": 0.4149305555555556,
+    "yes_share_failures": 0.041666666666666664,
+    "yes_share_successes": 0.0
+   },
+   "k1": {
+    "fc_balanced_accuracy": 0.625,
+    "n_pairs": 48,
+    "outcome_auc": 0.6145833333333334,
+    "yes_share_failures": 0.5625,
+    "yes_share_successes": 0.7291666666666666
+   },
+   "k2": {
+    "fc_balanced_accuracy": 0.5833333333333333,
+    "n_pairs": 48,
+    "outcome_auc": 0.5588107638888888,
+    "yes_share_failures": 0.5416666666666666,
+    "yes_share_successes": 0.6458333333333334
+   },
+   "k4": {
+    "fc_balanced_accuracy": 0.5520833333333333,
+    "n_pairs": 48,
+    "outcome_auc": 0.5520833333333334,
+    "yes_share_failures": 0.3958333333333333,
+    "yes_share_successes": 0.5
+   },
+   "k8": {
+    "fc_balanced_accuracy": 0.5208333333333334,
+    "n_pairs": 48,
+    "outcome_auc": 0.5473090277777778,
+    "yes_share_failures": 0.3958333333333333,
+    "yes_share_successes": 0.4583333333333333
+   },
+   "stated": {
+    "fc_balanced_accuracy": 1.0,
+    "n_pairs": 48,
+    "outcome_auc": 0.4505208333333333,
+    "yes_share_failures": 0.2708333333333333,
+    "yes_share_successes": 0.25
+   }
+  },
+  "problems": [
+   "G2: stated-condition outcome AUC below 0.70 or degenerate answers (Study 1 not released)"
+  ],
+  "rule": {
+   "auc_min": 0.7,
+   "degenerate": [
+    0.95,
+    0.05
+   ],
+   "fc_bacc_min": 0.7,
+   "gate_condition": "stated",
+   "line": "neutral",
+   "mass_min": 0.5,
+   "partition": "practice"
+  },
+  "yes_no_mass_median": 0.9962290842966993
+ },
+ "synthetic": false,
+ "unexpected_rows": 0
+}

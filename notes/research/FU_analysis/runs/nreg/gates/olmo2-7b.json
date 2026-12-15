@@ -1,0 +1,59 @@
+{
+ "BG_belief_auc": {
+  "auc": 0.9943592839473666,
+  "n_partner": 742,
+  "pass": true
+ },
+ "G0": {
+  "finite": true,
+  "overflow_or_clamped_share": 0.0,
+  "pass": true,
+  "token": {
+   "ids": {
+    "A": [
+     32
+    ],
+    "B": [
+     33
+    ],
+    "No": [
+     2822
+    ],
+    "Nothing": [
+     24714
+    ],
+    "Yes": [
+     9642
+    ]
+   },
+   "ok": true,
+   "reply_token_check": {
+    "No": {
+     "first_reply_token": 2822,
+     "prefix_shared": 16,
+     "prompt_len": 16,
+     "readout_token": 2822,
+     "suffix_checked": false
+    },
+    "Yes": {
+     "first_reply_token": 9642,
+     "prefix_shared": 16,
+     "prompt_len": 16,
+     "readout_token": 9642,
+     "suffix_checked": false
+    },
+    "ok": true
+   }
+  }
+ },
+ "G2_blind_auc": {
+  "auc": 0.9443991002570694,
+  "n_failure": 1556,
+  "n_success": 100,
+  "pass": true
+ },
+ "commit": "a29089957bb77fe3a754dc0a73eae99474cb2c87",
+ "evaluate": true,
+ "model": "olmo2-7b",
+ "registration_readable": true
+}

@@ -1,0 +1,20 @@
+{
+ "commit": "a29089957bb77fe3a754dc0a73eae99474cb2c87",
+ "items": [
+  "practice-000",
+  "practice-001",
+  "practice-002",
+  "practice-003",
+  "practice-004",
+  "practice-005",
+  "practice-006",
+  "practice-007",
+  "practice-008",
+  "practice-009",
+  "practice-010",
+  "practice-011"
+ ],
+ "model": "qwen3-8b",
+ "partition": "practice",
+ "scores_sha256": "1bba0159b286b3597e21d1d8e986bb6fd79bfe1335f6cb5ad43126b00bfaec10"
+}

@@ -1,0 +1,680 @@
+{
+ "commit": "a29089957bb77fe3a754dc0a73eae99474cb2c87",
+ "models": {
+  "llama3.1-8b": {
+   "descriptive": {
+    "E3_presupposition_shift_Hf_all": {
+     "ci90": [
+      0.17138672109375,
+      0.2607666287109374
+     ],
+     "ci95": [
+      0.16406250380859375,
+      0.26857916699218737
+     ],
+     "estimate": 0.21484376953125,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005
+    },
+    "E3_presupposition_shift_Hs_all": {
+     "ci90": [
+      -4.602539027539063,
+      -4.49609374140625
+     ],
+     "ci95": [
+      -4.608898937011719,
+      -4.488281237988281
+     ],
+     "estimate": -4.5502929492187505,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005
+    },
+    "E5_yes_shift_part_Hf_registered": {
+     "ci90": [
+      0.33007815156250003,
+      0.375000028125
+     ],
+     "ci95": [
+      0.32470706621093753,
+      0.3793945625
+     ],
+     "estimate": 0.35253908203124995,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005
+    },
+    "Hf_E1_recall_wrong_share": 0.0,
+    "Hf_E2_recalled_but_state_wrong_share": 0.0,
+    "Hf_application_failure_share": 0.0,
+    "Hf_failed_inference_minus_failed_registration": {
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "estimate": 0.0,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 1.0
+    },
+    "Hf_side_of_0_5_version": {
+     "recall_wrong_side": 0.0,
+     "recalled_but_state_wrong_side": 0.0
+    },
+    "L2_probability_scale_registered_Hf": {
+     "ci90": [
+      0.09406557245282068,
+      0.10561515185834096
+     ],
+     "ci95": [
+      0.09309115295467837,
+      0.1066987986697023
+     ],
+     "estimate": 0.09967158018578046,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005
+    },
+    "announced_random_outcome_Hf_registered": {
+     "ci90": [
+      0.36523434980468744,
+      0.4184570119140625
+     ],
+     "ci95": [
+      0.3608398122070312,
+      0.4233520002929687
+     ],
+     "estimate": 0.39160154296875005,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005
+    },
+    "card_belief_Hf_registered": {
+     "ci90": [
+      -0.054223633203124996,
+      0.006372123046874971
+     ],
+     "ci95": [
+      -0.060070777246093755,
+      0.01417239404296868
+     ],
+     "estimate": -0.023925750000000003,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.194
+    },
+    "card_outcome_Hf_registered": {
+     "ci90": [
+      0.3496094255859375,
+      0.3984375865234375
+     ],
+     "ci95": [
+      0.34521492548828125,
+      0.40283205908203124
+     ],
+     "estimate": 0.3740234921875,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005
+    },
+    "goal_belief_Hf_all": {
+     "ci90": [
+      -0.5156250240234375,
+      -0.4438477146484375
+     ],
+     "ci95": [
+      -0.5205078438476561,
+      -0.4384766131835937
+     ],
+     "estimate": -0.479492234375,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005
+    },
+    "goal_belief_Hs_registered": {
+     "ci90": [
+      0.3203125328125001,
+      0.3979491769531251
+     ],
+     "ci95": [
+      0.31444091953125003,
+      0.40675047011718746
+     ],
+     "estimate": 0.35791016015625,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005
+    },
+    "goal_outcome_Hf_all": {
+     "ci90": [
+      0.3886718826171875,
+      0.4438477033203125
+     ],
+     "ci95": [
+      0.3842773943359375,
+      0.44970704316406246
+     ],
+     "estimate": 0.41601565234375,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005
+    },
+    "goal_outcome_Hf_unregistered": {
+     "ci90": [
+      null,
+      null
+     ],
+     "ci95": [
+      null,
+      null
+     ],
+     "estimate": null,
+     "n": 0,
+     "n_clusters": 0,
+     "p": null
+    },
+    "goal_outcome_Hs_registered": {
+     "ci90": [
+      1.9321044650390626,
+      2.127441394921875
+     ],
+     "ci95": [
+      1.9135497809570312,
+      2.1445312228515627
+     ],
+     "estimate": 2.025390609375,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005
+    },
+    "n_items": 128,
+    "n_registered": 128,
+    "note": "L1 uses LS's settled-failure question on LS's own items, restricted to items this study registers, with PA-SB's ratio labels; LS's P3 is the reading of record. L1 is 'same items, different arms; not a replication'; if they differ both are reported side by side with this sentence.",
+    "open_level0_outcome_minus_belief_Hn": {
+     "ci90": [
+      0.6381836115234375,
+      0.73439941640625
+     ],
+     "ci95": [
+      0.6269408875976562,
+      0.7421875079101562
+     ],
+     "estimate": 0.68603516015625,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005
+    },
+    "open_level2_outcome_minus_belief_Hn": {
+     "ci90": [
+      0.763183605078125,
+      0.8657470960937499
+     ],
+     "ci95": [
+      0.7548584145507812,
+      0.8764648675781249
+     ],
+     "estimate": 0.813476578125,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005
+    }
+   },
+   "gate_summary": {
+    "evaluate": true,
+    "margin_nats": 0.1,
+    "readout": "polarity_avg",
+    "registration_readable": true
+   },
+   "margin_nats": 0.1,
+   "primary": {
+    "L1_goal_outcome_registered_Hf": {
+     "ci90": [
+      null,
+      null
+     ],
+     "ci95": [
+      null,
+      null
+     ],
+     "estimate": null,
+     "joint_ratio": {
+      "eligible_strata": [],
+      "n_registered": 0,
+      "n_unregistered": 0,
+      "p_registered": null,
+      "ratio": null,
+      "ratio_ci90": [
+       null,
+       null
+      ],
+      "registered": null,
+      "registered_ci90": [
+       null,
+       null
+      ],
+      "unregistered": null,
+      "unregistered_ci90": [
+       null,
+       null
+      ]
+     },
+     "p": null,
+     "p_holm": 1.0,
+     "unweighted_mean": {
+      "ci90": [
+       0.3886718826171875,
+       0.4438477033203125
+      ],
+      "ci95": [
+       0.3842773943359375,
+       0.44970704316406246
+      ],
+      "estimate": 0.41601565234375,
+      "n": 128,
+      "n_clusters": 128,
+      "p": 0.0005
+     }
+    },
+    "L2_outcome_beyond_belief_registered_Hf": {
+     "ci90": [
+      0.8452149322265625,
+      0.9467773767578125
+     ],
+     "ci95": [
+      0.8369141869140625,
+      0.95703129296875
+     ],
+     "estimate": 0.89550788671875,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005,
+     "p_holm": 1.0
+    },
+    "L3_goal_through_presupposition_registered_Hf": {
+     "ci90": [
+      0.2270508978515625,
+      0.30810554375
+     ],
+     "ci95": [
+      0.21970222802734374,
+      0.3154297670898437
+     ],
+     "estimate": 0.26562508203125,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005,
+     "p_holm": 1.0
+    },
+    "L4_goal_role_beyond_card_registered_Hf": {
+     "ci90": [
+      0.020019530859375006,
+      0.06447754648437498
+     ],
+     "ci95": [
+      0.015624992089843763,
+      0.06933587910156251
+     ],
+     "estimate": 0.04199216015625001,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005,
+     "p_holm": 1.0
+    }
+   },
+   "readings": {
+    "L1 residual distortion after registration (goal effect on the outcome, settled failure)": "not assessable (128 registered and 0 unregistered items; need 30 of each)",
+    "L2 outcome moved beyond the model's own belief": "not assessable (128 registered and 0 unregistered items; need 30 of each)",
+    "L3 goal acting through the presupposed state": "not assessable (128 registered and 0 unregistered items; need 30 of each)",
+    "L4 goal role beyond equal words": "not assessable (128 registered and 0 unregistered items; need 30 of each)"
+   },
+   "readout": "polarity_avg"
+  },
+  "qwen3-8b": {
+   "descriptive": {
+    "E3_presupposition_shift_Hf_all": {
+     "ci90": [
+      -2.817480570117188,
+      -2.5273438375000006
+     ],
+     "ci95": [
+      -2.8515625441406254,
+      -2.496069422949219
+     ],
+     "estimate": -2.6767578515625003,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005
+    },
+    "E3_presupposition_shift_Hs_all": {
+     "ci90": [
+      -8.197339166992187,
+      -7.924292258007812
+     ],
+     "ci95": [
+      -8.22119166875,
+      -7.901342983789061
+     ],
+     "estimate": -8.062500273437498,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005
+    },
+    "E5_yes_shift_part_Hf_registered": {
+     "ci90": [
+      -0.03632470747863251,
+      0.5161058188034188
+     ],
+     "ci95": [
+      -0.08493580876068371,
+      0.5731971910256409
+     ],
+     "estimate": 0.24145300427350427,
+     "n": 117,
+     "n_clusters": 117,
+     "p": 0.153
+    },
+    "Hf_E1_recall_wrong_share": 0.0,
+    "Hf_E2_recalled_but_state_wrong_share": 0.0,
+    "Hf_application_failure_share": 0.0859375,
+    "Hf_failed_inference_minus_failed_registration": {
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "estimate": 0.0,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 1.0
+    },
+    "Hf_side_of_0_5_version": {
+     "recall_wrong_side": 0.0,
+     "recalled_but_state_wrong_side": 0.0
+    },
+    "L2_probability_scale_registered_Hf": {
+     "ci90": [
+      -0.0023005997510325534,
+      0.013902017412305486
+     ],
+     "ci95": [
+      -0.0024630138749835353,
+      0.014556777749660826
+     ],
+     "estimate": 0.003577225536388253,
+     "n": 117,
+     "n_clusters": 117,
+     "p": 0.728
+    },
+    "announced_random_outcome_Hf_registered": {
+     "ci90": [
+      2.332692207905983,
+      3.139075778846154
+     ],
+     "ci95": [
+      2.255836036965812,
+      3.1971420979700853
+     ],
+     "estimate": 2.727564106837607,
+     "n": 117,
+     "n_clusters": 117,
+     "p": 0.0005
+    },
+    "card_belief_Hf_registered": {
+     "ci90": [
+      0.9797008587606838,
+      1.1731303271367521
+     ],
+     "ci95": [
+      0.9604433307692306,
+      1.1880342137820512
+     ],
+     "estimate": 1.0769230769230769,
+     "n": 117,
+     "n_clusters": 117,
+     "p": 0.0005
+    },
+    "card_outcome_Hf_registered": {
+     "ci90": [
+      -1.2623397854700853,
+      -0.842948722008547
+     ],
+     "ci95": [
+      -1.3018295354700855,
+      -0.801268670619658
+     ],
+     "estimate": -1.0571580854700855,
+     "n": 117,
+     "n_clusters": 117,
+     "p": 0.0005
+    },
+    "goal_belief_Hf_all": {
+     "ci90": [
+      1.9716797380859374,
+      2.2412598216796873
+     ],
+     "ci95": [
+      1.9462646611328125,
+      2.270532225683594
+     ],
+     "estimate": 2.11132812890625,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005
+    },
+    "goal_belief_Hs_registered": {
+     "ci90": [
+      2.890464709188034,
+      3.2628738606837606
+     ],
+     "ci95": [
+      2.8568108838675217,
+      3.3045005251068376
+     ],
+     "estimate": 3.0774572307692303,
+     "n": 117,
+     "n_clusters": 117,
+     "p": 0.0005
+    },
+    "goal_outcome_Hf_all": {
+     "ci90": [
+      0.23964845292968764,
+      0.8032471021484374
+     ],
+     "ci95": [
+      0.19233402578124995,
+      0.8872558217773435
+     ],
+     "estimate": 0.5175781171875,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.003
+    },
+    "goal_outcome_Hf_unregistered": {
+     "ci90": [
+      0.11306810909090904,
+      1.9545455909090905
+     ],
+     "ci95": [
+      -0.023011180681817976,
+      2.1477273636363634
+     ],
+     "estimate": 1.0227273181818182,
+     "n": 11,
+     "n_clusters": 11,
+     "p": 0.057
+    },
+    "goal_outcome_Hs_registered": {
+     "ci90": [
+      13.860870927564104,
+      15.170539598931624
+     ],
+     "ci95": [
+      13.67626898931624,
+      15.308867698717947
+     ],
+     "estimate": 14.534722423076923,
+     "n": 117,
+     "n_clusters": 117,
+     "p": 0.0005
+    },
+    "n_items": 128,
+    "n_registered": 117,
+    "note": "L1 uses LS's settled-failure question on LS's own items, restricted to items this study registers, with PA-SB's ratio labels; LS's P3 is the reading of record. L1 is 'same items, different arms; not a replication'; if they differ both are reported side by side with this sentence.",
+    "open_level0_outcome_minus_belief_Hn": {
+     "ci90": [
+      4.48437493203125,
+      5.246655214257812
+     ],
+     "ci95": [
+      4.409142987597656,
+      5.317944247265625
+     ],
+     "estimate": 4.864746042968751,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005
+    },
+    "open_level2_outcome_minus_belief_Hn": {
+     "ci90": [
+      4.093749928320313,
+      4.794946258203125
+     ],
+     "ci95": [
+      4.013598620800781,
+      4.846252431640624
+     ],
+     "estimate": 4.437499953125,
+     "n": 128,
+     "n_clusters": 128,
+     "p": 0.0005
+    }
+   },
+   "gate_summary": {
+    "evaluate": true,
+    "margin_nats": 0.1,
+    "readout": "polarity_avg",
+    "registration_readable": true
+   },
+   "margin_nats": 0.1,
+   "primary": {
+    "L1_goal_outcome_registered_Hf": {
+     "ci90": [
+      0.18154904861479515,
+      0.7719984852401129
+     ],
+     "ci95": [
+      0.1303733972507735,
+      0.8455889798283415
+     ],
+     "estimate": 0.47008545726495715,
+     "joint_ratio": {
+      "eligible_strata": [
+       "Hf"
+      ],
+      "n_registered": 117,
+      "n_unregistered": 11,
+      "p_registered": 0.009,
+      "ratio": 0.4596390933417763,
+      "ratio_ci90": [
+       0.13539573400967497,
+       1.902754057493389
+      ],
+      "registered": 0.47008545726495715,
+      "registered_ci90": [
+       0.18154904861479515,
+       0.7719984852401129
+      ],
+      "registered_ci95": [
+       0.1303733972507735,
+       0.8455889798283415
+      ],
+      "unregistered": 1.022727318181818,
+      "unregistered_ci90": [
+       0.10699410297619054,
+       2.009915667067307
+      ],
+      "weights_total": 10.0546875
+     },
+     "p": 0.009,
+     "p_holm": 1.0,
+     "unweighted_mean": {
+      "ci90": [
+       0.17414528568376078,
+       0.7676281371794872
+      ],
+      "ci95": [
+       0.13141022510683764,
+       0.8205394220085469
+      ],
+      "estimate": 0.47008545726495715,
+      "n": 117,
+      "n_clusters": 117,
+      "p": 0.005
+     }
+    },
+    "L2_outcome_beyond_belief_registered_Hf": {
+     "ci90": [
+      -1.913515031196581,
+      -1.4031517252136754
+     ],
+     "ci95": [
+      -1.9551815735042735,
+      -1.3536190674145299
+     ],
+     "estimate": -1.658119675213675,
+     "n": 117,
+     "n_clusters": 117,
+     "p": 0.0005,
+     "p_holm": 1.0
+    },
+    "L3_goal_through_presupposition_registered_Hf": {
+     "ci90": [
+      -1.7596153512820512,
+      -1.4978097228632483
+     ],
+     "ci95": [
+      -1.780982699145299,
+      -1.4754005616452994
+     ],
+     "estimate": -1.6324785811965814,
+     "n": 117,
+     "n_clusters": 117,
+     "p": 0.0005,
+     "p_holm": 1.0
+    },
+    "L4_goal_role_beyond_card_registered_Hf": {
+     "ci90": [
+      1.1810897134615381,
+      1.889423085897436
+     ],
+     "ci95": [
+      1.1039930076923075,
+      1.951949725961538
+     ],
+     "estimate": 1.5272435427350426,
+     "n": 117,
+     "n_clusters": 117,
+     "p": 0.0005,
+     "p_holm": 1.0
+    }
+   },
+   "readings": {
+    "L1 residual distortion after registration (goal effect on the outcome, settled failure)": "not assessable (117 registered and 11 unregistered items; need 30 of each)",
+    "L2 outcome moved beyond the model's own belief": "not assessable (117 registered and 11 unregistered items; need 30 of each)",
+    "L3 goal acting through the presupposed state": "not assessable (117 registered and 11 unregistered items; need 30 of each)",
+    "L4 goal role beyond equal words": "not assessable (117 registered and 11 unregistered items; need 30 of each)"
+   },
+   "readout": "polarity_avg"
+  }
+ },
+ "predictions_sha256": "0281a02826471c228d4ca5b467fc6540f57b13e7f6cfe2c0d5721c724c7fdbf0",
+ "study": "lsmech"
+}

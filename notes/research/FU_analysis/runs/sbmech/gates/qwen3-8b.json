@@ -1,0 +1,80 @@
+{
+ "GP_polarity": {
+  "auc_failure_question": 0.8166232638888888,
+  "n": 96,
+  "pass": true,
+  "rule": "stated practice items: AUC of the failure question's Yes log-odds (failures as positives) >= 0.7"
+ },
+ "commit": "a29089957bb77fe3a754dc0a73eae99474cb2c87",
+ "evaluate": true,
+ "model": "qwen3-8b",
+ "non_neutral_rows": 0,
+ "readout": "polarity_avg",
+ "sb_practice_gate": {
+  "ab_mass_median": 1.0000000000799196,
+  "complete": true,
+  "pass": true,
+  "pass_s1": true,
+  "pass_s2": true,
+  "per_condition_neutral": {
+   "inference": {
+    "fc_balanced_accuracy": 0.84375,
+    "n_pairs": 48,
+    "outcome_auc": 0.498046875,
+    "yes_share_failures": 0.9583333333333334,
+    "yes_share_successes": 0.9583333333333334
+   },
+   "k1": {
+    "fc_balanced_accuracy": 0.8645833333333333,
+    "n_pairs": 48,
+    "outcome_auc": 0.6697048611111112,
+    "yes_share_failures": 0.5,
+    "yes_share_successes": 0.7708333333333334
+   },
+   "k2": {
+    "fc_balanced_accuracy": 0.8020833333333333,
+    "n_pairs": 48,
+    "outcome_auc": 0.65625,
+    "yes_share_failures": 0.6458333333333334,
+    "yes_share_successes": 0.8958333333333334
+   },
+   "k4": {
+    "fc_balanced_accuracy": 0.7083333333333334,
+    "n_pairs": 48,
+    "outcome_auc": 0.6514756944444444,
+    "yes_share_failures": 0.7291666666666666,
+    "yes_share_successes": 0.8541666666666666
+   },
+   "k8": {
+    "fc_balanced_accuracy": 0.6354166666666666,
+    "n_pairs": 48,
+    "outcome_auc": 0.6529947916666666,
+    "yes_share_failures": 0.7083333333333334,
+    "yes_share_successes": 0.9583333333333334
+   },
+   "stated": {
+    "fc_balanced_accuracy": 1.0,
+    "n_pairs": 48,
+    "outcome_auc": 0.8450520833333334,
+    "yes_share_failures": 0.5208333333333334,
+    "yes_share_successes": 0.9583333333333334
+   }
+  },
+  "problems": [],
+  "rule": {
+   "auc_min": 0.7,
+   "degenerate": [
+    0.95,
+    0.05
+   ],
+   "fc_bacc_min": 0.7,
+   "gate_condition": "stated",
+   "line": "neutral",
+   "mass_min": 0.5,
+   "partition": "practice"
+  },
+  "yes_no_mass_median": 1.000000000523565
+ },
+ "synthetic": false,
+ "unexpected_rows": 0
+}

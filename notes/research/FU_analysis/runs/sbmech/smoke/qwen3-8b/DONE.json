@@ -1,0 +1,32 @@
+{
+ "commit": "a29089957bb77fe3a754dc0a73eae99474cb2c87",
+ "items": [
+  "sb_practice_0_inference_f",
+  "sb_practice_0_inference_s",
+  "sb_practice_0_k1_f",
+  "sb_practice_0_k1_s",
+  "sb_practice_0_k2_f",
+  "sb_practice_0_k2_s",
+  "sb_practice_0_k4_f",
+  "sb_practice_0_k4_s",
+  "sb_practice_0_k8_f",
+  "sb_practice_0_k8_s",
+  "sb_practice_0_stated_f",
+  "sb_practice_0_stated_s",
+  "sb_practice_1_inference_f",
+  "sb_practice_1_inference_s",
+  "sb_practice_1_k1_f",
+  "sb_practice_1_k1_s",
+  "sb_practice_1_k2_f",
+  "sb_practice_1_k2_s",
+  "sb_practice_1_k4_f",
+  "sb_practice_1_k4_s",
+  "sb_practice_1_k8_f",
+  "sb_practice_1_k8_s",
+  "sb_practice_1_stated_f",
+  "sb_practice_1_stated_s"
+ ],
+ "model": "qwen3-8b",
+ "scores_sha256": "7e7df81d9f720e3e343eb00c7f355b1e40e9ce4d285c9e1e44d9731e6b218f15",
+ "stage": "smoke"
+}

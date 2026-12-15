@@ -1,0 +1,5 @@
+bef745d78184a56413bc602d61d5ff4e0215d8f6e28f8eac45f37638ca0ae614  ./runs/sbmech/eval/qwen3-8b/scores.jsonl
+a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382  ./runs/sbmech/items/items_eval.jsonl
+9971846943c5f4343150f5eb74443d2b86604cc0197e194d343a67f195380343  ./runs/sbmech/items/items_eval.sha256
+606f30e5629dbe41f95dfe6435f34e07975734688d0864aea1bb751ace6f333a  ./runs/sbmech/items/items_practice.jsonl
+df0bb3a5ab22cd426d2d21f775dce78d37ccdfe8548d396809a33426e89e14c1  ./runs/sbmech/items/items_practice.sha256

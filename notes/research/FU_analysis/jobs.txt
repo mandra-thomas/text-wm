@@ -1,0 +1,6 @@
+2026-12-14 19:57:08 research-FU-design-frozen-2026-12-15 a2908995 sbmech smoke 7755188 -t 0:30:00 models=default
+2026-12-14 19:57:08 research-FU-design-frozen-2026-12-15 a2908995 lsmech smoke 7755191 -t 0:30:00 models=default
+2026-12-14 19:57:08 research-FU-design-frozen-2026-12-15 a2908995 nreg smoke 7755192 -t 0:30:00 models=default
+2026-12-14 20:33:07 research-FU-design-frozen-2026-12-15 a2908995 sbmech main 7755792 -t 3:30:00 models=default
+2026-12-14 20:33:08 research-FU-design-frozen-2026-12-15 a2908995 lsmech main 7755793 -t 1:30:00 models=default
+2026-12-14 20:33:08 research-FU-design-frozen-2026-12-15 a2908995 nreg main 7755794 -t 2:00:00 models=default
