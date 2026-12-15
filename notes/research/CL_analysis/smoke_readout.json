@@ -1,0 +1,157 @@
+{
+ "models": {
+  "llama3.1-8b": {
+   "agreement": {
+    "max_abs": 0.375,
+    "median_abs": 0.125,
+    "n": 48,
+    "spearman": 0.9742349310473497
+   },
+   "agreement_ok": false,
+   "done": true,
+   "gpu": "NVIDIA L40S",
+   "load_sec": 14.841156005859375,
+   "prefix": {
+    "mode": "prefix",
+    "n_prefix_tokens": 341,
+    "n_sample": 72
+   },
+   "prompt_tokens_max": 519,
+   "prompts": 408,
+   "sec_per_prompt": 0.016858010315427593,
+   "tokenization_ok": true
+  },
+  "mistral-7b-v0.3": {
+   "agreement": {
+    "max_abs": 0.37500020692823455,
+    "median_abs": 0.12499968893826008,
+    "n": 48,
+    "spearman": 0.9989144594007816
+   },
+   "agreement_ok": true,
+   "done": true,
+   "gpu": "NVIDIA L40S",
+   "load_sec": 18.8671977519989,
+   "prefix": {
+    "mode": "prefix",
+    "n_prefix_tokens": 334,
+    "n_sample": 72
+   },
+   "prompt_tokens_max": 524,
+   "prompts": 408,
+   "sec_per_prompt": 0.018285335278978535,
+   "tokenization_ok": true
+  },
+  "olmo2-7b-instruct": {
+   "agreement": {
+    "max_abs": 0.25000009237555787,
+    "median_abs": 8.195638656616211e-08,
+    "n": 48,
+    "spearman": 0.992280330869939
+   },
+   "agreement_ok": true,
+   "done": true,
+   "gpu": "NVIDIA L40S",
+   "load_sec": 14.215358018875122,
+   "prefix": {
+    "mode": "prefix",
+    "n_prefix_tokens": 322,
+    "n_sample": 72
+   },
+   "prompt_tokens_max": 500,
+   "prompts": 408,
+   "sec_per_prompt": 0.020822588135214412,
+   "tokenization_ok": true
+  },
+  "qwen3-8b": {
+   "agreement": {
+    "max_abs": 0.7500008642673492,
+    "median_abs": 0.24999986961483955,
+    "n": 48,
+    "spearman": 0.9832826747720365
+   },
+   "agreement_ok": false,
+   "done": true,
+   "gpu": "NVIDIA L40S",
+   "load_sec": 14.996677160263062,
+   "prefix": {
+    "mode": "prefix",
+    "n_prefix_tokens": 319,
+    "n_sample": 72
+   },
+   "prompt_tokens_max": 501,
+   "prompts": 408,
+   "sec_per_prompt": 0.018895264934091008,
+   "tokenization_ok": true
+  },
+  "qwen3.5-9b": {
+   "agreement": {
+    "max_abs": 0.24999983608722687,
+    "median_abs": 1.862645149230957e-07,
+    "n": 48,
+    "spearman": 0.9712788861630078
+   },
+   "agreement_ok": false,
+   "done": true,
+   "gpu": "NVIDIA L40S",
+   "load_sec": 11.021539688110352,
+   "prefix": {
+    "mode": "padded"
+   },
+   "prompt_tokens_max": 521,
+   "prompts": 408,
+   "sec_per_prompt": 0.07896136361009934,
+   "tokenization_ok": true
+  }
+ },
+ "plans": {
+  "expanded": {
+   "llama3.1-8b": {
+    "eval_gpu_h_if_competent": 0.7642298009660509,
+    "gate_gpu_h": 0.061439778407414755
+   },
+   "mistral-7b-v0.3": {
+    "eval_gpu_h_if_competent": 0.8289351993136935,
+    "gate_gpu_h": 0.06741102821297115
+   },
+   "olmo2-7b-instruct": {
+    "eval_gpu_h_if_competent": 0.9439573287963867,
+    "gate_gpu_h": 0.07474551022052765
+   },
+   "qwen3-8b": {
+    "eval_gpu_h_if_competent": 0.8565853436787924,
+    "gate_gpu_h": 0.06840964443153805
+   },
+   "qwen3.5-9b": {
+    "eval_gpu_h_if_competent": 3.5795818169911704,
+    "gate_gpu_h": 0.2715301750765906
+   }
+  },
+  "large": {
+   "gemma4-31b-it": null,
+   "qwen3.8-27b": null
+  },
+  "minimal": {
+   "llama3.1-8b": {
+    "eval_gpu_h_if_competent": 0.38211490048302543,
+    "gate_gpu_h": 0.061439778407414755
+   },
+   "mistral-7b-v0.3": {
+    "eval_gpu_h_if_competent": 0.41446759965684676,
+    "gate_gpu_h": 0.06741102821297115
+   },
+   "olmo2-7b-instruct": {
+    "eval_gpu_h_if_competent": 0.47197866439819336,
+    "gate_gpu_h": 0.07474551022052765
+   },
+   "qwen3-8b": {
+    "eval_gpu_h_if_competent": 0.4282926718393962,
+    "gate_gpu_h": 0.06840964443153805
+   },
+   "qwen3.5-9b": {
+    "eval_gpu_h_if_competent": 1.7897909084955852,
+    "gate_gpu_h": 0.2715301750765906
+   }
+  }
+ }
+}

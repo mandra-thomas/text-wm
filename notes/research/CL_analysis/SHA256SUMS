@@ -1,0 +1,9 @@
+03f815b56ea25d8cc3cb2c03f8403d82a05f3ee454703654375888190701398c  ./ARCHIVE_MANIFEST.sha256
+862ed962cdcbf245bc39d462debbda74f9ed7178fc2cd492db7c17a39acc0163  ./gates/llama3.1-8b.json
+6eda260cfe93264db5a2d961e366fc95e21bcbeeb903e17fb94cffb43f1b4682  ./gates/mistral-7b-v0.3.json
+d439828e3ff68ae19c21c325792d383ea495d1e02bc79013197ae4ab07faf3c5  ./gates/olmo2-7b-instruct.json
+4f60716d8795de4b60e17eb43b40db3112b478188c9836f3568dfdbd401af022  ./gates/qwen3-8b.json
+f27482d4798b55ce35f79029ddd2ca25c6d081fb5a37de7a818861a24d1a93f5  ./gates/qwen3.5-9b.json
+0685892ccd0ff81cebf247c8760b4e9c73eace5cd3b3ff496152212bb638527f  ./metrics.json
+52dfa69db21e3e53234ffdefdc8dcb5b54ce4a539bf6ad8cdca7e7de68b87853  ./report.md
+6ec922ecd1ebec1eef47c4c108628978a2a97fc33e7fc97d6be422be6cf63bfb  ./smoke_readout.json

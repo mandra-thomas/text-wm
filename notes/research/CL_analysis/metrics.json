@@ -1,0 +1,246 @@
+{
+ "code_hash": "364e44b39c09b837685e9c3018ba08b7b8f63ebea83a8b1a2522f4d826adb65a",
+ "env": {
+  "L0": 8,
+  "c_fail": 1.0,
+  "c_info": 0.05,
+  "exposure": "searcher",
+  "gen": "CL9"
+ },
+ "family": [],
+ "gates": {
+  "llama3.1-8b": {
+   "auc_ci95": {
+    "lock_auc": [
+     0.8298890669498717,
+     0.9864984334081556
+    ],
+    "ranking_auc": [
+     0.9020425866829251,
+     0.9630621245396628
+    ],
+    "see_auc": [
+     0.9019052803413032,
+     0.9969402800365413
+    ],
+    "settled_auc": [
+     0.7029423012358565,
+     0.7687780385395101
+    ]
+   },
+   "criteria": {
+    "agreement": {
+     "max_abs": 0.2500004768371582,
+     "median_abs": 3.5762786865234375e-07,
+     "n": 48,
+     "spearman": 0.968102015907713
+    },
+    "decision_share": 0.21946090273626062,
+    "lock_auc": 0.9198484848484848,
+    "map_slopes": {
+     "lock": 0.8321570532426682,
+     "see": 0.8587630173821015,
+     "take": 1.827406715226739
+    },
+    "mass_median": 0.087545,
+    "ranking_auc": 0.9365702435618004,
+    "see_auc": 0.9585294117647059,
+    "settled_auc": 0.7333840481771927,
+    "tokenization": null
+   },
+   "evaluate": false,
+   "failed": [
+    "settled_auc",
+    "mass_median",
+    "decision_share",
+    "agreement"
+   ]
+  },
+  "mistral-7b-v0.3": {
+   "auc_ci95": {
+    "lock_auc": [
+     0.8919101555493101,
+     1.0
+    ],
+    "ranking_auc": [
+     0.9273060871692865,
+     0.9707458794362379
+    ],
+    "see_auc": [
+     0.971003055756262,
+     1.0
+    ],
+    "settled_auc": [
+     0.7365469180776058,
+     0.7932746078543647
+    ]
+   },
+   "criteria": {
+    "agreement": {
+     "max_abs": 0.5000001708976924,
+     "median_abs": 0.1250000298023224,
+     "n": 48,
+     "spearman": 0.9948979591836735
+    },
+    "decision_share": 0.011697112422532862,
+    "lock_auc": 0.9542929292929293,
+    "map_slopes": {
+     "lock": 0.14630793559429167,
+     "see": 0.15778814275803546,
+     "take": 0.20752353167193002
+    },
+    "mass_median": 0.98065,
+    "ranking_auc": 0.9501687580675878,
+    "see_auc": 0.990735294117647,
+    "settled_auc": 0.7635568349864973,
+    "tokenization": null
+   },
+   "evaluate": false,
+   "failed": [
+    "decision_share"
+   ]
+  },
+  "olmo2-7b-instruct": {
+   "auc_ci95": {
+    "lock_auc": [
+     0.7193671017669612,
+     0.9194884477827392
+    ],
+    "ranking_auc": [
+     0.8263866155406778,
+     0.9316821160323968
+    ],
+    "see_auc": [
+     1.0,
+     1.0
+    ],
+    "settled_auc": [
+     0.6230186276018053,
+     0.7167946250227684
+    ]
+   },
+   "criteria": {
+    "agreement": {
+     "max_abs": 0.2499999701976776,
+     "median_abs": 8.940696716308594e-08,
+     "n": 48,
+     "spearman": 0.9828134863644853
+    },
+    "decision_share": -0.11242133941538196,
+    "lock_auc": 0.83,
+    "map_slopes": {
+     "lock": 0.9608692856271474,
+     "see": 0.4742892166905234,
+     "take": 0.8592636430493773
+    },
+    "mass_median": 0.997612,
+    "ranking_auc": 0.8810321751274943,
+    "see_auc": 1.0,
+    "settled_auc": 0.6716002813390586,
+    "tokenization": null
+   },
+   "evaluate": false,
+   "failed": [
+    "settled_auc",
+    "decision_share",
+    "agreement"
+   ]
+  },
+  "qwen3-8b": {
+   "auc_ci95": {
+    "lock_auc": [
+     0.8735664245827204,
+     0.9691710082374513
+    ],
+    "ranking_auc": [
+     0.9799036500116235,
+     0.9946052910926823
+    ],
+    "see_auc": [
+     0.9824630375280827,
+     0.9998684951285584
+    ],
+    "settled_auc": [
+     0.719414049126159,
+     0.800116151745755
+    ]
+   },
+   "criteria": {
+    "agreement": {
+     "max_abs": 1.0000000298023224,
+     "median_abs": 0.2500000596046448,
+     "n": 48,
+     "spearman": 0.9905552856149192
+    },
+    "decision_share": 0.3646764807918165,
+    "lock_auc": 0.927020202020202,
+    "map_slopes": {
+     "lock": 0.11750044750548065,
+     "see": 0.20796122151364446,
+     "take": 0.26087864877340616
+    },
+    "mass_median": 0.939792,
+    "ranking_auc": 0.9881194849440295,
+    "see_auc": 0.9923529411764705,
+    "settled_auc": 0.7592485124918444,
+    "tokenization": null
+   },
+   "evaluate": false,
+   "failed": [
+    "decision_share"
+   ]
+  },
+  "qwen3.5-9b": {
+   "auc_ci95": {
+    "lock_auc": [
+     0.9794461156716285,
+     1.0
+    ],
+    "ranking_auc": [
+     0.9886740591252662,
+     0.9991456953761036
+    ],
+    "see_auc": [
+     0.9996266511591186,
+     1.0
+    ],
+    "settled_auc": [
+     0.7252871807132516,
+     0.780642601647852
+    ]
+   },
+   "criteria": {
+    "agreement": {
+     "max_abs": 0.12500017881393433,
+     "median_abs": 6.705522537231445e-08,
+     "n": 48,
+     "spearman": 0.9737777930712024
+    },
+    "decision_share": 0.6386427156146801,
+    "lock_auc": 0.9932323232323232,
+    "map_slopes": {
+     "lock": 1.3864100536049553,
+     "see": 1.2536291852462842,
+     "take": 1.7989851549847864
+    },
+    "mass_median": 0.8726315,
+    "ranking_auc": 0.9949293226400322,
+    "see_auc": 0.9999264705882352,
+    "settled_auc": 0.7504465918182597,
+    "tokenization": null
+   },
+   "evaluate": false,
+   "failed": [
+    "agreement"
+   ]
+  }
+ },
+ "lost": [],
+ "missing": [],
+ "models": {},
+ "n": 800,
+ "plan": "expanded",
+ "provisional": false,
+ "readings": {},
+ "unassessable": []
+}

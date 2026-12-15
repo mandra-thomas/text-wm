@@ -1,0 +1,132 @@
+{
+ "auc_ci95": {
+  "lock_auc": [
+   0.7193671017669612,
+   0.9194884477827392
+  ],
+  "ranking_auc": [
+   0.8263866155406778,
+   0.9316821160323968
+  ],
+  "see_auc": [
+   1.0,
+   1.0
+  ],
+  "settled_auc": [
+   0.6230186276018053,
+   0.7167946250227684
+  ]
+ },
+ "code_hash": "364e44b39c09b837685e9c3018ba08b7b8f63ebea83a8b1a2522f4d826adb65a",
+ "commit": "ca77ac71c556795b0488891e1f52a56e48ce9dcd",
+ "criteria": {
+  "agreement": {
+   "pass": false,
+   "value": {
+    "max_abs": 0.2499999701976776,
+    "median_abs": 8.940696716308594e-08,
+    "n": 48,
+    "spearman": 0.9828134863644853
+   }
+  },
+  "decision_share": {
+   "pass": false,
+   "threshold": 0.5,
+   "v_blind": -0.0066263956405763795,
+   "v_neutral_lm": -0.038529304669964654,
+   "v_oracle": 0.277153438288561,
+   "value": -0.11242133941538196
+  },
+  "lock_auc": {
+   "ci95": [
+    0.7193671017669612,
+    0.9194884477827392
+   ],
+   "n_neg": 330,
+   "n_pos": 30,
+   "pass": true,
+   "threshold": 0.75,
+   "value": 0.83
+  },
+  "map_slopes": {
+   "pass": true,
+   "value": {
+    "lock": 0.9608692856271474,
+    "see": 0.4742892166905234,
+    "take": 0.8592636430493773
+   }
+  },
+  "mass_median": {
+   "pass": true,
+   "threshold": 0.5,
+   "value": 0.997612
+  },
+  "ranking_auc": {
+   "ci95": [
+    0.8263866155406778,
+    0.9316821160323968
+   ],
+   "n_neg": 1256,
+   "n_pos": 301,
+   "pass": true,
+   "threshold": 0.75,
+   "value": 0.8810321751274943
+  },
+  "see_auc": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "n_neg": 340,
+   "n_pos": 20,
+   "pass": true,
+   "threshold": 0.75,
+   "value": 1.0
+  },
+  "settled_auc": {
+   "ci95": [
+    0.6230186276018053,
+    0.7167946250227684
+   ],
+   "n_neg": 3028,
+   "n_pos": 1557,
+   "pass": false,
+   "threshold": 0.75,
+   "value": 0.6716002813390586
+  },
+  "tokenization": {
+   "pass": true
+  }
+ },
+ "evaluate": false,
+ "exec_tag": "research-CL-smoke-2026-12-15",
+ "failed": [
+  "settled_auc",
+  "decision_share",
+  "agreement"
+ ],
+ "maps": {
+  "lock": {
+   "a": -2.150140544692771,
+   "b": 0.9608692856271474,
+   "loss": 0.44556417098365336,
+   "n": 360
+  },
+  "see": {
+   "a": -0.7560678533749614,
+   "b": 0.4742892166905234,
+   "loss": 0.27461021075869624,
+   "n": 360
+  },
+  "take": {
+   "a": -2.085618856022767,
+   "b": 0.8592636430493773,
+   "loss": 0.2860823639838503,
+   "n": 4484
+  }
+ },
+ "mock": false,
+ "model": "olmo2-7b-instruct",
+ "n_fit": 60,
+ "n_heldout": 60
+}
