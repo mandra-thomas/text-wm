@@ -153,9 +153,11 @@ def parse(text: str) -> dict:
         if c["kind"] == "pickup":  # a carried line after a pick-up must name exactly the picked object
             for cm in _CARRY_ANY.finditer(tail):
                 said = re.sub(r"^(?:a|an|the)\s+", "", cm.group(1).strip().lower())
+                said = re.sub(r"\s+(?:in\s+your\s+hands?|with\s+you)$", "", said)  # confirming review 4
                 bad = bad or said != c["picked"]
         if bad:
-            c.update({"kind": "other", "picked": None, "dropped": None, "carrying": None, "hedged": True})
+            c.update({"kind": "other", "picked": None, "dropped": None, "carrying": None, "hedged": True,
+                      "extra_text": False})  # extra_text is defined for noop/pickup/drop only (confirming review 1)
             return c
     if c["kind"] == "other" and _VIEW.match(t):
         c["kind"] = "view"

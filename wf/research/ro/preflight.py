@@ -26,24 +26,32 @@ def _git(*a: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
 
 
-def check(gate_path: str, cert_path: str | None = None, frozen_only: bool = True) -> dict:
+def check(gate_path: str, cert_path: str | None = None, frozen_only: bool = True, plan: str | None = None) -> dict:
+    g = json.loads(Path(gate_path).read_text())
+    if g.get("pass") is not True:
+        raise SystemExit(f"{gate_path}: the smoke gate did not pass: refused")
+    if any((v or {}).get("synthetic") for v in (g.get("per_model") or {}).values()):
+        raise SystemExit(f"{gate_path}: a synthetic (mock) smoke cannot open a main run: refused")
+    if plan is not None:
+        from wf.research.ro import config as C
+
+        missing = [m for m in C.PLANS[plan]["models"] if m not in (g.get("models") or [])]
+        if missing:
+            raise SystemExit(f"{gate_path}: the smoke did not cover {missing} of plan {plan}: refused")
+    commit = g.get("commit")
+    if not commit or g.get("commits_differ"):
+        raise SystemExit(f"{gate_path}: the gate does not record one code commit: refused")
     tag = _git("describe", "--exact-match", "--tags", "HEAD").stdout.strip()
     pat = "research-RO-design-frozen-" if frozen_only else "research-RO-"
     if not tag.startswith(pat):
         raise SystemExit(f"HEAD is not at a {pat}* tag (found {tag or 'none'}): refused")
     if _git("status", "--porcelain").stdout.strip():
         raise SystemExit("dirty checkout (untracked files included): refused")
-    g = json.loads(Path(gate_path).read_text())
-    if g.get("pass") is not True:
-        raise SystemExit(f"{gate_path}: the smoke gate did not pass: refused")
-    commit = g.get("commit")
-    if not commit or g.get("commits_differ"):
-        raise SystemExit(f"{gate_path}: the gate does not record one code commit: refused")
     head = _git("rev-parse", "HEAD").stdout.strip()
     if _git("merge-base", "--is-ancestor", commit, head).returncode != 0:
         raise SystemExit(f"smoke commit {commit[:12]} is not an ancestor of HEAD {head[:12]} (or is missing from a "
                          f"shallow clone): refused")
-    changed = [f for f in _git("diff", "--name-only", commit, head).stdout.split() if f]
+    changed = [f for f in _git("diff", "--no-renames", "--name-only", commit, head).stdout.split() if f]
     code = [f for f in changed if not f.startswith("notes/")]
     if code:
         raise SystemExit(f"files outside notes/ changed since the smoke commit ({code[:5]}): a new smoke is needed")
@@ -57,8 +65,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="wf.research.ro.preflight")
     ap.add_argument("--gate", required=True)
     ap.add_argument("--cert", default=None)
+    ap.add_argument("--plan", default=None, help="also require the gate to cover this plan's models")
     a = ap.parse_args(argv)
-    r = check(a.gate, a.cert)
+    r = check(a.gate, a.cert, plan=a.plan)
     print("preflight ok", json.dumps(r, sort_keys=True))
     return 0
 

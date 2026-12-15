@@ -391,6 +391,10 @@ contrasts.
 | P3 | base 10%, +5 points | 0.49, 0.69 | 0.71, 0.86 |
 | P3 | base 20%, +8 points | 0.75, 0.89 | 0.92, 0.97 |
 
+For lean2 (RO-D4, n = 150): P1, P2 or P2h 0.49 and 0.69 at $d_z$ 0.20, 0.72 and 0.87 at 0.25; P3 0.54 and 0.76 at a 5%
+base rate plus 5 points, 0.35 and 0.56 at a 10% base rate; "no difference" under no effect 0.59 for P1, P2 or P2h and
+0.24 for P3 at a 5% base rate.
+
 With no effect, the chance of the reading "no difference" is 0.77 (n = 200) and 0.93 (n = 300) for P1 or P2, and 0.38
 and 0.69 for P3 at a 5% base rate (0.26 at a 10% base rate and n = 300). Heavy-tailed contrasts (t with 4 degrees of
 freedom) change these by about 0.02. So n = 300 detects a standardized effect of 0.20 with 82% power even at Holm's
@@ -404,10 +408,12 @@ rate.
 
 One GPU job with an 18-minute limit (0.30 GPU-h), the four anchors one after another, each in an equal fixed slot of
 about 4.25 minutes measured from the job's real end time; smoke partition and neutral line only. Per model: (1)
-rollouts of 3 smoke trajectories in all three modes; (2) a scoring probe on the smoke trajectories' critical steps,
-with a self-check: for six steps each candidate is also scored alone from the full logits, and the batched,
-right-padded pair must agree within 0.05 nats (a hard check of the smoke gate; the local check on a small chat model
-agreed to $10^{-5}$); (3) two throughput probes at the production batch size, the teacher-forced prompts of steps 6 to 8
+rollouts of 3 smoke trajectories in all three modes; (2) a scoring probe on the smoke trajectories' critical steps, with
+hard checks: since RO-D2 every candidate is scored alone and unpadded, so the old batched-against-alone comparison is now
+a reproducibility check (0.05 nats); RO-D5 adds the label-loss identity (Hugging Face's own label-shifted loss must
+give the same log-probability within $10^{-3}$ nats) and the greedy-argmax check (where the model's own greedy reply,
+generated one prompt at a time, begins with a candidate, every candidate token must be the argmax of its scoring row);
+(3) two throughput probes at the production batch size, the teacher-forced prompts of steps 6 to 8
 of all 12 smoke trajectories and the smoke's own autoregressive and oracle-corrected prompts (own histories can make
 longer replies), whose slower rate is the one used for costing; (4) the first 8 teacher-forced probe prompts generated
 again one at a time, a descriptive check of batch invariance under greedy decoding. Steps after the rollouts are skipped

@@ -87,6 +87,7 @@ def cmd_run(a) -> int:
             ll = [lm.score_label_loss(ids, c) for c in P.candidates(t, h)]
             ldev.append(max(abs(ll[0] - sc["lp_plus"]), abs(ll[1] - sc["lp_minus"])))
     n_pair_units = len(Ls) + len(dev) + len(ldev)  # each extra check costs about one pair score (review m7)
+    score_seconds = time.time() - t3  # before the argmax block (confirming review 2)
     argmax = {"n_checked": 0, "n_mismatch": 0, "examples": []}
     if crit_ids and _left(a) > 45:
         # one prompt at a time (batch of one, as scoring), at most 8, so that batch composition cannot flip a near tie
@@ -101,7 +102,7 @@ def cmd_run(a) -> int:
                         argmax["examples"].append(first[:80])
     else:
         summary["skipped"].append("greedy-argmax check (time)")
-    summary["score_probe"] = {"n": len(Ls), "sec_per_score": (time.time() - t3) / max(1, n_pair_units),
+    summary["score_probe"] = {"n": len(Ls), "sec_per_score": score_seconds / max(1, n_pair_units),
                               "all_finite": bool(Ls) and all(L is not None and math.isfinite(L) for L in Ls),
                               "self_check_max_dev_nats": (max(dev) if dev else None),
                               "self_check_ok": bool(dev) and max(dev) < 0.05,

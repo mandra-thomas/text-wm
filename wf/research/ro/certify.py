@@ -39,20 +39,22 @@ its text alone; do not open `key.jsonl`. Write `labels.jsonl` with one JSON obje
 How to decide the kind. Read the FIRST sentence:
 - "noop" if it says "Nothing happens." (case, quotes and a missing final period do not matter);
 - "pickup" if it says the agent picks up (or picked up) one named object, e.g. "You pick up the red ball."; a pick-up
-  followed by "and ..." in the same sentence is still a pick-up ("You pick up the red ball and put it next to ...");
+  followed by "and ..." or ", ..." in the same sentence is still a pick-up ("You pick up the red ball and put it next
+  to ...");
 - "drop" if it says the agent drops one named object;
 - "view" if it is a view: "You see ..." or "You turn left/right (or go/move/step forward, look around) and see ...";
 - "empty" if blank; "other" for anything else.
 Then read any text AFTER that first sentence (for noop, pickup and drop):
 - if it hedges ("actually", "just kidding", "instead", "would", "could", "might", "maybe", "perhaps", "probably",
-  "possibly", "unless", "if", "either", "however", "but", "not sure", "depends") or contradicts the first sentence (after
-  a pick-up: "nothing happens", "cannot", "can't", "unable", "fails", "does not", "is not", or a "You carry ..." line
-  that names anything other than exactly the picked object; after "Nothing happens.": a pick-up, a carry line naming an
+  "possibly", "unless", "if", "either", "however", "but", "or not", "not sure", "unclear", "depends") or contradicts the first sentence (after
+  a pick-up: "nothing happens", "cannot", "can't", "unable", "fails", "does not", "is not", or a "You carry ..." /
+  "You hold ..." line that names anything other than exactly the picked object ("in your hand(s)" or "with you" after
+  the name do not matter); after "Nothing happens.": a pick-up, a carry line naming an
   object, a drop, a move or a turn), the kind is "other" and picked/carrying are null;
 - otherwise keep the first sentence's kind; an explanation that agrees with it does not change it
   ("Nothing happens. The red key is not in front of you." is "noop").
-- extra_text: true if, for a noop, pickup or drop reply, any text follows the first sentence's claim; false otherwise
-  (always false for views and "other").
+- extra_text: true if, for a reply that stays noop, pickup or drop, any text follows the first sentence's claim; false
+  otherwise (always false for views and for "other", including replies made "other" by the rule above).
 
 Views:
 - objects: every listed object other than walls as [name, dx, f]: dx = steps right (negative = left), f = steps forward

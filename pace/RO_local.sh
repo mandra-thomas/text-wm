@@ -32,7 +32,7 @@ case "${STAGE}" in
     # RO-D5 (review B1): a design-frozen tag only, a passed smoke gate for this code and a passed smoke certification
     [[ "${TAG}" =~ ^research-RO-design-frozen- ]] || { echo "main needs a research-RO-design-frozen- tag"; exit 1; }
     PLAN="${2:?plan}"
-    "${PY}" -m wf.research.ro.preflight --gate "${RO_SMOKE_GATE:?set RO_SMOKE_GATE to the smoke_gate.json of the smoke commit}"
+    "${PY}" -m wf.research.ro.preflight --plan "${PLAN}" --gate "${RO_SMOKE_GATE:?set RO_SMOKE_GATE to the smoke_gate.json of the smoke commit}"
     rc=0
     for m in $("${PY}" -c 'import sys; from wf.research.ro import config as C; print(" ".join(C.PLANS[sys.argv[1]]["models"]))' "${PLAN}"); do
       # every model reads the HF cache offline; stronger models' snapshots are fetched and verified beforehand with

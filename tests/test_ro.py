@@ -399,6 +399,11 @@ def test_hedged_and_contradicting_replies_are_not_definite_claims():
     assert PB.parse("Nothing happens. The red key is not in the cell directly in front of you.")["kind"] == "noop"
     assert PB.parse("You pick up the yellow box. You carry a yellow box.")["kind"] == "pickup"
     assert PB.parse("You see a red key -2 steps left.")["bad_items"] == 1
+    # confirming review of RO-D5: extra_text is false for "other"; an agreeing carry line keeps the pick-up
+    assert PB.parse("You pick up the red box. The observation text would be:")["extra_text"] is False
+    for t in ("You pick up the red ball. You now hold the red ball in your hand.",
+              "You pick up the red ball. You carry the red ball with you."):
+        assert PB.parse(t)["kind"] == "pickup", t
 
 
 def test_certification_instructions_and_strata_cover_lenient_forms(tmp_path):
@@ -415,9 +420,17 @@ def test_preflight_refuses_outside_a_frozen_tag(tmp_path):
     from wf.research.ro import preflight as PF
 
     g = tmp_path / "smoke_gate.json"
-    g.write_text(json.dumps({"pass": True, "commit": "0" * 40}))
-    with pytest.raises(SystemExit):
+    g.write_text(json.dumps({"pass": True, "commit": "0" * 40, "models": list(C.ANCHOR_MODELS)}))
+    with pytest.raises(SystemExit, match="tag"):
         PF.check(str(g))
+    g.write_text(json.dumps({"pass": True, "commit": "0" * 40, "models": ["qwen3-8b"]}))
+    with pytest.raises(SystemExit, match="did not cover"):
+        PF.check(str(g), plan="lean2")
+    g.write_text(json.dumps({"pass": True, "commit": "0" * 40, "models": list(C.ANCHOR_MODELS),
+                             "per_model": {"qwen3-8b": {"synthetic": True}}}))
+    with pytest.raises(SystemExit, match="synthetic"):
+        PF.check(str(g))
+    assert "--no-renames" in (ROOT / "wf" / "research" / "ro" / "preflight.py").read_text()
     s = (ROOT / "pace" / "RO_local.sh").read_text()
     assert "wf.research.ro.preflight" in s and '("2.14.1+cu126", "5.23.0")' in s
     assert "wf.research.ro.preflight" in (ROOT / "pace" / "RO_submit.sh").read_text()

@@ -197,3 +197,17 @@ trailing text) under each line, and hedged-reply rates by line and mode.
   loop.
 - **m7:** The smoke's per-score cost now counts each extra check as one pair unit.
 - **m8:** No change.
+
+**After the confirming review** (`review_RO_D5_confirming_2026-12-15.md`, saved verbatim, verdict: ready for a smoke
+at a new deviation tag once its issue 1 is fixed). The review raised four issues, all now fixed:
+1. A reply made "other" by the hedge rule now has `extra_text` false, matching the labelling instructions; a test checks
+   this.
+2. The smoke's per-score time is measured before the greedy-argmax block.
+3. The preflight now:
+   - compares files with `--no-renames`, so a code file moved under `notes/` is caught;
+   - refuses a synthetic (mock) smoke gate;
+   - with `--plan`, which both runners pass, refuses a gate that does not cover the plan's models.
+4. After a pick-up, a carried line that agrees ("You now hold the red ball in your hand.", "You carry the red ball
+   with you.") keeps the pick-up. The instructions now list "or not", "unclear" and the comma continuation.
+
+The design note's §8.4 now gives lean2's power, and §9.1 describes the current scoring checks.

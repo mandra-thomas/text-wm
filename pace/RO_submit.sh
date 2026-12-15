@@ -68,7 +68,7 @@ sub() {  # <stage> sbatch-args...: prints the job id and logs it
 smoke_gate() {  # the smoke gate to size jobs with: RO-D5 (review B1) requires it to pass the preflight for this checkout
   local g
   for g in ${RO_SMOKE_GATE:-$(ls -t "${RUNS}"/smoke/*/smoke_gate.json 2>/dev/null)}; do
-    if PYTHONPATH="${CODE}" "${PY}" -m wf.research.ro.preflight --gate "${g}" >/dev/null 2>&1; then echo "${g}"; return; fi
+    if PYTHONPATH="${CODE}" "${PY}" -m wf.research.ro.preflight ${PLAN:+--plan "${PLAN}"} --gate "${g}" >/dev/null 2>&1; then echo "${g}"; return; fi
   done
   echo ""
 }
