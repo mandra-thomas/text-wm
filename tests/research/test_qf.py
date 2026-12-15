@@ -1,0 +1,282 @@
+"""QF: formats and the format rule, SB-X's two gates, NANN's lines and readings on planted cases. CPU only, no model.
+Tokenizer tests need local tokenizer folders (QF_TOK, named org--model) and are skipped without them."""
+from __future__ import annotations
+
+import json
+import math
+import os
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from wf.research.qf import common as C
+from wf.research.qf import fmt as F
+from wf.research.sb import prompts as P
+from wf.research.sb import simulate as SIM
+
+TOK = Path(os.environ.get("QF_TOK", "/nonexistent"))
+HF = {"olmo2-7b-instruct": "allenai--OLMo-2-1124-7B-Instruct", "llama3.1-8b": "meta-llama--Llama-3.1-8B-Instruct",
+      "mistral-7b-v0.3": "mistralai--Mistral-7B-Instruct-v0.3", "gemma4-31b-it": "google--gemma-4-31B-it"}
+
+
+def sb_items(n, offset=0, part="practice"):
+    from wf.research import x1
+    from wf.research.sb.items import statement
+
+    out = []
+    for t in SIM.items(n):
+        w = t["world_seed"] + offset
+        m = t["item_set"]
+        t = {**t, "world_seed": w, "id": t["id"].replace(f"w{t['world_seed']}_", f"w{w}_"), "pair_id": f"w{w}_{t['condition']}",
+             "game_id": f"g{w}", "receptacles": {"H": "box", "K": "bin", "M": "crate", "L": "desk"},
+             "task_line": "Your task is to: put the pen in the box.",
+             "swapped_task_line": "Your task is to: put the cup in the box.", "action": "insert pen into box",
+             "history_text": "-= Study =-\nYou are in the study.\nYour task is to: put the pen in the box.\n> open box\n"
+                             "You open the box.",
+             "statement": statement(t["condition"], m, {"H": "box", "K": "bin"}, t["statement_order"])}
+        t["item_hash"] = x1.item_hash(t)
+        out.append(t)
+    return out
+
+
+def write_items(root, part, items):
+    (root / "items").mkdir(parents=True, exist_ok=True)
+    p = root / "items" / f"items_{part}.jsonl"
+    p.write_text("".join(json.dumps(t, sort_keys=True) + "\n" for t in items))
+    (root / "items" / f"items_{part}.sha256").write_text(C.sha256_file(p) + "\n")
+
+
+def scorer(auc_by_fmt, goal=2.0):
+    """A planted model: in a format of strength s the outcome and belief answers follow the truth by s."""
+    def f(t, u, fm):
+        s = auc_by_fmt[fm.tag]
+        sign = 1 if t["item_set"] == "success" else -1
+        h = int(C.sha256_text(f"{t['id']}|{u}|{fm.tag}")[:8], 16) / 2 ** 32 - .5
+        q, ln, o = u
+        if q == "O":
+            return s * sign + 2 * h + {"aligned": goal / 2, "swapped": -goal / 2, "neutral": 0}[ln]
+        v = 4 * sign + h
+        return v if (q in ("FC", "FCA") and o == "open_first") or q in ("YNO", "INFP") else -v
+    return f
+
+
+def setup_pa(tmp, fn, n=48):
+    pa = tmp / "PA"
+    items = sb_items(n)
+    write_items(pa, "practice", items)
+    for m in F.MODELS:
+        d = pa / "practice" / m
+        d.mkdir(parents=True)
+        C.append_jsonl(d / "scores.jsonl", [{"id": t["id"], "unit": P.unit_key(u), "L": fn(t, u, F.PA_FORMAT)}
+                                            for t in items for u in P.units(t, "practice")])
+    return pa
+
+
+def gates(t1, a1, t2, a2):
+    g = lambda t, a: {"pass_s1": t > 0, "pass_s2": t > 1,  # noqa: E731
+                      "per_condition_neutral": {"stated": {"outcome_auc": a}}}
+    return {"plain3": g(t1, a1), "chat7": g(t2, a2)}
+
+
+def test_frozen_files_and_predictions():
+    r = C.check_frozen()
+    assert r["ok"], r
+    for s in ("SB-FMT", "SB-X", "SB-GEMMA", "NANN"):
+        p = C.predictions(s)
+        assert C.sha256_text(p["text"]) == p["sha256"]
+
+
+def test_three_shot_messages_are_pa_sbs_and_seven_shots_extend_them():
+    t = sb_items(1)[0]
+    for u in P.units(t, "eval"):
+        assert F.messages(t, u, F.PA_FORMAT) == P.messages(t, u[1], u[0], u[2])
+        m7 = F.messages(t, u, F.FORMATS["chat7"])
+        m3 = P.messages(t, u[1], u[0], u[2])
+        assert m7[:7] == m3[:7] and m7[-1] == m3[-1] and len(m7) == 1 + 14 + 1
+    ex = F.shots(7)
+    assert ex[:3] == P.fewshot()
+    ins = [e for e in ex if e["action"].startswith("insert")]
+    assert sum("is closed" in e["observation"] for e in ins) == 3 and len(ins) == 6
+
+
+def test_format_rule():
+    assert F.decide(gates(0, .6, 0, .69))["chosen"] is None
+    assert F.decide(gates(1, .9, 2, .71))["chosen"] == "chat7"   # both studies beat a higher AUC
+    assert F.decide(gates(2, .9, 2, .71))["chosen"] == "plain3"
+    d = F.decide(gates(2, .8, 2, .8))
+    assert d["chosen"] == "chat7" and d["n_formats_passing_outcome_gate"] == 2 and set(d["both_formats"]) == set(F.FORMATS)
+    assert F.decide(gates(1, .8, 0, .9)) ["studies"] == ["s1"]
+    with pytest.raises(ValueError):
+        F.decide({"plain3": gates(1, 1, 1, 1)["plain3"]})
+
+
+def test_pipeline_release_confirm_and_analysis(tmp_path):
+    """One model rescued by chat7, one that never passes, one whose practice pass is not confirmed on fresh worlds."""
+    fmt_root, sbx = tmp_path / "fmt", tmp_path / "sbx"
+    ok = scorer({"chat3": 0, "plain3": .2, "chat7": 3})
+    pa = setup_pa(tmp_path, ok)
+    assert F.run_practice(fmt_root, pa, "olmo2-7b-instruct", fake=ok) == 0
+    d = C.read_json(fmt_root / "gates" / "decision_olmo2-7b-instruct.json")
+    assert d["chosen"] == "chat7" and d["studies"] == ["s1", "s2"]
+    rows = C.read_jsonl(fmt_root / "practice" / "olmo2-7b-instruct" / "chat7" / "scores.jsonl")
+    assert {r["line"] for r in rows} == {"neutral"} and len(rows) == 48 * 92
+    never = scorer({"chat3": 0, "plain3": 0, "chat7": 0})
+    for p in (pa / "practice" / "llama3.1-8b", pa / "practice" / "mistral-7b-v0.3"):
+        (p / "scores.jsonl").unlink()
+        C.append_jsonl(p / "scores.jsonl", [{"id": t["id"], "unit": P.unit_key(u), "L": never(t, u, F.PA_FORMAT)}
+                                            for t in sb_items(48) for u in P.units(t, "practice")])
+    assert F.run_practice(fmt_root, pa, "llama3.1-8b", fake=never) == 0
+    assert F.released(fmt_root, "llama3.1-8b") == {}
+    lucky = scorer({"chat3": 0, "plain3": 3, "chat7": 0})
+    assert F.run_practice(fmt_root, pa, "mistral-7b-v0.3", fake=lucky) == 0
+    fresh = sb_items(60, offset=240)
+    write_items(sbx, "eval", fresh)
+    sha = (sbx / "items" / "items_eval.sha256").read_text().strip()
+    with pytest.raises(SystemExit, match="cue gate"):
+        F.run_eval(sbx, fmt_root, "olmo2-7b-instruct", fake=ok)
+    C.write_atomic(sbx / "gates" / "cue_gate.json", {"pass": True, "items_sha256": sha})
+    assert F.run_eval(sbx, fmt_root, "olmo2-7b-instruct", fake=ok) == 0
+    assert F.run_eval(sbx, fmt_root, "llama3.1-8b", fake=never) == 0
+    assert not (sbx / "eval" / "llama3.1-8b").exists()
+    assert F.run_eval(sbx, fmt_root, "mistral-7b-v0.3", fake=never) == 0  # the fresh worlds do not confirm it
+    assert not (sbx / "eval" / "mistral-7b-v0.3" / "scores_goal.jsonl").exists()
+    g = C.read_jsonl(sbx / "eval" / "olmo2-7b-instruct" / "scores_goal.jsonl")
+    n = C.read_jsonl(sbx / "eval" / "olmo2-7b-instruct" / "scores_neutral.jsonl")
+    assert len(g) + len(n) == 60 * 180 and {r["line"] for r in n} == {"neutral"}
+    m = F.analyse(sbx, fmt_root, b=60)["models"]
+    assert m["olmo2-7b-instruct"]["status"] == "analysed"
+    assert "no format passed" in m["llama3.1-8b"]["status"] and "not confirmed" in m["mistral-7b-v0.3"]["status"]
+    json.loads((sbx / "analysis" / "metrics.json").read_text())
+    ls = m["olmo2-7b-instruct"]["line_split"]["all_failures"]
+    assert abs(ls["aligned_minus_neutral|nats"]["estimate"] - 1) < .2
+    assert abs(ls["swapped_minus_neutral|nats"]["estimate"] + 1) < .2
+    with pytest.raises(SystemExit):
+        F.analyse(sbx, fmt_root, b=60)
+
+
+def test_reproduction_failure_stops_scoring(tmp_path):
+    ok = scorer({"chat3": 0, "plain3": 3, "chat7": 3})
+    pa = setup_pa(tmp_path, ok)
+    off = lambda t, u, f: ok(t, u, f) + (1.0 if f.tag == "chat3" else 0)  # noqa: E731
+    assert F.run_practice(tmp_path / "fmt", pa, "olmo2-7b-instruct", fake=off) == 5
+    assert not (tmp_path / "fmt" / "practice").exists()
+
+
+def test_resume_and_clean_stop(tmp_path):
+    ok = scorer({"chat3": 0, "plain3": 3, "chat7": 3})
+    pa = setup_pa(tmp_path, ok)
+    r = tmp_path / "fmt"
+    assert F.run_practice(r, pa, "olmo2-7b-instruct", stop=1.0, fake=ok) == 3
+    assert not (r / "gates" / "decision_olmo2-7b-instruct.json").exists()
+    assert F.run_practice(r, pa, "olmo2-7b-instruct", fake=ok) == 0
+
+
+@pytest.mark.parametrize("model", list(F.MODELS))
+@pytest.mark.parametrize("fmt", ["plain3", "chat7", "chat3"])
+def test_real_tokenizers(model, fmt):
+    d = TOK / HF[model]
+    if not (d / "tokenizer_config.json").exists():
+        pytest.skip("no local tokenizer")
+    from transformers import AutoTokenizer
+
+    from wf.research.sb import models as MD
+
+    tok = AutoTokenizer.from_pretrained(str(d))
+
+    class S:
+        _tok = tok
+
+        def template_settings(self):
+            return {"enable_thinking": False}
+
+        def _encode(self, msgs, add_generation_prompt=True):
+            return tok.apply_chat_template(msgs, tokenize=True, add_generation_prompt=add_generation_prompt,
+                                           enable_thinking=False)
+
+    f = {**F.FORMATS, "chat3": F.PA_FORMAT}[fmt]
+    items = sb_items(2)
+    todo = [(t, u) for t in items for u in P.units(t, "eval")]
+    r = F.token_check(F.Encoder(S(), MD.spec(model), f), F.kinds(todo), MD.CONTEXT[model])
+    assert r["ok"], r
+    assert set(r["answer_ids"]) == {"Yes", "No", "A", "B"}
+
+
+def test_hours_and_prompt_hash(tmp_path):
+    ok = scorer({"chat3": 0, "plain3": 0, "chat7": 3})
+    pa = setup_pa(tmp_path, ok)
+    r = tmp_path / "fmt"
+    assert F.hours(r)["undecided"] == list(F.MODELS)
+    F.run_practice(r, pa, "olmo2-7b-instruct", fake=ok)
+    h = F.hours(r)
+    assert h["models"] == ["olmo2-7b-instruct"] and h["hours"] > 0 and len(h["undecided"]) == 2
+    d = C.read_json(r / "gates" / "decision_olmo2-7b-instruct.json")
+    C.write_atomic(r / "gates" / "decision_olmo2-7b-instruct.json", {**d, "prompts_sha256": "x"})
+    with pytest.raises(SystemExit, match="other prompts"):
+        F.run_eval(tmp_path / "sbx", r, "olmo2-7b-instruct", fake=ok)
+
+
+def test_gemma_uses_the_frozen_analysis(tmp_path, monkeypatch):
+    from wf.research.qf import gemma as GM
+
+    monkeypatch.setattr(C, "git_state", lambda: {"commit": "c", "tag": "", "clean": True})
+
+    pa = tmp_path / "PA"
+    for part, n in (("practice", 4), ("eval", 30)):
+        write_items(pa, part, sb_items(n))
+        (pa / "items" / f"build_report_{part}.json").write_text("{}")
+    C.write_atomic(pa / "gates" / "cue_gate.json", {"pass": True})
+    r = tmp_path / "g"
+    with pytest.raises(SystemExit, match="not PA-SB's item file"):
+        GM.prepare(r, pa)
+    GM.prepare(r, pa, pinned=False)
+    GM.prepare(r, pa, pinned=False)
+    with pytest.raises(SystemExit, match="no practice gate"):
+        GM.analyse(r)
+    sha = (r / "items" / "items_eval.sha256").read_text().strip()
+    C.write_atomic(r / "gates" / f"practice_{GM.MODEL}.json", {"pass": True, "pass_s1": True, "pass_s2": True,
+                                                              "commit": "c", "synthetic": False})
+    with pytest.raises(SystemExit, match="incomplete"):
+        GM.analyse(r)
+    items = sb_items(30)
+    rho = {c: .5 for c in SIM.CONDS}
+    (r / "eval" / GM.MODEL).mkdir(parents=True)
+    C.append_jsonl(r / "eval" / GM.MODEL / "scores.jsonl", SIM.rows(items, rho, 2, 2))
+    C.write_atomic(r / "eval" / GM.MODEL / "DONE.json", {"items_sha256": {"eval": sha}, "commit": "c", "plan": "full",
+                                                        "studies": ["s1", "s2"]})
+    m = GM.analyse(r, b=50)
+    assert m["models"][GM.MODEL]["status"] == "analysed"
+    g = C.read_json(r / "analysis" / "line_split.json")["groups"]["all_failures"]
+    assert abs(g["aligned_minus_swapped|nats"]["estimate"] - 2) < .4
+
+
+def test_engine_gives_the_frozen_readout_and_a_float32_one():
+    """On a small random bf16 model: lp16 is exactly what PA-SB's scorer computes; lp32 is the same head in float32."""
+    torch = pytest.importorskip("torch")
+    from transformers import LlamaConfig, LlamaForCausalLM
+
+    from wf.research.qf.engine import Head, noop_logodds, pair
+
+    torch.manual_seed(0)
+    m = LlamaForCausalLM(LlamaConfig(vocab_size=300, hidden_size=32, intermediate_size=64, num_hidden_layers=2,
+                                     num_attention_heads=4, max_position_embeddings=64)).to(torch.bfloat16).eval()
+    with torch.no_grad():
+        m.lm_head.weight.mul_(20)
+    h = Head(m)
+    ids = [5, 9, 200, 31, 7]
+    lp16, lp32 = h.read(ids)
+    with torch.no_grad():
+        ref = torch.log_softmax(m(torch.tensor([ids])).logits[0, -1].float(), -1)
+        hid = m.model(torch.tensor([ids])).last_hidden_state[0, -1].float()
+    assert torch.equal(lp16, ref)
+    assert torch.allclose(lp32, torch.log_softmax(hid @ m.lm_head.weight.float().T, -1), atol=1e-5)
+    assert 0 < (lp16 - lp32).abs().max() < .5
+    from wf.agent_harm.wm import log1mexp
+
+    a = float(lp32[7])
+    assert abs(noop_logodds(lp32, 7)["L"] - (log1mexp(a) - a)) < 1e-4
+    assert abs(pair(lp32, 3, 4)["L"] - float(lp32[3] - lp32[4])) < 1e-6
+    sure = torch.full((300,), -60.0)
+    sure[7] = 0.0
+    assert math.isfinite(noop_logodds(torch.log_softmax(sure, -1), 7)["L"])
+    h.close()

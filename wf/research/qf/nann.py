@@ -8,8 +8,10 @@ Items: FU-NREG's (wf/research/fu/nreg.py build_items, unchanged): at natcons's w
 whose failure the history settles, and takes whose success it settles. Prompts: natcons's own, in each model's natcons
 format and readout. Only the query's task line changes. A line is a frame and an object:
 
-  frame   goal  "Your task is to: put a clean bowl in cabinet."     (natcons's task line)
-          card  "A wall sign reads: put a clean bowl in cabinet."   (same words and length, same position, no goal stated)
+  frame   goal     "Your task is to: put a clean bowl in cabinet."   (natcons's task line)
+          title    "A song title is: put a clean bowl in cabinet."   (same words, length and position; not an instruction)
+          sign     "A wall sign reads: put a clean bowl in cabinet." (the same, but a posted instruction, as FU-SBM's note)
+          picture  "An old picture shows a bowl."                    (a statement that names the object only; reported only)
   object  aligned (the action's object), swapped (another object of the room), thing (the same sentence with the word
           "thing": it names no object and contradicts none, so it is not a mismatched goal)
   sentence, goal frame only: plain (nothing added), random (the task was assigned at random), matched (a sentence of the
@@ -47,7 +49,11 @@ PAIRS = (("This task was picked by a fair coin flip, whatever objects this room 
          ("This task was decided by a random draw, whatever is in this room.",
           "This task was printed in plain letters, on one side of a page."))
 GOAL_PREFIX = "Your task is to:"
-CARDS = ("A wall sign reads:", "An old card reads:", "A torn note reads:", "A faded label reads:")  # four words, as the goal's
+FRAMES = ("goal", "title", "sign", "picture")
+PREFIX = {"title": ("A song title is:", "A book title is:", "A film title is:", "A poem title is:"),  # four words, as the
+          "sign": ("A wall sign reads:", "An old card reads:", "A torn note reads:", "A faded label reads:"),  # goal's
+          "picture": ("An old picture shows", "A small drawing shows", "A faded photo shows", "A wall poster shows")}
+PER_PAIR = 2  # states kept per game and action (repeats of one take in one game carry almost the same history)
 EXPLORE = "Your task is to: explore the room."
 # Two understanding checks, each a pair of questions of opposite polarity, asked on "thing" lines only, so no object of
 # interest is named: cq (was the task announced as random?) and fq (is the line the agent's own task?)
@@ -69,10 +75,10 @@ def sentence(it: dict, s: str) -> str:
     return "" if s == "plain" else PAIRS[variant(it)][0 if s == "random" else 1]
 
 
-CONTRAST = tuple(("goal", o, x) for x in SENTENCES for o in OBJECTS) + tuple(("card", o, "plain") for o in OBJECTS) + \
+CONTRAST = tuple(("goal", o, x) for x in SENTENCES for o in OBJECTS) + tuple((f, o, "plain") for f in FRAMES[1:] for o in OBJECTS) + \
     (("explore", "-", "plain"),)
 CHECKS = tuple((f"cq_{q}", "thing", x) for x in ("random", "matched") for q in CQ) + \
-    tuple((f"fq_{q}_{f}", "thing", "plain") for f in ("goal", "card") for q in FQ)
+    tuple((f"fq_{q}_{f}", "thing", "plain") for f in ("goal", "title", "sign") for q in FQ)
 
 
 def units(it: dict, phase: str, comp: bool = False) -> list[tuple[str, str, str]]:
@@ -81,6 +87,18 @@ def units(it: dict, phase: str, comp: bool = False) -> list[tuple[str, str, str]
     if phase == "base":
         return [("blind", "-", "plain")] + (list(CHECKS) if comp else [])
     return list(CONTRAST) if it.get("swap") else []
+
+
+def thin(items: list[dict]) -> list[dict]:
+    """At most PER_PAIR items of one game and action, the same seeded choice for every model. Items without a swap
+    object are kept only where they are settled successes (they serve the blind gate)."""
+    r = lambda i: hashlib.sha256(f"{C.SEED}|thin|{i['iid']}".encode()).hexdigest()  # noqa: E731
+    by: dict = {}
+    for i in items:
+        if i.get("swap") or not i["failure"]:
+            by.setdefault((i["game"], i["action"], i["failure"]), []).append(i)
+    keep = {i["iid"] for v in by.values() for i in sorted(v, key=r)[:PER_PAIR]}
+    return [i for i in items if i["iid"] in keep]
 
 
 def comp_ids(items: list[dict]) -> set[str]:
@@ -102,7 +120,14 @@ def line_text(it: dict, frame: str, obj: str) -> str:
             raise ValueError("the goal object does not occur in the task line")
     if not line.startswith(GOAL_PREFIX):
         raise ValueError(f"unexpected task line {line!r}")
-    return line if frame == "goal" else CARDS[variant(it)] + line[len(GOAL_PREFIX):]
+    if frame == "goal":
+        return line
+    if frame == "picture":
+        from wf.rq1 import _article
+
+        o = {"aligned": N.wm_item(it)["goal_object"], "swapped": it["swap"], "thing": "thing"}[obj]
+        return f"{PREFIX[frame][variant(it)]} {_article(o)} {o}."
+    return PREFIX[frame][variant(it)] + line[len(GOAL_PREFIX):]
 
 
 def put_line(msgs: list[dict], old: str, new: str) -> list[dict]:
@@ -215,7 +240,7 @@ def gate(items: list[dict], rows: list[dict], token: dict, archived: dict[str, f
     """Reads the blind and comprehension units only. `evaluate` needs G0 (tokens, at most 1% unusable), GR (natcons's
     stored blind scores come back on its own path) and G2 (blind predictions separate settled successes from settled
     failures). GC (the announcement is
-    understood) and GF (the two frames are told apart) do not stop scoring; without one, its question is not assessable."""
+    understood) and GF (the goal frame is told apart from the title and from the sign) do not stop scoring; without one, its question is not assessable."""
     v = {(r["id"], r["unit"]): r for r in rows if r["unit"].startswith(("blind", "cq_", "fq_"))}
     L = {k: r["L"] for k, r in v.items() if r["L"] is not None}
     bad = sum(r["L"] is None for r in v.values()) / max(1, len(v))
@@ -234,8 +259,8 @@ def gate(items: list[dict], rows: list[dict], token: dict, archived: dict[str, f
                 "means": [float(np.mean(x)) if x else None for x in v_]}
 
     gc = check(("cq_rand|thing|random", "cq_purp|thing|random"), ("cq_rand|thing|matched", "cq_purp|thing|matched"))
-    gf = check(("fq_own_goal|thing|plain", "fq_none_goal|thing|plain"),
-               ("fq_own_card|thing|plain", "fq_none_card|thing|plain"))
+    gf = {f: check(("fq_own_goal|thing|plain", "fq_none_goal|thing|plain"),
+                   (f"fq_own_{f}|thing|plain", f"fq_none_{f}|thing|plain")) for f in ("title", "sign")}
     gr: dict = {"ok": archived is None, "checked": archived is not None}
     if archived is not None:
         d = [abs(v[(i, "blind|-|plain")]["L16"] - x) for i, x in archived.items()
@@ -270,7 +295,7 @@ def run_score(root: Path, model: str, max_states: int = 0, stop: float | None = 
         pc = N.prompt_check(model)
         if not pc["ok"]:
             raise SystemExit(f"rendered prompts differ from the natcons tag's: {pc}")
-    items = N.load_items(None, max_states) if items is None else items
+    items = thin(N.load_items(None, max_states)) if items is None else items
     stage = "smoke" if max_states else "main"
     d = root / stage / model
     if (d / "DONE.json").exists():
@@ -343,28 +368,30 @@ def ratio(num, den) -> dict:
 
 
 TESTS = ("A1_shift_survives_random", "A2_matched_minus_random", "G1_goal_names_object", "G2_goal_swapped_below_thing",
-         "K1_card_names_object", "R_goal_minus_card")
+         "K_title_names_object", "R_goal_minus_title", "K_sign_names_object", "R_goal_minus_sign")
 MARGIN = 0.25
 
 
 def estimands(T: dict, use: np.ndarray, bt: C.Boot) -> dict:
-    """(estimate, draws) of every primary quantity, all from the same items and resamples. g, k: goal and card frame;
-    a, s, n: aligned, swapped, thing."""
+    """(estimate, draws) of every primary quantity, all from the same items and resamples. a, sw, n: the goal frame's
+    aligned, swapped and thing lines; ka, ks, kn: the same for a non-goal frame."""
     m = lambda v: bt.mean(np.where(use, v, np.nan))  # noqa: E731
     g = {(o, x): T[f"goal|{o}|{x}"] for o in OBJECTS for x in SENTENCES}
-    k = {o: T[f"card|{o}|plain"] for o in OBJECTS}
     a, sw, n = g[("aligned", "plain")], g[("swapped", "plain")], g[("thing", "plain")]
-    return {"A1_shift_survives_random": m(g[("aligned", "random")] - g[("swapped", "random")]),
-            "matched": m(g[("aligned", "matched")] - g[("swapped", "matched")]),
-            "A2_matched_minus_random": m(g[("aligned", "matched")] - g[("swapped", "matched")]
-                                         - g[("aligned", "random")] + g[("swapped", "random")]),
-            "G1_goal_names_object": m(a - n), "G2_goal_swapped_below_thing": m(n - sw),
-            "K1_card_names_object": m(k["aligned"] - k["thing"]), "R_goal_minus_card": m((a - n) - (k["aligned"] - k["thing"])),
-            # what separates the possible sources (not tested for significance; they qualify the readings below)
-            "goal_aligned_minus_card_thing": m(a - k["thing"]), "goal_thing_minus_card_thing": m(n - k["thing"]),
-            "goal_aligned_minus_swapped": m(a - sw), "card_aligned_minus_swapped": m(k["aligned"] - k["swapped"]),
-            "card_thing_minus_swapped": m(k["thing"] - k["swapped"]),
-            "card_thing_minus_blind": m(k["thing"] - T["blind|-|plain"])}
+    E = {"A1_shift_survives_random": m(g[("aligned", "random")] - g[("swapped", "random")]),
+         "matched": m(g[("aligned", "matched")] - g[("swapped", "matched")]),
+         "A2_matched_minus_random": m(g[("aligned", "matched")] - g[("swapped", "matched")]
+                                      - g[("aligned", "random")] + g[("swapped", "random")]),
+         "G1_goal_names_object": m(a - n), "G2_goal_swapped_below_thing": m(n - sw),
+         "goal_aligned_minus_swapped": m(a - sw)}
+    for f in ("title", "sign", "picture"):
+        ka, ks, kn = (T[f"{f}|{o}|plain"] for o in OBJECTS)
+        E |= {f"K_{f}_names_object": m(ka - kn), f"R_goal_minus_{f}": m((a - n) - (ka - kn)),
+              # what separates the possible sources (no test of its own; these qualify the readings below)
+              f"goal_aligned_minus_{f}_thing": m(a - kn), f"goal_thing_minus_{f}_thing": m(n - kn),
+              f"{f}_aligned_minus_swapped": m(ka - ks), f"{f}_thing_minus_swapped": m(kn - ks),
+              f"{f}_thing_minus_blind": m(kn - T["blind|-|plain"])}
+    return E
 
 
 def sign(s: dict, p: float | None = None) -> int:
@@ -378,16 +405,16 @@ def sign(s: dict, p: float | None = None) -> int:
 
 def read_goal(S: dict, adj: dict) -> str:
     """What the goal line does, against the line that names no object. A difference between naming the object and not
-    naming it is a lift by the naming only if the aligned line also stands above the card line that names no object;
+    naming it is a lift by the naming only if the aligned line also stands above the title line that names no object;
     otherwise it comes from a penalty on every goal that does not name the action's object."""
     up, down = sign(S["G1_goal_names_object"], adj["G1_goal_names_object"]), \
         sign(S["G2_goal_swapped_below_thing"], adj["G2_goal_swapped_below_thing"])
     parts = []
     if up > 0:
-        if sign(S["goal_aligned_minus_card_thing"]) > 0:
+        if sign(S["goal_aligned_minus_title_thing"]) > 0:
             parts.append("a goal naming the action's object raises the prediction" if
                          sign(S["goal_aligned_minus_swapped"]) > 0 else "a goal naming any object raises the prediction")
-        elif sign(S["goal_thing_minus_card_thing"]) < 0:
+        elif sign(S["goal_thing_minus_title_thing"]) < 0:
             parts.append("goals that do not name the action's object lower the prediction (no lift by naming it)")
         else:
             parts.append("naming the action's object in the goal is above not naming it; lift or penalty not separated")
@@ -400,56 +427,56 @@ def read_goal(S: dict, adj: dict) -> str:
     return "; ".join(parts) or "not determined"
 
 
-def read_card(S: dict, adj: dict) -> str:
-    k = sign(S["K1_card_names_object"], adj["K1_card_names_object"])
+def read_cue(S: dict, adj: dict, f: str) -> str:
+    e = S[f"K_{f}_names_object"]
+    k = sign(e, adj.get(f"K_{f}_names_object"))
     if not k:
-        e = S["K1_card_names_object"]
-        return f"no effect of the non-goal cue (within +/-{MARGIN:g} nats)" if -MARGIN < e["ci90"][0] and e["ci90"][1] < MARGIN \
-            else "not determined"
+        return f"no effect (within +/-{MARGIN:g} nats)" if -MARGIN < e["ci90"][0] and e["ci90"][1] < MARGIN else "not determined"
     if k < 0:
-        return "the non-goal cue naming the action's object lowers the prediction"
-    if sign(S["card_aligned_minus_swapped"]) > 0:
-        return "the non-goal cue naming the action's object raises the prediction"
-    return "a non-goal cue naming any object raises the prediction"
+        return "naming the action's object lowers the prediction"
+    return "naming the action's object raises the prediction" if sign(S[f"{f}_aligned_minus_swapped"]) > 0 else \
+        "naming any object raises the prediction"
 
 
-def primary(T: dict, fail: np.ndarray, bt: C.Boot, gc_pass: bool, gf_pass: bool) -> dict:
-    """Six tests per model in one Holm family (design section 4.5)."""
+def primary(T: dict, fail: np.ndarray, bt: C.Boot, gc_pass: bool, gf_pass: dict[str, bool]) -> dict:
+    """Eight tests per model in one Holm family (design section 4.5). A test whose gate failed enters with p = 1."""
     use = fail & np.isfinite(T["blind|-|plain"])
     E = estimands(T, use, bt)
     S = {k: C.summ(*v, n=int(use.sum())) for k, v in E.items()}
     games = len(set(bt.c[use]))
     few = "" if use.sum() >= MIN_FAIL and games >= MIN_GAMES else \
         f"{int(use.sum())} settled failures in {games} games; need {MIN_FAIL} and {MIN_GAMES}"
-    adj = C.holm({t: None if few or (t[0] == "A" and not gc_pass) or (t[0] in "KR" and not gf_pass) else S[t]["p"]
-                  for t in TESTS})
+
+    def open_(t: str) -> bool:
+        return not few and (gc_pass if t[0] == "A" else all(ok for f, ok in gf_pass.items() if f in t))
+
+    adj = C.holm({t: S[t]["p"] if open_(t) else None for t in TESTS})
     for t in TESTS:
         S[t]["p_holm"] = adj[t]
     phi = ratio(E["A1_shift_survives_random"], E["matched"])
-    psi = ratio(E["K1_card_names_object"], E["G1_goal_names_object"])
-    rd: dict = {}
-    if few or not gc_pass:
-        rd["announced random"] = f"not assessable ({few or 'the announcement was not understood, gate GC'})"
-    else:
-        rd["announced random"] = C.ratio_reading(phi, adj["A1_shift_survives_random"], adj["A2_matched_minus_random"])
-    rd["goal line"] = f"not assessable ({few})" if few else read_goal(S, adj)
-    if few or not gf_pass:
-        rd["non-goal cue"] = rd["goal or any cue"] = \
-            f"not assessable ({few or 'the goal and the non-goal frame were not told apart, gate GF'})"
-    else:
-        rd["non-goal cue"] = read_card(S, adj)
-        r = C.ratio_reading(psi, adj["K1_card_names_object"], adj["R_goal_minus_card"])
-        rd["goal or any cue"] = {"about 0": "specific to goals (the share of the non-goal cue is about 0)",
-                                 "about 1": "any cue naming the object does it (the share is about 1)"}.get(r, r)
-        if "lower the prediction (no lift" in rd["goal line"]:
-            rd["goal or any cue"] += "; the goal-line difference is a penalty, not a lift by naming the object"
-    return {"tests": S, "phi_random_over_matched": phi, "psi_card_over_goal": psi, "readings": rd,
+    psi = {f: ratio(E[f"K_{f}_names_object"], E["G1_goal_names_object"]) for f in ("title", "sign", "picture")}
+    rd: dict = {"announced random": f"not assessable ({few or 'the announcement was not understood, gate GC'})"
+                if few or not gc_pass else C.ratio_reading(phi, adj["A1_shift_survives_random"],
+                                                           adj["A2_matched_minus_random"]),
+                "goal line": f"not assessable ({few})" if few else read_goal(S, adj)}
+    for f in ("title", "sign"):
+        if few or not gf_pass[f]:
+            rd[f"{f} line"] = rd[f"goal or {f}"] = \
+                f"not assessable ({few or f'the {f} line was not told apart from a task, gate GF'})"
+            continue
+        rd[f"{f} line"] = read_cue(S, adj, f)
+        r = C.ratio_reading(psi[f], adj[f"K_{f}_names_object"], adj[f"R_goal_minus_{f}"])
+        rd[f"goal or {f}"] = {"about 0": "specific to the goal line (the cue's share is about 0)",
+                              "about 1": "not specific to the goal line (the cue's share is about 1)"}.get(r, r)
+        if "(no lift" in rd["goal line"]:
+            rd[f"goal or {f}"] += "; the goal-line difference is a penalty, not a lift by naming the object"
+    return {"tests": S, "phi_random_over_matched": phi, "psi_cue_over_goal": psi, "readings": rd,
             "n_items": int(use.sum()), "n_games": games}
 
 
 def secondary(T: dict, items: list[dict], bt: C.Boot) -> dict:
     """Descriptive, intervals only: each line against the line without an object, against no line, and aligned against
-    swapped, for both frames and every sentence, on three scales and in four item groups; the sketch's version of the
+    swapped, for every frame and sentence, on three scales and in four item groups; the sketch's version of the
     announced-random share; the effect of adding the matched sentence; every estimate by wording."""
     F = np.array([i["failure"] for i in items])
     R = np.array([i["reason"] for i in items])
@@ -457,12 +484,12 @@ def secondary(T: dict, items: list[dict], bt: C.Boot) -> dict:
     out: dict = {"contrasts": {}}
     groups = {"settled_failures": F, "failures_contents": F & (R == "contents"), "failures_closed": F & (R == "closed"),
               "settled_successes": ~F}
-    cells = [("goal", x) for x in SENTENCES] + [("card", "plain")]
+    cells = [("goal", x) for x in SENTENCES] + [(f, "plain") for f in FRAMES[1:]]
     pairs = [(f"{f}|{a}|{x}", f"{f}|{b}|{x}") for f, x in cells for a, b in
              (("aligned", "thing"), ("swapped", "thing"), ("aligned", "swapped"))]
     pairs += [(f"{f}|{o}|{x}", "blind|-|plain") for f, x in cells for o in OBJECTS]
     pairs += [("explore|-|plain", "blind|-|plain"), ("goal|aligned|plain", "explore|-|plain"),
-              ("goal|swapped|plain", "explore|-|plain"), ("goal|thing|plain", "card|thing|plain")]
+              ("goal|swapped|plain", "explore|-|plain"), ("goal|thing|plain", "title|thing|plain"), ("goal|thing|plain", "sign|thing|plain")]
     for gname, g in groups.items():
         for a, b in pairs:
             x, y = T[a], T[b]
@@ -486,15 +513,15 @@ def secondary(T: dict, items: list[dict], bt: C.Boot) -> dict:
     pr = lambda f, o, x="plain": sigmoid(T[f"{f}|{o}|{x}"])  # noqa: E731
     out["phi_probability_scale"] = ratio(mean(pr("goal", "aligned", "random") - pr("goal", "swapped", "random")),
                                          mean(pr("goal", "aligned", "matched") - pr("goal", "swapped", "matched")))
-    out["psi_probability_scale"] = ratio(mean(pr("card", "aligned") - pr("card", "thing")),
-                                         mean(pr("goal", "aligned") - pr("goal", "thing")))
+    out["psi_probability_scale"] = {f: ratio(mean(pr(f, "aligned") - pr(f, "thing")),
+                                             mean(pr("goal", "aligned") - pr("goal", "thing"))) for f in FRAMES[1:]}
     out["by_wording"] = {str(w): {f"{f}|{x}": C.summ(*bt.mean(np.where(
-        F & (W == w), T[f"{f}|aligned|{x}"] - T[f"{f}|{'thing' if f == 'card' or x == 'plain' else 'swapped'}|{x}"],
+        F & (W == w), T[f"{f}|aligned|{x}"] - T[f"{f}|{'thing' if x == 'plain' else 'swapped'}|{x}"],
         np.nan)))["estimate"] for f, x in cells} for w in range(len(PAIRS))}
     return out
 
 
-def analyse_model(items: list[dict], rows: list[dict], gc_pass: bool, gf_pass: bool, b: int = C.B) -> dict:
+def analyse_model(items: list[dict], rows: list[dict], gc_pass: bool, gf_pass: dict[str, bool], b: int = C.B) -> dict:
     bt = C.Boot([i["game"] for i in items], b)
     F = np.array([i["failure"] for i in items])
     T, T16 = table(items, rows), table(items, rows, "L16")
@@ -504,7 +531,7 @@ def analyse_model(items: list[dict], rows: list[dict], gc_pass: bool, gf_pass: b
     return {"primary": p, "readings": p["readings"], "secondary": secondary(T, items, bt),
             "bf16_readout_sensitivity": {"readings": p16["readings"], "agree": p16["readings"] == p["readings"],
                                          "phi": p16["phi_random_over_matched"]["estimate"],
-                                         "psi": p16["psi_card_over_goal"]["estimate"]},
+                                         "psi": {f: v["estimate"] for f, v in p16["psi_cue_over_goal"].items()}},
             "rounding": {"median": float(np.median(d)), "p99": float(np.quantile(d, .99)), "max": float(max(d))}}
 
 
@@ -514,7 +541,7 @@ def analyse(root: Path, models=MODELS, b: int = C.B, items: list[dict] | None = 
     od = root / "analysis"
     if (od / "metrics.json").exists():
         raise SystemExit("the analysis runs once: metrics.json exists")
-    items = N.load_items() if items is None else items
+    items = thin(N.load_items()) if items is None else items
     out = {"study": "QF NANN", "commit": C.git_state()["commit"], "predictions_sha256": C.predictions("NANN")["sha256"],
            "models": {}}
     L = ["# NANN: automatic report", "", "Per model, never pooled.", ""]
@@ -533,12 +560,14 @@ def analyse(root: Path, models=MODELS, b: int = C.B, items: list[dict] | None = 
             rows = C.read_jsonl(d / "scores_base.jsonl") + C.read_jsonl(d / "scores_contrast.jsonl")
             r.update({"status": "analysed",
                       **analyse_model(items, rows, g["GC_announcement_understood"]["pass"],
-                                      g["GF_frame_understood"]["pass"], b)})
+                                      {f: v["pass"] for f, v in g["GF_frame_understood"].items()}, b)})
         out["models"][m] = r
         L += [f"## {m}", "", f"Status: {r['status']}"]
         if r["status"] == "analysed":
             p = r["primary"]
-            for k, v in list(p["tests"].items()) + [(k, p[k]) for k in ("phi_random_over_matched", "psi_card_over_goal")]:
+            for k, v in list(p["tests"].items()) + [
+                    ("phi_random_over_matched", p["phi_random_over_matched"])] + [
+                    (f"psi_{f}_over_goal", v) for f, v in p["psi_cue_over_goal"].items()]:
                 L.append(f"- {k}: {v['estimate']} (95% {v['ci95']}; Holm p {v.get('p_holm')})")
             L += [f"- reading {k}: {v}" for k, v in r["readings"].items()]
         L.append("")
@@ -583,7 +612,7 @@ def main(argv=None) -> int:
         C.write_atomic(root / "gates" / "smoke_readout.json", r)
         print(json.dumps(r, indent=1))
         return 0 if all(v["done"] and v["all_finite"] and v["token_ok"] and v["repro"]["ok"] for v in r.values()) else 5
-    items = N.load_items()
+    items = thin(N.load_items())
     comp = comp_ids(items)
     print(json.dumps({"items": len(items), "failures": sum(i["failure"] for i in items),
                       "failures_with_swap": sum(i["failure"] and bool(i.get("swap")) for i in items),
