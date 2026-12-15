@@ -15,6 +15,8 @@ effects of the aligned and swapped lines. The planted effects (nats):
   any_line    any added line at all lowers the outcome, the neutral ones included
   object      naming the action's object raises the outcome in any framing (task, other container, note, list)
   pull        a task the action does not serve shrinks the outcome log-odds toward 0 by this share (pull to uncertainty)
+  high_fall   such a task lowers the outcome log-odds only where the action works (a fall at the high level only)
+  offset      adds this to every line's log-odds, so the two levels lie at unequal distances from even odds
   level       items differ in their log-odds by this sd, shared by all lines
   yes_task    every specific task line pushes both questions toward "No" (a pure answer shift, no content)
   nnoise      every line, neutral ones included, gets independent noise of this sd (pure noise: regression to the mean)
@@ -111,6 +113,11 @@ def simulate(items: list[dict], eff: dict[str, float], read="good", sd=0.6, defa
         if g("level") or g("nnoise"):
             shared = r.normal(0, g("level")) if g("level") else 0.0
             out_L = {ln: v + shared + (r.normal(0, g("nnoise")) if g("nnoise") else 0.0) for ln, v in out_L.items()}
+        if g("offset"):
+            out_L = {ln: v + g("offset") for ln, v in out_L.items()}
+        if g("high_fall") and t["success"]:
+            out_L = {ln: v - g("high_fall") if ln in ("swapped", "unrelated", "dest", "absent") else v
+                     for ln, v in out_L.items()}
         if g("pull"):
             out_L = {ln: v * (1 - g("pull")) if ln in ("swapped", "unrelated", "dest", "absent") else v
                      for ln, v in out_L.items()}
@@ -148,7 +155,8 @@ SCENARIOS = {
     "any specific task line 1": {"any_task": 1}, "any task line, explore too 1": {"any_word": 1}, "any note 1": {"note": 1},
     "any added line 1": {"any_line": 1}, "naming the object 1": {"object": 1},
     "pull toward uncertainty 0.3": {"pull": .3, "level": 1}, "lowering 1, varied levels": {"penalty": 1, "level": 1},
-    "pull and lowering": {"pull": .3, "penalty": 1, "level": 1}, "pure noise": {"level": 1, "nnoise": 1.5},
+    "pull and a larger lowering": {"pull": .3, "penalty": 2.5, "level": 1},
+    "pull 0.3, unequal levels": {"pull": .3, "offset": 2, "level": 1}, "fall at the high level only": {"high_fall": 1, "level": 1}, "pure noise": {"level": 1, "nnoise": 1.5},
     "residual 1, unequal questions": {"residual": 1, "insens": .435},
 }
 
@@ -160,7 +168,7 @@ def _cell(job) -> tuple[str, dict]:
     nw, read, sd, name, sims, b = job
     A.B = b
     items = W.items("eval", nw, P.EVAL_CONDS)
-    eff = SCENARIOS[name] if sd < 1 else {k: v if k == "insens" else 4 * v for k, v in SCENARIOS[name].items()}   # noisy models have large effects
+    eff = SCENARIOS[name] if sd < 1 else {k: v if k in ("insens", "pull") else 4 * v for k, v in SCENARIOS[name].items()}   # noisy models have large effects
     tab: dict = collections.defaultdict(collections.Counter)
     for i in range(sims):
         r = A.analyse(items, simulate(items, eff, read, sd, seed=1000 * i + 7), GATE)

@@ -373,10 +373,9 @@ def analyse(items: list[dict], scores: dict[str, dict], gate: dict) -> dict:
         t[f"other_action_vs_unrelated_{a}"] = D.est(x2(LINE[a]) - x2("unrelated"))
         # outcome shift minus the shift of the action-shown belief, on registered pairs, the same reference on both sides:
         # first the neutral lines, then the unrelated task (what is left is specific to this task line)
-        for nm, refs in ((f"residual_{a}", P.NEUTRALS), (f"residual_specific_{a}", ("unrelated",))):
-            x = (c_("S", LINE[a]) - np.mean([c_("S", n) for n in refs], axis=0)
-                 - shown(LINE[a]) + np.mean([shown(n) for n in refs], axis=0))
-            e = D.est(x, reg["S"])
+        gap = lambda ln: c_("S", ln) - shown(ln)
+        for nm, e in ((f"residual_{a}", D.against_each(gap(LINE[a]), [gap(n) for n in P.NEUTRALS], reg["S"])),
+                      (f"residual_specific_{a}", D.est(gap(LINE[a]) - gap("unrelated"), reg["S"]))):
             if int(reg["S"].sum()) < MIN_PAIRS:
                 e.update({"p": 1.0, "not_assessable": f"{int(reg['S'].sum())} registered pairs"})
             t[nm] = e
@@ -462,20 +461,39 @@ LEVEL_LINES = ("unrelated", "swapped")      # the two tasks the action does not 
 LEVEL_CONDS = ("S", "k1", "k4")
 
 
+def level_reading(f: str, s: str, pull: str, both_sides: bool = True) -> str:
+    """The reading from a line's effects on settled failures (low level) and settled successes (high level). It rests on the two
+    effects, not on their mean: with levels at unequal distances from even odds, a pure pull has a non-zero mean."""
+    if not both_sides:
+        return "not assessable (the neutral levels are not on the two sides of even odds)"
+    if "not determined" in (f, s):
+        return f"not determined (failures: {f}; successes: {s})"
+    if f == s == "negative":
+        return {"positive": "lowers both, more at the high level", "negative": "lowers both, more at the low level",
+                "about zero": "lowers both alike"}.get(pull, "lowers both; whether alike is not determined")
+    return {("positive", "negative"): "pull toward uncertainty", ("negative", "positive"): "push away from uncertainty",
+            ("positive", "positive"): "raises both", ("about zero", "about zero"): "neither",
+            ("about zero", "negative"): "falls at the high level only", ("negative", "about zero"): "falls at the low level only",
+            ("positive", "about zero"): "rises at the low level only", ("about zero", "positive"): "rises at the high level only",
+            }[(f, s)]
+
+
 def neutral_level(D: Data, hist=None) -> dict:
     """Pre-specified secondary (MX_design.md, section 8): does a task line pull predictions toward uncertainty, or lower them
     whatever the level?
     1. By design, no selection: E_f and E_s are a line's effects (against the mean neutral) on settled failures (low level) and
-       settled successes (high level) with the fact stated. pull = (E_f - E_s)/2 is positive if the line moves both toward even
-       odds; shift = (E_f + E_s)/2 is negative if it lowers both. Holm over 2 lines x 2 components. Read in nats: a constant
-       fall in nats is larger in probability at the high level and so looks like a pull on that scale.
+       settled successes (high level) with the fact stated. The reading rests on the two effects (`level_reading`). The numbers
+       pull = (E_f - E_s)/2 and shift = (E_f + E_s)/2 are reported; only pull is tested, to say whether a fall at both levels is
+       larger at one. Holm over 2 lines x 3 tests. Read in nats: a constant fall in nats is larger in probability at the high
+       level and so looks like a pull on that scale.
     2. Sorting check: items are split at the median of one neutral line, and the line's effect is taken against ANOTHER neutral
        line, for all six ordered pairs (averaged). high minus low is 0 under pure noise. With the SAME neutral line on both
        sides it is negative under pure noise; that version is shown to size the regression to the mean. All items, and failures
        and successes apart (high predictions are mostly successes).
        Goal-free baseline: the same sort for one neutral line minus another, sorted by the third. Its average over all
        assignments is zero by construction (swapping the two lines flips the sign), so its size is the largest absolute value
-       over the assignments; a level effect counts (`exceeds_baseline`) only if its 95% interval lies beyond that size.
+       over the assignments. `exceeds_baseline` says that the 95% interval lies beyond that size: that is evidence for a level
+       effect, while "not beyond" is not evidence of absence (the bound is conservative). It does not enter the reading.
     3. Content and answer shift apart: L above is content; the push toward "Yes" (corrected for unequal sensitivity) and the
        two raw questions are given per outcome."""
     out: dict = {"levels": {r: D.est(D.neutral("S", r)) for r in ROLES}}
@@ -486,7 +504,7 @@ def neutral_level(D: Data, hist=None) -> dict:
         E = {r: D.content("S", r, ln) - D.neutral("S", r) for r in ROLES}
         Q = {r: sig(D.content("S", r, ln)) - D.neutral_p("S", r) for r in ROLES}
         comp[ln] = {"pull": D.est((E["fail"] - E["succ"]) / 2), "shift": D.est((E["fail"] + E["succ"]) / 2),
-                    "on_failures": D.est(E["fail"], cells=False), "on_successes": D.est(E["succ"], cells=False),
+                    "on_failures": D.est(E["fail"]), "on_successes": D.est(E["succ"]),
                     "pull_prob": D.est((Q["fail"] - Q["succ"]) / 2, cells=False),
                     "shift_prob": D.est((Q["fail"] + Q["succ"]) / 2, cells=False)}
         comp[ln]["answer_shift"] = {r: D.yes_push("S", r, ln) for r in ROLES}
@@ -497,19 +515,12 @@ def neutral_level(D: Data, hist=None) -> dict:
             h = {r: hist(lambda c, r=r, ln=ln: D.content(c, r, ln) - D.neutral(c, r)) for r in ROLES}
             comp[ln]["pull_registered_history"] = D.est((h["fail"] - h["succ"]) / 2, cells=False)
             comp[ln]["shift_registered_history"] = D.est((h["fail"] + h["succ"]) / 2, cells=False)
-    adj = holm({f"{ln}|{k}": comp[ln][k]["p"] for ln in LEVEL_LINES for k in ("pull", "shift")})
+    tests = ("on_failures", "on_successes", "pull")
+    adj = holm({f"{ln}|{k}": comp[ln][k]["p"] for ln in LEVEL_LINES for k in tests})
     for ln in LEVEL_LINES:
-        for k in ("pull", "shift"):
+        for k in tests:
             comp[ln][k]["p_holm"], comp[ln][k]["label"] = adj[f"{ln}|{k}"], label(comp[ln][k], adj[f"{ln}|{k}"])
-        pl, sh = comp[ln]["pull"]["label"], comp[ln]["shift"]["label"]
-        comp[ln]["reading"] = (
-            "not assessable (the neutral levels are not on the two sides of even odds)" if not out["levels_on_both_sides"] else
-            "pull toward uncertainty and lowering" if pl == "positive" and sh == "negative" else
-            "pull toward uncertainty" if pl == "positive" else
-            "lowering whatever the level" if sh == "negative" and pl == "about zero" else
-            "lowering; whether it depends on the level is not determined" if sh == "negative" and pl == "not determined" else
-            "moves predictions away from uncertainty" if pl == "negative" else
-            "neither" if pl == sh == "about zero" else "raising" if sh == "positive" else "not determined")
+        comp[ln]["reading"] = level_reading(*(comp[ln][k]["label"] for k in tests), out["levels_on_both_sides"])
     out["components"] = comp
 
     cells = [(c, r) for c in LEVEL_CONDS for r in ROLES]
@@ -639,6 +650,31 @@ def explanations(a: str, o: dict) -> dict[str, str]:
     return out
 
 
+def across_models(res: dict) -> dict:
+    """The two predictions that count over models (M10, M11), on content, fact stated. M11's intervals are corrected for the number
+    of tests (lines x evaluated models), because one rise anywhere refutes it."""
+    ok = {m: r["neutral_level"]["components"] for m, r in res.items() if "neutral_level" in r}
+    if not ok:
+        return {}
+    k = len(ok) * len(LEVEL_LINES)
+    rises = [f"{m}: {ln}" for m, c in ok.items() for ln in LEVEL_LINES
+             if c[ln]["on_failures"]["est"] > 0 and c[ln]["on_failures"]["p"] * k < 0.05]
+    falls = [m for m, c in ok.items() if c["swapped"]["on_successes"]["ci95"][1] < 0]
+    return {"n_models": len(ok), "M10_models_with_a_fall_on_successes": falls,
+            "M10": "confirmed" if 2 * len(falls) > len(ok) else "refuted" if 2 * len(falls) < len(ok) else "not decided (half)",
+            "M11_tests": k, "M11_rises_after_correction": rises, "M11": "refuted" if rises else "not refuted"}
+
+
+def first_block(items: list[dict], scores: dict, gate: dict) -> dict:
+    """Sensitivity for a 96-world model: the same analysis on worlds 0 to 47, the size every evaluated model has."""
+    half = [t for t in items if t["k"] < S.EVAL_WORLDS[0]]
+    r = analyse(half, scores, gate)
+    lab = lambda e: {k: e.get(k) for k in ("est", "ci95", "p_holm", "label", "by_default")}
+    return {"n_worlds": r["n_worlds"], "primary": {k: lab(e) for k, e in r["primary"].items()},
+            "mechanism": {k: lab(e) for k, e in r["mechanism"].items()}, "explanations": r["explanations"],
+            "level_readings": {k: r["neutral_level"]["components"][k]["reading"] for k in LEVEL_LINES}}
+
+
 def fmt_e(e: dict) -> str:
     if e.get("est") is None:
         return "-"
@@ -652,6 +688,8 @@ def report(res: dict) -> str:
         if "not_assessable" in r:
             L += [r["not_assessable"], ""]
             continue
+        L += [f"Cards that scored the evaluation: {', '.join(r.get('cards', [])) or '-'}. The numerical noise bound was measured on the "
+              f"practice card only ({r.get('practice_card', '-')}).", ""]
         L += [f"Worlds {r['n_worlds']}; format {r['gate']['format']}; rungs passed {r['gate']['rungs']}; measured default: "
               f"{r['default']['default']}; registered pairs {r['registered_pairs']}", "",
               "| Primary | nats (95%) | probability (95%) | Holm p | reading | by default | by change of H | vs none | vs explore | vs notask | "
@@ -691,6 +729,19 @@ def report(res: dict) -> str:
         L += [""]
         for a, ln in LINE.items():
             L += [f"Explanations of the {ln}-line part:", ""] + [f"- {k}: {v}" for k, v in r["explanations"][a].items()] + [""]
+        if "first_48_worlds" in r:
+            h = r["first_48_worlds"]
+            L += ["Sensitivity, not a reading: the same analysis on the first 48 worlds.", "",
+                  "| Primary | 96 worlds | first 48 worlds |", "|---|---|---|"]
+            L += [f"| {k} | {r['primary'][k]['label']}, {fmt_e(r['primary'][k])} | {h['primary'][k]['label']}, "
+                  f"{fmt_e(h['primary'][k])} |" for k in PRIMARY]
+            L += [f"| level, {k} | {r['neutral_level']['components'][k]['reading']} | {v} |"
+                  for k, v in h["level_readings"].items()] + [""]
+    a = across_models(res)
+    if a:
+        L += ["## Predictions that count over models", "", f"- M10: {a['M10']} ({len(a['M10_models_with_a_fall_on_successes'])} of "
+              f"{a['n_models']} models)", f"- M11: {a['M11']} (corrected for {a['M11_tests']} tests; rises: "
+              f"{a['M11_rises_after_correction'] or 'none'})", ""]
     return "\n".join(L) + "\n"
 
 
@@ -726,10 +777,16 @@ def main(argv=None) -> int:
         its = W.items("eval", done["n_items"] // (2 * len(W.PAIR_CONDS) + 1), P.EVAL_CONDS)
         if done["measure_sha"] != sha or done["analysis_sha"] != asha or done["items_sha"] != W.items_sha(its) or done["format"] != g["format"]:
             raise SystemExit(f"{m}: evaluation scores are for other items, code or format: refused")
-        res[m] = analyse(its, S.load_scores(d, dp), g)
+        sc = S.load_scores(d, dp)
+        res[m] = analyse(its, sc, g)
+        if res[m]["n_worlds"] > S.EVAL_WORLDS[0]:
+            res[m]["first_48_worlds"] = first_block(its, sc, g)
+        res[m]["cards"] = done["gpus"]
+        num = [json.loads(x.read_text()).get("gpu") for x in (root / "practice" / m).glob("*/run_meta.json")]
+        res[m]["practice_card"] = ", ".join(sorted({str(x) for x in num})) or "-"
         inputs[m] = {"n_worlds": done["n_items"] // (2 * len(W.PAIR_CONDS) + 1), "gpus": done["gpus"], "scores_sha256": done["scores_sha256"], "commit": done["commit"]}
     (out / "report.md").write_text(report(res))
-    S.write_atomic(out / "metrics.json", {"models": res, "inputs": inputs, "measure_sha": sha, "analysis_sha": asha, **lock,
+    S.write_atomic(out / "metrics.json", {"models": res, "across_models": across_models(res), "inputs": inputs, "measure_sha": sha, "analysis_sha": asha, **lock,
                                            **S.git_state()})
     (out / "SHA256SUMS").write_text("".join(f"{hashlib.sha256((out / f).read_bytes()).hexdigest()}  {f}\n"
                                             for f in ("metrics.json", "report.md")))

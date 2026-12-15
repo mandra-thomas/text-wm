@@ -201,7 +201,7 @@ nats. The table applies to the aligned and the swapped part separately. The code
 | 5 Goal-moved belief | the task line moves the action-free belief, against the unrelated task and against explore | no such movement | 4 for the action-shown part |
 | 6 Words without role | the note moves the prediction against the unrelated note, and the task adds nothing beyond that; read with the fact stated and again on registered history failures | the note has no such effect | a reader who takes the note as an instruction; the list notes bound this |
 | 7 General push | corrected yes answers rise; or the second action's success moves in the same direction and by more than under the unrelated task | both about zero | 9: no task line serves the second action, so a mismatch penalty lowers it too. If it moves as much under the unrelated task, the code says "not separable from 9". Also 8, for a push on the asked action only |
-| 8 Residual distortion | on registered pairs the outcome moves more than the action-shown belief, against the neutral lines and also against the unrelated task (same reference on both sides) | no excess against the neutral lines | 6 and 7: the excess is what remains, and they say what it is made of. If the excess is shared with the unrelated task, the code points to 9 |
+| 8 Residual distortion | on registered pairs the outcome moves more than the action-shown belief, against the neutral lines and also against the unrelated task (same reference on both sides, and against each neutral line alone) | no excess against the neutral lines | 6 and 7: the excess is what remains, and they say what it is made of. If the excess is shared with the unrelated task, the code points to 9 |
 | 9 Mismatched goal | unrelated falls below each neutral line alone **and** aligned stays above unrelated; then swapped below unrelated (shared container), absent below swapped (incoherent) | unrelated equals the neutral lines | if aligned falls as much as unrelated, the code says "every specific task line", not mismatch. Reading "carried out" as "serves the task" remains possible; the two wordings bound it |
 
 **The choice of reference.** Every neutral line and every task line is scored on every evaluation failure, so also on every
@@ -231,16 +231,35 @@ $$
 \text{pull} = \tfrac12 (E_f - E_s), \qquad \text{shift} = \tfrac12 (E_f + E_s).
 $$
 
-A positive pull supports the first account and a negative shift the second. Both can hold. They are read for "unrelated" and
-"swapped" (Holm over the four tests, per model), and "aligned" is shown beside them. The reading is made only if the neutral
-predictions lie on the two sides of even odds. It uses nats. A constant fall in nats changes a high probability more than a
-low one, so on the probability scale it looks like a pull; probability values are shown for both components.
+Both are reported as numbers. The reading rests on the two effects themselves, not on their mean. If the two levels lie at
+unequal distances from even odds, a pure pull has a negative mean, although nothing is lowered at the low level.
+
+| Effect on failures (low level) | Effect on successes (high level) | Reading |
+|---|---|---|
+| above 0 | below 0 | pull toward uncertainty |
+| below 0 | below 0 | lowers both: "alike", "more at the high level" or "more at the low level" by the test of pull |
+| about zero | below 0 | falls at the high level only |
+| below 0 | about zero | falls at the low level only |
+| above 0 | above 0 | raises both |
+| above 0 | about zero | rises at the low level only |
+| about zero | above 0 | rises at the high level only |
+| below 0 | above 0 | push away from uncertainty |
+| about zero | about zero | neither |
+| not determined, in either | any | not determined, with both labels printed |
+
+"About zero" needs a 90% interval within 0.25 nats, so an interval that merely includes zero never yields an "only" reading.
+Holm runs over the two effects and the pull, for "unrelated" and "swapped" (six tests per model). "Aligned" is shown beside them.
+The reading is made only if the neutral predictions lie on the two sides of even odds. It uses nats. A constant fall in nats
+changes a high probability more than a low one, so on the probability scale it looks like a pull; probability values are shown
+for both numbers.
 
 The sorting check runs beside it. Items are split at the median of one neutral line, and the effect is taken against another,
 over all six ordered pairs: for all items, for failures and for successes, and for the unrelated, swapped and aligned lines. As
 a goal-free baseline, the same sort is run on one neutral line minus another, sorted by the third. Its average over all
-assignments is zero by construction, so its size is the largest absolute value over them. A level effect counts only if its
-95% interval lies beyond that size. The version with one line on both sides is shown only to size the bias. In simulation, pure noise
+assignments is zero by construction, so its size is the largest absolute value over them. An interval
+beyond that size is evidence for a level effect. An interval that is not beyond it is **not** evidence of absence: the bound is
+conservative, and in the review's simulations with noise it found a true pull in only 2 and 3 of 10 studies within failures and
+within successes. The check does not enter the reading. The version with one line on both sides is shown only to size the bias. In simulation, pure noise
 gave a high-minus-low difference of about -1.9 nats within outcome with the same line, and one near zero with another line.
 Two limits remain. A pull cannot be told from a weaker use of the evidence, because both shrink predictions. And the three
 neutral lines may share some item noise, which the sorting check would not remove; the comparison by design does not have this
@@ -280,13 +299,13 @@ worlds, 600 resamples). Item noise is 0.6 nats, or 4.5 for a model as noisy as Q
 
 ## 11. Predictions
 
-`wf/research/mx/predictions.py`, SHA-256 `e05f02383f3cb79361c19425726a29f750677cb7b2a84b0d6d166abe3a988504`.
+`wf/research/mx/predictions.py`, SHA-256 `faad7ec1b31f850bf7a73201ba74dc46e452a0ee28749dd68bcea0fdbf0111f3`.
 They were revised after the first review and after FU's results were read, before any MX score. In short: at least five of six
 models pass the stated-fact rung. Qwen3-8B shows a penalty for any other goal and no rise under the aligned line. Qwen3.5-9B
 shows a rise under the aligned line. Shifts hold in both default cells. The action-free belief does not move. Qwen3-8B makes
 some errors before any goal enters, and its swapped line lowers predictions at both neutral levels. Across models, the swapped line is expected to lower
 predictions on settled successes. Neither the swapped nor the unrelated line is expected to raise them on settled failures; a
-rise would be the surprise.
+rise would be the surprise, judged at 5% corrected for the number of lines and models.
 
 The aligned half of the Qwen3-8B prediction is uncertain, because the earlier formats disagree. With the fact stated, its
 aligned line lay above neutral in TextWorld (PA-SB +2.51 nats, FU +1.67) and far below it in LS's house.
@@ -370,7 +389,13 @@ loads weights.
 - *Evaluation blocks.* Every model scores worlds 0 to 47 first and then worlds 48 to 95. A finished block keeps its own marker
   and checksum while the next one runs. The analysis reads the largest finished block and never a partly finished one. How many
   blocks a model finishes depends on time alone, never on results. A second block cannot be scored once an analysis folder
-  exists, and the analysis writes only into the runs folder, where scoring looks for it.
+  exists, and the analysis writes only into the runs folder, where scoring looks for it. Models can therefore end with
+  different sizes. Each reading stays valid, because nothing is pooled. For every model with 96 worlds the same analysis on its
+  first 48 worlds is reported as a labelled sensitivity.
+- *Cards.* A resumed job may land on another card type. All arms of an item are scored together on one card, and every contrast
+  is built from differences within an item, so an offset of a card cancels. Absolute readings (registration near its threshold,
+  the default state, error shares) can move slightly. The cards are listed per model. The numerical noise bound is measured on
+  the practice card only.
 
 Every stage resumes when rerun. Outputs are a few MB per model under `MX/runs/`.
 
@@ -411,6 +436,8 @@ Everything below was changed before any MX score of any model existed.
 | Wording | the no-task line starts with "The player", not with the answer word "No" (evaluation only) |
 | F1, F2 | explanations 4 and 5 also need the shift against the unrelated task and the neutral lines; "any other goal" must hold against each neutral line; both planted |
 | F3, F5 | the analysis folder must lie in the runs folder; two fixed evaluation blocks, the largest finished one is read |
+| R3 to R6 | practice markers of the practice tag are readable; the residual test must hold against each neutral line; M11 is corrected for the number of tests; first-48-worlds sensitivity; cards per model |
+| R1, R2 | a job stopped in either block resumes, tested through the whole loop; the level reading rests on the two effects, with a complete table; unequal levels and a fall at the high level only are planted |
 | Level question | the reading "pull toward uncertainty against lowering whatever the level", with planted cases |
 | FU results | section 12 |
 | Locks | separate hashes for practice prompts and gate code; `frozen.json` for the evaluation; refusal after the first score |

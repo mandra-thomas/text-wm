@@ -121,22 +121,31 @@ def run_items(items: list[dict], stage: str, fmt: str, out: Path, fn: Callable[[
            "analysis_sha": meta.get("analysis_sha"), "n_items": len(items), "gpu": meta.get("gpu"),
            "commit": meta.get("commit")}
     done_p, sp, mp = out / "DONE.json", out / "scores.jsonl", out / "run_meta.json"
-    if largest_block(out) is not None and json.loads(largest_block(out).read_text())["n_items"] < len(items) \
-            and list(out.parents[1].glob("analysis_*")):
-        raise SystemExit(f"{out}: the evaluation cannot be extended once an analysis exists: refused")
-    if done_p.exists():
-        d = json.loads(done_p.read_text())
-        if any(d[k] != key[k] for k in ("measure_sha", "analysis_sha", "format")) \
-                or W.items_sha(items[: d["n_items"]]) != d["items_sha"]:
-            raise SystemExit(f"{out}: complete, but for other items or measuring code: refused")
-        if d["n_items"] >= len(items):
+    for p in [x for x in (done_p, *out.glob("DONE_block_*.json")) if x.exists()]:      # every finished block must be ours
+        d = json.loads(p.read_text())
+        n_ = min(d["n_items"], len(items))
+        if any(d[k] != key[k] for k in ("model", "stage", "measure_sha", "analysis_sha", "format")) or (
+                d["n_items"] <= len(items) and W.items_sha(items[:n_]) != d["items_sha"]):
+            raise SystemExit(f"{out}: {p.name} is for other items or measuring code: refused")
+    big = largest_block(out)
+    if big is not None:
+        d = json.loads(big.read_text())
+        if d["n_items"] >= len(items):     # covered, also while a later block is in progress: check the saved items, return
+            saved = load_rows(out, big)
+            if any(saved.get(t["id"], {}).get("hash") != t["hash"] for t in items):
+                raise SystemExit(f"{out}: the finished block does not hold the requested items: refused")
             return d
-        done_p.rename(out / f"DONE_block_{d['n_items']}.json")       # the finished block stays readable while the next runs
-        mp.rename(out / f"run_meta_block_{d['n_items']}.json")
+        if list(out.parents[1].glob("analysis_*")):
+            raise SystemExit(f"{out}: the evaluation cannot be extended once an analysis exists: refused")
+    if done_p.exists():      # start the next block: keep the finished one's marker first, then withdraw DONE (safe if killed
+        d = json.loads(done_p.read_text())                                # between the two: both markers describe the block)
+        write_atomic(out / f"DONE_block_{d['n_items']}.json", d)
+        done_p.unlink()
     if mp.exists():
         old = json.loads(mp.read_text())
+        ok_items = {sha} | ({d["items_sha"]} if big else set())    # the finished block's, or ours
         for k in ("stage", "format", "model", "measure_sha", "analysis_sha", "items_sha"):
-            if old[k] != key[k]:
+            if old[k] != key[k] and not (k == "items_sha" and old[k] in ok_items):
                 raise SystemExit(f"{out}: resumed with a different {k}")
         key["jobs"] = old.get("jobs", [])
     key["jobs"] = key.get("jobs", []) + [{"job": os.environ.get("SLURM_JOB_ID"), "gpu": meta.get("gpu"),
@@ -185,13 +194,28 @@ def largest_block(d: Path) -> Path | None:
     return max(ps, key=lambda p: json.loads(p.read_text())["n_items"]) if ps else None
 
 
-def load_scores(d: Path, marker: Path | None = None) -> dict[str, dict]:
-    """The scores of a finished block: appends only, so they are the first `scores_bytes` of the file."""
+def evaluate_blocks(root: Path, model: str, fmt: str, worlds: int, fn, meta: dict, stop: float | None = None,
+                    sizes: tuple[int, ...] = EVAL_WORLDS) -> dict:
+    """The evaluation of one model: the fixed blocks in order, up to `worlds`. Rerunning it after any stop continues."""
+    d: dict = {}
+    for n in [x for x in sizes if x <= worlds]:
+        d = run_items(W.items("eval", n, P.EVAL_CONDS), "eval", fmt, root / "eval" / model, fn, meta, stop)
+        print(f"[{model}] evaluation complete to {n} worlds", flush=True)
+    return d
+
+
+def load_rows(d: Path, marker: Path | None = None) -> dict[str, dict]:
+    """The records of a finished block: appends only, so they are the first `scores_bytes` of the file."""
     done = json.loads((marker or d / "DONE.json").read_text())
-    raw = (d / "scores.jsonl").read_bytes()[: done["scores_bytes"]]
+    # markers written by the practice tag (5ba50d4) have no scores_bytes: the whole file is the block (slice to None)
+    raw = (d / "scores.jsonl").read_bytes()[: done.get("scores_bytes")]
     if hashlib.sha256(raw).hexdigest() != done["scores_sha256"]:
         raise SystemExit(f"{d}: scores changed after the block was finished")
-    return {r["id"]: r["s"] for r in map(json.loads, raw.decode().splitlines())}
+    return {r["id"]: r for r in map(json.loads, raw.decode().splitlines())}
+
+
+def load_scores(d: Path, marker: Path | None = None) -> dict[str, dict]:
+    return {i: r["s"] for i, r in load_rows(d, marker).items()}
 
 
 def practice(root: Path, model: str, fn, meta: dict, stop: float | None = None, n_worlds: int = G.N_PRACTICE) -> dict:
@@ -336,9 +360,7 @@ def main(argv=None) -> int:
             g = practice(root, a.model, sc, meta, a.stop_epoch)
             print(json.dumps({k: g[k] for k in ("evaluate", "format", "rungs", "belief_rungs")}), flush=True)
         else:
-            for n in [x for x in EVAL_WORLDS if x <= a.worlds]:       # two fixed blocks: worlds 0-47, then 48-95
-                run_items(W.items("eval", n, P.EVAL_CONDS), "eval", fmt, d, sc, meta, a.stop_epoch)
-                print(f"[{a.model}] evaluation complete to {n} worlds", flush=True)
+            evaluate_blocks(root, a.model, fmt, a.worlds, sc, meta, a.stop_epoch)
     except Stop:
         print(f"[{a.model}] stopped before the time limit; rerun to resume", flush=True)
         return 3
