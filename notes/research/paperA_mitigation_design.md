@@ -700,3 +700,8 @@ serialization of values the frozen code already computed). The frozen analysis i
 (`--force-final --ignore-markers`, after checking that no MIT job of the plan is queued or running), as the helper's
 `final` path would. A test of `_plain()` (NumPy bool, int, float, array, nested containers) is in
 `tests/research/test_mit.py`.
+
+**D2 accepted (2026-12-15).** The project owner accepted D2 before any metric, label or report of the minimal analysis
+was read. Before that, another session of the project checked D2 on synthetic input only: 96 synthetic metrics
+dictionaries were identical leaf by leaf before and after `_plain()`, the report text was identical in the 7 reports
+compared, and the 41 MIT tests passed.
