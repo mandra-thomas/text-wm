@@ -1,0 +1,102 @@
+"""HCX submit helper and job script, run end to end with stub sbatch, squeue and nvidia-smi and the mock scorer
+(no GPU, no cluster)."""
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+TAG = "research-HCX-scoring-frozen-test"
+HAVE_SHA = shutil.which("sha256sum") or shutil.which("shasum")
+pytestmark = pytest.mark.skipif(not HAVE_SHA or not shutil.which("git"), reason="needs git and sha256sum or shasum")
+
+
+def _stub(p: Path, body: str) -> None:
+    p.write_text("#!/bin/bash\n" + body)
+    p.chmod(0o755)
+
+
+@pytest.fixture()
+def site(tmp_path):
+    """A clone-like repository holding the working tree's files, an exec dir prepared from its tag, and stubs."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    for d in ("wf", "pace/research", "data/hc", "configs"):
+        if (ROOT / d).exists():
+            shutil.copytree(ROOT / d, repo / d, ignore=shutil.ignore_patterns("__pycache__"))
+    git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "core.hooksPath=/dev/null", "-C", str(repo)]
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    subprocess.run(git + ["add", "-Af"], check=True)
+    subprocess.run(git + ["commit", "-qm", "x"], check=True)
+    subprocess.run(git + ["tag", "-a", TAG, "-m", "t"], check=True)
+    b = tmp_path / "bin"
+    b.mkdir()
+    _stub(b / "sbatch", 'echo "$@" >> "$STUB/args"; env | grep ^HCX_ | sort > "$STUB/env"; '
+                        'n=$(wc -l < "$STUB/args"); echo $((7000 + n))\n')
+    _stub(b / "squeue", 'cat "$STUB/active" 2>/dev/null || true\n')
+    _stub(b / "nvidia-smi", 'echo "${STUB_GPU:-NVIDIA L40S}"\n')
+    if shutil.which("sha256sum") is None:  # macOS: the same checksum tool under another name
+        _stub(b / "sha256sum", 'exec shasum -a 256 "$@"\n')
+    env = {**os.environ, "PATH": f"{b}:{os.environ['PATH']}", "STUB": str(tmp_path), "HCX_ROOT": str(tmp_path / "HCX"),
+           "USER": "u"}
+    env.pop("SLURM_JOB_END_TIME", None)
+    r = subprocess.run(["bash", "pace/research/HCX_submit.sh", "prepare", TAG], cwd=repo, env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    return tmp_path, tmp_path / "HCX/exec" / TAG, env
+
+
+def _submit(code, env, stage, **kw):
+    return subprocess.run([str(code / "pace/research/HCX_submit.sh"), stage], env={**env, **kw}, capture_output=True, text=True)
+
+
+def test_submit_flags_and_resume_guard(site):
+    tmp, code, env = site
+    r = _submit(code, env, "main-llama")
+    assert r.returncode == 0, r.stdout + r.stderr
+    args = (tmp / "args").read_text()
+    for want in ("-p ice-gpu,coc-gpu", "--constraint=gpu-l40s", "--nice=500", "--deadline=2026-12-16T21:00:00",
+                 "-t 5:00:00", "-J PAS-HCX-main-llama", "--export=ALL "):
+        assert want in args, want
+    assert "HCX_LIMIT_S=18000" in (tmp / "env").read_text()
+    assert _submit(code, env, "main-llama").returncode == 1  # no silent second submission
+    (tmp / "active").write_text("7001\n")
+    assert "still active" in _submit(code, env, "main-llama", HCX_RESUBMIT="1").stdout
+    (tmp / "active").write_text("")
+    assert _submit(code, env, "main-llama", HCX_RESUBMIT="1").returncode == 0
+    assert _submit(code, env, "main-llama", HCX_RESUBMIT="1").returncode == 0
+    assert "twice" in _submit(code, env, "main-llama", HCX_RESUBMIT="1").stdout
+    assert _submit(code, env, "main-mistral").returncode == 0  # independent of the other stage
+
+
+def test_job_refusals_and_mock_run(site):
+    tmp, code, env = site
+    job = str(code / "pace/research/HCX_score.sbatch")
+    e = {**env, "HCX_CODE": str(code), "HCX_MODEL": "llama3.1-8b", "HCX_RUN": "smoke", "HCX_MAX_STATES": "3",
+         "HCX_LIMIT_S": "1800"}
+    r = subprocess.run(["bash", job], env={**e, "STUB_GPU": "NVIDIA H200"}, capture_output=True, text=True)
+    assert r.returncode == 2 and "need an L40S" in r.stdout
+    # the scorer runs in mock mode through a wrapper, because the job unsets WF_MOCK_SCORE itself
+    _stub(tmp / "bin/mockpy", f'WF_MOCK_SCORE=1 exec "{sys.executable}" "$@"\n')
+    e["HCX_PY"] = str(tmp / "bin/mockpy")
+    r = subprocess.run(["bash", job], env=e, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    out = tmp / "HCX/runs" / TAG / "smoke/llama3.1-8b"
+    assert (out / "COMPLETE").exists()
+    n = len((out / "scores_llama3.1-8b_shard00.jsonl").read_text().splitlines())
+    r = subprocess.run(["bash", job], env=e, capture_output=True, text=True)  # resume: nothing is scored twice
+    assert r.returncode == 0 and len((out / "scores_llama3.1-8b_shard00.jsonl").read_text().splitlines()) == n
+    r = subprocess.run(["bash", job], env={**e, "HCX_RUN": "late", "HCX_LIMIT_S": "1"}, capture_output=True, text=True)
+    assert r.returncode == 3 and not (tmp / "HCX/runs" / TAG / "late/llama3.1-8b/COMPLETE").exists()
+
+
+def test_modified_exec_dir_refused(site):
+    tmp, code, env = site
+    f = code / "wf/research/natcons/score.py"
+    f.chmod(0o644)
+    f.write_text(f.read_text() + "\n")
+    assert "modified" in _submit(code, env, "main-llama").stdout
