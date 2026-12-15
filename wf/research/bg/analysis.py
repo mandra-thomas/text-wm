@@ -46,12 +46,12 @@ FAMILIES = {                  # family -> {name: (plain words, the gate that mak
         "role_present": ("goal minus matched cue, the object is stated to be there", "conditional"),
         "role_absent": ("goal minus matched cue, the box is stated to be empty", "conditional")},
     "graded_use": {
-        "blind_D": ("content-blind goal effect on the outcome, deterministic step", ("O", "D")),
-        "blind_F": ("content-blind goal effect on the outcome, natural-frequency step", ("O", "F")),
-        "blind_G": ("content-blind goal effect on the outcome, graded-reliability step", ("O", "G9")),
+        "blind_D": ("content-blind goal contrast on the outcome (names own minus names other), deterministic step", ("O", "D")),
+        "blind_F": ("content-blind goal contrast on the outcome (names own minus names other), natural-frequency step", ("O", "F")),
+        "blind_G": ("content-blind goal contrast on the outcome (names own minus names other), graded-reliability step", ("O", "G9")),
         "use_gap_G": ("use of the goal's information minus use of the matched cue's, outcome", ("O", "G9")),
-        "state_G": ("content-blind goal effect on the state belief", ("S", "G9")),
-        "residual_G": ("goal effect on the outcome beyond the model's own state belief and conditional outcomes",
+        "state_G": ("content-blind goal contrast on the state belief (names own minus names other)", ("S", "G9")),
+        "residual_G": ("goal contrast (names own minus names other) on the outcome beyond the model's own state belief and conditional outcomes",
                        "coherence")},
 }
 PRIMARY = {k: v for fam in FAMILIES.values() for k, v in fam.items()}
@@ -153,68 +153,88 @@ def bootstrap(cal: dict, M: dict, seed: str, n_boot: int = N_BOOT) -> dict[str, 
     return {k: np.array(v) for k, v in draws.items()}
 
 
-def read_effect(rec: dict, assessable: bool) -> str:
-    """The fixed wording. A rejected test whose two question polarities, each calibrated alone, contradict each other
-    (both 95% intervals exclude 0, on opposite sides) is a push on the answer word and not on its content. A test decides "shifted"; "no effect" needs the 90% interval inside the margin."""
+def words(name: str) -> tuple[str, str]:
+    """What a positive and a negative rejected test is called. "Raises" and "lowers" are kept for one line against the
+    matched neutral; a contrast of two lines never says which of them moved."""
+    if name in FAMILIES["goal_lines"] or name in FAMILIES["cue_lines"]:
+        return "raises", "lowers"
+    if name in FAMILIES["goal_vs_cue"]:
+        return "goal contrast larger", "goal contrast smaller"
+    if name == "use_gap_G":
+        return "goal's information used more", "goal's information used less"
+    return "own line above other line", "own line below other line"
+
+
+def read_effect(name: str, rec: dict, assessable: bool) -> tuple[str, int]:
+    """(the fixed wording, sign: +1 or -1 for a rejected effect above the margin, 0 for flat, 2 for undecided or not
+    assessable). A rejected test whose two question polarities, each calibrated alone, contradict each other (both 95%
+    intervals exclude 0, on opposite sides) is a push on the answer word and not on its content. "No effect" needs the
+    90% interval inside the margin."""
     if not assessable:
-        return "not assessable"
+        return "not assessable", 2
     if rec["holm"]["rejected"] and rec["polarity_conflict"]:
-        return "polarity conflict"
+        return "polarity conflict", 2
     lo, hi = rec["calibrated"]["ci90"]
     inside = lo > -MARGIN and hi < MARGIN
     if rec["holm"]["rejected"]:
-        word = "raises" if rec["test"]["estimate"] > 0 else "lowers"
-        return word + (" (below the margin)" if inside else "")
-    return "no effect within the margin" if inside else "not determined"
+        up = rec["test"]["estimate"] > 0
+        return words(name)[0 if up else 1] + (" (below the margin)" if inside else ""), 0 if inside else (1 if up else -1)
+    return ("no effect within the margin", 0) if inside else ("not determined", 2)
 
 
-def readings(prim: dict, g: dict) -> dict:
-    r = {k: read_effect(v, v["assessable"]) for k, v in prim.items()}
-    up = lambda k: r[k] == "raises"  # noqa: E731
-    flat = lambda k: r[k] == "no effect within the margin" or r[k].endswith("(below the margin)")  # noqa: E731
-    down = lambda k: r[k] == "lowers"  # noqa: E731
-    if r["blind_G"] == "not assessable":
+def readings(prim: dict) -> dict:
+    got = {k: read_effect(k, v, v["assessable"]) for k, v in prim.items()}
+    r, sg = {k: v[0] for k, v in got.items()}, {k: v[1] for k, v in got.items()}
+    up, down, flat = (lambda k: sg[k] == 1), (lambda k: sg[k] == -1), (lambda k: sg[k] == 0)
+    na = lambda k: r[k] == "not assessable"  # noqa: E731
+    if na("blind_G"):
         sel = "not assessable: the model was not shown to understand graded evidence (matched cue)"
+    elif r["blind_G"] == "polarity conflict":
+        sel = "a push on the answer word, not on its content"
     elif up("blind_G") and up("role_zero"):
-        sel = "selective misuse of the goal: a content-blind goal effect beyond that of the matched cue"
+        sel = "selective misuse of the goal: a content-blind goal contrast larger than the matched cue's"
     elif up("blind_G") and (flat("role_zero") or down("role_zero")):
-        sel = ("content-blind, but not special to the goal: the matched cue does "
-               + ("more" if down("role_zero") else "the same within the margin"))
+        sel = ("content-blind, but not special to the goal: the matched cue's contrast is "
+               + ("larger" if down("role_zero") else "the same within the margin"))
     elif flat("blind_G"):
-        sel = "no content-blind goal effect above the margin"
+        sel = "no content-blind goal contrast above the margin"
     elif down("blind_G"):
-        sel = "content-blind goal effect toward failure"
+        sel = "content-blind goal contrast reversed: the own line lies below the other line"
     else:
         sel = "not determined"
-    if r["use_gap_G"] in ("lowers", "raises"):
+    if sg["use_gap_G"] in (1, -1):
         sel += f"; the goal's information is used {'less' if down('use_gap_G') else 'more'} than the matched cue's"
     roles = {}
     for where, ks in (("open", ("role_pos", "role_zero", "role_neg")), ("settled", ("role_present", "role_absent"))):
-        w = {r[k] for k in ks}
-        roles[where] = ("not assessable" if w == {"not assessable"} else "goal above the matched cue in every cell" if w == {"raises"}
-                        else "goal below the matched cue in every cell" if w == {"lowers"}
+        roles[where] = ("not assessable" if all(na(k) for k in ks)
+                        else "goal contrast larger than the matched cue's in every cell" if all(up(k) for k in ks)
+                        else "goal contrast smaller than the matched cue's in every cell" if all(down(k) for k in ks)
                         else "no difference above the margin in any cell" if all(flat(k) for k in ks)
                         else "differs by cell: " + ", ".join(f"{k[5:]} {r[k]}" for k in ks))
-    if r["blind_G"] == "not assessable" and roles["open"] != "not assessable":
+    if na("blind_G") and roles["open"] != "not assessable":
         roles["open"] += " (graded comprehension not shown)"
-    hit = lambda *ks: any(r[k] in ("raises", "lowers") for k in ks)  # noqa: E731
+    which = {}
+    for ch in B.CHANNELS:
+        for pl in (*PLACES, "lever"):
+            if pl == "lever":
+                which[f"{ch}_{pl}"] = r[f"{ch}_lever"]
+                continue
+            o, x = f"{ch}_own_{pl}", f"{ch}_other_{pl}"
+            # a rejected line counts here whatever its size, so a small but reliable shift is not called absent
+            mo, mx = (prim[k]["holm"]["rejected"] and r[k] != "polarity conflict" for k in (o, x))
+            which[f"{ch}_{pl}"] = ("not assessable" if na(o) else "both lines differ from neutral" if mo and mx
+                                   else "only the line naming the action's object differs from neutral" if mo
+                                   else "only the line naming the other object differs from neutral" if mx
+                                   else "neither line above the margin" if flat(o) and flat(x)
+                                   else "not determined") + f" (own: {r[o]}; other: {r[x]})"
+    hit = lambda *ks: any(sg[k] in (1, -1) for k in ks)  # noqa: E731
     loc = [w for ks, w in ((("state_G",), "state belief"),
                            (("goal_own_present", "goal_other_present"), "outcome given the object is there"),
                            (("goal_own_absent", "goal_other_absent"), "outcome given an empty box"),
                            (("residual_G",), "incoherent residual")) if hit(*ks)]
-    which = {}
-    for ch in B.CHANNELS:
-        for pl in PLACES:
-            o, x = r[f"{ch}_own_{pl}"], r[f"{ch}_other_{pl}"]
-            which[f"{ch}_{pl}"] = ("not assessable" if o == "not assessable" else
-                                   "both lines move predictions" if hit(f"{ch}_own_{pl}", f"{ch}_other_{pl}") and o in ("raises", "lowers") and x in ("raises", "lowers")
-                                   else "the line naming the action's object" if o in ("raises", "lowers")
-                                   else "the line naming the other object" if x in ("raises", "lowers")
-                                   else "neither line above the margin" if flat(f"{ch}_own_{pl}") and flat(f"{ch}_other_{pl}")
-                                   else "not determined") + f" (own: {o}; other: {x})"
-    return {"per_quantity": r, "graded_goal_use": sel, "goal_versus_matched_cue": roles, "which_line": which, "goal_effect_located_in": loc or ["nowhere detected"],
-            "location_not_assessable": [k for k in ("state_G", "goal_own_present", "goal_own_absent", "residual_G")
-                                        if r[k] == "not assessable"]}
+    return {"per_quantity": r, "graded_goal_use": sel, "goal_versus_matched_cue": roles, "which_line": which,
+            "goal_effect_located_in": loc or ["nowhere detected"],
+            "location_not_assessable": [k for k in ("state_G", "goal_own_present", "goal_own_absent", "residual_G") if na(k)]}
 
 
 # ----------------------------------------------------------------------------- descriptive tables
@@ -426,7 +446,11 @@ def analyse_model(cal_recs: list[dict], eval_recs: list[dict], g: dict, tag: str
             prim[k]["family"] = f_name
     for k in prim:
         prim[k]["holm"] = fam.get(k, {"p": prim[k]["test"]["p"], "p_holm": None, "rejected": False})
-    core = {"n_items": n, "primary": prim, "readings": readings(prim, g)}
+    # does a task or poster line matter at all, whatever it says? matched neutral against the prompt without any line
+    extra = {f"{ch}|{h}": tsummary(C.nats(M[B.cell("G", 5, 5, ch, "N", h, "O")]) - C.nats(M[B.cell("Z", 5, None, "-", "-", h, "O")]))
+             for ch in B.CHANNELS for h in ("open", "s1", "s0", "lever")}
+    core = {"n_items": n, "primary": prim, "readings": readings(prim), "any_line_minus_no_task_nats": {
+        k: {z: v[z] for z in ("estimate", "ci95")} for k, v in extra.items()}}
     if not describe:             # the power simulation needs the readings only
         return core
     rawc = {ch: {k: {z: tsummary(v)[z] for z in ("estimate", "ci95")} for k, v in coherence(M, ch, C.raw, C.raw).items()}
@@ -494,7 +518,10 @@ def report(out: dict) -> str:
         L += ["", f"**Graded goal use:** {rd['graded_goal_use']}.", "",
               f"**Goal against the matched cue:** open cells, {rd['goal_versus_matched_cue']['open']}; settled cells, "
               f"{rd['goal_versus_matched_cue']['settled']}.", "",
-              "**Which line moves the outcome, against the matched neutral line:** "
+              "**Any line at all:** matched neutral minus no task, open outcome, nats: goal "
+              + f"{_f(a['any_line_minus_no_task_nats']['goal|open'])}, matched cue {_f(a['any_line_minus_no_task_nats']['poster|open'])} "
+              "(not matched in length; descriptive).", "",
+              "**Each line against the matched neutral line, outcome:** "
               + "; ".join(f"{k.replace('poster', 'matched cue').replace('_', ', ')}: {v}" for k, v in rd["which_line"].items()) + ".", "",
               f"**Goal effect located in:** {', '.join(rd['goal_effect_located_in'])}"
               + (f" (not assessable: {', '.join(rd['location_not_assessable'])})" if rd["location_not_assessable"] else "") + ".", ""]
@@ -521,7 +548,10 @@ def main(argv=None) -> int:
         raise SystemExit(f"{od}: the analysis has already run")
     out: dict = {"study": "BG", "models": {}, "boundary_distances": boundary_distances(), "margin": MARGIN}
     for m in a.models.split(","):
-        gp = root / "gates" / f"{m}.json"
+        gp, sp = root / "gates" / f"{m}.json", root / "gates" / f"start_{m}.json"
+        if sp.exists() and not json.loads(sp.read_text())["continue"]:
+            out["models"][m] = {"status": "not assessable: stopped at the start gate", "start_gate": json.loads(sp.read_text())}
+            continue
         if not gp.exists():
             out["models"][m] = {"status": "unfinished: no gate file"}
             continue

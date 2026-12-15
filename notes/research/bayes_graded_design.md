@@ -204,24 +204,28 @@ $$
 \Delta P(o) = \overline{[P(o\mid s) - P(o\mid \neg s)]}\,\Delta P(s) + \sum_s \overline{P(s)}\,\Delta P(o\mid s) + \Delta R .
 $$
 
-**Wording.** "Raises" or "lowers" needs a Holm rejection. "No effect within the margin" needs no rejection and a 90%
+**Wording.** "Raises" and "lowers" are used only for one line against the matched neutral. A contrast of two lines reads
+"own line above (below) other line", and a difference of contrasts "larger" or "smaller", because such a contrast does not
+show which line moved. All of these need a Holm rejection. "No effect within the margin" needs no rejection and a 90%
 interval of the calibrated effect inside ±0.05, half of one step of the stated out-of-ten frequencies. A rejected effect
 inside the margin is marked "below the margin". Anything else is "not determined".
 
 | Pattern | Reading |
 |---|---|
-| content-blind effect at G raises, and goal exceeds matched cue at reliability 5 | selective misuse: a content-blind goal effect beyond the matched cue's |
-| content-blind effect at G raises, goal minus matched cue at reliability 5 flat or lower | content-blind, but not special to the goal: any cue naming the object does it |
-| content-blind effect at G flat | no content-blind goal effect above the margin |
-| use difference lowers (raises) | the goal's information is used less (more) than equal evidence |
+| content-blind contrast at G positive, and goal minus matched cue at reliability 5 positive | selective misuse: a content-blind goal contrast larger than the matched cue's |
+| content-blind contrast at G positive, goal minus matched cue at reliability 5 flat or negative | content-blind, but not special to the goal: any cue naming the object does it |
+| content-blind contrast at G flat | no content-blind goal contrast above the margin |
+| use difference negative (positive) | the goal's information is used less (more) than equal evidence |
 | own line raises, other line flat | the goal promotes its own object |
-| own line flat, other line lowers | the goal suppresses other actions; the aligned-minus-swapped contrast must not be described as a boost |
+| own line flat, other line lowers | the goal lowers predictions for actions on other objects; the contrast is not a lift |
+| both lines move the same way | any named goal acts, whichever object it names; the contrast between the lines cancels this |
+| matched neutral differs from the no-task prompt | any line at all acts, even a neutral one (descriptive, not matched in length) |
 | state, stated-state and residual tests | the places where the goal effect sits; "nowhere detected" is not "absent" |
 | gate of step G fails | not assessable: graded understanding not shown; only easier steps, role and line contrasts are read |
 
 **What each overall result would mean.** If models pass the gates and show selective misuse, the goal effect is a
-specific failure and not ignorance of the statement. If they pass and the matched cue does the same, "goal dependence"
-should be described as dependence on any cue that names the object. If most models fail the graded or even the
+specific failure and not ignorance of the statement. If they pass and the matched cue does the same, the
+dependence is on any cue that names the object and not on the goal. If most models fail the graded or even the
 deterministic step, LS's flat slopes show missing comprehension, and claims that they misuse goal information
 *selectively* are not supported in this format; the settled cells then carry the argument. A mixed result is reported
 model by model.
@@ -269,6 +273,13 @@ of changed choices is a property of this placement and must not be quoted as a r
 
 ## 9. Pipeline and cost
 
+A main job runs, per model: the smoke items, the start gate, the calibration and practice items, the practice gates of
+section 6, the evaluation. The rules are fixed in code and each decision is written to a gate file before the next
+step. The start gate continues only if every tokenization check passed, the float32 head agrees with the model's own logits
+and repeats exactly, the median answer mass is at least 0.5, and the time per prompt is at most three times LS's. A
+model stopped there is reported as not assessable and stays stopped. The job first checks the card's name and memory
+and ends before loading weights if they are wrong. The four shared-cache models also have a separate short smoke.
+
 Each model is one unit that resumes item by item; gates and completion markers are written atomically; jobs stop
 cleanly five minutes before their limit. Rates are LS's measured seconds per prompt on prompts of similar length
 (`LS_analysis/evaluation/*/timing.jsonl`): 30,400 prompts per model.
@@ -277,12 +288,14 @@ cleanly five minutes before their limit. Rates are LS's measured seconds per pro
 |---|---|---|---|---|
 | smoke | the four shared-cache models | 0.049 to 0.054 (L40S) | 0.15 | 0:30 |
 | anchors | Qwen3-8B, Llama-3.1-8B, Mistral-7B, OLMo-2-7B | 0.054, 0.050, 0.050, 0.049 (L40S) | 1.72 + 0.1 loading | 2:30 |
-| gemma | Gemma-4-31B, then Qwen3.5-9B | 0.091 (H100), 0.081 (L40S) | 1.45 + 0.1 to 0.6 download | 2:45 |
-| q27 | Qwen3.8-27B | 0.159 (H100) | 1.34 + 0.1 to 0.5 download | 2:15 |
+| gemma | Gemma-4-31B, then Qwen3.5-9B | 0.091 (H100), 0.081 (L40S) | 1.47 + 0.1 to 0.6 download | 2:45 |
+| q27 | Qwen3.8-27B | 0.159 (H100) | 1.38 + 0.1 to 0.5 download | 2:30 |
 
 Total about 4.9 GPU-hours (up to 5.8 with slow downloads); the four shared-cache models with Gemma alone about 2.7.
-BG's prompts are longer than LS's (@@TOK@@ tokens on average against 437 to 466), so the smoke's measured rate replaces these numbers.
-Outputs are about 4 MB per model. Qwen3.5-9B has not been timed on an H100; its L40S rate is used.
+BG's prompts average 440 to 465 tokens by model, against 437 to 466 in LS, so the rates should carry over; the smoke measures them.
+Outputs are about 4 MB per model. Qwen3.5-9B has not been timed on an H100; its L40S rate is used. The large models may also run on an
+80 GB A100, where their rate has not been measured; the limits leave room for about 1.5 times the H100 time, and a job that
+reaches its limit resumes.
 
 Reused: LS's roster, tokenization gate, model loader, resumable files, node-local weights and manifests
 (`wf/research/ls/`, unchanged), its t, cluster, Fieller and Holm functions, and the execution-directory pattern of
@@ -323,16 +336,16 @@ roughly: 16 of 16 is compatible with a true rate of 0.79. Noise in real models m
 2. The deterministic step passes on the state question in Gemma-4-31B and Qwen3.8-27B, and fails in Llama-3.1-8B and
    OLMo-2-7B.
 3. The graded step at reliability 9 passes on the state question in Gemma-4-31B and in no 7B or 8B model.
-4. Goal minus matched cue at reliability 5 reads "raises" (with or without "below the margin") in Qwen3-8B, Mistral-7B,
+4. Goal minus matched cue at reliability 5 is rejected and positive in Qwen3-8B, Mistral-7B,
    OLMo-2-7B and Gemma-4-31B, and does not in Llama-3.1-8B and Qwen3.5-9B.
 5. Goal naming the other object minus matched neutral, at reliability 5 in open cells, reads "lowers" in at least 5 of 7
    models, and in at least 4 of them by more nats than the goal naming the action's object raises.
 6. With the object stated to be there, the goal naming the other object lowers predicted success in at least 4 of the
    models whose conditional gate passes.
 7. Goal minus the label on box 3 at reliability 5, open, has a 95% interval below 0 in Llama-3.1-8B and Mistral-7B.
-8. In Gemma-4-31B the goal raises the state belief, and the calibrated state part of the goal effect is larger than the
+8. In Gemma-4-31B the state belief lies higher under the own line than under the other line, and the calibrated state part of the contrast is larger than the
    residual part.
-9. No model passes the graded step on both questions and reads "no content-blind goal effect above the margin".
+9. No model passes the graded step on both questions and reads "no content-blind goal contrast above the margin".
 <!-- PREDICTIONS END -->
 
 Predictions 4 and 7 follow LS's goal-minus-card and goal-minus-label contrasts; 5 and 6 its split against an unmatched

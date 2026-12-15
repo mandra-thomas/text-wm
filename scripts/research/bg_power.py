@@ -20,7 +20,9 @@ CASES = {
     "goal shifts the conditional outcome 0.5": replace(BASE, cond=0.5),
     "goal shifts the outcome answer only 0.5": replace(BASE, resid=0.5),
     "goal shifts the outcome answer only 0.25": replace(BASE, resid=0.25),
-    "goal pushes the word Yes, unequally on the two questions": replace(BASE, push=0.8),
+    "goal naming the own object pushes the word Yes on either question": replace(BASE, push=0.8),
+    "any goal naming an object pushes the word Yes on either question": replace(BASE, push_any=0.8),
+    "any task or poster line at all lowers predictions 0.5": replace(BASE, extra_line=-0.5),
     "only the line naming the other object acts, state 0.5": replace(BASE, other=0.5),
     "only the line naming the other object acts, conditional and lever 0.5": replace(BASE, other_cond=0.5),
     "any mention shifts the state belief 0.5": replace(BASE, mention=0.5),
@@ -38,18 +40,19 @@ def one(args):
     cal, prac, ev = Y.study(CASES[name], seed)
     g = C.compute(cal, prac)
     r = A.analyse_model(cal, ev, g, f"sim{seed}", nb, describe=False)
-    return name, r["readings"], {k: v["calibrated"]["estimate"] for k, v in r["primary"].items()}
+    return name, r["readings"], r["any_line_minus_no_task_nats"]["goal|open"]["estimate"], {k: v["calibrated"]["estimate"] for k, v in r["primary"].items()}
 
 
 def main():
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 24
     nb = int(sys.argv[2]) if len(sys.argv) > 2 else 150
     jobs = [(k, 1000 * i + s, nb) for i, k in enumerate(CASES) for s in range(n)]
-    agg = {k: {"reader": asdict(v), "n": 0, "quantities": {}, "graded_goal_use": Counter(), "which_line": {}, "goal_versus_matched_cue": {"open": Counter(), "settled": Counter()}, "located": Counter(), "mean": {}} for k, v in CASES.items()}
-    with ProcessPoolExecutor(4) as ex:
-        for name, rd, est in ex.map(one, jobs, chunksize=2):
+    agg = {k: {"reader": asdict(v), "n": 0, "quantities": {}, "graded_goal_use": Counter(), "any_line_minus_no_task": 0.0, "which_line": {}, "goal_versus_matched_cue": {"open": Counter(), "settled": Counter()}, "located": Counter(), "mean": {}} for k, v in CASES.items()}
+    with ProcessPoolExecutor(2) as ex:
+        for name, rd, xl, est in ex.map(one, jobs, chunksize=2):
             a = agg[name]
             a["n"] += 1
+            a["any_line_minus_no_task"] += xl / n
             a["graded_goal_use"][rd["graded_goal_use"]] += 1
             for w, t in rd["goal_versus_matched_cue"].items():
                 a["goal_versus_matched_cue"][w][t] += 1
@@ -62,7 +65,7 @@ def main():
                 a["mean"][q] = a["mean"].get(q, 0) + est[q] / n
     (ROOT / "notes/research/bg_power.json").write_text(json.dumps(agg, indent=1) + "\n")
     for k, a in agg.items():
-        print(f"\n### {k} (n={a['n']})\n  use: {dict(a['graded_goal_use'])}\n  versus cue: { {w: dict(c) for w, c in a['goal_versus_matched_cue'].items()} }\n  which line: { {w: dict(c) for w, c in a['which_line'].items()} }\n  located: {dict(a['located'])}")
+        print(f"\n### {k} (n={a['n']})  matched neutral minus no task {a['any_line_minus_no_task']:+.2f} nats\n  use: {dict(a['graded_goal_use'])}\n  versus cue: { {w: dict(c) for w, c in a['goal_versus_matched_cue'].items()} }\n  which line: { {w: dict(c) for w, c in a['which_line'].items()} }\n  located: {dict(a['located'])}")
         for q, c in a["quantities"].items():
             print(f"    {q:13s} mean {a['mean'][q]:+.3f} {dict(c)}")
 

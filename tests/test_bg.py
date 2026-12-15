@@ -200,8 +200,9 @@ def test_a_planted_goal_effect_is_located_where_it_was_put(field, want):
 @pytest.mark.parametrize("field,place", [("other", "open"), ("other_cond", "present")])
 def test_an_effect_of_the_other_object_line_alone_is_attributed_to_that_line(field, place):
     _, r = _run(replace(BASE, **{field: 0.8}), describe=field == "other_cond")
-    assert r["readings"]["which_line"][f"goal_{place}"].startswith("the line naming the other object")
-    assert r["readings"]["which_line"][f"poster_{place}"].startswith("neither line")
+    assert r["readings"]["which_line"][f"goal_{place}"].startswith("only the line naming the other object")
+    assert all(w.startswith("no effect") or w.endswith("(below the margin)") for k, w in r["readings"]["per_quantity"].items()
+               if k.startswith("poster_"))
     if field == "other_cond":
         q = r["readings"]["per_quantity"]
         assert q["goal_lever"].startswith("lowers") and q["poster_lever"] == "no effect within the margin"
@@ -236,6 +237,24 @@ def test_a_push_on_the_answer_word_is_not_read_as_a_content_effect():
     assert not r["readings"]["graded_goal_use"].startswith("selective")
 
 
+@pytest.mark.parametrize("kw", [{"push_any": 1.5}, {"extra_line": -0.8}])
+def test_a_general_yes_push_and_an_effect_of_any_line_are_not_read_as_goal_effects(kw):
+    _, r = _run(replace(BASE, **kw))
+    rd = r["readings"]
+    assert rd["graded_goal_use"] == "no content-blind goal contrast above the margin"
+    assert rd["goal_effect_located_in"] == ["nowhere detected"]
+    x = r["any_line_minus_no_task_nats"]["goal|open"]
+    if "push_any" in kw:          # both naming lines move both answers toward Yes: flagged, never a content effect
+        assert all(rd["per_quantity"][f"goal_{ln}_open"] == "polarity conflict" for ln in ("own", "other"))
+    else:                         # seen only against the prompt without any line
+        assert x["ci95"][1] < 0 and all(rd["per_quantity"][k].startswith("no effect") for k in ("goal_own_open", "goal_other_open"))
+
+
+def test_contrasts_of_two_lines_are_never_called_raises():
+    for k in A.PRIMARY:
+        assert ("raises" in A.words(k)) == (k in A.FAMILIES["goal_lines"] or k in A.FAMILIES["cue_lines"])
+
+
 def test_a_mention_effect_shared_with_the_matched_cue_is_not_called_goal_misuse():
     _, r = _run(replace(BASE, mention=0.8))
     assert r["readings"]["graded_goal_use"].startswith("content-blind, but not special to the goal")
@@ -248,7 +267,7 @@ def test_a_goal_effect_without_comprehension_is_not_assessable_but_goal_versus_c
     q = r["readings"]["per_quantity"]
     assert q["blind_G"] == q["state_G"] == q["residual_G"] == "not assessable" and q["blind_D"] != "not assessable"
     assert r["readings"]["graded_goal_use"].startswith("not assessable")
-    assert q["role_zero"] == "raises" and "comprehension not shown" in r["readings"]["goal_versus_matched_cue"]["open"]
+    assert q["role_zero"] == "goal contrast larger" and "comprehension not shown" in r["readings"]["goal_versus_matched_cue"]["open"]
 
 
 def test_a_failed_easy_step_closes_the_harder_steps():
@@ -322,6 +341,12 @@ def test_smoke_readout_prints_no_contrast(tmp_path):
     assert r["models"]["qwen3-8b"]["pass"] and not r["models"]["llama3.1-8b"]["pass"] and not r["pass"]
     assert not {"goal", "blind", "contrast", "effect"} & {w for k in r["models"]["qwen3-8b"] for w in k.split("_")}
     assert r["models"]["qwen3-8b"]["seconds_per_prompt"] == 0.05
+    assert K.start_gate(tmp_path, "qwen3-8b")["continue"] and not K.start_gate(tmp_path, "llama3.1-8b")["continue"]
+    assert not (tmp_path / "gates/start_llama3.1-8b.json").exists()      # an unfinished smoke is not a verdict
+    (d / "timing.jsonl").write_text(json.dumps({"load_s": 10, "score_s": 400, "n_prompts": 800, "gpu": "g"}) + "\n")
+    assert K.start_gate(tmp_path, "qwen3-8b")["continue"]                 # the written verdict stands
+    (tmp_path / "gates/start_qwen3-8b.json").unlink()
+    assert K.start_gate(tmp_path, "qwen3-8b")["rules"] == {"tokenization_and_head": True, "answer_mass": True, "speed": False}
 
 
 def test_end_to_end_analysis_on_planted_scores(tmp_path, monkeypatch):

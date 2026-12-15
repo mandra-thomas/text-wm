@@ -6,8 +6,9 @@
 #SBATCH --error=/storage/ice1/2/1/gmat3/research/BG/logs/%x_%j.err
 # One group of models in sequence on one GPU; submitted by BG_submit.sh only, which sets BG_CODE_HINT, BG_STAGE
 # (smoke | main | analyse), BG_MODELS (space-separated), BG_LIMIT_S and BG_FINAL.
-# Order per model in a main job: calibration and practice items (no goal cue) -> gate file -> evaluation, only if the
-# gate allows it. Every stage resumes from per-item appends; DONE.json and gate files are written atomically. The job
+# Order per model in a main job: smoke items (skipped if the separate smoke did them) -> start gate -> calibration and
+# practice items (no goal cue) -> gate file -> evaluation. Each arrow is a rule fixed in the code and written to
+# runs/gates/ before the next step; a model that fails one is stopped there and the next model starts. Every stage resumes from per-item appends; DONE.json and gate files are written atomically. The job
 # stops cleanly before its limit (exit 3); BG_submit.sh resume continues it.
 source "${BG_CODE_HINT:?set by BG_submit.sh}/pace/research/BG_env.sh"
 START=$(date +%s)
@@ -20,7 +21,10 @@ if [[ "${BG_STAGE}" == analyse ]]; then
   "${PY}" -m wf.research.bg.analysis --root "${BG_ROOT}" --models "$(csv)" ${BG_FINAL:+--final}
   exit $?
 fi
-nvidia-smi --query-gpu=name,memory.total --format=csv || true
+# the card, before any weights are loaded: BG_MIN_MIB is set by the group (27-31B models need an 80 GB card)
+IFS=, read -r CARD MIB < <(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader,nounits | head -1)
+echo "card: ${CARD}, ${MIB} MiB (need ${BG_MIN_MIB:?})"
+[[ "${CARD}" =~ (L40S|A100|H100|H200) && "${MIB// /}" -ge "${BG_MIN_MIB}" ]] || { echo "wrong card: stopped before loading weights"; exit 5; }
 "${PY}" -c 'import torch, transformers; v=(torch.__version__, transformers.__version__); print("stack", v); assert v == ("2.14.1+cu126", "5.23.0"), v'
 
 LOCAL=""
@@ -41,12 +45,11 @@ weights() {  # <model>: the shared cache, or a manifest-checked node-local downl
 run_model() {  # <model>; returns 0 done, 3 clean stop, other failure
   local m="$1" ev
   weights "${m}" || return 1
-  if [[ "${BG_STAGE}" == smoke ]]; then
-    local extra=()
-    [[ "${m}" == "${MODELS[0]}" ]] && extra=(--fp32-check)      # 8B in float32 fits a 48 GB card; first model only
-    "${PY}" -m wf.research.bg.score --model "${m}" --partition smoke --root "${BG_ROOT}" --stop-epoch "${STOP}" ${extra[@]+"${extra[@]}"}
-    return $?
-  fi
+  local extra=()
+  [[ "${m}" == qwen3-8b ]] && extra=(--fp32-check)               # 8B in float32 fits a 48 GB card; this model only
+  "${PY}" -m wf.research.bg.score --model "${m}" --partition smoke --root "${BG_ROOT}" --stop-epoch "${STOP}" ${extra[@]+"${extra[@]}"} || return $?
+  [[ "${BG_STAGE}" == smoke ]] && return 0
+  "${PY}" -m wf.research.bg.smoke --root "${BG_ROOT}" --start "${m}" || { echo "=== ${m}: start gate says stop"; return 4; }
   "${PY}" -m wf.research.bg.score --model "${m}" --partition calibration,practice --root "${BG_ROOT}" --stop-epoch "${STOP}" || return $?
   [[ -s "${BG_ROOT}/gates/${m}.json" ]] || "${PY}" -m wf.research.bg.calib --model "${m}" --root "${BG_ROOT}" || return $?
   ev=$("${PY}" -c 'import json,sys; print(int(json.load(open(sys.argv[1]))["evaluate"]))' "${BG_ROOT}/gates/${m}.json") || return 1

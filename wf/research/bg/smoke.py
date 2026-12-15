@@ -1,6 +1,13 @@
 """The contrast-blind smoke readout with the cost projection (design note, section 9).
 
-    python -m wf.research.bg.smoke --root DIR --models a,b,c,d
+    python -m wf.research.bg.smoke --root DIR --models a,b,c,d      # readout of a separate smoke job
+    python -m wf.research.bg.smoke --root DIR --start MODEL          # start gate inside a main job; exit 1 = stop
+
+The start gate lets one job run the smoke, the practice gate and the main in sequence. Its rules are fixed here, and the
+decision is written to gates/start_<model>.json before any calibration, practice or evaluation prompt is scored. A
+model continues only if all hold: every tokenization check passed; the float32 head agrees with the model's own logits
+and repeats exactly; the median answer mass is at least 0.5; seconds per prompt are at most three times LS's rate. A
+model that is stopped stays stopped: the same gate file is read again on a resume.
 
 Reports, per model: completion, the tokenization gate, agreement of the float32 head with the model's own logits,
 exact repeatability, the bf16 body's arithmetic noise against float32 (first model only), answer mass, seconds per
@@ -21,6 +28,24 @@ from wf.research.ls.score import read_jsonl, write_atomic
 LS_RATE = {"qwen3-8b": 0.0539, "llama3.1-8b": 0.0502, "mistral-7b-v0.3": 0.0497, "olmo2-7b-instruct": 0.0494,
            "qwen3.5-9b": 0.0810, "gemma4-31b-it": 0.0908, "qwen3.8-27b": 0.1587}
 N_PROMPTS = sum(B.N_ITEMS[p] * len(B.prompt_types(p)) for p in ("calibration", "practice", "evaluation"))
+
+
+MAX_SLOWDOWN = 3.0
+
+
+def start_gate(root: Path, m: str) -> dict:
+    p = root / "gates" / f"start_{m}.json"
+    if p.exists():
+        return json.loads(p.read_text())
+    r = readout(root, [m])["models"][m]
+    if r["status"] != "complete":
+        return {"continue": False, "why": "smoke incomplete"}        # not written: a resume finishes the smoke first
+    rules = {"tokenization_and_head": r["pass"], "answer_mass": r["answer_mass_median"] >= 0.5,
+             "speed": r["seconds_per_prompt"] <= MAX_SLOWDOWN * LS_RATE[m]}
+    g = {"continue": all(rules.values()), "rules": rules, "readout": r}
+    p.parent.mkdir(parents=True, exist_ok=True)
+    write_atomic(p, g)
+    return g
 
 
 def readout(root: Path, models: list[str]) -> dict:
@@ -48,8 +73,14 @@ def readout(root: Path, models: list[str]) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="wf.research.bg.smoke")
     ap.add_argument("--root", required=True)
-    ap.add_argument("--models", required=True)
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--models")
+    g.add_argument("--start")
     a = ap.parse_args(argv)
+    if a.start:
+        s = start_gate(Path(a.root), a.start)
+        print(json.dumps(s), flush=True)
+        return 0 if s["continue"] else 1
     r = readout(Path(a.root), a.models.split(","))
     (Path(a.root) / "gates").mkdir(parents=True, exist_ok=True)
     write_atomic(Path(a.root) / "gates" / "smoke_readout.json", r)
