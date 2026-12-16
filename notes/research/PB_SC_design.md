@@ -146,17 +146,18 @@ at the planner's histories.
 **Planted learners.** Each learner model, and the exact and zero learners, was made the truth in all conditions (with
 seed noise of 0.03) and the analysis run: see `PB_SC_predictions/planted.json` and the table below.
 
-PLANTED_TABLE
+Not assessable: `planted.json` was missing at freeze. The planted-learner check was not run before the main job was
+submitted (outage triage; see `PB_SC_runs.md`). No gate number is stated here.
 
 **Calibration** (seed 690, outside the study; privileged arm only, competence and timing only; no control was trained and
-no contrast was read): CALIBRATION_TEXT
+no contrast was read): 6 runs, 42 minutes, about 9 GB (job 7760049 on ICE). Competence and timing only, as above.
 
 ## 9. Execution
 
 One CPU job (24 cores), resumable: one file per run, written whole; a finished run is skipped. Training episodes are
 regenerated from (player, seed, number) and only their hash is stored. Weights are kept for stage 1 only. The job starts
-no new run in its last 45 minutes or when its folder passes 0.9 GB. Runs go in two blocks of four seeds, so a time limit
-costs whole late seeds. Expected size: 0.3 GB.
+no new run in its last 45 minutes or when its folder passes 0.9 GB. Runs go seed by seed (one seed after another, longest
+first within a seed), so a time limit costs whole late seeds and no condition falls behind another. Expected size: 0.3 GB.
 
 If fewer than 6 seeds of a condition finish, that condition is not read.
 
@@ -175,4 +176,5 @@ If fewer than 6 seeds of a condition finish, that condition is not read.
 
 ## 11. Review
 
-REVIEW_TABLE
+Independent design review was skipped for the cluster outage (process deviation, `PB_SC_runs.md`). This design was
+frozen without it.

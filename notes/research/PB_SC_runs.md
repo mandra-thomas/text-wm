@@ -8,3 +8,7 @@
 **Cleared on the cluster.** `exec/dev0`, a clone of this branch used for job 7759933 (code only, no results; the same
 commit 9e8f7c2 is on GitHub), was deleted at 00:35 EST on 15 Dec *before* a copy-off had been run. The rule asks for a
 verified copy-off first. Nothing was lost, and nothing else will be cleared without one.
+
+**Process deviation (16 Dec 2026).** Because of the ICE outage at 07:00 EST on 16 Dec, the main run was frozen and
+submitted without the planted-learner table (`planted.json` missing at freeze, so the design records it as not
+assessable) and without independent design review. Run order is seed-major; walltime 8 h with a 45 minute stop margin.

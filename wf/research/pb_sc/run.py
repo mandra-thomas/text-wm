@@ -392,8 +392,9 @@ def main(argv=None):
            if not (root / "stage1" / c / f"seed{s}.pt").exists()]
     pool(stage1, st1, a.workers, root, a.stop_at, a.cap_gb, errors)
     todo = [(str(root), r, s, commit) for s in seeds for r in rs if not out_path(root, r, s).exists()]
-    # longest first within each half of the seeds, so a stop costs whole late seeds and the tail is short
-    todo.sort(key=lambda j: (seeds.index(j[2]) // 4, -cost(j[1])))
+    # seed-major (one seed after another), longest first within a seed, so a stop costs whole late seeds and no
+    # condition is left with fewer seeds than another
+    todo.sort(key=lambda j: (seeds.index(j[2]), -cost(j[1])))
     print(len(todo), "runs to do", flush=True)
     t = time.time()
     ended = pool(one, todo, a.workers, root, a.stop_at, a.cap_gb, errors)
