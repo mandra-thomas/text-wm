@@ -1,0 +1,860 @@
+{"arm": "bigger_model", "collector": "same", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "same", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "informed", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "informed", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue", "save_model": true}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue", "save_model": true}
+{"arm": "hub", "collector": "same", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "hub", "collector": "same", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "hub", "collector": "same", "loop": "frozen_data", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "hub", "collector": "informed", "loop": "frozen_data", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "hub", "collector": "anti", "loop": "frozen_data", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_data", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "no_rehearsal", "collector": "same", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_data", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_data", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "more_rehearsal", "collector": "same", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "more_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "exploratory_play", "collector": "same", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play", "save_model": true}
+{"arm": "exploratory_play", "collector": "same", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play", "save_model": true}
+{"arm": "exploratory_play", "collector": "informed", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play", "save_model": true}
+{"arm": "exploratory_play", "collector": "informed", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play", "save_model": true}
+{"arm": "explore_0.05", "collector": "same", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05, "save_model": true}
+{"arm": "explore_0.05", "collector": "same", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05, "save_model": true}
+{"arm": "explore_0.05", "collector": "informed", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05, "save_model": true}
+{"arm": "explore_0.05", "collector": "informed", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05, "save_model": true}
+{"arm": "explore_0.5", "collector": "same", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5, "save_model": true}
+{"arm": "explore_0.5", "collector": "same", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5, "save_model": true}
+{"arm": "explore_0.5", "collector": "informed", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5, "save_model": true}
+{"arm": "explore_0.5", "collector": "informed", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5, "save_model": true}
+{"arm": "continued", "collector": "same", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "continued", "collector": "same", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "continued", "collector": "informed", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "continued", "collector": "informed", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "continued", "collector": "anti", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "continued", "collector": "anti", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "accumulated", "collector": "same", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all", "save_model": true}
+{"arm": "accumulated", "collector": "same", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all", "save_model": true}
+{"arm": "accumulated", "collector": "informed", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all", "save_model": true}
+{"arm": "accumulated", "collector": "informed", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all", "save_model": true}
+{"arm": "accumulated", "collector": "anti", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all", "save_model": true}
+{"arm": "accumulated", "collector": "anti", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all", "save_model": true}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "planted_optimistic", "collector": "same", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue", "save_model": true}
+{"arm": "planted_optimistic", "collector": "same", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue", "save_model": true}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue", "save_model": true}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue", "save_model": true}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue", "save_model": true}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 0, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue", "save_model": true}
+{"arm": "bigger_model", "collector": "same", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "same", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "informed", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "informed", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue", "save_model": true}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue", "save_model": true}
+{"arm": "hub", "collector": "same", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "hub", "collector": "same", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "hub", "collector": "same", "loop": "frozen_data", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "hub", "collector": "informed", "loop": "frozen_data", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "hub", "collector": "anti", "loop": "frozen_data", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_data", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "no_rehearsal", "collector": "same", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_data", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_data", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "more_rehearsal", "collector": "same", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "more_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8, "save_model": true}
+{"arm": "exploratory_play", "collector": "same", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play", "save_model": true}
+{"arm": "exploratory_play", "collector": "same", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play", "save_model": true}
+{"arm": "exploratory_play", "collector": "informed", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play", "save_model": true}
+{"arm": "exploratory_play", "collector": "informed", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play", "save_model": true}
+{"arm": "explore_0.05", "collector": "same", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05, "save_model": true}
+{"arm": "explore_0.05", "collector": "same", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05, "save_model": true}
+{"arm": "explore_0.05", "collector": "informed", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05, "save_model": true}
+{"arm": "explore_0.05", "collector": "informed", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05, "save_model": true}
+{"arm": "explore_0.5", "collector": "same", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5, "save_model": true}
+{"arm": "explore_0.5", "collector": "same", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5, "save_model": true}
+{"arm": "explore_0.5", "collector": "informed", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5, "save_model": true}
+{"arm": "explore_0.5", "collector": "informed", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5, "save_model": true}
+{"arm": "continued", "collector": "same", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "continued", "collector": "same", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "continued", "collector": "informed", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "continued", "collector": "informed", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "continued", "collector": "anti", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "continued", "collector": "anti", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "accumulated", "collector": "same", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all", "save_model": true}
+{"arm": "accumulated", "collector": "same", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all", "save_model": true}
+{"arm": "accumulated", "collector": "informed", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all", "save_model": true}
+{"arm": "accumulated", "collector": "informed", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all", "save_model": true}
+{"arm": "accumulated", "collector": "anti", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all", "save_model": true}
+{"arm": "accumulated", "collector": "anti", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all", "save_model": true}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue", "save_model": true}
+{"arm": "planted_optimistic", "collector": "same", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue", "save_model": true}
+{"arm": "planted_optimistic", "collector": "same", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue", "save_model": true}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue", "save_model": true}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue", "save_model": true}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue", "save_model": true}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 1, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue", "save_model": true}
+{"arm": "bigger_model", "collector": "same", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "same", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "informed", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "informed", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "same", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_data", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_data", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_data", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_data", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_data", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_data", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "exploratory_play", "collector": "same", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "same", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "explore_0.05", "collector": "same", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "same", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.5", "collector": "same", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "same", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "continued", "collector": "same", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "same", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "accumulated", "collector": "same", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "same", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 2, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "bigger_model", "collector": "same", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "same", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "informed", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "informed", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "same", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_data", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_data", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_data", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_data", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_data", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_data", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "exploratory_play", "collector": "same", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "same", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "explore_0.05", "collector": "same", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "same", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.5", "collector": "same", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "same", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "continued", "collector": "same", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "same", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "accumulated", "collector": "same", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "same", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 3, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "bigger_model", "collector": "same", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "same", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "informed", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "informed", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "same", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_data", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_data", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_data", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_data", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_data", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_data", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "exploratory_play", "collector": "same", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "same", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "explore_0.05", "collector": "same", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "same", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.5", "collector": "same", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "same", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "continued", "collector": "same", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "same", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "accumulated", "collector": "same", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "same", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 4, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "bigger_model", "collector": "same", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "same", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "informed", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "informed", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "same", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_data", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_data", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_data", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_data", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_data", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_data", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "exploratory_play", "collector": "same", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "same", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "explore_0.05", "collector": "same", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "same", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.5", "collector": "same", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "same", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "continued", "collector": "same", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "same", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "accumulated", "collector": "same", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "same", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 5, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "bigger_model", "collector": "same", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "same", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "informed", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "informed", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "same", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_data", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_data", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_data", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_data", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_data", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_data", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "exploratory_play", "collector": "same", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "same", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "explore_0.05", "collector": "same", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "same", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.5", "collector": "same", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "same", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "continued", "collector": "same", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "same", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "accumulated", "collector": "same", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "same", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 6, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "bigger_model", "collector": "same", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "same", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "informed", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "bigger_model", "collector": "informed", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "config": "big"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "same", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_data", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_data", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_data", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_data", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_data", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_data", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "exploratory_play", "collector": "same", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "same", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "explore_0.05", "collector": "same", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "same", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.5", "collector": "same", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "same", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "continued", "collector": "same", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "same", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "accumulated", "collector": "same", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "same", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 7, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "same", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_data", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_data", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_data", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_data", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_data", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_data", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "exploratory_play", "collector": "same", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "same", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "explore_0.05", "collector": "same", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "same", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.5", "collector": "same", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "same", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "continued", "collector": "same", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "same", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "accumulated", "collector": "same", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "same", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 8, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "same", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_data", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_data", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_data", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_data", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_data", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_data", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "exploratory_play", "collector": "same", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "same", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "explore_0.05", "collector": "same", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "same", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.5", "collector": "same", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "same", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "continued", "collector": "same", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "same", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "accumulated", "collector": "same", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "same", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 9, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "same", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_data", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_data", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_data", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_data", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_data", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_data", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "exploratory_play", "collector": "same", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "same", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "explore_0.05", "collector": "same", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "same", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.5", "collector": "same", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "same", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "continued", "collector": "same", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "same", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "accumulated", "collector": "same", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "same", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 10, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "same", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "same", "loop": "frozen_data", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_data", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_data", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "privileged", "loop": "frozen_data", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "same", "loop": "frozen_data", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_data", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "more_rehearsal", "collector": "anti", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.5, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "exploratory_play", "collector": "same", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "same", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "exploratory_play", "collector": "informed", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "extra": "play"}
+{"arm": "explore_0.05", "collector": "same", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "same", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.05", "collector": "informed", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.05}
+{"arm": "explore_0.5", "collector": "same", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "same", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "explore_0.5", "collector": "informed", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "eps": 0.5}
+{"arm": "continued", "collector": "same", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "same", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "informed", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued", "collector": "anti", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "accumulated", "collector": "same", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "same", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "informed", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "accumulated", "collector": "anti", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "keep": "all"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "continued_no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic", "collector": "same", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic", "collector": "same", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "planted_pessimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 11, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "pessimistic", "init": "continue"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 12, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 12, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 12, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 12, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 12, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 12, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 12, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 12, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 13, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 13, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 13, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 13, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 13, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 13, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 13, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 13, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 14, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 14, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 14, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 14, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 14, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 14, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 14, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 14, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 15, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 15, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 15, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 15, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 15, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 15, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 15, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 15, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 16, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 16, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 16, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 16, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 16, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 16, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 16, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 16, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 17, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 17, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 17, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 17, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 17, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 17, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 17, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 17, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 18, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 18, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 18, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 18, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 18, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 18, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 18, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 18, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 19, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 19, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 19, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 19, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 19, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 19, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 19, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 19, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 20, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 20, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 20, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 20, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 20, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 20, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 20, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 20, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 21, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 21, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 21, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 21, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 21, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 21, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 21, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 21, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 22, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 22, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 22, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 22, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 22, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 22, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 22, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 22, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "hub", "collector": "informed", "loop": "feedback", "seed": 23, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "informed", "loop": "frozen_policy", "seed": 23, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "feedback", "seed": 23, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "hub", "collector": "anti", "loop": "frozen_policy", "seed": 23, "n_pre": 320000, "steps_pre": 16000, "share": 0.25, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "feedback", "seed": 23, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "no_rehearsal", "collector": "informed", "loop": "frozen_policy", "seed": 23, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "feedback", "seed": 23, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}
+{"arm": "planted_optimistic_no_rehearsal", "collector": "same", "loop": "frozen_policy", "seed": 23, "n_pre": 320000, "steps_pre": 16000, "share": 0.0, "steps": 1000, "lr": 0.001, "rounds": 8, "start": "optimistic", "init": "continue"}

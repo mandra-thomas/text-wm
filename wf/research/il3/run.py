@@ -233,6 +233,15 @@ def _pre(line: dict, root: str):
     return c.seed
 
 
+def shard_lines(lines: list, shard: str | None) -> list:
+    """Split by seed so that every start model is trained in one job only; the plan's order is kept."""
+    if shard is None:
+        return lines
+    j, k = map(int, shard.split("/"))
+    assert 0 <= j < k
+    return [l for l in lines if int(l.get("seed", 0)) % k == j]
+
+
 def size_mb(root: Path) -> float:
     return sum(p.stat().st_size for p in root.rglob("*") if p.is_file()) / 1e6
 
@@ -242,9 +251,10 @@ def main(argv=None):
     ap.add_argument("--plan", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--workers", type=int, default=int(os.environ.get("SLURM_CPUS_PER_TASK", "2")))
     ap.add_argument("--stop-at", type=float, default=float("inf")); ap.add_argument("--max-mb", type=float, default=1200)
+    ap.add_argument("--shard", default=None, help="J/K: only the seeds with seed %% K == J, in plan order")
     a = ap.parse_args(argv)
     root = Path(a.out); root.mkdir(parents=True, exist_ok=True)
-    lines = [json.loads(x) for x in open(a.plan) if x.strip()]
+    lines = shard_lines([json.loads(x) for x in open(a.plan) if x.strip()], a.shard)
     failed, n_done, t0 = 0, 0, time.time()
     probes()                                                 # built once, inherited by every worker
     with ProcessPoolExecutor(a.workers, mp_context=mp.get_context("fork")) as ex:
@@ -291,7 +301,7 @@ def main(argv=None):
     print(f"finished: {n_done} handled, {failed} failed, {left} not started, {size_mb(root):.0f} MB", flush=True)
     if failed or left:
         raise SystemExit(1)
-    (root / "ALL_DONE").write_text("ok\n")
+    (root / ("ALL_DONE" if a.shard is None else f"DONE_shard{a.shard.replace('/', 'of')}")).write_text("ok\n")
 
 
 if __name__ == "__main__":

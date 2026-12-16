@@ -170,7 +170,11 @@ run exists in it and no excess or regret is printed). Grid: pretraining on 80,00
 rehearsal in which every seed and round passes both gates, take the smallest share, then the smallest pretraining
 set, the fewest steps, the larger rate. "More rehearsal" is then the next share that is at least twice the hub's. If nothing passes, the study stops.
 
-CALIBRATION_RESULT
+**Result.** Chosen hub (ICE `calibration/analysis/calibration.json`, job 7760235): reference model, 320,000
+pretraining episodes (16,000 stage-1 steps), rehearsal share 0.25, 1,000 steps per round, learning rate 0.001. Every
+seed and round passed both gates (G1 = G2 = 1.0). Worst own-data KL ratio 0.087 and worst own-data AUC 0.922; worst
+probe KL ratio 0.130 and worst probe AUCs 0.933 (naming) and 0.931 (explore). "More rehearsal" is therefore share 0.5
+(the next share that is at least twice the hub's). Copies: `notes/research/PB_IL3_analysis/calibration/`.
 
 ## 7. Predictions, written before the main run
 
@@ -178,7 +182,18 @@ The reduced theory is the same loop with an unlimited learner (`population.py`),
 learner error. W6 supplies what it lacks: training on goal-directed play erodes the recognition of settled failures, and
 the model then fills the gap with what the naming line predicts.
 
-POPULATION_TABLE
+Unlimited-learner late means (rounds 4–7) from `notes/research/PB_IL3_analysis/population_hub.json`. Settled named
+error is 0 in every cell below (selection error only). Feedback minus frozen policy:
+
+| Cell | Measure | Feedback | Frozen policy | Difference |
+|---|---|---|---|---|
+| hub, informed | excess | +0.364 | +0.988 | −0.624 |
+| hub, anti-informed | excess | −0.721 | −0.604 | −0.117 |
+| no rehearsal, informed | excess | +0.393 | +1.322 | −0.929 |
+| planted optimistic, same, no rehearsal | settled error | 0 | 0 | 0 |
+
+Informed-hub excess under feedback alternates across rounds 0–7: 0.99, 0.15, 0.46, 0.30, 0.40, 0.33, 0.39, 0.34. Every
+cell passes both gates (worst own-data ratio ~4e-6, AUC 1.000).
 
 **Primary contrasts** (feedback minus frozen policy, late rounds, paired by seed, two-sided t, Holm over four):
 
@@ -212,11 +227,15 @@ says whether the classifier's threshold is set by its fixed margin or by the neu
 
 ## 8. Execution and cost
 
-EXECUTION
+Six 24-core CPU jobs (`SHARD=0/6` … `5/6`), each with wall time 8:00:00 and Slurm `--deadline=2026-12-16T07:00:00`
+(hard stop in `PB_IL3_env.sh` at 06:50 EST). Plan: `pace/research/PB_IL3_main.jsonl` (860 runs, seed-major). Each
+shard writes under `main_shardJofK/` and a `DONE_shardJofK` marker; analysis runs only after all six markers exist.
+One 24-core job would need ~13 h wall; sharding is required for the outage window. Process deviation: independent
+design review skipped for outage triage (recorded in run notes when written).
 
 Outputs per run: metrics of every round and the model's and the reference's probabilities on every probe (compressed).
 Episodes are regenerated from seeds; only their hash is stored. Final weights are kept in half precision for seeds 0 and
-1 of the reference model. The job stops starting runs at 1.2 GB.
+1 of the reference model. The job stops starting runs at 1.2 GB overall (200 MB per shard).
 
 ## 9. What this study cannot show
 
