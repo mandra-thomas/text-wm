@@ -1,0 +1,339 @@
+{
+ "A": {
+  "primary_cells": 39,
+  "primary_verdict": {
+   "A": "supported",
+   "B": "better than every baseline, not adequate",
+   "C": "better than every baseline, not adequate"
+  },
+  "all_cells": 39,
+  "mae": {
+   "A": 0.0109,
+   "B": 0.0664,
+   "C": 0.0706,
+   "exact": 0.1338,
+   "shrink": 0.1348,
+   "zero": 0.3204,
+   "carry": 0.1597
+  },
+  "verdict": {
+   "A": "supported",
+   "B": "better than every baseline, not adequate",
+   "C": "better than every baseline, not adequate"
+  },
+  "lowest": "A",
+  "directions": {
+   "D1 more episodes at 2,000 steps": [
+    -0.203,
+    "falls",
+    [
+     "A"
+    ]
+   ],
+   "D2 more steps at 320,000 episodes": [
+    0.028,
+    "not determined",
+    []
+   ],
+   "D3 larger network": [
+    -0.017,
+    "not determined",
+    []
+   ],
+   "D4 a quarter of goal-free exploration retained": [
+    -0.38,
+    "falls",
+    [
+     "A",
+     "B",
+     "C"
+    ]
+   ]
+  },
+  "planner": {
+   "reading": "the theory's error profile predicts regret better",
+   "chosen_model": "A",
+   "loo_mae_difference": [
+    -0.9672947221185515,
+    -1.035503886016417,
+    -0.871301135044129
+   ]
+  },
+  "competent_P": {},
+  "competent_PR_fails": 2
+ },
+ "B": {
+  "primary_cells": 39,
+  "primary_verdict": {
+   "A": "better than every baseline, not adequate",
+   "B": "supported",
+   "C": "better than every baseline, not adequate"
+  },
+  "all_cells": 39,
+  "mae": {
+   "A": 0.0637,
+   "B": 0.0109,
+   "C": 0.0814,
+   "exact": 0.1323,
+   "shrink": 0.1333,
+   "zero": 0.3203,
+   "carry": 0.151
+  },
+  "verdict": {
+   "A": "better than every baseline, not adequate",
+   "B": "supported",
+   "C": "better than every baseline, not adequate"
+  },
+  "lowest": "B",
+  "directions": {
+   "D1 more episodes at 2,000 steps": [
+    -0.026,
+    "not determined",
+    []
+   ],
+   "D2 more steps at 320,000 episodes": [
+    0.028,
+    "not determined",
+    []
+   ],
+   "D3 larger network": [
+    -0.533,
+    "falls",
+    [
+     "B"
+    ]
+   ],
+   "D4 a quarter of goal-free exploration retained": [
+    -0.468,
+    "falls",
+    [
+     "A",
+     "B",
+     "C"
+    ]
+   ]
+  },
+  "planner": {
+   "reading": "the theory's error profile predicts regret better",
+   "chosen_model": "B",
+   "loo_mae_difference": [
+    -0.3239634911417918,
+    -0.33288007086210497,
+    -0.2811691752427829
+   ]
+  },
+  "competent_P": {},
+  "competent_PR_fails": 31
+ },
+ "C": {
+  "primary_cells": 39,
+  "primary_verdict": {
+   "A": "better than every baseline, not adequate",
+   "B": "better than every baseline, not adequate",
+   "C": "supported"
+  },
+  "all_cells": 39,
+  "mae": {
+   "A": 0.0683,
+   "B": 0.081,
+   "C": 0.0109,
+   "exact": 0.0889,
+   "shrink": 0.0891,
+   "zero": 0.2683,
+   "carry": 0.1665
+  },
+  "verdict": {
+   "A": "better than every baseline, not adequate",
+   "B": "better than every baseline, not adequate",
+   "C": "supported"
+  },
+  "lowest": "C",
+  "directions": {
+   "D1 more episodes at 2,000 steps": [
+    -0.026,
+    "not determined",
+    []
+   ],
+   "D2 more steps at 320,000 episodes": [
+    -0.337,
+    "falls",
+    [
+     "C"
+    ]
+   ],
+   "D3 larger network": [
+    -0.017,
+    "not determined",
+    []
+   ],
+   "D4 a quarter of goal-free exploration retained": [
+    -0.341,
+    "falls",
+    [
+     "A",
+     "B",
+     "C"
+    ]
+   ]
+  },
+  "planner": {
+   "reading": "the theory's error profile predicts regret better",
+   "chosen_model": "C",
+   "loo_mae_difference": [
+    -0.4218534753565949,
+    -0.4418046472699108,
+    -0.3752402854212575
+   ]
+  },
+  "competent_P": {},
+  "competent_PR_fails": 5
+ },
+ "exact": {
+  "primary_cells": 39,
+  "primary_verdict": {
+   "A": "fails",
+   "B": "fails",
+   "C": "fails"
+  },
+  "all_cells": 39,
+  "mae": {
+   "A": 0.1342,
+   "B": 0.133,
+   "C": 0.0907,
+   "exact": 0.0109,
+   "shrink": 0.0113,
+   "zero": 0.1981,
+   "carry": 0.1995
+  },
+  "verdict": {
+   "A": "fails",
+   "B": "fails",
+   "C": "fails"
+  },
+  "lowest": "C",
+  "directions": {
+   "D1 more episodes at 2,000 steps": [
+    -0.026,
+    "not determined",
+    []
+   ],
+   "D2 more steps at 320,000 episodes": [
+    0.028,
+    "not determined",
+    []
+   ],
+   "D3 larger network": [
+    -0.017,
+    "not determined",
+    []
+   ],
+   "D4 a quarter of goal-free exploration retained": [
+    0.008,
+    "not determined",
+    []
+   ]
+  },
+  "planner": {
+   "reading": "the theory's error profile predicts regret better",
+   "chosen_model": "C",
+   "loo_mae_difference": [
+    -0.1544154006363725,
+    -0.17690985201489243,
+    -0.11881540717828856
+   ]
+  },
+  "competent_P": {},
+  "competent_PR_fails": 0
+ },
+ "zero": {
+  "primary_cells": 7,
+  "primary_verdict": {
+   "A": "fails",
+   "B": "fails",
+   "C": "fails"
+  },
+  "all_cells": 39,
+  "mae": {
+   "A": 0.3215,
+   "B": 0.3216,
+   "C": 0.2702,
+   "exact": 0.1984,
+   "shrink": 0.1965,
+   "zero": 0.0109,
+   "carry": 0.3816
+  },
+  "verdict": {
+   "A": "fails",
+   "B": "fails",
+   "C": "fails"
+  },
+  "lowest": "C",
+  "directions": {
+   "D1 more episodes at 2,000 steps": [
+    -0.026,
+    "not determined",
+    []
+   ],
+   "D2 more steps at 320,000 episodes": [
+    0.028,
+    "not determined",
+    []
+   ],
+   "D3 larger network": [
+    -0.017,
+    "not determined",
+    []
+   ],
+   "D4 a quarter of goal-free exploration retained": [
+    0.008,
+    "not determined",
+    []
+   ]
+  },
+  "planner": {
+   "reading": null,
+   "chosen_model": null,
+   "loo_mae_difference": null
+  },
+  "competent_P": {
+   "ref": 0.0,
+   "N2500": 0.0,
+   "N5000": 0.0,
+   "N10000": 0.0,
+   "N40000": 0.0,
+   "N80000": 0.0,
+   "N160000": 0.0,
+   "N320000": 0.0,
+   "E2500": 0.0,
+   "E5000": 0.0,
+   "E10000": 0.0,
+   "E40000": 0.0,
+   "E80000": 0.0,
+   "E160000": 0.0,
+   "E320000": 0.0,
+   "T500": 0.0,
+   "T8000": 0.0,
+   "T32000": 0.0,
+   "N320000T500": 0.0,
+   "N320000T8000": 0.0,
+   "share25": 0.0,
+   "share50": 0.0,
+   "share25big": 0.0,
+   "hist5": 0.0,
+   "hist10": 0.0,
+   "hist25": 0.0,
+   "hist50": 0.0,
+   "rand25": 0.0,
+   "rand50": 0.0,
+   "diverse": 0.0,
+   "P5": 0.0,
+   "cap_xs": 0.0,
+   "cap_d1": 0.0,
+   "cap_s": 0.0,
+   "cap_l": 0.0,
+   "cap_sbig": 0.0,
+   "cap_lbig": 0.0
+  },
+  "competent_PR_fails": 0
+ }
+}
