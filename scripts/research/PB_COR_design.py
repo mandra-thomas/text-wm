@@ -81,6 +81,7 @@ def main():
                     res[f"{gen}|{eps}|{k}"] = {"probe": M.measures(refs[k], refs[("int",)], refs[("obs",)], s, gen)}
                 if eps == 0.5:                                        # the study's logger: the probe references
                     np.savez(out / f"refs_{gen}.npz", int=refs[("int",)], obs=refs[("obs",)])
+                np.savez(out / f"allrefs_{gen}_{eps}.npz", **{"_".join(map(str, k)): v for k, v in refs.items()})
                 blank = np.repeat(refs[("int",)][:, 2:], 3, axis=1)
                 res[f"{gen}|{eps}|('blank',)"] = {"probe": M.measures(blank, refs[("int",)], refs[("obs",)], s, gen)}
                 trees = list(ex.map(_tree, [(gen, g, h, eps) for g, h in PN.roots(gen, 9100, a.episodes)]))
