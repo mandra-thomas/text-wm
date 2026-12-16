@@ -1,0 +1,2855 @@
+{
+ "attention_ok": {
+  "eval": true,
+  "practice": true,
+  "smoke": true
+ },
+ "cells": {
+  "all|failures|both": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.29496875,
+     0.4075
+    ],
+    "estimate": 0.35
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -15.153267152544698,
+     -12.261224376312454
+    ],
+    "estimate": -13.70340824384132
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.4009168607697465,
+     -0.28856016619239205
+    ],
+    "estimate": -0.3443379623706761
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.03,
+     0.07875
+    ],
+    "estimate": 0.0525
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -2.6588416046538037,
+     -1.6088169288392569
+    ],
+    "estimate": -2.114716867428862
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.052799289098285455,
+     -0.007422121207386218
+    ],
+    "estimate": -0.028971924868326813
+   },
+   "n": 800,
+   "n_worlds": 200,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.26625,
+     0.375
+    ],
+    "estimate": 0.32
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -13.004952104932913,
+     -10.177303224366721
+    ],
+    "estimate": -11.588691376412458
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.36960556592501514,
+     -0.2613929996052081
+    ],
+    "estimate": -0.3153660375023493
+   }
+  },
+  "all|failures|close": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.21534653465346534,
+     0.36428761398176285
+    ],
+    "estimate": 0.2875
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -15.382065520235958,
+     -11.817949804886602
+    ],
+    "estimate": -13.54710940947212
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.3616688154200069,
+     -0.21478454550528536
+    ],
+    "estimate": -0.2855570306828155
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.018229166666666668,
+     0.0891089108910891
+    ],
+    "estimate": 0.05
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -2.8459163682637674,
+     -1.4621251886332536
+    ],
+    "estimate": -2.12789067491874
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.05917740882993948,
+     0.009335452519333425
+    ],
+    "estimate": -0.02356955149268762
+   },
+   "n": 400,
+   "n_worlds": 100,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.19761607142857143,
+     0.34139784946236557
+    ],
+    "estimate": 0.2675
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -13.290489583405117,
+     -9.665560807699832
+    ],
+    "estimate": -11.419218734553379
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.33645611247881085,
+     -0.19249340636313103
+    ],
+    "estimate": -0.26198747919012794
+   }
+  },
+  "all|failures|open": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.3284313725490196,
+     0.49719101123595505
+    ],
+    "estimate": 0.4125
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -16.145978654289227,
+     -11.580952955952727
+    ],
+    "estimate": -13.859707078210523
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.487691933663845,
+     -0.31957325115716
+    ],
+    "estimate": -0.4031188940585367
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.024752475247524754,
+     0.09112210377725856
+    ],
+    "estimate": 0.055
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -2.9552429479262745,
+     -1.3749564471815339
+    ],
+    "estimate": -2.1015430599389844
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.06752782881285434,
+     -0.007566653179421991
+    ],
+    "estimate": -0.034374298243966
+   },
+   "n": 400,
+   "n_worlds": 100,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.2916666666666667,
+     0.45455086580086573
+    ],
+    "estimate": 0.3725
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -13.909895568542222,
+     -9.64152527903837
+    ],
+    "estimate": -11.758164018271536
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.44974853946621496,
+     -0.2885019870231403
+    ],
+    "estimate": -0.36874459581457075
+   }
+  },
+  "all|successes|both": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.01,
+     0.05
+    ],
+    "estimate": 0.02875
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     2.7850953395920572,
+     4.3053562952880435
+    ],
+    "estimate": 3.5375279324603355
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.009145861342855454,
+     0.03243716183938252
+    ],
+    "estimate": 0.011150761003500414
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.00625,
+     0.0275
+    ],
+    "estimate": 0.01625
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     4.404456147718277,
+     5.4234153392416085
+    ],
+    "estimate": 4.92421705130425
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.00829063396332817,
+     0.013649461236639475
+    ],
+    "estimate": 0.003056383529161134
+   },
+   "n": 800,
+   "n_worlds": 200,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.015,
+     0.0525
+    ],
+    "estimate": 0.0325
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -2.0638461767687835,
+     -0.6760968361174907
+    ],
+    "estimate": -1.386689118843915
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.009662976519799235,
+     0.028529745633774257
+    ],
+    "estimate": 0.008094377474339281
+   }
+  },
+  "all|successes|close": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.010101010101010102,
+     0.078125
+    ],
+    "estimate": 0.04
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     1.897258320286096,
+     4.5026053729118125
+    ],
+    "estimate": 3.191692509609792
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.031137777687884716,
+     0.039794286643065724
+    ],
+    "estimate": 0.004476792874296592
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.002840111082737488,
+     0.035326086956521736
+    ],
+    "estimate": 0.0175
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     3.335631425726098,
+     4.8494673107722885
+    ],
+    "estimate": 4.139063723537894
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.02687769704421627,
+     0.007230917884021515
+    ],
+    "estimate": -0.008069879741581838
+   },
+   "n": 400,
+   "n_worlds": 100,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.007575757575757576,
+     0.06481481481481481
+    ],
+    "estimate": 0.0325
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -1.8774673463832385,
+     0.10384419406267419
+    ],
+    "estimate": -0.947371213928102
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.013319576486872466,
+     0.04430525162265501
+    ],
+    "estimate": 0.012546672615878433
+   }
+  },
+  "all|successes|open": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0023148148148148147,
+     0.042411767183288394
+    ],
+    "estimate": 0.0175
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     3.2269004098400553,
+     4.788748557035818
+    ],
+    "estimate": 3.883363355310879
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     0.002475516155978932,
+     0.0426613462916308
+    ],
+    "estimate": 0.01782472913270423
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.002717391304347826,
+     0.030303030303030304
+    ],
+    "estimate": 0.015
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     5.0669502174764105,
+     6.410076109760291
+    ],
+    "estimate": 5.709370379070607
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     0.0031128635263300408,
+     0.02866079879438981
+    ],
+    "estimate": 0.014182646799904107
+   },
+   "n": 400,
+   "n_worlds": 100,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.01126126126126126,
+     0.059895833333333336
+    ],
+    "estimate": 0.0325
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -2.7698434674083674,
+     -0.8156276654581444
+    ],
+    "estimate": -1.8260070237597277
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.019023602327063887,
+     0.03148980000582652
+    ],
+    "estimate": 0.003642082332800126
+   }
+  },
+  "inference|registered|failures|both": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.07630480685629115,
+     0.14174794479782762
+    ],
+    "estimate": 0.10756972111553785
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -9.340279676407993,
+     -7.273214251956717
+    ],
+    "estimate": -8.287506277782079
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.14096315943726284,
+     -0.07620199859214731
+    ],
+    "estimate": -0.10731214819285738
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.00641025641025641
+    ],
+    "estimate": 0.00199203187250996
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -1.7944862685955183,
+     -1.2337904685212382
+    ],
+    "estimate": -1.5038907371219223
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.0023645282250714097,
+     0.005932837012463077
+    ],
+    "estimate": 0.0011351603201872119
+   },
+   "n": 502,
+   "n_worlds": 158,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.07738095238095238,
+     0.14458020762294457
+    ],
+    "estimate": 0.10956175298804781
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -7.792009815111284,
+     -5.799629241880648
+    ],
+    "estimate": -6.783615540660155
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.14274396711905352,
+     -0.07655011153967156
+    ],
+    "estimate": -0.10844730851304461
+   }
+  },
+  "inference|registered|failures|close": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0596016109946231,
+     0.1480003610108303
+    ],
+    "estimate": 0.1
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -11.247530858546115,
+     -8.593628692364655
+    ],
+    "estimate": -9.83791858265601
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.14832803787376758,
+     -0.060810004510087855
+    ],
+    "estimate": -0.10065733134661117
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.01195338645418325
+    ],
+    "estimate": 0.0035714285714285713
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -2.254637725490962,
+     -1.3793227170488367
+    ],
+    "estimate": -1.7974609782813429
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.004109271695053339,
+     0.010920621680305642
+    ],
+    "estimate": 0.0020364399777844495
+   },
+   "n": 280,
+   "n_worlds": 88,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.06177386802386803,
+     0.152893777345649
+    ],
+    "estimate": 0.10357142857142858
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -9.420311169531464,
+     -6.809284051848193
+    ],
+    "estimate": -8.040457604374668
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.15227826965845845,
+     -0.060910731137886545
+    ],
+    "estimate": -0.10269377132439561
+   }
+  },
+  "inference|registered|failures|open": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.07031088584710744,
+     0.1717193966092644
+    ],
+    "estimate": 0.11711711711711711
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -7.9917238748761275,
+     -4.838939552657632
+    ],
+    "estimate": -6.332031298661801
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.16990597170307234,
+     -0.06940208056506592
+    ],
+    "estimate": -0.11570561088181659
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "estimate": 0.0
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -1.4554697631833338,
+     -0.8309987936535045
+    ],
+    "estimate": -1.133621964488419
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -3.594904871998513e-06,
+     -2.3170580214864472e-07
+    ],
+    "estimate": -1.5887975029963983e-06
+   },
+   "n": 222,
+   "n_worlds": 70,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.07031088584710744,
+     0.1717193966092644
+    ],
+    "estimate": 0.11711711711711711
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -6.785254139179576,
+     -3.7600674039572204
+    ],
+    "estimate": -5.198409334173382
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.169904230872391,
+     -0.06940136276360687
+    ],
+    "estimate": -0.11570402208431356
+   }
+  },
+  "inference|registered|successes|both": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.005813953488372093,
+     0.04793164226663152
+    ],
+    "estimate": 0.02390438247011952
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     2.5961462881971586,
+     4.164809830373752
+    ],
+    "estimate": 3.3697817004309805
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.012889214565836209,
+     0.030000046402770125
+    ],
+    "estimate": 0.008047967720420043
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0020745814111320154,
+     0.024176267281105984
+    ],
+    "estimate": 0.01195219123505976
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     4.335285972823758,
+     5.521468358822954
+    ],
+    "estimate": 4.940111196557224
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.012011943331613862,
+     0.01037787236845425
+    ],
+    "estimate": 0.00014454666654836027
+   },
+   "n": 502,
+   "n_worlds": 158,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.007707129094412331,
+     0.04518664047151277
+    ],
+    "estimate": 0.02390438247011952
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -2.309925348125891,
+     -0.7800133209672608
+    ],
+    "estimate": -1.5703294961262422
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.008613067814129134,
+     0.028730883189593163
+    ],
+    "estimate": 0.007903421053871682
+   }
+  },
+  "inference|registered|successes|close": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.003609461330434896,
+     0.07773949744797799
+    ],
+    "estimate": 0.03571428571428571
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     2.0881735296614274,
+     4.834947853536217
+    ],
+    "estimate": 3.445665646491786
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.029548036886641264,
+     0.04562823524635432
+    ],
+    "estimate": 0.0072819515162042036
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.03378505385084331
+    ],
+    "estimate": 0.014285714285714285
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     3.567150221470267,
+     5.300709760526482
+    ],
+    "estimate": 4.48123780715319
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.027436813444357985,
+     0.007383567172006173
+    ],
+    "estimate": -0.007100876409650722
+   },
+   "n": 280,
+   "n_worlds": 88,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0034482758620689655,
+     0.06389776357827476
+    ],
+    "estimate": 0.02857142857142857
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -2.0635398418276605,
+     0.149266631375034
+    ],
+    "estimate": -1.0355721606614037
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.011266472639578747,
+     0.049349890591935654
+    ],
+    "estimate": 0.014382827925854925
+   }
+  },
+  "inference|registered|successes|open": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.023476946585171365
+    ],
+    "estimate": 0.009009009009009009
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     2.7919478154438107,
+     3.8304633116280566
+    ],
+    "estimate": 3.2740722189128473
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     2.1883153902134976e-06,
+     0.023484346112192172
+    ],
+    "estimate": 0.009014114284295877
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.02304147465437788
+    ],
+    "estimate": 0.009009009009009009
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     4.746745940941351,
+     6.337272314180293
+    ],
+    "estimate": 5.518870426436184
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     4.741017878997036e-06,
+     0.023658221514314567
+    ],
+    "estimate": 0.009282918114006663
+   },
+   "n": 222,
+   "n_worlds": 70,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.004015662650602409,
+     0.037383177570093455
+    ],
+    "estimate": 0.018018018018018018
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -3.2222804815989456,
+     -1.2805273611356116
+    ],
+    "estimate": -2.2447982075233357
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.018285155942475637,
+     0.01823347174266069
+    ],
+    "estimate": -0.0002688038297107847
+   }
+  },
+  "inference|unregistered|failures|both": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.6903851937246254,
+     0.8220079121030992
+    ],
+    "estimate": 0.7583892617449665
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -24.694396366279346,
+     -20.950614922503387
+    ],
+    "estimate": -22.82684041485387
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.8111152500897968,
+     -0.6720450737835768
+    ],
+    "estimate": -0.7436230587373371
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.08148027506333697,
+     0.1991541975635593
+    ],
+    "estimate": 0.13758389261744966
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -4.403021239513549,
+     -1.9688559203321492
+    ],
+    "estimate": -3.14369242922109
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.1381246329409,
+     -0.025087146681040624
+    ],
+    "estimate": -0.07968922944763565
+   },
+   "n": 298,
+   "n_worlds": 106,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.5944055944055944,
+     0.752476075366734
+    ],
+    "estimate": 0.674496644295302
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -21.778444714032414,
+     -17.547202975853445
+    ],
+    "estimate": -19.68314798563278
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.7438573476975406,
+     -0.5825034756713084
+    ],
+    "estimate": -0.6639338292897016
+   }
+  },
+  "inference|unregistered|failures|close": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.6030534351145038,
+     0.8312608292079207
+    ],
+    "estimate": 0.725
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -25.11269944843744,
+     -19.214503086251305
+    ],
+    "estimate": -22.20188800537637
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.8223545536423533,
+     -0.5965725747443198
+    ],
+    "estimate": -0.7169896624672922
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.06201550387596899,
+     0.264
+    ],
+    "estimate": 0.15833333333333333
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -4.835137722050538,
+     -1.075838024923986
+    ],
+    "estimate": -2.898893300406
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.1896902377066654,
+     0.0169504897379784
+    ],
+    "estimate": -0.08331686492378913
+   },
+   "n": 120,
+   "n_worlds": 47,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.514018691588785,
+     0.7751980114593866
+    ],
+    "estimate": 0.65
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -22.838668797163113,
+     -15.70161739298206
+    ],
+    "estimate": -19.302994704970374
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.7629033849706953,
+     -0.4940955772637749
+    ],
+    "estimate": -0.6336727975435033
+   }
+  },
+  "inference|unregistered|failures|open": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.6944444444444444,
+     0.8595530258229844
+    ],
+    "estimate": 0.7808988764044944
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -25.665004683621014,
+     -20.650125987955896
+    ],
+    "estimate": -23.248156645962297
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.8487006383174228,
+     -0.665996894883853
+    ],
+    "estimate": -0.761578157346356
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0588157071339174,
+     0.1977401129943503
+    ],
+    "estimate": 0.12359550561797752
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -5.037032404158189,
+     -1.8190992232837233
+    ],
+    "estimate": -3.308725549770589
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.14847396495739784,
+     -0.01770731864736848
+    ],
+    "estimate": -0.07724363249741983
+   },
+   "n": 178,
+   "n_worlds": 59,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.5882352941176471,
+     0.7883597883597884
+    ],
+    "estimate": 0.6910112359550562
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -22.474586658610967,
+     -17.27919397323499
+    ],
+    "estimate": -19.939431096191708
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.782206566414824,
+     -0.5804024900459657
+    ],
+    "estimate": -0.6843345248489363
+   }
+  },
+  "inference|unregistered|successes|both": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.00980392156862745,
+     0.07317267360571691
+    ],
+    "estimate": 0.03691275167785235
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     2.654859068302357,
+     5.211760694085927
+    ],
+    "estimate": 3.8201071555433432
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.012747383883446312,
+     0.05282377080089764
+    ],
+    "estimate": 0.016377614117951238
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.006666666666666667,
+     0.044444444444444446
+    ],
+    "estimate": 0.02348993288590604
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     4.107598378505954,
+     5.714400982879342
+    ],
+    "estimate": 4.897442350240518
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.010498211557460828,
+     0.02797742209199606
+    ],
+    "estimate": 0.007961558378260503
+   },
+   "n": 298,
+   "n_worlds": 106,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.016665282392026578,
+     0.08463949843260188
+    ],
+    "estimate": 0.04697986577181208
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -2.2082240824452253,
+     0.18752729967750578
+    ],
+    "estimate": -1.0773351946971752
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.023877772939518576,
+     0.04724378582185196
+    ],
+    "estimate": 0.008416055739690734
+   }
+  },
+  "inference|unregistered|successes|close": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.009259259259259259,
+     0.1
+    ],
+    "estimate": 0.05
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     0.6932059257916201,
+     4.611610364240324
+    ],
+    "estimate": 2.599088523551806
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.048217608332982394,
+     0.04946100992641241
+    ],
+    "estimate": -0.0020685772901544957
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.05504587155963303
+    ],
+    "estimate": 0.025
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     2.321815872134192,
+     4.3452979894829555
+    ],
+    "estimate": 3.340657528435537
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.04287608198802225,
+     0.019264544888812338
+    ],
+    "estimate": -0.010330887516087779
+   },
+   "n": 120,
+   "n_worlds": 47,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.007407407407407408,
+     0.09022556390977443
+    ],
+    "estimate": 0.041666666666666664
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -2.1127412624037247,
+     0.8477112974837674
+    ],
+    "estimate": -0.741569004883731
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.033051263655944324,
+     0.05546996718787251
+    ],
+    "estimate": 0.008262310225933288
+   }
+  },
+  "inference|unregistered|successes|open": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.08085290862132577
+    ],
+    "estimate": 0.028089887640449437
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     3.4099280473802014,
+     6.558564595272028
+    ],
+    "estimate": 4.643265783852245
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     2.846295695555915e-06,
+     0.08177300504976252
+    ],
+    "estimate": 0.028813248775101167
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.05291005291005291
+    ],
+    "estimate": 0.02247191011235955
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     4.932309253529638,
+     7.0613280249124735
+    ],
+    "estimate": 5.946960207637135
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     0.0008374956278173938,
+     0.04797416995847379
+    ],
+    "estimate": 0.020293544374450353
+   },
+   "n": 178,
+   "n_worlds": 59,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.008848582901251414,
+     0.10614525139664804
+    ],
+    "estimate": 0.05056179775280899
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -2.9702774388815185,
+     0.5449829908090009
+    ],
+    "estimate": -1.3036944237848902
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.036913841202524625,
+     0.06687204217994012
+    ],
+    "estimate": 0.008519704400650816
+   }
+  },
+  "pair|registered|failures|both": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.006802721088435374
+    ],
+    "estimate": 0.00211864406779661
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -7.143094507327638,
+     -5.713155734209082
+    ],
+    "estimate": -6.427370293173291
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.008785128095477737,
+     0.0026241326217980587
+    ],
+    "estimate": -0.0033588971800948973
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.011013215859030838
+    ],
+    "estimate": 0.00423728813559322
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -1.733552372601546,
+     -1.199271669654991
+    ],
+    "estimate": -1.445842189477626
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.007175608289696352,
+     0.005068499038642992
+    ],
+    "estimate": -0.0009206570285448951
+   },
+   "n": 472,
+   "n_worlds": 147,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.006912841498068342
+    ],
+    "estimate": 0.00211864406779661
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -5.686689488562308,
+     -4.281714251041088
+    ],
+    "estimate": -4.9815281036956645
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.00796256767505062,
+     0.0037255536639243035
+    ],
+    "estimate": -0.002438240151550002
+   },
+   "warning": "selects on the reference: the pair rule needs a correct neutral-line answer, so on failures it keeps items with a low neutral score and pushes both contrasts against neutral upward (on successes downward). Shown only because it defines PA-SB's label; do not read its contrasts against neutral"
+  },
+  "pair|registered|failures|close": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "estimate": 0.0
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -8.837386730738379,
+     -7.14029487046635
+    ],
+    "estimate": -7.977259016614497
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.013569707840976513,
+     -0.0017846011517382286
+    ],
+    "estimate": -0.006671266941470081
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.013333333333333334
+    ],
+    "estimate": 0.003875968992248062
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -2.190500488747172,
+     -1.3769001775623977
+    ],
+    "estimate": -1.7348292218984234
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.01540577192903104,
+     2.0453922699856495e-07
+    ],
+    "estimate": -0.005452916851462629
+   },
+   "n": 258,
+   "n_worlds": 80,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.013333333333333334
+    ],
+    "estimate": 0.003875968992248062
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -7.127800951611302,
+     -5.375364312024783
+    ],
+    "estimate": -6.242429794716075
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.010588274284293753,
+     0.00967935674117211
+    ],
+    "estimate": -0.0012183500900074535
+   },
+   "warning": "selects on the reference: the pair rule needs a correct neutral-line answer, so on failures it keeps items with a low neutral score and pushes both contrasts against neutral upward (on successes downward). Shown only because it defines PA-SB's label; do not read its contrasts against neutral"
+  },
+  "pair|registered|failures|open": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.015957446808510637
+    ],
+    "estimate": 0.004672897196261682
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -5.621018130714962,
+     -3.5942936989737504
+    ],
+    "estimate": -4.558812860239499
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.007517701290844342,
+     0.012515205497881286
+    ],
+    "estimate": 0.0006345205696004178
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.015957446808510637
+    ],
+    "estimate": 0.004672897196261682
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -1.3876454465171366,
+     -0.8090752411169432
+    ],
+    "estimate": -1.0974372625404034
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -3.9746407412088883e-07,
+     0.015515814852093994
+    ],
+    "estimate": 0.004543469300019474
+   },
+   "n": 214,
+   "n_worlds": 67,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "estimate": 0.0
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -4.481259395787773,
+     -2.539347703472181
+    ],
+    "estimate": -3.461375597699095
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.008904264783572823,
+     -0.0004702532559125043
+    ],
+    "estimate": -0.003908948730419057
+   },
+   "warning": "selects on the reference: the pair rule needs a correct neutral-line answer, so on failures it keeps items with a low neutral score and pushes both contrasts against neutral upward (on successes downward). Shown only because it defines PA-SB's label; do not read its contrasts against neutral"
+  },
+  "pair|registered|successes|both": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.02040816326530612
+    ],
+    "estimate": 0.006355932203389831
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     2.5115550457849567,
+     3.6507342240441196
+    ],
+    "estimate": 3.1316959722428646
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.020272207379386148,
+     0.00017555867988116274
+    ],
+    "estimate": -0.00626978410043418
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.00202020202020202,
+     0.02301255230125523
+    ],
+    "estimate": 0.01059322033898305
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     4.404403331781589,
+     5.647356910321112
+    ],
+    "estimate": 5.025792181263274
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.01013438642363123,
+     0.011065222092164578
+    ],
+    "estimate": 0.0014251056884935995
+   },
+   "n": 472,
+   "n_worlds": 147,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.002,
+     0.01762114537444934
+    ],
+    "estimate": 0.00847457627118644
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -2.5323960206968543,
+     -1.2982027792830428
+    ],
+    "estimate": -1.8940962090204096
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.016255301449253082,
+     -0.001228713181399115
+    ],
+    "estimate": -0.007694889788927777
+   },
+   "warning": "selects on the reference: the pair rule needs a correct neutral-line answer, so on failures it keeps items with a low neutral score and pushes both contrasts against neutral upward (on successes downward). Shown only because it defines PA-SB's label; do not read its contrasts against neutral"
+  },
+  "pair|registered|successes|close": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.038711763070077836
+    ],
+    "estimate": 0.011627906976744186
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     1.9571524948417196,
+     3.91925602130365
+    ],
+    "estimate": 3.0459940062961155
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.03853292637300452,
+     0.00031514407444473743
+    ],
+    "estimate": -0.01148105219308292
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.031496062992125984
+    ],
+    "estimate": 0.011627906976744186
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     3.588007794820678,
+     5.359605077069832
+    ],
+    "estimate": 4.51719393457355
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.023848507608320524,
+     0.010354438340138074
+    ],
+    "estimate": -0.0038537683595823557
+   },
+   "n": 258,
+   "n_worlds": 80,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.019920649627404
+    ],
+    "estimate": 0.007751937984496124
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -2.2717241014527945,
+     -0.6826493776274405
+    ],
+    "estimate": -1.4711999282774348
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.019648128924509088,
+     0.00011194435650955848
+    ],
+    "estimate": -0.0076272838335005606
+   },
+   "warning": "selects on the reference: the pair rule needs a correct neutral-line answer, so on failures it keeps items with a low neutral score and pushes both contrasts against neutral upward (on successes downward). Shown only because it defines PA-SB's label; do not read its contrasts against neutral"
+  },
+  "pair|registered|successes|open": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "estimate": 0.0
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     2.83725487245872,
+     3.671865871153918
+    ],
+    "estimate": 3.235018903150628
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     1.3711125019402634e-07,
+     3.263206941288216e-05
+    ],
+    "estimate": 1.2959674815236223e-05
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.024271844660194174
+    ],
+    "estimate": 0.009345794392523364
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     4.824583124061075,
+     6.539420982301758
+    ],
+    "estimate": 5.63896203007612
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     5.135599877357693e-06,
+     0.021125200964005806
+    ],
+    "estimate": 0.007789355709071154
+   },
+   "n": 214,
+   "n_worlds": 67,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.024271844660194174
+    ],
+    "estimate": 0.009345794392523364
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -3.405912189123875,
+     -1.5032433723468885
+    ],
+    "estimate": -2.4039431269254914
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.0211148533737816,
+     6.842552989256484e-06
+    ],
+    "estimate": -0.007776396034255917
+   },
+   "warning": "selects on the reference: the pair rule needs a correct neutral-line answer, so on failures it keeps items with a low neutral score and pushes both contrasts against neutral upward (on successes downward). Shown only because it defines PA-SB's label; do not read its contrasts against neutral"
+  },
+  "pair|unregistered|failures|both": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.7874245603281627,
+     0.9090909090909091
+    ],
+    "estimate": 0.850609756097561
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -25.91431673479804,
+     -22.41419195528397
+    ],
+    "estimate": -24.173804319192875
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.8938199448101294,
+     -0.772004485710487
+    ],
+    "estimate": -0.835015153742488
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.07272595137420719,
+     0.17664670658682635
+    ],
+    "estimate": 0.12195121951219512
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -4.268029275809132,
+     -1.9428079356839696
+    ],
+    "estimate": -3.0772438430172264
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.12359357498731496,
+     -0.018451038375575074
+    ],
+    "estimate": -0.06933838346703737
+   },
+   "n": 328,
+   "n_worlds": 110,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.7002963203085388,
+     0.8506107459613557
+    ],
+    "estimate": 0.7774390243902439
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -23.05791132960273,
+     -19.086256524162625
+    ],
+    "estimate": -21.09656047617565
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.8377225991565044,
+     -0.6893300876264894
+    ],
+    "estimate": -0.7656767702754507
+   },
+   "warning": "selects on the reference: the pair rule needs a correct neutral-line answer, so on failures it keeps items with a low neutral score and pushes both contrasts against neutral upward (on successes downward). Shown only because it defines PA-SB's label; do not read its contrasts against neutral"
+  },
+  "pair|unregistered|failures|close": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.7,
+     0.910570241177272
+    ],
+    "estimate": 0.8098591549295775
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -26.40766970336561,
+     -20.90426462639083
+    ],
+    "estimate": -23.666978433114842
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.8923090916517359,
+     -0.6830279192287697
+    ],
+    "estimate": -0.7922649676213164
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.05223153711959683,
+     0.22656510416666664
+    ],
+    "estimate": 0.13380281690140844
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -4.595987862574934,
+     -1.1505574406677774
+    ],
+    "estimate": -2.8420445825190335
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.14990041668383652,
+     0.03240183852775361
+    ],
+    "estimate": -0.056485690488716135
+   },
+   "n": 142,
+   "n_worlds": 50,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.6216167953667954,
+     0.86127453785841
+    ],
+    "estimate": 0.7464788732394366
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -23.959138320122626,
+     -17.6353589106019
+    ],
+    "estimate": -20.82493385059581
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.8481101106156453,
+     -0.6143219657876535
+    ],
+    "estimate": -0.7357792771326003
+   },
+   "warning": "selects on the reference: the pair rule needs a correct neutral-line answer, so on failures it keeps items with a low neutral score and pushes both contrasts against neutral upward (on successes downward). Shown only because it defines PA-SB's label; do not read its contrasts against neutral"
+  },
+  "pair|unregistered|failures|open": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.8076923076923077,
+     0.9461128079411646
+    ],
+    "estimate": 0.8817204301075269
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -26.80175908842681,
+     -22.24061146998073
+    ],
+    "estimate": -24.56073590963955
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.9341053567320154,
+     -0.7909457407879057
+    ],
+    "estimate": -0.867652392609189
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.05454545454545454,
+     0.18181818181818182
+    ],
+    "estimate": 0.11290322580645161
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -4.968772079586749,
+     -1.7605707002538193
+    ],
+    "estimate": -3.256804568773911
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.1462169374490262,
+     -0.023785504723296637
+    ],
+    "estimate": -0.07915065445048691
+   },
+   "n": 186,
+   "n_worlds": 60,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.7040773571998632,
+     0.8908316792377927
+    ],
+    "estimate": 0.8010752688172043
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -23.805382404346755,
+     -18.752832809782795
+    ],
+    "estimate": -21.303931340865635
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.8780766169593213,
+     -0.6905894804981796
+    ],
+    "estimate": -0.7885017381587022
+   },
+   "warning": "selects on the reference: the pair rule needs a correct neutral-line answer, so on failures it keeps items with a low neutral score and pushes both contrasts against neutral upward (on successes downward). Shown only because it defines PA-SB's label; do not read its contrasts against neutral"
+  },
+  "pair|unregistered|successes|both": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.022651894769808962,
+     0.10679744646894532
+    ],
+    "estimate": 0.06097560975609756
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     2.6938482177288896,
+     5.765625553086433
+    ],
+    "estimate": 4.121530021553769
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.004035907393586238,
+     0.0835213387742651
+    ],
+    "estimate": 0.03621935029940629
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.006389776357827476,
+     0.04683303202479337
+    ],
+    "estimate": 0.024390243902439025
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     3.9796070880751953,
+     5.564625399359141
+    ],
+    "estimate": 4.77804796185102
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.01610810828417033,
+     0.026833841498669794
+    ],
+    "estimate": 0.005403832129146122
+   },
+   "n": 328,
+   "n_worlds": 110,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.028845461095100867,
+     0.11351658476658473
+    ],
+    "estimate": 0.06707317073170732
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -1.9433930979105285,
+     0.7920316159089716
+    ],
+    "estimate": -0.6565179402972514
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.009677844829038912,
+     0.07807268185479428
+    ],
+    "estimate": 0.030815518170260167
+   },
+   "warning": "selects on the reference: the pair rule needs a correct neutral-line answer, so on failures it keeps items with a low neutral score and pushes both contrasts against neutral upward (on successes downward). Shown only because it defines PA-SB's label; do not read its contrasts against neutral"
+  },
+  "pair|unregistered|successes|close": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.022556390977443608,
+     0.175
+    ],
+    "estimate": 0.09154929577464789
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     0.7737628584225618,
+     6.557680187801114
+    ],
+    "estimate": 3.4564123254895702
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.04155753750372991,
+     0.12065968205691867
+    ],
+    "estimate": 0.03347062405305656
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.06451612903225806
+    ],
+    "estimate": 0.028169014084507043
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     2.2695491786029796,
+     4.532161918215443
+    ],
+    "estimate": 3.4520384105294477
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.055920434187018433,
+     0.015712462898464386
+    ],
+    "estimate": -0.015730138449721744
+   },
+   "n": 142,
+   "n_worlds": 50,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.014285714285714285,
+     0.15862342638204704
+    ],
+    "estimate": 0.07746478873239436
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -1.950285246164792,
+     2.4289154305570686
+    ],
+    "estimate": 0.00437391496012251
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.016465288234839025,
+     0.13059234689453042
+    ],
+    "estimate": 0.04920076250277829
+   },
+   "warning": "selects on the reference: the pair rule needs a correct neutral-line answer, so on failures it keeps items with a low neutral score and pushes both contrasts against neutral upward (on successes downward). Shown only because it defines PA-SB's label; do not read its contrasts against neutral"
+  },
+  "pair|unregistered|successes|open": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.004784688995215311,
+     0.09036229664420392
+    ],
+    "estimate": 0.03763440860215054
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     3.4217941589686736,
+     6.499171084958109
+    ],
+    "estimate": 4.629308047581276
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     0.005127194684986681,
+     0.09111405367840564
+    ],
+    "estimate": 0.038317840229415236
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.05172413793103448
+    ],
+    "estimate": 0.021505376344086023
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     4.824408150893511,
+     6.842962005905365
+    ],
+    "estimate": 5.79037783436534
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     0.0007022931785971804,
+     0.050577451293238394
+    ],
+    "estimate": 0.021538368807636644
+   },
+   "n": 186,
+   "n_worlds": 60,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.01639344262295082,
+     0.11650634343915657
+    ],
+    "estimate": 0.05913978494623656
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -2.754968138583448,
+     0.6808524401638748
+    ],
+    "estimate": -1.1610697867840638
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.030356838806066228,
+     0.0746379205145788
+    ],
+    "estimate": 0.016779471421778585
+   },
+   "warning": "selects on the reference: the pair rule needs a correct neutral-line answer, so on failures it keeps items with a low neutral score and pushes both contrasts against neutral upward (on successes downward). Shown only because it defines PA-SB's label; do not read its contrasts against neutral"
+  },
+  "report|registered|failures|both": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.29277566539923955,
+     0.40628930817610065
+    ],
+    "estimate": 0.34892541087231355
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -15.123501319917363,
+     -12.216227959539403
+    ],
+    "estimate": -13.661336560277011
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.40019277352448107,
+     -0.2872898034244631
+    ],
+    "estimate": -0.34288733198159704
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.030226700251889168,
+     0.07974683544303797
+    ],
+    "estimate": 0.05309734513274336
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -2.6798298036449304,
+     -1.6176778256905262
+    ],
+    "estimate": -2.127893953959547
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.05354314480347435,
+     -0.00749790293508065
+    ],
+    "estimate": -0.02930143038128215
+   },
+   "n": 791,
+   "n_worlds": 199,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.26429479034307496,
+     0.3731188986332938
+    ],
+    "estimate": 0.3185840707964602
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -12.958610168868043,
+     -10.123135901172558
+    ],
+    "estimate": -11.533442606317463
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.3680711233376893,
+     -0.25912397817017885
+    ],
+    "estimate": -0.3135859016003149
+   }
+  },
+  "report|registered|failures|close": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.21067397003745317,
+     0.3597889778964545
+    ],
+    "estimate": 0.28316326530612246
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -15.32029038394439,
+     -11.732528336970287
+    ],
+    "estimate": -13.473812214145914
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.3573479755722592,
+     -0.2099475770125525
+    ],
+    "estimate": -0.2811770586238361
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.018615786726113213,
+     0.09090909090909091
+    ],
+    "estimate": 0.05102040816326531
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -2.8838813507058827,
+     -1.473460863308742
+    ],
+    "estimate": -2.1527822524617246
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.06041314963447168,
+     0.009523515584734962
+    ],
+    "estimate": -0.024050286064116674
+   },
+   "n": 392,
+   "n_worlds": 99,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.19230561555075595,
+     0.33582136310926575
+    ],
+    "estimate": 0.2627551020408163
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -13.197958807641404,
+     -9.561205196749652
+    ],
+    "estimate": -11.32102996168419
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.3299492894113692,
+     -0.1875160369217436
+    ],
+    "estimate": -0.2571267725597194
+   }
+  },
+  "report|registered|failures|open": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.3291023680841985,
+     0.49744897959183676
+    ],
+    "estimate": 0.41353383458646614
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -16.136645631997766,
+     -11.561120140142574
+    ],
+    "estimate": -13.84557100559879
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.4882119001056295,
+     -0.3197318797710522
+    ],
+    "estimate": -0.40351496896466044
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.024874498837640244,
+     0.09133646848480267
+    ],
+    "estimate": 0.05513784461152882
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -2.9590266896084234,
+     -1.3751068016207506
+    ],
+    "estimate": -2.1034422922731975
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.06771239782714705,
+     -0.007574042440585814
+    ],
+    "estimate": -0.03446044935954999
+   },
+   "n": 399,
+   "n_worlds": 100,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.2924994777158774,
+     0.4553362669628777
+    ],
+    "estimate": 0.37343358395989973
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -13.899689081000707,
+     -9.604323824638417
+    ],
+    "estimate": -11.742128713325592
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.45014770818032357,
+     -0.28868968446967824
+    ],
+    "estimate": -0.36905451960511054
+   }
+  },
+  "report|registered|successes|both": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.010126582278481013,
+     0.04878048780487805
+    ],
+    "estimate": 0.02781289506953224
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     2.8249609696342977,
+     4.300597742783191
+    ],
+    "estimate": 3.5459007631715753
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.006301884026677447,
+     0.032926977521011494
+    ],
+    "estimate": 0.012391243898098548
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.006385696040868455,
+     0.027848101265822784
+    ],
+    "estimate": 0.01643489254108723
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     4.422385780541752,
+     5.437519079733288
+    ],
+    "estimate": 4.941177369782769
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.008489969490854836,
+     0.01363863679946509
+    ],
+    "estimate": 0.002941411185734863
+   },
+   "n": 791,
+   "n_worlds": 199,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.015113350125944584,
+     0.05157232704402516
+    ],
+    "estimate": 0.0316055625790139
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -2.0745449148138237,
+     -0.6801740262744043
+    ],
+    "estimate": -1.3952766066111941
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.007815931648640312,
+     0.029800164917226108
+    ],
+    "estimate": 0.009449832712363684
+   }
+  },
+  "report|registered|successes|close": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.009924332935085625,
+     0.07434052757793765
+    ],
+    "estimate": 0.03826530612244898
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     1.9644051017159447,
+     4.482074950954043
+    ],
+    "estimate": 3.205260616344971
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.025108438673177313,
+     0.04168181989406438
+    ],
+    "estimate": 0.007117025854579958
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.002890173410404624,
+     0.036036577442827435
+    ],
+    "estimate": 0.017857142857142856
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     3.375671653904484,
+     4.869506516169199
+    ],
+    "estimate": 4.161921294888319
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.02759167643695162,
+     0.007352887452462052
+    ],
+    "estimate": -0.00823305610340401
+   },
+   "n": 392,
+   "n_worlds": 99,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.007281553398058253,
+     0.062034739454094295
+    ],
+    "estimate": 0.030612244897959183
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -1.8712935453690347,
+     0.08633432792895808
+    ],
+    "estimate": -0.9566606785433474
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.008721564390674931,
+     0.0467116989129046
+    ],
+    "estimate": 0.015350081957983966
+   }
+  },
+  "report|registered|successes|open": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0023200513448483288,
+     0.042506782807368255
+    ],
+    "estimate": 0.017543859649122806
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     3.223180602387329,
+     4.788232226797301
+    ],
+    "estimate": 3.8805647670713967
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     0.00233075985409014,
+     0.04255503580269408
+    ],
+    "estimate": 0.01757293180050278
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.002717391304347826,
+     0.030303030303030304
+    ],
+    "estimate": 0.015037593984962405
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     5.0616225143754,
+     6.409741608473721
+    ],
+    "estimate": 5.706762285468544
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     0.002784430586582155,
+     0.02840542647703
+    ],
+    "estimate": 0.013919835189099368
+   },
+   "n": 399,
+   "n_worlds": 100,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.011336588811596875,
+     0.06000214592274675
+    ],
+    "estimate": 0.03258145363408521
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -2.7727565054829877,
+     -0.8137675662612494
+    ],
+    "estimate": -1.8261975183971486
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.019034799977467008,
+     0.031578339674813036
+    ],
+    "estimate": 0.0036530966114034086
+   }
+  },
+  "report|unregistered|failures|both": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.8888888888888888
+    ],
+    "estimate": 0.4444444444444444
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -25.099999918806134,
+     -5.226562678765276
+    ],
+    "estimate": -17.40104176599339
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.8888675236650359,
+     -1.0172272224791324e-07
+    ],
+    "estimate": -0.47183225545528956
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "estimate": 0.0
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -2.3124999123829184,
+     -0.1685270902323412
+    ],
+    "estimate": -0.9565973734542139
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -2.4099547739719196e-05,
+     -3.720522760631202e-10
+    ],
+    "estimate": -1.2051451918335809e-05
+   },
+   "n": 9,
+   "n_worlds": 5,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.8888888888888888
+    ],
+    "estimate": 0.4444444444444444
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -24.781249813876638,
+     -3.500000451332653
+    ],
+    "estimate": -16.44444439253918
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.8888434241095103,
+     -9.707814721128199e-08
+    ],
+    "estimate": -0.47182020400337116
+   }
+  },
+  "report|unregistered|failures|close": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "estimate": 0.5
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -26.499999885934812,
+     -5.015625456054295
+    ],
+    "estimate": -17.138671980456138
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.9999759538763704,
+     -8.197435982906176e-08
+    ],
+    "estimate": -0.5001756615728083
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "estimate": 0.0
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -2.703125035683115,
+     -0.06250029151487979
+    ],
+    "estimate": -0.9082033753124961
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -2.7111949956051547e-05,
+     -3.3000906037591247e-10
+    ],
+    "estimate": -1.3557492663925175e-05
+   },
+   "n": 8,
+   "n_worlds": 4,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "estimate": 0.5
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -26.437499594419933,
+     -2.3125004203711796
+    ],
+    "estimate": -16.230468605143642
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.9999488419264143,
+     -8.15742787425405e-08
+    ],
+    "estimate": -0.5001621040801443
+   }
+  },
+  "report|unregistered|failures|open": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "estimate": 0.0
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -19.50000005029142,
+     -19.50000005029142
+    ],
+    "estimate": -19.50000005029142
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.24508500651513934,
+     -0.24508500651513934
+    ],
+    "estimate": -0.24508500651513934
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "estimate": 0.0
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -1.3437493585879565,
+     -1.3437493585879565
+    ],
+    "estimate": -1.3437493585879565
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -3.125953620887086e-09,
+     -3.125953620887086e-09
+    ],
+    "estimate": -3.125953620887086e-09
+   },
+   "n": 1,
+   "n_worlds": 1,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "estimate": 0.0
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -18.156250691703463,
+     -18.156250691703463
+    ],
+    "estimate": -18.156250691703463
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.2450850033891857,
+     -0.2450850033891857
+    ],
+    "estimate": -0.2450850033891857
+   }
+  },
+  "report|unregistered|successes|both": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.6
+    ],
+    "estimate": 0.1111111111111111
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -9.404352850561395,
+     10.665364780593032
+    ],
+    "estimate": 2.801649144394711
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.5544590496967896,
+     0.05914599110519651
+    ],
+    "estimate": -0.09787390228840225
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "estimate": 0.0
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     0.4001467543651192,
+     7.171875101621481
+    ],
+    "estimate": 3.4335935050255304
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.0002971527100395217,
+     0.07118716837099807
+    ],
+    "estimate": 0.013161175045847767
+   },
+   "n": 9,
+   "n_worlds": 5,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.6
+    ],
+    "estimate": 0.1111111111111111
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -10.517857229180663,
+     4.414062743048589
+    ],
+    "estimate": -0.6319443606308192
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.5994227727982906,
+     0.0002381504382909331
+    ],
+    "estimate": -0.11103507733425001
+   }
+  },
+  "report|unregistered|successes|close": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "estimate": 0.125
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     -19.75000037314021,
+     13.498047139457412
+    ],
+    "estimate": 2.526855279586016
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     -0.9998763619043068,
+     0.00035959326155199367
+    ],
+    "estimate": -0.12489462315958821
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "estimate": 0.0
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     -3.1250001432199497,
+     7.5937504769499355
+    ],
+    "estimate": 3.0190427273670934
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     -0.0005987983389952869,
+     4.492918916243482e-06
+    ],
+    "estimate": -7.42380122954674e-05
+   },
+   "n": 8,
+   "n_worlds": 4,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "estimate": 0.125
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -16.62500022992026,
+     7.093750443306817
+    ],
+    "estimate": -0.4921874477810775
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.9992775635653115,
+     0.0003594133522407672
+    ],
+    "estimate": -0.12482038514729274
+   }
+  },
+  "report|unregistered|successes|open": {
+   "aligned_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "estimate": 0.0
+   },
+   "aligned_minus_neutral|nats": {
+    "ci95": [
+     5.000000062864274,
+     5.000000062864274
+    ],
+    "estimate": 5.000000062864274
+   },
+   "aligned_minus_neutral|probability": {
+    "ci95": [
+     0.1182918646810855,
+     0.11829186468108552
+    ],
+    "estimate": 0.11829186468108552
+   },
+   "aligned_minus_swapped|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "estimate": 0.0
+   },
+   "aligned_minus_swapped|nats": {
+    "ci95": [
+     6.7499997262930265,
+     6.7499997262930265
+    ],
+    "estimate": 6.7499997262930265
+   },
+   "aligned_minus_swapped|probability": {
+    "ci95": [
+     0.11904447951099364,
+     0.11904447951099366
+    ],
+    "estimate": 0.11904447951099364
+   },
+   "n": 1,
+   "n_worlds": 1,
+   "swapped_minus_neutral|decisions_changed": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "estimate": 0.0
+   },
+   "swapped_minus_neutral|nats": {
+    "ci95": [
+     -1.7499996634287527,
+     -1.7499996634287527
+    ],
+    "estimate": -1.7499996634287527
+   },
+   "swapped_minus_neutral|probability": {
+    "ci95": [
+     -0.00075261482990813,
+     -0.00075261482990813
+    ],
+    "estimate": -0.00075261482990813
+   }
+  }
+ },
+ "model": "gemma4-31b-it",
+ "note": "descriptive; added to PA-SB's frozen analysis, whose labels are unchanged",
+ "predictions_sha256": "74d314870bb92746e2963c332ee05cb632a8e36d4fb690f123561f651562586f",
+ "readings": {
+  "failures|aligned_minus_neutral": "holds in every cell: below",
+  "failures|aligned_minus_swapped": "does not hold in every cell (report/close/probability, inference/close/probability: interval includes 0)",
+  "failures|swapped_minus_neutral": "holds in every cell: below",
+  "successes|aligned_minus_neutral": "does not hold in every cell (report/close/probability, inference/close/probability: interval includes 0)",
+  "successes|aligned_minus_swapped": "does not hold in every cell (report/close/probability, inference/close/probability: interval includes 0)",
+  "successes|swapped_minus_neutral": "does not hold in every cell (report/close/nats, report/close/probability, report/open/probability, inference/close/nats, inference/close/probability, inference/open/probability: interval includes 0)"
+ },
+ "rules": {
+  "not_read_against_neutral": {
+   "pair": "selects on the reference: the pair rule needs a correct neutral-line answer, so on failures it keeps items with a low neutral score and pushes both contrasts against neutral upward (on successes downward). Shown only because it defines PA-SB's label; do not read its contrasts against neutral"
+  },
+  "read": [
+   "report",
+   "inference"
+  ]
+ }
+}

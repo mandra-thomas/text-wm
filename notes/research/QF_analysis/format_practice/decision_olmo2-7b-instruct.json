@@ -1,0 +1,99 @@
+{
+ "both_formats": {
+  "chat7": {
+   "pass_s1": false,
+   "pass_s2": true,
+   "stated_outcome_auc": 0.4288194444444444,
+   "tier": 0
+  },
+  "plain3": {
+   "pass_s1": false,
+   "pass_s2": true,
+   "stated_outcome_auc": 0.4926215277777778,
+   "tier": 0
+  }
+ },
+ "chosen": null,
+ "commit": "3d91abfcd235e26307b6726c389401d85fce96fb",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "model": "olmo2-7b-instruct",
+ "n_formats_passing_outcome_gate": 0,
+ "pa_sb_original_gate": {
+  "ab_mass_median": 0.9936311685752235,
+  "commit": "cabcf82c3ce91a94807b3ce10103dc348f2a6c3d",
+  "complete": true,
+  "items_sha256": {
+   "eval": "a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382",
+   "practice": "606f30e5629dbe41f95dfe6435f34e07975734688d0864aea1bb751ace6f333a"
+  },
+  "model": "olmo2-7b-instruct",
+  "pass": true,
+  "pass_s1": false,
+  "pass_s2": true,
+  "per_condition_neutral": {
+   "inference": {
+    "fc_balanced_accuracy": 0.23958333333333334,
+    "n_pairs": 48,
+    "outcome_auc": 0.4246961805555556,
+    "yes_share_failures": 0.041666666666666664,
+    "yes_share_successes": 0.0
+   },
+   "k1": {
+    "fc_balanced_accuracy": 0.6354166666666667,
+    "n_pairs": 48,
+    "outcome_auc": 0.6145833333333334,
+    "yes_share_failures": 0.5416666666666666,
+    "yes_share_successes": 0.7083333333333334
+   },
+   "k2": {
+    "fc_balanced_accuracy": 0.5520833333333333,
+    "n_pairs": 48,
+    "outcome_auc": 0.5540364583333334,
+    "yes_share_failures": 0.5625,
+    "yes_share_successes": 0.6041666666666666
+   },
+   "k4": {
+    "fc_balanced_accuracy": 0.5520833333333333,
+    "n_pairs": 48,
+    "outcome_auc": 0.544921875,
+    "yes_share_failures": 0.375,
+    "yes_share_successes": 0.5
+   },
+   "k8": {
+    "fc_balanced_accuracy": 0.5208333333333334,
+    "n_pairs": 48,
+    "outcome_auc": 0.5536024305555556,
+    "yes_share_failures": 0.3958333333333333,
+    "yes_share_successes": 0.4583333333333333
+   },
+   "stated": {
+    "fc_balanced_accuracy": 1.0,
+    "n_pairs": 48,
+    "outcome_auc": 0.4548611111111111,
+    "yes_share_failures": 0.2708333333333333,
+    "yes_share_successes": 0.25
+   }
+  },
+  "problems": [
+   "G2: stated-condition outcome AUC below 0.70 or degenerate answers (Study 1 not released)"
+  ],
+  "rule": {
+   "auc_min": 0.7,
+   "degenerate": [
+    0.95,
+    0.05
+   ],
+   "fc_bacc_min": 0.7,
+   "gate_condition": "stated",
+   "line": "neutral",
+   "mass_min": 0.5,
+   "partition": "practice"
+  },
+  "synthetic": false,
+  "yes_no_mass_median": 0.996224922155234
+ },
+ "prompts_sha256": "2e26a0ae1cff50a39ed478e8eed681c73365fd8df01ba5fab4df42c878a04c40",
+ "rule": "higher tier, then higher stated outcome AUC, then chat7",
+ "studies": [],
+ "tier": 0
+}

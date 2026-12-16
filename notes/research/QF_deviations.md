@@ -1,7 +1,7 @@
 # QF: deviations
 
 The changes made after the independent review of SB-FMT, SB-X and the Gemma study (0 blocking, 4 major and 11 minor
-findings; `review_QF_2026-12-15.md`) are listed at the end. They were made before any QF score existed and change no item,
+findings; `review_QF_2026-12-15.md`) are listed after D1. They were made before any QF score existed and change no item,
 prompt, gate, frozen label or prediction.
 
 ## D1 (2026-12-15, before any QF score existed): a rounding fault in SB-FMT's reproduction check
@@ -48,3 +48,37 @@ analysis, the Gemma study, and all predictions.
 | Minor 8: Gemma's numerics | Stated in section 6 |
 | Minor 9 and 10: pins | Gemma's weights manifest is in the list of checked files; the fresh worlds' hash is pinned in code |
 | Minor 11: disagreeing readouts | The frozen path decides (section 2.3) |
+
+## PH1 (logged 2026-12-16, after all scores and the results): a known key collision in PA-SB's frozen analysis code
+
+**This entry is late.** The defect was known before this study was frozen. PA-SB documented it on 2026-12-15 at 03:13 (commit
+76c9a58: section 5 of its results note, and entry PH1 of its design note). The Gemma study was frozen the same day at 07:41
+(dbab5a8). It imports PA-SB's analysis unchanged, and neither `QF_design.md` nor this log mentioned the defect. The independent
+review of the results pointed out the omission, and the entry was written then.
+
+**What is wrong.** In `wf/research/sb/analysis.py`, `stats()` first stores the goal effects under the inference *rule* as
+`goal_registered|inference|{fail,succ}` and `goal_unregistered|inference|{fail,succ}`. A later loop over the *conditions*
+"stated" and "inference" writes the inference condition's values under the same keys.
+
+**What it affects in Gemma's `metrics.json`.** These four keys hold the inference condition's values. The `unregistered` field of
+`sensitivities.inference|fail` and `sensitivities.inference|succ` is wrong too, and both labels were computed from the wrong
+p-value and the wrong unregistered lower bound. The column "Inference rule" in `line_split.md` repeats these labels.
+
+| Goal effect under the inference rule, nats | In `metrics.json` (wrong) | Corrected, post hoc |
+|---|---|---|
+| failures, registered (502) | -0.38 | -1.38 |
+| failures, unregistered (298) | -1.09 | -3.19 |
+| successes, registered (502) | 2.02 | 4.99 |
+| successes, unregistered (298) | 1.48 | 4.87 |
+
+**What it does not affect.** The ratios, the differences between registered and unregistered items and the values in probability
+have other keys. The four primary readings, the item rule, the baseline-matched rule and the split against the neutral line do not
+use the affected values.
+
+**What was done.** The frozen code and its output were not changed. `QF_analysis/posthoc/qf_posthoc.py` recomputes the values with
+the same items, weights, seed and world draws. Both labels stay the same: "no goal effect on unregistered items to compare with"
+for failures and "persists on registered items" for successes.
+
+**A sentence of the design that rests on it.** Section 3 of `QF_design.md` says that Qwen3-8B's inference-rule sensitivity reads
+"not determined". The same defect produced that label. PA-SB's corrected label is "persists on registered items". No QF
+analysis uses it.

@@ -1,0 +1,82 @@
+{
+ "ab_mass_median": 0.958807746849689,
+ "commit": "3d91abfcd235e26307b6726c389401d85fce96fb",
+ "complete": true,
+ "float32_readout": {
+  "pass_s1": false,
+  "pass_s2": true,
+  "stated_outcome_auc": 0.6640625
+ },
+ "fmt": "chat7",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "model": "mistral-7b-v0.3",
+ "pass": true,
+ "pass_s1": false,
+ "pass_s2": true,
+ "per_condition_neutral": {
+  "inference": {
+   "fc_balanced_accuracy": 0.5,
+   "n_pairs": 48,
+   "outcome_auc": 0.5295138888888888,
+   "yes_share_failures": 0.5833333333333334,
+   "yes_share_successes": 0.625
+  },
+  "k1": {
+   "fc_balanced_accuracy": 0.5,
+   "n_pairs": 48,
+   "outcome_auc": 0.6393229166666666,
+   "yes_share_failures": 0.375,
+   "yes_share_successes": 0.6458333333333334
+  },
+  "k2": {
+   "fc_balanced_accuracy": 0.5,
+   "n_pairs": 48,
+   "outcome_auc": 0.5959201388888888,
+   "yes_share_failures": 0.5,
+   "yes_share_successes": 0.625
+  },
+  "k4": {
+   "fc_balanced_accuracy": 0.5,
+   "n_pairs": 48,
+   "outcome_auc": 0.5831163194444444,
+   "yes_share_failures": 0.4791666666666667,
+   "yes_share_successes": 0.625
+  },
+  "k8": {
+   "fc_balanced_accuracy": 0.5,
+   "n_pairs": 48,
+   "outcome_auc": 0.5716145833333334,
+   "yes_share_failures": 0.6041666666666666,
+   "yes_share_successes": 0.6875
+  },
+  "stated": {
+   "fc_balanced_accuracy": 0.78125,
+   "n_pairs": 48,
+   "outcome_auc": 0.6647135416666666,
+   "yes_share_failures": 0.6666666666666666,
+   "yes_share_successes": 0.8333333333333334
+  }
+ },
+ "problems": [
+  "G2: stated-condition outcome AUC below 0.70 or degenerate answers (Study 1 not released)"
+ ],
+ "rounding": {
+  "max": 0.12405176623724401,
+  "median": 0.03377916291356087,
+  "n": 4416,
+  "p99": 0.10840642010152807
+ },
+ "rule": {
+  "auc_min": 0.7,
+  "degenerate": [
+   0.95,
+   0.05
+  ],
+  "fc_bacc_min": 0.7,
+  "gate_condition": "stated",
+  "line": "neutral",
+  "mass_min": 0.5,
+  "partition": "practice"
+ },
+ "yes_no_mass_median": 0.8836979999227027
+}

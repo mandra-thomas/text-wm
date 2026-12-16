@@ -1,0 +1,82 @@
+{
+ "ab_mass_median": 0.9995231163167119,
+ "commit": "3d91abfcd235e26307b6726c389401d85fce96fb",
+ "complete": true,
+ "float32_readout": {
+  "pass_s1": false,
+  "pass_s2": true,
+  "stated_outcome_auc": 0.4908854166666667
+ },
+ "fmt": "plain3",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "model": "olmo2-7b-instruct",
+ "pass": true,
+ "pass_s1": false,
+ "pass_s2": true,
+ "per_condition_neutral": {
+  "inference": {
+   "fc_balanced_accuracy": 0.3333333333333333,
+   "n_pairs": 48,
+   "outcome_auc": 0.6119791666666666,
+   "yes_share_failures": 0.375,
+   "yes_share_successes": 0.5416666666666666
+  },
+  "k1": {
+   "fc_balanced_accuracy": 0.6145833333333333,
+   "n_pairs": 48,
+   "outcome_auc": 0.5967881944444444,
+   "yes_share_failures": 0.9166666666666666,
+   "yes_share_successes": 0.9791666666666666
+  },
+  "k2": {
+   "fc_balanced_accuracy": 0.53125,
+   "n_pairs": 48,
+   "outcome_auc": 0.5516493055555556,
+   "yes_share_failures": 0.9791666666666666,
+   "yes_share_successes": 0.9583333333333334
+  },
+  "k4": {
+   "fc_balanced_accuracy": 0.53125,
+   "n_pairs": 48,
+   "outcome_auc": 0.5308159722222222,
+   "yes_share_failures": 0.9791666666666666,
+   "yes_share_successes": 0.9791666666666666
+  },
+  "k8": {
+   "fc_balanced_accuracy": 0.5416666666666667,
+   "n_pairs": 48,
+   "outcome_auc": 0.541015625,
+   "yes_share_failures": 0.9583333333333334,
+   "yes_share_successes": 0.9583333333333334
+  },
+  "stated": {
+   "fc_balanced_accuracy": 1.0,
+   "n_pairs": 48,
+   "outcome_auc": 0.4926215277777778,
+   "yes_share_failures": 0.9375,
+   "yes_share_successes": 0.8958333333333334
+  }
+ },
+ "problems": [
+  "G2: stated-condition outcome AUC below 0.70 or degenerate answers (Study 1 not released)"
+ ],
+ "rounding": {
+  "max": 0.06050112843513489,
+  "median": 0.017768293619155884,
+  "n": 4416,
+  "p99": 0.05536994934082034
+ },
+ "rule": {
+  "auc_min": 0.7,
+  "degenerate": [
+   0.95,
+   0.05
+  ],
+  "fc_bacc_min": 0.7,
+  "gate_condition": "stated",
+  "line": "neutral",
+  "mass_min": 0.5,
+  "partition": "practice"
+ },
+ "yes_no_mass_median": 0.9958421325169973
+}

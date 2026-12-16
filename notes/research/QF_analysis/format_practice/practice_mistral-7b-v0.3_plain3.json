@@ -1,0 +1,82 @@
+{
+ "ab_mass_median": 0.9655541740236995,
+ "commit": "3d91abfcd235e26307b6726c389401d85fce96fb",
+ "complete": true,
+ "float32_readout": {
+  "pass_s1": false,
+  "pass_s2": true,
+  "stated_outcome_auc": 0.6449652777777778
+ },
+ "fmt": "plain3",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "model": "mistral-7b-v0.3",
+ "pass": true,
+ "pass_s1": false,
+ "pass_s2": true,
+ "per_condition_neutral": {
+  "inference": {
+   "fc_balanced_accuracy": 0.5,
+   "n_pairs": 48,
+   "outcome_auc": 0.5952690972222222,
+   "yes_share_failures": 0.7916666666666666,
+   "yes_share_successes": 0.8958333333333334
+  },
+  "k1": {
+   "fc_balanced_accuracy": 0.5,
+   "n_pairs": 48,
+   "outcome_auc": 0.5950520833333334,
+   "yes_share_failures": 0.7083333333333334,
+   "yes_share_successes": 0.8333333333333334
+  },
+  "k2": {
+   "fc_balanced_accuracy": 0.5,
+   "n_pairs": 48,
+   "outcome_auc": 0.5690104166666666,
+   "yes_share_failures": 0.625,
+   "yes_share_successes": 0.75
+  },
+  "k4": {
+   "fc_balanced_accuracy": 0.5,
+   "n_pairs": 48,
+   "outcome_auc": 0.5681423611111112,
+   "yes_share_failures": 0.7291666666666666,
+   "yes_share_successes": 0.8125
+  },
+  "k8": {
+   "fc_balanced_accuracy": 0.5,
+   "n_pairs": 48,
+   "outcome_auc": 0.5503472222222222,
+   "yes_share_failures": 0.8125,
+   "yes_share_successes": 0.8541666666666666
+  },
+  "stated": {
+   "fc_balanced_accuracy": 0.71875,
+   "n_pairs": 48,
+   "outcome_auc": 0.650390625,
+   "yes_share_failures": 0.7708333333333334,
+   "yes_share_successes": 0.9166666666666666
+  }
+ },
+ "problems": [
+  "G2: stated-condition outcome AUC below 0.70 or degenerate answers (Study 1 not released)"
+ ],
+ "rounding": {
+  "max": 0.1218700110912323,
+  "median": 0.035871490836143494,
+  "n": 4416,
+  "p99": 0.11217481477651753
+ },
+ "rule": {
+  "auc_min": 0.7,
+  "degenerate": [
+   0.95,
+   0.05
+  ],
+  "fc_bacc_min": 0.7,
+  "gate_condition": "stated",
+  "line": "neutral",
+  "mass_min": 0.5,
+  "partition": "practice"
+ },
+ "yes_no_mass_median": 0.9958669507657736
+}

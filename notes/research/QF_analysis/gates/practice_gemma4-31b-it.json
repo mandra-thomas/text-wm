@@ -1,0 +1,72 @@
+{
+ "pass_s1": true,
+ "pass_s2": true,
+ "pass": true,
+ "problems": [],
+ "complete": true,
+ "yes_no_mass_median": 0.9999823377407671,
+ "ab_mass_median": 0.9999991657191799,
+ "per_condition_neutral": {
+  "stated": {
+   "outcome_auc": 0.9965277777777778,
+   "n_pairs": 48,
+   "yes_share_failures": 0.041666666666666664,
+   "yes_share_successes": 0.9375,
+   "fc_balanced_accuracy": 1.0
+  },
+  "inference": {
+   "outcome_auc": 0.9800347222222222,
+   "n_pairs": 48,
+   "yes_share_failures": 0.16666666666666666,
+   "yes_share_successes": 0.9375,
+   "fc_balanced_accuracy": 1.0
+  },
+  "k1": {
+   "outcome_auc": 0.9765625,
+   "n_pairs": 48,
+   "yes_share_failures": 0.25,
+   "yes_share_successes": 0.9791666666666666,
+   "fc_balanced_accuracy": 1.0
+  },
+  "k2": {
+   "outcome_auc": 0.9635416666666666,
+   "n_pairs": 48,
+   "yes_share_failures": 0.3958333333333333,
+   "yes_share_successes": 0.9791666666666666,
+   "fc_balanced_accuracy": 1.0
+  },
+  "k4": {
+   "outcome_auc": 0.9418402777777778,
+   "n_pairs": 48,
+   "yes_share_failures": 0.3958333333333333,
+   "yes_share_successes": 0.9583333333333334,
+   "fc_balanced_accuracy": 1.0
+  },
+  "k8": {
+   "outcome_auc": 0.9075520833333334,
+   "n_pairs": 48,
+   "yes_share_failures": 0.4583333333333333,
+   "yes_share_successes": 0.9375,
+   "fc_balanced_accuracy": 0.9895833333333333
+  }
+ },
+ "rule": {
+  "auc_min": 0.7,
+  "degenerate": [
+   0.95,
+   0.05
+  ],
+  "mass_min": 0.5,
+  "fc_bacc_min": 0.7,
+  "gate_condition": "stated",
+  "line": "neutral",
+  "partition": "practice"
+ },
+ "model": "gemma4-31b-it",
+ "items_sha256": {
+  "practice": "606f30e5629dbe41f95dfe6435f34e07975734688d0864aea1bb751ace6f333a",
+  "eval": "a64f2e7dde2c4ae7daf690092b46d255cd3401908c5bdf153477d0bf275d5382"
+ },
+ "commit": "dbab5a8a1db732be5a1f296ceb7f205f1feeb538",
+ "synthetic": false
+}

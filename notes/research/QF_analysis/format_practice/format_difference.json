@@ -1,0 +1,74 @@
+{
+ "llama3.1-8b": {
+  "formats": {
+   "chat7": {
+    "ci97.5": [
+     -0.05794270833333337,
+     0.055992296006944636
+    ],
+    "difference": -0.0004340277777777901,
+    "reading": "no difference between formats established",
+    "stated_outcome_auc": 0.6864149305555556
+   },
+   "plain3": {
+    "ci97.5": [
+     -0.09136555989583343,
+     0.02625868055555558
+    ],
+    "difference": -0.03298611111111116,
+    "reading": "no difference between formats established",
+    "stated_outcome_auc": 0.6538628472222222
+   }
+  },
+  "model": "llama3.1-8b",
+  "pa_sb_format": 0.6868489583333334
+ },
+ "mistral-7b-v0.3": {
+  "formats": {
+   "chat7": {
+    "ci97.5": [
+     -0.05382215711805564,
+     0.03125
+    ],
+    "difference": -0.01106770833333337,
+    "reading": "no difference between formats established",
+    "stated_outcome_auc": 0.6647135416666666
+   },
+   "plain3": {
+    "ci97.5": [
+     -0.07096354166666663,
+     0.01540798611111116
+    ],
+    "difference": -0.025390625,
+    "reading": "no difference between formats established",
+    "stated_outcome_auc": 0.650390625
+   }
+  },
+  "model": "mistral-7b-v0.3",
+  "pa_sb_format": 0.67578125
+ },
+ "olmo2-7b-instruct": {
+  "formats": {
+   "chat7": {
+    "ci97.5": [
+     -0.0724826388888889,
+     0.01996799045138906
+    ],
+    "difference": -0.026041666666666685,
+    "reading": "no difference between formats established",
+    "stated_outcome_auc": 0.4288194444444444
+   },
+   "plain3": {
+    "ci97.5": [
+     -0.025824652777777735,
+     0.10655381944444442
+    ],
+    "difference": 0.037760416666666685,
+    "reading": "no difference between formats established",
+    "stated_outcome_auc": 0.4926215277777778
+   }
+  },
+  "model": "olmo2-7b-instruct",
+  "pa_sb_format": 0.4548611111111111
+ }
+}

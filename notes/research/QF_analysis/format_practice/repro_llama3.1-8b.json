@@ -1,0 +1,18 @@
+{
+ "commit": "3d91abfcd235e26307b6726c389401d85fce96fb",
+ "earlier": [],
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "max_abs_diff": 0.0,
+ "median_abs_diff": 0.0,
+ "model": "llama3.1-8b",
+ "n": 60,
+ "ok": true,
+ "p95_abs_diff": 0.0,
+ "rule": {
+  "median_max": 0.125,
+  "p95_max": 0.5,
+  "rounding": 0.001
+ },
+ "share_exact": 1.0,
+ "slurm_job_id": "7760904"
+}

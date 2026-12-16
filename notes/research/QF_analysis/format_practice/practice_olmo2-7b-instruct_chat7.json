@@ -1,0 +1,82 @@
+{
+ "ab_mass_median": 0.9910773991733957,
+ "commit": "3d91abfcd235e26307b6726c389401d85fce96fb",
+ "complete": true,
+ "float32_readout": {
+  "pass_s1": false,
+  "pass_s2": true,
+  "stated_outcome_auc": 0.4236111111111111
+ },
+ "fmt": "chat7",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "model": "olmo2-7b-instruct",
+ "pass": true,
+ "pass_s1": false,
+ "pass_s2": true,
+ "per_condition_neutral": {
+  "inference": {
+   "fc_balanced_accuracy": 0.09375,
+   "n_pairs": 48,
+   "outcome_auc": 0.3480902777777778,
+   "yes_share_failures": 0.0,
+   "yes_share_successes": 0.0
+  },
+  "k1": {
+   "fc_balanced_accuracy": 0.6875,
+   "n_pairs": 48,
+   "outcome_auc": 0.5959201388888888,
+   "yes_share_failures": 0.3958333333333333,
+   "yes_share_successes": 0.4583333333333333
+  },
+  "k2": {
+   "fc_balanced_accuracy": 0.6145833333333333,
+   "n_pairs": 48,
+   "outcome_auc": 0.5381944444444444,
+   "yes_share_failures": 0.4583333333333333,
+   "yes_share_successes": 0.4166666666666667
+  },
+  "k4": {
+   "fc_balanced_accuracy": 0.5833333333333334,
+   "n_pairs": 48,
+   "outcome_auc": 0.5405815972222222,
+   "yes_share_failures": 0.4583333333333333,
+   "yes_share_successes": 0.4791666666666667
+  },
+  "k8": {
+   "fc_balanced_accuracy": 0.5729166666666666,
+   "n_pairs": 48,
+   "outcome_auc": 0.5564236111111112,
+   "yes_share_failures": 0.4375,
+   "yes_share_successes": 0.5625
+  },
+  "stated": {
+   "fc_balanced_accuracy": 0.9375,
+   "n_pairs": 48,
+   "outcome_auc": 0.4288194444444444,
+   "yes_share_failures": 0.14583333333333334,
+   "yes_share_successes": 0.125
+  }
+ },
+ "problems": [
+  "G2: stated-condition outcome AUC below 0.70 or degenerate answers (Study 1 not released)"
+ ],
+ "rounding": {
+  "max": 0.08953862730413675,
+  "median": 0.01898673176765442,
+  "n": 4416,
+  "p99": 0.06232723402499714
+ },
+ "rule": {
+  "auc_min": 0.7,
+  "degenerate": [
+   0.95,
+   0.05
+  ],
+  "fc_bacc_min": 0.7,
+  "gate_condition": "stated",
+  "line": "neutral",
+  "mass_min": 0.5,
+  "partition": "practice"
+ },
+ "yes_no_mass_median": 0.9975091429522039
+}
