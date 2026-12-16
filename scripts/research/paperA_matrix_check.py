@@ -59,6 +59,19 @@ SRC = {  # key: (commit, file)
     "FU-SBM": ("96f6875", R + "FU_analysis/runs/sbmech/analysis/metrics.json"),
     "FU-NREG": ("96f6875", R + "FU_analysis/runs/nreg/analysis/metrics.json"),
     "MIT": ("b64f156", R + "MIT_analysis/minimal/metrics.json"),
+    "BG": ("a60c9e3", R + "BG_analysis/metrics.json"),
+    "CL2": ("8c138e8", R + "CL2_analysis/metrics.json"),
+    "CL2-post": ("8c138e8", R + "CL2_analysis/posthoc/posthoc.json"),
+    **{f"CL2-{m}": ("8c138e8", R + f"CL2_analysis/goal_free_breakdown/cl2_{m}.json")
+       for m in ("qwen3-8b", "llama3.1-8b", "qwen3.5-9b", "qwen3.8-27b")},
+    "HCX-llama": ("9f3d9bd", R + "hcx_analysis/llama3.1-8b/metrics.json"),
+    "HCX-mistral": ("9f3d9bd", R + "hcx_analysis/mistral-7b-v0.3/metrics.json"),
+    "MX": ("3213a8d", R + "MX_analysis/metrics.json"),
+    "MXK": ("b1814c5", R + "MXK_analysis/metrics.json"),
+    "QF": ("54a3445", R + "QF_analysis/metrics.json"),
+    "QF-split": ("54a3445", R + "QF_analysis/line_split.json"),
+    "QF-post": ("54a3445", R + "QF_analysis/posthoc/qf_posthoc.json"),
+    "QF-formats": ("54a3445", R + "QF_analysis/format_practice/format_difference.json"),
     "split": ("", R + "paperA_neutral_split.json"),  # written by paperA_neutral_split.py on this branch; read from disk
 }
 
@@ -271,6 +284,75 @@ ROWS += [("MIT", Q + "sb/estimates/ordinary/Gf/estimate", "6.24"), ("MIT", Q + "
          ("MIT", LL + "ordinary/Spm2/estimate", "2.06"), ("MIT", LL + "ordinary/St/estimate", "-0.03"),
          ("MIT", LL + "ordinary/beta/estimate", "0.0041")]
 ROWS += triple("MIT", Q + "ls/estimates/ordinary/beta", "-0.014", "-0.033", "0.006")
+
+# Added 2026-12-16: BG, CL2, HCX, MX, MXK, QF (sections 0, 1 and 4.6 of the matrix, and the update of the gap audit)
+for m, s in (("gemma4-31b-it", "0.491"), ("qwen3.8-27b", "0.131"), ("qwen3.5-9b", "0.073"), ("qwen3-8b", "0.036")):
+    ROWS += [("BG", f"models/{m}/analysis/information_use/S|G9|poster|calibrated/use/estimate", s)]
+G = "models/gemma4-31b-it/analysis/primary/"
+ROWS += [("BG", G + "role_neg/test/estimate", "4.62"), ("BG", G + "role_neg/calibrated/estimate", "0.147"),
+         ("BG", G + "goal_other_open/test/estimate", "2.134")]
+for m, est, lo, hi in (("mistral-7b-v0.3", "0.344", "0.224", "0.463"), ("qwen3-8b", "0.219", "0.115", "0.323"),
+                       ("olmo2-7b-instruct", "0.141", "0.033", "0.248"), ("llama3.1-8b", "0.016", "-0.039", "0.070"),
+                       ("qwen3.5-9b", "0.047", "-0.006", "0.100")):
+    ROWS += triple("BG", f"models/{m}/analysis/decisions/calibrated|balanced/feasible_actions/goal|s1/"
+                   "extra_declined_other_minus_unset", est, lo, hi)
+ROWS += [("BG", "models/qwen3-8b/analysis/primary/goal_other_open/test/estimate", "-5.919")]
+C = "models/qwen3.8-27b/"
+ROWS += triple("CL2", C + "primary/house_first", "-0.004", "-0.010", "0.003", "mean")
+ROWS += triple("CL2", C + "primary/house_regret", "-0.046", "-0.079", "-0.019", "mean")
+ROWS += triple("CL2", C + "goal_maps/house/regret_first", "-0.009", "-0.014", "-0.004", "mean")
+ROWS += triple("CL2", C + "outcomes/house/goal_minus_neutral/success", "1.3", "-2.0", "5.3", "mean", scale=100.0)
+ROWS += [("CL2", C + "outcomes/house/means/neutral/regret", "0.166"), ("CL2", C + "injected/house/exact_regret", "0.0016"),
+         ("CL2-post", "episode_regret_difference/share_of_mean_from_four_lowest", "59", 100.0),
+         ("CL2-qwen3.8-27b", "families/house/model/share", "0.61"), ("CL2-qwen3.8-27b", "families/tool/model/share", "0.4996"),
+         ("CL2-qwen3-8b", "families/house/model/share", "0.32"), ("CL2-llama3.1-8b", "families/house/model/share", "0.16"),
+         ("CL2-qwen3.5-9b", "families/house/model/share", "0.36")]
+for k, shift, points, before, after, veto, zero, rank, useful, regret, hindsight, regret0 in (
+        ("HCX-mistral", ("-1.98", "-2.15", "-1.81"), "-3.3", "78.0", "50.7", ("-27.4", "-32.0", "-23.3"), ("-1.5", "-2.1", "-0.9"),
+         ("0.5", "-1.5", "2.3"), "0.51", ("3.40", "2.60", "4.25"), ("1.30", "0.55", "2.11"), "0.06"),
+        ("HCX-llama", ("-0.27", "-0.41", "-0.13"), "-2.2", "80.0", "77.2", ("-2.8", "-6.1", "0.4"), ("-1.2", "-3.1", "0.7"),
+         ("4.2", "1.9", "6.6"), "1.36", ("0.29", "-0.36", "0.99"), None, "-0.40")):
+    ROWS += triple(k, "roles/primary/S1_shift_on_useful_steps", *shift)
+    ROWS += [(k, "roles/primary/S1_shift_on_useful_steps/probability_scale/estimate", points, 100.0),
+             (k, "decisions/D2_veto/accepted/blind", before, 100.0), (k, "decisions/D2_veto/accepted/aware", after, 100.0),
+             (k, "roles/secondary/goal_actions_useful/shift/estimate", useful),
+             (k, "planners/veto_logodds0/P1_ordinary_minus_neutral/estimate", regret0)]
+    ROWS += triple(k, "decisions/D2_veto", *veto, scale=100.0)
+    ROWS += triple(k, "decisions/D2_veto_logodds0", *zero, scale=100.0)
+    ROWS += triple(k, "decisions/D1_ranking", *rank, scale=100.0)
+    ROWS += triple(k, "planners/veto_common/P1_ordinary_minus_neutral", *regret)
+    ROWS += triple(k, "roles/primary/R2_information_gathering_minus_other_intermediates",
+                   *(("-0.87", "-1.01", "-0.74") if k == "HCX-mistral" else ("0.38", "0.28", "0.48")))
+    if hindsight:
+        ROWS += triple(k, "planners/veto_common/hindsight_ordinary_minus_neutral", *hindsight)
+ROWS += [("HCX-mistral", "planners/veto_common/regret_per_episode/neutral", "4.16"),
+         ("HCX-mistral", "attribution/family/T1_any_task_on_useful_steps/estimate", "-2.13"),
+         ("HCX-llama", "attribution/family/T1_any_task_on_useful_steps/estimate", "-0.32"),
+         ("HCX-mistral", "attribution/decisions/veto_swapped_minus_blind/estimate", "-27.1", 100.0)]
+ROWS += triple("MX", C + "primary/W_S", "0.49", "0.41", "0.57", "est")
+ROWS += [("MX", C + "primary/W_S/detail/prob/est", "0.0008"), ("MX", C + "neutral_level/components/swapped/on_successes/est", "-1.82"),
+         ("MX", C + "mechanism/presupposition/est", "1.51"), ("MX", C + "mechanism/belief_shown_A/est", "0.04")]
+for k, nats, prob in (("A_R", ("0.23", "0.01", "0.47"), ("0.046", "0.023", "0.073")),
+                      ("W_R", ("0.51", "0.32", "0.70"), ("0.037", "0.022", "0.055"))):
+    ROWS += triple("MX", C + f"primary/{k}", *nats, "est") + triple("MX", C + f"primary/{k}/detail/prob", *prob, "est")
+for m, direct, state in (("llama3.1-8b", "0.48", "0.00"), ("olmo2-7b-instruct", "0.57", "0.28"),
+                         ("mistral-7b-v0.3", "4.14", "-0.20"), ("qwen3-8b", "4.01", "0.02")):
+    ROWS += [("MXK", f"models/{m}/primary/I*/est", direct), ("MXK", f"models/{m}/primary/M*/est", state)]
+ROWS += triple("QF", "models/gemma4-31b-it/readings/R_fail", "-1.36", "-1.63", "-1.14")
+ROWS += triple("QF", "models/gemma4-31b-it/readings/R_succ", "5.00", "4.42", "5.61")
+ROWS += [("QF", "models/gemma4-31b-it/readings/R_succ/registered_prob", "0.002"),
+         ("PA-SB", "models/qwen3.8-27b/readings/R_succ/estimate", "3.33"),
+         ("PA-SB", "models/qwen3.8-27b/readings/R_succ/registered_prob", "0.54"),
+         ("QF", "models/gemma4-31b-it/readings/R_fail/registered_prob", "-0.0004"),
+         ("QF-split", "cells/all|failures|both/aligned_minus_neutral|probability/estimate", "-0.344"),
+         ("QF-split", "cells/all|failures|both/swapped_minus_neutral|probability/estimate", "-0.315"),
+         ("QF-post", "estimates/level_prob|all|failures|neutral/est", "0.38"),
+         ("QF-post", "estimates/level_prob|all|failures|aligned/est", "0.04"),
+         ("QF-post", "estimates/level_prob|all|failures|swapped/est", "0.07")]
+for m, plain, chat in (("llama3.1-8b", "0.654", "0.686"), ("mistral-7b-v0.3", "0.650", "0.665"),
+                       ("olmo2-7b-instruct", "0.493", "0.429")):
+    ROWS += [("QF-formats", f"{m}/formats/plain3/stated_outcome_auc", plain),
+             ("QF-formats", f"{m}/formats/chat7/stated_outcome_auc", chat)]
 
 _cache: dict = {}
 
