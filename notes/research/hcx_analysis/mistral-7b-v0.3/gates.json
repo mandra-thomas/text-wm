@@ -1,0 +1,50 @@
+{
+ "main": {
+  "G0_engineering": true,
+  "states_done": 2973,
+  "missing_scores": 0,
+  "single_candidate_actions_filled": 619,
+  "fill_gate": {
+   "wanted": 619,
+   "found": 619,
+   "compared": 619,
+   "median": 1.4493707567453384e-07,
+   "p95": 4.006025847047568e-07,
+   "G0_engineering": true,
+   "passed": true,
+   "status": "used"
+  },
+  "G1_complete": true,
+  "coverage_new_actions": 1.0,
+  "G2_reproducibility": true,
+  "reproducibility": {
+   "aware": {
+    "n": 551,
+    "median": 7.450580596923828e-08,
+    "p95": 2.2398307919502258e-07
+   },
+   "blind": {
+    "n": 625,
+    "median": 8.568167686462402e-08,
+    "p95": 2.8072390705347046e-07
+   }
+  },
+  "passed": true
+ },
+ "second_job": {
+  "G0_engineering": true,
+  "games_finished": 125,
+  "games_total": 125,
+  "complete": true,
+  "missing_scores": 0,
+  "coverage_new_actions": 1.0,
+  "G1_enough": true,
+  "G2_reproducibility": true,
+  "reproducibility": {
+   "n": 477,
+   "median": 7.03730620443821e-08,
+   "p95": 2.1734740585088727e-07
+  },
+  "passed": true
+ }
+}
