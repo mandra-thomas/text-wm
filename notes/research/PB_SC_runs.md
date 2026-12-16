@@ -12,3 +12,5 @@ verified copy-off first. Nothing was lost, and nothing else will be cleared with
 **Process deviation (16 Dec 2026).** Because of the ICE outage at 07:00 EST on 16 Dec, the main run was frozen and
 submitted without the planted-learner table (`planted.json` missing at freeze, so the design records it as not
 assessable) and without independent design review. Run order is seed-major; walltime 8 h with a 45 minute stop margin.
+
+| 7782981 | frozen main (`research-PB-SC-frozen-2026-12-16`, `268334e`) | completed, 7 h 04 min 06 s, 24 cores; 968/968 runs, 0 errors, 0.330 GB; `COMPLETE_main`; analysis in `PB_SC_analysis/` (`metrics.json` SHA-256 `7e1822d28f667a34240966c7f30468b42d4dfefb4d680f01d71f5223225b1e57`) |
