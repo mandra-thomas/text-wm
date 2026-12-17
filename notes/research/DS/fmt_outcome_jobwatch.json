@@ -9,7 +9,7 @@
   "stages": [
     {
       "name": "FMT-qual",
-      "submit": "bash /storage/ice1/2/1/gmat3/research/DSPA/exec/research-DSPA-deviation-2026-12-17-FMT/pace/research/FMT_submit.sh qual",
+      "submit": "bash /storage/ice1/2/1/gmat3/research/DSPA/exec/research-DSPA-deviation-2026-12-17-FMT2/pace/research/FMT_submit.sh qual",
       "done": "runs/outcome_qual/qwen3.5-9b/COMPLETE",
       "log": "/storage/ice1/2/1/gmat3/research/DSPA/logs/FMT-qual_*.out",
       "stale_min": 8,
@@ -17,7 +17,7 @@
     },
     {
       "name": "FMT-s0",
-      "submit": "bash /storage/ice1/2/1/gmat3/research/DSPA/exec/research-DSPA-deviation-2026-12-17-FMT/pace/research/FMT_submit.sh shard 0",
+      "submit": "bash /storage/ice1/2/1/gmat3/research/DSPA/exec/research-DSPA-deviation-2026-12-17-FMT2/pace/research/FMT_submit.sh shard 0",
       "done": "runs/outcome_fmt/COMPLETE_s0",
       "after": ["FMT-qual"],
       "gate": "runs/outcome_qual/qwen3.5-9b/gate.json",
@@ -27,7 +27,7 @@
     },
     {
       "name": "FMT-s1",
-      "submit": "bash /storage/ice1/2/1/gmat3/research/DSPA/exec/research-DSPA-deviation-2026-12-17-FMT/pace/research/FMT_submit.sh shard 1",
+      "submit": "bash /storage/ice1/2/1/gmat3/research/DSPA/exec/research-DSPA-deviation-2026-12-17-FMT2/pace/research/FMT_submit.sh shard 1",
       "done": "runs/outcome_fmt/COMPLETE_s1",
       "after": ["FMT-qual"],
       "gate": "runs/outcome_qual/qwen3.5-9b/gate.json",
@@ -37,7 +37,7 @@
     },
     {
       "name": "FMT-s2",
-      "submit": "bash /storage/ice1/2/1/gmat3/research/DSPA/exec/research-DSPA-deviation-2026-12-17-FMT/pace/research/FMT_submit.sh shard 2",
+      "submit": "bash /storage/ice1/2/1/gmat3/research/DSPA/exec/research-DSPA-deviation-2026-12-17-FMT2/pace/research/FMT_submit.sh shard 2",
       "done": "runs/outcome_fmt/COMPLETE_s2",
       "after": ["FMT-qual"],
       "gate": "runs/outcome_qual/qwen3.5-9b/gate.json",
@@ -47,7 +47,7 @@
     },
     {
       "name": "FMT-s3",
-      "submit": "bash /storage/ice1/2/1/gmat3/research/DSPA/exec/research-DSPA-deviation-2026-12-17-FMT/pace/research/FMT_submit.sh shard 3",
+      "submit": "bash /storage/ice1/2/1/gmat3/research/DSPA/exec/research-DSPA-deviation-2026-12-17-FMT2/pace/research/FMT_submit.sh shard 3",
       "done": "runs/outcome_fmt/COMPLETE_s3",
       "after": ["FMT-qual"],
       "gate": "runs/outcome_qual/qwen3.5-9b/gate.json",

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Submit one outcome-format stage. Run on ICE. The checkout must already be the FMT tag.
 set -euo pipefail
-TAG=research-DSPA-deviation-2026-12-17-FMT
+TAG=research-DSPA-deviation-2026-12-17-FMT2
 CODE=/storage/ice1/2/1/gmat3/research/DSPA/exec/${TAG}
 BASE=/storage/ice1/2/1/gmat3/research/DSPA
 ITEMS=data/ds_pa/depdag_v1.jsonl.gz
-COMMON=(-A coc -q coc-ice -p ice-gpu,coc-gpu --gres=gpu:1 --mem=64G --constraint='(gpu-l40s|A100-80GB|gpu-h100|gpu-h200)')
+COMMON=(-A coc -q coc-ice -p ice-gpu,coc-gpu --gres=gpu:1 --mem=64G --constraint='(gpu-l40s|gpu-a40|A100-80GB|gpu-h100|gpu-h200)')
 export DSPA_CODE_HINT="${CODE}" DSPA_MODEL=qwen3.5-9b DSPA_MARGIN=30 DSPA_MIN_MIB=40000
 cmd="${1:?qual or shard}"
 case "${cmd}" in
