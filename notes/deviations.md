@@ -2,6 +2,12 @@
 
 Changes made on `fix/audit-bugs` after the filing marker. No preregistered threshold was changed. Report these in the final writeup.
 
+## DS-R D1 (2026-12-17): transformers≥5 KV-prefix `crop` polarity (before confirmatory scores)
+
+- **When.** After the design-frozen smoke on four shared-cache anchors (`research-DSR-design-frozen-2026-12-17`, jobs 7802173–7802176) and **before any confirmatory / `all` partition scores**. Smoke G0 passed (Yes/No tokens; float32 head); prefix caching auto-disabled on every model because `DynamicCache.crop(plen)` used a positive absolute length, which transformers 5.23.0 rejects (`use a negative integer to remove that number of tokens`).
+- **What changes.** Engineering only: `wf/research/ds/models.py` restores the shared prefix with `crop(-len(suffix))`. No prompt, population, gate, margin, split, or analysis change. Smoke scores under uncached mode remain valid engineering evidence (~23–28 scores/s).
+- **Tag.** `research-DSR-deviation-2026-12-17-D1`. Main MVE scoring runs from this tag.
+
 ## Decided 2026-11-24: optional real-world-model check
 
 The proposal's optional 50-game check was not run with the confirmatory RQ3 study. To compare natural model errors with the injected-error controls without changing confirmatory RQ3, `realwm_50` reuses its Qwen3-8B agent, the first 50 deterministically shuffled solvable `valid_unseen` games, the three existing schedule seeds, false-success/false-failure yoking and both retention modes. In the natural condition, the same pinned Qwen3-8B model generates the next-observation prediction from the standard few-shot world-model prompt; the RQ1 prediction parser labels false successes, false failures and unparseable outputs against a replayed oracle outcome. The analysis reports descriptive prediction and episode summaries beside the injected controls; it adds no confirmatory hypothesis test. The run completed and its results are summarized in [notes/realwm_50_results.md](realwm_50_results.md).

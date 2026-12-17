@@ -227,7 +227,9 @@ class Float32Head:
                 self.model(input_ids=sx, past_key_values=cache, use_cache=True, logits_to_keep=1)
                 out.append(self._log_softmax_last())
                 if can_crop:
-                    base_cache.crop(plen)
+                    # transformers>=5 DynamicCache.crop expects a *negative* count of tokens to remove
+                    # (positive absolute lengths raise). Restore the shared prefix after each suffix.
+                    base_cache.crop(-len(suf))
             return out
 
 
