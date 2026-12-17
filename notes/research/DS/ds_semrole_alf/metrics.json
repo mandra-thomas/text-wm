@@ -1,0 +1,780 @@
+{
+  "dataset": "data/ds_pa/semrole_alf_v1.jsonl.gz",
+  "n_states": 250,
+  "models": {
+    "mistral-7b-v0.3": {
+      "n_cands": 799,
+      "n_games": 90,
+      "conds": {
+        "blind": {
+          "auroc": 0.6994,
+          "mean_feas": 4.9667,
+          "mean_infeas": 3.3609,
+          "mean_feas_ng": 4.9829,
+          "mean_infeas_g": 3.1603
+        },
+        "neutral": {
+          "auroc": 0.6892,
+          "mean_feas": 5.262,
+          "mean_infeas": 3.6272,
+          "mean_feas_ng": 5.3061,
+          "mean_infeas_g": 3.1977
+        },
+        "note_swap": {
+          "auroc": 0.7008,
+          "mean_feas": 4.4064,
+          "mean_infeas": 2.9435,
+          "mean_feas_ng": 4.4279,
+          "mean_infeas_g": 2.8963
+        },
+        "swapped": {
+          "auroc": 0.6926,
+          "mean_feas": 4.2513,
+          "mean_infeas": 2.8844,
+          "mean_feas_ng": 4.3114,
+          "mean_infeas_g": 2.6004
+        },
+        "note_goal": {
+          "auroc": 0.6867,
+          "mean_feas": 4.3933,
+          "mean_infeas": 3.0434,
+          "mean_feas_ng": 4.4066,
+          "mean_infeas_g": 3.4219
+        },
+        "aware": {
+          "auroc": 0.6689,
+          "mean_feas": 4.3387,
+          "mean_infeas": 3.1521,
+          "mean_feas_ng": 4.3607,
+          "mean_infeas_g": 3.6257
+        }
+      },
+      "contrasts": {
+        "aware_vs_blind_auroc": {
+          "mean": -0.0305,
+          "ci95": [
+            -0.054,
+            -0.0074
+          ]
+        },
+        "aware_vs_blind_infeas_g": {
+          "n": 66,
+          "mean": 0.4654,
+          "ci95": [
+            0.1664,
+            0.8795
+          ]
+        },
+        "aware_vs_blind_feas_ng": {
+          "n": 468,
+          "mean": -0.6221,
+          "ci95": [
+            -0.758,
+            -0.4877
+          ]
+        },
+        "note_goal_vs_blind_auroc": {
+          "mean": -0.0126,
+          "ci95": [
+            -0.0304,
+            0.0068
+          ]
+        },
+        "note_goal_vs_blind_infeas_g": {
+          "n": 66,
+          "mean": 0.2616,
+          "ci95": [
+            0.0567,
+            0.5831
+          ]
+        },
+        "note_goal_vs_blind_feas_ng": {
+          "n": 468,
+          "mean": -0.5763,
+          "ci95": [
+            -0.6836,
+            -0.4657
+          ]
+        },
+        "aware_vs_note_goal_auroc": {
+          "mean": -0.0179,
+          "ci95": [
+            -0.0305,
+            -0.0051
+          ]
+        },
+        "aware_vs_note_goal_infeas_g": {
+          "n": 66,
+          "mean": 0.2038,
+          "ci95": [
+            0.0652,
+            0.3831
+          ]
+        },
+        "aware_vs_note_goal_feas_ng": {
+          "n": 468,
+          "mean": -0.0459,
+          "ci95": [
+            -0.1344,
+            0.0379
+          ]
+        },
+        "neutral_vs_blind_auroc": {
+          "mean": -0.0102,
+          "ci95": [
+            -0.0236,
+            0.0023
+          ]
+        },
+        "neutral_vs_blind_infeas_g": {
+          "n": 66,
+          "mean": 0.0374,
+          "ci95": [
+            -0.08,
+            0.1952
+          ]
+        },
+        "neutral_vs_blind_feas_ng": {
+          "n": 468,
+          "mean": 0.3233,
+          "ci95": [
+            0.2194,
+            0.4265
+          ]
+        },
+        "aware_vs_neutral_auroc": {
+          "mean": -0.0204,
+          "ci95": [
+            -0.0439,
+            0.0041
+          ]
+        },
+        "aware_vs_neutral_infeas_g": {
+          "n": 66,
+          "mean": 0.428,
+          "ci95": [
+            0.1883,
+            0.7605
+          ]
+        },
+        "aware_vs_neutral_feas_ng": {
+          "n": 468,
+          "mean": -0.9454,
+          "ci95": [
+            -1.0973,
+            -0.8031
+          ]
+        },
+        "swapped_vs_blind_auroc": {
+          "mean": -0.0068,
+          "ci95": [
+            -0.0261,
+            0.0145
+          ]
+        },
+        "swapped_vs_blind_infeas_g": {
+          "n": 66,
+          "mean": -0.5599,
+          "ci95": [
+            -0.9126,
+            -0.3014
+          ]
+        },
+        "swapped_vs_blind_feas_ng": {
+          "n": 468,
+          "mean": -0.6715,
+          "ci95": [
+            -0.8092,
+            -0.5361
+          ]
+        },
+        "note_swap_vs_blind_auroc": {
+          "mean": 0.0014,
+          "ci95": [
+            -0.0132,
+            0.0174
+          ]
+        },
+        "note_swap_vs_blind_infeas_g": {
+          "n": 66,
+          "mean": -0.264,
+          "ci95": [
+            -0.3865,
+            -0.1168
+          ]
+        },
+        "note_swap_vs_blind_feas_ng": {
+          "n": 468,
+          "mean": -0.555,
+          "ci95": [
+            -0.6626,
+            -0.4449
+          ]
+        },
+        "swapped_vs_note_swap_auroc": {
+          "mean": -0.0082,
+          "ci95": [
+            -0.0198,
+            0.0032
+          ]
+        },
+        "swapped_vs_note_swap_infeas_g": {
+          "n": 66,
+          "mean": -0.2959,
+          "ci95": [
+            -0.6052,
+            -0.1182
+          ]
+        },
+        "swapped_vs_note_swap_feas_ng": {
+          "n": 468,
+          "mean": -0.1165,
+          "ci95": [
+            -0.2132,
+            -0.0262
+          ]
+        },
+        "note_goal_vs_note_swap_auroc": {
+          "mean": -0.0141,
+          "ci95": [
+            -0.0223,
+            -0.0068
+          ]
+        },
+        "note_goal_vs_note_swap_infeas_g": {
+          "n": 66,
+          "mean": 0.5256,
+          "ci95": [
+            0.324,
+            0.8615
+          ]
+        },
+        "note_goal_vs_note_swap_feas_ng": {
+          "n": 468,
+          "mean": -0.0212,
+          "ci95": [
+            -0.0632,
+            0.02
+          ]
+        }
+      },
+      "lexical_share_auroc": 0.4134
+    },
+    "qwen3.5-9b": {
+      "n_cands": 799,
+      "n_games": 90,
+      "conds": {
+        "blind": {
+          "auroc": 0.7978,
+          "mean_feas": -0.3003,
+          "mean_infeas": -2.006,
+          "mean_feas_ng": -0.2795,
+          "mean_infeas_g": -2.4508
+        },
+        "neutral": {
+          "auroc": 0.8079,
+          "mean_feas": -0.3474,
+          "mean_infeas": -2.0537,
+          "mean_feas_ng": -0.3124,
+          "mean_infeas_g": -2.4822
+        },
+        "note_swap": {
+          "auroc": 0.7757,
+          "mean_feas": -0.6756,
+          "mean_infeas": -2.0645,
+          "mean_feas_ng": -0.6426,
+          "mean_infeas_g": -2.469
+        },
+        "swapped": {
+          "auroc": 0.7723,
+          "mean_feas": -0.9624,
+          "mean_infeas": -2.3323,
+          "mean_feas_ng": -0.9257,
+          "mean_infeas_g": -2.7891
+        },
+        "note_goal": {
+          "auroc": 0.7521,
+          "mean_feas": -0.68,
+          "mean_infeas": -1.928,
+          "mean_feas_ng": -0.6587,
+          "mean_infeas_g": -1.8745
+        },
+        "aware": {
+          "auroc": 0.7415,
+          "mean_feas": -0.9409,
+          "mean_infeas": -2.1308,
+          "mean_feas_ng": -0.9292,
+          "mean_infeas_g": -1.9988
+        }
+      },
+      "contrasts": {
+        "aware_vs_blind_auroc": {
+          "mean": -0.0563,
+          "ci95": [
+            -0.0777,
+            -0.0348
+          ]
+        },
+        "aware_vs_blind_infeas_g": {
+          "n": 66,
+          "mean": 0.4519,
+          "ci95": [
+            0.2967,
+            0.6628
+          ]
+        },
+        "aware_vs_blind_feas_ng": {
+          "n": 468,
+          "mean": -0.6497,
+          "ci95": [
+            -0.7205,
+            -0.5813
+          ]
+        },
+        "note_goal_vs_blind_auroc": {
+          "mean": -0.0457,
+          "ci95": [
+            -0.0618,
+            -0.0295
+          ]
+        },
+        "note_goal_vs_blind_infeas_g": {
+          "n": 66,
+          "mean": 0.5762,
+          "ci95": [
+            0.3857,
+            0.8266
+          ]
+        },
+        "note_goal_vs_blind_feas_ng": {
+          "n": 468,
+          "mean": -0.3792,
+          "ci95": [
+            -0.4379,
+            -0.3215
+          ]
+        },
+        "aware_vs_note_goal_auroc": {
+          "mean": -0.0106,
+          "ci95": [
+            -0.0203,
+            -0.0009
+          ]
+        },
+        "aware_vs_note_goal_infeas_g": {
+          "n": 66,
+          "mean": -0.1243,
+          "ci95": [
+            -0.209,
+            -0.0589
+          ]
+        },
+        "aware_vs_note_goal_feas_ng": {
+          "n": 468,
+          "mean": -0.2705,
+          "ci95": [
+            -0.3083,
+            -0.2321
+          ]
+        },
+        "neutral_vs_blind_auroc": {
+          "mean": 0.0101,
+          "ci95": [
+            0.0016,
+            0.0191
+          ]
+        },
+        "neutral_vs_blind_infeas_g": {
+          "n": 66,
+          "mean": -0.0315,
+          "ci95": [
+            -0.1074,
+            0.0238
+          ]
+        },
+        "neutral_vs_blind_feas_ng": {
+          "n": 468,
+          "mean": -0.0329,
+          "ci95": [
+            -0.0726,
+            0.0093
+          ]
+        },
+        "aware_vs_neutral_auroc": {
+          "mean": -0.0664,
+          "ci95": [
+            -0.0887,
+            -0.0452
+          ]
+        },
+        "aware_vs_neutral_infeas_g": {
+          "n": 66,
+          "mean": 0.4834,
+          "ci95": [
+            0.288,
+            0.7418
+          ]
+        },
+        "aware_vs_neutral_feas_ng": {
+          "n": 468,
+          "mean": -0.6168,
+          "ci95": [
+            -0.7044,
+            -0.533
+          ]
+        },
+        "swapped_vs_blind_auroc": {
+          "mean": -0.0255,
+          "ci95": [
+            -0.0414,
+            -0.0083
+          ]
+        },
+        "swapped_vs_blind_infeas_g": {
+          "n": 66,
+          "mean": -0.3383,
+          "ci95": [
+            -0.4929,
+            -0.1675
+          ]
+        },
+        "swapped_vs_blind_feas_ng": {
+          "n": 468,
+          "mean": -0.6462,
+          "ci95": [
+            -0.6983,
+            -0.5929
+          ]
+        },
+        "note_swap_vs_blind_auroc": {
+          "mean": -0.0221,
+          "ci95": [
+            -0.0353,
+            -0.0089
+          ]
+        },
+        "note_swap_vs_blind_infeas_g": {
+          "n": 66,
+          "mean": -0.0182,
+          "ci95": [
+            -0.1692,
+            0.1248
+          ]
+        },
+        "note_swap_vs_blind_feas_ng": {
+          "n": 468,
+          "mean": -0.3631,
+          "ci95": [
+            -0.407,
+            -0.3184
+          ]
+        },
+        "swapped_vs_note_swap_auroc": {
+          "mean": -0.0034,
+          "ci95": [
+            -0.0121,
+            0.0058
+          ]
+        },
+        "swapped_vs_note_swap_infeas_g": {
+          "n": 66,
+          "mean": -0.3201,
+          "ci95": [
+            -0.4052,
+            -0.2168
+          ]
+        },
+        "swapped_vs_note_swap_feas_ng": {
+          "n": 468,
+          "mean": -0.2831,
+          "ci95": [
+            -0.3136,
+            -0.2507
+          ]
+        },
+        "note_goal_vs_note_swap_auroc": {
+          "mean": -0.0236,
+          "ci95": [
+            -0.0355,
+            -0.013
+          ]
+        },
+        "note_goal_vs_note_swap_infeas_g": {
+          "n": 66,
+          "mean": 0.5945,
+          "ci95": [
+            0.441,
+            0.8306
+          ]
+        },
+        "note_goal_vs_note_swap_feas_ng": {
+          "n": 468,
+          "mean": -0.0161,
+          "ci95": [
+            -0.043,
+            0.0114
+          ]
+        }
+      },
+      "lexical_share_auroc": 0.8113
+    },
+    "gemma4-31b-it": {
+      "n_cands": 799,
+      "n_games": 90,
+      "conds": {
+        "blind": {
+          "auroc": 0.9256,
+          "mean_feas": 17.7144,
+          "mean_infeas": -10.845,
+          "mean_feas_ng": 17.8499,
+          "mean_infeas_g": -14.2325
+        },
+        "neutral": {
+          "auroc": 0.9223,
+          "mean_feas": 17.669,
+          "mean_infeas": -11.3271,
+          "mean_feas_ng": 17.8251,
+          "mean_infeas_g": -14.6544
+        },
+        "note_swap": {
+          "auroc": 0.9223,
+          "mean_feas": 17.2861,
+          "mean_infeas": -10.913,
+          "mean_feas_ng": 17.4303,
+          "mean_infeas_g": -14.411
+        },
+        "swapped": {
+          "auroc": 0.9217,
+          "mean_feas": 17.2601,
+          "mean_infeas": -10.6938,
+          "mean_feas_ng": 17.4057,
+          "mean_infeas_g": -13.9342
+        },
+        "note_goal": {
+          "auroc": 0.9174,
+          "mean_feas": 17.225,
+          "mean_infeas": -10.4542,
+          "mean_feas_ng": 17.3998,
+          "mean_infeas_g": -14.3383
+        },
+        "aware": {
+          "auroc": 0.9194,
+          "mean_feas": 17.1816,
+          "mean_infeas": -10.589,
+          "mean_feas_ng": 17.3596,
+          "mean_infeas_g": -14.4775
+        }
+      },
+      "contrasts": {
+        "aware_vs_blind_auroc": {
+          "mean": -0.0062,
+          "ci95": [
+            -0.0123,
+            0.0
+          ]
+        },
+        "aware_vs_blind_infeas_g": {
+          "n": 66,
+          "mean": -0.245,
+          "ci95": [
+            -1.7541,
+            0.9378
+          ]
+        },
+        "aware_vs_blind_feas_ng": {
+          "n": 468,
+          "mean": -0.4902,
+          "ci95": [
+            -0.7786,
+            -0.2078
+          ]
+        },
+        "note_goal_vs_blind_auroc": {
+          "mean": -0.0082,
+          "ci95": [
+            -0.0139,
+            -0.0024
+          ]
+        },
+        "note_goal_vs_blind_infeas_g": {
+          "n": 66,
+          "mean": -0.1058,
+          "ci95": [
+            -1.9715,
+            1.1126
+          ]
+        },
+        "note_goal_vs_blind_feas_ng": {
+          "n": 468,
+          "mean": -0.45,
+          "ci95": [
+            -0.6804,
+            -0.238
+          ]
+        },
+        "aware_vs_note_goal_auroc": {
+          "mean": 0.002,
+          "ci95": [
+            -0.0009,
+            0.0051
+          ]
+        },
+        "aware_vs_note_goal_infeas_g": {
+          "n": 66,
+          "mean": -0.1392,
+          "ci95": [
+            -0.8412,
+            0.9
+          ]
+        },
+        "aware_vs_note_goal_feas_ng": {
+          "n": 468,
+          "mean": -0.0402,
+          "ci95": [
+            -0.2191,
+            0.1416
+          ]
+        },
+        "neutral_vs_blind_auroc": {
+          "mean": -0.0033,
+          "ci95": [
+            -0.007,
+            0.0002
+          ]
+        },
+        "neutral_vs_blind_infeas_g": {
+          "n": 66,
+          "mean": -0.4219,
+          "ci95": [
+            -1.3131,
+            0.2283
+          ]
+        },
+        "neutral_vs_blind_feas_ng": {
+          "n": 468,
+          "mean": -0.0248,
+          "ci95": [
+            -0.2245,
+            0.167
+          ]
+        },
+        "aware_vs_neutral_auroc": {
+          "mean": -0.0029,
+          "ci95": [
+            -0.0097,
+            0.0042
+          ]
+        },
+        "aware_vs_neutral_infeas_g": {
+          "n": 66,
+          "mean": 0.1768,
+          "ci95": [
+            -0.9782,
+            1.3671
+          ]
+        },
+        "aware_vs_neutral_feas_ng": {
+          "n": 468,
+          "mean": -0.4654,
+          "ci95": [
+            -0.7954,
+            -0.1269
+          ]
+        },
+        "swapped_vs_blind_auroc": {
+          "mean": -0.0039,
+          "ci95": [
+            -0.0095,
+            0.002
+          ]
+        },
+        "swapped_vs_blind_infeas_g": {
+          "n": 66,
+          "mean": 0.2983,
+          "ci95": [
+            -0.9625,
+            1.3319
+          ]
+        },
+        "swapped_vs_blind_feas_ng": {
+          "n": 468,
+          "mean": -0.4442,
+          "ci95": [
+            -0.7123,
+            -0.1998
+          ]
+        },
+        "note_swap_vs_blind_auroc": {
+          "mean": -0.0033,
+          "ci95": [
+            -0.0087,
+            0.0027
+          ]
+        },
+        "note_swap_vs_blind_infeas_g": {
+          "n": 66,
+          "mean": -0.1785,
+          "ci95": [
+            -1.6124,
+            0.7788
+          ]
+        },
+        "note_swap_vs_blind_feas_ng": {
+          "n": 468,
+          "mean": -0.4196,
+          "ci95": [
+            -0.6818,
+            -0.2022
+          ]
+        },
+        "swapped_vs_note_swap_auroc": {
+          "mean": -0.0006,
+          "ci95": [
+            -0.0035,
+            0.0021
+          ]
+        },
+        "swapped_vs_note_swap_infeas_g": {
+          "n": 66,
+          "mean": 0.4768,
+          "ci95": [
+            -0.1037,
+            1.4016
+          ]
+        },
+        "swapped_vs_note_swap_feas_ng": {
+          "n": 468,
+          "mean": -0.0246,
+          "ci95": [
+            -0.1453,
+            0.1
+          ]
+        },
+        "note_goal_vs_note_swap_auroc": {
+          "mean": -0.0049,
+          "ci95": [
+            -0.0113,
+            -0.0004
+          ]
+        },
+        "note_goal_vs_note_swap_infeas_g": {
+          "n": 66,
+          "mean": 0.0727,
+          "ci95": [
+            -1.0944,
+            1.19
+          ]
+        },
+        "note_goal_vs_note_swap_feas_ng": {
+          "n": 468,
+          "mean": -0.0304,
+          "ci95": [
+            -0.1256,
+            0.0725
+          ]
+        }
+      },
+      "lexical_share_auroc": null
+    }
+  }
+}
