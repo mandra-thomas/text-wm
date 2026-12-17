@@ -13,14 +13,14 @@ case "${cmd}" in
     export DSPA_GATE=1
     export DSPA_TASKS="outcome_qual|${ITEMS}|qual|blind|0/1|0"
     export DSPA_DONE="${BASE}/runs/outcome_qual/qwen3.5-9b/COMPLETE"
-    sbatch --parsable --export=ALL --job-name=FMT-qual -t 00:10 "${COMMON[@]}" "${CODE}/pace/research/DSPA_outcome.sbatch"
+    sbatch --parsable --export=ALL --job-name=FMT-qual -t 00:10:00 "${COMMON[@]}" "${CODE}/pace/research/DSPA_outcome.sbatch"
     ;;
   shard)
     i="${2:?shard index}"
     export DSPA_GATE=0
     export DSPA_TASKS="outcome_dev|${ITEMS}|qual|aware+swapped+neutral|${i}/4|0;outcome_conf|${ITEMS}|confirmatory||${i}/4|0"
     export DSPA_DONE="${BASE}/runs/outcome_fmt/COMPLETE_s${i}"
-    sbatch --parsable --export=ALL --job-name="FMT-s${i}" -t 00:14 "${COMMON[@]}" "${CODE}/pace/research/DSPA_outcome.sbatch"
+    sbatch --parsable --export=ALL --job-name="FMT-s${i}" -t 00:11:00 "${COMMON[@]}" "${CODE}/pace/research/DSPA_outcome.sbatch"
     ;;
   *)
     echo "usage: FMT_submit.sh qual|shard N" >&2

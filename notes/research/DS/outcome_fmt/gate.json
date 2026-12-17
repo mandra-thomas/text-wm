@@ -1,0 +1,16 @@
+{
+  "pass": true,
+  "format": "outcome",
+  "model": "qwen3.5-9b",
+  "n_states": 401,
+  "n_missing": 0,
+  "blind_auroc": 0.8677,
+  "craft_auroc": 0.9036,
+  "oof_tpr20": 0.7307,
+  "blind_gain_vs_none": 0.5661,
+  "ws_auroc": 0.8842,
+  "Q1": true,
+  "Q1_craft": true,
+  "Q2": true,
+  "Q4": true
+}

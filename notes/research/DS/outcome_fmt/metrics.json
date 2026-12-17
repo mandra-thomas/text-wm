@@ -1,0 +1,51 @@
+{
+  "format": "outcome",
+  "model": "qwen3.5-9b",
+  "tag": "research-DSPA-deviation-2026-12-17-FMT2",
+  "code": "43efc25ca812776ec187628ee3fcd560a737f107",
+  "g0_tokens": [
+    "You",
+    "Nothing"
+  ],
+  "gate": {
+    "pass": true,
+    "format": "outcome",
+    "model": "qwen3.5-9b",
+    "n_states": 401,
+    "n_missing": 0,
+    "blind_auroc": 0.8677,
+    "craft_auroc": 0.9036,
+    "oof_tpr20": 0.7307,
+    "blind_gain_vs_none": 0.5661,
+    "ws_auroc": 0.8842,
+    "Q1": true,
+    "Q1_craft": true,
+    "Q2": true,
+    "Q4": true
+  },
+  "qual_blind": {
+    "states": 401,
+    "queries": 2005,
+    "complete": true
+  },
+  "qual_aware_swapped_neutral": {
+    "states": 401,
+    "queries": 6015,
+    "complete": true
+  },
+  "confirmatory": {
+    "states_scored": 942,
+    "states_planned": 1031,
+    "queries": 18840,
+    "queries_planned": 20620,
+    "conditions_per_scored_state": [
+      "blind",
+      "aware",
+      "swapped",
+      "neutral"
+    ],
+    "complete": false,
+    "stop": "exit 3 at the 15-minute limit, 2026-12-17 15:59 EST"
+  },
+  "primary_estimand_computed": false
+}
