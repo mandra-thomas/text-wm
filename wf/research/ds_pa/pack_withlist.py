@@ -64,7 +64,17 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--gen-root", required=True, help="Directory containing valid_seen/ and valid_train/")
     ap.add_argument("--out", default="data/ds_pa/withlist_fresh_v1.jsonl.gz")
+    ap.add_argument("--labels-dir", default="", help="Optional directory of labels_shard*.jsonl from label_withlist.py (uniform replay works)")
     args = ap.parse_args()
+
+    replay_labels: dict[str, dict[str, Any]] = {}
+    if args.labels_dir:
+        ldir = Path(args.labels_dir)
+        for lf in sorted(ldir.glob("labels_shard*.jsonl")):
+            for ln in lf.read_text(encoding="utf-8").splitlines():
+                if ln.strip():
+                    rec = json.loads(ln)
+                    replay_labels[str(rec["key"])] = rec
 
     groot = Path(args.gen_root)
     out = Path(args.out)
@@ -99,6 +109,8 @@ def main() -> None:
     rows = sorted(by_sid.values(), key=lambda r: (r["partition"], r["game_id"], int(r["t"])))
     stats = {"dev": {"games": set(), "states": 0, "mixed": 0, "work": 0, "fail": 0, "swap": 0},
              "confirmatory": {"games": set(), "states": 0, "mixed": 0, "work": 0, "fail": 0, "swap": 0}}
+    lbl_audit = {"greedy_total": 0, "greedy_adm_agree": 0, "ng_total": 0, "ng_replayed": 0,
+                 "ng_replay_ok": 0, "ng_adm_agree": 0, "ng_missing_replay": 0}
 
     with gzip.open(out, "wt", encoding="utf-8") as fh:
         for r in rows:
@@ -107,16 +119,46 @@ def main() -> None:
             phase = _infer_phase(r["history_text"], goal_obj)
             cands = []
             for c in r["cands"]:
+                cid = str(c["cand_id"])
+                is_greedy = bool(c.get("greedy", False))
+                in_adm = bool(c.get("in_admissible", False))
+                reply = c.get("reply")
+                works = bool(c["works"])
+                works_source = "greedy_reply" if (is_greedy and reply is not None) else "in_admissible_proxy"
+                replay_ok = None
+                if is_greedy:
+                    lbl_audit["greedy_total"] += 1
+                    if reply is not None:
+                        works = bool(str(reply).strip() != "Nothing happens.")
+                        if works == in_adm:
+                            lbl_audit["greedy_adm_agree"] += 1
+                else:
+                    lbl_audit["ng_total"] += 1
+                    rl = replay_labels.get(f"{r['state_id']}|{cid}")
+                    if rl is not None:
+                        lbl_audit["ng_replayed"] += 1
+                        replay_ok = bool(rl.get("replay_ok", False))
+                        if replay_ok:
+                            lbl_audit["ng_replay_ok"] += 1
+                            reply = rl["reply"]
+                            works = bool(rl["works"])
+                            works_source = "replay_reply"
+                            if works == in_adm:
+                                lbl_audit["ng_adm_agree"] += 1
+                    elif args.labels_dir:
+                        lbl_audit["ng_missing_replay"] += 1
                 cands.append({
-                    "cand_id": str(c["cand_id"]),
+                    "cand_id": cid,
                     "rank": int(c["rank"]),
                     "action": str(c["action"]),
                     "count": int(c.get("count", 0)),
-                    "greedy": bool(c.get("greedy", False)),
-                    "in_admissible": bool(c.get("in_admissible", False)),
-                    "works": bool(c["works"]),
+                    "greedy": is_greedy,
+                    "in_admissible": in_adm,
+                    "works": works,
+                    "works_source": works_source,
+                    "replay_ok": replay_ok,
                     "goal": bool(names_object(str(c["action"]), goal_obj)),
-                    "reply": c.get("reply"),
+                    "reply": reply,
                 })
             rec = {
                 "state_id": r["state_id"],
@@ -151,7 +193,7 @@ def main() -> None:
     sha = hashlib.sha256(out.read_bytes()).hexdigest()
     out.with_suffix(out.suffix + ".sha256").write_text(f"{sha}  {out.name}\n", encoding="utf-8")
     summary = {k: {**v, "games": len(v["games"])} for k, v in stats.items()}
-    print(json.dumps({"path": str(out), "sha256": sha, "size_kb": round(out.stat().st_size / 1024, 1), "summary": summary}, indent=2))
+    print(json.dumps({"path": str(out), "sha256": sha, "size_kb": round(out.stat().st_size / 1024, 1), "summary": summary, "label_audit": lbl_audit}, indent=2))
 
 
 if __name__ == "__main__":
