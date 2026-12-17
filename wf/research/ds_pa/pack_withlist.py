@@ -65,6 +65,7 @@ def main() -> None:
     ap.add_argument("--gen-root", required=True, help="Directory containing valid_seen/ and valid_train/")
     ap.add_argument("--out", default="data/ds_pa/withlist_fresh_v1.jsonl.gz")
     ap.add_argument("--labels-dir", default="", help="Optional directory of labels_shard*.jsonl from label_withlist.py (uniform replay works)")
+    ap.add_argument("--a1prime", default="", help="Optional path to a1prime_games.jsonl to compute alf_oracle useful/regret")
     args = ap.parse_args()
 
     replay_labels: dict[str, dict[str, Any]] = {}
@@ -107,16 +108,64 @@ def main() -> None:
                     by_sid[str(r["state_id"])] = r
 
     rows = sorted(by_sid.values(), key=lambda r: (r["partition"], r["game_id"], int(r["t"])))
+
+    # Optional alf_oracle matching (for exact useful/regret)
+    oracle_games: dict[str, Any] = {}
+    oracle_mod = None
+    oracle_diag: dict[str, Any] = {}
+    if args.a1prime:
+        from wf.research.hc import alf_oracle as AO
+        oracle_mod = AO
+        for split in ("valid_train", "valid_seen"):
+            s_by_g: dict[str, list[dict[str, Any]]] = {}
+            for r in rows:
+                if r["split"] != split:
+                    continue
+                adapted_cands = []
+                for c in r["cands"]:
+                    cid = str(c["cand_id"])
+                    rep = c.get("reply")
+                    if rep is None and not c.get("greedy"):
+                        rl = replay_labels.get(f"{r['state_id']}|{cid}")
+                        if rl and rl.get("replay_ok"):
+                            rep = rl.get("reply")
+                    adapted_cands.append({"action": str(c["action"]), "true_obs": rep or "", "failed": (rep is None or str(rep).strip() == "Nothing happens.")})
+                s_by_g.setdefault(r["game_id"], []).append({
+                    "state_idx": int(r["t"]),
+                    "history_text": r["history_text"],
+                    "task_line": r["task_line"],
+                    "candidates": adapted_cands,
+                })
+            if s_by_g:
+                gs = AO.read_games(args.a1prime, split)
+                mg = AO.match_games(gs, s_by_g)
+                oracle_games.update(mg["games"])
+                oracle_diag[split] = {
+                    "total": len(s_by_g),
+                    "matched": len(mg["games"]),
+                    "exact": sum(1 for d in mg["diag"].values() if d.get("exact")),
+                }
+
     stats = {"dev": {"games": set(), "states": 0, "mixed": 0, "work": 0, "fail": 0, "swap": 0},
              "confirmatory": {"games": set(), "states": 0, "mixed": 0, "work": 0, "fail": 0, "swap": 0}}
     lbl_audit = {"greedy_total": 0, "greedy_adm_agree": 0, "ng_total": 0, "ng_replayed": 0,
-                 "ng_replay_ok": 0, "ng_adm_agree": 0, "ng_missing_replay": 0}
+                 "ng_replay_ok": 0, "ng_adm_agree": 0, "ng_missing_replay": 0,
+                 "oracle_labeled": 0, "oracle_useful": 0}
 
     with gzip.open(out, "wt", encoding="utf-8") as fh:
         for r in rows:
             goal_obj = parse_task_line(r["task_line"]).goal_object
             swap = _pick_swap(r.get("scene_objects") or [], goal_obj, r["cands"], r["state_id"])
             phase = _infer_phase(r["history_text"], goal_obj)
+            og = oracle_games.get(r["game_id"])
+            ost = None
+            overb = None
+            if og is not None and oracle_mod is not None:
+                overb = og.kind if og.kind in oracle_mod.TRANSFORM_APPLIANCE else None
+                try:
+                    ost = oracle_mod.replay_history(og, r["history_text"], overb)
+                except Exception:
+                    ost = None
             cands = []
             for c in r["cands"]:
                 cid = str(c["cand_id"])
@@ -124,6 +173,7 @@ def main() -> None:
                 in_adm = bool(c.get("in_admissible", False))
                 reply = c.get("reply")
                 works = bool(c["works"])
+                won = bool(c.get("won", False)) if not is_greedy else bool(r.get("greedy_won", False))
                 works_source = "greedy_reply" if (is_greedy and reply is not None) else "in_admissible_proxy"
                 replay_ok = None
                 if is_greedy:
@@ -142,11 +192,25 @@ def main() -> None:
                             lbl_audit["ng_replay_ok"] += 1
                             reply = rl["reply"]
                             works = bool(rl["works"])
+                            won = bool(rl.get("won", False))
                             works_source = "replay_reply"
                             if works == in_adm:
                                 lbl_audit["ng_adm_agree"] += 1
                     elif args.labels_dir:
                         lbl_audit["ng_missing_replay"] += 1
+                regret = None
+                useful = None
+                if ost is not None and oracle_mod is not None and reply is not None:
+                    try:
+                        ar = oracle_mod.action_regret(og, ost, str(c["action"]), str(reply), won, overb)
+                        if ar.get("regret") is not None:
+                            regret = float(ar["regret"])
+                            useful = bool(works and regret == 0.0)
+                            lbl_audit["oracle_labeled"] += 1
+                            if useful:
+                                lbl_audit["oracle_useful"] += 1
+                    except Exception:
+                        pass
                 cands.append({
                     "cand_id": cid,
                     "rank": int(c["rank"]),
@@ -157,6 +221,8 @@ def main() -> None:
                     "works": works,
                     "works_source": works_source,
                     "replay_ok": replay_ok,
+                    "useful": useful,
+                    "regret": regret,
                     "goal": bool(names_object(str(c["action"]), goal_obj)),
                     "reply": reply,
                 })
@@ -193,7 +259,7 @@ def main() -> None:
     sha = hashlib.sha256(out.read_bytes()).hexdigest()
     out.with_suffix(out.suffix + ".sha256").write_text(f"{sha}  {out.name}\n", encoding="utf-8")
     summary = {k: {**v, "games": len(v["games"])} for k, v in stats.items()}
-    print(json.dumps({"path": str(out), "sha256": sha, "size_kb": round(out.stat().st_size / 1024, 1), "summary": summary, "label_audit": lbl_audit}, indent=2))
+    print(json.dumps({"path": str(out), "sha256": sha, "size_kb": round(out.stat().st_size / 1024, 1), "summary": summary, "label_audit": lbl_audit, "oracle_diag": oracle_diag}, indent=2))
 
 
 if __name__ == "__main__":
