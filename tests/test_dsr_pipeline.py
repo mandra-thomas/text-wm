@@ -177,3 +177,17 @@ def test_zero_dev_to_confirmatory_leakage(tmp_path: Path, monkeypatch):
     assert ma["dev_calibration"] == mb["dev_calibration"]
     assert ma["dev_debias_diagnostic"] == mb["dev_debias_diagnostic"]
     assert ma["gates"] == mb["gates"]
+
+
+def test_fit_platt_converges_extreme_negative_logits():
+    """D2 regression: fit_platt must converge when mean(L) is strongly negative (e.g. -22)."""
+    import numpy as np
+
+    rng = np.random.default_rng(0)
+    L = rng.normal(loc=-22.0, scale=4.5, size=4000)
+    y = rng.binomial(1, 0.09, size=4000).astype(float)
+    cal = AN.fit_platt(L, y)
+    p = AN.apply_platt(L, cal)
+    assert abs(float(p.mean()) - float(y.mean())) < 0.01
+    assert cal["a"] < 0.1
+

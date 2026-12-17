@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+from scipy.optimize import minimize
 
 from wf.research.ds import branch as BR
 from wf.research.ds import items as IT
@@ -49,47 +50,50 @@ def _logit(p: float) -> float:
 
 
 def fit_platt(L: np.ndarray, y: np.ndarray, l2: float = 1e-3) -> dict[str, float]:
-    """Fit monotone logistic map p = sigmoid(a * L + b) with a >= 1e-3 via damped Newton (dev split only)."""
+    """Fit monotone logistic map p = sigmoid(a * L + b) with a = exp(u), u in [-6, 5] (dev split only).
+
+    D2 (2026-12-17): minimizes the exact same frozen objective
+        sum(logaddexp(0, a*L + b) - y*(a*L + b)) + 0.5 * l2 * (u^2 + b^2)
+    in centered coordinates (u, b_c) where b = b_c - exp(u) * mean(L) via multi-start L-BFGS-B.
+    This avoids the silent zero-step backtracking stall of the original uncentered damped Newton
+    step when |mean(L)| is large (e.g., qwen3-8b dev blind, mean(L) = -21.46).
+    """
     L = np.asarray(L, dtype=np.float64)
     y = np.asarray(y, dtype=np.float64)
     if len(L) == 0:
         return {"a": 1.0, "b": 0.0, "n": 0}
-    # Parameterize a = exp(u) > 0 so monotonicity is strictly enforced.
-    u, b = 0.0, math.log(max(1e-4, min(1 - 1e-4, float(y.mean()))) / max(1e-4, 1.0 - float(y.mean())))
-    for _ in range(60):
-        a = math.exp(min(5.0, max(-6.0, u)))
-        z = a * L + b
-        p = _sigmoid(z)
-        r = p - y
-        # Gradient wrt (u, b)
-        gu = float(np.sum(r * a * L)) + l2 * u
-        gb = float(np.sum(r)) + l2 * b
-        w = np.clip(p * (1.0 - p), 1e-9, None)
-        huu = float(np.sum(w * (a * L) ** 2 + r * a * L)) + l2
-        hub = float(np.sum(w * a * L))
-        hbb = float(np.sum(w)) + l2
-        # Ensure positive-definite step (fallback to Gauss-Newton curvature if non-convex)
-        det = huu * hbb - hub * hub
-        if huu <= 1e-9 or det <= 1e-12:
-            huu = float(np.sum(w * (a * L) ** 2)) + l2 + 1e-4
-            det = huu * hbb - hub * hub
-        du = (hbb * gu - hub * gb) / det
-        db = (-hub * gu + huu * gb) / det
-        step = 1.0
-        cur_loss = float(np.sum(np.logaddexp(0.0, z) - y * z) + 0.5 * l2 * (u * u + b * b))
-        while step > 1e-4:
-            nu = min(5.0, max(-6.0, u - step * du))
-            nb = b - step * db
-            na = math.exp(nu)
-            nz = na * L + nb
-            nloss = float(np.sum(np.logaddexp(0.0, nz) - y * nz) + 0.5 * l2 * (nu * nu + nb * nb))
-            if nloss <= cur_loss + 1e-12:
-                u, b = nu, nb
-                break
-            step *= 0.5
-        if max(abs(step * du), abs(step * db)) < 1e-7:
-            break
-    return {"a": round(float(math.exp(min(5.0, max(-6.0, u)))), 6), "b": round(float(b), 6), "n": int(len(L))}
+    mu = float(L.mean())
+    pbar = max(1e-4, min(1.0 - 1e-4, float(y.mean())))
+    b0_bar = math.log(pbar / (1.0 - pbar))
+
+    def _obj(theta: np.ndarray) -> tuple[float, np.ndarray]:
+        u, bc = float(theta[0]), float(theta[1])
+        a = math.exp(u)
+        b = bc - a * mu
+        z = a * (L - mu) + bc
+        loss = float(np.sum(np.logaddexp(0.0, z) - y * z) + 0.5 * l2 * (u * u + b * b))
+        r = _sigmoid(z) - y
+        gu = float(np.sum(r * a * (L - mu))) + l2 * u - l2 * b * a * mu
+        gbc = float(np.sum(r)) + l2 * b
+        return loss, np.array([gu, gbc], dtype=np.float64)
+
+    best = None
+    for u_init in (-4.0, -2.0, -0.5, 0.0):
+        res = minimize(
+            _obj,
+            np.array([u_init, b0_bar], dtype=np.float64),
+            jac=True,
+            method="L-BFGS-B",
+            bounds=[(-6.0, 5.0), (-50.0, 50.0)],
+            options={"ftol": 1e-14, "gtol": 1e-10, "maxiter": 500},
+        )
+        if best is None or float(res.fun) < float(best.fun):
+            best = res
+    assert best is not None and math.isfinite(float(best.fun)), "fit_platt failed to reach finite objective"
+    u, bc = float(best.x[0]), float(best.x[1])
+    a = math.exp(u)
+    b = bc - a * mu
+    return {"a": round(float(a), 6), "b": round(float(b), 6), "n": int(len(L))}
 
 
 def apply_platt(L: np.ndarray | list[float], cal: dict[str, float]) -> np.ndarray:
