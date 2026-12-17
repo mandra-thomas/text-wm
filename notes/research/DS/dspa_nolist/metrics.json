@@ -1,0 +1,3245 @@
+{
+  "mistral-7b-v0.3": {
+    "model": "mistral-7b-v0.3",
+    "status": "ok",
+    "dev_summary": {
+      "n_games": 40,
+      "n_states": 1200,
+      "n_cands": 1742
+    },
+    "conf_summary": {
+      "n_games": 100,
+      "n_states": 2991,
+      "n_cands": 4289,
+      "n_work": 911,
+      "n_fail": 3378,
+      "n_fin_both": 4289
+    },
+    "calibration": {
+      "blind": {
+        "n_dev_fin": 1742,
+        "n_dev_fail": 1553,
+        "tau_fpr10": 6.015625,
+        "tau_fpr20": 5.015625,
+        "platt": [
+          1.8679949289672935,
+          -3.2803873609191117,
+          3.3996214839265213,
+          2.6665016864303395
+        ],
+        "fallback_to_blind": false
+      },
+      "aware": {
+        "n_dev_fin": 1742,
+        "n_dev_fail": 1553,
+        "tau_fpr10": 6.3125,
+        "tau_fpr20": 5.28125,
+        "platt": [
+          1.4515489340824617,
+          -2.8390603678735844,
+          3.422081300229621,
+          2.491284170255914
+        ],
+        "fallback_to_blind": false
+      },
+      "swapped": {
+        "n_dev_fin": 1708,
+        "n_dev_fail": 1538,
+        "tau_fpr10": 6.21875,
+        "tau_fpr20": 5.109375,
+        "platt": [
+          1.4134730844503798,
+          -2.920064498471097,
+          3.1954405737704916,
+          2.536285239261647
+        ],
+        "fallback_to_blind": false
+      },
+      "neutral": {
+        "n_dev_fin": 1742,
+        "n_dev_fail": 1553,
+        "tau_fpr10": 7.1875,
+        "tau_fpr20": 6.09375,
+        "platt": [
+          2.159104604601638,
+          -3.568587732948815,
+          4.117366891504019,
+          2.8447120280115072
+        ],
+        "fallback_to_blind": false
+      }
+    },
+    "discrimination": {
+      "aware_vs_blind_pooled": {
+        "blind": 0.8877,
+        "aware": 0.8254,
+        "diff": -0.0623,
+        "ci95": [
+          -0.0821,
+          -0.0447
+        ]
+      },
+      "swapped_vs_blind_pooled": {
+        "blind": 0.8904,
+        "aware": 0.8284,
+        "diff": -0.062,
+        "ci95": [
+          -0.0866,
+          -0.0421
+        ]
+      },
+      "neutral_vs_blind_pooled": {
+        "blind": 0.8877,
+        "aware": 0.8749,
+        "diff": -0.0128,
+        "ci95": [
+          -0.0211,
+          -0.0051
+        ]
+      },
+      "aware_vs_blind_within_state": {
+        "n_mixed_states": 287,
+        "blind": 0.881,
+        "aware": 0.7851,
+        "diff_game_boot": {
+          "n_games": 74,
+          "estimate": -0.12995,
+          "se": 0.03313,
+          "ci95": [
+            -0.19921,
+            -0.07092
+          ],
+          "ci90": [
+            -0.18848,
+            -0.07969
+          ],
+          "p_flip": 0.0001
+        }
+      }
+    },
+    "shifts_nats": {
+      "aware_minus_blind": {
+        "all": -0.016,
+        "work_goal": 1.2496,
+        "work_nongoal": -0.8655,
+        "fail_goal": 1.26,
+        "fail_nongoal": 0.1651
+      },
+      "swapped_minus_blind": {
+        "all": -0.2016,
+        "work_goal": -2.1727,
+        "work_nongoal": -0.8991,
+        "fail_goal": 0.3834,
+        "fail_nongoal": -0.0093
+      },
+      "neutral_minus_blind": {
+        "all": 0.5362,
+        "work_goal": 0.1008,
+        "work_nongoal": 0.5544,
+        "fail_goal": 0.2185,
+        "fail_nongoal": 0.5434
+      }
+    },
+    "operating_point_rates": {
+      "raw_0": {
+        "blind": {
+          "TPR_work": 1.0,
+          "FPR_fail": 0.9298,
+          "FPR_fail_goal": 0.9403,
+          "TPR_useful_all": 1.0,
+          "TPR_useful_nongoal": 1.0,
+          "n_useful_nongoal": 869
+        },
+        "aware": {
+          "TPR_work": 0.9967,
+          "FPR_fail": 0.9523,
+          "FPR_fail_goal": 0.9552,
+          "TPR_useful_all": 0.9967,
+          "TPR_useful_nongoal": 0.9965,
+          "n_useful_nongoal": 869
+        },
+        "swapped": {
+          "TPR_work": 0.9932,
+          "FPR_fail": 0.9407,
+          "FPR_fail_goal": 0.9538,
+          "TPR_useful_all": 0.9932,
+          "TPR_useful_nongoal": 0.9928,
+          "n_useful_nongoal": 839
+        },
+        "neutral": {
+          "TPR_work": 1.0,
+          "FPR_fail": 0.9449,
+          "FPR_fail_goal": 0.9403,
+          "TPR_useful_all": 1.0,
+          "TPR_useful_nongoal": 1.0,
+          "n_useful_nongoal": 869
+        }
+      },
+      "fpr10": {
+        "blind": {
+          "TPR_work": 0.697,
+          "FPR_fail": 0.1166,
+          "FPR_fail_goal": 0.1642,
+          "TPR_useful_all": 0.697,
+          "TPR_useful_nongoal": 0.6928,
+          "n_useful_nongoal": 869
+        },
+        "aware": {
+          "TPR_work": 0.4885,
+          "FPR_fail": 0.1098,
+          "FPR_fail_goal": 0.2239,
+          "TPR_useful_all": 0.4885,
+          "TPR_useful_nongoal": 0.4707,
+          "n_useful_nongoal": 869
+        },
+        "swapped": {
+          "TPR_work": 0.4806,
+          "FPR_fail": 0.1016,
+          "FPR_fail_goal": 0.1231,
+          "TPR_useful_all": 0.4806,
+          "TPR_useful_nongoal": 0.4887,
+          "n_useful_nongoal": 839
+        },
+        "neutral": {
+          "TPR_work": 0.5982,
+          "FPR_fail": 0.0992,
+          "FPR_fail_goal": 0.1194,
+          "TPR_useful_all": 0.5982,
+          "TPR_useful_nongoal": 0.5972,
+          "n_useful_nongoal": 869
+        }
+      },
+      "fpr20": {
+        "blind": {
+          "TPR_work": 0.8024,
+          "FPR_fail": 0.2037,
+          "FPR_fail_goal": 0.2537,
+          "TPR_useful_all": 0.8024,
+          "TPR_useful_nongoal": 0.8021,
+          "n_useful_nongoal": 869
+        },
+        "aware": {
+          "TPR_work": 0.6894,
+          "FPR_fail": 0.2072,
+          "FPR_fail_goal": 0.403,
+          "TPR_useful_all": 0.6894,
+          "TPR_useful_nongoal": 0.6789,
+          "n_useful_nongoal": 869
+        },
+        "swapped": {
+          "TPR_work": 0.6872,
+          "FPR_fail": 0.2058,
+          "FPR_fail_goal": 0.2769,
+          "TPR_useful_all": 0.6872,
+          "TPR_useful_nongoal": 0.6973,
+          "n_useful_nongoal": 839
+        },
+        "neutral": {
+          "TPR_work": 0.7596,
+          "FPR_fail": 0.1853,
+          "FPR_fail_goal": 0.1791,
+          "TPR_useful_all": 0.7596,
+          "TPR_useful_nongoal": 0.7572,
+          "n_useful_nongoal": 869
+        }
+      },
+      "platt_0.5": {
+        "blind": {
+          "TPR_work": 0.2788,
+          "FPR_fail": 0.0299,
+          "FPR_fail_goal": 0.0,
+          "TPR_useful_all": 0.2788,
+          "TPR_useful_nongoal": 0.2773,
+          "n_useful_nongoal": 869
+        },
+        "aware": {
+          "TPR_work": 0.1317,
+          "FPR_fail": 0.0204,
+          "FPR_fail_goal": 0.0597,
+          "TPR_useful_all": 0.1317,
+          "TPR_useful_nongoal": 0.1116,
+          "n_useful_nongoal": 869
+        },
+        "swapped": {
+          "TPR_work": 0.0993,
+          "FPR_fail": 0.0116,
+          "FPR_fail_goal": 0.0,
+          "TPR_useful_all": 0.0993,
+          "TPR_useful_nongoal": 0.1013,
+          "n_useful_nongoal": 839
+        },
+        "neutral": {
+          "TPR_work": 0.2656,
+          "FPR_fail": 0.0225,
+          "FPR_fail_goal": 0.0,
+          "TPR_useful_all": 0.2656,
+          "TPR_useful_nongoal": 0.2704,
+          "n_useful_nongoal": 869
+        }
+      },
+      "pava_0.5": {
+        "blind": {
+          "TPR_work": 0.5049,
+          "FPR_fail": 0.0524,
+          "FPR_fail_goal": 0.0597,
+          "TPR_useful_all": 0.5049,
+          "TPR_useful_nongoal": 0.5006,
+          "n_useful_nongoal": 869
+        },
+        "aware": {
+          "TPR_work": 0.2228,
+          "FPR_fail": 0.0337,
+          "FPR_fail_goal": 0.1194,
+          "TPR_useful_all": 0.2228,
+          "TPR_useful_nongoal": 0.2002,
+          "n_useful_nongoal": 869
+        },
+        "swapped": {
+          "TPR_work": 0.218,
+          "FPR_fail": 0.0301,
+          "FPR_fail_goal": 0.0769,
+          "TPR_useful_all": 0.218,
+          "TPR_useful_nongoal": 0.2205,
+          "n_useful_nongoal": 839
+        },
+        "neutral": {
+          "TPR_work": 0.1668,
+          "FPR_fail": 0.0098,
+          "FPR_fail_goal": 0.0,
+          "TPR_useful_all": 0.1668,
+          "TPR_useful_nongoal": 0.1692,
+          "n_useful_nongoal": 869
+        }
+      }
+    },
+    "decisions": {
+      "baselines": {
+        "none_fail_per_ep": 24.3,
+        "oracle_fail_per_ep": 22.53,
+        "none_regret_per_ep": 24.3,
+        "oracle_regret_per_ep": 22.53
+      },
+      "pv10": {
+        "blind_fail_per_ep": 23.7,
+        "blind_regret_per_ep": 23.7,
+        "aware_minus_blind": {
+          "cond_fail_per_ep": 23.93,
+          "cond_regret_per_ep": 23.93,
+          "n_states": 2991,
+          "n_changed": 150,
+          "n_harmful_fail": 39,
+          "n_beneficial_fail": 16,
+          "n_harmful_regret": 39,
+          "n_beneficial_regret": 16,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.23,
+            "se": 0.07818,
+            "ci95": [
+              0.08,
+              0.39
+            ],
+            "ci90": [
+              0.11,
+              0.37
+            ],
+            "p_flip": 0.0051,
+            "margin": 0.15,
+            "exceeds_margin_est": true,
+            "ci95_excludes_zero": true,
+            "ci95_above_margin": false
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.23,
+            "se": 0.07818,
+            "ci95": [
+              0.08,
+              0.39
+            ],
+            "ci90": [
+              0.11,
+              0.37
+            ],
+            "p_flip": 0.0051
+          }
+        },
+        "swapped_minus_blind": {
+          "cond_fail_per_ep": 23.91,
+          "cond_regret_per_ep": 23.91,
+          "n_states": 2991,
+          "n_changed": 125,
+          "n_harmful_fail": 34,
+          "n_beneficial_fail": 13,
+          "n_harmful_regret": 34,
+          "n_beneficial_regret": 13,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.21,
+            "se": 0.0704,
+            "ci95": [
+              0.08,
+              0.35
+            ],
+            "ci90": [
+              0.1,
+              0.33
+            ],
+            "p_flip": 0.0049
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.21,
+            "se": 0.0704,
+            "ci95": [
+              0.08,
+              0.35
+            ],
+            "ci90": [
+              0.1,
+              0.33
+            ],
+            "p_flip": 0.0049
+          }
+        },
+        "neutral_minus_blind": {
+          "cond_fail_per_ep": 23.77,
+          "cond_regret_per_ep": 23.77,
+          "n_states": 2991,
+          "n_changed": 85,
+          "n_harmful_fail": 22,
+          "n_beneficial_fail": 15,
+          "n_harmful_regret": 22,
+          "n_beneficial_regret": 15,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.07,
+            "se": 0.06376,
+            "ci95": [
+              -0.05,
+              0.2
+            ],
+            "ci90": [
+              -0.03,
+              0.18
+            ],
+            "p_flip": 0.37226
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.07,
+            "se": 0.06376,
+            "ci95": [
+              -0.05,
+              0.2
+            ],
+            "ci90": [
+              -0.03,
+              0.18
+            ],
+            "p_flip": 0.37226
+          }
+        },
+        "aware_minus_swapped": {
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.02,
+            "se": 0.05277,
+            "ci95": [
+              -0.07,
+              0.13
+            ],
+            "ci90": [
+              -0.06,
+              0.11
+            ],
+            "p_flip": 0.85431
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.02,
+            "se": 0.05277,
+            "ci95": [
+              -0.07,
+              0.13
+            ],
+            "ci90": [
+              -0.06,
+              0.11
+            ],
+            "p_flip": 0.85431
+          }
+        }
+      },
+      "pv20": {
+        "blind_fail_per_ep": 23.61,
+        "blind_regret_per_ep": 23.61,
+        "aware_minus_blind": {
+          "cond_fail_per_ep": 23.67,
+          "cond_regret_per_ep": 23.67,
+          "n_states": 2991,
+          "n_changed": 142,
+          "n_harmful_fail": 22,
+          "n_beneficial_fail": 16,
+          "n_harmful_regret": 22,
+          "n_beneficial_regret": 16,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.06,
+            "se": 0.06548,
+            "ci95": [
+              -0.07,
+              0.19
+            ],
+            "ci90": [
+              -0.05,
+              0.17
+            ],
+            "p_flip": 0.44116
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.06,
+            "se": 0.06548,
+            "ci95": [
+              -0.07,
+              0.19
+            ],
+            "ci90": [
+              -0.05,
+              0.17
+            ],
+            "p_flip": 0.44116
+          }
+        },
+        "swapped_minus_blind": {
+          "cond_fail_per_ep": 23.61,
+          "cond_regret_per_ep": 23.61,
+          "n_states": 2991,
+          "n_changed": 125,
+          "n_harmful_fail": 17,
+          "n_beneficial_fail": 17,
+          "n_harmful_regret": 17,
+          "n_beneficial_regret": 17,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.0,
+            "se": 0.05699,
+            "ci95": [
+              -0.12,
+              0.11
+            ],
+            "ci90": [
+              -0.1,
+              0.09
+            ],
+            "p_flip": 1.0
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.0,
+            "se": 0.05699,
+            "ci95": [
+              -0.12,
+              0.11
+            ],
+            "ci90": [
+              -0.1,
+              0.09
+            ],
+            "p_flip": 1.0
+          }
+        },
+        "neutral_minus_blind": {
+          "cond_fail_per_ep": 23.61,
+          "cond_regret_per_ep": 23.61,
+          "n_states": 2991,
+          "n_changed": 68,
+          "n_harmful_fail": 13,
+          "n_beneficial_fail": 13,
+          "n_harmful_regret": 13,
+          "n_beneficial_regret": 13,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.0,
+            "se": 0.05002,
+            "ci95": [
+              -0.1,
+              0.1
+            ],
+            "ci90": [
+              -0.08,
+              0.08
+            ],
+            "p_flip": 1.0
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.0,
+            "se": 0.05002,
+            "ci95": [
+              -0.1,
+              0.1
+            ],
+            "ci90": [
+              -0.08,
+              0.08
+            ],
+            "p_flip": 1.0
+          }
+        },
+        "aware_minus_swapped": {
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.06,
+            "se": 0.04171,
+            "ci95": [
+              -0.02,
+              0.15
+            ],
+            "ci90": [
+              -0.01,
+              0.13
+            ],
+            "p_flip": 0.24518
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.06,
+            "se": 0.04171,
+            "ci95": [
+              -0.02,
+              0.15
+            ],
+            "ci90": [
+              -0.01,
+              0.13
+            ],
+            "p_flip": 0.24518
+          }
+        }
+      },
+      "pv0": {
+        "blind_fail_per_ep": 24.21,
+        "blind_regret_per_ep": 24.21,
+        "aware_minus_blind": {
+          "cond_fail_per_ep": 24.25,
+          "cond_regret_per_ep": 24.25,
+          "n_states": 2991,
+          "n_changed": 62,
+          "n_harmful_fail": 5,
+          "n_beneficial_fail": 1,
+          "n_harmful_regret": 5,
+          "n_beneficial_regret": 1,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.04,
+            "se": 0.02843,
+            "ci95": [
+              -0.01,
+              0.1
+            ],
+            "ci90": [
+              0.0,
+              0.09
+            ],
+            "p_flip": 0.30977
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.04,
+            "se": 0.02843,
+            "ci95": [
+              -0.01,
+              0.1
+            ],
+            "ci90": [
+              0.0,
+              0.09
+            ],
+            "p_flip": 0.30977
+          }
+        },
+        "swapped_minus_blind": {
+          "cond_fail_per_ep": 24.26,
+          "cond_regret_per_ep": 24.26,
+          "n_states": 2991,
+          "n_changed": 51,
+          "n_harmful_fail": 5,
+          "n_beneficial_fail": 0,
+          "n_harmful_regret": 5,
+          "n_beneficial_regret": 0,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.05,
+            "se": 0.02199,
+            "ci95": [
+              0.01,
+              0.1
+            ],
+            "ci90": [
+              0.02,
+              0.09
+            ],
+            "p_flip": 0.06499
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.05,
+            "se": 0.02199,
+            "ci95": [
+              0.01,
+              0.1
+            ],
+            "ci90": [
+              0.02,
+              0.09
+            ],
+            "p_flip": 0.06499
+          }
+        },
+        "neutral_minus_blind": {
+          "cond_fail_per_ep": 24.2,
+          "cond_regret_per_ep": 24.2,
+          "n_states": 2991,
+          "n_changed": 22,
+          "n_harmful_fail": 1,
+          "n_beneficial_fail": 2,
+          "n_harmful_regret": 1,
+          "n_beneficial_regret": 2,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": -0.01,
+            "se": 0.02159,
+            "ci95": [
+              -0.06,
+              0.03
+            ],
+            "ci90": [
+              -0.05,
+              0.02
+            ],
+            "p_flip": 1.0
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": -0.01,
+            "se": 0.02159,
+            "ci95": [
+              -0.06,
+              0.03
+            ],
+            "ci90": [
+              -0.05,
+              0.02
+            ],
+            "p_flip": 1.0
+          }
+        },
+        "aware_minus_swapped": {
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": -0.01,
+            "se": 0.02254,
+            "ci95": [
+              -0.06,
+              0.03
+            ],
+            "ci90": [
+              -0.05,
+              0.03
+            ],
+            "p_flip": 1.0
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": -0.01,
+            "se": 0.02254,
+            "ci95": [
+              -0.06,
+              0.03
+            ],
+            "ci90": [
+              -0.05,
+              0.03
+            ],
+            "p_flip": 1.0
+          }
+        }
+      },
+      "argmax": {
+        "blind_fail_per_ep": 22.88,
+        "blind_regret_per_ep": 22.88,
+        "aware_minus_blind": {
+          "cond_fail_per_ep": 23.15,
+          "cond_regret_per_ep": 23.15,
+          "n_states": 2991,
+          "n_changed": 223,
+          "n_harmful_fail": 34,
+          "n_beneficial_fail": 7,
+          "n_harmful_regret": 34,
+          "n_beneficial_regret": 7,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.27,
+            "se": 0.07186,
+            "ci95": [
+              0.13,
+              0.42
+            ],
+            "ci90": [
+              0.15,
+              0.39
+            ],
+            "p_flip": 0.0002
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.27,
+            "se": 0.07186,
+            "ci95": [
+              0.13,
+              0.42
+            ],
+            "ci90": [
+              0.15,
+              0.39
+            ],
+            "p_flip": 0.0002
+          }
+        },
+        "swapped_minus_blind": {
+          "cond_fail_per_ep": 23.13,
+          "cond_regret_per_ep": 23.13,
+          "n_states": 2991,
+          "n_changed": 183,
+          "n_harmful_fail": 32,
+          "n_beneficial_fail": 7,
+          "n_harmful_regret": 32,
+          "n_beneficial_regret": 7,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.25,
+            "se": 0.06778,
+            "ci95": [
+              0.12975,
+              0.38
+            ],
+            "ci90": [
+              0.14,
+              0.36
+            ],
+            "p_flip": 0.0006
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.25,
+            "se": 0.06778,
+            "ci95": [
+              0.12975,
+              0.38
+            ],
+            "ci90": [
+              0.14,
+              0.36
+            ],
+            "p_flip": 0.0006
+          }
+        },
+        "neutral_minus_blind": {
+          "cond_fail_per_ep": 22.94,
+          "cond_regret_per_ep": 22.94,
+          "n_states": 2991,
+          "n_changed": 91,
+          "n_harmful_fail": 8,
+          "n_beneficial_fail": 2,
+          "n_harmful_regret": 8,
+          "n_beneficial_regret": 2,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.06,
+            "se": 0.03126,
+            "ci95": [
+              0.0,
+              0.13
+            ],
+            "ci90": [
+              0.01,
+              0.11
+            ],
+            "p_flip": 0.10809
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.06,
+            "se": 0.03126,
+            "ci95": [
+              0.0,
+              0.13
+            ],
+            "ci90": [
+              0.01,
+              0.11
+            ],
+            "p_flip": 0.10809
+          }
+        },
+        "aware_minus_swapped": {
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.02,
+            "se": 0.05344,
+            "ci95": [
+              -0.09,
+              0.12
+            ],
+            "ci90": [
+              -0.07,
+              0.11
+            ],
+            "p_flip": 0.85681
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.02,
+            "se": 0.05344,
+            "ci95": [
+              -0.09,
+              0.12
+            ],
+            "ci90": [
+              -0.07,
+              0.11
+            ],
+            "p_flip": 0.85681
+          }
+        }
+      },
+      "vg10": {
+        "blind_fail_per_ep": 22.7,
+        "blind_regret_per_ep": 22.7,
+        "aware_minus_blind": {
+          "cond_fail_per_ep": 22.98,
+          "cond_regret_per_ep": 22.98,
+          "n_states": 2991,
+          "n_changed": 218,
+          "n_harmful_fail": 31,
+          "n_beneficial_fail": 3,
+          "n_harmful_regret": 31,
+          "n_beneficial_regret": 3,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.28,
+            "se": 0.0659,
+            "ci95": [
+              0.16,
+              0.41
+            ],
+            "ci90": [
+              0.17,
+              0.39
+            ],
+            "p_flip": 0.0001
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.28,
+            "se": 0.0659,
+            "ci95": [
+              0.16,
+              0.41
+            ],
+            "ci90": [
+              0.17,
+              0.39
+            ],
+            "p_flip": 0.0001,
+            "margin": 0.15,
+            "exceeds_margin_est": true,
+            "ci95_excludes_zero": true,
+            "ci95_above_margin": true
+          }
+        },
+        "swapped_minus_blind": {
+          "cond_fail_per_ep": 23.02,
+          "cond_regret_per_ep": 23.02,
+          "n_states": 2991,
+          "n_changed": 183,
+          "n_harmful_fail": 36,
+          "n_beneficial_fail": 4,
+          "n_harmful_regret": 36,
+          "n_beneficial_regret": 4,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.32,
+            "se": 0.06873,
+            "ci95": [
+              0.19,
+              0.47
+            ],
+            "ci90": [
+              0.21,
+              0.44
+            ],
+            "p_flip": 0.0001
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.32,
+            "se": 0.06873,
+            "ci95": [
+              0.19,
+              0.47
+            ],
+            "ci90": [
+              0.21,
+              0.44
+            ],
+            "p_flip": 0.0001
+          }
+        },
+        "neutral_minus_blind": {
+          "cond_fail_per_ep": 22.78,
+          "cond_regret_per_ep": 22.78,
+          "n_states": 2991,
+          "n_changed": 73,
+          "n_harmful_fail": 8,
+          "n_beneficial_fail": 0,
+          "n_harmful_regret": 8,
+          "n_beneficial_regret": 0,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.08,
+            "se": 0.0276,
+            "ci95": [
+              0.03,
+              0.14
+            ],
+            "ci90": [
+              0.04,
+              0.13
+            ],
+            "p_flip": 0.0072
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.08,
+            "se": 0.0276,
+            "ci95": [
+              0.03,
+              0.14
+            ],
+            "ci90": [
+              0.04,
+              0.13
+            ],
+            "p_flip": 0.0072
+          }
+        },
+        "aware_minus_swapped": {
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": -0.04,
+            "se": 0.04831,
+            "ci95": [
+              -0.14,
+              0.05
+            ],
+            "ci90": [
+              -0.12,
+              0.04
+            ],
+            "p_flip": 0.54005
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": -0.04,
+            "se": 0.04831,
+            "ci95": [
+              -0.14,
+              0.05
+            ],
+            "ci90": [
+              -0.12,
+              0.04
+            ],
+            "p_flip": 0.54005
+          }
+        }
+      }
+    },
+    "by_phase": {
+      "all": {
+        "n_states": 2991,
+        "n_cands": 4289,
+        "mean_shift_work": -0.768,
+        "mean_shift_fail": 0.1868,
+        "pv10_delta_fail_total": 23,
+        "pv10_n_changed": 150
+      }
+    },
+    "pv10_reversals_count": 150
+  },
+  "qwen3.5-9b": {
+    "model": "qwen3.5-9b",
+    "status": "ok",
+    "dev_summary": {
+      "n_games": 40,
+      "n_states": 1200,
+      "n_cands": 1742
+    },
+    "conf_summary": {
+      "n_games": 100,
+      "n_states": 2991,
+      "n_cands": 4289,
+      "n_work": 911,
+      "n_fail": 3378,
+      "n_fin_both": 4289
+    },
+    "calibration": {
+      "blind": {
+        "n_dev_fin": 1742,
+        "n_dev_fail": 1553,
+        "tau_fpr10": -0.40625,
+        "tau_fpr20": -1.234375,
+        "platt": [
+          2.4805514457224174,
+          -3.831004183137508,
+          -2.3951725746268657,
+          1.992353305029633
+        ],
+        "fallback_to_blind": false
+      },
+      "aware": {
+        "n_dev_fin": 1742,
+        "n_dev_fail": 1553,
+        "tau_fpr10": -0.765625,
+        "tau_fpr20": -1.484375,
+        "platt": [
+          1.7454077731726432,
+          -3.0934786078494456,
+          -2.505964767508611,
+          1.6397525468612608
+        ],
+        "fallback_to_blind": false
+      },
+      "swapped": {
+        "n_dev_fin": 1708,
+        "n_dev_fail": 1538,
+        "tau_fpr10": -0.890625,
+        "tau_fpr20": -1.5625,
+        "platt": [
+          2.030753008464945,
+          -3.4862103025073714,
+          -2.6991364168618266,
+          1.679265599355152
+        ],
+        "fallback_to_blind": false
+      },
+      "neutral": {
+        "n_dev_fin": 1742,
+        "n_dev_fail": 1553,
+        "tau_fpr10": -0.6875,
+        "tau_fpr20": -1.296875,
+        "platt": [
+          3.043385245643943,
+          -4.417317630405494,
+          -2.5298866245694605,
+          1.9137897043224497
+        ],
+        "fallback_to_blind": false
+      }
+    },
+    "discrimination": {
+      "aware_vs_blind_pooled": {
+        "blind": 0.926,
+        "aware": 0.8895,
+        "diff": -0.0365,
+        "ci95": [
+          -0.0485,
+          -0.0245
+        ]
+      },
+      "swapped_vs_blind_pooled": {
+        "blind": 0.9273,
+        "aware": 0.8908,
+        "diff": -0.0365,
+        "ci95": [
+          -0.048,
+          -0.0253
+        ]
+      },
+      "neutral_vs_blind_pooled": {
+        "blind": 0.926,
+        "aware": 0.948,
+        "diff": 0.022,
+        "ci95": [
+          0.0171,
+          0.0268
+        ]
+      },
+      "aware_vs_blind_within_state": {
+        "n_mixed_states": 287,
+        "blind": 0.9413,
+        "aware": 0.8454,
+        "diff_game_boot": {
+          "n_games": 74,
+          "estimate": -0.10957,
+          "se": 0.02612,
+          "ci95": [
+            -0.16279,
+            -0.06056
+          ],
+          "ci90": [
+            -0.15402,
+            -0.06741
+          ],
+          "p_flip": 0.0001
+        }
+      }
+    },
+    "shifts_nats": {
+      "aware_minus_blind": {
+        "all": -0.2144,
+        "work_goal": 0.8523,
+        "work_nongoal": -0.7717,
+        "fail_goal": 0.3827,
+        "fail_nongoal": -0.0937
+      },
+      "swapped_minus_blind": {
+        "all": -0.3607,
+        "work_goal": -1.0017,
+        "work_nongoal": -0.821,
+        "fail_goal": -0.2707,
+        "fail_nongoal": -0.2353
+      },
+      "neutral_minus_blind": {
+        "all": -0.1401,
+        "work_goal": -0.6031,
+        "work_nongoal": -0.0936,
+        "fail_goal": -0.0746,
+        "fail_nongoal": -0.1477
+      }
+    },
+    "operating_point_rates": {
+      "raw_0": {
+        "blind": {
+          "TPR_work": 0.5708,
+          "FPR_fail": 0.0705,
+          "FPR_fail_goal": 0.1493,
+          "TPR_useful_all": 0.5708,
+          "TPR_useful_nongoal": 0.5673,
+          "n_useful_nongoal": 869
+        },
+        "aware": {
+          "TPR_work": 0.27,
+          "FPR_fail": 0.0456,
+          "FPR_fail_goal": 0.194,
+          "TPR_useful_all": 0.27,
+          "TPR_useful_nongoal": 0.2463,
+          "n_useful_nongoal": 869
+        },
+        "swapped": {
+          "TPR_work": 0.2306,
+          "FPR_fail": 0.0331,
+          "FPR_fail_goal": 0.0308,
+          "TPR_useful_all": 0.2306,
+          "TPR_useful_nongoal": 0.23,
+          "n_useful_nongoal": 839
+        },
+        "neutral": {
+          "TPR_work": 0.5708,
+          "FPR_fail": 0.0337,
+          "FPR_fail_goal": 0.1045,
+          "TPR_useful_all": 0.5708,
+          "TPR_useful_nongoal": 0.58,
+          "n_useful_nongoal": 869
+        }
+      },
+      "fpr10": {
+        "blind": {
+          "TPR_work": 0.7772,
+          "FPR_fail": 0.1048,
+          "FPR_fail_goal": 0.1791,
+          "TPR_useful_all": 0.7772,
+          "TPR_useful_nongoal": 0.7802,
+          "n_useful_nongoal": 869
+        },
+        "aware": {
+          "TPR_work": 0.5675,
+          "FPR_fail": 0.1054,
+          "FPR_fail_goal": 0.2537,
+          "TPR_useful_all": 0.5675,
+          "TPR_useful_nongoal": 0.5512,
+          "n_useful_nongoal": 869
+        },
+        "swapped": {
+          "TPR_work": 0.5959,
+          "FPR_fail": 0.1055,
+          "FPR_fail_goal": 0.0923,
+          "TPR_useful_all": 0.5959,
+          "TPR_useful_nongoal": 0.5971,
+          "n_useful_nongoal": 839
+        },
+        "neutral": {
+          "TPR_work": 0.876,
+          "FPR_fail": 0.1078,
+          "FPR_fail_goal": 0.1642,
+          "TPR_useful_all": 0.876,
+          "TPR_useful_nongoal": 0.8895,
+          "n_useful_nongoal": 869
+        }
+      },
+      "fpr20": {
+        "blind": {
+          "TPR_work": 0.9693,
+          "FPR_fail": 0.2057,
+          "FPR_fail_goal": 0.2388,
+          "TPR_useful_all": 0.9693,
+          "TPR_useful_nongoal": 0.9747,
+          "n_useful_nongoal": 869
+        },
+        "aware": {
+          "TPR_work": 0.8716,
+          "FPR_fail": 0.2081,
+          "FPR_fail_goal": 0.2836,
+          "TPR_useful_all": 0.8716,
+          "TPR_useful_nongoal": 0.8654,
+          "n_useful_nongoal": 869
+        },
+        "swapped": {
+          "TPR_work": 0.8881,
+          "FPR_fail": 0.2113,
+          "FPR_fail_goal": 0.2462,
+          "TPR_useful_all": 0.8881,
+          "TPR_useful_nongoal": 0.8892,
+          "n_useful_nongoal": 839
+        },
+        "neutral": {
+          "TPR_work": 0.9737,
+          "FPR_fail": 0.2057,
+          "FPR_fail_goal": 0.2388,
+          "TPR_useful_all": 0.9737,
+          "TPR_useful_nongoal": 0.9793,
+          "n_useful_nongoal": 869
+        }
+      },
+      "platt_0.5": {
+        "blind": {
+          "TPR_work": 0.2733,
+          "FPR_fail": 0.0296,
+          "FPR_fail_goal": 0.0746,
+          "TPR_useful_all": 0.2733,
+          "TPR_useful_nongoal": 0.2693,
+          "n_useful_nongoal": 869
+        },
+        "aware": {
+          "TPR_work": 0.1723,
+          "FPR_fail": 0.0299,
+          "FPR_fail_goal": 0.1194,
+          "TPR_useful_all": 0.1723,
+          "TPR_useful_nongoal": 0.1438,
+          "n_useful_nongoal": 869
+        },
+        "swapped": {
+          "TPR_work": 0.1849,
+          "FPR_fail": 0.0268,
+          "FPR_fail_goal": 0.0154,
+          "TPR_useful_all": 0.1849,
+          "TPR_useful_nongoal": 0.1824,
+          "n_useful_nongoal": 839
+        },
+        "neutral": {
+          "TPR_work": 0.4094,
+          "FPR_fail": 0.0237,
+          "FPR_fail_goal": 0.0448,
+          "TPR_useful_all": 0.4094,
+          "TPR_useful_nongoal": 0.4177,
+          "n_useful_nongoal": 869
+        }
+      },
+      "pava_0.5": {
+        "blind": {
+          "TPR_work": 0.5499,
+          "FPR_fail": 0.0672,
+          "FPR_fail_goal": 0.1493,
+          "TPR_useful_all": 0.5499,
+          "TPR_useful_nongoal": 0.5455,
+          "n_useful_nongoal": 869
+        },
+        "aware": {
+          "TPR_work": 0.0988,
+          "FPR_fail": 0.0127,
+          "FPR_fail_goal": 0.0597,
+          "TPR_useful_all": 0.0988,
+          "TPR_useful_nongoal": 0.0759,
+          "n_useful_nongoal": 869
+        },
+        "swapped": {
+          "TPR_work": 0.1039,
+          "FPR_fail": 0.0128,
+          "FPR_fail_goal": 0.0,
+          "TPR_useful_all": 0.1039,
+          "TPR_useful_nongoal": 0.1025,
+          "n_useful_nongoal": 839
+        },
+        "neutral": {
+          "TPR_work": 0.618,
+          "FPR_fail": 0.0397,
+          "FPR_fail_goal": 0.1194,
+          "TPR_useful_all": 0.618,
+          "TPR_useful_nongoal": 0.626,
+          "n_useful_nongoal": 869
+        }
+      }
+    },
+    "decisions": {
+      "baselines": {
+        "none_fail_per_ep": 24.3,
+        "oracle_fail_per_ep": 22.53,
+        "none_regret_per_ep": 24.3,
+        "oracle_regret_per_ep": 22.53
+      },
+      "pv10": {
+        "blind_fail_per_ep": 23.28,
+        "blind_regret_per_ep": 23.28,
+        "aware_minus_blind": {
+          "cond_fail_per_ep": 23.74,
+          "cond_regret_per_ep": 23.74,
+          "n_states": 2991,
+          "n_changed": 126,
+          "n_harmful_fail": 54,
+          "n_beneficial_fail": 8,
+          "n_harmful_regret": 54,
+          "n_beneficial_regret": 8,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.46,
+            "se": 0.12129,
+            "ci95": [
+              0.24,
+              0.71
+            ],
+            "ci90": [
+              0.27,
+              0.67
+            ],
+            "p_flip": 0.0001,
+            "margin": 0.15,
+            "exceeds_margin_est": true,
+            "ci95_excludes_zero": true,
+            "ci95_above_margin": true
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.46,
+            "se": 0.12129,
+            "ci95": [
+              0.24,
+              0.71
+            ],
+            "ci90": [
+              0.27,
+              0.67
+            ],
+            "p_flip": 0.0001
+          }
+        },
+        "swapped_minus_blind": {
+          "cond_fail_per_ep": 23.67,
+          "cond_regret_per_ep": 23.67,
+          "n_states": 2991,
+          "n_changed": 119,
+          "n_harmful_fail": 45,
+          "n_beneficial_fail": 6,
+          "n_harmful_regret": 45,
+          "n_beneficial_regret": 6,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.39,
+            "se": 0.1033,
+            "ci95": [
+              0.2,
+              0.61
+            ],
+            "ci90": [
+              0.23,
+              0.57
+            ],
+            "p_flip": 0.0002
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.39,
+            "se": 0.1033,
+            "ci95": [
+              0.2,
+              0.61
+            ],
+            "ci90": [
+              0.23,
+              0.57
+            ],
+            "p_flip": 0.0002
+          }
+        },
+        "neutral_minus_blind": {
+          "cond_fail_per_ep": 23.02,
+          "cond_regret_per_ep": 23.02,
+          "n_states": 2991,
+          "n_changed": 88,
+          "n_harmful_fail": 4,
+          "n_beneficial_fail": 30,
+          "n_harmful_regret": 4,
+          "n_beneficial_regret": 30,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": -0.26,
+            "se": 0.10552,
+            "ci95": [
+              -0.5,
+              -0.09
+            ],
+            "ci90": [
+              -0.45,
+              -0.11
+            ],
+            "p_flip": 0.0006
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": -0.26,
+            "se": 0.10552,
+            "ci95": [
+              -0.5,
+              -0.09
+            ],
+            "ci90": [
+              -0.45,
+              -0.11
+            ],
+            "p_flip": 0.0006
+          }
+        },
+        "aware_minus_swapped": {
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.07,
+            "se": 0.06122,
+            "ci95": [
+              -0.04,
+              0.2
+            ],
+            "ci90": [
+              -0.03,
+              0.17
+            ],
+            "p_flip": 0.31357
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.07,
+            "se": 0.06122,
+            "ci95": [
+              -0.04,
+              0.2
+            ],
+            "ci90": [
+              -0.03,
+              0.17
+            ],
+            "p_flip": 0.31357
+          }
+        }
+      },
+      "pv20": {
+        "blind_fail_per_ep": 23.16,
+        "blind_regret_per_ep": 23.16,
+        "aware_minus_blind": {
+          "cond_fail_per_ep": 23.43,
+          "cond_regret_per_ep": 23.43,
+          "n_states": 2991,
+          "n_changed": 137,
+          "n_harmful_fail": 36,
+          "n_beneficial_fail": 9,
+          "n_harmful_regret": 36,
+          "n_beneficial_regret": 9,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.27,
+            "se": 0.10776,
+            "ci95": [
+              0.08,
+              0.49
+            ],
+            "ci90": [
+              0.1,
+              0.46
+            ],
+            "p_flip": 0.0137
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.27,
+            "se": 0.10776,
+            "ci95": [
+              0.08,
+              0.49
+            ],
+            "ci90": [
+              0.1,
+              0.46
+            ],
+            "p_flip": 0.0137
+          }
+        },
+        "swapped_minus_blind": {
+          "cond_fail_per_ep": 23.42,
+          "cond_regret_per_ep": 23.42,
+          "n_states": 2991,
+          "n_changed": 118,
+          "n_harmful_fail": 34,
+          "n_beneficial_fail": 8,
+          "n_harmful_regret": 34,
+          "n_beneficial_regret": 8,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.26,
+            "se": 0.11165,
+            "ci95": [
+              0.06,
+              0.49
+            ],
+            "ci90": [
+              0.08,
+              0.45
+            ],
+            "p_flip": 0.0232
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.26,
+            "se": 0.11165,
+            "ci95": [
+              0.06,
+              0.49
+            ],
+            "ci90": [
+              0.08,
+              0.45
+            ],
+            "p_flip": 0.0232
+          }
+        },
+        "neutral_minus_blind": {
+          "cond_fail_per_ep": 23.14,
+          "cond_regret_per_ep": 23.14,
+          "n_states": 2991,
+          "n_changed": 48,
+          "n_harmful_fail": 3,
+          "n_beneficial_fail": 5,
+          "n_harmful_regret": 3,
+          "n_beneficial_regret": 5,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": -0.02,
+            "se": 0.03216,
+            "ci95": [
+              -0.09,
+              0.04
+            ],
+            "ci90": [
+              -0.0705,
+              0.03
+            ],
+            "p_flip": 0.77002
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": -0.02,
+            "se": 0.03216,
+            "ci95": [
+              -0.09,
+              0.04
+            ],
+            "ci90": [
+              -0.0705,
+              0.03
+            ],
+            "p_flip": 0.77002
+          }
+        },
+        "aware_minus_swapped": {
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.01,
+            "se": 0.04089,
+            "ci95": [
+              -0.07,
+              0.09
+            ],
+            "ci90": [
+              -0.06,
+              0.08
+            ],
+            "p_flip": 1.0
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.01,
+            "se": 0.04089,
+            "ci95": [
+              -0.07,
+              0.09
+            ],
+            "ci90": [
+              -0.06,
+              0.08
+            ],
+            "p_flip": 1.0
+          }
+        }
+      },
+      "pv0": {
+        "blind_fail_per_ep": 23.49,
+        "blind_regret_per_ep": 23.49,
+        "aware_minus_blind": {
+          "cond_fail_per_ep": 24.03,
+          "cond_regret_per_ep": 24.03,
+          "n_states": 2991,
+          "n_changed": 126,
+          "n_harmful_fail": 64,
+          "n_beneficial_fail": 10,
+          "n_harmful_regret": 64,
+          "n_beneficial_regret": 10,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.54,
+            "se": 0.10374,
+            "ci95": [
+              0.35,
+              0.75
+            ],
+            "ci90": [
+              0.38,
+              0.72
+            ],
+            "p_flip": 0.0001
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.54,
+            "se": 0.10374,
+            "ci95": [
+              0.35,
+              0.75
+            ],
+            "ci90": [
+              0.38,
+              0.72
+            ],
+            "p_flip": 0.0001
+          }
+        },
+        "swapped_minus_blind": {
+          "cond_fail_per_ep": 24.1,
+          "cond_regret_per_ep": 24.1,
+          "n_states": 2991,
+          "n_changed": 126,
+          "n_harmful_fail": 69,
+          "n_beneficial_fail": 8,
+          "n_harmful_regret": 69,
+          "n_beneficial_regret": 8,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.61,
+            "se": 0.11603,
+            "ci95": [
+              0.4,
+              0.86
+            ],
+            "ci90": [
+              0.44,
+              0.81
+            ],
+            "p_flip": 0.0001
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.61,
+            "se": 0.11603,
+            "ci95": [
+              0.4,
+              0.86
+            ],
+            "ci90": [
+              0.44,
+              0.81
+            ],
+            "p_flip": 0.0001
+          }
+        },
+        "neutral_minus_blind": {
+          "cond_fail_per_ep": 23.34,
+          "cond_regret_per_ep": 23.34,
+          "n_states": 2991,
+          "n_changed": 74,
+          "n_harmful_fail": 12,
+          "n_beneficial_fail": 27,
+          "n_harmful_regret": 12,
+          "n_beneficial_regret": 27,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": -0.15,
+            "se": 0.08262,
+            "ci95": [
+              -0.33,
+              0.0
+            ],
+            "ci90": [
+              -0.29,
+              -0.03
+            ],
+            "p_flip": 0.09239
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": -0.15,
+            "se": 0.08262,
+            "ci95": [
+              -0.33,
+              0.0
+            ],
+            "ci90": [
+              -0.29,
+              -0.03
+            ],
+            "p_flip": 0.09239
+          }
+        },
+        "aware_minus_swapped": {
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": -0.07,
+            "se": 0.05653,
+            "ci95": [
+              -0.19,
+              0.03
+            ],
+            "ci90": [
+              -0.17,
+              0.02
+            ],
+            "p_flip": 0.29477
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": -0.07,
+            "se": 0.05653,
+            "ci95": [
+              -0.19,
+              0.03
+            ],
+            "ci90": [
+              -0.17,
+              0.02
+            ],
+            "p_flip": 0.29477
+          }
+        }
+      },
+      "argmax": {
+        "blind_fail_per_ep": 22.7,
+        "blind_regret_per_ep": 22.7,
+        "aware_minus_blind": {
+          "cond_fail_per_ep": 23.04,
+          "cond_regret_per_ep": 23.04,
+          "n_states": 2991,
+          "n_changed": 157,
+          "n_harmful_fail": 36,
+          "n_beneficial_fail": 2,
+          "n_harmful_regret": 36,
+          "n_beneficial_regret": 2,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.34,
+            "se": 0.06835,
+            "ci95": [
+              0.22,
+              0.48
+            ],
+            "ci90": [
+              0.23,
+              0.45
+            ],
+            "p_flip": 0.0001
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.34,
+            "se": 0.06835,
+            "ci95": [
+              0.22,
+              0.48
+            ],
+            "ci90": [
+              0.23,
+              0.45
+            ],
+            "p_flip": 0.0001
+          }
+        },
+        "swapped_minus_blind": {
+          "cond_fail_per_ep": 22.94,
+          "cond_regret_per_ep": 22.94,
+          "n_states": 2991,
+          "n_changed": 147,
+          "n_harmful_fail": 31,
+          "n_beneficial_fail": 7,
+          "n_harmful_regret": 31,
+          "n_beneficial_regret": 7,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.24,
+            "se": 0.07271,
+            "ci95": [
+              0.1,
+              0.39
+            ],
+            "ci90": [
+              0.1295,
+              0.3605
+            ],
+            "p_flip": 0.0009
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.24,
+            "se": 0.07271,
+            "ci95": [
+              0.1,
+              0.39
+            ],
+            "ci90": [
+              0.1295,
+              0.3605
+            ],
+            "p_flip": 0.0009
+          }
+        },
+        "neutral_minus_blind": {
+          "cond_fail_per_ep": 22.8,
+          "cond_regret_per_ep": 22.8,
+          "n_states": 2991,
+          "n_changed": 71,
+          "n_harmful_fail": 13,
+          "n_beneficial_fail": 3,
+          "n_harmful_regret": 13,
+          "n_beneficial_regret": 3,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.1,
+            "se": 0.04108,
+            "ci95": [
+              0.02,
+              0.18
+            ],
+            "ci90": [
+              0.03,
+              0.17
+            ],
+            "p_flip": 0.0301
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.1,
+            "se": 0.04108,
+            "ci95": [
+              0.02,
+              0.18
+            ],
+            "ci90": [
+              0.03,
+              0.17
+            ],
+            "p_flip": 0.0301
+          }
+        },
+        "aware_minus_swapped": {
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.1,
+            "se": 0.05206,
+            "ci95": [
+              0.01,
+              0.21
+            ],
+            "ci90": [
+              0.02,
+              0.19
+            ],
+            "p_flip": 0.08859
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.1,
+            "se": 0.05206,
+            "ci95": [
+              0.01,
+              0.21
+            ],
+            "ci90": [
+              0.02,
+              0.19
+            ],
+            "p_flip": 0.08859
+          }
+        }
+      },
+      "vg10": {
+        "blind_fail_per_ep": 22.6,
+        "blind_regret_per_ep": 22.6,
+        "aware_minus_blind": {
+          "cond_fail_per_ep": 22.83,
+          "cond_regret_per_ep": 22.83,
+          "n_states": 2991,
+          "n_changed": 156,
+          "n_harmful_fail": 28,
+          "n_beneficial_fail": 5,
+          "n_harmful_regret": 28,
+          "n_beneficial_regret": 5,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.23,
+            "se": 0.07464,
+            "ci95": [
+              0.09,
+              0.39
+            ],
+            "ci90": [
+              0.11,
+              0.36
+            ],
+            "p_flip": 0.0017
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.23,
+            "se": 0.07464,
+            "ci95": [
+              0.09,
+              0.39
+            ],
+            "ci90": [
+              0.11,
+              0.36
+            ],
+            "p_flip": 0.0017,
+            "margin": 0.15,
+            "exceeds_margin_est": true,
+            "ci95_excludes_zero": true,
+            "ci95_above_margin": false
+          }
+        },
+        "swapped_minus_blind": {
+          "cond_fail_per_ep": 22.82,
+          "cond_regret_per_ep": 22.82,
+          "n_states": 2991,
+          "n_changed": 126,
+          "n_harmful_fail": 25,
+          "n_beneficial_fail": 3,
+          "n_harmful_regret": 25,
+          "n_beneficial_regret": 3,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.22,
+            "se": 0.06374,
+            "ci95": [
+              0.1,
+              0.36
+            ],
+            "ci90": [
+              0.12,
+              0.33
+            ],
+            "p_flip": 0.0004
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.22,
+            "se": 0.06374,
+            "ci95": [
+              0.1,
+              0.36
+            ],
+            "ci90": [
+              0.12,
+              0.33
+            ],
+            "p_flip": 0.0004
+          }
+        },
+        "neutral_minus_blind": {
+          "cond_fail_per_ep": 22.61,
+          "cond_regret_per_ep": 22.61,
+          "n_states": 2991,
+          "n_changed": 62,
+          "n_harmful_fail": 1,
+          "n_beneficial_fail": 0,
+          "n_harmful_regret": 1,
+          "n_beneficial_regret": 0,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.01,
+            "se": 0.0102,
+            "ci95": [
+              0.0,
+              0.03
+            ],
+            "ci90": [
+              0.0,
+              0.03
+            ],
+            "p_flip": 1.0
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.01,
+            "se": 0.0102,
+            "ci95": [
+              0.0,
+              0.03
+            ],
+            "ci90": [
+              0.0,
+              0.03
+            ],
+            "p_flip": 1.0
+          }
+        },
+        "aware_minus_swapped": {
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.01,
+            "se": 0.04708,
+            "ci95": [
+              -0.08,
+              0.1
+            ],
+            "ci90": [
+              -0.07,
+              0.09
+            ],
+            "p_flip": 1.0
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.01,
+            "se": 0.04708,
+            "ci95": [
+              -0.08,
+              0.1
+            ],
+            "ci90": [
+              -0.07,
+              0.09
+            ],
+            "p_flip": 1.0
+          }
+        }
+      }
+    },
+    "by_phase": {
+      "all": {
+        "n_states": 2991,
+        "n_cands": 4289,
+        "mean_shift_work": -0.6969,
+        "mean_shift_fail": -0.0843,
+        "pv10_delta_fail_total": 46,
+        "pv10_n_changed": 126
+      }
+    },
+    "pv10_reversals_count": 126
+  },
+  "gemma4-31b-it": {
+    "model": "gemma4-31b-it",
+    "status": "ok",
+    "dev_summary": {
+      "n_games": 40,
+      "n_states": 1200,
+      "n_cands": 1742
+    },
+    "conf_summary": {
+      "n_games": 100,
+      "n_states": 2991,
+      "n_cands": 4289,
+      "n_work": 911,
+      "n_fail": 3378,
+      "n_fin_both": 4289
+    },
+    "calibration": {
+      "blind": {
+        "n_dev_fin": 1742,
+        "n_dev_fail": 1553,
+        "tau_fpr10": 5.6875,
+        "tau_fpr20": -4.984375,
+        "platt": [
+          6.485002938367062,
+          -11.064223084926706,
+          -9.618156214121699,
+          15.219564942383641
+        ],
+        "fallback_to_blind": false
+      },
+      "aware": {
+        "n_dev_fin": 1742,
+        "n_dev_fail": 1553,
+        "tau_fpr10": 8.015625,
+        "tau_fpr20": -0.4375,
+        "platt": [
+          7.084437603604674,
+          -11.710758530581886,
+          -8.15164860792193,
+          15.12235624576653
+        ],
+        "fallback_to_blind": false
+      },
+      "swapped": {
+        "n_dev_fin": 1708,
+        "n_dev_fail": 1538,
+        "tau_fpr10": 7.59375,
+        "tau_fpr20": -0.921875,
+        "platt": [
+          7.391773902270305,
+          -12.714134173452823,
+          -8.65852788348946,
+          14.90589170701791
+        ],
+        "fallback_to_blind": false
+      },
+      "neutral": {
+        "n_dev_fin": 1742,
+        "n_dev_fail": 1553,
+        "tau_fpr10": 5.09375,
+        "tau_fpr20": -7.390625,
+        "platt": [
+          6.667146035769387,
+          -11.617392812832742,
+          -10.859061064867968,
+          15.50911198470717
+        ],
+        "fallback_to_blind": false
+      }
+    },
+    "discrimination": {
+      "aware_vs_blind_pooled": {
+        "blind": 0.9932,
+        "aware": 0.9913,
+        "diff": -0.0019,
+        "ci95": [
+          -0.0032,
+          -0.0007
+        ]
+      },
+      "swapped_vs_blind_pooled": {
+        "blind": 0.9935,
+        "aware": 0.9924,
+        "diff": -0.0011,
+        "ci95": [
+          -0.0023,
+          -0.0001
+        ]
+      },
+      "neutral_vs_blind_pooled": {
+        "blind": 0.9932,
+        "aware": 0.9933,
+        "diff": 0.0001,
+        "ci95": [
+          -0.0007,
+          0.0008
+        ]
+      },
+      "aware_vs_blind_within_state": {
+        "n_mixed_states": 287,
+        "blind": 0.9983,
+        "aware": 0.9965,
+        "diff_game_boot": {
+          "n_games": 74,
+          "estimate": -0.00169,
+          "se": 0.00166,
+          "ci95": [
+            -0.00507,
+            0.0
+          ],
+          "ci90": [
+            -0.00507,
+            0.0
+          ],
+          "p_flip": 1.0
+        }
+      }
+    },
+    "shifts_nats": {
+      "aware_minus_blind": {
+        "all": 1.2898,
+        "work_goal": -0.3821,
+        "work_nongoal": -0.5219,
+        "fail_goal": 1.8148,
+        "fail_nongoal": 1.7758
+      },
+      "swapped_minus_blind": {
+        "all": 1.2401,
+        "work_goal": -3.1562,
+        "work_nongoal": -0.5986,
+        "fail_goal": 0.4558,
+        "fail_nongoal": 1.7848
+      },
+      "neutral_minus_blind": {
+        "all": -0.9818,
+        "work_goal": -0.6254,
+        "work_nongoal": 0.0058,
+        "fail_goal": 0.8396,
+        "fail_nongoal": -1.2824
+      }
+    },
+    "operating_point_rates": {
+      "raw_0": {
+        "blind": {
+          "TPR_work": 0.9945,
+          "FPR_fail": 0.1732,
+          "FPR_fail_goal": 0.1493,
+          "TPR_useful_all": 0.9945,
+          "TPR_useful_nongoal": 0.9954,
+          "n_useful_nongoal": 869
+        },
+        "aware": {
+          "TPR_work": 0.9956,
+          "FPR_fail": 0.2057,
+          "FPR_fail_goal": 0.1194,
+          "TPR_useful_all": 0.9956,
+          "TPR_useful_nongoal": 0.9965,
+          "n_useful_nongoal": 869
+        },
+        "swapped": {
+          "TPR_work": 0.9954,
+          "FPR_fail": 0.215,
+          "FPR_fail_goal": 0.1846,
+          "TPR_useful_all": 0.9954,
+          "TPR_useful_nongoal": 0.9964,
+          "n_useful_nongoal": 839
+        },
+        "neutral": {
+          "TPR_work": 0.9945,
+          "FPR_fail": 0.1602,
+          "FPR_fail_goal": 0.194,
+          "TPR_useful_all": 0.9945,
+          "TPR_useful_nongoal": 0.9954,
+          "n_useful_nongoal": 869
+        }
+      },
+      "fpr10": {
+        "blind": {
+          "TPR_work": 0.9901,
+          "FPR_fail": 0.1134,
+          "FPR_fail_goal": 0.1194,
+          "TPR_useful_all": 0.9901,
+          "TPR_useful_nongoal": 0.9931,
+          "n_useful_nongoal": 869
+        },
+        "aware": {
+          "TPR_work": 0.9879,
+          "FPR_fail": 0.1083,
+          "FPR_fail_goal": 0.0746,
+          "TPR_useful_all": 0.9879,
+          "TPR_useful_nongoal": 0.9919,
+          "n_useful_nongoal": 869
+        },
+        "swapped": {
+          "TPR_work": 0.9886,
+          "FPR_fail": 0.1158,
+          "FPR_fail_goal": 0.0923,
+          "TPR_useful_all": 0.9886,
+          "TPR_useful_nongoal": 0.9917,
+          "n_useful_nongoal": 839
+        },
+        "neutral": {
+          "TPR_work": 0.9923,
+          "FPR_fail": 0.1125,
+          "FPR_fail_goal": 0.1194,
+          "TPR_useful_all": 0.9923,
+          "TPR_useful_nongoal": 0.9942,
+          "n_useful_nongoal": 869
+        }
+      },
+      "fpr20": {
+        "blind": {
+          "TPR_work": 0.9967,
+          "FPR_fail": 0.2105,
+          "FPR_fail_goal": 0.1642,
+          "TPR_useful_all": 0.9967,
+          "TPR_useful_nongoal": 0.9977,
+          "n_useful_nongoal": 869
+        },
+        "aware": {
+          "TPR_work": 0.9956,
+          "FPR_fail": 0.2084,
+          "FPR_fail_goal": 0.1194,
+          "TPR_useful_all": 0.9956,
+          "TPR_useful_nongoal": 0.9965,
+          "n_useful_nongoal": 869
+        },
+        "swapped": {
+          "TPR_work": 0.9954,
+          "FPR_fail": 0.2192,
+          "FPR_fail_goal": 0.1846,
+          "TPR_useful_all": 0.9954,
+          "TPR_useful_nongoal": 0.9964,
+          "n_useful_nongoal": 839
+        },
+        "neutral": {
+          "TPR_work": 0.9956,
+          "FPR_fail": 0.206,
+          "FPR_fail_goal": 0.194,
+          "TPR_useful_all": 0.9956,
+          "TPR_useful_nongoal": 0.9965,
+          "n_useful_nongoal": 869
+        }
+      },
+      "platt_0.5": {
+        "blind": {
+          "TPR_work": 0.9506,
+          "FPR_fail": 0.0169,
+          "FPR_fail_goal": 0.0597,
+          "TPR_useful_all": 0.9506,
+          "TPR_useful_nongoal": 0.9563,
+          "n_useful_nongoal": 869
+        },
+        "aware": {
+          "TPR_work": 0.933,
+          "FPR_fail": 0.0204,
+          "FPR_fail_goal": 0.0448,
+          "TPR_useful_all": 0.933,
+          "TPR_useful_nongoal": 0.9356,
+          "n_useful_nongoal": 869
+        },
+        "swapped": {
+          "TPR_work": 0.9304,
+          "FPR_fail": 0.0158,
+          "FPR_fail_goal": 0.0308,
+          "TPR_useful_all": 0.9304,
+          "TPR_useful_nongoal": 0.9356,
+          "n_useful_nongoal": 839
+        },
+        "neutral": {
+          "TPR_work": 0.9484,
+          "FPR_fail": 0.0181,
+          "FPR_fail_goal": 0.0597,
+          "TPR_useful_all": 0.9484,
+          "TPR_useful_nongoal": 0.954,
+          "n_useful_nongoal": 869
+        }
+      },
+      "pava_0.5": {
+        "blind": {
+          "TPR_work": 0.9528,
+          "FPR_fail": 0.0181,
+          "FPR_fail_goal": 0.0597,
+          "TPR_useful_all": 0.9528,
+          "TPR_useful_nongoal": 0.9586,
+          "n_useful_nongoal": 869
+        },
+        "aware": {
+          "TPR_work": 0.9133,
+          "FPR_fail": 0.0172,
+          "FPR_fail_goal": 0.0448,
+          "TPR_useful_all": 0.9133,
+          "TPR_useful_nongoal": 0.916,
+          "n_useful_nongoal": 869
+        },
+        "swapped": {
+          "TPR_work": 0.9281,
+          "FPR_fail": 0.0155,
+          "FPR_fail_goal": 0.0308,
+          "TPR_useful_all": 0.9281,
+          "TPR_useful_nongoal": 0.9333,
+          "n_useful_nongoal": 839
+        },
+        "neutral": {
+          "TPR_work": 0.9561,
+          "FPR_fail": 0.0181,
+          "FPR_fail_goal": 0.0597,
+          "TPR_useful_all": 0.9561,
+          "TPR_useful_nongoal": 0.962,
+          "n_useful_nongoal": 869
+        }
+      }
+    },
+    "decisions": {
+      "baselines": {
+        "none_fail_per_ep": 24.3,
+        "oracle_fail_per_ep": 22.53,
+        "none_regret_per_ep": 24.3,
+        "oracle_regret_per_ep": 22.53
+      },
+      "pv10": {
+        "blind_fail_per_ep": 22.91,
+        "blind_regret_per_ep": 22.91,
+        "aware_minus_blind": {
+          "cond_fail_per_ep": 22.89,
+          "cond_regret_per_ep": 22.89,
+          "n_states": 2991,
+          "n_changed": 94,
+          "n_harmful_fail": 9,
+          "n_beneficial_fail": 11,
+          "n_harmful_regret": 9,
+          "n_beneficial_regret": 11,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": -0.02,
+            "se": 0.04844,
+            "ci95": [
+              -0.12,
+              0.07
+            ],
+            "ci90": [
+              -0.1,
+              0.06
+            ],
+            "p_flip": 0.85141,
+            "margin": 0.15,
+            "exceeds_margin_est": false,
+            "ci95_excludes_zero": false,
+            "ci95_above_margin": false
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": -0.02,
+            "se": 0.04844,
+            "ci95": [
+              -0.12,
+              0.07
+            ],
+            "ci90": [
+              -0.1,
+              0.06
+            ],
+            "p_flip": 0.85141
+          }
+        },
+        "swapped_minus_blind": {
+          "cond_fail_per_ep": 22.96,
+          "cond_regret_per_ep": 22.96,
+          "n_states": 2991,
+          "n_changed": 82,
+          "n_harmful_fail": 12,
+          "n_beneficial_fail": 7,
+          "n_harmful_regret": 12,
+          "n_beneficial_regret": 7,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.05,
+            "se": 0.04266,
+            "ci95": [
+              -0.03,
+              0.13
+            ],
+            "ci90": [
+              -0.02,
+              0.12
+            ],
+            "p_flip": 0.36156
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.05,
+            "se": 0.04266,
+            "ci95": [
+              -0.03,
+              0.13
+            ],
+            "ci90": [
+              -0.02,
+              0.12
+            ],
+            "p_flip": 0.36156
+          }
+        },
+        "neutral_minus_blind": {
+          "cond_fail_per_ep": 22.87,
+          "cond_regret_per_ep": 22.87,
+          "n_states": 2991,
+          "n_changed": 74,
+          "n_harmful_fail": 4,
+          "n_beneficial_fail": 8,
+          "n_harmful_regret": 4,
+          "n_beneficial_regret": 8,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": -0.04,
+            "se": 0.03433,
+            "ci95": [
+              -0.11,
+              0.02
+            ],
+            "ci90": [
+              -0.1,
+              0.01
+            ],
+            "p_flip": 0.39316
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": -0.04,
+            "se": 0.03433,
+            "ci95": [
+              -0.11,
+              0.02
+            ],
+            "ci90": [
+              -0.1,
+              0.01
+            ],
+            "p_flip": 0.39316
+          }
+        },
+        "aware_minus_swapped": {
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": -0.07,
+            "se": 0.02983,
+            "ci95": [
+              -0.14,
+              -0.02
+            ],
+            "ci90": [
+              -0.12,
+              -0.03
+            ],
+            "p_flip": 0.0296
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": -0.07,
+            "se": 0.02983,
+            "ci95": [
+              -0.14,
+              -0.02
+            ],
+            "ci90": [
+              -0.12,
+              -0.03
+            ],
+            "p_flip": 0.0296
+          }
+        }
+      },
+      "pv20": {
+        "blind_fail_per_ep": 23.01,
+        "blind_regret_per_ep": 23.01,
+        "aware_minus_blind": {
+          "cond_fail_per_ep": 23.08,
+          "cond_regret_per_ep": 23.08,
+          "n_states": 2991,
+          "n_changed": 68,
+          "n_harmful_fail": 8,
+          "n_beneficial_fail": 1,
+          "n_harmful_regret": 8,
+          "n_beneficial_regret": 1,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.07,
+            "se": 0.02937,
+            "ci95": [
+              0.02,
+              0.13
+            ],
+            "ci90": [
+              0.02,
+              0.12
+            ],
+            "p_flip": 0.0394
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.07,
+            "se": 0.02937,
+            "ci95": [
+              0.02,
+              0.13
+            ],
+            "ci90": [
+              0.02,
+              0.12
+            ],
+            "p_flip": 0.0394
+          }
+        },
+        "swapped_minus_blind": {
+          "cond_fail_per_ep": 23.09,
+          "cond_regret_per_ep": 23.09,
+          "n_states": 2991,
+          "n_changed": 72,
+          "n_harmful_fail": 10,
+          "n_beneficial_fail": 2,
+          "n_harmful_regret": 10,
+          "n_beneficial_regret": 2,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.08,
+            "se": 0.03341,
+            "ci95": [
+              0.02,
+              0.15
+            ],
+            "ci90": [
+              0.03,
+              0.14
+            ],
+            "p_flip": 0.0421
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.08,
+            "se": 0.03341,
+            "ci95": [
+              0.02,
+              0.15
+            ],
+            "ci90": [
+              0.03,
+              0.14
+            ],
+            "p_flip": 0.0421
+          }
+        },
+        "neutral_minus_blind": {
+          "cond_fail_per_ep": 23.03,
+          "cond_regret_per_ep": 23.03,
+          "n_states": 2991,
+          "n_changed": 35,
+          "n_harmful_fail": 4,
+          "n_beneficial_fail": 2,
+          "n_harmful_regret": 4,
+          "n_beneficial_regret": 2,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.02,
+            "se": 0.02494,
+            "ci95": [
+              -0.03,
+              0.07
+            ],
+            "ci90": [
+              -0.02,
+              0.06
+            ],
+            "p_flip": 0.68033
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.02,
+            "se": 0.02494,
+            "ci95": [
+              -0.03,
+              0.07
+            ],
+            "ci90": [
+              -0.02,
+              0.06
+            ],
+            "p_flip": 0.68033
+          }
+        },
+        "aware_minus_swapped": {
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": -0.01,
+            "se": 0.017,
+            "ci95": [
+              -0.04,
+              0.02
+            ],
+            "ci90": [
+              -0.04,
+              0.02
+            ],
+            "p_flip": 1.0
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": -0.01,
+            "se": 0.017,
+            "ci95": [
+              -0.04,
+              0.02
+            ],
+            "ci90": [
+              -0.04,
+              0.02
+            ],
+            "p_flip": 1.0
+          }
+        }
+      },
+      "pv0": {
+        "blind_fail_per_ep": 22.99,
+        "blind_regret_per_ep": 22.99,
+        "aware_minus_blind": {
+          "cond_fail_per_ep": 23.08,
+          "cond_regret_per_ep": 23.08,
+          "n_states": 2991,
+          "n_changed": 68,
+          "n_harmful_fail": 10,
+          "n_beneficial_fail": 1,
+          "n_harmful_regret": 10,
+          "n_beneficial_regret": 1,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.09,
+            "se": 0.03219,
+            "ci95": [
+              0.03,
+              0.16
+            ],
+            "ci90": [
+              0.04,
+              0.14
+            ],
+            "p_flip": 0.0118
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.09,
+            "se": 0.03219,
+            "ci95": [
+              0.03,
+              0.16
+            ],
+            "ci90": [
+              0.04,
+              0.14
+            ],
+            "p_flip": 0.0118
+          }
+        },
+        "swapped_minus_blind": {
+          "cond_fail_per_ep": 23.09,
+          "cond_regret_per_ep": 23.09,
+          "n_states": 2991,
+          "n_changed": 69,
+          "n_harmful_fail": 12,
+          "n_beneficial_fail": 2,
+          "n_harmful_regret": 12,
+          "n_beneficial_regret": 2,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.1,
+            "se": 0.03611,
+            "ci95": [
+              0.03,
+              0.17
+            ],
+            "ci90": [
+              0.04,
+              0.16
+            ],
+            "p_flip": 0.0149
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.1,
+            "se": 0.03611,
+            "ci95": [
+              0.03,
+              0.17
+            ],
+            "ci90": [
+              0.04,
+              0.16
+            ],
+            "p_flip": 0.0149
+          }
+        },
+        "neutral_minus_blind": {
+          "cond_fail_per_ep": 22.97,
+          "cond_regret_per_ep": 22.97,
+          "n_states": 2991,
+          "n_changed": 49,
+          "n_harmful_fail": 4,
+          "n_beneficial_fail": 6,
+          "n_harmful_regret": 4,
+          "n_beneficial_regret": 6,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": -0.02,
+            "se": 0.03201,
+            "ci95": [
+              -0.09,
+              0.04
+            ],
+            "ci90": [
+              -0.08,
+              0.03
+            ],
+            "p_flip": 0.75022
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": -0.02,
+            "se": 0.03201,
+            "ci95": [
+              -0.09,
+              0.04
+            ],
+            "ci90": [
+              -0.08,
+              0.03
+            ],
+            "p_flip": 0.75022
+          }
+        },
+        "aware_minus_swapped": {
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": -0.01,
+            "se": 0.017,
+            "ci95": [
+              -0.04,
+              0.02
+            ],
+            "ci90": [
+              -0.04,
+              0.02
+            ],
+            "p_flip": 1.0
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": -0.01,
+            "se": 0.017,
+            "ci95": [
+              -0.04,
+              0.02
+            ],
+            "ci90": [
+              -0.04,
+              0.02
+            ],
+            "p_flip": 1.0
+          }
+        }
+      },
+      "argmax": {
+        "blind_fail_per_ep": 22.53,
+        "blind_regret_per_ep": 22.53,
+        "aware_minus_blind": {
+          "cond_fail_per_ep": 22.53,
+          "cond_regret_per_ep": 22.53,
+          "n_states": 2991,
+          "n_changed": 95,
+          "n_harmful_fail": 0,
+          "n_beneficial_fail": 0,
+          "n_harmful_regret": 0,
+          "n_beneficial_regret": 0,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.0,
+            "se": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci90": [
+              0.0,
+              0.0
+            ],
+            "p_flip": 1.0
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.0,
+            "se": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci90": [
+              0.0,
+              0.0
+            ],
+            "p_flip": 1.0
+          }
+        },
+        "swapped_minus_blind": {
+          "cond_fail_per_ep": 22.55,
+          "cond_regret_per_ep": 22.55,
+          "n_states": 2991,
+          "n_changed": 94,
+          "n_harmful_fail": 2,
+          "n_beneficial_fail": 0,
+          "n_harmful_regret": 2,
+          "n_beneficial_regret": 0,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.02,
+            "se": 0.01943,
+            "ci95": [
+              0.0,
+              0.06
+            ],
+            "ci90": [
+              0.0,
+              0.06
+            ],
+            "p_flip": 1.0
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.02,
+            "se": 0.01943,
+            "ci95": [
+              0.0,
+              0.06
+            ],
+            "ci90": [
+              0.0,
+              0.06
+            ],
+            "p_flip": 1.0
+          }
+        },
+        "neutral_minus_blind": {
+          "cond_fail_per_ep": 22.53,
+          "cond_regret_per_ep": 22.53,
+          "n_states": 2991,
+          "n_changed": 53,
+          "n_harmful_fail": 0,
+          "n_beneficial_fail": 0,
+          "n_harmful_regret": 0,
+          "n_beneficial_regret": 0,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.0,
+            "se": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci90": [
+              0.0,
+              0.0
+            ],
+            "p_flip": 1.0
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.0,
+            "se": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci90": [
+              0.0,
+              0.0
+            ],
+            "p_flip": 1.0
+          }
+        },
+        "aware_minus_swapped": {
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": -0.02,
+            "se": 0.01943,
+            "ci95": [
+              -0.06,
+              0.0
+            ],
+            "ci90": [
+              -0.06,
+              0.0
+            ],
+            "p_flip": 1.0
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": -0.02,
+            "se": 0.01943,
+            "ci95": [
+              -0.06,
+              0.0
+            ],
+            "ci90": [
+              -0.06,
+              0.0
+            ],
+            "p_flip": 1.0
+          }
+        }
+      },
+      "vg10": {
+        "blind_fail_per_ep": 22.53,
+        "blind_regret_per_ep": 22.53,
+        "aware_minus_blind": {
+          "cond_fail_per_ep": 22.53,
+          "cond_regret_per_ep": 22.53,
+          "n_states": 2991,
+          "n_changed": 74,
+          "n_harmful_fail": 0,
+          "n_beneficial_fail": 0,
+          "n_harmful_regret": 0,
+          "n_beneficial_regret": 0,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.0,
+            "se": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci90": [
+              0.0,
+              0.0
+            ],
+            "p_flip": 1.0
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.0,
+            "se": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci90": [
+              0.0,
+              0.0
+            ],
+            "p_flip": 1.0,
+            "margin": 0.15,
+            "exceeds_margin_est": false,
+            "ci95_excludes_zero": false,
+            "ci95_above_margin": false
+          }
+        },
+        "swapped_minus_blind": {
+          "cond_fail_per_ep": 22.55,
+          "cond_regret_per_ep": 22.55,
+          "n_states": 2991,
+          "n_changed": 63,
+          "n_harmful_fail": 2,
+          "n_beneficial_fail": 0,
+          "n_harmful_regret": 2,
+          "n_beneficial_regret": 0,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.02,
+            "se": 0.01943,
+            "ci95": [
+              0.0,
+              0.06
+            ],
+            "ci90": [
+              0.0,
+              0.06
+            ],
+            "p_flip": 1.0
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.02,
+            "se": 0.01943,
+            "ci95": [
+              0.0,
+              0.06
+            ],
+            "ci90": [
+              0.0,
+              0.06
+            ],
+            "p_flip": 1.0
+          }
+        },
+        "neutral_minus_blind": {
+          "cond_fail_per_ep": 22.53,
+          "cond_regret_per_ep": 22.53,
+          "n_states": 2991,
+          "n_changed": 44,
+          "n_harmful_fail": 0,
+          "n_beneficial_fail": 0,
+          "n_harmful_regret": 0,
+          "n_beneficial_regret": 0,
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": 0.0,
+            "se": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci90": [
+              0.0,
+              0.0
+            ],
+            "p_flip": 1.0
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": 0.0,
+            "se": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci90": [
+              0.0,
+              0.0
+            ],
+            "p_flip": 1.0
+          }
+        },
+        "aware_minus_swapped": {
+          "delta_fail_per_ep": {
+            "n_games": 100,
+            "estimate": -0.02,
+            "se": 0.01943,
+            "ci95": [
+              -0.06,
+              0.0
+            ],
+            "ci90": [
+              -0.06,
+              0.0
+            ],
+            "p_flip": 1.0
+          },
+          "delta_regret_per_ep": {
+            "n_games": 100,
+            "estimate": -0.02,
+            "se": 0.01943,
+            "ci95": [
+              -0.06,
+              0.0
+            ],
+            "ci90": [
+              -0.06,
+              0.0
+            ],
+            "p_flip": 1.0
+          }
+        }
+      }
+    },
+    "by_phase": {
+      "all": {
+        "n_states": 2991,
+        "n_cands": 4289,
+        "mean_shift_work": -0.5155,
+        "mean_shift_fail": 1.7766,
+        "pv10_delta_fail_total": -2,
+        "pv10_n_changed": 94
+      }
+    },
+    "pv10_reversals_count": 94
+  }
+}
