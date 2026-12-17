@@ -124,32 +124,35 @@ class FrozenLLMProposer:
             # Some chat templates (e.g. Mistral) disallow system role; mirror models.py reply_token
             if "mistral" in self.wm.spec.tag.lower():
                 convo = [{"role": "user", "content": f"{PROPOSER_SYS}\n\n{user}"}]
-            ids, _ = render(self.wm.tok, self.wm.spec, convo, add_generation_prompt=True)
-            dev = next(self.wm.model.parameters()).device
+            tok = self.wm._tok
+            mdl = self.wm._model
+            assert tok is not None and mdl is not None, "DSRModel must be loaded before calling propose()"
+            ids, _ = render(tok, self.wm.spec, convo, add_generation_prompt=True)
+            dev = next(mdl.parameters()).device
             inp_t = torch.tensor([ids], dtype=torch.long, device=dev)
             attn_t = torch.ones_like(inp_t)
             plen = inp_t.shape[1]
-            pad_id = self.wm.tok.pad_token_id
+            pad_id = tok.pad_token_id
             if pad_id is None:
-                pad_id = self.wm.tok.eos_token_id
+                pad_id = tok.eos_token_id
             raw_texts = []
             with torch.inference_mode():
                 if self.include_greedy:
-                    g_out = self.wm.model.generate(
+                    g_out = mdl.generate(
                         input_ids=inp_t,
                         attention_mask=attn_t,
                         max_new_tokens=self.max_new_tokens,
                         do_sample=False,
                         pad_token_id=pad_id,
                     )
-                    raw_texts.append(self.wm.tok.decode(g_out[0, plen:], skip_special_tokens=True))
+                    raw_texts.append(tok.decode(g_out[0, plen:], skip_special_tokens=True))
                 n_samp = self.k - (1 if self.include_greedy else 0)
                 if n_samp > 0:
                     torch.manual_seed(seed)
                     if torch.cuda.is_available():
                         torch.cuda.manual_seed_all(seed)
                     # Repeat prompt for batched sampling
-                    s_out = self.wm.model.generate(
+                    s_out = mdl.generate(
                         input_ids=inp_t.expand(n_samp, -1),
                         attention_mask=attn_t.expand(n_samp, -1),
                         max_new_tokens=self.max_new_tokens,
@@ -159,7 +162,7 @@ class FrozenLLMProposer:
                         pad_token_id=pad_id,
                     )
                     for i in range(n_samp):
-                        raw_texts.append(self.wm.tok.decode(s_out[i, plen:], skip_special_tokens=True))
+                        raw_texts.append(tok.decode(s_out[i, plen:], skip_special_tokens=True))
 
         parsed: list[str] = []
         for t in raw_texts:
