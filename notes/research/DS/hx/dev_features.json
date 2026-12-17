@@ -1,0 +1,161 @@
+{
+  "source": "DepDAG qual only. Confirmatory states were not aggregated.",
+  "within_0.5nat": "inclusive absolute distance |L - tau_fpr10| <= 0.5",
+  "margin": "unweighted mean over mixed states of (mean L on working candidates minus mean L on failing candidates)",
+  "within_state_auroc": "unweighted mean of per-state blind AUROC on mixed states",
+  "rank1_fail_rate": "fraction of qual states whose rank-1 candidate fails",
+  "models": {
+    "mistral-7b-v0.3": {
+      "model": "mistral-7b-v0.3",
+      "split": "depdag_qual",
+      "n_candidates_scored_both": 2005,
+      "n_candidates_skipped": 0,
+      "n_mixed_states_margin": 401,
+      "blind_pooled_auroc": 0.6876502990054386,
+      "blind_within_state_auroc": 0.7146716541978387,
+      "within_state_margin_blind": 3.275087022028263,
+      "within_state_margin_aware": 3.9613011741479633,
+      "mean_shift_aware_minus_blind": {
+        "failing": -1.223693070519099,
+        "working": -0.553051956300813,
+        "useful": -0.5759447674418605,
+        "goal_chain": 0.07137850467289719,
+        "non_goal_chain": -1.999966577540107
+      },
+      "tau_fpr10": {
+        "blind": 5.53125,
+        "aware": 5.640625
+      },
+      "frac_within_0.5nat_of_tau": {
+        "blind": {
+          "failing": 0.04505386875612145,
+          "useful": 0.1065891472868217,
+          "n_failing": 1021,
+          "n_useful": 516
+        },
+        "aware": {
+          "failing": 0.023506366307541625,
+          "useful": 0.06201550387596899,
+          "n_failing": 1021,
+          "n_useful": 516
+        }
+      },
+      "rank1_fail_rate": 0.6209476309226932,
+      "n_states_rank1": 401
+    },
+    "qwen3-8b": {
+      "model": "qwen3-8b",
+      "split": "depdag_qual",
+      "n_candidates_scored_both": 2005,
+      "n_candidates_skipped": 0,
+      "n_mixed_states_margin": 401,
+      "blind_pooled_auroc": 0.7519538870707022,
+      "blind_within_state_auroc": 0.7676641729010807,
+      "within_state_margin_blind": 12.73273197215295,
+      "within_state_margin_aware": 12.004831670822943,
+      "mean_shift_aware_minus_blind": {
+        "failing": -2.0870929236043096,
+        "working": -2.8218686483739837,
+        "useful": -1.8303052325581395,
+        "goal_chain": -1.415814836448598,
+        "non_goal_chain": -3.628576203208556
+      },
+      "tau_fpr10": {
+        "blind": 3.8125,
+        "aware": -1.0
+      },
+      "frac_within_0.5nat_of_tau": {
+        "blind": {
+          "failing": 0.012732615083251714,
+          "useful": 0.025193798449612403,
+          "n_failing": 1021,
+          "n_useful": 516
+        },
+        "aware": {
+          "failing": 0.015670910871694418,
+          "useful": 0.01937984496124031,
+          "n_failing": 1021,
+          "n_useful": 516
+        }
+      },
+      "rank1_fail_rate": 0.6209476309226932,
+      "n_states_rank1": 401
+    },
+    "qwen3.5-9b": {
+      "model": "qwen3.5-9b",
+      "split": "depdag_qual",
+      "n_candidates_scored_both": 2005,
+      "n_candidates_skipped": 0,
+      "n_mixed_states_margin": 401,
+      "blind_pooled_auroc": 0.9195223477700007,
+      "blind_within_state_auroc": 0.9320448877805486,
+      "within_state_margin_blind": 3.0182161783042396,
+      "within_state_margin_aware": 2.4173940149625937,
+      "mean_shift_aware_minus_blind": {
+        "failing": 1.013972208619001,
+        "working": 0.390942581300813,
+        "useful": 0.521984011627907,
+        "goal_chain": 0.6818341121495327,
+        "non_goal_chain": 0.7383856951871658
+      },
+      "tau_fpr10": {
+        "blind": 0.515625,
+        "aware": 1.484375
+      },
+      "frac_within_0.5nat_of_tau": {
+        "blind": {
+          "failing": 0.10871694417238002,
+          "useful": 0.28875968992248063,
+          "n_failing": 1021,
+          "n_useful": 516
+        },
+        "aware": {
+          "failing": 0.10186092066601371,
+          "useful": 0.4108527131782946,
+          "n_failing": 1021,
+          "n_useful": 516
+        }
+      },
+      "rank1_fail_rate": 0.6209476309226932,
+      "n_states_rank1": 401
+    },
+    "gemma4-31b-it": {
+      "model": "gemma4-31b-it",
+      "split": "depdag_qual",
+      "n_candidates_scored_both": 2005,
+      "n_candidates_skipped": 0,
+      "n_mixed_states_margin": 401,
+      "blind_pooled_auroc": 0.9999950232117405,
+      "blind_within_state_auroc": 1.0,
+      "within_state_margin_blind": 45.20632663133832,
+      "within_state_margin_aware": 45.71843827930174,
+      "mean_shift_aware_minus_blind": {
+        "failing": -0.8323334965719883,
+        "working": -0.35022865853658536,
+        "useful": 0.5155038759689923,
+        "goal_chain": -0.45077394859813086,
+        "non_goal_chain": -0.7616143048128342
+      },
+      "tau_fpr10": {
+        "blind": -18.53125,
+        "aware": -19.640625
+      },
+      "frac_within_0.5nat_of_tau": {
+        "blind": {
+          "failing": 0.025465230166503428,
+          "useful": 0.0,
+          "n_failing": 1021,
+          "n_useful": 516
+        },
+        "aware": {
+          "failing": 0.01860920666013712,
+          "useful": 0.0,
+          "n_failing": 1021,
+          "n_useful": 516
+        }
+      },
+      "rank1_fail_rate": 0.6209476309226932,
+      "n_states_rank1": 401
+    }
+  }
+}
