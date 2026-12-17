@@ -1,0 +1,251 @@
+{
+  "audit": "Paper A downstream reproducibility",
+  "worktree": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-research-paperA-explanatory",
+  "frozen_files_edited": false,
+  "format_audit_search": {
+    "file": "notes/research/DS/12_format_audit.md",
+    "disagree": false,
+    "mismatch": false,
+    "duplicate": "line 5, a format rerun, not duplicate scores",
+    "regret": "line 188, vg10 tie-break, not missing ALFWorld regret"
+  },
+  "items": {
+    "1_duplicate_qualification_scores": {
+      "status": "confirmed",
+      "source_scores": "text-wm-runs-archive/research_2026-12/DSPA/runs/{qual,conf}_depdag/<model>/scores_*_shard*.jsonl",
+      "partition": "qual",
+      "n_states": 401,
+      "n_blind_keys": 2005,
+      "qual_directory_conditions": ["blind"],
+      "aware_finite_qual_dir": 0,
+      "aware_finite_conf_dir": 2005,
+      "within_directory_duplicate_keys": 0,
+      "median_definition": "median of nonzero absolute gaps; Mistral median over all 2005 keys is 0",
+      "models": {
+        "mistral-7b-v0.3": {
+          "n_unequal_blind": 981,
+          "median_abs_gap_unequal": 0.09375,
+          "median_abs_gap_all_2005": 0.0,
+          "frozen_tau_fpr10_blind": 5.53125,
+          "qual_dir_tau_fpr10_blind": 5.5625,
+          "conf_and_merged_tau_fpr10_blind": 5.53125,
+          "frozen_tau_fpr10_aware": 5.640625,
+          "conf_and_merged_tau_fpr10_aware": 5.640625,
+          "copy_matching_frozen_tau_fpr10": "conf_depdag"
+        },
+        "qwen3-8b": {
+          "n_unequal_blind": 1964,
+          "median_abs_gap_unequal": 0.296875,
+          "median_abs_gap_all_2005": 0.296875,
+          "frozen_tau_fpr10_blind": 3.8125,
+          "qual_dir_tau_fpr10_blind": 4.078125,
+          "conf_and_merged_tau_fpr10_blind": 3.8125,
+          "frozen_tau_fpr10_aware": -1.0,
+          "conf_and_merged_tau_fpr10_aware": -1.0,
+          "copy_matching_frozen_tau_fpr10": "conf_depdag"
+        },
+        "qwen3.5-9b": {
+          "n_unequal_blind": 0,
+          "median_abs_gap_unequal": 0.0,
+          "median_abs_gap_all_2005": 0.0,
+          "frozen_tau_fpr10_blind": 0.515625,
+          "qual_dir_tau_fpr10_blind": 0.515625,
+          "conf_and_merged_tau_fpr10_blind": 0.515625,
+          "frozen_tau_fpr10_aware": 1.484375,
+          "conf_and_merged_tau_fpr10_aware": 1.484375,
+          "copy_matching_frozen_tau_fpr10": "both blind copies; aware only in conf_depdag"
+        },
+        "gemma4-31b-it": {
+          "n_unequal_blind": 0,
+          "median_abs_gap_unequal": 0.0,
+          "median_abs_gap_all_2005": 0.0,
+          "frozen_tau_fpr10_blind": -18.53125,
+          "qual_dir_tau_fpr10_blind": -18.53125,
+          "conf_and_merged_tau_fpr10_blind": -18.53125,
+          "frozen_tau_fpr10_aware": -19.640625,
+          "conf_and_merged_tau_fpr10_aware": -19.640625,
+          "copy_matching_frozen_tau_fpr10": "both blind copies; aware only in conf_depdag"
+        }
+      },
+      "frozen_tau_file": "notes/research/DS/dsq_depdag/metrics.json",
+      "frozen_tau_key": "calibration.{blind,aware}.tau_fpr10"
+    },
+    "2_missing_alfworld_regret": {
+      "status": "confirmed",
+      "imputed": false,
+      "file": "data/ds_pa/withlist_fresh_v1.jsonl.gz",
+      "partition": "confirmatory",
+      "n_states": 3211,
+      "n_candidates": 6325,
+      "n_works_known": 6325,
+      "n_regret_numeric": 3211,
+      "n_regret_null": 3114,
+      "n_regret_key_absent": 0,
+      "representation": "key present, value null",
+      "metrics_crosscheck": {
+        "file": "notes/research/DS/dspa_withlist/metrics.json",
+        "conf_summary_n_cands": 6325
+      }
+    },
+    "3_dscl_llm_fails_ci": {
+      "status": "documented Monte Carlo difference, not a point-estimate conflict",
+      "contrast": "fails aware minus blind",
+      "model": "qwen3.5-9b",
+      "n": 120,
+      "point_estimate": 0.9583,
+      "point_estimates_identical": true,
+      "report": {
+        "file": "notes/research/DS/dscl_llm_depdag/report.md",
+        "text": "+0.958 [+0.242, +1.734]",
+        "upper_ci": 1.734
+      },
+      "metrics": {
+        "file": "notes/research/DS/dscl_llm_depdag/metrics.json",
+        "key": "models.qwen3.5-9b.contrasts.aware_vs_blind_fails",
+        "mean": 0.9583,
+        "ci95": [0.2417, 1.7335],
+        "p_flip": 0.0156
+      },
+      "secondary_diagnostics": {
+        "file": "notes/research/DS/dscl_llm_depdag/secondary_diagnostics.json",
+        "key": "fails_A_minus_B",
+        "mean": 0.9583,
+        "ci95": [0.2417, 1.725],
+        "p_flip": 0.0128
+      },
+      "final_report_note": "notes/research/DS/11_paperA_final_downstream_report.md line 115 names seed 20261220 and a 0.009 upper-bound gap"
+    },
+    "4_fullinfo_vs_belief_regret": {
+      "status": "confirmed",
+      "file": "notes/research/DS/ds_existing_data_metrics.json",
+      "fullinfo_regret_all_2973_states": {
+        "path": "net_cost_stage1b_7models.<model>.decisions_and_reversals.pv.matched_fpr10.fullinfo_regret_all_2973_states.works_vs_fails.net_fail_change_per_episode",
+        "n_states": 2973,
+        "n_games": 134,
+        "qwen3.5-9b": {
+          "estimate": 0.5746268656716418,
+          "ci95": [0.291044776119403, 0.8656716417910447]
+        },
+        "mistral-7b-v0.3": {
+          "estimate": 0.13432835820895522,
+          "ci95": [-0.007462686567164179, 0.27611940298507465]
+        }
+      },
+      "belief_regret_2948_states": {
+        "path": "net_cost_stage1b_7models.<model>.decisions_and_reversals.veto_gain.matched_fpr10.belief_regret_2948_states.net_regret_change_per_episode",
+        "n_states": 2948,
+        "n_games": 134,
+        "qwen3.5-9b": {
+          "estimate": 0.555423171641791,
+          "ci95": [0.31147957555970146, 0.8384748570895518]
+        },
+        "mistral-7b-v0.3": {
+          "estimate": 0.5498028507462687,
+          "ci95": [0.3640728063432836, 0.7392604639925373]
+        }
+      },
+      "belief_set_pv_fail_not_the_same_population": {
+        "path": "pv.matched_fpr10.belief_regret_2948_states.works_vs_fails.net_fail_change_per_episode",
+        "n_states": 2948,
+        "qwen3.5-9b": {
+          "estimate": 0.5447761194029851,
+          "ci95": [0.26119402985074625, 0.835820895522388]
+        },
+        "mistral-7b-v0.3": {
+          "estimate": 0.12686567164179105,
+          "ci95": [-0.014925373134328358, 0.26865671641791045]
+        }
+      }
+    },
+    "5_estimand_glossary": {
+      "status": "confirmed",
+      "fixed_trajectory_decision": {
+        "metrics_files": [
+          "notes/research/DS/dsq_depdag/metrics.json",
+          "notes/research/DS/dspa_withlist/metrics.json"
+        ],
+        "definition": "One logged state. The policy picks one candidate. Fail and regret are charged for that pick. The environment does not step."
+      },
+      "one_step_replay": {
+        "metrics_file": "notes/research/DS/dspa_withlist_cf/metrics.json",
+        "key": "1step",
+        "models": ["mistral-7b-v0.3", "qwen3.5-9b"],
+        "definition": "The logged withlist action is replaced by the counterfactual pick and only the immediate next outcome is scored. Not closed-loop execution."
+      },
+      "h5_continuation": {
+        "metrics_file": "notes/research/DS/dspa_withlist_cf/metrics.json",
+        "key": "h5",
+        "models": ["mistral-7b-v0.3", "qwen3.5-9b"],
+        "definition": "Unverified five-step continuation from the counterfactual action. Not a closed loop."
+      },
+      "closed_loop_topdown": {
+        "metrics_file": "notes/research/DS/dscl_depdag/metrics.json",
+        "definition": "The environment executes. Candidates come from topdown_chain and not from propose_candidates. Primary endpoint is steps, aware minus blind."
+      },
+      "closed_loop_llm_proposer": {
+        "metrics_file": "notes/research/DS/dscl_llm_depdag/metrics.json",
+        "definition": "The same execution loop with a frozen LLM proposer and a different candidate distribution. steps_used gate failed. Fail-plus-unnecessary arithmetic is not mediation."
+      }
+    },
+    "6_qualification_vs_endpoint_competence": {
+      "status": "confirmed",
+      "gates_not_merged": true,
+      "dsq_qual_file": "notes/research/DS/dsq_qual/qual_metrics.json",
+      "q1_q5": {
+        "depdag": {"passed_all_four": true, "Q1_craft": true},
+        "house_settled": {"passed_all_four": true},
+        "textcraft": {
+          "passed_all_four": true,
+          "is_multi_setup": false,
+          "n_mixed": 0,
+          "Q5_exp_true_because_not_multi": true
+        },
+        "nolist_valid_seen": {
+          "passed_all_four": false,
+          "Q1_Q4": true,
+          "Q5_exp": false,
+          "diagnosis": "low_mixed_exposure"
+        }
+      },
+      "dscl_dev_self_proposer_file": "notes/research/DS/dscl_dev_qual/metrics.json",
+      "block": "dev_llm",
+      "boolean_gate_in_dev_file": false,
+      "blind_lt_none_on_mean_steps": {
+        "qwen3.5-9b": {"n": 60, "none_steps": 13.85, "blind_steps": 13.5167, "passes": true, "blind_benefit": 0.3333, "ci95": [-1.75, 2.25]},
+        "mistral-7b-v0.3": {"n": 56, "none_steps": 22.0, "blind_steps": 21.8214, "passes": true, "blind_benefit": 0.1786, "ci95": [0.0179, 0.3929]},
+        "qwen3-8b": {"n": 58, "none_steps": 22.0172, "blind_steps": 22.0172, "passes": false, "blind_benefit": 0.0, "ci95": [0.0, 0.0]},
+        "gemma4-31b-it": {"passes": false, "reason": "no dev_llm record"}
+      }
+    },
+    "7_exploratory_selection": {
+      "status": "confirmed",
+      "selection_sentence": "notes/research/DS/11_paperA_final_downstream_report.md",
+      "also": "notes/research/DS/10_dscl_design.md",
+      "source_file": "notes/research/DS/dsq_depdag/metrics.json",
+      "source_key": "qwen3.5-9b.decisions.pv10.aware_minus_blind.delta_fail_per_ep",
+      "estimate": 0.50667,
+      "ci95": [0.33333, 0.68],
+      "n_games": 150,
+      "rounded_in_report": "+0.507 [+0.333, +0.680]",
+      "other_three_models": "Holm-Bonferroni secondary family"
+    },
+    "8_previously_inspected_populations": {
+      "status": "confirmed",
+      "pristine_prospective_confirmation": false,
+      "populations": [
+        "DepDAG qual (margin-to-tau rule)",
+        "DepDAG confirmatory even half",
+        "withlist transfer",
+        "house transfer (dsq_house_d1)",
+        "DS-CL aggregates (dscl_depdag)",
+        "DS-CL-LLM aggregates (dscl_llm_depdag)"
+      ],
+      "citations": [
+        "notes/research/DS/explanatory/CONTEXT.md",
+        "notes/research/DS/hx/review.md",
+        "notes/research/DS/11_paperA_final_downstream_report.md",
+        "notes/research/DS/10_dscl_design.md"
+      ]
+    }
+  }
+}

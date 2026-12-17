@@ -1,0 +1,585 @@
+{
+  "estimand": "fixed-trajectory splice: at each logged confirmatory state, replace a subset of aware log-odds with the blind log-odds and re-decide pv10 at the aware tau",
+  "fixed_trajectory_is_closed_loop": false,
+  "evidentiary_status": "diagnostic reanalysis of previously inspected games",
+  "deployable": false,
+  "no_new_threshold": true,
+  "no_classifier": true,
+  "arms_combined": false,
+  "limitation": "Closed-loop counterfactual replay of these splices is not identified from the archived traces, because scores are stored on the realized path only. A successor state after a different action was not scored.",
+  "aggregation": "per-game sum of state outcomes, then the mean over games, rounded to 5 decimals; the same aggregation as explain_decision",
+  "acceptance": "L > tau, each condition at its own development FPR 0.10 tau",
+  "tau_source": "explain_decision.policy_taus on DepDAG qual; not refit on confirmatory scores",
+  "population": {
+    "domain": "depdag",
+    "partition": "confirmatory",
+    "items": "data/ds_pa/depdag_v1.jsonl.gz",
+    "score_dirs": [
+      "qual_depdag",
+      "conf_depdag"
+    ],
+    "n_games": 150,
+    "n_states": 1031,
+    "n_candidates": 5155,
+    "game_ids_sha256": "1de3f552a32622e2e750bdc786e8b5b0cc6ee5abde50b9334dc612abf0398317",
+    "policy": "pv10",
+    "label": "diagnostic reanalysis of previously inspected games"
+  },
+  "gate": {
+    "passed": true,
+    "tolerance": 0.0001,
+    "mismatches": []
+  },
+  "gate_models": {
+    "mistral-7b-v0.3": {
+      "tau_blind": 5.53125,
+      "tau_aware": 5.640625,
+      "got": {
+        "blind_fail_per_ep": 2.28667,
+        "aware_fail_per_ep": 2.36667,
+        "blind_regret_per_ep": 3.72667,
+        "aware_regret_per_ep": 3.17333,
+        "delta_fail_per_ep": 0.08,
+        "delta_regret_per_ep": -0.55333
+      },
+      "published": {
+        "blind_fail_per_ep": 2.2867,
+        "blind_regret_per_ep": 3.7267,
+        "aware_fail_per_ep": 2.3667,
+        "aware_regret_per_ep": 3.1733,
+        "delta_fail_per_ep": 0.08,
+        "delta_regret_per_ep": -0.55333
+      },
+      "matched": true
+    },
+    "qwen3-8b": {
+      "tau_blind": 3.8125,
+      "tau_aware": -1.0,
+      "got": {
+        "blind_fail_per_ep": 1.71333,
+        "aware_fail_per_ep": 1.36667,
+        "blind_regret_per_ep": 2.99333,
+        "aware_regret_per_ep": 2.2,
+        "delta_fail_per_ep": -0.34667,
+        "delta_regret_per_ep": -0.79333
+      },
+      "published": {
+        "blind_fail_per_ep": 1.7133,
+        "blind_regret_per_ep": 2.9933,
+        "aware_fail_per_ep": 1.3667,
+        "aware_regret_per_ep": 2.2,
+        "delta_fail_per_ep": -0.34667,
+        "delta_regret_per_ep": -0.79333
+      },
+      "matched": true
+    },
+    "qwen3.5-9b": {
+      "tau_blind": 0.515625,
+      "tau_aware": 1.484375,
+      "got": {
+        "blind_fail_per_ep": 1.06667,
+        "aware_fail_per_ep": 1.57333,
+        "blind_regret_per_ep": 2.38,
+        "aware_regret_per_ep": 2.56,
+        "delta_fail_per_ep": 0.50667,
+        "delta_regret_per_ep": 0.18
+      },
+      "published": {
+        "blind_fail_per_ep": 1.0667,
+        "blind_regret_per_ep": 2.38,
+        "aware_fail_per_ep": 1.5733,
+        "aware_regret_per_ep": 2.56,
+        "delta_fail_per_ep": 0.50667,
+        "delta_regret_per_ep": 0.18
+      },
+      "matched": true
+    },
+    "gemma4-31b-it": {
+      "tau_blind": -18.53125,
+      "tau_aware": -19.640625,
+      "got": {
+        "blind_fail_per_ep": 0.81333,
+        "aware_fail_per_ep": 0.67333,
+        "blind_regret_per_ep": 2.04667,
+        "aware_regret_per_ep": 1.98,
+        "delta_fail_per_ep": -0.14,
+        "delta_regret_per_ep": -0.06667
+      },
+      "published": {
+        "blind_fail_per_ep": 0.8133,
+        "blind_regret_per_ep": 2.0467,
+        "aware_fail_per_ep": 0.6733,
+        "aware_regret_per_ep": 1.98,
+        "delta_fail_per_ep": -0.14,
+        "delta_regret_per_ep": -0.06667
+      },
+      "matched": true
+    }
+  },
+  "definitions": {
+    "suppressed_useful": "useful==1, L_blind>tau_blind, and not L_aware>tau_aware",
+    "suppressed_works_not_useful": "works==1, useful==0, L_blind>tau_blind, and not L_aware>tau_aware",
+    "inflated_fail": "works==0, L_aware>tau_aware, and not L_blind>tau_blind",
+    "sham": "count-matched inside each state, 20 draws, seed sequence [20261217, model_index, arm_index, draw]; the mask function does not read works or useful",
+    "redecision_tau": "aware tau"
+  },
+  "models": {
+    "mistral-7b-v0.3": {
+      "tau_blind": 5.53125,
+      "tau_aware": 5.640625,
+      "tau_refit_on_confirmatory": false,
+      "untouched": {
+        "blind_fail_per_ep": 2.28667,
+        "aware_fail_per_ep": 2.36667,
+        "blind_regret_per_ep": 3.72667,
+        "aware_regret_per_ep": 3.17333,
+        "delta_fail_per_ep": 0.08,
+        "delta_regret_per_ep": -0.55333
+      },
+      "arms": {
+        "suppressed_useful": {
+          "label": "diagnostic",
+          "deployable": false,
+          "n_candidates": 224,
+          "n_states": 223,
+          "fail_per_ep": 1.97333,
+          "regret_per_ep": 2.67333,
+          "delta_fail_per_ep_vs_aware": -0.39333,
+          "delta_regret_per_ep_vs_aware": -0.5,
+          "delta_fail_per_ep_vs_blind": -0.31333,
+          "delta_regret_per_ep_vs_blind": -1.05333,
+          "sham": {
+            "label": "diagnostic",
+            "deployable": false,
+            "seed": 20261217,
+            "seed_sequence": [
+              20261217,
+              0,
+              0,
+              "draw"
+            ],
+            "n_draws": 20,
+            "selection": "within each state, the same count as the arm, drawn by a generator that receives only that count, the state length, and the seed",
+            "mean": {
+              "fail_per_ep": 2.29333,
+              "regret_per_ep": 3.10233,
+              "delta_fail_per_ep_vs_aware": -0.07333,
+              "delta_regret_per_ep_vs_aware": -0.071,
+              "delta_fail_per_ep_vs_blind": 0.00667,
+              "delta_regret_per_ep_vs_blind": -0.62433
+            }
+          }
+        },
+        "suppressed_works_not_useful": {
+          "label": "diagnostic",
+          "deployable": false,
+          "n_candidates": 168,
+          "n_states": 167,
+          "fail_per_ep": 2.08667,
+          "regret_per_ep": 3.53333,
+          "delta_fail_per_ep_vs_aware": -0.28,
+          "delta_regret_per_ep_vs_aware": 0.36,
+          "delta_fail_per_ep_vs_blind": -0.2,
+          "delta_regret_per_ep_vs_blind": -0.19333,
+          "sham": {
+            "label": "diagnostic",
+            "deployable": false,
+            "seed": 20261217,
+            "seed_sequence": [
+              20261217,
+              0,
+              1,
+              "draw"
+            ],
+            "n_draws": 20,
+            "selection": "within each state, the same count as the arm, drawn by a generator that receives only that count, the state length, and the seed",
+            "mean": {
+              "fail_per_ep": 2.33467,
+              "regret_per_ep": 3.27167,
+              "delta_fail_per_ep_vs_aware": -0.032,
+              "delta_regret_per_ep_vs_aware": 0.09833,
+              "delta_fail_per_ep_vs_blind": 0.048,
+              "delta_regret_per_ep_vs_blind": -0.455
+            }
+          }
+        },
+        "inflated_fail": {
+          "label": "diagnostic",
+          "deployable": false,
+          "n_candidates": 117,
+          "n_states": 117,
+          "fail_per_ep": 2.08667,
+          "regret_per_ep": 2.97333,
+          "delta_fail_per_ep_vs_aware": -0.28,
+          "delta_regret_per_ep_vs_aware": -0.2,
+          "delta_fail_per_ep_vs_blind": -0.2,
+          "delta_regret_per_ep_vs_blind": -0.75333,
+          "sham": {
+            "label": "diagnostic",
+            "deployable": false,
+            "seed": 20261217,
+            "seed_sequence": [
+              20261217,
+              0,
+              2,
+              "draw"
+            ],
+            "n_draws": 20,
+            "selection": "within each state, the same count as the arm, drawn by a generator that receives only that count, the state length, and the seed",
+            "mean": {
+              "fail_per_ep": 2.29633,
+              "regret_per_ep": 3.121,
+              "delta_fail_per_ep_vs_aware": -0.07033,
+              "delta_regret_per_ep_vs_aware": -0.05233,
+              "delta_fail_per_ep_vs_blind": 0.00967,
+              "delta_regret_per_ep_vs_blind": -0.60567
+            }
+          }
+        }
+      }
+    },
+    "qwen3-8b": {
+      "tau_blind": 3.8125,
+      "tau_aware": -1.0,
+      "tau_refit_on_confirmatory": false,
+      "untouched": {
+        "blind_fail_per_ep": 1.71333,
+        "aware_fail_per_ep": 1.36667,
+        "blind_regret_per_ep": 2.99333,
+        "aware_regret_per_ep": 2.2,
+        "delta_fail_per_ep": -0.34667,
+        "delta_regret_per_ep": -0.79333
+      },
+      "arms": {
+        "suppressed_useful": {
+          "label": "diagnostic",
+          "deployable": false,
+          "n_candidates": 88,
+          "n_states": 85,
+          "fail_per_ep": 1.21333,
+          "regret_per_ep": 1.96,
+          "delta_fail_per_ep_vs_aware": -0.15333,
+          "delta_regret_per_ep_vs_aware": -0.24,
+          "delta_fail_per_ep_vs_blind": -0.5,
+          "delta_regret_per_ep_vs_blind": -1.03333,
+          "sham": {
+            "label": "diagnostic",
+            "deployable": false,
+            "seed": 20261217,
+            "seed_sequence": [
+              20261217,
+              1,
+              0,
+              "draw"
+            ],
+            "n_draws": 20,
+            "selection": "within each state, the same count as the arm, drawn by a generator that receives only that count, the state length, and the seed",
+            "mean": {
+              "fail_per_ep": 1.329,
+              "regret_per_ep": 2.15133,
+              "delta_fail_per_ep_vs_aware": -0.03767,
+              "delta_regret_per_ep_vs_aware": -0.04867,
+              "delta_fail_per_ep_vs_blind": -0.38433,
+              "delta_regret_per_ep_vs_blind": -0.842
+            }
+          }
+        },
+        "suppressed_works_not_useful": {
+          "label": "diagnostic",
+          "deployable": false,
+          "n_candidates": 117,
+          "n_states": 115,
+          "fail_per_ep": 1.2,
+          "regret_per_ep": 2.39333,
+          "delta_fail_per_ep_vs_aware": -0.16667,
+          "delta_regret_per_ep_vs_aware": 0.19333,
+          "delta_fail_per_ep_vs_blind": -0.51333,
+          "delta_regret_per_ep_vs_blind": -0.6,
+          "sham": {
+            "label": "diagnostic",
+            "deployable": false,
+            "seed": 20261217,
+            "seed_sequence": [
+              20261217,
+              1,
+              1,
+              "draw"
+            ],
+            "n_draws": 20,
+            "selection": "within each state, the same count as the arm, drawn by a generator that receives only that count, the state length, and the seed",
+            "mean": {
+              "fail_per_ep": 1.33067,
+              "regret_per_ep": 2.24367,
+              "delta_fail_per_ep_vs_aware": -0.036,
+              "delta_regret_per_ep_vs_aware": 0.04367,
+              "delta_fail_per_ep_vs_blind": -0.38267,
+              "delta_regret_per_ep_vs_blind": -0.74967
+            }
+          }
+        },
+        "inflated_fail": {
+          "label": "diagnostic",
+          "deployable": false,
+          "n_candidates": 102,
+          "n_states": 96,
+          "fail_per_ep": 1.19333,
+          "regret_per_ep": 2.05333,
+          "delta_fail_per_ep_vs_aware": -0.17333,
+          "delta_regret_per_ep_vs_aware": -0.14667,
+          "delta_fail_per_ep_vs_blind": -0.52,
+          "delta_regret_per_ep_vs_blind": -0.94,
+          "sham": {
+            "label": "diagnostic",
+            "deployable": false,
+            "seed": 20261217,
+            "seed_sequence": [
+              20261217,
+              1,
+              2,
+              "draw"
+            ],
+            "n_draws": 20,
+            "selection": "within each state, the same count as the arm, drawn by a generator that receives only that count, the state length, and the seed",
+            "mean": {
+              "fail_per_ep": 1.31933,
+              "regret_per_ep": 2.16333,
+              "delta_fail_per_ep_vs_aware": -0.04733,
+              "delta_regret_per_ep_vs_aware": -0.03667,
+              "delta_fail_per_ep_vs_blind": -0.394,
+              "delta_regret_per_ep_vs_blind": -0.83
+            }
+          }
+        }
+      }
+    },
+    "qwen3.5-9b": {
+      "tau_blind": 0.515625,
+      "tau_aware": 1.484375,
+      "tau_refit_on_confirmatory": false,
+      "untouched": {
+        "blind_fail_per_ep": 1.06667,
+        "aware_fail_per_ep": 1.57333,
+        "blind_regret_per_ep": 2.38,
+        "aware_regret_per_ep": 2.56,
+        "delta_fail_per_ep": 0.50667,
+        "delta_regret_per_ep": 0.18
+      },
+      "arms": {
+        "suppressed_useful": {
+          "label": "diagnostic",
+          "deployable": false,
+          "n_candidates": 338,
+          "n_states": 317,
+          "fail_per_ep": 1.53333,
+          "regret_per_ep": 2.49333,
+          "delta_fail_per_ep_vs_aware": -0.04,
+          "delta_regret_per_ep_vs_aware": -0.06667,
+          "delta_fail_per_ep_vs_blind": 0.46667,
+          "delta_regret_per_ep_vs_blind": 0.11333,
+          "sham": {
+            "label": "diagnostic",
+            "deployable": false,
+            "seed": 20261217,
+            "seed_sequence": [
+              20261217,
+              2,
+              0,
+              "draw"
+            ],
+            "n_draws": 20,
+            "selection": "within each state, the same count as the arm, drawn by a generator that receives only that count, the state length, and the seed",
+            "mean": {
+              "fail_per_ep": 1.58033,
+              "regret_per_ep": 2.54533,
+              "delta_fail_per_ep_vs_aware": 0.007,
+              "delta_regret_per_ep_vs_aware": -0.01467,
+              "delta_fail_per_ep_vs_blind": 0.51367,
+              "delta_regret_per_ep_vs_blind": 0.16533
+            }
+          }
+        },
+        "suppressed_works_not_useful": {
+          "label": "diagnostic",
+          "deployable": false,
+          "n_candidates": 396,
+          "n_states": 354,
+          "fail_per_ep": 1.56,
+          "regret_per_ep": 2.64,
+          "delta_fail_per_ep_vs_aware": -0.01333,
+          "delta_regret_per_ep_vs_aware": 0.08,
+          "delta_fail_per_ep_vs_blind": 0.49333,
+          "delta_regret_per_ep_vs_blind": 0.26,
+          "sham": {
+            "label": "diagnostic",
+            "deployable": false,
+            "seed": 20261217,
+            "seed_sequence": [
+              20261217,
+              2,
+              1,
+              "draw"
+            ],
+            "n_draws": 20,
+            "selection": "within each state, the same count as the arm, drawn by a generator that receives only that count, the state length, and the seed",
+            "mean": {
+              "fail_per_ep": 1.59967,
+              "regret_per_ep": 2.63267,
+              "delta_fail_per_ep_vs_aware": 0.02633,
+              "delta_regret_per_ep_vs_aware": 0.07267,
+              "delta_fail_per_ep_vs_blind": 0.533,
+              "delta_regret_per_ep_vs_blind": 0.25267
+            }
+          }
+        },
+        "inflated_fail": {
+          "label": "diagnostic",
+          "deployable": false,
+          "n_candidates": 138,
+          "n_states": 131,
+          "fail_per_ep": 1.29333,
+          "regret_per_ep": 2.32,
+          "delta_fail_per_ep_vs_aware": -0.28,
+          "delta_regret_per_ep_vs_aware": -0.24,
+          "delta_fail_per_ep_vs_blind": 0.22667,
+          "delta_regret_per_ep_vs_blind": -0.06,
+          "sham": {
+            "label": "diagnostic",
+            "deployable": false,
+            "seed": 20261217,
+            "seed_sequence": [
+              20261217,
+              2,
+              2,
+              "draw"
+            ],
+            "n_draws": 20,
+            "selection": "within each state, the same count as the arm, drawn by a generator that receives only that count, the state length, and the seed",
+            "mean": {
+              "fail_per_ep": 1.55467,
+              "regret_per_ep": 2.551,
+              "delta_fail_per_ep_vs_aware": -0.01867,
+              "delta_regret_per_ep_vs_aware": -0.009,
+              "delta_fail_per_ep_vs_blind": 0.488,
+              "delta_regret_per_ep_vs_blind": 0.171
+            }
+          }
+        }
+      }
+    },
+    "gemma4-31b-it": {
+      "tau_blind": -18.53125,
+      "tau_aware": -19.640625,
+      "tau_refit_on_confirmatory": false,
+      "untouched": {
+        "blind_fail_per_ep": 0.81333,
+        "aware_fail_per_ep": 0.67333,
+        "blind_regret_per_ep": 2.04667,
+        "aware_regret_per_ep": 1.98,
+        "delta_fail_per_ep": -0.14,
+        "delta_regret_per_ep": -0.06667
+      },
+      "arms": {
+        "suppressed_useful": {
+          "label": "diagnostic",
+          "deployable": false,
+          "n_candidates": 0,
+          "n_states": 0,
+          "fail_per_ep": 0.67333,
+          "regret_per_ep": 1.98,
+          "delta_fail_per_ep_vs_aware": 0.0,
+          "delta_regret_per_ep_vs_aware": 0.0,
+          "delta_fail_per_ep_vs_blind": -0.14,
+          "delta_regret_per_ep_vs_blind": -0.06667,
+          "sham": {
+            "label": "diagnostic",
+            "deployable": false,
+            "seed": 20261217,
+            "seed_sequence": [
+              20261217,
+              3,
+              0,
+              "draw"
+            ],
+            "n_draws": 20,
+            "selection": "within each state, the same count as the arm, drawn by a generator that receives only that count, the state length, and the seed",
+            "mean": {
+              "fail_per_ep": 0.67333,
+              "regret_per_ep": 1.98,
+              "delta_fail_per_ep_vs_aware": 0.0,
+              "delta_regret_per_ep_vs_aware": 0.0,
+              "delta_fail_per_ep_vs_blind": -0.14,
+              "delta_regret_per_ep_vs_blind": -0.06667
+            }
+          }
+        },
+        "suppressed_works_not_useful": {
+          "label": "diagnostic",
+          "deployable": false,
+          "n_candidates": 0,
+          "n_states": 0,
+          "fail_per_ep": 0.67333,
+          "regret_per_ep": 1.98,
+          "delta_fail_per_ep_vs_aware": 0.0,
+          "delta_regret_per_ep_vs_aware": 0.0,
+          "delta_fail_per_ep_vs_blind": -0.14,
+          "delta_regret_per_ep_vs_blind": -0.06667,
+          "sham": {
+            "label": "diagnostic",
+            "deployable": false,
+            "seed": 20261217,
+            "seed_sequence": [
+              20261217,
+              3,
+              1,
+              "draw"
+            ],
+            "n_draws": 20,
+            "selection": "within each state, the same count as the arm, drawn by a generator that receives only that count, the state length, and the seed",
+            "mean": {
+              "fail_per_ep": 0.67333,
+              "regret_per_ep": 1.98,
+              "delta_fail_per_ep_vs_aware": 0.0,
+              "delta_regret_per_ep_vs_aware": 0.0,
+              "delta_fail_per_ep_vs_blind": -0.14,
+              "delta_regret_per_ep_vs_blind": -0.06667
+            }
+          }
+        },
+        "inflated_fail": {
+          "label": "diagnostic",
+          "deployable": false,
+          "n_candidates": 62,
+          "n_states": 60,
+          "fail_per_ep": 0.62,
+          "regret_per_ep": 1.93333,
+          "delta_fail_per_ep_vs_aware": -0.05333,
+          "delta_regret_per_ep_vs_aware": -0.04667,
+          "delta_fail_per_ep_vs_blind": -0.19333,
+          "delta_regret_per_ep_vs_blind": -0.11333,
+          "sham": {
+            "label": "diagnostic",
+            "deployable": false,
+            "seed": 20261217,
+            "seed_sequence": [
+              20261217,
+              3,
+              2,
+              "draw"
+            ],
+            "n_draws": 20,
+            "selection": "within each state, the same count as the arm, drawn by a generator that receives only that count, the state length, and the seed",
+            "mean": {
+              "fail_per_ep": 0.66533,
+              "regret_per_ep": 1.97033,
+              "delta_fail_per_ep_vs_aware": -0.008,
+              "delta_regret_per_ep_vs_aware": -0.00967,
+              "delta_fail_per_ep_vs_blind": -0.148,
+              "delta_regret_per_ep_vs_blind": -0.07633
+            }
+          }
+        }
+      }
+    }
+  },
+  "status": "diagnostic"
+}
