@@ -1,6 +1,6 @@
-# DS-08: DS-R Confirmatory Results (Interim Wave 4 — 6/7 Models)
+# DS-08: DS-R Confirmatory Results (Final — 7/7 Models)
 
-**Status:** Interim wave (2026-12-17). **6 of 7** pre-registered models — all four shared-cache 7–8B anchors (`qwen3-8b`, `llama3.1-8b`, `mistral-7b-v0.3`, `olmo2-7b`), `qwen3.5-9b`, and `gemma4-31b-it` — are complete, archived, SHA-256 verified, and analysed with the frozen D2 pipeline (zero missing or non-finite keys). One model remains scoring and is not yet included: `qwen3.8-27b`.
+**Status:** Complete (2026-12-17). **All 7 of 7** pre-registered models — `qwen3-8b`, `llama3.1-8b`, `mistral-7b-v0.3`, `olmo2-7b`, `qwen3.5-9b`, `gemma4-31b-it`, and `qwen3.8-27b` — are complete, archived, SHA-256 verified, and analysed with the frozen D2 pipeline (zero missing or non-finite keys). **All 7/7 fail the frozen G1 competence gate (`R7 — not assessable (failed competence gate)`).**
 
 **Provenance, Frozen Contract & Engineering Deviations:**
 - Design & contract: `05_dsr_design.md`, `dsr_contract.md`, `06_claims_to_results.md`.
@@ -13,7 +13,7 @@
 
 ---
 
-## 1. Headline Verdict (6/7 Models)
+## 1. Headline Verdict (7/7 Models)
 
 | Model | G0 (Integrity) | G1 (`blind` vs `uniform`, dev) | G2 (`blind` vs `obj_agn` / AUROC, dev) | All Gates | Pre-registered Outcome (`06_claims_to_results.md`) |
 |---|---|---|---|---|---|
@@ -23,6 +23,7 @@
 | `olmo2-7b` | Pass (`0` missing / `205,879`) | **Fail** (exp `+1.0028 [+0.5026, +1.5269]`; real `+0.8034 [-0.0805, +1.6660]`) | **Fail** (vs `obj_agn` `-1.4230 [-2.0803, -0.7204]`; AUROC `0.5740`) | **Fail** | **R7 — `not assessable (failed competence gate)`** |
 | `qwen3.5-9b` (D2) | Pass (`0` missing / `205,879`) | **Fail** (exp `+1.1657 [+0.6868, +1.6444]`; real `+1.2634 [+0.3398, +2.1667]`) | **Fail** (vs `obj_agn` `-1.2600 [-1.8307, -0.5891]`; AUROC `0.5422`) | **Fail** | **R7 — `not assessable (failed competence gate)`** |
 | `gemma4-31b-it` (D2) | Pass (`0` missing / `205,879`) | **Fail** (exp `+1.2340 [+0.8536, +1.6500]`; real `+0.6145 [-0.3992, +1.6759]`) | **Fail** (vs `obj_agn` `-1.1917 [-1.6396, -0.7221]`; AUROC `0.6146`) | **Fail** | **R7 — `not assessable (failed competence gate)`** |
+| `qwen3.8-27b` (D2) | Pass (`0` missing / `205,879`) | **Fail** (exp `+0.9788 [+0.5839, +1.3793]`; real `+1.1546 [+0.3432, +1.9153]`) | **Fail** (vs `obj_agn` `-1.4470 [-1.9270, -0.8921]`; AUROC `0.5301`) | **Fail** | **R7 — `not assessable (failed competence gate)`** |
 
 *Frozen gate rules (never relaxed after scoring):* G1 requires `ci95_lo >= 1.00` action saved over `uniform` on **both** expected and realised cost on the 34-game `dev` split. G2 requires `obj_agnostic - blind` expected-cost `ci95_lo > 0` **or** `dev` `blind` AUROC `>= 0.65`.
 
@@ -139,6 +140,15 @@ Across all six models, adding the task line (`aware`) produces a **negative spil
 
 ---
 
-## 5. Remaining Model & Next Update
+## 5. Final Wave Summary (`7/7` Complete)
 
-One model remains: `qwen3.8-27b` (`2/5` shards complete, `3/5` running). Because all six completed models (including `gemma4-31b-it`) fell below the G1 competence gate (**R7**), `qwen3.8-27b` is the final candidate for qualifying for confirmatory DS-R decision assessment; it will be analysed under D2 once complete and SHA-256 verified.
+`qwen3.8-27b` (`5/5` shards, `2,136/2,136` states, `0` missing / `205,879` keys, uncached D1 scoring, SHA-256 verified) completed on 2026-12-17 and was analysed under frozen D2 (`notes/research/DS/dsr_analysis/qwen3.8-27b/`). Like the first six models, it fails the frozen G1 competence gate (`dev` exp saving `+0.9788 [+0.5839, +1.3793]`, real `+1.1546 [+0.3432, +1.9153]`; G2 vs `object_agnostic` `-1.4470 [-1.9270, -0.8921]`, `dev` AUROC `0.5301`) → **`R7 — not assessable (failed competence gate)`**.
+
+For transparency only (non-confirmatory, failed competence gate), `qwen3.8-27b` primary confirmatory contrasts (`aware` expected cost `4.0132` vs `blind` `4.4992`, `exist_neutral` `4.4879`, `swapped` `4.4545`, `object_agnostic` `2.9109`):
+- `C1_total_expected` (`aware − blind`): `-0.4860 [-0.6472, -0.3360]` (`p_holm = 0.004`)
+- `C2_inapp_expected` (`aware − exist_neutral`): `-0.4746 [-0.6577, -0.3010]` (`p_holm = 0.004`)
+- `C3_recal_expected` (`aware_recal − exist_neutral_recal`): `-0.5576 [-0.8044, -0.3225]` (`p_holm = 0.004`)
+- `C4_realised_inapp` (`aware − exist_neutral`, realised): `-0.5223 [-0.8490, -0.2061]` (`p_holm = 0.004`)
+- Prediction-level diagnostics: control spillover `-0.3510 [-0.4582, -0.2478]` nats (raw `-0.1431`), `swapped − blind` `-0.2081 [-0.2637, -0.1547]`, simple target conflation `-1.0538 [-1.4585, -0.8062]` (vs non-target `-0.4849`), exact-reference excess shift `-1.1379 [-1.4245, -0.8763]`.
+
+**Conclusion (DS-R closed, no gate relaxation):** All 7/7 pre-registered models fail G1 on held-out ALFWorld receptacle-search occupancy (`R7`). Total DS-R compute is finalized at `44.71 / 60.0` GPU-h. Downstream goal-dependence evaluation continues cleanly on Pathway A (`DS-PA`) and qualified verifier setups (`DS-Q`) without relaxing DS-R gates.
