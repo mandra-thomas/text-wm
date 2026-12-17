@@ -46,6 +46,26 @@ fi
 
 OUT="${DSCL_OUT:-${DSPA_BASE}/runs/dscl_depdag/${MODEL}}"
 mkdir -p "${OUT}"
+EXTRA=()
+if [[ -n "${DSCL_CONDS:-}" ]]; then
+  EXTRA+=(--conds "${DSCL_CONDS//+/,}")
+fi
+if [[ -n "${DSCL_PROPOSER:-}" ]]; then
+  EXTRA+=(--proposer "${DSCL_PROPOSER}")
+fi
+if [[ -n "${DSCL_PROPOSER_MODEL:-}" ]]; then
+  EXTRA+=(--proposer-model "${DSCL_PROPOSER_MODEL}")
+fi
+if [[ -n "${DSCL_PROPOSER_K:-}" ]]; then
+  EXTRA+=(--proposer-k "${DSCL_PROPOSER_K}")
+fi
+if [[ -n "${DSCL_PROPOSER_TEMP:-}" ]]; then
+  EXTRA+=(--proposer-temp "${DSCL_PROPOSER_TEMP}")
+fi
+if [[ -n "${DSCL_SHAM_RATE:-}" ]]; then
+  EXTRA+=(--sham-rate "${DSCL_SHAM_RATE}")
+fi
+
 set +e
 PYTHONPATH="${DSPA_CODE}" "${PY}" -m wf.research.ds_pa.closed_loop_depdag \
   --model "${MODEL}" \
@@ -55,7 +75,8 @@ PYTHONPATH="${DSPA_CODE}" "${PY}" -m wf.research.ds_pa.closed_loop_depdag \
   --shard "${DSCL_SHARD:-0/1}" \
   --stop-epoch "${STOP}" \
   --log-trace \
-  --out "${OUT}"
+  --out "${OUT}" \
+  "${EXTRA[@]}"
 rc=$?
 set -e
 echo "=== DSCL END $(date) rc=${rc} elapsed $(( $(date +%s) - START ))s ==="

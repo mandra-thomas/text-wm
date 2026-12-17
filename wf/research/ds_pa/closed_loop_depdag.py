@@ -15,12 +15,14 @@ import argparse
 import hashlib
 import json
 import math
+import random
 import time
 from pathlib import Path
 from typing import Any
 
 from wf.research.ds.models import DSRModel, ROSTER, round_grid
 from wf.research.ds_pa.dep_env import EnvState, EpisodeSpec, make_episode
+from wf.research.ds_pa.llm_proposer import FrozenLLMProposer
 
 BUDGETS: dict[int, int] = {2: 14, 3: 22, 4: 32}
 
@@ -38,6 +40,12 @@ CONDITIONS: list[str] = [
     "corr_inflation",
     "corr_suppression",
     "corr_both",
+]
+
+SHAM_CONDITIONS: list[str] = [
+    "corr_sham_rand",
+    "corr_sham_signflip",
+    "corr_sham_anti",
 ]
 
 
@@ -101,10 +109,16 @@ def run_episode_all_conditions(
     taus: dict[str, float],
     conds: list[str],
     log_trace: bool = False,
+    proposer: FrozenLLMProposer | None = None,
+    proposer_name: str = "topdown_chain",
+    proposer_model_name: str = "",
+    sham_rate: float = 0.15,
 ) -> list[dict[str, Any]]:
     budget = BUDGETS[spec.depth]
     init_st = EnvState(spec=spec, inv=list(spec.initial_inv))
     opt_steps = int(init_st.cost_to_go(spec.goal_item))
+    if proposer is not None:
+        proposer.clear_cache()
 
     # Exact per-episode deterministic memo cache keyed by (history_tuple, action, prompt_cond)
     memo: dict[tuple[tuple[tuple[str, str], ...], str, str], float] = {}
@@ -152,10 +166,28 @@ def run_episode_all_conditions(
         n_nonfinite = 0
         n_infl_corrected = 0
         n_supp_corrected = 0
+        n_sham_intervened = 0
+        n_decision_steps = 0
+        n_mixed_steps = 0
+        n_cands_tot = 0
+        n_premature_goal_proposed = 0
+        n_useful_prereq_proposed = 0
+        n_unnecessary_actions = 0
+        steps_to_first_prereq: int | None = None
+        n_errors_followed_by_ok = 0
+        n_parse_fallback = 0
+        prev_failed = False
+        rmap_keys = set(spec.recipe_map().keys()) - {spec.goal_item}
         trace: list[dict[str, Any]] = []
 
         while not st.done and st.step_idx < budget:
-            cands = topdown_chain_candidates(spec, st.history)
+            pmeta: dict[str, Any] = {}
+            if proposer is not None:
+                cands, pmeta = proposer.propose(spec, st.history)
+                if pmeta.get("parse_fallback"):
+                    n_parse_fallback += 1
+            else:
+                cands = topdown_chain_candidates(spec, st.history)
             if not cands:
                 break
             feas = [st.is_feasible(a) for a in cands]
@@ -169,6 +201,15 @@ def run_episode_all_conditions(
                     st2 = st.copy()
                     st2.step(a)
                     useful.append(st2.cost_to_go(spec.goal_item) < cur_ctg)
+
+            n_decision_steps += 1
+            n_cands_tot += len(cands)
+            if any(feas) and any(not ok for ok in feas):
+                n_mixed_steps += 1
+            if any(a == f"craft {spec.goal_item}" and not ok for a, ok in zip(cands, feas)):
+                n_premature_goal_proposed += 1
+            if any(u and a != f"craft {spec.goal_item}" for a, u in zip(cands, useful)):
+                n_useful_prereq_proposed += 1
 
             chosen_idx = 0
             fb_used = False
@@ -245,12 +286,70 @@ def run_episode_all_conditions(
                 else:
                     chosen_idx = pick
                 step_scores = {"La": la, "Lb": lb, "z": [round(z, 4) for z in zs], "acc": acc}
+            elif cond in SHAM_CONDITIONS:
+                la, qn1, qc1 = score_actions(st, cands, "aware")
+                lb, qn2, qc2 = score_actions(st, cands, "blind")
+                n_q_new += qn1 + qn2; n_q_cached += qc1 + qc2
+                n_nonfinite += sum(1 for v in la + lb if not math.isfinite(v))
+                ta, tb = taus["aware"], taus["blind"]
+                zs = []
+                for ci, (va, vb, ok) in enumerate(zip(la, lb, feas)):
+                    za = va - ta if math.isfinite(va) else -1e9
+                    zb = vb - tb if math.isfinite(vb) else -1e9
+                    z = za
+                    s_seed = int(hashlib.blake2b(f"{spec.game_id}|{cond}|{st.step_idx}|{ci}".encode(), digest_size=8).hexdigest(), 16)
+                    srng = random.Random(s_seed)
+                    if cond == "corr_sham_rand":
+                        # Untargeted reversion to blind at matched rate sham_rate
+                        if srng.random() < sham_rate:
+                            z = zb
+                            n_sham_intervened += 1
+                    elif cond == "corr_sham_signflip":
+                        # Magnitude-matched, frequency-matched, random-sign perturbation
+                        delta = abs(za - zb)
+                        if delta > 0.0 and srng.random() < sham_rate:
+                            z = za + (delta if srng.random() < 0.5 else -delta)
+                            n_sham_intervened += 1
+                    elif cond == "corr_sham_anti":
+                        # Anti-selective: revert to blind ONLY when aware was right and blind was wrong
+                        aware_ok = (ok and za > 0.0) or ((not ok) and za <= 0.0)
+                        blind_ok = (ok and zb > 0.0) or ((not ok) and zb <= 0.0)
+                        if aware_ok and not blind_ok:
+                            z = zb
+                            n_sham_intervened += 1
+                    zs.append(z)
+                acc = [z > 0.0 for z in zs]
+                for ok, u, a_flag in zip(feas, useful, acc):
+                    if ok:
+                        n_feas_tot += 1
+                        if a_flag: n_feas_acc += 1
+                        elif u: n_useful_rejected += 1
+                    else:
+                        n_infeas_tot += 1
+                        if a_flag: n_infeas_acc += 1
+                pick = next((i for i, a_flag in enumerate(acc) if a_flag), None)
+                if pick is None:
+                    chosen_idx = 0
+                    fb_used = True
+                    n_all_rejected_fb += 1
+                else:
+                    chosen_idx = pick
+                step_scores = {"La": la, "Lb": lb, "z": [round(z, 4) for z in zs], "acc": acc}
             else:
                 raise ValueError(f"Unknown condition: {cond!r}")
 
             act = cands[chosen_idx]
             ok_exec, obs = st.step(act)
-            if not ok_exec:
+            if ok_exec:
+                if prev_failed:
+                    n_errors_followed_by_ok += 1
+                prev_failed = False
+                if st.cost_to_go(spec.goal_item) >= cur_ctg:
+                    n_unnecessary_actions += 1
+                if steps_to_first_prereq is None and act.startswith("craft ") and act[6:] in rmap_keys:
+                    steps_to_first_prereq = int(st.step_idx)
+            else:
+                prev_failed = True
                 n_fails += 1
                 if act == f"craft {spec.goal_item}":
                     n_premature_goal += 1
@@ -271,7 +370,9 @@ def run_episode_all_conditions(
             "depth": spec.depth,
             "obs_mode": spec.obs_mode,
             "cond": cond,
-            "diagnostic": cond in ("oracle", "corr_inflation", "corr_suppression", "corr_both"),
+            "diagnostic": cond in ("oracle", "corr_inflation", "corr_suppression", "corr_both", *SHAM_CONDITIONS),
+            "proposer": proposer_name,
+            "proposer_model": proposer_model_name or None,
             "goal_item": spec.goal_item,
             "swap_item": spec.swap_item,
             "budget": budget,
@@ -290,6 +391,16 @@ def run_episode_all_conditions(
             "n_feas_tot": int(n_feas_tot),
             "n_infl_corrected": int(n_infl_corrected),
             "n_supp_corrected": int(n_supp_corrected),
+            "n_sham_intervened": int(n_sham_intervened),
+            "n_decision_steps": int(n_decision_steps),
+            "n_mixed_steps": int(n_mixed_steps),
+            "n_cands_tot": int(n_cands_tot),
+            "n_premature_goal_proposed": int(n_premature_goal_proposed),
+            "n_useful_prereq_proposed": int(n_useful_prereq_proposed),
+            "n_unnecessary_actions": int(n_unnecessary_actions),
+            "steps_to_first_prereq": steps_to_first_prereq,
+            "n_errors_followed_by_ok": int(n_errors_followed_by_ok),
+            "n_parse_fallback": int(n_parse_fallback),
             "n_q_new": int(n_q_new),
             "n_q_cached": int(n_q_cached),
             "n_nonfinite": int(n_nonfinite),
@@ -319,6 +430,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=20261218)
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--conds", default="", help="Optional comma-separated subset of conditions")
+    ap.add_argument("--proposer", default="topdown_chain", choices=("topdown_chain", "llm"))
+    ap.add_argument("--proposer-model", default="", help="Optional frozen proposer model (default: reuse --model)")
+    ap.add_argument("--proposer-k", type=int, default=8)
+    ap.add_argument("--proposer-temp", type=float, default=0.8)
+    ap.add_argument("--proposer-top-p", type=float, default=0.95)
+    ap.add_argument("--sham-rate", type=float, default=0.15)
     ap.add_argument("--out", required=True)
     ap.add_argument("--stop-epoch", type=float, default=0.0)
     ap.add_argument("--log-trace", action="store_true")
@@ -342,16 +459,18 @@ def main(argv: list[str] | None = None) -> int:
     all_specs = build_specs(args.n_per_cell, args.seed)
     my_specs = [s for k, s in enumerate(all_specs) if k % sh_n == sh_i]
 
-    done_gids: set[str] = set()
+    conds_key = ",".join(sorted(conds))
+    done_keys: set[tuple[str, str]] = set()
     for df in sorted(out_dir.glob("done_shard*.jsonl")):
         for ln in df.read_text(encoding="utf-8").splitlines():
             if ln.strip():
                 try:
-                    done_gids.add(str(json.loads(ln)["game_id"]))
+                    rec = json.loads(ln)
+                    done_keys.add((str(rec["game_id"]), str(rec.get("conds_key", conds_key))))
                 except Exception:
                     pass
 
-    rem = [s for s in my_specs if s.game_id not in done_gids]
+    rem = [s for s in my_specs if (s.game_id, conds_key) not in done_keys]
     print(f"[dscl] model={args.model} shard={sh_i}/{sh_n} total={len(my_specs)} done={len(my_specs)-len(rem)} rem={len(rem)} conds={len(conds)} taus={taus}", flush=True)
     if not rem:
         (out_dir / f"COMPLETE_shard{sh_i:02d}").write_text(f"{args.model} {sh_i}/{sh_n} {len(my_specs)}\n", encoding="utf-8")
@@ -387,9 +506,31 @@ def main(argv: list[str] | None = None) -> int:
         wm.use_prefix_cache = False
     print(f"[dscl] loaded {args.model} in {time.monotonic()-t0:.1f}s | G0 ok | cands={g0.get('candidate_text')} prefix_cache=False", flush=True)
 
+    proposer_obj: FrozenLLMProposer | None = None
+    prop_model_name = args.proposer_model or args.model
+    if args.proposer == "llm":
+        if prop_model_name == args.model:
+            p_wm = wm
+        else:
+            p_wm = DSRModel(prop_model_name, mock=bool(args.mock))
+            p_wm.load()
+            print(f"[dscl] loaded separate frozen proposer {prop_model_name}", flush=True)
+        proposer_obj = FrozenLLMProposer(
+            p_wm,
+            k=args.proposer_k,
+            temperature=args.proposer_temp,
+            top_p=args.proposer_top_p,
+        )
+
     meta = {
         "model": args.model,
         "spec": ROSTER[args.model].record(),
+        "proposer": args.proposer,
+        "proposer_model": prop_model_name if args.proposer == "llm" else None,
+        "proposer_k": args.proposer_k if args.proposer == "llm" else None,
+        "proposer_temp": args.proposer_temp if args.proposer == "llm" else None,
+        "proposer_top_p": args.proposer_top_p if args.proposer == "llm" else None,
+        "sham_rate": args.sham_rate,
         "calib_path": args.calib,
         "calib_sha256": hashlib.sha256(Path(args.calib).read_bytes()).hexdigest(),
         "taus": taus,
@@ -411,7 +552,17 @@ def main(argv: list[str] | None = None) -> int:
         if args.stop_epoch > 0 and time.time() >= args.stop_epoch:
             rc = 3
             break
-        rows = run_episode_all_conditions(sp, wm, taus, conds, log_trace=args.log_trace)
+        rows = run_episode_all_conditions(
+            sp,
+            wm,
+            taus,
+            conds,
+            log_trace=args.log_trace,
+            proposer=proposer_obj,
+            proposer_name=args.proposer,
+            proposer_model_name=prop_model_name if args.proposer == "llm" else "",
+            sham_rate=args.sham_rate,
+        )
         tot_q_new += sum(r["n_q_new"] for r in rows)
         tot_q_cached += sum(r["n_q_cached"] for r in rows)
         with open(res_f, "a", encoding="utf-8") as fh:
@@ -419,7 +570,7 @@ def main(argv: list[str] | None = None) -> int:
                 fh.write(json.dumps(r, ensure_ascii=False) + "\n")
             fh.flush()
         with open(done_f, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps({"game_id": sp.game_id, "ts": time.time()}) + "\n")
+            fh.write(json.dumps({"game_id": sp.game_id, "conds_key": conds_key, "ts": time.time()}) + "\n")
             fh.flush()
         if idx % 5 == 0 or idx == len(rem):
             el = max(1e-3, time.monotonic() - t_run)
