@@ -6,6 +6,7 @@ Changes made on `fix/audit-bugs` after the filing marker. No preregistered thres
 
 - **When.** After the design-frozen smoke on four shared-cache anchors (`research-DSR-design-frozen-2026-12-17`, jobs 7802173–7802176) and **before any confirmatory / `all` partition scores**. Smoke G0 passed (Yes/No tokens; float32 head); prefix caching auto-disabled on every model because `DynamicCache.crop(plen)` used a positive absolute length, which transformers 5.23.0 rejects (`use a negative integer to remove that number of tokens`).
 - **What changes.** Engineering only: `wf/research/ds/models.py` restores the shared prefix with `crop(-len(suffix))`. No prompt, population, gate, margin, split, or analysis change. Smoke scores under uncached mode remain valid engineering evidence (~23–28 scores/s).
+- **Follow-up (same day, before confirmatory scores).** D1 re-smoke (`7802225`) no longer raises on `crop`, but G0 still disables caching: `max_abs_diff ≈ 0.58` nats ≫ `0.02`. MVE therefore runs **uncached** under the frozen G0 rule (auto-disable; never relaxed). Main jobs for the four shared-cache anchors were submitted from this tag.
 - **Tag.** `research-DSR-deviation-2026-12-17-D1`. Main MVE scoring runs from this tag.
 
 ## Decided 2026-11-24: optional real-world-model check
