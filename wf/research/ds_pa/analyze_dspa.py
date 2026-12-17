@@ -289,11 +289,10 @@ def analyse_model(
             "fallback_to_blind": False,
         }
 
-    # Resolve fallbacks cleanly
+    # Never silently fall back to blind's threshold for another arm (D1 review fix)
     for cond in conds:
-        if calib[cond].get("fallback_to_blind") and not calib["blind"].get("fallback_to_blind"):
-            for k in ("tau_fpr10", "tau_fpr20", "platt", "pava_knots"):
-                calib[cond][k] = calib["blind"][k]
+        if calib[cond].get("fallback_to_blind"):
+            calib[cond]["calib_missing"] = True
 
     # Confirmatory coverage
     fin_b = np.isfinite(C["L"]["blind"])
@@ -352,6 +351,8 @@ def analyse_model(
             Lc = C["L"][cond]
             fm = fin_b & np.isfinite(Lc)
             if fm.sum() == 0:
+                continue
+            if mode in ("fpr10", "fpr20", "platt", "pava") and calib[cond].get("calib_missing"):
                 continue
             if mode == "raw":
                 acc = Lc > 0.0
@@ -454,6 +455,8 @@ def analyse_model(
             "blind_regret_per_ep": round(float(per_game_sum(rb).mean()), 4),
         }
         for cond in ("aware", "swapped", "neutral"):
+            if pol in ("pv10", "pv20", "vg10") and calib[cond].get("calib_missing"):
+                continue
             if np.isfinite(C["L"][cond]).sum() < 0.5 * len(C["y"]):
                 continue
             pc = choose_all(cond, pol)

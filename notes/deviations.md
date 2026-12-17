@@ -854,3 +854,5 @@ Recorded and tagged (`posttraining-deviation-dpt3-2026-11-27`) before any seven-
 - **Unchanged.** The gate, its 0.70 threshold, every decision rule and the analysis code.
 
 **D-PT3 outcome (2026-11-27).** With seven examples the Llama-3.1-8B base still fails the gate: AUC 0.59 on the full score and 0.62 on the first token, against the 0.70 threshold (job 7369775, gate read in CPU job 7372556). The Llama lineage is recorded as not interpretable in the shared plain format, and the study stops there. About 0.42 GPU-hours were used.
+
+- **2026-12-17 — `DS-PA D1` (`research-DSPA-deviation-2026-12-17-D1`):** Pre-confirmatory fixes from adversarial review prior to any confirmatory scores: symmetric `house_qual_v1` lock rates, `--conds`-aware resume + per-state leakage check in `ds_pa/score.py`, full-prefix replay gating & `FORMAT_ERROR_ACTION` in `ds_pa/cf_replay.py`, uniform CPU replay labeler `ds_pa/label_withlist.py`, disabled silent `tau` fallback in `analyze_dspa.py`, verbatim Q3 `or` clause in `analyze_qual.py`, and explicit scene-overlap disclosure (`notes/research/DS/09_dspa_dsq_design.md` §8).

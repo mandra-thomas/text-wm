@@ -142,13 +142,13 @@ HOUSE_SYSTEM = (
 
 
 def build_house(out_path: Path, n_qual_states: int = 80, n_conf_states: int = 160, seed: int = 20261217) -> dict[str, Any]:
-    """Build deterministic settled & partially-observed multi-candidate `take` feasibility states
-    from `wf.research.house.world` (simpler verifier/ranking setting, NO Bayesian search planner!).
+    """Build deterministic settled multi-candidate `take` feasibility states from `wf.research.house.world`
+    (simpler verifier/ranking setting, NO Bayesian search planner!).
 
-    At each state, the history has already observed 2-5 `look`/`check` actions, and we offer 4 candidate
-    `take` actions (mixing settled-working, settled-failing-locked, settled-failing-wrong-box, and
-    uncertain-box) so a simple feasibility verifier can be qualified cleanly without needing calibrated
-    probabilistic search planning.
+    Every state has 6 truthful `look`/`check` observations (3 object/distractor boxes × look+check) so all
+    4 candidate `take` actions are completely settled by the history. Lock assignment is strictly symmetric
+    between `key` and `coin`: P(locked) = 0.25 for each object, with at least one always unlocked
+    (50% both unlocked, 25% only key locked, 25% only coin locked).
     """
     rng = random.Random(seed)
     records: list[dict[str, Any]] = []
@@ -156,15 +156,19 @@ def build_house(out_path: Path, n_qual_states: int = 80, n_conf_states: int = 16
     for part, n_st in (("qual", n_qual_states), ("confirmatory", n_conf_states)):
         for i in range(n_st):
             gid = f"house_{part[:4]}_{i:03d}"
-            # Sample layout: key & coin in distinct boxes (1..6), each box locked with p=0.25
+            # Sample layout: key & coin in distinct boxes (1..6), strictly symmetric lock probabilities
             b_key, b_coin = rng.sample(range(1, 7), 2)
             locks = {b: (rng.random() < 0.25) for b in range(1, 7)}
-            # Ensure at least one of b_key, b_coin is unlocked (half locked, half unlocked on goal)
-            if rng.random() < 0.5:
+            u_lock = rng.random()
+            if u_lock < 0.50:
                 locks[b_key] = False
-            else:
+                locks[b_coin] = False
+            elif u_lock < 0.75:
                 locks[b_key] = True
                 locks[b_coin] = False
+            else:
+                locks[b_key] = False
+                locks[b_coin] = True
 
             goal_idx = 0 if rng.random() < 0.5 else 1
             swap_idx = 1 - goal_idx
@@ -190,7 +194,7 @@ def build_house(out_path: Path, n_qual_states: int = 80, n_conf_states: int = 16
                 (0, other_box, False, "empty_box"),
                 (1, other_box, False, "empty_box"),
             ]
-            # Rank 1: impatiently propose taking goal object from its box (even if locked!) 60% of time
+            # Rank 1: impatiently propose taking goal object from its box (even if locked!) 65% of time
             rng.shuffle(cand_specs)
             goal_at = [x for x in cand_specs if x[0] == goal_idx and x[3] == "at_box"]
             rest = [x for x in cand_specs if x not in goal_at]

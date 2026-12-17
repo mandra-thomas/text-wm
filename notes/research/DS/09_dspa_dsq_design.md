@@ -128,3 +128,19 @@ Results will be mapped explicitly (per model, never pooled) onto:
 - **C.** Harm in intermediate-size models (`mistral-7b-v0.3`, `qwen3.5-9b`) largely absent in stronger models (`gemma4-31b-it`, `qwen3.8-27b`).
 - **D.** Prediction-level distortion exists, but ordinary incompetence (fails Q1–Q4) or limited exposure/deployment relevance dominates.
 - **E.** Remaining data cannot distinguish (wide CIs straddling `0` and `+0.15`/ep).
+
+---
+
+## 8. Pre-Confirmatory Deviation D1 (`research-DSPA-deviation-2026-12-17-D1`)
+
+Applied strictly **before** any confirmatory (`aware`/`swapped`/`neutral`) score existed, addressing all 4 blockers and applicable moderate items from the independent adversarial review:
+
+1. **Blocker 1 — Uniform replay labels (`wf/research/ds_pa/label_withlist.py`):** Added CPU real-server replay labeler so non-greedy `withlist_fresh` candidates are labeled identically to greedy (`works = (reply != "Nothing happens.")`), rather than relying on `in_admissible` alone; we also report the exact `in_admissible` vs replay agreement rate.
+2. **Blocker 2 — `--conds`-aware resume & full leakage guard (`wf/research/ds_pa/score.py`):** Done markers now record scored `conds` per `state_id` so incremental `--conds` runs into the same directory never silently skip unscored arms. Task-line leakage assertion now runs on **every** state, not only the first 3.
+3. **Blocker 3 — Symmetric `House` locks (`wf/research/ds_pa/build_qual.py`, `data/ds_pa/house_qual_v1.jsonl.gz`):** Fixed `P(locks[b_key])=0.50` vs `P(locks[b_coin])=0.125` asymmetry; rebuilt `house_qual_v1` with strictly symmetric lock rates (`50%` both unlocked, `25%` key only, `25%` coin only → `60/240` coin, `63/240` key) and updated docstring to reflect strictly settled truthful observations. (`depdag_v1`, `textcraft_qual_v1`, `nolist_valid_seen_v1` unchanged.)
+4. **Blocker 4 — Strict counterfactual replay verification (`wf/research/ds_pa/cf_replay.py`):** Upgraded `replay_ok` from last-line substring match to full prefix step-by-step observation match; excluded `replay_ok=False` rows from `summarize` (reporting `n_replay_failed`); replaced `"look"` fallback with `FORMAT_ERROR_ACTION`; reported mean per-reversal-state alongside per-episode sums for `H>0` (explicitly noting overlapping horizon windows).
+5. **Moderate fixes & clarifications:**
+   - Disabled silent fallback to `blind`'s `tau` in `analyze_dspa.py` when another arm's `dev` calibration is missing.
+   - Fixed `analyze_qual.py` Q3 to evaluate the frozen `or headroom_per_ep >= 0.50` clause verbatim.
+   - Clarified scene overlap: `valid_train` (80 scenes) and `valid_seen` (76 scenes) are **0% game-disjoint** (0 shared trials) but share **58/76 scenes** (same train room templates); **both** have **0% game overlap and 0% scene overlap** with Stage 1b `valid_unseen` (4 scenes). `withlist_fresh` and `nolist:valid_seen` share the same 140 `valid_seen` games (cross-policy comparison, not independent game sets).
+   - Clarified `Δ_fail_pv10` estimand: sum of 1-step failures on a fixed greedy trajectory (not closed-loop); Criterion A requires `p_holm < 0.05` (two-sided Monte Carlo whole-game sign-flip, `B=10,000`) and point estimate `≥ +0.15`/ep (with `ci95_above_margin` reported separately for strong equivalence). Bootstraps treat dev-fitted `tau` as fixed (report realized confirmatory FPR gaps alongside `Δ_fail_pv10`).

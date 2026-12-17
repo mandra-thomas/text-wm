@@ -243,12 +243,29 @@ def main(argv: list[str] | None = None) -> int:
     # Repair own files and gather completed state_ids across all shards in out_dir
     _repair_jsonl(done_path)
     _repair_jsonl(scores_path)
-    done_ids: set[str] = set()
+    done_conds_by_sid: dict[str, set[str]] = {}
     for df in sorted(out_dir.glob(f"done_{tag}_shard*.jsonl")):
         for r in _read_jsonl(df):
-            done_ids.add(str(r["state_id"]))
+            sid_k = str(r["state_id"])
+            rc = r.get("conds")
+            if isinstance(rc, list):
+                done_conds_by_sid.setdefault(sid_k, set()).update(str(x) for x in rc)
+            else:
+                # Legacy done marker without conds list: assume all conds only when no --conds filter
+                if allowed_conds is None:
+                    done_conds_by_sid.setdefault(sid_k, set()).add("__ALL__")
 
-    remaining = [s for s in states if str(s.get("state_id") or s["sid"]) not in done_ids]
+    def _is_done(s: dict[str, Any]) -> bool:
+        sid_k = str(s.get("state_id") or s["sid"])
+        have = done_conds_by_sid.get(sid_k)
+        if not have:
+            return False
+        if "__ALL__" in have:
+            return True
+        need = allowed_conds if allowed_conds is not None else {"blind", "aware", "swapped", "neutral"}
+        return need.issubset(have)
+
+    remaining = [s for s in states if not _is_done(s)]
     print(f"[ds_pa.score] model={tag} partition={args.partition} conds={args.conds or 'all'} "
           f"shard={shard_i}/{shard_n} total_states={len(states)} already_done={len(states)-len(remaining)} "
           f"remaining={len(remaining)} prefix_cache={args.allow_prefix_cache}", flush=True)
@@ -329,6 +346,15 @@ def main(argv: list[str] | None = None) -> int:
             break
         sid = str(s.get("state_id") or s["sid"])
         qs = expand_state_queries(s, allowed_conds=allowed_conds, prompt_tag=args.prompt_tag)
+        # Skip queries whose cond is already marked done for this state_id
+        have_c = done_conds_by_sid.get(sid, set())
+        if have_c and "__ALL__" not in have_c:
+            qs = [q for q in qs if q["cond"] not in have_c]
+        tl = s.get("task_line")
+        if tl:
+            for q in qs:
+                if q["cond"] in ("blind", "neutral", "exist_neutral") and tl in q["messages"][-1]["content"]:
+                    raise SystemExit(f"LEAKAGE: task_line in {q['cond']} query at {q['key']}")
         rows_out: list[dict[str, Any]] = []
         if qs:
             # Group by cond for clean structure (and optional prefix cache if ever enabled)
@@ -360,7 +386,8 @@ def main(argv: list[str] | None = None) -> int:
                     rows_out.append(row)
             score_s += time.monotonic() - ts0
             _append_jsonl(scores_path, rows_out)
-        _append_jsonl(done_path, [{"state_id": sid, "n_queries": len(rows_out), "time": int(time.time())}])
+        scored_conds = sorted(allowed_conds) if allowed_conds is not None else sorted({q["cond"] for q in qs} | {"blind", "aware", "swapped", "neutral"})
+        _append_jsonl(done_path, [{"state_id": sid, "conds": scored_conds, "n_queries": len(rows_out), "time": int(time.time())}])
         n_states_scored += 1
         n_queries_scored += len(rows_out)
 

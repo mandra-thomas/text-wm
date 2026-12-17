@@ -177,9 +177,10 @@ def _eval_subset(
     blind_gain = r_none - best_pol_fail
 
     is_multi_setup = (n_multi / max(n_states, 1)) >= 0.15
+    headroom_per_ep = headroom * (n_states / max(n_games, 1))
     q1 = auc >= 0.65
     q2 = tpr20 >= 0.30
-    q3 = (not is_multi_setup) or (headroom >= 0.05)
+    q3 = (not is_multi_setup) or (headroom >= 0.05) or (headroom_per_ep >= 0.50)
     ws_auc_mean = float(np.mean(ws_aucs)) if ws_aucs else None
     q4 = (not is_multi_setup) or (blind_gain >= 0.01) or (blind_gain >= 0.0 and (ws_auc_mean or 0.0) >= 0.60)
     q5_exp = (not is_multi_setup) or ((n_mixed / max(n_states, 1)) >= 0.05)
@@ -232,6 +233,7 @@ def _eval_subset(
             "argmax": round(r_argmax, 4),
         },
         "oracle_headroom": round(headroom, 4),
+        "oracle_headroom_per_ep": round(headroom_per_ep, 4),
         "best_blind_policy": best_pol_name,
         "blind_gain_vs_none": round(blind_gain, 4),
         "gates": {"Q1": q1, "Q2": q2, "Q3": q3, "Q4": q4, "Q5_exp": q5_exp},

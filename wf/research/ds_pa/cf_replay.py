@@ -36,6 +36,7 @@ from typing import Any
 
 import numpy as np
 
+from wf.agent.react import FORMAT_ERROR_ACTION
 from wf.decisionsim_agent import GREEDY, MAX_TOKENS, AgentSampler, progress_event
 from wf.env.server import AlfworldClient
 from wf.research.ds_pa.analyze_dspa import boot_and_flip
@@ -58,18 +59,39 @@ def _new_objects(obs: str, already: set[str]) -> int:
     return len(found - already)
 
 
-def _replay_to_state(env: AlfworldClient, game_id: str, split: str, prefix: list[str], expected_obs_tail: str | None = None):
+def _parse_history_pairs(history_text: str) -> list[tuple[str, str]]:
+    """Extract [(action, obs), ...] from `history_text`."""
+    pairs: list[tuple[str, str]] = []
+    lines = history_text.splitlines()
+    i = 0
+    while i < len(lines):
+        if lines[i].startswith("> "):
+            act = lines[i][2:]
+            i += 1
+            obs_l = []
+            while i < len(lines) and not lines[i].startswith("> "):
+                obs_l.append(lines[i])
+                i += 1
+            pairs.append((act, " ".join(x.strip() for x in obs_l if x.strip())))
+        else:
+            i += 1
+    return pairs
+
+
+def _replay_to_state(env: AlfworldClient, game_id: str, split: str, prefix: list[str], expected_history_text: str | None = None):
     st = env.reset(game_id, split)
     react_hist: list[dict[str, str]] = []
-    for act in prefix:
+    exp_pairs = _parse_history_pairs(expected_history_text) if expected_history_text else []
+    replay_ok = (len(exp_pairs) == len(prefix)) if expected_history_text is not None else True
+    for idx, act in enumerate(prefix):
         nst = env.step(st, act)
         react_hist.append({"observation": st.observation, "action": act})
+        if replay_ok and idx < len(exp_pairs):
+            got = " ".join(nst.observation.split())
+            exp = " ".join(exp_pairs[idx][1].split())
+            if got != exp:
+                replay_ok = False
         st = nst
-    replay_ok = True
-    if expected_obs_tail is not None:
-        got = st.observation.strip()
-        exp = expected_obs_tail.strip()
-        replay_ok = (got == exp) or (exp in got) or (got in exp)
     return st, react_hist, replay_ok
 
 
@@ -136,7 +158,7 @@ def run_branch_server(
             admissible=cur.admissible,
         )
         resp = sampler.sample(msgs, 1, GREEDY, MAX_TOKENS, 20261217 + h)[0]
-        act_h = parse_react_action(resp["text"]) or "look"
+        act_h = parse_react_action(resp["text"]) or FORMAT_ERROR_ACTION
         nxt = env.step(cur, act_h)
         obsh = nxt.observation.strip()
         steps += 1
@@ -166,11 +188,14 @@ def run_branch_server(
 
 
 def summarize(rows: list[dict[str, Any]], all_games: list[str], out_dir: Path, label: str) -> dict[str, Any]:
-    """Compute population-level per-episode counterfactual contrasts retaining exact 0 on all agreements."""
+    """Compute population-level per-episode counterfactual contrasts retaining exact 0 on all agreements.
+    Strictly excludes `replay_ok=False` rows and reports `n_replay_failed`."""
     g2i = {g: i for i, g in enumerate(sorted(set(all_games)))}
     n_g = len(g2i)
     n_rev = len(rows)
-    n_replay_ok = sum(1 for r in rows if r["blind"]["replay_ok"] and r["aware"]["replay_ok"])
+    ok_rows = [r for r in rows if r["blind"]["replay_ok"] and r["aware"]["replay_ok"]]
+    n_replay_ok = len(ok_rows)
+    n_replay_failed = n_rev - n_replay_ok
 
     metrics_keys = [
         ("delta_fail1_per_ep", lambda r: float(r["aware"]["fail1"]) - float(r["blind"]["fail1"])),
@@ -178,12 +203,12 @@ def summarize(rows: list[dict[str, Any]], all_games: list[str], out_dir: Path, l
         ("delta_info1_per_ep", lambda r: float(r["aware"]["info1"]) - float(r["blind"]["info1"])),
         ("delta_won1_per_ep", lambda r: float(r["aware"]["won1"]) - float(r["blind"]["won1"])),
     ]
-    if rows and "fails_total" in rows[0]["aware"]:
+    if ok_rows and "fails_total" in ok_rows[0]["aware"]:
         metrics_keys += [
-            ("delta_fails_H_per_ep", lambda r: float(r["aware"]["fails_total"]) - float(r["blind"]["fails_total"])),
-            ("delta_progress_H_per_ep", lambda r: float(r["aware"]["progress_total"]) - float(r["blind"]["progress_total"])),
-            ("delta_info_H_per_ep", lambda r: float(r["aware"]["info_total"]) - float(r["blind"]["info_total"])),
-            ("delta_won_H_per_ep", lambda r: float(r["aware"]["won_H"]) - float(r["blind"]["won_H"])),
+            ("delta_fails_H_sum_per_ep_note_overlap", lambda r: float(r["aware"]["fails_total"]) - float(r["blind"]["fails_total"])),
+            ("delta_progress_H_sum_per_ep_note_overlap", lambda r: float(r["aware"]["progress_total"]) - float(r["blind"]["progress_total"])),
+            ("delta_info_H_sum_per_ep_note_overlap", lambda r: float(r["aware"]["info_total"]) - float(r["blind"]["info_total"])),
+            ("delta_won_H_sum_per_ep_note_overlap", lambda r: float(r["aware"]["won_H"]) - float(r["blind"]["won_H"])),
         ]
 
     res: dict[str, Any] = {
@@ -191,15 +216,21 @@ def summarize(rows: list[dict[str, Any]], all_games: list[str], out_dir: Path, l
         "n_games_total": n_g,
         "n_reversals_evaluated": n_rev,
         "n_replay_ok": n_replay_ok,
+        "n_replay_failed": n_replay_failed,
         "replay_ok_rate": round(n_replay_ok / max(n_rev, 1), 4),
         "contrasts_aware_minus_blind": {},
+        "per_reversal_mean_aware_minus_blind": {},
     }
     for name, fn in metrics_keys:
         vec = np.zeros(n_g, dtype=float)
-        for r in rows:
+        rev_vals = []
+        for r in ok_rows:
+            v = fn(r)
+            rev_vals.append(v)
             if r["game_id"] in g2i:
-                vec[g2i[r["game_id"]]] += fn(r)
+                vec[g2i[r["game_id"]]] += v
         res["contrasts_aware_minus_blind"][name] = boot_and_flip(vec)
+        res["per_reversal_mean_aware_minus_blind"][name] = round(float(np.mean(rev_vals)), 4) if rev_vals else None
 
     (out_dir / f"cf_summary_{label}.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
     return res
@@ -276,9 +307,9 @@ def main() -> int:
             exp_tail = hist_lines[-1] if hist_lines else None
 
             b_res = run_branch_server(env, st_rec["game_id"], st_rec["split"], prefix, rev["a_blind"],
-                                      st_rec["task_line"], st_rec["history_text"], exp_tail, sampler, h)
+                                      st_rec["task_line"], st_rec["history_text"], st_rec["history_text"], sampler, h)
             a_res = run_branch_server(env, st_rec["game_id"], st_rec["split"], prefix, rev["a_aware"],
-                                      st_rec["task_line"], st_rec["history_text"], exp_tail, sampler, h)
+                                      st_rec["task_line"], st_rec["history_text"], st_rec["history_text"], sampler, h)
             row = {
                 "state_id": rev["state_id"],
                 "game_id": st_rec["game_id"],
