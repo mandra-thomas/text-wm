@@ -1,0 +1,552 @@
+{
+  "dev_td": {
+    "qwen3.5-9b": {
+      "n": 60,
+      "none_steps": 16.2667,
+      "oracle_steps": 5.6167,
+      "blind_steps": 8.2,
+      "win_none": 1.0,
+      "win_oracle": 1.0,
+      "win_blind": 1.0,
+      "oracle_headroom": 10.65,
+      "blind_benefit": 8.0667,
+      "blind_benefit_ci95": [
+        6.8167,
+        9.35
+      ],
+      "mixed_rate": 0.6547,
+      "avg_k": 3.014,
+      "premature_goal_prop_rate": 0.2838,
+      "useful_prereq_prop_rate": 0.9385,
+      "parse_fallback": 0,
+      "decision_steps": 976,
+      "blind_auroc": 0.8796,
+      "cells": {
+        "expl_d2": {
+          "n": 10,
+          "none": 9.0,
+          "oracle": 4.0,
+          "blind": 5.4,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "expl_d3": {
+          "n": 10,
+          "none": 13.8,
+          "oracle": 5.3,
+          "blind": 7.5,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "expl_d4": {
+          "n": 10,
+          "none": 26.8,
+          "oracle": 7.6,
+          "blind": 11.6,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "hist_d2": {
+          "n": 10,
+          "none": 9.0,
+          "oracle": 4.0,
+          "blind": 5.4,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "hist_d3": {
+          "n": 10,
+          "none": 16.2,
+          "oracle": 5.7,
+          "blind": 7.7,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "hist_d4": {
+          "n": 10,
+          "none": 22.8,
+          "oracle": 7.1,
+          "blind": 11.6,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        }
+      }
+    },
+    "qwen3-8b": {
+      "n": 60,
+      "none_steps": 16.2667,
+      "oracle_steps": 5.6167,
+      "blind_steps": 13.0167,
+      "win_none": 1.0,
+      "win_oracle": 1.0,
+      "win_blind": 1.0,
+      "oracle_headroom": 10.65,
+      "blind_benefit": 3.25,
+      "blind_benefit_ci95": [
+        2.4333,
+        4.0837
+      ],
+      "mixed_rate": 0.6547,
+      "avg_k": 3.014,
+      "premature_goal_prop_rate": 0.2838,
+      "useful_prereq_prop_rate": 0.9385,
+      "parse_fallback": 0,
+      "decision_steps": 976,
+      "blind_auroc": 0.789,
+      "cells": {
+        "expl_d2": {
+          "n": 10,
+          "none": 9.0,
+          "oracle": 4.0,
+          "blind": 8.3,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "expl_d3": {
+          "n": 10,
+          "none": 13.8,
+          "oracle": 5.3,
+          "blind": 10.2,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "expl_d4": {
+          "n": 10,
+          "none": 26.8,
+          "oracle": 7.6,
+          "blind": 19.7,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "hist_d2": {
+          "n": 10,
+          "none": 9.0,
+          "oracle": 4.0,
+          "blind": 7.7,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "hist_d3": {
+          "n": 10,
+          "none": 16.2,
+          "oracle": 5.7,
+          "blind": 14.2,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "hist_d4": {
+          "n": 10,
+          "none": 22.8,
+          "oracle": 7.1,
+          "blind": 18.0,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        }
+      }
+    },
+    "mistral-7b-v0.3": {
+      "n": 60,
+      "none_steps": 16.2667,
+      "oracle_steps": 5.6167,
+      "blind_steps": 9.6333,
+      "win_none": 1.0,
+      "win_oracle": 1.0,
+      "win_blind": 1.0,
+      "oracle_headroom": 10.65,
+      "blind_benefit": 6.6333,
+      "blind_benefit_ci95": [
+        5.5996,
+        7.75
+      ],
+      "mixed_rate": 0.6547,
+      "avg_k": 3.014,
+      "premature_goal_prop_rate": 0.2838,
+      "useful_prereq_prop_rate": 0.9385,
+      "parse_fallback": 0,
+      "decision_steps": 976,
+      "blind_auroc": 0.7614,
+      "cells": {
+        "expl_d2": {
+          "n": 10,
+          "none": 9.0,
+          "oracle": 4.0,
+          "blind": 6.2,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "expl_d3": {
+          "n": 10,
+          "none": 13.8,
+          "oracle": 5.3,
+          "blind": 9.3,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "expl_d4": {
+          "n": 10,
+          "none": 26.8,
+          "oracle": 7.6,
+          "blind": 14.1,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "hist_d2": {
+          "n": 10,
+          "none": 9.0,
+          "oracle": 4.0,
+          "blind": 6.1,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "hist_d3": {
+          "n": 10,
+          "none": 16.2,
+          "oracle": 5.7,
+          "blind": 9.1,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "hist_d4": {
+          "n": 10,
+          "none": 22.8,
+          "oracle": 7.1,
+          "blind": 13.0,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        }
+      }
+    },
+    "gemma4-31b-it": {
+      "n": 60,
+      "none_steps": 16.2667,
+      "oracle_steps": 5.6167,
+      "blind_steps": 6.9833,
+      "win_none": 1.0,
+      "win_oracle": 1.0,
+      "win_blind": 1.0,
+      "oracle_headroom": 10.65,
+      "blind_benefit": 9.2833,
+      "blind_benefit_ci95": [
+        8.0163,
+        10.6
+      ],
+      "mixed_rate": 0.6547,
+      "avg_k": 3.014,
+      "premature_goal_prop_rate": 0.2838,
+      "useful_prereq_prop_rate": 0.9385,
+      "parse_fallback": 0,
+      "decision_steps": 976,
+      "blind_auroc": 1.0,
+      "cells": {
+        "expl_d2": {
+          "n": 10,
+          "none": 9.0,
+          "oracle": 4.0,
+          "blind": 4.2,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "expl_d3": {
+          "n": 10,
+          "none": 13.8,
+          "oracle": 5.3,
+          "blind": 5.8,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "expl_d4": {
+          "n": 10,
+          "none": 26.8,
+          "oracle": 7.6,
+          "blind": 9.2,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "hist_d2": {
+          "n": 10,
+          "none": 9.0,
+          "oracle": 4.0,
+          "blind": 4.9,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "hist_d3": {
+          "n": 10,
+          "none": 16.2,
+          "oracle": 5.7,
+          "blind": 7.9,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "hist_d4": {
+          "n": 10,
+          "none": 22.8,
+          "oracle": 7.1,
+          "blind": 9.9,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        }
+      }
+    }
+  },
+  "dev_llm": {
+    "qwen3.5-9b": {
+      "n": 60,
+      "none_steps": 13.85,
+      "oracle_steps": 11.3833,
+      "blind_steps": 13.5167,
+      "win_none": 0.7667,
+      "win_oracle": 0.9333,
+      "win_blind": 0.8667,
+      "oracle_headroom": 2.4667,
+      "blind_benefit": 0.3333,
+      "blind_benefit_ci95": [
+        -1.75,
+        2.25
+      ],
+      "mixed_rate": 0.4597,
+      "avg_k": 2.422,
+      "premature_goal_prop_rate": 0.2443,
+      "useful_prereq_prop_rate": 0.5042,
+      "parse_fallback": 18,
+      "decision_steps": 831,
+      "blind_auroc": 0.8769,
+      "cells": {
+        "expl_d2": {
+          "n": 10,
+          "none": 6.5,
+          "oracle": 6.4,
+          "blind": 6.8,
+          "win_none": 1.0,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "expl_d3": {
+          "n": 10,
+          "none": 14.6,
+          "oracle": 10.9,
+          "blind": 13.9,
+          "win_none": 0.6,
+          "win_oracle": 0.9,
+          "win_blind": 0.7
+        },
+        "expl_d4": {
+          "n": 10,
+          "none": 15.1,
+          "oracle": 12.3,
+          "blind": 19.6,
+          "win_none": 0.9,
+          "win_oracle": 1.0,
+          "win_blind": 0.8
+        },
+        "hist_d2": {
+          "n": 10,
+          "none": 8.4,
+          "oracle": 7.5,
+          "blind": 7.1,
+          "win_none": 0.8,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "hist_d3": {
+          "n": 10,
+          "none": 14.3,
+          "oracle": 10.9,
+          "blind": 11.2,
+          "win_none": 0.7,
+          "win_oracle": 1.0,
+          "win_blind": 1.0
+        },
+        "hist_d4": {
+          "n": 10,
+          "none": 24.2,
+          "oracle": 20.3,
+          "blind": 22.5,
+          "win_none": 0.6,
+          "win_oracle": 0.7,
+          "win_blind": 0.7
+        }
+      }
+    },
+    "qwen3-8b": {
+      "n": 58,
+      "none_steps": 22.0172,
+      "oracle_steps": 22.0,
+      "blind_steps": 22.0172,
+      "win_none": 0.0517,
+      "win_oracle": 0.0517,
+      "win_blind": 0.0517,
+      "oracle_headroom": 0.0172,
+      "blind_benefit": 0.0,
+      "blind_benefit_ci95": [
+        0.0,
+        0.0
+      ],
+      "mixed_rate": 0.1112,
+      "avg_k": 1.242,
+      "premature_goal_prop_rate": 0.0924,
+      "useful_prereq_prop_rate": 0.0963,
+      "parse_fallback": 16,
+      "decision_steps": 1277,
+      "blind_auroc": 0.7893,
+      "cells": {
+        "expl_d2": {
+          "n": 10,
+          "none": 13.2,
+          "oracle": 13.1,
+          "blind": 13.2,
+          "win_none": 0.1,
+          "win_oracle": 0.1,
+          "win_blind": 0.1
+        },
+        "expl_d3": {
+          "n": 10,
+          "none": 22.0,
+          "oracle": 22.0,
+          "blind": 22.0,
+          "win_none": 0.0,
+          "win_oracle": 0.0,
+          "win_blind": 0.0
+        },
+        "expl_d4": {
+          "n": 10,
+          "none": 32.0,
+          "oracle": 32.0,
+          "blind": 32.0,
+          "win_none": 0.0,
+          "win_oracle": 0.0,
+          "win_blind": 0.0
+        },
+        "hist_d2": {
+          "n": 10,
+          "none": 12.9,
+          "oracle": 12.9,
+          "blind": 12.9,
+          "win_none": 0.2,
+          "win_oracle": 0.2,
+          "win_blind": 0.2
+        },
+        "hist_d3": {
+          "n": 10,
+          "none": 22.0,
+          "oracle": 22.0,
+          "blind": 22.0,
+          "win_none": 0.0,
+          "win_oracle": 0.0,
+          "win_blind": 0.0
+        },
+        "hist_d4": {
+          "n": 8,
+          "none": 32.0,
+          "oracle": 32.0,
+          "blind": 32.0,
+          "win_none": 0.0,
+          "win_oracle": 0.0,
+          "win_blind": 0.0
+        }
+      }
+    },
+    "mistral-7b-v0.3": {
+      "n": 56,
+      "none_steps": 22.0,
+      "oracle_steps": 21.7857,
+      "blind_steps": 21.8214,
+      "win_none": 0.0,
+      "win_oracle": 0.0714,
+      "win_blind": 0.0714,
+      "oracle_headroom": 0.2143,
+      "blind_benefit": 0.1786,
+      "blind_benefit_ci95": [
+        0.0179,
+        0.3929
+      ],
+      "mixed_rate": 0.0852,
+      "avg_k": 1.457,
+      "premature_goal_prop_rate": 0.0593,
+      "useful_prereq_prop_rate": 0.0771,
+      "parse_fallback": 3,
+      "decision_steps": 1232,
+      "blind_auroc": 0.8885,
+      "cells": {
+        "expl_d2": {
+          "n": 10,
+          "none": 14.0,
+          "oracle": 13.7,
+          "blind": 13.7,
+          "win_none": 0.0,
+          "win_oracle": 0.1,
+          "win_blind": 0.1
+        },
+        "expl_d3": {
+          "n": 10,
+          "none": 22.0,
+          "oracle": 22.0,
+          "blind": 22.0,
+          "win_none": 0.0,
+          "win_oracle": 0.0,
+          "win_blind": 0.0
+        },
+        "expl_d4": {
+          "n": 10,
+          "none": 32.0,
+          "oracle": 32.0,
+          "blind": 32.0,
+          "win_none": 0.0,
+          "win_oracle": 0.0,
+          "win_blind": 0.0
+        },
+        "hist_d2": {
+          "n": 10,
+          "none": 14.0,
+          "oracle": 13.1,
+          "blind": 13.5,
+          "win_none": 0.0,
+          "win_oracle": 0.3,
+          "win_blind": 0.2
+        },
+        "hist_d3": {
+          "n": 10,
+          "none": 22.0,
+          "oracle": 22.0,
+          "blind": 21.8,
+          "win_none": 0.0,
+          "win_oracle": 0.0,
+          "win_blind": 0.1
+        },
+        "hist_d4": {
+          "n": 6,
+          "none": 32.0,
+          "oracle": 32.0,
+          "blind": 32.0,
+          "win_none": 0.0,
+          "win_oracle": 0.0,
+          "win_blind": 0.0
+        }
+      }
+    }
+  }
+}
