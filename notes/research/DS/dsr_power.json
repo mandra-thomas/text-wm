@@ -1,0 +1,1409 @@
+{
+  "confirmatory_reference_baselines": {
+    "exact_aw": {
+      "expected_cost": 2.1138,
+      "first_hit": 0.4479,
+      "realised_cost": 1.9684,
+      "won_within_budget": 0.8679
+    },
+    "exact_bm": {
+      "expected_cost": 2.2258,
+      "first_hit": 0.4535,
+      "realised_cost": 2.1576,
+      "won_within_budget": 0.8648
+    },
+    "object_agnostic": {
+      "expected_cost": 2.9109,
+      "first_hit": 0.3772,
+      "realised_cost": 3.0422,
+      "won_within_budget": 0.8387
+    },
+    "oracle": {
+      "expected_cost": 3.5825,
+      "first_hit": 1.0,
+      "realised_cost": 1.0329,
+      "won_within_budget": 0.8877
+    },
+    "uniform": {
+      "expected_cost": 5.9004,
+      "first_hit": 0.1148,
+      "realised_cost": 6.1166,
+      "won_within_budget": 0.773
+    }
+  },
+  "items_sha256": "fea9f4b6b9a8a24be5cb2823c04e8685ad3158e5dd7bf648f923c96cd11f5a62",
+  "meta": {
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 20261216,
+    "confirmatory_games": 100,
+    "confirmatory_states": 1612,
+    "dev_games": 34,
+    "dev_states": 524,
+    "margin_actions": 0.25,
+    "n_mc_reps": 8,
+    "rho_game_rtype": 0.5
+  },
+  "skills": {
+    "dev_gain_1.5": {
+      "achieved_dev_gain_vs_uniform": 1.4999,
+      "calibrated_sigma": 3.9478,
+      "mechanisms": {
+        "receptacle_specific": {
+          "0.0": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "0.3": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0398,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.057,
+              "mde80_holm4": 0.0679,
+              "mean_cluster_se": 0.0203,
+              "mean_effect": 0.0037,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0396,
+              "empirical_reject_rate_alpha05": 0.125,
+              "mde80_alpha05": 0.0567,
+              "mde80_holm4": 0.0676,
+              "mean_cluster_se": 0.0202,
+              "mean_effect": 0.0021,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0594,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0847,
+              "mde80_holm4": 0.1009,
+              "mean_cluster_se": 0.0302,
+              "mean_effect": -0.0016,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "0.6": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0806,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.1158,
+              "mde80_holm4": 0.138,
+              "mean_cluster_se": 0.0413,
+              "mean_effect": 0.0181,
+              "power_025_alpha05": 0.9995,
+              "power_025_holm4": 0.9975
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0799,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.1146,
+              "mde80_holm4": 0.1367,
+              "mean_cluster_se": 0.0409,
+              "mean_effect": 0.0219,
+              "power_025_alpha05": 0.9995,
+              "power_025_holm4": 0.9975
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.1243,
+              "empirical_reject_rate_alpha05": 0.125,
+              "mde80_alpha05": 0.178,
+              "mde80_holm4": 0.2121,
+              "mean_cluster_se": 0.0635,
+              "mean_effect": -0.006,
+              "power_025_alpha05": 0.9642,
+              "power_025_holm4": 0.9052
+            }
+          },
+          "1.0": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 0.5,
+              "ci95_half_width": 0.1274,
+              "empirical_reject_rate_alpha05": 0.625,
+              "mde80_alpha05": 0.1833,
+              "mde80_holm4": 0.2185,
+              "mean_cluster_se": 0.0654,
+              "mean_effect": 0.1262,
+              "power_025_alpha05": 0.9465,
+              "power_025_holm4": 0.8858
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 0.5,
+              "ci95_half_width": 0.1279,
+              "empirical_reject_rate_alpha05": 0.5,
+              "mde80_alpha05": 0.1841,
+              "mde80_holm4": 0.2194,
+              "mean_cluster_se": 0.0657,
+              "mean_effect": 0.1159,
+              "power_025_alpha05": 0.9474,
+              "power_025_holm4": 0.8864
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 0.0,
+              "ci95_half_width": 0.1965,
+              "empirical_reject_rate_alpha05": 0.625,
+              "mde80_alpha05": 0.2811,
+              "mde80_holm4": 0.335,
+              "mean_cluster_se": 0.1003,
+              "mean_effect": 0.1776,
+              "power_025_alpha05": 0.7177,
+              "power_025_holm4": 0.5373
+            }
+          }
+        },
+        "target_conflation": {
+          "0.0": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": -0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "0.3": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0183,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0264,
+              "mde80_holm4": 0.0315,
+              "mean_cluster_se": 0.0094,
+              "mean_effect": -0.0216,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0182,
+              "empirical_reject_rate_alpha05": 0.625,
+              "mde80_alpha05": 0.0261,
+              "mde80_holm4": 0.0312,
+              "mean_cluster_se": 0.0093,
+              "mean_effect": -0.0195,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0278,
+              "empirical_reject_rate_alpha05": 0.375,
+              "mde80_alpha05": 0.0402,
+              "mde80_holm4": 0.0479,
+              "mean_cluster_se": 0.0144,
+              "mean_effect": -0.0236,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "0.6": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0343,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0492,
+              "mde80_holm4": 0.0587,
+              "mean_cluster_se": 0.0176,
+              "mean_effect": -0.0421,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0342,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0492,
+              "mde80_holm4": 0.0587,
+              "mean_cluster_se": 0.0176,
+              "mean_effect": -0.0389,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0486,
+              "empirical_reject_rate_alpha05": 0.25,
+              "mde80_alpha05": 0.0708,
+              "mde80_holm4": 0.0843,
+              "mean_cluster_se": 0.0253,
+              "mean_effect": -0.0392,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "1.0": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0562,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0811,
+              "mde80_holm4": 0.0967,
+              "mean_cluster_se": 0.029,
+              "mean_effect": -0.065,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0559,
+              "empirical_reject_rate_alpha05": 0.875,
+              "mde80_alpha05": 0.0805,
+              "mde80_holm4": 0.0959,
+              "mean_cluster_se": 0.0287,
+              "mean_effect": -0.0613,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0772,
+              "empirical_reject_rate_alpha05": 0.5,
+              "mde80_alpha05": 0.1124,
+              "mde80_holm4": 0.1339,
+              "mean_cluster_se": 0.0401,
+              "mean_effect": -0.0606,
+              "power_025_alpha05": 0.9999,
+              "power_025_holm4": 0.9991
+            }
+          }
+        },
+        "uniform": {
+          "0.0": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": -0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "0.3": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0024,
+              "empirical_reject_rate_alpha05": 0.875,
+              "mde80_alpha05": 0.0034,
+              "mde80_holm4": 0.0041,
+              "mean_cluster_se": 0.0012,
+              "mean_effect": -0.0029,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0047,
+              "empirical_reject_rate_alpha05": 0.25,
+              "mde80_alpha05": 0.0067,
+              "mde80_holm4": 0.008,
+              "mean_cluster_se": 0.0024,
+              "mean_effect": -0.0037,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "0.6": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0035,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0051,
+              "mde80_holm4": 0.0061,
+              "mean_cluster_se": 0.0018,
+              "mean_effect": -0.0059,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0064,
+              "empirical_reject_rate_alpha05": 0.5,
+              "mde80_alpha05": 0.0092,
+              "mde80_holm4": 0.0109,
+              "mean_cluster_se": 0.0033,
+              "mean_effect": -0.0062,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "1.0": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0057,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0082,
+              "mde80_holm4": 0.0098,
+              "mean_cluster_se": 0.0029,
+              "mean_effect": -0.0111,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0001,
+              "mde80_holm4": 0.0001,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0101,
+              "empirical_reject_rate_alpha05": 0.875,
+              "mde80_alpha05": 0.0146,
+              "mde80_holm4": 0.0174,
+              "mean_cluster_se": 0.0052,
+              "mean_effect": -0.0142,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          }
+        }
+      },
+      "target_dev_gain_vs_uniform": 1.5
+    },
+    "dev_gain_2.5": {
+      "achieved_dev_gain_vs_uniform": 2.5,
+      "calibrated_sigma": 2.167,
+      "mechanisms": {
+        "receptacle_specific": {
+          "0.0": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "0.3": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0319,
+              "empirical_reject_rate_alpha05": 0.25,
+              "mde80_alpha05": 0.0459,
+              "mde80_holm4": 0.0547,
+              "mean_cluster_se": 0.0164,
+              "mean_effect": 0.015,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0318,
+              "empirical_reject_rate_alpha05": 0.375,
+              "mde80_alpha05": 0.0457,
+              "mde80_holm4": 0.0545,
+              "mean_cluster_se": 0.0163,
+              "mean_effect": 0.0165,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.061,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0877,
+              "mde80_holm4": 0.1045,
+              "mean_cluster_se": 0.0313,
+              "mean_effect": 0.0164,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "0.6": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0614,
+              "empirical_reject_rate_alpha05": 0.375,
+              "mde80_alpha05": 0.0887,
+              "mde80_holm4": 0.1057,
+              "mean_cluster_se": 0.0316,
+              "mean_effect": 0.0499,
+              "power_025_alpha05": 0.9995,
+              "power_025_holm4": 0.9978
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0614,
+              "empirical_reject_rate_alpha05": 0.5,
+              "mde80_alpha05": 0.0887,
+              "mde80_holm4": 0.1057,
+              "mean_cluster_se": 0.0317,
+              "mean_effect": 0.047,
+              "power_025_alpha05": 0.9991,
+              "power_025_holm4": 0.9964
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 0.875,
+              "ci95_half_width": 0.124,
+              "empirical_reject_rate_alpha05": 0.125,
+              "mde80_alpha05": 0.1773,
+              "mde80_holm4": 0.2113,
+              "mean_cluster_se": 0.0633,
+              "mean_effect": 0.0506,
+              "power_025_alpha05": 0.9411,
+              "power_025_holm4": 0.8859
+            }
+          },
+          "1.0": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 0.25,
+              "ci95_half_width": 0.1078,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.1541,
+              "mde80_holm4": 0.1836,
+              "mean_cluster_se": 0.055,
+              "mean_effect": 0.1626,
+              "power_025_alpha05": 0.9861,
+              "power_025_holm4": 0.9575
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 0.375,
+              "ci95_half_width": 0.1054,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.151,
+              "mde80_holm4": 0.1799,
+              "mean_cluster_se": 0.0539,
+              "mean_effect": 0.1493,
+              "power_025_alpha05": 0.9869,
+              "power_025_holm4": 0.9602
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 0.25,
+              "ci95_half_width": 0.207,
+              "empirical_reject_rate_alpha05": 0.375,
+              "mde80_alpha05": 0.2935,
+              "mde80_holm4": 0.3498,
+              "mean_cluster_se": 0.1048,
+              "mean_effect": 0.1841,
+              "power_025_alpha05": 0.6905,
+              "power_025_holm4": 0.5356
+            }
+          }
+        },
+        "target_conflation": {
+          "0.0": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "0.3": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.012,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0171,
+              "mde80_holm4": 0.0203,
+              "mean_cluster_se": 0.0061,
+              "mean_effect": -0.0052,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.012,
+              "empirical_reject_rate_alpha05": 0.125,
+              "mde80_alpha05": 0.0171,
+              "mde80_holm4": 0.0204,
+              "mean_cluster_se": 0.0061,
+              "mean_effect": -0.0056,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0185,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0267,
+              "mde80_holm4": 0.0319,
+              "mean_cluster_se": 0.0095,
+              "mean_effect": 0.0004,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "0.6": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0237,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0339,
+              "mde80_holm4": 0.0405,
+              "mean_cluster_se": 0.0121,
+              "mean_effect": -0.0082,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0237,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.034,
+              "mde80_holm4": 0.0406,
+              "mean_cluster_se": 0.0122,
+              "mean_effect": -0.0095,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0345,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0496,
+              "mde80_holm4": 0.0592,
+              "mean_cluster_se": 0.0177,
+              "mean_effect": 0.0021,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "1.0": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0384,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0547,
+              "mde80_holm4": 0.0652,
+              "mean_cluster_se": 0.0195,
+              "mean_effect": -0.0079,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0382,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0545,
+              "mde80_holm4": 0.065,
+              "mean_cluster_se": 0.0195,
+              "mean_effect": -0.0109,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0549,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0784,
+              "mde80_holm4": 0.0935,
+              "mean_cluster_se": 0.028,
+              "mean_effect": 0.0102,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 0.9998
+            }
+          }
+        },
+        "uniform": {
+          "0.0": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "0.3": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0023,
+              "empirical_reject_rate_alpha05": 0.875,
+              "mde80_alpha05": 0.0033,
+              "mde80_holm4": 0.0039,
+              "mean_cluster_se": 0.0012,
+              "mean_effect": -0.0031,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": -0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0052,
+              "empirical_reject_rate_alpha05": 0.5,
+              "mde80_alpha05": 0.0077,
+              "mde80_holm4": 0.0092,
+              "mean_cluster_se": 0.0027,
+              "mean_effect": -0.0039,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "0.6": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0039,
+              "empirical_reject_rate_alpha05": 0.875,
+              "mde80_alpha05": 0.0056,
+              "mde80_holm4": 0.0066,
+              "mean_cluster_se": 0.002,
+              "mean_effect": -0.0068,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0091,
+              "empirical_reject_rate_alpha05": 0.375,
+              "mde80_alpha05": 0.013,
+              "mde80_holm4": 0.0155,
+              "mean_cluster_se": 0.0046,
+              "mean_effect": -0.0078,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "1.0": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0068,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0097,
+              "mde80_holm4": 0.0116,
+              "mean_cluster_se": 0.0035,
+              "mean_effect": -0.0134,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0138,
+              "empirical_reject_rate_alpha05": 0.75,
+              "mde80_alpha05": 0.0196,
+              "mde80_holm4": 0.0234,
+              "mean_cluster_se": 0.007,
+              "mean_effect": -0.0163,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          }
+        }
+      },
+      "target_dev_gain_vs_uniform": 2.5
+    },
+    "dev_gain_3.5": {
+      "achieved_dev_gain_vs_uniform": 3.2942,
+      "calibrated_sigma": 0.05,
+      "mechanisms": {
+        "receptacle_specific": {
+          "0.0": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": -0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "0.3": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.011,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0163,
+              "mde80_holm4": 0.0195,
+              "mean_cluster_se": 0.0058,
+              "mean_effect": 0.0156,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0108,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0161,
+              "mde80_holm4": 0.0192,
+              "mean_cluster_se": 0.0057,
+              "mean_effect": 0.015,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 0.875,
+              "ci95_half_width": 0.1234,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.177,
+              "mde80_holm4": 0.2109,
+              "mean_cluster_se": 0.0632,
+              "mean_effect": 0.0397,
+              "power_025_alpha05": 0.9533,
+              "power_025_holm4": 0.8928
+            }
+          },
+          "0.6": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 0.875,
+              "ci95_half_width": 0.0514,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0758,
+              "mde80_holm4": 0.0903,
+              "mean_cluster_se": 0.0271,
+              "mean_effect": 0.0822,
+              "power_025_alpha05": 0.9941,
+              "power_025_holm4": 0.9839
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0409,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0597,
+              "mde80_holm4": 0.0712,
+              "mean_cluster_se": 0.0213,
+              "mean_effect": 0.0734,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 0.9999
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 0.375,
+              "ci95_half_width": 0.1798,
+              "empirical_reject_rate_alpha05": 0.25,
+              "mde80_alpha05": 0.2571,
+              "mde80_holm4": 0.3065,
+              "mean_cluster_se": 0.0918,
+              "mean_effect": 0.0837,
+              "power_025_alpha05": 0.7732,
+              "power_025_holm4": 0.6068
+            }
+          },
+          "1.0": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 0.625,
+              "ci95_half_width": 0.0673,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0971,
+              "mde80_holm4": 0.1158,
+              "mean_cluster_se": 0.0347,
+              "mean_effect": 0.1611,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 0.9997
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 0.875,
+              "ci95_half_width": 0.0597,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0856,
+              "mde80_holm4": 0.102,
+              "mean_cluster_se": 0.0306,
+              "mean_effect": 0.1427,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 0.9998
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 0.0,
+              "ci95_half_width": 0.247,
+              "empirical_reject_rate_alpha05": 0.625,
+              "mde80_alpha05": 0.356,
+              "mde80_holm4": 0.4243,
+              "mean_cluster_se": 0.1271,
+              "mean_effect": 0.2537,
+              "power_025_alpha05": 0.5415,
+              "power_025_holm4": 0.3454
+            }
+          }
+        },
+        "target_conflation": {
+          "0.0": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "0.3": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0031,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0046,
+              "mde80_holm4": 0.0055,
+              "mean_cluster_se": 0.0016,
+              "mean_effect": 0.0037,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0032,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0047,
+              "mde80_holm4": 0.0056,
+              "mean_cluster_se": 0.0017,
+              "mean_effect": 0.0037,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0267,
+              "empirical_reject_rate_alpha05": 0.125,
+              "mde80_alpha05": 0.0399,
+              "mde80_holm4": 0.0476,
+              "mean_cluster_se": 0.0143,
+              "mean_effect": 0.0201,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "0.6": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0251,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0359,
+              "mde80_holm4": 0.0428,
+              "mean_cluster_se": 0.0128,
+              "mean_effect": 0.027,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0252,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0359,
+              "mde80_holm4": 0.0428,
+              "mean_cluster_se": 0.0128,
+              "mean_effect": 0.0267,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 0.125,
+              "ci95_half_width": 0.1322,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.1897,
+              "mde80_holm4": 0.2261,
+              "mean_cluster_se": 0.0677,
+              "mean_effect": 0.1247,
+              "power_025_alpha05": 0.9556,
+              "power_025_holm4": 0.88
+            }
+          },
+          "1.0": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0267,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0378,
+              "mde80_holm4": 0.0451,
+              "mean_cluster_se": 0.0135,
+              "mean_effect": 0.0342,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0266,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0378,
+              "mde80_holm4": 0.0451,
+              "mean_cluster_se": 0.0135,
+              "mean_effect": 0.0326,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 0.0,
+              "ci95_half_width": 0.1414,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.2003,
+              "mde80_holm4": 0.2387,
+              "mean_cluster_se": 0.0715,
+              "mean_effect": 0.1359,
+              "power_025_alpha05": 0.9378,
+              "power_025_holm4": 0.8411
+            }
+          }
+        },
+        "uniform": {
+          "0.0": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "0.3": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0001,
+              "empirical_reject_rate_alpha05": 1.0,
+              "mde80_alpha05": 0.0001,
+              "mde80_holm4": 0.0002,
+              "mean_cluster_se": 0.0001,
+              "mean_effect": -0.0001,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0015,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0025,
+              "mde80_holm4": 0.003,
+              "mean_cluster_se": 0.0009,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "0.6": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0002,
+              "empirical_reject_rate_alpha05": 0.875,
+              "mde80_alpha05": 0.0002,
+              "mde80_holm4": 0.0003,
+              "mean_cluster_se": 0.0001,
+              "mean_effect": -0.0002,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.002,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0029,
+              "mde80_holm4": 0.0035,
+              "mean_cluster_se": 0.001,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          },
+          "1.0": {
+            "C2_inapp_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0012,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0018,
+              "mde80_holm4": 0.0021,
+              "mean_cluster_se": 0.0006,
+              "mean_effect": 0.0005,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C3_recal_expected": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.0,
+              "mde80_holm4": 0.0,
+              "mean_cluster_se": 0.0,
+              "mean_effect": 0.0,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            },
+            "C4_realised_inapp": {
+              "bounded_null_rate": 1.0,
+              "ci95_half_width": 0.0149,
+              "empirical_reject_rate_alpha05": 0.0,
+              "mde80_alpha05": 0.023,
+              "mde80_holm4": 0.0275,
+              "mean_cluster_se": 0.0082,
+              "mean_effect": 0.0101,
+              "power_025_alpha05": 1.0,
+              "power_025_holm4": 1.0
+            }
+          }
+        }
+      },
+      "target_dev_gain_vs_uniform": 3.5
+    }
+  },
+  "split_summary": {
+    "control_items_by_split": {
+      "confirmatory": 21883,
+      "dev": 7658
+    },
+    "control_states_by_split": {
+      "confirmatory": 1194,
+      "dev": 419
+    },
+    "games_by_split": {
+      "confirmatory": 100,
+      "dev": 34
+    },
+    "goal_items_by_split": {
+      "confirmatory": 28544,
+      "dev": 9123
+    },
+    "kinds_by_split": {
+      "confirmatory": {
+        "clean": 23,
+        "cool": 16,
+        "heat": 17,
+        "look": 13,
+        "simple": 18,
+        "two": 13
+      },
+      "dev": {
+        "clean": 8,
+        "cool": 5,
+        "heat": 6,
+        "look": 5,
+        "simple": 6,
+        "two": 4
+      }
+    },
+    "n_games": 134,
+    "n_states": 2136,
+    "rooms_by_split": {
+      "confirmatory": {
+        "10": 58,
+        "219": 8,
+        "308": 20,
+        "424": 14
+      },
+      "dev": {
+        "10": 19,
+        "219": 3,
+        "308": 7,
+        "424": 5
+      }
+    },
+    "smoke_games": 10,
+    "smoke_states": 10,
+    "states_by_split": {
+      "confirmatory": 1612,
+      "dev": 524
+    },
+    "swap_states_by_split": {
+      "confirmatory": 1422,
+      "dev": 480
+    }
+  }
+}

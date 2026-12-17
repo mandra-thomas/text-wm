@@ -1,0 +1,164 @@
+{
+ "control_types": {
+  "bowl": 15,
+  "box": 3,
+  "bread": 3,
+  "butterknife": 3,
+  "candle": 11,
+  "cellphone": 3,
+  "creditcard": 6,
+  "egg": 6,
+  "keychain": 3,
+  "knife": 6,
+  "pencil": 3,
+  "pillow": 9,
+  "plate": 6,
+  "pot": 21,
+  "saltshaker": 3,
+  "soapbar": 4,
+  "soapbottle": 11,
+  "spatula": 6,
+  "statue": 5,
+  "tomato": 3,
+  "towel": 4
+ },
+ "counts": {
+  "control_items": 29541,
+  "control_states": 1613,
+  "goal_items": 37667,
+  "goal_items_reference_zero": 551,
+  "lamp_items": 324,
+  "lamp_states": 18,
+  "realised_goal_found_among_unexplored": 2136,
+  "search_games": 0,
+  "search_states": 2136,
+  "search_states_with_items": 2136,
+  "second_items_R": 1178,
+  "second_search_states": 86,
+  "states": 2973
+ },
+ "games": 134,
+ "games_with_control_type": 134,
+ "gpu_hours_llama8b_L40S_no_prefix_cache": 5.51,
+ "history_chars_per_search_state": {
+  "mean": 1323.0684,
+  "median": 1232.5,
+  "n": 2136,
+  "p10": 510.5,
+  "p90": 2244.0
+ },
+ "objectagnostic_minus_reference": {
+  "mean": 0.9832,
+  "median": 0.6949,
+  "n": 2136,
+  "p10": 0.0242,
+  "p90": 2.4478
+ },
+ "realised_cost_reference_order": {
+  "mean": 2.53,
+  "median": 2.0,
+  "n": 2136,
+  "p10": 1.0,
+  "p90": 4.0
+ },
+ "realised_cost_uniform_order": {
+  "mean": 6.1395,
+  "median": 5.0,
+  "n": 2136,
+  "p10": 1.0,
+  "p90": 12.0
+ },
+ "reference_calibration": {
+  "control": {
+   "brier": 0.0656,
+   "brier_constant": 0.0845,
+   "mean_p": 0.0575,
+   "n": 29541,
+   "rate": 0.0931
+  },
+  "goal_aware": {
+   "brier": 0.0625,
+   "brier_constant": 0.0832,
+   "mean_p": 0.0853,
+   "n": 37667,
+   "rate": 0.0916
+  },
+  "goal_blind": {
+   "brier": 0.0693,
+   "brier_constant": 0.0832,
+   "mean_p": 0.048,
+   "n": 37667,
+   "rate": 0.0916
+  },
+  "lamp_aware": {
+   "brier": 0.0815,
+   "brier_constant": 0.0988,
+   "mean_p": 0.0708,
+   "n": 324,
+   "rate": 0.1111
+  }
+ },
+ "reference_expected_search_cost": {
+  "mean": 2.4956,
+  "median": 2.4672,
+  "n": 2136,
+  "p10": 1.2987,
+  "p90": 3.5335
+ },
+ "reference_shift_goal_logodds": {
+  "mean": 0.7972,
+  "median": 0.5588,
+  "n": 37116,
+  "p10": 0.2048,
+  "p90": 1.8169
+ },
+ "reference_shift_goal_points": {
+  "mean": 3.728,
+  "median": 0.1963,
+  "n": 37667,
+  "p10": 0.0272,
+  "p90": 11.508
+ },
+ "reference_shift_lamp_logodds": {
+  "mean": 0.5659,
+  "median": 0.5166,
+  "n": 324,
+  "p10": 0.5166,
+  "p90": 0.9351
+ },
+ "scores": {
+  "control_x2_aware_blind": 59082,
+  "goal_x4_conditions": 150668,
+  "lamp_x2_aware_blind": 648,
+  "total": 210398
+ },
+ "search_states_by_kind": {
+  "clean": 552,
+  "cool": 423,
+  "heat": 368,
+  "look": 213,
+  "simple": 294,
+  "two": 286
+ },
+ "unexplored_per_search_state": {
+  "mean": 17.6344,
+  "median": 18.0,
+  "n": 2136,
+  "p10": 10.0,
+  "p90": 24.0
+ },
+ "uniform_expected_search_cost": {
+  "mean": 6.8464,
+  "median": 6.5864,
+  "n": 2136,
+  "p10": 3.1583,
+  "p90": 10.9178
+ },
+ "uniform_minus_reference": {
+  "mean": 4.3509,
+  "median": 4.063,
+  "n": 2136,
+  "p10": 1.2431,
+  "p90": 7.85
+ }
+}

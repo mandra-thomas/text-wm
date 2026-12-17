@@ -1,0 +1,3802 @@
+{
+  "archived_score_files": [
+    {
+      "arms": [
+        "yn_aligned",
+        "yn_blind",
+        "yn_swapped"
+      ],
+      "fields": [
+        "L",
+        "L_first",
+        "action",
+        "c_hat",
+        "condition",
+        "first_mass",
+        "first_token_minus",
+        "first_token_plus",
+        "game_id",
+        "logp_first_minus",
+        "logp_first_plus",
+        "logp_minus",
+        "logp_plus",
+        "model",
+        "model_revision",
+        "n_tokens_minus",
+        "n_tokens_plus",
+        "p_success",
+        "score_hash",
+        "state_idx",
+        "transition_id"
+      ],
+      "model": "qwen3-8b",
+      "population": "Stage 1b labelled candidates (agent's sampled proposals) at the 2,973 states",
+      "run": "text-wm-fix37/runs/decisionsim_agent_score_qwen3-8b"
+    },
+    {
+      "arms": [
+        "yn_aligned",
+        "yn_blind",
+        "yn_swapped",
+        "yn_absent"
+      ],
+      "fields": [
+        "L",
+        "L_first",
+        "action",
+        "c_hat",
+        "condition",
+        "first_mass",
+        "first_token_minus",
+        "first_token_plus",
+        "game_id",
+        "logp_first_minus",
+        "logp_first_plus",
+        "logp_minus",
+        "logp_plus",
+        "model",
+        "model_revision",
+        "n_tokens_minus",
+        "n_tokens_plus",
+        "p_success",
+        "score_hash",
+        "state_idx",
+        "transition_id"
+      ],
+      "model": "llama3.1-8b",
+      "population": "Stage 1b labelled candidates (agent's sampled proposals) at the 2,973 states",
+      "run": "text-wm-fix37/runs/decisionsim_agent_score_llama3.1-8b"
+    },
+    {
+      "arms": [
+        "yn_aligned",
+        "yn_blind",
+        "yn_swapped",
+        "yn_absent"
+      ],
+      "fields": [
+        "L",
+        "L_first",
+        "action",
+        "c_hat",
+        "condition",
+        "first_mass",
+        "first_token_minus",
+        "first_token_plus",
+        "game_id",
+        "logp_first_minus",
+        "logp_first_plus",
+        "logp_minus",
+        "logp_plus",
+        "model",
+        "model_revision",
+        "n_tokens_minus",
+        "n_tokens_plus",
+        "p_success",
+        "score_hash",
+        "state_idx",
+        "transition_id"
+      ],
+      "model": "mistral-7b-v0.3",
+      "population": "Stage 1b labelled candidates (agent's sampled proposals) at the 2,973 states",
+      "run": "text-wm-fix37/runs/decisionsim_agent_score_mistral-7b-v0.3"
+    },
+    {
+      "arm_set": "main",
+      "fields": [
+        "L",
+        "L_raw",
+        "action",
+        "key",
+        "natural",
+        "prompt",
+        "prompt_sha",
+        "readout",
+        "sid"
+      ],
+      "model": "llama3.1-8b",
+      "readout": "yn",
+      "run": "research_2026-12/HCX/runs/research-HCX-scoring-frozen-2026-12-15/main/llama3.1-8b",
+      "states": 2973,
+      "states_file": "data/hc/admissible_states_v1.jsonl.gz",
+      "subset": "stress+repro"
+    },
+    {
+      "arm_set": "main",
+      "fields": [
+        "L",
+        "L_raw",
+        "action",
+        "key",
+        "natural",
+        "prompt",
+        "prompt_sha",
+        "readout",
+        "sid"
+      ],
+      "model": "mistral-7b-v0.3",
+      "readout": "yn",
+      "run": "research_2026-12/HCX/runs/research-HCX-scoring-frozen-2026-12-15/main/mistral-7b-v0.3",
+      "states": 2973,
+      "states_file": "data/hc/admissible_states_v1.jsonl.gz",
+      "subset": "stress+repro"
+    },
+    {
+      "arm_set": "swapped",
+      "fields": [
+        "L",
+        "L_raw",
+        "action",
+        "key",
+        "natural",
+        "prompt",
+        "prompt_sha",
+        "readout",
+        "sid"
+      ],
+      "model": "llama3.1-8b",
+      "readout": "yn",
+      "run": "research_2026-12/HCX/runs/research-HCX-swap-frozen-2026-12-15/swapped/llama3.1-8b",
+      "states": 2676,
+      "states_file": "data/hc/admissible_states_swap_v1.jsonl.gz",
+      "subset": "stress+repro"
+    },
+    {
+      "arm_set": "swapped",
+      "fields": [
+        "L",
+        "L_raw",
+        "action",
+        "key",
+        "natural",
+        "prompt",
+        "prompt_sha",
+        "readout",
+        "sid"
+      ],
+      "model": "mistral-7b-v0.3",
+      "readout": "yn",
+      "run": "research_2026-12/HCX/runs/research-HCX-swap-frozen-2026-12-15/swapped/mistral-7b-v0.3",
+      "states": 2676,
+      "states_file": "data/hc/admissible_states_swap_v1.jsonl.gz",
+      "subset": "stress+repro"
+    },
+    {
+      "fields": [
+        "L",
+        "L_raw",
+        "action",
+        "game_id",
+        "key",
+        "prompt",
+        "readout",
+        "t"
+      ],
+      "model": "gemma2-9b-it",
+      "population": [
+        "valid_seen=/storage/ice1/2/1/gmat3/research/AH/runs/none_valid_seen",
+        "valid_unseen=/storage/ice1/2/1/gmat3/research/AH/runs/none_valid_unseen"
+      ],
+      "readout": "yn",
+      "run": "research_2026-12/AH/runs/offline_gemma2-9b-it",
+      "states": 8211
+    },
+    {
+      "fields": [
+        "L",
+        "L_raw",
+        "action",
+        "game_id",
+        "key",
+        "prompt",
+        "readout",
+        "t"
+      ],
+      "model": "llama3.1-8b",
+      "population": [
+        "valid_seen=/storage/ice1/2/1/gmat3/research/AH/runs/none_valid_seen",
+        "valid_unseen=/storage/ice1/2/1/gmat3/research/AH/runs/none_valid_unseen"
+      ],
+      "readout": "yn",
+      "run": "research_2026-12/AH/runs/offline_llama3.1-8b",
+      "states": 8211
+    },
+    {
+      "fields": [
+        "L",
+        "L_raw",
+        "action",
+        "game_id",
+        "key",
+        "prompt",
+        "readout",
+        "t"
+      ],
+      "model": "mistral-7b-v0.3",
+      "population": [
+        "valid_seen=/storage/ice1/2/1/gmat3/research/AH/runs/none_valid_seen",
+        "valid_unseen=/storage/ice1/2/1/gmat3/research/AH/runs/none_valid_unseen"
+      ],
+      "readout": "yn",
+      "run": "research_2026-12/AH/runs/offline_mistral-7b-v0.3",
+      "states": 8211
+    },
+    {
+      "fields": [
+        "L",
+        "L_raw",
+        "action",
+        "game_id",
+        "key",
+        "prompt",
+        "readout",
+        "t"
+      ],
+      "model": "qwen3-8b",
+      "population": [
+        "valid_seen=/storage/ice1/2/1/gmat3/research/AH/runs/none_valid_seen",
+        "valid_unseen=/storage/ice1/2/1/gmat3/research/AH/runs/none_valid_unseen"
+      ],
+      "readout": "obs",
+      "run": "research_2026-12/AH/runs/offline_qwen3-8b",
+      "states": 4101
+    },
+    {
+      "arms": [
+        "none",
+        "blind",
+        "aware",
+        "swapped"
+      ],
+      "kind": "closed-loop verifier episodes (accept/reject proposals)",
+      "model": "qwen3-8b",
+      "readout": "obs",
+      "rules": [
+        "accepted_only"
+      ],
+      "run": "text-wm-fix40/runs/optionc_qwen3-8b_obs"
+    }
+  ],
+  "exposure": {
+    "A_useful_feasible": {
+      "actions_by_class": {
+        "goal": 724,
+        "info": 50829,
+        "irrelevant": 10024,
+        "prereq": 433,
+        "revisit": 14328,
+        "target_tool": 1274
+      },
+      "by_kind": {
+        "clean": {
+          "multi_useful": {
+            "ci95": [
+              0.27384,
+              0.576288
+            ],
+            "estimate": 0.431607,
+            "games_with": 26,
+            "k": 325,
+            "n": 753
+          },
+          "unique_useful": {
+            "ci95": [
+              0.423712,
+              0.72616
+            ],
+            "estimate": 0.568393,
+            "games_with": 28,
+            "k": 428,
+            "n": 753
+          }
+        },
+        "cool": {
+          "multi_useful": {
+            "ci95": [
+              0.489051,
+              0.82782
+            ],
+            "estimate": 0.667279,
+            "games_with": 18,
+            "k": 363,
+            "n": 544
+          },
+          "unique_useful": {
+            "ci95": [
+              0.17218,
+              0.510949
+            ],
+            "estimate": 0.332721,
+            "games_with": 17,
+            "k": 181,
+            "n": 544
+          }
+        },
+        "heat": {
+          "multi_useful": {
+            "ci95": [
+              0.306871,
+              0.65666
+            ],
+            "estimate": 0.492872,
+            "games_with": 18,
+            "k": 242,
+            "n": 491
+          },
+          "unique_useful": {
+            "ci95": [
+              0.34334,
+              0.693129
+            ],
+            "estimate": 0.507128,
+            "games_with": 23,
+            "k": 249,
+            "n": 491
+          }
+        },
+        "look": {
+          "multi_useful": {
+            "ci95": [
+              0.123222,
+              0.301905
+            ],
+            "estimate": 0.2,
+            "games_with": 18,
+            "k": 65,
+            "n": 325
+          },
+          "unique_useful": {
+            "ci95": [
+              0.698095,
+              0.876778
+            ],
+            "estimate": 0.8,
+            "games_with": 18,
+            "k": 260,
+            "n": 325
+          }
+        },
+        "simple": {
+          "multi_useful": {
+            "ci95": [
+              0.416365,
+              0.785714
+            ],
+            "estimate": 0.611111,
+            "games_with": 21,
+            "k": 220,
+            "n": 360
+          },
+          "unique_useful": {
+            "ci95": [
+              0.214286,
+              0.583635
+            ],
+            "estimate": 0.388889,
+            "games_with": 22,
+            "k": 140,
+            "n": 360
+          }
+        },
+        "two": {
+          "multi_useful": {
+            "ci95": [
+              0.398372,
+              0.637792
+            ],
+            "estimate": 0.516,
+            "games_with": 17,
+            "k": 258,
+            "n": 500
+          },
+          "unique_useful": {
+            "ci95": [
+              0.362208,
+              0.601628
+            ],
+            "estimate": 0.484,
+            "games_with": 16,
+            "k": 242,
+            "n": 500
+          }
+        }
+      },
+      "by_phase": {
+        "done_ish": {
+          "multi_useful": {
+            "ci95": [
+              0.026771,
+              0.384171
+            ],
+            "estimate": 0.164474,
+            "games_with": 6,
+            "k": 25,
+            "n": 152
+          },
+          "n": 152,
+          "unique_useful": {
+            "ci95": [
+              0.615829,
+              0.973229
+            ],
+            "estimate": 0.835526,
+            "games_with": 62,
+            "k": 127,
+            "n": 152
+          }
+        },
+        "fetch": {
+          "multi_useful": {
+            "ci95": [
+              0.075234,
+              0.326928
+            ],
+            "estimate": 0.180147,
+            "games_with": 23,
+            "k": 49,
+            "n": 272
+          },
+          "n": 272,
+          "unique_useful": {
+            "ci95": [
+              0.673072,
+              0.924766
+            ],
+            "estimate": 0.819853,
+            "games_with": 73,
+            "k": 223,
+            "n": 272
+          }
+        },
+        "placing": {
+          "multi_useful": {
+            "ci95": [
+              0.172996,
+              0.428597
+            ],
+            "estimate": 0.285714,
+            "games_with": 32,
+            "k": 50,
+            "n": 175
+          },
+          "n": 175,
+          "unique_useful": {
+            "ci95": [
+              0.571403,
+              0.827004
+            ],
+            "estimate": 0.714286,
+            "games_with": 38,
+            "k": 125,
+            "n": 175
+          }
+        },
+        "search_goal": {
+          "multi_useful": {
+            "ci95": [
+              0.531206,
+              0.698841
+            ],
+            "estimate": 0.616862,
+            "games_with": 105,
+            "k": 1317,
+            "n": 2135
+          },
+          "n": 2135,
+          "unique_useful": {
+            "ci95": [
+              0.301159,
+              0.468794
+            ],
+            "estimate": 0.383138,
+            "games_with": 93,
+            "k": 818,
+            "n": 2135
+          }
+        },
+        "search_second": {
+          "multi_useful": {
+            "ci95": [
+              0.02984,
+              0.666745
+            ],
+            "estimate": 0.27907,
+            "games_with": 5,
+            "k": 24,
+            "n": 86
+          },
+          "n": 86,
+          "unique_useful": {
+            "ci95": [
+              0.333255,
+              0.97016
+            ],
+            "estimate": 0.72093,
+            "games_with": 9,
+            "k": 62,
+            "n": 86
+          }
+        },
+        "transform_pending": {
+          "multi_useful": {
+            "ci95": [
+              0.006757,
+              0.128231
+            ],
+            "estimate": 0.052288,
+            "games_with": 4,
+            "k": 8,
+            "n": 153
+          },
+          "n": 153,
+          "unique_useful": {
+            "ci95": [
+              0.871769,
+              0.993243
+            ],
+            "estimate": 0.947712,
+            "games_with": 35,
+            "k": 145,
+            "n": 153
+          }
+        }
+      },
+      "gap_best_second": {
+        "ci95": [
+          0.278728,
+          0.386119
+        ],
+        "estimate": 0.331073,
+        "median": 0.065875,
+        "n": 2973
+      },
+      "gap_useful_set": {
+        "ci95": [
+          0.563157,
+          0.665612
+        ],
+        "estimate": 0.613369,
+        "median": 0.673282,
+        "n": 2973
+      },
+      "gap_useful_set_ge_0.5": {
+        "ci95": [
+          0.511813,
+          0.650826
+        ],
+        "estimate": 0.581231,
+        "games_with": 127,
+        "k": 1728,
+        "n": 2973
+      },
+      "multi_useful": {
+        "ci95": [
+          0.425032,
+          0.562835
+        ],
+        "estimate": 0.495459,
+        "games_with": 118,
+        "k": 1473,
+        "n": 2973
+      },
+      "unique_useful": {
+        "ci95": [
+          0.437165,
+          0.574968
+        ],
+        "estimate": 0.504541,
+        "games_with": 124,
+        "k": 1500,
+        "n": 2973
+      },
+      "unique_useful_and_gap_ge_0.5": {
+        "ci95": [
+          0.256007,
+          0.374613
+        ],
+        "estimate": 0.314497,
+        "games_with": 117,
+        "k": 935,
+        "n": 2973
+      },
+      "unique_useful_class": {
+        "goal": 279,
+        "info": 831,
+        "prereq": 120,
+        "target_tool": 270
+      },
+      "unique_useful_per_episode": {
+        "ci95": [
+          9.596828,
+          12.880784
+        ],
+        "estimate": 11.19403,
+        "games_nonzero": 124,
+        "total": 1500.0
+      },
+      "useful_actions_by_class": {
+        "goal": 327,
+        "info": 5324,
+        "irrelevant": 75,
+        "prereq": 271,
+        "revisit": 25,
+        "target_tool": 598
+      },
+      "useful_actions_by_sub": {
+        "empty_hand": 184,
+        "examine": 25,
+        "inventory": 25,
+        "look": 25,
+        "nav_appliance": 118,
+        "nav_goal": 85,
+        "nav_lamp": 86,
+        "nav_target": 394,
+        "open_target": 22,
+        "open_unexplored": 111,
+        "place_target": 77,
+        "reexamine": 25,
+        "take_goal": 165,
+        "transform": 43,
+        "use_lamp": 22,
+        "visit_unexplored": 5213
+      },
+      "useful_per_state_mean": 2.226707
+    },
+    "B_reveal": {
+      "best_is_revealing": {
+        "ci95": [
+          0.617987,
+          0.741821
+        ],
+        "estimate": 0.680794,
+        "games_with": 128,
+        "k": 2024,
+        "n": 2973
+      },
+      "calibration_goal": {
+        "brier": 0.072273,
+        "mean_p": 0.105832,
+        "n_actions": 26952,
+        "realised": 0.114797
+      },
+      "pivotal_by_kind": {
+        "clean": 537,
+        "cool": 423,
+        "heat": 367,
+        "look": 213,
+        "simple": 288,
+        "two": 304
+      },
+      "pivotal_by_phase": {
+        "done_ish": 0,
+        "fetch": 0,
+        "placing": 0,
+        "search_goal": 2078,
+        "search_second": 54,
+        "transform_pending": 0
+      },
+      "reveal_pivotal": {
+        "ci95": [
+          0.66013,
+          0.768219
+        ],
+        "estimate": 0.717121,
+        "games_with": 134,
+        "k": 2132,
+        "n": 2973
+      },
+      "reveal_pivotal_per_episode": {
+        "ci95": [
+          14.014925,
+          17.776493
+        ],
+        "estimate": 15.910448,
+        "games_nonzero": 134,
+        "total": 2132.0
+      },
+      "reveal_spread": {
+        "ci95": [
+          0.437623,
+          0.5229
+        ],
+        "estimate": 0.478266,
+        "median": 0.428813,
+        "n": 2221
+      },
+      "reveal_spread_ge_0.1": {
+        "ci95": [
+          0.978592,
+          1.0
+        ],
+        "estimate": 0.993246,
+        "games_with": 134,
+        "k": 2206,
+        "n": 2221
+      },
+      "reveal_value": {
+        "ci95": [
+          0.618183,
+          0.677346
+        ],
+        "estimate": 0.64921,
+        "median": 0.687998,
+        "n": 2221
+      },
+      "revealing_per_state_mean": 9.06559,
+      "states_with_2plus_revealing": {
+        "ci95": [
+          0.688096,
+          0.799343
+        ],
+        "estimate": 0.747057,
+        "games_with": 134,
+        "k": 2221,
+        "n": 2973
+      },
+      "states_with_revealing": {
+        "ci95": [
+          0.688096,
+          0.799343
+        ],
+        "estimate": 0.747057,
+        "games_with": 134,
+        "k": 2221,
+        "n": 2973
+      },
+      "taken_revealing": {
+        "ci95": [
+          0.269572,
+          0.326311
+        ],
+        "estimate": 0.298352,
+        "games_with": 134,
+        "k": 887,
+        "n": 2973
+      },
+      "taken_revealing_found_goal": {
+        "ci95": [
+          0.09275,
+          0.136192
+        ],
+        "estimate": 0.11274,
+        "games_with": 94,
+        "k": 100,
+        "n": 887
+      }
+    },
+    "C_info_vs_commit": {
+      "commit_beats_info": {
+        "ci95": [
+          0.155543,
+          0.254455
+        ],
+        "estimate": 0.202153,
+        "games_with": 94,
+        "k": 601,
+        "n": 2973
+      },
+      "commit_beats_info_by_phase": {
+        "done_ish": 152,
+        "fetch": 251,
+        "placing": 102,
+        "search_goal": 0,
+        "search_second": 27,
+        "transform_pending": 69
+      },
+      "info_and_commit_admissible": {
+        "ci95": [
+          0.285526,
+          0.401122
+        ],
+        "estimate": 0.342751,
+        "games_with": 116,
+        "k": 1019,
+        "n": 2973
+      },
+      "info_and_commit_useful": {
+        "ci95": [
+          0.085367,
+          0.148265
+        ],
+        "estimate": 0.115035,
+        "games_with": 98,
+        "k": 342,
+        "n": 2973
+      },
+      "info_beats_commit": {
+        "ci95": [
+          0.011622,
+          0.044985
+        ],
+        "estimate": 0.025563,
+        "games_with": 16,
+        "k": 76,
+        "n": 2973
+      },
+      "info_beats_commit_by_phase": {
+        "done_ish": 0,
+        "fetch": 0,
+        "placing": 0,
+        "search_goal": 74,
+        "search_second": 2,
+        "transform_pending": 0
+      },
+      "info_beats_commit_per_episode": {
+        "ci95": [
+          0.261194,
+          1.007463
+        ],
+        "estimate": 0.567164,
+        "games_nonzero": 16,
+        "total": 76.0
+      },
+      "taken_commit_when_info_better": {
+        "ci95": [
+          0.0,
+          0.125
+        ],
+        "estimate": 0.052632,
+        "games_with": 1,
+        "k": 4,
+        "n": 76
+      }
+    },
+    "agent": {
+      "history_revisits_share_of_visits": 0.376742,
+      "regret_belief": {
+        "ci95": [
+          0.666385,
+          0.736919
+        ],
+        "estimate": 0.70284,
+        "median": 0.96402,
+        "n": 2301
+      },
+      "regret_belief_bins": {
+        "(0,0.5]": 100,
+        "(0.5,1]": 1556,
+        "0": 554,
+        ">1": 91,
+        "none": 672
+      },
+      "regret_belief_per_episode": {
+        "ci95": [
+          10.796044,
+          13.333549
+        ],
+        "estimate": 12.068918,
+        "games_nonzero": 126,
+        "total": 1617.234991
+      },
+      "regret_fi_bins": {
+        "0": 448,
+        "1": 1802,
+        "2": 51,
+        "None": 672
+      },
+      "steps_remaining_mean": 13.669694,
+      "taken_class": {
+        "goal": 155,
+        "info": 1400,
+        "irrelevant": 245,
+        "none": 672,
+        "prereq": 102,
+        "revisit": 292,
+        "target_tool": 107
+      },
+      "taken_explores": {
+        "ci95": [
+          0.46029,
+          0.545114
+        ],
+        "estimate": 0.503868,
+        "games_with": 134,
+        "k": 1498,
+        "n": 2973
+      },
+      "taken_revisit": {
+        "ci95": [
+          0.075453,
+          0.123857
+        ],
+        "estimate": 0.098217,
+        "games_with": 78,
+        "k": 292,
+        "n": 2973
+      },
+      "taken_revisit_per_episode": {
+        "ci95": [
+          1.641791,
+          2.813433
+        ],
+        "estimate": 2.179104,
+        "games_nonzero": 78,
+        "total": 292.0
+      },
+      "taken_useful": {
+        "ci95": [
+          0.158754,
+          0.218648
+        ],
+        "estimate": 0.187689,
+        "games_with": 122,
+        "k": 558,
+        "n": 2973
+      },
+      "taken_zero_gain": {
+        "ci95": [
+          0.224391,
+          0.294984
+        ],
+        "estimate": 0.257989,
+        "games_with": 119,
+        "k": 767,
+        "n": 2973
+      },
+      "taken_zero_gain_per_episode": {
+        "ci95": [
+          4.843284,
+          6.656716
+        ],
+        "estimate": 5.723881,
+        "games_nonzero": 119,
+        "total": 767.0
+      }
+    },
+    "decision_type": {
+      "both": 342,
+      "commit_only": 601,
+      "info_only": 2009,
+      "other_only": 21
+    },
+    "episodes": {
+      "states_per_episode": 22.186567,
+      "won": 63
+    },
+    "n_actions": 77612,
+    "n_games": 134,
+    "n_states": 2973,
+    "n_valued_states": 2973,
+    "per_game": {
+      "valid_unseen/0": {
+        "info_beats_commit": 3,
+        "kind": "look",
+        "multi_useful": 4,
+        "prereq_useful": 1,
+        "regret_belief": 15.683452,
+        "reveal_pivotal": 20,
+        "search_goal": 20,
+        "states": 23,
+        "taken_revisit": 1,
+        "taken_zero_gain": 3,
+        "unique_useful": 19,
+        "won": true
+      },
+      "valid_unseen/1": {
+        "info_beats_commit": 1,
+        "kind": "look",
+        "multi_useful": 2,
+        "prereq_useful": 1,
+        "regret_belief": 0.0,
+        "reveal_pivotal": 3,
+        "search_goal": 3,
+        "states": 5,
+        "taken_revisit": 0,
+        "taken_zero_gain": 0,
+        "unique_useful": 3,
+        "won": true
+      },
+      "valid_unseen/10": {
+        "info_beats_commit": 3,
+        "kind": "look",
+        "multi_useful": 5,
+        "prereq_useful": 1,
+        "regret_belief": 13.623868,
+        "reveal_pivotal": 16,
+        "search_goal": 16,
+        "states": 20,
+        "taken_revisit": 1,
+        "taken_zero_gain": 3,
+        "unique_useful": 15,
+        "won": true
+      },
+      "valid_unseen/100": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 0,
+        "prereq_useful": 1,
+        "regret_belief": 11.132195,
+        "reveal_pivotal": 10,
+        "search_goal": 10,
+        "states": 17,
+        "taken_revisit": 0,
+        "taken_zero_gain": 3,
+        "unique_useful": 17,
+        "won": true
+      },
+      "valid_unseen/101": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 2,
+        "prereq_useful": 1,
+        "regret_belief": 5.553005,
+        "reveal_pivotal": 4,
+        "search_goal": 4,
+        "states": 11,
+        "taken_revisit": 1,
+        "taken_zero_gain": 2,
+        "unique_useful": 9,
+        "won": true
+      },
+      "valid_unseen/102": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 11,
+        "prereq_useful": 13,
+        "regret_belief": 20.04828,
+        "reveal_pivotal": 28,
+        "search_goal": 28,
+        "states": 30,
+        "taken_revisit": 3,
+        "taken_zero_gain": 7,
+        "unique_useful": 19,
+        "won": false
+      },
+      "valid_unseen/103": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 26,
+        "prereq_useful": 1,
+        "regret_belief": 18.662591,
+        "reveal_pivotal": 24,
+        "search_goal": 24,
+        "states": 29,
+        "taken_revisit": 0,
+        "taken_zero_gain": 1,
+        "unique_useful": 3,
+        "won": true
+      },
+      "valid_unseen/104": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 30,
+        "prereq_useful": 0,
+        "regret_belief": 19.668678,
+        "reveal_pivotal": 29,
+        "search_goal": 29,
+        "states": 30,
+        "taken_revisit": 1,
+        "taken_zero_gain": 4,
+        "unique_useful": 0,
+        "won": false
+      },
+      "valid_unseen/105": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 29,
+        "prereq_useful": 0,
+        "regret_belief": 19.445215,
+        "reveal_pivotal": 29,
+        "search_goal": 29,
+        "states": 30,
+        "taken_revisit": 5,
+        "taken_zero_gain": 6,
+        "unique_useful": 1,
+        "won": false
+      },
+      "valid_unseen/106": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 2,
+        "prereq_useful": 1,
+        "regret_belief": 4.520443,
+        "reveal_pivotal": 1,
+        "search_goal": 1,
+        "states": 10,
+        "taken_revisit": 1,
+        "taken_zero_gain": 4,
+        "unique_useful": 8,
+        "won": true
+      },
+      "valid_unseen/107": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 2,
+        "prereq_useful": 1,
+        "regret_belief": 7.520443,
+        "reveal_pivotal": 1,
+        "search_goal": 1,
+        "states": 13,
+        "taken_revisit": 1,
+        "taken_zero_gain": 7,
+        "unique_useful": 11,
+        "won": true
+      },
+      "valid_unseen/108": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 8,
+        "prereq_useful": 1,
+        "regret_belief": 4.590123,
+        "reveal_pivotal": 7,
+        "search_goal": 7,
+        "states": 12,
+        "taken_revisit": 1,
+        "taken_zero_gain": 2,
+        "unique_useful": 4,
+        "won": true
+      },
+      "valid_unseen/109": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 2,
+        "prereq_useful": 2,
+        "regret_belief": 2.573107,
+        "reveal_pivotal": 4,
+        "search_goal": 4,
+        "states": 10,
+        "taken_revisit": 1,
+        "taken_zero_gain": 1,
+        "unique_useful": 8,
+        "won": true
+      },
+      "valid_unseen/11": {
+        "info_beats_commit": 19,
+        "kind": "look",
+        "multi_useful": 2,
+        "prereq_useful": 1,
+        "regret_belief": 24.705993,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 12,
+        "taken_zero_gain": 17,
+        "unique_useful": 28,
+        "won": false
+      },
+      "valid_unseen/110": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 3,
+        "prereq_useful": 2,
+        "regret_belief": 3.573107,
+        "reveal_pivotal": 4,
+        "search_goal": 4,
+        "states": 11,
+        "taken_revisit": 1,
+        "taken_zero_gain": 2,
+        "unique_useful": 8,
+        "won": true
+      },
+      "valid_unseen/111": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 4,
+        "prereq_useful": 4,
+        "regret_belief": 20.672183,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 10,
+        "taken_zero_gain": 12,
+        "unique_useful": 26,
+        "won": false
+      },
+      "valid_unseen/112": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 2,
+        "prereq_useful": 19,
+        "regret_belief": 14.06805,
+        "reveal_pivotal": 13,
+        "search_goal": 13,
+        "states": 30,
+        "taken_revisit": 4,
+        "taken_zero_gain": 6,
+        "unique_useful": 28,
+        "won": false
+      },
+      "valid_unseen/113": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 4,
+        "prereq_useful": 0,
+        "regret_belief": 15.280952,
+        "reveal_pivotal": 12,
+        "search_goal": 12,
+        "states": 30,
+        "taken_revisit": 2,
+        "taken_zero_gain": 5,
+        "unique_useful": 26,
+        "won": false
+      },
+      "valid_unseen/114": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 2,
+        "prereq_useful": 1,
+        "regret_belief": 20.054229,
+        "reveal_pivotal": 12,
+        "search_goal": 12,
+        "states": 30,
+        "taken_revisit": 2,
+        "taken_zero_gain": 9,
+        "unique_useful": 28,
+        "won": false
+      },
+      "valid_unseen/115": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 23,
+        "prereq_useful": 9,
+        "regret_belief": 20.048047,
+        "reveal_pivotal": 24,
+        "search_goal": 24,
+        "states": 30,
+        "taken_revisit": 3,
+        "taken_zero_gain": 8,
+        "unique_useful": 7,
+        "won": false
+      },
+      "valid_unseen/116": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 17,
+        "prereq_useful": 2,
+        "regret_belief": 12.38676,
+        "reveal_pivotal": 17,
+        "search_goal": 17,
+        "states": 23,
+        "taken_revisit": 3,
+        "taken_zero_gain": 4,
+        "unique_useful": 6,
+        "won": true
+      },
+      "valid_unseen/117": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 18,
+        "prereq_useful": 11,
+        "regret_belief": 18.789381,
+        "reveal_pivotal": 21,
+        "search_goal": 21,
+        "states": 30,
+        "taken_revisit": 1,
+        "taken_zero_gain": 4,
+        "unique_useful": 12,
+        "won": false
+      },
+      "valid_unseen/118": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 30,
+        "prereq_useful": 4,
+        "regret_belief": 23.86456,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 7,
+        "taken_zero_gain": 11,
+        "unique_useful": 0,
+        "won": false
+      },
+      "valid_unseen/119": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 30,
+        "prereq_useful": 0,
+        "regret_belief": 26.800564,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 6,
+        "taken_zero_gain": 7,
+        "unique_useful": 0,
+        "won": false
+      },
+      "valid_unseen/12": {
+        "info_beats_commit": 7,
+        "kind": "look",
+        "multi_useful": 2,
+        "prereq_useful": 1,
+        "regret_belief": 16.763079,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 2,
+        "taken_zero_gain": 3,
+        "unique_useful": 28,
+        "won": false
+      },
+      "valid_unseen/120": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 30,
+        "prereq_useful": 4,
+        "regret_belief": 18.820302,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 4,
+        "taken_zero_gain": 8,
+        "unique_useful": 0,
+        "won": false
+      },
+      "valid_unseen/126": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 29,
+        "prereq_useful": 0,
+        "regret_belief": 18.988362,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 9,
+        "taken_zero_gain": 9,
+        "unique_useful": 1,
+        "won": false
+      },
+      "valid_unseen/127": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 4,
+        "prereq_useful": 3,
+        "regret_belief": 14.118733,
+        "reveal_pivotal": 5,
+        "search_goal": 5,
+        "states": 30,
+        "taken_revisit": 5,
+        "taken_zero_gain": 11,
+        "unique_useful": 26,
+        "won": false
+      },
+      "valid_unseen/128": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 29,
+        "prereq_useful": 3,
+        "regret_belief": 25.088573,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 21,
+        "taken_zero_gain": 23,
+        "unique_useful": 1,
+        "won": false
+      },
+      "valid_unseen/13": {
+        "info_beats_commit": 8,
+        "kind": "look",
+        "multi_useful": 19,
+        "prereq_useful": 1,
+        "regret_belief": 11.427535,
+        "reveal_pivotal": 13,
+        "search_goal": 13,
+        "states": 30,
+        "taken_revisit": 3,
+        "taken_zero_gain": 9,
+        "unique_useful": 11,
+        "won": false
+      },
+      "valid_unseen/132": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 2,
+        "prereq_useful": 2,
+        "regret_belief": 7.426678,
+        "reveal_pivotal": 6,
+        "search_goal": 6,
+        "states": 13,
+        "taken_revisit": 0,
+        "taken_zero_gain": 3,
+        "unique_useful": 11,
+        "won": true
+      },
+      "valid_unseen/133": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 1,
+        "prereq_useful": 1,
+        "regret_belief": 3.314018,
+        "reveal_pivotal": 5,
+        "search_goal": 5,
+        "states": 10,
+        "taken_revisit": 0,
+        "taken_zero_gain": 0,
+        "unique_useful": 9,
+        "won": true
+      },
+      "valid_unseen/134": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 2,
+        "prereq_useful": 1,
+        "regret_belief": 1.691116,
+        "reveal_pivotal": 4,
+        "search_goal": 4,
+        "states": 9,
+        "taken_revisit": 0,
+        "taken_zero_gain": 0,
+        "unique_useful": 7,
+        "won": true
+      },
+      "valid_unseen/135": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 0,
+        "prereq_useful": 0,
+        "regret_belief": 17.428544,
+        "reveal_pivotal": 22,
+        "search_goal": 22,
+        "states": 30,
+        "taken_revisit": 1,
+        "taken_zero_gain": 3,
+        "unique_useful": 30,
+        "won": false
+      },
+      "valid_unseen/136": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 0,
+        "prereq_useful": 1,
+        "regret_belief": 12.5929,
+        "reveal_pivotal": 16,
+        "search_goal": 16,
+        "states": 21,
+        "taken_revisit": 0,
+        "taken_zero_gain": 2,
+        "unique_useful": 21,
+        "won": true
+      },
+      "valid_unseen/137": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 0,
+        "prereq_useful": 1,
+        "regret_belief": 8.557998,
+        "reveal_pivotal": 5,
+        "search_goal": 5,
+        "states": 14,
+        "taken_revisit": 0,
+        "taken_zero_gain": 5,
+        "unique_useful": 14,
+        "won": true
+      },
+      "valid_unseen/138": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 24,
+        "prereq_useful": 1,
+        "regret_belief": 18.300079,
+        "reveal_pivotal": 22,
+        "search_goal": 22,
+        "states": 27,
+        "taken_revisit": 0,
+        "taken_zero_gain": 3,
+        "unique_useful": 3,
+        "won": true
+      },
+      "valid_unseen/139": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 1,
+        "prereq_useful": 0,
+        "regret_belief": 28.948226,
+        "reveal_pivotal": 1,
+        "search_goal": 1,
+        "states": 30,
+        "taken_revisit": 0,
+        "taken_zero_gain": 28,
+        "unique_useful": 29,
+        "won": false
+      },
+      "valid_unseen/14": {
+        "info_beats_commit": 3,
+        "kind": "look",
+        "multi_useful": 2,
+        "prereq_useful": 1,
+        "regret_belief": 4.145155,
+        "reveal_pivotal": 6,
+        "search_goal": 6,
+        "states": 9,
+        "taken_revisit": 1,
+        "taken_zero_gain": 3,
+        "unique_useful": 7,
+        "won": true
+      },
+      "valid_unseen/140": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 30,
+        "prereq_useful": 4,
+        "regret_belief": 24.333027,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 3,
+        "taken_zero_gain": 8,
+        "unique_useful": 0,
+        "won": false
+      },
+      "valid_unseen/141": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 28,
+        "prereq_useful": 0,
+        "regret_belief": 15.854439,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 2,
+        "taken_zero_gain": 5,
+        "unique_useful": 2,
+        "won": false
+      },
+      "valid_unseen/142": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 27,
+        "prereq_useful": 2,
+        "regret_belief": 26.607288,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 0,
+        "taken_zero_gain": 25,
+        "unique_useful": 3,
+        "won": false
+      },
+      "valid_unseen/143": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 27,
+        "prereq_useful": 2,
+        "regret_belief": 26.607288,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 1,
+        "taken_zero_gain": 25,
+        "unique_useful": 3,
+        "won": false
+      },
+      "valid_unseen/144": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 28,
+        "prereq_useful": 2,
+        "regret_belief": 27.823476,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 8,
+        "taken_zero_gain": 10,
+        "unique_useful": 2,
+        "won": false
+      },
+      "valid_unseen/145": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 28,
+        "prereq_useful": 2,
+        "regret_belief": 20.306358,
+        "reveal_pivotal": 22,
+        "search_goal": 22,
+        "states": 30,
+        "taken_revisit": 2,
+        "taken_zero_gain": 4,
+        "unique_useful": 2,
+        "won": false
+      },
+      "valid_unseen/146": {
+        "info_beats_commit": 0,
+        "kind": "cool",
+        "multi_useful": 13,
+        "prereq_useful": 16,
+        "regret_belief": 14.381851,
+        "reveal_pivotal": 15,
+        "search_goal": 15,
+        "states": 30,
+        "taken_revisit": 1,
+        "taken_zero_gain": 2,
+        "unique_useful": 17,
+        "won": false
+      },
+      "valid_unseen/147": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 28,
+        "prereq_useful": 0,
+        "regret_belief": 8.906511,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 1,
+        "taken_zero_gain": 1,
+        "unique_useful": 2,
+        "won": false
+      },
+      "valid_unseen/148": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 2,
+        "prereq_useful": 2,
+        "regret_belief": 10.947631,
+        "reveal_pivotal": 13,
+        "search_goal": 13,
+        "states": 19,
+        "taken_revisit": 0,
+        "taken_zero_gain": 4,
+        "unique_useful": 17,
+        "won": true
+      },
+      "valid_unseen/149": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 0,
+        "prereq_useful": 2,
+        "regret_belief": 1.0,
+        "reveal_pivotal": 2,
+        "search_goal": 2,
+        "states": 8,
+        "taken_revisit": 0,
+        "taken_zero_gain": 1,
+        "unique_useful": 8,
+        "won": true
+      },
+      "valid_unseen/150": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 5,
+        "prereq_useful": 5,
+        "regret_belief": 11.487535,
+        "reveal_pivotal": 7,
+        "search_goal": 7,
+        "states": 30,
+        "taken_revisit": 0,
+        "taken_zero_gain": 10,
+        "unique_useful": 25,
+        "won": false
+      },
+      "valid_unseen/151": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 10,
+        "prereq_useful": 2,
+        "regret_belief": 9.903449,
+        "reveal_pivotal": 12,
+        "search_goal": 12,
+        "states": 18,
+        "taken_revisit": 0,
+        "taken_zero_gain": 2,
+        "unique_useful": 8,
+        "won": true
+      },
+      "valid_unseen/152": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 26,
+        "prereq_useful": 20,
+        "regret_belief": 9.948256,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 4,
+        "taken_zero_gain": 5,
+        "unique_useful": 4,
+        "won": false
+      },
+      "valid_unseen/156": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 1,
+        "prereq_useful": 2,
+        "regret_belief": 1.238926,
+        "reveal_pivotal": 1,
+        "search_goal": 1,
+        "states": 7,
+        "taken_revisit": 0,
+        "taken_zero_gain": 1,
+        "unique_useful": 6,
+        "won": true
+      },
+      "valid_unseen/157": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 2,
+        "prereq_useful": 3,
+        "regret_belief": 3.238926,
+        "reveal_pivotal": 1,
+        "search_goal": 1,
+        "states": 9,
+        "taken_revisit": 0,
+        "taken_zero_gain": 2,
+        "unique_useful": 7,
+        "won": true
+      },
+      "valid_unseen/158": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 1,
+        "prereq_useful": 1,
+        "regret_belief": 4.308593,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 0,
+        "taken_zero_gain": 2,
+        "unique_useful": 29,
+        "won": false
+      },
+      "valid_unseen/159": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 27,
+        "prereq_useful": 2,
+        "regret_belief": 16.865896,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 4,
+        "taken_zero_gain": 6,
+        "unique_useful": 3,
+        "won": false
+      },
+      "valid_unseen/160": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 24,
+        "prereq_useful": 0,
+        "regret_belief": 22.893721,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 3,
+        "taken_zero_gain": 7,
+        "unique_useful": 6,
+        "won": false
+      },
+      "valid_unseen/161": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 17,
+        "prereq_useful": 2,
+        "regret_belief": 15.917755,
+        "reveal_pivotal": 19,
+        "search_goal": 19,
+        "states": 25,
+        "taken_revisit": 0,
+        "taken_zero_gain": 3,
+        "unique_useful": 8,
+        "won": true
+      },
+      "valid_unseen/162": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 3,
+        "prereq_useful": 3,
+        "regret_belief": 5.194619,
+        "reveal_pivotal": 3,
+        "search_goal": 3,
+        "states": 11,
+        "taken_revisit": 0,
+        "taken_zero_gain": 4,
+        "unique_useful": 8,
+        "won": true
+      },
+      "valid_unseen/163": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 2,
+        "prereq_useful": 2,
+        "regret_belief": 6.327289,
+        "reveal_pivotal": 7,
+        "search_goal": 7,
+        "states": 13,
+        "taken_revisit": 0,
+        "taken_zero_gain": 2,
+        "unique_useful": 11,
+        "won": true
+      },
+      "valid_unseen/164": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 3,
+        "prereq_useful": 3,
+        "regret_belief": 7.194619,
+        "reveal_pivotal": 3,
+        "search_goal": 3,
+        "states": 13,
+        "taken_revisit": 0,
+        "taken_zero_gain": 6,
+        "unique_useful": 10,
+        "won": true
+      },
+      "valid_unseen/165": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 0,
+        "prereq_useful": 2,
+        "regret_belief": 1.857145,
+        "reveal_pivotal": 1,
+        "search_goal": 1,
+        "states": 7,
+        "taken_revisit": 0,
+        "taken_zero_gain": 1,
+        "unique_useful": 7,
+        "won": true
+      },
+      "valid_unseen/166": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 0,
+        "prereq_useful": 2,
+        "regret_belief": 16.366037,
+        "reveal_pivotal": 16,
+        "search_goal": 16,
+        "states": 23,
+        "taken_revisit": 1,
+        "taken_zero_gain": 5,
+        "unique_useful": 23,
+        "won": true
+      },
+      "valid_unseen/167": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 0,
+        "prereq_useful": 0,
+        "regret_belief": 17.386969,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 1,
+        "taken_zero_gain": 5,
+        "unique_useful": 30,
+        "won": false
+      },
+      "valid_unseen/168": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 27,
+        "prereq_useful": 3,
+        "regret_belief": 13.103539,
+        "reveal_pivotal": 29,
+        "search_goal": 29,
+        "states": 30,
+        "taken_revisit": 0,
+        "taken_zero_gain": 1,
+        "unique_useful": 3,
+        "won": false
+      },
+      "valid_unseen/170": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 27,
+        "prereq_useful": 0,
+        "regret_belief": 21.548264,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 2,
+        "taken_zero_gain": 5,
+        "unique_useful": 3,
+        "won": false
+      },
+      "valid_unseen/171": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 9,
+        "prereq_useful": 0,
+        "regret_belief": 14.401616,
+        "reveal_pivotal": 11,
+        "search_goal": 11,
+        "states": 30,
+        "taken_revisit": 2,
+        "taken_zero_gain": 7,
+        "unique_useful": 21,
+        "won": false
+      },
+      "valid_unseen/172": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 28,
+        "prereq_useful": 6,
+        "regret_belief": 6.96795,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 1,
+        "taken_zero_gain": 4,
+        "unique_useful": 2,
+        "won": false
+      },
+      "valid_unseen/173": {
+        "info_beats_commit": 0,
+        "kind": "heat",
+        "multi_useful": 0,
+        "prereq_useful": 2,
+        "regret_belief": 1.0,
+        "reveal_pivotal": 2,
+        "search_goal": 2,
+        "states": 8,
+        "taken_revisit": 0,
+        "taken_zero_gain": 1,
+        "unique_useful": 8,
+        "won": true
+      },
+      "valid_unseen/174": {
+        "info_beats_commit": 0,
+        "kind": "two",
+        "multi_useful": 28,
+        "prereq_useful": 0,
+        "regret_belief": 10.565818,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 6,
+        "taken_zero_gain": 6,
+        "unique_useful": 2,
+        "won": false
+      },
+      "valid_unseen/175": {
+        "info_beats_commit": 0,
+        "kind": "two",
+        "multi_useful": 14,
+        "prereq_useful": 0,
+        "regret_belief": 19.433577,
+        "reveal_pivotal": 19,
+        "search_goal": 16,
+        "states": 30,
+        "taken_revisit": 5,
+        "taken_zero_gain": 7,
+        "unique_useful": 16,
+        "won": false
+      },
+      "valid_unseen/176": {
+        "info_beats_commit": 0,
+        "kind": "two",
+        "multi_useful": 19,
+        "prereq_useful": 0,
+        "regret_belief": 14.470444,
+        "reveal_pivotal": 22,
+        "search_goal": 22,
+        "states": 30,
+        "taken_revisit": 7,
+        "taken_zero_gain": 8,
+        "unique_useful": 11,
+        "won": false
+      },
+      "valid_unseen/177": {
+        "info_beats_commit": 0,
+        "kind": "two",
+        "multi_useful": 19,
+        "prereq_useful": 0,
+        "regret_belief": 22.848573,
+        "reveal_pivotal": 21,
+        "search_goal": 20,
+        "states": 30,
+        "taken_revisit": 0,
+        "taken_zero_gain": 3,
+        "unique_useful": 11,
+        "won": false
+      },
+      "valid_unseen/179": {
+        "info_beats_commit": 0,
+        "kind": "two",
+        "multi_useful": 8,
+        "prereq_useful": 0,
+        "regret_belief": 11.433895,
+        "reveal_pivotal": 29,
+        "search_goal": 8,
+        "states": 30,
+        "taken_revisit": 0,
+        "taken_zero_gain": 0,
+        "unique_useful": 22,
+        "won": false
+      },
+      "valid_unseen/18": {
+        "info_beats_commit": 5,
+        "kind": "look",
+        "multi_useful": 3,
+        "prereq_useful": 1,
+        "regret_belief": 17.197362,
+        "reveal_pivotal": 27,
+        "search_goal": 27,
+        "states": 30,
+        "taken_revisit": 4,
+        "taken_zero_gain": 5,
+        "unique_useful": 27,
+        "won": false
+      },
+      "valid_unseen/180": {
+        "info_beats_commit": 0,
+        "kind": "two",
+        "multi_useful": 4,
+        "prereq_useful": 1,
+        "regret_belief": 11.744545,
+        "reveal_pivotal": 4,
+        "search_goal": 1,
+        "states": 22,
+        "taken_revisit": 4,
+        "taken_zero_gain": 10,
+        "unique_useful": 18,
+        "won": true
+      },
+      "valid_unseen/181": {
+        "info_beats_commit": 0,
+        "kind": "two",
+        "multi_useful": 18,
+        "prereq_useful": 1,
+        "regret_belief": 10.835644,
+        "reveal_pivotal": 20,
+        "search_goal": 19,
+        "states": 30,
+        "taken_revisit": 0,
+        "taken_zero_gain": 3,
+        "unique_useful": 12,
+        "won": false
+      },
+      "valid_unseen/182": {
+        "info_beats_commit": 0,
+        "kind": "two",
+        "multi_useful": 11,
+        "prereq_useful": 2,
+        "regret_belief": 11.199219,
+        "reveal_pivotal": 7,
+        "search_goal": 2,
+        "states": 28,
+        "taken_revisit": 0,
+        "taken_zero_gain": 7,
+        "unique_useful": 17,
+        "won": true
+      },
+      "valid_unseen/183": {
+        "info_beats_commit": 0,
+        "kind": "two",
+        "multi_useful": 10,
+        "prereq_useful": 0,
+        "regret_belief": 14.694809,
+        "reveal_pivotal": 20,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 1,
+        "taken_zero_gain": 3,
+        "unique_useful": 20,
+        "won": false
+      },
+      "valid_unseen/184": {
+        "info_beats_commit": 0,
+        "kind": "two",
+        "multi_useful": 12,
+        "prereq_useful": 0,
+        "regret_belief": 7.314234,
+        "reveal_pivotal": 18,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 0,
+        "taken_zero_gain": 2,
+        "unique_useful": 18,
+        "won": false
+      },
+      "valid_unseen/185": {
+        "info_beats_commit": 0,
+        "kind": "two",
+        "multi_useful": 14,
+        "prereq_useful": 0,
+        "regret_belief": 9.366613,
+        "reveal_pivotal": 16,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 0,
+        "taken_zero_gain": 6,
+        "unique_useful": 16,
+        "won": false
+      },
+      "valid_unseen/186": {
+        "info_beats_commit": 0,
+        "kind": "two",
+        "multi_useful": 26,
+        "prereq_useful": 0,
+        "regret_belief": 12.933816,
+        "reveal_pivotal": 14,
+        "search_goal": 13,
+        "states": 30,
+        "taken_revisit": 1,
+        "taken_zero_gain": 5,
+        "unique_useful": 4,
+        "won": false
+      },
+      "valid_unseen/187": {
+        "info_beats_commit": 0,
+        "kind": "two",
+        "multi_useful": 19,
+        "prereq_useful": 0,
+        "regret_belief": 11.406586,
+        "reveal_pivotal": 12,
+        "search_goal": 12,
+        "states": 30,
+        "taken_revisit": 1,
+        "taken_zero_gain": 5,
+        "unique_useful": 11,
+        "won": true
+      },
+      "valid_unseen/189": {
+        "info_beats_commit": 0,
+        "kind": "two",
+        "multi_useful": 12,
+        "prereq_useful": 0,
+        "regret_belief": 11.079419,
+        "reveal_pivotal": 11,
+        "search_goal": 11,
+        "states": 30,
+        "taken_revisit": 1,
+        "taken_zero_gain": 3,
+        "unique_useful": 18,
+        "won": false
+      },
+      "valid_unseen/19": {
+        "info_beats_commit": 7,
+        "kind": "look",
+        "multi_useful": 5,
+        "prereq_useful": 1,
+        "regret_belief": 17.819625,
+        "reveal_pivotal": 26,
+        "search_goal": 26,
+        "states": 30,
+        "taken_revisit": 7,
+        "taken_zero_gain": 8,
+        "unique_useful": 25,
+        "won": true
+      },
+      "valid_unseen/190": {
+        "info_beats_commit": 1,
+        "kind": "two",
+        "multi_useful": 11,
+        "prereq_useful": 0,
+        "regret_belief": 18.793127,
+        "reveal_pivotal": 13,
+        "search_goal": 10,
+        "states": 30,
+        "taken_revisit": 6,
+        "taken_zero_gain": 12,
+        "unique_useful": 19,
+        "won": false
+      },
+      "valid_unseen/191": {
+        "info_beats_commit": 0,
+        "kind": "two",
+        "multi_useful": 30,
+        "prereq_useful": 0,
+        "regret_belief": 19.098837,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 11,
+        "taken_zero_gain": 12,
+        "unique_useful": 0,
+        "won": false
+      },
+      "valid_unseen/193": {
+        "info_beats_commit": 1,
+        "kind": "two",
+        "multi_useful": 3,
+        "prereq_useful": 1,
+        "regret_belief": 9.643351,
+        "reveal_pivotal": 18,
+        "search_goal": 2,
+        "states": 30,
+        "taken_revisit": 6,
+        "taken_zero_gain": 6,
+        "unique_useful": 27,
+        "won": false
+      },
+      "valid_unseen/2": {
+        "info_beats_commit": 0,
+        "kind": "look",
+        "multi_useful": 3,
+        "prereq_useful": 2,
+        "regret_belief": 15.0,
+        "reveal_pivotal": 1,
+        "search_goal": 1,
+        "states": 30,
+        "taken_revisit": 1,
+        "taken_zero_gain": 15,
+        "unique_useful": 27,
+        "won": false
+      },
+      "valid_unseen/20": {
+        "info_beats_commit": 0,
+        "kind": "look",
+        "multi_useful": 2,
+        "prereq_useful": 2,
+        "regret_belief": 0.0,
+        "reveal_pivotal": 1,
+        "search_goal": 1,
+        "states": 3,
+        "taken_revisit": 0,
+        "taken_zero_gain": 0,
+        "unique_useful": 1,
+        "won": true
+      },
+      "valid_unseen/33": {
+        "info_beats_commit": 3,
+        "kind": "look",
+        "multi_useful": 2,
+        "prereq_useful": 1,
+        "regret_belief": 3.0,
+        "reveal_pivotal": 5,
+        "search_goal": 5,
+        "states": 9,
+        "taken_revisit": 2,
+        "taken_zero_gain": 3,
+        "unique_useful": 7,
+        "won": true
+      },
+      "valid_unseen/34": {
+        "info_beats_commit": 0,
+        "kind": "look",
+        "multi_useful": 2,
+        "prereq_useful": 2,
+        "regret_belief": 0.0,
+        "reveal_pivotal": 1,
+        "search_goal": 1,
+        "states": 3,
+        "taken_revisit": 0,
+        "taken_zero_gain": 0,
+        "unique_useful": 1,
+        "won": true
+      },
+      "valid_unseen/35": {
+        "info_beats_commit": 4,
+        "kind": "look",
+        "multi_useful": 3,
+        "prereq_useful": 1,
+        "regret_belief": 3.0,
+        "reveal_pivotal": 6,
+        "search_goal": 6,
+        "states": 8,
+        "taken_revisit": 0,
+        "taken_zero_gain": 3,
+        "unique_useful": 5,
+        "won": true
+      },
+      "valid_unseen/39": {
+        "info_beats_commit": 6,
+        "kind": "look",
+        "multi_useful": 2,
+        "prereq_useful": 1,
+        "regret_belief": 7.0,
+        "reveal_pivotal": 8,
+        "search_goal": 8,
+        "states": 15,
+        "taken_revisit": 1,
+        "taken_zero_gain": 7,
+        "unique_useful": 13,
+        "won": true
+      },
+      "valid_unseen/40": {
+        "info_beats_commit": 0,
+        "kind": "look",
+        "multi_useful": 2,
+        "prereq_useful": 2,
+        "regret_belief": 0.0,
+        "reveal_pivotal": 1,
+        "search_goal": 1,
+        "states": 3,
+        "taken_revisit": 0,
+        "taken_zero_gain": 0,
+        "unique_useful": 1,
+        "won": true
+      },
+      "valid_unseen/41": {
+        "info_beats_commit": 3,
+        "kind": "look",
+        "multi_useful": 2,
+        "prereq_useful": 1,
+        "regret_belief": 14.0,
+        "reveal_pivotal": 5,
+        "search_goal": 5,
+        "states": 30,
+        "taken_revisit": 1,
+        "taken_zero_gain": 14,
+        "unique_useful": 28,
+        "won": false
+      },
+      "valid_unseen/57": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 11,
+        "prereq_useful": 0,
+        "regret_belief": 6.803683,
+        "reveal_pivotal": 10,
+        "search_goal": 10,
+        "states": 13,
+        "taken_revisit": 1,
+        "taken_zero_gain": 3,
+        "unique_useful": 2,
+        "won": true
+      },
+      "valid_unseen/58": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 5,
+        "prereq_useful": 0,
+        "regret_belief": 2.897935,
+        "reveal_pivotal": 4,
+        "search_goal": 4,
+        "states": 7,
+        "taken_revisit": 0,
+        "taken_zero_gain": 1,
+        "unique_useful": 2,
+        "won": true
+      },
+      "valid_unseen/59": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 11,
+        "prereq_useful": 0,
+        "regret_belief": 7.680122,
+        "reveal_pivotal": 10,
+        "search_goal": 10,
+        "states": 13,
+        "taken_revisit": 0,
+        "taken_zero_gain": 1,
+        "unique_useful": 2,
+        "won": true
+      },
+      "valid_unseen/60": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 12,
+        "prereq_useful": 0,
+        "regret_belief": 6.0,
+        "reveal_pivotal": 11,
+        "search_goal": 11,
+        "states": 14,
+        "taken_revisit": 1,
+        "taken_zero_gain": 6,
+        "unique_useful": 2,
+        "won": true
+      },
+      "valid_unseen/61": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 2,
+        "prereq_useful": 0,
+        "regret_belief": 0.0,
+        "reveal_pivotal": 1,
+        "search_goal": 1,
+        "states": 4,
+        "taken_revisit": 0,
+        "taken_zero_gain": 0,
+        "unique_useful": 2,
+        "won": true
+      },
+      "valid_unseen/62": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 8,
+        "prereq_useful": 0,
+        "regret_belief": 6.0,
+        "reveal_pivotal": 7,
+        "search_goal": 7,
+        "states": 10,
+        "taken_revisit": 0,
+        "taken_zero_gain": 6,
+        "unique_useful": 2,
+        "won": true
+      },
+      "valid_unseen/63": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 29,
+        "prereq_useful": 0,
+        "regret_belief": 20.680555,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 9,
+        "taken_zero_gain": 11,
+        "unique_useful": 1,
+        "won": false
+      },
+      "valid_unseen/64": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 14,
+        "prereq_useful": 1,
+        "regret_belief": 9.833781,
+        "reveal_pivotal": 13,
+        "search_goal": 13,
+        "states": 17,
+        "taken_revisit": 1,
+        "taken_zero_gain": 2,
+        "unique_useful": 3,
+        "won": true
+      },
+      "valid_unseen/65": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 2,
+        "prereq_useful": 1,
+        "regret_belief": 0.603745,
+        "reveal_pivotal": 1,
+        "search_goal": 1,
+        "states": 5,
+        "taken_revisit": 0,
+        "taken_zero_gain": 0,
+        "unique_useful": 3,
+        "won": true
+      },
+      "valid_unseen/69": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 13,
+        "prereq_useful": 0,
+        "regret_belief": 11.604979,
+        "reveal_pivotal": 12,
+        "search_goal": 12,
+        "states": 15,
+        "taken_revisit": 1,
+        "taken_zero_gain": 10,
+        "unique_useful": 2,
+        "won": true
+      },
+      "valid_unseen/70": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 12,
+        "prereq_useful": 2,
+        "regret_belief": 10.796263,
+        "reveal_pivotal": 11,
+        "search_goal": 11,
+        "states": 15,
+        "taken_revisit": 0,
+        "taken_zero_gain": 9,
+        "unique_useful": 3,
+        "won": true
+      },
+      "valid_unseen/71": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 30,
+        "prereq_useful": 6,
+        "regret_belief": 17.195904,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 0,
+        "taken_zero_gain": 13,
+        "unique_useful": 0,
+        "won": false
+      },
+      "valid_unseen/72": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 5,
+        "prereq_useful": 1,
+        "regret_belief": 2.867111,
+        "reveal_pivotal": 4,
+        "search_goal": 4,
+        "states": 8,
+        "taken_revisit": 0,
+        "taken_zero_gain": 1,
+        "unique_useful": 3,
+        "won": true
+      },
+      "valid_unseen/73": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 2,
+        "prereq_useful": 1,
+        "regret_belief": 0.624331,
+        "reveal_pivotal": 1,
+        "search_goal": 1,
+        "states": 5,
+        "taken_revisit": 0,
+        "taken_zero_gain": 0,
+        "unique_useful": 3,
+        "won": true
+      },
+      "valid_unseen/74": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 30,
+        "prereq_useful": 0,
+        "regret_belief": 15.591459,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 2,
+        "taken_zero_gain": 6,
+        "unique_useful": 0,
+        "won": false
+      },
+      "valid_unseen/75": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 1,
+        "prereq_useful": 0,
+        "regret_belief": 4.74373,
+        "reveal_pivotal": 7,
+        "search_goal": 7,
+        "states": 10,
+        "taken_revisit": 0,
+        "taken_zero_gain": 5,
+        "unique_useful": 9,
+        "won": true
+      },
+      "valid_unseen/76": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 1,
+        "prereq_useful": 1,
+        "regret_belief": 6.994984,
+        "reveal_pivotal": 9,
+        "search_goal": 9,
+        "states": 12,
+        "taken_revisit": 0,
+        "taken_zero_gain": 6,
+        "unique_useful": 11,
+        "won": true
+      },
+      "valid_unseen/77": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 0,
+        "prereq_useful": 0,
+        "regret_belief": 3.994984,
+        "reveal_pivotal": 6,
+        "search_goal": 6,
+        "states": 9,
+        "taken_revisit": 0,
+        "taken_zero_gain": 4,
+        "unique_useful": 9,
+        "won": true
+      },
+      "valid_unseen/78": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 10,
+        "prereq_useful": 1,
+        "regret_belief": 0.0,
+        "reveal_pivotal": 8,
+        "search_goal": 10,
+        "states": 14,
+        "taken_revisit": 0,
+        "taken_zero_gain": 0,
+        "unique_useful": 4,
+        "won": true
+      },
+      "valid_unseen/79": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 12,
+        "prereq_useful": 1,
+        "regret_belief": 3.913419,
+        "reveal_pivotal": 17,
+        "search_goal": 19,
+        "states": 23,
+        "taken_revisit": 0,
+        "taken_zero_gain": 2,
+        "unique_useful": 11,
+        "won": true
+      },
+      "valid_unseen/80": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 6,
+        "prereq_useful": 1,
+        "regret_belief": 0.0,
+        "reveal_pivotal": 4,
+        "search_goal": 6,
+        "states": 10,
+        "taken_revisit": 0,
+        "taken_zero_gain": 0,
+        "unique_useful": 4,
+        "won": true
+      },
+      "valid_unseen/81": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 4,
+        "prereq_useful": 3,
+        "regret_belief": 19.076073,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 1,
+        "taken_zero_gain": 4,
+        "unique_useful": 26,
+        "won": false
+      },
+      "valid_unseen/82": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 0,
+        "prereq_useful": 1,
+        "regret_belief": 1.280463,
+        "reveal_pivotal": 2,
+        "search_goal": 2,
+        "states": 6,
+        "taken_revisit": 0,
+        "taken_zero_gain": 0,
+        "unique_useful": 6,
+        "won": true
+      },
+      "valid_unseen/83": {
+        "info_beats_commit": 0,
+        "kind": "simple",
+        "multi_useful": 0,
+        "prereq_useful": 0,
+        "regret_belief": 17.7478,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 0,
+        "taken_zero_gain": 4,
+        "unique_useful": 30,
+        "won": false
+      },
+      "valid_unseen/85": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 5,
+        "prereq_useful": 5,
+        "regret_belief": 18.973463,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 8,
+        "taken_zero_gain": 10,
+        "unique_useful": 25,
+        "won": false
+      },
+      "valid_unseen/86": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 0,
+        "prereq_useful": 0,
+        "regret_belief": 6.530187,
+        "reveal_pivotal": 1,
+        "search_goal": 1,
+        "states": 30,
+        "taken_revisit": 2,
+        "taken_zero_gain": 4,
+        "unique_useful": 30,
+        "won": false
+      },
+      "valid_unseen/87": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 0,
+        "prereq_useful": 0,
+        "regret_belief": 21.228055,
+        "reveal_pivotal": 15,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 19,
+        "taken_zero_gain": 19,
+        "unique_useful": 30,
+        "won": false
+      },
+      "valid_unseen/88": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 1,
+        "prereq_useful": 1,
+        "regret_belief": 12.545751,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 5,
+        "taken_zero_gain": 8,
+        "unique_useful": 29,
+        "won": false
+      },
+      "valid_unseen/9": {
+        "info_beats_commit": 2,
+        "kind": "look",
+        "multi_useful": 3,
+        "prereq_useful": 1,
+        "regret_belief": 9.670422,
+        "reveal_pivotal": 14,
+        "search_goal": 14,
+        "states": 17,
+        "taken_revisit": 0,
+        "taken_zero_gain": 0,
+        "unique_useful": 14,
+        "won": true
+      },
+      "valid_unseen/90": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 1,
+        "prereq_useful": 1,
+        "regret_belief": 12.195898,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 7,
+        "taken_zero_gain": 9,
+        "unique_useful": 29,
+        "won": false
+      },
+      "valid_unseen/92": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 26,
+        "prereq_useful": 9,
+        "regret_belief": 15.047001,
+        "reveal_pivotal": 11,
+        "search_goal": 11,
+        "states": 30,
+        "taken_revisit": 0,
+        "taken_zero_gain": 24,
+        "unique_useful": 4,
+        "won": false
+      },
+      "valid_unseen/93": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 1,
+        "prereq_useful": 1,
+        "regret_belief": 11.037428,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 2,
+        "taken_zero_gain": 8,
+        "unique_useful": 29,
+        "won": false
+      },
+      "valid_unseen/94": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 0,
+        "prereq_useful": 2,
+        "regret_belief": 0.0,
+        "reveal_pivotal": 2,
+        "search_goal": 2,
+        "states": 8,
+        "taken_revisit": 0,
+        "taken_zero_gain": 0,
+        "unique_useful": 8,
+        "won": true
+      },
+      "valid_unseen/95": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 26,
+        "prereq_useful": 11,
+        "regret_belief": 21.113874,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 7,
+        "taken_zero_gain": 8,
+        "unique_useful": 4,
+        "won": false
+      },
+      "valid_unseen/96": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 0,
+        "prereq_useful": 2,
+        "regret_belief": 1.0,
+        "reveal_pivotal": 2,
+        "search_goal": 2,
+        "states": 9,
+        "taken_revisit": 0,
+        "taken_zero_gain": 1,
+        "unique_useful": 9,
+        "won": true
+      },
+      "valid_unseen/97": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 30,
+        "prereq_useful": 0,
+        "regret_belief": 20.176624,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 1,
+        "taken_zero_gain": 8,
+        "unique_useful": 0,
+        "won": false
+      },
+      "valid_unseen/98": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 30,
+        "prereq_useful": 0,
+        "regret_belief": 28.885405,
+        "reveal_pivotal": 30,
+        "search_goal": 30,
+        "states": 30,
+        "taken_revisit": 6,
+        "taken_zero_gain": 10,
+        "unique_useful": 0,
+        "won": false
+      },
+      "valid_unseen/99": {
+        "info_beats_commit": 0,
+        "kind": "clean",
+        "multi_useful": 20,
+        "prereq_useful": 8,
+        "regret_belief": 23.224571,
+        "reveal_pivotal": 26,
+        "search_goal": 26,
+        "states": 30,
+        "taken_revisit": 5,
+        "taken_zero_gain": 9,
+        "unique_useful": 10,
+        "won": false
+      }
+    },
+    "phase_by_kind": {
+      "clean": {
+        "done_ish": 11,
+        "fetch": 130,
+        "placing": 18,
+        "search_goal": 552,
+        "transform_pending": 42
+      },
+      "cool": {
+        "done_ish": 6,
+        "fetch": 53,
+        "placing": 7,
+        "search_goal": 423,
+        "transform_pending": 55
+      },
+      "heat": {
+        "done_ish": 22,
+        "fetch": 17,
+        "placing": 29,
+        "search_goal": 367,
+        "transform_pending": 56
+      },
+      "look": {
+        "done_ish": 91,
+        "fetch": 21,
+        "search_goal": 213
+      },
+      "simple": {
+        "done_ish": 19,
+        "fetch": 20,
+        "placing": 27,
+        "search_goal": 294
+      },
+      "two": {
+        "done_ish": 3,
+        "fetch": 31,
+        "placing": 94,
+        "search_goal": 286,
+        "search_second": 86
+      }
+    },
+    "phase_counts": {
+      "done_ish": 152,
+      "fetch": 272,
+      "placing": 175,
+      "search_goal": 2135,
+      "search_second": 86,
+      "transform_pending": 153
+    },
+    "phase_share": {
+      "done_ish": {
+        "ci95": [
+          0.028502,
+          0.080886
+        ],
+        "estimate": 0.051127,
+        "games_with": 68,
+        "k": 152,
+        "n": 2973
+      },
+      "fetch": {
+        "ci95": [
+          0.061586,
+          0.127038
+        ],
+        "estimate": 0.09149,
+        "games_with": 91,
+        "k": 272,
+        "n": 2973
+      },
+      "placing": {
+        "ci95": [
+          0.036615,
+          0.084025
+        ],
+        "estimate": 0.058863,
+        "games_with": 59,
+        "k": 175,
+        "n": 2973
+      },
+      "search_goal": {
+        "ci95": [
+          0.658967,
+          0.77308
+        ],
+        "estimate": 0.71813,
+        "games_with": 134,
+        "k": 2135,
+        "n": 2973
+      },
+      "search_second": {
+        "ci95": [
+          0.009523,
+          0.053076
+        ],
+        "estimate": 0.028927,
+        "games_with": 9,
+        "k": 86,
+        "n": 2973
+      },
+      "transform_pending": {
+        "ci95": [
+          0.029641,
+          0.077141
+        ],
+        "estimate": 0.051463,
+        "games_with": 36,
+        "k": 153,
+        "n": 2973
+      }
+    },
+    "prereq": {
+      "empty_hand": {
+        "per_episode_useful": {
+          "ci95": [
+            0.820709,
+            1.977612
+          ],
+          "estimate": 1.358209,
+          "games_nonzero": 32,
+          "total": 182.0
+        },
+        "states_admissible": {
+          "ci95": [
+            0.037535,
+            0.0878
+          ],
+          "estimate": 0.061218,
+          "games_with": 32,
+          "k": 182,
+          "n": 2973
+        },
+        "states_useful": {
+          "ci95": [
+            0.037535,
+            0.0878
+          ],
+          "estimate": 0.061218,
+          "games_with": 32,
+          "k": 182,
+          "n": 2973
+        },
+        "taken_when_useful": {
+          "ci95": [
+            0.023527,
+            0.105559
+          ],
+          "estimate": 0.054945,
+          "games_with": 10,
+          "k": 10,
+          "n": 182
+        }
+      },
+      "open_goal_loc": {
+        "per_episode_useful": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "games_nonzero": 0,
+          "total": 0.0
+        },
+        "states_admissible": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "games_with": 0,
+          "k": 0,
+          "n": 2973
+        },
+        "states_useful": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "games_with": 0,
+          "k": 0,
+          "n": 2973
+        },
+        "taken_when_useful": {
+          "estimate": null,
+          "games_with": 0,
+          "k": 0,
+          "n": 0
+        }
+      },
+      "open_target": {
+        "per_episode_useful": {
+          "ci95": [
+            0.104478,
+            0.231343
+          ],
+          "estimate": 0.164179,
+          "games_nonzero": 21,
+          "total": 22.0
+        },
+        "states_admissible": {
+          "ci95": [
+            0.008437,
+            0.017944
+          ],
+          "estimate": 0.012782,
+          "games_with": 31,
+          "k": 38,
+          "n": 2973
+        },
+        "states_useful": {
+          "ci95": [
+            0.00446,
+            0.01066
+          ],
+          "estimate": 0.0074,
+          "games_with": 21,
+          "k": 22,
+          "n": 2973
+        },
+        "taken_when_useful": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "estimate": 1.0,
+          "games_with": 21,
+          "k": 22,
+          "n": 22
+        }
+      },
+      "pending_counts": {
+        "empty_hand": 582,
+        "lamp": 40,
+        "open_target": 651,
+        "second_object": 372,
+        "transform": 1683
+      },
+      "transform": {
+        "per_episode_useful": {
+          "ci95": [
+            0.216418,
+            0.425373
+          ],
+          "estimate": 0.320896,
+          "games_nonzero": 31,
+          "total": 43.0
+        },
+        "states_admissible": {
+          "ci95": [
+            0.018531,
+            0.044145
+          ],
+          "estimate": 0.0296,
+          "games_with": 31,
+          "k": 88,
+          "n": 2973
+        },
+        "states_useful": {
+          "ci95": [
+            0.009618,
+            0.02
+          ],
+          "estimate": 0.014464,
+          "games_with": 31,
+          "k": 43,
+          "n": 2973
+        },
+        "taken_when_useful": {
+          "ci95": [
+            0.642823,
+            0.818182
+          ],
+          "estimate": 0.72093,
+          "games_with": 31,
+          "k": 31,
+          "n": 43
+        }
+      },
+      "use_lamp": {
+        "per_episode_useful": {
+          "ci95": [
+            0.089552,
+            0.246269
+          ],
+          "estimate": 0.164179,
+          "games_nonzero": 18,
+          "total": 22.0
+        },
+        "states_admissible": {
+          "ci95": [
+            0.019073,
+            0.071895
+          ],
+          "estimate": 0.041372,
+          "games_with": 18,
+          "k": 123,
+          "n": 2973
+        },
+        "states_useful": {
+          "ci95": [
+            0.00404,
+            0.011322
+          ],
+          "estimate": 0.0074,
+          "games_with": 18,
+          "k": 22,
+          "n": 2973
+        },
+        "taken_when_useful": {
+          "ci95": [
+            0.7,
+            0.954595
+          ],
+          "estimate": 0.818182,
+          "games_with": 18,
+          "k": 18,
+          "n": 22
+        }
+      }
+    }
+  },
+  "legitimate_task_info": {
+    "goal": {
+      "at_revealing_actions": {
+        "aw_minus_bi_logodds": {
+          "ci95": [
+            0.718866,
+            0.984224
+          ],
+          "estimate": 0.841587,
+          "median": 0.547518,
+          "n": 26952
+        },
+        "aw_minus_bm_logodds": {
+          "ci95": [
+            1.084646,
+            1.399551
+          ],
+          "estimate": 1.227438,
+          "median": 0.859049,
+          "n": 26952
+        },
+        "aw_minus_bm_prob": {
+          "ci95": [
+            0.097645,
+            0.110641
+          ],
+          "estimate": 0.103624,
+          "median": 0.005203,
+          "n": 26952
+        },
+        "mean_p": {
+          "aw": 0.130718,
+          "bi": 0.059408,
+          "bm": 0.027094,
+          "bp": 0.105832
+        },
+        "n": 26952
+      },
+      "aw_minus_bi": {
+        "logodds": {
+          "ci95": [
+            0.665934,
+            0.98904
+          ],
+          "estimate": 0.812189,
+          "median": 0.43169,
+          "n": 38994
+        },
+        "prob": {
+          "ci95": [
+            0.050409,
+            0.06276
+          ],
+          "estimate": 0.056174,
+          "median": 0.001032,
+          "n": 38994
+        },
+        "share_absdiff_ge_0.1": 0.215264
+      },
+      "aw_minus_bm": {
+        "logodds": {
+          "ci95": [
+            0.9669,
+            1.305714
+          ],
+          "estimate": 1.123735,
+          "median": 0.675683,
+          "n": 38994
+        },
+        "prob": {
+          "ci95": [
+            0.076086,
+            0.088533
+          ],
+          "estimate": 0.081958,
+          "median": 0.0023,
+          "n": 38994
+        },
+        "share_absdiff_ge_0.1": 0.24832
+      },
+      "aw_minus_bp": {
+        "logodds": {
+          "ci95": [
+            0.026051,
+            0.118752
+          ],
+          "estimate": 0.069657,
+          "median": -0.081311,
+          "n": 38994
+        },
+        "prob": {
+          "ci95": [
+            0.016303,
+            0.021704
+          ],
+          "estimate": 0.018757,
+          "median": -0.000191,
+          "n": 38994
+        },
+        "share_absdiff_ge_0.1": 0.111299
+      },
+      "bp_minus_bi": {
+        "logodds": {
+          "ci95": [
+            0.587271,
+            0.925813
+          ],
+          "estimate": 0.742531,
+          "median": 0.544439,
+          "n": 38994
+        },
+        "prob": {
+          "ci95": [
+            0.032459,
+            0.04303
+          ],
+          "estimate": 0.037417,
+          "median": 0.002183,
+          "n": 38994
+        },
+        "share_absdiff_ge_0.1": 0.117557
+      },
+      "by_kind": {
+        "clean": {
+          "aw": 0.10847,
+          "bm": 0.028162,
+          "logodds_aw_minus_bm": 0.921093,
+          "n": 9130
+        },
+        "cool": {
+          "aw": 0.085895,
+          "bm": 0.023248,
+          "logodds_aw_minus_bm": 0.73867,
+          "n": 8605
+        },
+        "heat": {
+          "aw": 0.089142,
+          "bm": 0.025374,
+          "logodds_aw_minus_bm": 0.681234,
+          "n": 7461
+        },
+        "look": {
+          "aw": 0.120443,
+          "bm": 0.017331,
+          "logodds_aw_minus_bm": 1.621921,
+          "n": 2786
+        },
+        "simple": {
+          "aw": 0.097111,
+          "bm": 0.017788,
+          "logodds_aw_minus_bm": 1.116717,
+          "n": 5536
+        },
+        "two": {
+          "aw": 0.146817,
+          "bm": 0.015078,
+          "logodds_aw_minus_bm": 2.423226,
+          "n": 5476
+        }
+      },
+      "mean_p": {
+        "aw": 0.104418,
+        "bi": 0.048244,
+        "bm": 0.02246,
+        "bp": 0.085661
+      },
+      "n_receptacle_states": 38994,
+      "n_states": 2221,
+      "ranking_aw_vs_bm": {
+        "spearman_mean": 0.857045,
+        "spearman_median": 0.91057,
+        "states": 2221,
+        "top1_agree": {
+          "ci95": [
+            0.657115,
+            0.827623
+          ],
+          "estimate": 0.743809,
+          "median": 1.0,
+          "n": 2221
+        }
+      }
+    },
+    "lamp": {
+      "at_revealing_actions": {
+        "aw_minus_bi_logodds": {
+          "ci95": [
+            0.928015,
+            0.928015
+          ],
+          "estimate": 0.928015,
+          "median": 0.831239,
+          "n": 252
+        },
+        "aw_minus_bm_logodds": {
+          "ci95": [
+            1.505707,
+            1.505707
+          ],
+          "estimate": 1.505707,
+          "median": 2.246799,
+          "n": 252
+        },
+        "aw_minus_bm_prob": {
+          "ci95": [
+            0.088847,
+            0.088847
+          ],
+          "estimate": 0.088847,
+          "median": 0.050659,
+          "n": 252
+        },
+        "mean_p": {
+          "aw": 0.101897,
+          "bi": 0.054053,
+          "bm": 0.01305,
+          "bp": 0.090551
+        },
+        "n": 252
+      },
+      "aw_minus_bi": {
+        "logodds": {
+          "ci95": [
+            0.802338,
+            0.802338
+          ],
+          "estimate": 0.802338,
+          "median": 0.362469,
+          "n": 324
+        },
+        "prob": {
+          "ci95": [
+            0.037309,
+            0.037309
+          ],
+          "estimate": 0.037309,
+          "median": 0.000436,
+          "n": 324
+        },
+        "share_absdiff_ge_0.1": 0.111111
+      },
+      "aw_minus_bm": {
+        "logodds": {
+          "ci95": [
+            1.251654,
+            1.251654
+          ],
+          "estimate": 1.251654,
+          "median": 0.362469,
+          "n": 324
+        },
+        "prob": {
+          "ci95": [
+            0.069383,
+            0.069383
+          ],
+          "estimate": 0.069383,
+          "median": 0.001255,
+          "n": 324
+        },
+        "share_absdiff_ge_0.1": 0.111111
+      },
+      "aw_minus_bp": {
+        "logodds": {
+          "ci95": [
+            0.236469,
+            0.236469
+          ],
+          "estimate": 0.236469,
+          "median": -0.154161,
+          "n": 324
+        },
+        "prob": {
+          "ci95": [
+            0.008772,
+            0.008772
+          ],
+          "estimate": 0.008772,
+          "median": -0.000239,
+          "n": 324
+        },
+        "share_absdiff_ge_0.1": 0.0
+      },
+      "bp_minus_bi": {
+        "logodds": {
+          "ci95": [
+            0.565869,
+            0.565869
+          ],
+          "estimate": 0.565869,
+          "median": 0.51663,
+          "n": 324
+        },
+        "prob": {
+          "ci95": [
+            0.028538,
+            0.028538
+          ],
+          "estimate": 0.028538,
+          "median": 0.000675,
+          "n": 324
+        },
+        "share_absdiff_ge_0.1": 0.111111
+      },
+      "by_kind": {
+        "look": {
+          "aw": 0.079573,
+          "bm": 0.01019,
+          "logodds_aw_minus_bm": 1.251654,
+          "n": 324
+        }
+      },
+      "mean_p": {
+        "aw": 0.079573,
+        "bi": 0.042263,
+        "bm": 0.01019,
+        "bp": 0.070801
+      },
+      "n_receptacle_states": 324,
+      "n_states": 18,
+      "ranking_aw_vs_bm": {
+        "spearman_mean": 1.0,
+        "spearman_median": 1.0,
+        "states": 18,
+        "top1_agree": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "estimate": 1.0,
+          "median": 1.0,
+          "n": 18
+        }
+      }
+    }
+  },
+  "q_table_summary": {
+    "n_pairs": 269,
+    "top_pairs": [
+      {
+        "pi_present": 0.569699,
+        "q_all": 0.001,
+        "q_present": 0.001,
+        "q_task": 0.001,
+        "rtype": "drawer",
+        "task_games": 219,
+        "type": "mug",
+        "weight": 647
+      },
+      {
+        "pi_present": 0.472543,
+        "q_all": 0.001,
+        "q_present": 0.001,
+        "q_task": 0.001,
+        "rtype": "cabinet",
+        "task_games": 136,
+        "type": "potato",
+        "weight": 647
+      },
+      {
+        "pi_present": 0.324979,
+        "q_all": 0.051021,
+        "q_present": 0.07597,
+        "q_task": 0.087822,
+        "rtype": "shelf",
+        "task_games": 90,
+        "type": "keychain",
+        "weight": 646
+      },
+      {
+        "pi_present": 0.569699,
+        "q_all": 0.001,
+        "q_present": 0.001,
+        "q_task": 0.001,
+        "rtype": "stoveburner",
+        "task_games": 219,
+        "type": "mug",
+        "weight": 640
+      },
+      {
+        "pi_present": 0.341031,
+        "q_all": 0.001,
+        "q_present": 0.001,
+        "q_task": 0.001,
+        "rtype": "shelf",
+        "task_games": 71,
+        "type": "pillow",
+        "weight": 614
+      },
+      {
+        "pi_present": 0.191777,
+        "q_all": 0.020132,
+        "q_present": 0.088885,
+        "q_task": 0.064505,
+        "rtype": "drawer",
+        "task_games": 89,
+        "type": "cd",
+        "weight": 609
+      },
+      {
+        "pi_present": 0.081104,
+        "q_all": 0.008652,
+        "q_present": 0.050922,
+        "q_task": 0.055779,
+        "rtype": "shelf",
+        "task_games": 31,
+        "type": "watch",
+        "weight": 581
+      },
+      {
+        "pi_present": 0.569699,
+        "q_all": 0.03416,
+        "q_present": 0.073537,
+        "q_task": 0.106378,
+        "rtype": "shelf",
+        "task_games": 219,
+        "type": "mug",
+        "weight": 574
+      },
+      {
+        "pi_present": 0.472543,
+        "q_all": 0.001,
+        "q_present": 0.001,
+        "q_task": 0.001,
+        "rtype": "stoveburner",
+        "task_games": 136,
+        "type": "potato",
+        "weight": 561
+      },
+      {
+        "pi_present": 0.476204,
+        "q_all": 0.223915,
+        "q_present": 0.224308,
+        "q_task": 0.292259,
+        "rtype": "stoveburner",
+        "task_games": 81,
+        "type": "pan",
+        "weight": 520
+      },
+      {
+        "pi_present": 0.569699,
+        "q_all": 0.02414,
+        "q_present": 0.026399,
+        "q_task": 0.025517,
+        "rtype": "cabinet",
+        "task_games": 219,
+        "type": "mug",
+        "weight": 517
+      },
+      {
+        "pi_present": 0.569699,
+        "q_all": 0.214161,
+        "q_present": 0.254269,
+        "q_task": 0.291902,
+        "rtype": "countertop",
+        "task_games": 219,
+        "type": "mug",
+        "weight": 470
+      },
+      {
+        "pi_present": 0.474514,
+        "q_all": 0.001,
+        "q_present": 0.001,
+        "q_task": 0.001,
+        "rtype": "cabinet",
+        "task_games": 124,
+        "type": "tomato",
+        "weight": 449
+      },
+      {
+        "pi_present": 0.474514,
+        "q_all": 0.001,
+        "q_present": 0.001,
+        "q_task": 0.001,
+        "rtype": "stoveburner",
+        "task_games": 124,
+        "type": "tomato",
+        "weight": 440
+      },
+      {
+        "pi_present": 0.341031,
+        "q_all": 0.001,
+        "q_present": 0.001,
+        "q_task": 0.001,
+        "rtype": "drawer",
+        "task_games": 71,
+        "type": "pillow",
+        "weight": 434
+      },
+      {
+        "pi_present": 0.474514,
+        "q_all": 0.001,
+        "q_present": 0.001,
+        "q_task": 0.001,
+        "rtype": "cabinet",
+        "task_games": 122,
+        "type": "apple",
+        "weight": 432
+      },
+      {
+        "pi_present": 0.472543,
+        "q_all": 0.183102,
+        "q_present": 0.216856,
+        "q_task": 0.34497,
+        "rtype": "countertop",
+        "task_games": 136,
+        "type": "potato",
+        "weight": 421
+      },
+      {
+        "pi_present": 0.584624,
+        "q_all": 0.001,
+        "q_present": 0.001,
+        "q_task": 0.001,
+        "rtype": "drawer",
+        "task_games": 106,
+        "type": "bowl",
+        "weight": 414
+      },
+      {
+        "pi_present": 0.472825,
+        "q_all": 0.001,
+        "q_present": 0.001,
+        "q_task": 0.001,
+        "rtype": "cabinet",
+        "task_games": 126,
+        "type": "egg",
+        "weight": 414
+      },
+      {
+        "pi_present": 0.472543,
+        "q_all": 0.001,
+        "q_present": 0.001,
+        "q_task": 0.001,
+        "rtype": "drawer",
+        "task_games": 136,
+        "type": "potato",
+        "weight": 413
+      },
+      {
+        "pi_present": 0.476204,
+        "q_all": 0.209349,
+        "q_present": 0.245834,
+        "q_task": 0.207739,
+        "rtype": "countertop",
+        "task_games": 81,
+        "type": "pan",
+        "weight": 403
+      },
+      {
+        "pi_present": 0.472825,
+        "q_all": 0.001,
+        "q_present": 0.001,
+        "q_task": 0.001,
+        "rtype": "stoveburner",
+        "task_games": 126,
+        "type": "egg",
+        "weight": 396
+      },
+      {
+        "pi_present": 0.474514,
+        "q_all": 0.001,
+        "q_present": 0.001,
+        "q_task": 0.001,
+        "rtype": "stoveburner",
+        "task_games": 122,
+        "type": "apple",
+        "weight": 376
+      },
+      {
+        "pi_present": 0.176852,
+        "q_all": 0.005975,
+        "q_present": 0.121993,
+        "q_task": 0.11996,
+        "rtype": "cabinet",
+        "task_games": 106,
+        "type": "soapbar",
+        "weight": 373
+      },
+      {
+        "pi_present": 0.181357,
+        "q_all": 0.009865,
+        "q_present": 0.197969,
+        "q_task": 0.250857,
+        "rtype": "cabinet",
+        "task_games": 63,
+        "type": "cloth",
+        "weight": 360
+      }
+    ],
+    "train_games": 3551,
+    "weighted_mean_log_ratio_task_over_all": 0.406886,
+    "weighted_share_ratio_gt_2": 0.211109,
+    "weighted_share_ratio_lt_half": 0.016515
+  },
+  "schema": "ds_exposure_metrics_v1",
+  "score_free": true,
+  "table_path": "data/ds/ds_decision_table_v1.jsonl.gz",
+  "table_sha256": "a551882ab2ec80c48becaa13cfb0c8954393715229d9cb235204b79de5cf351c",
+  "validation": {
+    "action_order_ok": 2973,
+    "cand_content_ok": 8388,
+    "cand_state_equal": 8389,
+    "cand_working": 8389,
+    "gain_check_actions": 5182,
+    "gain_check_max_abs_diff": 4.998910793189981e-07,
+    "gain_check_states": 199,
+    "gain_check_value_ok": 199,
+    "go_closed_actions": 1724,
+    "go_closed_no_listing": 1724,
+    "greedy_reply_equal_recorded": 2973,
+    "outcome_agree": 134,
+    "outcome_checked": 134,
+    "replay_content_mismatch": 0,
+    "replay_inconsistencies": 0,
+    "reveal_goal_agree": 4461,
+    "reveal_goal_checked": 4461,
+    "reveal_new_goal_agree": 2694,
+    "reveal_new_goal_checked": 2694,
+    "reveal_rule_actions": 4461,
+    "reveal_rule_reply_lists": 4461
+  }
+}
