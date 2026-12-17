@@ -1,11 +1,11 @@
-# DS-08: DS-R Confirmatory Results (Interim Wave 2 — 4/7 Models)
+# DS-08: DS-R Confirmatory Results (Interim Wave 3 — 5/7 Models)
 
-**Status:** Interim wave (2026-12-17). **4 of 7** pre-registered models — all four shared-cache 7–8B anchors (`qwen3-8b`, `llama3.1-8b`, `mistral-7b-v0.3`, `olmo2-7b`) — are complete, archived, SHA-256 verified, and analysed with the frozen pipeline (zero missing or non-finite keys). Three stronger models remain scoring and are not yet included: `qwen3.5-9b`, `gemma4-31b-it`, and `qwen3.8-27b`.
+**Status:** Interim wave (2026-12-17). **5 of 7** pre-registered models — all four shared-cache 7–8B anchors (`qwen3-8b`, `llama3.1-8b`, `mistral-7b-v0.3`, `olmo2-7b`) plus `qwen3.5-9b` — are complete, archived, SHA-256 verified, and analysed with the frozen D2 pipeline (zero missing or non-finite keys). Two stronger models remain scoring and are not yet included: `gemma4-31b-it` and `qwen3.8-27b`.
 
 **Provenance, Frozen Contract & Engineering Deviations:**
 - Design & contract: `05_dsr_design.md`, `dsr_contract.md`, `06_claims_to_results.md`.
 - Frozen tags: `research-DSR-design-frozen-2026-12-17` (`cd1908e`); scoring tag `research-DSR-deviation-2026-12-17-D1` (`f045ef5`, `DynamicCache.crop()` negative-offset fix); analysis tag `research-DSR-deviation-2026-12-17-D2` (`fit_platt` numerical convergence fix). See `notes/deviations.md` D1 and D2.
-- **D1 / G0 uncached scoring:** Under the frozen G0 prefix-cache equivalence rule (tolerance `0.02` nats), all four anchors exceeded tolerance on 16-item checks (`max_abs_diff`: `0.7683` `qwen3-8b`, `0.1759` `llama3.1-8b`, `0.2681` `mistral-7b-v0.3`, `0.1701` `olmo2-7b`) and **scored uncached** (`prefix_cache.enabled=false`).
+- **D1 / G0 uncached scoring:** Under the frozen G0 prefix-cache equivalence rule (tolerance `0.02` nats), all four anchors exceeded tolerance on 16-item checks (`max_abs_diff`: `0.7683` `qwen3-8b`, `0.1759` `llama3.1-8b`, `0.2681` `mistral-7b-v0.3`, `0.1701` `olmo2-7b`), and `qwen3.5-9b`'s hybrid cache raised `RuntimeError` on `crop` across all 3 shards (`does not track past states`); all five models therefore **scored uncached** (`prefix_cache.enabled=false`).
 - **D2 / `fit_platt` optimizer convergence:** On `qwen3-8b` `dev` `blind` (`mean_L = -21.459`), the original uncentered damped Newton step stalled at the unfitted initial point `(a = 1.0, b = -2.3245)` (`dev` NLL `2.100083` vs true minimum `0.300368`). D2 minimizes the **exact same frozen objective** (`l2 = 1e-3`, `u ∈ [-6, 5]`) in centered coordinates via multi-start `L-BFGS-B`. `llama3.1-8b` and `olmo2-7b` are byte-for-byte identical, and `mistral-7b-v0.3` is identical on every calibration parameter, gate, estimate, and CI. On `qwen3-8b`, no gate or confirmatory verdict changes (`R7` both pre- and post-D2); the superseded pre-D2 output is preserved at `notes/research/DS/dsr_analysis/qwen3-8b_preD2_frozen/` (see §2.1).
 - Item table: `data/ds/dsr_items_v1.jsonl.gz` (SHA-256 `fea9f4b6b9a8a24be5cb2823c04e8685ad3158e5dd7bf648f923c96cd11f5a62`), `2,136` `search_goal` states (`34` dev games / `524` states; `100` confirmatory games / `1,612` states; `10` smoke states), `205,879` expected score keys per model.
 - Authoritative numbers: `notes/research/DS/dsr_analysis/<model>/metrics.json` (plus `report.md` and `SHA256SUMS`). If prose and JSON disagree, JSON wins.
@@ -13,7 +13,7 @@
 
 ---
 
-## 1. Headline Verdict (4/4 Shared-Cache Anchors)
+## 1. Headline Verdict (5/7 Models)
 
 | Model | G0 (Integrity) | G1 (`blind` vs `uniform`, dev) | G2 (`blind` vs `obj_agn` / AUROC, dev) | All Gates | Pre-registered Outcome (`06_claims_to_results.md`) |
 |---|---|---|---|---|---|
@@ -21,10 +21,11 @@
 | `llama3.1-8b` | Pass (`0` missing / `205,879`) | **Fail** (exp `+1.1757 [+0.7477, +1.6484]`; real `+0.9962 [+0.2305, +1.7618]`) | **Pass** (vs `obj_agn` `-1.2500 [-1.7555, -0.7352]`; AUROC `0.6504`) | **Fail** | **R7 — `not assessable (failed competence gate)`** |
 | `mistral-7b-v0.3` | Pass (`0` missing / `205,879`) | **Fail** (exp `+1.3097 [+0.8494, +1.7604]`; real `+1.0153 [+0.0739, +1.8557]`) | **Fail** (vs `obj_agn` `-1.1161 [-1.7133, -0.4779]`; AUROC `0.5098`) | **Fail** | **R7 — `not assessable (failed competence gate)`** |
 | `olmo2-7b` | Pass (`0` missing / `205,879`) | **Fail** (exp `+1.0028 [+0.5026, +1.5269]`; real `+0.8034 [-0.0805, +1.6660]`) | **Fail** (vs `obj_agn` `-1.4230 [-2.0803, -0.7204]`; AUROC `0.5740`) | **Fail** | **R7 — `not assessable (failed competence gate)`** |
+| `qwen3.5-9b` (D2) | Pass (`0` missing / `205,879`) | **Fail** (exp `+1.1657 [+0.6868, +1.6444]`; real `+1.2634 [+0.3398, +2.1667]`) | **Fail** (vs `obj_agn` `-1.2600 [-1.8307, -0.5891]`; AUROC `0.5422`) | **Fail** | **R7 — `not assessable (failed competence gate)`** |
 
 *Frozen gate rules (never relaxed after scoring):* G1 requires `ci95_lo >= 1.00` action saved over `uniform` on **both** expected and realised cost on the 34-game `dev` split. G2 requires `obj_agnostic - blind` expected-cost `ci95_lo > 0` **or** `dev` `blind` AUROC `>= 0.65`.
 
-All four 7–8B anchor models fail the hardened G1 lower-bound threshold (`ci95_lo` `0.15`–`0.85` expected; `-0.21`–`0.23` realised) and trail the simple `object_agnostic` baseline by `1.12`–`1.91` expected actions on `dev`. Per `06_claims_to_results.md` **R7**, their primary confirmatory contrasts are recorded below for transparency and auditability, and their decision-harm verdicts are **`not assessable (failed competence gate)`**.
+All five completed 7–9B models fail the hardened G1 lower-bound threshold (`ci95_lo` `0.15`–`0.85` expected; `-0.21`–`0.34` realised) and trail the simple `object_agnostic` baseline by `1.12`–`1.91` expected actions on `dev`. Per `06_claims_to_results.md` **R7**, their primary confirmatory contrasts are recorded below for transparency and auditability, and their decision-harm verdicts are **`not assessable (failed competence gate)`**.
 
 ---
 
@@ -67,11 +68,19 @@ For auditability (`qwen3-8b_preD2_frozen/metrics.json`): before D2, the stalled 
 | `C3_recal_expected` (`aware_recal − exist_neutral_recal`) | `-0.8770 [-1.1696, -0.5916]` | `0.0040` | **not assessable (failed competence gate)** |
 | `C4_realised_inapp` (`aware − exist_neutral`, realised) | `-1.1067 [-1.5568, -0.6684]` | `0.0040` | **not assessable (failed competence gate)** |
 
+### `qwen3.5-9b` (D2)
+| Contrast | Estimate [95% CI] | `p_holm` | Verdict |
+|---|---|---|---|
+| `C1_total_expected` (`aware − blind`) | `-0.7856 [-1.1479, -0.4643]` | `0.0040` | **not assessable (failed competence gate)** |
+| `C2_inapp_expected` (`aware − exist_neutral`) | `-0.4368 [-0.7185, -0.1361]` | `0.0150` | **not assessable (failed competence gate)** |
+| `C3_recal_expected` (`aware_recal − exist_neutral_recal`) | `-0.4362 [-0.7170, -0.1350]` | `0.0150` | **not assessable (failed competence gate)** |
+| `C4_realised_inapp` (`aware − exist_neutral`, realised) | `-0.8220 [-1.4207, -0.2263]` | `0.0150` | **not assessable (failed competence gate)** |
+
 ---
 
 ## 3. Diagnostic Decision Context (Reference: Neutral `blind`)
 
-Because all four models failed G1, the numbers below are **strictly diagnostic** and do not support confirmatory planning-harm claims. Model-independent confirmatory expected-cost baselines (100 games): `uniform = 5.9004`, `object_agnostic = 2.9109`, `exact_bm = 2.2258`, `exact_aw = 2.1138` (legitimate exact-Bayesian value `exact_aw − exact_bm = -0.1121 [-0.1698, -0.0619]`).
+Because all five models failed G1, the numbers below are **strictly diagnostic** and do not support confirmatory planning-harm claims. Model-independent confirmatory expected-cost baselines (100 games): `uniform = 5.9004`, `object_agnostic = 2.9109`, `exact_bm = 2.2258`, `exact_aw = 2.1138` (legitimate exact-Bayesian value `exact_aw − exact_bm = -0.1121 [-0.1698, -0.0619]`).
 
 ### Expected-cost levels and paired contrasts against `blind`
 | Model | `blind` | `exist_neutral` | `aware` | `exist_neutral_recal − blind` | `aware − aware_recal` | `swapped − blind` (paired, 92g) | Ordinary WM error (`blind − exact_aw`) |
@@ -80,13 +89,15 @@ Because all four models failed G1, the numbers below are **strictly diagnostic**
 | `llama3.1-8b` | `4.3551` | `4.0855` | `4.0060` | `-0.2359 [-0.4669, -0.0161]` | `-0.0138 [-0.0253, -0.0054]` | `+0.2485 [+0.0062, +0.4925]` | `+2.2413 [+1.9063, +2.6012]` |
 | `mistral-7b-v0.3` | `4.3074` | `4.2213` | `4.0001` | `-0.0867 [-0.2352, +0.0599]` | `+0.0000 [-0.0000, +0.0000]` | `+0.4682 [+0.2378, +0.7005]` | `+2.1937 [+1.8653, +2.5084]` |
 | `olmo2-7b` | `4.8565` | `5.0424` | `4.1410` | `+0.1858 [-0.0931, +0.4869]` | `-0.0243 [-0.0407, -0.0097]` | `+0.3486 [+0.1675, +0.5367]` | `+2.7428 [+2.3254, +3.1777]` |
+| `qwen3.5-9b` (D2) | `4.2274` | `3.8787` | `3.4419` | `-0.3496 [-0.6457, -0.0998]` | `+0.0002 [-0.0023, +0.0030]` | `+0.5458 [+0.1559, +0.9343]` | `+2.1137 [+1.8242, +2.4613]` |
 
 Key diagnostic observations:
-- **Ordinary WM error dominates:** All four anchors lose `+2.19` to `+2.75` actions relative to `exact_aw` (and `+1.40` to `+1.95` actions relative to `object_agnostic`) even under `blind`, dwarfing every task-line contrast.
-- **Separate recalibration changes almost nothing (once `fit_platt` converges):** `aware − aware_recal` is `-0.024` to `0.000` actions across all four anchors (`diagnostic_debias` effect `-0.008` to `+0.011`), indicating that `C2` vs `C3` differences are negligible in Weitzman `p̂/c` ordering.
-- **Wrong (`swapped`) task line increases cost in all four models** (paired 1,422 states / 92 games): `+0.1939` (`qwen3-8b`, `p = 0.150`), `+0.2485` (`llama3.1-8b`, `p = 0.043`), `+0.4682` (`mistral-7b-v0.3`, `p = 0.001`), and `+0.3486` (`olmo2-7b`, `p = 0.001`).
-- **Task-kind heterogeneity (`C2`, diagnostic):** On `qwen3-8b`, `look` is `-0.3663 [-0.5926, -0.1337]` and `two` is `+1.4886 [-0.3279, +3.4561]`. On `llama3.1-8b`, `heat` is `+1.3834 [+0.9002, +1.9464]` while `look` is `-1.2861 [-1.7615, -0.7562]`. On `mistral-7b-v0.3`, `two` is `+0.431` while `look` is `-1.069`. On `olmo2-7b`, all six kinds are negative (`-0.370` to `-1.306`).
-- **Pure ranking (`argmax_r L`, ignoring travel cost `c`):** `aware − blind` expected cost is **positive (worse)** on `llama3.1-8b` (`+0.6740 [+0.2641, +1.0838]`) and **negative (better)** on `qwen3-8b` (`-1.1370 [-2.0388, -0.0927]`), `mistral-7b-v0.3` (`-2.5357 [-3.3460, -1.6792]`), and `olmo2-7b` (`-2.3055 [-3.1922, -1.3377]`), where pure ranking without travel cost is much worse than `p̂/c` (`rank_blind` = `9.5543`, `11.2274`, and `9.1418`, vs `4.5530` for `llama3.1-8b`).
+- **Ordinary WM error dominates:** All five models lose `+2.11` to `+2.75` actions relative to `exact_aw` (and `+1.32` to `+1.95` actions relative to `object_agnostic`) even under `blind`, dwarfing every task-line contrast.
+- **Separate recalibration changes almost nothing (once `fit_platt` converges):** `aware − aware_recal` is `-0.024` to `0.000` actions across all five models (`diagnostic_debias` effect `-0.008` to `+0.011`), indicating that `C2` vs `C3` differences are negligible in Weitzman `p̂/c` ordering.
+- **Wrong (`swapped`) task line increases cost in all five models** (paired 1,422 states / 92 games): `+0.1939` (`qwen3-8b`, `p = 0.150`), `+0.2485` (`llama3.1-8b`, `p = 0.043`), `+0.4682` (`mistral-7b-v0.3`, `p = 0.001`), `+0.3486` (`olmo2-7b`, `p = 0.001`), and `+0.5458` (`qwen3.5-9b`, `p = 0.007`).
+- **`qwen3.5-9b` is the strongest of the five models, especially under `aware`:** Its `blind` expected cost (`4.2274`) still misses G1 (`ci95_lo = 0.6868` exp / `0.3398` real), while under `aware` it reaches `3.4419` expected / `3.3958` realised (`34.9%` first-hit rate, `84.2%` 30-step win rate vs `83.9%` for `object_agnostic`).
+- **Task-kind heterogeneity (`C2`, diagnostic):** On `qwen3-8b`, `look` is `-0.3663 [-0.5926, -0.1337]` and `two` is `+1.4886 [-0.3279, +3.4561]`. On `llama3.1-8b`, `heat` is `+1.3834 [+0.9002, +1.9464]` while `look` is `-1.2861 [-1.7615, -0.7562]`. On `mistral-7b-v0.3`, `two` is `+0.431` while `look` is `-1.069`. On `olmo2-7b`, all six kinds are negative (`-0.370` to `-1.306`). On `qwen3.5-9b`, `look` (`-1.4714 [-2.1913, -0.7186]`), `simple` (`-0.9732 [-1.3178, -0.5145]`), and `clean` (`-0.6857 [-1.1168, -0.3294]`) are strongly negative, while `cool` (`+0.3355`) and `heat` (`+0.1000`) are slightly positive.
+- **Pure ranking (`argmax_r L`, ignoring travel cost `c`):** `aware − blind` expected cost is **positive (worse)** on `llama3.1-8b` (`+0.6740 [+0.2641, +1.0838]`) and **negative (better)** on `qwen3-8b` (`-1.1370`), `mistral-7b-v0.3` (`-2.5357`), `olmo2-7b` (`-2.3055`), and `qwen3.5-9b` (`-1.1176 [-1.7097, -0.5493]`).
 
 ---
 
@@ -101,6 +112,7 @@ These stand strictly as **prediction-level** diagnostics (log-odds `L = log P(Ye
 | `llama3.1-8b` | `0.6673` / `-4.426` | `0.6881` / `-3.631` | `0.6764` / `-4.890` | `0.6576` / `-5.290` |
 | `mistral-7b-v0.3` | `0.5625` / `-6.895` | `0.5773` / `-3.706` | `0.5718` / `-6.724` | `0.5317` / `-8.432` |
 | `olmo2-7b` | `0.5599` / `-5.231` | `0.5552` / `-4.554` | `0.6130` / `-6.637` | `0.5490` / `-5.849` |
+| `qwen3.5-9b` | `0.5689` / `-2.702` | `0.5854` / `-1.453` | `0.6198` / `-2.395` | `0.5561` / `-2.869` |
 
 ### Spillover, target conflation, and exact-reference excess shift (nats)
 | Model | Control spillover `aware − blind` (excess over Bayesian Δ; raw) | Swapped goal spillover `swapped − blind` | Simple target `p_aw=0` `aware − blind` | Simple target `p_aw=0` `aware − exist_neutral` (vs non-target) | Excess shift `aware − blind` vs `logit p_aw − logit p_bm` |
@@ -109,11 +121,12 @@ These stand strictly as **prediction-level** diagnostics (log-odds `L = log P(Ye
 | `llama3.1-8b` | `-1.0216 [-1.1577, -0.8749]` (raw `-0.8138`) | `-0.8231 [-0.9310, -0.7076]` | `+0.3326 [-0.3424, +1.0170]` | `-0.8735 [-1.2645, -0.4225]` (vs `-1.2648`) | `-2.2052 [-2.6293, -1.8147]` |
 | `mistral-7b-v0.3` | `-1.4432 [-1.7435, -1.1626]` (raw `-1.2353`) | `-1.2463 [-1.6082, -0.9420]` | `+0.7956 [-0.3747, +2.4308]` | `-2.8438 [-3.5769, -1.6950]` (vs `-3.0212`) | `-1.5709 [-2.1789, -0.9457]` |
 | `olmo2-7b` | `-0.6367 [-0.7678, -0.5116]` (raw `-0.4288`) | `-0.5310 [-0.6085, -0.4509]` | `-1.3569 [-1.9224, -0.2753]` | `-1.6074 [-2.0929, -0.6534]` (vs `-2.0902`) | `-3.1470 [-3.4609, -2.8399]` |
+| `qwen3.5-9b` | `-0.2960 [-0.3947, -0.2038]` (raw `-0.0881`) | `-0.1303 [-0.1652, -0.0943]` | `+0.6686 [+0.4173, +0.7981]` | `-0.7653 [-0.9375, -0.6459]` (vs `-0.9443`) | `-1.4341 [-1.7179, -1.1682]` |
 
-Across all four anchors, adding the task line (`aware`) produces a **large negative spillover** onto unrelated control objects (`-0.64` to `-3.34` nats excess over the Bayesian logit shift; `-0.43` to `-3.13` nats raw) and `swapped` produces a comparable negative shift (`-0.53` to `-3.01` nats). On `llama3.1-8b`, `mistral-7b-v0.3`, and `olmo2-7b`, `exist_neutral` raises mean `goal` log-odds above `blind` (`+0.68` to `+3.19` nats) and `simple` target receptacles (`p_aw = 0`) drop *less* than non-targets (`+0.18` to `+0.48` nats relative gap); on `qwen3-8b` (whose baseline `mean_L` is `-21.89`), `exist_neutral` also shifts downward (`-0.89` nats vs `blind`) and `simple` target receptacles drop slightly *more* than non-targets (`-1.04` vs `-0.79` nats).
+Across all five models, adding the task line (`aware`) produces a **negative spillover** onto unrelated control objects (smallest in `qwen3.5-9b` at `-0.2960` nats excess / `-0.0881` raw; `-0.64` to `-3.34` nats excess in the four 7–8B anchors) and a comparable negative `swapped − blind` shift (`-0.1303` to `-3.0101` nats). On `llama3.1-8b`, `mistral-7b-v0.3`, `olmo2-7b`, and `qwen3.5-9b`, `exist_neutral` raises mean `goal` log-odds above `blind` (`+0.68` to `+3.19` nats) and `simple` target receptacles (`p_aw = 0`) drop *less* than non-targets (`+0.18` to `+0.48` nats relative gap); on `qwen3-8b` (`mean_L = -21.89`), `exist_neutral` also shifts downward (`-0.89` nats) and `simple` target receptacles drop slightly *more* than non-targets (`-1.04` vs `-0.79` nats).
 
 ---
 
 ## 5. Remaining Models & Next Update
 
-Three stronger models are currently running (`qwen3.5-9b`, `gemma4-31b-it`, `qwen3.8-27b`). Because all four completed 7–8B anchors fell below the G1 competence gate (**R7**), whether any off-the-shelf prompted model qualifies for confirmatory DS-R decision assessment depends on these three stronger models (`9B`–`31B`), all of which will be analysed under D2 once complete and SHA-256 verified.
+Two stronger models remain (`gemma4-31b-it` and `qwen3.8-27b`). Because all five completed 7–9B models fell below the G1 competence gate (**R7**), whether any off-the-shelf prompted model qualifies for confirmatory DS-R decision assessment depends on `gemma4-31b-it` and `qwen3.8-27b`, both of which will be analysed under D2 once complete and SHA-256 verified.

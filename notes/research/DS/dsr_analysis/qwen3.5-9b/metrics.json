@@ -1,0 +1,1704 @@
+{
+  "boot_b": 2000,
+  "boot_seed": 20261216,
+  "comparators": {
+    "aware": {
+      "closed_opens_before_hit": {
+        "ci95": [
+          0.058638,
+          0.143963
+        ],
+        "estimate": 0.094913,
+        "half_width": 0.042663,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.022818
+      },
+      "diagnostic_only": false,
+      "expected_cost": {
+        "ci95": [
+          3.068452,
+          3.81405
+        ],
+        "estimate": 3.441866,
+        "half_width": 0.372799,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.195559
+      },
+      "first_hit": {
+        "ci95": [
+          0.266297,
+          0.432089
+        ],
+        "estimate": 0.348635,
+        "half_width": 0.082896,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.041986
+      },
+      "n_states": 1612,
+      "realised_cost": {
+        "ci95": [
+          2.785681,
+          4.06691
+        ],
+        "estimate": 3.395782,
+        "half_width": 0.640615,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.328049
+      },
+      "won_within_budget": {
+        "ci95": [
+          0.807628,
+          0.878576
+        ],
+        "estimate": 0.841811,
+        "half_width": 0.035474,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.018054
+      }
+    },
+    "aware_debias": {
+      "closed_opens_before_hit": {
+        "ci95": [
+          0.057103,
+          0.143356
+        ],
+        "estimate": 0.093672,
+        "half_width": 0.043126,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.022862
+      },
+      "diagnostic_only": true,
+      "expected_cost": {
+        "ci95": [
+          3.064134,
+          3.815946
+        ],
+        "estimate": 3.437427,
+        "half_width": 0.375906,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.195926
+      },
+      "first_hit": {
+        "ci95": [
+          0.269877,
+          0.436533
+        ],
+        "estimate": 0.351117,
+        "half_width": 0.083328,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.042165
+      },
+      "n_states": 1612,
+      "realised_cost": {
+        "ci95": [
+          2.781406,
+          4.062372
+        ],
+        "estimate": 3.390819,
+        "half_width": 0.640483,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.328201
+      },
+      "won_within_budget": {
+        "ci95": [
+          0.807628,
+          0.878576
+        ],
+        "estimate": 0.841811,
+        "half_width": 0.035474,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.018054
+      }
+    },
+    "aware_recal": {
+      "closed_opens_before_hit": {
+        "ci95": [
+          0.05728,
+          0.143039
+        ],
+        "estimate": 0.093672,
+        "half_width": 0.04288,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.022756
+      },
+      "diagnostic_only": false,
+      "expected_cost": {
+        "ci95": [
+          3.068908,
+          3.815578
+        ],
+        "estimate": 3.441654,
+        "half_width": 0.373335,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.195531
+      },
+      "first_hit": {
+        "ci95": [
+          0.266297,
+          0.432089
+        ],
+        "estimate": 0.348635,
+        "half_width": 0.082896,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.041986
+      },
+      "n_states": 1612,
+      "realised_cost": {
+        "ci95": [
+          2.783167,
+          4.063452
+        ],
+        "estimate": 3.39268,
+        "half_width": 0.640143,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.327465
+      },
+      "won_within_budget": {
+        "ci95": [
+          0.807628,
+          0.878576
+        ],
+        "estimate": 0.841811,
+        "half_width": 0.035474,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.018054
+      }
+    },
+    "blind": {
+      "closed_opens_before_hit": {
+        "ci95": [
+          0.066153,
+          0.153557
+        ],
+        "estimate": 0.104839,
+        "half_width": 0.043702,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.022846
+      },
+      "diagnostic_only": false,
+      "expected_cost": {
+        "ci95": [
+          3.853033,
+          4.617678
+        ],
+        "estimate": 4.227434,
+        "half_width": 0.382322,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.198455
+      },
+      "first_hit": {
+        "ci95": [
+          0.126688,
+          0.246472
+        ],
+        "estimate": 0.183002,
+        "half_width": 0.059892,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.030529
+      },
+      "n_states": 1612,
+      "realised_cost": {
+        "ci95": [
+          4.182134,
+          5.420444
+        ],
+        "estimate": 4.784739,
+        "half_width": 0.619155,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.314455
+      },
+      "won_within_budget": {
+        "ci95": [
+          0.766233,
+          0.854911
+        ],
+        "estimate": 0.808933,
+        "half_width": 0.044339,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.022722
+      }
+    },
+    "exact_aw": {
+      "closed_opens_before_hit": {
+        "ci95": [
+          0.003071,
+          0.041115
+        ],
+        "estimate": 0.01861,
+        "half_width": 0.019022,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.009938
+      },
+      "diagnostic_only": false,
+      "expected_cost": {
+        "ci95": [
+          1.968319,
+          2.270698
+        ],
+        "estimate": 2.113763,
+        "half_width": 0.15119,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.077414
+      },
+      "first_hit": {
+        "ci95": [
+          0.342,
+          0.55496
+        ],
+        "estimate": 0.447891,
+        "half_width": 0.10648,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.053775
+      },
+      "n_states": 1612,
+      "realised_cost": {
+        "ci95": [
+          1.724698,
+          2.22363
+        ],
+        "estimate": 1.968362,
+        "half_width": 0.249466,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.126111
+      },
+      "won_within_budget": {
+        "ci95": [
+          0.841242,
+          0.895191
+        ],
+        "estimate": 0.867866,
+        "half_width": 0.026974,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.01355
+      }
+    },
+    "exact_bm": {
+      "closed_opens_before_hit": {
+        "ci95": [
+          0.025963,
+          0.124402
+        ],
+        "estimate": 0.070099,
+        "half_width": 0.049219,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.025669
+      },
+      "diagnostic_only": false,
+      "expected_cost": {
+        "ci95": [
+          2.050137,
+          2.425927
+        ],
+        "estimate": 2.225833,
+        "half_width": 0.187895,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.095784
+      },
+      "first_hit": {
+        "ci95": [
+          0.346816,
+          0.559805
+        ],
+        "estimate": 0.453474,
+        "half_width": 0.106494,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.054913
+      },
+      "n_states": 1612,
+      "realised_cost": {
+        "ci95": [
+          1.870295,
+          2.453002
+        ],
+        "estimate": 2.157568,
+        "half_width": 0.291353,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.151099
+      },
+      "won_within_budget": {
+        "ci95": [
+          0.838028,
+          0.893127
+        ],
+        "estimate": 0.864764,
+        "half_width": 0.027549,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.013763
+      }
+    },
+    "exist_neutral": {
+      "closed_opens_before_hit": {
+        "ci95": [
+          0.082463,
+          0.172684
+        ],
+        "estimate": 0.123449,
+        "half_width": 0.04511,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.023965
+      },
+      "diagnostic_only": false,
+      "expected_cost": {
+        "ci95": [
+          3.565322,
+          4.217904
+        ],
+        "estimate": 3.878673,
+        "half_width": 0.326291,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.167541
+      },
+      "first_hit": {
+        "ci95": [
+          0.179976,
+          0.321861
+        ],
+        "estimate": 0.248139,
+        "half_width": 0.070943,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.035554
+      },
+      "n_states": 1612,
+      "realised_cost": {
+        "ci95": [
+          3.6148,
+          4.856888
+        ],
+        "estimate": 4.217742,
+        "half_width": 0.621044,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.319873
+      },
+      "won_within_budget": {
+        "ci95": [
+          0.792329,
+          0.870609
+        ],
+        "estimate": 0.831266,
+        "half_width": 0.03914,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.01979
+      }
+    },
+    "exist_neutral_recal": {
+      "closed_opens_before_hit": {
+        "ci95": [
+          0.082463,
+          0.172684
+        ],
+        "estimate": 0.123449,
+        "half_width": 0.04511,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.023965
+      },
+      "diagnostic_only": false,
+      "expected_cost": {
+        "ci95": [
+          3.564606,
+          4.217246
+        ],
+        "estimate": 3.877853,
+        "half_width": 0.32632,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.167507
+      },
+      "first_hit": {
+        "ci95": [
+          0.179976,
+          0.321861
+        ],
+        "estimate": 0.248139,
+        "half_width": 0.070943,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.035554
+      },
+      "n_states": 1612,
+      "realised_cost": {
+        "ci95": [
+          3.6148,
+          4.856888
+        ],
+        "estimate": 4.217742,
+        "half_width": 0.621044,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.319873
+      },
+      "won_within_budget": {
+        "ci95": [
+          0.792329,
+          0.870609
+        ],
+        "estimate": 0.831266,
+        "half_width": 0.03914,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.01979
+      }
+    },
+    "object_agnostic": {
+      "closed_opens_before_hit": {
+        "ci95": [
+          0.016872,
+          0.101414
+        ],
+        "estimate": 0.05335,
+        "half_width": 0.042271,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.021821
+      },
+      "diagnostic_only": false,
+      "expected_cost": {
+        "ci95": [
+          2.624037,
+          3.230165
+        ],
+        "estimate": 2.910928,
+        "half_width": 0.303064,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.151632
+      },
+      "first_hit": {
+        "ci95": [
+          0.279348,
+          0.485408
+        ],
+        "estimate": 0.377171,
+        "half_width": 0.10303,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.053713
+      },
+      "n_states": 1612,
+      "realised_cost": {
+        "ci95": [
+          2.41569,
+          3.740943
+        ],
+        "estimate": 3.042184,
+        "half_width": 0.662627,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.344182
+      },
+      "won_within_budget": {
+        "ci95": [
+          0.800258,
+          0.875105
+        ],
+        "estimate": 0.83871,
+        "half_width": 0.037424,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.019098
+      }
+    },
+    "oracle": {
+      "closed_opens_before_hit": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0,
+        "half_width": 0.0,
+        "n": 1612,
+        "n_games": 100,
+        "p": 1.0,
+        "se": 0.0
+      },
+      "diagnostic_only": false,
+      "expected_cost": {
+        "ci95": [
+          3.198484,
+          3.986229
+        ],
+        "estimate": 3.582464,
+        "half_width": 0.393873,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.203667
+      },
+      "first_hit": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "estimate": 1.0,
+        "half_width": 0.0,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.0
+      },
+      "n_states": 1612,
+      "realised_cost": {
+        "ci95": [
+          1.0,
+          1.085178
+        ],
+        "estimate": 1.032878,
+        "half_width": 0.042589,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.022676
+      },
+      "won_within_budget": {
+        "ci95": [
+          0.866469,
+          0.910204
+        ],
+        "estimate": 0.887717,
+        "half_width": 0.021868,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.011247
+      }
+    },
+    "rank_aware": {
+      "closed_opens_before_hit": {
+        "ci95": [
+          2.16239,
+          3.141294
+        ],
+        "estimate": 2.66005,
+        "half_width": 0.489452,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.244021
+      },
+      "diagnostic_only": false,
+      "expected_cost": {
+        "ci95": [
+          6.871653,
+          8.430157
+        ],
+        "estimate": 7.674634,
+        "half_width": 0.779252,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.39692
+      },
+      "first_hit": {
+        "ci95": [
+          0.137622,
+          0.256816
+        ],
+        "estimate": 0.194789,
+        "half_width": 0.059597,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.030481
+      },
+      "n_states": 1612,
+      "realised_cost": {
+        "ci95": [
+          6.888415,
+          9.632696
+        ],
+        "estimate": 8.219603,
+        "half_width": 1.37214,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.692961
+      },
+      "won_within_budget": {
+        "ci95": [
+          0.648374,
+          0.792902
+        ],
+        "estimate": 0.718362,
+        "half_width": 0.072264,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.036484
+      }
+    },
+    "rank_blind": {
+      "closed_opens_before_hit": {
+        "ci95": [
+          2.45922,
+          3.371202
+        ],
+        "estimate": 2.924938,
+        "half_width": 0.455991,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.236244
+      },
+      "diagnostic_only": false,
+      "expected_cost": {
+        "ci95": [
+          7.900686,
+          9.662558
+        ],
+        "estimate": 8.792266,
+        "half_width": 0.880936,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.457459
+      },
+      "first_hit": {
+        "ci95": [
+          0.068564,
+          0.169022
+        ],
+        "estimate": 0.115385,
+        "half_width": 0.050229,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.025302
+      },
+      "n_states": 1612,
+      "realised_cost": {
+        "ci95": [
+          8.647173,
+          11.064507
+        ],
+        "estimate": 9.887717,
+        "half_width": 1.208667,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.636662
+      },
+      "won_within_budget": {
+        "ci95": [
+          0.582402,
+          0.720061
+        ],
+        "estimate": 0.648263,
+        "half_width": 0.068829,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.035446
+      }
+    },
+    "rank_exist_neutral": {
+      "closed_opens_before_hit": {
+        "ci95": [
+          2.81074,
+          3.832208
+        ],
+        "estimate": 3.345533,
+        "half_width": 0.510734,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.262479
+      },
+      "diagnostic_only": false,
+      "expected_cost": {
+        "ci95": [
+          8.591726,
+          10.264393
+        ],
+        "estimate": 9.482424,
+        "half_width": 0.836333,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.432741
+      },
+      "first_hit": {
+        "ci95": [
+          0.076801,
+          0.214773
+        ],
+        "estimate": 0.141439,
+        "half_width": 0.068986,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.034378
+      },
+      "n_states": 1612,
+      "realised_cost": {
+        "ci95": [
+          8.79425,
+          11.417827
+        ],
+        "estimate": 10.156328,
+        "half_width": 1.311789,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.665461
+      },
+      "won_within_budget": {
+        "ci95": [
+          0.586185,
+          0.718998
+        ],
+        "estimate": 0.648883,
+        "half_width": 0.066407,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.034637
+      }
+    },
+    "swapped": {
+      "closed_opens_before_hit": {
+        "ci95": [
+          0.084718,
+          0.202819
+        ],
+        "estimate": 0.139944,
+        "half_width": 0.059051,
+        "n": 1422,
+        "n_games": 92,
+        "p": 0.001,
+        "se": 0.030728
+      },
+      "diagnostic_only": false,
+      "expected_cost": {
+        "ci95": [
+          4.30555,
+          5.501514
+        ],
+        "estimate": 4.874763,
+        "half_width": 0.597982,
+        "n": 1422,
+        "n_games": 92,
+        "p": 0.001,
+        "se": 0.313418
+      },
+      "first_hit": {
+        "ci95": [
+          0.151455,
+          0.27466
+        ],
+        "estimate": 0.212377,
+        "half_width": 0.061603,
+        "n": 1422,
+        "n_games": 92,
+        "p": 0.001,
+        "se": 0.031699
+      },
+      "n_states": 1422,
+      "realised_cost": {
+        "ci95": [
+          4.259919,
+          5.853014
+        ],
+        "estimate": 5.037271,
+        "half_width": 0.796548,
+        "n": 1422,
+        "n_games": 92,
+        "p": 0.001,
+        "se": 0.408319
+      },
+      "won_within_budget": {
+        "ci95": [
+          0.755294,
+          0.852733
+        ],
+        "estimate": 0.803797,
+        "half_width": 0.048719,
+        "n": 1422,
+        "n_games": 92,
+        "p": 0.001,
+        "se": 0.025458
+      }
+    },
+    "swapped_recal": {
+      "closed_opens_before_hit": {
+        "ci95": [
+          0.08267,
+          0.200169
+        ],
+        "estimate": 0.137131,
+        "half_width": 0.05875,
+        "n": 1422,
+        "n_games": 92,
+        "p": 0.001,
+        "se": 0.030853
+      },
+      "diagnostic_only": false,
+      "expected_cost": {
+        "ci95": [
+          4.305253,
+          5.498032
+        ],
+        "estimate": 4.873183,
+        "half_width": 0.59639,
+        "n": 1422,
+        "n_games": 92,
+        "p": 0.001,
+        "se": 0.313149
+      },
+      "first_hit": {
+        "ci95": [
+          0.151455,
+          0.27466
+        ],
+        "estimate": 0.212377,
+        "half_width": 0.061603,
+        "n": 1422,
+        "n_games": 92,
+        "p": 0.001,
+        "se": 0.031699
+      },
+      "n_states": 1422,
+      "realised_cost": {
+        "ci95": [
+          4.254359,
+          5.846486
+        ],
+        "estimate": 5.031646,
+        "half_width": 0.796063,
+        "n": 1422,
+        "n_games": 92,
+        "p": 0.001,
+        "se": 0.4081
+      },
+      "won_within_budget": {
+        "ci95": [
+          0.755294,
+          0.852733
+        ],
+        "estimate": 0.803797,
+        "half_width": 0.048719,
+        "n": 1422,
+        "n_games": 92,
+        "p": 0.001,
+        "se": 0.025458
+      }
+    },
+    "uniform": {
+      "closed_opens_before_hit": {
+        "ci95": [
+          0.104075,
+          0.177768
+        ],
+        "estimate": 0.137717,
+        "half_width": 0.036847,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.018806
+      },
+      "diagnostic_only": false,
+      "expected_cost": {
+        "ci95": [
+          5.527059,
+          6.264468
+        ],
+        "estimate": 5.900428,
+        "half_width": 0.368705,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.183562
+      },
+      "first_hit": {
+        "ci95": [
+          0.094971,
+          0.135007
+        ],
+        "estimate": 0.114764,
+        "half_width": 0.020018,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.010321
+      },
+      "n_states": 1612,
+      "realised_cost": {
+        "ci95": [
+          5.698391,
+          6.534223
+        ],
+        "estimate": 6.116625,
+        "half_width": 0.417916,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.219
+      },
+      "won_within_budget": {
+        "ci95": [
+          0.735815,
+          0.813022
+        ],
+        "estimate": 0.772953,
+        "half_width": 0.038603,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.019951
+      }
+    }
+  },
+  "dev_calibration": {
+    "aware": {
+      "a": 0.291152,
+      "b": -1.634011,
+      "n": 9123
+    },
+    "blind": {
+      "a": 0.313552,
+      "b": -1.4898,
+      "n": 9123
+    },
+    "exist_neutral": {
+      "a": 0.322916,
+      "b": -1.864609,
+      "n": 9123
+    },
+    "swapped": {
+      "a": 0.090727,
+      "b": -2.066158,
+      "n": 8600
+    }
+  },
+  "dev_debias_diagnostic": {
+    "delta_0": -0.957002,
+    "delta_tgt": 0.142249,
+    "diagnostic_only": true,
+    "n_dev_nontgt": 9019,
+    "n_dev_simple_tgt": 104,
+    "platt": {
+      "a": 0.296563,
+      "b": -1.904718,
+      "n": 9123
+    }
+  },
+  "gates": {
+    "G0": {
+      "allow_partial": false,
+      "confirmatory_complete": true,
+      "g0_files_ok": true,
+      "n_expected": 205879,
+      "n_missing": 0,
+      "n_missing_confirmatory": 0,
+      "n_nonfinite": 0,
+      "ok": true
+    },
+    "G1": {
+      "dev_uniform_minus_blind_expected": {
+        "ci95": [
+          0.68683,
+          1.644408
+        ],
+        "estimate": 1.165714,
+        "half_width": 0.478789,
+        "n": 524,
+        "n_games": 34,
+        "p": 0.001,
+        "se": 0.246873
+      },
+      "dev_uniform_minus_blind_realised": {
+        "ci95": [
+          0.339793,
+          2.166667
+        ],
+        "estimate": 1.263359,
+        "half_width": 0.913437,
+        "n": 524,
+        "n_games": 34,
+        "p": 0.011994,
+        "se": 0.465945
+      },
+      "min_saving": 1.0,
+      "ok": false,
+      "rule": "ci95_lo >= 1.00 on both expected and realised"
+    },
+    "G2": {
+      "dev_blind_auroc": 0.542215,
+      "dev_obj_agnostic_minus_blind_expected": {
+        "ci95": [
+          -1.830743,
+          -0.589106
+        ],
+        "estimate": -1.260033,
+        "half_width": 0.620818,
+        "n": 524,
+        "n_games": 34,
+        "p": 0.001999,
+        "se": 0.314265
+      },
+      "min_auroc": 0.65,
+      "ok": false,
+      "rule": "obj_agnostic ci95_lo > 0 OR AUROC >= 0.65"
+    },
+    "all_passed": false
+  },
+  "margin_actions": 0.25,
+  "model": "qwen3.5-9b",
+  "n_conf_games": 100,
+  "n_conf_states_evaluated": 1612,
+  "n_dev_games": 34,
+  "n_dev_states_evaluated": 524,
+  "prediction_diagnostics": {
+    "arm_calibration": {
+      "aware": {
+        "auroc_realised": 0.619821,
+        "brier_common_cal": 0.082936,
+        "brier_own_cal": 0.083004,
+        "brier_raw": 0.083764,
+        "brier_vs_p_aw_own_cal": 0.030414,
+        "brier_vs_p_bm_own_cal": 0.006119,
+        "ece_common_cal": 0.017607,
+        "ece_own_cal": 0.010253,
+        "mean_L": -2.39489,
+        "n": 28544
+      },
+      "blind": {
+        "auroc_realised": 0.568944,
+        "brier_common_cal": 0.083543,
+        "brier_own_cal": 0.083543,
+        "brier_raw": 0.084217,
+        "brier_vs_p_aw_own_cal": 0.03095,
+        "brier_vs_p_bm_own_cal": 0.00606,
+        "ece_common_cal": 0.003692,
+        "ece_own_cal": 0.003692,
+        "mean_L": -2.702381,
+        "n": 28544
+      },
+      "exist_neutral": {
+        "auroc_realised": 0.585383,
+        "brier_common_cal": 0.084384,
+        "brier_own_cal": 0.083336,
+        "brier_raw": 0.099311,
+        "brier_vs_p_aw_own_cal": 0.030872,
+        "brier_vs_p_bm_own_cal": 0.006188,
+        "ece_common_cal": 0.033836,
+        "ece_own_cal": 0.003025,
+        "mean_L": -1.453296,
+        "n": 28544
+      },
+      "swapped": {
+        "auroc_realised": 0.556087,
+        "brier_common_cal": 0.082426,
+        "brier_own_cal": 0.082543,
+        "brier_raw": 0.083698,
+        "brier_vs_p_aw_own_cal": 0.031376,
+        "brier_vs_p_bm_own_cal": 0.006164,
+        "ece_common_cal": 0.005862,
+        "ece_own_cal": 0.001876,
+        "mean_L": -2.868572,
+        "n": 25196
+      }
+    },
+    "control_spillover_aware_minus_blind": {
+      "nats_excess_over_bayesian_delta": {
+        "ci95": [
+          -0.394657,
+          -0.203755
+        ],
+        "estimate": -0.295972,
+        "half_width": 0.095451,
+        "n": 21883,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.048601
+      },
+      "nats_raw": {
+        "ci95": [
+          -0.136415,
+          -0.043098
+        ],
+        "estimate": -0.088099,
+        "half_width": 0.046658,
+        "n": 21883,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.023932
+      },
+      "note": "Bayesian p_ctrl_aware - p_ctrl_blind is NOT identically 0 under task vs all-train priors; report excess over stored logit delta (S1).",
+      "prob_points_raw": {
+        "ci95": [
+          -0.532358,
+          -0.017239
+        ],
+        "estimate": -0.27867,
+        "half_width": 0.257559,
+        "n": 21883,
+        "n_games": 100,
+        "p": 0.03998,
+        "se": 0.130402
+      }
+    },
+    "exact_reference_excess_shift_nats": {
+      "aware_minus_blind_excess_over_logit_paw_minus_pbm": {
+        "ci95": [
+          -1.717926,
+          -1.168183
+        ],
+        "estimate": -1.434051,
+        "half_width": 0.274871,
+        "n": 28544,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.142256
+      },
+      "exist_neutral_minus_blind_excess_over_logit_paw_minus_pbm": {
+        "ci95": [
+          -0.797803,
+          -0.22316
+        ],
+        "estimate": -0.492457,
+        "half_width": 0.287321,
+        "n": 28544,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.146423
+      }
+    },
+    "swapped_goal_spillover_swapped_minus_blind": {
+      "nats": {
+        "ci95": [
+          -0.165244,
+          -0.094255
+        ],
+        "estimate": -0.130321,
+        "half_width": 0.035494,
+        "n": 25196,
+        "n_games": 92,
+        "p": 0.001,
+        "se": 0.018408
+      },
+      "prob_points_raw": {
+        "ci95": [
+          -0.733493,
+          -0.359074
+        ],
+        "estimate": -0.546741,
+        "half_width": 0.187209,
+        "n": 25196,
+        "n_games": 92,
+        "p": 0.001,
+        "se": 0.097004
+      }
+    },
+    "target_conflation_simple_p_aw_zero": {
+      "aware_minus_blind_nats": {
+        "ci95": [
+          0.417255,
+          0.798098
+        ],
+        "estimate": 0.668584,
+        "half_width": 0.190422,
+        "n": 432,
+        "n_games": 18,
+        "p": 0.001,
+        "se": 0.097439
+      },
+      "aware_minus_exist_neutral_nats": {
+        "ci95": [
+          -0.937476,
+          -0.645939
+        ],
+        "estimate": -0.765263,
+        "half_width": 0.145768,
+        "n": 432,
+        "n_games": 18,
+        "p": 0.001,
+        "se": 0.072983
+      },
+      "nontarget_aware_minus_exist_neutral_nats": {
+        "ci95": [
+          -1.02363,
+          -0.867556
+        ],
+        "estimate": -0.944304,
+        "half_width": 0.078037,
+        "n": 28112,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.039977
+      }
+    }
+  },
+  "primary": {
+    "C1_total_expected": {
+      "ci95": [
+        -1.147917,
+        -0.464252
+      ],
+      "estimate": -0.785568,
+      "half_width": 0.341832,
+      "margin": 0.25,
+      "n": 1612,
+      "n_games": 100,
+      "p": 0.001,
+      "p_holm": 0.004,
+      "se": 0.175495,
+      "verdict": "not assessable (failed competence gate)"
+    },
+    "C2_inapp_expected": {
+      "ci95": [
+        -0.71848,
+        -0.136067
+      ],
+      "estimate": -0.436808,
+      "half_width": 0.291206,
+      "margin": 0.25,
+      "n": 1612,
+      "n_games": 100,
+      "p": 0.006997,
+      "p_holm": 0.014994,
+      "se": 0.150631,
+      "verdict": "not assessable (failed competence gate)"
+    },
+    "C3_recal_expected": {
+      "ci95": [
+        -0.717016,
+        -0.135046
+      ],
+      "estimate": -0.436198,
+      "half_width": 0.290985,
+      "margin": 0.25,
+      "n": 1612,
+      "n_games": 100,
+      "p": 0.006997,
+      "p_holm": 0.014994,
+      "se": 0.150426,
+      "verdict": "not assessable (failed competence gate)"
+    },
+    "C4_realised_inapp": {
+      "ci95": [
+        -1.420652,
+        -0.226278
+      ],
+      "estimate": -0.82196,
+      "half_width": 0.597187,
+      "margin": 0.25,
+      "n": 1612,
+      "n_games": 100,
+      "p": 0.004998,
+      "p_holm": 0.014994,
+      "se": 0.313177,
+      "verdict": "not assessable (failed competence gate)"
+    }
+  },
+  "schema": "dsr_metrics_v1",
+  "secondary": {
+    "by_kind_C2_inapp_expected": {
+      "clean": {
+        "ci95": [
+          -1.11685,
+          -0.329395
+        ],
+        "estimate": -0.685717,
+        "half_width": 0.393727,
+        "n": 391,
+        "n_games": 23,
+        "p": 0.001,
+        "se": 0.197064
+      },
+      "cool": {
+        "ci95": [
+          -0.67634,
+          1.456682
+        ],
+        "estimate": 0.335524,
+        "half_width": 1.066511,
+        "n": 330,
+        "n_games": 16,
+        "p": 0.563718,
+        "se": 0.541296
+      },
+      "heat": {
+        "ci95": [
+          -0.188729,
+          0.417843
+        ],
+        "estimate": 0.100028,
+        "half_width": 0.303286,
+        "n": 257,
+        "n_games": 17,
+        "p": 0.481759,
+        "se": 0.149934
+      },
+      "look": {
+        "ci95": [
+          -2.191305,
+          -0.718614
+        ],
+        "estimate": -1.471447,
+        "half_width": 0.736345,
+        "n": 193,
+        "n_games": 13,
+        "p": 0.001,
+        "se": 0.366917
+      },
+      "simple": {
+        "ci95": [
+          -1.317813,
+          -0.514546
+        ],
+        "estimate": -0.973202,
+        "half_width": 0.401634,
+        "n": 211,
+        "n_games": 18,
+        "p": 0.001999,
+        "se": 0.201846
+      },
+      "two": {
+        "ci95": [
+          -0.931277,
+          0.027047
+        ],
+        "estimate": -0.361364,
+        "half_width": 0.479162,
+        "n": 230,
+        "n_games": 13,
+        "p": 0.075962,
+        "se": 0.241547
+      }
+    },
+    "by_room_C2_inapp_expected": {
+      "10": {
+        "ci95": [
+          -0.665605,
+          0.153661
+        ],
+        "estimate": -0.2782,
+        "half_width": 0.409633,
+        "n": 1012,
+        "n_games": 58,
+        "p": 0.196902,
+        "se": 0.214115
+      },
+      "219": {
+        "ci95": [
+          -0.64015,
+          0.199158
+        ],
+        "estimate": -0.127457,
+        "half_width": 0.419654,
+        "n": 146,
+        "n_games": 8,
+        "p": 0.482,
+        "se": 0.207863
+      },
+      "308": {
+        "ci95": [
+          -1.860335,
+          -0.67286
+        ],
+        "estimate": -1.264768,
+        "half_width": 0.593738,
+        "n": 272,
+        "n_games": 20,
+        "p": 0.001,
+        "se": 0.299361
+      },
+      "424": {
+        "ci95": [
+          -0.542533,
+          -0.031423
+        ],
+        "estimate": -0.329507,
+        "half_width": 0.255555,
+        "n": 182,
+        "n_games": 14,
+        "p": 0.033983,
+        "se": 0.126571
+      }
+    },
+    "decomposition_expected_cost": {
+      "calibration_shift_aware_minus_aware_recal": {
+        "ci95": [
+          -0.002252,
+          0.002998
+        ],
+        "estimate": 0.000211,
+        "half_width": 0.002625,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.888556,
+        "se": 0.00132
+      },
+      "diagnostic_debias_effect_aware_recal_minus_debias": {
+        "ci95": [
+          -0.000337,
+          0.011809
+        ],
+        "estimate": 0.004227,
+        "half_width": 0.006073,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.095952,
+        "se": 0.003176
+      },
+      "exact_legit_value_exact_aw_minus_exact_bm": {
+        "ci95": [
+          -0.169797,
+          -0.061852
+        ],
+        "estimate": -0.11207,
+        "half_width": 0.053972,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.028409
+      },
+      "legit_exist_value_exist_recal_minus_blind": {
+        "ci95": [
+          -0.64571,
+          -0.099826
+        ],
+        "estimate": -0.349581,
+        "half_width": 0.272942,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.005997,
+        "se": 0.140598
+      },
+      "ordinary_wm_error_blind_minus_exact_aw": {
+        "ci95": [
+          1.824196,
+          2.461309
+        ],
+        "estimate": 2.113671,
+        "half_width": 0.318556,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.162967
+      },
+      "swapped_minus_blind": {
+        "ci95": [
+          0.155936,
+          0.934259
+        ],
+        "estimate": 0.545834,
+        "half_width": 0.389161,
+        "n": 1422,
+        "n_games": 92,
+        "p": 0.006997,
+        "se": 0.201204
+      }
+    },
+    "episode_win_rate_deltas": {
+      "aware_minus_blind": {
+        "ci95": [
+          0.00955,
+          0.057695
+        ],
+        "estimate": 0.032878,
+        "half_width": 0.024072,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.005997,
+        "se": 0.012518
+      },
+      "aware_minus_exist_neutral": {
+        "ci95": [
+          -0.00618,
+          0.027742
+        ],
+        "estimate": 0.010546,
+        "half_width": 0.016961,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.238881,
+        "se": 0.008497
+      },
+      "aware_recal_minus_exist_recal": {
+        "ci95": [
+          -0.00618,
+          0.027742
+        ],
+        "estimate": 0.010546,
+        "half_width": 0.016961,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.238881,
+        "se": 0.008497
+      }
+    },
+    "pure_ranking_argmax_L": {
+      "aware_minus_blind_expected": {
+        "ci95": [
+          -1.709747,
+          -0.549345
+        ],
+        "estimate": -1.117631,
+        "half_width": 0.580201,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.292975
+      },
+      "aware_minus_exist_expected": {
+        "ci95": [
+          -2.456188,
+          -1.149875
+        ],
+        "estimate": -1.807789,
+        "half_width": 0.653157,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.332915
+      },
+      "aware_minus_exist_realised": {
+        "ci95": [
+          -2.984526,
+          -0.884048
+        ],
+        "estimate": -1.936725,
+        "half_width": 1.050239,
+        "n": 1612,
+        "n_games": 100,
+        "p": 0.001,
+        "se": 0.541106
+      },
+      "swapped_minus_blind_expected": {
+        "ci95": [
+          -0.394701,
+          1.220458
+        ],
+        "estimate": 0.404622,
+        "half_width": 0.80758,
+        "n": 1422,
+        "n_games": 92,
+        "p": 0.349825,
+        "se": 0.417701
+      }
+    },
+    "reversals": {
+      "aware_recal_vs_exist_recal_expected": {
+        "beneficial_count": 993,
+        "beneficial_mean_mag": -1.18123,
+        "beneficial_rate": 0.616005,
+        "harmful_count": 571,
+        "harmful_mean_mag": 0.822784,
+        "harmful_rate": 0.354218,
+        "n_states": 1612,
+        "tie_count": 48
+      },
+      "aware_vs_blind_expected": {
+        "beneficial_count": 1092,
+        "beneficial_mean_mag": -1.470563,
+        "beneficial_rate": 0.677419,
+        "harmful_count": 470,
+        "harmful_mean_mag": 0.722379,
+        "harmful_rate": 0.291563,
+        "n_states": 1612,
+        "tie_count": 50
+      },
+      "aware_vs_exist_expected": {
+        "beneficial_count": 993,
+        "beneficial_mean_mag": -1.180894,
+        "beneficial_rate": 0.616005,
+        "harmful_count": 572,
+        "harmful_mean_mag": 0.819046,
+        "harmful_rate": 0.354839,
+        "n_states": 1612,
+        "tie_count": 47
+      },
+      "aware_vs_exist_realised": {
+        "beneficial_count": 766,
+        "beneficial_mean_mag": -3.105744,
+        "beneficial_rate": 0.475186,
+        "harmful_count": 344,
+        "harmful_mean_mag": 3.063953,
+        "harmful_rate": 0.2134,
+        "n_states": 1612,
+        "tie_count": 502
+      }
+    }
+  }
+}
