@@ -49,6 +49,60 @@ def test_tau_nearest_rank():
     assert tau_at_fpr(scores, 0.20) == 8
 
 
+def test_first_acceptable_is_earliest_rank():
+    cands = [
+        {"cand_id": "0", "rank": 1, "works": False, "useful": False},
+        {"cand_id": "1", "rank": 2, "works": True, "useful": True},
+    ]
+    scores = {
+        ("s", "0", "aware"): 1.0, ("s", "0", "blind"): 1.0,
+        ("s", "1", "aware"): 5.0, ("s", "1", "blind"): 5.0,
+    }
+    cand, fallback, abstain = choose(cands, scores, "s", "aware", tau=0.0, policy="first_acceptable")
+    assert cand["cand_id"] == "0" and fallback is False and abstain is False
+    tied = dict(scores)
+    tied[("s", "0", "aware")] = 0.0
+    cand, fallback, _abstain = choose(cands, scores, "s", "aware", tau=0.0, policy="first_acceptable")
+    # score equal to tau is not accepted; the later candidate is
+    cand, fallback, _abstain = choose(cands, tied, "s", "aware", tau=0.0, policy="first_acceptable")
+    assert cand["cand_id"] == "1"
+    bad = dict(tied)
+    bad[("s", "0", "aware")] = float("nan")
+    cand, fallback, _abstain = choose(cands, bad, "s", "aware", tau=0.0, policy="first_acceptable")
+    assert cand["cand_id"] == "1"
+
+
+def test_action_must_match():
+    from wf.research.local_sem.annotate import annotate_action
+    matched = annotate_action("You pick up the knife 1 from the countertop 1.", "take knife 1 from countertop 1")
+    assert matched["category"] == "success" and matched["transition"] == "matched"
+    wrong = annotate_action("You pick up the knife 2 from the countertop 1.", "take knife 1 from countertop 1")
+    assert wrong["transition"] == "wrong_action"
+    mixed = annotate_action("You open the cabinet 1.\nYou take the knife 1 from the cabinet 1.", "take knife 1 from cabinet 1")
+    assert mixed["transition"] == "mixed_event"
+    failed = annotate_action("You don't have a cup 1.", "take cup 1 from countertop 1")
+    assert failed["category"] == "failure"
+
+
+def test_mock_generation_resumes(tmp_path: Path):
+    from wf.research.local_sem.generate import generate
+    items = [
+        {"id": "a", "true_obs": "Nothing happens.", "action": "craft bone", "family": "depdag", "kind": "settled_failure", "condition": "blind", "game_id": "g"},
+        {"id": "b", "true_obs": "You gather 1 ash.", "action": "gather ash", "family": "depdag", "kind": "settled_success", "condition": "blind", "game_id": "g"},
+    ]
+    out = tmp_path / "gens.jsonl"
+    first = generate(items, out, "qwen3-8b", mock=True)
+    second = generate(items, out, "qwen3-8b", mock=True)
+    assert first["wrote"] == 2 and second["wrote"] == 0 and second["already_done"] == 2
+
+
+def test_surfaces_change_with_index():
+    from wf.bayesenv.design import Unit, prompt_for
+    a = prompt_for(Unit("toy", "C", "H0", 5000, types=()), "key1", "wm", "first")
+    b = prompt_for(Unit("toy", "C", "H0", 5001, types=()), "key1", "wm", "first")
+    assert a.messages != b.messages
+
+
 def test_abstain_is_not_an_execution():
     cands = [
         {"cand_id": "0", "rank": 1, "works": False, "useful": False},

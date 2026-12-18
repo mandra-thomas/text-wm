@@ -10,9 +10,13 @@ saved action. Oracle candidate filters are diagnostic, not a deployable proposer
 from __future__ import annotations
 
 import hashlib
+import math
 import random
 from collections import defaultdict
 
+import numpy as np
+
+from wf.research.ds.existing_data import threshold_for_rate
 from wf.research.local_sem.outcome_gap import iter_jsonl
 
 
@@ -53,39 +57,56 @@ def _filter(cands: list[dict], mode: str) -> list[dict]:
     raise ValueError(mode)
 
 
-def choose(cands: list[dict], scores: dict, state_id: str, cond: str, tau: float, policy: str):
-    """Return (candidate or None, fallback, abstain)."""
-    usable = []
-    for c in cands:
-        key = (state_id, str(c["cand_id"]), cond)
-        blind = (state_id, str(c["cand_id"]), "blind")
-        if key not in scores or blind not in scores:
-            return "missing"
-        usable.append(c)
-    if not usable:
-        return None, False, True
-    ranked = sorted(usable, key=lambda c: int(c["rank"]))
+def _value(scores: dict, state_id: str, cand: dict, cond: str):
+    key = (state_id, str(cand["cand_id"]), cond)
+    if key not in scores:
+        return None
+    value = scores[key]
+    if value is None or not math.isfinite(float(value)):
+        return float("nan")
+    return float(value)
 
-    def ell(c, which):
-        return scores[(state_id, str(c["cand_id"]), which)]
 
-    accepted = [c for c in usable if ell(c, cond) >= tau]
+def _tau_for(tau, cond: str) -> float:
+    if isinstance(tau, dict):
+        return float(tau[cond])
+    return float(tau)
+
+
+def choose(cands: list[dict], scores: dict, state_id: str, cond: str, tau, policy: str):
+    """Return (candidate or None, fallback, abstain).
+
+    `first_acceptable` is the closed-loop rule: the earliest rank whose score is
+    strictly greater than tau, and rank one when that set is empty. A nonfinite
+    score is not an acceptance. `blind_gate` uses only the blind score and the
+    blind threshold, so the objective does not change the choice.
+    """
     if policy == "rank1":
-        if accepted:
-            return max(accepted, key=lambda c: (ell(c, cond), -int(c["rank"]))), False, False
-        return ranked[0], True, False
-    if policy == "maxL":
-        if accepted:
-            return max(accepted, key=lambda c: ell(c, cond)), False, False
-        return max(usable, key=lambda c: ell(c, cond)), True, False
-    if policy == "separate":
-        feas = [c for c in usable if ell(c, "blind") >= tau]
-        if feas:
-            return max(feas, key=lambda c: ell(c, cond)), False, False
-        return ranked[0], True, False
+        policy = "first_acceptable"
+    order = sorted(cands, key=lambda c: (int(c["rank"]), str(c["cand_id"])))
+    if not order:
+        return None, False, True
+    gate = "blind" if policy == "blind_gate" else cond
+    need = {"blind", gate} if policy == "blind_gate" else {cond, "blind"}
+    for c in order:
+        for which in need:
+            if _value(scores, state_id, c, which) is None:
+                return "missing"
+    limit = _tau_for(tau, gate)
+
+    def accepted(c) -> bool:
+        value = _value(scores, state_id, c, gate)
+        return value is not None and math.isfinite(value) and value > limit
+
+    if policy in ("first_acceptable", "blind_gate"):
+        for c in order:
+            if accepted(c):
+                return c, False, False
+        return order[0], True, False
     if policy == "abstain":
-        if accepted:
-            return max(accepted, key=lambda c: ell(c, cond)), False, False
+        for c in order:
+            if accepted(c):
+                return c, False, False
         return None, False, True
     raise ValueError(policy)
 
@@ -139,7 +160,7 @@ def _paired(records_a: list[dict], records_b: list[dict], field: str, seed: int 
     }
 
 
-POLICIES = ("rank1", "maxL", "separate", "abstain")
+POLICIES = ("first_acceptable", "blind_gate", "abstain")
 COMPOSITIONS = ("full", "drop_infeasible", "drop_useful", "drop_unnecessary")
 
 
@@ -168,52 +189,69 @@ def screen(states: list[dict], scores: dict, tau: float, policy: str, compositio
     return out
 
 
-def select_policy(states: list[dict], scores: dict, tau: float) -> dict:
-    """On the selection half, full lists only.
+def fit_taus(states: list[dict], scores: dict, conds: tuple[str, ...] = ("blind", "aware", "neutral", "swapped")) -> dict[str, float]:
+    """Condition-specific FPR 0.10 thresholds, the project's conservative rule."""
+    out = {}
+    for cond in conds:
+        fails = []
+        for st in states:
+            for cand in st["cands"]:
+                if cand.get("works"):
+                    continue
+                value = _value(scores, str(st["state_id"]), cand, cond)
+                if value is not None and math.isfinite(value):
+                    fails.append(value)
+        out[cond] = float(threshold_for_rate(np.asarray(fails, float), 0.10, conservative=True))
+    return out
 
-    Eligible if the blind useful rate is within 0.02 of rank-one fallback.
-    Among eligible policies, minimize aware-minus-blind infeasible rate.
-    Abstention is not a saving: a policy whose aware abstain rate exceeds
-    rank-one's by more than 0 is kept eligible only if infeasible executions
-    are not lower solely because the state was skipped. The recorded score
-    treats an abstention as an infeasible miss.
+
+def select_policy(states: list[dict], scores: dict, tau) -> dict:
+    """Pick a deployable rule on the selection half.
+
+    The score is not the aware-minus-blind gap. A rule that makes both the
+    aware and the blind verifier worse is rejected. Abstention is reported
+    and is not treated as a completed action. No archived field is a utility
+    estimator separate from the feasibility score, so none is invented.
     """
     rows = {}
     for policy in POLICIES:
         aware = screen(states, scores, tau, policy, "full", "aware")
         blind = screen(states, scores, tau, policy, "full", "blind")
-        # count abstention as an infeasible miss for the selection score only
-        def _miss(recs):
-            return _mean([1.0 if (r["abstain"] or r["infeasible"]) else 0.0 for r in recs])
+        neutral = screen(states, scores, tau, policy, "full", "neutral")
         rows[policy] = {
             "aware": summarize(aware),
             "blind": summarize(blind),
-            "miss_gap": None if _miss(aware) is None or _miss(blind) is None else _miss(aware) - _miss(blind),
-            "useful_blind": summarize(blind)["useful"],
+            "neutral": summarize(neutral),
         }
-    base_useful = rows["rank1"]["useful_blind"]
-    eligible = []
-    for policy, rec in rows.items():
-        if rec["useful_blind"] is None or base_useful is None:
-            continue
-        if rec["useful_blind"] + 1e-12 >= base_useful - 0.02:
-            eligible.append(policy)
-    if any(rec["miss_gap"] is None for rec in rows.values()):
+    base = rows["first_acceptable"]
+    if base["aware"]["works"] is None or base["blind"]["works"] is None:
         return {
             "chosen": None,
-            "reason": "score file has no complete aware and blind rows for these states",
+            "reason": "score file has no complete rows for these states",
             "table": rows,
             "eligible": [],
         }
+    eligible = []
+    for policy, rec in rows.items():
+        worse_both = (
+            rec["aware"]["works"] < base["aware"]["works"] - 1e-12
+            and rec["blind"]["works"] < base["blind"]["works"] - 1e-12
+        )
+        blind_useful_ok = rec["blind"]["useful"] + 1e-12 >= base["blind"]["useful"] - 0.02
+        if blind_useful_ok and not worse_both:
+            eligible.append(policy)
     if not eligible:
-        chosen = "rank1"
-        reason = "no policy kept the blind useful rate; rank-one fallback stays"
+        chosen = "first_acceptable"
+        reason = "no alternative kept the blind verifier; the original rule stays"
     else:
-        chosen = min(eligible, key=lambda p: (rows[p]["miss_gap"], p != "rank1"))
-        gap = rows[chosen]["miss_gap"] - rows["rank1"]["miss_gap"]
-        if chosen != "rank1" and gap > -0.02:
-            chosen = "rank1"
-            reason = "no eligible policy cut the aware miss rate by 0.02; rank-one fallback stays"
-        else:
-            reason = "selected on the development half"
+        def key(policy: str):
+            rec = rows[policy]
+            return (
+                -rec["blind"]["useful"],
+                rec["aware"]["infeasible"],
+                rec["blind"]["infeasible"],
+                policy != "first_acceptable",
+            )
+        chosen = min(eligible, key=key)
+        reason = "selected on absolute development performance, not on the contrast"
     return {"chosen": chosen, "reason": reason, "table": rows, "eligible": eligible}

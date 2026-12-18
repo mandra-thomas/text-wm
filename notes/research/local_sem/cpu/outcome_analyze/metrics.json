@@ -1,0 +1,21 @@
+{
+  "computed": false,
+  "coverage": {
+    "complete": false,
+    "duplicate_risk": 0,
+    "expected": 20620,
+    "missing": 1780,
+    "missing_keys_preview": [
+      "depdag_hist_d4_conf_013#00|0|aware",
+      "depdag_hist_d4_conf_013#00|0|blind",
+      "depdag_hist_d4_conf_013#00|0|neutral",
+      "depdag_hist_d4_conf_013#00|0|swapped",
+      "depdag_hist_d4_conf_013#00|1|aware",
+      "depdag_hist_d4_conf_013#00|1|blind",
+      "depdag_hist_d4_conf_013#00|1|neutral",
+      "depdag_hist_d4_conf_013#00|1|swapped"
+    ],
+    "present": 18840
+  },
+  "reason": "confirmatory candidate-condition records are incomplete"
+}

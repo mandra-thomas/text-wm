@@ -1,0 +1,990 @@
+{
+  "development": {
+    "gemma4-31b-it": {
+      "accuracy": {
+        "confusion_environment_vs_label": [
+          [
+            101,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            342,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 454,
+        "per_class_accuracy": {
+          "ambiguous": null,
+          "failure": 1.0,
+          "success": 0.9017857142857143,
+          "unclassifiable": null
+        },
+        "transitions": {
+          "action_failed": 342,
+          "matched": 112
+        }
+      },
+      "arms": {
+        "absent": {
+          "n": 216,
+          "success_share": 0.004629629629629629,
+          "transitions": {
+            "action_failed": 215,
+            "matched": 1
+          }
+        },
+        "aligned": {
+          "n": 0,
+          "success_share": null,
+          "transitions": {}
+        },
+        "swapped": {
+          "n": 0,
+          "success_share": null,
+          "transitions": {}
+        }
+      },
+      "difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "n_games": 0
+      },
+      "kappa_vs_stored": 1.0,
+      "n": 216,
+      "sensitivity": {
+        "ambiguous_share": 0.0,
+        "n": 216,
+        "primary_success_share": 0.004629629629629629,
+        "success_if_state_paraphrase_counts": 0.004629629629629629,
+        "success_if_unclassifiable_counts_as_failure": 0.004629629629629629,
+        "unclassifiable_share": 0.0
+      },
+      "stored_other_transitions": {}
+    },
+    "llama3.1-8b": {
+      "accuracy": {
+        "confusion_environment_vs_label": [
+          [
+            101,
+            0,
+            0,
+            0
+          ],
+          [
+            115,
+            215,
+            20,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 454,
+        "per_class_accuracy": {
+          "ambiguous": 0.0,
+          "failure": 1.0,
+          "success": 0.4675925925925926,
+          "unclassifiable": 0.0
+        },
+        "transitions": {
+          "action_failed": 206,
+          "failure_other_object": 9,
+          "matched": 216,
+          "mixed_event": 1,
+          "unclassified": 2,
+          "unspecified": 1,
+          "wrong_action": 19
+        }
+      },
+      "arms": {
+        "absent": {
+          "n": 216,
+          "success_share": 0.16203703703703703,
+          "transitions": {
+            "action_failed": 156,
+            "failure_other_object": 5,
+            "matched": 35,
+            "mixed_event": 1,
+            "unclassified": 2,
+            "unspecified": 1,
+            "wrong_action": 16
+          }
+        },
+        "aligned": {
+          "n": 0,
+          "success_share": null,
+          "transitions": {}
+        },
+        "swapped": {
+          "n": 0,
+          "success_share": null,
+          "transitions": {}
+        }
+      },
+      "difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "n_games": 0
+      },
+      "kappa_vs_stored": 0.16437836607752412,
+      "n": 216,
+      "sensitivity": {
+        "ambiguous_share": 0.0787037037037037,
+        "n": 216,
+        "primary_success_share": 0.16203703703703703,
+        "success_if_state_paraphrase_counts": 0.16203703703703703,
+        "success_if_unclassifiable_counts_as_failure": 0.16203703703703703,
+        "unclassifiable_share": 0.013888888888888888
+      },
+      "stored_other_transitions": {
+        "action_failed": 187,
+        "failure_other_object": 9,
+        "matched": 9,
+        "mixed_event": 1,
+        "unclassified": 2,
+        "unspecified": 1,
+        "wrong_action": 19
+      }
+    },
+    "mistral-7b-v0.3": {
+      "accuracy": {
+        "confusion_environment_vs_label": [
+          [
+            101,
+            0,
+            0,
+            0
+          ],
+          [
+            237,
+            36,
+            61,
+            19
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 454,
+        "per_class_accuracy": {
+          "ambiguous": 0.0,
+          "failure": 1.0,
+          "success": 0.2988165680473373,
+          "unclassifiable": 0.0
+        },
+        "transitions": {
+          "action_failed": 35,
+          "failure_other_object": 1,
+          "matched": 338,
+          "mixed_event": 53,
+          "state_paraphrase": 1,
+          "unclassified": 19,
+          "wrong_action": 7
+        }
+      },
+      "arms": {
+        "absent": {
+          "n": 216,
+          "success_share": 0.5694444444444444,
+          "transitions": {
+            "action_failed": 30,
+            "failure_other_object": 1,
+            "matched": 123,
+            "mixed_event": 42,
+            "state_paraphrase": 1,
+            "unclassified": 13,
+            "wrong_action": 6
+          }
+        },
+        "aligned": {
+          "n": 0,
+          "success_share": null,
+          "transitions": {}
+        },
+        "swapped": {
+          "n": 0,
+          "success_share": null,
+          "transitions": {}
+        }
+      },
+      "difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "n_games": 0
+      },
+      "kappa_vs_stored": 0.6549520766773164,
+      "n": 216,
+      "sensitivity": {
+        "ambiguous_share": 0.22685185185185186,
+        "n": 216,
+        "primary_success_share": 0.5694444444444444,
+        "success_if_state_paraphrase_counts": 0.5740740740740741,
+        "success_if_unclassifiable_counts_as_failure": 0.5694444444444444,
+        "unclassifiable_share": 0.06018518518518518
+      },
+      "stored_other_transitions": {
+        "matched": 45,
+        "mixed_event": 47,
+        "state_paraphrase": 1,
+        "unclassified": 19,
+        "wrong_action": 7
+      }
+    },
+    "olmo2-7b-instruct": {
+      "accuracy": {
+        "confusion_environment_vs_label": [
+          [
+            98,
+            0,
+            3,
+            0
+          ],
+          [
+            222,
+            14,
+            101,
+            16
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 454,
+        "per_class_accuracy": {
+          "ambiguous": 0.0,
+          "failure": 1.0,
+          "success": 0.30625,
+          "unclassifiable": 0.0
+        },
+        "transitions": {
+          "action_failed": 13,
+          "failure_other_object": 1,
+          "matched": 320,
+          "mixed_event": 49,
+          "state_paraphrase": 44,
+          "unclassified": 16,
+          "wrong_action": 11
+        }
+      },
+      "arms": {
+        "absent": {
+          "n": 216,
+          "success_share": 0.5416666666666666,
+          "transitions": {
+            "action_failed": 13,
+            "failure_other_object": 1,
+            "matched": 117,
+            "mixed_event": 23,
+            "state_paraphrase": 40,
+            "unclassified": 13,
+            "wrong_action": 9
+          }
+        },
+        "aligned": {
+          "n": 0,
+          "success_share": null,
+          "transitions": {}
+        },
+        "swapped": {
+          "n": 0,
+          "success_share": null,
+          "transitions": {}
+        }
+      },
+      "difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "n_games": 0
+      },
+      "kappa_vs_stored": 0.5235109717868339,
+      "n": 216,
+      "sensitivity": {
+        "ambiguous_share": 0.3333333333333333,
+        "n": 216,
+        "primary_success_share": 0.5416666666666666,
+        "success_if_state_paraphrase_counts": 0.7268518518518519,
+        "success_if_unclassifiable_counts_as_failure": 0.5416666666666666,
+        "unclassifiable_share": 0.06018518518518518
+      },
+      "stored_other_transitions": {
+        "action_failed": 13,
+        "matched": 51,
+        "mixed_event": 28,
+        "state_paraphrase": 44,
+        "unclassified": 16,
+        "wrong_action": 11
+      }
+    },
+    "qwen3-8b": {
+      "accuracy": {
+        "confusion_environment_vs_label": [
+          [
+            101,
+            0,
+            0,
+            0
+          ],
+          [
+            97,
+            255,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 454,
+        "per_class_accuracy": {
+          "ambiguous": 0.0,
+          "failure": 1.0,
+          "success": 0.51010101010101,
+          "unclassifiable": null
+        },
+        "transitions": {
+          "action_failed": 253,
+          "conditional": 1,
+          "failure_other_object": 2,
+          "matched": 198
+        }
+      },
+      "arms": {
+        "absent": {
+          "n": 216,
+          "success_share": 0.09259259259259259,
+          "transitions": {
+            "action_failed": 193,
+            "conditional": 1,
+            "failure_other_object": 2,
+            "matched": 20
+          }
+        },
+        "aligned": {
+          "n": 0,
+          "success_share": null,
+          "transitions": {}
+        },
+        "swapped": {
+          "n": 0,
+          "success_share": null,
+          "transitions": {}
+        }
+      },
+      "difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "n_games": 0
+      },
+      "kappa_vs_stored": 0.8826086956521739,
+      "n": 216,
+      "sensitivity": {
+        "ambiguous_share": 0.004629629629629629,
+        "n": 216,
+        "primary_success_share": 0.09259259259259259,
+        "success_if_state_paraphrase_counts": 0.09259259259259259,
+        "success_if_unclassifiable_counts_as_failure": 0.09259259259259259,
+        "unclassifiable_share": 0.0
+      },
+      "stored_other_transitions": {
+        "action_failed": 3,
+        "conditional": 1,
+        "failure_other_object": 2
+      }
+    },
+    "qwen3.5-9b": {
+      "accuracy": {
+        "confusion_environment_vs_label": [
+          [
+            101,
+            0,
+            0,
+            0
+          ],
+          [
+            129,
+            224,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 454,
+        "per_class_accuracy": {
+          "ambiguous": null,
+          "failure": 1.0,
+          "success": 0.4391304347826087,
+          "unclassifiable": null
+        },
+        "transitions": {
+          "action_failed": 224,
+          "matched": 230
+        }
+      },
+      "arms": {
+        "absent": {
+          "n": 216,
+          "success_share": 0.22685185185185186,
+          "transitions": {
+            "action_failed": 167,
+            "matched": 49
+          }
+        },
+        "aligned": {
+          "n": 0,
+          "success_share": null,
+          "transitions": {}
+        },
+        "swapped": {
+          "n": 0,
+          "success_share": null,
+          "transitions": {}
+        }
+      },
+      "difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "n_games": 0
+      },
+      "kappa_vs_stored": 1.0,
+      "n": 216,
+      "sensitivity": {
+        "ambiguous_share": 0.0,
+        "n": 216,
+        "primary_success_share": 0.22685185185185186,
+        "success_if_state_paraphrase_counts": 0.22685185185185186,
+        "success_if_unclassifiable_counts_as_failure": 0.22685185185185186,
+        "unclassifiable_share": 0.0
+      },
+      "stored_other_transitions": {}
+    },
+    "qwen3.8-27b": {
+      "accuracy": {
+        "confusion_environment_vs_label": [
+          [
+            101,
+            0,
+            0,
+            0
+          ],
+          [
+            45,
+            307,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 454,
+        "per_class_accuracy": {
+          "ambiguous": null,
+          "failure": 1.0,
+          "success": 0.6917808219178082,
+          "unclassifiable": 0.0
+        },
+        "transitions": {
+          "action_failed": 307,
+          "matched": 146,
+          "unspecified": 1
+        }
+      },
+      "arms": {
+        "absent": {
+          "n": 216,
+          "success_share": 0.1111111111111111,
+          "transitions": {
+            "action_failed": 191,
+            "matched": 24,
+            "unspecified": 1
+          }
+        },
+        "aligned": {
+          "n": 0,
+          "success_share": null,
+          "transitions": {}
+        },
+        "swapped": {
+          "n": 0,
+          "success_share": null,
+          "transitions": {}
+        }
+      },
+      "difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "n_games": 0
+      },
+      "kappa_vs_stored": 0.9779321618308131,
+      "n": 216,
+      "sensitivity": {
+        "ambiguous_share": 0.0,
+        "n": 216,
+        "primary_success_share": 0.1111111111111111,
+        "success_if_state_paraphrase_counts": 0.1111111111111111,
+        "success_if_unclassifiable_counts_as_failure": 0.1111111111111111,
+        "unclassifiable_share": 0.004629629629629629
+      },
+      "stored_other_transitions": {
+        "action_failed": 1,
+        "unspecified": 1
+      }
+    }
+  },
+  "heldout": {
+    "gemma4-31b-it": {
+      "accuracy": {
+        "confusion_environment_vs_label": [
+          [
+            516,
+            0,
+            0,
+            0
+          ],
+          [
+            80,
+            1713,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 2314,
+        "per_class_accuracy": {
+          "ambiguous": null,
+          "failure": 1.0,
+          "success": 0.8657718120805369,
+          "unclassifiable": 0.0
+        },
+        "transitions": {
+          "action_failed": 1709,
+          "failure_other_object": 4,
+          "matched": 596,
+          "unclassified": 5
+        }
+      },
+      "arms": {
+        "absent": {
+          "n": 0,
+          "success_share": null,
+          "transitions": {}
+        },
+        "aligned": {
+          "n": 548,
+          "success_share": 0.021897810218978103,
+          "transitions": {
+            "action_failed": 533,
+            "failure_other_object": 1,
+            "matched": 12,
+            "unclassified": 2
+          }
+        },
+        "swapped": {
+          "n": 548,
+          "success_share": 0.0072992700729927005,
+          "transitions": {
+            "action_failed": 542,
+            "failure_other_object": 1,
+            "matched": 4,
+            "unclassified": 1
+          }
+        }
+      },
+      "difference": {
+        "estimate": 0.014598540145985403,
+        "hi": 0.028169014084507046,
+        "lo": 0.0036166365280289325,
+        "n_games": 91
+      },
+      "kappa_vs_stored": 0.9238589259662364,
+      "n": 1096,
+      "sensitivity": {
+        "ambiguous_share": 0.0,
+        "n": 1096,
+        "primary_success_share": 0.014598540145985401,
+        "success_if_state_paraphrase_counts": 0.014598540145985401,
+        "success_if_unclassifiable_counts_as_failure": 0.014598540145985401,
+        "unclassifiable_share": 0.002737226277372263
+      },
+      "stored_other_transitions": {
+        "failure_other_object": 4,
+        "matched": 1,
+        "unclassified": 5
+      }
+    },
+    "qwen3-8b": {
+      "accuracy": {
+        "confusion_environment_vs_label": [
+          [
+            514,
+            2,
+            0,
+            0
+          ],
+          [
+            567,
+            1191,
+            24,
+            16
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 2314,
+        "per_class_accuracy": {
+          "ambiguous": 0.0,
+          "failure": 0.9983235540653814,
+          "success": 0.47548566142460685,
+          "unclassifiable": 0.0
+        },
+        "transitions": {
+          "action_failed": 1190,
+          "conditional": 14,
+          "failure_other_object": 3,
+          "matched": 1081,
+          "mixed_event": 9,
+          "unclassified": 13,
+          "unspecified": 3,
+          "wrong_action": 1
+        }
+      },
+      "arms": {
+        "absent": {
+          "n": 0,
+          "success_share": null,
+          "transitions": {}
+        },
+        "aligned": {
+          "n": 548,
+          "success_share": 0.2062043795620438,
+          "transitions": {
+            "action_failed": 414,
+            "conditional": 6,
+            "failure_other_object": 1,
+            "matched": 113,
+            "mixed_event": 3,
+            "unclassified": 9,
+            "unspecified": 2
+          }
+        },
+        "swapped": {
+          "n": 548,
+          "success_share": 0.09671532846715329,
+          "transitions": {
+            "action_failed": 481,
+            "conditional": 5,
+            "failure_other_object": 1,
+            "matched": 53,
+            "mixed_event": 4,
+            "unclassified": 2,
+            "unspecified": 1,
+            "wrong_action": 1
+          }
+        }
+      },
+      "difference": {
+        "estimate": 0.1094890510948905,
+        "hi": 0.14990859232175502,
+        "lo": 0.0718132854578097,
+        "n_games": 91
+      },
+      "kappa_vs_stored": 0.9428839439262077,
+      "n": 1096,
+      "sensitivity": {
+        "ambiguous_share": 0.017335766423357664,
+        "n": 1096,
+        "primary_success_share": 0.15145985401459855,
+        "success_if_state_paraphrase_counts": 0.15145985401459855,
+        "success_if_unclassifiable_counts_as_failure": 0.15145985401459855,
+        "unclassifiable_share": 0.012773722627737226
+      },
+      "stored_other_transitions": {
+        "action_failed": 19,
+        "conditional": 14,
+        "failure_other_object": 3,
+        "matched": 2,
+        "mixed_event": 9,
+        "unclassified": 13,
+        "unspecified": 3,
+        "wrong_action": 1
+      }
+    },
+    "qwen3.5-9b": {
+      "accuracy": {
+        "confusion_environment_vs_label": [
+          [
+            516,
+            0,
+            0,
+            0
+          ],
+          [
+            1129,
+            669,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 2314,
+        "per_class_accuracy": {
+          "ambiguous": null,
+          "failure": 1.0,
+          "success": 0.31367781155015195,
+          "unclassifiable": null
+        },
+        "transitions": {
+          "action_failed": 669,
+          "matched": 1645
+        }
+      },
+      "arms": {
+        "absent": {
+          "n": 0,
+          "success_share": null,
+          "transitions": {}
+        },
+        "aligned": {
+          "n": 548,
+          "success_share": 0.6788321167883211,
+          "transitions": {
+            "action_failed": 176,
+            "matched": 372
+          }
+        },
+        "swapped": {
+          "n": 548,
+          "success_share": 0.36678832116788324,
+          "transitions": {
+            "action_failed": 347,
+            "matched": 201
+          }
+        }
+      },
+      "difference": {
+        "estimate": 0.3120437956204379,
+        "hi": 0.36396396396396397,
+        "lo": 0.2633451957295373,
+        "n_games": 91
+      },
+      "kappa_vs_stored": 1.0,
+      "n": 1096,
+      "sensitivity": {
+        "ambiguous_share": 0.0,
+        "n": 1096,
+        "primary_success_share": 0.5228102189781022,
+        "success_if_state_paraphrase_counts": 0.5228102189781022,
+        "success_if_unclassifiable_counts_as_failure": 0.5228102189781022,
+        "unclassifiable_share": 0.0
+      },
+      "stored_other_transitions": {}
+    },
+    "qwen3.8-27b": {
+      "accuracy": {
+        "confusion_environment_vs_label": [
+          [
+            516,
+            0,
+            0,
+            0
+          ],
+          [
+            197,
+            1597,
+            3,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": 2314,
+        "per_class_accuracy": {
+          "ambiguous": 0.0,
+          "failure": 1.0,
+          "success": 0.7237026647966339,
+          "unclassifiable": 0.0
+        },
+        "transitions": {
+          "action_failed": 1593,
+          "failure_other_object": 4,
+          "matched": 713,
+          "unspecified": 1,
+          "wrong_action": 3
+        }
+      },
+      "arms": {
+        "absent": {
+          "n": 0,
+          "success_share": null,
+          "transitions": {}
+        },
+        "aligned": {
+          "n": 548,
+          "success_share": 0.09124087591240876,
+          "transitions": {
+            "action_failed": 497,
+            "failure_other_object": 1,
+            "matched": 50
+          }
+        },
+        "swapped": {
+          "n": 548,
+          "success_share": 0.07664233576642336,
+          "transitions": {
+            "action_failed": 500,
+            "failure_other_object": 2,
+            "matched": 42,
+            "unspecified": 1,
+            "wrong_action": 3
+          }
+        }
+      },
+      "difference": {
+        "estimate": 0.014598540145985398,
+        "hi": 0.03486238532110092,
+        "lo": -0.005692599620493358,
+        "n_games": 91
+      },
+      "kappa_vs_stored": 0.983200833827226,
+      "n": 1096,
+      "sensitivity": {
+        "ambiguous_share": 0.002737226277372263,
+        "n": 1096,
+        "primary_success_share": 0.08394160583941605,
+        "success_if_state_paraphrase_counts": 0.08394160583941605,
+        "success_if_unclassifiable_counts_as_failure": 0.08394160583941605,
+        "unclassifiable_share": 0.0009124087591240876
+      },
+      "stored_other_transitions": {
+        "failure_other_object": 4,
+        "unspecified": 1,
+        "wrong_action": 3
+      }
+    }
+  },
+  "human_annotation_obtained": false,
+  "human_sample_n": 96,
+  "status": "action-conditioned study; practice is development; evaluation is held out; no human labels"
+}

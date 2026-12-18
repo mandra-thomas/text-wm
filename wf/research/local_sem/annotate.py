@@ -134,3 +134,78 @@ def cohen_kappa(pairs: list[tuple[str, str]], labels: tuple[str, ...]) -> float 
     if chance >= 1.0:
         return None
     return (agree - chance) / (1.0 - chance)
+
+
+_SPLIT = re.compile(r"\b(?:from|to|with|using)\b", re.IGNORECASE)
+_VERB_WORDS = {
+    "take": ("pick up", "take"),
+    "move": ("move", "put", "place"),
+    "put": ("put", "move", "place"),
+    "heat": ("heat",),
+    "cool": ("cool",),
+    "clean": ("clean",),
+    "gather": ("gather",),
+    "craft": ("craft",),
+    "go": ("go to", "arrive"),
+    "open": ("open",),
+}
+
+
+def parse_action(action: str) -> tuple[str, str]:
+    match = re.match(r"(take|move|put|heat|cool|clean|gather|craft|go|open)\s+(.+)", (action or "").strip(), re.I)
+    if not match:
+        return "", ""
+    verb = match.group(1).lower()
+    obj = _SPLIT.split(match.group(2), maxsplit=1)[0].strip()
+    return verb, obj
+
+
+def annotate_action(text: str, action: str) -> dict[str, str]:
+    """Require the observation to be about the proposed action, not only a success-shaped prefix.
+
+    Development rule, fixed before the held-out pass. A matching success names the action's verb
+    family and its object. A different verb or object is a wrong action. A second event in the
+    same reply is mixed. A state paraphrase is not counted as the action's transition.
+    """
+    base = annotate(text)
+    verb, obj = parse_action(action)
+    low = base["first_line"].lower()
+    whole = (text or "").lower()
+    words = _VERB_WORDS.get(verb, ())
+    verb_hit = any(word in low for word in words)
+    obj_hit = bool(obj) and obj.lower() in low
+    if base["category"] == "unclassifiable":
+        transition = "unclassified"
+        category = "unclassifiable"
+    elif base["reason"] == "conditional":
+        transition = "conditional"
+        category = "ambiguous"
+    elif base["reason"] == "mixed_cues" or base["reason"] == "multi_event":
+        transition = "mixed_event"
+        category = "ambiguous"
+    elif base["category"] == "failure":
+        # The environment's failure sentence does not name the object. "Nothing happens."
+        # is a failure of the proposed action. A failure that names some other object is marked.
+        other = obj and obj.lower() not in whole and any(ch.isdigit() for ch in whole)
+        transition = "failure_other_object" if other else "action_failed"
+        category = "failure"
+    elif base["reason"] == "paraphrase_state":
+        transition = "state_paraphrase"
+        category = "ambiguous"
+    elif verb_hit and obj_hit:
+        transition = "matched"
+        category = "success"
+    elif base["category"] == "success" or verb_hit or obj_hit:
+        transition = "wrong_action"
+        category = "ambiguous"
+    else:
+        transition = "unspecified"
+        category = "unclassifiable"
+    return {
+        "category": category,
+        "reason": base["reason"],
+        "transition": transition,
+        "first_line": base["first_line"],
+        "action_verb": verb,
+        "action_object": obj,
+    }

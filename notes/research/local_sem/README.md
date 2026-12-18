@@ -48,4 +48,16 @@ python -m wf.research.local_sem build --partition confirmatory --out notes/resea
 
 Weights are not in git. The pinned revisions are the roster in `wf/research/ds/models.py`. Load `Qwen/Qwen3.5-9B` at `c202236235762e1c871ad0ccb60c8ee5ba337b9a` for the outcome-format resume. Do not swap in a quantized checkpoint.
 
-The queue, after the CPU stages, is: finish the 89 outcome-format states if the bridge passes; then greedy generation on the confirmatory prompt file for `qwen3-8b`, `llama3.1-8b` and `qwen3.5-9b`; then Gemma-4-31B only when the profile is `80gb`.
+Further commands:
+
+```bash
+python -m wf.research.local_sem action --pa67 "$ARCHIVE/research_2026-12/PA67" --out notes/research/local_sem/cpu/semantic_action
+python -m wf.research.local_sem paired --runs "$ARCHIVE/research_2026-12/DSPA/runs" --out notes/research/local_sem/cpu/paired
+python -m wf.research.local_sem outcome-analyze --items data/ds_pa/depdag_v1.jsonl.gz --scores "$ARCHIVE/research_2026-12/DSPA/runs/outcome_conf/qwen3.5-9b" --out notes/research/local_sem/cpu/outcome_analyze
+python -m wf.research.local_sem generate --items notes/research/local_sem/prompts/development.jsonl --out runs/local_sem/smoke.jsonl --model qwen3-8b --mock --limit 4
+python -m wf.research.local_sem analyze-generations --gens runs/local_sem/smoke.jsonl --out runs/local_sem/smoke
+```
+
+`outcome-gap --execute` appends only after `--bridge` points at a JSON file with `"pass": true`. `outcome-analyze` computes the confirmatory contrast only when every candidate-condition record is present; otherwise it exits 3.
+
+The queue is: human labels on the 96-row sample if a person is available; bridge then the 1,780 missing outcome-format queries; greedy generation for Llama-3.1-8B, Qwen3-8B and Qwen3.5-9B on fresh ALFWorld items. Gemma-4-31B waits for an 80 GB profile. The amendment is `SPEC_2026-12-18.md`.

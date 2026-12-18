@@ -1,0 +1,366 @@
+{
+  "model": "qwen3.5-9b",
+  "n_fit_states": 233,
+  "n_select_states": 168,
+  "partition": "qual",
+  "regimes": {
+    "common_blind": {
+      "chosen": "blind_gate",
+      "levels": {
+        "abstain": {
+          "aware": {
+            "abstain": 0.005952380952380952,
+            "fallback": 0.0,
+            "infeasible": 0.21428571428571427,
+            "n_states": 168,
+            "useful": 0.6190476190476191,
+            "works": 0.7797619047619048
+          },
+          "blind": {
+            "abstain": 0.011904761904761904,
+            "fallback": 0.0,
+            "infeasible": 0.16071428571428573,
+            "n_states": 168,
+            "useful": 0.6785714285714286,
+            "works": 0.8273809523809523
+          },
+          "neutral": {
+            "abstain": 0.011904761904761904,
+            "fallback": 0.0,
+            "infeasible": 0.1488095238095238,
+            "n_states": 168,
+            "useful": 0.6785714285714286,
+            "works": 0.8392857142857143
+          }
+        },
+        "blind_gate": {
+          "aware": {
+            "abstain": 0.0,
+            "fallback": 0.011904761904761904,
+            "infeasible": 0.16666666666666666,
+            "n_states": 168,
+            "useful": 0.6845238095238095,
+            "works": 0.8333333333333334
+          },
+          "blind": {
+            "abstain": 0.0,
+            "fallback": 0.011904761904761904,
+            "infeasible": 0.16666666666666666,
+            "n_states": 168,
+            "useful": 0.6845238095238095,
+            "works": 0.8333333333333334
+          },
+          "neutral": {
+            "abstain": 0.0,
+            "fallback": 0.011904761904761904,
+            "infeasible": 0.16666666666666666,
+            "n_states": 168,
+            "useful": 0.6845238095238095,
+            "works": 0.8333333333333334
+          }
+        },
+        "first_acceptable": {
+          "aware": {
+            "abstain": 0.0,
+            "fallback": 0.005952380952380952,
+            "infeasible": 0.22023809523809523,
+            "n_states": 168,
+            "useful": 0.6190476190476191,
+            "works": 0.7797619047619048
+          },
+          "blind": {
+            "abstain": 0.0,
+            "fallback": 0.011904761904761904,
+            "infeasible": 0.16666666666666666,
+            "n_states": 168,
+            "useful": 0.6845238095238095,
+            "works": 0.8333333333333334
+          },
+          "neutral": {
+            "abstain": 0.0,
+            "fallback": 0.011904761904761904,
+            "infeasible": 0.16071428571428573,
+            "n_states": 168,
+            "useful": 0.6785714285714286,
+            "works": 0.8392857142857143
+          }
+        }
+      },
+      "selection": {
+        "chosen": "blind_gate",
+        "eligible": [
+          "first_acceptable",
+          "blind_gate",
+          "abstain"
+        ],
+        "reason": "selected on absolute development performance, not on the contrast",
+        "table": {
+          "abstain": {
+            "aware": {
+              "abstain": 0.005952380952380952,
+              "fallback": 0.0,
+              "infeasible": 0.21428571428571427,
+              "n_states": 168,
+              "useful": 0.6190476190476191,
+              "works": 0.7797619047619048
+            },
+            "blind": {
+              "abstain": 0.011904761904761904,
+              "fallback": 0.0,
+              "infeasible": 0.16071428571428573,
+              "n_states": 168,
+              "useful": 0.6785714285714286,
+              "works": 0.8273809523809523
+            },
+            "neutral": {
+              "abstain": 0.011904761904761904,
+              "fallback": 0.0,
+              "infeasible": 0.1488095238095238,
+              "n_states": 168,
+              "useful": 0.6785714285714286,
+              "works": 0.8392857142857143
+            }
+          },
+          "blind_gate": {
+            "aware": {
+              "abstain": 0.0,
+              "fallback": 0.011904761904761904,
+              "infeasible": 0.16666666666666666,
+              "n_states": 168,
+              "useful": 0.6845238095238095,
+              "works": 0.8333333333333334
+            },
+            "blind": {
+              "abstain": 0.0,
+              "fallback": 0.011904761904761904,
+              "infeasible": 0.16666666666666666,
+              "n_states": 168,
+              "useful": 0.6845238095238095,
+              "works": 0.8333333333333334
+            },
+            "neutral": {
+              "abstain": 0.0,
+              "fallback": 0.011904761904761904,
+              "infeasible": 0.16666666666666666,
+              "n_states": 168,
+              "useful": 0.6845238095238095,
+              "works": 0.8333333333333334
+            }
+          },
+          "first_acceptable": {
+            "aware": {
+              "abstain": 0.0,
+              "fallback": 0.005952380952380952,
+              "infeasible": 0.22023809523809523,
+              "n_states": 168,
+              "useful": 0.6190476190476191,
+              "works": 0.7797619047619048
+            },
+            "blind": {
+              "abstain": 0.0,
+              "fallback": 0.011904761904761904,
+              "infeasible": 0.16666666666666666,
+              "n_states": 168,
+              "useful": 0.6845238095238095,
+              "works": 0.8333333333333334
+            },
+            "neutral": {
+              "abstain": 0.0,
+              "fallback": 0.011904761904761904,
+              "infeasible": 0.16071428571428573,
+              "n_states": 168,
+              "useful": 0.6785714285714286,
+              "works": 0.8392857142857143
+            }
+          }
+        }
+      },
+      "tau": {
+        "aware": 0.375,
+        "blind": 0.375,
+        "neutral": 0.375,
+        "swapped": 0.375
+      }
+    },
+    "condition_specific": {
+      "chosen": "blind_gate",
+      "levels": {
+        "abstain": {
+          "aware": {
+            "abstain": 0.125,
+            "fallback": 0.0,
+            "infeasible": 0.16666666666666666,
+            "n_states": 168,
+            "useful": 0.5773809523809523,
+            "works": 0.7083333333333334
+          },
+          "blind": {
+            "abstain": 0.011904761904761904,
+            "fallback": 0.0,
+            "infeasible": 0.16071428571428573,
+            "n_states": 168,
+            "useful": 0.6785714285714286,
+            "works": 0.8273809523809523
+          },
+          "neutral": {
+            "abstain": 0.017857142857142856,
+            "fallback": 0.0,
+            "infeasible": 0.14285714285714285,
+            "n_states": 168,
+            "useful": 0.6785714285714286,
+            "works": 0.8392857142857143
+          }
+        },
+        "blind_gate": {
+          "aware": {
+            "abstain": 0.0,
+            "fallback": 0.011904761904761904,
+            "infeasible": 0.16666666666666666,
+            "n_states": 168,
+            "useful": 0.6845238095238095,
+            "works": 0.8333333333333334
+          },
+          "blind": {
+            "abstain": 0.0,
+            "fallback": 0.011904761904761904,
+            "infeasible": 0.16666666666666666,
+            "n_states": 168,
+            "useful": 0.6845238095238095,
+            "works": 0.8333333333333334
+          },
+          "neutral": {
+            "abstain": 0.0,
+            "fallback": 0.011904761904761904,
+            "infeasible": 0.16666666666666666,
+            "n_states": 168,
+            "useful": 0.6845238095238095,
+            "works": 0.8333333333333334
+          }
+        },
+        "first_acceptable": {
+          "aware": {
+            "abstain": 0.0,
+            "fallback": 0.125,
+            "infeasible": 0.24404761904761904,
+            "n_states": 168,
+            "useful": 0.625,
+            "works": 0.7559523809523809
+          },
+          "blind": {
+            "abstain": 0.0,
+            "fallback": 0.011904761904761904,
+            "infeasible": 0.16666666666666666,
+            "n_states": 168,
+            "useful": 0.6845238095238095,
+            "works": 0.8333333333333334
+          },
+          "neutral": {
+            "abstain": 0.0,
+            "fallback": 0.017857142857142856,
+            "infeasible": 0.16071428571428573,
+            "n_states": 168,
+            "useful": 0.6785714285714286,
+            "works": 0.8392857142857143
+          }
+        }
+      },
+      "selection": {
+        "chosen": "blind_gate",
+        "eligible": [
+          "first_acceptable",
+          "blind_gate"
+        ],
+        "reason": "selected on absolute development performance, not on the contrast",
+        "table": {
+          "abstain": {
+            "aware": {
+              "abstain": 0.125,
+              "fallback": 0.0,
+              "infeasible": 0.16666666666666666,
+              "n_states": 168,
+              "useful": 0.5773809523809523,
+              "works": 0.7083333333333334
+            },
+            "blind": {
+              "abstain": 0.011904761904761904,
+              "fallback": 0.0,
+              "infeasible": 0.16071428571428573,
+              "n_states": 168,
+              "useful": 0.6785714285714286,
+              "works": 0.8273809523809523
+            },
+            "neutral": {
+              "abstain": 0.017857142857142856,
+              "fallback": 0.0,
+              "infeasible": 0.14285714285714285,
+              "n_states": 168,
+              "useful": 0.6785714285714286,
+              "works": 0.8392857142857143
+            }
+          },
+          "blind_gate": {
+            "aware": {
+              "abstain": 0.0,
+              "fallback": 0.011904761904761904,
+              "infeasible": 0.16666666666666666,
+              "n_states": 168,
+              "useful": 0.6845238095238095,
+              "works": 0.8333333333333334
+            },
+            "blind": {
+              "abstain": 0.0,
+              "fallback": 0.011904761904761904,
+              "infeasible": 0.16666666666666666,
+              "n_states": 168,
+              "useful": 0.6845238095238095,
+              "works": 0.8333333333333334
+            },
+            "neutral": {
+              "abstain": 0.0,
+              "fallback": 0.011904761904761904,
+              "infeasible": 0.16666666666666666,
+              "n_states": 168,
+              "useful": 0.6845238095238095,
+              "works": 0.8333333333333334
+            }
+          },
+          "first_acceptable": {
+            "aware": {
+              "abstain": 0.0,
+              "fallback": 0.125,
+              "infeasible": 0.24404761904761904,
+              "n_states": 168,
+              "useful": 0.625,
+              "works": 0.7559523809523809
+            },
+            "blind": {
+              "abstain": 0.0,
+              "fallback": 0.011904761904761904,
+              "infeasible": 0.16666666666666666,
+              "n_states": 168,
+              "useful": 0.6845238095238095,
+              "works": 0.8333333333333334
+            },
+            "neutral": {
+              "abstain": 0.0,
+              "fallback": 0.017857142857142856,
+              "infeasible": 0.16071428571428573,
+              "n_states": 168,
+              "useful": 0.6785714285714286,
+              "works": 0.8392857142857143
+            }
+          }
+        }
+      },
+      "tau": {
+        "aware": 1.4375,
+        "blind": 0.375,
+        "neutral": 0.421875,
+        "swapped": 1.59375
+      }
+    }
+  },
+  "rule": "earliest rank with L strictly greater than tau; nonfinite scores are not acceptances",
+  "status": "development screen after the first-acceptable correction; not a closed-loop mitigation",
+  "utility": "no separate utility estimator is stored; blind_gate uses the blind feasibility score only"
+}
