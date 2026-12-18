@@ -1,0 +1,39 @@
+{
+  "checkpoint": {
+    "code": "43efc25ca812776ec187628ee3fcd560a737f107",
+    "continuation_tokens": [
+      "You",
+      "Nothing"
+    ],
+    "hf_id": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "tag": "qwen3.5-9b"
+  },
+  "complete": 942,
+  "conditions": [
+    "aware",
+    "blind",
+    "neutral",
+    "swapped"
+  ],
+  "missing_listed_in": "notes/research/local_sem/cpu/outcome_gap/missing_state_ids.txt",
+  "missing_preview": [
+    "depdag_hist_d4_conf_013#00",
+    "depdag_hist_d4_conf_013#01",
+    "depdag_hist_d4_conf_013#02",
+    "depdag_hist_d4_conf_013#03",
+    "depdag_hist_d4_conf_013#04",
+    "depdag_hist_d4_conf_013#05",
+    "depdag_hist_d4_conf_013#06",
+    "depdag_hist_d4_conf_013#07",
+    "depdag_hist_d4_conf_013#08",
+    "depdag_hist_d4_conf_013#09",
+    "depdag_hist_d4_conf_014#06",
+    "depdag_hist_d4_conf_014#07"
+  ],
+  "model": "qwen3.5-9b",
+  "n_missing": 89,
+  "partial": [],
+  "partition": "confirmatory",
+  "planned": 1031
+}

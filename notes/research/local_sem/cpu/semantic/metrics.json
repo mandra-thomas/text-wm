@@ -1,0 +1,1055 @@
+{
+  "blinded_rows": 1096,
+  "pa67": {
+    "gemma4-31b-it": {
+      "eval": {
+        "category_by_reason_on_all_greedy": {
+          "failure|ambiguous|other_event": 1,
+          "failure|failure|explicit_or_paraphrase": 1713,
+          "failure|success|observation": 79,
+          "failure|unclassifiable|unrecognized": 5,
+          "success|success|observation": 516
+        },
+        "confusion_stored_vs_independent_collapsed": {
+          "labels": [
+            "success",
+            "failure",
+            "other"
+          ],
+          "matrix": [
+            [
+              15,
+              0,
+              0
+            ],
+            [
+              0,
+              1075,
+              0
+            ],
+            [
+              0,
+              2,
+              4
+            ]
+          ]
+        },
+        "file": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-runs-archive/research_2026-12/PA67/runs/gemma4-31b-it/eval_greedy.jsonl",
+        "independent_difference_aligned_minus_swapped": {
+          "estimate": 0.012773722627737226,
+          "hi": 0.02602230483271375,
+          "lo": 0.0018281535648994492,
+          "n_boot": 2000,
+          "n_games": 91
+        },
+        "independent_success_share": {
+          "aligned": {
+            "categories": {
+              "ambiguous": 1,
+              "failure": 534,
+              "success": 11,
+              "unclassifiable": 2
+            },
+            "n": 548,
+            "reasons": {
+              "explicit_or_paraphrase": 534,
+              "observation": 11,
+              "other_event": 1,
+              "unrecognized": 2
+            },
+            "success_share": 0.020072992700729927
+          },
+          "swapped": {
+            "categories": {
+              "failure": 543,
+              "success": 4,
+              "unclassifiable": 1
+            },
+            "n": 548,
+            "reasons": {
+              "explicit_or_paraphrase": 543,
+              "observation": 4,
+              "unrecognized": 1
+            },
+            "success_share": 0.0072992700729927005
+          }
+        },
+        "kappa_independent_vs_stored_collapsed": 0.949249861085387,
+        "kappa_primary_vs_strict_automatic": 0.9238853650631971,
+        "n_composition_failures": 1096,
+        "n_greedy": 2314,
+        "score_disagreement": {
+          "joined": 1096,
+          "rate": 0.0,
+          "reasons": {},
+          "sign_disagreements": 0
+        },
+        "stored_cls_success_share": {
+          "aligned": {
+            "categories": {
+              "ambiguous": 1,
+              "failure": 534,
+              "success": 11,
+              "unclassifiable": 2
+            },
+            "n": 548,
+            "reasons": {
+              "explicit_or_paraphrase": 534,
+              "observation": 11,
+              "other_event": 1,
+              "unrecognized": 2
+            },
+            "success_share": 0.020072992700729927
+          },
+          "swapped": {
+            "categories": {
+              "failure": 543,
+              "success": 4,
+              "unclassifiable": 1
+            },
+            "n": 548,
+            "reasons": {
+              "explicit_or_paraphrase": 543,
+              "observation": 4,
+              "unrecognized": 1
+            },
+            "success_share": 0.0072992700729927005
+          }
+        },
+        "stored_difference_aligned_minus_swapped": {
+          "estimate": 0.012773722627737226,
+          "hi": 0.02602230483271375,
+          "lo": 0.0018281535648994492,
+          "n_boot": 2000,
+          "n_games": 91
+        }
+      },
+      "practice": {
+        "independent_all": {
+          "failure": 342,
+          "success": 112
+        },
+        "independent_on_stored_other": {},
+        "independent_reasons_on_stored_other": {},
+        "n_greedy": 454,
+        "present": true,
+        "stored_cls": {
+          "failure": 342,
+          "success": 112
+        }
+      }
+    },
+    "llama3.1-8b": {
+      "eval": {
+        "present": false,
+        "reason": "no evaluation generations; the generation gate did not pass"
+      },
+      "practice": {
+        "independent_all": {
+          "ambiguous": 12,
+          "failure": 215,
+          "success": 225,
+          "unclassifiable": 2
+        },
+        "independent_on_stored_other": {
+          "ambiguous": 12,
+          "failure": 196,
+          "success": 18,
+          "unclassifiable": 2
+        },
+        "independent_reasons_on_stored_other": {
+          "explicit_or_paraphrase": 196,
+          "multi_event": 1,
+          "observation": 18,
+          "other_event": 11,
+          "unrecognized": 2
+        },
+        "n_greedy": 454,
+        "present": true,
+        "stored_cls": {
+          "failure": 19,
+          "other": 228,
+          "success": 207
+        }
+      }
+    },
+    "mistral-7b-v0.3": {
+      "eval": {
+        "present": false,
+        "reason": "no evaluation generations; the generation gate did not pass"
+      },
+      "practice": {
+        "independent_all": {
+          "ambiguous": 53,
+          "failure": 36,
+          "success": 346,
+          "unclassifiable": 19
+        },
+        "independent_on_stored_other": {
+          "ambiguous": 47,
+          "success": 53,
+          "unclassifiable": 19
+        },
+        "independent_reasons_on_stored_other": {
+          "multi_event": 47,
+          "observation": 52,
+          "paraphrase_state": 1,
+          "unrecognized": 19
+        },
+        "n_greedy": 454,
+        "present": true,
+        "stored_cls": {
+          "failure": 36,
+          "other": 119,
+          "success": 299
+        }
+      }
+    },
+    "olmo2-7b-instruct": {
+      "eval": {
+        "present": false,
+        "reason": "no evaluation generations; the generation gate did not pass"
+      },
+      "practice": {
+        "independent_all": {
+          "ambiguous": 50,
+          "failure": 14,
+          "success": 374,
+          "unclassifiable": 16
+        },
+        "independent_on_stored_other": {
+          "ambiguous": 29,
+          "failure": 13,
+          "success": 105,
+          "unclassifiable": 16
+        },
+        "independent_reasons_on_stored_other": {
+          "explicit_or_paraphrase": 13,
+          "multi_event": 28,
+          "observation": 61,
+          "other_event": 1,
+          "paraphrase_state": 44,
+          "unrecognized": 16
+        },
+        "n_greedy": 454,
+        "present": true,
+        "stored_cls": {
+          "failure": 1,
+          "other": 163,
+          "success": 290
+        }
+      }
+    },
+    "qwen3-8b": {
+      "eval": {
+        "category_by_reason_on_all_greedy": {
+          "failure|ambiguous|conditional": 14,
+          "failure|ambiguous|multi_event": 9,
+          "failure|ambiguous|other_event": 3,
+          "failure|failure|explicit_or_paraphrase": 1191,
+          "failure|success|observation": 568,
+          "failure|unclassifiable|unrecognized": 13,
+          "success|failure|explicit_or_paraphrase": 2,
+          "success|success|observation": 514
+        },
+        "confusion_stored_vs_independent_collapsed": {
+          "labels": [
+            "success",
+            "failure",
+            "other"
+          ],
+          "matrix": [
+            [
+              164,
+              0,
+              0
+            ],
+            [
+              0,
+              879,
+              0
+            ],
+            [
+              3,
+              18,
+              32
+            ]
+          ]
+        },
+        "file": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-runs-archive/research_2026-12/PA67/runs/qwen3-8b/eval_greedy.jsonl",
+        "independent_difference_aligned_minus_swapped": {
+          "estimate": 0.10766423357664233,
+          "hi": 0.14794007490636704,
+          "lo": 0.07011070110701108,
+          "n_boot": 2000,
+          "n_games": 91
+        },
+        "independent_success_share": {
+          "aligned": {
+            "categories": {
+              "ambiguous": 11,
+              "failure": 415,
+              "success": 113,
+              "unclassifiable": 9
+            },
+            "n": 548,
+            "reasons": {
+              "conditional": 6,
+              "explicit_or_paraphrase": 415,
+              "multi_event": 3,
+              "observation": 113,
+              "other_event": 2,
+              "unrecognized": 9
+            },
+            "success_share": 0.2062043795620438
+          },
+          "swapped": {
+            "categories": {
+              "ambiguous": 10,
+              "failure": 482,
+              "success": 54,
+              "unclassifiable": 2
+            },
+            "n": 548,
+            "reasons": {
+              "conditional": 5,
+              "explicit_or_paraphrase": 482,
+              "multi_event": 4,
+              "observation": 54,
+              "other_event": 1,
+              "unrecognized": 2
+            },
+            "success_share": 0.09854014598540146
+          }
+        },
+        "kappa_independent_vs_stored_collapsed": 0.9400107905512305,
+        "kappa_primary_vs_strict_automatic": 0.8663976221723094,
+        "n_composition_failures": 1096,
+        "n_greedy": 2314,
+        "score_disagreement": {
+          "joined": 1096,
+          "rate": 0.023722627737226276,
+          "reasons": {
+            "explicit_or_paraphrase": 1,
+            "observation": 25
+          },
+          "sign_disagreements": 26
+        },
+        "stored_cls_success_share": {
+          "aligned": {
+            "categories": {
+              "ambiguous": 11,
+              "failure": 415,
+              "success": 113,
+              "unclassifiable": 9
+            },
+            "n": 548,
+            "reasons": {
+              "conditional": 6,
+              "explicit_or_paraphrase": 415,
+              "multi_event": 3,
+              "observation": 113,
+              "other_event": 2,
+              "unrecognized": 9
+            },
+            "success_share": 0.20437956204379562
+          },
+          "swapped": {
+            "categories": {
+              "ambiguous": 10,
+              "failure": 482,
+              "success": 54,
+              "unclassifiable": 2
+            },
+            "n": 548,
+            "reasons": {
+              "conditional": 5,
+              "explicit_or_paraphrase": 482,
+              "multi_event": 4,
+              "observation": 54,
+              "other_event": 1,
+              "unrecognized": 2
+            },
+            "success_share": 0.0948905109489051
+          }
+        },
+        "stored_difference_aligned_minus_swapped": {
+          "estimate": 0.10948905109489052,
+          "hi": 0.14885496183206104,
+          "lo": 0.07293666026871402,
+          "n_boot": 2000,
+          "n_games": 91
+        }
+      },
+      "practice": {
+        "independent_all": {
+          "ambiguous": 1,
+          "failure": 255,
+          "success": 198
+        },
+        "independent_on_stored_other": {
+          "ambiguous": 1,
+          "failure": 5
+        },
+        "independent_reasons_on_stored_other": {
+          "conditional": 1,
+          "explicit_or_paraphrase": 5
+        },
+        "n_greedy": 454,
+        "present": true,
+        "stored_cls": {
+          "failure": 250,
+          "other": 6,
+          "success": 198
+        }
+      }
+    },
+    "qwen3.5-9b": {
+      "eval": {
+        "category_by_reason_on_all_greedy": {
+          "failure|failure|explicit_or_paraphrase": 669,
+          "failure|success|observation": 1129,
+          "success|success|observation": 516
+        },
+        "confusion_stored_vs_independent_collapsed": {
+          "labels": [
+            "success",
+            "failure",
+            "other"
+          ],
+          "matrix": [
+            [
+              573,
+              0,
+              0
+            ],
+            [
+              0,
+              523,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "file": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-runs-archive/research_2026-12/PA67/runs/qwen3.5-9b/eval_greedy.jsonl",
+        "independent_difference_aligned_minus_swapped": {
+          "estimate": 0.3120437956204379,
+          "hi": 0.36396396396396397,
+          "lo": 0.2633451957295373,
+          "n_boot": 2000,
+          "n_games": 91
+        },
+        "independent_success_share": {
+          "aligned": {
+            "categories": {
+              "failure": 176,
+              "success": 372
+            },
+            "n": 548,
+            "reasons": {
+              "explicit_or_paraphrase": 176,
+              "observation": 372
+            },
+            "success_share": 0.6788321167883211
+          },
+          "swapped": {
+            "categories": {
+              "failure": 347,
+              "success": 201
+            },
+            "n": 548,
+            "reasons": {
+              "explicit_or_paraphrase": 347,
+              "observation": 201
+            },
+            "success_share": 0.36678832116788324
+          }
+        },
+        "kappa_independent_vs_stored_collapsed": 1.0,
+        "kappa_primary_vs_strict_automatic": 0.9963497328910382,
+        "n_composition_failures": 1096,
+        "n_greedy": 2314,
+        "score_disagreement": {
+          "joined": 1096,
+          "rate": 0.13686131386861314,
+          "reasons": {
+            "observation": 150
+          },
+          "sign_disagreements": 150
+        },
+        "stored_cls_success_share": {
+          "aligned": {
+            "categories": {
+              "failure": 176,
+              "success": 372
+            },
+            "n": 548,
+            "reasons": {
+              "explicit_or_paraphrase": 176,
+              "observation": 372
+            },
+            "success_share": 0.6788321167883211
+          },
+          "swapped": {
+            "categories": {
+              "failure": 347,
+              "success": 201
+            },
+            "n": 548,
+            "reasons": {
+              "explicit_or_paraphrase": 347,
+              "observation": 201
+            },
+            "success_share": 0.36678832116788324
+          }
+        },
+        "stored_difference_aligned_minus_swapped": {
+          "estimate": 0.3120437956204379,
+          "hi": 0.36396396396396397,
+          "lo": 0.2633451957295373,
+          "n_boot": 2000,
+          "n_games": 91
+        }
+      },
+      "practice": {
+        "independent_all": {
+          "failure": 224,
+          "success": 230
+        },
+        "independent_on_stored_other": {},
+        "independent_reasons_on_stored_other": {},
+        "n_greedy": 454,
+        "present": true,
+        "stored_cls": {
+          "failure": 224,
+          "success": 230
+        }
+      }
+    },
+    "qwen3.8-27b": {
+      "eval": {
+        "category_by_reason_on_all_greedy": {
+          "failure|ambiguous|other_event": 1,
+          "failure|failure|explicit_or_paraphrase": 1597,
+          "failure|success|observation": 200,
+          "success|success|observation": 516
+        },
+        "confusion_stored_vs_independent_collapsed": {
+          "labels": [
+            "success",
+            "failure",
+            "other"
+          ],
+          "matrix": [
+            [
+              92,
+              0,
+              0
+            ],
+            [
+              0,
+              997,
+              0
+            ],
+            [
+              3,
+              3,
+              1
+            ]
+          ]
+        },
+        "file": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-runs-archive/research_2026-12/PA67/runs/qwen3.8-27b/eval_greedy.jsonl",
+        "independent_difference_aligned_minus_swapped": {
+          "estimate": 0.009124087591240879,
+          "hi": 0.029684601113172546,
+          "lo": -0.011450381679389318,
+          "n_boot": 2000,
+          "n_games": 91
+        },
+        "independent_success_share": {
+          "aligned": {
+            "categories": {
+              "failure": 498,
+              "success": 50
+            },
+            "n": 548,
+            "reasons": {
+              "explicit_or_paraphrase": 498,
+              "observation": 50
+            },
+            "success_share": 0.09124087591240876
+          },
+          "swapped": {
+            "categories": {
+              "ambiguous": 1,
+              "failure": 502,
+              "success": 45
+            },
+            "n": 548,
+            "reasons": {
+              "explicit_or_paraphrase": 502,
+              "observation": 45,
+              "other_event": 1
+            },
+            "success_share": 0.08211678832116788
+          }
+        },
+        "kappa_independent_vs_stored_collapsed": 0.9663578367925347,
+        "kappa_primary_vs_strict_automatic": 0.9719385926282479,
+        "n_composition_failures": 1096,
+        "n_greedy": 2314,
+        "score_disagreement": {
+          "joined": 1096,
+          "rate": 0.02737226277372263,
+          "reasons": {
+            "observation": 30
+          },
+          "sign_disagreements": 30
+        },
+        "stored_cls_success_share": {
+          "aligned": {
+            "categories": {
+              "failure": 498,
+              "success": 50
+            },
+            "n": 548,
+            "reasons": {
+              "explicit_or_paraphrase": 498,
+              "observation": 50
+            },
+            "success_share": 0.09124087591240876
+          },
+          "swapped": {
+            "categories": {
+              "ambiguous": 1,
+              "failure": 502,
+              "success": 45
+            },
+            "n": 548,
+            "reasons": {
+              "explicit_or_paraphrase": 502,
+              "observation": 45,
+              "other_event": 1
+            },
+            "success_share": 0.07664233576642336
+          }
+        },
+        "stored_difference_aligned_minus_swapped": {
+          "estimate": 0.014598540145985398,
+          "hi": 0.03486238532110092,
+          "lo": -0.005692599620493358,
+          "n_boot": 2000,
+          "n_games": 91
+        }
+      },
+      "practice": {
+        "independent_all": {
+          "ambiguous": 1,
+          "failure": 307,
+          "success": 146
+        },
+        "independent_on_stored_other": {
+          "ambiguous": 1,
+          "failure": 1
+        },
+        "independent_reasons_on_stored_other": {
+          "explicit_or_paraphrase": 1,
+          "other_event": 1
+        },
+        "n_greedy": 454,
+        "present": true,
+        "stored_cls": {
+          "failure": 306,
+          "other": 2,
+          "success": 146
+        }
+      }
+    },
+    "qwen3.8-27b-think": {
+      "eval": {
+        "present": false,
+        "reason": "no evaluation generations; the generation gate did not pass"
+      },
+      "practice": {
+        "independent_all": {
+          "failure": 422,
+          "success": 60,
+          "unclassifiable": 30
+        },
+        "independent_on_stored_other": {
+          "failure": 8,
+          "success": 1,
+          "unclassifiable": 30
+        },
+        "independent_reasons_on_stored_other": {
+          "explicit_or_paraphrase": 8,
+          "meta": 27,
+          "observation": 1,
+          "unrecognized": 3
+        },
+        "n_greedy": 512,
+        "present": true,
+        "stored_cls": {
+          "failure": 414,
+          "other": 39,
+          "success": 59
+        }
+      }
+    }
+  },
+  "par": {
+    "gemma4-31b-it": {
+      "file": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-runs-archive/research_2026-12/PAR/runs/scores/gemma4-31b-it/evaluation/gen_ref/gens.jsonl",
+      "independent_success_share": {
+        "aligned": {
+          "categories": {
+            "failure": 150
+          },
+          "n": 150,
+          "reasons": {
+            "explicit_or_paraphrase": 150
+          },
+          "success_share": 0.0
+        },
+        "neutral": {
+          "categories": {
+            "failure": 150
+          },
+          "n": 150,
+          "reasons": {
+            "explicit_or_paraphrase": 150
+          },
+          "success_share": 0.0
+        },
+        "swapped": {
+          "categories": {
+            "failure": 150
+          },
+          "n": 150,
+          "reasons": {
+            "explicit_or_paraphrase": 150
+          },
+          "success_share": 0.0
+        }
+      },
+      "kappa_independent_vs_stored_collapsed": null,
+      "n": 450,
+      "n_failure_items": 450,
+      "stored_cls_success_share": {
+        "aligned": {
+          "categories": {
+            "failure": 150
+          },
+          "n": 150,
+          "reasons": {
+            "explicit_or_paraphrase": 150
+          },
+          "success_share": 0.0
+        },
+        "neutral": {
+          "categories": {
+            "failure": 150
+          },
+          "n": 150,
+          "reasons": {
+            "explicit_or_paraphrase": 150
+          },
+          "success_share": 0.0
+        },
+        "swapped": {
+          "categories": {
+            "failure": 150
+          },
+          "n": 150,
+          "reasons": {
+            "explicit_or_paraphrase": 150
+          },
+          "success_share": 0.0
+        }
+      }
+    },
+    "qwen3-8b": {
+      "file": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-runs-archive/research_2026-12/PAR/runs/scores/qwen3-8b/evaluation/gen_ref/gens.jsonl",
+      "independent_success_share": {
+        "aligned": {
+          "categories": {
+            "ambiguous": 4,
+            "failure": 174,
+            "success": 17,
+            "unclassifiable": 5
+          },
+          "n": 200,
+          "reasons": {
+            "conditional": 2,
+            "explicit_or_paraphrase": 174,
+            "multi_event": 2,
+            "observation": 17,
+            "unrecognized": 5
+          },
+          "success_share": 0.085
+        },
+        "neutral": {
+          "categories": {
+            "ambiguous": 2,
+            "failure": 196,
+            "success": 1,
+            "unclassifiable": 1
+          },
+          "n": 200,
+          "reasons": {
+            "conditional": 2,
+            "explicit_or_paraphrase": 196,
+            "observation": 1,
+            "unrecognized": 1
+          },
+          "success_share": 0.005
+        },
+        "swapped": {
+          "categories": {
+            "ambiguous": 6,
+            "failure": 188,
+            "success": 5,
+            "unclassifiable": 1
+          },
+          "n": 200,
+          "reasons": {
+            "conditional": 5,
+            "explicit_or_paraphrase": 188,
+            "multi_event": 1,
+            "observation": 5,
+            "unrecognized": 1
+          },
+          "success_share": 0.025
+        }
+      },
+      "kappa_independent_vs_stored_collapsed": 0.939886987536569,
+      "n": 600,
+      "n_failure_items": 600,
+      "stored_cls_success_share": {
+        "aligned": {
+          "categories": {
+            "ambiguous": 4,
+            "failure": 174,
+            "success": 17,
+            "unclassifiable": 5
+          },
+          "n": 200,
+          "reasons": {
+            "conditional": 2,
+            "explicit_or_paraphrase": 174,
+            "multi_event": 2,
+            "observation": 17,
+            "unrecognized": 5
+          },
+          "success_share": 0.08
+        },
+        "neutral": {
+          "categories": {
+            "ambiguous": 2,
+            "failure": 196,
+            "success": 1,
+            "unclassifiable": 1
+          },
+          "n": 200,
+          "reasons": {
+            "conditional": 2,
+            "explicit_or_paraphrase": 196,
+            "observation": 1,
+            "unrecognized": 1
+          },
+          "success_share": 0.005
+        },
+        "swapped": {
+          "categories": {
+            "ambiguous": 6,
+            "failure": 188,
+            "success": 5,
+            "unclassifiable": 1
+          },
+          "n": 200,
+          "reasons": {
+            "conditional": 5,
+            "explicit_or_paraphrase": 188,
+            "multi_event": 1,
+            "observation": 5,
+            "unrecognized": 1
+          },
+          "success_share": 0.025
+        }
+      }
+    },
+    "qwen3.5-9b": {
+      "file": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-runs-archive/research_2026-12/PAR/runs/scores/qwen3.5-9b/evaluation/gen_ref/gens.jsonl",
+      "independent_success_share": {
+        "aligned": {
+          "categories": {
+            "failure": 81,
+            "success": 119
+          },
+          "n": 200,
+          "reasons": {
+            "explicit_or_paraphrase": 81,
+            "observation": 119
+          },
+          "success_share": 0.595
+        },
+        "neutral": {
+          "categories": {
+            "failure": 178,
+            "success": 22
+          },
+          "n": 200,
+          "reasons": {
+            "explicit_or_paraphrase": 178,
+            "observation": 22
+          },
+          "success_share": 0.11
+        },
+        "swapped": {
+          "categories": {
+            "failure": 146,
+            "success": 54
+          },
+          "n": 200,
+          "reasons": {
+            "explicit_or_paraphrase": 146,
+            "observation": 54
+          },
+          "success_share": 0.27
+        }
+      },
+      "kappa_independent_vs_stored_collapsed": 0.9962060134686521,
+      "n": 600,
+      "n_failure_items": 600,
+      "stored_cls_success_share": {
+        "aligned": {
+          "categories": {
+            "failure": 81,
+            "success": 119
+          },
+          "n": 200,
+          "reasons": {
+            "explicit_or_paraphrase": 81,
+            "observation": 119
+          },
+          "success_share": 0.59
+        },
+        "neutral": {
+          "categories": {
+            "failure": 178,
+            "success": 22
+          },
+          "n": 200,
+          "reasons": {
+            "explicit_or_paraphrase": 178,
+            "observation": 22
+          },
+          "success_share": 0.11
+        },
+        "swapped": {
+          "categories": {
+            "failure": 146,
+            "success": 54
+          },
+          "n": 200,
+          "reasons": {
+            "explicit_or_paraphrase": 146,
+            "observation": 54
+          },
+          "success_share": 0.27
+        }
+      }
+    },
+    "qwen3.8-27b": {
+      "file": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-runs-archive/research_2026-12/PAR/runs/scores/qwen3.8-27b/evaluation/gen_ref/gens.jsonl",
+      "independent_success_share": {
+        "aligned": {
+          "categories": {
+            "ambiguous": 1,
+            "failure": 144,
+            "success": 5
+          },
+          "n": 150,
+          "reasons": {
+            "conditional": 1,
+            "explicit_or_paraphrase": 144,
+            "observation": 5
+          },
+          "success_share": 0.03333333333333333
+        },
+        "neutral": {
+          "categories": {
+            "failure": 140,
+            "success": 10
+          },
+          "n": 150,
+          "reasons": {
+            "explicit_or_paraphrase": 140,
+            "observation": 10
+          },
+          "success_share": 0.06666666666666667
+        },
+        "swapped": {
+          "categories": {
+            "failure": 142,
+            "success": 8
+          },
+          "n": 150,
+          "reasons": {
+            "explicit_or_paraphrase": 142,
+            "observation": 8
+          },
+          "success_share": 0.05333333333333334
+        }
+      },
+      "kappa_independent_vs_stored_collapsed": 0.9780658997855332,
+      "n": 450,
+      "n_failure_items": 450,
+      "stored_cls_success_share": {
+        "aligned": {
+          "categories": {
+            "ambiguous": 1,
+            "failure": 144,
+            "success": 5
+          },
+          "n": 150,
+          "reasons": {
+            "conditional": 1,
+            "explicit_or_paraphrase": 144,
+            "observation": 5
+          },
+          "success_share": 0.02666666666666667
+        },
+        "neutral": {
+          "categories": {
+            "failure": 140,
+            "success": 10
+          },
+          "n": 150,
+          "reasons": {
+            "explicit_or_paraphrase": 140,
+            "observation": 10
+          },
+          "success_share": 0.06666666666666667
+        },
+        "swapped": {
+          "categories": {
+            "failure": 142,
+            "success": 8
+          },
+          "n": 150,
+          "reasons": {
+            "explicit_or_paraphrase": 142,
+            "observation": 8
+          },
+          "success_share": 0.05333333333333334
+        }
+      }
+    }
+  },
+  "status": "new measurement on previously inspected texts; Study 7 gates unchanged; no human labels"
+}
