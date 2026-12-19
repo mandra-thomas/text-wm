@@ -1,4 +1,6 @@
 study	last_change	branch	note	reviews	title
+06_claims_to	2026-12-19	research/paperA-explanatory	notes/research/DS/06_claims_to_results.md	0	DS-06: Claim-to-Result Table for Paper A
+08_dsr	2026-12-17	research/paperA-downstream	notes/research/DS/08_dsr_results.md	0	DS-08: DS-R Confirmatory Results (Final — 7/7 Models)
 QF	2026-12-16	research/quick-followups	notes/research/QF_results_2026-12-16.md	0	QF results (2026-12-16): the state-tracking study on Gemma-4-31B, and the prompt-format practice
 MXK	2026-12-16	research/mechanism-shortcut	notes/research/MXK_results_2026-12-16.md	0	MXK results: in models that answer "open means it works", does the goal line act on the action it names, or through an assumed state of the container?
 MX	2026-12-16	research/mechanism-ladder	notes/research/MX_results_2026-12-16.md	0	MX results: which explanation accounts for what each task line does to a settled prediction (2026-12-16)
