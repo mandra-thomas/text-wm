@@ -1,6 +1,6 @@
 # DS-R Design: Search-Outcome Reveal Prediction & Matched-State Counterfactual Search Branching
 
-**Status:** Frozen-ready specification for Paper A's downstream study (**DS-R**), strictly binding to `notes/research/DS/dsr_contract.md`. Reports both the **Concrete Minimum Viable Experiment (MVE)** runnable on PACE ICE today (before the 2026-12-17 EST cutoff) and the **Stronger Preferred ACL-Main Experiment** extending MVE to multi-step closed-loop search, a published planner companion (`WorldEvolver`), and non-ALFWorld prerequisite/commitment benchmarks (`TextCraft`, `ScienceWorld`). Every model is reported separately; frozen gates, margins, and primary contrasts never change after scores exist.
+**Status:** Frozen-ready specification for Paper A's downstream study (**DS-R**), strictly binding to `notes/research/DS/dsr_contract.md`. Reports both the **Concrete Minimum Viable Experiment (MVE)** runnable on PACE ICE today (before the 2026-12-17 EST cutoff) and the **Stronger preferred follow-up Experiment** extending MVE to multi-step closed-loop search, a published planner companion (`WorldEvolver`), and non-ALFWorld prerequisite/commitment benchmarks (`TextCraft`, `ScienceWorld`). Every model is reported separately; frozen gates, margins, and primary contrasts never change after scores exist.
 
 ---
 
@@ -20,8 +20,8 @@ Our score-free exposure audit of all `2,973` archived natural states (`134` `val
 2. **Large, measurable oracle-WM headroom:** On these `2,136` search states, exact train-game Bayesian search (`p_aw / cost`) requires **2.50** expected actions (**2.53** realised) vs **6.85** expected (**6.14** realised) for cheapest-first `uniform` search — a **4.35-action** expected saving (median `4.06`, p90 `7.85`; **3.61** realised actions) and a **0.98-action** advantage over an `object_agnostic` receptacle-type prior (`3.48` expected). Unlike ALFWorld admissibility checks, an accurate reveal WM yields massive value over a bare agent.
 3. **Zero prior realistic-domain coverage:** A full audit of all 18 prior studies (`01_existing_evidence.md` §4.1, `02_exposure_audit.md` §5) confirms **0%** of archived ALFWorld score files query what an exploratory action reveals; every archived ALFWorld run asks only binary execution feasibility (`Nothing happens` / yes-no).
 4. **Explicit handling of Pathways A and C:**
-   - **Pathway A** has high natural exposure (`1,500/2,973` states, `50.5%`, `124/134` games with a unique useful action; `935` states, `31.4%` with gain gap `>= 0.5` steps) and is addressed on archived natural scores (`wf/research/ds/existing_data.py`: post-hoc out-of-fold recalibration, ranking, and mixed working+failing net-cost analyses on `HCX`'s `77,112` admissible actions + `natcons`/Stage 1b's `6,440` proposals across 7 models) and in the Preferred ACL-Main extension via `TextCraft` (zero-install crafting DAG prerequisites) and `ScienceWorld`.
-   - **Pathway C** is **severely exposure-limited in ALFWorld**: although `info` and `commit` coexist in `1,019` states (`34.3%`), `info_beats_commit >= 0.25` actions in only **76 states (`2.6%`, `16/134` games, `0.57`/ep)**, and the natural agent commits prematurely in only 4 of those states (1 game). ALFWorld cannot power a confirmatory Pathway C study; Pathway C therefore belongs to the Preferred ACL-Main extension on a domain with costly/irreversible commits (`ScienceWorld` or synthetic costly-commit complement).
+   - **Pathway A** has high natural exposure (`1,500/2,973` states, `50.5%`, `124/134` games with a unique useful action; `935` states, `31.4%` with gain gap `>= 0.5` steps) and is addressed on archived natural scores (`wf/research/ds/existing_data.py`: post-hoc out-of-fold recalibration, ranking, and mixed working+failing net-cost analyses on `HCX`'s `77,112` admissible actions + `natcons`/Stage 1b's `6,440` proposals across 7 models) and in the preferred follow-up extension via `TextCraft` (zero-install crafting DAG prerequisites) and `ScienceWorld`.
+   - **Pathway C** is **severely exposure-limited in ALFWorld**: although `info` and `commit` coexist in `1,019` states (`34.3%`), `info_beats_commit >= 0.25` actions in only **76 states (`2.6%`, `16/134` games, `0.57`/ep)**, and the natural agent commits prematurely in only 4 of those states (1 game). ALFWorld cannot power a confirmatory Pathway C study; Pathway C therefore belongs to the preferred follow-up extension on a domain with costly/irreversible commits (`ScienceWorld` or synthetic costly-commit complement).
 
 ---
 
@@ -54,7 +54,7 @@ Every query at `(state, condition)` shares the **exact same system prompt and hi
 - **Probe arms:**
   - `probe="goal"` (`obj = state["goal"]`): `blind`, `aware`, `exist_neutral`, plus `swapped` when non-null (`<= 150,668` scores).
   - `probe="control"` (`obj = state["control"]`, room-present object uninvolved in task, matched in train-prior rate, unseen in history): `blind`, `aware` (`59,082` scores across `1,613` states, all `134` games). Report spillover as **excess** over stored Bayesian `logit(p_ctrl_aware) − logit(p_ctrl_blind)` (task vs all-train priors are not identically equal; S1).
-  - Secondary `probe="lamp"` (`324` items, `18` states): **deferred to Preferred ACL-Main** (not scored in MVE; S6).
+  - Secondary `probe="lamp"` (`324` items, `18` states): **deferred to preferred follow-up** (not scored in MVE; S6).
 - **Readout:** Unified `serve2` (`transformers==5.23.0`) chat template with `enable_thinking=False` across all 7 models; `L = log P("Yes") - log P("No")` at first reply token in float64 from fp32 logits (stored both `L_raw` and 1/64-nat rounded `L`).
 
 ---
@@ -142,9 +142,9 @@ CPU Monte Carlo on the sealed `100` confirmatory games (`1,612` states; `B = 2,0
 
 ---
 
-## 7. Preferred ACL-Main Experiment (Extensions Beyond Today's MVE)
+## 7. Preferred Follow-up Experiment (Extensions Beyond Today's MVE)
 
-While MVE cleanly answers single-handover counterfactual search cost across all 7 models today, an ACL-Main paper is substantially stronger if three targeted extensions follow MVE:
+While MVE cleanly answers single-handover counterfactual search cost across all 7 models today, the paper is substantially stronger if three targeted extensions follow MVE:
 
 - **P1 — Multi-step closed-loop belief-updating search loop (ALFWorld):** Instead of fixing one search order from state `s`, after each inspected receptacle reveals empty contents via `alf_oracle` + `transition`, append the real observation to the history and **re-query the WM online** on the remaining unexplored receptacles until the goal is found (and complete the 30-step episode). Directly measures compounding belief-update errors and path divergence across all 4 arms (`blind`, `aware`, `exist_neutral`, `swapped`), plus exact episode win-rate delta on the `100` confirmatory games.
 - **P2 — Published-architecture companion: adapted `WorldEvolver` (`magicgh/WorldEvolver@f7013c6`) on ALFWorld:** Patch `use_history=0` to pass full room history, strip 5-trial memory/`LLMFactorizer`/embeddings to `wm-base` + `SelectiveForesightGate`, wrap local HF `serve2`, and compare `goal=real` vs `goal=None` vs `exist_neutral` on the 2–3 strongest models that pass DS-R G1/G2 (`100` confirmatory games). Directly verifies whether DS-R's findings replicate in a published EMNLP 2026 generative foresight-injection planner (`03_architectures.md` §1.1, Rank 2).
@@ -176,4 +176,4 @@ All MVE Slurm jobs are resumable per `(game_id, state_idx)` shard, write atomic 
 |---|---|---|
 | **Audit, oracle simulator, exact Bayesian prior, archived Pathway A** | **Implemented & verified** | `wf/research/hc/alf_oracle.py`, `wf/research/hcx/{transition,belief,table}.py`, `wf/research/ds/{audit,existing_data}.py`, `scripts/research/{ds_audit,ds_r_counts}.py`, `data/ds/ds_decision_table_v1.jsonl.gz`, `notes/research/DS/{ds_exposure_metrics,ds_r_counts}.json`, 7 models cached in `/storage/ice1/2/1/gmat3/hfcache` (`serve2`). |
 | **DS-R MVE pipeline (runnable on ICE today)** | **Specified in `dsr_contract.md`; build & freeze before launch** | `wf/research/ds/{items,branch,score,analysis}.py`, `data/ds/dsr_items_v1.jsonl.gz`, `pace/research/DSR_*.sbatch`, `tests/test_dsr_*.py`. Requires git-tag freeze + independent review before submitting ICE jobs. |
-| **Preferred ACL-Main extensions (P1–P3)** | **Proposed (not yet implemented)** | Online multi-step search loop (`dsr_closed_loop.py`), patched local-HF `WorldEvolver` wrapper (`use_history=1`, `goal=None`/`exist_neutral`), `TextCraft` DAG prerequisite planner, `ScienceWorld` JVM/Py4J + costly-commit harness. |
+| **preferred follow-up extensions (P1–P3)** | **Proposed (not yet implemented)** | Online multi-step search loop (`dsr_closed_loop.py`), patched local-HF `WorldEvolver` wrapper (`use_history=1`, `goal=None`/`exist_neutral`), `TextCraft` DAG prerequisite planner, `ScienceWorld` JVM/Py4J + costly-commit harness. |

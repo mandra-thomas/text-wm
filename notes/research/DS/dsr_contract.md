@@ -80,7 +80,7 @@ Required receptacle fields include **`q_aw`** (unconditioned task-prior box prob
 Probe arms scored per state (MVE):
 - Goal probe (`probe="goal"`, `obj=state["goal"]`): conditions `("blind", "aware", "exist_neutral")` always, plus `"swapped"` if `state["swap"]` is not null.
 - Control probe (`probe="control"`, `obj=state["control"]`): conditions `("blind", "aware")` whenever `state["control_unseen"]` is true.
-- Lamp probe is **deferred** to Preferred ACL-Main (not scored in MVE).
+- Lamp probe is **deferred** to preferred follow-up (not scored in MVE).
 Score key: `f"{model}|{sid}|{probe}|{r}|{cond}"`.
 
 ## 4. Model Roster (All 7 Cached on ICE, Unified `serve2` Stack)
