@@ -76,7 +76,7 @@ To directly test Pathways A, B, and C on natural states without the traps of Opt
 
 Scale: **5 = strongest / lowest risk or cost**, **1 = weakest / disqualifying**. Totals are unweighted reference guides; hard blockers override totals.
 
-| Rank | Candidate (Architecture × Benchmark) | (a) Nat. Freq. | (b) Oracle Benefit | (c) Goal-Invar. | (d) Impl & GPU Cost | (e) Qualif. Risk | (f) ACL Credib. | Summary Verdict |
+| Rank | Candidate (Architecture × Benchmark) | (a) Nat. Freq. | (b) Oracle Benefit | (c) Goal-Invar. | (d) Impl & GPU Cost | (e) Qualif. Risk | (f) Credib. | Summary Verdict |
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | **1** | **Bespoke Belief-Guided / EIG Lookahead × ALFWorld (`alf_oracle`+`belief`)** | **5** (72% search states) | **5** (exact train-prior gain) | **5** (pure physics + exact leg./inapp. split) | **5** (0 install; ~0.5–1.3 h/model; all 7 models today) | **4** (strong semantic priors; fast CPU/GPU gate) | **4** (ALFWorld natural states + Weitzman/EIG planner) | **Primary recommendation.** Only candidate cleanly covering Pathways B (+ A/C) across all 7 cached models before ICE ends today. |
 | **2** | **Adapted `WorldEvolver` (`wm-base` + SF gate, history patch) × ALFWorld** | **5** (every ALFWorld step) | **4** (`PerfectOracle` built-in; PDF gain UNVERIFIED) | **4** (`goal=None` built-in; legit. existence caveat) | **3** (history+local-LLM patch; 5–10× slower; 2–3 models today) | **3** (noisy free-form foresight use by 7B–8B agents) | **5** (published EMNLP 2026 WM planner verbatim) | **Best published-architecture companion** if a second confirmatory arm (2–3 strongest models) is budgeted after Rank 1. |

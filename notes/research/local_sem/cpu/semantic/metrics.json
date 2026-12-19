@@ -34,7 +34,7 @@
             ]
           ]
         },
-        "file": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-runs-archive/research_2026-12/PA67/runs/gemma4-31b-it/eval_greedy.jsonl",
+        "file": "<archive>/research_2026-12/PA67/runs/gemma4-31b-it/eval_greedy.jsonl",
         "independent_difference_aligned_minus_swapped": {
           "estimate": 0.012773722627737226,
           "hi": 0.02602230483271375,
@@ -276,7 +276,7 @@
             ]
           ]
         },
-        "file": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-runs-archive/research_2026-12/PA67/runs/qwen3-8b/eval_greedy.jsonl",
+        "file": "<archive>/research_2026-12/PA67/runs/qwen3-8b/eval_greedy.jsonl",
         "independent_difference_aligned_minus_swapped": {
           "estimate": 0.10766423357664233,
           "hi": 0.14794007490636704,
@@ -435,7 +435,7 @@
             ]
           ]
         },
-        "file": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-runs-archive/research_2026-12/PA67/runs/qwen3.5-9b/eval_greedy.jsonl",
+        "file": "<archive>/research_2026-12/PA67/runs/qwen3.5-9b/eval_greedy.jsonl",
         "independent_difference_aligned_minus_swapped": {
           "estimate": 0.3120437956204379,
           "hi": 0.36396396396396397,
@@ -562,7 +562,7 @@
             ]
           ]
         },
-        "file": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-runs-archive/research_2026-12/PA67/runs/qwen3.8-27b/eval_greedy.jsonl",
+        "file": "<archive>/research_2026-12/PA67/runs/qwen3.8-27b/eval_greedy.jsonl",
         "independent_difference_aligned_minus_swapped": {
           "estimate": 0.009124087591240879,
           "hi": 0.029684601113172546,
@@ -703,7 +703,7 @@
   },
   "par": {
     "gemma4-31b-it": {
-      "file": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-runs-archive/research_2026-12/PAR/runs/scores/gemma4-31b-it/evaluation/gen_ref/gens.jsonl",
+      "file": "<archive>/research_2026-12/PAR/runs/scores/gemma4-31b-it/evaluation/gen_ref/gens.jsonl",
       "independent_success_share": {
         "aligned": {
           "categories": {
@@ -773,7 +773,7 @@
       }
     },
     "qwen3-8b": {
-      "file": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-runs-archive/research_2026-12/PAR/runs/scores/qwen3-8b/evaluation/gen_ref/gens.jsonl",
+      "file": "<archive>/research_2026-12/PAR/runs/scores/qwen3-8b/evaluation/gen_ref/gens.jsonl",
       "independent_success_share": {
         "aligned": {
           "categories": {
@@ -883,7 +883,7 @@
       }
     },
     "qwen3.5-9b": {
-      "file": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-runs-archive/research_2026-12/PAR/runs/scores/qwen3.5-9b/evaluation/gen_ref/gens.jsonl",
+      "file": "<archive>/research_2026-12/PAR/runs/scores/qwen3.5-9b/evaluation/gen_ref/gens.jsonl",
       "independent_success_share": {
         "aligned": {
           "categories": {
@@ -965,7 +965,7 @@
       }
     },
     "qwen3.8-27b": {
-      "file": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-runs-archive/research_2026-12/PAR/runs/scores/qwen3.8-27b/evaluation/gen_ref/gens.jsonl",
+      "file": "<archive>/research_2026-12/PAR/runs/scores/qwen3.8-27b/evaluation/gen_ref/gens.jsonl",
       "independent_success_share": {
         "aligned": {
           "categories": {

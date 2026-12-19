@@ -54,3 +54,6 @@ wf/textcraft/data/recipes_frozen.json
 
 # Local copies of cluster data for re-analysis (never committed)
 data_local/
+
+# Blinding keys for annotation packets stay out of the public repository (kept in the private run archive).
+notes/research/local_sem/**/*_key.jsonl
