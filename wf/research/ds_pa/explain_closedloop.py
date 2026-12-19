@@ -55,6 +55,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -65,7 +66,10 @@ from wf.research.ds_pa.analyze_dscl import paired_boot_and_flip
 
 WORKTREE = Path(__file__).resolve().parents[3]
 ARCHIVE = Path(
-    "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-runs-archive/research_2026-12/DSPA/runs"
+    os.environ.get(
+        "DSPA_RUNS_DIR",
+        str(WORKTREE.parent / "text-wm-runs-archive" / "research_2026-12" / "DSPA" / "runs"),
+    )
 )
 OUT_DIR = WORKTREE / "notes" / "research" / "DS" / "explanatory" / "closedloop"
 

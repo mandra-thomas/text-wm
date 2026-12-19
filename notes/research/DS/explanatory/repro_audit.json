@@ -1,6 +1,6 @@
 {
   "audit": "Paper A downstream reproducibility",
-  "worktree": "/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-research-paperA-explanatory",
+  "worktree": "<worktree>",
   "frozen_files_edited": false,
   "format_audit_search": {
     "file": "notes/research/DS/12_format_audit.md",

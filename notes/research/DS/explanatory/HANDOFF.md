@@ -1,4 +1,4 @@
-# Handoff: Paper A conditional cost (ACL manuscript)
+# Handoff: Paper A conditional cost (manuscript)
 
 Resume from `notes/research/DS/explanatory/HANDOFF.md` on branch `research/paperA-explanatory`.
 
@@ -36,7 +36,7 @@ Nothing in this analysis is waiting on a job. Do not touch the dirty `text-wm-re
 
 ## Decisions waiting for the user
 
-Whether the ACL draft leads with the Qwen3.5-9B condition (fallback under a feasibility threshold; no cancellation when every success is necessary) or with the cross-model heterogeneity. The evidence supports the first as a mechanism paragraph and requires the second in the same section. Gemma is not a small version of the same effect.
+Whether the draft leads with the Qwen3.5-9B condition (fallback under a feasibility threshold; no cancellation when every success is necessary) or with the cross-model heterogeneity. The evidence supports the first as a mechanism paragraph and requires the second in the same section. Gemma is not a small version of the same effect.
 
 ## Next steps
 

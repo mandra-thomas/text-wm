@@ -1,7 +1,7 @@
 # Context packet: Paper A conditional downstream harm (CPU explanatory)
 
 Facts only. No expected mechanism. Worktree
-`/Users/gunnarmisha/Documents/school-ms/fall-2026/cse-8803-llm/text-wm-research-paperA-explanatory`
+`../text-wm-research-paperA-explanatory` (a git worktree beside the main checkout)
 branch `research/paperA-explanatory` at `43efc25` (same tree as `research/paperA-downstream`).
 Do not edit the dirty checkout `text-wm-research-paperA-downstream`. Do not edit frozen
 metrics, reports, `analyze_dspa.py`, `analyze_hx.py`, `analyze_dscl.py`. Import them.

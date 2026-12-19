@@ -23,7 +23,7 @@ Response to the independent adversarial review. No GPU scores existed when these
 | **S3** | G2 hardened: object-agnostic contrast requires `ci95[0] > 0` (or AUROC ≥ 0.65). |
 | **S4** | Design/contract wording aligned to unadjusted CI + Holm p; new label `magnitude_clears_margin_holm_fail`. |
 | **S5** | Documented as frozen open-here cost limitation in contract §5 and design §6.4 (no silent change to planner costs). |
-| **S6** | Lamp path removed from `score.py` MVE; deferred to Preferred ACL-Main in design/contract. |
+| **S6** | Lamp path removed from `score.py` MVE; deferred to preferred follow-up in design/contract. |
 | **S7** | Accepted as approximate for freeze: C3 power under “aware-only shift” collapses correctly for uniform intercepts; full faithful re-sim deferred to Preferred (noted; does not change analysis estimand). |
 | **S8** | State-weighted game-cluster mean pre-registered in `cluster_mean` docstring and contract §5. |
 | **S9** | Contract `exist_neutral` two-object sentence unified with code. |

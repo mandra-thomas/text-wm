@@ -8,7 +8,7 @@ Usage:
 Design invariants:
 - Groups every MVE query of `(state, cond)` across probes (`goal`, `control`) into a single prefix-cached
   batch so the ~385-token history prefix is evaluated ONCE per `(state, cond)` (~8x token reduction).
-  (Lamp probe is deferred to Preferred ACL-Main.)
+  (Lamp probe is deferred to preferred follow-up.)
 - Runs G0 (`reply_token_check`, float32-head check, and cached-vs-uncached equivalence `< 0.02` nats) on smoke states
   before scoring; falls back to uncached mode automatically if a model fails only the prefix-cache check; exits 5 on
   any fatal G0 failure.
@@ -126,7 +126,7 @@ def state_query_groups(state: dict) -> list[tuple[str, list[dict]]]:
                 p_ref = rec.get("p_ctrl_blind" if cond == "blind" else "p_ctrl_aware", 0.05)
                 jobs.append({"probe": "control", "obj": state["control"], "r": rec["r"], "cond": cond,
                              "msgs": msgs, "p_ref": p_ref})
-        # Lamp probe deferred (S6): not in MVE schema; Preferred ACL-Main only.
+        # Lamp probe deferred (S6): not in MVE schema; preferred follow-up only.
         if jobs:
             groups.append((cond, jobs))
     return groups
