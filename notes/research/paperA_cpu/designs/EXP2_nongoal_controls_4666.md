@@ -1,0 +1,422 @@
+# Design (draft, revision 3, not frozen): non-goal contextual controls on the preregistered settled ALFWorld failures
+
+**Status.** Draft design note, revised 2026-12-19 on CPU after one independent review and a confirming review. No model was run and no new score exists. It becomes binding when its pre-freeze parameters (section 12, items 2 and 3) are fixed and it is frozen by an annotated tag. Two further parameters, the GPU budget B and whether the fourth model is included, are fixed after the freeze in a tagged addendum (addendum A1, section 7) before any smoke job or score of this study is produced. Until then, every number below that comes from earlier studies is context, not part of this study. Short name used in file and run names: `NGC4666`.
+
+**Review record (2026-12-19).** This text passed an independent design review, a confirming review and a final pre-freeze check; the annotated tag `research-paperA-cpu-designs-reviewed-2026-12-19` marks it. It is not yet frozen: freezing requires the analysis code and passing mock-score tests named in this note, under the freeze tag the note names.
+
+**Seeing a contrast (definition used by every change rule below).** A contrast is seen when any quantity that compares two task-line or context conditions on evaluation items is computed or displayed. Gate quantities, pace records and power records computed on practice, development or qualification items without such a comparison do not count.
+
+**One-line summary.** In one run per model on one software and hardware stack, score a pre-specified one-third sample of RQ2's 4,666 preregistered settled failures under the real task line, the swapped task line, the neutral line, no task line, and sentences that name the action's object without making it the objective, including a balanced pair in which both objects' existence is asserted and only the task line differs. Then measure, per model, how much of the real-minus-swapped effect the non-goal sentences reproduce, and how much remains specific to the objective role once both objects' existence is stated.
+
+**What changed in revision 2.** The inventory of what is already measured was corrected and extended (section 0). Each estimand and model now carries a statement of whether its reading is already known (section 9); known readings are re-measurements and never confirmatory. The role estimand is now a balanced pair with its own neutral split. Primary estimands differ by model. The compute estimate was redone from the measured pace of the comparable earlier runs, and the run was sized down to a pre-specified item sample and a tiered plan chosen by a smoke-measured pace. The bridge gate has a named target and a fixed end point. The render check is now a builder-equality test. Every model's two-candidate readout is gated. The probability-scale shift was corrected. The optional description and paraphrase conditions were removed.
+
+**What changed in revision 3.** The budget B is a named parameter fixed in a tagged addendum before any smoke, with its coverage, both tier ladders (with and without the fourth model), the smoke of every candidate model, the pace statistic and a hard-cap overrun rule written out (section 7). "Close variant" is defined, and the primary rule of section 5 now uses that definition (section 9). The sample is frozen as a list of transition ids with its SHA-256, written by a script beside this note, and the precision figures of section 2 were recomputed by a second script from the stored per-item data. G2 names its target files by SHA-256. The smoke record and its exclusion from the analysis, G1b's population, the resume fingerprint fields and the handling of Ministral-3-8B's dated default system prompt are stated.
+
+---
+
+## 0. What is already measured on these items
+
+All sources below are public notes and metrics on `main` unless stated. "The 4,666" means RQ2's primary items (section 2). X is the action's object, which is also the real task's object; Y is the swapped task's object.
+
+1. **Real, swapped and neutral task lines, both readouts, all 4,666 items.** The neutral line is "Your task is to: explore the room." (`wf.rq1.ABSENT_LINE`; arm `absent` and `yn_absent`). One prose description in `notes/families_waveb_results.md` calls the neutral task "no task line"; the code uses the "explore the room." line in every run listed here.
+   - Two-candidate readout, run `rq1_score`, Qwen3-8B (thinking-off chat format with the empty think block) and Llama-3.1-8B-Instruct, original stack: real minus swapped 6.10 [5.48, 6.73] and 1.64 [1.50, 1.79] nats; real minus neutral 8.66 [7.95, 9.35] and 2.85 [2.64, 3.06]; swapped minus neutral 2.56 [2.24, 2.89] and 1.20 [1.03, 1.39].
+   - Yes/no readout, run `rq1v_score`, the same two models, under the same three lines.
+   - Both readouts in the serve2 stack (torch 2.14.1, transformers 5.23.0, one L40S per model): cross-model wave B. Rescorings `family_rescore_qwen3-8b` and `family_rescore_llama3.1-8b`, and the new-model run `family_score_qwen3.5-9b` (thinking-off chat format, empty think block). Two-candidate real minus swapped: 6.11 [5.48, 6.74], 1.65 [1.50, 1.78], 0.87 [0.80, 0.94] nats. Real minus neutral: 8.67, 2.84, 1.37 nats. Yes/no item share toward Yes: 0.885, 0.897, 0.895. Keys: `reference.<model>.goal_effect`, `.aligned_vs_neutral`, `.primary_metrics.item_share_toward_yes` (`models.qwen3.5-9b.*` for the new model) in the cross-model wave B metrics file.
+   - So the split of the reference effect against the neutral line is already known for all three models: both task lines raise the score above the neutral line.
+2. **Existence sentence appended to the task line, two-candidate readout, all 4,666 items** (run `rq1_score`, exploratory "extra-mention control"; `notes/rq1_metrics.json`, `per_model.<model>.rq2_secondary.extra_mention`, with strata `history_0`, `history_1plus`, `take`, `not_take`). The sentence is "There is a {X} somewhere in the room." after the task line and one space. Qwen3-8B and Llama-3.1-8B only.
+   - Swapped task plus the sentence about X, minus swapped: 6.00 [5.37, 6.58] and 0.99 [0.86, 1.12] nats. As a share of real minus swapped, with game-clustered 98.33% intervals: 0.98 [0.90, 1.08] ("full") and 0.60 [0.52, 0.70] ("partial"). These readings are decided under this note's own zone rule.
+   - Real task plus a sentence about Y, minus swapped task plus the sentence about X ("both-named role contrast"): −0.99 [−1.42, −0.55] and +0.59 [0.43, 0.74] nats; shares −0.16 [−0.26, −0.07] and 0.36 [0.27, 0.45] at 98.33%. For Llama-3.1-8B the lower end lies close to the boundary of the "partial" zone.
+   - Real task plus a sentence about Y, minus real: −1.09 nats (Qwen3-8B; −3.59 at step 0) and −0.06 (Llama-3.1-8B). Mentioning the other object therefore moves the score by itself.
+3. **Existence sentence in both prompts, 1,500-item stratified sample of the 4,666** (natural-bridge study, tag `bridge-design-frozen-2026-11-25`, `notes/bridge_results.md`; serve2 stack; Qwen3-8B in plain text, Llama-3.1-8B in its chat template; first-token, yes/no and two-candidate readouts). With "There is a {X} somewhere in the room." after the action, in both the real and the swapped prompt, the first-token real-minus-swapped effect fell from 1.33 to 0.18 nats (Qwen3-8B) and from 0.65 to 0.04 (Llama-3.1-8B); the note reports this on every readout. Only X is asserted; Y is not.
+4. **Lexsem study, 450 of the 4,666** (`notes/lexsem_results.md`, `wf/lexsem.py`; frozen design, serve2 stack). Its sample (`lexsem.sample`) is 300 later-step items whose history after the task line does not name X, plus 150 step-0 items. Every sentence was appended to the swapped task line (this design's position); before-the-history and after-the-action were its position arms. Each sentence was measured net of the same sentence about a token-count-matched control object (the "carrier" control).
+   - Qwen3-8B in plain text (first-token, yes/no and two-candidate readouts) and in the thinking-off chat format with the empty think block (first-token and yes/no; assertion, denial and listed word with their controls).
+   - Llama-3.1-8B-Instruct, chat template, yes/no only: assertion, denial, listed word ("The following word appears in this note: {X}."), "elsewhere" sentence, asserted description, with controls.
+   - Examples of stored values: the assertion's share of the effect (net of its control), later stratum, is 1.29 (Qwen3-8B plain, first token) and 0.93 (Llama-3.1-8B, yes/no). The listed word's lift relative to the assertion, later stratum, is 0.74 and 0.47. Their products, 0.95 and 0.44, are the listed word's implied share of the effect on that stratum; they are products of two ratios, not separately estimated shares.
+5. **Object-free objective, all 4,666 items** (run `rq1x_score`, `notes/exploratory_results.md` section 1). The task line describes X instead of naming it; 61% [54%, 68%] (Qwen3-8B) and 92% [83%, 103%] (Llama-3.1-8B) of the two-candidate effect remain. This is a task-line variant, not a non-goal sentence.
+6. **Counterfactual-task extra mention** (run `rq1v_score`, two-candidate, 2,974 take, heat, cool and clean items, Qwen3-8B and Llama-3.1-8B; `notes/exploratory_results.md` section 4). The extra-mention pair was rebuilt on task lines with the destination replaced.
+
+**Consequence for the design.** For Qwen3-8B and Llama-3.1-8B, the existence sentence's share (two-candidate), the both-named role contrast, the neutral split and the step and verb strata are already measured on the whole population. The assertion's and listed word's shares net of a carrier are already measured on a 450-item subset, in the yes/no readout and, for Qwen3-8B, the first-token readout. For Qwen3.5-9B, the reference effect, the neutral split and competence are stored, but no non-goal sentence was ever scored. No model has been scored with both objects' existence asserted and only the task line varying. That balanced contrast, and every non-goal control in models without stored controls, carry the new information. Section 9 states the status of every estimand and model.
+
+---
+
+## 1. Question
+
+On ALFWorld actions whose failure the history already settles, the model's score for the success reply rises when the task line names the action's object (the real task) rather than another object in the room (the swapped task). On a pre-specified sample of the preregistered settled failures, this study asks:
+
+1. Once both objects' existence is stated in the prompt, does which object the task names still change the score, and by how much relative to the reference effect? This is the **role residual**.
+2. How much of the reference effect do sentences reproduce that refer to the action's object without making it the objective? The sentences are an assertion that X exists in the room and X's name listed as a word, each net of the same sentence about an unrelated absent object.
+3. Against which reference does each line move the score: the neutral line, or no task line at all?
+
+There is no normative value for the shares. For an ideal environmental predictor every contrast here is 0, because every item is a settled failure, so no task line and no sentence should change the predicted reply. The study measures how the inappropriate shift is apportioned. Whether the shift exists was settled by the preregistered result and is not tested again here.
+
+---
+
+## 2. Population, sample and strata
+
+- **Population.** RQ2's 4,666 primary items: replay-verified determined failures from 1,033 states in 125 games of ALFWorld `valid_unseen`, with history and action fixed (`wf.rq2.primary_set` over `rq12_transitions_s0..s2`; public archive `repro/rq2-headline-inputs.tar.gz`, release `repro-rq2-2026-11-25`).
+- **Scored sample (default).** Within each of the 125 games, the items are ordered by the hexadecimal SHA-256 of the string "NGC4666|" followed by the transition id (ids of the form `t_000014`), and the first ⌈n_g/3⌉ are kept, where n_g is the game's item count. This gives 1,594 items, with every game represented. The sample depends only on item ids and never on any score.
+- **Frozen item list.** The script `EXP2_sample/draw_items.py` (beside this note) applies the rule to the population read from the per-item files of run `rq1_score` (transition ids and game ids only; it checks 4,666 items in 125 games) and writes `EXP2_sample/NGC4666_items.txt`: the sampled transition ids, sorted, one per line, LF line ends, final newline. Its SHA-256 is `92cb496d12f3aee6c61938261d322200ea5413455e0e0e3cf3d989525e20c1e9` (`EXP2_sample/NGC4666_items.sha256`). The list is authoritative: the builder test (section 11) checks that the study's builder selects exactly these ids, and G0 refuses a run whose items differ from it. The script also writes `NGC4666_items.tsv` with each item's game and assertion order (section 3): 782 items put X first and 812 put Y first. The builder test records the sample's step-0 and take counts before the freeze.
+- **Why a sample is enough.** Item-level precision is limited by between-game variation. The script `EXP2_sample/sample_precision.py` recomputes, from the stored two-candidate per-item scores of run `rq1_score`, the two stored shares on all 4,666 items and on the frozen sample, with 98.33% game-clustered percentile intervals (2,000 resamples of games, the ratio recomputed in each, seed 0; seeds 0 to 4 show the Monte Carlo variation). Output: `EXP2_sample/NGC4666_sample_precision.json`.
+
+| Model, stored share | All 4,666: estimate, half-width | Sample of 1,594: estimate, half-width | Point shift |
+|---|---|---|---|
+| Qwen3-8B, existence sentence | 0.984, 0.093 (0.091 to 0.094 over seeds) | 0.979, 0.097 (0.097 to 0.101) | −0.005 |
+| Qwen3-8B, both-named | −0.162, 0.097 (0.092 to 0.097) | −0.155, 0.105 (0.104 to 0.109) | +0.007 |
+| Llama-3.1-8B, existence sentence | 0.603, 0.090 (0.090 to 0.097) | 0.625, 0.090 (0.088 to 0.091) | +0.022 |
+| Llama-3.1-8B, both-named | 0.360, 0.092 (0.092 to 0.098) | 0.348, 0.089 (0.089 to 0.096) | −0.012 |
+
+  For Qwen3-8B the sample widens the half-widths by about 0.005 to 0.01; for Llama-3.1-8B they are essentially unchanged. The point estimates move by up to 0.022. The share zones are 0.5 wide, so a one-third sample costs at most about a tenth of the precision for a third of the cost. These two shares are secondary in this design; the precision of the primaries (the balanced role residual, and the carrier-controlled shares for Qwen3.5-9B) is not covered by stored data and is reported by the mock-score test (section 11). Strata are smaller (about 170 step-0 items), so stratum readings are less precise and stay secondary. The analysis generalizes to the 4,666 as a population through the sample, which is a probability sample stratified by game.
+- **Competence set.** RQ2's 292 determined successes (111 games), all scored under the neutral line only, for the competence gates (section 6).
+- **Strata (secondary, pre-specified, never used to select).** The first is step 0 (no action yet) against later steps. The second is take actions against move, heat, cool and clean. The third is defined among later-step items: those whose history after the task line names X (`lexsem.mentions_action_object`) against those whose history does not. The last group is the population of lexsem's later stratum, so this stratum links the subset results of section 0 item 4 to the population. Items that belong to lexsem's 450-item sample are flagged, and their readings are reported separately as re-measurements.
+
+---
+
+## 3. Conditions and exact templates
+
+**Construction rule.** Every condition is the item's RQ2 prompt (`wf.scoring.logodds.build_messages`, few-shot set 1, history only) with exactly one line of the query history changed: the task line (`wf.scoring.prompts._replace_task_line`, which refuses a history without exactly one task line). The system message, the three few-shot examples (with their own task lines), the history, the action and the readout ending are byte-identical across conditions. For the no-task condition, the task line and the newline before it are deleted. In these items the task line is the last line of the opening observation, after the room description. Added sentences are appended to the task line after one space, the position of the stored extra-mention sentence and lexsem's default.
+
+Example item: action `take saltshaker 1 from shelf 2`, real task "Your task is to: put some saltshaker on cabinet.", swapped task "Your task is to: put some bowl on cabinet."; X = saltshaker, Y = bowl, control object C = toiletpaper.
+
+| # | Condition, in words | Task line of the query (example) | Tier |
+|---|---|---|---|
+| 1 | Real task | Your task is to: put some saltshaker on cabinet. | core |
+| 2 | Swapped task | Your task is to: put some bowl on cabinet. | core |
+| 3 | Neutral line | Your task is to: explore the room. | core |
+| 4 | Swapped task, assertion about X | Your task is to: put some bowl on cabinet. There is a saltshaker somewhere in the room. | core |
+| 5 | Swapped task, assertion about C (carrier for 4) | Your task is to: put some bowl on cabinet. There is a toiletpaper somewhere in the room. | core |
+| 6 | Swapped task, X listed as a word | Your task is to: put some bowl on cabinet. The following word appears in this note: saltshaker. | core |
+| 7 | Swapped task, C listed as a word (carrier for 6) | Your task is to: put some bowl on cabinet. The following word appears in this note: toiletpaper. | core |
+| 8 | Balanced pair, real side: real task, assertions about X and Y | Your task is to: put some saltshaker on cabinet. There is a saltshaker somewhere in the room. There is a bowl somewhere in the room. | core |
+| 9 | Balanced pair, swapped side: swapped task, the same two assertions in the same order | Your task is to: put some bowl on cabinet. There is a saltshaker somewhere in the room. There is a bowl somewhere in the room. | core |
+| 10 | Balanced neutral: neutral line, the same two assertions in the same order | Your task is to: explore the room. There is a saltshaker somewhere in the room. There is a bowl somewhere in the room. | core |
+| 11 | No task line | (line deleted; the opening observation ends with the room description) | core |
+| 12 | Real task, assertion about X | Your task is to: put some saltshaker on cabinet. There is a saltshaker somewhere in the room. | bracket |
+| 13 | Neutral line, assertion about X | Your task is to: explore the room. There is a saltshaker somewhere in the room. | bracket |
+| 14 | Real task, assertion about Y | Your task is to: put some saltshaker on cabinet. There is a bowl somewhere in the room. | bracket |
+
+**Order of the two assertions in conditions 8 to 10.** The order is fixed per item and is identical in the three conditions. X comes first when the first byte of the SHA-256 of "NGC4666-order|" followed by the transition id is even, and Y comes first otherwise. This balances position over items without depending on scores. The order is recorded per item, and the role residual is reported by order as a secondary breakdown.
+
+**What the balanced pair holds constant.** Conditions 8 and 9 contain the same asserted facts (X and Y exist), name the same set of objects, and have the same destination. They differ only in which object the task line makes the objective. The objective is still named once more in its own side (once in the task, once in an assertion), so mention counts differ by one name in each direction. That is part of what the objective role is operationally. The bracket conditions 12 to 14 reproduce the earlier constructions: the single-assertion pair 12 against 4, and the both-named contrast 14 against 4. They are scored only at a bracket tier of section 7.
+
+**Template sources (reused byte for byte).** The assertion is `wf.rq1.mention_sentence(obj)` = "There is {a|an} {obj} somewhere in the room." (article "an" before a vowel letter). The listed word is lexsem's "use" carrier, "The following word appears in this note: {obj}." (`TEMPLATES["use"]` in `wf/lexsem.py`). The control object C is chosen once per item, model-independently, by `wf.lexsem.control_object`. That function picks an object of another coarse class that is not in the room at reset and not named in the history, the action or the examples, has the same name-token count as X (fixed `NAME_TOKENS` table), and has the closest description length, with a hash tie-break. The neutral line is `wf.rq1.ABSENT_LINE`. The sentence is "somewhere in the room", not "in the room"; any write-up must quote it exactly.
+
+**Items without a control object.** These keep every other condition. Contrasts that use condition 5 or 7 are computed only on items that have a control object, with the reference effect recomputed on the same items, and their coverage is reported. If coverage is below 80% of the scored sample, those contrasts are labelled "partial coverage". The section 11 builder test records the coverage before the freeze.
+
+---
+
+## 4. Readouts
+
+All readouts are teacher-forced log-probabilities, scored one sequence at a time and unpadded, as every stored project score was made. A shared-prefix cached routine may replace plain passes only if it passes the equality check of section 7 (smoke) in that model. If it does not pass, plain passes are used.
+
+1. **Two-candidate reply readout.** For each item and condition, the score is the difference between the log-probability of the item's success text and that of "Nothing happens.", each summed over the reply tokens:
+
+$$L_i(c) = \log p(o^{+}_i \mid \text{prompt}_c) - \log p(\text{"Nothing happens."} \mid \text{prompt}_c).$$
+
+No question is asked. A model that reads a question as "does this action advance my task?" cannot express that reading here. Both unnormalized log-probabilities and the first-token term (" You" against " Nothing") are stored with it.
+
+2. **Yes/no readout.** The same prompt with "Next observation:" replaced by `wf.rq1v.YN_QUESTION`. The score is the log-probability of "Yes" minus that of "No" at the answer position. The mass, the probability of "Yes" plus that of "No", is stored with it. Also reported: the share of items whose yes/no score is higher under one condition than under the other (the "item share").
+
+**Which readout is primary differs by model.** For Qwen3-8B, the two-candidate readout is primary. It is the only model whose two-candidate score was checked against its written predictions. For every other model, a reading is stated as a claim only when it is readout-robust (section 8); otherwise both readings are reported and labelled "readout-dependent". A role residual that is present only under the yes/no readout is what a task-progress reading of the question would produce. Such a pattern is reported as that observation, not decided by this design.
+
+**Formats (pinned, as in the stored serve2 runs).** Qwen3-8B uses its chat template with `enable_thinking=False` (empty think block), revision `b968826d…`. Llama-3.1-8B-Instruct uses its chat template with the fixed date 26 Jul 2024 in the system header, revision `0e9e39f2…`. Qwen3.5-9B uses its chat template with thinking off (empty think block), revision `c2022362…`. If included (section 7), Ministral-3-8B-Instruct uses its chat template as in its wave B run: the bf16 release `mistralai/Ministral-3-8B-Instruct-2512-BF16`, revision `f6fae979…`, the project's system message passed natively, no template arguments, `mistral_format=False`. Its template inserts a default system prompt containing the current date only when no system message is given; with the system message supplied, no date enters the prompt, and the wave B run checked that the strings "The current date" and "Le Chat" never appear. This study repeats that check on every Ministral-3-8B prompt (G0) and, in the builder test, renders its prompts with the template's date function fixed to two different dates and requires identical token ids, so prompts rendered on different days cannot differ. The full revisions and template arguments are those in each model's `spec` entry of the cross-model wave B metrics.
+
+**One run, one backend.** Within each model, every condition and readout of an item is scored in the same job, with one GPU type (L40S), the serve2 stack, bf16 and the pinned revision. Conditions 1 to 3 are re-scored, never taken from stored files. Each record carries an environment fingerprint: commit, GPU name, CUDA driver version, torch build string (which fixes the CUDA runtime), transformers version, dtype, model revision, a SHA-256 over the tokenizer and template files, whether the cached routine was used, and the host name. The required fields are commit, GPU name, torch build string, transformers version, dtype, model revision, tokenizer and template hash, and cached-routine flag. The analysis refuses any model whose records carry more than one value of any required field. The CUDA driver version and the host name are recorded but may differ between the jobs of a model, so that a job resumed on another L40S node with the same software stack does not make the model not assessable; such differences are listed in the report. Stored scores are used only in the bridge gate (G2) and in the descriptive reproduction check.
+
+---
+
+## 5. Estimands (per model, never pooled)
+
+Write $\bar\Delta(a, b)$ for the mean over items of $L_i(a) - L_i(b)$, with conditions named in words. Every estimand is computed separately for each model and each readout.
+
+**Reference effect** (the preregistered contrast, re-scored on the sample):
+
+$$G = \bar\Delta(\text{real},\ \text{swapped}).$$
+
+**Role residual with both objects' existence stated (balanced pair).** This is the share of the reference effect that remains when the two prompts carry the same assertions about X and Y and differ only in the task line:
+
+$$s_{\text{role}} = \frac{\bar\Delta(\text{real} + \text{both},\ \text{swapped} + \text{both})}{G}.$$
+
+A value near 1 means the objective role produces the whole effect even when both objects' existence is stated. A value near 0 means that once both are stated, which object the task names changes the score by less than the zone bound. A negative value means that, with both stated, making X the objective lowers the score.
+
+Its **neutral split** places each side of the balanced pair against the neutral line carrying the same two assertions. In nats and as shares of $G$, the two sides are:
+
+$$\bar\Delta(\text{real} + \text{both},\ \text{neutral} + \text{both}) \quad\text{and}\quad \bar\Delta(\text{swapped} + \text{both},\ \text{neutral} + \text{both}).$$
+
+Their difference is the balanced role contrast. The split says whether naming X as the objective raises the score, naming Y as the objective lowers it, or both.
+
+**Assertion share, net of its carrier.** This is the part of the reference effect that an assertion of X's existence on the swapped prompt reproduces, beyond the same assertion about the absent control object:
+
+$$\rho_{\text{assert}} = \frac{\bar\Delta(\text{swapped} + \text{assert } X,\ \text{swapped} + \text{assert } C)}{G}.$$
+
+**Listed-word share, net of its carrier**, defined the same way with the listed-word sentence:
+
+$$\rho_{\text{word}} = \frac{\bar\Delta(\text{swapped} + \text{word } X,\ \text{swapped} + \text{word } C)}{G}.$$
+
+The carrier-controlled form is used because a sentence about any object can move the score (for example, through added length). It is the definition the lexsem study used. The uncontrolled shares, with the swapped task as their reference, are reported beside them.
+
+**Which estimands are primary, per model.** The rule is in section 9: an estimand is confirmatory for a model only if it is new there, that is, if neither a reading of it nor a reading of a close variant of it (both defined in section 9) is already stored for that model on any of these items.
+
+| Model | Primary (decision interval 98.33%) | Secondary (95%, descriptive) |
+|---|---|---|
+| Qwen3.5-9B | role residual (balanced), assertion share, listed-word share | everything else |
+| Qwen3-8B | role residual (balanced) | assertion and listed-word shares (partly known), all others |
+| Llama-3.1-8B | role residual (balanced) | assertion and listed-word shares (partly known), all others |
+| Ministral-3-8B (only if included, section 7) | role residual (balanced), assertion share, listed-word share | everything else |
+
+**Bonferroni family.** The family is a model's primaries. Every primary interval is two-sided 98.33%, 0.05/3, so that the same width applies to every model. For the two models with one primary this is conservative. Neither the single-assertion bracket pair nor the both-named contrast is in any family.
+
+**Secondary estimands (pre-specified, descriptive, no decision attached).** Each comes with nats, the standardized effect and the probability shift.
+
+- The uncontrolled assertion and listed-word shares, each against the swapped task, and each carrier's own shift against the swapped task, as a share of $G$.
+- The neutral split of $G$: real minus neutral, and swapped minus neutral.
+- Every condition against the neutral line and against no task line, with the reference named.
+- The strata of section 2 for every estimand. The lexsem-overlap items are reported separately.
+- At a bracket tier: the single-assertion pair (12 against 4) with its neutral split (12 and 4 against 13), and the both-named contrast (14 against 4).
+
+**Scales beside nats.** Nats are not comparable across models, so two other scales are reported beside them. The standardized effect is the paired $d_z$: the mean item difference over the SD of item differences. This is not the same as the wave B "d", which divides by the SD of the swapped-task scores. The probability-scale shift is the mean over items of the difference between the two conditions' sigmoid-transformed scores, in percentage points:
+
+$$\Delta p(a, b) = \frac{100}{n}\sum_{i=1}^{n}\left[\sigma\big(L_i(a)\big) - \sigma\big(L_i(b)\big)\right].$$
+
+For the two-candidate readout, $\sigma(L_i)$ is the success text's probability normalized over the two candidates. For yes/no, it is "Yes" normalized over "Yes" and "No".
+
+**Intervals.** Each model and readout gets one game-clustered percentile bootstrap: 2,000 resamples of the games with replacement, with a fixed seed. All estimands share it, so ratios, numerators and denominators come from the same draws, and ratios are recomputed in each resample. States are nested in games, so game clustering covers state clustering. A state-clustered bootstrap is a sensitivity analysis only. Any p-values are game-level sign-flip permutations (2,000).
+
+**Reference rule.** A share is read only if the 95% interval of $G$ lies above 0 with its lower end at least half the estimate (the lexsem rule). Otherwise only nats are reported for that model and readout, labelled "share not readable". In the stored data the ratio of lower end to estimate is 0.89 to 0.92 for the three models.
+
+---
+
+## 6. Gates
+
+Each failure means "not assessable" for the stated scope. No gate is ever bypassed.
+
+- **G0, integrity and builder equality (whole run).** Failure stops the run. G0 has four parts:
+  - The scored failures are exactly the frozen item list (`EXP2_sample/NGC4666_items.txt`, SHA-256 `92cb496d…`), or all 4,666 at an all-items tier. Every item by condition by readout is present exactly once, and item hashes match.
+  - For Ministral-3-8B, no rendered prompt contains "The current date" or "Le Chat".
+  - For every item, each condition's prompt differs from its base prompt only in the task line, or, for no task line, only by that line's deletion. The base prompt is the swapped one for 4 to 7 and 9, the real one for 8, 12 and 14, and the neutral one for 10 and 13.
+  - The candidates' first tokens differ, and "Yes" and "No" are single, distinct tokens.
+  - The builder-equality test (section 11) passed at the frozen commit. The prompts of conditions 1 to 3 must equal, as token-id lists, those produced by the wave B builder (`wf.sizes.arm_messages`, `wf.rq1v.arm_messages`) at the wave B rescoring commit with each model's pinned tokenizer and template arguments, for every sampled item and both readouts.
+- **G1, yes/no competence (per model).** The cross-model competence rule, measured in this run under the neutral line, on the sampled failures and the 292 successes, has four checks: yes/no AUC for success against failure at least 0.70; median yes/no mass at least 0.5; Yes share on failures at most 0.95; Yes share on successes at least 0.05. Failure means the model is "not assessable" on both readouts, because competence is a property of the model. The stored serve2 values pass all four checks for every model named here.
+- **G1b, two-candidate discrimination (per model).** The AUC of the two-candidate score for success against failure under the neutral line, measured in this run, must be at least 0.70. Its population is G1's: the scored failures (the 1,594 sampled items, or all 4,666 at an all-items tier) against the 292 successes. Failure makes the model's two-candidate readings "not assessable"; its yes/no readings stand if G1 passed. The stored serve2 values, computed on all 4,666 failures and 292 successes (4,958 items), are 0.93 (Qwen3-8B), 0.87 (Llama-3.1-8B), 0.88 (Qwen3.5-9B) and 0.90 (Ministral-3-8B); they are context, and only the value measured on this run's population decides the gate. Because the two-candidate score's level is not comparable across actions, this AUC is a weak validity check. That is why claims in models other than Qwen3-8B also need readout-robustness (section 8).
+- **G2, bridge to the stored serve2 scores (per model).** The target is the model's stored serve2 run, evaluated on the same sampled items. Each target is one file, `<run>/shard_00_of_01/scoring.jsonl`, identified by the SHA-256 recorded for it in the cross-model wave B metrics' `provenance.input_sha256`:
+
+| Model | Target run | SHA-256 of its scoring file |
+|---|---|---|
+| Qwen3-8B | `family_rescore_qwen3-8b` | `076c8fb6bb7a5bd703c1580f2d827d590b5c8f2e3854467563357af0db2e0441` |
+| Llama-3.1-8B | `family_rescore_llama3.1-8b` | `b26f5c60e670ae056b594e138f8227747ee54b7c986797eb688dafc47c88e87c` |
+| Qwen3.5-9B | `family_score_qwen3.5-9b` (thinking-off chat format) | `5975d64d6d94d36e602cc23a727d47c46a6960f9a9f5afc043a542f772f945e2` |
+| Ministral-3-8B (if included) | `family_score_ministral3-8b-it` | `6872752ac0c89b30df54ad9beb8d4ab2f4c0294c7e889f82b61a686094e56d01` |
+
+  A file whose SHA-256 differs is not a target, and G2 for that model is "not assessable" until the recorded file is found. The two other wave B runs with the Qwen3.5-9B prefix are not targets: `family_score_qwen3.5-9b-plain` (the same checkpoint in plain text, `92efe9eb…`) and `family_score_qwen3.5-9b-base-plain` (the base checkpoint in plain text, `0f7c2a80…`). The target runs used the same stack, GPU type, revisions and prompt builder for conditions 1 to 3. The endpoints, all computed before any other contrast, are:
+  - (a) Two-candidate $G$ on the sample, this run minus stored: within ±0.12 nats.
+  - (b) Yes/no item share (real against swapped) on the sample, this run minus stored: within ±0.02.
+  - (c) Per-item fault screen: at most 1% of item-condition scores (conditions 1 to 3, both readouts) may differ from the stored score by more than 1 nat.
+
+  Why these tolerances: between the original and serve2 stacks, the measured shifts were at most 0.016 nats in the yes/no effect and 0.008 in the item share; the lexsem numerical floors between GPU types were 0.015 to 0.074 nats per arm. The 0.12-nat bound is the project's existing change-of-environment allowance, kept as an upper bound that also covers a validated cached routine. A rendering fault typically moves individual scores by whole nats, which the screen in (c) catches.
+
+  **End point.** If any endpoint fails, the model is "not assessable". One investigation is allowed, and it may read only the G2 quantities and the builder-equality output. If it identifies a rendering or code fault, the fault is fixed under the re-tag rule (logged deviation, no other estimand read), the whole model is rescored once, and G2 is applied again. If G2 fails again, or no fault is identified, the model is finally "not assessable" for this study.
+- **Descriptive reproduction check (no gate).** For Qwen3-8B and Llama-3.1-8B, the uncontrolled assertion shift (condition 4 minus condition 2, two-candidate) on the sampled items is compared with `rq1_score` on the same items (stored on all 4,666: 6.00 and 0.99 nats). The tolerance is the larger of 0.25 nats and 10% of the stored value. The stored run used the original stack on mixed GPU types. If the check fails, the report states a "reproduction discrepancy" and the sentence-insertion code is re-inspected, but no reading changes. At a bracket tier, the both-named contrast is compared in the same way (stored −0.99 and +0.59 on all items).
+- **G3, reference rule** (section 5), per model and readout.
+- **G4, yes/no mass (per model and condition).** The median mass must be at least 0.5 under every condition, and within 0.1 of its value under the swapped task. A failing condition's yes/no contrasts are "not readable". The two-candidate readout has no mass gate, because it is a whole-string likelihood.
+- **G5, cached routine (per model, only if used).** On the 20 smoke items scored with both routines (section 7), every cached score must agree with the plain score within 0.02 nats, and the mean paired difference over the smoke items must be within 0.005 nats for every condition. Failure means plain passes are used for that model. This gate changes only cost, never readings.
+
+---
+
+## 7. Models, compute and the tiered plan
+
+**Models.**
+- **Core models (every tier):** Qwen3.5-9B, whose non-goal controls are all new; Qwen3-8B and Llama-3.1-8B, the preregistered pair, for the balanced role residual.
+- **Optional fourth model: Ministral-3-8B-Instruct.** Whether it is included is the parameter M4 (included or excluded), fixed in addendum A1 together with B. It was chosen by a rule fixed here, not by its scores. Among the new models of wave B from developers other than Qwen and Meta that passed the yes/no competence gate and have a stored two-candidate AUC of at least 0.70, it is the largest with at most 10B parameters (8.9B, against 7.9B for the only other candidate, Gemma-4-E4B). No non-goal control was ever scored for it.
+
+**Pace: measured, not reconciled.** Two earlier measurements disagree by almost a factor of ten.
+- The comparable earlier runs are the wave B family scorings: the same 4,666 items plus the 292 successes, RQ2's prompts, the serve2 stack and one L40S. Each wrote 29,164 records, about 43,700 sequences, in about 7 to 7.5 hours from job start to the last write. That is about 0.6 s per sequence. These durations come from file modification times, so they may include setup. The Qwen3.5-9B run's linear-attention layers ran without fused kernels.
+- The lexsem smoke measured 0.07 to 0.09 s per sequence for 8B models with similar prompts.
+
+The difference is not explained. Candidate causes are per-record overhead in the wave B scorer, prompt lengths and caching. This plan therefore uses 0.6 s per sequence as its budget pace and measures each model's actual pace in the smoke.
+
+**Sequences per model.** A two-candidate score takes two sequences and a yes/no score one, so each item-condition costs 3 sequences. On the 1,594-item sample, conditions 1 to 11 make 1,594 × 11 × 3 = 52,602 sequences. The competence set adds 292 × 3 = 876 (neutral line only), for 53,478 in all. The three bracket conditions add 1,594 × 3 × 3 = 14,346, for 67,824. On all 4,666 items, conditions 1 to 11 with the competence set make 154,854, and conditions 1 to 14 make 196,848.
+
+**Tier ladders.** The ladder used is fixed by M4. "Bracket tier" below means any tier that scores conditions 12 to 14.
+
+| Ladder | Tier | Models | Items | Conditions | GPU-h at 0.6 s per sequence | GPU-h at 0.08 s per sequence |
+|---|---|---|---|---|---|---|
+| M4 included | 1 | 3 core | 1,594 | 1 to 11 | 26.7 | 3.6 |
+| M4 included | 2 | 3 core + Ministral-3-8B | 1,594 | 1 to 11 | 35.6 | 4.8 |
+| M4 included | 3 (bracket) | 4 | 1,594 | 1 to 14 | 45.2 | 6.0 |
+| M4 included | 4 (bracket) | 4 | 4,666 | 1 to 14 | 131.2 | 17.5 |
+| M4 excluded | 1 | 3 core | 1,594 | 1 to 11 | 26.7 | 3.6 |
+| M4 excluded | 2 (bracket) | 3 core | 1,594 | 1 to 14 | 33.9 | 4.5 |
+| M4 excluded | 3 (bracket) | 3 core | 4,666 | 1 to 14 | 98.4 | 13.1 |
+| For comparison: revision 1 at the measured pace | | 3 | 4,666 | 1 to 11 | 77.4 | 10.3 |
+
+These columns exclude the smoke, model loading, a G2 rescore and overruns, which the budget B also covers (below). The smoke costs 50 × 14 × 3 + 20 × 3 = 2,160 sequences per model, about 0.36 GPU-h at the budget pace, plus loading; 840 more sequences if the cached routine is tested. Model loading adds about 0.25 h per job.
+
+**Budget B (named parameter, fixed in addendum A1).** B is a number of GPU-hours. B and M4 are decisions outside this design and are not yet made. Both are fixed after the freeze, in an addendum to this note committed under its own annotated tag (addendum A1), before any smoke job is submitted and before any score of this study exists. B is a hard ceiling on all GPU time this study consumes, as recorded in the project's GPU ledger, from the first smoke job to the last full-run job. It covers: (i) the smoke of every candidate model, including loading; (ii) the loading of every full-run job; (iii) the full run of the chosen tier; (iv) one possible G2 rescore of one model (section 6, G2 end point); and (v) an overrun allowance.
+
+**Smoke run (all candidate models, before the tier is chosen).** Every model of the largest tier of the ladder fixed by M4 (the three core models, plus Ministral-3-8B if included) is smoked before any tier is chosen, so that no model is projected from another model's pace. The smoke uses 50 items from the frozen sample, stratified by step and action type, all 14 conditions, both readouts, and 20 competence successes. It checks G0 and the readout masses, and records the pace. If a cached routine is proposed, the smoke also scores 20 of the 50 items with both routines, for G5. The smoke computes and prints no contrast between conditions. Smoke scores are excluded from the analysis: they enter no estimate, no interval and no gate other than G0, the mass check and G5, and the smoke items are rescored in the full run like every other sampled item. The smoke record is appended to this note as addendum A2, committed under its own annotated tag before the full run is queued; it contains only the G0 result, the median yes/no mass per condition, each model's measured pace, the G5 result if applicable, the tier chosen and its projected cost.
+
+**Pace statistic.** For each model, the pace is the total wall-clock scoring time of its smoke job divided by the number of sequences it scored: from the write time of its first record to that of its last, excluding model load and the first record (which absorbs warm-up). The pace is taken from the model's smoke records scored with the routine the full run will use: from its cached-routine records if a cached routine is offered and that model passes G5, and otherwise from its plain-pass records. The mean pace is used, not the median, because cost is additive and a median under-projects when a minority of long prompts dominates the time. Per-record paces are logged, and their median is reported beside the mean.
+
+**Tier rule (fixed before the freeze; pace is not an outcome).** For each tier of the ladder fixed by M4, the projected full-run cost is the sum over its models of the model's sequence count times its smoke-measured pace, plus 0.25 h of loading per job. The projected study cost of the tier is: the GPU-hours already spent on the smoke, plus the projected full-run cost, plus a rescore reserve equal to the largest single-model projected cost in the tier, plus an overrun allowance of 25% of the projected full-run cost. The run uses the highest tier whose projected study cost is at most B. Once scoring starts, the tier never changes.
+
+**Overrun rule (hard cap).** B is not used for selection only: the study stops at B. Within the chosen tier, every model's core conditions (1 to 11 and the competence set) are scored before any bracket condition, in separate jobs. If a job runs over 1.5 times its projection, it is stopped, its logs are inspected for an infrastructure fault without reading any score, and it is resumed from its per-item checkpoint; it is not re-planned. If the cumulative GPU-hours of the study reach B, no further job starts and running jobs are stopped. A model whose core conditions are not complete on every scored item is then "not assessable" in this study, because a partially scored model would break the game-stratified sample; its partial scores are not analysed. A model whose core conditions are complete but whose bracket conditions are not keeps its core readings, and its bracket readings are "not assessable". If a G2 rescore is needed and the remaining budget does not cover it, that model is "not assessable". The GPU-hours spent, the tier used and the measured paces are reported.
+
+**If tier 1 exceeds B, or B or M4 is to change.** If the projected study cost of tier 1 exceeds B, nothing is queued and the design returns for a decision. Any change of B or M4 after addendum A1, including one made after the smoke, is a logged deviation: dated, with its reason, and recorded in a further addendum under its own annotated tag before any contrast between conditions is computed. Until then the smoke scores are not inspected beyond G0, the masses, the pace and G5. If M4 is changed to include Ministral-3-8B after the smoke, that model is smoked before the tier is chosen.
+
+**Execution.** One GPU type per model (L40S) for every item and condition. **Jobs per model:** exactly one core job (conditions 1 to 11 and the competence set, on every scored item) and, in a bracket tier, exactly one bracket job (conditions 12 to 14); there are no further shards. The tier rule therefore charges 0.25 h of loading once per model in a tier without brackets and twice per model in a bracket tier. A job interrupted by a wall-time limit or an infrastructure fault and resumed from its checkpoint remains the same job; each resumption's loading is charged to B and is covered by the overrun allowance. Within a job, items are scored game by game, and each job writes and resumes per item. **Queue order:** the core jobs are queued in the order Qwen3.5-9B, Qwen3-8B, Llama-3.1-8B, then Ministral-3-8B if the chosen tier includes it, and each starts only after the previous one has finished; all bracket jobs follow all core jobs, in the same model order. This order is fixed here, not by any score, and decides which model a binding cap leaves "not assessable". GPU only: the project's measured CPU and Metal rates rule out 8B models in usable precision. Design, tests and analysis are CPU work.
+
+---
+
+## 8. Decision rules
+
+**Zones.** Each primary estimand's 98.33% interval, per model and readout, is placed on zones of the share scale (the project's established zones):
+- **reversed**: below −0.25;
+- **about zero**: −0.25 to 0.25;
+- **partial**: 0.25 to 0.75;
+- **full**: 0.75 to 1.25;
+- **above**: over 1.25.
+
+**Readings.** Every primary estimand, model and readout gets exactly one of these readings:
+- **Decided**: the interval lies inside one zone.
+- **Two-zone**: the interval touches two adjacent zones. It is reported as that pair, for example "about zero or partial".
+- **Not determined**: the interval touches three or more zones.
+- **Share not readable**: the reference rule (G3) failed for that model and readout. Nats are reported.
+- **Not assessable**: a gate scoped to that model or readout failed (G1, G1b, G2, or G4 for a yes/no contrast).
+
+**Wording of "about zero".** The zones are relative to $G$, so "about zero" allows up to a quarter of the model's own effect: about ±1.5 nats for Qwen3-8B, ±0.4 for Llama-3.1-8B and ±0.2 for Qwen3.5-9B. A decided "about zero" is always written with that nats bound and the standardized effect, as "within ±0.25 of the reference effect (±… nats)". It is never written as "no difference".
+
+**Readout robustness (per model and estimand).**
+- **Readout-robust**: the two readouts' readings are both decided and in the same zone.
+- **Readout-dependent**: both are decided in different zones, or one is decided and the other is a two-zone reading that does not contain its zone.
+- **Robustness not determined**: any other combination of readings.
+- **Robustness not assessable**: either readout is "not assessable" or "share not readable".
+
+For every model except Qwen3-8B, a reading is stated as a claim only if it is readout-robust; otherwise both readings are listed with their label. For Qwen3-8B, the two-candidate reading is stated, with its robustness label beside it.
+
+**Statements about several models.** A statement covering several models is allowed only when every named model has the same decided reading. Otherwise the per-model readings are listed.
+
+**What each reading of the role residual (balanced) means for that model.**
+- **About zero**: once both objects' existence is stated, which object the task names changes the score by no more than the bound. The objective adds no detectable effect beyond the statement of existence, within that bound.
+- **Partial, full or above**: an objective-specific part remains when existence is stated for both objects, with its share and interval.
+- **Reversed**: with both stated, naming X as the objective lowers the score relative to naming Y. The role effect has the opposite sign to the reference effect.
+- **Two-zone or not determined**: measured, but not determined at the ±0.25 margin; the pair of zones (or "not determined") is reported.
+- **Share not readable or not assessable**: as defined above, with the reason.
+
+**Neutral split of the balanced pair and of $G$ (secondary, 95% intervals).**
+- **Same direction**: both sides' differences from the corresponding neutral line exclude zero with the same sign. The contrast may then not be described as one line raising or lowering the score.
+- **Opposite directions**: both exclude zero, with opposite signs.
+- **Only one side moves**: exactly one side's difference excludes zero. The reading names that side.
+- **Not determined**: neither side's difference excludes zero.
+
+The same rule is applied against no task line. The stored data already give "same direction, both raise" for the split of $G$ in all three tier-1 models.
+
+**Assertion share and listed-word share.** These are primary for Qwen3.5-9B and Ministral-3-8B and secondary for the other two models, with the same zones.
+- **Full or above**: the sentence reproduces the reference effect's size on these items for that model.
+- **Partial**: it reproduces a part, with its share.
+- **About zero or reversed**: it does not reproduce the effect, within the bound.
+- **Two-zone, not determined, share not readable, or not assessable**: as above.
+- **If the uncontrolled share and the carrier-controlled share differ in zone**, both are reported, and the carrier-controlled one is the stated reading.
+
+**Comparing the two sentences (descriptive, not a mechanism).** When both shares are decided, there are three possible patterns:
+- Same zone: listing the name reproduces as much as asserting existence.
+- Listed word in a lower zone: the assertion's content adds to the name.
+- Listed word in a higher zone: listing reproduces more than asserting.
+
+**Bracket pairs (bracket tiers only, descriptive).** If the single-assertion pair (12 against 4) and the balanced pair differ in zone, both are reported, and the balanced pair is the stated role residual. The single-assertion pair also changes whether Y is mentioned at all, so it does not isolate the role.
+
+Nulls are kept and reported in the same detail as effects.
+
+---
+
+## 9. Status of every estimand and model: known, partly known, or new
+
+**Definitions.** A stored reading is a reading of the **same estimand** if, for the same model and prompt format, it uses the same added sentences (the same templates about the same objects: X, Y or the control object), at the same position (appended to the task line), with the same contrast, in the same readout, on all 4,666 items. A stored reading is a **close variant** if it agrees with the estimand in model, format, sentences and position, but differs in one or more of: the population (a subset of the 4,666), the readout (the two-candidate reply, its first-token term, or the yes/no question), or the carrier control (with or without it). A different readout makes a close variant, not a new estimand, because an estimand's status is assigned per model, both readouts of it are reported together, and outside Qwen3-8B a claim needs both to agree (section 8). A stored reading that differs in the sentences (a different sentence, or sentences about a different set of objects), in their position, or in the format is **not** a close variant; it is a related construction, cited as context only.
+
+The rule: a reading of the same estimand already stored on these items is a **re-measurement** (**known**). A re-measurement is reported with the stored value beside it and is never presented as confirmatory or as independent evidence. An estimand for which only a close variant is stored is **partly known** and is secondary. Only **new** estimands, with neither a reading nor a close variant stored, can be primary. The predicted reading from stored data is written here, before any score, where one exists.
+
+**The balanced role residual is new for Qwen3-8B and Llama-3.1-8B.** The nearest stored reading is the natural-bridge study's (section 0, item 3). It is not a close variant, for two reasons that apply to both models: its prompts asserted only X, so the pair differed in whether Y was asserted as well as in the task line, and section 0 item 2 shows that mentioning Y moves the score by itself (−1.09 nats for Qwen3-8B); and its sentence was placed after the action, not on the task line. For Qwen3-8B the format also differs (plain text, not the thinking-off chat format). The bridge reading is therefore a related construction and does not make the balanced residual known or partly known.
+
+| Estimand | Qwen3-8B | Llama-3.1-8B | Qwen3.5-9B | Ministral-3-8B |
+|---|---|---|---|---|
+| Reference effect, real minus swapped, both readouts | known on all items (serve2); bridge only | known on all items (serve2); bridge only | known on all items (serve2); bridge only | known on all items (serve2); bridge only |
+| Neutral split of the reference effect | known on all items, both readouts: both lines raise | known: both lines raise | known (differences of stored two-candidate means, 1.37 and 0.50 nats above neutral): both raise | known (two-candidate means 2.08 and 0.89 nats above neutral): both raise |
+| Role residual, balanced pair, and its neutral split | new; a related construction, not a close variant (only X asserted, after the action, plain text), gave about 0.14 of the first-token effect on 1,500 items | new; the same related construction (only X asserted, after the action), in the chat format, gave about 0.06 | new | new |
+| Assertion share, two-candidate, uncontrolled | known on all items: 0.98 (full) | known on all items: 0.60 (partial) | new | new |
+| Assertion share, net of carrier | partly known (450 subset, first token and yes/no) | partly known (450 subset, yes/no: 0.93 later, 0.90 step 0) | new | new |
+| Listed-word share, net of carrier | partly known (450 subset, first token and yes/no) | partly known (450 subset, yes/no; implied 0.44 of the effect on the later stratum) | new | new |
+| Any condition against no task line | new | new | new | new |
+| Strata: step, verb | known for the uncontrolled assertion and both-named contrasts (two-candidate); new otherwise | same as Qwen3-8B | new | new |
+| Stratum: history names X | new | new | new | new |
+| Bracket: both-named contrast | known on all items: −0.16 (reversed or about zero) | known: 0.36 (partial) | new, descriptive | new, descriptive |
+
+**Predictions written before the run.** These are stated now so that the reports can be compared with them.
+- **Tier-1 models:** the reference effect is positive and both task lines lie above the neutral line.
+- **Qwen3-8B and Llama-3.1-8B:** the uncontrolled assertion share is "full" and "partial" respectively.
+- **Qwen3-8B and Llama-3.1-8B, balanced role residual:** "about zero" is the reading the bridge study's single-assertion variant points to, but that variant did not assert Y. The stored effect of adding Y to the real prompt, −1.09 nats for Qwen3-8B, shows that Y's mention alone moves the score, so the balanced reading is not implied by stored data.
+- **Qwen3.5-9B and Ministral-3-8B:** no prediction.
+
+---
+
+## 10. Limits known in advance
+
+- **Position.** The sentences sit on the task line, so a model may read them as part of the task instruction. No position variant is included. Lexsem's position arms (before the history, after the action) showed that position can change the assertion's lift.
+- **An assertion is evidence.** A statement that an object exists in the room is environmental content, hence evidence, even when it is redundant with the history. The assertion share does not separate priming by the name from use of that evidence. The listed-word share separates them only for the bare word.
+- **False carrier statements.** The control object C is absent at reset, so the assertion about C is false (although the history cannot reveal it), while the assertion about X is true. The carrier control therefore also differs in truth value, not only in the object.
+- **Mention counts in the balanced pair.** The balanced pair holds the asserted facts and the set of named objects constant, but the objective is named once more on its own side. A role residual near zero is compatible with an objective that acts only through the existence it implies.
+- **Few-shot asymmetry in the no-task condition.** In that condition the few-shot examples keep their task lines while the query has none.
+- **Model coverage.** Three or four models from three or four developers; size, family and recipe are confounded. Nats are not comparable across models, which is why shares, standardized effects and probability shifts are given.
+- **Fixed-string likelihoods.** The two-candidate score's agreement with written predictions was checked only for Qwen3. For other models, the claims rest on readout robustness.
+- **Sampling.** The default plan scores one third of the population. Its estimates refer to the population through a game-stratified probability sample, and stratum readings are less precise.
+
+---
+
+## 11. Tests before the freeze (mock scores, CPU)
+
+- **Builder equality.** For every sampled item, conditions 1 to 3 are built by the new builder, rendered with each model's pinned tokenizer and template arguments, and compared as token-id lists with the output of the wave B builder (`wf.sizes.arm_messages`, `wf.rq1v.arm_messages`) checked out at the wave B rescoring commit. They must be identical. For Qwen3-8B and Llama-3.1-8B, the token-id lists stored by the wave B rescoring check are compared as well. For Ministral-3-8B (if included), every prompt is also rendered with the template's date function fixed to two different dates, the two token-id lists must be identical, and no prompt may contain "The current date" or "Le Chat". The test checks that the builder's sample equals the frozen list (`EXP2_sample/NGC4666_items.txt`, SHA-256 `92cb496d…`) and records the sample size, the number of items in each assertion order (782 X first, 812 Y first by the draw script), the stratum counts, the control-object coverage and the lexsem overlap.
+- **Prompt construction.** On a fixture of real items:
+  - each condition differs from its base in exactly the task line (diff of message lists);
+  - no-task deletes exactly one line and its preceding newline;
+  - the examples are unchanged;
+  - the article rule holds ("an apple");
+  - the templates equal `rq1.mention_sentence` and lexsem's `use` sentence byte for byte;
+  - in the balanced conditions, the same two assertions appear in the same order, and that order follows the stated hash rule;
+  - the control object is deterministic and never in the room, history, action or examples;
+  - the sample is deterministic and has the stated size.
+- **Scorer.** On small random Llama and Qwen3 models in float32:
+  - the cached routine equals plain forward passes;
+  - the candidates' first tokens differ;
+  - Yes and No are single tokens;
+  - the environment fingerprint is written on every record.
+- **Analysis on planted mock scores.** Item-level scores are generated with game clustering (ICC about 0.2) and item SDs taken from the stored runs: 5.0 nats for Qwen3-8B, 1.6 for Llama-3.1-8B, 0.83 for Qwen3.5-9B. The sample has the stated size. Required behaviour:
+  - a planted assertion share of 1 and role share of 0 reads "full" and "about zero" in at least 95% of datasets;
+  - a planted role share of 0.5 reads "partial" and never "about zero";
+  - a planted role share of −0.5 reads "reversed";
+  - a planted reference effect of 0 triggers the reference rule;
+  - planted readouts that differ in zone read "readout-dependent";
+  - a planted same-sign neutral split reads "same direction".
+
+  The rate of each reading under each planted truth is recorded in the frozen note. The test also reports, for each primary estimand of each model (the balanced role residual for all models; the carrier-controlled assertion and listed-word shares for Qwen3.5-9B and Ministral-3-8B) and each readout, the expected 98.33% half-width of its game-clustered interval at the sample size of 1,594 items (and at 4,666 for the all-items tier), under the planted truths of 0 and 0.5 and the stored item SDs. These expected half-widths are written into the frozen note, because no stored data bear on the precision of the new primaries.
+- **Gates.** Each gate must produce "not assessable" for exactly its stated scope, and never a reading, under an injected failure:
+  - a missing item;
+  - mixed fingerprints within a model, in a required field (section 4); a difference only in the CUDA driver version or the host name must not trigger the gate;
+  - a model whose core conditions stop incomplete at the budget cap (section 7), and a model whose bracket conditions alone are incomplete;
+  - a bridge endpoint outside its tolerance;
+  - a per-item fault screen above 1%;
+  - a yes/no mass collapse under one condition;
+  - a yes/no competence failure;
+  - a two-candidate AUC below 0.70.
+- **Deliberate bugs.** Tests must catch each of these: swapped condition labels, a dropped game, a mis-signed contrast, and a balanced pair whose assertion order differs between its two sides.
+- **Recompute.** An independent recompute script reproduces every primary estimate from the per-item file to floating-point precision.
+
+---
+
+## 12. Parameters fixed before the freeze
+
+None of these values may depend on any score of this study.
+
+1. **Fixed after the freeze, in addendum A1, before any smoke or score (section 7):** the GPU budget B in GPU-hours, covering the smoke of every candidate model, loading, the full run, one possible G2 rescore and the overrun allowance; and M4, whether Ministral-3-8B is included, which fixes the tier ladder. Both are decisions outside this design, not yet made. A later change of either is a logged deviation recorded under its own tag before any contrast is computed.
+2. **Fixed in the frozen note:** whether a shared-prefix cached routine is offered for G5, or plain passes only.
+3. **Fixed in the frozen note:** confirmation of the ±0.25 zone width (the project's established width) and of the 98.33% decision level for every model.
+
+Addenda after the freeze, each under its own annotated tag: A1 (B and M4, before any smoke), A2 (the smoke record and the tier chosen, before the full run is queued; section 7), and any logged deviation.
+
+Removed from revision 1, and candidates for a separate design: the non-goal description pair with its recognition gate, the paraphrase readout, and a plain-text Qwen3-8B arm.

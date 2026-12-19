@@ -1,0 +1,23 @@
+{
+ "study": "NGC4666",
+ "population_source": "run rq1_score per-item files (ids and game ids only)",
+ "population_items": 4666,
+ "population_games": 125,
+ "sample_rule": "per game: sort by sha256_hex('NGC4666|' + transition_id), keep first ceil(n_g/3)",
+ "order_rule": "X first iff sha256('NGC4666-order|' + transition_id).digest()[0] is even",
+ "sample_items": 1594,
+ "sample_games": 125,
+ "sample_x_first": 782,
+ "sample_y_first": 812,
+ "items_txt_sha256": "92cb496d12f3aee6c61938261d322200ea5413455e0e0e3cf3d989525e20c1e9",
+ "input_sha256": {
+  "shard_00_of_08/scoring.jsonl": "e29cf4315185da05222839f6a3bdf3312a8c46d0445aed1553817dfb0beb1a33",
+  "shard_01_of_08/scoring.jsonl": "72e4851fb23a53c2d8822a321467d27290d3e40767fa3c4520554fbac9ada363",
+  "shard_02_of_08/scoring.jsonl": "ea5e3b33b5b274b57dc4d0f96e0f6f0226bd8bcc78f24cadaf84cae592c04ba2",
+  "shard_03_of_08/scoring.jsonl": "129d3ef46ea4411763c52dfecccd3d9319d28f8943dd3801a54669e6830d7408",
+  "shard_04_of_08/scoring.jsonl": "733b5e06415d84aee3986eaf97a4f5fb966a11ae03e053e884ef6d06d4b94f1b",
+  "shard_05_of_08/scoring.jsonl": "1646e72c32a6c18da922cae1c2458d922a8a210628cc43aee2cd1df60ab57169",
+  "shard_06_of_08/scoring.jsonl": "a65e41c9902302aae35d057f4dde4c995ed7eaccb0253097c4a4c0c6fe198fd3",
+  "shard_07_of_08/scoring.jsonl": "6c058d534459ec0ae92c80c88f09ae653d5ec3ae157c3781381e0a2d2ada2d53"
+ }
+}

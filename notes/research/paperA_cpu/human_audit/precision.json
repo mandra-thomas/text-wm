@@ -1,0 +1,877 @@
+{
+ "note": "Simulation with a public seed; it draws its own K sample (480 units at scale 1.0) where the real secret-seed draw has 474. The automatic gaps of Qwen3-8B and Gemma-4-31B on the 548 failures (R548_failure) were first computed here, on 19 Dec 2026, during the sample-size work; the parser is not certified for those models on those items, so those entries are post hoc and exploratory.",
+ "scenarios": {
+  "no_disagreement": {
+   "flip_rate_noncanonical": 0.0,
+   "verbatim_rows": "definitional (never flipped)"
+  },
+  "nc10": {
+   "flip_rate_noncanonical": 0.1,
+   "verbatim_rows": "definitional (never flipped)"
+  },
+  "nc25": {
+   "flip_rate_noncanonical": 0.25,
+   "verbatim_rows": "definitional (never flipped)"
+  }
+ },
+ "allocations": {
+  "scale_0.5": {
+   "K_ALLOC": {
+    "R548_failure|NV": 18,
+    "R548_failure|V": 12,
+    "R548_success|NV": 4,
+    "R548_success|V": 4,
+    "ORIG_failure|V": 20
+   },
+   "units": 386,
+   "units_noncanonical": 187,
+   "shown_with_duplicates": 425,
+   "results": {
+    "no_disagreement": {
+     "qwen3.5-9b|R548_failure": {
+      "parser_gap": 0.312,
+      "hw_parser_gap": 0.0489,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0489,
+      "hw_direct": 0.1436,
+      "n_audited_items": 81,
+      "n_items": 548,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.5-9b|ORIG_failure": {
+      "parser_gap": 0.32,
+      "hw_parser_gap": 0.0802,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0802,
+      "hw_direct": 0.1427,
+      "n_audited_items": 52,
+      "n_items": 200,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3-8b|R548_failure": {
+      "parser_gap": 0.1095,
+      "hw_parser_gap": 0.0361,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0361,
+      "hw_direct": 0.1532,
+      "n_audited_items": 93,
+      "n_items": 548,
+      "parser_certified": false,
+      "reading_status": "post hoc, exploratory: parser not certified for this model; the automatic contrast was first computed on 19 Dec 2026 during the sample-size work, after the study's analysis"
+     },
+     "qwen3-8b|ORIG_failure": {
+      "parser_gap": 0.055,
+      "hw_parser_gap": 0.0432,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0432,
+      "hw_direct": 0.0259,
+      "n_audited_items": 43,
+      "n_items": 200,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.8-27b|R548_failure": {
+      "parser_gap": 0.0146,
+      "hw_parser_gap": 0.0206,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0206,
+      "hw_direct": 0.0958,
+      "n_audited_items": 45,
+      "n_items": 548,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.8-27b|ORIG_failure": {
+      "parser_gap": -0.0267,
+      "hw_parser_gap": 0.0346,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0346,
+      "hw_direct": 0.1454,
+      "n_audited_items": 22,
+      "n_items": 150,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "gemma4-31b-it|R548_failure": {
+      "parser_gap": 0.0128,
+      "hw_parser_gap": 0.0115,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0115,
+      "hw_direct": 0.073,
+      "n_audited_items": 34,
+      "n_items": 548,
+      "parser_certified": false,
+      "reading_status": "post hoc, exploratory: parser not certified for this model; the automatic contrast was first computed on 19 Dec 2026 during the sample-size work, after the study's analysis"
+     },
+     "gemma4-31b-it|ORIG_failure": {
+      "parser_gap": 0.0,
+      "hw_parser_gap": 0.0,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0,
+      "hw_direct": 0.0,
+      "n_audited_items": 20,
+      "n_items": 150,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     }
+    },
+    "nc10": {
+     "qwen3.5-9b|R548_failure": {
+      "parser_gap": 0.312,
+      "hw_parser_gap": 0.0489,
+      "hw_B": 0.0063,
+      "hw_human_gap": 0.0489,
+      "hw_direct": 0.143,
+      "n_audited_items": 81,
+      "n_items": 548,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.5-9b|ORIG_failure": {
+      "parser_gap": 0.32,
+      "hw_parser_gap": 0.0802,
+      "hw_B": 0.008,
+      "hw_human_gap": 0.0805,
+      "hw_direct": 0.1427,
+      "n_audited_items": 52,
+      "n_items": 200,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3-8b|R548_failure": {
+      "parser_gap": 0.1095,
+      "hw_parser_gap": 0.0361,
+      "hw_B": 0.0082,
+      "hw_human_gap": 0.0363,
+      "hw_direct": 0.1533,
+      "n_audited_items": 93,
+      "n_items": 548,
+      "parser_certified": false,
+      "reading_status": "post hoc, exploratory: parser not certified for this model; the automatic contrast was first computed on 19 Dec 2026 during the sample-size work, after the study's analysis"
+     },
+     "qwen3-8b|ORIG_failure": {
+      "parser_gap": 0.055,
+      "hw_parser_gap": 0.0432,
+      "hw_B": 0.02,
+      "hw_human_gap": 0.0464,
+      "hw_direct": 0.0323,
+      "n_audited_items": 43,
+      "n_items": 200,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.8-27b|R548_failure": {
+      "parser_gap": 0.0146,
+      "hw_parser_gap": 0.0206,
+      "hw_B": 0.0029,
+      "hw_human_gap": 0.0203,
+      "hw_direct": 0.0957,
+      "n_audited_items": 45,
+      "n_items": 548,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.8-27b|ORIG_failure": {
+      "parser_gap": -0.0267,
+      "hw_parser_gap": 0.0346,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0346,
+      "hw_direct": 0.1454,
+      "n_audited_items": 22,
+      "n_items": 150,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "gemma4-31b-it|R548_failure": {
+      "parser_gap": 0.0128,
+      "hw_parser_gap": 0.0115,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0115,
+      "hw_direct": 0.073,
+      "n_audited_items": 34,
+      "n_items": 548,
+      "parser_certified": false,
+      "reading_status": "post hoc, exploratory: parser not certified for this model; the automatic contrast was first computed on 19 Dec 2026 during the sample-size work, after the study's analysis"
+     },
+     "gemma4-31b-it|ORIG_failure": {
+      "parser_gap": 0.0,
+      "hw_parser_gap": 0.0,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0,
+      "hw_direct": 0.0,
+      "n_audited_items": 20,
+      "n_items": 150,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     }
+    },
+    "nc25": {
+     "qwen3.5-9b|R548_failure": {
+      "parser_gap": 0.312,
+      "hw_parser_gap": 0.0489,
+      "hw_B": 0.0095,
+      "hw_human_gap": 0.047,
+      "hw_direct": 0.1427,
+      "n_audited_items": 81,
+      "n_items": 548,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.5-9b|ORIG_failure": {
+      "parser_gap": 0.32,
+      "hw_parser_gap": 0.0802,
+      "hw_B": 0.0167,
+      "hw_human_gap": 0.077,
+      "hw_direct": 0.1359,
+      "n_audited_items": 52,
+      "n_items": 200,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3-8b|R548_failure": {
+      "parser_gap": 0.1095,
+      "hw_parser_gap": 0.0361,
+      "hw_B": 0.014,
+      "hw_human_gap": 0.0348,
+      "hw_direct": 0.1536,
+      "n_audited_items": 93,
+      "n_items": 548,
+      "parser_certified": false,
+      "reading_status": "post hoc, exploratory: parser not certified for this model; the automatic contrast was first computed on 19 Dec 2026 during the sample-size work, after the study's analysis"
+     },
+     "qwen3-8b|ORIG_failure": {
+      "parser_gap": 0.055,
+      "hw_parser_gap": 0.0432,
+      "hw_B": 0.0299,
+      "hw_human_gap": 0.0459,
+      "hw_direct": 0.0284,
+      "n_audited_items": 43,
+      "n_items": 200,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.8-27b|R548_failure": {
+      "parser_gap": 0.0146,
+      "hw_parser_gap": 0.0206,
+      "hw_B": 0.0065,
+      "hw_human_gap": 0.0205,
+      "hw_direct": 0.0955,
+      "n_audited_items": 45,
+      "n_items": 548,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.8-27b|ORIG_failure": {
+      "parser_gap": -0.0267,
+      "hw_parser_gap": 0.0346,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0346,
+      "hw_direct": 0.1454,
+      "n_audited_items": 22,
+      "n_items": 150,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "gemma4-31b-it|R548_failure": {
+      "parser_gap": 0.0128,
+      "hw_parser_gap": 0.0115,
+      "hw_B": 0.0028,
+      "hw_human_gap": 0.0117,
+      "hw_direct": 0.0755,
+      "n_audited_items": 34,
+      "n_items": 548,
+      "parser_certified": false,
+      "reading_status": "post hoc, exploratory: parser not certified for this model; the automatic contrast was first computed on 19 Dec 2026 during the sample-size work, after the study's analysis"
+     },
+     "gemma4-31b-it|ORIG_failure": {
+      "parser_gap": 0.0,
+      "hw_parser_gap": 0.0,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0,
+      "hw_direct": 0.0,
+      "n_audited_items": 20,
+      "n_items": 150,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     }
+    }
+   },
+   "kappa_halfwidth_all_units": 0.0386,
+   "kappa_halfwidth_noncanonical_units": 0.0853
+  },
+  "scale_1.0": {
+   "K_ALLOC": {
+    "R548_failure|NV": 36,
+    "R548_failure|V": 24,
+    "R548_success|NV": 8,
+    "R548_success|V": 8,
+    "ORIG_failure|V": 40
+   },
+   "units": 480,
+   "units_noncanonical": 187,
+   "shown_with_duplicates": 528,
+   "results": {
+    "no_disagreement": {
+     "qwen3.5-9b|R548_failure": {
+      "parser_gap": 0.312,
+      "hw_parser_gap": 0.0489,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0489,
+      "hw_direct": 0.1244,
+      "n_audited_items": 111,
+      "n_items": 548,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.5-9b|ORIG_failure": {
+      "parser_gap": 0.32,
+      "hw_parser_gap": 0.0802,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0802,
+      "hw_direct": 0.1319,
+      "n_audited_items": 72,
+      "n_items": 200,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3-8b|R548_failure": {
+      "parser_gap": 0.1095,
+      "hw_parser_gap": 0.0361,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0361,
+      "hw_direct": 0.0923,
+      "n_audited_items": 123,
+      "n_items": 548,
+      "parser_certified": false,
+      "reading_status": "post hoc, exploratory: parser not certified for this model; the automatic contrast was first computed on 19 Dec 2026 during the sample-size work, after the study's analysis"
+     },
+     "qwen3-8b|ORIG_failure": {
+      "parser_gap": 0.055,
+      "hw_parser_gap": 0.0432,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0432,
+      "hw_direct": 0.0651,
+      "n_audited_items": 63,
+      "n_items": 200,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.8-27b|R548_failure": {
+      "parser_gap": 0.0146,
+      "hw_parser_gap": 0.0206,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0206,
+      "hw_direct": 0.0484,
+      "n_audited_items": 75,
+      "n_items": 548,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.8-27b|ORIG_failure": {
+      "parser_gap": -0.0267,
+      "hw_parser_gap": 0.0346,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0346,
+      "hw_direct": 0.0719,
+      "n_audited_items": 42,
+      "n_items": 150,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "gemma4-31b-it|R548_failure": {
+      "parser_gap": 0.0128,
+      "hw_parser_gap": 0.0115,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0115,
+      "hw_direct": 0.038,
+      "n_audited_items": 64,
+      "n_items": 548,
+      "parser_certified": false,
+      "reading_status": "post hoc, exploratory: parser not certified for this model; the automatic contrast was first computed on 19 Dec 2026 during the sample-size work, after the study's analysis"
+     },
+     "gemma4-31b-it|ORIG_failure": {
+      "parser_gap": 0.0,
+      "hw_parser_gap": 0.0,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0,
+      "hw_direct": 0.0,
+      "n_audited_items": 40,
+      "n_items": 150,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     }
+    },
+    "nc10": {
+     "qwen3.5-9b|R548_failure": {
+      "parser_gap": 0.312,
+      "hw_parser_gap": 0.0489,
+      "hw_B": 0.0063,
+      "hw_human_gap": 0.049,
+      "hw_direct": 0.1226,
+      "n_audited_items": 111,
+      "n_items": 548,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.5-9b|ORIG_failure": {
+      "parser_gap": 0.32,
+      "hw_parser_gap": 0.0802,
+      "hw_B": 0.0083,
+      "hw_human_gap": 0.0807,
+      "hw_direct": 0.1316,
+      "n_audited_items": 72,
+      "n_items": 200,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3-8b|R548_failure": {
+      "parser_gap": 0.1095,
+      "hw_parser_gap": 0.0361,
+      "hw_B": 0.0058,
+      "hw_human_gap": 0.0356,
+      "hw_direct": 0.0929,
+      "n_audited_items": 123,
+      "n_items": 548,
+      "parser_certified": false,
+      "reading_status": "post hoc, exploratory: parser not certified for this model; the automatic contrast was first computed on 19 Dec 2026 during the sample-size work, after the study's analysis"
+     },
+     "qwen3-8b|ORIG_failure": {
+      "parser_gap": 0.055,
+      "hw_parser_gap": 0.0432,
+      "hw_B": 0.0205,
+      "hw_human_gap": 0.0447,
+      "hw_direct": 0.0684,
+      "n_audited_items": 63,
+      "n_items": 200,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.8-27b|R548_failure": {
+      "parser_gap": 0.0146,
+      "hw_parser_gap": 0.0206,
+      "hw_B": 0.0063,
+      "hw_human_gap": 0.0203,
+      "hw_direct": 0.0488,
+      "n_audited_items": 75,
+      "n_items": 548,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.8-27b|ORIG_failure": {
+      "parser_gap": -0.0267,
+      "hw_parser_gap": 0.0346,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0346,
+      "hw_direct": 0.0719,
+      "n_audited_items": 42,
+      "n_items": 150,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "gemma4-31b-it|R548_failure": {
+      "parser_gap": 0.0128,
+      "hw_parser_gap": 0.0115,
+      "hw_B": 0.0028,
+      "hw_human_gap": 0.0117,
+      "hw_direct": 0.0395,
+      "n_audited_items": 64,
+      "n_items": 548,
+      "parser_certified": false,
+      "reading_status": "post hoc, exploratory: parser not certified for this model; the automatic contrast was first computed on 19 Dec 2026 during the sample-size work, after the study's analysis"
+     },
+     "gemma4-31b-it|ORIG_failure": {
+      "parser_gap": 0.0,
+      "hw_parser_gap": 0.0,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0,
+      "hw_direct": 0.0,
+      "n_audited_items": 40,
+      "n_items": 150,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     }
+    },
+    "nc25": {
+     "qwen3.5-9b|R548_failure": {
+      "parser_gap": 0.312,
+      "hw_parser_gap": 0.0489,
+      "hw_B": 0.0081,
+      "hw_human_gap": 0.0474,
+      "hw_direct": 0.125,
+      "n_audited_items": 111,
+      "n_items": 548,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.5-9b|ORIG_failure": {
+      "parser_gap": 0.32,
+      "hw_parser_gap": 0.0802,
+      "hw_B": 0.0248,
+      "hw_human_gap": 0.0791,
+      "hw_direct": 0.1291,
+      "n_audited_items": 72,
+      "n_items": 200,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3-8b|R548_failure": {
+      "parser_gap": 0.1095,
+      "hw_parser_gap": 0.0361,
+      "hw_B": 0.016,
+      "hw_human_gap": 0.0353,
+      "hw_direct": 0.0933,
+      "n_audited_items": 123,
+      "n_items": 548,
+      "parser_certified": false,
+      "reading_status": "post hoc, exploratory: parser not certified for this model; the automatic contrast was first computed on 19 Dec 2026 during the sample-size work, after the study's analysis"
+     },
+     "qwen3-8b|ORIG_failure": {
+      "parser_gap": 0.055,
+      "hw_parser_gap": 0.0432,
+      "hw_B": 0.0274,
+      "hw_human_gap": 0.0427,
+      "hw_direct": 0.0673,
+      "n_audited_items": 63,
+      "n_items": 200,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.8-27b|R548_failure": {
+      "parser_gap": 0.0146,
+      "hw_parser_gap": 0.0206,
+      "hw_B": 0.0063,
+      "hw_human_gap": 0.0203,
+      "hw_direct": 0.0488,
+      "n_audited_items": 75,
+      "n_items": 548,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.8-27b|ORIG_failure": {
+      "parser_gap": -0.0267,
+      "hw_parser_gap": 0.0346,
+      "hw_B": 0.0109,
+      "hw_human_gap": 0.0386,
+      "hw_direct": 0.0727,
+      "n_audited_items": 42,
+      "n_items": 150,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "gemma4-31b-it|R548_failure": {
+      "parser_gap": 0.0128,
+      "hw_parser_gap": 0.0115,
+      "hw_B": 0.0028,
+      "hw_human_gap": 0.0117,
+      "hw_direct": 0.0395,
+      "n_audited_items": 64,
+      "n_items": 548,
+      "parser_certified": false,
+      "reading_status": "post hoc, exploratory: parser not certified for this model; the automatic contrast was first computed on 19 Dec 2026 during the sample-size work, after the study's analysis"
+     },
+     "gemma4-31b-it|ORIG_failure": {
+      "parser_gap": 0.0,
+      "hw_parser_gap": 0.0,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0,
+      "hw_direct": 0.0,
+      "n_audited_items": 40,
+      "n_items": 150,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     }
+    }
+   },
+   "kappa_halfwidth_all_units": 0.0352,
+   "kappa_halfwidth_noncanonical_units": 0.0899
+  },
+  "scale_2.0": {
+   "K_ALLOC": {
+    "R548_failure|NV": 72,
+    "R548_failure|V": 48,
+    "R548_success|NV": 16,
+    "R548_success|V": 16,
+    "ORIG_failure|V": 80
+   },
+   "units": 658,
+   "units_noncanonical": 187,
+   "shown_with_duplicates": 724,
+   "results": {
+    "no_disagreement": {
+     "qwen3.5-9b|R548_failure": {
+      "parser_gap": 0.312,
+      "hw_parser_gap": 0.0489,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0489,
+      "hw_direct": 0.0968,
+      "n_audited_items": 171,
+      "n_items": 548,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.5-9b|ORIG_failure": {
+      "parser_gap": 0.32,
+      "hw_parser_gap": 0.0802,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0802,
+      "hw_direct": 0.0954,
+      "n_audited_items": 112,
+      "n_items": 200,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3-8b|R548_failure": {
+      "parser_gap": 0.1095,
+      "hw_parser_gap": 0.0361,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0361,
+      "hw_direct": 0.0661,
+      "n_audited_items": 183,
+      "n_items": 548,
+      "parser_certified": false,
+      "reading_status": "post hoc, exploratory: parser not certified for this model; the automatic contrast was first computed on 19 Dec 2026 during the sample-size work, after the study's analysis"
+     },
+     "qwen3-8b|ORIG_failure": {
+      "parser_gap": 0.055,
+      "hw_parser_gap": 0.0432,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0432,
+      "hw_direct": 0.05,
+      "n_audited_items": 103,
+      "n_items": 200,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.8-27b|R548_failure": {
+      "parser_gap": 0.0146,
+      "hw_parser_gap": 0.0206,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0206,
+      "hw_direct": 0.0383,
+      "n_audited_items": 135,
+      "n_items": 548,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.8-27b|ORIG_failure": {
+      "parser_gap": -0.0267,
+      "hw_parser_gap": 0.0346,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0346,
+      "hw_direct": 0.0557,
+      "n_audited_items": 82,
+      "n_items": 150,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "gemma4-31b-it|R548_failure": {
+      "parser_gap": 0.0128,
+      "hw_parser_gap": 0.0115,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0115,
+      "hw_direct": 0.03,
+      "n_audited_items": 124,
+      "n_items": 548,
+      "parser_certified": false,
+      "reading_status": "post hoc, exploratory: parser not certified for this model; the automatic contrast was first computed on 19 Dec 2026 during the sample-size work, after the study's analysis"
+     },
+     "gemma4-31b-it|ORIG_failure": {
+      "parser_gap": 0.0,
+      "hw_parser_gap": 0.0,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0,
+      "hw_direct": 0.0,
+      "n_audited_items": 80,
+      "n_items": 150,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     }
+    },
+    "nc10": {
+     "qwen3.5-9b|R548_failure": {
+      "parser_gap": 0.312,
+      "hw_parser_gap": 0.0489,
+      "hw_B": 0.0028,
+      "hw_human_gap": 0.0499,
+      "hw_direct": 0.0974,
+      "n_audited_items": 171,
+      "n_items": 548,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.5-9b|ORIG_failure": {
+      "parser_gap": 0.32,
+      "hw_parser_gap": 0.0802,
+      "hw_B": 0.0134,
+      "hw_human_gap": 0.0795,
+      "hw_direct": 0.0947,
+      "n_audited_items": 112,
+      "n_items": 200,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3-8b|R548_failure": {
+      "parser_gap": 0.1095,
+      "hw_parser_gap": 0.0361,
+      "hw_B": 0.0074,
+      "hw_human_gap": 0.0364,
+      "hw_direct": 0.0675,
+      "n_audited_items": 183,
+      "n_items": 548,
+      "parser_certified": false,
+      "reading_status": "post hoc, exploratory: parser not certified for this model; the automatic contrast was first computed on 19 Dec 2026 during the sample-size work, after the study's analysis"
+     },
+     "qwen3-8b|ORIG_failure": {
+      "parser_gap": 0.055,
+      "hw_parser_gap": 0.0432,
+      "hw_B": 0.015,
+      "hw_human_gap": 0.0435,
+      "hw_direct": 0.05,
+      "n_audited_items": 103,
+      "n_items": 200,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.8-27b|R548_failure": {
+      "parser_gap": 0.0146,
+      "hw_parser_gap": 0.0206,
+      "hw_B": 0.0068,
+      "hw_human_gap": 0.0212,
+      "hw_direct": 0.0387,
+      "n_audited_items": 135,
+      "n_items": 548,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.8-27b|ORIG_failure": {
+      "parser_gap": -0.0267,
+      "hw_parser_gap": 0.0346,
+      "hw_B": 0.0104,
+      "hw_human_gap": 0.0341,
+      "hw_direct": 0.0543,
+      "n_audited_items": 82,
+      "n_items": 150,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "gemma4-31b-it|R548_failure": {
+      "parser_gap": 0.0128,
+      "hw_parser_gap": 0.0115,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0115,
+      "hw_direct": 0.03,
+      "n_audited_items": 124,
+      "n_items": 548,
+      "parser_certified": false,
+      "reading_status": "post hoc, exploratory: parser not certified for this model; the automatic contrast was first computed on 19 Dec 2026 during the sample-size work, after the study's analysis"
+     },
+     "gemma4-31b-it|ORIG_failure": {
+      "parser_gap": 0.0,
+      "hw_parser_gap": 0.0,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0,
+      "hw_direct": 0.0,
+      "n_audited_items": 80,
+      "n_items": 150,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     }
+    },
+    "nc25": {
+     "qwen3.5-9b|R548_failure": {
+      "parser_gap": 0.312,
+      "hw_parser_gap": 0.0489,
+      "hw_B": 0.0087,
+      "hw_human_gap": 0.0483,
+      "hw_direct": 0.0944,
+      "n_audited_items": 171,
+      "n_items": 548,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.5-9b|ORIG_failure": {
+      "parser_gap": 0.32,
+      "hw_parser_gap": 0.0802,
+      "hw_B": 0.0173,
+      "hw_human_gap": 0.0776,
+      "hw_direct": 0.0951,
+      "n_audited_items": 112,
+      "n_items": 200,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3-8b|R548_failure": {
+      "parser_gap": 0.1095,
+      "hw_parser_gap": 0.0361,
+      "hw_B": 0.0146,
+      "hw_human_gap": 0.0395,
+      "hw_direct": 0.0693,
+      "n_audited_items": 183,
+      "n_items": 548,
+      "parser_certified": false,
+      "reading_status": "post hoc, exploratory: parser not certified for this model; the automatic contrast was first computed on 19 Dec 2026 during the sample-size work, after the study's analysis"
+     },
+     "qwen3-8b|ORIG_failure": {
+      "parser_gap": 0.055,
+      "hw_parser_gap": 0.0432,
+      "hw_B": 0.0214,
+      "hw_human_gap": 0.0473,
+      "hw_direct": 0.0521,
+      "n_audited_items": 103,
+      "n_items": 200,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.8-27b|R548_failure": {
+      "parser_gap": 0.0146,
+      "hw_parser_gap": 0.0206,
+      "hw_B": 0.0081,
+      "hw_human_gap": 0.0213,
+      "hw_direct": 0.0383,
+      "n_audited_items": 135,
+      "n_items": 548,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "qwen3.8-27b|ORIG_failure": {
+      "parser_gap": -0.0267,
+      "hw_parser_gap": 0.0346,
+      "hw_B": 0.0104,
+      "hw_human_gap": 0.0341,
+      "hw_direct": 0.0543,
+      "n_audited_items": 82,
+      "n_items": 150,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     },
+     "gemma4-31b-it|R548_failure": {
+      "parser_gap": 0.0128,
+      "hw_parser_gap": 0.0115,
+      "hw_B": 0.0028,
+      "hw_human_gap": 0.0117,
+      "hw_direct": 0.0301,
+      "n_audited_items": 124,
+      "n_items": 548,
+      "parser_certified": false,
+      "reading_status": "post hoc, exploratory: parser not certified for this model; the automatic contrast was first computed on 19 Dec 2026 during the sample-size work, after the study's analysis"
+     },
+     "gemma4-31b-it|ORIG_failure": {
+      "parser_gap": 0.0,
+      "hw_parser_gap": 0.0,
+      "hw_B": 0.0,
+      "hw_human_gap": 0.0,
+      "hw_direct": 0.0,
+      "n_audited_items": 80,
+      "n_items": 150,
+      "parser_certified": true,
+      "reading_status": "pre-specified: reading rule fixed before any human label; parser certified for this model"
+     }
+    }
+   },
+   "kappa_halfwidth_all_units": 0.0273,
+   "kappa_halfwidth_noncanonical_units": 0.0836
+  }
+ }
+}
