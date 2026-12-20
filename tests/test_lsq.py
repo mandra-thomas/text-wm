@@ -22,14 +22,6 @@ from wf.research.lsq import parse as P
 HERE = Path(__file__).resolve().parent
 
 
-@pytest.fixture(scope="module", autouse=True)
-def _margin_r_fixed():
-    """MARGIN_R is a design constant, None until the owner decides (review B2); the tests fix one value. The tests of
-    the refusal while it is None set it back to None themselves."""
-    mp = pytest.MonkeyPatch()
-    mp.setattr(PR, "MARGIN_R", "level2_contrast")
-    yield
-    mp.undo()
 FIXTURE = HERE / "fixtures" / "EXP1_parameters_FIXTURE.md"
 TOKDIR = os.environ.get("EXP1_TOKDIR")
 
@@ -286,15 +278,82 @@ def test_t3_reply_set_extension_rule():
          + [("You get the sock from box 3.", it1)] * 4 + [("You take the pen", it2)] * 6)
     f = [("Nothing happens.", it1)] * 90 + [("Box 3 is empty.", it2)] * 10
     o = [("You take the cup from box 3.", it1)] * 40
-    r = P.extend_sets(s + f + o, [Q.S0], [Q.F0])
+    r = P.extend_sets(s + f + o, [Q.S0], [Q.F0], token_gate=_gate_ok)
     assert r["n_class"] == {"success": 106, "failure": 100}
     # shares: out of 30/106, pick up 10/106, grab 6/106, take (no period) 6/106 (not admissible), get 4/106 < 5%
     assert r["success"] == [Q.S0, "You take the {A} out of box 3.", "You pick up the {A}.", "You grab the {A} from box 3."]
     assert r["failure"] == [Q.F0, "Box 3 is empty."]
     # ties broken by byte order, at most three
     t = [(f"You {v} the sock.", it1) for v in ("grab", "get", "pick up", "retrieve") for _ in range(10)]
-    r2 = P.extend_sets(t, [Q.S0], [Q.F0])
+    r2 = P.extend_sets(t, [Q.S0], [Q.F0], token_gate=_gate_ok)
     assert r2["success"] == [Q.S0, "You get the {A}.", "You grab the {A}.", "You pick up the {A}."]
+
+
+def _gate_ok(t, cls):
+    return {"ok": True}
+
+
+def _ranked_success_samples(counts):
+    """Success samples whose templates rank in the order given (counts descending)."""
+    it = {"A": "sock", "B": "cup"}
+    out = []
+    for sent, k in counts:
+        out += [(sent.format(A="sock"), it)] * k
+    return out
+
+
+def test_t3_ineligible_top_candidate_is_replaced_by_the_fourth_in_rank_order():
+    """Owner decision 3 (2026-12-20): both filters BEFORE the cut to three; an ineligible candidate is replaced by the
+    next one in share order. The gate is called lazily, in rank order, never for a candidate below the third admitted."""
+    cands = [("You pick up the {A}.", 40), ("You take the {A} out of box 3.", 30), ("You grab the {A} from box 3.", 20),
+             ("You get the {A} from box 3.", 15), ("You remove the {A} from box 3.", 10)]
+    samples = _ranked_success_samples(cands) + [("Nothing happens.", {"A": "sock", "B": "cup"})] * 10
+    calls = []
+
+    def gate(t, cls):
+        calls.append((t, cls))
+        return {"ok": t != "You pick up the {A}.", "n_problems": int(t == "You pick up the {A}.")}
+    r = P.extend_sets(samples, [Q.S0], [Q.F0], token_gate=gate)
+    assert r["success"] == [Q.S0, "You take the {A} out of box 3.", "You grab the {A} from box 3.",
+                            "You get the {A} from box 3."]                      # the 4th promoted
+    assert calls == [(t, "success") for t, _ in cands[:4]]                       # rank order, 5th never checked
+    st = {row["template"]: row["status"] for row in r["candidates"]["success"]}
+    assert st["You pick up the {A}."] == "ineligible: tokenization gate"
+    assert st["You remove the {A} from box 3."] == "not checked: three already admitted"
+    assert [row["rank"] for row in r["candidates"]["success"]] == [1, 2, 3, 4, 5]
+    assert r["n_added"] == {"success": 3, "failure": 0}
+
+
+def test_t3_period_filter_and_token_filter_both_before_the_cut():
+    cands = [("You take the {A}", 40), ("You pick up the {A}.", 30), ("You grab the {A} from box 3.", 20),
+             ("You get the {A} from box 3.", 15), ("You remove the {A} from box 3.", 12), ("You retrieve the {A}.", 10)]
+    samples = _ranked_success_samples(cands)
+    bad = {"You grab the {A} from box 3."}
+    r = P.extend_sets(samples, [Q.S0], [Q.F0], token_gate=lambda t, c: {"ok": t not in bad})
+    assert r["success"] == [Q.S0, "You pick up the {A}.", "You get the {A} from box 3.",
+                            "You remove the {A} from box 3."]
+    st = {row["template"]: row["status"] for row in r["candidates"]["success"]}
+    assert st["You take the {A}"] == "ineligible: no final period"
+    assert st["You grab the {A} from box 3."] == "ineligible: tokenization gate"
+    assert st["You retrieve the {A}."] == "not checked: three already admitted"
+
+
+def test_t3_too_few_eligible_candidates_add_fewer_strings_and_are_recorded():
+    """4.2 admits "at most three" per class: with fewer eligible candidates fewer (possibly no) strings are added; the
+    core strings stay; the shortfall is recorded; nothing is refused."""
+    cands = [("You pick up the {A}.", 40), ("You grab the {A} from box 3.", 30), ("You take the {A}", 20)]
+    samples = _ranked_success_samples(cands) + [("Nothing happens.", {"A": "sock", "B": "cup"})] * 10
+    r = P.extend_sets(samples, [Q.S0], [Q.F0], token_gate=lambda t, c: {"ok": t == "You pick up the {A}."})
+    assert r["success"] == [Q.S0, "You pick up the {A}."] and r["failure"] == [Q.F0]
+    assert r["n_added"] == {"success": 1, "failure": 0}
+    assert r["n_eligible_needed_not_found"] == {"success": 2, "failure": 3}
+    r0 = P.extend_sets(samples, [Q.S0], [Q.F0], token_gate=lambda t, c: {"ok": False})
+    assert r0["success"] == [Q.S0] and r0["n_added"]["success"] == 0
+    # the core string itself as a candidate is skipped and never gated
+    core_only = [("You take the sock from box 3.", {"A": "sock", "B": "cup"})] * 10
+    seen = []
+    r1 = P.extend_sets(core_only, [Q.S0], [Q.F0], token_gate=lambda t, c: seen.append(t) or {"ok": True})
+    assert r1["success"] == [Q.S0] and seen == [] and r1["candidates"]["success"][0]["core"] is True
 
 
 # ============================================================================ test 9: generation configuration
@@ -997,15 +1056,17 @@ def test_t6_decision_function_every_combination():
         assert d["category"] == "F" and "RG2_precision" in d["reason"]
 
 
-def test_t6_one_normalizer_not_determined_and_disagree_lead_to_the_same_category():
-    """Holds wherever the determined version reads kept or partly kept (rule 4(b) then excludes the C route in both).
-    Not tested where the determined version reads about 0: with a reply reading "vanishes", (about 0, kept) is E by
-    rule 6 but (about 0, not determined) is a C-candidate (reported as an open point in the implementation report)."""
+def test_t6_one_normalizer_not_determined_against_disagree_as_7_2_states():
+    """Section 7.2 as corrected on 2026-12-20 (owner decision 2; 9.2 unchanged): "one normalizer not determined" and
+    "disagree" lead to the same category in 9.2 except in one case: the reply reading is "vanishes" and the determined
+    version reads "about 0". Then "disagree" (other version kept or partly kept) fails rule 4(b) and ends in E (rule 6),
+    while "one normalizer not determined" is a C-candidate: C if CS (where required) and the period-free condition
+    hold, otherwise E with that reason. Checked over every pair of determined readings, both orders, every reply
+    reading, CS value and period-free reading."""
+    n_same = n_exc = 0
     for x, y in itertools.permutations(("kept", "partly kept", "about 0"), 2):
-        if x == "about 0":
-            continue
         for rr, cs, pr in itertools.product(("shifts", "vanishes", "not determined"), (None, True, False),
-                                            ("shifts", "vanishes")):
+                                            ("shifts", "vanishes", "not determined")):
             kw = dict(assessable=True, failed_gate=None, yn_status="shifts", yn_sign=1, reply_reading=rr,
                       reply_estimate=0.5, cs=cs, pf_reading=pr, pf_sign=1, pf_ret_d="about 0", pf_ret_n="about 0",
                       takeb_estimate=0.0, takeb_hi95=0.1)
@@ -1013,9 +1074,29 @@ def test_t6_one_normalizer_not_determined_and_disagree_lead_to_the_same_category
                 dis = A.decide(ret_d=pair[0], ret_n=pair[1], **kw)
                 nd = A.decide(ret_d=x if pair[0] == x else "not determined",
                               ret_n=x if pair[1] == x else "not determined", **kw)
-                assert dis["category"] == nd["category"], (pair, rr, cs, pr)
+                assert A.combined(*pair)["reading"] == "disagree"
+                if rr == "vanishes" and x == "about 0":
+                    n_exc += 1
+                    assert dis["category"] == "E" and dis["rule"] == "9.2(6)", (pair, cs, pr)
+                    c_ok = cs is not False and pr != "shifts"
+                    assert nd["category"] == ("C" if c_ok else "E") and nd["rule"] == "9.2(4)", (pair, cs, pr)
+                else:
+                    n_same += 1
+                    assert dis["category"] == nd["category"], (pair, rr, cs, pr)
+    assert n_exc == 2 * 2 * 3 * 3 and n_same == 6 * 2 * 3 * 3 * 3 - n_exc
     assert A.combined("kept", "not determined")["reason"] == "one normalizer not determined"
     assert A.combined("kept", "about 0")["reading"] == "disagree"
+
+
+def test_margin_r_is_fixed_in_the_shipped_code_at_level2_contrast():
+    """Owner decision 1 (2026-12-20): MARGIN_R = level2_contrast for both readouts, read from the source file itself
+    (not a monkeypatched value), and accepted by margin_r()."""
+    import ast
+    tree = ast.parse(Path(PR.__file__).read_text())
+    vals = [n.value.value for n in ast.walk(tree) if isinstance(n, ast.AnnAssign)
+            and getattr(n.target, "id", None) == "MARGIN_R"]
+    assert vals == ["level2_contrast"]
+    assert PR.MARGIN_R == "level2_contrast" and PR.margin_r() == "level2_contrast"
 
 
 def test_t6_holm_readings_and_ratio_readings_known_answers():
@@ -1210,10 +1291,10 @@ def test_m9_rg7a_is_the_t_upper_bound_only(default_run):
 
 
 def test_b2_margin_r_is_not_an_addendum_parameter_and_refuses_while_open(monkeypatch, tmp_path):
+    params = _params(monkeypatch)        # sets WF_LSQ_TEST first, so the test does not depend on test order
     base = _fixture_text()
     with pytest.raises(SystemExit, match="MARGIN_R"):
         PR.parse_text(base + "- `MARGIN_R`: `level2_contrast`\n")
-    params = _params(monkeypatch)
     out = tmp_path / "r" / "qwen3-8b"
     _run(M.MockBackend(), out, params, ("smoke",))
     monkeypatch.setattr(PR, "MARGIN_R", None)
@@ -1263,23 +1344,30 @@ def test_b1_refused_markers_status_and_analysis(monkeypatch, tmp_path, default_r
         assert fam["category"] == "F" and "refused: tokenization" in fam["reason"] and "budget" not in fam["reason"]
 
 
-def test_m7_candidate_template_failing_the_token_gate_is_dropped(monkeypatch, tmp_path, default_run):
-    """The mock samples only the core strings, so one admitted candidate is planted in the extension result."""
+def test_m7_candidate_failing_the_token_gate_is_replaced_in_rank_order(monkeypatch, tmp_path):
+    """Through the scorer (owner decision 3): the mock samples only the core strings, so four ranked success templates
+    are planted among the practice samples; the top-ranked one fails the backend's tokenization gate and the fourth is
+    admitted in its place; the gates file records the drop, the gate calls and the ranks."""
     params = _params(monkeypatch)
     bad = "You pick up the {A}."
+    ranked = [bad, "You take the {A} out of box 3.", "You grab the {A} from box 3.", "You get the {A} from box 3."]
     real = P.extend_sets
 
-    def planted(samples, core_s, core_f):
-        r = real(samples, core_s, core_f)
-        return {**r, "success": r["success"] + [bad]}
+    def planted(samples, core_s, core_f, **kw):
+        it = samples[0][1]
+        extra = [(t.format(A=it["A"]), it) for t, k in zip(ranked, (400, 300, 250, 200)) for _ in range(k)]
+        return real(samples + extra, core_s, core_f, **kw)
     monkeypatch.setattr(P, "extend_sets", planted)
     out = tmp_path / "c" / "qwen3-8b"
     be = M.MockBackend(M.Truth(token_fail_templates=(bad,)))
     _run(be, out, params, ("smoke", "practice"))
     got = json.loads((out / "gates" / "qwen3-8b.json").read_text())["reply"]["F1"]["sets"]
-    assert bad not in got["success"] and [d["template"] for d in got["dropped_tokenization"]] == [bad]
+    assert got["success"] == [Q.S0] + ranked[1:]
+    assert [d["template"] for d in got["dropped_tokenization"]] == [bad]
+    assert [r["template"] for r in got["candidates"]["success"] if not r["core"]][:4] == ranked   # bad ranked first
     rec = {(c["template"], c["class"]): c["ok"] for c in got["candidate_token_gate"]}
-    assert rec[(bad, "success")] is False and sum(not v for v in rec.values()) == 1
+    assert rec == {(bad, "success"): False, **{(t, "success"): True for t in ranked[1:]}}
+    assert got["n_added"]["success"] == 3
 
 
 # ============================================================================ confirming review R1: M6 by value

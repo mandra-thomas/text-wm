@@ -348,7 +348,7 @@ def apply_smoke(backend: Any, out: Path) -> dict:
 
 
 def _framing_practice(backend: Any, model: str, items: list[dict], out: Path, framing: str, margin_r: str) -> dict:
-    # margin_r: PR.margin_r() (refuses while the owner decision is open)
+    # margin_r: PR.margin_r() (the note's design constant, level2_contrast)
     d = out / "practice" / framing
     sctx = Q.practice_sampling_contexts()
     score_items(d / "samples.jsonl", items, sample_unit(backend, model, sctx, Q.N_SAMPLES_PRACTICE, framing),
@@ -356,25 +356,30 @@ def _framing_practice(backend: Any, model: str, items: list[dict], out: Path, fr
     srecs = read_jsonl(d / "samples.jsonl")
     by_id = {it["id"]: it for it in items}
     flat = [(tx, by_id[r["item"]]) for r in srecs for txs in r["samples"].values() for tx in txs]
-    sets = P.extend_sets(flat, [Q.S0], [Q.F0])
-    # review M7 / 6.1, 4.2 "admitted only if": every added candidate (after the cut to three, as before) must pass the
-    # tokenization gate on every smoke and practice prompt, both framings; a failing candidate is dropped and not
-    # replaced (owner decision item 3 open: replace by the next candidate or not; current behaviour kept).
-    kept = {"success": list(sets["success"]), "failure": list(sets["failure"])}
-    dropped, cand_gate = [], []
+    # 4.2 with owner decision 3 (2026-12-20): both eligibility filters (final period, clarification 5; tokenization
+    # gate on every smoke and practice prompt of both framings, 6.1 and review M7) are applied BEFORE the cut to three;
+    # an ineligible candidate is replaced by the next one in share order (parse.extend_sets). Fewer than three eligible
+    # candidates add fewer strings (4.2 "at most three"); recorded, not refused.
     prompts = smoke_prompts()
-    for cls in ("success", "failure"):
-        for t in list(kept[cls][1:]):
-            tg = backend.token_gate(prompts, success=[t] if cls == "success" else [],
-                                    failure=[t] if cls == "failure" else [])
-            cand_gate.append({"template": t, "class": cls, "ok": bool(tg["ok"]), "n_prompts": tg.get("n_prompts"),
-                              "n_problems": tg.get("n_problems"), "problems": tg.get("problems", [])[:5]})
-            if not tg["ok"]:
-                kept[cls].remove(t)
-                dropped.append({"template": t, "reason": f"tokenization gate: {tg.get('n_problems')} problems"})
+
+    def cand_token_gate(t: str, cls: str) -> dict:
+        tg = backend.token_gate(prompts, success=[t] if cls == "success" else [],
+                                failure=[t] if cls == "failure" else [])
+        return {"ok": bool(tg["ok"]), "n_prompts": tg.get("n_prompts"), "n_problems": tg.get("n_problems"),
+                "problems": tg.get("problems", [])[:5]}
+
+    sets = P.extend_sets(flat, [Q.S0], [Q.F0], token_gate=cand_token_gate)
+    kept = {"success": list(sets["success"]), "failure": list(sets["failure"])}
+    cand_gate = [{"template": r["template"], "class": cls, "rank": r["rank"], **r["token_gate"]}
+                 for cls in ("success", "failure") for r in sets["candidates"][cls] if r["token_gate"] is not None]
+    dropped = [{"template": c["template"], "class": c["class"], "rank": c["rank"],
+                "reason": f"tokenization gate: {c['n_problems']} problems"} for c in cand_gate if not c["ok"]]
+    dropped_period = [{"template": r["template"], "class": cls, "rank": r["rank"]}
+                      for cls in ("success", "failure") for r in sets["candidates"][cls]
+                      if r["status"] == "ineligible: no final period"]
     import hashlib
     sets_rec = {**sets, "success": kept["success"], "failure": kept["failure"], "dropped_tokenization": dropped,
-                "candidate_token_gate": cand_gate,
+                "dropped_period": dropped_period, "candidate_token_gate": cand_gate,
                 "sha256": hashlib.sha256(json.dumps([kept["success"], kept["failure"]]).encode()).hexdigest()}
     rctx = Q.practice_reply_contexts()
     score_items(d / "reply.jsonl", items, reply_unit(backend, rctx, kept, framing),
@@ -386,7 +391,7 @@ def _framing_practice(backend: Any, model: str, items: list[dict], out: Path, fr
 
 
 def stage_practice(backend: Any, model: str, out: Path, params: PR.Params) -> dict:
-    margin_r = PR.margin_r()      # B2: refuses before any practice score while MARGIN_R is open
+    margin_r = PR.margin_r()      # B2: the design constant (refuses before any practice score if it is unset)
     items = Q.items("practice")
     yt = Q.practice_yn_types()
     score_items(out / "practice" / "yn.jsonl", items, yn_unit(backend, yt), lambda it: _hash(it, yt, extra="yn"))

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from typing import Callable
 
 from wf.research.lsq import annotate as AN
 
@@ -139,13 +140,27 @@ def template_of(sentence: str, item: dict) -> str:
     return re.sub(rf"\b{re.escape(item['A'])}\b", "{A}", sentence.strip())
 
 
-def extend_sets(samples: list[tuple[str, dict]], core_s: list[str], core_f: list[str]) -> dict:
-    """samples: (generated text, item) pairs (all practice samples of one model and framing). Returns the extended sets
-    and the candidate table. A candidate is a first sentence (template with {A}) of the class, ending with a period
-    (implementation clarification: the period-free form of section 4.2 needs a final period), whose share among that
-    class's samples is at least 5%; at most three are added per class, in order of share, ties by byte order. The core
-    strings are always members and do not count towards the three (implementation clarification). Candidates must still
-    pass the tokenization gate (`encode.reply_gate`) before use; the caller drops those that fail."""
+def extend_sets(samples: list[tuple[str, dict]], core_s: list[str], core_f: list[str], *,
+                token_gate: Callable[[str, str], dict]) -> dict:
+    """The reply-set extension rule of section 4.2 with both eligibility filters applied BEFORE the cut to three (owner
+    decision 3 of 2026-12-20).
+
+    samples: (generated text, item) pairs (all practice samples of one model and framing). token_gate(template, cls)
+    returns a dict with at least "ok" (bool): the tokenization gate of 6.1 for that candidate on every smoke and practice
+    prompt of both framings (the caller supplies it; `score._framing_practice` uses the backend).
+
+    A candidate is a first sentence (template with {A}) of the class whose share among that class's samples is at least
+    5%, ranked by share, ties by byte order. Candidates are taken in rank order; the core strings are skipped (always
+    members, not counted towards the three, clarification 5). A candidate is eligible only if (i) it ends with a period
+    (clarification 5: its period-free form needs one) and (ii) it passes the tokenization gate. An ineligible candidate
+    is skipped and the next one in rank order is considered, until three are admitted or the candidates run out. With
+    fewer than three eligible candidates, fewer are added (section 4.2: "at most three"; none is possible); the counts
+    are recorded and nothing is refused. The gate is called lazily, only for candidates that reach a free place, in rank
+    order; candidates ranked below the third admitted one are recorded as "not checked".
+
+    Returns {"n_class", "candidates": {cls: [row]}, "success": [...], "failure": [...], "n_added": {cls: k},
+    "n_eligible_needed_not_found": {cls: 3 - k}}; each row holds template, share, rank, core, period_ok, token_gate (the
+    gate's dict or None when not called), added and status."""
     counts = {"success": Counter(), "failure": Counter()}
     n = {"success": 0, "failure": 0}
     for text, item in samples:
@@ -153,12 +168,33 @@ def extend_sets(samples: list[tuple[str, dict]], core_s: list[str], core_f: list
         if c["cls"] in counts:
             n[c["cls"]] += 1
             counts[c["cls"]][template_of(c["first"], item)] += 1
-    out: dict = {"n_class": dict(n), "candidates": {}}
+    out: dict = {"n_class": dict(n), "candidates": {}, "n_added": {}, "n_eligible_needed_not_found": {}}
     for cls, core in (("success", core_s), ("failure", core_f)):
         tot = n[cls]
         cand = [(t, k / tot) for t, k in counts[cls].items() if tot and k / tot >= SHARE_MIN - 1e-12]
         cand.sort(key=lambda x: (-x[1], x[0].encode()))
-        added = [t for t, _ in cand if t not in core and t.endswith(".")][:MAX_ADDED]
-        out["candidates"][cls] = [{"template": t, "share": sh, "added": t in added} for t, sh in cand]
+        added: list[str] = []
+        rows = []
+        for rank, (t, sh) in enumerate(cand, 1):
+            row = {"template": t, "share": sh, "rank": rank, "core": t in core, "period_ok": t.endswith("."),
+                   "token_gate": None, "added": False}
+            if t in core:
+                row["status"] = "core string (always a member, not counted)"
+            elif len(added) >= MAX_ADDED:
+                row["status"] = "not checked: three already admitted"
+            elif not row["period_ok"]:
+                row["status"] = "ineligible: no final period"
+            else:
+                tg = token_gate(t, cls)
+                row["token_gate"] = tg
+                if tg["ok"]:
+                    row["added"], row["status"] = True, "admitted"
+                    added.append(t)
+                else:
+                    row["status"] = "ineligible: tokenization gate"
+            rows.append(row)
+        out["candidates"][cls] = rows
         out[cls] = list(core) + added
+        out["n_added"][cls] = len(added)
+        out["n_eligible_needed_not_found"][cls] = MAX_ADDED - len(added)
     return out

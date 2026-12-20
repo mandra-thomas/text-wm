@@ -3,8 +3,8 @@
     python -m wf.research.lsq.analysis --root RUN --params EXP1_parameters.md --ls-root LS --out OUTDIR
 
 Reads `RUN/<model>/gates/<model>.json` and `RUN/<model>/evaluation/*.jsonl`; writes `metrics.json`, `report.md` and
-`SHA256SUMS` into OUTDIR (refuses if OUTDIR/metrics.json exists: the analysis runs once). Refuses while MARGIN_R is open
-(params.margin_r) and while any model of MODELS is incomplete and not marked "not run (budget)", "not assessable
+`SHA256SUMS` into OUTDIR (refuses if OUTDIR/metrics.json exists: the analysis runs once). Refuses if MARGIN_R is unset
+(params.margin_r; fixed at level2_contrast) and while any model of MODELS is incomplete and not marked "not run (budget)", "not assessable
 (refused: <check>)" or derived "not run (hardware)" (section 14; implementation clarification 17). A refused model is F
 in every family. LS = the stored LS run root (`research_2026-12/LS`, with evaluation/<model>/scores.jsonl and
 practice/<model>/scores.jsonl): the bridge check of 6.5 (descriptive) compares this run's yes/no scores with it.
@@ -341,7 +341,7 @@ def analyse_model(model: str, sc: list[dict], gates: dict, items: list[dict], sa
     rg = gates["reply"][fr or "F1"]["gates"]
     yg = gates["yn"]
     pol = yg["readout"] == "polarity_avg"
-    mr = PR.margin_r()            # B2: the note's constant; refuses while the owner decision is open
+    mr = PR.margin_r()            # B2: the note's constant (level2_contrast); refuses if unset
     for name, g_ in (("reply", rg), ("yn", yg)):
         if g_["margin"]["selected"] != mr:
             raise SystemExit(f"{model}: the {name} gates selected margin {g_['margin']['selected']!r}, the note fixes "
@@ -737,7 +737,7 @@ def bridge_record(model: str, d: Path, sc: list[dict], items: list[dict], pol: b
 
 
 def analyse(root: Path, params: PR.Params, ls_root: Path | None = None) -> dict:
-    PR.margin_r()                 # B2: refuses while the margin definition is open
+    PR.margin_r()                 # B2: refuses if the margin definition is unset
     status, per = {}, {}
     for m in params.model_tags:
         done = root / m / "evaluation" / "DONE.json"

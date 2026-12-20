@@ -103,6 +103,13 @@ their weights twice (smoke and main). Proposed tag names: `research-EXP1-house-q
 
 ## Owner decisions before the freeze
 
+Taken by the owner on 2026-12-20 and applied (design note, "Revision record (2026-12-20)"): (1) `MARGIN_R` =
+`level2_contrast` for both readouts; (2) 7.2 and test 6 corrected to agree with 9.2, which is unchanged; (3) both
+eligibility filters before the cut to three, ineligible candidates replaced in share order, fewer than three eligible
+recorded and not refused; (4) the remaining clarifications accepted; (6) addendum values recorded in the untracked
+draft `EXP1_parameters.md` (proposed; allocation not verified). (5) Tag names remain as proposed. The list below is the
+original statement of the decisions.
+
 1. **Margin response R** (`MARGIN_R`, clarification 4): 6.2 defines R as the label's +2 contrast; 6.4 says "the LS
    formula" (half the difference between the +2 and -2 contrasts). It must be fixed in the note and in the design
    constant before the freeze tag (section 14 forbids the addendum to set a margin); practice and the analysis refuse

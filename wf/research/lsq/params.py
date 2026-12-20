@@ -11,10 +11,11 @@ in metrics.json. A file containing the word FIXTURE is the test fixture and is r
 `MARGIN_R` is NOT an addendum parameter: section 12 fixes "the margin formulas" at the freeze tag and section 14 says
 the addendum cannot change "any gate, margin, estimand or rule" (review B2). It is a design constant below, selecting
 between the two readings of the margin's response R that the note contains (section 6.2: the label's +2 contrast;
-section 6.4: the LS formula, half the difference between the +2 and the -2 contrasts), for both readouts. It is None
-until the owner decides (EXP1_house_question_free.md, "Owner decisions before freeze (2026-12-20)", item 1); while it is
-None, `margin_r()` refuses, so the practice stage of the scorer and the analysis cannot run. An addendum that contains
-the name is refused. Both definitions are computed and recorded in every gates file.
+section 6.4: the LS formula, half the difference between the +2 and the -2 contrasts), for both readouts. The owner
+fixed it on 2026-12-20 (EXP1_house_question_free.md, "Owner decisions before freeze (2026-12-20)", item 1):
+`level2_contrast`, for both readouts. The refusal of `margin_r()` while the constant is None or outside the allowed
+values is kept as a guard. An addendum that contains the name is refused. Both definitions are computed and recorded in
+every gates file; only the selected one enters a reading.
 
 Model status markers (status/<model>.json, written atomically):
 
@@ -46,15 +47,15 @@ STATUS_REASONS = ("budget",)
 REFUSED_CHECKS = ("tokenization", "GC", "prefix_cache")
 REFUSED_PREFIX = "not assessable (refused: "
 
-# Design constant (review B2): one of MARGIN_R_VALUES, fixed in the note before the freeze tag. None = owner decision
-# open; margin_r() then refuses.
-MARGIN_R: str | None = None
+# Design constant (review B2): one of MARGIN_R_VALUES, fixed in the note before the freeze tag. Owner decision of
+# 2026-12-20: level2_contrast (R = the label's open-history A-minus-B contrast at +2) for both readouts.
+MARGIN_R: str | None = "level2_contrast"
 MARGIN_R_DECISION = ("EXP1_house_question_free.md, 'Owner decisions before freeze (2026-12-20)', item 1 "
                      "(sections 6.2, 6.4)")
 
 
 def margin_r() -> str:
-    """The margin definition in force; refuses (SystemExit) while the owner decision is open."""
+    """The margin definition in force (level2_contrast); refuses (SystemExit) if the constant is unset or invalid."""
     if MARGIN_R is None:
         raise SystemExit(f"MARGIN_R is not fixed: the margin definition is an open owner decision ({MARGIN_R_DECISION}); "
                          "no practice gate or analysis can run until it is set in the note and the code before the "

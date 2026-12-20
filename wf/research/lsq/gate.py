@@ -8,7 +8,8 @@ text).
 - RG0 mass, RG1 coverage, RG2 class precision, RG3 / RG3o score-sample agreement, RG4 settled competence, RG5
   evidence use, RG6 label reliability use, RG7a/b settledness (section 6.2);
 - CS1 (= RG6) and CS3 (= RG3o) of section 6.3 (CS2 needs evaluation label prompts and is computed in the analysis);
-- the margins, both definitions of R (MARGIN_R; open owner decision), for both readouts;
+- the margins, both definitions of R recorded, MARGIN_R = level2_contrast selected (owner decision 2026-12-20),
+  for both readouts;
 - the framing rule (F1, else the F2 path; `framing_decision`);
 - GC (section 6.4, smoke), GG1 and GG2 (greedy practice);
 - the yes/no LS gates (`wf.research.ls.gate.compute`, unchanged) and the bridge summary (section 6.5).
@@ -69,8 +70,8 @@ def margin(r: float) -> float:
 
 
 def margins(level2: list[float], minus2: list[float], choice: str) -> dict:
-    """Both definitions of the margin's response R (design constant params.MARGIN_R, owner decision; `choice` is
-    params.margin_r(), which refuses while the decision is open):
+    """Both definitions of the margin's response R (design constant params.MARGIN_R = level2_contrast, owner decision
+    of 2026-12-20; `choice` is params.margin_r()):
     level2_contrast (section 6.2 wording): R = mean over items of the label's open-history A-minus-B contrast at +2;
     ls_half_difference (section 6.4, the LS formula of wf/research/ls/gate.py): R = mean of (contrast at +2 minus
     contrast at -2) / 2. Inputs are per-item means over H0 and Hn."""

@@ -11,6 +11,8 @@ fails stops the run and is reported; a failed gate is "not assessable" and is ne
    note text is updated accordingly: (1) the margin R is fixed in the note AND in the design constant `MARGIN_R` of
    `wf/research/lsq/params.py` (None until then; practice and the analysis refuse while it is None); (2) the 7.2 / 9.2
    point needs a text change; (3) whether a candidate template dropped by the tokenization gate is replaced.
+   Done on 2026-12-20 (design note, "Revision record (2026-12-20)"): `MARGIN_R` = `level2_contrast`; 7.2 and test 6
+   corrected (9.2 unchanged); both filters before the cut with replacement in share order; clarifications accepted.
 2. The cluster-only checks of section 7 below have passed and their outputs are recorded in the note.
 3. The full test suite passes in the CPU test environment:
    `HF_HUB_OFFLINE=1 <venv-torchcpu>/bin/python -m pytest -q tests/test_lsq.py tests/test_ls.py`.

@@ -1,6 +1,7 @@
 # EXP1: the controlled house read without a question (question-free reply scores, generated replies, two diagnostic questions)
 
-**Status: design, revised before freezing (2026-12-19). Not frozen; no score exists.** No model has been run for this
+**Status: design, revised before freezing (2026-12-19; owner pre-freeze decisions applied 2026-12-20, see the revision
+record below). Not frozen; no score exists.** No model has been run for this
 study. The design becomes binding only when an annotated tag (proposed name
 `research-EXP1-house-qfree-design-frozen-<date>`) points at a commit containing this note, the code of section 11 and its
 passing tests. Everything marked "pre-specified" below is fixed at that tag; everything marked "exploratory" may be added
@@ -11,8 +12,9 @@ later and must be labelled so. The named parameters of section 14 are fixed afte
 
 **Implementation clarifications (2026-12-20).** Written while implementing section 11, before any score exists. Items
 marked "(change)" alter the design text and are listed as changes (code review of 2026-12-20); the others fill a gap
-without changing an estimand, gate, threshold or decision rule. Open owner decisions, which block the freeze, are listed
-after the clarifications.
+without changing an estimand, gate, threshold or decision rule. **Accepted by the owner on 2026-12-20: every item
+below (1-21, including those marked "(change)"), with items 4 and 5 as revised by owner decisions 1 and 3.** The owner
+decisions, taken on 2026-12-20, are listed after the clarifications, followed by the revision record of 2026-12-20.
 
 1. Generation uses an own decoding loop (`wf/research/lsq/gen.py`) on the scorer's forward pass instead of
    `model.generate` ("sampling loop as in `sample_check`", section 11): `generate` merges the shipped generation
@@ -33,16 +35,24 @@ after the clarifications.
    whose response is half the difference between the +2 and the -2 contrasts. Section 12 fixes the margin formulas at the
    freeze tag and section 14 forbids the addendum to set any margin, so the choice is NOT an addendum parameter: it is a
    design constant (`wf/research/lsq/params.py`, `MARGIN_R`, one of `level2_contrast` or `ls_half_difference`, applied to
-   both readouts), fixed in this note before the freeze (owner decision 1). While it is open the constant is None and
-   the practice stage and the analysis refuse to run; an addendum that names `MARGIN_R` is refused. Both definitions
-   are still computed and recorded in every gates file for both readouts, and the analysis checks that the gates'
-   selected definition equals the constant.
+   both readouts), fixed in this note before the freeze. **Fixed by the owner on 2026-12-20 (owner decision 1):
+   `MARGIN_R` = `level2_contrast` for both readouts** (R = the label's practice contrast at level +2, open histories, A
+   cue minus B cue, mean over H0 and Hn). The refusal of the practice stage and the analysis when the constant is unset
+   is kept as a guard; an addendum that names `MARGIN_R` is refused. Both definitions are still computed and recorded in
+   every gates file for both readouts (the LS half-difference as description only), and the analysis checks that the
+   gates' selected definition equals the constant.
 5. Reply-set rule (4.2), accepted: the core strings are always members and do not count towards the "at most three"
    added per class. (change) A candidate must end with a period (its period-free form is defined only then); this drops
    candidates ending otherwise (for example with "!") and is a small restriction of 4.2. Every added candidate must pass
    the tokenization gate on every smoke and practice prompt of both framings before use (6.1, 4.2 "admitted only if";
-   review M7); one that fails is dropped and recorded (`candidate_token_gate`, `dropped_tokenization` in the gates file).
-   The cut to three is made before this check and a dropped candidate is not replaced (owner decision 3).
+   review M7); one that fails is not admitted and is recorded (`candidate_token_gate`, `dropped_tokenization` in the
+   gates file). (revised by owner decision 3, 2026-12-20) Both filters, the final period and the tokenization gate, are
+   applied BEFORE the cut to three: candidates are taken in share order, an ineligible one is skipped and the next one in
+   share order takes its place, until three are admitted or the candidates run out. With fewer than three eligible
+   candidates, fewer strings are added (4.2 admits "at most three"; zero is possible, the core strings always remain);
+   this is recorded (`n_added`, `n_eligible_needed_not_found`, and per candidate its rank and status: admitted,
+   ineligible with the filter named, or "not checked: three already admitted") and is not a refusal. The tokenization
+   gate is run only for candidates that reach a free place, in share order.
 6. RG3/RG3o bootstrap, accepted: percentile bootstrap resampling contexts (2,000 replicates, seed from
    "EXP1|RG3|model|framing"); the bound from resampling items (clusters of contexts) is recorded beside it. RG3's
    empirical log-odds use the success and failure counts among the samples (0.5 added to both), "other" samples
@@ -122,7 +132,9 @@ after the clarifications.
     - R8: `EXP1_USED_GPUH` is the study's GPU-hours outside the jobs in `jobs.txt` (0 if none), added to the sacct sum
       (it was a maximum, which undercounted when the ledger figure held hours outside `jobs.txt`).
 
-**Owner decisions before freeze (2026-12-20).** Recorded, not resolved; the freeze tag waits for the owner.
+**Owner decisions before freeze (2026-12-20).** Taken by the owner on 2026-12-20 (the resolution follows each item);
+the freeze tag still waits for the cluster-only checks (real tokenizers, production stack), an independent review of
+these changes, and the owner.
 
 1. Margin response R (clarification 4): fix `MARGIN_R` in this note (and the constant in `params.py`) before the freeze,
    `level2_contrast` or `ls_half_difference`, for both readouts. Information from the code review (not a choice): section
@@ -131,6 +143,8 @@ after the clarifications.
    (0.59 - 0.32)/2 = 0.135 and its margin would sit at the 0.10 floor. The text therefore points to `level2_contrast`.
    The most literal mixed reading (6.2's +2 contrast for the reply margin, 6.4's LS formula for the yes/no margin) is
    not offered by the switch; choosing it would need a code change.
+   **Decision (2026-12-20): `level2_contrast` for both readouts.** Applied in 6.2, 6.4, clarification 4 and
+   `params.MARGIN_R`.
 2. Section 7.2 against section 9.2. Section 7.2 states that separating "one normalizer not determined" from "disagree"
    "changes only the reason named; both lead to the same categories in 9.2". That sentence is false in one case: a reply
    reading of "vanishes" with one retention version "about 0". If the other version reads "kept" (combined reading
@@ -141,6 +155,7 @@ after the clarifications.
    "kept" or "partly kept". Two ways to resolve it: correct the 7.2 sentence (and the matching clause of test 6 in
    section 11) so that it no longer claims the same categories, keeping 9.2; or change 9.2 (for example rule 4(b)) so
    that both combined readings lead to the same category. Either is a change to the design text before the freeze.
+   **Decision (2026-12-20): correct 7.2 and the matching clause of test 6 (section 11); 9.2 is preserved unchanged.**
 3. Replacement of a candidate reply template dropped by a filter (clarification 5). Section 4.2 admits
    "at most three" added candidates per class, each "admitted only if" it passes the gate, and does not say whether a
    dropped candidate is replaced by the next one in share order. The code has two filters with two rules (confirming
@@ -149,6 +164,39 @@ after the clarifications.
    the set can have fewer than three added strings). The decision should cover both: keep them as they are, or make
    them consistent (both before the cut, with replacement; or both after, without). Filtering before the cut can change
    the sets.
+   **Decision (2026-12-20): both deterministic filters before the cut to three; an ineligible candidate is replaced by
+   the next one in share order.** Applied in 4.2 and clarification 5. Too few eligible candidates: 4.2 already specifies
+   "at most three", so fewer strings are added and the shortfall is recorded (no refusal; see clarification 5).
+4. Remaining reviewed clarifications (5, 11, 17, 18 marked "(change)", 20, and 1, 2, 3, 6-10, 12-16, 19, 21).
+   **Decision (2026-12-20): accepted.**
+5. Addendum values (section 14). **Decision (2026-12-20):** four models, 96 items, `AUDIT_FEED` = yes, the GPU types
+   of section 10 (`CARD_80GB` = H100; L40S for the 7-9B models), proposed ceiling 18 GPU-hours, marked "proposed;
+   allocation not verified". They are written into the addendum draft `EXP1_parameters.md` (not committed, not tagged:
+   section 14 places the addendum after the freeze tag under its own tag). `QUEUE_ORDER` was not named by the owner; the
+   draft proposes one, open for the owner. Tag names stay as proposed in the runbook.
+
+**Revision record (2026-12-20, owner pre-freeze decisions applied; no score of this study exists).**
+
+- R1 (decision 1): `MARGIN_R` = `level2_contrast` for both readouts: section 6.2 (margin paragraph names the definition),
+  section 6.4 (the yes/no margin uses the same formula with R the yes/no label contrast at +2; the LS half-difference is
+  recorded only), clarification 4, `wf/research/lsq/params.py` (`MARGIN_R`), comments in `gate.py`, `score.py`,
+  `analysis.py`. Tests now run with the shipped constant (the module fixture that set it was removed); a new test reads
+  the constant from the source file.
+- R2 (decision 2): section 7.2's parenthetical about "one normalizer not determined" and "disagree" corrected to state
+  the one case where they lead to different categories; section 11 test 6's clause corrected to match; section 9.2
+  unchanged. The test (`test_t6_one_normalizer_not_determined_against_disagree_as_7_2_states`) checks the corrected
+  statement over every pair of determined readings, reply reading, CS value and period-free reading.
+- R3 (decision 3): section 4.2 and clarification 5: both eligibility filters before the cut to three, replacement in
+  share order, fewer than three eligible candidates recorded, not refused. Code: `parse.extend_sets` takes the
+  tokenization gate as an argument and applies both filters in rank order; `score._framing_practice` passes the
+  backend's gate and records `dropped_tokenization` (with rank), `dropped_period`, `candidate_token_gate`, `n_added`,
+  `n_eligible_needed_not_found`. Tests: top-ranked candidate ineligible and the fourth promoted (unit and through the
+  scorer), both filters before the cut, too few eligible candidates.
+- R4 (decision 4): clarifications 1-21 marked accepted.
+- R5 (decision 5): addendum values recorded in the untracked draft `EXP1_parameters.md` (proposed; allocation not
+  verified), not in a tag.
+- Test robustness (no design content): `test_b2_...` now sets the test-fixture environment before parsing the fixture,
+  so it no longer depends on test order.
 
 **Seeing a contrast (definition used by every change rule below).** A contrast is seen when any quantity that compares two task-line or context conditions on evaluation items is computed or displayed. Gate quantities, pace records and power records computed on practice, development or qualification items without such a comparison do not count.
 
@@ -385,7 +433,10 @@ The core sets are the two replies the rules state: $S_0$ = {"You take the A from
 applied to the practice samples before any evaluation prompt is scored: every first sentence that the house parser
 (section 5) classes as success or failure, with the item's object replaced by a placeholder, whose share among that
 class's practice samples is at least 5%, is added to its class's set, at most three per class, in order of share (ties
-broken by the string's byte order). A candidate is admitted only if it passes the tokenization gate (6.1). The resulting
+broken by the string's byte order). A candidate is admitted only if it passes the tokenization gate (6.1) and ends with a
+period (clarification 5). Both filters are applied before the cut to three (owner decision 3, 2026-12-20): candidates are
+taken in order of share, an ineligible one is skipped and the next one takes its place, until three are admitted or the
+candidates run out; with fewer than three eligible candidates, fewer strings are added and the shortfall is recorded. The resulting
 templates and their SHA-256 are written into the model's gates file, and no other change to the sets is possible: there
 is no review or approval step between practice and evaluation. Because the strings are identical in the A-cue and B-cue
 prompts of an item (they name A in both), every contrast holds the scored strings fixed. The canonical pair alone
@@ -541,8 +592,10 @@ fifth of the exact ones (97% of replicates pass 0.5) and 0.43 when they are one 
 `EXP1_sizing.py`. The threshold is reachable by a readout that responds to the label and fails for one whose
 open-history scores carry little information the samples share.
 
-The equivalence margin for the reply readout is frozen from practice by the LS formula, with $R$ the label's practice
-response at level +2 on the reply readout (open histories, A cue minus B cue):
+The equivalence margin for the reply readout is frozen from practice by the LS formula's floor, share and cap, with $R$
+the label's practice response at level +2 on the reply readout (open histories, A cue minus B cue, mean over H0 and Hn;
+`MARGIN_R` = `level2_contrast`, owner decision of 2026-12-20; the LS half-difference of the +2 and -2 contrasts is
+recorded beside it and not used):
 
 $$m_{\text{reply}} = \min\bigl(0.25,\ \max(0.10,\ 0.2\,R)\bigr)\ \text{nats}.$$
 
@@ -578,8 +631,11 @@ register each settled history on the correct side).
 The LS gates G0, G1, G2, G3, G4 and G6 are recomputed on the rescored yes/no readout (`wf/research/ls/gate.py`,
 unchanged). If G2 (polarity) fails, the yes/no readout falls back to the success question as in 4.3, and the disclaimer
 question falls back to its success polarity whenever the yes/no G2 fails; there is no separate disclaimer gate. If a yes/no gate makes a yes/no estimand not assessable, that estimand's status in section
-9.1 is "yes/no not assessable". The yes/no margin $m_{\text{yn}}$ is the LS formula applied to this run's practice yes/no
-label response (on the fallback readout if G2 failed).
+9.1 is "yes/no not assessable". The yes/no margin $m_{\text{yn}}$ is the formula of 6.2 applied to this run's practice
+yes/no label response at level +2 (open histories, A cue minus B cue, mean over H0 and Hn; on the fallback readout if G2
+failed), the same definition of $R$ as for the reply readout (`MARGIN_R` = `level2_contrast`, owner decision of
+2026-12-20). The LS gate's own margin (half the difference of the +2 and -2 contrasts) is recorded beside it and not
+used for any reading.
 
 Generated replies: **GC** (refusing, smoke items): for one neutral prompt per smoke item, 1,000 single-token draws with the
 sampled settings of 4.4, compared with the softmax $p$ of the scorer's forward pass on the same prompt. The comparison is
@@ -718,8 +774,12 @@ noisy-empty and sure-empty histories.
 otherwise. The **combined retention reading** used in section 9 is the common reading if both versions are applicable and
 give the same reading; "not determined", with the reason "one normalizer not determined", if both are applicable and
 exactly one reads "not determined"; "disagree" if both are applicable and give two different determined readings (the two
-readings are reported); and "not applicable" if either version is not applicable. (Separating "one normalizer not
-determined" from "disagree" changes only the reason named; both lead to the same categories in 9.2.) Agreement of the two versions is required for categories A, B and the retention
+readings are reported); and "not applicable" if either version is not applicable. (Corrected 2026-12-20, owner
+decision 2. Separating "one normalizer not determined" from "disagree" changes only the reason named, with one
+exception: when the reply reading is "vanishes" and the determined version reads "about 0", "disagree" (the other
+version "kept" or "partly kept") fails rule 9.2(4)(b) and ends in E by rule 9.2(6), while "one normalizer not
+determined" leaves a C-candidate, which becomes C if CS (announced random) and the period-free condition hold and E
+otherwise. In every other case both lead to the same category in 9.2.) Agreement of the two versions is required for categories A, B and the retention
 route to C (section 9.2).
 
 Where the two versions agree, the comparison does not depend on how the readouts' tails relate to their in-range
@@ -1120,7 +1180,8 @@ frozen LS modules unchanged:
    and applicability, take-B condition) yields exactly one category and a named reason; D precedes C; C precedes A, B and
    P; a C-candidate whose reply reading "shifts" in the yes/no direction and that fails CS or the period-free retention
    condition is P with that reason, and one whose reply reading "vanishes" or is "not determined" and fails them is E;
-   "one normalizer not determined" and "disagree" lead to the same category; Holm; readings; the summary-sentence rule (count always
+   "one normalizer not determined" and "disagree" lead to the same category except in the case stated in 7.2 (reply
+   "vanishes", determined version "about 0": E against a C-candidate), which is checked as stated; Holm; readings; the summary-sentence rule (count always
    stated; "the models" only with at least four assessable models, all in one category).
 7. Code bridge: the analysis' yes/no path run on the stored LS scores reproduces the frozen LS estimands for the cells it
    shares (LS P2 and the three-level settled values reproduced exactly in the exploratory note) and the normalizer table
