@@ -169,45 +169,82 @@ def decide(verdicts: dict[str, str], s1: str, gate_failed: bool, failed: str = "
 
 
 # ------------------------------------------------------------------------------------------------ Section 11.3
-# "In the same direction as the primary" (Section 11.3; design note Section 16, C18; owner decision before freeze):
+# "In the same direction as the primary" (Section 11.3; design note Section 16, C18):
 #   "primary_estimate"  the sign of the primary's own question-free estimate on L_F;
 #   "yesno_direction"   the direction of the yes/no effect, i.e. the positive side of the signed estimate of
 #                       Section 10.2 (sign * contrast > 0, sign = exp3_stats.SIGN of the primary).
-#   None                not fixed: the analysis refuses (exit 4) until the owner fixes it in C18 and here.
+#   None                not fixed: the analysis refuses (exit 4).
+# Fixed by the owner 2026-12-20: "primary_estimate" (C18; revision record Section 15).
 ATTRIBUTION_DIRECTIONS = ("primary_estimate", "yesno_direction")
-ATTRIBUTION_DIRECTION: str | None = None
+ATTRIBUTION_DIRECTION: str | None = "primary_estimate"
 ATTRIBUTION_DIRECTION_SOURCE = "design note Section 16 (Implementation clarifications 2026-12-20), item C18"
+
+# Attribution eligibility (Section 11.3 as revised 2026-12-20, owner decision before freeze; design note C21).
+# Only a primary whose final verdict (after the format-sensitivity step of Section 10.3) establishes a shift can
+# receive an explanatory attribution label (the role statement, the object-identity statement): "survives, full
+# size", "survives, smaller" or "opposite direction". A primary that is "no material change" (equivalent to zero
+# within the margin) or "not determined" (any label, including format-sensitive) has no established shift to
+# explain: its attribution contrasts are still computed and reported, under a separate key and a label saying they
+# attribute nothing, and neither statement is evaluated (value None, never True or False).
+ATTRIBUTION_ELIGIBLE = (FULL, SMALL, OPP)
+ATTRIBUTION_ELIGIBILITY_SOURCE = "design note Section 11.3 (revised 2026-12-20) and Section 16, item C21"
+NOT_ATTRIBUTING_STATUS = "reported (unadjusted; attributes nothing)"
+NO_ATTRIBUTION_TEXT = ("No attribution: the primary's verdict is \"{label}\", so there is no established shift to "
+                       "explain. The contrasts are computed and reported for completeness only; they attribute "
+                       "nothing, and no role or object-identity statement is made, for or against.")
 
 
 def attribution(primary_est: float | None, contrasts: dict[str, dict | None], cond_pass: dict[str, bool],
                 failed: dict[str, str] | None = None, swapped: bool = False, sign: int | None = None,
-                direction: str | None = None) -> dict[str, Any]:
+                direction: str | None = None, primary_category: str | None = None,
+                primary_label: str | None = None) -> dict[str, Any]:
     """Attribution contrasts beside a primary (unadjusted, outside the Holm family).
 
     contrasts: name -> stats dict (estimate, env95) for "aware-neutral", "neutral-blind", "note-blind",
     "aware-note" and, if swapped, "aware-swapped", "swapped-blind". cond_pass: condition -> G2 criteria 2 and 3
-    passed. "Same direction" follows `direction` (C18, owner decision): "primary_estimate" (the sign of the primary's
-    own estimate) or "yesno_direction" (sign * estimate > 0, the Section 10.2 signed direction; needs `sign`)."""
+    passed. "Same direction" follows `direction` (C18): "primary_estimate" (the sign of the primary's own estimate)
+    or "yesno_direction" (sign * estimate > 0, the Section 10.2 signed direction; needs `sign`).
+    primary_category: the primary's final verdict category (one of exp3_stats.CATS, after Section 10.3); it decides
+    eligibility (C21). primary_label: the final label (e.g. "not determined (format-sensitive)"), for the text.
+
+    Returns, for an eligible primary: {"primary_verdict", "attribution_eligible": True, "direction_rule",
+    "contrasts": {...}, "role_statement": bool[, "object_identity_statement": bool]}; for an ineligible one:
+    {"primary_verdict", "attribution_eligible": False, "direction_rule", "contrasts_not_attributing": {...},
+    "no_attribution": text, "role_statement": None[, "object_identity_statement": None]}."""
     if direction not in ATTRIBUTION_DIRECTIONS:
         raise ValueError(f"attribution direction {direction!r} not in {ATTRIBUTION_DIRECTIONS} (C18)")
     if direction == "yesno_direction" and sign not in (-1, 1):
         raise ValueError("yesno_direction needs the primary's Section 10.2 sign (+1 or -1)")
+    if primary_category not in CATS:
+        raise ValueError(f"primary_category {primary_category!r} not in {CATS} (C21: eligibility needs the verdict)")
+    eligible = primary_category in ATTRIBUTION_ELIGIBLE
     failed = failed or {}
     names = ["aware-neutral", "neutral-blind", "note-blind", "aware-note"]
     if swapped:
         names += ["aware-swapped", "swapped-blind"]
-    out: dict[str, Any] = {}
+    con: dict[str, Any] = {}
     for nm in names:
         conds = [c for c in nm.split("-") if c not in ("aware", "blind")]
         bad = [c for c in conds if not cond_pass.get(c, False)]
         if bad:
-            out[nm] = {"status": "not assessable",
+            con[nm] = {"status": "not assessable",
                        "criterion": "; ".join(f"{c}: {failed.get(c, 'G2 criterion 2 or 3 failed')}" for c in bad)}
         else:
-            out[nm] = {"status": "reported (unadjusted)", "result": contrasts.get(nm)}
+            con[nm] = {"status": "reported (unadjusted)" if eligible else NOT_ATTRIBUTING_STATUS,
+                       "result": contrasts.get(nm)}
+
+    out: dict[str, Any] = {"primary_verdict": primary_label or primary_category, "attribution_eligible": eligible,
+                           "direction_rule": direction}
+    if not eligible:
+        out["contrasts_not_attributing"] = con
+        out["no_attribution"] = NO_ATTRIBUTION_TEXT.format(label=primary_label or primary_category)
+        out["role_statement"] = None
+        if swapped:
+            out["object_identity_statement"] = None
+        return out
 
     def _licensed(nm: str) -> bool:
-        r = out.get(nm, {}).get("result")
+        r = con.get(nm, {}).get("result")
         if not r or r.get("estimate") is None:
             return False
         lo, hi = r["env95"]
@@ -219,8 +256,8 @@ def attribution(primary_est: float | None, contrasts: dict[str, dict | None], co
             same = (r["estimate"] > 0) == (primary_est > 0)
         return same and (lo > 0 or hi < 0)
 
-    out["direction_rule"] = direction
-    out["role_statement"] = cond_pass.get("note", False) and _licensed("aware-note")
+    out["contrasts"] = con
+    out["role_statement"] = bool(cond_pass.get("note", False) and _licensed("aware-note"))
     if swapped:
-        out["object_identity_statement"] = cond_pass.get("swapped", False) and _licensed("aware-swapped")
+        out["object_identity_statement"] = bool(cond_pass.get("swapped", False) and _licensed("aware-swapped"))
     return out

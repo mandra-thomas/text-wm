@@ -27,9 +27,10 @@ OFF_MAX, C3_MIN, C4_MIN = 0.10, 0.95, 0.80
 # Criterion 4 and verbs without a fixed template (design note Section 16, C16; owner decision before freeze):
 #   "exclude"   such replies are left out of the denominator (the implementation's reading);
 #   "nonmatch"  they stay in the denominator and count as not matching (the literal denominator of Section 7).
-#   None        not fixed: the gates stage refuses (exit 4) until the owner fixes the value in C16 and here.
+#   None        not fixed: the gates stage refuses (exit 4).
+# Fixed by the owner 2026-12-20: "nonmatch" (design note Section 16, C16; revision record Section 15).
 C4_UNTEMPLATED_OPTIONS = ("exclude", "nonmatch")
-C4_UNTEMPLATED: str | None = None
+C4_UNTEMPLATED: str | None = "nonmatch"
 C4_UNTEMPLATED_SOURCE = "design note Section 16 (Implementation clarifications 2026-12-20), item C16"
 # The only per-condition G2 fields of the operator-read gates file (a whitelist): pass/fail booleans, the fixed
 # sample size and the C16 option. Everything else of g2_condition (shares, denominators) is sealed.

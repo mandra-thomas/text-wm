@@ -6,13 +6,9 @@ the run root `${EXP3_BASE}`; stored data paths are relative to the runs archive.
 
 ## 0. Before the freeze tag (no GPU)
 
-1. The owner fixes the secondary size floor (design note Section 16, C1): writes the chosen option in the note's
-   revision record and sets `SECONDARY_FLOOR` in `wf/research/ds_pa/exp3_stats.py` to the same value. Until then
-   the analysis exits 4. The owner also fixes C16 (G2 criterion 4 and verbs without a template): writes the
-   choice in the revision record and sets `C4_UNTEMPLATED` in `wf/research/ds_pa/exp3_gates.py` (`exclude` or
-   `nonmatch`); until then the gates stage exits 4. The owner also fixes C18 (the direction in Section 11.3):
-   writes the choice in the revision record and sets `ATTRIBUTION_DIRECTION` in `wf/research/ds_pa/exp3_decide.py`
-   (`primary_estimate` or `yesno_direction`); until then the analysis exits 4. The owner also reviews C4.
+1. Owner decisions (done 2026-12-20; design note Section 15): `SECONDARY_FLOOR` = `half_yesno_same_estimand`,
+   `C4_UNTEMPLATED` = `nonmatch`, `ATTRIBUTION_DIRECTION` = `primary_estimate`, attribution eligibility C21; C4
+   kept. The analysis or gates stage still exits 4 if a constant is reset to `None` or an unknown value.
 2. Tests pass on the CPU environment:
    `<torchcpu-venv>/bin/python -m pytest -q -p no:cacheprovider -W ignore tests/research/test_exp3_*.py`
    (the analysis tests read the stored yes/no scores `research_2026-12/DSPA/runs/conf_withlist`; they skip without

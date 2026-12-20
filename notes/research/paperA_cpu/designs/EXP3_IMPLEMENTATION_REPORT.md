@@ -45,28 +45,21 @@ between rows and done marker and a torn line resumes to exactly the uninterrupte
 condition subset followed by a full run scores only the remaining conditions; the analysis reads the scorer's
 layout only with `allow_mock`.
 
-## Owner decisions before the freeze tag
+## Owner decisions before the freeze tag (applied 2026-12-20)
 
-1. **Secondary size floor (C1).** Choose `half_yesno_same_estimand`, `sesoi` or `parent_primary` (definitions in
-   Section 16), write it in the note's revision record, and set `exp3_stats.SECONDARY_FLOOR`. The analysis exits 4
-   until then. It is a design constant, not an addendum key, because Section 14 fixes size floors in the note.
-2. **G2 criterion 4 and verbs without a template (C16).** `exclude` (leave `examine`, `help`, `close` "You"
-   replies out of the denominator) or `nonmatch` (keep them as not matching, the literal denominator). Write it in
-   the revision record and set `exp3_gates.C4_UNTEMPLATED`; `None` until then, and the gates stage exits 4.
-3. **"Same direction as the primary" in Section 11.3 (C18).** `primary_estimate` (sign of the primary's own
-   estimate; can license the statement when the primary is "no material change") or `yesno_direction` (the
-   Section 10.2 signed direction; can license it when the estimate is 0 or reversed). Write it in the revision
-   record and set `exp3_decide.ATTRIBUTION_DIRECTION`; `None` until then, and the analysis exits 4.
-4. **C4 (review).** Refusing a complete model that carries a budget mark has weak textual support; confirm or
-   replace it.
-5. **Whether the design-allowed printed shares should be printed at all.** Section 6 allows printing the
-   off-format, criterion-3 and criterion-4 shares; the code (review round 2) prints and records only booleans and
-   seals the shares, because a share narrows or reveals the sealed counts. Confirm, or name a precision.
-6. **Addendum values** (after the freeze, before any smoke run): `MODELS`, `GPU_TYPE`, `SWAPPED`, `BUDGET_GPUH`,
-   `DESIGN_FREEZE_TAG`, in a separately tagged `EXP3_parameters.md`.
+1. **C1** secondary size floor: `half_yesno_same_estimand` (`exp3_stats.SECONDARY_FLOOR`).
+2. **C16** criterion 4 and verbs without a template: `nonmatch` (`exp3_gates.C4_UNTEMPLATED`), the literal denominator.
+3. **C18** direction in Section 11.3: `primary_estimate` (`exp3_decide.ATTRIBUTION_DIRECTION`).
+4. **C21** (design change of Section 11.3): explanatory attribution only for a primary with an established shift
+   ("survives" or "opposite direction"); for "no material change" or "not determined" the contrasts are reported
+   under `contrasts_not_attributing`, labelled as attributing nothing, and both statements are `null`. Test 16.
+5. **C4** kept (a complete model with a budget mark is refused, exit 3); **C19** confirmed (only gate booleans
+   public; every share and count sealed), re-verified by a new test under the shipped constants.
+6. **Addendum**: proposed values written in `EXP3_parameters.md` as an unread draft (four models, SWAPPED yes, L40S
+   and H200, 18 GPU-h, allocation not verified); the tagged json block is written only after the freeze tag.
 
-Accepted by the main session and recorded: the G0 condition that the ids of `You` and of the success openings be
-identical across sample prompts (C6); the 1e-3 nat near-tie tolerance stays as written (C7).
+The constants still refuse (exit 4) if reset to `None` or an unknown value. The design is not frozen: the cluster
+checks below and the independent review of the C21 change (note and code) come first.
 
 ## Cluster-only checks (before the freeze tag where marked)
 

@@ -25,13 +25,14 @@ SESOI = {"P1": 0.03, "P2": 0.05, "P3": 0.05, "S1": 0.05}
 SIGN = {"P1": -1, "P2": -1, "P3": 1, "S1": -1}
 # Size floor of the unadjusted secondary verdicts (S1 version a, S-verb splits). A DESIGN CONSTANT, not an addendum
 # parameter (Section 14: size floors are fixed by the note). The note does not state it: owner decision before the
-# freeze tag, recorded in design note Section 16, item C1, and mirrored here. Options:
+# freeze tag, recorded in design note Section 16, item C1, and mirrored here (fixed by the owner 2026-12-20:
+# "half_yesno_same_estimand"; revision record Section 15, "Owner decisions before freeze"). Options:
 #   "half_yesno_same_estimand": max(SESOI, |stored yes/no estimate of the same estimand| / 2)
 #   "sesoi": the smallest effect of interest
 #   "parent_primary": S-verb P2/P3 splits take the Section 10.2 table floor of P2/P3; S1 and its splits the SESOI
-# Gemma-4-31B-it uses the SESOI under every option. While None, the analysis refuses to run (exit 4).
+# Gemma-4-31B-it uses the SESOI under every option. If None or unknown, the analysis refuses to run (exit 4).
 SECONDARY_FLOORS = ("half_yesno_same_estimand", "sesoi", "parent_primary")
-SECONDARY_FLOOR: str | None = None
+SECONDARY_FLOOR: str | None = "half_yesno_same_estimand"
 SECONDARY_FLOOR_SOURCE = "design note Section 16 (Implementation clarifications 2026-12-20), item C1"
 
 ScoreMap = dict  # (state_id, action, cond) -> float

@@ -221,8 +221,13 @@ def test15_outputs_written_and_hashed(runs):
         want = "survives, full size" if -p2["L_F"]["estimate"] >= A.FLOORS[m]["P2"] else "survives, smaller"
         assert p2["final"]["category"] == want, (m, p2["L_F"]["estimate"])
         assert not any(v["primary"][k]["final"]["category"] == "opposite direction" for k in ("P1", "P2", "P3"))
-        # note moves exactly like aware in the mock: the role statement (aware-note) is never licensed
-        assert all(v["attribution"][k]["role_statement"] is False for k in ("P1", "P2", "P3"))
+        # note moves exactly like aware in the mock: the role statement (aware-note) is never licensed; a primary
+        # without an established shift gets no label at all (None), C21
+        for k in ("P1", "P2", "P3"):
+            a, cat = v["attribution"][k], v["primary"][k]["final"]["category"]
+            assert a["attribution_eligible"] is (cat in X.ATTRIBUTION_ELIGIBLE)
+            assert a["role_statement"] is (False if a["attribution_eligible"] else None), (m, k, cat)
+        assert v["attribution"]["P2"]["attribution_eligible"] is True
         # S1 has no planted first-move shift: never "survives"
         assert not v["S1"]["aware-blind"]["a_verdict_unadjusted"]["category"].startswith("survives")
         assert v["labels"] == ({"mixed_hardware": True} if m != "qwen3.5-9b" else {})
@@ -251,8 +256,10 @@ def test15_swapped_only_adds_swapped_contrasts(runs):
         assert extra and all("swapped" in k or k.endswith("object_identity_statement") for k in extra), sorted(extra)[:5]
         for k in ("primary", "decision", "S1", "S_verb", "paired_qf_minus_yn"):
             assert rn["models"][m][k] == ry["models"][m][k]
-        assert set(ry["models"][m]["attribution"]["P2"]) - set(rn["models"][m]["attribution"]["P2"]) == {
-            "aware-swapped", "swapped-blind", "object_identity_statement"}
+        ay, an = ry["models"][m]["attribution"]["P2"], rn["models"][m]["attribution"]["P2"]
+        assert set(ay) - set(an) == {"object_identity_statement"}
+        blk = "contrasts" if an["attribution_eligible"] else "contrasts_not_attributing"
+        assert set(ay[blk]) - set(an[blk]) == {"aware-swapped", "swapped-blind"}
 
 
 @needs_store
@@ -312,8 +319,9 @@ def test15_g0_failed_without_final_status_is_refused(tmp_path, mock_rows):
 
 @needs_store
 def test_attribution_direction_is_a_design_constant(tmp_path, mock_rows):
-    """C18 (owner decision before freeze): None in the code; the analysis refuses (exit 4) while None or unknown."""
-    assert X.ATTRIBUTION_DIRECTION is None
+    """C18 (fixed by the owner 2026-12-20: primary_estimate); the analysis refuses (exit 4) if it is reset to None or
+    to an unknown value."""
+    assert X.ATTRIBUTION_DIRECTION == "primary_estimate", "fixed by the owner 2026-12-20 (design note C18)"
     par, run, o = _make_run(tmp_path, "r", mock_rows, "three", "no")
     for d in (None, "same"):
         with floor("sesoi", direction=d), pytest.raises(SystemExit) as e:
@@ -396,10 +404,10 @@ def test_sec_floor_options():
 
 @needs_store
 def test_secondary_floor_is_a_design_constant(tmp_path, mock_rows):
-    """Not an addendum key (Section 14); the analysis refuses (exit 4) while the constant is None or unknown."""
+    """Not an addendum key (Section 14); the analysis refuses (exit 4) if the constant is reset to None or unknown."""
     from wf.research.ds_pa import exp3_params as PR
     assert "SECONDARY_FLOOR" not in PR.KEYS
-    assert S.SECONDARY_FLOOR is None, "fixed only by the owner in design note Section 16 C1 before the freeze tag"
+    assert S.SECONDARY_FLOOR == "half_yesno_same_estimand", "fixed by the owner 2026-12-20 (design note C1)"
     par, run, o = _make_run(tmp_path, "r", mock_rows, "three", "no")
     for rule in (None, "half"):
         with floor(rule), pytest.raises(SystemExit) as e:
@@ -417,3 +425,76 @@ def test15_mock_rows_need_allow_mock(tmp_path, mock_rows):
     with floor("sesoi"), pytest.raises(SystemExit) as e:
         A.run(par, run, STORED, o, b=BB)
     assert e.value.code == 3
+
+
+# ---------------------------------------------------------------- C21 end to end: each primary status
+@pytest.fixture(scope="module")
+def status_run(tmp_path_factory, ev):
+    """MODELS four, SWAPPED yes, under the shipped design constants. Planted per model:
+    qwen3.5-9b: useful non-goal acceptance falls (P2, yes/no direction) and goal-related failure acceptance falls
+                (P3, opposite to the yes/no direction), note and swapped unshifted (role/identity contrasts move);
+    qwen3-8b:   no shift, low variance (no material change);  mistral-7b-v0.3: no shift, high variance (not
+                determined);  gemma4-31b-it: budget exhausted (incomplete, listed in not_run_budget.json)."""
+    if not STORED.is_dir():
+        pytest.skip("stored yes/no scores (archive) not present")
+    kw = {"qwen3.5-9b": dict(dN=1.2, dG=-1.5, game_sd=0.2, cand_sd=0.3, shift_conds=("aware",)),
+          "qwen3-8b": dict(cand_sd=0.01), "mistral-7b-v0.3": dict(game_sd=1.5, cand_sd=1.0),
+          "gemma4-31b-it": dict(cand_sd=0.3)}
+    rows = {m: rows_from_LF(mock_LF(ev, ALLC, seed=31 + i, **kw[m]), gpu=_gpu(m)) for i, m in enumerate(kw)}
+    root = tmp_path_factory.mktemp("exp3status")
+    par, run, o = _make_run(root, "st", rows, "four", "yes", special={"gemma4-31b-it": "budget"})
+    assert (S.SECONDARY_FLOOR, X.ATTRIBUTION_DIRECTION) == ("half_yesno_same_estimand", "primary_estimate")
+    A.run(par, run, STORED, o, b=BB, check_sha=True)
+    return json.loads((o / "metrics.json").read_text()), (o / "report.md").read_text()
+
+
+def _assert_no_attribution(v, k, why):
+    a = v["attribution"][k]
+    assert v["primary"][k]["final"]["category"] == why, (k, v["primary"][k]["final"])
+    assert a["attribution_eligible"] is False and "contrasts" not in a
+    assert a["role_statement"] is None and a["object_identity_statement"] is None
+    assert why in a["no_attribution"] and "attribute nothing" in a["no_attribution"]
+    assert all(c["status"] in (X.NOT_ATTRIBUTING_STATUS, "not assessable")
+               for c in a["contrasts_not_attributing"].values())
+    assert any(c.get("result") for c in a["contrasts_not_attributing"].values())   # still computed and reported
+
+
+@needs_store
+def test_c21_each_primary_status_end_to_end(status_run, runs):
+    """Owner decision 2026-12-20 (design note Section 11.3 revised, C21): explanatory attribution only for an
+    established primary; the four-way distinction gate failure / budget exhaustion / indeterminate / equivalence
+    is preserved: four different statuses or verdicts, and only analysed models carry attribution blocks."""
+    res, rep = status_run
+    ms = res["models"]
+    # supported, yes/no direction (P2) and supported, opposite direction (P3): eligible, statements evaluated
+    q = ms["qwen3.5-9b"]
+    assert q["status"] == "analysed"
+    assert q["primary"]["P2"]["final"]["category"] in (X.FULL, X.SMALL)
+    assert q["primary"]["P3"]["final"]["category"] == X.OPP
+    for k in ("P2", "P3"):
+        a = q["attribution"][k]
+        assert a["attribution_eligible"] is True and "contrasts_not_attributing" not in a
+        # note and swapped did not move, so true task minus note / swapped carries the primary's own shift
+        assert a["role_statement"] is True and a["object_identity_statement"] is True, (k, a)
+    assert q["decision"]["row"] == 1                      # opposite direction: attribution does not change the row
+    # equivalent to zero (no material change) and indeterminate (not determined): no label, contrasts separate
+    for k in ("P2", "P3"):
+        _assert_no_attribution(ms["qwen3-8b"], k, X.NMC)
+        _assert_no_attribution(ms["mistral-7b-v0.3"], k, X.ND)
+    assert ms["qwen3-8b"]["status"] == ms["mistral-7b-v0.3"]["status"] == "analysed"
+    # budget exhaustion: not analysed, no attribution, no verdict
+    assert ms["gemma4-31b-it"] == {"model": "gemma4-31b-it", "status": "not run (budget)"}
+    # gate failure (the "mixed" run): not assessable, row 0, no attribution
+    g = runs["mixed"][0]["models"]["qwen3-8b"]
+    assert g["status"] == "not assessable" and g["decision"]["row"] in (0, "0") and "attribution" not in g
+    assert "attribution" not in runs["mixed"][0]["models"]["mistral-7b-v0.3"]
+    # the four labels are distinct
+    labels = {"gate": g["status"], "budget": ms["gemma4-31b-it"]["status"],
+              "indeterminate": ms["mistral-7b-v0.3"]["primary"]["P2"]["final"]["category"],
+              "equivalence": ms["qwen3-8b"]["primary"]["P2"]["final"]["category"]}
+    assert len(set(labels.values())) == 4, labels
+    # the report keeps the non-attributing contrasts apart and never prints a statement for them
+    assert rep.count("reported separately and attributing nothing") >= 4
+    for line in rep.splitlines():
+        if "attributing nothing" in line:
+            assert "role_statement" not in line and "object_identity_statement" not in line

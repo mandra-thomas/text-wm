@@ -39,9 +39,10 @@ def run(*args, mock_config=None, env=None) -> int:
 
 @pytest.fixture(scope="module", autouse=True)
 def _c4_option():
-    """Tests only: C4_UNTEMPLATED is None in the code until the owner fixes C16 (the gates stage then exits 4)."""
+    """The shipped C16 value (fixed by the owner 2026-12-20: nonmatch); restored after the module."""
     old = GT.C4_UNTEMPLATED
-    GT.C4_UNTEMPLATED = "exclude"
+    assert old == "nonmatch"
+    GT.C4_UNTEMPLATED = "nonmatch"
     yield
     GT.C4_UNTEMPLATED = old
 

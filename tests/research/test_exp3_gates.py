@@ -24,8 +24,9 @@ def _u(*k) -> float:
 
 @pytest.fixture(autouse=True)
 def _c4_option(monkeypatch):
-    """Tests only: C4_UNTEMPLATED is None in the code until the owner fixes C16; most tests need a valid value."""
-    monkeypatch.setattr(GT, "C4_UNTEMPLATED", "exclude")
+    """Restore the shipped C16 value (fixed by the owner 2026-12-20: nonmatch) before each test; tests that probe the
+    other option or the refusal set it themselves."""
+    monkeypatch.setattr(GT, "C4_UNTEMPLATED", C4_AS_SHIPPED)
 
 
 @pytest.fixture(scope="module")
@@ -164,7 +165,7 @@ def test11_criteria1_and_3_boundaries():
 def test11_criterion4_untemplated_option(monkeypatch):
     rows = _blind_rows(8, 0, n=10) + [{"cond": "blind", "action": "examine desk 1", "works": True,
                                        "reply": "You see a pen.", "first_id": 5}] * 2
-    assert C4_AS_SHIPPED is None, "C16 is an owner decision before freeze: None in the code until fixed"
+    assert C4_AS_SHIPPED == "nonmatch", "C16 fixed by the owner 2026-12-20 (design note Section 16, C16)"
     monkeypatch.setattr(GT, "C4_UNTEMPLATED", None)
     with pytest.raises(ValueError):
         GT.g2_condition(rows, 7, "blind")
@@ -235,3 +236,39 @@ def test_blinding_round2_planted_shares_below_one(dev):
 def test12_curly_apostrophe_failure_statement():
     from wf.research.ds_pa.exp3_readout import has_failure_statement
     assert has_failure_statement("You can\u2019t reach the shelf.") and has_failure_statement("You can't do that.")
+
+
+def _paths(d, pre=""):
+    if isinstance(d, dict):
+        for k, v in d.items():
+            yield from _paths(v, f"{pre}/{k}")
+    elif isinstance(d, (list, tuple)):
+        for i, v in enumerate(d):
+            yield from _paths(v, f"{pre}/{i}")
+    else:
+        yield pre, d
+
+
+def test_blinding_public_record_boolean_only_under_shipped_constants(dev):
+    """Owner decision 2026-12-20 (keep every revealing share and count sealed), re-verified under the shipped design
+    constants: in the operator-read gates record every per-condition value is a boolean, except the fixed sample
+    size `n` (identical across conditions) and the C16 option; criterion names are the only strings; the only floats
+    anywhere are the goal-blind G1 metrics (no condition, no contrast). Checked on two planted versions whose sealed
+    shares and counts differ between conditions."""
+    assert GT.C4_UNTEMPLATED == C4_AS_SHIPPED == "nonmatch"
+    pa, sa = _planted(dev, {"blind": (2, 1), "aware": (2, 1), "neutral": (3, 2), "note": (1, 1)}, 0)
+    pb, sb = _planted(dev, {"blind": (2, 1), "aware": (6, 3), "neutral": (1, 4), "note": (5, 1)}, 60)
+    assert sa != sb and pa == pb
+    for c, v in pa["g2"].items():
+        for k, x in v.items():
+            if k == "n":
+                assert x == pa["g2"]["blind"]["n"]
+            elif k == "c4_untemplated":
+                assert x == "nonmatch"
+            else:
+                assert isinstance(x, bool), (c, k, x)
+    assert all(isinstance(x, bool) for x in pa["cond_pass"].values())
+    assert all(isinstance(x, str) and x.startswith("G2 criterion") for x in pa["cond_failed"].values())
+    floats = [p for p, x in _paths(pa) if isinstance(x, float)]
+    assert all(p.startswith("/g1/") for p in floats), floats
+    assert "share" not in json.dumps(pa) and "_n\"" not in json.dumps(pa)

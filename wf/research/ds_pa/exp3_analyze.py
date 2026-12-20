@@ -13,8 +13,10 @@ A model whose gates failed is "not assessable" whatever not_run_budget.json says
 A model with <run>/<model>/g0_not_assessable_<model>.json (written by `exp3_score --stage g0final` after the owner
 confirms that a G0 failure is final) is "not assessable (G0)", also whatever not_run_budget.json says; a model with a
 g0_failed run metadata file but no such status file is refused (exit 3), never reported "not run (budget)" (review
-round 2, finding 3). Refuses (exit 4) while a design constant is unset: SECONDARY_FLOOR (C1) or
-exp3_decide.ATTRIBUTION_DIRECTION (C18).
+round 2, finding 3). Refuses (exit 4) if a design constant is unset or unknown: SECONDARY_FLOOR (C1) or
+exp3_decide.ATTRIBUTION_DIRECTION (C18) (both fixed by the owner 2026-12-20). Attribution labels only for a primary
+whose final verdict establishes a shift (Section 11.3 as revised 2026-12-20, C21); otherwise the contrasts are
+reported under "contrasts_not_attributing".
 """
 from __future__ import annotations
 
@@ -388,7 +390,8 @@ def analyse_model(model: str, rows: dict, gates: dict, ev_ctx: S.Ctx, yn: dict, 
                 con[k][f"{a}-{b}"] = _brief(r)
     for k in ("P1", "P2", "P3"):
         att[k] = X.attribution(res_F[k]["estimate"], con[k], cond_pass, gates.get("cond_failed", {}), swapped,
-                               sign=S.SIGN[k], direction=X.ATTRIBUTION_DIRECTION)
+                               sign=S.SIGN[k], direction=X.ATTRIBUTION_DIRECTION,
+                               primary_category=fs[k]["category"], primary_label=fs[k]["label"])
     out["attribution"] = att
 
     # decision
@@ -518,8 +521,15 @@ def report_md(res: dict[str, Any]) -> str:
                 L += ["", "Labels on question-free versus yes/no comparisons: " + ", ".join(
                     k.replace("_", "-") for k in v["labels"]) + "."]
             for k, a in v["attribution"].items():
-                st = {n: (x["status"] if isinstance(x, dict) else x) for n, x in a.items()}
-                L.append(f"- Attribution {k} (unadjusted): {json.dumps(st)}")
+                if a["attribution_eligible"]:
+                    st = {n: x["status"] for n, x in a["contrasts"].items()}
+                    lic = {n: a[n] for n in ("role_statement", "object_identity_statement") if n in a}
+                    L.append(f"- Attribution {k} (unadjusted; primary: {a['primary_verdict']}): statements "
+                             f"{json.dumps(lic)}; contrasts {json.dumps(st)}")
+                else:
+                    st = {n: x["status"] for n, x in a["contrasts_not_attributing"].items()}
+                    L.append(f"- Contrasts beside {k}, reported separately and attributing nothing: "
+                             f"{a['no_attribution']} Contrasts {json.dumps(st)}")
         L.append("")
     cm = res["cross_model"]
     L += ["## Across models", "", f"Rows of Section 11.1: {json.dumps(cm['rows_11_1'])}. A sentence summarising the "

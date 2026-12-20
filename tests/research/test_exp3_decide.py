@@ -142,35 +142,115 @@ def test_attribution_rules():
            "note-blind": env(-.01, -.03, .01), "aware-note": env(-.04, -.07, -.01),
            "aware-swapped": env(-.03, -.06, .002), "swapped-blind": env(-.02, -.04, 0)}
     ok = {"neutral": True, "note": True, "swapped": True}
-    a = X.attribution(-0.06, con, ok, swapped=True, direction="primary_estimate")
+    a = X.attribution(-0.06, con, ok, swapped=True, direction="primary_estimate", primary_category=FULL)
     assert a["role_statement"] is True and a["object_identity_statement"] is False
     a2 = X.attribution(-0.06, con, {"neutral": True, "note": False, "swapped": True}, {"note": "criterion 2"},
-                       direction="primary_estimate")
-    assert a2["note-blind"]["status"] == "not assessable" and a2["aware-note"]["status"] == "not assessable"
-    assert a2["aware-neutral"]["status"].startswith("reported") and a2["role_statement"] is False
-    assert "aware-swapped" not in a2 and "object_identity_statement" not in a2
-    assert X.attribution(+0.06, con, ok, direction="primary_estimate")["role_statement"] is False   # opposite sign
+                       direction="primary_estimate", primary_category=FULL)
+    c2 = a2["contrasts"]
+    assert c2["note-blind"]["status"] == "not assessable" and c2["aware-note"]["status"] == "not assessable"
+    assert c2["aware-neutral"]["status"].startswith("reported") and a2["role_statement"] is False
+    assert "aware-swapped" not in c2 and "object_identity_statement" not in a2
+    assert X.attribution(+0.06, con, ok, direction="primary_estimate",
+                         primary_category=FULL)["role_statement"] is False   # opposite sign
 
 
 def test_attribution_direction_readings_c18():
-    """C18: the two readings agree when the primary's estimate has the yes/no direction and differ when it does not.
-    Yes/no direction of P1/P2 is negative (SIGN -1). aware-note = -0.04 with an envelope excluding zero."""
+    """C18 (fixed 2026-12-20: primary_estimate): the two readings agree when the primary's estimate has the yes/no
+    direction and differ when it does not. Under the eligibility rule (C21) they can differ only for an "opposite
+    direction" primary; an estimate of 0 can never belong to an eligible primary. Yes/no direction of P1/P2 is
+    negative (SIGN -1). aware-note = -0.04 with an envelope excluding zero."""
+    assert X.ATTRIBUTION_DIRECTION == "primary_estimate"
     env = lambda e, lo, hi: {"estimate": e, "env95": [lo, hi]}
     con = {"aware-note": env(-.04, -.07, -.01), "note-blind": env(0, -.02, .02),
            "aware-neutral": env(0, -.02, .02), "neutral-blind": env(0, -.02, .02)}
     ok = {"neutral": True, "note": True}
-    for est in (-0.06,):                                   # primary in the yes/no direction: both readings license
-        assert X.attribution(est, con, ok, sign=-1, direction="primary_estimate")["role_statement"] is True
-        assert X.attribution(est, con, ok, sign=-1, direction="yesno_direction")["role_statement"] is True
-    # primary estimate opposite to the yes/no direction (+0.01): only the yes/no reading licenses aware-note = -0.04
-    assert X.attribution(+0.01, con, ok, sign=-1, direction="primary_estimate")["role_statement"] is False
-    assert X.attribution(+0.01, con, ok, sign=-1, direction="yesno_direction")["role_statement"] is True
-    # primary estimate exactly 0: the estimate reading cannot license; the yes/no reading still can
-    assert X.attribution(0.0, con, ok, sign=-1, direction="primary_estimate")["role_statement"] is False
-    assert X.attribution(0.0, con, ok, sign=-1, direction="yesno_direction")["role_statement"] is True
-    assert X.attribution(-0.06, con, ok, sign=-1, direction="yesno_direction")["direction_rule"] == "yesno_direction"
+    for cat in (FULL, SMALL):                              # primary in the yes/no direction: both readings license
+        assert X.attribution(-0.06, con, ok, sign=-1, direction="primary_estimate",
+                             primary_category=cat)["role_statement"] is True
+        assert X.attribution(-0.06, con, ok, sign=-1, direction="yesno_direction",
+                             primary_category=cat)["role_statement"] is True
+    # an "opposite direction" primary (+0.08, against the yes/no direction): the shipped reading follows the
+    # established shift, so aware-note = -0.04 (against it) is not licensed; the yes/no reading would license it
+    assert X.attribution(+0.08, con, ok, sign=-1, direction="primary_estimate",
+                         primary_category=OPP)["role_statement"] is False
+    assert X.attribution(+0.08, con, ok, sign=-1, direction="yesno_direction",
+                         primary_category=OPP)["role_statement"] is True
+    # estimate 0 or small and not established: no label under either reading (C21)
+    for est, cat in ((0.0, NMC), (+0.01, ND), (0.0, ND)):
+        for d in X.ATTRIBUTION_DIRECTIONS:
+            assert X.attribution(est, con, ok, sign=-1, direction=d, primary_category=cat)["role_statement"] is None
+    assert X.attribution(-0.06, con, ok, sign=-1, direction="yesno_direction",
+                         primary_category=FULL)["direction_rule"] == "yesno_direction"
     for bad in (None, "other"):
         with pytest.raises(ValueError):
-            X.attribution(-0.06, con, ok, sign=-1, direction=bad)
+            X.attribution(-0.06, con, ok, sign=-1, direction=bad, primary_category=FULL)
     with pytest.raises(ValueError):
-        X.attribution(-0.06, con, ok, direction="yesno_direction")          # needs the sign
+        X.attribution(-0.06, con, ok, direction="yesno_direction", primary_category=FULL)   # needs the sign
+
+
+# ---------------------------------------------------------------- C21: attribution eligibility (owner, 2026-12-20)
+_ENV = lambda e, lo, hi: {"estimate": e, "env95": [lo, hi]}
+# contrasts that WOULD license both statements for a negative primary estimate (aware-note and aware-swapped
+# negative with envelopes excluding zero), so any missing label comes from the eligibility rule alone
+_LICENSING = {"aware-neutral": _ENV(-.05, -.09, -.01), "neutral-blind": _ENV(0, -.02, .02),
+              "note-blind": _ENV(-.01, -.03, .01), "aware-note": _ENV(-.04, -.07, -.01),
+              "aware-swapped": _ENV(-.05, -.08, -.02), "swapped-blind": _ENV(0, -.02, .02)}
+_OK = {"neutral": True, "note": True, "swapped": True}
+
+
+@pytest.mark.parametrize("cat,label,eligible", [
+    (FULL, FULL, True),                                            # supported, yes/no direction, full size
+    (SMALL, SMALL, True),                                          # supported, yes/no direction, smaller
+    (OPP, OPP, True),                                              # supported, opposite (negative) direction
+    (NMC, NMC, False),                                             # equivalent to zero within the margin
+    (ND, ND, False),                                               # indeterminate
+    (ND, "not determined (threshold-fragile, game-fragile)", False),
+    (ND, "not determined (format-sensitive)", False),
+])
+@pytest.mark.parametrize("direction", ["primary_estimate", "yesno_direction"])
+def test_c21_attribution_only_for_an_established_primary(cat, label, eligible, direction):
+    """An indeterminate or equivalent-to-zero primary never receives an explanatory label (neither True nor False),
+    whatever its contrasts show and under either direction reading; its contrasts are still computed and reported,
+    unchanged in value, under a separate key whose status says they attribute nothing."""
+    est = -0.06
+    a = X.attribution(est, _LICENSING, _OK, swapped=True, sign=-1, direction=direction, primary_category=cat,
+                      primary_label=label)
+    assert a["attribution_eligible"] is eligible and a["primary_verdict"] == label
+    if eligible:
+        assert "contrasts_not_attributing" not in a and "no_attribution" not in a
+        assert isinstance(a["role_statement"], bool) and isinstance(a["object_identity_statement"], bool)
+        assert a["role_statement"] is True and a["object_identity_statement"] is True
+        assert all(v["status"] == "reported (unadjusted)" for v in a["contrasts"].values())
+    else:
+        assert "contrasts" not in a
+        assert a["role_statement"] is None and a["object_identity_statement"] is None
+        assert label in a["no_attribution"] and "attribute nothing" in a["no_attribution"]
+        sep = a["contrasts_not_attributing"]
+        assert set(sep) == set(_LICENSING)
+        assert all(v["status"] == X.NOT_ATTRIBUTING_STATUS for v in sep.values())
+        assert all(sep[n]["result"] == _LICENSING[n] for n in sep)            # computed and reported, unchanged
+        ref = X.attribution(est, _LICENSING, _OK, swapped=True, sign=-1, direction=direction, primary_category=FULL)
+        assert {n: v["result"] for n, v in sep.items()} == {n: v["result"] for n, v in ref["contrasts"].items()}
+
+
+def test_c21_gated_condition_stays_not_assessable_in_both_blocks():
+    """A condition that failed G2 criteria 2/3 stays "not assessable" with its criterion named, in the attributing
+    and in the non-attributing block (the gate distinction is not overwritten by the eligibility label)."""
+    ok = {"neutral": True, "note": False, "swapped": True}
+    for cat, key in ((FULL, "contrasts"), (NMC, "contrasts_not_attributing"), (ND, "contrasts_not_attributing")):
+        a = X.attribution(-0.06, _LICENSING, ok, {"note": "G2 criterion 3 (note)"}, swapped=True,
+                          direction="primary_estimate", primary_category=cat)
+        assert a[key]["aware-note"] == {"status": "not assessable", "criterion": "note: G2 criterion 3 (note)"}
+        assert a[key]["aware-neutral"]["status"] != "not assessable"
+
+
+def test_c21_requires_the_primary_verdict():
+    for bad in (None, "survives", "not determined (format-sensitive)"):
+        with pytest.raises(ValueError):
+            X.attribution(-0.06, _LICENSING, _OK, direction="primary_estimate", primary_category=bad)
+
+
+def test_c21_attribution_never_changes_the_row():
+    """Section 11.3: the attribution does not change the row; the eligibility rule adds no input to decide()."""
+    import inspect
+    assert "attribution" not in inspect.signature(X.decide).parameters
