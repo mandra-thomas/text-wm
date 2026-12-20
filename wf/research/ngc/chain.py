@@ -59,7 +59,7 @@ from typing import Any, Callable
 from .params import (BRACKET, CORE, LOAD_HOURS_PER_JOB, SEQ_PER_ITEM_CONDITION, STUDY, Params, SmokeRecord,
                      load_params, load_smoke_record)
 from .runner import (BUDGET_UNVERIFIED, EXIT_BUDGET, EXIT_BUDGET_UNVERIFIED, EXIT_G0, EXIT_LOCK, EXIT_OVERRUN, EXIT_TIME, STOP_MARGIN_FRACTION,
-                     STOP_MARGIN_MAX_S, TERMINAL, is_rescored, lock_holder, projection_hours, rescore_record,
+                     STOP_MARGIN_MAX_S, TERMINAL, ROWS, is_rescored, job_dir, read_rows, lock_holder, projection_hours, rescore_record,
                      step_state, study_hours, write_status)
 
 REPO = Path(__file__).resolve().parents[3]
@@ -134,14 +134,15 @@ def _log(out_root: Path, **ev: Any) -> None:
 
 def mark_not_run(out_root: Path, ss: list[Step], reason: str) -> list[str]:
     """Budget exhaustion (sacct-confirmed, or logs mode): every non-terminal step becomes not_run_budget, except a
-    step left budget_unverified by a stop on fallback counts: it holds partial rows, so it becomes budget_cap
-    ("stopped at the cap"; clarification 30)."""
+    step left budget_unverified by a stop on fallback counts: if it holds rows it becomes budget_cap ("stopped at the
+    cap"; clarification 30); if it holds none (e.g. a rescore stopped at its projection) it was not run: not_run_budget
+    (pre-freeze confirm O2)."""
     marked = []
     for s in ss:
         prev = state(out_root, s)
         if prev in TERMINAL:
             continue
-        if prev == BUDGET_UNVERIFIED:
+        if prev == BUDGET_UNVERIFIED and read_rows(job_dir(out_root, s.job, s.model, s.rescore) / ROWS):
             write_status(out_root, s.job, s.model, "budget_cap", s.rescore, label="stopped at the cap (confirmed)",
                          reason=reason, previous=prev)
         else:

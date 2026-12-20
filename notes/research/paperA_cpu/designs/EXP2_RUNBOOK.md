@@ -117,8 +117,11 @@ export NGC_TAG=<A1 tag>
    It reports, per model, the smoke status (G0), the median yes/no mass per condition, the plain and cached paces (mean
    and per-item median), G5 if offered, and then the tier chosen by the tier rule with every tier's projected cost.
    Look at nothing else in the smoke scores.
-3. **Tier.** If `tier` is null (tier 1 exceeds B) or any model's smoke failed G0, nothing is queued and the design
-   returns for a decision. Otherwise reconcile: `python -m wf.research.ngc.chain reconcile --out $NGC_OUT
+3. **Tier.** If `tier` is null (tier 1 exceeds B) or any model's smoke failed G0 (`g0_pass: false`, models in
+   `g0_failed_models`), nothing is queued and the design returns for a decision. `g0_pass: null` is not a G0
+   failure: a smoke step was stopped by a sacct-confirmed budget stop or marked "not run (access)" (`smoke_stops`
+   gives the reason per model), so G0 was not assessed for it; report it as such. The summary refuses to run while a
+   smoke step is `budget_unverified` or has no status (resolve it first, exit 7 in section 4). Otherwise reconcile: `python -m wf.research.ngc.chain reconcile --out $NGC_OUT
    --ledger-hours <NGC4666 actual hours in ledger.py status, 0 before any record>` writes `$NGC_OUT/budget_reconciliation.json` (the chain also writes
    it when the smoke phase finishes). Check `mode` is `sacct` (a fallback mode means sacct failed: find out why), that
    the summary's `smoke_gpu_hours` (and `smoke_budget_mode`) agree with its `sacct_total`, and that `ledger_flag` is
@@ -162,9 +165,11 @@ min(600 s, 10% of the wall time). At its end the job calls the chain with its ex
   submitted. The scope rule of section 7 applies at analysis.
 - 7 (budget check pending: the cap looked reached, or the next step's minimum budget looked uncovered, on fallback
   counts because sacct did not answer after three attempts; clarification 30): the chain stops and marks nothing; the
-  status is `budget_unverified`. Find out why sacct fails, then `chain start --phase full` once it answers: the
+  status is `budget_unverified`. Find out why sacct fails, then `chain start --phase <the phase that stopped: smoke,
+  full or rescore>` once it answers: the
   budget is then decided on sacct counts (continue, or "budget cap reached" / "not run (budget)"). The analysis refuses
-  to start while any status is `budget_unverified`.
+  to start while any status is `budget_unverified`, and so does the smoke summary while any smoke step is
+  `budget_unverified` or has no status yet (a pending check is not a G0 failure).
 - 2 (G0 failed): the chain stops; the run is over.
 - 4 (job over 1.5 times its projection): the chain stops. Read the job's `.out`/`.err` and `job_log.jsonl` for an
   infrastructure fault, **without opening `scores.jsonl`**, then `chain start --phase full` resubmits the step (it
@@ -179,7 +184,8 @@ ended), mark the remaining steps with `python -m wf.research.ngc.chain mark-not-
 job holds the lock and never overwrites a finished or budget status. Those models are reported "not assessable: core
 conditions not run (access)"; their partial scores are kept and not read. Jobs refused before scoring (by the job checks,
 G5, the lock, the guard, the environment or model-cache checks, or a budget check at start) leave `$NGC_OUT/job_refusals.jsonl`, which
-the fallback accounting uses to charge them their time to refusal plus 0.1 h.
+the fallback accounting uses to charge them their time to refusal plus 0.35 h (0.1 h plus the chain hook's sacct
+timeout tail, 0.25 h).
 
 **Minimum budget for a step.** The chain submits a step only if the remaining budget covers the step's load time
 (0.25 h) plus one scoring unit (one item under all the job's conditions, at the model's smoke pace) plus the clean-stop

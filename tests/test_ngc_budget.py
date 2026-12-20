@@ -78,17 +78,17 @@ def test_sacct_is_authoritative_takes_the_max_with_logs_and_ignores_foreign_rows
     assert set(by) == {"11", "12", "13"}
     assert by["11"]["counted_hours"] == pytest.approx(2.0) and by["11"]["source"] == "sacct"
     assert by["12"]["counted_hours"] == pytest.approx(1.5) and by["12"]["sacct_hours"] == pytest.approx(1.0)
-    assert by["13"]["source"].startswith("fallback") and by["13"]["counted_hours"] == pytest.approx(0.6)
-    assert acc["total"] == pytest.approx(2.0 + 1.5 + 0.6)
+    assert by["13"]["source"].startswith("fallback") and by["13"]["counted_hours"] == pytest.approx(0.85)  # 0.5 + 0.35 (confirm O1)
+    assert acc["total"] == pytest.approx(2.0 + 1.5 + 0.85)
     assert acc["sacct_total"] == pytest.approx(3.0)
     # the own job (review m2): only its finished instances count (here all of it: COMPLETED); the runner adds its
     # current session from NGC_T0
     own = Bu.accounting(out, exclude_job="11", env={}, sacct=sa)
-    assert own["total"] == pytest.approx(2.0 + 1.5 + 0.6)
+    assert own["total"] == pytest.approx(2.0 + 1.5 + 0.85)
     assert next(j for j in own["jobs"] if j["job_id"] == "11")["source"] == "sacct (own job: earlier instances only)"
     # a restriction to smoke steps; a core step is not a smoke step
     session(out, "core_qwen3-8b", "15", 30_000.0, 1.0)
-    assert Bu.accounting(out, env={}, sacct=sa, steps_prefix="smoke_")["total"] == pytest.approx(4.1)
+    assert Bu.accounting(out, env={}, sacct=sa, steps_prefix="smoke_")["total"] == pytest.approx(4.35)  # 2.0 + 1.5 + 0.85
 
 
 def test_gpu_count_parsing():
@@ -99,8 +99,8 @@ def test_gpu_count_parsing():
 
 def test_sacct_failure_falls_back_conservatively(tmp_path):
     out = tmp_path / "o"
-    session(out, "core_qwen3-8b", "21", 0.0, 1.0)                 # ended: logged + 0.1
-    session(out, "core_llama3.1-8b", "22", 10_000.0, 0.5, False)  # killed: max(logged + 0.1, granted 120 min)
+    session(out, "core_qwen3-8b", "21", 0.0, 1.0)                 # ended: logged + 0.35 (confirm O1)
+    session(out, "core_llama3.1-8b", "22", 10_000.0, 0.5, False)  # killed: max(logged + 0.35, granted 120 min)
     submitted(out, "core_llama3.1-8b", "22", 120)
     submitted(out, "core_qwen3.5-9b", "23", 60)                   # no log at all: granted 60 min
     submitted(out, "bracket_qwen3-8b", "24", None)                # pre-revision-4 log, no minutes: script default
@@ -109,7 +109,7 @@ def test_sacct_failure_falls_back_conservatively(tmp_path):
     acc = Bu.accounting(out, env={}, sacct=fake_sacct(tmp_path, ["junk"], rc=1))
     assert acc["mode"] == Bu.MODE_FALLBACK and "failed" in acc["sacct_error"]
     by = {j["job_id"]: j["counted_hours"] for j in acc["jobs"]}
-    assert by == pytest.approx({"21": 1.1, "22": 2.0, "23": 1.0, "24": C.WALL_MIN["bracket"] / 60})
+    assert by == pytest.approx({"21": 1.35, "22": 2.0, "23": 1.0, "24": C.WALL_MIN["bracket"] / 60})
     # sacct missing while inside a Slurm job: the same fallback
     acc2 = Bu.accounting(out, env={"SLURM_JOB_ID": "99"}, sacct=str(tmp_path / "no-sacct"))
     assert acc2["mode"] == Bu.MODE_FALLBACK and acc2["total"] == pytest.approx(acc["total"])
@@ -126,7 +126,7 @@ def test_no_scheduler_sums_the_logs_as_before(tmp_path):
     # a session with a job id: fallback (logged + allowance), the id-less ones logged + allowance each
     session(out, "core_qwen3.5-9b", "21", 20_000.0, 1.0)
     acc = Bu.accounting(out, env={}, sacct=str(tmp_path / "no-sacct"))
-    assert acc["mode"] == Bu.MODE_FALLBACK and acc["total"] == pytest.approx(1.1 + 1.25 + 0.2)
+    assert acc["mode"] == Bu.MODE_FALLBACK and acc["total"] == pytest.approx(1.35 + 1.25 + 0.2)  # confirm O1: 1.0 + 0.35
     # a chain submission alone (no log): fallback, its granted wall time
     out2 = tmp_path / "o2"
     session(out2, "core_qwen3-8b", None, 0.0, 1.0)

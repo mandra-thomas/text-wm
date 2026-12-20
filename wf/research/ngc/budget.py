@@ -17,13 +17,15 @@ SACCT_RETRY_DELAYS_S (a missing binary is not retried).
 Per job, the counted hours are
   * sacct row found:  max(ElapsedRaw x GPUs / 3600, the job's logged hours)          source "sacct"
   * no sacct row (sacct failed, missing or foreign row), conservative fallback:
-      logged session(s), every one ending in an end or stop event:  logged + UNLOGGED_ALLOWANCE_H   (the Slurm prolog
-                                                                    before NGC_T0 and the chain hook after the runner)
+      logged session(s), every one ending in an end or stop event:  logged + FALLBACK_ALLOWANCE_H   (0.35 h: the Slurm
+                                                                    prolog before NGC_T0 and the chain hook after the
+                                                                    runner, 0.1 h, plus the hook's sacct timeout tail
+                                                                    SACCT_TAIL_H, 0.25 h; pre-freeze confirm O1)
       logged, but a session without an end or stop event (killed, crashed): max(logged + allowance, granted wall time)
       no log, but a refusal record with the job's start time:  time from start to refusal + allowance
       no log at all (died before the runner logged, or never reached it):    the granted wall time (Slurm's kill limit;
                                                                               the ledger's reservation convention)
-  * sessions without a job id (run outside Slurm while a scheduler is present): logged + allowance.
+  * sessions without a job id (run outside Slurm while a scheduler is present): logged + UNLOGGED_ALLOWANCE_H (0.1 h).
   * the calling job's own id (`exclude_job`, the runner counts its current session from NGC_T0): only its earlier
     instances (sacct instances that have finished) and its earlier logged sessions; nothing earlier counts 0.
 Mode "logs (no scheduler)": no sacct binary, no SLURM_JOB_ID and no Slurm job id anywhere under the output root (a
@@ -52,6 +54,11 @@ UNLOGGED_ALLOWANCE_H = 0.1
 SACCT_FIELDS = "JobID,JobName,ElapsedRaw,AllocTRES,State"
 SACCT_TIMEOUT_S = 120
 SACCT_RETRY_DELAYS_S: tuple[float, ...] = (30.0, 60.0)  # Major 1: 3 attempts before the fallback
+# pre-freeze confirm O1: when sacct times out, the chain hook after the runner (advance, then the automatic
+# reconciliation) makes up to two accounting calls, each up to 3 x SACCT_TIMEOUT_S plus the retry waits (0.25 h in
+# all). A Slurm job charged on fallback counts after its last logged event is charged that tail on top of the 0.1 h.
+SACCT_TAIL_H = 2 * ((len(SACCT_RETRY_DELAYS_S) + 1) * SACCT_TIMEOUT_S + sum(SACCT_RETRY_DELAYS_S)) / 3600
+FALLBACK_ALLOWANCE_H = UNLOGGED_ALLOWANCE_H + SACCT_TAIL_H
 SACCT_START = "2026-12-01"  # review m3: sacct -S (before any job of the study)
 # sacct states of an instance that is still going (or not started): its elapsed time is not an earlier instance's
 UNFINISHED_STATES = ("RUNNING", "COMPLETING", "PENDING", "CONFIGURING", "SUSPENDED")
@@ -289,19 +296,19 @@ def accounting(out_root: str | Path, exclude_job: str | None = None, env: dict |
             rec.update(sacct_hours=sh, counted_hours=max(sh, logged), log_minus_sacct=logged - sh,
                        source="sacct (own job: earlier instances only)" if own else "sacct")
         elif ss and rec["all_sessions_ended"]:
-            rec.update(sacct_hours=None, counted_hours=logged + UNLOGGED_ALLOWANCE_H,
+            rec.update(sacct_hours=None, counted_hours=logged + FALLBACK_ALLOWANCE_H,
                        source="fallback: logged + allowance")
         elif ss:
-            c = max(logged + UNLOGGED_ALLOWANCE_H, wall_h or 0.0)
+            c = max(logged + FALLBACK_ALLOWANCE_H, wall_h or 0.0)
             rec.update(sacct_hours=None, counted_hours=c, source="fallback: unfinished session, granted wall time")
         elif ref is not None and ref.get("t0") is not None and ref.get("t") is not None:
-            c = max(0.0, float(ref["t"]) - float(ref["t0"])) / 3600 + UNLOGGED_ALLOWANCE_H
+            c = max(0.0, float(ref["t"]) - float(ref["t0"])) / 3600 + FALLBACK_ALLOWANCE_H
             rec.update(sacct_hours=None, counted_hours=c,
                        source="fallback: refused before scoring, time to refusal + allowance")
         elif own:
             rec.update(sacct_hours=None, counted_hours=0.0, source="fallback: own job, nothing earlier")
         else:
-            rec.update(sacct_hours=None, counted_hours=wall_h if wall_h is not None else UNLOGGED_ALLOWANCE_H,
+            rec.update(sacct_hours=None, counted_hours=wall_h if wall_h is not None else FALLBACK_ALLOWANCE_H,
                        source="fallback: no log, granted wall time")
         jobs.append(rec)
     no_id_h = sum(s["hours"] + UNLOGGED_ALLOWANCE_H for s in no_id)

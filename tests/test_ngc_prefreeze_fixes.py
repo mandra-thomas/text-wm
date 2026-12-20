@@ -81,7 +81,7 @@ def test_b13_session_ending_in_stop_is_logged_plus_allowance(tmp_path):
     R.log_event(d, t=1800.0, event="stop", session="s", reason="budget")
     submitted(out, "core_qwen3-8b", "53", 600)
     j = Bu.accounting(out, env={}, sacct=fake_sacct(tmp_path, ["x"], rc=1))["jobs"][0]
-    assert j["source"] == "fallback: logged + allowance" and j["counted_hours"] == pytest.approx(0.6)
+    assert j["source"] == "fallback: logged + allowance" and j["counted_hours"] == pytest.approx(0.85)  # 0.5 + 0.35 (confirm O1)
 
 
 def test_b14_last_record_a_row_is_measured_to_the_row(tmp_path):
@@ -105,7 +105,7 @@ def test_b15_sessions_without_job_id_get_the_allowance_in_both_modes(tmp_path):
     assert acc["mode"] == Bu.MODE_SACCT and acc["no_job_id_hours"] == pytest.approx(1.1)
     assert acc["total"] == pytest.approx(0.5 + 1.1)
     fb = Bu.accounting(out, env={}, sacct=fake_sacct(tmp_path, ["x"], rc=1, name="bad"))
-    assert fb["mode"] == Bu.MODE_FALLBACK and fb["total"] == pytest.approx(0.6 + 1.1)
+    assert fb["mode"] == Bu.MODE_FALLBACK and fb["total"] == pytest.approx(0.5 + 0.35 + 1.1)  # confirm O1
 
 
 def test_b11_r7_r8_smoke_summary_counts_exactly_the_smoke_jobs(tmp_path, monkeypatch):
@@ -120,6 +120,8 @@ def test_b11_r7_r8_smoke_summary_counts_exactly_the_smoke_jobs(tmp_path, monkeyp
                                f"73|ngc4666-core|7200|{tres(1)}|COMPLETED",
                                f"74|ngc4666-core|9000|{tres(1)}|COMPLETED"])
     monkeypatch.setenv("NGC_SACCT", sa)
+    for m in params.candidate_models():  # confirm F1: the summary reads only finished smoke steps
+        R.write_status(out, "smoke", m, "complete")
     s = R.smoke_summary(out, params)
     assert s["smoke_budget_mode"] == Bu.MODE_SACCT and s["smoke_gpu_hours"] == pytest.approx(1.5)
 
@@ -148,7 +150,7 @@ def test_refused_job_is_charged_its_time_to_refusal_in_the_fallback(tmp_path):
     submitted(out, "core_qwen3-8b", "81", 600)
     j = Bu.accounting(out, env={}, sacct=NOSACCT)["jobs"][0]
     assert j["source"] == "fallback: refused before scoring, time to refusal + allowance"
-    assert j["counted_hours"] == pytest.approx(0.2 + 0.1, abs=0.01)
+    assert j["counted_hours"] == pytest.approx(0.2 + 0.35, abs=0.01)  # confirm O1
     # without the start time: the granted wall time, as before
     Bu.record_refusal(out, "guard", "x", env={"SLURM_JOB_ID": "82", "NGC_JOB_STEP": "core_llama3.1-8b"})
     submitted(out, "core_llama3.1-8b", "82", 600)
@@ -302,6 +304,7 @@ def test_chain_exit7_stops_without_markers_and_start_resumes(tmp_path):
     r = C.advance("full", params, a2, out, submit=lambda s, m, e: got.append(s.name) or "")
     assert r["action"] == "submit" and got == ["core_qwen3-8b"]
     # once a confirmed cap stops the chain, the pending step becomes budget_cap (partial rows), the rest not run
+    (out / "core_qwen3-8b" / R.ROWS).write_text(json.dumps({"id": "i0", "cond": "real"}) + "\n")
     marked = C.mark_not_run(out, C.steps("full", params, a2), "budget cap B reached")
     st = states(out, "full", params, a2)
     assert "core_qwen3.5-9b" not in marked and st["core_qwen3-8b"] == "budget_cap"
@@ -503,3 +506,99 @@ def test_r12_in_loop_recheck_uses_the_sacct_spent(tmp_path, monkeypatch):
     assert len(rech) == 1 and rech[0]["mode"] == Bu.MODE_SACCT and rech[0]["spent"] == pytest.approx(0.01)
     assert res["status"] == "complete", res
     assert not [e for e in ev if e.get("event") == "stop"]
+
+
+# ---------------- pre-freeze confirm (2026-12-20): F1 smoke summary, O1 fallback tail, O2 label ----------------
+
+def _smoke_with(tmp_path, monkeypatch, statuses: dict[str, str]):
+    """Smoke dirs with a few rows for every candidate model; `statuses` overrides "complete" (None = no status)."""
+    monkeypatch.setenv("NGC_SACCT", NOSACCT)
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    params = params_file(tmp_path)
+    out = tmp_path / "o"
+    for m in params.candidate_models():
+        smoke_rows(out, m, 0.0)
+        f = R.job_dir(out, "smoke", m) / R.ROWS
+        rows = [json.loads(x) for x in f.read_text().splitlines()]
+        f.write_text("".join(json.dumps({**r, "mass": 0.8 if r["readout"] == "yn" else None, "unit": r["id"],
+                                             "t_done": 1000.0 + 21.0 * int(r["id"][1:]), "item_sequences": 42,
+                                             "item_seconds": 21.0}) + "\n" for r in rows))
+        st = statuses.get(m, "complete")
+        if st is not None:
+            R.write_status(out, "smoke", m, st)
+    return params, out
+
+
+def test_f1_smoke_summary_refuses_a_pending_budget_check(tmp_path, monkeypatch):
+    params = params_file(tmp_path)
+    m = params.candidate_models()[1]
+    params, out = _smoke_with(tmp_path, monkeypatch, {m: R.BUDGET_UNVERIFIED})
+    with pytest.raises(SystemExit, match=r"not finished .*budget_unverified.*not a G0 failure"):
+        R.smoke_summary(out, params)
+
+
+def test_f1_smoke_summary_refuses_an_unmarked_smoke_step(tmp_path, monkeypatch):
+    params = params_file(tmp_path)
+    for st in (None, "time_stop", "overrun_stop"):  # chain stopped on fallback counts with no marker, or mid-run
+        params, out = _smoke_with(tmp_path / str(st), monkeypatch, {params.candidate_models()[2]: st})
+        with pytest.raises(SystemExit, match="not finished"):
+            R.smoke_summary(out, params)
+
+
+@pytest.mark.parametrize("stop", ["budget_cap", "not_run_budget", "not_run_access"])
+def test_f1_budget_and_access_stops_are_not_g0_failures(tmp_path, monkeypatch, stop):
+    params = params_file(tmp_path)
+    m = params.candidate_models()[0]
+    params, out = _smoke_with(tmp_path, monkeypatch, {m: stop})
+    s = R.smoke_summary(out, params)
+    assert s["g0_pass"] is None and s["tier"] is None and s["g0_failed_models"] == []
+    assert list(s["smoke_stops"]) == [m] and "not a G0 failure" in s["smoke_stops"][m]
+    assert ("access" in s["smoke_stops"][m]) == (stop == "not_run_access")
+    # an A2 carrying it is refused with the stop's reason, never as a G0 failure
+    from wf.research.ngc.params import load_smoke_record
+    p = tmp_path / "A2.json"
+    p.write_text(json.dumps({**s, "smoke_budget_mode": "sacct"}))
+    with pytest.raises(SystemExit, match="G0 not assessed.*not a G0 failure") as e:
+        load_smoke_record(p, params)
+    assert "failed G0" not in str(e.value)
+
+
+def test_f1_a_real_g0_failure_stays_a_failure_and_all_complete_passes(tmp_path, monkeypatch):
+    params = params_file(tmp_path)
+    ms = params.candidate_models()
+    params, out = _smoke_with(tmp_path / "a", monkeypatch, {ms[0]: "g0_failed", ms[1]: "not_run_budget"})
+    s = R.smoke_summary(out, params)
+    assert s["g0_pass"] is False and s["g0_failed_models"] == [ms[0]] and s["tier"] is None
+    from wf.research.ngc.params import load_smoke_record
+    p = tmp_path / "A2.json"
+    p.write_text(json.dumps({**s, "smoke_budget_mode": "sacct"}))
+    with pytest.raises(SystemExit, match="the smoke failed G0"):
+        load_smoke_record(p, params)
+    params, out = _smoke_with(tmp_path / "b", monkeypatch, {})
+    s = R.smoke_summary(out, params)
+    assert s["g0_pass"] is True and s["smoke_stops"] == {} and s["g0_failed_models"] == []
+
+
+def test_o1_fallback_allowance_covers_the_sacct_timeout_tail(tmp_path):
+    # 2 calls x (3 x 120 s + 30 s + 60 s) = 900 s = 0.25 h, on top of the 0.1 h
+    assert Bu.SACCT_TAIL_H == pytest.approx(0.25) and Bu.FALLBACK_ALLOWANCE_H == pytest.approx(0.35)
+    out = tmp_path / "o"
+    session(out, "core_qwen3-8b", "91", 0.0, 1.0)
+    session(out, "core_llama3.1-8b", None, 10_000.0, 0.5)  # no job id: 0.1 h as before
+    sa = fake_sacct(tmp_path, [f"91|ngc4666-core|3600|{tres(1)}|COMPLETED"])
+    assert Bu.accounting(out, env={}, sacct=sa)["total"] == pytest.approx(1.0 + 0.6)  # sacct mode unchanged
+    fb = Bu.accounting(out, env={}, sacct=NOSACCT)
+    assert fb["mode"] == Bu.MODE_FALLBACK and fb["total"] == pytest.approx(1.35 + 0.6)
+
+
+def test_o2_pending_step_without_rows_is_marked_not_run_budget(tmp_path):
+    params = params_file(tmp_path)
+    out = tmp_path / "out"
+    a2 = a2_rec(params, 3)
+    ss = C.steps("full", params, a2)
+    R.write_status(out, ss[0].job, ss[0].model, R.BUDGET_UNVERIFIED, ss[0].rescore)  # no rows
+    R.write_status(out, ss[1].job, ss[1].model, R.BUDGET_UNVERIFIED, ss[1].rescore)
+    (R.job_dir(out, ss[1].job, ss[1].model, ss[1].rescore) / R.ROWS).write_text('{"id": "i0"}\n')
+    C.mark_not_run(out, ss, "budget cap B reached")
+    st = states(out, "full", params, a2)
+    assert st[ss[0].name] == "not_run_budget" and st[ss[1].name] == "budget_cap"

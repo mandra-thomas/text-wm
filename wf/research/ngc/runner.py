@@ -66,6 +66,10 @@ STOP_MARGIN_MAX_S, STOP_MARGIN_FRACTION = 600.0, 0.1
 # ("not run (budget)"), not run for want of cluster access ("not run (access)", marked by the operator; clarification
 # 30), or G0 failed (the whole run stops). "budget_unverified" is NOT terminal (clarification 30).
 TERMINAL = ("complete", "budget_cap", "not_run_budget", "not_run_access", "g0_failed")
+# smoke_summary: terminal smoke statuses that are neither complete nor a G0 failure (confirm F1)
+SMOKE_STOP_REASONS = {"budget_cap": "smoke stopped at the budget cap (sacct-confirmed): not a G0 failure",
+                      "not_run_budget": "smoke not run (budget, sacct-confirmed): not a G0 failure",
+                      "not_run_access": "smoke not run (access, clarification 30): not a G0 failure"}
 LOCK = "active.json"
 LOCK_STALE_S = 30 * 60
 HEARTBEAT_S = 5 * 60
@@ -683,14 +687,20 @@ def smoke_summary(out_root: str | Path, params: Params) -> dict:
     from .budget import accounting
 
     out: dict[str, Any] = {"study": STUDY, "models": {}, "pace_s": {}, "g5_pass": {}}
-    g0 = True
+    # pre-freeze confirm F1: G0 is read only from finished smoke steps. A step that is not terminal (budget check
+    # pending, or no marker yet) is refused: a pending check is not a gate failure (clarification 30).
+    sts = {m: step_state(out_root, "smoke", m) for m in params.candidate_models()}
+    pending = {m: s for m, s in sts.items() if s not in TERMINAL}
+    if pending:
+        raise SystemExit(f"smoke summary refused: smoke step(s) not finished {pending} (a budget check pending or no "
+                         "status yet is not a G0 failure); resolve them first (runbook section 2, exit 7)")
+    stops = {m: SMOKE_STOP_REASONS[s] for m, s in sts.items() if s in SMOKE_STOP_REASONS}
+    g0_failed = sorted(m for m, s in sts.items() if s == "g0_failed")
     acc = accounting(out_root, steps_prefix="smoke_")  # revision 4: sacct-accounted smoke hours where available
     for m in params.candidate_models():
         d = job_dir(Path(out_root), "smoke", m)
-        st = json.loads((d / STATUS).read_text()) if (d / STATUS).exists() else {"status": "missing"}
+        st = json.loads((d / STATUS).read_text())
         rows = read_rows(d / ROWS)
-        ok = st["status"] == "complete"
-        g0 &= ok
         mass: dict[str, list[float]] = defaultdict(list)
         for r in rows:
             if r["readout"] == "yn" and r["set"] == "failure" and r["routine"] == "plain":
@@ -715,7 +725,12 @@ def smoke_summary(out_root: str | Path, params: Params) -> dict:
         if p:
             out["pace_s"][m] = p["mean_s"]
         out["g5_pass"][m] = use_cached
-    out["g0_pass"] = g0
+    # True: every smoke complete. False: a smoke failed G0 (the run stops, whatever else happened). None: no G0
+    # failure, but a smoke step was stopped for budget or access, so G0 was not assessed for it (not a G0 failure).
+    out["g0_pass"] = False if g0_failed else (None if stops else True)
+    out["g0_failed_models"] = g0_failed
+    out["smoke_stops"] = stops
+    g0 = out["g0_pass"] is True
     hours = acc["total"]
     out["smoke_gpu_hours"] = hours
     out["smoke_budget_mode"] = acc["mode"]

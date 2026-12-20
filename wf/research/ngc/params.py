@@ -254,11 +254,16 @@ def load_smoke_record(path: str | Path | None, params: Params) -> SmokeRecord:
     d = json.loads(Path(path).read_text())
     if d.get("study") != STUDY:
         raise ValueError(f"{path}: not an {STUDY} smoke record")
+    # confirm F1: g0_pass null = a smoke stopped for budget or access (not a G0 failure); checked before the tier,
+    # which is null in both cases
+    if d.get("g0_pass") is None:
+        raise SystemExit(f"{path}: G0 not assessed, a smoke step stopped for budget or access "
+                         f"({d.get('smoke_stops')}); not a G0 failure; nothing is queued")
+    if d.get("g0_pass") is not True:
+        raise SystemExit(f"{path}: the smoke failed G0; nothing is queued")
     tier = d.get("tier")
     if tier not in params.ladder():
         raise ValueError(f"{path}: tier {tier!r} is not on the M4={params.M4} ladder")
-    if not d.get("g0_pass"):
-        raise SystemExit(f"{path}: the smoke failed G0; nothing is queued")
     # review m1: the tier rule uses the smoke GPU-hours, which must be scheduler-accounted (clarification 28)
     if d.get("smoke_budget_mode") != "sacct":
         raise SystemExit(f"{path}: smoke_budget_mode is {d.get('smoke_budget_mode')!r}, not 'sacct'; addendum A2 "
