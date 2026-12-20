@@ -12,3 +12,5 @@ Work that needed no model forward pass: two exploratory analyses of stored score
 | `designs/EXP3_alfworld_question_free_feasibility.md` | Question-free feasibility readout on the ALFWorld decision population | Reviewed design, not yet frozen |
 
 Each analysis folder carries its own `SHA256SUMS`. Scripts are run from outside their folder with `python -I`.
+
+Experimental designs that have not been run, or were stopped before an answer, are indexed in `BACKLOG_unrun_designs.md` (in this folder) with their status, blockers, compute and an order by information gain; it also lists stopped studies that are not worth rerunning as designed. Nothing in it is a result.
