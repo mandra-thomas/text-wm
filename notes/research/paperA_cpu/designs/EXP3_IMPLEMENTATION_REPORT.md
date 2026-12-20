@@ -53,6 +53,8 @@ layout only with `allow_mock`.
 4. **C21** (design change of Section 11.3): explanatory attribution only for a primary with an established shift
    ("survives" or "opposite direction"); for "no material change" or "not determined" the contrasts are reported
    under `contrasts_not_attributing`, labelled as attributing nothing, and both statements are `null`. Test 16.
+   For an eligible primary the statements are `"licensed"`, `"not licensed"` or `"not assessable"` (review M1,
+   2026-12-20); test 17 covers the wiring end to end.
 5. **C4** kept (a complete model with a budget mark is refused, exit 3); **C19** confirmed (only gate booleans
    public; every share and count sealed), re-verified by a new test under the shipped constants.
 6. **Addendum**: proposed values written in `EXP3_parameters.md` as an unread draft (four models, SWAPPED yes, L40S
@@ -84,6 +86,12 @@ checks below and the independent review of the C21 change (note and code) come f
 - Review round 2 (2026-12-20): the gates file and stdout carry gate booleans only (Section 6 allowed the shares;
   C19 revised); the smoke record and run metadata keep only the two gaps of a consistency violation, details sealed;
   a final G0 failure gets `g0_not_assessable_<model>.json` (`--stage g0final`, C20) and is never "not run (budget)";
-  C16 and C18 are design constants set to `None` with refusals (exit 4). See the review file's "Response round 2".
+  C16 and C18 became design constants with refusals (exit 4) when unset; the owner fixed them on 2026-12-20
+  (`nonmatch`, `primary_estimate`), and they still refuse if reset to `None` or an unknown value. See the review
+  file's "Response round 2".
+- Review of the pre-freeze decisions (2026-12-20): statements of an eligible primary are `"licensed"`,
+  `"not licensed"` or `"not assessable"` with reasons (M1); the record and report name the shift explained (m1);
+  test 17 adds the end-to-end readout and verdict wiring of the attribution (M2) and the leave-one-game-out
+  condition of "opposite direction" (M3). No rule changed. Note Section 15 lists every item.
 - The analysis tests depend on the stored yes/no scores in the archive and skip without them.
 - The job scripts are untested beyond syntax.

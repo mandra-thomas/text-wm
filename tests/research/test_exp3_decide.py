@@ -136,6 +136,9 @@ def test8_format_downgrade_feeds_table():
     assert X.decide(v, ND, False)["row"] == 6   # N downgraded to not determined, G survives
 
 
+LIC, NOTLIC, NA = X.STATEMENT_LICENSED, X.STATEMENT_NOT_LICENSED, X.STATEMENT_NOT_ASSESSABLE
+
+
 def test_attribution_rules():
     env = lambda e, lo, hi: {"estimate": e, "env95": [lo, hi]}
     con = {"aware-neutral": env(-.05, -.09, -.01), "neutral-blind": env(0, -.02, .02),
@@ -143,15 +146,20 @@ def test_attribution_rules():
            "aware-swapped": env(-.03, -.06, .002), "swapped-blind": env(-.02, -.04, 0)}
     ok = {"neutral": True, "note": True, "swapped": True}
     a = X.attribution(-0.06, con, ok, swapped=True, direction="primary_estimate", primary_category=FULL)
-    assert a["role_statement"] is True and a["object_identity_statement"] is False
+    assert a["role_statement"] == LIC and a["object_identity_statement"] == NOTLIC
+    assert "includes zero" in a["statement_reasons"]["object_identity_statement"]
     a2 = X.attribution(-0.06, con, {"neutral": True, "note": False, "swapped": True}, {"note": "criterion 2"},
                        direction="primary_estimate", primary_category=FULL)
     c2 = a2["contrasts"]
     assert c2["note-blind"]["status"] == "not assessable" and c2["aware-note"]["status"] == "not assessable"
-    assert c2["aware-neutral"]["status"].startswith("reported") and a2["role_statement"] is False
+    # review M1: a gated note condition makes the role statement "not assessable", never "not licensed"
+    assert c2["aware-neutral"]["status"].startswith("reported") and a2["role_statement"] == NA
+    assert "criterion 2" in a2["statement_reasons"]["role_statement"]
     assert "aware-swapped" not in c2 and "object_identity_statement" not in a2
-    assert X.attribution(+0.06, con, ok, direction="primary_estimate",
-                         primary_category=FULL)["role_statement"] is False   # opposite sign
+    a3 = X.attribution(+0.06, con, ok, direction="primary_estimate", primary_category=FULL)
+    assert a3["role_statement"] == NOTLIC                                     # opposite sign
+    assert "other direction" in a3["statement_reasons"]["role_statement"]
+    assert "includes zero" not in a3["statement_reasons"]["role_statement"]
 
 
 def test_attribution_direction_readings_c18():
@@ -166,15 +174,15 @@ def test_attribution_direction_readings_c18():
     ok = {"neutral": True, "note": True}
     for cat in (FULL, SMALL):                              # primary in the yes/no direction: both readings license
         assert X.attribution(-0.06, con, ok, sign=-1, direction="primary_estimate",
-                             primary_category=cat)["role_statement"] is True
+                             primary_category=cat)["role_statement"] == LIC
         assert X.attribution(-0.06, con, ok, sign=-1, direction="yesno_direction",
-                             primary_category=cat)["role_statement"] is True
+                             primary_category=cat)["role_statement"] == LIC
     # an "opposite direction" primary (+0.08, against the yes/no direction): the shipped reading follows the
     # established shift, so aware-note = -0.04 (against it) is not licensed; the yes/no reading would license it
     assert X.attribution(+0.08, con, ok, sign=-1, direction="primary_estimate",
-                         primary_category=OPP)["role_statement"] is False
+                         primary_category=OPP)["role_statement"] == NOTLIC
     assert X.attribution(+0.08, con, ok, sign=-1, direction="yesno_direction",
-                         primary_category=OPP)["role_statement"] is True
+                         primary_category=OPP)["role_statement"] == LIC
     # estimate 0 or small and not established: no label under either reading (C21)
     for est, cat in ((0.0, NMC), (+0.01, ND), (0.0, ND)):
         for d in X.ATTRIBUTION_DIRECTIONS:
@@ -209,17 +217,17 @@ _OK = {"neutral": True, "note": True, "swapped": True}
 ])
 @pytest.mark.parametrize("direction", ["primary_estimate", "yesno_direction"])
 def test_c21_attribution_only_for_an_established_primary(cat, label, eligible, direction):
-    """An indeterminate or equivalent-to-zero primary never receives an explanatory label (neither True nor False),
-    whatever its contrasts show and under either direction reading; its contrasts are still computed and reported,
-    unchanged in value, under a separate key whose status says they attribute nothing."""
+    """An indeterminate or equivalent-to-zero primary never receives an explanatory label (None, never a statement
+    value), whatever its contrasts show and under either direction reading; its contrasts are still computed and
+    reported, unchanged in value, under a separate key whose status says they attribute nothing."""
     est = -0.06
     a = X.attribution(est, _LICENSING, _OK, swapped=True, sign=-1, direction=direction, primary_category=cat,
                       primary_label=label)
     assert a["attribution_eligible"] is eligible and a["primary_verdict"] == label
     if eligible:
         assert "contrasts_not_attributing" not in a and "no_attribution" not in a
-        assert isinstance(a["role_statement"], bool) and isinstance(a["object_identity_statement"], bool)
-        assert a["role_statement"] is True and a["object_identity_statement"] is True
+        assert a["role_statement"] == LIC and a["object_identity_statement"] == LIC
+        assert set(a["statement_reasons"]) == {"role_statement", "object_identity_statement"}
         assert all(v["status"] == "reported (unadjusted)" for v in a["contrasts"].values())
     else:
         assert "contrasts" not in a
@@ -231,6 +239,11 @@ def test_c21_attribution_only_for_an_established_primary(cat, label, eligible, d
         assert all(sep[n]["result"] == _LICENSING[n] for n in sep)            # computed and reported, unchanged
         ref = X.attribution(est, _LICENSING, _OK, swapped=True, sign=-1, direction=direction, primary_category=FULL)
         assert {n: v["result"] for n, v in sep.items()} == {n: v["result"] for n, v in ref["contrasts"].items()}
+        assert "statement_reasons" not in a
+        # review m9: without the swapped condition no identity key appears, eligible or not
+        b = X.attribution(est, _LICENSING, _OK, swapped=False, sign=-1, direction=direction, primary_category=cat,
+                          primary_label=label)
+        assert "object_identity_statement" not in b and b["role_statement"] is None
 
 
 def test_c21_gated_condition_stays_not_assessable_in_both_blocks():
@@ -242,6 +255,35 @@ def test_c21_gated_condition_stays_not_assessable_in_both_blocks():
                           direction="primary_estimate", primary_category=cat)
         assert a[key]["aware-note"] == {"status": "not assessable", "criterion": "note: G2 criterion 3 (note)"}
         assert a[key]["aware-neutral"]["status"] != "not assessable"
+        # review M1: the statement carries the third value, distinct from "not licensed" and from None
+        if key == "contrasts":
+            assert a["role_statement"] == NA and a["object_identity_statement"] == LIC
+            assert a["statement_reasons"]["role_statement"] == \
+                "aware-note not assessable (note: G2 criterion 3 (note))"
+        else:
+            assert a["role_statement"] is None and a["object_identity_statement"] is None
+
+
+def test_m1_statement_values_are_three_and_distinct():
+    """Review M1 (2026-12-20): for an eligible primary each statement is exactly one of "licensed", "not licensed"
+    (computed; interval includes zero or other direction) and "not assessable" (its condition failed G2 criterion 2
+    or 3); a gated swapped condition makes only the identity statement "not assessable"."""
+    assert X.STATEMENT_VALUES == ("licensed", "not licensed", "not assessable") and len(set(X.STATEMENT_VALUES)) == 3
+    zero = {**_LICENSING, "aware-note": _ENV(-.01, -.03, .01), "aware-swapped": _ENV(-.01, -.03, .01)}
+    seen = set()
+    for con, ok, want in ((_LICENSING, _OK, (LIC, LIC)), (zero, _OK, (NOTLIC, NOTLIC)),
+                          (_LICENSING, {**_OK, "swapped": False}, (LIC, NA)),
+                          (zero, {**_OK, "note": False, "swapped": False}, (NA, NA))):
+        for cat in (FULL, SMALL, OPP):
+            a = X.attribution(-0.06, con, ok, {"swapped": "G2 criterion 2 (swapped)", "note": "G2 criterion 2"},
+                              swapped=True, direction="primary_estimate", primary_category=cat)
+            got = (a["role_statement"], a["object_identity_statement"])
+            assert got == want, (cat, got, want)
+            seen |= set(got)
+            for st, val in zip(("role_statement", "object_identity_statement"), got):
+                r = a["statement_reasons"][st]
+                assert ("not assessable" in r) is (val == NA) and ("G2 criterion 2" in r) is (val == NA)
+    assert seen == set(X.STATEMENT_VALUES)
 
 
 def test_c21_requires_the_primary_verdict():

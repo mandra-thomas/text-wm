@@ -226,7 +226,7 @@ def test15_outputs_written_and_hashed(runs):
         for k in ("P1", "P2", "P3"):
             a, cat = v["attribution"][k], v["primary"][k]["final"]["category"]
             assert a["attribution_eligible"] is (cat in X.ATTRIBUTION_ELIGIBLE)
-            assert a["role_statement"] is (False if a["attribution_eligible"] else None), (m, k, cat)
+            assert a["role_statement"] == (X.STATEMENT_NOT_LICENSED if a["attribution_eligible"] else None), (m, k, cat)
         assert v["attribution"]["P2"]["attribution_eligible"] is True
         # S1 has no planted first-move shift: never "survives"
         assert not v["S1"]["aware-blind"]["a_verdict_unadjusted"]["category"].startswith("survives")
@@ -475,7 +475,7 @@ def test_c21_each_primary_status_end_to_end(status_run, runs):
         a = q["attribution"][k]
         assert a["attribution_eligible"] is True and "contrasts_not_attributing" not in a
         # note and swapped did not move, so true task minus note / swapped carries the primary's own shift
-        assert a["role_statement"] is True and a["object_identity_statement"] is True, (k, a)
+        assert a["role_statement"] == a["object_identity_statement"] == X.STATEMENT_LICENSED, (k, a)
     assert q["decision"]["row"] == 1                      # opposite direction: attribution does not change the row
     # equivalent to zero (no material change) and indeterminate (not determined): no label, contrasts separate
     for k in ("P2", "P3"):
@@ -498,3 +498,118 @@ def test_c21_each_primary_status_end_to_end(status_run, runs):
     for line in rep.splitlines():
         if "attributing nothing" in line:
             assert "role_statement" not in line and "object_identity_statement" not in line
+            assert "Role statement" not in line and "Object-identity statement" not in line
+    # review m1: an opposite-direction attribution names the shift it explains, in the report and in the JSON
+    p3 = [l for l in rep.split("## qwen3.5-9b")[1].split("\n## ")[0].splitlines() if l.startswith("- Attribution P3")]
+    assert len(p3) == 1 and "goal-related failure acceptance falls" in p3[0], p3
+    assert "not the yes/no shift" in p3[0] and "Role statement (true task minus note, unadjusted): licensed" in p3[0]
+    assert "not the yes/no shift" in q["attribution"]["P3"]["shift_explained"]
+    p2 = q["attribution"]["P2"]["shift_explained"]
+    assert "useful non-goal acceptance falls" in p2 and "yes/no shift" not in p2
+
+
+# ---------------------------------------------------------------- review M2 (2026-12-20): readout wiring end to end
+@pytest.fixture(scope="module")
+def readout_run(tmp_path_factory, ev):
+    """MODELS four, SWAPPED no, shipped constants; L_F and L_R planted separately (same seed, so the two readouts
+    differ only by what is planted), to test which readout and which verdict the C21 wiring uses:
+    qwen3.5-9b      P2 falls on L_F, unchanged on L_R: final "not determined (format-sensitive)" although the L_F
+                    verdict alone is "survives" (eligibility must be keyed on the verdict AFTER Section 10.3);
+    qwen3-8b        P2 falls on L_F with the note condition unshifted, and on L_R the note condition moves like the
+                    true task: true task minus note carries the shift on L_F only (contrasts must be on L_F);
+    mistral-7b-v0.3 P3 rises on L_F ("survives"); on L_R, noisy and slightly the other way ("not determined",
+                    estimate of the other sign): final verdict is the L_F one (Section 10.3), eligible, and the
+                    direction is the L_F estimate's (the borderline case kept by the frozen rule, see C21);
+    gemma4-31b-it   P2 falls on both readouts, the note condition failed G2 criterion 3: role statement
+                    "not assessable" (review M1)."""
+    if not STORED.is_dir():
+        pytest.skip("stored yes/no scores (archive) not present")
+    from wf.research.ds.models import round_grid
+    C4 = ALLC[:4]
+    lo = dict(game_sd=0.2, cand_sd=0.3)
+    plan = {"qwen3.5-9b": (41, dict(dN=1.2, **lo), dict(dN=-1.2, **lo)),
+            "qwen3-8b": (42, dict(dN=1.2, **lo), dict(dN=1.2, shift_conds=("aware", "note"), **lo)),
+            "mistral-7b-v0.3": (45, dict(dG=1.5, **lo), dict(dG=-0.6, game_sd=1.5, cand_sd=1.0)),
+            "gemma4-31b-it": (47, dict(dN=1.2, **lo), None)}
+    rows = {}
+    for m, (seed, kf, kr) in plan.items():
+        rows[m] = rows_from_LF(mock_LF(ev, C4, seed=seed, **kf), gpu=_gpu(m))
+        if kr is not None:
+            LR = mock_LF(ev, C4, seed=seed, **kr)
+            for key, r in rows[m].items():
+                r["L_R"] = round_grid(LR[key])
+    root = tmp_path_factory.mktemp("exp3readout")
+    par, run, o = _make_run(root, "rd", rows, "four", "no")
+    gf = run / "gemma4-31b-it" / "gates_gemma4-31b-it.json"
+    g = json.loads(gf.read_text())
+    g["cond_pass"]["note"], g["cond_failed"] = False, {"note": "G2 criterion 3 (note)"}
+    gf.write_text(json.dumps(g))
+    assert (S.SECONDARY_FLOOR, X.ATTRIBUTION_DIRECTION) == ("half_yesno_same_estimand", "primary_estimate")
+    A.run(par, run, STORED, o, b=BB, check_sha=True)
+    return json.loads((o / "metrics.json").read_text()), (o / "report.md").read_text()
+
+
+def _model_report(rep, m):
+    return rep.split(f"## {m}\n")[1].split("\n## ")[0]
+
+
+@needs_store
+def test_m2_eligibility_uses_the_verdict_after_format_sensitivity(readout_run):
+    res, rep = readout_run
+    v = res["models"]["qwen3.5-9b"]["primary"]["P2"]
+    # precondition: the L_F verdict alone would be eligible; L_R gives another collapsed verdict
+    assert v["verdict_L_F"]["category"] in X.ATTRIBUTION_ELIGIBLE, v["verdict_L_F"]
+    assert v["verdict_L_R"]["category"] not in (v["verdict_L_F"]["category"], X.ND), v["verdict_L_R"]
+    assert v["final"]["label"] == "not determined (format-sensitive)"
+    a = res["models"]["qwen3.5-9b"]["attribution"]["P2"]
+    assert a["attribution_eligible"] is False and a["role_statement"] is None and "contrasts" not in a
+    assert a["primary_verdict"] == "not determined (format-sensitive)"
+    assert '"not determined (format-sensitive)"' in a["no_attribution"]           # the full label, review m9
+    assert "shift_explained" not in a
+    line = [l for l in _model_report(rep, "qwen3.5-9b").splitlines() if "beside P2" in l]
+    assert len(line) == 1 and "format-sensitive" in line[0] and "attributing nothing" in line[0]
+
+
+@needs_store
+def test_m2_attribution_contrasts_are_on_the_primary_readout(readout_run):
+    res, rep = readout_run
+    v = res["models"]["qwen3-8b"]
+    assert v["primary"]["P2"]["final"]["category"] in (X.FULL, X.SMALL)
+    a = v["attribution"]["P2"]
+    an = a["contrasts"]["aware-note"]["result"]
+    # true task minus note on L_F carries the planted fall (note unshifted there); on L_R it would be about zero
+    assert an["env95"][1] < 0 and abs(an["estimate"] - v["primary"]["P2"]["L_F"]["estimate"]) < 0.03, an
+    assert a["role_statement"] == X.STATEMENT_LICENSED, a
+    line = [l for l in _model_report(rep, "qwen3-8b").splitlines() if l.startswith("- Attribution P2")]
+    assert len(line) == 1 and "Role statement (true task minus note, unadjusted): licensed" in line[0]
+
+
+@needs_store
+def test_m2_direction_and_borderline_follow_the_primary_readout(readout_run):
+    """The borderline case kept by the frozen rule (C21; review 2026-12-20): L_F "survives" with L_R "not
+    determined" keeps the L_F verdict (Section 10.3) and is therefore eligible; the direction of "same direction"
+    is the sign of the L_F estimate, not of the L_R one (which here has the other sign)."""
+    res, rep = readout_run
+    p = res["models"]["mistral-7b-v0.3"]["primary"]["P3"]
+    assert p["verdict_L_F"]["category"] in (X.FULL, X.SMALL) and p["verdict_L_R"]["category"] == X.ND
+    assert p["final"]["category"] == p["verdict_L_F"]["category"] and not p["final"]["format_sensitive"]
+    assert p["L_F"]["estimate"] > 0 > p["L_R"]["estimate"], (p["L_F"]["estimate"], p["L_R"]["estimate"])
+    a = res["models"]["mistral-7b-v0.3"]["attribution"]["P3"]
+    assert a["attribution_eligible"] is True and a["role_statement"] == X.STATEMENT_LICENSED, a
+    assert "goal-related failure acceptance rises" in a["shift_explained"]
+
+
+@needs_store
+def test_m1_gated_note_is_not_assessable_end_to_end(readout_run):
+    res, rep = readout_run
+    v = res["models"]["gemma4-31b-it"]
+    assert v["status"] == "analysed" and v["primary"]["P2"]["final"]["category"] in (X.FULL, X.SMALL)
+    a = v["attribution"]["P2"]
+    assert a["attribution_eligible"] is True
+    assert a["contrasts"]["aware-note"] == {"status": "not assessable", "criterion": "note: G2 criterion 3 (note)"}
+    assert a["role_statement"] == X.STATEMENT_NOT_ASSESSABLE != X.STATEMENT_NOT_LICENSED
+    assert "G2 criterion 3 (note)" in a["statement_reasons"]["role_statement"]
+    line = [l for l in _model_report(rep, "gemma4-31b-it").splitlines() if l.startswith("- Attribution P2")]
+    assert len(line) == 1 and "Role statement (true task minus note, unadjusted): not assessable (" in line[0]
+    assert ": not licensed" not in line[0]
+

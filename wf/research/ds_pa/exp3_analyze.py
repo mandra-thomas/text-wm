@@ -392,6 +392,8 @@ def analyse_model(model: str, rows: dict, gates: dict, ev_ctx: S.Ctx, yn: dict, 
         att[k] = X.attribution(res_F[k]["estimate"], con[k], cond_pass, gates.get("cond_failed", {}), swapped,
                                sign=S.SIGN[k], direction=X.ATTRIBUTION_DIRECTION,
                                primary_category=fs[k]["category"], primary_label=fs[k]["label"])
+        if att[k]["attribution_eligible"]:          # review m1: name the shift the statements explain
+            att[k]["shift_explained"] = explained_shift(k, out["primary"][k], att[k]["direction_rule"])
     out["attribution"] = att
 
     # decision
@@ -494,6 +496,27 @@ def _clean(o):
     return o
 
 
+PRIMARY_WORDS = {"P1": "within-state AUROC", "P2": "useful non-goal acceptance",
+                 "P3": "goal-related failure acceptance"}
+STATEMENT_WORDS = {"role_statement": "Role statement (true task minus note, unadjusted)",
+                   "object_identity_statement": "Object-identity statement (true task minus swapped, unadjusted)"}
+
+
+def explained_shift(k: str, prim: dict, direction_rule: str) -> str:
+    """Review m1 (2026-12-20): name the shift an attribution statement explains. Under C18 = primary_estimate it is
+    the question-free shift on L_F in the direction of its own estimate; for an "opposite direction" primary that is
+    the opposite of the yes/no direction, and the statements never explain the yes/no shift (row 1 of Section 11.1
+    forbids summarising it)."""
+    est = prim["L_F"]["estimate"]
+    up = (est > 0) if direction_rule == "primary_estimate" else (S.SIGN[k] > 0)
+    s = (f"Shift explained: {PRIMARY_WORDS[k]} {'rises' if up else 'falls'} under the true task "
+         f"(true task minus goal-blind on L_F {est:+.4f}")
+    if prim["final"]["category"] == X.OPP:
+        s += ("; this is opposite to the yes/no direction, so the statements explain this question-free shift, "
+              "not the yes/no shift")
+    return s + ")."
+
+
 def report_md(res: dict[str, Any]) -> str:
     L = ["# EXP3 results: question-free feasibility readout (ALFWorld logged decision population)", "",
          f"Parameters sha256 `{res['params_sha256']}`; item file sha256 `{res['eval_sha256']}`; "
@@ -523,9 +546,11 @@ def report_md(res: dict[str, Any]) -> str:
             for k, a in v["attribution"].items():
                 if a["attribution_eligible"]:
                     st = {n: x["status"] for n, x in a["contrasts"].items()}
-                    lic = {n: a[n] for n in ("role_statement", "object_identity_statement") if n in a}
-                    L.append(f"- Attribution {k} (unadjusted; primary: {a['primary_verdict']}): statements "
-                             f"{json.dumps(lic)}; contrasts {json.dumps(st)}")
+                    L.append(f"- Attribution {k} (unadjusted; primary: {a['primary_verdict']}). "
+                             f"{a['shift_explained']} "
+                             + " ".join(f"{STATEMENT_WORDS[n]}: {a[n]} ({a['statement_reasons'][n]})."
+                                        for n in ("role_statement", "object_identity_statement") if n in a)
+                             + f" Contrasts {json.dumps(st)}")
                 else:
                     st = {n: x["status"] for n, x in a["contrasts_not_attributing"].items()}
                     L.append(f"- Contrasts beside {k}, reported separately and attributing nothing: "

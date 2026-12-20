@@ -147,3 +147,27 @@ def test_no_material_change_uses_the_90_percent_envelope():
     assert S.verdict(res, 1, 0.05, 0.05, 0.5, True)["category"] == "no material change"
     out = {**res, "env90": [-0.055, 0.04]}
     assert S.verdict(out, 1, 0.05, 0.05, 0.5, True)["category"] == "not determined"
+
+
+def test_opposite_direction_needs_every_leave_one_game_out_estimate():
+    """Review M3 (2026-12-20): category 4 ("opposite direction") needs p_adj < 0.05, the 95% envelope entirely on
+    the negative side AND every leave-one-game-out estimate negative (signed). One leave-one-game-out estimate on
+    the other side makes it "not determined (game-fragile)". After C21 this also decides eligibility for an
+    explanatory label, so a game-fragile negative shift must never be "opposite direction". Both signs of the
+    primary are checked (P2: sign -1, P3: sign +1)."""
+    for sign in (+1, -1):
+        s = lambda iv: sorted((sign * iv[0], sign * iv[1]))
+        base = {"estimate": sign * -0.10, "env90": s([-0.16, -0.05]), "env95": s([-0.17, -0.04]),
+                "boot95": s([-0.16, -0.05]), "jk95": s([-0.17, -0.04]),
+                "loo": [sign * x for x in [-0.12, -0.09, -0.08]]}
+        v = S.verdict(base, sign, 0.05, 0.05, 0.01, threshold_based=True)
+        assert v["category"] == "opposite direction", v
+        frag = {**base, "loo": [sign * x for x in [-0.12, -0.09, +0.01]]}
+        v = S.verdict(frag, sign, 0.05, 0.05, 0.01, threshold_based=True)
+        assert v["category"] == "not determined" and v["label"] == "not determined (game-fragile)", v
+        # zero is not negative either
+        v = S.verdict({**base, "loo": [sign * x for x in [-0.12, 0.0]]}, sign, 0.05, 0.05, 0.01, True)
+        assert v["category"] == "not determined" and "game-fragile" in v["label"], v
+        # without significance it is never "opposite direction"
+        assert S.verdict(base, sign, 0.05, 0.05, 0.2, True)["category"] == "not determined"
+

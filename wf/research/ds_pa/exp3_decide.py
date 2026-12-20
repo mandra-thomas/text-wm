@@ -185,10 +185,24 @@ ATTRIBUTION_DIRECTION_SOURCE = "design note Section 16 (Implementation clarifica
 # size", "survives, smaller" or "opposite direction". A primary that is "no material change" (equivalent to zero
 # within the margin) or "not determined" (any label, including format-sensitive) has no established shift to
 # explain: its attribution contrasts are still computed and reported, under a separate key and a label saying they
-# attribute nothing, and neither statement is evaluated (value None, never True or False).
+# attribute nothing, and neither statement is evaluated (value None, never one of STATEMENT_VALUES).
 ATTRIBUTION_ELIGIBLE = (FULL, SMALL, OPP)
 ATTRIBUTION_ELIGIBILITY_SOURCE = "design note Section 11.3 (revised 2026-12-20) and Section 16, item C21"
 NOT_ATTRIBUTING_STATUS = "reported (unadjusted; attributes nothing)"
+# Values of the role and object-identity statements for an eligible primary (review M1, 2026-12-20, before the freeze).
+# Three values, so that a gated condition is never reported with the value of an indeterminate or opposing contrast:
+#   "licensed"        the contrast is in the same direction as the primary (C18) and its 95% envelope excludes zero;
+#   "not licensed"    the contrast was computed (its condition passed G2 criteria 2 and 3) but its 95% envelope
+#                     includes zero or it points the other way: an unadjusted non-finding, not evidence against;
+#   "not assessable"  the condition the statement needs (note, or swapped) failed G2 criterion 2 or 3, so the
+#                     contrast was not computed; the criterion is named.
+# For an ineligible primary (C21) the statements are None: not evaluated, for or against. The values are strings:
+# compare with these constants, never by truthiness. The reason for each value is in "statement_reasons".
+STATEMENT_LICENSED = "licensed"
+STATEMENT_NOT_LICENSED = "not licensed"
+STATEMENT_NOT_ASSESSABLE = "not assessable"
+STATEMENT_VALUES = (STATEMENT_LICENSED, STATEMENT_NOT_LICENSED, STATEMENT_NOT_ASSESSABLE)
+STATEMENT_CONTRAST = {"role_statement": "aware-note", "object_identity_statement": "aware-swapped"}
 NO_ATTRIBUTION_TEXT = ("No attribution: the primary's verdict is \"{label}\", so there is no established shift to "
                        "explain. The contrasts are computed and reported for completeness only; they attribute "
                        "nothing, and no role or object-identity statement is made, for or against.")
@@ -208,7 +222,8 @@ def attribution(primary_est: float | None, contrasts: dict[str, dict | None], co
     eligibility (C21). primary_label: the final label (e.g. "not determined (format-sensitive)"), for the text.
 
     Returns, for an eligible primary: {"primary_verdict", "attribution_eligible": True, "direction_rule",
-    "contrasts": {...}, "role_statement": bool[, "object_identity_statement": bool]}; for an ineligible one:
+    "contrasts": {...}, "role_statement": one of STATEMENT_VALUES[, "object_identity_statement": one of
+    STATEMENT_VALUES], "statement_reasons": {statement: text}}; for an ineligible one:
     {"primary_verdict", "attribution_eligible": False, "direction_rule", "contrasts_not_attributing": {...},
     "no_attribution": text, "role_statement": None[, "object_identity_statement": None]}."""
     if direction not in ATTRIBUTION_DIRECTIONS:
@@ -243,21 +258,29 @@ def attribution(primary_est: float | None, contrasts: dict[str, dict | None], co
             out["object_identity_statement"] = None
         return out
 
-    def _licensed(nm: str) -> bool:
-        r = con.get(nm, {}).get("result")
+    def _statement(nm: str) -> tuple[str, str]:
+        c = con[nm]
+        if c["status"] == "not assessable":
+            return STATEMENT_NOT_ASSESSABLE, f"{nm} not assessable ({c['criterion']})"
+        r = c.get("result")
         if not r or r.get("estimate") is None:
-            return False
+            return STATEMENT_NOT_LICENSED, f"{nm}: no estimate"
         lo, hi = r["env95"]
         if direction == "yesno_direction":
             same = sign * r["estimate"] > 0
         else:
             if primary_est is None or primary_est == 0:
-                return False
+                return STATEMENT_NOT_LICENSED, f"{nm}: the primary's direction is undefined (estimate 0 or missing)"
             same = (r["estimate"] > 0) == (primary_est > 0)
-        return same and (lo > 0 or hi < 0)
+        excl = lo > 0 or hi < 0
+        if same and excl:
+            return STATEMENT_LICENSED, f"{nm} in the primary's direction ({direction}), 95% envelope excludes zero"
+        why = [w for w, bad in (("95% envelope includes zero", not excl),
+                                (f"estimate in the other direction from the primary ({direction})", not same)) if bad]
+        return STATEMENT_NOT_LICENSED, f"{nm}: " + "; ".join(why)
 
     out["contrasts"] = con
-    out["role_statement"] = bool(cond_pass.get("note", False) and _licensed("aware-note"))
-    if swapped:
-        out["object_identity_statement"] = bool(cond_pass.get("swapped", False) and _licensed("aware-swapped"))
+    out["statement_reasons"] = {}
+    for st in ("role_statement",) + (("object_identity_statement",) if swapped else ()):
+        out[st], out["statement_reasons"][st] = _statement(STATEMENT_CONTRAST[st])
     return out
