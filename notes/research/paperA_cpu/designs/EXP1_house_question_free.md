@@ -140,8 +140,10 @@ change no estimand, gate, threshold, reading or decision rule, and they await th
     script, run on the cluster only after the model's evaluation `DONE.json` exists, computes no contrast and writes two
     files. (a) The audit file holds, per generation, an opaque identifier (a random 128-bit hex string), the generated
     text and the item's two object names (A and B, needed to judge "take of B"); it holds no task line, card, label, cue
-    identity, arm, level, history, framing, model name, item id or parser class, and its rows are shuffled (seed the
-    first 16 hexadecimal digits of the SHA-256 of "EXP1|audit|<model>", recorded). (b) The key maps each identifier to
+    identity, arm, level, history, framing, model name, item id or parser class, and its rows are ordered by the
+    identifier, each drawn fresh at export from a cryptographically secure source (Python `secrets`), with no seed, so
+    the public order cannot be reconstructed from public inputs (revised 2026-12-20, confirming review n1: the earlier
+    seed from a public string let anyone with the repository invert the order). (b) The key maps each identifier to
     model, item, arm, level, history, cue, framing and the parser's class; it is written only to the private run
     archive, never to a public repository, and its SHA-256 is recorded in the export manifest beside the audit file's
     SHA-256 at export time. The auditors see only the audit file. The key is not opened, by the auditors or by anyone
@@ -248,6 +250,12 @@ these changes, and the owner.
 - R12 (review m5): implementation clarification 23, status "not run (access)"; section 14 and test 10 name it; code:
   `params.STATUS_REASONS`, `mark_not_run` (detail required), `model_status`, the analysis' refusal message; test
   `test_m5_access_stop_is_its_own_status`.
+- R13 (2026-12-20, confirming review n1): clarification 22 no longer seeds the audit order from the SHA-256 of a public
+  string (invertible by anyone with the repository); rows are ordered by fresh `secrets` identifiers and the
+  identifier-to-row key exists only in the sealed private key. Code: `wf/research/lsq/audit_export.py` (core writer:
+  public file, key refused inside a git working tree, manifest with both SHA-256 sums); tests
+  `test_n1_audit_order_not_reproducible_and_key_round_trips`, `test_n1_audit_key_refused_inside_git_and_never_overwritten`.
+  n2: `analysis.py` docstring lists "not run (access)". No estimand, gate, threshold, reading or rule changed.
 - Test robustness (no design content): `test_b2_...` now sets the test-fixture environment before parsing the fixture,
   so it no longer depends on test order.
 

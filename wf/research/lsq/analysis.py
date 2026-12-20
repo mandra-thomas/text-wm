@@ -4,8 +4,8 @@
 
 Reads `RUN/<model>/gates/<model>.json` and `RUN/<model>/evaluation/*.jsonl`; writes `metrics.json`, `report.md` and
 `SHA256SUMS` into OUTDIR (refuses if OUTDIR/metrics.json exists: the analysis runs once). Refuses if MARGIN_R is unset
-(params.margin_r; fixed at level2_contrast) and while any model of MODELS is incomplete and not marked "not run (budget)", "not assessable
-(refused: <check>)" or derived "not run (hardware)" (section 14; implementation clarification 17). A refused model is F
+(params.margin_r; fixed at level2_contrast) and while any model of MODELS is incomplete and not marked "not run (budget)", "not run (access)",
+"not assessable (refused: <check>)" or derived "not run (hardware)" (section 14; implementation clarification 17). A refused model is F
 in every family. LS = the stored LS run root (`research_2026-12/LS`, with evaluation/<model>/scores.jsonl and
 practice/<model>/scores.jsonl): the bridge check of 6.5 (descriptive) compares this run's yes/no scores with it.
 

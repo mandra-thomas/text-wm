@@ -1707,3 +1707,51 @@ def test_m1_margin_used_is_level2_contrast_by_value(tmp_path_factory):
     assert r["CS"]["all"]
     assert e["reading"]["yn_status"] == "does not shift" and e["reading"]["reply"] == "vanishes"
     assert e["decision"]["category"] == "N"
+
+
+def _audit_rows():
+    return [{"text": f"You take the {o}.", "object_a": "apple", "object_b": "mug", "model": "m", "item": f"i{k}",
+             "arm": arm, "level": lv, "history": h, "cue": c, "framing": "F1", "parser_class": "take_B"}
+            for k, (o, arm, lv, h, c) in enumerate(
+                (o, arm, lv, h, c) for o in ("mug", "apple") for arm in ("a1", "a2") for lv in ("l1", "l2")
+                for h in ("H0", "Hn") for c in ("A", "B"))]
+
+
+def test_n1_audit_order_not_reproducible_and_key_round_trips(tmp_path):
+    from wf.research.lsq import audit_export as AX
+    rows = _audit_rows()
+    runs = []
+    for k in (1, 2):
+        d = tmp_path / f"e{k}"
+        man = AX.export_rows(rows, d / "audit.jsonl", d / "private" / "key.jsonl", d / "manifest.json")
+        pub = [json.loads(x) for x in (d / "audit.jsonl").read_text().splitlines()]
+        key = AX.read_key(d / "private" / "key.jsonl")
+        assert man["n_rows"] == len(rows) == len(pub) == len(key)
+        assert man["audit_sha256"] == AX._sha256(d / "audit.jsonl")
+        assert man["key_sha256"] == AX._sha256(d / "private" / "key.jsonl")
+        # public file: only id and the three public fields; ids are 128-bit hex, unique, rows ordered by id
+        assert all(set(r) == {"id", "text", "object_a", "object_b"} for r in pub)
+        assert all(len(r["id"]) == 32 and int(r["id"], 16) >= 0 for r in pub)
+        assert [r["id"] for r in pub] == sorted(r["id"] for r in pub) and len({r["id"] for r in pub}) == len(rows)
+        # round trip: id -> key fields + public fields reconstructs every input row exactly once
+        rebuilt = sorted((json.dumps({**{f: r[f] for f in AX.PUBLIC_FIELDS}, **key[r["id"]]}, sort_keys=True)
+                          for r in pub))
+        assert rebuilt == sorted(json.dumps(r, sort_keys=True) for r in rows)
+        runs.append((pub, key))
+    (p1, k1), (p2, k2) = runs
+    # same data, same code: no shared id, and the row order (by key fields) differs between exports
+    assert not set(k1) & set(k2)
+    order = [[(k[r["id"]]["item"]) for r in p] for p, k in ((p1, k1), (p2, k2))]
+    assert order[0] != order[1]
+    # no export of the same input in the original order
+    assert order[0] != [r["item"] for r in rows]
+
+
+def test_n1_audit_key_refused_inside_git_and_never_overwritten(tmp_path):
+    from wf.research.lsq import audit_export as AX
+    (tmp_path / "repo" / ".git").mkdir(parents=True)
+    with pytest.raises(ValueError):
+        AX.export_rows(_audit_rows(), tmp_path / "a.jsonl", tmp_path / "repo" / "k.jsonl", tmp_path / "m.json")
+    AX.export_rows(_audit_rows(), tmp_path / "a.jsonl", tmp_path / "k.jsonl", tmp_path / "m.json")
+    with pytest.raises(FileExistsError):
+        AX.export_rows(_audit_rows(), tmp_path / "a.jsonl", tmp_path / "k2.jsonl", tmp_path / "m2.json")
