@@ -21,6 +21,12 @@ Model status markers (status/<model>.json, written atomically):
 
 - "not run (budget)": by the chain (pace/EXP1_submit.sh) or the operator,
       python -m wf.research.lsq.params mark-not-run --root RUN --model TAG --reason budget [--detail JSON]
+- "not run (access)": by the operator only, when a calendar or authorization limit (end of the cluster authorization,
+  or queue waits outlasting an access window) stops a model before its scores are complete (review m5 of 2026-12-20,
+  implementation clarification 23); --detail is required and names the limit and the date:
+      python -m wf.research.lsq.params mark-not-run --root RUN --model TAG --reason access --detail JSON
+  It is neither a gate failure, nor budget exhaustion, nor an indeterminate or equivalence reading; the model counts
+  as run but not assessable for 9.7 and is never scored elsewhere.
 - "not assessable (refused: <check>)": written by the scorer when a refusing check stops the model (implementation
   clarification 17; check = tokenization | GC | prefix_cache). A refused marker is never overwritten.
 """
@@ -43,7 +49,7 @@ ALLOWED = {"CARD_80GB": ("H100", "none"), "MODELS": ("four", "seven"), "ITEMS": 
            "AUDIT_FEED": ("yes", "no")}
 REQUIRED = ("CARD_80GB", "MODELS", "ITEMS", "AUDIT_FEED", "BUDGET_GPUH", "QUEUE_ORDER")
 LINE = re.compile(r"^\s*-\s*`([A-Za-z0-9_]+)`\s*:\s*`([^`]*)`\s*$")
-STATUS_REASONS = ("budget",)
+STATUS_REASONS = ("budget", "access")
 REFUSED_CHECKS = ("tokenization", "GC", "prefix_cache")
 REFUSED_PREFIX = "not assessable (refused: "
 
@@ -173,6 +179,8 @@ def mark_not_run(root: Path, model: str, reason: str, params: Params, detail: di
         raise SystemExit(f"reason must be one of {STATUS_REASONS} (hardware is derived from CARD_80GB)")
     if model not in params.model_tags:
         raise SystemExit(f"{model} is not in MODELS = {params.models}")
+    if reason == "access" and not detail:
+        raise SystemExit("reason access needs --detail naming the calendar or authorization limit and its date")
     old = _status_record(root, model)
     if old is not None and is_refused(old["status"]):
         raise SystemExit(f"{model}: status is {old['status']!r}; a refused marker is never overwritten")
@@ -197,9 +205,9 @@ def mark_refused(root: Path, model: str, check: str, detail, params: Params) -> 
 
 
 def model_status(root: Path, model: str, params: Params, complete: bool) -> str:
-    """In this order: 'not run (hardware)'; 'not assessable (refused: <check>)'; 'complete'; 'not run (budget)';
-    'incomplete'. A budget-marked model whose scores are complete counts as complete (the marker is for models whose
-    scores are not complete when the ceiling is reached)."""
+    """In this order: 'not run (hardware)'; 'not assessable (refused: <check>)'; 'complete'; 'not run (budget)' or
+    'not run (access)'; 'incomplete'. A budget- or access-marked model whose scores are complete counts as complete (the
+    markers are for models whose scores are not complete when the ceiling or the access limit is reached)."""
     if model in params.not_run_hardware():
         return "not run (hardware)"
     rec = _status_record(root, model)

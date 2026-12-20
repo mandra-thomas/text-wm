@@ -159,8 +159,8 @@ def extend_sets(samples: list[tuple[str, dict]], core_s: list[str], core_f: list
     order; candidates ranked below the third admitted one are recorded as "not checked".
 
     Returns {"n_class", "candidates": {cls: [row]}, "success": [...], "failure": [...], "n_added": {cls: k},
-    "n_eligible_needed_not_found": {cls: 3 - k}}; each row holds template, share, rank, core, period_ok, token_gate (the
-    gate's dict or None when not called), added and status."""
+    "n_eligible_needed_not_found": {cls: 3 - k}, "shortfall": {cls: shortfall_record(...)}}; each row holds template,
+    share, rank, core, period_ok, token_gate (the gate's dict or None when not called), added and status."""
     counts = {"success": Counter(), "failure": Counter()}
     n = {"success": 0, "failure": 0}
     for text, item in samples:
@@ -197,4 +197,27 @@ def extend_sets(samples: list[tuple[str, dict]], core_s: list[str], core_f: list
         out[cls] = list(core) + added
         out["n_added"][cls] = len(added)
         out["n_eligible_needed_not_found"][cls] = MAX_ADDED - len(added)
+        out.setdefault("shortfall", {})[cls] = shortfall_record(rows, len(added))
     return out
+
+
+def shortfall_record(rows: list[dict], n_added: int) -> dict:
+    """Why fewer than three strings were added to a class (review m2 of 2026-12-20; descriptive, changes no rule).
+    Counts the non-core candidates at or above the 5% share and those dropped by each filter, and names the cause:
+    "none" (three added), "fewer than three candidates reached the 5% share" (no candidate was dropped),
+    "candidates reached the 5% share but failed a filter" (at least three reached it), or "both" (fewer than three
+    reached it and at least one of them failed a filter)."""
+    above = [r for r in rows if not r["core"]]
+    n_period = sum(r["status"] == "ineligible: no final period" for r in rows)
+    n_tok = sum(r["status"] == "ineligible: tokenization gate" for r in rows)
+    needed = MAX_ADDED - n_added
+    if needed == 0:
+        cause = "none"
+    elif n_period + n_tok == 0:
+        cause = "fewer than three candidates reached the 5% share"
+    elif len(above) >= MAX_ADDED:
+        cause = "candidates reached the 5% share but failed a filter"
+    else:
+        cause = "both: fewer than three candidates reached the 5% share, and some failed a filter"
+    return {"needed_not_found": needed, "n_candidates_at_share": len(above), "n_ineligible_no_final_period": n_period,
+            "n_ineligible_tokenization": n_tok, "cause": cause}

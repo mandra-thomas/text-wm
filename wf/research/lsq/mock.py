@@ -87,6 +87,10 @@ class Truth:
     greedy_cache_differs: bool = False    # planted: cached greedy decoding differs from uncached
     token_gate_fails: bool = False
     token_fail_templates: tuple = ()       # planted: the tokenization gate fails for these set templates (M7)
+    # planted (review m1, 2026-12-20): (template, class, framing) -- the candidate gate fails for this template only when
+    # it is checked as that class AND the prompt list contains prompts of that framing (so a gate given the wrong class
+    # or too few prompts admits it)
+    token_fail_class_framing: tuple = ()
     tails_fail_item: str | None = None     # planted: tails() refuses for this item id (evaluation refusal, B1)
     noise_sd: float = 0.3                  # seeded per-item, per-context noise added to the yes/no and reply log-odds
     f_agrees_s: bool = False               # planted LS G2 failure: the failure question answers like the success one
@@ -189,6 +193,10 @@ class MockBackend:
         else:
             probs = [f"planted failure of {t!r}" for t in list(success or []) + list(failure or [])
                      if t in self.t.token_fail_templates]
+            given = {"success": list(success or []), "failure": list(failure or [])}
+            frs = {"F2" if m[0]["content"] == Q.F2 else "F1" for _, m in prompts}
+            probs += [f"planted failure of {t!r} as {cls} on {fr} prompts"
+                      for t, cls, fr in self.t.token_fail_class_framing if t in given[cls] and fr in frs]
         return {"ok": not probs, "n_prompts": len(prompts), "problems": probs, "n_problems": len(probs)}
 
     def greedy_ids(self, msgs, use_cache):

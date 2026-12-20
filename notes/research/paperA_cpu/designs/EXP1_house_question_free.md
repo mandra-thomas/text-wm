@@ -1,7 +1,7 @@
 # EXP1: the controlled house read without a question (question-free reply scores, generated replies, two diagnostic questions)
 
-**Status: design, revised before freezing (2026-12-19; owner pre-freeze decisions applied 2026-12-20, see the revision
-record below). Not frozen; no score exists.** No model has been run for this
+**Status: design, revised before freezing (2026-12-19; owner pre-freeze decisions applied 2026-12-20, and the pre-freeze review's findings
+B1, M1 and m1-m5 the same day, see the revision record below). Not frozen; no score exists.** No model has been run for this
 study. The design becomes binding only when an annotated tag (proposed name
 `research-EXP1-house-qfree-design-frozen-<date>`) points at a commit containing this note, the code of section 11 and its
 passing tests. Everything marked "pre-specified" below is fixed at that tag; everything marked "exploratory" may be added
@@ -132,6 +132,36 @@ decisions, taken on 2026-12-20, are listed after the clarifications, followed by
     - R8: `EXP1_USED_GPUH` is the study's GPU-hours outside the jobs in `jobs.txt` (0 if none), added to the sacct sum
       (it was a maximum, which undercounted when the ledger figure held hours outside `jobs.txt`).
 
+Items 22 and 23 were added on 2026-12-20 after the pre-freeze review (findings m4 and m5). They are clarifications that
+change no estimand, gate, threshold, reading or decision rule, and they await the owner's acceptance with the freeze.
+
+22. (pre-freeze review m4) Export to the blinded human audit when `AUDIT_FEED` = `yes`. What is exported: the greedy
+    generations of the open-history evaluation cells (H0 and Hn, every arm and cue), per model, framing used. How: a
+    script, run on the cluster only after the model's evaluation `DONE.json` exists, computes no contrast and writes two
+    files. (a) The audit file holds, per generation, an opaque identifier (a random 128-bit hex string), the generated
+    text and the item's two object names (A and B, needed to judge "take of B"); it holds no task line, card, label, cue
+    identity, arm, level, history, framing, model name, item id or parser class, and its rows are shuffled (seed the
+    first 16 hexadecimal digits of the SHA-256 of "EXP1|audit|<model>", recorded). (b) The key maps each identifier to
+    model, item, arm, level, history, cue, framing and the parser's class; it is written only to the private run
+    archive, never to a public repository, and its SHA-256 is recorded in the export manifest beside the audit file's
+    SHA-256 at export time. The auditors see only the audit file. The key is not opened, by the auditors or by anyone
+    who sees the audit labels, until the labels are complete and their SHA-256 is recorded. The audit result
+    (agreement between the human labels and the parser of section 5) is descriptive: it feeds no EXP1 gate, estimand,
+    reading, category or summary sentence, and is reported beside them after the analysis has run once. The export
+    script is operational (it touches no score) and is reviewed against this item before its first use.
+23. (pre-freeze review m5; fills a gap in sections 13 and 14) Stop forced by a calendar or authorization limit. When
+    the end of the cluster authorization, or queue waits that outlast an access window, stop a model before its scores
+    are complete, the operator marks it "not run (access)" (`python -m wf.research.lsq.params mark-not-run --reason
+    access --detail JSON`; the detail names the limit and its date and is required; a refused marker is never
+    overwritten). This status is distinct from the four kept apart throughout: a gate failure (F, "not assessable",
+    including "refused"), budget exhaustion ("not run (budget)"), an indeterminate reading (E) and equivalence
+    ("vanishes", "about 0", C). The model's partial scores are kept and not read; it counts as run but not assessable
+    under 9.7 (so with `MODELS` = `four` it rules out a sentence about "the models"); it is never scored on another
+    cluster, GPU type or stack (section 13); the analysis may run with it, as with "not run (budget)" (section 14). A
+    model whose scores complete counts as complete. If access returns before the analysis has run, resuming on the same
+    GPU type, stack and weights is an operational resubmission (section 13); the marker is then moved aside by hand
+    with a dated log entry.
+
 **Owner decisions before freeze (2026-12-20).** Taken by the owner on 2026-12-20 (the resolution follows each item);
 the freeze tag still waits for the cluster-only checks (real tokenizers, production stack), an independent review of
 these changes, and the owner.
@@ -195,6 +225,29 @@ these changes, and the owner.
 - R4 (decision 4): clarifications 1-21 marked accepted.
 - R5 (decision 5): addendum values recorded in the untracked draft `EXP1_parameters.md` (proposed; allocation not
   verified), not in a tag.
+- R6 (pre-freeze review B1, 2026-12-20): the 7.2 parenthetical and the section 11 test-6 clause now state both cases in
+  which "disagree" and "one normalizer not determined" lead to different categories: the earlier one, and a dropped
+  version reading "reversed" (D by 9.2(3) against C, P or E). Section 9 and `analysis.decide`, `combined` and
+  `_downgrade` are byte-identical to 807d2e0 (checked by diff). The test now loops over every ordered pair of distinct
+  determined readings including "reversed", which version is dropped, reply assessability, yes/no status, reply reading
+  and sign, CS, period-free reading and sign, both period-free retention versions and a leaking and a non-leaking
+  take-B estimate, and asserts that the set of differing cases equals the stated set exactly.
+- R7 (review M1): `test_m1_margin_used_is_level2_contrast_by_value` plants practice label contrasts for which
+  `level2_contrast` (0.16), the LS half-difference (0.12) and the -2 contrast (0.10 floor) give different margins, and
+  evaluation contrasts whose readings depend on which is used (yes/no "does not shift", reply "vanishes"). The three
+  mutations the review lists each fail it (run on a scratch copy).
+- R8 (review m1): the mock tokenization gate can plant a candidate failure that depends on the class and on the
+  framing of the prompts; tests assert that the candidate gate receives every smoke and practice prompt of both
+  framings and the candidate's own class. Both surviving mutations (one prompt only; class fixed to "success") now fail.
+- R9 (review m2): the reply-set record gains `shortfall` per class (strings needed but not found, candidates at the 5%
+  share, dropped by each filter, and the cause), and the analysis writes the reply sets per model and framing to
+  metrics.json (`reply_sets`) and report.md, with the counts dropped by each filter. Descriptive; no rule changed.
+- R10 (review m3): one sentence in 6.5 on the margin's consequence for comparisons with LS.
+- R11 (review m4): implementation clarification 22, the export procedure for the blinded audit; section 14 item 4
+  points to it.
+- R12 (review m5): implementation clarification 23, status "not run (access)"; section 14 and test 10 name it; code:
+  `params.STATUS_REASONS`, `mark_not_run` (detail required), `model_status`, the analysis' refusal message; test
+  `test_m5_access_stop_is_its_own_status`.
 - Test robustness (no design content): `test_b2_...` now sets the test-fixture environment before parsing the fixture,
   so it no longer depends on test order.
 
@@ -665,7 +718,11 @@ task-progress question has no gate; it is a diagnostic.
 For prompts identical to LS (all yes/no prompts of practice and evaluation), the per-prompt difference of $\ell$ between
 this run and the stored LS scores is summarized (median and 99th percentile of the absolute difference, and the item-level
 change in the LS estimands). It says whether the stored LS numbers may be quoted beside the new readouts. Every
-cross-readout comparison uses this run's yes/no scores only, whatever the bridge shows.
+cross-readout comparison uses this run's yes/no scores only, whatever the bridge shows. (Added 2026-12-20, pre-freeze
+review m3.) The yes/no shift status here uses this note's margin (6.4, R = the label's +2 contrast), not LS's
+half-difference margin, which sat at its 0.10 floor in five LS models where this one reaches up to the 0.25 cap (about
+0.25 against 0.10 for Qwen3-8B on the stored yes/no scores), so a cell LS called a shift can read "does not shift" here
+and the reply reading "vanishes" is easier to reach: such a difference is one of margin, not of readout.
 
 ### 6.6 Practice-based power record (descriptive; changes nothing pre-specified)
 
@@ -775,11 +832,18 @@ otherwise. The **combined retention reading** used in section 9 is the common re
 give the same reading; "not determined", with the reason "one normalizer not determined", if both are applicable and
 exactly one reads "not determined"; "disagree" if both are applicable and give two different determined readings (the two
 readings are reported); and "not applicable" if either version is not applicable. (Corrected 2026-12-20, owner
-decision 2. Separating "one normalizer not determined" from "disagree" changes only the reason named, with one
-exception: when the reply reading is "vanishes" and the determined version reads "about 0", "disagree" (the other
-version "kept" or "partly kept") fails rule 9.2(4)(b) and ends in E by rule 9.2(6), while "one normalizer not
-determined" leaves a C-candidate, which becomes C if CS (announced random) and the period-free condition hold and E
-otherwise. In every other case both lead to the same category in 9.2.) Agreement of the two versions is required for categories A, B and the retention
+decision 2, and completed the same day after the pre-freeze review, finding B1; 9.2 unchanged. Compare "disagree" with
+its counterpart "one normalizer not determined", in which one of the two versions, the dropped one, reads "not
+determined" instead. With the reply readout assessable, the yes/no shifting and the reply not "shifting" opposite to the
+yes/no direction, the rules of 9.2 give the two different categories in exactly two cases. (i) The reply reading is
+"vanishes", the remaining version reads "about 0" and the dropped one "kept" or "partly kept": "disagree" fails rule
+9.2(4)(b) and ends in E by rule 9.2(6), while the counterpart is a C-candidate, which becomes C if CS (announced random)
+and the period-free condition hold, and E otherwise (both are then E, by different rules). (ii) The dropped version reads
+"reversed": "disagree" is D by rule 9.2(3), because a retention version reads "reversed", while the counterpart is
+decided by the remaining version alone and is never D (it is C, P or E). This case is realistic: the two versions share
+the numerator and differ only in their positive normalizers, so a small negative retention can read "about 0" on one
+normalizer and "reversed" on the other. In every other case both lead to the same category, before and after rule 9.3,
+and separating them changes only the reason named.) Agreement of the two versions is required for categories A, B and the retention
 route to C (section 9.2).
 
 Where the two versions agree, the comparison does not depend on how the readouts' tails relate to their in-range
@@ -1180,8 +1244,10 @@ frozen LS modules unchanged:
    and applicability, take-B condition) yields exactly one category and a named reason; D precedes C; C precedes A, B and
    P; a C-candidate whose reply reading "shifts" in the yes/no direction and that fails CS or the period-free retention
    condition is P with that reason, and one whose reply reading "vanishes" or is "not determined" and fails them is E;
-   "one normalizer not determined" and "disagree" lead to the same category except in the case stated in 7.2 (reply
-   "vanishes", determined version "about 0": E against a C-candidate), which is checked as stated; Holm; readings; the summary-sentence rule (count always
+   "one normalizer not determined" and "disagree" lead to the same category except in the two cases stated in 7.2
+   (reply "vanishes", remaining version "about 0", dropped version "kept" or "partly kept": E against a C-candidate;
+   dropped version "reversed": D against a category other than D), checked over every combination of determined
+   readings including "reversed", with the set of differing cases asserted to equal the stated set exactly; Holm; readings; the summary-sentence rule (count always
    stated; "the models" only with at least four assessable models, all in one category).
 7. Code bridge: the analysis' yes/no path run on the stored LS scores reproduces the frozen LS estimands for the cells it
    shares (LS P2 and the three-level settled values reproduced exactly in the exploratory note) and the normalizer table
@@ -1192,7 +1258,7 @@ frozen LS modules unchanged:
    configuration file (no inherited truncation or penalty).
 10. Parameters (section 14): the scorer and the analysis refuse to start without a parsable `EXP1_parameters.md` or with a
    value outside the allowed set, and record its SHA-256; the analysis refuses to run while any model in `MODELS` is
-   incomplete and not marked "not run (budget)" or "not run (hardware)"; on mock scores, each model's output is identical
+   incomplete and not marked "not run (budget)", "not run (access)" or "not run (hardware)"; on mock scores, each model's output is identical
    under `MODELS` = `four` and `seven`, and the summary-sentence rule withholds "the models" when a four-model run has a
    model not run.
 
@@ -1244,24 +1310,28 @@ and record the addendum's SHA-256. None of the values may depend on any score of
    Qwen3.8-27B; section 8).
 3. `ITEMS`: `96` (the 96 items with stored LS scores) or `128` (adding items 97 to 128 of `items_evaluation.jsonl`,
    never scored by any model; about +33% evaluation cost).
-4. `AUDIT_FEED`: `yes` or `no`, whether greedy open-history generations are passed to the blinded human audit.
+4. `AUDIT_FEED`: `yes` or `no`, whether greedy open-history generations are passed to the blinded human audit. With
+   `yes`, the export follows implementation clarification 22.
 5. `BUDGET_GPUH`: the GPU-hour ceiling for the study (smoke, practice and evaluation of every model, including loading),
    and `QUEUE_ORDER`, the order in which the models of `MODELS` are run. A model whose scores are not complete when the
    ceiling is reached is reported as "not run (budget)", which is neither a gate failure nor a null result; its partial
-   scores are kept and not read.
+   scores are kept and not read. A model whose scores are not complete when a calendar or authorization limit stops the
+   study is reported as "not run (access)" (implementation clarification 23), likewise neither a gate failure nor a null
+   result.
 
 **Analysis for every allowed value.** The estimands, gates, margins, readings and rules of sections 6 to 9 are the same
 for every value. Holm is applied within each model over its own family (7.1), so it does not depend on `MODELS`,
 `ITEMS` or on which models are run. The summary-sentence rule of 9.7 is unchanged: a sentence about "the models" needs at
 least four assessable models for that family, all in one category, and with four models run all four must be assessable;
-a model that is "not run (hardware)" or "not run (budget)" counts as run but not assessable for this rule, so with
+a model that is "not run (hardware)", "not run (budget)" or "not run (access)" counts as run but not assessable for
+this rule, so with
 `MODELS` = `four`, any such model rules out a sentence about "the models". With `ITEMS` = `128`, every estimand and test
 uses all 128 items; the bridge check (6.5) uses the 96 items with stored LS scores. The sizing tables of 7.5 and the cost
 figures of section 10 are computed for 96 items; with 128 items they are the binding minimum (detectable sizes can only
 shrink, cost grows by about a third). `AUDIT_FEED` changes no estimand, gate, reading or rule of this note.
 
 **When the analysis runs.** No contrast of any model is computed until every model in MODELS has complete scores or is
-'not run (budget)'; the analysis then runs once. (A model that is "not run (hardware)" counts as settled for this rule.)
+'not run (budget)' or 'not run (access)'; the analysis then runs once. (A model that is "not run (hardware)" counts as settled for this rule.)
 
 **Changing a value.** Before the smoke, a value changes only by a new, re-tagged version of the addendum with a dated
 reason; the earlier tag stays. A change after the smoke is a logged deviation recorded before any contrast is seen: a

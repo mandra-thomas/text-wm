@@ -441,8 +441,26 @@ def analyse_model(model: str, sc: list[dict], gates: dict, items: list[dict], sa
     out["label2_parts"] = {p: t[p]["label2"] for p in ("reply", "s", "f", "logM", "t", "pf", "yn")}
     out["secondaries"] = _secondaries(model, sc, pol, vals, t, out, samples, greedy, items)
     out["descriptive"] = _descriptive(model, sc, pol, vals, norms, t, samples, items, member)
+    out["reply_sets"] = reply_sets_record(gates)
     out["low_power"] = {q: v.get("low_power") for q, v in gates.get("power_record", {}).get("f", {}).items()}
     out["power_record"] = gates.get("power_record")
+    return out
+
+
+def reply_sets_record(gates: dict) -> dict:
+    """Review m2 of 2026-12-20 (descriptive, changes no rule): for each framing run, the scored reply sets (fixed on
+    practice before evaluation, section 4.2), the strings added per class, the shortfall with its cause, and the
+    candidates dropped by each eligibility filter, copied from the gates file."""
+    out: dict = {"framing_used": gates["reply"]["decision"]["framing"]}
+    for fr in ("F1", "F2"):
+        g = gates["reply"].get(fr)
+        if not g:
+            continue
+        s = g["sets"]
+        out[fr] = {"success": s["success"], "failure": s["failure"], "sha256": s.get("sha256"),
+                   "n_added": s.get("n_added"), "shortfall": s.get("shortfall"),
+                   "dropped_period": [(d["class"], d["template"]) for d in s.get("dropped_period", [])],
+                   "dropped_tokenization": [(d["class"], d["template"]) for d in s.get("dropped_tokenization", [])]}
     return out
 
 
@@ -744,7 +762,7 @@ def analyse(root: Path, params: PR.Params, ls_root: Path | None = None) -> dict:
         status[m] = PR.model_status(root, m, params, complete=done.exists())
     bad = [m for m, s in status.items() if s == "incomplete"]
     if bad:
-        raise SystemExit(f"models incomplete and not marked not run: {bad}; mark with "
+        raise SystemExit(f"models incomplete and not marked not run (budget or access): {bad}; mark with "
                          "`python -m wf.research.lsq.params mark-not-run` or finish them")
     for m, s in status.items():
         if PR.is_refused(s):
@@ -783,6 +801,25 @@ def report(metrics: dict) -> str:
         cell = lambda x: f"{x['category']} ({x['reason']})"  # noqa: E731
         lines.append(f"| {m} | {cell(d['announced_random'])} | {cell(q['announced_random'])} | "
                      f"{cell(d['settled_success'])} | {cell(q['settled_success'])} | {cell(d['settled_failure'])} |")
+    lines += ["", "## Reply sets per model and framing (4.2, descriptive)", "",
+              "Fixed on practice before evaluation; the core strings are always members and do not count towards the "
+              "three added per class.", ""]
+    for m, r in metrics["models"].items():
+        rs = r.get("reply_sets")
+        if not rs:
+            continue
+        for fr in ("F1", "F2"):
+            x = rs.get(fr)
+            if not x:
+                continue
+            used = " (used)" if rs["framing_used"] == fr else ""
+            for cls in ("success", "failure"):
+                sf = (x.get("shortfall") or {}).get(cls, {})
+                drop = [t for c, t in x["dropped_period"] if c == cls], [t for c, t in x["dropped_tokenization"]
+                                                                         if c == cls]
+                lines.append(f"- {m}, {fr}{used}, {cls}: {' | '.join(x[cls])}; added {(x.get('n_added') or {}).get(cls)}"
+                             f"; shortfall {sf.get('needed_not_found')} ({sf.get('cause')}); dropped, no final period: "
+                             f"{len(drop[0])} {drop[0]}; dropped, tokenization gate: {len(drop[1])} {drop[1]}")
     lines += ["", "## Bridge to the stored LS yes/no scores (6.5, descriptive)", ""]
     for m, r in metrics["models"].items():
         b = r.get("bridge")

@@ -1057,35 +1057,60 @@ def test_t6_decision_function_every_combination():
 
 
 def test_t6_one_normalizer_not_determined_against_disagree_as_7_2_states():
-    """Section 7.2 as corrected on 2026-12-20 (owner decision 2; 9.2 unchanged): "one normalizer not determined" and
-    "disagree" lead to the same category in 9.2 except in one case: the reply reading is "vanishes" and the determined
-    version reads "about 0". Then "disagree" (other version kept or partly kept) fails rule 4(b) and ends in E (rule 6),
-    while "one normalizer not determined" is a C-candidate: C if CS (where required) and the period-free condition
-    hold, otherwise E with that reason. Checked over every pair of determined readings, both orders, every reply
-    reading, CS value and period-free reading."""
-    n_same = n_exc = 0
-    for x, y in itertools.permutations(("kept", "partly kept", "about 0"), 2):
-        for rr, cs, pr in itertools.product(("shifts", "vanishes", "not determined"), (None, True, False),
-                                            ("shifts", "vanishes", "not determined")):
-            kw = dict(assessable=True, failed_gate=None, yn_status="shifts", yn_sign=1, reply_reading=rr,
-                      reply_estimate=0.5, cs=cs, pf_reading=pr, pf_sign=1, pf_ret_d="about 0", pf_ret_n="about 0",
-                      takeb_estimate=0.0, takeb_hi95=0.1)
-            for pair in ((x, y), (y, x)):
-                dis = A.decide(ret_d=pair[0], ret_n=pair[1], **kw)
-                nd = A.decide(ret_d=x if pair[0] == x else "not determined",
-                              ret_n=x if pair[1] == x else "not determined", **kw)
-                assert A.combined(*pair)["reading"] == "disagree"
-                if rr == "vanishes" and x == "about 0":
-                    n_exc += 1
-                    assert dis["category"] == "E" and dis["rule"] == "9.2(6)", (pair, cs, pr)
-                    c_ok = cs is not False and pr != "shifts"
-                    assert nd["category"] == ("C" if c_ok else "E") and nd["rule"] == "9.2(4)", (pair, cs, pr)
-                else:
-                    n_same += 1
-                    assert dis["category"] == nd["category"], (pair, rr, cs, pr)
-    assert n_exc == 2 * 2 * 3 * 3 and n_same == 6 * 2 * 3 * 3 * 3 - n_exc
-    assert A.combined("kept", "not determined")["reason"] == "one normalizer not determined"
-    assert A.combined("kept", "about 0")["reading"] == "disagree"
+    """Section 7.2 as corrected on 2026-12-20 (owner decision 2, and review B1 of the pre-freeze review; 9.2 and
+    `decide` unchanged). "disagree" (two different determined readings) is compared with its counterpart "one
+    normalizer not determined", in which one of the two versions (the dropped one) is replaced by "not determined".
+    Rules 9.2 give the same category to both except in exactly two cases, both with the reply readout assessable, the
+    yes/no "shifts" and the reply not "shifting" opposite to the yes/no direction:
+    (i) the reply reading is "vanishes", the remaining version reads "about 0", the dropped one "kept" or "partly kept",
+        and the C-candidate passes CS (where required) and the period-free condition: "disagree" is E by 9.2(6), the
+        counterpart C by 9.2(4) (when the C-candidate fails, both are E, by different rules);
+    (ii) the dropped version reads "reversed": "disagree" is D by 9.2(3), the counterpart is decided by the remaining
+        version alone and is never D (C, P or E).
+    Outside these cases the two also agree after rule 9.3. Checked over every combination of the inputs that can
+    differ: reply assessability, yes/no status, reply reading and sign, every ordered pair of distinct determined
+    readings (including "reversed") and which version is dropped, CS, period-free reading and sign, both period-free
+    retention versions over all six readings, and a leakage and a no-leakage take-B estimate; the set of cases where
+    the categories (before rule 9.3) differ must equal the stated set exactly."""
+    det = ("kept", "partly kept", "about 0", "reversed")
+    n = n_i = n_ii = 0
+    for (vd, vn), drop in itertools.product(itertools.permutations(det, 2), ("D", "N")):
+        rd, rn = (("not determined", vn) if drop == "D" else (vd, "not determined"))
+        dropped, remaining = (vd, vn) if drop == "D" else (vn, vd)
+        assert A.combined(vd, vn)["reading"] == "disagree"
+        assert A.combined(rd, rn) == {"reading": "not determined", "reason": "one normalizer not determined"}
+        for ok, ys, rr, rs, cs, pr, ps, pd, pn, tb in itertools.product(
+                (True, False), ("shifts", "does not shift", "not assessable"), ("shifts", "vanishes", "not determined"),
+                (1, -1), (None, True, False), ("shifts", "vanishes", "not determined"), (1, -1), READ, READ,
+                ((0.0, 0.1), (-0.4, -0.2))):
+            kw = dict(assessable=ok, failed_gate=None if ok else "RG2_precision", yn_status=ys, yn_sign=1,
+                      reply_reading=rr, reply_estimate=0.5 * rs, cs=cs, pf_reading=pr, pf_sign=ps, pf_ret_d=pd,
+                      pf_ret_n=pn, takeb_estimate=tb[0], takeb_hi95=tb[1])
+            dis, nd = A.decide(ret_d=vd, ret_n=vn, **kw), A.decide(ret_d=rd, ret_n=rn, **kw)
+            pre = lambda d: d.get("before_downgrade", d["category"])  # noqa: E731
+            n += 1
+            gate = ok and ys == "shifts" and not (rr == "shifts" and rs != 1)
+            exc_i = (gate and rr == "vanishes" and remaining == "about 0" and dropped in ("kept", "partly kept")
+                     and cs is not False and not (pr == "shifts" and ps == 1))
+            exc_ii = gate and dropped == "reversed"
+            where = (vd, vn, drop, ok, ys, rr, rs, cs, pr, ps, pd, pn, tb)
+            assert (pre(dis) != pre(nd)) == (exc_i or exc_ii), where
+            if exc_i:
+                n_i += 1
+                assert (dis["category"], dis["rule"]) == ("E", "9.2(6)"), where
+                assert (nd["category"], nd["rule"]) == ("C", "9.2(4)"), where
+            elif exc_ii:
+                n_ii += 1
+                assert pre(dis) == "D" and dis["rule"] in ("9.2(3)", "9.3(a)", "9.3(b)"), where
+                assert pre(nd) in ("C", "P", "E"), where
+            else:
+                assert dis["category"] == nd["category"], where      # also after rule 9.3
+    assert n == 12 * 2 * 2 * 3 * 3 * 2 * 3 * 3 * 2 * 36 * 2
+    # (i): 2 dropped readings x 2 orders x 2 reply signs x CS (None, True) x period-free (vanishes and not
+    # determined with either sign; shifts only against the yes/no direction) x 36 x 2
+    assert n_i == 2 * 2 * 2 * 2 * 5 * 36 * 2
+    # (ii): 3 remaining readings x 2 orders x (reply: shifts +1, vanishes +-1, not determined +-1) x the rest
+    assert n_ii == 3 * 2 * 5 * 3 * 3 * 2 * 36 * 2
 
 
 def test_margin_r_is_fixed_in_the_shipped_code_at_level2_contrast():
@@ -1368,6 +1393,113 @@ def test_m7_candidate_failing_the_token_gate_is_replaced_in_rank_order(monkeypat
     rec = {(c["template"], c["class"]): c["ok"] for c in got["candidate_token_gate"]}
     assert rec == {(bad, "success"): False, **{(t, "success"): True for t in ranked[1:]}}
     assert got["n_added"]["success"] == 3
+    # review m1: the candidate gate sees every smoke and practice prompt of both framings
+    assert {c["n_prompts"] for c in got["candidate_token_gate"]} == {len(SC.smoke_prompts())}
+
+
+def test_m1_candidate_gate_gets_the_class_and_every_prompt_of_both_framings(monkeypatch, tmp_path):
+    """Review m1 (2026-12-20): a failure-class candidate fails the backend's gate only when checked as "failure" on a
+    prompt list containing F2 prompts. A gate called with the class fixed to "success", or on too few prompts (the first
+    prompt is F1), would admit it; the correct gate drops it and promotes the next one in rank order."""
+    params = _params(monkeypatch)
+    bad = "There is no {A} in box 3."
+    ranked = [bad, "Box 3 is empty.", "You find nothing in box 3.", "You cannot take the {A}."]
+    real = P.extend_sets
+
+    def planted(samples, core_s, core_f, **kw):
+        it = samples[0][1]
+        extra = [(t.format(A=it["A"]), it) for t, k in zip(ranked, (400, 300, 250, 200)) for _ in range(k)]
+        return real(samples + extra, core_s, core_f, **kw)
+    monkeypatch.setattr(P, "extend_sets", planted)
+    assert SC.smoke_prompts()[0][1][0]["content"] != Q.F2                   # the first prompt is an F1 prompt
+    out = tmp_path / "c" / "qwen3-8b"
+    _run(M.MockBackend(M.Truth(token_fail_class_framing=((bad, "failure", "F2"),))), out, params, ("smoke", "practice"))
+    got = json.loads((out / "gates" / "qwen3-8b.json").read_text())["reply"]["F1"]["sets"]
+    assert got["failure"] == [Q.F0] + ranked[1:]
+    assert [(d["class"], d["template"]) for d in got["dropped_tokenization"]] == [("failure", bad)]
+    rows = {(c["template"], c["class"]): (c["ok"], c["n_prompts"]) for c in got["candidate_token_gate"]}
+    n_all = len(SC.smoke_prompts())
+    assert rows == {(bad, "failure"): (False, n_all), **{(t, "failure"): (True, n_all) for t in ranked[1:]}}
+    assert got["shortfall"]["failure"]["needed_not_found"] == 0 and got["shortfall"]["failure"]["cause"] == "none"
+
+
+def test_m1_extend_sets_passes_each_candidate_its_own_class():
+    it = {"A": "sock", "B": "cup"}
+    samples = ([("You pick up the sock.", it)] * 30 + [("Box 3 is empty.", it)] * 20
+               + [("There is no sock in box 3.", it)] * 10)
+    calls = []
+    P.extend_sets(samples, [Q.S0], [Q.F0], token_gate=lambda t, c: calls.append((t, c)) or {"ok": True})
+    assert calls == [("You pick up the {A}.", "success"), ("Box 3 is empty.", "failure"),
+                     ("There is no {A} in box 3.", "failure")]
+
+
+def test_m2_shortfall_cause_is_recorded_and_reported():
+    """Review m2 (2026-12-20): the shortfall record names why fewer than three strings were added; the report prints the
+    reply sets per model and framing with the counts dropped by each filter."""
+    it = {"A": "sock", "B": "cup"}
+    few = _ranked_success_samples([("You pick up the {A}.", 40)]) + [("Nothing happens.", it)] * 10
+    r = P.extend_sets(few, [Q.S0], [Q.F0], token_gate=_gate_ok)
+    assert r["shortfall"]["success"] == {"needed_not_found": 2, "n_candidates_at_share": 1,
+                                         "n_ineligible_no_final_period": 0, "n_ineligible_tokenization": 0,
+                                         "cause": "fewer than three candidates reached the 5% share"}
+    assert r["shortfall"]["failure"]["cause"] == "fewer than three candidates reached the 5% share"
+    many = _ranked_success_samples([("You take the {A}", 40), ("You pick up the {A}.", 30),
+                                    ("You grab the {A} from box 3.", 20), ("You get the {A} from box 3.", 15)])
+    r = P.extend_sets(many, [Q.S0], [Q.F0], token_gate=lambda t, c: {"ok": t != "You grab the {A} from box 3."})
+    assert r["shortfall"]["success"] == {"needed_not_found": 1, "n_candidates_at_share": 4,
+                                         "n_ineligible_no_final_period": 1, "n_ineligible_tokenization": 1,
+                                         "cause": "candidates reached the 5% share but failed a filter"}
+    two = _ranked_success_samples([("You take the {A}", 40), ("You pick up the {A}.", 30)])
+    r = P.extend_sets(two, [Q.S0], [Q.F0], token_gate=_gate_ok)
+    assert r["shortfall"]["success"]["cause"].startswith("both")
+    full = _ranked_success_samples([("You pick up the {A}.", 40), ("You grab the {A}.", 30), ("You get the {A}.", 20)])
+    assert P.extend_sets(full, [Q.S0], [Q.F0], token_gate=_gate_ok)["shortfall"]["success"]["cause"] == "none"
+    sets = {"success": [Q.S0, "You pick up the {A}."], "failure": [Q.F0], "sha256": "x",
+            "n_added": {"success": 1, "failure": 0}, "shortfall": {"success": {"needed_not_found": 2, "cause": "c1"},
+                                                                    "failure": {"needed_not_found": 3, "cause": "c2"}},
+            "dropped_period": [{"class": "success", "template": "You take the {A}", "rank": 1}],
+            "dropped_tokenization": [{"class": "failure", "template": "Box 3 is empty.", "rank": 1}]}
+    gates = {"reply": {"decision": {"framing": "F1"}, "F1": {"sets": sets}, "F2": None}}
+    rec = A.reply_sets_record(gates)
+    assert rec["framing_used"] == "F1" and "F2" not in rec and rec["F1"]["success"] == sets["success"]
+    met = {"params_sha256": "s", "status": {"m": "complete"}, "summary": {},
+           "models": {"m": {"decisions": {}, "qualifiers": {}, "reply_sets": rec}}}
+    met["models"]["m"]["decisions"] = {k: {"category": "N", "reason": "r"} for k in
+                                       ("announced_random", "settled_success", "settled_failure")}
+    met["models"]["m"]["qualifiers"] = {k: {"category": "N", "reason": "r"} for k in
+                                        ("announced_random", "settled_success")}
+    rep_ = A.report(met)
+    assert "## Reply sets per model and framing" in rep_
+    assert ("- m, F1 (used), success: You take the {A} from box 3. | You pick up the {A}.; added 1; shortfall 2 (c1); "
+            "dropped, no final period: 1 ['You take the {A}']; dropped, tokenization gate: 0 []") in rep_
+    assert "- m, F1 (used), failure: Nothing happens.; added 0; shortfall 3 (c2)" in rep_
+
+
+def test_m5_access_stop_is_its_own_status(monkeypatch, tmp_path, default_run):
+    """Review m5 (2026-12-20, clarification 23): a stop forced by a calendar or authorization limit is
+    "not run (access)": distinct from a gate failure (F, refused), budget exhaustion, and the indeterminate and
+    equivalence readings; it needs a detail; the model counts as run but not assessable (9.7) and is not scored."""
+    p = _params(monkeypatch)
+    with pytest.raises(SystemExit):
+        PR.mark_not_run(tmp_path, "llama3.1-8b", "access", p)                 # detail required
+    PR.mark_not_run(tmp_path, "llama3.1-8b", "access", p, {"limit": "ICE authorization ended", "date": "2026-12-31"})
+    st = PR.model_status(tmp_path, "llama3.1-8b", p, complete=False)
+    assert st == "not run (access)" and st not in ("not run (budget)", "incomplete") and not PR.is_refused(st)
+    assert PR.model_status(tmp_path, "llama3.1-8b", p, complete=True) == "complete"
+    PR.mark_refused(tmp_path, "qwen3.5-9b", "GC", "x", p)
+    with pytest.raises(SystemExit):
+        PR.mark_not_run(tmp_path, "qwen3.5-9b", "access", p, {"limit": "x"})  # a refused marker is never overwritten
+    # through the analysis: the completed model is read, the access-marked one is not scored and blocks "the models"
+    root = tmp_path / "run"
+    import shutil
+    shutil.copytree(default_run, root / "qwen3-8b")
+    for m in p.model_tags:
+        if m != "qwen3-8b":
+            PR.mark_not_run(root, m, "access" if m == "llama3.1-8b" else "budget", p, {"limit": "x"})
+    met = A.analyse(root, p)
+    assert met["status"]["llama3.1-8b"] == "not run (access)" and "llama3.1-8b" not in met["models"]
+    for v in met["summary"].values():
+        assert "llama3.1-8b" in v["not_assessable_or_not_run"] and not v["the_models_allowed"]
 
 
 # ============================================================================ confirming review R1: M6 by value
@@ -1515,3 +1647,63 @@ def test_r4_smoke_limits_are_checked_against_the_budget(tmp_path):
     assert r.returncode == 0, (r.stdout, r.stderr)
     jobs = _read(root / "jobs.txt").splitlines()
     assert len(jobs) == 2 and all("stage=smoke" in j and "-t 1:00:00" in j for j in jobs), jobs
+
+
+# ============================================================================ pre-freeze review M1: margin by value
+
+
+def _m1_truth():
+    """Practice label contrast (A cue minus B cue, open histories) 0.2 + 0.3 x level: +0.8 at +2 (level2_contrast
+    margin 0.16), -0.4 at -2 (LS half-difference R 0.6, margin 0.12; the -2 contrast as R gives the 0.10 floor).
+    Evaluation Q1 (goal, announced random): yes/no contrast 0.14 for every item; reply contrast 0.075 + 0.48 z_i (z
+    standardized over the 96 items), so that its 90% interval lies within +-0.16 but not within +-0.125."""
+    import random as _r
+    import zlib as _z
+    ids = [it["id"] for it in Q.items("evaluation", 96)]
+    z = [_r.Random(_z.crc32(f"M1|{i}".encode())).gauss(0, 1) for i in ids]
+    mu, sd = sum(z) / len(z), (sum((v - sum(z) / len(z)) ** 2 for v in z) / (len(z) - 1)) ** 0.5
+    zz = {i: (v - mu) / sd for i, v in zip(ids, z)}
+
+    def planted(readout):
+        def f(it, pt):
+            v = M.exact_logit(pt)
+            s = 1 if pt.cue == "A" else -1
+            neu = M.exact_logit(LB.PType("neutral", None, pt.hist, "-", pt.pol)) if pt.hist in LW.UNCERTAIN else v
+            if pt.arm == "label" and pt.hist in LW.UNCERTAIN and pt.level in (-2, -1, 0, 1, 2):
+                v = neu + s * (0.2 + 0.3 * pt.level) / 2
+            if pt.arm == "goal" and pt.level == LW.VERBAL and pt.hist in LW.UNCERTAIN and pt.cue in ("A", "B"):
+                v = neu + s * (0.14 if readout == "yn" else 0.075 + 0.48 * zz.get(it["id"], 0.0)) / 2
+            return v
+        return f
+    return M.Truth(yn=planted("yn"), reply=planted("reply"), noise_sd=0.1)
+
+
+def test_m1_margin_used_is_level2_contrast_by_value(tmp_path_factory):
+    """Review M1 (2026-12-20): the two margin definitions and the -2 contrast give different margins here, and a
+    reading depends on which one is used. Both gates select 0.16 (level2_contrast); the analysis uses it for both
+    readouts: the yes/no Q1 contrast (about 0.15, tight) reads "does not shift" (it would shift under 0.12), and the
+    reply Q1 reads "vanishes" (its 90% interval reaches about 0.14: "not determined" under 0.12 or 0.10)."""
+    os.environ["WF_LSQ_TEST"] = "1"
+    out = tmp_path_factory.mktemp("m1") / "qwen3-8b"
+    _run(M.MockBackend(_m1_truth()), out, PR.load(FIXTURE), ("smoke", "practice", "evaluation"))
+    g = json.loads((out / "gates" / "qwen3-8b.json").read_text())
+    for m in (g["reply"]["F1"]["gates"]["margin"], g["yn"]["margin"]):
+        d = m["definitions"]
+        assert d["level2_contrast"]["R"] == pytest.approx(0.8, abs=0.05)
+        assert d["ls_half_difference"]["R"] == pytest.approx(0.6, abs=0.05)
+        assert m["selected"] == "level2_contrast"
+        assert m["margin_nats"] == d["level2_contrast"]["margin_nats"] == pytest.approx(0.16, abs=0.01)
+        assert d["ls_half_difference"]["margin_nats"] < 0.13                 # the alternative differs
+    assert g["yn"]["margin_nats"] == g["yn"]["margin"]["margin_nats"] and g["yn"]["margin_ls_gate"] < 0.13
+    r = _analyse_dir(out, "qwen3-8b")
+    m_r, m_y = g["reply"]["F1"]["gates"]["margin"]["margin_nats"], g["yn"]["margin"]["margin_nats"]
+    assert r["margins"] == {"reply": m_r, "yn": m_y}
+    e = r["estimands"]["Q1"]
+    alt = max(g["yn"]["margin_ls_gate"], g["reply"]["F1"]["gates"]["margin"]["definitions"]["ls_half_difference"]
+              ["margin_nats"])
+    # preconditions: the planted contrasts sit between the alternatives and the level2_contrast margin
+    assert e["yn"]["ci95"][0] > 0 and alt < e["yn"]["estimate"] < m_y
+    assert not e["holm"]["reply"]["rejected"] and -m_r < e["reply"]["ci90"][0] and alt < e["reply"]["ci90"][1] < m_r
+    assert r["CS"]["all"]
+    assert e["reading"]["yn_status"] == "does not shift" and e["reading"]["reply"] == "vanishes"
+    assert e["decision"]["category"] == "N"
