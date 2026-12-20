@@ -259,6 +259,10 @@ def load_smoke_record(path: str | Path | None, params: Params) -> SmokeRecord:
         raise ValueError(f"{path}: tier {tier!r} is not on the M4={params.M4} ladder")
     if not d.get("g0_pass"):
         raise SystemExit(f"{path}: the smoke failed G0; nothing is queued")
+    # review m1: the tier rule uses the smoke GPU-hours, which must be scheduler-accounted (clarification 28)
+    if d.get("smoke_budget_mode") != "sacct":
+        raise SystemExit(f"{path}: smoke_budget_mode is {d.get('smoke_budget_mode')!r}, not 'sacct'; addendum A2 "
+                         "needs sacct-accounted smoke hours (re-run the smoke summary once sacct answers)")
     # review m4: a clear refusal, not a KeyError, when the record lacks a candidate model
     need = {"pace_s": params.candidate_models()}
     if params.cached_offered():

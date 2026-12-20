@@ -231,6 +231,8 @@ def reproduction(rows: list[dict], model: str, rq1_rows: list[dict] | None, brac
 # ---------------- assessability ----------------
 
 BUDGET_STOPS = ("budget_cap", "not_run_budget")  # stopped at the cap, or not run (budget): same scope (section 7)
+ACCESS_STOPS = ("not_run_access",)  # not run (access), marked by the operator (clarification 30)
+PENDING_STATES = ("budget_unverified",)  # budget check pending (sacct unavailable): resolve before analysis
 
 
 def job_state(out_root: Path, job: str, model: str, rescore: bool = False) -> str:
@@ -252,6 +254,9 @@ def assess(out_root: Path, models: list[str], bracket_tier: bool, failures: list
         rs = is_rescored(out_root, m)
         st_core = job_state(out_root, "core", m, rs)
         st_br = job_state(out_root, "bracket", m, rs) if bracket_tier else None
+        if st_core in PENDING_STATES or st_br in PENDING_STATES:
+            raise SystemExit(f"{m}: budget check pending (sacct unavailable): not a gate failure; resolve before "
+                             "analysis (clarification 30)")
         info: dict[str, Any] = {"core_job": st_core, "bracket_job": st_br, "reasons": [], "rescored": rs,
                                 "readouts": {r: {"status": "assessable", "reasons": []} for r in READOUTS},
                                 "bracket": {"status": "assessable" if bracket_tier else "not scored", "reasons": []},
@@ -261,6 +266,11 @@ def assess(out_root: Path, models: list[str], bracket_tier: bool, failures: list
             info["status"] = "not assessable"
             info["reasons"].append("core conditions incomplete at the budget cap (section 7)" if st_core ==
                                    "budget_cap" else "core conditions not run (budget) (section 7)")
+            rows_by[m] = []
+            continue
+        if st_core in ACCESS_STOPS:
+            info["status"] = "not assessable"
+            info["reasons"].append("core conditions not run (access) (clarification 30)")
             rows_by[m] = []
             continue
         core = read_rows(job_dir(Path(out_root), "core", m, rs) / ROWS)
@@ -274,6 +284,9 @@ def assess(out_root: Path, models: list[str], bracket_tier: bool, failures: list
                 info["bracket"] = {"status": "not assessable",
                                    "reasons": ["bracket conditions incomplete at the budget cap (section 7)"
                                                if st_br == "budget_cap" else "bracket conditions not run (budget)"]}
+            elif st_br in ACCESS_STOPS:
+                info["bracket"] = {"status": "not assessable",
+                                   "reasons": ["bracket conditions not run (access) (clarification 30)"]}
             else:
                 if st_br != "complete":
                     run_probs.append(f"{m}: bracket job is {st_br}, not complete (G0)")

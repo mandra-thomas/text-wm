@@ -14,6 +14,9 @@ def _ngc_budget_hermetic(request, monkeypatch):
     if request.module.__name__.rsplit(".", 1)[-1].startswith("test_ngc_"):
         monkeypatch.setenv("NGC_SACCT", "/nonexistent/sacct")
         monkeypatch.delenv("SLURM_JOB_ID", raising=False)
+        from wf.research.ngc import budget
+
+        monkeypatch.setattr(budget, "SACCT_RETRY_DELAYS_S", (0.0, 0.0))  # retries without waiting (Major 1)
 
 
 # TextCraft's recipe database (wf/textcraft/data/recipes_frozen.json) is Mojang game data and is not committed.

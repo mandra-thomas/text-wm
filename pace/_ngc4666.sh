@@ -36,7 +36,11 @@
 # infrastructure fault WITHOUT reading any score, then `python -m wf.research.ngc.chain start --phase ...` resubmits
 # the step: it resumes from its checkpoint); 5 clean stop before the wall time (the chain resubmits the same step);
 # 6 another NGC4666 job holds the study lock (nothing scored), or took it over during this job (it stops before the
-# next item). A wall-time kill leaves a valid checkpoint but does not
+# next item); 7 budget check pending: the budget reached B on fallback counts only, because sacct did not answer after
+# its retries (status budget_unverified; NOT budget exhaustion; the chain stops without marking any step and
+# `chain start` resumes once sacct answers; clarification 30). A job that ends before scoring (the checks below, the
+# guard, the runner's checks, G5, the lock, the budget) appends a refusal record to ${NGC_OUT}/job_refusals.jsonl, so
+# the budget fallback charges it its time to refusal, not its wall time. A wall-time kill leaves a valid checkpoint but does not
 # reach the chain: restart it with `chain start`; it is the same job (section 7).
 
 : "${NGC_JOB:?the sbatch wrapper sets NGC_JOB}"
@@ -58,12 +62,24 @@ MODEL="${NGC_MODEL:?set NGC_MODEL (one model per job)}"
 if [[ "${NGC_JOB}" != "smoke" ]]; then
   : "${NGC_A2:?set NGC_A2 to the addendum A2 smoke record}"
 fi
-[[ -f "${NGC_PARAMS}" ]] || { echo "ERROR: NGC_PARAMS file ${NGC_PARAMS} missing" >&2; exit 2; }
+
+# A refusal record for a job that ends here before scoring (clarification 30; wf/research/ngc/budget.py
+# record_refusal writes the same fields). Only inside Slurm. Never fails the job.
+ngc_record_refusal() {
+  [[ -n "${SLURM_JOB_ID:-}" ]] || return 0
+  mkdir -p "${NGC_OUT}" 2>/dev/null || return 0
+  printf '{"job_id": "%s", "reason": "%s", "stage": "%s", "step": "%s", "t": %s, "t0": %s}\n' \
+    "${SLURM_JOB_ID}" "${2}" "${1}" "${NGC_JOB_STEP:-}" "$(date +%s)" "${NGC_T0}" \
+    >> "${NGC_OUT}/job_refusals.jsonl" 2>/dev/null || true
+}
+
+[[ -f "${NGC_PARAMS}" ]] || { echo "ERROR: NGC_PARAMS file ${NGC_PARAMS} missing" >&2
+  ngc_record_refusal params "NGC_PARAMS file missing"; exit 2; }
 
 # The code that scores must be the tagged code, unmodified, and the addenda the tagged ones (review M4).
 # shellcheck disable=SC1091
 source "${SLURM_SUBMIT_DIR:-$(pwd)}/pace/_ngc4666_guard.sh"
-ngc_guard "${NGC_TAG}" "${NGC_JOB}" "${NGC_PARAMS}" "${NGC_A2:-}" || exit 2
+ngc_guard "${NGC_TAG}" "${NGC_JOB}" "${NGC_PARAMS}" "${NGC_A2:-}" || { ngc_record_refusal guard "tag guard refused"; exit 2; }
 head_sha="$(git rev-parse HEAD)"
 
 export RUNS_DIR="${NGC_RUNS_DIR}"
@@ -72,7 +88,7 @@ export HF_HUB_CACHE="${NGC_HF_CACHE}" TRANSFORMERS_CACHE="${NGC_HF_CACHE}"
 mkdir -p "${NGC_OUT}"
 
 activate_serve
-python - <<'PY' || exit 2
+if python - <<'PY'
 import os, sys
 import torch, transformers
 want_t = os.environ.get("NGC_EXPECT_TORCH", "2.14.1")
@@ -82,13 +98,15 @@ print(f"torch {torch.__version__} transformers {transformers.__version__} cuda {
 if not ok or not torch.cuda.is_available():
     sys.exit(f"ERROR: needs the serve2 stack (torch {want_t}, transformers {want_x}) on a GPU")
 PY
+then :; else ngc_record_refusal env_check "serve2 stack or GPU check failed"; exit 2; fi
 
 if [[ "${NGC_NODE_LOCAL:-0}" == "1" ]]; then
   repo="$(python -c "from wf.research.ngc.params import MODELS; print('models--' + MODELS['${MODEL}'].hf_id.replace('/', '--'))")"
   LOCAL="${TMPDIR:-/tmp}/ngc4666_${SLURM_JOB_ID:-local}"
   mkdir -p "${LOCAL}"
   trap 'rm -rf "${LOCAL}"' EXIT
-  [[ -d "${NGC_HF_CACHE}/${repo}" ]] || { echo "ERROR: ${repo} not in NGC_HF_CACHE" >&2; exit 2; }
+  [[ -d "${NGC_HF_CACHE}/${repo}" ]] || { echo "ERROR: ${repo} not in NGC_HF_CACHE" >&2
+    ngc_record_refusal model_cache "model not in NGC_HF_CACHE"; exit 2; }
   cp -a "${NGC_HF_CACHE}/${repo}" "${LOCAL}/"
   export HF_HUB_CACHE="${LOCAL}" TRANSFORMERS_CACHE="${LOCAL}"
 fi
@@ -109,6 +127,7 @@ case "${rc}" in
   4) echo "=== NGC4666 ${NGC_JOB} ${MODEL}: OVERRUN STOP; inspect logs (no scores), then chain start resubmits the step ===" ;;
   5) echo "=== NGC4666 ${NGC_JOB} ${MODEL}: clean stop before the wall time; the chain resubmits the same step ===" ;;
   6) echo "=== NGC4666 ${NGC_JOB} ${MODEL}: another NGC4666 job holds the study lock; nothing scored ===" ;;
+  7) echo "=== NGC4666 ${NGC_JOB} ${MODEL}: BUDGET CHECK PENDING (sacct unavailable; not budget exhaustion); chain start resumes once sacct answers ===" ;;
   *) echo "=== NGC4666 ${NGC_JOB} ${MODEL}: exit ${rc} (infrastructure?); no automatic retry; chain start resumes ===" ;;
 esac
 if [[ -n "${NGC_CHAIN_PHASE:-}" ]]; then

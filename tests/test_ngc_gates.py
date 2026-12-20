@@ -593,3 +593,19 @@ def test_smoke_summary_flags_masses_at_g4_thresholds(tmp_path):
         fl = S["models"][m]["yn_mass_flags_G4_thresholds"]
         assert set(fl) == {"neutral", CORE[-1]} and len(fl["neutral"]) == 2 and len(fl[CORE[-1]]) == 1
     assert S["g0_pass"]  # flags never stop the smoke
+
+
+def test_access_marker_is_not_assessable_and_pending_budget_is_refused(tmp_path, monkeypatch, base):
+    """Clarification 30: "not run (access)" -> not assessable (core or bracket), distinct from budget; a pending budget
+    check (budget_unverified) is not a gate failure: the assessment refuses until it is resolved."""
+    m = MODELS2[0]
+    A, *_ = make_run(tmp_path, monkeypatch, base, status={("core", m): "not_run_access"})
+    info = A["models"][m]
+    assert info["status"] == "not assessable" and info["reasons"] == ["core conditions not run (access) (clarification 30)"]
+    assert A["G0"]["pass"] and A["models"][MODELS2[1]]["status"] == "assessable"
+    A, *_ = make_run(tmp_path / "b", monkeypatch, base, bracket=True, status={("bracket", m): "not_run_access"})
+    assert A["models"][m]["bracket"] == {"status": "not assessable",
+                                         "reasons": ["bracket conditions not run (access) (clarification 30)"]}
+    for job in ("core", "bracket"):
+        with pytest.raises(SystemExit, match=f"{m}: budget check pending"):
+            make_run(tmp_path / f"p{job}", monkeypatch, base, bracket=True, status={(job, m): "budget_unverified"})

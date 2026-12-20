@@ -119,12 +119,15 @@ export NGC_TAG=<A1 tag>
    Look at nothing else in the smoke scores.
 3. **Tier.** If `tier` is null (tier 1 exceeds B) or any model's smoke failed G0, nothing is queued and the design
    returns for a decision. Otherwise reconcile: `python -m wf.research.ngc.chain reconcile --out $NGC_OUT
-   --ledger-hours <ledger's recorded smoke hours>` writes `$NGC_OUT/budget_reconciliation.json` (the chain also writes
+   --ledger-hours <NGC4666 actual hours in ledger.py status, 0 before any record>` writes `$NGC_OUT/budget_reconciliation.json` (the chain also writes
    it when the smoke phase finishes). Check `mode` is `sacct` (a fallback mode means sacct failed: find out why), that
    the summary's `smoke_gpu_hours` (and `smoke_budget_mode`) agree with its `sacct_total`, and that `ledger_flag` is
-   false; record the smoke in the ledger with the printed `ledger_command` if not yet done. Scheduler-accounted use is
+   false; then run the printed `ledger_command` exactly once (it is the increment since the last issued command,
+   clarification 31; none is printed in fallback mode, without `--ledger-hours` or while `ledger_flag` is set). This
+   is the only way NGC4666 hours enter the ledger: never add per-job lines by hand. Scheduler-accounted use is
    the record of B; a disagreement is resolved before going on.
-4. Write A2: the summary's fields `study`, `tier`, `pace_s`, `g5_pass`, `smoke_gpu_hours`, `g0_pass` into
+4. Write A2: the summary's fields `study`, `tier`, `pace_s`, `g5_pass`, `smoke_gpu_hours`, `smoke_budget_mode`
+   (must be `sacct`: the full-run jobs refuse any other value), `g0_pass` into
    `EXP2_addenda/NGC4666_A2.json` (the full-run jobs refuse an A2 whose tier differs from the tier rule's), append
    "Addendum A2" to the note (G0, median masses and any mass flags, paces, G5, tier and projected cost, and the A2
    file's SHA-256 written out in full, which the guard checks: nothing else), commit the note and the file together,
@@ -149,14 +152,19 @@ lists any NGC4666 job of yours (job names `ngc4666-*`, pending or running) or wh
 the queued job (its hook continues the chain) or cancel it first. Never run `chain start` beside a live chain. Each job's wall time is the script's default
 or `floor(60 x (B - study GPU-hours))` minutes, whichever is smaller; the job stops cleanly before it, leaving
 min(600 s, 10% of the wall time). At its end the job calls the chain with its exit code:
-- 0 (complete): the next step is submitted. Record the job's GPU-hours in the ledger from sacct (elapsed time times
-  allocated GPUs: `ledger.py actual NGC4666 <h> --jobs <id>`) from the scripted monitoring, not an agent polling the
-  queue. At the end of each phase and at every budget stop the chain writes `$NGC_OUT/budget_reconciliation.json`
-  (report only); run `chain reconcile --out $NGC_OUT --ledger-hours <ledger total>` and resolve any `ledger_flag`
-  before the next phase.
+- 0 (complete): the next step is submitted. At the end of each phase and at every budget stop the chain writes
+  `$NGC_OUT/budget_reconciliation.json` (report only, no ledger command). **One ledger path** (clarification 31): after
+  each phase end, each budget stop and at the study's end, run `python -m wf.research.ngc.chain reconcile --out $NGC_OUT
+  --ledger-hours <NGC4666 actual hours in ledger.py status>` and run the printed `ledger_command` once; resolve any
+  `ledger_flag` before the next phase. Never record per-job hours by hand.
 - 5 (clean stop before the wall time): the same step is resubmitted; it resumes from its per-item checkpoint.
-- 3 (budget cap B reached): every remaining step is marked "not run (budget)" and nothing more is submitted. The
-  scope rule of section 7 applies at analysis.
+- 3 (budget cap B reached, on sacct counts): every remaining step is marked "not run (budget)" and nothing more is
+  submitted. The scope rule of section 7 applies at analysis.
+- 7 (budget check pending: the cap looked reached, or the next step's minimum budget looked uncovered, on fallback
+  counts because sacct did not answer after three attempts; clarification 30): the chain stops and marks nothing; the
+  status is `budget_unverified`. Find out why sacct fails, then `chain start --phase full` once it answers: the
+  budget is then decided on sacct counts (continue, or "budget cap reached" / "not run (budget)"). The analysis refuses
+  to start while any status is `budget_unverified`.
 - 2 (G0 failed): the chain stops; the run is over.
 - 4 (job over 1.5 times its projection): the chain stops. Read the job's `.out`/`.err` and `job_log.jsonl` for an
   infrastructure fault, **without opening `scores.jsonl`**, then `chain start --phase full` resubmits the step (it
@@ -164,6 +172,14 @@ min(600 s, 10% of the wall time). At its end the job calls the chain with its ex
 - 6 (lock held by another job), any other exit, or a job killed at its wall time or by a node failure (which never
   reaches the chain hook): the chain stops. Check that no NGC4666 job is running (`squeue`), inspect, then
   `chain start --phase full`; a killed job's lock expires 30 minutes after its last refresh (`chain start` refuses anyway while a job is queued).
+
+**Not run (access)** (clarification 30). If GPU access ends before the run does (allocation withdrawn, authorization
+ended), mark the remaining steps with `python -m wf.research.ngc.chain mark-not-run --phase full --reason access
+--detail '{"limit": "<what ended>", "date": "<YYYY-MM-DD>"}'` (`--model` only with `--phase rescore`). It refuses while a
+job holds the lock and never overwrites a finished or budget status. Those models are reported "not assessable: core
+conditions not run (access)"; their partial scores are kept and not read. Jobs refused before scoring (by the job checks,
+G5, the lock, the guard, the environment or model-cache checks, or a budget check at start) leave `$NGC_OUT/job_refusals.jsonl`, which
+the fallback accounting uses to charge them their time to refusal plus 0.1 h.
 
 **Minimum budget for a step.** The chain submits a step only if the remaining budget covers the step's load time
 (0.25 h) plus one scoring unit (one item under all the job's conditions, at the model's smoke pace) plus the clean-stop

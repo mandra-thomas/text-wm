@@ -57,8 +57,10 @@ def sim(phase, params, a2, out, plan=None, model=None, hours=0.01):
     seen: list = []
 
     def submit(s, minutes, env):
+        # an in-process simulation without a scheduler: no Slurm job id (with ids and no sacct the budget would be
+        # counted in the fallback mode; review m1)
         queue.append((s, minutes, env))
-        return str(len(seen) + len(queue))
+        return ""
 
     results = [C.advance(phase, params, a2, out, model, None, submit)]
     while queue:
@@ -343,7 +345,8 @@ def test_shell_chain_end_to_end_with_fake_sbatch(tmp_path):
     recon = json.loads((out / "budget_reconciliation.json").read_text())
     assert recon["mode"] == "sacct" and recon["jobs_without_sacct"] == []
     assert len(recon["jobs"]) == 4 and recon["sacct_total"] == pytest.approx(4 * 36 / 3600)
-    assert recon["ledger_command"].startswith("python ledger/ledger.py actual NGC4666 0.040 --jobs 1,2,3,4")
+    # clarification 31: the chain's automatic record never issues a ledger command; it shows the pending increment
+    assert recon["ledger_command"] is None and recon["ledger_pending_hours"] == pytest.approx(0.040)
     assert all(r["NGC_T0"] not in (None, "1") and abs(float(r["NGC_T0"]) - time.time()) < 600 for r in rs)
     assert all(r["NGC_TIME_MIN"] == str(C.WALL_MIN["smoke"]) for r in rs)
     assert all("--rescore" not in r["argv"] and "--a2" not in r["argv"] for r in rs)
@@ -365,7 +368,7 @@ def test_shell_chain_end_to_end_with_fake_sbatch(tmp_path):
     tier = choose_tier(params, pace, 0.1)["tier"]
     a2 = co / "A2.json"
     a2.write_text(json.dumps({"study": "NGC4666", "tier": tier, "pace_s": pace, "g5_pass": {m: False for m in CORE_MODELS},
-                              "smoke_gpu_hours": 0.1,
+                              "smoke_gpu_hours": 0.1, "smoke_budget_mode": "sacct",
                               "g0_pass": True}))
     env["NGC_A2"] = str(a2)
     rec.write_text("")
@@ -454,3 +457,38 @@ def test_chain_start_refuses_while_a_job_is_pending(tmp_path, monkeypatch):
         monkeypatch.setattr(C, "SQUEUE", _fake_squeue(tmp_path, "9|unrelated|RUNNING\n"))
         assert C.main(argv) == 0
         assert submitted == ["smoke_qwen3.5-9b"]
+
+
+def test_scripts_name_both_l40s_partitions():
+    """Review m8: the L40S nodes in both ICE GPU partitions (as EXP1 and EXP3)."""
+    for job in C.SCRIPT:
+        text = (REPO / C.SCRIPT[job]).read_text()
+        assert "#SBATCH --partition=coc-gpu,ice-gpu\n" in text and "#SBATCH --constraint=gpu-l40s\n" in text
+
+
+@pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
+def test_job_body_records_refusals_and_names_exit_7(tmp_path):
+    """Clarification 30: every pre-runner exit 2 of the job body writes a refusal record first (inside Slurm only),
+    and exit 7 (budget check pending) has its own message."""
+    text = (REPO / "pace" / "_ngc4666.sh").read_text()
+    lines = text.splitlines()
+    exits = [i for i, x in enumerate(lines) if "exit 2" in x and not x.lstrip().startswith("#")]
+    assert len(exits) == 4
+    assert all("ngc_record_refusal" in lines[i] or "ngc_record_refusal" in lines[i - 1] for i in exits)
+    assert '  7) echo "=== NGC4666 ${NGC_JOB} ${MODEL}: BUDGET CHECK PENDING' in text
+    fn = text[text.index("ngc_record_refusal() {"):]
+    fn = fn[:fn.index("\n}\n") + 3]
+    (tmp_path / "f.sh").write_text(fn)
+    out = tmp_path / "out"
+    base = {"PATH": os.environ["PATH"], "NGC_OUT": str(out), "NGC_T0": "100", "NGC_JOB_STEP": "core_qwen3-8b"}
+    subprocess.run(["bash", "-c", f"source {tmp_path / 'f.sh'}; ngc_record_refusal guard 'tag guard refused'"],
+                   env=base, check=True)
+    assert not (out / "job_refusals.jsonl").exists()  # outside Slurm: nothing
+    subprocess.run(["bash", "-c", f"source {tmp_path / 'f.sh'}; ngc_record_refusal guard 'tag guard refused'"],
+                   env={**base, "SLURM_JOB_ID": "123"}, check=True)
+    from wf.research.ngc import budget as Bu
+
+    r = Bu._refusals(out)["123"]
+    assert (r["stage"], r["reason"], r["step"], r["t0"]) == ("guard", "tag guard refused", "core_qwen3-8b", 100)
+    acc = Bu.accounting(out, env={}, sacct="/nonexistent/sacct")
+    assert acc["jobs"][0]["source"] == "fallback: refused before scoring, time to refusal + allowance"

@@ -81,8 +81,11 @@ def test_sacct_is_authoritative_takes_the_max_with_logs_and_ignores_foreign_rows
     assert by["13"]["source"].startswith("fallback") and by["13"]["counted_hours"] == pytest.approx(0.6)
     assert acc["total"] == pytest.approx(2.0 + 1.5 + 0.6)
     assert acc["sacct_total"] == pytest.approx(3.0)
-    # the own job is excluded entirely (the runner counts it from NGC_T0)
-    assert Bu.accounting(out, exclude_job="11", env={}, sacct=sa)["total"] == pytest.approx(1.5 + 0.6)
+    # the own job (review m2): only its finished instances count (here all of it: COMPLETED); the runner adds its
+    # current session from NGC_T0
+    own = Bu.accounting(out, exclude_job="11", env={}, sacct=sa)
+    assert own["total"] == pytest.approx(2.0 + 1.5 + 0.6)
+    assert next(j for j in own["jobs"] if j["job_id"] == "11")["source"] == "sacct (own job: earlier instances only)"
     # a restriction to smoke steps; a core step is not a smoke step
     session(out, "core_qwen3-8b", "15", 30_000.0, 1.0)
     assert Bu.accounting(out, env={}, sacct=sa, steps_prefix="smoke_")["total"] == pytest.approx(4.1)
@@ -113,13 +116,28 @@ def test_sacct_failure_falls_back_conservatively(tmp_path):
 
 
 def test_no_scheduler_sums_the_logs_as_before(tmp_path):
+    """Review m1: the logs mode only when no Slurm job id is known anywhere; with ids and no sacct: the fallback."""
     out = tmp_path / "o"
-    session(out, "core_qwen3-8b", "21", 0.0, 1.0)
+    session(out, "core_qwen3-8b", None, 0.0, 1.0)
     session(out, "core_llama3.1-8b", None, 10_000.0, 0.25, False)
-    submitted(out, "core_qwen3.5-9b", "23", 60)
     acc = Bu.accounting(out, env={}, sacct=str(tmp_path / "no-sacct"))
     assert acc["mode"] == Bu.MODE_LOGS and acc["total"] == pytest.approx(1.25)
     assert R.study_hours(out) == pytest.approx(1.25)  # the hermetic test environment: no scheduler
+    # a session with a job id: fallback (logged + allowance), the id-less ones logged + allowance each
+    session(out, "core_qwen3.5-9b", "21", 20_000.0, 1.0)
+    acc = Bu.accounting(out, env={}, sacct=str(tmp_path / "no-sacct"))
+    assert acc["mode"] == Bu.MODE_FALLBACK and acc["total"] == pytest.approx(1.1 + 1.25 + 0.2)
+    # a chain submission alone (no log): fallback, its granted wall time
+    out2 = tmp_path / "o2"
+    session(out2, "core_qwen3-8b", None, 0.0, 1.0)
+    submitted(out2, "core_qwen3.5-9b", "23", 60)
+    acc = Bu.accounting(out2, env={}, sacct=str(tmp_path / "no-sacct"))
+    assert acc["mode"] == Bu.MODE_FALLBACK and acc["total"] == pytest.approx(1.1 + 1.0)
+    # a refusal record alone: fallback, time to refusal + allowance
+    out3 = tmp_path / "o3"
+    assert Bu.record_refusal(out3, "guard", "x", env={"SLURM_JOB_ID": "31", "NGC_T0": "0", "NGC_JOB_STEP": "s"})
+    acc = Bu.accounting(out3, env={}, sacct=str(tmp_path / "no-sacct"))
+    assert acc["mode"] == Bu.MODE_FALLBACK and [j["job_id"] for j in acc["jobs"]] == ["31"]
 
 
 def test_runner_excludes_its_own_job_and_logs_the_budget_mode(tmp_path, monkeypatch):
@@ -161,10 +179,19 @@ def test_reconciliation_record(tmp_path):
     assert rec["mode"] == Bu.MODE_SACCT and rec["jobs_without_sacct"] == ["43"]
     assert rec["sacct_total"] == pytest.approx(1.6) and rec["sacct_total_exceeds_B"] is True
     assert rec["counted_total"] == pytest.approx(1.6 + 2.0)  # 43: no log, no sacct row -> its granted 120 min
-    assert rec["ledger_minus_sacct"] == pytest.approx(0.3) and rec["ledger_flag"] is True
-    assert rec["ledger_command"] == "python ledger/ledger.py actual NGC4666 1.600 --jobs 41,42,43 --note sacct"
+    assert rec["ledger_minus_sacct"] == pytest.approx(0.3)
     j41 = next(j for j in rec["jobs"] if j["job_id"] == "41")
     assert j41["log_minus_sacct"] == pytest.approx(-0.1)
+    # clarification 31: the ledger (1.9 h) differs from the hours issued so far (0): flag, no command
+    assert rec["ledger_basis_hours"] == 0 and rec["ledger_minus_basis"] == pytest.approx(1.9)
+    assert rec["ledger_flag"] is True and rec["ledger_command"] is None
+    assert rec["ledger_pending_hours"] == pytest.approx(1.6) and not (out / Bu.LEDGER_ISSUED).exists()
+    # the ledger agrees with the basis (nothing recorded yet): the whole sacct total, once
+    rec = Bu.reconcile(out, 1.5, ledger_hours=0.0, env={}, sacct=sa)
+    assert rec["ledger_command"] == ('python ledger/ledger.py actual NGC4666 1.600 --jobs 41,42 '
+                                     '--note "sacct increment 1"')
+    assert rec["ledger_delta_jobs"] == pytest.approx({"41": 1.1, "42": 0.5}) and rec["ledger_flag"] is False
+    assert len(Bu.ledger_issued(out)) == 1 and rec["ledger_issued"][0]["hours"] == pytest.approx(1.6)
 
 
 def test_chain_writes_the_reconciliation_when_a_phase_ends(tmp_path, monkeypatch):

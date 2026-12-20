@@ -474,10 +474,15 @@ def test_a2_lacking_a_candidate_model_is_refused_clearly(tmp_path):
         pace = {m: 0.5 for m in params.candidate_models()}
         tier = choose_tier(params, pace, 0.1)["tier"]
         full = {"study": "NGC4666", "tier": tier, "pace_s": pace, "smoke_gpu_hours": 0.1, "g0_pass": True,
-                "g5_pass": {m: False for m in params.candidate_models()}}
+                "g5_pass": {m: False for m in params.candidate_models()}, "smoke_budget_mode": "sacct"}
         p = tmp_path / "A2.json"
         p.write_text(json.dumps(full))
         assert load_smoke_record(p, params).tier == tier
+        # review m1: smoke hours that are not sacct-accounted are refused
+        for mode in ("fallback (sacct unavailable)", "logs (no scheduler)", None):
+            p.write_text(json.dumps({**full, "smoke_budget_mode": mode}))
+            with pytest.raises(SystemExit, match="smoke_budget_mode"):
+                load_smoke_record(p, params)
         p.write_text(json.dumps({**full, "pace_s": {k: v for k, v in pace.items() if k != "llama3.1-8b"}}))
         with pytest.raises(SystemExit, match=r"pace_s lacks .*llama3\.1-8b"):
             load_smoke_record(p, params)

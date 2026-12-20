@@ -10,6 +10,8 @@
 #SBATCH --gres=gpu:1
 # One GPU type for every item and condition of a model (section 7): L40S only.
 #SBATCH --constraint=gpu-l40s
+# L40S nodes in both ICE GPU partitions (as EXP1 and EXP3; review m8)
+#SBATCH --partition=coc-gpu,ice-gpu
 #SBATCH --output=logs/ngc4666_bracket_%j.out
 #SBATCH --error=logs/ngc4666_bracket_%j.err
 #

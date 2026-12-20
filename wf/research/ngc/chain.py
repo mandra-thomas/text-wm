@@ -6,10 +6,12 @@ Phases and their steps (one step = one job directory under the output root):
   rescore MODEL    core_<m>_r1 and (bracket tiers) bracket_<m>_r1 (the one G2 rescore; review M2)
 
 The chain is stateless: the next step is the first step whose status is not terminal (complete, budget_cap,
-not_run_budget, g0_failed). Each job calls `pace/ngc4666_chain_submit.sh after <exit>` at its end:
+not_run_budget, not_run_access, g0_failed). Each job calls `pace/ngc4666_chain_submit.sh after <exit>` at its end:
   0 complete      -> submit the next step
   5 time_stop     -> submit the same step again (it resumes from its checkpoint)
   3 budget cap    -> write status not_run_budget ("not run (budget)") into every remaining step; stop
+  7 budget check pending (sacct unavailable; clarification 30) -> stop, NO step marked; `chain start` resumes once
+                     sacct answers (the step's runner re-checks the budget with sacct; a confirmed cap is terminal)
   2 G0 failed     -> stop (the whole run)
   4 overrun stop  -> stop; inspect the logs without reading scores, then `chain start` resubmits the step
   other           -> stop; no automatic retry (inspect, then `chain start`)
@@ -18,7 +20,9 @@ NGC_TIME_MIN so the runner stops cleanly before it. A step is submitted only if 
 projected load time plus one scoring unit (one item under all the job's conditions) at the model's smoke pace,
 plus the runner's clean-stop margin min(600 s, 10% of the wall time), in whole minutes (`min_step_hours`; a smoke step,
 whose pace is not known yet, needs the load time plus the margin); otherwise that step and every later
-step of the phase get not_run_budget markers and nothing is submitted (main-session decision, 2026-12-20). No step is
+step of the phase get not_run_budget markers and nothing is submitted (main-session decision, 2026-12-20); if that
+remaining budget is a fallback count (sacct unavailable), the chain stops without markers instead, as for exit 7
+(clarification 30). A step whose status was budget_unverified is marked budget_cap (it holds partial rows). No step is
 submitted while another job holds the study lock (exit 6). `chain start` (every phase) refuses while Slurm lists any
 NGC4666 job of the user (job name ngc4666-*, any state: pending, running, completing ...), or when `squeue` cannot be
 read: a second chain could otherwise start a second job for the study (review C1). The hook (`after`) does not query the
@@ -29,11 +33,15 @@ queue: it runs inside the job that the chain submitted, and only `start` can cre
   python -m wf.research.ngc.chain after --exit <rc>          (from the job; phase and model from NGC_CHAIN_*)
   python -m wf.research.ngc.chain status --phase full
   python -m wf.research.ngc.chain reconcile [--ledger-hours H]   (budget reconciliation record; report only)
+  python -m wf.research.ngc.chain mark-not-run --phase full --reason access --detail '{"limit": ..., "date": ...}'
+      (status "not run (access)" for every non-terminal step of the phase; clarification 30; --model only with
+       --phase rescore; refused while a job holds the lock; never overwrites a terminal status)
 
 Budget (revision 4; clarification 28): the study's GPU-hours are scheduler-accounted (wf.research.ngc.budget: sacct
 elapsed x allocated GPUs, conservative fallbacks where sacct has no row). When a phase finishes or stops for budget,
-the chain writes <out>/budget_reconciliation.json (counted, sacct and logged hours per job, and the ledger command);
-it is a report and never changes a stop decision.
+the chain writes <out>/budget_reconciliation.json (counted, sacct and logged hours per job, and the ledger increment
+not yet issued); it is a report, never issues a ledger command (only `chain reconcile --ledger-hours` does;
+clarification 31) and never changes a stop decision.
 """
 from __future__ import annotations
 
@@ -50,7 +58,7 @@ from typing import Any, Callable
 
 from .params import (BRACKET, CORE, LOAD_HOURS_PER_JOB, SEQ_PER_ITEM_CONDITION, STUDY, Params, SmokeRecord,
                      load_params, load_smoke_record)
-from .runner import (EXIT_BUDGET, EXIT_G0, EXIT_LOCK, EXIT_OVERRUN, EXIT_TIME, STOP_MARGIN_FRACTION,
+from .runner import (BUDGET_UNVERIFIED, EXIT_BUDGET, EXIT_BUDGET_UNVERIFIED, EXIT_G0, EXIT_LOCK, EXIT_OVERRUN, EXIT_TIME, STOP_MARGIN_FRACTION,
                      STOP_MARGIN_MAX_S, TERMINAL, is_rescored, lock_holder, projection_hours, rescore_record,
                      step_state, study_hours, write_status)
 
@@ -59,6 +67,8 @@ SCRIPT = {"smoke": "pace/NGC4666_smoke.sbatch", "core": "pace/NGC4666_core.sbatc
           "bracket": "pace/NGC4666_bracket.sbatch"}
 WALL_MIN = {"smoke": 120, "core": 720, "bracket": 480}  # the scripts' #SBATCH --time (checked by a test)
 PHASES = ("smoke", "full", "rescore")
+ACCESS_REASONS = ("access",)
+UNVERIFIED_STOP = "budget check unavailable (sacct): no step marked; `chain start` resumes once sacct answers"
 CHAIN_LOG = "chain_log.jsonl"
 SQUEUE = "squeue"
 JOB_NAME_PREFIX = "ngc4666-"  # the scripts' #SBATCH --job-name (checked by a test)
@@ -123,12 +133,58 @@ def _log(out_root: Path, **ev: Any) -> None:
 
 
 def mark_not_run(out_root: Path, ss: list[Step], reason: str) -> list[str]:
+    """Budget exhaustion (sacct-confirmed, or logs mode): every non-terminal step becomes not_run_budget, except a
+    step left budget_unverified by a stop on fallback counts: it holds partial rows, so it becomes budget_cap
+    ("stopped at the cap"; clarification 30)."""
     marked = []
     for s in ss:
-        if state(out_root, s) not in TERMINAL:
+        prev = state(out_root, s)
+        if prev in TERMINAL:
+            continue
+        if prev == BUDGET_UNVERIFIED:
+            write_status(out_root, s.job, s.model, "budget_cap", s.rescore, label="stopped at the cap (confirmed)",
+                         reason=reason, previous=prev)
+        else:
             write_status(out_root, s.job, s.model, "not_run_budget", s.rescore, label="not run (budget)",
-                         reason=reason, previous=state(out_root, s))
-            marked.append(s.name)
+                         reason=reason, previous=prev)
+        marked.append(s.name)
+    return marked
+
+
+def parse_access_detail(detail: str | None) -> dict:
+    """The required detail of a "not run (access)" marker: a JSON object naming the limit and its date (as EXP1
+    clarification 23)."""
+    try:
+        d = json.loads(detail or "")
+    except ValueError as e:
+        raise SystemExit(f"--detail must be a JSON object naming the limit and its date: {e}") from e
+    if not isinstance(d, dict):
+        raise SystemExit("--detail must be a JSON object naming the limit and its date")
+    miss = [k for k in ("limit", "date") if d.get(k) in (None, "")]
+    if miss:
+        raise SystemExit(f"--detail lacks {miss}: name the access limit and its date")
+    return d
+
+
+def mark_not_run_access(out_root: Path, phase: str, ss: list[Step], detail: dict, now: float | None = None,
+                        model: str | None = None) -> list[str]:
+    """Operator marker "not run (access)" (clarification 30): every non-terminal step of `ss` (budget_unverified
+    included) becomes not_run_access. Refused while a job holds the study lock; a terminal status is never
+    overwritten. Partial rows of a marked step are kept and never read (gates: not assessable)."""
+    out_root = Path(out_root)
+    held = lock_holder(out_root, time.time() if now is None else now)
+    if held:
+        _log(out_root, phase=phase, model=model, action="mark_not_run_refused", reason="lock held", lock=held)
+        raise SystemExit(f"mark-not-run refused: a job holds the study lock ({held})")
+    marked = []
+    for s in ss:
+        prev = state(out_root, s)
+        if prev in TERMINAL:
+            continue
+        write_status(out_root, s.job, s.model, "not_run_access", s.rescore, label="not run (access)",
+                     reason="access", detail=detail, previous=prev)
+        marked.append(s.name)
+    _log(out_root, phase=phase, model=model, action="mark_not_run", reason="access", detail=detail, marked=marked)
     return marked
 
 
@@ -162,6 +218,8 @@ def advance(phase: str, params: Params, a2: SmokeRecord | None, out_root: Path, 
     if exit_code is not None and exit_code not in (0, EXIT_TIME):
         if exit_code == EXIT_BUDGET:
             return stop("budget cap B reached", True, marked=mark_not_run(out_root, ss, "budget cap B reached"))
+        if exit_code == EXIT_BUDGET_UNVERIFIED:
+            return stop(UNVERIFIED_STOP, True)
         if exit_code == EXIT_G0:
             return stop("G0 failed: the whole run stops")
         if exit_code == EXIT_OVERRUN:
@@ -180,8 +238,14 @@ def advance(phase: str, params: Params, a2: SmokeRecord | None, out_root: Path, 
     nxt = next((s for s in ss if states[s.name] not in TERMINAL), None)
     if nxt is None:
         return stop("phase finished", True, states=states)
-    remaining = params.B_gpu_hours - study_hours(out_root)
+    from .budget import MODE_FALLBACK, accounting
+
+    acc = accounting(out_root)
+    remaining = params.B_gpu_hours - acc["total"]
     need = min_step_hours(nxt, a2)
+    if remaining < need and acc["mode"] == MODE_FALLBACK:  # clarification 30: not exhaustion until sacct confirms
+        return stop(UNVERIFIED_STOP, True, step=nxt.name, remaining_hours=remaining, need_hours=need,
+                    budget_mode=acc["mode"], sacct_error=acc["sacct_error"])
     if remaining < need:
         what = ("load time (no pace before its smoke)" if nxt.job == "smoke" else "load time plus one scoring unit") \
             + " plus the clean-stop margin"
@@ -205,7 +269,9 @@ def _auto_reconcile(out_root: Path, params: Params, trigger: str) -> None:
     try:
         rec = reconcile(out_root, params.B_gpu_hours, trigger=trigger)
         _log(out_root, action="reconciled", mode=rec["mode"], counted_total=rec["counted_total"],
-             sacct_total=rec["sacct_total"], jobs_without_sacct=rec["jobs_without_sacct"])
+             sacct_total=rec["sacct_total"], jobs_without_sacct=rec["jobs_without_sacct"],
+             ledger_basis_hours=rec["ledger_basis_hours"], ledger_pending_hours=rec["ledger_pending_hours"],
+             ledger_reason=rec["ledger_reason"])
     except Exception as e:  # noqa: BLE001 (report only)
         _log(out_root, action="reconcile_failed", error=repr(e))
 
@@ -275,7 +341,7 @@ def start_rescore(params: Params, a2: SmokeRecord, out_root: Path, model: str, d
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("start", "after", "status", "reconcile"))
+    ap.add_argument("command", choices=("start", "after", "status", "reconcile", "mark-not-run"))
     ap.add_argument("--phase", choices=PHASES, default=os.environ.get("NGC_CHAIN_PHASE") or None)
     ap.add_argument("--model", default=os.environ.get("NGC_CHAIN_MODEL") or None)
     ap.add_argument("--deviation", default=None)
@@ -284,6 +350,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--a2", default=os.environ.get("NGC_A2"))
     ap.add_argument("--out", default=os.environ.get("NGC_OUT"))
     ap.add_argument("--ledger-hours", type=float, default=None, help="reconcile: hours the ledger records for NGC4666")
+    ap.add_argument("--reason", choices=ACCESS_REASONS, default=None, help="mark-not-run: only 'access'")
+    ap.add_argument("--detail", default=None, help="mark-not-run: JSON object with 'limit' and 'date'")
     a = ap.parse_args(argv)
     if a.command == "reconcile":
         if not a.out:
@@ -299,6 +367,15 @@ def main(argv: list[str] | None = None) -> int:
     params = load_params(a.params)
     a2 = load_smoke_record(a.a2, params) if a.phase != "smoke" else None
     out = Path(a.out)
+    if a.command == "mark-not-run":
+        if a.reason != "access":
+            ap.error("mark-not-run needs --reason access (budget markers are written by the chain only)")
+        if a.model and a.phase != "rescore":
+            ap.error("mark-not-run: --model only with --phase rescore (every non-terminal step of the phase is marked)")
+        detail = parse_access_detail(a.detail)
+        marked = mark_not_run_access(out, a.phase, steps(a.phase, params, a2, a.model), detail, model=a.model)
+        print(json.dumps({"action": "mark_not_run", "reason": "access", "marked": marked}, sort_keys=True))
+        return 0
     if a.command == "status":
         print(json.dumps({s.name: state(out, s) for s in steps(a.phase, params, a2, a.model)}, indent=1))
         return 0

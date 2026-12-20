@@ -69,7 +69,7 @@ An independent review (one blocking, six major and nine minor findings) was answ
 in the review file's "Response" section. B1 (the mock's numerator-G covariance and the reading rates) is handled by a
 separate task. M1: one job at a time through a chain with a study lock, a clean stop before the wall time and a
 minimum budget per step. M2: a rescore phase with its record, `_r1` jobs and a G2-only analysis. M3: section 12 items 2
-and 3 as code constants set in the freeze commit; A1 carries B and M4 only. M4: the job guard. M5: fifteen boundary
+and 3 as code constants set in the freeze commit; A1 carries B and M4 only (history; since revision 4 A1 carries B only). M4: the job guard. M5: fifteen boundary
 tests; the four surviving mutations are now caught. M6: the three missing reported quantities. m1 to m9: done (m3 in
 the runner, m5 to m7 as clarifications 9, 10 and 21, m9 in the runbook's section 7). Two choices of the implementing
 sessions were accepted by the main session: a smoke step needs only the load time (plus the clean-stop margin), and

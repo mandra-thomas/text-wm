@@ -9,7 +9,12 @@ stops the job before scoring.
 Budget (section 7; revision 4): the job refuses to start, and stops between items, once the study's GPU-hours reach B.
 The study's hours are scheduler-accounted (sacct elapsed x allocated GPUs, the ledger's basis) for every other job of
 the study, with conservative fallbacks where sacct has no row, plus this job's own time since NGC_T0
-(wf.research.ngc.budget; clarification 28). Without a scheduler (no sacct, no SLURM_JOB_ID) the job logs are summed. A core or bracket job that runs over 1.5 times its projection is stopped
+(wf.research.ngc.budget; clarification 28). Without a scheduler (no sacct, no SLURM_JOB_ID, no Slurm job id under the
+output root) the job logs are summed. A stop decision taken while sacct is unavailable (conservative fallback counts) is
+not terminal: the job writes status "budget_unverified" ("budget check pending (sacct unavailable)", exit 7) and the
+chain stops without markers until sacct answers (clarification 30). A job that ends before scoring (refused by a
+check, by G5, by the lock or by the budget) appends a refusal record (budget.record_refusal) inside Slurm, so the
+fallback charges it its time to refusal. A core or bracket job that runs over 1.5 times its projection is stopped
 once (status "overrun_stop"); after the log inspection the same command resumes it (no second overrun stop; B stays
 a hard cap; implementation clarification 21).
 
@@ -52,11 +57,15 @@ ROWS = "scores.jsonl"
 LOG = "job_log.jsonl"
 STATUS = "status.json"
 EXIT_G0, EXIT_BUDGET, EXIT_OVERRUN, EXIT_TIME, EXIT_LOCK = 2, 3, 4, 5, 6
+EXIT_BUDGET_UNVERIFIED = 7  # a budget stop decided on fallback counts only (sacct unavailable): not terminal
+BUDGET_UNVERIFIED = "budget_unverified"
+BUDGET_UNVERIFIED_LABEL = "budget check pending (sacct unavailable)"
 # clean-stop margin before the wall time: min(STOP_MARGIN_MAX_S, STOP_MARGIN_FRACTION x wall time)
 STOP_MARGIN_MAX_S, STOP_MARGIN_FRACTION = 600.0, 0.1
 # A step is terminal when nothing more will be scored in it: complete, stopped at the cap, not run for want of budget
-# ("not run (budget)"), or G0 failed (the whole run stops).
-TERMINAL = ("complete", "budget_cap", "not_run_budget", "g0_failed")
+# ("not run (budget)"), not run for want of cluster access ("not run (access)", marked by the operator; clarification
+# 30), or G0 failed (the whole run stops). "budget_unverified" is NOT terminal (clarification 30).
+TERMINAL = ("complete", "budget_cap", "not_run_budget", "not_run_access", "g0_failed")
 LOCK = "active.json"
 LOCK_STALE_S = 30 * 60
 HEARTBEAT_S = 5 * 60
@@ -472,14 +481,25 @@ def run_job(job: str, model: str, params: Params, out_root: str | Path, a2: Smok
         raise ValueError(job)
     out_root = Path(out_root)
     out_root.mkdir(parents=True, exist_ok=True)
-    check_job_allowed(job, model, params, a2, out_root, rescore)
-    routine = "plain" if job == "smoke" else verify_g5(out_root, model, params, a2)  # before the lock and the model
+    from .budget import record_refusal
+
+    try:
+        check_job_allowed(job, model, params, a2, out_root, rescore)
+    except SystemExit as e:
+        record_refusal(out_root, "check_job_allowed", str(e))
+        raise
+    try:
+        routine = "plain" if job == "smoke" else verify_g5(out_root, model, params, a2)  # before the lock and model
+    except SystemExit as e:
+        record_refusal(out_root, "verify_g5", str(e))
+        raise
     session = f"{socket.gethostname()}:{os.getpid()}:{clock():.3f}"
     why = acquire_lock(out_root, {"session": session, "job": job, "model": model, "rescore": rescore,
                                   "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "host": socket.gethostname()},
                        clock())
     if why:
         print(f"refused: {why}", file=sys.stderr)
+        record_refusal(out_root, "lock", why)
         return {"status": "lock_refused", "exit": EXIT_LOCK}
     try:
         with LockKeeper(out_root, session, clock) as keeper:
@@ -499,22 +519,29 @@ def _lock_lost(d: Path, clock: Callable[[], float], session: str) -> dict:
 
 def _run_locked(job, model, params, out_root, a2, scorer_factory, failures, successes, clock, t0, deadline, rescore,
                 session, keeper, routine) -> dict:
-    from .budget import accounting
+    from .budget import MODE_FALLBACK, accounting, record_refusal
 
     d = job_dir(out_root, job, model, rescore)
     d.mkdir(parents=True, exist_ok=True)
-    acc = accounting(out_root, exclude_job=os.environ.get("SLURM_JOB_ID"))  # own job: counted from NGC_T0 below
+    own = os.environ.get("SLURM_JOB_ID")
+    acc = accounting(out_root, exclude_job=own)  # own job: its current session counted from NGC_T0 below
     spent = acc["total"]
     if spent >= params.B_gpu_hours:
+        if acc["mode"] == MODE_FALLBACK:  # clarification 30: not budget exhaustion until sacct confirms it
+            return _unverified(d, out_root, "start", spent, acc)
         _status(d, "budget_cap", spent=spent, budget_mode=acc["mode"])
+        record_refusal(out_root, "budget_start", f"budget_cap: spent {spent:.4f} >= B")
         return {"status": "budget_cap", "exit": EXIT_BUDGET}
     if rescore and job == "core" and not (d / LOG).exists():
         # review M2: a rescore starts only if the remaining budget covers the model's whole rescore projection
         need = projection_hours("core", model, params, a2) + (
             projection_hours("bracket", model, params, a2) if params.ladder()[a2.tier][2] == "bracket" else 0.0)
         if params.B_gpu_hours - spent < need:
+            if acc["mode"] == MODE_FALLBACK:
+                return _unverified(d, out_root, "rescore_projection", spent, acc, projection=need)
             _status(d, "not_run_budget", spent=spent, projection=need,
                     reason="remaining budget below the rescore projection (section 7): model not assessable")
+            record_refusal(out_root, "budget_rescore", f"not_run_budget: remaining below projection {need:.4f}")
             return {"status": "not_run_budget", "exit": EXIT_BUDGET}
     prior_job_h = session_hours(d)[0]
     t_start = clock() if t0 is None else float(t0)
@@ -564,9 +591,18 @@ def _run_locked(job, model, params, out_root, a2, scorer_factory, failures, succ
             return {"status": "time_stop", "exit": EXIT_TIME}
         elapsed = (clock() - t_start) / 3600
         job_h = prior_job_h + elapsed
+        if spent + elapsed >= params.B_gpu_hours and acc["mode"] == MODE_FALLBACK:
+            # clarification 30: re-check with sacct (retried) before any stop decided on fallback counts
+            acc = accounting(out_root, exclude_job=own, exclude_session=session)
+            log_event(d, t=clock(), event="budget", session=session, mode=acc["mode"], spent=acc["total"],
+                      sacct_error=acc["sacct_error"], excluded_job=acc["excluded_job"], recheck=True)
+            if acc["mode"] == MODE_FALLBACK:
+                log_event(d, t=clock(), event="stop", session=session, reason=BUDGET_UNVERIFIED)
+                return _unverified(d, out_root, "in_loop", acc["total"] + elapsed, acc, logged=True)
+            spent = acc["total"]
         if spent + elapsed >= params.B_gpu_hours:
             log_event(d, t=clock(), event="stop", session=session, reason="budget")
-            _status(d, "budget_cap", spent=spent + elapsed)
+            _status(d, "budget_cap", spent=spent + elapsed, budget_mode=acc["mode"])
             return {"status": "budget_cap", "exit": EXIT_BUDGET}
         if proj is not None and not overrun_used and job_h > JOB_OVERRUN_FACTOR * proj:
             log_event(d, t=clock(), event="stop", session=session, reason="overrun", hours=job_h, projection=proj)
@@ -592,6 +628,21 @@ def _run_locked(job, model, params, out_root, a2, scorer_factory, failures, succ
     log_event(d, t=clock(), event="end", session=session)
     _status(d, "complete", units=len(units), new_units=n_new)
     return {"status": "complete", "exit": 0, "units": len(units), "new_units": n_new}
+
+
+def _unverified(d: Path, out_root: Path, where: str, spent: float, acc: dict, logged: bool = False,
+                **kw: Any) -> dict:
+    """Clarification 30: the budget check reached B on fallback counts only (sacct unavailable after its retries).
+    Non-terminal status; nothing more is scored; the chain stops without markers and `chain start` resumes once sacct
+    answers (then a confirmed cap is terminal)."""
+    from .budget import record_refusal
+
+    _status(d, BUDGET_UNVERIFIED, label=BUDGET_UNVERIFIED_LABEL, where=where, spent=spent, budget_mode=acc["mode"],
+            sacct_error=acc["sacct_error"], sacct_attempts=acc.get("sacct_attempts"), **kw)
+    if not logged:  # no session of this job is logged: a refusal record bounds its fallback charge
+        record_refusal(out_root, "budget_unverified", f"{where}: spent {spent:.4f} >= B on fallback counts")
+    print(f"stopped: {BUDGET_UNVERIFIED_LABEL}: {acc['sacct_error']}", file=sys.stderr)
+    return {"status": BUDGET_UNVERIFIED, "exit": EXIT_BUDGET_UNVERIFIED}
 
 
 def _status(d: Path, status: str, **kw: Any) -> None:
