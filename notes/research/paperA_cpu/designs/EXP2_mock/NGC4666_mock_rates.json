@@ -1,0 +1,1236 @@
+{
+ "G_icc": {
+  "llama3.1-8b": {
+   "cand": 0.09913246681055736,
+   "yn": 0.19197900897552458
+  },
+  "ministral3-8b-it": {
+   "cand": 0.22655913044656598,
+   "yn": 0.26067764518949116
+  },
+  "qwen3-8b": {
+   "cand": 0.24837082067086957,
+   "yn": 0.1214689156440843
+  },
+  "qwen3.5-9b": {
+   "cand": 0.21458811360423002,
+   "yn": 0.16667825422951793
+  }
+ },
+ "bootstrap_B": 2000,
+ "calibration_file": "notes/research/paperA_cpu/designs/EXP2_mock/NGC4666_mock_calibration.json",
+ "calibration_sha256": "680c3fe81cfd12323b334b489303f83378cdcd5425e80bee2ea1c050fdc591e7",
+ "cases": {
+  "G_zero": {
+   "cand": {
+    "G": 0.0
+   },
+   "yn": {
+    "G": 0.0
+   }
+  },
+  "full_and_zero": {
+   "cand": {
+    "assert_share": 1.0,
+    "role": 0.0
+   },
+   "yn": {
+    "assert_share": 1.0,
+    "role": 0.0
+   }
+  },
+  "readouts_differ": {
+   "cand": {
+    "role": 0.0
+   },
+   "yn": {
+    "role": 1.0
+   }
+  },
+  "role_half": {
+   "cand": {
+    "role": 0.5
+   },
+   "yn": {
+    "role": 0.5
+   }
+  },
+  "role_minus_half": {
+   "cand": {
+    "role": -0.5
+   },
+   "yn": {
+    "role": -0.5
+   }
+  },
+  "split_same": {
+   "cand": {},
+   "yn": {}
+  }
+ },
+ "decision_level": 0.9833333333333333,
+ "generator": "calibrated (wf.research.ngc.mock, condition tree; clarification 8)",
+ "half_width_key": "'<items>|<planted share>' -> '<readout>/<estimand>': mean (hi - lo) / 2 on the share scale; items 'sample' = 1,594, 'all' = 4,666",
+ "half_widths": {
+  "llama3.1-8b": {
+   "all|0.0": {
+    "cand/role": 0.09576403988003807,
+    "yn/role": 0.09285602162534126
+   },
+   "all|0.5": {
+    "cand/role": 0.08278698171096752,
+    "yn/role": 0.09357633441915021
+   },
+   "sample|0.0": {
+    "cand/role": 0.10335052086302941,
+    "yn/role": 0.09931724358365472
+   },
+   "sample|0.5": {
+    "cand/role": 0.08976572448211362,
+    "yn/role": 0.09835242039214419
+   }
+  },
+  "ministral3-8b-it": {
+   "all|0.0": {
+    "cand/assert_share": 0.18092102482398073,
+    "cand/role": 0.15416681260988946,
+    "cand/word_share": 0.11431699827490069,
+    "yn/assert_share": 0.16553332310338956,
+    "yn/role": 0.1413927754644554,
+    "yn/word_share": 0.10360987548436659
+   },
+   "all|0.5": {
+    "cand/assert_share": 0.1320764044831266,
+    "cand/role": 0.15847085876905342,
+    "cand/word_share": 0.10039520429362973,
+    "yn/assert_share": 0.11838233152705623,
+    "yn/role": 0.1461521817348544,
+    "yn/word_share": 0.09183950550726307
+   },
+   "sample|0.0": {
+    "cand/assert_share": 0.1903453264312017,
+    "cand/role": 0.16395872263889655,
+    "cand/word_share": 0.12557237800969745,
+    "yn/assert_share": 0.1703567441726291,
+    "yn/role": 0.15196838937607607,
+    "yn/word_share": 0.11433791529578764
+   },
+   "sample|0.5": {
+    "cand/assert_share": 0.13747631075392452,
+    "cand/role": 0.16744986610713716,
+    "cand/word_share": 0.106658530051306,
+    "yn/assert_share": 0.12145446444185222,
+    "yn/role": 0.15339802955270299,
+    "yn/word_share": 0.10004533602054705
+   }
+  },
+  "qwen3-8b": {
+   "all|0.0": {
+    "cand/role": 0.10100594391212862,
+    "yn/role": 0.11867792824327146
+   },
+   "all|0.5": {
+    "cand/role": 0.10451888445759837,
+    "yn/role": 0.11693901003423181
+   },
+   "sample|0.0": {
+    "cand/role": 0.10691804184680259,
+    "yn/role": 0.1270624348732698
+   },
+   "sample|0.5": {
+    "cand/role": 0.10997624178965573,
+    "yn/role": 0.12308267370375768
+   }
+  },
+  "qwen3.5-9b": {
+   "all|0.0": {
+    "cand/assert_share": 0.11538641519301343,
+    "cand/role": 0.09936309057868821,
+    "cand/word_share": 0.07329374676661927,
+    "yn/assert_share": 0.11515326086468054,
+    "yn/role": 0.09946135332721509,
+    "yn/word_share": 0.07245517826722639
+   },
+   "all|0.5": {
+    "cand/assert_share": 0.08523663703142223,
+    "cand/role": 0.10143328702960236,
+    "cand/word_share": 0.06406186292033068,
+    "yn/assert_share": 0.08678437774116954,
+    "yn/role": 0.0993247513933862,
+    "yn/word_share": 0.06153005357509385
+   },
+   "sample|0.0": {
+    "cand/assert_share": 0.12105441828454395,
+    "cand/role": 0.10512957942445611,
+    "cand/word_share": 0.08015971971632398,
+    "yn/assert_share": 0.11863178425749872,
+    "yn/role": 0.10639635020687925,
+    "yn/word_share": 0.07971662542219823
+   },
+   "sample|0.5": {
+    "cand/assert_share": 0.08859628949323532,
+    "cand/role": 0.10683323513993964,
+    "cand/word_share": 0.06830662874827462,
+    "yn/assert_share": 0.08850193803076456,
+    "yn/role": 0.10452024645903708,
+    "yn/word_share": 0.06716830886765511
+   }
+  }
+ },
+ "planted_G_and_item_sd": {
+  "llama3.1-8b": {
+   "cand": [
+    1.66,
+    1.9536437248100147
+   ],
+   "yn": [
+    2.175,
+    1.9355098235625239
+   ]
+  },
+  "ministral3-8b-it": {
+   "cand": [
+    1.198,
+    1.760071934338986
+   ],
+   "yn": [
+    1.145,
+    1.5269306710363355
+   ]
+  },
+  "qwen3-8b": {
+   "cand": [
+    6.076,
+    5.924721686542054
+   ],
+   "yn": [
+    2.686,
+    3.051473909988605
+   ]
+  },
+  "qwen3.5-9b": {
+   "cand": [
+    0.878,
+    0.8434497768998491
+   ],
+   "yn": [
+    1.366,
+    1.301757226411295
+   ]
+  }
+ },
+ "primary_structure_provenance": {
+  "llama3.1-8b": {
+   "cand": {
+    "assert": {
+     "analog": "lexsem|qwen3-8b|cand:assert_cc",
+     "icc": 0.3410350339470404,
+     "rho_game": 0.8825946074508557,
+     "rho_item": 0.5974806908286544,
+     "rule": "least favourable of ['lexsem|llama3.1-8b|yn', 'lexsem|qwen3-8b|cand', 'lexsem|qwen3-8b|yn'] (largest expected variance of the game totals of N - 1 G under this model's G)",
+     "sd_ratio": 0.9845854848288869
+    },
+    "role": {
+     "analog": "rq1|llama3.1-8b|cand:both_named",
+     "icc": 0.1724850695623384,
+     "rho_game": 0.4898031583831516,
+     "rho_item": 0.5645976108530941,
+     "rule": "own (this model and readout)",
+     "sd_ratio": 0.7822748027992467
+    },
+    "word": {
+     "analog": "lexsem|qwen3-8b|yn:use_cc",
+     "icc": 0.13864942596090016,
+     "rho_game": 0.5305172603329048,
+     "rho_item": 0.5835638397292784,
+     "rule": "least favourable of ['lexsem|llama3.1-8b|yn', 'lexsem|qwen3-8b|cand', 'lexsem|qwen3-8b|yn'] (largest expected variance of the game totals of N - 1 G under this model's G)",
+     "sd_ratio": 0.7936200364173187
+    }
+   },
+   "yn": {
+    "assert": {
+     "analog": "lexsem|llama3.1-8b|yn:assert_cc",
+     "icc": 0.3190830303239095,
+     "rho_game": 0.7070322684833867,
+     "rho_item": 0.7218706985222746,
+     "rule": "own (this model and readout)",
+     "sd_ratio": 0.8665116590714762
+    },
+    "role": {
+     "analog": "rq1|qwen3-8b|cand:both_named",
+     "icc": 0.24361380800292776,
+     "rho_game": 0.22364972612272602,
+     "rho_item": 0.4782912397987548,
+     "rule": "least favourable of ['rq1|llama3.1-8b|cand', 'rq1|qwen3-8b|cand'] (largest expected variance of the game totals of N - 0 G under this model's G)",
+     "sd_ratio": 0.8533368658918048
+    },
+    "word": {
+     "analog": "lexsem|llama3.1-8b|yn:use_cc",
+     "icc": 0.27233258961528145,
+     "rho_game": 0.5939515752146818,
+     "rho_item": 0.5186191436614289,
+     "rule": "own (this model and readout)",
+     "sd_ratio": 0.593420353425391
+    }
+   }
+  },
+  "ministral3-8b-it": {
+   "cand": {
+    "assert": {
+     "analog": "lexsem|llama3.1-8b|yn:assert_cc",
+     "icc": 0.3190830303239095,
+     "rho_game": 0.7070322684833867,
+     "rho_item": 0.7218706985222746,
+     "rule": "least favourable of ['lexsem|llama3.1-8b|yn', 'lexsem|qwen3-8b|cand', 'lexsem|qwen3-8b|yn'] (largest expected variance of the game totals of N - 1 G under this model's G)",
+     "sd_ratio": 0.8665116590714762
+    },
+    "role": {
+     "analog": "rq1|qwen3-8b|cand:both_named",
+     "icc": 0.24361380800292776,
+     "rho_game": 0.22364972612272602,
+     "rho_item": 0.4782912397987548,
+     "rule": "least favourable of ['rq1|llama3.1-8b|cand', 'rq1|qwen3-8b|cand'] (largest expected variance of the game totals of N - 0 G under this model's G)",
+     "sd_ratio": 0.8533368658918048
+    },
+    "word": {
+     "analog": "lexsem|qwen3-8b|yn:use_cc",
+     "icc": 0.13864942596090016,
+     "rho_game": 0.5305172603329048,
+     "rho_item": 0.5835638397292784,
+     "rule": "least favourable of ['lexsem|llama3.1-8b|yn', 'lexsem|qwen3-8b|cand', 'lexsem|qwen3-8b|yn'] (largest expected variance of the game totals of N - 1 G under this model's G)",
+     "sd_ratio": 0.7936200364173187
+    }
+   },
+   "yn": {
+    "assert": {
+     "analog": "lexsem|llama3.1-8b|yn:assert_cc",
+     "icc": 0.3190830303239095,
+     "rho_game": 0.7070322684833867,
+     "rho_item": 0.7218706985222746,
+     "rule": "least favourable of ['lexsem|llama3.1-8b|yn', 'lexsem|qwen3-8b|cand', 'lexsem|qwen3-8b|yn'] (largest expected variance of the game totals of N - 1 G under this model's G)",
+     "sd_ratio": 0.8665116590714762
+    },
+    "role": {
+     "analog": "rq1|qwen3-8b|cand:both_named",
+     "icc": 0.24361380800292776,
+     "rho_game": 0.22364972612272602,
+     "rho_item": 0.4782912397987548,
+     "rule": "least favourable of ['rq1|llama3.1-8b|cand', 'rq1|qwen3-8b|cand'] (largest expected variance of the game totals of N - 0 G under this model's G)",
+     "sd_ratio": 0.8533368658918048
+    },
+    "word": {
+     "analog": "lexsem|qwen3-8b|yn:use_cc",
+     "icc": 0.13864942596090016,
+     "rho_game": 0.5305172603329048,
+     "rho_item": 0.5835638397292784,
+     "rule": "least favourable of ['lexsem|llama3.1-8b|yn', 'lexsem|qwen3-8b|cand', 'lexsem|qwen3-8b|yn'] (largest expected variance of the game totals of N - 1 G under this model's G)",
+     "sd_ratio": 0.7936200364173187
+    }
+   }
+  },
+  "qwen3-8b": {
+   "cand": {
+    "assert": {
+     "analog": "lexsem|qwen3-8b|cand:assert_cc",
+     "icc": 0.3410350339470404,
+     "rho_game": 0.8825946074508557,
+     "rho_item": 0.5974806908286544,
+     "rule": "own (this model and readout)",
+     "sd_ratio": 0.9845854848288869
+    },
+    "role": {
+     "analog": "rq1|qwen3-8b|cand:both_named",
+     "icc": 0.24361380800292776,
+     "rho_game": 0.22364972612272602,
+     "rho_item": 0.4782912397987548,
+     "rule": "own (this model and readout)",
+     "sd_ratio": 0.8533368658918048
+    },
+    "word": {
+     "analog": "lexsem|qwen3-8b|cand:use_cc",
+     "icc": 0.20957105137685025,
+     "rho_game": 0.6990605495553127,
+     "rho_item": 0.5860811691126524,
+     "rule": "own (this model and readout)",
+     "sd_ratio": 0.757406378051381
+    }
+   },
+   "yn": {
+    "assert": {
+     "analog": "lexsem|qwen3-8b|yn:assert_cc",
+     "icc": 0.321423225794229,
+     "rho_game": 0.9432220758459298,
+     "rho_item": 0.40275021542545836,
+     "rule": "own (this model and readout)",
+     "sd_ratio": 0.8393208233255381
+    },
+    "role": {
+     "analog": "rq1|qwen3-8b|cand:both_named",
+     "icc": 0.24361380800292776,
+     "rho_game": 0.22364972612272602,
+     "rho_item": 0.4782912397987548,
+     "rule": "least favourable of ['rq1|llama3.1-8b|cand', 'rq1|qwen3-8b|cand'] (largest expected variance of the game totals of N - 0 G under this model's G)",
+     "sd_ratio": 0.8533368658918048
+    },
+    "word": {
+     "analog": "lexsem|qwen3-8b|yn:use_cc",
+     "icc": 0.13864942596090016,
+     "rho_game": 0.5305172603329048,
+     "rho_item": 0.5835638397292784,
+     "rule": "own (this model and readout)",
+     "sd_ratio": 0.7936200364173187
+    }
+   }
+  },
+  "qwen3.5-9b": {
+   "cand": {
+    "assert": {
+     "analog": "lexsem|llama3.1-8b|yn:assert_cc",
+     "icc": 0.3190830303239095,
+     "rho_game": 0.7070322684833867,
+     "rho_item": 0.7218706985222746,
+     "rule": "least favourable of ['lexsem|llama3.1-8b|yn', 'lexsem|qwen3-8b|cand', 'lexsem|qwen3-8b|yn'] (largest expected variance of the game totals of N - 1 G under this model's G)",
+     "sd_ratio": 0.8665116590714762
+    },
+    "role": {
+     "analog": "rq1|qwen3-8b|cand:both_named",
+     "icc": 0.24361380800292776,
+     "rho_game": 0.22364972612272602,
+     "rho_item": 0.4782912397987548,
+     "rule": "least favourable of ['rq1|llama3.1-8b|cand', 'rq1|qwen3-8b|cand'] (largest expected variance of the game totals of N - 0 G under this model's G)",
+     "sd_ratio": 0.8533368658918048
+    },
+    "word": {
+     "analog": "lexsem|qwen3-8b|yn:use_cc",
+     "icc": 0.13864942596090016,
+     "rho_game": 0.5305172603329048,
+     "rho_item": 0.5835638397292784,
+     "rule": "least favourable of ['lexsem|llama3.1-8b|yn', 'lexsem|qwen3-8b|cand', 'lexsem|qwen3-8b|yn'] (largest expected variance of the game totals of N - 1 G under this model's G)",
+     "sd_ratio": 0.7936200364173187
+    }
+   },
+   "yn": {
+    "assert": {
+     "analog": "lexsem|llama3.1-8b|yn:assert_cc",
+     "icc": 0.3190830303239095,
+     "rho_game": 0.7070322684833867,
+     "rho_item": 0.7218706985222746,
+     "rule": "least favourable of ['lexsem|llama3.1-8b|yn', 'lexsem|qwen3-8b|cand', 'lexsem|qwen3-8b|yn'] (largest expected variance of the game totals of N - 1 G under this model's G)",
+     "sd_ratio": 0.8665116590714762
+    },
+    "role": {
+     "analog": "rq1|qwen3-8b|cand:both_named",
+     "icc": 0.24361380800292776,
+     "rho_game": 0.22364972612272602,
+     "rho_item": 0.4782912397987548,
+     "rule": "least favourable of ['rq1|llama3.1-8b|cand', 'rq1|qwen3-8b|cand'] (largest expected variance of the game totals of N - 0 G under this model's G)",
+     "sd_ratio": 0.8533368658918048
+    },
+    "word": {
+     "analog": "lexsem|qwen3-8b|yn:use_cc",
+     "icc": 0.13864942596090016,
+     "rho_game": 0.5305172603329048,
+     "rho_item": 0.5835638397292784,
+     "rule": "least favourable of ['lexsem|llama3.1-8b|yn', 'lexsem|qwen3-8b|cand', 'lexsem|qwen3-8b|yn'] (largest expected variance of the game totals of N - 1 G under this model's G)",
+     "sd_ratio": 0.7936200364173187
+    }
+   }
+  }
+ },
+ "rates": {
+  "llama3.1-8b": {
+   "G_zero": {
+    "cand": {
+     "G3_pass": {
+      "False": 200
+     },
+     "assert_share": {
+      "share not readable": 200
+     },
+     "role": {
+      "share not readable": 200
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "robustness not assessable": 200
+    },
+    "yn": {
+     "G3_pass": {
+      "False": 200
+     },
+     "assert_share": {
+      "share not readable": 200
+     },
+     "role": {
+      "share not readable": 200
+     }
+    }
+   },
+   "full_and_zero": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 198,
+      "partial or full": 2
+     },
+     "role": {
+      "about zero": 200
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-robust": 200
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "about zero": 200
+     }
+    }
+   },
+   "readouts_differ": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 198,
+      "partial or full": 2
+     },
+     "role": {
+      "about zero": 200
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-dependent": 200
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "full": 192,
+      "full or above": 8
+     }
+    }
+   },
+   "role_half": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 198,
+      "partial or full": 2
+     },
+     "role": {
+      "partial": 199,
+      "partial or full": 1
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-robust": 199,
+     "robustness not determined": 1
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "partial": 200
+     }
+    }
+   },
+   "role_minus_half": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 198,
+      "partial or full": 2
+     },
+     "role": {
+      "reversed": 200
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-robust": 200
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "reversed": 200
+     }
+    }
+   },
+   "split_same": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 198,
+      "partial or full": 2
+     },
+     "role": {
+      "about zero": 200
+     },
+     "split_G_vs_neutral": {
+      "same direction": 200
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-robust": 200
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "about zero": 200
+     },
+     "split_G_vs_neutral": {
+      "same direction": 200
+     }
+    }
+   }
+  },
+  "ministral3-8b-it": {
+   "G_zero": {
+    "cand": {
+     "G3_pass": {
+      "False": 200
+     },
+     "assert_share": {
+      "share not readable": 200
+     },
+     "role": {
+      "share not readable": 200
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "robustness not assessable": 200
+    },
+    "yn": {
+     "G3_pass": {
+      "False": 200
+     },
+     "assert_share": {
+      "share not readable": 200
+     },
+     "role": {
+      "share not readable": 200
+     }
+    }
+   },
+   "full_and_zero": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 180,
+      "full or above": 16,
+      "partial or full": 4
+     },
+     "role": {
+      "about zero": 153,
+      "about zero or partial": 13,
+      "reversed or about zero": 34
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-robust": 126,
+     "robustness not determined": 74
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 188,
+      "full or above": 12
+     },
+     "role": {
+      "about zero": 168,
+      "about zero or partial": 6,
+      "reversed or about zero": 26
+     }
+    }
+   },
+   "readouts_differ": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 180,
+      "full or above": 16,
+      "partial or full": 4
+     },
+     "role": {
+      "about zero": 153,
+      "about zero or partial": 13,
+      "reversed or about zero": 34
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-dependent": 175,
+     "robustness not determined": 25
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 188,
+      "full or above": 12
+     },
+     "role": {
+      "full": 87,
+      "full or above": 80,
+      "partial or full": 33
+     }
+    }
+   },
+   "role_half": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 180,
+      "full or above": 16,
+      "partial or full": 4
+     },
+     "role": {
+      "about zero or partial": 16,
+      "partial": 147,
+      "partial or full": 37
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-robust": 119,
+     "robustness not determined": 81
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 188,
+      "full or above": 12
+     },
+     "role": {
+      "about zero or partial": 14,
+      "partial": 161,
+      "partial or full": 25
+     }
+    }
+   },
+   "role_minus_half": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 180,
+      "full or above": 16,
+      "partial or full": 4
+     },
+     "role": {
+      "reversed": 169,
+      "reversed or about zero": 31
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-robust": 150,
+     "robustness not determined": 50
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 188,
+      "full or above": 12
+     },
+     "role": {
+      "reversed": 180,
+      "reversed or about zero": 20
+     }
+    }
+   },
+   "split_same": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 180,
+      "full or above": 16,
+      "partial or full": 4
+     },
+     "role": {
+      "about zero": 153,
+      "about zero or partial": 13,
+      "reversed or about zero": 34
+     },
+     "split_G_vs_neutral": {
+      "same direction": 200
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-robust": 126,
+     "robustness not determined": 74
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 188,
+      "full or above": 12
+     },
+     "role": {
+      "about zero": 168,
+      "about zero or partial": 6,
+      "reversed or about zero": 26
+     },
+     "split_G_vs_neutral": {
+      "same direction": 200
+     }
+    }
+   }
+  },
+  "qwen3-8b": {
+   "G_zero": {
+    "cand": {
+     "G3_pass": {
+      "False": 200
+     },
+     "assert_share": {
+      "share not readable": 200
+     },
+     "role": {
+      "share not readable": 200
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "robustness not assessable": 200
+    },
+    "yn": {
+     "G3_pass": {
+      "False": 200
+     },
+     "assert_share": {
+      "share not readable": 200
+     },
+     "role": {
+      "share not readable": 200
+     }
+    }
+   },
+   "full_and_zero": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "about zero": 198,
+      "about zero or partial": 1,
+      "reversed or about zero": 1
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-robust": 192,
+     "robustness not determined": 8
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "about zero": 194,
+      "about zero or partial": 1,
+      "reversed or about zero": 5
+     }
+    }
+   },
+   "readouts_differ": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "about zero": 198,
+      "about zero or partial": 1,
+      "reversed or about zero": 1
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-dependent": 200
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "full": 182,
+      "full or above": 16,
+      "partial or full": 2
+     }
+    }
+   },
+   "role_half": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "about zero or partial": 1,
+      "partial": 197,
+      "partial or full": 2
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-robust": 192,
+     "robustness not determined": 8
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "about zero or partial": 1,
+      "partial": 195,
+      "partial or full": 4
+     }
+    }
+   },
+   "role_minus_half": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "reversed": 200
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-robust": 197,
+     "robustness not determined": 3
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "reversed": 197,
+      "reversed or about zero": 3
+     }
+    }
+   },
+   "split_same": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "about zero": 198,
+      "about zero or partial": 1,
+      "reversed or about zero": 1
+     },
+     "split_G_vs_neutral": {
+      "same direction": 200
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-robust": 192,
+     "robustness not determined": 8
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "about zero": 194,
+      "about zero or partial": 1,
+      "reversed or about zero": 5
+     },
+     "split_G_vs_neutral": {
+      "same direction": 200
+     }
+    }
+   }
+  },
+  "qwen3.5-9b": {
+   "G_zero": {
+    "cand": {
+     "G3_pass": {
+      "False": 200
+     },
+     "assert_share": {
+      "share not readable": 200
+     },
+     "role": {
+      "share not readable": 200
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "robustness not assessable": 200
+    },
+    "yn": {
+     "G3_pass": {
+      "False": 200
+     },
+     "assert_share": {
+      "share not readable": 200
+     },
+     "role": {
+      "share not readable": 200
+     }
+    }
+   },
+   "full_and_zero": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "about zero": 198,
+      "about zero or partial": 1,
+      "reversed or about zero": 1
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-robust": 197,
+     "robustness not determined": 3
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "about zero": 199,
+      "reversed or about zero": 1
+     }
+    }
+   },
+   "readouts_differ": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "about zero": 198,
+      "about zero or partial": 1,
+      "reversed or about zero": 1
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-dependent": 200
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "full": 191,
+      "full or above": 9
+     }
+    }
+   },
+   "role_half": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "about zero or partial": 1,
+      "partial": 197,
+      "partial or full": 2
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-robust": 197,
+     "robustness not determined": 3
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "partial": 200
+     }
+    }
+   },
+   "role_minus_half": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "reversed": 200
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-robust": 200
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "reversed": 200
+     }
+    }
+   },
+   "split_same": {
+    "cand": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "about zero": 198,
+      "about zero or partial": 1,
+      "reversed or about zero": 1
+     },
+     "split_G_vs_neutral": {
+      "same direction": 200
+     }
+    },
+    "n_datasets": 200,
+    "role_robustness": {
+     "readout-robust": 197,
+     "robustness not determined": 3
+    },
+    "yn": {
+     "G3_pass": {
+      "True": 200
+     },
+     "assert_share": {
+      "full": 200
+     },
+     "role": {
+      "about zero": 199,
+      "reversed or about zero": 1
+     },
+     "split_G_vs_neutral": {
+      "same direction": 200
+     }
+    }
+   }
+  }
+ },
+ "seconds": 196.7,
+ "study": "NGC4666",
+ "what": "mock-score reading rates and expected 98.33% half-widths (no model output)",
+ "zone_bounds": [
+  -0.25,
+  0.25,
+  0.75,
+  1.25
+ ]
+}
