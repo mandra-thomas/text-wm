@@ -1,11 +1,13 @@
 """NGC4666 (design EXP2, notes/research/paperA_cpu/designs/EXP2_nongoal_controls_4666.md): fixed constants and the
 owner parameters.
 
-The owner parameters are never chosen here. Addendum A1 (budget B, M4) is read from a parameter file (JSON) written
-after the freeze. The two values the design fixes in the frozen note itself (section 12 items 2 and 3: whether a cached
-routine is offered for G5, and the zone bounds and decision level) are the constants FROZEN_* below, set in the freeze
-commit to the values the note states; while any is None, nothing runs. An A1 file that carries them is refused, so
-they cannot be changed after the freeze. Every allowed value is handled. Example files exist only as test fixtures.
+The owner parameters are never chosen here. Addendum A1 (budget B only, since revision 4) is read from a parameter file
+(JSON) written after the freeze. The values the design fixes in the note itself are the constants FROZEN_* below: section
+12 item 2 (the cached routine is offered, subject to G5), item 3 (zone bounds and decision level) and, since revision 4
+(owner decision of 2026-12-20, before any score), M4 = excluded (Ministral-3-8B is not run, on precision grounds; the
+three-core-model ladder). They were set in the revision 4 commit to the values the note states; while any is None,
+nothing runs. An A1 file that carries any of them is refused, so they cannot be changed after the freeze. Every allowed
+value is handled. Example files exist only as test fixtures.
 """
 from __future__ import annotations
 
@@ -89,10 +91,14 @@ MODELS: dict[str, ModelSpec] = {
                                   "ministral3-8b-it"),
 }
 CORE_MODELS = ("qwen3.5-9b", "qwen3-8b", "llama3.1-8b")  # queue order (section 7)
+# Ministral-3-8B: its specification stays (the record of revision 3, the two-date check, the mock-rate evidence), but
+# it is excluded from the run before the freeze (revision 4, FROZEN_M4 = "excluded"): under the calibrated mock its
+# section 11 reading rates fall short of 95% (EXP2_mock/NGC4666_mock_rates.json; the design note's revision record).
 M4_MODEL = "ministral3-8b-it"
 PRIMARY_READOUT = {"qwen3-8b": "cand"}  # section 4: Qwen3-8B's stated reading is the two-candidate one
 
-# Primary estimands per model (section 5): the family is the model's primaries.
+# Primary estimands per model (section 5): the family is the model's primaries. Ministral-3-8B's entry is kept only so
+# that its mock reading rates (the evidence for its exclusion) can be reproduced; it is in no tier of the frozen ladder.
 PRIMARIES = {"qwen3.5-9b": ("role", "assert_share", "word_share"),
              "qwen3-8b": ("role",), "llama3.1-8b": ("role",),
              "ministral3-8b-it": ("role", "assert_share", "word_share")}
@@ -135,13 +141,17 @@ RECORDED_FINGERPRINT = ("cuda_driver", "host")
 G5_OPTIONS = ("offered", "plain_only")  # section 12 item 2
 M4_OPTIONS = ("included", "excluded")
 
-# Section 12 items 2 and 3, fixed in the frozen note. Set them in the freeze commit to the values the note states
-# (the draft's values are "offered" or "plain_only"; (-0.25, 0.25, 0.75, 1.25); 1 - 0.05 / 3). One decision level
-# applies to every model (section 5). None = not yet fixed: load_params refuses to run.
-FROZEN_G5_CACHED_ROUTINE: str | None = None
-FROZEN_ZONE_BOUNDS: tuple[float, float, float, float] | None = None
-FROZEN_DECISION_LEVEL: float | None = None
-FROZEN_KEYS = ("g5_cached_routine", "zone_bounds", "decision_level")
+# Fixed in the note (owner decisions of 2026-12-20, revision 4, before any score of this study): section 12 item 2, the
+# shared-prefix cached routine is offered, and a model's full run uses it only if that model's smoke passed G5
+# (SmokeRecord.routine; the runner re-checks G5 from the smoke rows, runner.verify_g5); item 3, the +-0.25 zones and
+# the 98.33% decision level (1 - 0.05 / 3) for every model (section 5); item 1 in part, M4 = excluded (Ministral-3-8B
+# is not run, on precision grounds; the three-core-model ladder; addendum A1 now holds B only). Changing any of them
+# is a design change (logged deviation and re-tag). None = not fixed: load_params refuses to run (tests use this).
+FROZEN_G5_CACHED_ROUTINE: str | None = "offered"
+FROZEN_ZONE_BOUNDS: tuple[float, float, float, float] | None = (-0.25, 0.25, 0.75, 1.25)
+FROZEN_DECISION_LEVEL: float | None = 1 - 0.05 / 3
+FROZEN_M4: str | None = "excluded"
+FROZEN_KEYS = ("g5_cached_routine", "zone_bounds", "decision_level", "M4")
 
 
 def frozen_section12() -> tuple[str, tuple[float, float, float, float], float]:
@@ -150,7 +160,7 @@ def frozen_section12() -> tuple[str, tuple[float, float, float, float], float]:
     if g5 is None or bounds is None or lev is None:
         raise SystemExit("NGC4666 refuses to run: design note section 12 items 2 and 3 (G5 cached routine, zone "
                          "bounds, decision level) are not fixed; set FROZEN_G5_CACHED_ROUTINE, FROZEN_ZONE_BOUNDS and "
-                         "FROZEN_DECISION_LEVEL in wf/research/ngc/params.py in the freeze commit")
+                         "FROZEN_DECISION_LEVEL in wf/research/ngc/params.py (revision 4 values)")
     if g5 not in G5_OPTIONS:
         raise ValueError(f"FROZEN_G5_CACHED_ROUTINE must be one of {G5_OPTIONS}, got {g5!r}")
     if (not isinstance(bounds, tuple) or len(bounds) != 4
@@ -161,6 +171,16 @@ def frozen_section12() -> tuple[str, tuple[float, float, float, float], float]:
     if not isinstance(lev, (int, float)) or isinstance(lev, bool) or not (0.5 < lev < 1):
         raise ValueError(f"FROZEN_DECISION_LEVEL must be one number between 0.5 and 1, got {lev!r}")
     return g5, tuple(float(b) for b in bounds), float(lev)
+
+
+def frozen_m4() -> str:
+    """M4, fixed in the note since revision 4 (Ministral-3-8B excluded before any score). Refuses while unset."""
+    if FROZEN_M4 is None:
+        raise SystemExit("NGC4666 refuses to run: M4 is not fixed; set FROZEN_M4 in wf/research/ngc/params.py "
+                         "(revision 4: excluded)")
+    if FROZEN_M4 not in M4_OPTIONS:
+        raise ValueError(f"FROZEN_M4 must be one of {M4_OPTIONS}, got {FROZEN_M4!r}")
+    return FROZEN_M4
 
 
 @dataclass(frozen=True)
@@ -184,12 +204,13 @@ class Params:
 
 
 def load_params(path: str | Path | None) -> Params:
-    """Read and check addendum A1 (B, M4) and combine it with the frozen section 12 items 2 and 3 (FROZEN_*).
+    """Read and check addendum A1 (B only, since revision 4) and combine it with the values fixed in the note
+    (FROZEN_*: section 12 items 2 and 3, and M4).
 
     Refuses to return without the file, while any frozen constant is unset, or when the file carries a frozen value.
     """
     if not path:
-        raise SystemExit("NGC4666 refuses to run without the parameter file of addendum A1 (B, M4); pass --params or "
+        raise SystemExit("NGC4666 refuses to run without the parameter file of addendum A1 (B); pass --params or "
                          "set NGC_PARAMS")
     p = Path(path)
     if not p.exists():
@@ -199,16 +220,15 @@ def load_params(path: str | Path | None) -> Params:
         raise ValueError(f"{p}: study is {d.get('study')!r}, not {STUDY}")
     carried = [k for k in FROZEN_KEYS if k in d]
     if carried:
-        raise ValueError(f"{p}: carries {carried}; design note section 12 items 2 and 3 are fixed in the frozen note "
-                         "(params.FROZEN_*), never in addendum A1")
+        raise ValueError(f"{p}: carries {carried}; design note section 12 items 2 and 3 and (since revision 4) M4 are "
+                         "fixed in the frozen note (params.FROZEN_*), never in addendum A1")
     B = d.get("B_gpu_hours")
     if not isinstance(B, (int, float)) or isinstance(B, bool) or not math.isfinite(B) or B <= 0:
         raise ValueError(f"{p}: B_gpu_hours must be a positive number, got {B!r}")
-    if d.get("M4") not in M4_OPTIONS:
-        raise ValueError(f"{p}: M4 must be one of {M4_OPTIONS}, got {d.get('M4')!r}")
     g5, bounds, lev = frozen_section12()
-    models = LADDERS[d["M4"]][max(LADDERS[d["M4"]])][0]
-    return Params(float(B), d["M4"], g5, bounds, {m: lev for m in models}, str(p))
+    m4 = frozen_m4()
+    models = LADDERS[m4][max(LADDERS[m4])][0]
+    return Params(float(B), m4, g5, bounds, {m: lev for m in models}, str(p))
 
 
 @dataclass(frozen=True)
@@ -222,7 +242,10 @@ class SmokeRecord:
     source: str
 
     def routine(self, model: str, params: Params) -> str:
-        return "cached" if params.cached_offered() and self.g5_pass.get(model, False) else "plain"
+        """Section 12 item 2 as decided (revision 4): the cached routine only if it is offered AND this model's smoke
+        passed G5; otherwise plain passes. The runner also re-checks the G5 pass from the smoke rows on disk before a
+        cached full-run job scores anything (runner.verify_g5), so a record cannot grant the cached routine alone."""
+        return "cached" if params.cached_offered() and self.g5_pass.get(model, False) is True else "plain"
 
 
 def load_smoke_record(path: str | Path | None, params: Params) -> SmokeRecord:

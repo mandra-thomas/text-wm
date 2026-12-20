@@ -80,20 +80,26 @@ def test_stored_rates_never_about_zero_and_always_flag_the_reference_rule():
             assert rt["split_same"][ro]["split_G_vs_neutral"] == {"same direction": n}
 
 
-MINISTRAL_SHORTFALL = ("OPEN POINT for the main session (not tuned away): under the calibrated mock (clarification 8) "
-                       "Ministral-3-8B misses the section 11 rate of 95% for 'full' at a planted assertion share of 1 "
-                       "(two-candidate 90.0%, yes/no 94.0%), 'about zero' at role share 0 (76.5%, 84.0%), 'reversed' "
-                       "at role share -0.5 (84.5%, 90.0%) and 'readout-dependent' (87.5%); its primaries' structure is "
-                       "borrowed from other models (see the rates file and the design note's rates subsection)")
+MINISTRAL_SHORTFALL = ("Revision 4 (owner decision, 2026-12-20, before any score): Ministral-3-8B is excluded from the run "
+                       "on precision grounds. Under the calibrated mock (clarification 8) it misses the section 11 rate "
+                       "of 95% for 'full' at a planted assertion share of 1 (two-candidate 90.0%, yes/no 94.0%), 'about "
+                       "zero' at role share 0 (76.5%, 84.0%), 'reversed' at role share -0.5 (84.5%, 90.0%) and "
+                       "'readout-dependent' (87.5%); its primaries' structure is borrowed from other models (see the "
+                       "rates file and the design note's rates subsection). Revision 3 recorded this as a strict "
+                       "expected failure; the evidence is unchanged and is now asserted exactly below.")
+CORE = ("qwen3-8b", "llama3.1-8b", "qwen3.5-9b")
+# The documented shortfall (rates file SHA-256 df9aec43...7edf40): (readout, case, key, reading, rate).
+MINISTRAL_EXPECTED_SHORTFALL = [
+    ("cand", "full_and_zero", "role", "about zero", 0.765), ("cand", "full_and_zero", "assert_share", "full", 0.900),
+    ("cand", "role_minus_half", "role", "reversed", 0.845),
+    ("yn", "full_and_zero", "role", "about zero", 0.840), ("yn", "full_and_zero", "assert_share", "full", 0.940),
+    ("yn", "role_minus_half", "role", "reversed", 0.900),
+    ("both", "readouts_differ", "robustness", "readout-dependent", 0.875)]
 
 
-@pytest.mark.parametrize("model", [m if m != "ministral3-8b-it" else
-                                   pytest.param(m, marks=pytest.mark.xfail(strict=True, reason=MINISTRAL_SHORTFALL))
-                                   for m in MODELS])
-def test_stored_rates_meet_the_design(model):
-    """The recorded rates (section 11), per model: >= 95% for "full"/"about zero", "reversed", the reference rule and
-    "same direction"; role 0.5 never "about zero"; readouts that differ in zone read "readout-dependent" in >= 95%.
-    Met by the three core models under the calibrated mock; Ministral-3-8B is a strict expected failure (named)."""
+def _shortfalls(model: str) -> list[tuple]:
+    """Every section 11 rate below 95% for one model in the recorded rates file, as (readout, case, key, reading,
+    rate). "role 0.5 reads partial" has no rate threshold in the design (only "never about zero") and is left out."""
     d = json.loads(RATES.read_text())
     assert d["decision_level"] == LEVEL and d["zone_bounds"] == list(BOUNDS) and d["bootstrap_B"] == 2000
     assert d["generator"].startswith("calibrated") and d["calibration_sha256"] == M.calibration_sha256()
@@ -104,18 +110,37 @@ def test_stored_rates_meet_the_design(model):
     for ro in READOUTS:
         assert rt["role_half"][ro]["role"].get("about zero", 0) == 0, (model, ro)
         for case, key, want in (("full_and_zero", "role", "about zero"), ("full_and_zero", "assert_share", "full"),
-                                ("role_half", "role", "partial"), ("role_minus_half", "role", "reversed"),
-                                ("G_zero", "role", "share not readable"),
+                                ("role_minus_half", "role", "reversed"), ("G_zero", "role", "share not readable"),
                                 ("split_same", "split_G_vs_neutral", "same direction")):
             rate = rt[case][ro][key].get(want, 0) / n
             if rate < 0.95:
-                short.append((model, ro, case, key, want, rate))
+                short.append((ro, case, key, want, rate))
     rate = rt["readouts_differ"]["role_robustness"].get("readout-dependent", 0) / n
     if rate < 0.95:
-        short.append((model, "both", "readouts_differ", "robustness", "readout-dependent", rate))
-    # "role 0.5 reads partial" has no rate threshold in the design (only "never about zero"); everything else must
-    # reach 95%. Shortfalls are a property of the design's precision and are reported, never tuned away.
-    assert [s for s in short if s[2] != "role_half"] == [], short
+        short.append(("both", "readouts_differ", "robustness", "readout-dependent", rate))
+    return short
+
+
+@pytest.mark.parametrize("model", CORE)
+def test_stored_rates_meet_the_design(model):
+    """The recorded rates (section 11), per core model: >= 95% for "full"/"about zero", "reversed", the reference rule
+    and "same direction"; role 0.5 never "about zero"; readouts that differ in zone read "readout-dependent" in >= 95%.
+    Met by the three core models (the frozen ladder, revision 4) under the calibrated mock."""
+    assert _shortfalls(model) == []
+
+
+def test_ministral_rates_fall_short_hence_excluded():
+    """Revision 4: the evidence for excluding Ministral-3-8B, asserted exactly (it was a strict xfail in revision 3).
+    The shortfall is a property of the design's precision for that model and is reported, never tuned away; the
+    exclusion is fixed in the code (FROZEN_M4 = "excluded") and Ministral is in no tier of the frozen ladder."""
+    from wf.research.ngc import params as P
+
+    got = _shortfalls("ministral3-8b-it")
+    assert [g[:4] for g in got] == [e[:4] for e in MINISTRAL_EXPECTED_SHORTFALL], (got, MINISTRAL_SHORTFALL)
+    assert [g[4] for g in got] == pytest.approx([e[4] for e in MINISTRAL_EXPECTED_SHORTFALL], abs=1e-12)
+    assert P.FROZEN_M4 == "excluded"
+    assert all(P.M4_MODEL not in models for models, _, _ in P.LADDERS[P.FROZEN_M4].values())
+    assert P.LADDERS[P.FROZEN_M4][max(P.LADDERS[P.FROZEN_M4])][0] == P.CORE_MODELS
 
 
 def test_half_widths_recorded_for_every_primary():

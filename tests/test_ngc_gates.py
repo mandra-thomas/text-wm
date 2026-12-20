@@ -31,11 +31,12 @@ B_TEST = 200
 
 def _params(tmp_path: Path, M4: str = "excluded") -> P.Params:
     p = tmp_path / "A1.json"
-    p.write_text(json.dumps({"study": "NGC4666", "B_gpu_hours": 100.0, "M4": M4}))
-    with pytest.MonkeyPatch.context() as mp:  # section 12 items 2-3 at the draft's values (frozen in params.py)
+    p.write_text(json.dumps({"study": "NGC4666", "B_gpu_hours": 100.0}))
+    with pytest.MonkeyPatch.context() as mp:  # the values fixed in the note (params.FROZEN_*; M4 since revision 4)
         mp.setattr(P, "FROZEN_G5_CACHED_ROUTINE", "offered")
         mp.setattr(P, "FROZEN_ZONE_BOUNDS", (-0.25, 0.25, 0.75, 1.25))
         mp.setattr(P, "FROZEN_DECISION_LEVEL", 1 - 0.05 / 3)
+        mp.setattr(P, "FROZEN_M4", M4)
         return P.load_params(p)
 
 

@@ -37,7 +37,7 @@ def repo(tmp_path):
     (r / A1).parent.mkdir(parents=True)
     git(r, "init", "-q")
     (r / NOTE).write_text("design\n")
-    (r / A1).write_text('{"study": "NGC4666", "B_gpu_hours": 40, "M4": "excluded"}\n')
+    (r / A1).write_text('{"study": "NGC4666", "B_gpu_hours": 40}\n')
     git(r, "add", NOTE)
     git(r, "commit", "-qm", "research-paperA-EXP2-freeze")
     return r

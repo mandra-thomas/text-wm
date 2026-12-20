@@ -6,8 +6,10 @@ item hash and the SHA-256 of the scored messages. G0's prompt checks (task-line-
 forbidden strings, candidate and answer tokens) run over every item of the job before the first score; any problem
 stops the job before scoring.
 
-Budget (section 7): the job refuses to start, and stops between items, once the study's GPU-hours recorded in the
-job logs under the output root reach B. A core or bracket job that runs over 1.5 times its projection is stopped
+Budget (section 7; revision 4): the job refuses to start, and stops between items, once the study's GPU-hours reach B.
+The study's hours are scheduler-accounted (sacct elapsed x allocated GPUs, the ledger's basis) for every other job of
+the study, with conservative fallbacks where sacct has no row, plus this job's own time since NGC_T0
+(wf.research.ngc.budget; clarification 28). Without a scheduler (no sacct, no SLURM_JOB_ID) the job logs are summed. A core or bracket job that runs over 1.5 times its projection is stopped
 once (status "overrun_stop"); after the log inspection the same command resumes it (no second overrun stop; B stays
 a hard cap; implementation clarification 21).
 
@@ -368,9 +370,30 @@ def session_hours(d: Path) -> tuple[float, list[dict]]:
     return h, events
 
 
-def study_hours(out_root: Path) -> float:
-    root = Path(out_root)
-    return sum(session_hours(d)[0] for d in root.glob("*_*") if (d / LOG).exists()) if root.exists() else 0.0
+def study_hours(out_root: Path, exclude_job: str | None = None) -> float:
+    """The study's GPU-hours so far (wf.research.ngc.budget.accounting: sacct authoritative, conservative fallbacks;
+    the job logs alone when no scheduler is present). `exclude_job`: the calling job's own Slurm id."""
+    from .budget import accounting
+
+    return accounting(out_root, exclude_job=exclude_job)["total"]
+
+
+def verify_g5(out_root: Path, model: str, params: Params, a2: SmokeRecord) -> str:
+    """Section 12 item 2 as decided (revision 4; clarification 27): the routine of a core or bracket job (rescore
+    included). Plain unless the cached routine is offered AND this model's smoke passed G5. Before any cached full-run
+    job, G5 is recomputed from the smoke rows on disk (`<out>/smoke_<model>/scores.jsonl`); the job is refused if the
+    smoke record's g5_pass disagrees with the recomputation (either way), so the record alone never grants caching."""
+    if not params.cached_offered():
+        return "plain"
+    from .gates import g5_cached
+
+    rows = read_rows(job_dir(Path(out_root), "smoke", model) / ROWS)
+    g5 = g5_cached(rows) if rows else {"pass": False, "reason": "no smoke rows on disk"}
+    claimed = a2.g5_pass.get(model, False) is True
+    if claimed != bool(g5["pass"]):
+        raise SystemExit(f"G5 check refused the job: the smoke record says g5_pass={claimed} for {model}, the smoke "
+                         f"rows under {out_root} give pass={g5['pass']} ({g5.get('reason', 'recomputed')})")
+    return a2.routine(model, params)
 
 
 def deadline_from_env(env: dict | None = None) -> tuple[float | None, float | None]:
@@ -450,6 +473,7 @@ def run_job(job: str, model: str, params: Params, out_root: str | Path, a2: Smok
     out_root = Path(out_root)
     out_root.mkdir(parents=True, exist_ok=True)
     check_job_allowed(job, model, params, a2, out_root, rescore)
+    routine = "plain" if job == "smoke" else verify_g5(out_root, model, params, a2)  # before the lock and the model
     session = f"{socket.gethostname()}:{os.getpid()}:{clock():.3f}"
     why = acquire_lock(out_root, {"session": session, "job": job, "model": model, "rescore": rescore,
                                   "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "host": socket.gethostname()},
@@ -460,7 +484,7 @@ def run_job(job: str, model: str, params: Params, out_root: str | Path, a2: Smok
     try:
         with LockKeeper(out_root, session, clock) as keeper:
             return _run_locked(job, model, params, out_root, a2, scorer_factory, failures, successes, clock, t0,
-                               deadline, rescore, session, keeper)
+                               deadline, rescore, session, keeper, routine)
     finally:
         release_lock(out_root, session)
 
@@ -474,12 +498,15 @@ def _lock_lost(d: Path, clock: Callable[[], float], session: str) -> dict:
 
 
 def _run_locked(job, model, params, out_root, a2, scorer_factory, failures, successes, clock, t0, deadline, rescore,
-                session, keeper) -> dict:
+                session, keeper, routine) -> dict:
+    from .budget import accounting
+
     d = job_dir(out_root, job, model, rescore)
     d.mkdir(parents=True, exist_ok=True)
-    spent = study_hours(out_root)
+    acc = accounting(out_root, exclude_job=os.environ.get("SLURM_JOB_ID"))  # own job: counted from NGC_T0 below
+    spent = acc["total"]
     if spent >= params.B_gpu_hours:
-        _status(d, "budget_cap", spent=spent)
+        _status(d, "budget_cap", spent=spent, budget_mode=acc["mode"])
         return {"status": "budget_cap", "exit": EXIT_BUDGET}
     if rescore and job == "core" and not (d / LOG).exists():
         # review M2: a rescore starts only if the remaining budget covers the model's whole rescore projection
@@ -494,9 +521,10 @@ def _run_locked(job, model, params, out_root, a2, scorer_factory, failures, succ
     log_event(d, t=t_start, event="start", session=session, host=socket.gethostname(),
               slurm_job_id=os.environ.get("SLURM_JOB_ID"), job=job, model=model, rescore=rescore,
               t_runner=clock(), deadline=deadline)
+    log_event(d, t=clock(), event="budget", session=session, mode=acc["mode"], spent=spent,
+              sacct_error=acc["sacct_error"], excluded_job=acc["excluded_job"])
 
     fails, succ, source = resolve_items(job, params, a2, failures, successes)
-    routine = "plain" if job == "smoke" else a2.routine(model, params)
     units = job_units(job, fails, succ, cached_g5=(job == "smoke" and params.cached_offered()))
     if job != "smoke":
         for u in units:
@@ -601,14 +629,15 @@ def smoke_summary(out_root: str | Path, params: Params) -> dict:
     from .gates import g5_cached
     from .params import G4
 
+    from .budget import accounting
+
     out: dict[str, Any] = {"study": STUDY, "models": {}, "pace_s": {}, "g5_pass": {}}
     g0 = True
-    hours = 0.0
+    acc = accounting(out_root, steps_prefix="smoke_")  # revision 4: sacct-accounted smoke hours where available
     for m in params.candidate_models():
         d = job_dir(Path(out_root), "smoke", m)
         st = json.loads((d / STATUS).read_text()) if (d / STATUS).exists() else {"status": "missing"}
         rows = read_rows(d / ROWS)
-        hours += session_hours(d)[0] if d.exists() else 0.0
         ok = st["status"] == "complete"
         g0 &= ok
         mass: dict[str, list[float]] = defaultdict(list)
@@ -636,7 +665,9 @@ def smoke_summary(out_root: str | Path, params: Params) -> dict:
             out["pace_s"][m] = p["mean_s"]
         out["g5_pass"][m] = use_cached
     out["g0_pass"] = g0
+    hours = acc["total"]
     out["smoke_gpu_hours"] = hours
+    out["smoke_budget_mode"] = acc["mode"]
     if g0 and len(out["pace_s"]) == len(params.candidate_models()):
         from .params import choose_tier
 

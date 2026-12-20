@@ -7,6 +7,15 @@ def _runs_may_be_called_alone(monkeypatch):
     monkeypatch.setenv("WF_MOCK_CONTINUE", "1")
 
 
+@pytest.fixture(autouse=True)
+def _ngc_budget_hermetic(request, monkeypatch):
+    """NGC4666 tests never query a real scheduler (e.g. when run on the ICE login node): no sacct, no job id. Tests of
+    the sacct path set NGC_SACCT to a fake script themselves."""
+    if request.module.__name__.rsplit(".", 1)[-1].startswith("test_ngc_"):
+        monkeypatch.setenv("NGC_SACCT", "/nonexistent/sacct")
+        monkeypatch.delenv("SLURM_JOB_ID", raising=False)
+
+
 # TextCraft's recipe database (wf/textcraft/data/recipes_frozen.json) is Mojang game data and is not committed.
 # In a clone without it, a TextCraft test that errors is skipped with the rebuild instruction instead of failing.
 # With the file present nothing is skipped, and tests outside tests/test_textcraft_*.py are never affected.

@@ -28,6 +28,12 @@ queue: it runs inside the job that the chain submitted, and only `start` can cre
   python -m wf.research.ngc.chain start --phase rescore --model qwen3-8b --deviation <tag or note anchor>
   python -m wf.research.ngc.chain after --exit <rc>          (from the job; phase and model from NGC_CHAIN_*)
   python -m wf.research.ngc.chain status --phase full
+  python -m wf.research.ngc.chain reconcile [--ledger-hours H]   (budget reconciliation record; report only)
+
+Budget (revision 4; clarification 28): the study's GPU-hours are scheduler-accounted (wf.research.ngc.budget: sacct
+elapsed x allocated GPUs, conservative fallbacks where sacct has no row). When a phase finishes or stops for budget,
+the chain writes <out>/budget_reconciliation.json (counted, sacct and logged hours per job, and the ledger command);
+it is a report and never changes a stop decision.
 """
 from __future__ import annotations
 
@@ -147,13 +153,15 @@ def advance(phase: str, params: Params, a2: SmokeRecord | None, out_root: Path, 
     ss = steps(phase, params, a2, model)
     submit = submit or (lambda s, mins, env: sbatch_submit(s, mins, env))
 
-    def stop(reason: str, **kw: Any) -> dict:
+    def stop(reason: str, reconcile_: bool = False, **kw: Any) -> dict:
         _log(out_root, phase=phase, model=model, exit=exit_code, action="stop", reason=reason, **kw)
+        if reconcile_:
+            _auto_reconcile(out_root, params, f"{phase}: {reason}")
         return {"action": "stop", "reason": reason, **kw}
 
     if exit_code is not None and exit_code not in (0, EXIT_TIME):
         if exit_code == EXIT_BUDGET:
-            return stop("budget cap B reached", marked=mark_not_run(out_root, ss, "budget cap B reached"))
+            return stop("budget cap B reached", True, marked=mark_not_run(out_root, ss, "budget cap B reached"))
         if exit_code == EXIT_G0:
             return stop("G0 failed: the whole run stops")
         if exit_code == EXIT_OVERRUN:
@@ -165,20 +173,20 @@ def advance(phase: str, params: Params, a2: SmokeRecord | None, out_root: Path, 
     if any(v == "g0_failed" for v in states.values()):
         return stop("a step failed G0: the whole run stops", states=states)
     if any(v == "budget_cap" for v in states.values()):
-        return stop("budget cap B reached", marked=mark_not_run(out_root, ss, "budget cap B reached"))
+        return stop("budget cap B reached", True, marked=mark_not_run(out_root, ss, "budget cap B reached"))
     held = lock_holder(out_root, now())
     if held:
         return stop("another NGC4666 job holds the lock", lock=held)
     nxt = next((s for s in ss if states[s.name] not in TERMINAL), None)
     if nxt is None:
-        return stop("phase finished", states=states)
+        return stop("phase finished", True, states=states)
     remaining = params.B_gpu_hours - study_hours(out_root)
     need = min_step_hours(nxt, a2)
     if remaining < need:
         what = ("load time (no pace before its smoke)" if nxt.job == "smoke" else "load time plus one scoring unit") \
             + " plus the clean-stop margin"
         why = f"remaining budget {remaining:.4f} GPU-h does not cover {nxt.name}'s {what} ({need:.4f} GPU-h)"
-        return stop(why, step=nxt.name, remaining_hours=remaining, need_hours=need,
+        return stop(why, True, step=nxt.name, remaining_hours=remaining, need_hours=need,
                     marked=mark_not_run(out_root, ss[ss.index(nxt):], why))
     minutes = min(WALL_MIN[nxt.job], int(math.floor(60 * remaining)))
     env = {"NGC_MODEL": nxt.model, "NGC_JOB_STEP": nxt.name, "NGC_TIME_MIN": str(minutes),
@@ -186,8 +194,20 @@ def advance(phase: str, params: Params, a2: SmokeRecord | None, out_root: Path, 
     _log(out_root, phase=phase, model=model, exit=exit_code, action="submit", step=nxt.name, minutes=minutes,
          previous_state=states[nxt.name], remaining_hours=remaining)
     job_id = submit(nxt, minutes, env)
-    _log(out_root, phase=phase, action="submitted", step=nxt.name, job_id=job_id)
+    _log(out_root, phase=phase, action="submitted", step=nxt.name, job_id=job_id, minutes=minutes)
     return {"action": "submit", "step": nxt.name, "minutes": minutes, "job_id": job_id}
+
+
+def _auto_reconcile(out_root: Path, params: Params, trigger: str) -> None:
+    """Write the budget reconciliation record (report only: a failure here is logged and never changes the stop)."""
+    from .budget import reconcile
+
+    try:
+        rec = reconcile(out_root, params.B_gpu_hours, trigger=trigger)
+        _log(out_root, action="reconciled", mode=rec["mode"], counted_total=rec["counted_total"],
+             sacct_total=rec["sacct_total"], jobs_without_sacct=rec["jobs_without_sacct"])
+    except Exception as e:  # noqa: BLE001 (report only)
+        _log(out_root, action="reconcile_failed", error=repr(e))
 
 
 def queued_study_jobs(squeue: str | None = None, env: dict | None = None) -> list[dict]:
@@ -255,7 +275,7 @@ def start_rescore(params: Params, a2: SmokeRecord, out_root: Path, model: str, d
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("start", "after", "status"))
+    ap.add_argument("command", choices=("start", "after", "status", "reconcile"))
     ap.add_argument("--phase", choices=PHASES, default=os.environ.get("NGC_CHAIN_PHASE") or None)
     ap.add_argument("--model", default=os.environ.get("NGC_CHAIN_MODEL") or None)
     ap.add_argument("--deviation", default=None)
@@ -263,7 +283,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--params", default=os.environ.get("NGC_PARAMS"))
     ap.add_argument("--a2", default=os.environ.get("NGC_A2"))
     ap.add_argument("--out", default=os.environ.get("NGC_OUT"))
+    ap.add_argument("--ledger-hours", type=float, default=None, help="reconcile: hours the ledger records for NGC4666")
     a = ap.parse_args(argv)
+    if a.command == "reconcile":
+        if not a.out:
+            ap.error("reconcile needs --out (or NGC_OUT)")
+        from .budget import reconcile
+
+        p = load_params(a.params) if a.params else None
+        print(json.dumps(reconcile(a.out, p.B_gpu_hours if p else None, a.ledger_hours), indent=1, sort_keys=True,
+                         default=str))
+        return 0
     if not a.phase or not a.out:
         ap.error("--phase and --out (or NGC_CHAIN_PHASE and NGC_OUT) are required")
     params = load_params(a.params)

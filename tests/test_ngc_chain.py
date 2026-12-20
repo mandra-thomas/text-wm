@@ -25,10 +25,9 @@ import pytest
 from tests.test_ngc_runner import params_file
 from wf.research.ngc import chain as C
 from wf.research.ngc import runner as R
-from wf.research.ngc.params import CORE_MODELS, LOAD_HOURS_PER_JOB, M4_MODEL, SmokeRecord, choose_tier
+from wf.research.ngc.params import CORE_MODELS, LOAD_HOURS_PER_JOB, SmokeRecord, choose_tier
 
 REPO = Path(__file__).resolve().parents[1]
-ALL4 = CORE_MODELS + (M4_MODEL,)
 STATUS_OF = {0: "complete", R.EXIT_TIME: "time_stop", R.EXIT_BUDGET: "budget_cap", R.EXIT_G0: "g0_failed",
              R.EXIT_OVERRUN: "overrun_stop"}
 _T = itertools.count(1)
@@ -88,7 +87,7 @@ def test_smoke_order_and_time_stop_resubmits_same_step(tmp_path):
     out = tmp_path / "out"
     seen, res = sim("smoke", params, None, out, plan={"smoke_qwen3-8b": [R.EXIT_TIME, R.EXIT_TIME, 0]})
     assert [s for s, _, _ in seen] == ["smoke_qwen3.5-9b", "smoke_qwen3-8b", "smoke_qwen3-8b", "smoke_qwen3-8b",
-                                       "smoke_llama3.1-8b", "smoke_ministral3-8b-it"]
+                                       "smoke_llama3.1-8b"]  # revision 4: Ministral-3-8B excluded (never smoked)
     assert res[-1]["reason"] == "phase finished"
     assert all(v == "complete" for v in states(out, "smoke", params, None).values())
     env = seen[0][2]
@@ -98,9 +97,9 @@ def test_smoke_order_and_time_stop_resubmits_same_step(tmp_path):
 
 def test_full_order_core_then_bracket(tmp_path):
     params = params_file(tmp_path)
-    seen, res = sim("full", params, a2_rec(params, 4), tmp_path / "out")
-    assert [s for s, _, _ in seen] == [f"core_{m}" for m in ALL4] + [f"bracket_{m}" for m in ALL4]
-    assert [m for _, m, _ in seen] == [C.WALL_MIN["core"]] * 4 + [C.WALL_MIN["bracket"]] * 4
+    seen, res = sim("full", params, a2_rec(params, 3), tmp_path / "out")
+    assert [s for s, _, _ in seen] == [f"core_{m}" for m in CORE_MODELS] + [f"bracket_{m}" for m in CORE_MODELS]
+    assert [m for _, m, _ in seen] == [C.WALL_MIN["core"]] * 3 + [C.WALL_MIN["bracket"]] * 3
     seen1, _ = sim("full", params, a2_rec(params, 1), tmp_path / "out1")
     assert [s for s, _, _ in seen1] == [f"core_{m}" for m in CORE_MODELS]
 
@@ -147,7 +146,7 @@ def test_live_lock_refuses_and_stale_lock_does_not(tmp_path):
     assert seen == [] and res[0]["reason"].startswith("another NGC4666 job holds the lock")
     (out / R.LOCK).write_text(json.dumps({"session": "x", "t_heartbeat": time.time() - R.LOCK_STALE_S - 60}))
     seen, _ = sim("smoke", params, None, out)
-    assert len(seen) == 4
+    assert [s for s, _, _ in seen] == [f"smoke_{m}" for m in CORE_MODELS]  # revision 4: three core models, no M4
 
 
 def test_minimum_budget_rule_known_values(tmp_path):
@@ -256,7 +255,7 @@ d = R.job_dir(out, job, model, rescore)
 d.mkdir(parents=True, exist_ok=True)
 t0 = float(os.environ["NGC_T0"])
 sess = f"fake:{name}:{time.time()}"
-R.log_event(d, t=t0, event="start", session=sess)
+R.log_event(d, t=t0, event="start", session=sess, slurm_job_id=os.environ.get("SLURM_JOB_ID"))
 R.log_event(d, t=t0 + 36.0, event="end", session=sess)
 st = {0: "complete", 5: "time_stop", 3: "budget_cap", 2: "g0_failed", 4: "overrun_stop"}.get(rc)
 if st:
@@ -275,8 +274,8 @@ def _scratch_checkout(tmp_path: Path) -> Path:
     s = p.read_text()
     for k, v in (("FROZEN_G5_CACHED_ROUTINE: str | None", '"offered"'),
                  ("FROZEN_ZONE_BOUNDS: tuple[float, float, float, float] | None", "(-0.25, 0.25, 0.75, 1.25)"),
-                 ("FROZEN_DECISION_LEVEL: float | None", "1 - 0.05 / 3")):
-        s, n = re.subn(rf"^{re.escape(k)} = .*$", f"{k} = {v}", s, flags=re.M)  # None now, set after the freeze
+                 ("FROZEN_DECISION_LEVEL: float | None", "1 - 0.05 / 3"), ("FROZEN_M4: str | None", '"excluded"')):
+        s, n = re.subn(rf"^{re.escape(k)} = .*$", f"{k} = {v}", s, flags=re.M)  # the revision 4 values
         assert n == 1, k
     p.write_text(s)
     bin_ = co / "fakebin"
@@ -286,6 +285,12 @@ def _scratch_checkout(tmp_path: Path) -> Path:
     py.write_text(f'#!/bin/bash\nif [[ "$1" == "-" ]]; then cat >/dev/null; exit 0; fi\n'
                   f'if [[ "$1" == "-m" && "$2" == "wf.research.ngc.runner" ]]; then shift 2; '
                   f'exec {sys.executable} "$SLURM_SUBMIT_DIR/fake_runner.py" "$@"; fi\nexec {sys.executable} "$@"\n')
+    sa = bin_ / "sacct"  # revision 4: every job ran 36 s on one GPU (the fake runner's session length)
+    sa.write_text("#!/bin/bash\nids=\"\"\nwhile [[ $# -gt 0 ]]; do [[ \"$1\" == -j ]] && ids=\"$2\"; shift; done\n"
+                  "IFS=, read -ra a <<< \"$ids\"\nfor i in \"${a[@]}\"; do "
+                  "echo \"$i|ngc4666-job|36|billing=4,cpu=4,gres/gpu:l40s=1,gres/gpu=1,mem=64G,node=1|COMPLETED\"; "
+                  "done\necho \"$ids\" >> \"$FAKE_SACCT_LOG\"\n")
+    sa.chmod(0o755)
     sq = bin_ / "squeue"  # an empty queue: `chain start` checks it (review C1)
     sq.write_text("#!/bin/bash\nexit 0\n")
     sq.chmod(0o755)
@@ -311,14 +316,15 @@ def test_shell_chain_end_to_end_with_fake_sbatch(tmp_path):
     co = _scratch_checkout(tmp_path)
     out = tmp_path / "NGC_OUT"
     a1 = co / "A1.json"
-    a1.write_text(json.dumps({"study": "NGC4666", "B_gpu_hours": 100.0, "M4": "included"}))
+    a1.write_text(json.dumps({"study": "NGC4666", "B_gpu_hours": 100.0}))
     rec, plan = tmp_path / "record.jsonl", tmp_path / "plan.json"
     plan.write_text(json.dumps({"smoke_qwen3-8b": [5, 0], "core_llama3.1-8b": [5, 0]}))
     env = {k: v for k, v in os.environ.items() if not k.startswith("SLURM_")}
     env.update(PATH=f"{co / 'fakebin'}:{env['PATH']}", NGC_PARAMS=str(a1), NGC_OUT=str(out), NGC_RUNS_DIR="x",
                NGC_HF_CACHE="x", NGC_TAG="x", SERVE_ENV="x", NGC_T0="1", FAKE_PLAN=str(plan),
                FAKE_RECORD=str(rec), FAKE_SBATCH_LOG=str(tmp_path / "sbatch.log"),
-               FAKE_JOB_OUT=str(tmp_path / "jobs.out"), PYTHONPATH=str(co))
+               FAKE_JOB_OUT=str(tmp_path / "jobs.out"), PYTHONPATH=str(co), NGC_SACCT=str(co / "fakebin" / "sacct"),
+               FAKE_SACCT_LOG=str(tmp_path / "sacct.log"))
     env.pop("NGC_A2", None)
 
     def chain(*args):
@@ -332,8 +338,12 @@ def test_shell_chain_end_to_end_with_fake_sbatch(tmp_path):
 
     chain("start", "--phase", "smoke")
     rs = records()
-    assert [r["step"] for r in rs] == ["smoke_qwen3.5-9b", "smoke_qwen3-8b", "smoke_qwen3-8b", "smoke_llama3.1-8b",
-                                       "smoke_ministral3-8b-it"]
+    assert [r["step"] for r in rs] == ["smoke_qwen3.5-9b", "smoke_qwen3-8b", "smoke_qwen3-8b", "smoke_llama3.1-8b"]
+    # revision 4: the budget is sacct-accounted, and the phase end wrote the reconciliation record
+    recon = json.loads((out / "budget_reconciliation.json").read_text())
+    assert recon["mode"] == "sacct" and recon["jobs_without_sacct"] == []
+    assert len(recon["jobs"]) == 4 and recon["sacct_total"] == pytest.approx(4 * 36 / 3600)
+    assert recon["ledger_command"].startswith("python ledger/ledger.py actual NGC4666 0.040 --jobs 1,2,3,4")
     assert all(r["NGC_T0"] not in (None, "1") and abs(float(r["NGC_T0"]) - time.time()) < 600 for r in rs)
     assert all(r["NGC_TIME_MIN"] == str(C.WALL_MIN["smoke"]) for r in rs)
     assert all("--rescore" not in r["argv"] and "--a2" not in r["argv"] for r in rs)
@@ -349,11 +359,12 @@ def test_shell_chain_end_to_end_with_fake_sbatch(tmp_path):
         mp.setattr(P, "FROZEN_G5_CACHED_ROUTINE", "offered")
         mp.setattr(P, "FROZEN_ZONE_BOUNDS", (-0.25, 0.25, 0.75, 1.25))
         mp.setattr(P, "FROZEN_DECISION_LEVEL", 1 - 0.05 / 3)
+        mp.setattr(P, "FROZEN_M4", "excluded")
         params = load_params(a1)
-    pace = {m: 0.5 for m in ALL4}
+    pace = {m: 0.5 for m in CORE_MODELS}
     tier = choose_tier(params, pace, 0.1)["tier"]
     a2 = co / "A2.json"
-    a2.write_text(json.dumps({"study": "NGC4666", "tier": tier, "pace_s": pace, "g5_pass": {m: False for m in ALL4},
+    a2.write_text(json.dumps({"study": "NGC4666", "tier": tier, "pace_s": pace, "g5_pass": {m: False for m in CORE_MODELS},
                               "smoke_gpu_hours": 0.1,
                               "g0_pass": True}))
     env["NGC_A2"] = str(a2)
@@ -425,7 +436,7 @@ def test_chain_start_refuses_while_a_job_is_pending(tmp_path, monkeypatch):
     from tests.test_ngc_runner import frozen
 
     a1 = tmp_path / "A1.json"
-    a1.write_text(json.dumps({"study": "NGC4666", "B_gpu_hours": 100.0, "M4": "included"}))
+    a1.write_text(json.dumps({"study": "NGC4666", "B_gpu_hours": 100.0}))
     out = tmp_path / "out"
     submitted = []
     monkeypatch.setattr(C, "sbatch_submit", lambda s, m, e: submitted.append(s.name) or "1")

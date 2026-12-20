@@ -1,16 +1,17 @@
 # EXP2 (NGC4666) implementation report, 2026-12-20
 
-Design: `EXP2_nongoal_controls_4666.md` (draft revision 3, reviewed, not frozen). This report says what was built for
-the freeze, how it was tested, what the code decided where the text was silent, and which decisions remain for the
-owner before the freeze tag. No model was loaded and no score of this study exists.
+Design: `EXP2_nongoal_controls_4666.md` (draft revision 4, not frozen; revision 3 was reviewed, revision 4's changes await independent review). This report says what was built for
+the freeze, how it was tested, what the code decided where the text was silent, and the owner's pre-freeze decisions,
+taken on 2026-12-20 (design revision 4), with the code that implements them. No model was loaded and no score of this study exists.
 
 ## What was built
 
 - `wf/research/ngc/params.py`: conditions, model specifications (pinned revisions, template and tokenizer settings,
   forbidden prompt strings, G2 target runs with their SHA-256), primaries per model, both tier ladders, gate
   thresholds, the frozen constants `FROZEN_G5_CACHED_ROUTINE`, `FROZEN_ZONE_BOUNDS`, `FROZEN_DECISION_LEVEL`
-  (section 12 items 2 and 3; unset until the freeze commit, and every job refuses while unset), the parameter-file
-  reader (A1 holds B and M4 only; refuses to run without it and refuses a file that carries a frozen key; handles every
+  (section 12 items 2 and 3) and `FROZEN_M4` (set in revision 4 to offered, (-0.25, 0.25, 0.75, 1.25), 1 - 0.05/3 and
+  excluded; every job refuses while one is unset), the parameter-file
+  reader (A1 holds B only since revision 4; refuses to run without it and refuses a file that carries a frozen key; handles every
   allowed value), the A2 smoke-record reader (refuses a tier other than the tier rule's, and a record missing a
   candidate's pace or G5 result) and the tier rule.
 - `wf/research/ngc/builder.py`: population, frozen-sample check, assertion order, control object, the 14 condition
@@ -51,12 +52,15 @@ owner before the freeze tag. No model was loaded and no score of this study exis
 
 Run on CPU in the isolated environment (Python 3.12, torch 2.2.2, transformers 4.51.3), with
 `NGC_RUNS_DIR` pointing at the archive's `text-wm-fix12/runs` so the whole-sample builder test runs. Result on
-2026-12-20, after the review fixes: 154 passed, 1 expected failure (strict), in 7 min 8 s. The suite is every
+2026-12-20, after the review fixes: 154 passed, 1 expected failure (strict), in 7 min 8 s. After the revision 4
+changes (2026-12-20): 175 passed, no expected failure, in 7 min 52 s (the `tests/test_ngc_*.py` files alone: 152; one
+chain test that still expected four smoke submissions was corrected to the three core models). The suite is every
 `tests/test_ngc_*.py` (builder, scorer, runner, chain, gates, guard, reported quantities, analysis, mock calibration)
 plus the existing `tests/test_sizes.py`, `test_rq1v.py`, `test_rq1.py` (the wave B builders the new builder must
-equal). The chain tests include an end-to-end run of the real job script and chain hook with a fake `sbatch`. One
-test, `test_stored_rates_meet_the_design` (now for Ministral-3-8B only), is a strict expected failure by decision: it
-names the reading-rate shortfall below. Tests that need the four pinned study tokenizers cannot run locally (none is cached) and are
+equal). The chain tests include an end-to-end run of the real job script and chain hook with a fake `sbatch`. Before
+revision 4, one test was a strict expected failure naming Ministral-3-8B's reading-rate shortfall; it is now replaced by
+`test_ministral_rates_fall_short_hence_excluded` (decision 3 below), and the new `tests/test_ngc_budget.py` covers the
+G5 check and the budget accounting. Tests that need the four pinned study tokenizers cannot run locally (none is cached) and are
 cluster checks before the freeze (below).
 
 ## Response to the code review of 2026-12-20
@@ -87,38 +91,47 @@ covers the probe.
 ## Cluster checks that must pass before the freeze tag
 
 (Commands in `EXP2_RUNBOOK.md`, step 0.)
-1. Token-level builder equality for each of the four models: conditions 1 to 3, both readouts, and the competence set,
+1. Token-level builder equality for each of the three core models (Ministral-3-8B optional since revision 4): conditions 1 to 3, both readouts, and the competence set,
    NGC4666 encoder against the wave B encoder at `de8312f`, with each model's pinned tokenizer. Message-level equality
    already passed locally (10,148 message lists identical; a one-character perturbation caught).
 2. Stored token-id comparison for Qwen3-8B and Llama-3.1-8B against the digests of the wave B rescoring check.
-3. Ministral-3-8B two-date render with its positive control, and no "The current date" or "Le Chat" in any prompt.
+3. Ministral-3-8B two-date render with its positive control, and no "The current date" or "Le Chat" in any prompt:
+   no longer required since revision 4 (Ministral-3-8B excluded); optional, as a record.
+4. The sacct output format on the cluster (`sacct -n -P -X -j <past job id> -o JobID,JobName,ElapsedRaw,AllocTRES,State`):
+   confirm the `gres/gpu` spelling of AllocTRES that `budget.GPU_RE` parses.
 
-## Owner decisions before the freeze
+## Owner decisions before the freeze: decided 2026-12-20 (design revision 4)
 
-1. **Section 12 item 2:** whether the shared-prefix cached routine is offered for G5, or plain passes only. The code
-   handles both; the smoke cost rises by 840 sequences per model if offered. The decision is written in the note and,
-   in the same freeze commit, as `FROZEN_G5_CACHED_ROUTINE` in `params.py`.
-2. **Section 12 item 3:** confirmation of the ±0.25 zones and of the 98.33% decision level for every model; written in
-   the note and as `FROZEN_ZONE_BOUNDS` and `FROZEN_DECISION_LEVEL` in the freeze commit.
-3. **Ministral-3-8B's reading rates.** Under the calibrated mock (note, clarification 8 and the subsection
-   "Mock-score reading rates (2026-12-20, calibrated mock): met in the three core models, not in Ministral-3-8B"),
-   every reading that section 11 requires in at least 95% of mock datasets is met in the three core models
-   (Qwen3.5-9B, Qwen3-8B, Llama-3.1-8B), in both readouts; the closest cell is Qwen3-8B yes/no "about zero" at role
-   share 0 (97.0%). The decision concerns Ministral-3-8B only, whose four requirements fall short: "full" at a planted
-   assertion share of 1 (two-candidate 90.0%, yes/no 94.0%), "about zero" at role share 0 (76.5%, 84.0%), "reversed"
-   at role share −0.5 (84.5%, 90.0%) and "readout-dependent" (87.5%); its primaries' structure is borrowed from other
-   models. The options, with their consequences, are listed in the note: accept the rates as a precision fact, demote
-   Ministral-3-8B's primaries (or the model), change section 12 item 3 (zones and level, which nothing in the core
-   models now calls for), or a design that adds games. This report recommends none of them. For information, not a
-   decision: section 11's quoted item SDs and ICC were replaced by the stored values (the note's revision record of
-   2026-12-20); a confirming review found the core-model result the same under section 11's literal values.
-4. **Budget record (for the main session).** The runner's hard stop counts GPU time from the job logs under the
-   study's output root (clarification 20, now with start, `loaded` and heartbeat events, and with one job at a time
-   under the study lock, clarification 22); the note defines B by the project's GPU ledger. The runbook compares the two
-   before the tier choice; if the owner wants the ledger to drive the stop directly, that is a code change before the
-   freeze.
+The owner took these decisions on 20 December 2026, before any score of this study exists. The note records them in
+its "Revision record, 2026-12-20: owner pre-freeze decisions (revision 4)" and in the sections and clarifications
+(2, 20, 27, 28, 29) named there.
+1. **Section 12 item 2: decided, offered subject to G5.** `FROZEN_G5_CACHED_ROUTINE = "offered"`. A model's core,
+   bracket or rescore job uses the cached routine only after a verified smoke pass: `runner.verify_g5` recomputes G5
+   from the model's smoke rows on disk before the job lock and the model load, and refuses the job ("G5 check
+   refused") if the smoke record disagrees with the rows in either direction (clarification 27). The smoke cost rises
+   by 840 sequences per model.
+2. **Section 12 item 3: decided, kept.** ±0.25 zones and the 98.33% level for every model (`FROZEN_ZONE_BOUNDS`,
+   `FROZEN_DECISION_LEVEL`).
+3. **Ministral-3-8B's reading rates: decided, excluded from the run on precision grounds, documented before any
+   score.** Its four section 11 requirements fall short under the calibrated mock: "full" at a planted assertion share
+   of 1 (two-candidate 90.0%, yes/no 94.0%), "about zero" at role share 0 (76.5%, 84.0%), "reversed" at role share
+   −0.5 (84.5%, 90.0%) and "readout-dependent" (87.5%); the three core models meet every requirement in both
+   readouts (closest cell Qwen3-8B yes/no "about zero" at role share 0, 97.0%). `FROZEN_M4 = "excluded"`; the ladder
+   is the three-core-model one (Qwen3.5-9B, Qwen3-8B, Llama-3.1-8B), L40S. The former strict expected failure is
+   replaced by `test_ministral_rates_fall_short_hence_excluded` (the exact shortfall from the rates file, SHA-256
+   `df9aec43…7edf40`, and the exclusion) and `test_stored_rates_meet_the_design` over the core models (clarification
+   29). Ministral-3-8B's code paths remain, unused.
+4. **Budget record: decided, scheduler-accounted GPU use is authoritative.** New module `wf/research/ngc/budget.py`:
+   per job of the study, the larger of sacct elapsed time times allocated GPUs and the logged time; conservative
+   fallbacks when sacct is unavailable (logged + 0.1 h, granted wall time for unfinished or unlogged jobs); the job
+   logs alone only without any scheduler (the tests). The runner's hard stop and the smoke summary use it (the running
+   job excludes its own id and counts itself from its start), and `chain reconcile` (also run automatically at every
+   budget stop and at the end of a phase, report only) writes `budget_reconciliation.json` with the ledger command
+   and a flag when the ledger differs from the sacct total by more than 0.05 h (clarifications 20 and 28).
+5. **Proposed ceiling: B = 50 GPU-h**, fixed in addendum A1 after the freeze; a draft A1 with the tier figures is at
+   the end of the note. The remaining GPU allocation is not verified, and no A1 file is committed.
 
 ## After the freeze (not decisions of this design)
 
-Addendum A1 (B and M4) before any smoke; addendum A2 (smoke record and tier) before the full run. Both are tagged;
+Addendum A1 (B only, since revision 4) before any smoke; addendum A2 (smoke record and tier) before the full run. Both are tagged;
 the jobs refuse to run without their files.

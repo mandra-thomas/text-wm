@@ -7,11 +7,14 @@
 # --export=ALL,VAR="a,b": sbatch cuts the value at a comma); never submit by hand.
 #
 # Required:
-#   NGC_MODEL      one model tag: qwen3.5-9b | qwen3-8b | llama3.1-8b | ministral3-8b-it (one model per job)
-#   NGC_PARAMS     the parameter file of addendum A1 (B, M4) with section 12 items 2 and 3 as frozen
+#   NGC_MODEL      one model tag: qwen3.5-9b | qwen3-8b | llama3.1-8b (one model per job; revision 4: Ministral-3-8B
+#                  is excluded, M4 = excluded is fixed in the note and the code)
+#   NGC_PARAMS     the parameter file of addendum A1 (B only, since revision 4); section 12 items 2 and 3 and M4 are
+#                  fixed in the note (wf/research/ngc/params.py FROZEN_*)
 #   NGC_A2         the smoke record of addendum A2 (core and bracket jobs only)
 #   NGC_OUT        the study's output root; every NGC4666 job (smoke included) writes under it, and the budget
-#                  check sums the job logs found there, so it must be the same folder for the whole study
+#                  check finds the study's Slurm jobs there (job logs and chain log) and charges them their sacct
+#                  elapsed x allocated GPUs (revision 4), so it must be the same folder for the whole study
 #   NGC_RUNS_DIR   folder holding rq12_transitions_s0..s2 (archive text-wm-fix12/runs), for the item population
 #   NGC_HF_CACHE   Hugging Face hub cache holding the pinned model snapshot (downloaded beforehand; jobs are offline)
 #   NGC_TAG        the annotated tag this checkout must be at (A1 tag for the smoke; A2 tag for core and bracket).
@@ -24,6 +27,7 @@
 #   NGC_CHAIN_PHASE / NGC_CHAIN_MODEL   after the runner exits, pace/ngc4666_chain_submit.sh submits the next step
 # NGC_T0 (the job's start, epoch seconds) is set here at the top: the runner counts GPU-hours from it (review m1).
 # Optional:
+#   NGC_SACCT          the sacct binary for the budget accounting (default: sacct on PATH; wf/research/ngc/budget.py)
 #   NGC_NODE_LOCAL=1   copy the model's cache folder to node-local disk before loading (removed at exit)
 #   NGC_EXPECT_TORCH / NGC_EXPECT_TRANSFORMERS   version prefixes checked before scoring (defaults 2.14.1 / 5.23.0)
 #

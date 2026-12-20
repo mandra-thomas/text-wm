@@ -23,36 +23,43 @@ def fixture():
     return [t for t in rows if t["_set"] == "failure"], [t for t in rows if t["_set"] == "success"]
 
 
-def params_file(tmp_path, B_h=100.0, M4="included", g5="offered", name="A1.json"):
+def params_file(tmp_path, B_h=100.0, M4="excluded", g5="offered", name="A1.json"):
+    """Addendum A1 (B only since revision 4) with the note's fixed values; M4 and g5 are set through the FROZEN_*
+    constants (M4 = "included" reproduces the revision 3 ladder, unreachable in the frozen code)."""
     p = tmp_path / name
-    p.write_text(json.dumps({"study": "NGC4666", "B_gpu_hours": B_h, "M4": M4}))
-    with frozen(g5):
+    p.write_text(json.dumps({"study": "NGC4666", "B_gpu_hours": B_h}))
+    with frozen(g5, m4=M4):
         return load_params(p)
 
 
 @contextlib.contextmanager
-def frozen(g5="offered", bounds=(-0.25, 0.25, 0.75, 1.25), level=1 - 0.05 / 3):
-    """Section 12 items 2-3 (constants in params.py, None until the freeze) set to the draft's values."""
+def frozen(g5="offered", bounds=(-0.25, 0.25, 0.75, 1.25), level=1 - 0.05 / 3, m4="excluded"):
+    """The values fixed in the note (constants in params.py): section 12 items 2-3 and, since revision 4, M4."""
     from wf.research.ngc import params as P
 
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(P, "FROZEN_G5_CACHED_ROUTINE", g5)
         mp.setattr(P, "FROZEN_ZONE_BOUNDS", bounds)
         mp.setattr(P, "FROZEN_DECISION_LEVEL", level)
+        mp.setattr(P, "FROZEN_M4", m4)
         yield
 
 
 def test_params_section12_frozen_in_code(tmp_path, monkeypatch):
-    """M3: A1 holds B and M4 only; section 12 items 2-3 come from params.FROZEN_*, refused while unset. The unset case
-    sets the constants to None itself, so this test still passes after the freeze commit sets them."""
+    """M3 and revision 4: A1 holds B only; section 12 items 2-3 and M4 come from params.FROZEN_*, refused while
+    unset. The unset cases set the constants to None themselves."""
     from wf.research.ngc import params as P
 
     p = tmp_path / "A1.json"
-    p.write_text(json.dumps({"study": "NGC4666", "B_gpu_hours": 50, "M4": "excluded"}))
+    p.write_text(json.dumps({"study": "NGC4666", "B_gpu_hours": 50}))
     with monkeypatch.context() as mp:
         for k in ("FROZEN_G5_CACHED_ROUTINE", "FROZEN_ZONE_BOUNDS", "FROZEN_DECISION_LEVEL"):
             mp.setattr(P, k, None)
         with pytest.raises(SystemExit, match="section 12 items 2 and 3"):
+            load_params(p)
+    with monkeypatch.context() as mp:
+        mp.setattr(P, "FROZEN_M4", None)
+        with pytest.raises(SystemExit, match="M4 is not fixed"):
             load_params(p)
     with frozen("plain_only"):
         prm = load_params(p)
@@ -60,9 +67,9 @@ def test_params_section12_frozen_in_code(tmp_path, monkeypatch):
     assert set(prm.decision_level) == {"qwen3.5-9b", "qwen3-8b", "llama3.1-8b"}
     assert set(prm.decision_level.values()) == {1 - 0.05 / 3}
     for k, v in (("g5_cached_routine", "offered"), ("zone_bounds", [-0.25, 0.25, 0.75, 1.25]),
-                 ("decision_level", 0.99)):
+                 ("decision_level", 0.99), ("M4", "excluded"), ("M4", "included")):
         q = tmp_path / f"A1_{k}.json"
-        q.write_text(json.dumps({"study": "NGC4666", "B_gpu_hours": 50, "M4": "excluded", k: v}))
+        q.write_text(json.dumps({"study": "NGC4666", "B_gpu_hours": 50, k: v}))
         with frozen(), pytest.raises(ValueError, match="frozen note"):
             load_params(q)
     for kw in ({"g5": "cached"}, {"bounds": (-0.25, 0.25, 0.25, 1.25)}, {"bounds": [-0.25, 0.25, 0.75, 1.25]},
@@ -324,13 +331,13 @@ def test_bracket_refused_until_every_core_step_is_terminal(tmp_path):
     fails, _ = fixture()
     a2 = a2_for(params, tier=3)
     out = tmp_path / "o"
-    finish_core(out, params, a2, skip=("ministral3-8b-it",))
+    finish_core(out, params, a2, skip=("llama3.1-8b",))
     with pytest.raises(SystemExit, match="core jobs not finished"):
         R.run_job("bracket", "qwen3-8b", params, out, a2=a2, scorer_factory=FakeScorer, failures=fails)
-    R.write_status(out, "core", "ministral3-8b-it", "time_stop")
+    R.write_status(out, "core", "llama3.1-8b", "time_stop")
     with pytest.raises(SystemExit, match="core jobs not finished"):
         R.run_job("bracket", "qwen3-8b", params, out, a2=a2, scorer_factory=FakeScorer, failures=fails)
-    R.write_status(out, "core", "ministral3-8b-it", "not_run_budget")
+    R.write_status(out, "core", "llama3.1-8b", "not_run_budget")
     assert R.run_job("bracket", "qwen3-8b", params, out, a2=a2, scorer_factory=FakeScorer,
                      failures=fails)["status"] == "complete"
 
