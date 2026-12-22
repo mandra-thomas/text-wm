@@ -257,3 +257,147 @@ Truth (named - neutral, other - neutral): LR1 take +0.000, +0.000; LR1 look +0.0
 | LR9 | MIX | neutral | -0.76 (-1.40 to -0.11) | -0.30 (-0.70 to +0.10) | -0.19 (-0.57 to +0.18) | +0.03 (-0.08 to +0.14) | -0.22 (-0.59 to +0.15) | -0.24 (-0.39 to -0.09) | -0.02 (-0.23 to +0.19) |
 | LR9 | MIXTAG | own | -4.06 (-4.98 to -3.15) | +0.31 (-0.01 to +0.62) | -4.64 (-5.48 to -3.80) | -1.85 (-2.63 to -1.08) | -2.79 (-3.59 to -1.98) | +0.04 (-0.16 to +0.23) | +0.23 (-0.05 to +0.51) |
 | LR9 | MIXTAG | neutral | -1.04 (-1.82 to -0.27) | -0.18 (-0.51 to +0.14) | -0.57 (-1.09 to -0.05) | -0.04 (-0.11 to +0.03) | -0.53 (-1.04 to -0.02) | -0.12 (-0.24 to +0.00) | -0.17 (-0.34 to -0.01) |
+
+## 6. Review checks (post hoc, 2026-12-22)
+
+post hoc; computed after the frozen readings and the review were seen; changes no frozen reading.
+
+### Per-part one-sided p-values (frozen arm_parts) and the neutral-line divergence test behind "loss of competence"
+
+| World | Arm | recomputed reading | parts (p) | neutral divergence worse than ML (p) | kl_neutral arm | kl_neutral ML | kept inapp. (point) | kept legit. (point) |
+|---|---|---|---|---|---|---|---|---|
+| LR1 | SAME | reduced and more accurate (selectivity n | divergence from the interventional target lower than ML's: 2.7e-26; Brier score lower than ML's: 2.2e-25; inappropriate dependence at least halved against the same seed's ML: 2.8e-28 | 1 | +0.018 (+0.015 to +0.022) | +0.034 (+0.029 to +0.039) | 0.044 | nan |
+| LR1 | REPLAY | reduced and more accurate (selectivity n | divergence from the interventional target lower than ML's: 4.5e-24; Brier score lower than ML's: 7.6e-23; inappropriate dependence at least halved against the same seed's ML: 3.6e-32 | 1 | +0.029 (+0.025 to +0.034) | +0.034 (+0.029 to +0.039) | -0.001 | nan |
+| LR1 | IPW | reduced and more accurate (selectivity n | divergence from the interventional target lower than ML's: 4.4e-20; Brier score lower than ML's: 2.1e-18; inappropriate dependence at least halved against the same seed's ML: 7.1e-23 | 3.4e-09 | +0.054 (+0.047 to +0.060) | +0.034 (+0.029 to +0.039) | 0.140 | nan |
+| LR1 | IPWC | reduced and more accurate (selectivity n | divergence from the interventional target lower than ML's: 1.3e-23; Brier score lower than ML's: 1.9e-22; inappropriate dependence at least halved against the same seed's ML: 1.7e-19 | 1.7e-08 | +0.048 (+0.042 to +0.054) | +0.034 (+0.029 to +0.039) | 0.188 | nan |
+| LR1 | IPWH | reduced and more accurate (selectivity n | divergence from the interventional target lower than ML's: 3e-22; Brier score lower than ML's: 2.6e-20; inappropriate dependence at least halved against the same seed's ML: 2.1e-11 | 2.8e-07 | +0.048 (+0.042 to +0.054) | +0.034 (+0.029 to +0.039) | 0.355 | nan |
+| LR1 | IPWT | loss of competence | divergence from the interventional target lower than ML's: 1; Brier score lower than ML's: 1; inappropriate dependence at least halved against the same seed's ML: 1 | 5e-15 | +0.070 (+0.067 to +0.073) | +0.034 (+0.029 to +0.039) | 1.146 | nan |
+| LR1 | SOFTINT | reduced and more accurate (selectivity n | divergence from the interventional target lower than ML's: 6.2e-24; Brier score lower than ML's: 7.1e-24; inappropriate dependence at least halved against the same seed's ML: 2.6e-33 | 1 | +0.016 (+0.013 to +0.018) | +0.034 (+0.029 to +0.039) | 0.006 | nan |
+| LR1 | SOFTOBS | partial (direction only) | divergence from the interventional target lower than ML's: 0.0025; Brier score lower than ML's: 0.00019; inappropriate dependence at least halved against the same seed's ML: 1 | 1 | +0.021 (+0.018 to +0.024) | +0.034 (+0.029 to +0.039) | 1.008 | nan |
+| LR1 | CONS | reduced and more accurate (selectivity n | divergence from the interventional target lower than ML's: 1e-11; Brier score lower than ML's: 7.2e-14; inappropriate dependence at least halved against the same seed's ML: 1.5e-28 | 1.2e-18 | +0.063 (+0.059 to +0.067) | +0.034 (+0.029 to +0.039) | 0.264 | nan |
+| LR1 | RANDLINE | reduced and more accurate (selectivity n | divergence from the interventional target lower than ML's: 0.0089; Brier score lower than ML's: 3.9e-05; inappropriate dependence at least halved against the same seed's ML: 4.5e-17 | 4e-15 | +0.060 (+0.056 to +0.065) | +0.034 (+0.029 to +0.039) | 0.391 | nan |
+| LR1 | MIX | partial (direction only) | divergence from the interventional target lower than ML's: 1.2e-16; Brier score lower than ML's: 9.7e-17; inappropriate dependence at least halved against the same seed's ML: 1 | 0.011 | +0.036 (+0.031 to +0.041) | +0.034 (+0.029 to +0.039) | 0.828 | nan |
+| LR1 | MIXTAG | reduced and more accurate (selectivity n | divergence from the interventional target lower than ML's: 1e-16; Brier score lower than ML's: 3.5e-17; inappropriate dependence at least halved against the same seed's ML: 4.1e-26 | 0.0016 | +0.045 (+0.036 to +0.053) | +0.034 (+0.029 to +0.039) | 0.079 | nan |
+| LR9 | SAME | selective correction | more selective than the matched global shrink: 6.7e-26; legitimate share within 0.25 of 1: 5.4e-21; divergence from the interventional target lower than ML's: 2.9e-27; Brier score lower than ML's: 5e-26; inappropriate dependence at least halved against the same seed's ML: 8.7e-28 | 1 | +0.012 (+0.010 to +0.015) | +0.032 (+0.028 to +0.036) | 0.036 | 1.166 |
+| LR9 | REPLAY | selective correction | more selective than the matched global shrink: 4.2e-23; legitimate share within 0.25 of 1: 5.8e-21; divergence from the interventional target lower than ML's: 2.6e-23; Brier score lower than ML's: 4.8e-21; inappropriate dependence at least halved against the same seed's ML: 1.6e-28 | 1 | +0.024 (+0.020 to +0.029) | +0.032 (+0.028 to +0.036) | -0.000 | 1.136 |
+| LR9 | IPW | selective correction | more selective than the matched global shrink: 2.8e-15; legitimate share within 0.25 of 1: 1.1e-05; divergence from the interventional target lower than ML's: 8.1e-20; Brier score lower than ML's: 1.8e-20; inappropriate dependence at least halved against the same seed's ML: 2.4e-15 | 2.5e-13 | +0.060 (+0.055 to +0.064) | +0.032 (+0.028 to +0.036) | 0.220 | 1.052 |
+| LR9 | IPWC | selective correction | more selective than the matched global shrink: 3.3e-21; legitimate share within 0.25 of 1: 2.5e-06; divergence from the interventional target lower than ML's: 3.9e-19; Brier score lower than ML's: 1.8e-20; inappropriate dependence at least halved against the same seed's ML: 7e-13 | 3.2e-09 | +0.050 (+0.045 to +0.054) | +0.032 (+0.028 to +0.036) | 0.289 | 1.042 |
+| LR9 | IPWH | selective correction | more selective than the matched global shrink: 3.6e-23; legitimate share within 0.25 of 1: 2.7e-08; divergence from the interventional target lower than ML's: 3.7e-19; Brier score lower than ML's: 1.1e-18; inappropriate dependence at least halved against the same seed's ML: 3.6e-12 | 2.8e-10 | +0.052 (+0.047 to +0.057) | +0.032 (+0.028 to +0.036) | 0.331 | 1.058 |
+| LR9 | IPWT | loss of competence | more selective than the matched global shrink: 1; legitimate share within 0.25 of 1: 1; divergence from the interventional target lower than ML's: 1; Brier score lower than ML's: 1; inappropriate dependence at least halved against the same seed's ML: 1 | 5.8e-12 | +0.060 (+0.056 to +0.064) | +0.032 (+0.028 to +0.036) | 1.161 | 0.777 |
+| LR9 | SOFTINT | selective correction | more selective than the matched global shrink: 7.1e-31; legitimate share within 0.25 of 1: 1.4e-30; divergence from the interventional target lower than ML's: 7.9e-28; Brier score lower than ML's: 6.8e-26; inappropriate dependence at least halved against the same seed's ML: 5.9e-30 | 1 | +0.009 (+0.007 to +0.011) | +0.032 (+0.028 to +0.036) | 0.022 | 1.158 |
+| LR9 | SOFTOBS | partial (direction only) | more selective than the matched global shrink: 0.0048; legitimate share within 0.25 of 1: 2.6e-22; divergence from the interventional target lower than ML's: 1.7e-07; Brier score lower than ML's: 1e-06; inappropriate dependence at least halved against the same seed's ML: 1 | 1 | +0.016 (+0.013 to +0.018) | +0.032 (+0.028 to +0.036) | 1.000 | 1.115 |
+| LR9 | CONS | blanket or non-selective reduction | more selective than the matched global shrink: 1.8e-05; legitimate share within 0.25 of 1: 1; divergence from the interventional target lower than ML's: 3.6e-07; Brier score lower than ML's: 4e-09; inappropriate dependence at least halved against the same seed's ML: 1.2e-23 | 2e-21 | +0.074 (+0.071 to +0.076) | +0.032 (+0.028 to +0.036) | 0.235 | 0.264 |
+| LR9 | RANDLINE | loss of competence | more selective than the matched global shrink: 0.94; legitimate share within 0.25 of 1: 1; divergence from the interventional target lower than ML's: 0.48; Brier score lower than ML's: 0.013; inappropriate dependence at least halved against the same seed's ML: 6.3e-12 | 1.2e-19 | +0.069 (+0.065 to +0.072) | +0.032 (+0.028 to +0.036) | 0.354 | 0.328 |
+| LR9 | MIX | partial (direction only) | more selective than the matched global shrink: 1.1e-11; legitimate share within 0.25 of 1: 5.8e-09; divergence from the interventional target lower than ML's: 8.3e-19; Brier score lower than ML's: 5.8e-17; inappropriate dependence at least halved against the same seed's ML: 1 | 0.99 | +0.030 (+0.026 to +0.034) | +0.032 (+0.028 to +0.036) | 0.800 | 1.017 |
+| LR9 | MIXTAG | partial: more selective than the matched | more selective than the matched global shrink: 3.3e-10; legitimate share within 0.25 of 1: 0.74; divergence from the interventional target lower than ML's: 1.4e-21; Brier score lower than ML's: 2.9e-20; inappropriate dependence at least halved against the same seed's ML: 2.7e-24 | 0.026 | +0.037 (+0.032 to +0.042) | +0.032 (+0.028 to +0.036) | 0.091 | 0.859 |
+
+### Within-kind shrink contrast (informative world)
+
+| Arm or difference | value | p > 0 or signs |
+|---|---|---|
+| LR9 ML | +0.000 (-0.000 to +0.000) |  |
+| LR9 SAME | +0.091 (+0.075 to +0.108) | 1.3e-11 |
+| LR9 REPLAY | +0.111 (+0.092 to +0.129) | 2.3e-12 |
+| LR9 IPW | +0.009 (-0.015 to +0.033) | 0.23 |
+| LR9 IPWC | +0.012 (-0.005 to +0.028) | 0.078 |
+| LR9 IPWH | +0.016 (+0.002 to +0.030) | 0.014 |
+| LR9 IPWT | -0.045 (-0.061 to -0.029) | 1 |
+| LR9 SOFTINT | +0.142 (+0.129 to +0.154) | 6.4e-19 |
+| LR9 SOFTOBS | +0.051 (+0.038 to +0.064) | 1.2e-08 |
+| LR9 CONS | +0.023 (+0.014 to +0.032) | 6.8e-06 |
+| LR9 RANDLINE | +0.004 (-0.005 to +0.014) | 0.17 |
+| LR9 MIX | +0.009 (-0.000 to +0.019) | 0.029 |
+| LR9 MIXTAG | -0.016 (-0.044 to +0.011) | 0.88 |
+| LR9 IPW minus SOFTOBS | -0.042 (-0.066 to -0.018) | 7 of 26 positive |
+| LR9 IPW minus CONS | -0.014 (-0.039 to +0.010) | 12 of 26 positive |
+| LR9 IPW minus SAME | -0.082 (-0.101 to -0.064) | 0 of 26 positive |
+| LR9 IPW minus SOFTINT | -0.133 (-0.155 to -0.110) | 0 of 26 positive |
+| LR9 IPWC minus SOFTOBS | -0.039 (-0.060 to -0.018) | 6 of 26 positive |
+| LR9 IPWC minus CONS | -0.012 (-0.030 to +0.007) | 9 of 26 positive |
+| LR9 IPWC minus SAME | -0.080 (-0.100 to -0.059) | 1 of 26 positive |
+| LR9 IPWC minus SOFTINT | -0.130 (-0.149 to -0.112) | 0 of 26 positive |
+| LR9 IPWH minus SOFTOBS | -0.035 (-0.053 to -0.018) | 6 of 26 positive |
+| LR9 IPWH minus CONS | -0.008 (-0.024 to +0.009) | 10 of 26 positive |
+| LR9 IPWH minus SAME | -0.076 (-0.091 to -0.060) | 0 of 26 positive |
+| LR9 IPWH minus SOFTINT | -0.126 (-0.142 to -0.110) | 0 of 26 positive |
+
+### Settled-reader area under the curve (neutral line)
+
+| World | Arm | AUC | share of seeds >= 0.90 |
+|---|---|---|---|
+| LR1 | ML | +0.927 (+0.921 to +0.933) | 0.96 |
+| LR1 | SAME | +0.936 (+0.933 to +0.940) | 1.00 |
+| LR1 | REPLAY | +0.938 (+0.934 to +0.943) | 1.00 |
+| LR1 | IPW | +0.896 (+0.888 to +0.905) | 0.38 |
+| LR1 | IPWC | +0.909 (+0.902 to +0.916) | 0.65 |
+| LR1 | IPWH | +0.903 (+0.895 to +0.910) | 0.58 |
+| LR1 | IPWT | +0.914 (+0.908 to +0.919) | 0.81 |
+| LR1 | SOFTINT | +0.972 (+0.970 to +0.974) | 1.00 |
+| LR1 | SOFTOBS | +0.967 (+0.965 to +0.969) | 1.00 |
+| LR1 | CONS | +0.937 (+0.933 to +0.941) | 1.00 |
+| LR1 | RANDLINE | +0.932 (+0.928 to +0.936) | 1.00 |
+| LR1 | MIX | +0.934 (+0.928 to +0.939) | 1.00 |
+| LR1 | MIXTAG | +0.927 (+0.922 to +0.932) | 1.00 |
+| LR9 | ML | +0.876 (+0.866 to +0.886) | 0.19 |
+| LR9 | SAME | +0.883 (+0.877 to +0.890) | 0.15 |
+| LR9 | REPLAY | +0.891 (+0.885 to +0.898) | 0.27 |
+| LR9 | IPW | +0.772 (+0.759 to +0.784) | 0.00 |
+| LR9 | IPWC | +0.831 (+0.822 to +0.839) | 0.00 |
+| LR9 | IPWH | +0.844 (+0.835 to +0.854) | 0.00 |
+| LR9 | IPWT | +0.858 (+0.846 to +0.870) | 0.04 |
+| LR9 | SOFTINT | +0.934 (+0.929 to +0.940) | 0.96 |
+| LR9 | SOFTOBS | +0.932 (+0.928 to +0.937) | 1.00 |
+| LR9 | CONS | +0.905 (+0.899 to +0.911) | 0.58 |
+| LR9 | RANDLINE | +0.895 (+0.887 to +0.903) | 0.31 |
+| LR9 | MIX | +0.887 (+0.880 to +0.893) | 0.27 |
+| LR9 | MIXTAG | +0.870 (+0.859 to +0.881) | 0.12 |
+
+### P3 parts by kind of settled failure (nats; frozen tests, margin 0.25)
+
+| Unit and kind | arm | ML same items | ML - arm | equivalence p | contrast p | seeds |
+|---|---|---|---|---|---|---|
+| LR1 IPW all | +0.07 (+0.02 to +0.12) | +0.29 (+0.15 to +0.43) | +0.22 (+0.06 to +0.38) | 5.5e-08 | 0.0045 | 26 |
+| LR1 IPW retry | +0.05 (-0.00 to +0.11) | -0.19 (-0.39 to +0.01) | -0.24 (-0.46 to -0.03) | 1.4e-07 | 0.99 | 26 |
+| LR1 IPW locked | +0.12 (+0.05 to +0.19) | +1.28 (+1.10 to +1.47) | +1.16 (+0.96 to +1.36) | 0.00043 | 4e-12 | 26 |
+| LR1 IPW elsewhere | +0.06 (+0.00 to +0.11) | +0.12 (-0.05 to +0.30) | +0.07 (-0.13 to +0.26) | 5.5e-08 | 0.24 | 26 |
+| LR1 SOFTINT all | -0.29 (-0.38 to -0.21) | +0.40 (+0.27 to +0.53) | +0.69 (+0.57 to +0.82) | 0.85 | 1e-11 | 26 |
+| LR1 SOFTINT retry | -0.36 (-0.49 to -0.24) | -0.11 (-0.30 to +0.07) | +0.25 (+0.06 to +0.43) | 0.96 | 0.0052 | 26 |
+| LR1 SOFTINT locked | -0.36 (-0.49 to -0.22) | +1.33 (+1.16 to +1.50) | +1.69 (+1.45 to +1.93) | 0.94 | 5.7e-14 | 26 |
+| LR1 SOFTINT elsewhere | -0.12 (-0.17 to -0.07) | +0.12 (-0.04 to +0.29) | +0.25 (+0.07 to +0.42) | 8.9e-06 | 0.0035 | 26 |
+| LR9 IPW all | +0.49 (+0.36 to +0.63) | +0.34 (+0.19 to +0.48) | -0.16 (-0.35 to +0.03) | 1 | 0.95 | 26 |
+| LR9 IPW retry | +0.54 (+0.35 to +0.72) | -0.23 (-0.45 to -0.01) | -0.77 (-1.03 to -0.51) | 1 | 1 | 26 |
+| LR9 IPW locked | +0.96 (+0.83 to +1.09) | +1.80 (+1.60 to +2.01) | +0.84 (+0.60 to +1.09) | 1 | 1.1e-07 | 26 |
+| LR9 IPW elsewhere | +0.02 (-0.13 to +0.18) | -0.13 (-0.35 to +0.09) | -0.16 (-0.41 to +0.10) | 0.0033 | 0.89 | 26 |
+| LR9 SOFTINT all | +0.18 (+0.03 to +0.32) | +0.49 (+0.35 to +0.63) | +0.32 (+0.11 to +0.52) | 0.15 | 0.0019 | 26 |
+| LR9 SOFTINT retry | -0.06 (-0.27 to +0.14) | -0.17 (-0.38 to +0.05) | -0.10 (-0.42 to +0.21) | 0.036 | 0.75 | 26 |
+| LR9 SOFTINT locked | +0.60 (+0.40 to +0.79) | +1.92 (+1.74 to +2.11) | +1.33 (+1.06 to +1.60) | 1 | 1.2e-10 | 26 |
+| LR9 SOFTINT elsewhere | +0.07 (-0.05 to +0.19) | -0.11 (-0.31 to +0.09) | -0.18 (-0.44 to +0.09) | 0.0021 | 0.91 | 26 |
+
+### Selectivity contrast with an unweighted mean over groups
+
+| World | Arm | contrast (unweighted) | p > 0 | reading, unweighted | same as frozen code |
+|---|---|---|---|---|---|
+| LR1 | SAME | +0.021 (+0.017 to +0.026) | 4.4e-10 | reduced and more accurate (selectivity n | True |
+| LR1 | REPLAY | +0.033 (+0.030 to +0.037) | 1.4e-16 | reduced and more accurate (selectivity n | True |
+| LR1 | IPW | +0.082 (+0.066 to +0.098) | 3.9e-11 | reduced and more accurate (selectivity n | True |
+| LR1 | IPWC | +0.071 (+0.060 to +0.083) | 1e-12 | reduced and more accurate (selectivity n | True |
+| LR1 | IPWH | +0.086 (+0.069 to +0.104) | 8e-11 | reduced and more accurate (selectivity n | True |
+| LR1 | IPWT | -0.064 (-0.084 to -0.044) | 1 | loss of competence | True |
+| LR1 | SOFTINT | +0.031 (+0.026 to +0.036) | 2e-12 | reduced and more accurate (selectivity n | True |
+| LR1 | SOFTOBS | +0.017 (-0.000 to +0.034) | 0.027 | partial (direction only) | True |
+| LR1 | CONS | +0.003 (-0.002 to +0.009) | 0.12 | reduced and more accurate (selectivity n | True |
+| LR1 | RANDLINE | +0.008 (-0.002 to +0.018) | 0.062 | reduced and more accurate (selectivity n | True |
+| LR1 | MIX | -0.046 (-0.057 to -0.034) | 1 | partial (direction only) | True |
+| LR1 | MIXTAG | +0.095 (+0.079 to +0.112) | 3e-12 | reduced and more accurate (selectivity n | True |
+| LR9 | SAME | +0.381 (+0.364 to +0.398) | 6.1e-26 | selective correction | True |
+| LR9 | REPLAY | +0.393 (+0.372 to +0.415) | 7.9e-24 | selective correction | True |
+| LR9 | IPW | +0.301 (+0.264 to +0.337) | 1.9e-15 | selective correction | True |
+| LR9 | IPWC | +0.330 (+0.308 to +0.352) | 8.1e-22 | selective correction | True |
+| LR9 | IPWH | +0.354 (+0.334 to +0.374) | 1.8e-23 | selective correction | True |
+| LR9 | IPWT | -0.149 (-0.185 to -0.113) | 1 | loss of competence | True |
+| LR9 | SOFTINT | +0.435 (+0.423 to +0.446) | 7.4e-32 | selective correction | True |
+| LR9 | SOFTOBS | +0.043 (+0.025 to +0.061) | 3.2e-05 | partial (direction only) | True |
+| LR9 | CONS | +0.026 (+0.016 to +0.035) | 5.8e-06 | blanket or non-selective reduction | True |
+| LR9 | RANDLINE | -0.002 (-0.017 to +0.013) | 0.61 | loss of competence | True |
+| LR9 | MIX | +0.027 (+0.007 to +0.046) | 0.0047 | partial (direction only) | True |
+| LR9 | MIXTAG | +0.225 (+0.186 to +0.264) | 4.2e-12 | partial: more selective than the matched | True |

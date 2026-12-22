@@ -14029,5 +14029,2970 @@
     26
    ]
   }
+ },
+ "posthoc_review_2026-12-22": {
+  "note": "post hoc; computed after the frozen readings and the review were seen; changes no frozen reading",
+  "prep_not_assessable": [],
+  "parts": {
+   "LR1 SAME": {
+    "parts_p": {
+     "divergence from the interventional target lower than ML's": 2.7449574456091144e-26,
+     "Brier score lower than ML's": 2.2315650922587605e-25,
+     "inappropriate dependence at least halved against the same seed's ML": 2.837915673098709e-28
+    },
+    "neutral_divergence_worse_than_ML_p": 0.9999999999165916,
+    "kl_neutral": [
+     0.01841880351343249,
+     0.015011791823660298,
+     0.02182581520320468,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.034014894439658945,
+     0.029192857687615613,
+     0.03883693119170228,
+     26
+    ],
+    "kl": [
+     0.015759057200242593,
+     0.013445399360286422,
+     0.018072715040198764,
+     26
+    ],
+    "kl_ML": [
+     0.09588466621804882,
+     0.09108163943775471,
+     0.10068769299834293,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.08012560901780622,
+     0.07663797559781904,
+     0.08361324243779339,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.032660028177347596,
+     0.031112618162594818,
+     0.03420743819210037,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.8811730218985586,
+     -0.9008869161648073,
+     -0.8614591276323099,
+     26
+    ],
+    "reading_recomputed": "reduced and more accurate (selectivity not assessable in this world)",
+    "kept_fraction_inapp_point": 0.04405373637979825
+   },
+   "LR1 REPLAY": {
+    "parts_p": {
+     "divergence from the interventional target lower than ML's": 4.477549694352847e-24,
+     "Brier score lower than ML's": 7.574482276362121e-23,
+     "inappropriate dependence at least halved against the same seed's ML": 3.581197439461181e-32
+    },
+    "neutral_divergence_worse_than_ML_p": 0.9977121032339115,
+    "kl_neutral": [
+     0.029255329247124887,
+     0.02451858449551317,
+     0.033992073998736605,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.034014894439658945,
+     0.029192857687615613,
+     0.03883693119170228,
+     26
+    ],
+    "kl": [
+     0.02954439486756347,
+     0.024754170501441256,
+     0.034334619233685686,
+     26
+    ],
+    "kl_ML": [
+     0.09588466621804882,
+     0.09108163943775471,
+     0.10068769299834293,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.06634027135048536,
+     0.06279038563849104,
+     0.06989015706247967,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.027347648914394056,
+     0.025705596954486695,
+     0.028989700874301416,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.9224123074960259,
+     -0.9450876994134425,
+     -0.8997369155786092,
+     26
+    ],
+    "reading_recomputed": "reduced and more accurate (selectivity not assessable in this world)",
+    "kept_fraction_inapp_point": -0.0006849698692041548
+   },
+   "LR1 IPW": {
+    "parts_p": {
+     "divergence from the interventional target lower than ML's": 4.370890896139997e-20,
+     "Brier score lower than ML's": 2.056496591627409e-18,
+     "inappropriate dependence at least halved against the same seed's ML": 7.100916462715584e-23
+    },
+    "neutral_divergence_worse_than_ML_p": 3.3964162425895513e-09,
+    "kl_neutral": [
+     0.053869794637548256,
+     0.04739996142248931,
+     0.0603396278526072,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.034014894439658945,
+     0.029192857687615613,
+     0.03883693119170228,
+     26
+    ],
+    "kl": [
+     0.050132355142572846,
+     0.04503141944420763,
+     0.05523329084093806,
+     26
+    ],
+    "kl_ML": [
+     0.09588466621804882,
+     0.09108163943775471,
+     0.10068769299834293,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.04575231107547596,
+     0.04218540398301327,
+     0.049319218167938654,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.02013782903587943,
+     0.018294895911893483,
+     0.02198076215986538,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.7922796974175325,
+     -0.8171189703746364,
+     -0.7674404244604285,
+     26
+    ],
+    "reading_recomputed": "reduced and more accurate (selectivity not assessable in this world)",
+    "kept_fraction_inapp_point": 0.14049023555373438
+   },
+   "LR1 IPWC": {
+    "parts_p": {
+     "divergence from the interventional target lower than ML's": 1.3099306713119009e-23,
+     "Brier score lower than ML's": 1.9345297007038845e-22,
+     "inappropriate dependence at least halved against the same seed's ML": 1.685869511553399e-19
+    },
+    "neutral_divergence_worse_than_ML_p": 1.7175267982718886e-08,
+    "kl_neutral": [
+     0.048410107764287016,
+     0.04242476071026083,
+     0.054395454818313205,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.034014894439658945,
+     0.029192857687615613,
+     0.03883693119170228,
+     26
+    ],
+    "kl": [
+     0.0453624891806557,
+     0.040223120681962474,
+     0.05050185767934892,
+     26
+    ],
+    "kl_ML": [
+     0.09588466621804882,
+     0.09108163943775471,
+     0.10068769299834293,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.05052217703739313,
+     0.04769805156237952,
+     0.05334630251240674,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.021576117579939436,
+     0.02023002407190917,
+     0.022922211087969702,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.7483723947044029,
+     -0.7744629176704109,
+     -0.7222818717383949,
+     26
+    ],
+    "reading_recomputed": "reduced and more accurate (selectivity not assessable in this world)",
+    "kept_fraction_inapp_point": 0.18812335746187356
+   },
+   "LR1 IPWH": {
+    "parts_p": {
+     "divergence from the interventional target lower than ML's": 2.956660171896253e-22,
+     "Brier score lower than ML's": 2.6463974225168343e-20,
+     "inappropriate dependence at least halved against the same seed's ML": 2.1336585675670053e-11
+    },
+    "neutral_divergence_worse_than_ML_p": 2.7513309129932153e-07,
+    "kl_neutral": [
+     0.04796689556966517,
+     0.0418724525780433,
+     0.054061338561287045,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.034014894439658945,
+     0.029192857687615613,
+     0.03883693119170228,
+     26
+    ],
+    "kl": [
+     0.04674837573903489,
+     0.04175467400458865,
+     0.051742077473481134,
+     26
+    ],
+    "kl_ML": [
+     0.09588466621804882,
+     0.09108163943775471,
+     0.10068769299834293,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.049136290479013925,
+     0.04601712188778394,
+     0.05225545907024391,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.020724866177833198,
+     0.019142307859184773,
+     0.022307424496481622,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.5944513126766293,
+     -0.6188515202430372,
+     -0.5700511051102214,
+     26
+    ],
+    "reading_recomputed": "reduced and more accurate (selectivity not assessable in this world)",
+    "kept_fraction_inapp_point": 0.3551056408502176
+   },
+   "LR1 IPWT": {
+    "parts_p": {
+     "divergence from the interventional target lower than ML's": 0.9999999999998571,
+     "Brier score lower than ML's": 0.9999999999920911,
+     "inappropriate dependence at least halved against the same seed's ML": 1.0
+    },
+    "neutral_divergence_worse_than_ML_p": 4.987796780607826e-15,
+    "kl_neutral": [
+     0.07028708031572838,
+     0.06741812515559881,
+     0.07315603547585794,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.034014894439658945,
+     0.029192857687615613,
+     0.03883693119170228,
+     26
+    ],
+    "kl": [
+     0.11934450084691003,
+     0.1160188075523423,
+     0.12267019414147777,
+     26
+    ],
+    "kl_ML": [
+     0.09588466621804882,
+     0.09108163943775471,
+     0.10068769299834293,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     -0.023459834628861205,
+     -0.026933873616308442,
+     -0.019985795641413968,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     -0.009167110023527185,
+     -0.010799785063725302,
+     -0.007534434983329068,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     0.13420852380883092,
+     0.1094577075408042,
+     0.15895934007685764,
+     26
+    ],
+    "reading_recomputed": "loss of competence",
+    "kept_fraction_inapp_point": 1.1455969868489737
+   },
+   "LR1 SOFTINT": {
+    "parts_p": {
+     "divergence from the interventional target lower than ML's": 6.155721412245873e-24,
+     "Brier score lower than ML's": 7.11602784997793e-24,
+     "inappropriate dependence at least halved against the same seed's ML": 2.5691748940500123e-33
+    },
+    "neutral_divergence_worse_than_ML_p": 0.9999999991305328,
+    "kl_neutral": [
+     0.015740243817493695,
+     0.01337718926592245,
+     0.018103298369064942,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.034014894439658945,
+     0.029192857687615613,
+     0.03883693119170228,
+     26
+    ],
+    "kl": [
+     0.01565280205215653,
+     0.013338226977984641,
+     0.01796737712632842,
+     26
+    ],
+    "kl_ML": [
+     0.09588466621804882,
+     0.09108163943775471,
+     0.10068769299834293,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.08023186416589229,
+     0.07588271269724688,
+     0.0845810156345377,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.0330162026483107,
+     0.031215900741966233,
+     0.03481650455465516,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.9166661685911845,
+     -0.9371942128888919,
+     -0.8961381242934772,
+     26
+    ],
+    "reading_recomputed": "reduced and more accurate (selectivity not assessable in this world)",
+    "kept_fraction_inapp_point": 0.005548766161990618
+   },
+   "LR1 SOFTOBS": {
+    "parts_p": {
+     "divergence from the interventional target lower than ML's": 0.0025367504019963086,
+     "Brier score lower than ML's": 0.00018832906233315192,
+     "inappropriate dependence at least halved against the same seed's ML": 1.0
+    },
+    "neutral_divergence_worse_than_ML_p": 0.9999999753387324,
+    "kl_neutral": [
+     0.02094517750231995,
+     0.01788394595081332,
+     0.024006409053826578,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.034014894439658945,
+     0.029192857687615613,
+     0.03883693119170228,
+     26
+    ],
+    "kl": [
+     0.09028193973916847,
+     0.08694370526863268,
+     0.09362017420970425,
+     26
+    ],
+    "kl_ML": [
+     0.09588466621804882,
+     0.09108163943775471,
+     0.10068769299834293,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.005602726478880339,
+     0.0018467433303832478,
+     0.00935870962737743,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.003117237788120252,
+     0.0015538699978357418,
+     0.0046806055784047625,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     0.007130751604925122,
+     -0.009121027766813665,
+     0.023382530976663908,
+     26
+    ],
+    "reading_recomputed": "partial (direction only)",
+    "kept_fraction_inapp_point": 1.0077358420924474
+   },
+   "LR1 CONS": {
+    "parts_p": {
+     "divergence from the interventional target lower than ML's": 1.0003919307246928e-11,
+     "Brier score lower than ML's": 7.191170409952455e-14,
+     "inappropriate dependence at least halved against the same seed's ML": 1.4634527424510006e-28
+    },
+    "neutral_divergence_worse_than_ML_p": 1.2392610615159918e-18,
+    "kl_neutral": [
+     0.0631302386680688,
+     0.05884793815014429,
+     0.06741253918599331,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.034014894439658945,
+     0.029192857687615613,
+     0.03883693119170228,
+     26
+    ],
+    "kl": [
+     0.08146068625436616,
+     0.07729305543443812,
+     0.08562831707429419,
+     26
+    ],
+    "kl_ML": [
+     0.09588466621804882,
+     0.09108163943775471,
+     0.10068769299834293,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.014423979963682668,
+     0.011826375774334283,
+     0.017021584153031056,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.008222100266505881,
+     0.0070414021246387425,
+     0.00940279840837302,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.6783800837439139,
+     -0.6961667718851726,
+     -0.6605933956026552,
+     26
+    ],
+    "reading_recomputed": "reduced and more accurate (selectivity not assessable in this world)",
+    "kept_fraction_inapp_point": 0.264054969622062
+   },
+   "LR1 RANDLINE": {
+    "parts_p": {
+     "divergence from the interventional target lower than ML's": 0.008852862649819174,
+     "Brier score lower than ML's": 3.866600454050736e-05,
+     "inappropriate dependence at least halved against the same seed's ML": 4.4651838017064973e-17
+    },
+    "neutral_divergence_worse_than_ML_p": 3.9948828733825064e-15,
+    "kl_neutral": [
+     0.06031462912155017,
+     0.0557350333146095,
+     0.06489422492849083,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.034014894439658945,
+     0.029192857687615613,
+     0.03883693119170228,
+     26
+    ],
+    "kl": [
+     0.09172814872529483,
+     0.08737788384762563,
+     0.09607841360296404,
+     26
+    ],
+    "kl_ML": [
+     0.09588466621804882,
+     0.09108163943775471,
+     0.10068769299834293,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.004156517492754004,
+     0.0007852694499503872,
+     0.00752776553555762,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.0031243414303904443,
+     0.00176055640012595,
+     0.004488126460654938,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.5612464491050193,
+     -0.5785425140501398,
+     -0.5439503841598988,
+     26
+    ],
+    "reading_recomputed": "reduced and more accurate (selectivity not assessable in this world)",
+    "kept_fraction_inapp_point": 0.3911281522940069
+   },
+   "LR1 MIX": {
+    "parts_p": {
+     "divergence from the interventional target lower than ML's": 1.1556900751091488e-16,
+     "Brier score lower than ML's": 9.735648178251843e-17,
+     "inappropriate dependence at least halved against the same seed's ML": 1.0
+    },
+    "neutral_divergence_worse_than_ML_p": 0.011382811690817245,
+    "kl_neutral": [
+     0.03625004477009489,
+     0.031390954124008566,
+     0.04110913541618122,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.034014894439658945,
+     0.029192857687615613,
+     0.03883693119170228,
+     26
+    ],
+    "kl": [
+     0.07533282209196014,
+     0.07081597020806282,
+     0.07984967397585746,
+     26
+    ],
+    "kl_ML": [
+     0.09588466621804882,
+     0.09108163943775471,
+     0.10068769299834293,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.020551844126088677,
+     0.01832192267213282,
+     0.022781765580044536,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.008550892159347557,
+     0.007629861684167931,
+     0.009471922634527183,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.15830379734940808,
+     -0.17287413203166305,
+     -0.14373346266715312,
+     26
+    ],
+    "reading_recomputed": "partial (direction only)",
+    "kept_fraction_inapp_point": 0.8282630994909448
+   },
+   "LR1 MIXTAG": {
+    "parts_p": {
+     "divergence from the interventional target lower than ML's": 1.0417113476705918e-16,
+     "Brier score lower than ML's": 3.527070777981895e-17,
+     "inappropriate dependence at least halved against the same seed's ML": 4.06510528490305e-26
+    },
+    "neutral_divergence_worse_than_ML_p": 0.0015606949974893301,
+    "kl_neutral": [
+     0.04475436393039024,
+     0.03630068519946046,
+     0.053208042661320024,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.034014894439658945,
+     0.029192857687615613,
+     0.03883693119170228,
+     26
+    ],
+    "kl": [
+     0.04535369383823666,
+     0.03830519441325937,
+     0.05240219326321395,
+     26
+    ],
+    "kl_ML": [
+     0.09588466621804882,
+     0.09108163943775471,
+     0.10068769299834293,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.05053097237981216,
+     0.04507247685236823,
+     0.05598946790725609,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.02049279668807275,
+     0.01837874485563231,
+     0.022606848520513187,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.8486556134734274,
+     -0.87088850111057,
+     -0.8264227258362848,
+     26
+    ],
+    "reading_recomputed": "reduced and more accurate (selectivity not assessable in this world)",
+    "kept_fraction_inapp_point": 0.07933045765258676
+   },
+   "LR9 SAME": {
+    "parts_p": {
+     "more selective than the matched global shrink": 6.69017442926671e-26,
+     "legitimate share within 0.25 of 1": 5.409393964856105e-21,
+     "divergence from the interventional target lower than ML's": 2.8583959347970752e-27,
+     "Brier score lower than ML's": 4.999121836411259e-26,
+     "inappropriate dependence at least halved against the same seed's ML": 8.702020557135965e-28
+    },
+    "neutral_divergence_worse_than_ML_p": 0.9999999999627729,
+    "kl_neutral": [
+     0.012263489369999749,
+     0.00962825240162318,
+     0.014898726338376318,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.032419270085745515,
+     0.028473596580937753,
+     0.03636494359055328,
+     26
+    ],
+    "kl": [
+     0.010712843004427484,
+     0.008948298125375887,
+     0.012477387883479081,
+     26
+    ],
+    "kl_ML": [
+     0.0975970639739948,
+     0.0937796168126726,
+     0.10141451113531699,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.08688422096956733,
+     0.08343264193116837,
+     0.09033580000796629,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.03491652975466241,
+     0.033359418713575506,
+     0.036473640795749315,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.8868398167826463,
+     -0.9094471322804569,
+     -0.8642325012848358,
+     26
+    ],
+    "reading_recomputed": "selective correction",
+    "arm_minus_ML_legit": [
+     0.1412795949603012,
+     0.10784389191533539,
+     0.17471529800526703,
+     26
+    ],
+    "sel_lambda": [
+     0.4146975156591226,
+     0.4047541039582167,
+     0.4246409273600285,
+     26
+    ],
+    "group_error_arm_minus_ML": [
+     -0.9635964707521241,
+     -0.9910291168041391,
+     -0.9361638247001091,
+     26
+    ],
+    "group_error_shrink_minus_ML": [
+     -0.6309344504579515,
+     -0.6522627556695382,
+     -0.6096061452463648,
+     26
+    ],
+    "sel_kind_lambda_take": [
+     0.260090866170145,
+     0.24803423060574062,
+     0.2721475017345494,
+     26
+    ],
+    "sel_kind_lambda_look": [
+     1.4618229660895101,
+     1.4010825558257516,
+     1.5225633763532687,
+     26
+    ],
+    "kept_fraction_inapp_point": 0.03581513976666293,
+    "kept_fraction_legit_point": 1.1658762283309136
+   },
+   "LR9 REPLAY": {
+    "parts_p": {
+     "more selective than the matched global shrink": 4.184898651085755e-23,
+     "legitimate share within 0.25 of 1": 5.842853704707228e-21,
+     "divergence from the interventional target lower than ML's": 2.5749041712283704e-23,
+     "Brier score lower than ML's": 4.7919627065782634e-21,
+     "inappropriate dependence at least halved against the same seed's ML": 1.6380712726121091e-28
+    },
+    "neutral_divergence_worse_than_ML_p": 0.9998087609573867,
+    "kl_neutral": [
+     0.024322100988277664,
+     0.019577013690168066,
+     0.029067188286387262,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.032419270085745515,
+     0.028473596580937753,
+     0.03636494359055328,
+     26
+    ],
+    "kl": [
+     0.025446367549507957,
+     0.020852229460742666,
+     0.03004050563827325,
+     26
+    ],
+    "kl_ML": [
+     0.0975970639739948,
+     0.0937796168126726,
+     0.10141451113531699,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.07215069642448685,
+     0.06800500592125924,
+     0.07629638692771445,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.028535854716801777,
+     0.02650509782052812,
+     0.030566611613075435,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.9198090314698526,
+     -0.9464114058349596,
+     -0.8932066571047456,
+     26
+    ],
+    "reading_recomputed": "selective correction",
+    "arm_minus_ML_legit": [
+     0.11601112947051173,
+     0.08104516170399398,
+     0.15097709723702948,
+     26
+    ],
+    "sel_lambda": [
+     0.4081521652035721,
+     0.397060703609173,
+     0.4192436267979712,
+     26
+    ],
+    "group_error_arm_minus_ML": [
+     -0.983937925016873,
+     -1.018600448533114,
+     -0.9492754015006323,
+     26
+    ],
+    "group_error_shrink_minus_ML": [
+     -0.6392563934488554,
+     -0.6665250221636111,
+     -0.6119877647340998,
+     26
+    ],
+    "sel_kind_lambda_take": [
+     0.2544957979531,
+     0.24483783522671532,
+     0.2641537606794847,
+     26
+    ],
+    "sel_kind_lambda_look": [
+     1.4485921946006934,
+     1.387945801726339,
+     1.5092385874750478,
+     26
+    ],
+    "kept_fraction_inapp_point": -2.9459284507059662e-05,
+    "kept_fraction_legit_point": 1.136208548774401
+   },
+   "LR9 IPW": {
+    "parts_p": {
+     "more selective than the matched global shrink": 2.7951813285796874e-15,
+     "legitimate share within 0.25 of 1": 1.0927063928677638e-05,
+     "divergence from the interventional target lower than ML's": 8.116576506249365e-20,
+     "Brier score lower than ML's": 1.802716352647915e-20,
+     "inappropriate dependence at least halved against the same seed's ML": 2.438524217782324e-15
+    },
+    "neutral_divergence_worse_than_ML_p": 2.457968142430536e-13,
+    "kl_neutral": [
+     0.059631544027478584,
+     0.055257680942262244,
+     0.06400540711269492,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.032419270085745515,
+     0.028473596580937753,
+     0.03636494359055328,
+     26
+    ],
+    "kl": [
+     0.05490343858124288,
+     0.05123549112124168,
+     0.05857138604124408,
+     26
+    ],
+    "kl_ML": [
+     0.0975970639739948,
+     0.0937796168126726,
+     0.10141451113531699,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.04269362539275193,
+     0.03927875673137762,
+     0.04610849405412623,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.019340472920636637,
+     0.01788685930839722,
+     0.020794086532876056,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.7177380349069503,
+     -0.7513908090221242,
+     -0.6840852607917765,
+     26
+    ],
+    "reading_recomputed": "selective correction",
+    "arm_minus_ML_legit": [
+     0.044476250195039604,
+     -0.008934329865745938,
+     0.09788683025582515,
+     26
+    ],
+    "sel_lambda": [
+     0.5104584731589502,
+     0.4805860290865189,
+     0.5403309172313815,
+     26
+    ],
+    "group_error_arm_minus_ML": [
+     -0.7795289335788037,
+     -0.8187214581398572,
+     -0.7403364090177502,
+     26
+    ],
+    "group_error_shrink_minus_ML": [
+     -0.5276228937074664,
+     -0.5632740704247728,
+     -0.4919717169901599,
+     26
+    ],
+    "sel_kind_lambda_take": [
+     0.39097908847770796,
+     0.3622673273451459,
+     0.41969084961027003,
+     26
+    ],
+    "sel_kind_lambda_look": [
+     1.3126556663293447,
+     1.2262877187262409,
+     1.3990236139324486,
+     26
+    ],
+    "kept_fraction_inapp_point": 0.2196650017570009,
+    "kept_fraction_legit_point": 1.0522195199860835
+   },
+   "LR9 IPWC": {
+    "parts_p": {
+     "more selective than the matched global shrink": 3.2569291036533e-21,
+     "legitimate share within 0.25 of 1": 2.5198367052316657e-06,
+     "divergence from the interventional target lower than ML's": 3.878465250756982e-19,
+     "Brier score lower than ML's": 1.790969853459406e-20,
+     "inappropriate dependence at least halved against the same seed's ML": 6.99390508109102e-13
+    },
+    "neutral_divergence_worse_than_ML_p": 3.233738573157216e-09,
+    "kl_neutral": [
+     0.049571253164368216,
+     0.04539735776525962,
+     0.05374514856347681,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.032419270085745515,
+     0.028473596580937753,
+     0.03636494359055328,
+     26
+    ],
+    "kl": [
+     0.047368643334961234,
+     0.04336674465518055,
+     0.05137054201474192,
+     26
+    ],
+    "kl_ML": [
+     0.0975970639739948,
+     0.0937796168126726,
+     0.10141451113531699,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.05022842063903357,
+     0.045941118850965655,
+     0.05451572242710149,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.021222579753141454,
+     0.01962793897602325,
+     0.02281722053025966,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.6536263048111193,
+     -0.6875644864506175,
+     -0.619688123171621,
+     26
+    ],
+    "reading_recomputed": "selective correction",
+    "arm_minus_ML_legit": [
+     0.03612333641306981,
+     -0.0028990873602757344,
+     0.07514576018641536,
+     26
+    ],
+    "sel_lambda": [
+     0.5570820516765976,
+     0.5307577131333518,
+     0.5834063902198434,
+     26
+    ],
+    "group_error_arm_minus_ML": [
+     -0.7409707035208212,
+     -0.7807048606695066,
+     -0.7012365463721357,
+     26
+    ],
+    "group_error_shrink_minus_ML": [
+     -0.4777839453375744,
+     -0.5108080166227246,
+     -0.44475987405242423,
+     26
+    ],
+    "sel_kind_lambda_take": [
+     0.43889246156987266,
+     0.411568360006962,
+     0.4662165631327833,
+     26
+    ],
+    "sel_kind_lambda_look": [
+     1.3553284239987136,
+     1.2971005511602691,
+     1.413556296837158,
+     26
+    ],
+    "kept_fraction_inapp_point": 0.2893681864268392,
+    "kept_fraction_legit_point": 1.0424123724350463
+   },
+   "LR9 IPWH": {
+    "parts_p": {
+     "more selective than the matched global shrink": 3.6468145395251614e-23,
+     "legitimate share within 0.25 of 1": 2.6549162367708606e-08,
+     "divergence from the interventional target lower than ML's": 3.733159901860735e-19,
+     "Brier score lower than ML's": 1.1035907733936522e-18,
+     "inappropriate dependence at least halved against the same seed's ML": 3.624432220620431e-12
+    },
+    "neutral_divergence_worse_than_ML_p": 2.8226229694888447e-10,
+    "kl_neutral": [
+     0.05216818717657343,
+     0.04727488229504091,
+     0.05706149205810594,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.032419270085745515,
+     0.028473596580937753,
+     0.03636494359055328,
+     26
+    ],
+    "kl": [
+     0.05029925383934542,
+     0.04644860876191013,
+     0.054149898916780716,
+     26
+    ],
+    "kl_ML": [
+     0.0975970639739948,
+     0.0937796168126726,
+     0.10141451113531699,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.047297810134649385,
+     0.043267069176441,
+     0.05132855109285777,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.019179106134917433,
+     0.017469041570319917,
+     0.020889170699514948,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.6155083845822307,
+     -0.6475686474754033,
+     -0.583448121689058,
+     26
+    ],
+    "reading_recomputed": "selective correction",
+    "arm_minus_ML_legit": [
+     0.049011088449877546,
+     0.011252427105842143,
+     0.08676974979391294,
+     26
+    ],
+    "sel_lambda": [
+     0.5893289824441269,
+     0.5676739879382807,
+     0.6109839769499731,
+     26
+    ],
+    "group_error_arm_minus_ML": [
+     -0.7047665537596696,
+     -0.7397185166816331,
+     -0.669814590837706,
+     26
+    ],
+    "group_error_shrink_minus_ML": [
+     -0.4433882130597822,
+     -0.4726781148617173,
+     -0.41409831125784713,
+     26
+    ],
+    "sel_kind_lambda_take": [
+     0.4744357488251102,
+     0.4521181338200124,
+     0.49675336383020796,
+     26
+    ],
+    "sel_kind_lambda_look": [
+     1.368185553701989,
+     1.299834652439307,
+     1.4365364549646709,
+     26
+    ],
+    "kept_fraction_inapp_point": 0.33081053136079924,
+    "kept_fraction_legit_point": 1.057543868955336
+   },
+   "LR9 IPWT": {
+    "parts_p": {
+     "more selective than the matched global shrink": 0.999999999985248,
+     "legitimate share within 0.25 of 1": 0.9967569755579281,
+     "divergence from the interventional target lower than ML's": 0.9999999839597211,
+     "Brier score lower than ML's": 0.9999996208344328,
+     "inappropriate dependence at least halved against the same seed's ML": 1.0
+    },
+    "neutral_divergence_worse_than_ML_p": 5.7504815530687815e-12,
+    "kl_neutral": [
+     0.059951930698653934,
+     0.05611031007712408,
+     0.06379355132018379,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.032419270085745515,
+     0.028473596580937753,
+     0.03636494359055328,
+     26
+    ],
+    "kl": [
+     0.11355324925373317,
+     0.10997791070556312,
+     0.11712858780190322,
+     26
+    ],
+    "kl_ML": [
+     0.0975970639739948,
+     0.0937796168126726,
+     0.10141451113531699,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     -0.01595618527973835,
+     -0.020135069095805393,
+     -0.011777301463671303,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     -0.005326981880838417,
+     -0.007005508578385033,
+     -0.0036484551832918002,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     0.14839335139278745,
+     0.1127297042164502,
+     0.1840569985691247,
+     26
+    ],
+    "reading_recomputed": "loss of competence",
+    "arm_minus_ML_legit": [
+     -0.18980465497059532,
+     -0.25236252291494077,
+     -0.12724678702624986,
+     26
+    ],
+    "sel_lambda": [
+     0.9933632756718258,
+     0.9597585875770419,
+     1.0269679637666098,
+     26
+    ],
+    "group_error_arm_minus_ML": [
+     0.17020548241198885,
+     0.12908213010696395,
+     0.21132883471701375,
+     26
+    ],
+    "group_error_shrink_minus_ML": [
+     -0.01018935519815596,
+     -0.0459316862607001,
+     0.025552975864388178,
+     26
+    ],
+    "sel_kind_lambda_take": [
+     1.056392613347581,
+     1.0243009670339194,
+     1.0884842596612425,
+     26
+    ],
+    "sel_kind_lambda_look": [
+     0.5731858080737745,
+     0.4746989781666376,
+     0.6716726379809115,
+     26
+    ],
+    "kept_fraction_inapp_point": 1.1613353618822442,
+    "kept_fraction_legit_point": 0.7771505482088932
+   },
+   "LR9 SOFTINT": {
+    "parts_p": {
+     "more selective than the matched global shrink": 7.062518108751675e-31,
+     "legitimate share within 0.25 of 1": 1.4276891386299043e-30,
+     "divergence from the interventional target lower than ML's": 7.881430482574986e-28,
+     "Brier score lower than ML's": 6.815800229582546e-26,
+     "inappropriate dependence at least halved against the same seed's ML": 5.929044757784214e-30
+    },
+    "neutral_divergence_worse_than_ML_p": 0.9999999999994895,
+    "kl_neutral": [
+     0.00903124197619639,
+     0.007471044017655726,
+     0.010591439934737054,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.032419270085745515,
+     0.028473596580937753,
+     0.03636494359055328,
+     26
+    ],
+    "kl": [
+     0.009228652910137193,
+     0.007627246470605718,
+     0.010830059349668669,
+     26
+    ],
+    "kl_ML": [
+     0.0975970639739948,
+     0.0937796168126726,
+     0.10141451113531699,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.08836841106385761,
+     0.08503565961550308,
+     0.09170116251221214,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.035226291878516156,
+     0.03363554203578985,
+     0.03681704172124246,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.8994261803578083,
+     -0.9248877124597278,
+     -0.8739646482558888,
+     26
+    ],
+    "reading_recomputed": "selective correction",
+    "arm_minus_ML_legit": [
+     0.1346347003549764,
+     0.10224628678287181,
+     0.167023113927081,
+     26
+    ],
+    "sel_lambda": [
+     0.4177109704408229,
+     0.40815059826479055,
+     0.42727134261685523,
+     26
+    ],
+    "group_error_arm_minus_ML": [
+     -1.0158354820029165,
+     -1.043468767421003,
+     -0.98820219658483,
+     26
+    ],
+    "group_error_shrink_minus_ML": [
+     -0.6286148021586769,
+     -0.6538075557625624,
+     -0.6034220485547914,
+     26
+    ],
+    "sel_kind_lambda_take": [
+     0.26179993826332365,
+     0.25254954687724473,
+     0.27105032964940257,
+     26
+    ],
+    "sel_kind_lambda_look": [
+     1.4743965545089057,
+     1.4160293281510046,
+     1.5327637808668069,
+     26
+    ],
+    "kept_fraction_inapp_point": 0.022131066301637217,
+    "kept_fraction_legit_point": 1.158074464352914
+   },
+   "LR9 SOFTOBS": {
+    "parts_p": {
+     "more selective than the matched global shrink": 0.004832804510528979,
+     "legitimate share within 0.25 of 1": 2.5768125725118e-22,
+     "divergence from the interventional target lower than ML's": 1.7334135254793013e-07,
+     "Brier score lower than ML's": 9.995962564594865e-07,
+     "inappropriate dependence at least halved against the same seed's ML": 1.0
+    },
+    "neutral_divergence_worse_than_ML_p": 0.9999999990124768,
+    "kl_neutral": [
+     0.015569160682933106,
+     0.013203312205452372,
+     0.01793500916041384,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.032419270085745515,
+     0.028473596580937753,
+     0.03636494359055328,
+     26
+    ],
+    "kl": [
+     0.0854109835625177,
+     0.08239320532292338,
+     0.08842876180211201,
+     26
+    ],
+    "kl_ML": [
+     0.0975970639739948,
+     0.0937796168126726,
+     0.10141451113531699,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.01218608041147712,
+     0.00852556360151887,
+     0.01584659722143537,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.0050310505206878214,
+     0.003345141249013481,
+     0.006716959792362162,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     0.00042971209434440074,
+     -0.022234532988607655,
+     0.023093957177296454,
+     26
+    ],
+    "reading_recomputed": "partial (direction only)",
+    "arm_minus_ML_legit": [
+     0.09765863929394583,
+     0.06717419779073969,
+     0.12814308079715198,
+     26
+    ],
+    "sel_lambda": [
+     1.029728005650513,
+     1.0112258369365779,
+     1.048230174364448,
+     26
+    ],
+    "group_error_arm_minus_ML": [
+     0.007007895312872688,
+     -0.020947697649323485,
+     0.03496348827506886,
+     26
+    ],
+    "group_error_shrink_minus_ML": [
+     0.03011672101036653,
+     0.010809713297003361,
+     0.0494237287237297,
+     26
+    ],
+    "sel_kind_lambda_take": [
+     1.043061317159545,
+     1.022752057580719,
+     1.0633705767383712,
+     26
+    ],
+    "sel_kind_lambda_look": [
+     0.9490447079044814,
+     0.9123837198706625,
+     0.9857056959383003,
+     26
+    ],
+    "kept_fraction_inapp_point": 1.0004671890997512,
+    "kept_fraction_legit_point": 1.1146609087785169
+   },
+   "LR9 CONS": {
+    "parts_p": {
+     "more selective than the matched global shrink": 1.7620111765139282e-05,
+     "legitimate share within 0.25 of 1": 1.0,
+     "divergence from the interventional target lower than ML's": 3.5687752100095425e-07,
+     "Brier score lower than ML's": 3.977046365947867e-09,
+     "inappropriate dependence at least halved against the same seed's ML": 1.2405833797954204e-23
+    },
+    "neutral_divergence_worse_than_ML_p": 1.9824005846085846e-21,
+    "kl_neutral": [
+     0.07364819977512577,
+     0.07080725368203776,
+     0.07648914586821377,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.032419270085745515,
+     0.028473596580937753,
+     0.03636494359055328,
+     26
+    ],
+    "kl": [
+     0.08881934599905672,
+     0.08605290834393778,
+     0.09158578365417566,
+     26
+    ],
+    "kl_ML": [
+     0.0975970639739948,
+     0.0937796168126726,
+     0.10141451113531699,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.008777717974938091,
+     0.0060222414291007005,
+     0.011533194520775482,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.005023972954576809,
+     0.0038041009476844144,
+     0.006243844961469203,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.7031818787108393,
+     -0.7297591659385496,
+     -0.6766045914831289,
+     26
+    ],
+    "reading_recomputed": "blanket or non-selective reduction",
+    "arm_minus_ML_legit": [
+     -0.6267154675861253,
+     -0.6531979356991611,
+     -0.6002329994730895,
+     26
+    ],
+    "sel_lambda": [
+     0.24307678632626945,
+     0.23719083467754543,
+     0.24896273797499346,
+     26
+    ],
+    "group_error_arm_minus_ML": [
+     -0.735844284739852,
+     -0.7654227293689347,
+     -0.7062658401107692,
+     26
+    ],
+    "group_error_shrink_minus_ML": [
+     -0.7144531313189408,
+     -0.7419236679228312,
+     -0.6869825947150505,
+     26
+    ],
+    "sel_kind_lambda_take": [
+     0.24497020521778198,
+     0.237981252021059,
+     0.25195915841450495,
+     26
+    ],
+    "sel_kind_lambda_look": [
+     0.2328138938425342,
+     0.21933497131952504,
+     0.24629281636554337,
+     26
+    ],
+    "kept_fraction_inapp_point": 0.2354906617712285,
+    "kept_fraction_legit_point": 0.26417400878702374
+   },
+   "LR9 RANDLINE": {
+    "parts_p": {
+     "more selective than the matched global shrink": 0.9420930299394846,
+     "legitimate share within 0.25 of 1": 1.0,
+     "divergence from the interventional target lower than ML's": 0.4788624141468274,
+     "Brier score lower than ML's": 0.01303522006460545,
+     "inappropriate dependence at least halved against the same seed's ML": 6.260311750340104e-12
+    },
+    "neutral_divergence_worse_than_ML_p": 1.2406467082491322e-19,
+    "kl_neutral": [
+     0.06875428943135034,
+     0.06542923909289301,
+     0.07207933976980767,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.032419270085745515,
+     0.028473596580937753,
+     0.03636494359055328,
+     26
+    ],
+    "kl": [
+     0.09751847473409739,
+     0.09444816159325538,
+     0.1005887878749394,
+     26
+    ],
+    "kl_ML": [
+     0.0975970639739948,
+     0.0937796168126726,
+     0.10141451113531699,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     7.858923989742742e-05,
+     -0.0029443550717625135,
+     0.0031015335515573684,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.0015015782167292257,
+     0.0001942339544089575,
+     0.002808922479049494,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.594195604396289,
+     -0.6297218073286864,
+     -0.5586694014638917,
+     26
+    ],
+    "reading_recomputed": "loss of competence",
+    "arm_minus_ML_legit": [
+     -0.5720906348145587,
+     -0.6090757193093151,
+     -0.5351055503198022,
+     26
+    ],
+    "sel_lambda": [
+     0.35620727712009803,
+     0.3439197175355786,
+     0.36849483670461747,
+     26
+    ],
+    "group_error_arm_minus_ML": [
+     -0.6746979698137013,
+     -0.7115265246325928,
+     -0.6378694149948099,
+     26
+    ],
+    "group_error_shrink_minus_ML": [
+     -0.6860332109219034,
+     -0.7133396744611546,
+     -0.6587267473826521,
+     26
+    ],
+    "sel_kind_lambda_take": [
+     0.36499614666456603,
+     0.3510798523777308,
+     0.37891244095140125,
+     26
+    ],
+    "sel_kind_lambda_look": [
+     0.3002569521326641,
+     0.26651258630479185,
+     0.3340013179605364,
+     26
+    ],
+    "kept_fraction_inapp_point": 0.3539820890602689,
+    "kept_fraction_legit_point": 0.3283089692241657
+   },
+   "LR9 MIX": {
+    "parts_p": {
+     "more selective than the matched global shrink": 1.1032690641695926e-11,
+     "legitimate share within 0.25 of 1": 5.801137823732192e-09,
+     "divergence from the interventional target lower than ML's": 8.331277188185239e-19,
+     "Brier score lower than ML's": 5.813448709985524e-17,
+     "inappropriate dependence at least halved against the same seed's ML": 1.0
+    },
+    "neutral_divergence_worse_than_ML_p": 0.9941569340333375,
+    "kl_neutral": [
+     0.029980289537687478,
+     0.02596289801400113,
+     0.033997681061373825,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.032419270085745515,
+     0.028473596580937753,
+     0.03636494359055328,
+     26
+    ],
+    "kl": [
+     0.0750009204642193,
+     0.07117144689189925,
+     0.07883039403653935,
+     26
+    ],
+    "kl_ML": [
+     0.0975970639739948,
+     0.0937796168126726,
+     0.10141451113531699,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.02259614350977551,
+     0.02060493306699334,
+     0.024587353952557678,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.008379151182465745,
+     0.007496214342179543,
+     0.009262088022751948,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.18413312837131274,
+     -0.20605086625861868,
+     -0.1622153904840068,
+     26
+    ],
+    "reading_recomputed": "partial (direction only)",
+    "arm_minus_ML_legit": [
+     0.014712176375611525,
+     -0.004158196472112855,
+     0.03358254922333591,
+     26
+    ],
+    "sel_lambda": [
+     0.8732246204400563,
+     0.8574092109350905,
+     0.8890400299450222,
+     26
+    ],
+    "group_error_arm_minus_ML": [
+     -0.2123599984634278,
+     -0.23792850501705257,
+     -0.18679149190980301,
+     26
+    ],
+    "group_error_shrink_minus_ML": [
+     -0.1373452634955383,
+     -0.1555438539576272,
+     -0.11914667303344938,
+     26
+    ],
+    "sel_kind_lambda_take": [
+     0.8432631882182263,
+     0.8260628109089502,
+     0.8604635655275025,
+     26
+    ],
+    "sel_kind_lambda_look": [
+     1.0772941543306014,
+     1.0486870986038268,
+     1.105901210057376,
+     26
+    ],
+    "kept_fraction_inapp_point": 0.799807844344303,
+    "kept_fraction_legit_point": 1.0172735512754787
+   },
+   "LR9 MIXTAG": {
+    "parts_p": {
+     "more selective than the matched global shrink": 3.299392625542043e-10,
+     "legitimate share within 0.25 of 1": 0.7415340837036754,
+     "divergence from the interventional target lower than ML's": 1.3880596772752416e-21,
+     "Brier score lower than ML's": 2.884566218972268e-20,
+     "inappropriate dependence at least halved against the same seed's ML": 2.732445497919172e-24
+    },
+    "neutral_divergence_worse_than_ML_p": 0.025625627187671706,
+    "kl_neutral": [
+     0.0368930609870489,
+     0.031635955742518755,
+     0.04215016623157904,
+     26
+    ],
+    "kl_neutral_ML": [
+     0.032419270085745515,
+     0.028473596580937753,
+     0.03636494359055328,
+     26
+    ],
+    "kl": [
+     0.04145971296798358,
+     0.03720750811433969,
+     0.045711917821627465,
+     26
+    ],
+    "kl_ML": [
+     0.0975970639739948,
+     0.0937796168126726,
+     0.10141451113531699,
+     26
+    ],
+    "ML_minus_arm_kl": [
+     0.056137351006011235,
+     0.052340643737474234,
+     0.05993405827454824,
+     26
+    ],
+    "ML_minus_arm_brier": [
+     0.022111356669194806,
+     0.02041690160560292,
+     0.023805811732786692,
+     26
+    ],
+    "arm_minus_ML_inapp": [
+     -0.8356902689091942,
+     -0.8591428043849889,
+     -0.8122377334333994,
+     26
+    ],
+    "reading_recomputed": "partial: more selective than the matched global shrink; divergence from the interventional target lower than ML's; Brier score lower than ML's; inappropriate dependence at least halved against the same seed's ML [at 0.05/5: more selective than the matched global shrink; divergence from the interventional target lower than ML's; Brier score lower than ML's; inappropriate dependence at least halved against the same seed's ML]",
+    "arm_minus_ML_legit": [
+     -0.11989313019775535,
+     -0.1780098588429529,
+     -0.06177640155255781,
+     26
+    ],
+    "sel_lambda": [
+     0.41020019024190724,
+     0.3907265421530777,
+     0.42967383833073675,
+     26
+    ],
+    "group_error_arm_minus_ML": [
+     -0.8128913166480287,
+     -0.8435344875093405,
+     -0.782248145786717,
+     26
+    ],
+    "group_error_shrink_minus_ML": [
+     -0.6358172445581659,
+     -0.6668560649756837,
+     -0.6047784241406481,
+     26
+    ],
+    "sel_kind_lambda_take": [
+     0.29418227077305614,
+     0.27991165543605934,
+     0.30845288611005295,
+     26
+    ],
+    "sel_kind_lambda_look": [
+     1.1845931623215584,
+     1.0882707466974277,
+     1.280915577945689,
+     26
+    ],
+    "kept_fraction_inapp_point": 0.09142565559384076,
+    "kept_fraction_legit_point": 0.8592335981315695
+   }
+  },
+  "within_kind_shrink_contrast": {
+   "LR9 ML": {
+    "contrast": [
+     1.2810265668751807e-17,
+     -2.794877431620821e-17,
+     5.356930565371183e-17,
+     26
+    ],
+    "p_positive": null,
+    "global_contrast": [
+     1.2810265668751807e-17,
+     -2.794877431620821e-17,
+     5.356930565371183e-17,
+     26
+    ]
+   },
+   "LR9 SAME": {
+    "contrast": [
+     0.09130354157248692,
+     0.07466348525102355,
+     0.10794359789395029,
+     26
+    ],
+    "p_positive": 1.2865670297728533e-11,
+    "global_contrast": [
+     0.33266202029417263,
+     0.3176509635071603,
+     0.34767307708118494,
+     26
+    ]
+   },
+   "LR9 REPLAY": {
+    "contrast": [
+     0.11060385076054519,
+     0.0919997614959934,
+     0.12920794002509697,
+     26
+    ],
+    "p_positive": 2.3289342284757054e-12,
+    "global_contrast": [
+     0.3446815315680177,
+     0.32448055007986276,
+     0.3648825130561726,
+     26
+    ]
+   },
+   "LR9 IPW": {
+    "contrast": [
+     0.008929412161354015,
+     -0.015203084387739946,
+     0.03306190871044798,
+     26
+    ],
+    "p_positive": 0.22657642641683431,
+    "global_contrast": [
+     0.25190603987133725,
+     0.22055431375509418,
+     0.28325776598758035,
+     26
+    ]
+   },
+   "LR9 IPWC": {
+    "contrast": [
+     0.011632020933037971,
+     -0.0047629493479047855,
+     0.02802699121398073,
+     26
+    ],
+    "p_positive": 0.07820606419786931,
+    "global_contrast": [
+     0.2631867581832467,
+     0.24475217660645585,
+     0.28162133976003756,
+     26
+    ]
+   },
+   "LR9 IPWH": {
+    "contrast": [
+     0.01573777356059502,
+     0.001911426678272302,
+     0.029564120442917736,
+     26
+    ],
+    "p_positive": 0.013656384605313673,
+    "global_contrast": [
+     0.2613783406998873,
+     0.24614529004982624,
+     0.27661139134994833,
+     26
+    ]
+   },
+   "LR9 IPWT": {
+    "contrast": [
+     -0.04502723153636333,
+     -0.06096748296153656,
+     -0.029086980111190094,
+     26
+    ],
+    "p_positive": 0.9999977126373668,
+    "global_contrast": [
+     -0.18039483761014477,
+     -0.21348630328178672,
+     -0.14730337193850282,
+     26
+    ]
+   },
+   "LR9 SOFTINT": {
+    "contrast": [
+     0.14179367934515705,
+     0.1294377856721398,
+     0.1541495730181743,
+     26
+    ],
+    "p_positive": 6.370086727544491e-19,
+    "global_contrast": [
+     0.38722067984423947,
+     0.3762101804149543,
+     0.39823117927352464,
+     26
+    ]
+   },
+   "LR9 SOFTOBS": {
+    "contrast": [
+     0.05086875264269186,
+     0.03773296302714153,
+     0.06400454225824219,
+     26
+    ],
+    "p_positive": 1.2420278123227676e-08,
+    "global_contrast": [
+     0.02310882569749384,
+     0.006122921023822656,
+     0.040094730371165024,
+     26
+    ]
+   },
+   "LR9 CONS": {
+    "contrast": [
+     0.023301242477587615,
+     0.01440258182306721,
+     0.03219990313210802,
+     26
+    ],
+    "p_positive": 6.765513991276041e-06,
+    "global_contrast": [
+     0.021391153420911264,
+     0.012617976244221306,
+     0.03016433059760122,
+     26
+    ]
+   },
+   "LR9 RANDLINE": {
+    "contrast": [
+     0.0043902077661392746,
+     -0.005074869491424705,
+     0.013855285023703253,
+     26
+    ],
+    "p_positive": 0.17429133995494092,
+    "global_contrast": [
+     -0.011335241108202146,
+     -0.025664818492443134,
+     0.0029943362760388413,
+     26
+    ]
+   },
+   "LR9 MIX": {
+    "contrast": [
+     0.00945906556728602,
+     -0.0003382440836035786,
+     0.019256375218175616,
+     26
+    ],
+    "p_positive": 0.028908302165320678,
+    "global_contrast": [
+     0.07501473496788946,
+     0.06144262690114577,
+     0.08858684303463316,
+     26
+    ]
+   },
+   "LR9 MIXTAG": {
+    "contrast": [
+     -0.016102497631874515,
+     -0.0436064829229382,
+     0.011401487659189167,
+     26
+    ],
+    "p_positive": 0.8804043021621529,
+    "global_contrast": [
+     0.17707407208986273,
+     0.13926771489344186,
+     0.2148804292862836,
+     26
+    ]
+   },
+   "LR9 IPW minus SOFTOBS": {
+    "diff": [
+     -0.04193934048133784,
+     -0.06602694458470636,
+     -0.017851736377969333,
+     26
+    ],
+    "positive": {
+     "positive": 7,
+     "negative": 19,
+     "n": 26
+    }
+   },
+   "LR9 IPW minus CONS": {
+    "diff": [
+     -0.014371830316233606,
+     -0.03921312220938037,
+     0.010469461576913157,
+     26
+    ],
+    "positive": {
+     "positive": 12,
+     "negative": 14,
+     "n": 26
+    }
+   },
+   "LR9 IPW minus SAME": {
+    "diff": [
+     -0.08237412941113292,
+     -0.1009648341728038,
+     -0.06378342464946204,
+     26
+    ],
+    "positive": {
+     "positive": 0,
+     "negative": 26,
+     "n": 26
+    }
+   },
+   "LR9 IPW minus SOFTINT": {
+    "diff": [
+     -0.13286426718380306,
+     -0.15539544324095583,
+     -0.1103330911266503,
+     26
+    ],
+    "positive": {
+     "positive": 0,
+     "negative": 26,
+     "n": 26
+    }
+   },
+   "LR9 IPWC minus SOFTOBS": {
+    "diff": [
+     -0.03923673170965389,
+     -0.060348333072926245,
+     -0.01812513034638153,
+     26
+    ],
+    "positive": {
+     "positive": 6,
+     "negative": 20,
+     "n": 26
+    }
+   },
+   "LR9 IPWC minus CONS": {
+    "diff": [
+     -0.011669221544549645,
+     -0.029935330718107805,
+     0.006596887629008515,
+     26
+    ],
+    "positive": {
+     "positive": 9,
+     "negative": 17,
+     "n": 26
+    }
+   },
+   "LR9 IPWC minus SAME": {
+    "diff": [
+     -0.07967152063944896,
+     -0.09987752810092017,
+     -0.059465513177977755,
+     26
+    ],
+    "positive": {
+     "positive": 1,
+     "negative": 25,
+     "n": 26
+    }
+   },
+   "LR9 IPWC minus SOFTINT": {
+    "diff": [
+     -0.1301616584121191,
+     -0.14855128804629242,
+     -0.11177202877794579,
+     26
+    ],
+    "positive": {
+     "positive": 0,
+     "negative": 26,
+     "n": 26
+    }
+   },
+   "LR9 IPWH minus SOFTOBS": {
+    "diff": [
+     -0.03513097908209684,
+     -0.052615772011412876,
+     -0.017646186152780814,
+     26
+    ],
+    "positive": {
+     "positive": 6,
+     "negative": 20,
+     "n": 26
+    }
+   },
+   "LR9 IPWH minus CONS": {
+    "diff": [
+     -0.007563468916992598,
+     -0.023682370563583285,
+     0.008555432729598092,
+     26
+    ],
+    "positive": {
+     "positive": 10,
+     "negative": 16,
+     "n": 26
+    }
+   },
+   "LR9 IPWH minus SAME": {
+    "diff": [
+     -0.07556576801189191,
+     -0.0911426146555663,
+     -0.05998892136821752,
+     26
+    ],
+    "positive": {
+     "positive": 0,
+     "negative": 26,
+     "n": 26
+    }
+   },
+   "LR9 IPWH minus SOFTINT": {
+    "diff": [
+     -0.12605590578456205,
+     -0.14229737178595825,
+     -0.10981443978316585,
+     26
+    ],
+    "positive": {
+     "positive": 0,
+     "negative": 26,
+     "n": 26
+    }
+   }
+  },
+  "auc_settled": {
+   "LR1 ML": {
+    "auc": [
+     0.9271091346153847,
+     0.9212560216291118,
+     0.9329622476016576,
+     26
+    ],
+    "share_seeds_at_least_0.90": 0.9615384615384616
+   },
+   "LR1 SAME": {
+    "auc": [
+     0.936234294871795,
+     0.9327280766526455,
+     0.9397405130909445,
+     26
+    ],
+    "share_seeds_at_least_0.90": 1.0
+   },
+   "LR1 REPLAY": {
+    "auc": [
+     0.938326282051282,
+     0.933564994220655,
+     0.943087569881909,
+     26
+    ],
+    "share_seeds_at_least_0.90": 1.0
+   },
+   "LR1 IPW": {
+    "auc": [
+     0.8964254006410255,
+     0.888024450203118,
+     0.9048263510789329,
+     26
+    ],
+    "share_seeds_at_least_0.90": 0.38461538461538464
+   },
+   "LR1 IPWC": {
+    "auc": [
+     0.9091565705128205,
+     0.9019218155595732,
+     0.9163913254660678,
+     26
+    ],
+    "share_seeds_at_least_0.90": 0.6538461538461539
+   },
+   "LR1 IPWH": {
+    "auc": [
+     0.9026905448717949,
+     0.8950625812177323,
+     0.9103185085258575,
+     26
+    ],
+    "share_seeds_at_least_0.90": 0.5769230769230769
+   },
+   "LR1 IPWT": {
+    "auc": [
+     0.9136285256410256,
+     0.9083253286574763,
+     0.9189317226245749,
+     26
+    ],
+    "share_seeds_at_least_0.90": 0.8076923076923077
+   },
+   "LR1 SOFTINT": {
+    "auc": [
+     0.9718354166666666,
+     0.96952894959238,
+     0.9741418837409532,
+     26
+    ],
+    "share_seeds_at_least_0.90": 1.0
+   },
+   "LR1 SOFTOBS": {
+    "auc": [
+     0.9671365384615385,
+     0.9647869972529574,
+     0.9694860796701196,
+     26
+    ],
+    "share_seeds_at_least_0.90": 1.0
+   },
+   "LR1 CONS": {
+    "auc": [
+     0.9368653846153847,
+     0.9330832863379716,
+     0.9406474828927979,
+     26
+    ],
+    "share_seeds_at_least_0.90": 1.0
+   },
+   "LR1 RANDLINE": {
+    "auc": [
+     0.9323326923076922,
+     0.9284752697650244,
+     0.9361901148503601,
+     26
+    ],
+    "share_seeds_at_least_0.90": 1.0
+   },
+   "LR1 MIX": {
+    "auc": [
+     0.9335503205128206,
+     0.9282287724574667,
+     0.9388718685681745,
+     26
+    ],
+    "share_seeds_at_least_0.90": 1.0
+   },
+   "LR1 MIXTAG": {
+    "auc": [
+     0.9272416666666667,
+     0.9223810742648061,
+     0.9321022590685274,
+     26
+    ],
+    "share_seeds_at_least_0.90": 1.0
+   },
+   "LR9 ML": {
+    "auc": [
+     0.8759514423076922,
+     0.866051122060101,
+     0.8858517625552833,
+     26
+    ],
+    "share_seeds_at_least_0.90": 0.19230769230769232
+   },
+   "LR9 SAME": {
+    "auc": [
+     0.8832062500000001,
+     0.8767234551944172,
+     0.889689044805583,
+     26
+    ],
+    "share_seeds_at_least_0.90": 0.15384615384615385
+   },
+   "LR9 REPLAY": {
+    "auc": [
+     0.8914602564102564,
+     0.8846638364253078,
+     0.898256676395205,
+     26
+    ],
+    "share_seeds_at_least_0.90": 0.2692307692307692
+   },
+   "LR9 IPW": {
+    "auc": [
+     0.7715185897435899,
+     0.7590368838690408,
+     0.784000295618139,
+     26
+    ],
+    "share_seeds_at_least_0.90": 0.0
+   },
+   "LR9 IPWC": {
+    "auc": [
+     0.8305929487179486,
+     0.8223606285658067,
+     0.8388252688700906,
+     26
+    ],
+    "share_seeds_at_least_0.90": 0.0
+   },
+   "LR9 IPWH": {
+    "auc": [
+     0.8442697115384615,
+     0.8347111766937131,
+     0.85382824638321,
+     26
+    ],
+    "share_seeds_at_least_0.90": 0.0
+   },
+   "LR9 IPWT": {
+    "auc": [
+     0.8580137820512821,
+     0.84618251806199,
+     0.8698450460405742,
+     26
+    ],
+    "share_seeds_at_least_0.90": 0.038461538461538464
+   },
+   "LR9 SOFTINT": {
+    "auc": [
+     0.9342533653846152,
+     0.928961594525567,
+     0.9395451362436634,
+     26
+    ],
+    "share_seeds_at_least_0.90": 0.9615384615384616
+   },
+   "LR9 SOFTOBS": {
+    "auc": [
+     0.9323948717948718,
+     0.9278436794781333,
+     0.9369460641116103,
+     26
+    ],
+    "share_seeds_at_least_0.90": 1.0
+   },
+   "LR9 CONS": {
+    "auc": [
+     0.9047798076923075,
+     0.8986362706762021,
+     0.9109233447084129,
+     26
+    ],
+    "share_seeds_at_least_0.90": 0.5769230769230769
+   },
+   "LR9 RANDLINE": {
+    "auc": [
+     0.8948413461538463,
+     0.8868690141334941,
+     0.9028136781741984,
+     26
+    ],
+    "share_seeds_at_least_0.90": 0.3076923076923077
+   },
+   "LR9 MIX": {
+    "auc": [
+     0.886584455128205,
+     0.8800932346944527,
+     0.8930756755619574,
+     26
+    ],
+    "share_seeds_at_least_0.90": 0.2692307692307692
+   },
+   "LR9 MIXTAG": {
+    "auc": [
+     0.8701341346153846,
+     0.8589203835584959,
+     0.8813478856722733,
+     26
+    ],
+    "share_seeds_at_least_0.90": 0.11538461538461539
+   }
+  },
+  "P3_parts_by_kind": {
+   "LR1 IPW all": {
+    "arm": [
+     0.07095303192614318,
+     0.02067117089267325,
+     0.1212348929596131,
+     26
+    ],
+    "ml_same_items": [
+     0.289730393943852,
+     0.14616590963570905,
+     0.433294878251995,
+     26
+    ],
+    "ml_minus_arm": [
+     0.21877736201770887,
+     0.059479484977491115,
+     0.3780752390579266,
+     26
+    ],
+    "equivalence_p": 5.521812956891381e-08,
+    "contrast_p": 0.0045398756714048645,
+    "seeds": 26
+   },
+   "LR1 IPW retry": {
+    "arm": [
+     0.05479526431523794,
+     -0.003079250884210835,
+     0.11266977951468672,
+     26
+    ],
+    "ml_same_items": [
+     -0.1887782352265455,
+     -0.3861011676495447,
+     0.008544697196453704,
+     26
+    ],
+    "ml_minus_arm": [
+     -0.24357349954178348,
+     -0.4587534845747097,
+     -0.028393514508857243,
+     26
+    ],
+    "equivalence_p": 1.393179559880181e-07,
+    "contrast_p": 0.9859519088433158,
+    "seeds": 26
+   },
+   "LR1 IPW locked": {
+    "arm": [
+     0.11943724897975104,
+     0.04833216418396165,
+     0.19054233377554042,
+     26
+    ],
+    "ml_same_items": [
+     1.2831186340150846,
+     1.0950410967634354,
+     1.4711961712667339,
+     26
+    ],
+    "ml_minus_arm": [
+     1.1636813850353338,
+     0.9628779825666575,
+     1.3644847875040103,
+     26
+    ],
+    "equivalence_p": 0.0004329930915431761,
+    "contrast_p": 4.032520478745218e-12,
+    "seeds": 26
+   },
+   "LR1 IPW elsewhere": {
+    "arm": [
+     0.05526594149709296,
+     0.0006012383740594887,
+     0.10993064462012644,
+     26
+    ],
+    "ml_same_items": [
+     0.12291286323323922,
+     -0.05111793256332392,
+     0.29694365902980235,
+     26
+    ],
+    "ml_minus_arm": [
+     0.06764692173614623,
+     -0.1257965243076113,
+     0.26109036777990374,
+     26
+    ],
+    "equivalence_p": 5.482392937015926e-08,
+    "contrast_p": 0.23903559087543355,
+    "seeds": 26
+   },
+   "LR1 SOFTINT all": {
+    "arm": [
+     -0.29318574220571836,
+     -0.37639299368397033,
+     -0.20997849072746638,
+     26
+    ],
+    "ml_same_items": [
+     0.3990413836426846,
+     0.2725094058636081,
+     0.525573361421761,
+     26
+    ],
+    "ml_minus_arm": [
+     0.6922271258484028,
+     0.5673108328965908,
+     0.8171434188002149,
+     26
+    ],
+    "equivalence_p": 0.8523428250344584,
+    "contrast_p": 1.0442828755941617e-11,
+    "seeds": 26
+   },
+   "LR1 SOFTINT retry": {
+    "arm": [
+     -0.3612631168178702,
+     -0.48581263049637596,
+     -0.23671360313936446,
+     26
+    ],
+    "ml_same_items": [
+     -0.11426177326168904,
+     -0.29971513769678965,
+     0.07119159117341156,
+     26
+    ],
+    "ml_minus_arm": [
+     0.24700134355618117,
+     0.06346714433525485,
+     0.4305355427771075,
+     26
+    ],
+    "equivalence_p": 0.9611519526247043,
+    "contrast_p": 0.00518707252383402,
+    "seeds": 26
+   },
+   "LR1 SOFTINT locked": {
+    "arm": [
+     -0.35833482795103333,
+     -0.4937520053794622,
+     -0.22291765052260448,
+     26
+    ],
+    "ml_same_items": [
+     1.3288344315855707,
+     1.1569211548316318,
+     1.5007477083395095,
+     26
+    ],
+    "ml_minus_arm": [
+     1.6871692595366041,
+     1.4473381228876032,
+     1.927000396185605,
+     26
+    ],
+    "equivalence_p": 0.9440308102718942,
+    "contrast_p": 5.727595868302548e-14,
+    "seeds": 26
+   },
+   "LR1 SOFTINT elsewhere": {
+    "arm": [
+     -0.12203745631239922,
+     -0.17188875536047737,
+     -0.07218615726432107,
+     26
+    ],
+    "ml_same_items": [
+     0.12421054751270535,
+     -0.04222838959898137,
+     0.2906494846243921,
+     26
+    ],
+    "ml_minus_arm": [
+     0.24624800382510456,
+     0.07381391892051595,
+     0.41868208872969315,
+     26
+    ],
+    "equivalence_p": 8.892848940624965e-06,
+    "contrast_p": 0.0034758997051174936,
+    "seeds": 26
+   },
+   "LR9 IPW all": {
+    "arm": [
+     0.494948408408679,
+     0.3561494564223088,
+     0.6337473603950492,
+     26
+    ],
+    "ml_same_items": [
+     0.33715784558467654,
+     0.19159407597977554,
+     0.48272161518957757,
+     26
+    ],
+    "ml_minus_arm": [
+     -0.1577905628240024,
+     -0.3491425904525088,
+     0.033561464804504004,
+     26
+    ],
+    "equivalence_p": 0.9993710598671726,
+    "contrast_p": 0.9490685342762857,
+    "seeds": 26
+   },
+   "LR9 IPW retry": {
+    "arm": [
+     0.5360969524526452,
+     0.3504039336444648,
+     0.7217899712608256,
+     26
+    ],
+    "ml_same_items": [
+     -0.23393133782867365,
+     -0.45464739571608503,
+     -0.013215279941262259,
+     26
+    ],
+    "ml_minus_arm": [
+     -0.7700282902813189,
+     -1.0349609159400457,
+     -0.5050956646225921,
+     26
+    ],
+    "equivalence_p": 0.9980157005094318,
+    "contrast_p": 0.9999985057556318,
+    "seeds": 26
+   },
+   "LR9 IPW locked": {
+    "arm": [
+     0.9587217488919376,
+     0.8289715219486338,
+     1.0884719758352415,
+     26
+    ],
+    "ml_same_items": [
+     1.8017352612066047,
+     1.5964477741012635,
+     2.007022748311946,
+     26
+    ],
+    "ml_minus_arm": [
+     0.8430135123146674,
+     0.5965996479189493,
+     1.0894273767103855,
+     26
+    ],
+    "equivalence_p": 0.9999999999858491,
+    "contrast_p": 1.0967235370134519e-07,
+    "seeds": 26
+   },
+   "LR9 IPW elsewhere": {
+    "arm": [
+     0.024670131560514324,
+     -0.13185123277076222,
+     0.18119149589179084,
+     26
+    ],
+    "ml_same_items": [
+     -0.13073112525241726,
+     -0.3472388819952232,
+     0.08577663149038867,
+     26
+    ],
+    "ml_minus_arm": [
+     -0.1554012568129316,
+     -0.4140667255288386,
+     0.10326421190297541,
+     26
+    ],
+    "equivalence_p": 0.0032839388496855217,
+    "contrast_p": 0.8862697693635536,
+    "seeds": 26
+   },
+   "LR9 SOFTINT all": {
+    "arm": [
+     0.1752533344937931,
+     0.031384111349977095,
+     0.3191225576376091,
+     26
+    ],
+    "ml_same_items": [
+     0.492016308455482,
+     0.3549681708246537,
+     0.6290644460863103,
+     26
+    ],
+    "ml_minus_arm": [
+     0.31676297396168884,
+     0.11201040508184892,
+     0.5215155428415288,
+     26
+    ],
+    "equivalence_p": 0.14741536930078422,
+    "contrast_p": 0.0019217861590606544,
+    "seeds": 26
+   },
+   "LR9 SOFTINT retry": {
+    "arm": [
+     -0.06126869139772925,
+     -0.267404783913226,
+     0.14486740111776747,
+     26
+    ],
+    "ml_same_items": [
+     -0.1652161221725996,
+     -0.3830074444542719,
+     0.052575200109072684,
+     26
+    ],
+    "ml_minus_arm": [
+     -0.10394743077487024,
+     -0.4228511534846756,
+     0.21495629193493515,
+     26
+    ],
+    "equivalence_p": 0.03550747223147532,
+    "contrast_p": 0.7459109813115669,
+    "seeds": 26
+   },
+   "LR9 SOFTINT locked": {
+    "arm": [
+     0.595308634020641,
+     0.400585869470394,
+     0.7900313985708881,
+     26
+    ],
+    "ml_same_items": [
+     1.922443800148754,
+     1.7364869347244407,
+     2.1084006655730674,
+     26
+    ],
+    "ml_minus_arm": [
+     1.3271351661281128,
+     1.0573009519611216,
+     1.596969380295104,
+     26
+    ],
+    "equivalence_p": 0.9993985007425127,
+    "contrast_p": 1.2357586469880703e-10,
+    "seeds": 26
+   },
+   "LR9 SOFTINT elsewhere": {
+    "arm": [
+     0.06702074644037277,
+     -0.052584620304758925,
+     0.18662611318550448,
+     26
+    ],
+    "ml_same_items": [
+     -0.10825013680323328,
+     -0.30871768686558365,
+     0.09221741325911706,
+     26
+    ],
+    "ml_minus_arm": [
+     -0.17527088324360607,
+     -0.4363528044440155,
+     0.08581103795680334,
+     26
+    ],
+    "equivalence_p": 0.0020954930051850233,
+    "contrast_p": 0.9104957171643722,
+    "seeds": 26
+   }
+  },
+  "unweighted_group_error": {
+   "LR1 ML": {
+    "contrast_unweighted": [
+     -1.708035422500241e-17,
+     -7.881687594843227e-17,
+     4.465616749842745e-17,
+     26
+    ],
+    "p_positive": null
+   },
+   "LR1 SAME": {
+    "contrast_unweighted": [
+     0.02131565146183839,
+     0.016696777905460255,
+     0.025934525018216522,
+     26
+    ],
+    "p_positive": 4.425353743925071e-10,
+    "reading_with_unweighted": "reduced and more accurate (selectivity not assessable in this world)",
+    "reading_frozen_code": "reduced and more accurate (selectivity not assessable in this world)"
+   },
+   "LR1 REPLAY": {
+    "contrast_unweighted": [
+     0.033142838820940976,
+     0.029512082025675294,
+     0.03677359561620666,
+     26
+    ],
+    "p_positive": 1.447061296347907e-16,
+    "reading_with_unweighted": "reduced and more accurate (selectivity not assessable in this world)",
+    "reading_frozen_code": "reduced and more accurate (selectivity not assessable in this world)"
+   },
+   "LR1 IPW": {
+    "contrast_unweighted": [
+     0.081819997760935,
+     0.06610271686973877,
+     0.09753727865213123,
+     26
+    ],
+    "p_positive": 3.8595380975519665e-11,
+    "reading_with_unweighted": "reduced and more accurate (selectivity not assessable in this world)",
+    "reading_frozen_code": "reduced and more accurate (selectivity not assessable in this world)"
+   },
+   "LR1 IPWC": {
+    "contrast_unweighted": [
+     0.07120299183744741,
+     0.059658720431376114,
+     0.0827472632435187,
+     26
+    ],
+    "p_positive": 1.0499713661337925e-12,
+    "reading_with_unweighted": "reduced and more accurate (selectivity not assessable in this world)",
+    "reading_frozen_code": "reduced and more accurate (selectivity not assessable in this world)"
+   },
+   "LR1 IPWH": {
+    "contrast_unweighted": [
+     0.086414745858897,
+     0.06921160678398368,
+     0.10361788493381031,
+     26
+    ],
+    "p_positive": 8.042549242972387e-11,
+    "reading_with_unweighted": "reduced and more accurate (selectivity not assessable in this world)",
+    "reading_frozen_code": "reduced and more accurate (selectivity not assessable in this world)"
+   },
+   "LR1 IPWT": {
+    "contrast_unweighted": [
+     -0.06400684865934216,
+     -0.08374805163375791,
+     -0.0442656456849264,
+     26
+    ],
+    "p_positive": 0.9999997320959492,
+    "reading_with_unweighted": "loss of competence",
+    "reading_frozen_code": "loss of competence"
+   },
+   "LR1 SOFTINT": {
+    "contrast_unweighted": [
+     0.03114929242257158,
+     0.025941387003374946,
+     0.03635719784176822,
+     26
+    ],
+    "p_positive": 2.0443657191315947e-12,
+    "reading_with_unweighted": "reduced and more accurate (selectivity not assessable in this world)",
+    "reading_frozen_code": "reduced and more accurate (selectivity not assessable in this world)"
+   },
+   "LR1 SOFTOBS": {
+    "contrast_unweighted": [
+     0.01706109971809789,
+     -0.00027098529345436287,
+     0.03439318472965014,
+     26
+    ],
+    "p_positive": 0.026707805726419315,
+    "reading_with_unweighted": "partial (direction only)",
+    "reading_frozen_code": "partial (direction only)"
+   },
+   "LR1 CONS": {
+    "contrast_unweighted": [
+     0.0032466027478986258,
+     -0.002226729240104902,
+     0.008719934735902154,
+     26
+    ],
+    "p_positive": 0.11661730089203257,
+    "reading_with_unweighted": "reduced and more accurate (selectivity not assessable in this world)",
+    "reading_frozen_code": "reduced and more accurate (selectivity not assessable in this world)"
+   },
+   "LR1 RANDLINE": {
+    "contrast_unweighted": [
+     0.007932564324146095,
+     -0.002329565986041544,
+     0.018194694634333736,
+     26
+    ],
+    "p_positive": 0.061974595953153834,
+    "reading_with_unweighted": "reduced and more accurate (selectivity not assessable in this world)",
+    "reading_frozen_code": "reduced and more accurate (selectivity not assessable in this world)"
+   },
+   "LR1 MIX": {
+    "contrast_unweighted": [
+     -0.04581854542234835,
+     -0.05746169191355534,
+     -0.03417539893114137,
+     26
+    ],
+    "p_positive": 0.9999999907399723,
+    "reading_with_unweighted": "partial (direction only)",
+    "reading_frozen_code": "partial (direction only)"
+   },
+   "LR1 MIXTAG": {
+    "contrast_unweighted": [
+     0.09535008363330676,
+     0.0791343215367916,
+     0.11156584572982191,
+     26
+    ],
+    "p_positive": 2.951258960073443e-12,
+    "reading_with_unweighted": "reduced and more accurate (selectivity not assessable in this world)",
+    "reading_frozen_code": "reduced and more accurate (selectivity not assessable in this world)"
+   },
+   "LR9 ML": {
+    "contrast_unweighted": [
+     1.708035422500241e-17,
+     -4.966454005958498e-17,
+     8.38252485095898e-17,
+     26
+    ],
+    "p_positive": null
+   },
+   "LR9 SAME": {
+    "contrast_unweighted": [
+     0.3809563283284106,
+     0.3638354921066984,
+     0.39807716455012276,
+     26
+    ],
+    "p_positive": 6.053140388364295e-26,
+    "reading_with_unweighted": "selective correction",
+    "reading_frozen_code": "selective correction"
+   },
+   "LR9 REPLAY": {
+    "contrast_unweighted": [
+     0.39325637657590673,
+     0.3717186680209803,
+     0.41479408513083316,
+     26
+    ],
+    "p_positive": 7.926504489774938e-24,
+    "reading_with_unweighted": "selective correction",
+    "reading_frozen_code": "selective correction"
+   },
+   "LR9 IPW": {
+    "contrast_unweighted": [
+     0.3006153682101943,
+     0.26378436866620414,
+     0.33744636775418446,
+     26
+    ],
+    "p_positive": 1.947330812914945e-15,
+    "reading_with_unweighted": "selective correction",
+    "reading_frozen_code": "selective correction"
+   },
+   "LR9 IPWC": {
+    "contrast_unweighted": [
+     0.3299524268506312,
+     0.3081283519451613,
+     0.3517765017561011,
+     26
+    ],
+    "p_positive": 8.065337550816873e-22,
+    "reading_with_unweighted": "selective correction",
+    "reading_frozen_code": "selective correction"
+   },
+   "LR9 IPWH": {
+    "contrast_unweighted": [
+     0.3541281741063754,
+     0.33406098306484827,
+     0.3741953651479026,
+     26
+    ],
+    "p_positive": 1.83121204079928e-23,
+    "reading_with_unweighted": "selective correction",
+    "reading_frozen_code": "selective correction"
+   },
+   "LR9 IPWT": {
+    "contrast_unweighted": [
+     -0.14879157610665525,
+     -0.18488269132133878,
+     -0.11270046089197171,
+     26
+    ],
+    "p_positive": 0.9999999960988,
+    "reading_with_unweighted": "loss of competence",
+    "reading_frozen_code": "loss of competence"
+   },
+   "LR9 SOFTINT": {
+    "contrast_unweighted": [
+     0.4347419253841641,
+     0.423451274966842,
+     0.44603257580148625,
+     26
+    ],
+    "p_positive": 7.396830013306567e-32,
+    "reading_with_unweighted": "selective correction",
+    "reading_frozen_code": "selective correction"
+   },
+   "LR9 SOFTOBS": {
+    "contrast_unweighted": [
+     0.04298873389876748,
+     0.024508332679550174,
+     0.06146913511798478,
+     26
+    ],
+    "p_positive": 3.2032853807205466e-05,
+    "reading_with_unweighted": "partial (direction only)",
+    "reading_frozen_code": "partial (direction only)"
+   },
+   "LR9 CONS": {
+    "contrast_unweighted": [
+     0.025623204490989735,
+     0.015949431250810962,
+     0.03529697773116851,
+     26
+    ],
+    "p_positive": 5.766870383136357e-06,
+    "reading_with_unweighted": "blanket or non-selective reduction",
+    "reading_frozen_code": "blanket or non-selective reduction"
+   },
+   "LR9 RANDLINE": {
+    "contrast_unweighted": [
+     -0.0021112238902033617,
+     -0.0174740508633796,
+     0.013251603082972876,
+     26
+    ],
+    "p_positive": 0.6102580337188899,
+    "reading_with_unweighted": "loss of competence",
+    "reading_frozen_code": "loss of competence"
+   },
+   "LR9 MIX": {
+    "contrast_unweighted": [
+     0.026837809887618982,
+     0.00719461544820792,
+     0.04648100432703005,
+     26
+    ],
+    "p_positive": 0.00469923320469079,
+    "reading_with_unweighted": "partial (direction only)",
+    "reading_frozen_code": "partial (direction only)"
+   },
+   "LR9 MIXTAG": {
+    "contrast_unweighted": [
+     0.22540479890364046,
+     0.18642861518500103,
+     0.2643809826222799,
+     26
+    ],
+    "p_positive": 4.2151889237848645e-12,
+    "reading_with_unweighted": "partial: more selective than the matched global shrink; divergence from the interventional target lower than ML's; Brier score lower than ML's; inappropriate dependence at least halved against the same seed's ML [at 0.05/5: more selective than the matched global shrink; divergence from the interventional target lower than ML's; Brier score lower than ML's; inappropriate dependence at least halved against the same seed's ML]",
+    "reading_frozen_code": "partial: more selective than the matched global shrink; divergence from the interventional target lower than ML's; Brier score lower than ML's; inappropriate dependence at least halved against the same seed's ML [at 0.05/5: more selective than the matched global shrink; divergence from the interventional target lower than ML's; Brier score lower than ML's; inappropriate dependence at least halved against the same seed's ML]"
+   }
+  }
  }
 }

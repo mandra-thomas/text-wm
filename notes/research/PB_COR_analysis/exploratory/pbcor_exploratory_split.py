@@ -18,6 +18,12 @@ exact references. Writes DIR/exploratory.json and DIR/exploratory.md. Nothing he
 4. Per-seed sign counts of the main contrasts, and the LR1 per-kind inappropriate shares (takes, looks) behind the pooled
    least-squares share.
 5. The planner run under the neutral line (stored variant own_neutral), lead minus ML, by regret part.
+6. Review checks (post hoc, added 2026-12-22 in answer to the independent review of the results note): the frozen per-part
+   p-values of every condition (the frozen analysis's own arm_parts and classify, imported from scripts/research), the
+   neutral-line divergence test behind "loss of competence", the within-kind shrink contrast with one-sided p-values and
+   paired differences, the settled-reader area under the curve against 0.90, the P3 parts by kind of settled failure, the
+   selectivity contrast recomputed with an unweighted mean over groups (the design text's wording), and kept fractions.
+   Section 6 is written under the key "posthoc_review_2026-12-22"; sections 1 to 5 are unchanged.
 Uses the frozen probe-column order (aligned, other, neutral) and the frozen strata names.
 """
 from __future__ import annotations
@@ -158,6 +164,7 @@ def main():
                 pl[f"{g} {arm} {v} minus ML"] = {k: tci([100 * (PLAN[(g, arm, s)][v][k] - PLAN[(g, "ML", s)][v][k]) for s in seeds])
                                                  for k in parts}
     Z["planner_by_line"] = pl
+    Z["posthoc_review_2026-12-22"] = review_checks(root, refs, seeds)
     json.dump(Z, open(out / "exploratory.json", "w"), indent=1)
 
     f = lambda t, d=2: "n/a" if t[0] is None else f"{t[0]:+.{d}f} ({t[1]:+.{d}f} to {t[2]:+.{d}f})"  # noqa: E731
@@ -197,8 +204,145 @@ def main():
                 e = pl[f"{g} {arm} {v} minus ML"] if arm != "ML" else pl[f"{g} {arm} {v}"]
                 lab = "own" if v == "own" else "neutral"
                 L.append(f"| {g} | {arm}{'' if arm != 'ML' else ' (level)'} | {lab} | " + " | ".join(f(e[k]) for k in parts) + " |")
+    L += review_md(Z["posthoc_review_2026-12-22"])
     (out / "exploratory.md").write_text("\n".join(L) + "\n")
     print("wrote", out)
+
+
+def _frozen_analysis():
+    """The frozen analysis module (scripts/research/PB_COR_analysis.py of this checkout, identical to the frozen tag)."""
+    import importlib.util
+    path = Path(__file__).resolve().parents[4] / "scripts" / "research" / "PB_COR_analysis.py"
+    spec = importlib.util.spec_from_file_location("pbcor_frozen_analysis", path)
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    return mod
+
+
+def _group_error_unweighted(g, d, gid, n_groups):
+    m = gid >= 0
+    n = np.bincount(gid[m], minlength=n_groups).astype(float)
+    sg = np.bincount(gid[m], weights=g[m], minlength=n_groups); sd = np.bincount(gid[m], weights=d[m], minlength=n_groups)
+    ok = n > 0
+    return float(np.abs(sg[ok] / n[ok] - sd[ok] / n[ok]).mean())
+
+
+def review_checks(root, refs, seeds):
+    """Post hoc checks for the review of the results note (2026-12-22). Frozen functions are used wherever they exist."""
+    A = _frozen_analysis(); Mm = A.M
+    D, R, ident = A.load(root, refs, head=None)
+    S = A.stats_of({k: {s: v[s] for s in seeds} for k, v in D.items()}, R)
+    c = lambda g, a, k: A._col(S, g, a, k, seeds)  # noqa: E731
+    out = {"note": "post hoc; computed after the frozen readings and the review were seen; changes no frozen reading",
+           "prep_not_assessable": ident["prep_not_assessable"]}
+    # (a) per-part p-values of every condition, the neutral-line divergence test, and the frozen reading recomputed
+    parts = {}
+    for g in GENS:
+        for a in ARMS:
+            if a == "ML":
+                continue
+            P = A.arm_parts(S, g, a, seeds, A.MIN_SEEDS)
+            e = {"parts_p": P,
+                 "neutral_divergence_worse_than_ML_p": A.p_greater(c(g, a, "kl_neutral") - c(g, "ML", "kl_neutral"), 0.0, A.MIN_SEEDS),
+                 "kl_neutral": tci(c(g, a, "kl_neutral")), "kl_neutral_ML": tci(c(g, "ML", "kl_neutral")),
+                 "kl": tci(c(g, a, "kl")), "kl_ML": tci(c(g, "ML", "kl")),
+                 "ML_minus_arm_kl": tci(c(g, "ML", "kl") - c(g, a, "kl")), "ML_minus_arm_brier": tci(c(g, "ML", "brier") - c(g, a, "brier")),
+                 "arm_minus_ML_inapp": tci(c(g, a, "inapp") - c(g, "ML", "inapp")),
+                 "reading_recomputed": A.classify(S, g, a, seeds)}
+            if g == "LR9":
+                e["arm_minus_ML_legit"] = tci(c(g, a, "legit") - c(g, "ML", "legit"))
+                e["sel_lambda"] = tci(c(g, a, "sel_lambda"))
+                e["group_error_arm_minus_ML"] = tci(c(g, a, "sel_E_arm") - c(g, "ML", "sel_E_arm"))
+                e["group_error_shrink_minus_ML"] = tci(c(g, a, "sel_E_shrink") - c(g, "ML", "sel_E_arm"))
+                e["sel_kind_lambda_take"] = tci(c(g, a, "sel_kind_lambda_take"))
+                e["sel_kind_lambda_look"] = tci(c(g, a, "sel_kind_lambda_look"))
+            e["kept_fraction_inapp_point"] = float(np.nanmean(c(g, a, "inapp")) / np.nanmean(c(g, "ML", "inapp")))
+            if g == "LR9":
+                e["kept_fraction_legit_point"] = float(np.nanmean(c(g, a, "legit")) / np.nanmean(c(g, "ML", "legit")))
+            parts[f"{g} {a}"] = e
+    out["parts"] = parts
+    # (b) within-kind shrink contrast (sel_contrast_kind): one-sided p > 0, and paired differences
+    g = "LR9"; wk = {}
+    for a in ARMS:
+        x = c(g, a, "sel_contrast_kind")
+        wk[f"{g} {a}"] = {"contrast": tci(x), "p_positive": A.p_greater(x, 0.0, A.MIN_SEEDS) if a != "ML" else None,
+                          "global_contrast": tci(c(g, a, "sel_contrast"))}
+    for a in ("IPW", "IPWC", "IPWH"):
+        for b in ("SOFTOBS", "CONS", "SAME", "SOFTINT"):
+            d = c(g, a, "sel_contrast_kind") - c(g, b, "sel_contrast_kind")
+            wk[f"{g} {a} minus {b}"] = {"diff": tci(d), "positive": signs(d)}
+    out["within_kind_shrink_contrast"] = wk
+    # (c) settled-reader area under the curve (neutral line) against the 0.90 standard of the settled-reader qualifier
+    out["auc_settled"] = {f"{gg} {a}": {"auc": tci(c(gg, a, "comp_auc_settled")),
+                                        "share_seeds_at_least_0.90": float((c(gg, a, "comp_auc_settled") >= 0.90).mean())}
+                          for gg in GENS for a in ARMS}
+    # (d) the P3 parts by kind of settled failure, for the four P3 units (frozen p_within, p_greater; nmin MIN_SEEDS)
+    p3 = {}
+    for gg in GENS:
+        for a in ("IPW", "SOFTINT"):
+            for k in ("all",) + REG_KINDS:
+                x, xm = c(gg, a, f"reg_nats_{k}"), c(gg, a, f"reg_nats_ml_{k}")
+                ok = np.isfinite(x) & np.isfinite(xm)
+                p3[f"{gg} {a} {k}"] = {"arm": tci(x[ok]), "ml_same_items": tci(xm[ok]), "ml_minus_arm": tci((xm - x)[ok]),
+                                      "equivalence_p": A.p_within(x[ok], 0.0, A.M_REG, A.MIN_SEEDS),
+                                      "contrast_p": A.p_greater((xm - x)[ok], 0.0, A.MIN_SEEDS), "seeds": int(ok.sum())}
+    out["P3_parts_by_kind"] = p3
+    # (e) selectivity contrast with an unweighted mean over groups (design text) instead of the probe-weighted code
+    alt = {}; S2 = {k: {s: dict(v) for s, v in d.items()} for k, d in S.items()}
+    for gg in GENS:
+        T, gid = R[gg]["truth"], R[gg]["gid"]; dd = Mm.logit(T[:, 0]) - Mm.logit(T[:, 1]); unc = gid >= 0
+        for a in ARMS:
+            xs = []
+            for s in seeds:
+                p, pm = D[(gg, a)][s]["p"], D[(gg, "ML")][s]["p"]
+                lam = Mm.dependence(p, unc) / Mm.dependence(pm, unc); ps = Mm.shrink(pm, lam)
+                e_arm = _group_error_unweighted(Mm.logit(p[:, 0]) - Mm.logit(p[:, 1]), dd, gid, Mm.N_GROUPS)
+                e_sh = _group_error_unweighted(Mm.logit(ps[:, 0]) - Mm.logit(ps[:, 1]), dd, gid, Mm.N_GROUPS)
+                xs.append(e_sh - e_arm); S2[(gg, a)][s]["sel_contrast"] = e_sh - e_arm
+            alt[f"{gg} {a}"] = {"contrast_unweighted": tci(xs),
+                               "p_positive": A.p_greater(np.array(xs), 0.0, A.MIN_SEEDS) if a != "ML" else None}
+    for gg in GENS:
+        for a in ARMS:
+            if a != "ML":
+                alt[f"{gg} {a}"]["reading_with_unweighted"] = A.classify(S2, gg, a, seeds)
+                alt[f"{gg} {a}"]["reading_frozen_code"] = A.classify(S, gg, a, seeds)
+    out["unweighted_group_error"] = alt
+    return out
+
+
+def review_md(Q):
+    f = lambda t, d=3: "n/a" if t[0] is None else f"{t[0]:+.{d}f} ({t[1]:+.{d}f} to {t[2]:+.{d}f})"  # noqa: E731
+    L = ["", "## 6. Review checks (post hoc, 2026-12-22)", "", Q["note"] + ".", "",
+         "### Per-part one-sided p-values (frozen arm_parts) and the neutral-line divergence test behind \"loss of competence\"", "",
+         "| World | Arm | recomputed reading | parts (p) | neutral divergence worse than ML (p) | kl_neutral arm | kl_neutral ML | kept inapp. (point) | kept legit. (point) |",
+         "|---|---|---|---|---|---|---|---|---|"]
+    for k, e in Q["parts"].items():
+        g, a = k.split()
+        pp = "; ".join(f"{n}: {v:.2g}" for n, v in e["parts_p"].items())
+        L.append(f"| {g} | {a} | {e['reading_recomputed'][:40]} | {pp} | {e['neutral_divergence_worse_than_ML_p']:.2g} | "
+                 f"{f(e['kl_neutral'])} | {f(e['kl_neutral_ML'])} | {e['kept_fraction_inapp_point']:.3f} | "
+                 f"{e.get('kept_fraction_legit_point', float('nan')):.3f} |")
+    L += ["", "### Within-kind shrink contrast (informative world)", "", "| Arm or difference | value | p > 0 or signs |", "|---|---|---|"]
+    for k, e in Q["within_kind_shrink_contrast"].items():
+        if "diff" in e:
+            L.append(f"| {k} | {f(e['diff'])} | {e['positive']['positive']} of {e['positive']['n']} positive |")
+        else:
+            L.append(f"| {k} | {f(e['contrast'])} | {'' if e['p_positive'] is None else format(e['p_positive'], '.2g')} |")
+    L += ["", "### Settled-reader area under the curve (neutral line)", "", "| World | Arm | AUC | share of seeds >= 0.90 |", "|---|---|---|---|"]
+    for k, e in Q["auc_settled"].items():
+        g, a = k.split(); L.append(f"| {g} | {a} | {f(e['auc'])} | {e['share_seeds_at_least_0.90']:.2f} |")
+    L += ["", "### P3 parts by kind of settled failure (nats; frozen tests, margin 0.25)", "",
+          "| Unit and kind | arm | ML same items | ML - arm | equivalence p | contrast p | seeds |", "|---|---|---|---|---|---|---|"]
+    for k, e in Q["P3_parts_by_kind"].items():
+        L.append(f"| {k} | {f(e['arm'], 2)} | {f(e['ml_same_items'], 2)} | {f(e['ml_minus_arm'], 2)} | {e['equivalence_p']:.2g} | {e['contrast_p']:.2g} | {e['seeds']} |")
+    L += ["", "### Selectivity contrast with an unweighted mean over groups", "",
+          "| World | Arm | contrast (unweighted) | p > 0 | reading, unweighted | same as frozen code |", "|---|---|---|---|---|---|"]
+    for k, e in Q["unweighted_group_error"].items():
+        g, a = k.split()
+        if a == "ML":
+            continue
+        L.append(f"| {g} | {a} | {f(e['contrast_unweighted'])} | {e['p_positive']:.2g} | {e['reading_with_unweighted'][:40]} | "
+                 f"{e['reading_with_unweighted'] == e['reading_frozen_code']} |")
+    return L
 
 
 if __name__ == "__main__":
