@@ -409,3 +409,201 @@ The public files contain no email addresses, names of people, venue or publicati
 - rerun the planted job and update the power and confusion figures if M3 or M4 change the decision code.
 
 The minor points can be fixed in the same pass or logged as known limits.
+
+---
+
+## Confirming review (2026-12-22)
+
+Object: `git diff 5ba7be6 c43957a` on `research/PB-COR`, the response file `review_PB_COR_2026-12-22_response.md`, and the
+design note at c43957a. Line numbers below refer to c43957a. I also read, read only, the smoke log
+`logs/PB-COR-smoke_7874863.out` and the smoke output `smoke/calib-8a30afa` (its `RUN_IDENTITY.json` and
+`calibration_summary/calibration.json`), and the planted rows of PB-COR-dev3 (Slurm 7874210, commit 6c20f93, `dev5/planted/rows.jsonl`),
+from which I recomputed the boundary, p3null, incompetent and derived summaries at 24 seeds. I did not rerun the test suite (no
+local environment has it); dev3 ran 27 tests at 6c20f93 and all passed; 8a30afa adds one test for the disk check, which the smoke
+exercised on the cluster. I changed nothing except this section.
+
+### Smoke through the real sbatch path
+
+Job 7874863 ran `pace/research/PB_COR_calib.sbatch` at 8a30afa with the smoke run list (2 seeds, both worlds, ordinary training and
+exact weights, 20 steps). All 14 units finished (`failed=[]`), and the log ends with `runner rc=0`, `calibration summary rc=0` and
+`gate rc=0 lead IPWC`. The identity file records commit 8a30afa and the smoke plan's hash. `calibration.json` records the same commit and
+plan hash, `complete: true` and 8 units, which equals 2 seeds times 2 worlds times 2 conditions. The lead is IPWC because the smoke has no
+competent unclipped weights after 20 steps, which is what the fixed rule should give. So B1 is shown to work through the sbatch path,
+including the module launch, the package check, the identity file, the calibration summary and the gate that the main job uses.
+`calib2/` and `main/` do not exist yet, so both real runs will start in clean folders.
+
+### Status of each first-review finding
+
+| Finding | Status | Where (c43957a) |
+|---|---|---|
+| B1 runner not importable | fixed; record pending | both sbatch files call `-m wf.research.pbcor.run` (calib line 33, main line 36); `check_package` in run.py lines 327 and 364; smoke 7874863 passed. The note (line 311) still says the outcome "is recorded in the handoff": see new issue N2 |
+| M1 Holm and non-assessable primaries | fixed | analysis lines 395 to 412 (p = 1 before Holm, raw kept); test line 368 |
+| M2 readable-seed rule | fixed | analysis lines 367 to 371 (testable only with at least 24 readable seeds, the same count the test uses); count reported (lines 371, 538); test line 380 |
+| M3 size part | fixed | `size_h` line 267, `arm_parts` line 291, `family` lines 326 to 333, gate lines 350 and 352, `classify` lines 309 to 317, `size_per_seed` line 423; note section 9 line 377 |
+| M4 P4 total regret | fixed | analysis lines 384 to 394; note line 402 |
+| M5 P3 contrast with ordinary training | fixed | `registered` lines 97 to 113; P3 lines 364 to 383; note line 390 |
+| M6 run identity | fixed | run.py lines 335 to 355 and 373; analysis lines 174 to 228 and 488 to 519; `scripts/research/PB_COR_gate.py`; main sbatch line 32, calib sbatch line 40 |
+| M7 TG disclosure, prior work | fixed | note lines 10 to 16 and section 1; I did not re-check the arXiv identifiers against their abstract pages |
+| M8 planted planner sensitivity | fixed as disclosure | note lines 214 to 221 and section 12 point 8 (line 474) |
+| m1 false-reading rates | fixed | `classify` lines 322 to 323; note line 238 |
+| m2 predictions | fixed | note section 9, Predictions |
+| m3 matched shrink | fixed | `sel_kind` lines 127 to 139; note section 9 |
+| m4 uninformative-world label | fixed | line 295; report lines 549 to 551 |
+| m5 transcript-only weights | fixed | note section 3 |
+| m6 lead competence beside P4 | fixed | analysis lines 388 and 415 to 416 |
+| m7 disk check | fixed | run.py lines 314 and 393 |
+| m8 prepared-data hashes | fixed; see new issue N1 | run.py lines 147 to 165 and 250; analysis lines 185 to 190 |
+| m9 analysis time | fixed in the sbatch, stale in the note | main sbatch line 35 (30 minutes); note line 443 still says 15 minutes (N3) |
+| m10 stale wrapper | fixed | `pace/research/PB_COR_job.sh` deleted |
+| m11 status paragraph | fixed | note line 3 |
+| m12 clean-data gate | fixed | analysis lines 350 to 352; note section 8 |
+| m13 first-calibration files | fixed | the tracked manifest's SHA-256 begins `cb933cd12e1a650a`, as the note says, and equals the cluster copy; `calib/` has no writable entry |
+| m14 private content | nothing to fix | the new files add none |
+
+### The specific checks
+
+**The size part is inside the main test with error control.** For each seed the analysis forms
+
+$$
+h_s = \tfrac{1}{2}\,\beta_{\mathrm{ML},s} - \lvert \beta_{\mathrm{arm},s} \rvert ,
+$$
+
+where each $\beta$ is that model's inappropriate share, and tests one-sided that the mean of $h_s$ is positive (line 291). This p-value
+is one of the arm's parts. The arm's p-value is the largest of its parts, the family p-value multiplies the best arm's p-value by the
+number of arms (Bonferroni), and Holm then doubles and steps down over the four primaries. So the size part carries the same
+family-wise error control as the selectivity part. A condition that removes 0.45 of the inappropriate dependence has
+
+$$
+\mathbb{E}[h_s] \le \tfrac12\beta_{\mathrm{ML}} - 0.55\,\beta_{\mathrm{ML}} < 0 ,
+$$
+
+because the absolute value can only lower $h_s$. Its one-sided test therefore rejects less often than at the boundary, where the rate
+is at most the nominal level. The adjusted threshold is at most one-sided 0.025 divided by the number of arms. "Cannot pass" holds in
+this sense: the error rate is below the nominal level, not zero. The planted check is informative because the size part is the binding
+one. In `boundary45` and `boundary40` at 24 seeds, the boundary-shaped exact weights and tagged mixing read "partial (direction only)"
+in 96 to 100 of 100 replicates in every noise setting. That reading means they pass every other part and fail only the size part. P1
+and P2 are supported in 0 of 100, and the clean-data gate still passes in 99 to 100.
+
+**P4's total-regret part is strictly lower.** Line 387 tests that ordinary training's total regret minus the lead's is greater than
+zero, with no margin. The test is one-sided and takes part in the intersection-union over both worlds (line 394, the largest of four
+p-values). The deferred part is reported beside it (line 393).
+
+**P3 compares with ordinary training on the items the condition's model registers.** `registered` (lines 104 and 109) selects items by
+the condition's own neutral-line success probability. It reads ordinary training's line effect on those same items and probes. Each
+unit's p-value is the larger of the equivalence p and the one-sided contrast p (lines 369 to 372), and P3 takes the largest p-value
+over the testable units. The scope wording for "soft targets only (reference, not a repair)" is in lines 376 to 378. The planted runs
+show the contrast doing its job. P3 is supported in 0 of 100 in `p3null`, where ordinary training has nothing to lose on settled
+failures, and in 100 of 100 in `derived`.
+
+**"Not assessable" primaries enter Holm with p = 1.** Lines 395 to 409 decide assessability first (seed count, platform gate,
+clean-data gate for P1 and P2, P3 testability), set the p-value to 1 where needed, and only then call `holm`.
+
+**Provenance covers resumed units, the analysis and `calibration.json`.** At start the runner refuses a differing `RUN_IDENTITY.json`.
+It also refuses any finished unit (start, prep or arm) whose commit or plan hash differs (run.py lines 340 to 355), so resumed units are
+covered. The analysis refuses mixed commits or plans, units that differ from the identity file, and a HEAD other than the units'
+commit. It also refuses a (world, seed) whose conditions read different prepared arrays (lines 174 to 191). It reads the lead from the
+calibration file and checks that file's commit against the units' commit and its plan hash against the committed calibration run list.
+It requires completeness and records the file's SHA-256 (lines 216 to 228 and 584 to 587). `calibration()` requires every unit of the
+plan at the identity's commit and plan (lines 488 to 519). The gate script checks commit equal to HEAD, plan hash, unit count, seeds
+and lead, and the smoke exercised it. Two small gaps remain (N4 and N5 below).
+
+**The disclosures are consistent**, except for the points in N2, N3 and N5 below. The TG paragraph, the single prior-work list, the
+replication remark on tagged mixing, the status line, the size-part wording, the P3 and P4 definitions, and section 12 points 1, 8 and
+9 agree with each other and with the code. The dev3 figures in section 4 agree with the planted rows I recomputed:
+
+- P1 is supported in 0.97 and 0.98 of replicates and P2 in 0.90 and 0.85 (derived scenario).
+- In the incompetent scenario, P1 is supported in 0.76 and 0.71 and P2 in 0.70 and 0.76.
+- In the p3null scenario, P2 is supported in 0.79 and 0.70.
+- Under the null, no primary is supported in any replicate.
+
+### New issues, ranked
+
+**N1 (most consequential; procedural, pre-tag text). A resumed main run can make the analysis refuse outright, and no rule says what
+happens then.** Prepared data live in node-local cache and are redone after a resubmission. The propensity fits are torch training
+runs. If a refit on another node is not bitwise identical, then for the one or two seeds that straddle the job boundary, `check_units`
+(lines 185 to 190) raises `SystemExit` and the whole analysis stops. The check is right, but its consequence is not pre-specified. A
+resubmission is plausible: measured pace is 4.2 h, times 1.3 gives 5.46 h, and the job stops starting units at 5.5 h. Fix before the
+tag, by either of these:
+
+1. Write the rule into section 8 or 10. For example: "a (world, seed) whose conditions read different prepared arrays has all its
+   condition units removed and rerun at the same commit from one preparation, before any analysis output is read". The rule is decided
+   by hashes alone and is blind to outcomes.
+2. Raise the main job's limit (ice-cpu allows 18 h) so that one job almost surely suffices, keeping the rule as the fallback.
+
+**N2 (required by the first review's condition). The smoke outcome is not in the note.** Note line 311 and the response file say that
+7874863 was queued and that its outcome "is recorded in the handoff". The first review asked for the smoke log to be recorded in the
+note before the tag. Add one sentence with the job, the commit and the three return codes and the lead given above.
+
+**N3 (disclosure correction, text). P2's variation across scenarios is explained, by Holm's step-down; it is not unexplained.** The
+p3null and incompetent scenarios give ordinary training no settled residual (planted `base_of`, lines 106 to 117). P3 is therefore
+supported in only 0 to 1 of 100 there, against 100 in derived. When P3 does not reject, P2 moves up one rank in Holm and its
+multiplier doubles. In derived, the share of replicates whose P2 Holm value is at most 0.025, which is the pass rate one rank higher,
+is 0.76 and 0.78. That matches p3null's observed 0.79 and 0.70. The deployable learners and the clean-data condition are identical
+across these scenarios, so nothing else differs for P2. Two consequences should replace the sentence "this was not explained before the
+freeze" (note line 231):
+
+- P2's power at 24 seeds and high noise is about 0.85 to 0.90 if P3 is supported, and about 0.70 to 0.79 if it is not.
+- The incompetent scenario's lower P2 is not caused by incompetence, and its lower P1 mixes incompetence with the same Holm effect. Its
+  P3 (0 to 1 of 100) should also be stated.
+
+**N4 (minor, text). Note section 10 (line 443) says "no new unit in the last 15 minutes"** for the main run. The main sbatch now uses
+30 minutes (line 35).
+
+**N5 (minor, optional). Two provenance edges.**
+
+- The analysis's HEAD check does not detect a dirty checkout. A patched analysis file at the units' commit would pass. Recording
+  `git status --porcelain` in `metrics.json` would close this.
+- The analysis reads `--refs` (probes and `refs_*.npz`) without comparing the probes with the identity's `probes_sha`. The runner
+  checks the probes at each unit (run.py line 95), but `refs_*.npz` is hashed nowhere and `design2/` is writable.
+
+Because the analysis must run at the units' commit, a bug found in the analysis after the main run needs a logged-deviation path, and
+the note could say so now.
+
+### The remaining limits
+
+**P4's power is not estimated.** The note states this plainly (lines 214 to 221 and section 12 point 8). It reports the planted
+sensitivity range: power 1.00 at four planner-noise levels, with between-seed standard deviations of 0.10 to 0.51 points against
+expected differences of 3.5 and 7 points. P4 is the planning consequence, not the selectivity claim. Its parts are strict and
+intersected over both worlds. An underpowered P4 can produce only a "not supported" reading, never a false support. This is acceptable
+for a freeze.
+
+**P1 and P2 at 0.70 to 0.76 in the incompetent scenario.** This is stated honestly. After N3 it is better understood: most of the P2
+drop is the Holm step-down that follows from P3 failing, not a defect of the competence rule. The seed-count rule was applied to the
+derived scenario, and the shortfall is disclosed next to it. This is acceptable, provided the conditional power statement of N3
+replaces "unexplained".
+
+**P2 varies across scenarios that share learners.** This is acceptable once it is rewritten as in N3. As now worded it understates what
+is known.
+
+The log-scale and logit-scale planner-noise levels of 0.5 share one form and differ only in their draws, which is disclosed. The
+planted script's minimum pool size is a tooling note. Neither affects the freeze.
+
+### Runnability of the calibration and main sbatch files
+
+Both files pass `bash -n`. Each `--time` (1:00:00 and 6:00:00) matches the default `LIMIT_S` (3600 and 21600). Both launch the runner
+as a module from the submission directory. The calibration file ran end to end in the smoke through the same code path, with only the
+run list and the limit overridden. The main file's new parts are these:
+
+- the gate call with its `||` refusal;
+- the analysis call with `--calib-file`, `--calib-plan` and `--refs`, all accepted by the analysis's argument parser;
+- the 30-minute stop.
+
+The gate and the runner are the ones the smoke exercised. `analyse` and `report` run inside the planted smoke replicate, and `load` and
+`read_calibration` are covered by tests. The main file reads `$ROOT/calib2/calibration_summary/calibration.json`, which is exactly where
+the calibration file writes by default. Both run lists exist. The calibration list has 3 seeds, 2 worlds and 13 conditions
+(competence-only, no models), and the main list has 26 seeds. Both lists carry the same probe hashes and `design2` refs. The gate
+requires the calibration commit to equal HEAD. Calibration and main must therefore run from the same frozen checkout, and any post-tag
+code fix forces a new calibration (about 40 CPU-minutes). That is correct, and the deviation log should expect it. Both files are
+runnable as they stand.
+
+### Verdict
+
+**Ready to freeze and submit calibration.** No code change and no rerun is needed. The freeze commit itself must carry three text
+edits to the design note, and no further review is needed for them:
+
+1. the smoke record (N2);
+2. the rule for a (world, seed) whose prepared arrays disagree after a resubmission, or a longer main limit (N1);
+3. the Holm explanation of P2's scenario dependence, with P2's power conditional on P3 and the incompetent scenario's P3 rate (N3),
+   together with the 30-minute correction (N4).
+
+N5 is optional.
