@@ -9,7 +9,8 @@ N_OBJ = 4
 # 60M + s*1M with s near 1700: below 1.8e9).
 STRIDE = 10_000_000
 WORLD_BASE = {"stage1": 3_000_000_000, "arms": 5_000_000_000, "val": 7_000_000_000, "practice": 9_000_000_000,
-              "eval": 9_100_000_000, "screen": 9_200_000_000, "screen_items": 9_400_000_000}
+              "eval": 9_100_000_000, "screen": 9_200_000_000, "screen_items": 9_400_000_000,
+              "smoke3_matched": 9_600_000_000, "smoke3": 9_700_000_000}          # smoke 3 (seeds 0 to 2 only)
 
 # Logs: T recorded steps after the first view, then a tail of 1 to 4 steps whose views are not recorded (pose only).
 T_CHOICES = (0, 1, 2)

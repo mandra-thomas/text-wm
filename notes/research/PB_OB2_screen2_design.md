@@ -1,6 +1,14 @@
 # PB-OB2 screen 2: a stated-facts transcript, screened on CPU (design draft, 2026-12-22; items E1.1 and E1.0)
 
-**Status.** Draft for review. Not tagged, not frozen, not submitted. Code: `wf/research/ob2/screen2.py`; job:
+**Status (2026-12-22): dropped before running.** After the independent review
+(`notes/research/review_PB_OB2_screen2_2026-12-22.md`), the sprint lead decided not to run this screen: a pass or a fail
+of a from-scratch 4-layer learner cannot inform the Qwen3-1.7B-Base backbone of the GPU study (review B2). No job was
+submitted and no screen-2 data exist. The decision about the GPU origin study now rests on smoke 3
+(`notes/research/PB_OB2_smoke3_design.md`), a contrast-blind competence smoke of Qwen3-1.7B-Base on the stated-facts
+format, which also fixes review B1 (the gate's missing specificity check). Review M1 (the k-of-24 rule) and M3 (the CPU
+time limit) concerned this screen only and are moot. The note and its code are kept as the record of what was planned.
+
+**Original status.** Draft for review. Not tagged, not frozen, not submitted. Code: `wf/research/ob2/screen2.py`; job:
 `pace/research/PB_OB2_screen2.sbatch`; tests: `tests/research/test_ob2_screen2.py`.
 
 ## 1. What was known when this was designed
