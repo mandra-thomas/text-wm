@@ -17,6 +17,12 @@ was. Code for these studies lives on branch `research/post-course-2026-12` (and 
 **Synthesis of all findings so far:** [synthesis_2026-12.md](synthesis_2026-12.md) (2026-12-05; corrected 2026-12-06
 after an audit, see its section 5).
 
+**Framing and novelty boundary (2026-12-22):** the claims register's section "Update of 2026-12-22" states the
+program's framing (conditional evidence use in language-model world models), compares it with the six closest papers,
+and sorts existing claims into established phenomena, robustness and constraints, distinguishing findings, and
+unconfirmed ones. The order of new experiments that follows is in
+`research/paperA-cpu-2026-12-19:notes/research/paperA_cpu/BACKLOG_unrun_designs.md`, section 00.
+
 ## Rules shared by every workstream
 
 **Compute.** PACE ICE only (`--account coc --qos coc-ice`), until course access ends on 2026-12-17. GPU partitions
