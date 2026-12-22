@@ -202,10 +202,12 @@ def steps_of(size) -> tuple:
 
 def check_config(size, arm, seed, d: Path, expect_lr: dict, commit: str | None, skip_lm: bool) -> list:
     """Problems of one run's config.json against what the design expects (empty list: none)."""
-    cfg = json.loads((d / "config.json").read_text())
     src = source_of(size, arm)
     if src == "LM" and skip_lm:
         return []
+    if not (d / "config.json").exists():
+        return [f"{d}: no config.json"]
+    cfg = json.loads((d / "config.json").read_text())
     bad = []
 
     def want(key, got, exp):
@@ -234,7 +236,7 @@ def check_config(size, arm, seed, d: Path, expect_lr: dict, commit: str | None, 
 
 def run_info(d: Path) -> dict:
     """Provenance copied into per_run: learning rate, commit, probe SHA-256, GPU."""
-    cfg = json.loads((d / "config.json").read_text())
+    cfg = json.loads((d / "config.json").read_text()) if (d / "config.json").exists() else {}   # absent: dry-run stand-ins
     meta = json.loads((d / "run_meta.json").read_text()) if (d / "run_meta.json").exists() else {}
     return {"lr": cfg.get("lr"), "commit": cfg.get("commit") or cfg.get("git_commit"), "probes_sha": cfg.get("probes_sha"),
             "gpu": meta.get("gpu")}
