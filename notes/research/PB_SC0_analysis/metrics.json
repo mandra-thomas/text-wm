@@ -4768,9 +4768,10 @@
   "tracks (within)": "tracks, consistent with ratio 1",
   "registration adds (within)": "no added contribution detected",
   "goal-free hist5 (log-odds M1)": "not explained (falls more than carry-over predicts)",
-  "goal-free hist/rand mean (log-odds M1)": "not determined",
+  "goal-free hist/rand mean (log-odds M1)": "not explained (falls more than carry-over predicts)",
   "goal-free hist5 (log-odds M2)": "not determined",
   "goal-free hist/rand mean (log-odds M2)": "explained by the open excess",
   "overall": "separate movement favoured, by registration"
- }
+ },
+ "observed drop ref to hist/rand mean (log-odds)": 2.4420953543740325
 }

@@ -165,8 +165,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--archive", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--from-metrics", action="store_true",
+                    help="recompute readings and the report from an existing metrics.json (no bootstrap rerun)")
     a = ap.parse_args(argv)
     arc, out = Path(a.archive), Path(a.out)
+    if a.from_metrics:
+        return finish(json.load(open(out / "metrics.json")), out)
     out.mkdir(parents=True, exist_ok=True)
     pb = Probes(arc / "eval" / "probes.jsonl")
     per = json.load(open(arc / "analysis" / "per_run.json"))
@@ -333,6 +337,10 @@ def main(argv=None):
     res["split"] = {f"ref to {c2}": split("ref", c2) for c2 in ("hist5", "rand25", "hist25") if c2 in prim_cells}
     res["split"].update({"N10000 to N320000 (D1, sign reversed: a rise is negative)": split("N10000", "N320000")})
 
+    finish(res, out)
+
+
+def finish(res, out):
     readings(res)
     (out / "metrics.json").write_text(json.dumps(res, indent=1, default=float))
     (out / "report.md").write_text(report(res))
@@ -364,9 +372,13 @@ def readings(res):
             return "not explained (falls more than carry-over predicts)"
         return "not determined"
     drop = h["log-odds M1"]["observed drop ref-hist5"]["est"]
+    # review finding 1 (2026-12-22): the mean's bound uses the ref-to-mean drop, as section 1.5 says, not ref-to-hist5
+    cl = res["cells"]
+    drop_mean = cl["ref"]["YL"]["est"] - float(np.mean([cl[c]["YL"]["est"] for c in GF_MEAN if cl[c]["set"] == "primary"]))
+    res["observed drop ref to hist/rand mean (log-odds)"] = drop_mean
     for m in ("log-odds M1", "log-odds M2"):
         rd[f"goal-free hist5 ({m})"] = gf(m, "residual hist5", drop)
-        rd[f"goal-free hist/rand mean ({m})"] = gf(m, "residual, mean of hist and rand cells", drop)
+        rd[f"goal-free hist/rand mean ({m})"] = gf(m, "residual, mean of hist and rand cells", drop_mean)
     m1 = rd["goal-free hist5 (log-odds M1)"]; m2 = rd["goal-free hist5 (log-odds M2)"]
     tr = rd["tracks (across)"].startswith("tracks"); noreg = rd["registration adds (across)"].startswith("no added")
     if tr and noreg and m1.startswith("explained"):
@@ -427,12 +439,12 @@ def report(res):
         else:
             L.append(f"| {f} | {len(v['cells'])} | {v['note']} | |")
     L += ["", "## Every cell (actual seeds; failed-competence cells use their incompetent units and are not in any fit)", "",
-          "| Cell | set | comp. P / both | Y log-odds | X log-odds | Y/X | Y prob | X prob | additive pred. prob | R (P) | R (PR) |",
-          "|---|---|---|---|---|---|---|---|---|---|---|"]
+          "| Cell | set | comp. P / both | Y log-odds | X log-odds | Y/X | Y prob | X prob | additive pred. prob | R (P) | R (PR) | R (P) - R (PR) |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for c, r in res["cells"].items():
         L.append(f"| {c} | {r['set']} | {r['competent_P']} / {r['competent_both']} | {fe(r['YL'])} | {fe(r['XL'])} | "
                  f"{f3(r['ratio_L']['est'])} | {f3(r['Yp']['est'])} | {f3(r['Xp']['est'])} | {f3(r['addp']['est'])} | "
-                 f"{f3(r['R']['est'])} | {f3(r['R_PR']['est'])} |")
+                 f"{f3(r['R']['est'])} | {f3(r['R_PR']['est'])} | {f3(r['R']['est'] - r['R_PR']['est'])} |")
     L += ["", "Failed-competence cells, residual of Y (log-odds) from the primary across-conditions M1 fit (point estimate):"]
     L += [f"- {c}: {f3(r['residual_from_primary_M1'])}" for c, r in res["cells"].items() if "residual_from_primary_M1" in r]
     fu = res["failed_units_in_primary_cells"]
