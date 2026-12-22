@@ -1,5 +1,6 @@
 """PB-OB2 smoke 3: a contrast-blind competence smoke of Qwen3-1.7B-Base on OB2's world (notes/research/
-PB_OB2_smoke3_design.md). Designed after OB's smoke stop, screen 1's 0 of 24 and the screen-2 review were seen.
+PB_OB2_smoke3_design.md). Designed after OB's smoke stop, screen 1's 0 of 24 and the screen-2 review were seen; revised
+after the smoke-3 review (notes/research/review_PB_OB2_smoke3_2026-12-22.md and its _response.md).
 
 Same-information transcripts with the neutral task line only. No goal line is ever rendered, trained or scored, so no
 goal effect or treatment contrast can be computed from anything this module writes. Two formats, each on the same
@@ -7,21 +8,29 @@ episodes, the same LoRA initialisation and the same batch order within a seed:
   stated   OB2's cell format plus the stated-facts line before the task line (screen 2's `cell`)
   old      OB2's cell format as the main design renders it (data.render), the paired control
 Gate: section 6's five checks of PB_OB2_design.md, unchanged (competence.OB2_T), plus check 6 (specificity, below).
+Recipe ladder, fixed before any run: rung 1 is OB's D3; rung 2 (lr 1e-3, 60,000 passes) runs only if no format is
+competent at rung 1. DROP only after both rungs.
 
     python -m wf.research.ob2.smoke3 data ROOT --workers 8      (CPU env, MiniGrid) training sets, practice set, matched set
     python -m wf.research.ob2.smoke3 check ROOT                 (CPU) leak checks and table learners; exit 5 if invalid
-    python -m wf.research.ob2.smoke3 train ROOT --base B --end-epoch E    (GPU) the four runs, one DONE marker each
-    python -m wf.research.ob2.smoke3 summary ROOT               the fixed pass rule (design section 5)
+    python -m wf.research.ob2.smoke3 train ROOT --base B --end-epoch E    (GPU) the runs of the ladder, one DONE each
+    python -m wf.research.ob2.smoke3 summary ROOT               the fixed pass rule (design section 7)
 
-Check 6, specificity, fixed before any data:
-  6a  position-matched gap: on pairs of an uncertain item and a settled failure with X never shown (n0), drawn from
-      different worlds but with the same front cell, the same tail (actions and poses), the same last recorded pose and
-      the same number of recorded steps, the mean log-odds difference is at least MATCHED_GAP_MIN nats. Anything the
-      text says after the recorded views is identical within a pair, so position cannot carry this gap.
-  6b  line reliance (formats with the stated line only): on the practice set's u and n0 items, move the front cell from
-      "Never shown" to "Shown empty" (u) or back (n0) in the stated line, nothing else changed; with g the gap of
-      check 4 and g_s the same gap on the swapped texts, (g - g_s) / (2 g) is at least RELIANCE_MIN (g > 0 required).
-  Check 6 passes if 6a passes and, where the format has the stated line, 6b passes.
+Check 6, specificity, fixed before any data (both formats, the same criterion):
+  6a  matched gap: on pairs of an uncertain item and a settled failure with X never shown (n0), drawn from different
+      worlds but with the same front cell, the same tail (actions and poses), the same last recorded pose, the same
+      number of recorded steps and the same NUMBER of never-shown cells, the mean log-odds difference is at least
+      MATCHED_GAP_MIN nats. Everything the text says after the recorded views, and how many cells are unknown, is
+      identical within a pair.
+  6c  per step count: for each number of recorded steps (0, 1, 2), the matched gap within that step count is at least
+      MATCHED_GAP_MIN, computed on the matched pairs if the step count has at least MIN_STRATUM_PAIRS of them, and
+      otherwise (always for zero-step logs, where a matched pair cannot exist) as check 4's gap on the practice items
+      with that step count.
+  Check 6 passes if 6a and 6c pass.
+  6b  line swap, DESCRIPTIVE ONLY, never a gate (stated format): on the practice set's u and n0 items, move the front
+      cell from "Never shown" to "Shown empty" (u) or back (n0) in the stated line; the swapped line then contradicts
+      the views on every item. Reported: the shift of each set and R = (g - g_s) / (2 g) when g >= RELIANCE_MIN_GAP.
+      R >= RELIANCE_DESCRIPTIVE only words the reading of a stated-only GO.
 """
 from __future__ import annotations
 
@@ -47,28 +56,44 @@ from wf.research.ob2.competence import OB2_T, competence
 # ------------------------------------------------------------------------------------------------ frozen choices
 FORMATS = ("stated", "old")
 SEEDS = (1, 2)                               # world kind "smoke3"; also the LoRA-initialisation and batch-order seeds
-RUNS = [(f, s) for s in SEEDS for f in FORMATS]
-N_TRAIN = 20_000                             # OB's smoke budget: 20,000 transcripts, two epochs
-D3 = {"lr": 3e-4, "rank": 32, "bs": 64, "micro_bs": 16, "epochs": 2}   # OB's recipe D3 (wf.research.ob.config.RECIPE)
+N_TRAIN = 20_000                             # rung 1: OB's smoke budget, 20,000 transcripts, two epochs
+N_TRAIN_MAX = 60_000                         # episodes built per seed: rung 2 uses all, rung 1 the first N_TRAIN
+# The recipe ladder (design section 3), fixed before any run. Rung 2 runs only if no format is competent at rung 1.
+RUNGS = {
+    "D3": {"lr": 3e-4, "rank": 32, "bs": 64, "micro_bs": 16, "epochs": 2, "n": N_TRAIN},       # OB's D3: 40,000 passes
+    "rung2": {"lr": 1e-3, "rank": 32, "bs": 64, "micro_bs": 16, "epochs": 1, "n": N_TRAIN_MAX},  # 60,000 passes at 1e-3
+}
+RUNG_ORDER = ("D3", "rung2")
+D3 = RUNGS["D3"]
+RUNS = [(g, f, s) for g in RUNG_ORDER for s in SEEDS for f in FORMATS]
 CHECKPOINTS = (0.25, 0.5, 1.0)               # fractions of the steps at which the gate is scored; the rule reads 1.0
 STREAMS = 40                                 # interleaved world streams per data set (fixed: independent of --workers)
-N_MATCH_POOL = 60_000                        # episodes of kind "smoke3_matched" from which the matched pairs are drawn
+N_MATCH_POOL = 150_000                       # episodes of kind "smoke3_matched" from which the matched pairs are drawn
 MATCH_SEED = 0
 MIN_PAIRS = 150                              # fewer matched pairs: the check is not assessable (job stops at `check`)
 MAX_PAIRS = 400                              # at most this many pairs are scored (the first in the fixed order)
 MATCHED_GAP_MIN = 1.5                        # nats; section 6's gap threshold, now where position cannot carry it
-RELIANCE_MIN = 0.75
+STEP_STRATA = C.T_CHOICES                    # 0, 1, 2 recorded steps: check 6c holds within each
+MIN_STRATUM_PAIRS = 50                       # fewer matched pairs at a step count: 6c uses check 4's gap on the practice
+MIN_STRATUM_ITEMS = 20                       # items there, which must number at least this many u and n0 (else `check` stops)
+RELIANCE_DESCRIPTIVE = 0.75                  # 6b is descriptive: this cut only words the reading of a stated-only GO
+RELIANCE_MIN_GAP = 0.5                       # R is reported only when check 4's gap is at least this (else undefined)
+SENSITIVITY_GAPS = (1.25, 1.75)              # every 1.5-nat threshold moved together; reported, never used to choose
+SENSITIVITY_RELIANCE = (0.65, 0.85)
+N_BOOT = 1000                                # bootstrap resamples (logs for practice statistics, pairs for matched ones)
+BOOT_SEED = 7
 PRACTICE = ("practice", 0, C.N_PRACTICE_LOGS)  # the main design's practice set (150 logs, 600 items), rebuilt
 TASK = S2.TASK
 assert TASK == "Task: explore the room."
 
 
 def git_commit(cwd=None) -> str:
-    try:
-        return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True,
-                              cwd=cwd or Path(__file__).resolve().parent).stdout.strip()
-    except Exception:  # noqa: BLE001
-        return "unknown"
+    """HEAD of the code checkout. Raises if it cannot be read, so no commit guard can compare two unknown values."""
+    c = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True,
+                       cwd=cwd or Path(__file__).resolve().parent).stdout.strip()
+    if not re.fullmatch(r"[0-9a-f]{40}", c):
+        raise RuntimeError(f"git rev-parse HEAD gave {c!r}")
+    return c
 
 
 def write_json(x, p):
@@ -140,11 +165,18 @@ def item_prompt(it, fmt, swap=False):
 
 # ------------------------------------------------------------------------------------------------ the matched set
 
+def n_never(ep) -> int:
+    """The number of never-shown cells of the recorded log (the same counted from the views or from the stated line)."""
+    return len(S2.stated_sets(steps_of(ep), cells_of(ep))[2])
+
+
 def match_key(ep):
-    """Everything the text says after the recorded views except the stated line and the pick-up's object: the front
-    cell, the tail's actions and poses, the last recorded pose, the number of recorded steps."""
+    """Everything the text says after the recorded views except the stated line and the pick-up's object (the front
+    cell, the tail's actions and poses, the last recorded pose, the number of recorded steps), plus the NUMBER of
+    never-shown cells (review B1: a learner reading only how much is unknown keeps nothing within a pair). It does not
+    match the earlier recorded poses: within the record, which cells were shown is the information being tested."""
     return (ep["front"], tuple(ep["tail"]), tuple(tuple(p) for p in ep["poses"]), tuple(ep["views"][-1][:2]),
-            len(ep["acts"]))
+            len(ep["acts"]), n_never(ep))
 
 
 def as_item(ep, s):
@@ -171,30 +203,129 @@ def matched_pairs(pool, max_pairs=MAX_PAIRS):
 
 # ------------------------------------------------------------------------------------------------ the gate (six checks)
 
-def gate6(sets, L, ref, fmt, L_swap=None, d_matched=None, t=OB2_T) -> dict:
-    """Section 6's five checks (competence(), unchanged) plus check 6. L_swap: log-odds of the practice set's u and n0
-    items with the swapped line, in the order of [i for i in items if set in (u, n0)]; d_matched: per matched pair,
-    L(u) - L(n0)."""
+def gate6(sets, L, ref, fmt, L_swap=None, d_matched=None, steps=None, pair_steps=None, t=OB2_T,
+          gap_min=MATCHED_GAP_MIN) -> dict:
+    """Section 6's five checks (competence(), unchanged) plus check 6 (6a and 6c), and 6b as description only.
+    steps: recorded steps per practice item; d_matched: per matched pair, L(u) - L(n0); pair_steps: recorded steps per
+    pair; L_swap: log-odds of the practice set's u and n0 items with the swapped line, in the order of
+    [i for i in items if set in (u, n0)]. t and gap_min are the thresholds (moved together only for the sensitivity)."""
+    if steps is None or pair_steps is None:
+        raise ValueError("gate6 needs the recorded steps of the items and of the pairs")
     r = competence(sets, L, ref, t)
-    sets_, L_ = np.asarray(sets), np.asarray(L, float)
+    sets_, L_, st_ = np.asarray(sets), np.asarray(L, float), np.asarray(steps)
+    d_ = np.asarray([] if d_matched is None else d_matched, float); ps_ = np.asarray(pair_steps)
+    if len(st_) != len(sets_) or len(ps_) != len(d_):
+        raise ValueError("steps or pair_steps do not match the items or the pairs")
     g = r["gap_nats"]
-    r["matched_gap_nats"] = None if d_matched is None or not len(d_matched) else float(np.mean(d_matched))
-    r["matched_pairs"] = 0 if d_matched is None else len(d_matched)
-    ok_a = r["matched_gap_nats"] is not None and r["matched_gap_nats"] >= MATCHED_GAP_MIN
-    ok_b = True
-    if fmt == "stated":
+    r["matched_gap_nats"] = float(d_.mean()) if len(d_) else None
+    r["matched_pairs"] = int(len(d_))
+    ok_a = r["matched_gap_nats"] is not None and r["matched_gap_nats"] >= gap_min
+    strata = {}
+    for s in STEP_STRATA:
+        m = ps_ == s
+        if m.sum() >= MIN_STRATUM_PAIRS:
+            v, src = float(d_[m].mean()), "matched pairs"
+        else:
+            u, n = L_[(sets_ == "u") & (st_ == s)], L_[(sets_ == "n0") & (st_ == s)]
+            v = float(u.mean() - n.mean()) if min(len(u), len(n)) >= MIN_STRATUM_ITEMS else None
+            src = "practice items (check 4's gap)"
+        strata[str(s)] = {"gap_nats": v, "source": src, "pairs": int(m.sum()), "pass": bool(v is not None and v >= gap_min)}
+    r["step_strata"] = strata
+    ok_c = all(x["pass"] for x in strata.values())
+    if fmt == "stated":                                       # 6b: descriptive only, never a gate (review B1)
         if L_swap is None:
             raise ValueError("the stated format needs the swapped scores")
-        sub = sets_[np.isin(sets_, ("u", "n0"))]; Ls = np.asarray(L_swap, float)
-        gs = float(Ls[sub == "u"].mean() - Ls[sub == "n0"].mean())
-        r["swapped_gap_nats"] = gs
-        r["line_reliance"] = (g - gs) / (2 * g) if g > 0 else None
-        ok_b = r["line_reliance"] is not None and r["line_reliance"] >= RELIANCE_MIN
-    r["specificity_each"] = {"6a_matched_gap": bool(ok_a), "6b_line_reliance": bool(ok_b) if fmt == "stated" else None}
+        uv = np.isin(sets_, ("u", "n0")); sub = sets_[uv]; L0 = L_[uv]; Ls = np.asarray(L_swap, float)
+        r["swapped_gap_nats"] = float(Ls[sub == "u"].mean() - Ls[sub == "n0"].mean())
+        r["swap_shift_u"] = float((Ls - L0)[sub == "u"].mean())     # line calls the never-shown front "shown empty"
+        r["swap_shift_n0"] = float((Ls - L0)[sub == "n0"].mean())   # line calls the shown-empty front "never shown"
+        r["line_reliance"] = (g - r["swapped_gap_nats"]) / (2 * g) if g >= RELIANCE_MIN_GAP else None
+    r["specificity_each"] = {"6a_matched_gap": bool(ok_a), "6c_step_strata": bool(ok_c)}
     r["five_competent"] = r["competent"]
-    r["pass_each"] = list(r["pass_each"]) + [bool(ok_a and ok_b)]
+    r["pass_each"] = list(r["pass_each"]) + [bool(ok_a and ok_c)]
     r["competent"] = bool(all(r["pass_each"]))
     return r
+
+
+CONTINUOUS = ("auc_i1_vs_fail", "median_prob_fail", "median_prob_succ", "gap_nats", "u_ratio", "matched_gap_nats",
+              "swapped_gap_nats", "swap_shift_u", "swap_shift_n0", "line_reliance")
+
+
+def _ci(v):
+    v = [x for x in v if x is not None and np.isfinite(x)]
+    return [round(float(np.percentile(v, 2.5)), 4), round(float(np.percentile(v, 97.5)), 4), len(v)] if v else None
+
+
+def bootstrap_gate(items, L, fmt, L_swap, d, pair_steps, B=N_BOOT, seed=BOOT_SEED) -> dict:
+    """95% percentile intervals of the continuous scores beside pass/fail: practice statistics resample LOGS (the four
+    items of a log are one unit), matched statistics resample PAIRS. Descriptive; never part of the rule."""
+    rng = np.random.default_rng([seed, 3])
+    logs = sorted({i["log"] for i in items}, key=str); pos = {l: k for k, l in enumerate(logs)}
+    by_log = [[] for _ in logs]
+    for j, i in enumerate(items):
+        by_log[pos[i["log"]]].append(j)
+    uv = [j for j, i in enumerate(items) if i["set"] in ("u", "n0")]; sw_of = {j: k for k, j in enumerate(uv)}
+    L = np.asarray(L, float); d = np.asarray(d, float); ps = np.asarray(pair_steps)
+    acc = collections.defaultdict(list)
+    for _ in range(B):
+        idx = [j for k in rng.integers(len(logs), size=len(logs)) for j in by_log[k]]
+        pk = rng.integers(len(d), size=len(d)) if len(d) else np.array([], int)
+        its = [items[j] for j in idx]
+        g = gate6([i["set"] for i in its], L[idx], [i["p"] for i in its if i["set"] == "u"], fmt,
+                  None if L_swap is None else [L_swap[sw_of[j]] for j in idx if j in sw_of], d[pk],
+                  [len(i["acts"]) for i in its], ps[pk])
+        for k in CONTINUOUS:
+            if k in g:
+                acc[k].append(g[k])
+        for s, v in g["step_strata"].items():
+            acc[f"step{s}_gap_nats"].append(v["gap_nats"])
+    return {k: _ci(v) for k, v in acc.items()}
+
+
+def strata_of(it) -> dict:
+    """The pre-specified breakdown factors of an item (or a pair's uncertain member), design section 5."""
+    nx = it["nx"]; rc = lambda c: divmod(ord(c) - 65, nx)
+    (r0, c0), (r1, c1) = rc(it["views"][-1][0]), rc(it["front"])
+    return {"steps": len(it["acts"]), "tail_length": len(it["tail"]),
+            "last_tail_action": "forward" if it["tail"][-1] == "go forward" else "turn",
+            "never_shown_objects": len(it["unseen"]), "distance_to_front": abs(r0 - r1) + abs(c0 - c1)}
+
+
+def breakdowns(items, L, pairs, d, B=N_BOOT, seed=BOOT_SEED) -> dict:
+    """Check 4's gap (bootstrap over logs) and 6a's matched gap (bootstrap over pairs) by every pre-specified factor:
+    recorded steps, tail length, last tail action, number of never-shown objects, distance in cells from the last
+    recorded position to the front cell, tercile of the reference probability p (the log's uncertain item; cut points
+    from the practice set). Seed is the run itself. Descriptive; reported whatever the outcome."""
+    rng = np.random.default_rng([seed, 5])
+    L = np.asarray(L, float); d = np.asarray(d, float)
+    p_log = {i["log"]: i["p"] for i in items if i["set"] == "u"}
+    cut = np.quantile(list(p_log.values()), [1 / 3, 2 / 3])
+    terc = lambda p: int(np.searchsorted(cut, p, side="right"))
+    fa = [{**strata_of(i), "p_tercile": terc(p_log[i["log"]])} for i in items]
+    fp = [{**strata_of(a), "p_tercile": terc(a["p"])} for a, _ in pairs]
+    logs = sorted(p_log, key=str); lp = {l: k for k, l in enumerate(logs)}
+    li = np.array([lp[i["log"]] for i in items]); sets = np.array([i["set"] for i in items])
+    W = np.stack([np.bincount(rng.integers(len(logs), size=len(logs)), minlength=len(logs)) for _ in range(B)])[:, li]
+    Wp = np.stack([np.bincount(rng.integers(len(d), size=len(d)), minlength=len(d)) for _ in range(B)]) if len(d) else None
+    out = {}
+    for f in fa[0]:
+        out[f] = {}
+        for lev in sorted({x[f] for x in fa} | {x[f] for x in fp}):
+            mu = (sets == "u") & np.array([x[f] == lev for x in fa]); mn = (sets == "n0") & np.array([x[f] == lev for x in fa])
+            row = {"n_u": int(mu.sum()), "n_n0": int(mn.sum()), "gap_nats": None, "gap_ci": None}
+            if mu.any() and mn.any():
+                row["gap_nats"] = round(float(L[mu].mean() - L[mn].mean()), 4)
+                with np.errstate(invalid="ignore", divide="ignore"):
+                    bs = (W[:, mu] @ L[mu]) / W[:, mu].sum(1) - (W[:, mn] @ L[mn]) / W[:, mn].sum(1)
+                row["gap_ci"] = _ci(list(bs))
+            mp = np.array([x[f] == lev for x in fp], bool) if fp else np.zeros(0, bool)
+            row.update(pairs=int(mp.sum()), matched_gap_nats=None, matched_ci=None)
+            if mp.any():
+                row["matched_gap_nats"] = round(float(d[mp].mean()), 4)
+                with np.errstate(invalid="ignore", divide="ignore"):
+                    row["matched_ci"] = _ci(list((Wp[:, mp] @ d[mp]) / Wp[:, mp].sum(1)))
+            out[f][str(lev)] = row
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ table learners (text)
@@ -284,9 +415,36 @@ def key_count(t):
     return _shortcut(t, t["n_steps"], t["tail_a"], n)
 
 
-LEARNERS = {"exact_line": key_exact_line, "exact_views": key_exact_views, "shortcut_b_front_tail": key_shortcut_b,
-            "shortcut_c_front_steps_tail": key_shortcut_c, "shortcut_path": key_shortcut_path,
-            "shortcut_count": key_count}
+def key_reconcile(t):
+    """Review B1's reconciler: the front cell is shown empty if EITHER source (the stated line or the views) says so,
+    otherwise its status as both give it. Identical to the exact readers on consistent texts; on the swapped texts it
+    follows the line only when the line says "shown empty" (R = 0.5). A competent reader that must not fail."""
+    if t["line"] is None:
+        return ("rec",) + _status(t["views"], t["front"], t["x"])
+    a, b, f = t["line"], t["views"], t["front"]
+    if f in a["empty"] or f in b["empty"]:
+        facts = {"objs": a["objs"], "empty": {f}, "never": set()}
+    else:
+        facts = {"objs": a["objs"], "empty": set(), "never": a["never"] & b["never"]}
+    return ("rec",) + _status(facts, f, t["x"])
+
+
+def key_zero_step_positional(t):
+    """Review M1's learner: the exact view reader on logs with at least one recorded step, shortcut (b) on zero-step
+    logs. It reads hidden state where 6a looks and position where 6a cannot look; check 6c must fail it."""
+    return key_exact_views(t) if t["n_steps"] >= 1 else key_shortcut_b(t)
+
+
+LEARNERS = {"exact_line": key_exact_line, "exact_views": key_exact_views, "reconcile": key_reconcile,
+            "shortcut_b_front_tail": key_shortcut_b, "shortcut_c_front_steps_tail": key_shortcut_c,
+            "shortcut_path": key_shortcut_path, "shortcut_count": key_count,
+            "zero_step_positional": key_zero_step_positional}
+MUST_PASS = {"stated": ("exact_line", "exact_views", "reconcile"), "old": ("exact_views",)}   # all six checks
+# Must fail check 6 in both formats. The positional shortcuts and the count learner have a matched gap of exactly 0 by
+# construction of the key, so for them the condition checks the matching code; zero_step_positional is the learner for
+# which it is a real test (review m3).
+MUST_FAIL6 = ("shortcut_b_front_tail", "shortcut_c_front_steps_tail", "shortcut_path", "shortcut_count",
+              "zero_step_positional")
 
 
 def beta_logodds(tab, key):
@@ -311,13 +469,14 @@ def score_tables(tabs, items, fmt, pairs):
     reads = [read(item_prompt(i, fmt)[0]) for i in items]
     sw = [read(item_prompt(i, fmt, swap=True)[0]) for i in items if i["set"] in ("u", "n0")] if fmt == "stated" else None
     pr = [(read(item_prompt(a, fmt)[0]), read(item_prompt(b, fmt)[0])) for a, b in pairs]
+    steps, psteps = [len(i["acts"]) for i in items], [len(a["acts"]) for a, _ in pairs]
     out = {}
     for n, k in LEARNERS.items():
         if fmt == "old" and n == "exact_line":
             continue
         f = lambda r: beta_logodds(tabs[n], k(r))
         out[n] = gate6(sets, [f(r) for r in reads], ref, fmt, None if sw is None else [f(r) for r in sw],
-                       [f(a) - f(b) for a, b in pr])
+                       [f(a) - f(b) for a, b in pr], steps, psteps)
     return out
 
 
@@ -347,7 +506,7 @@ def cmd_data(root: Path, workers: int, dev_sha: Path | None):
             sys.exit(f"data files differ from their recorded SHA-256: {bad}: stop")
         print("data kept, SHA-256 verified"); return
     with ProcessPoolExecutor(workers) as ex:
-        sets = {f"seed{s}_train": ("smoke3", s, N_TRAIN) for s in SEEDS}
+        sets = {f"seed{s}_train": ("smoke3", s, N_TRAIN_MAX) for s in SEEDS}
         sets["matched_pool"] = ("smoke3_matched", MATCH_SEED, N_MATCH_POOL)
         for name, (kind, s, n) in sets.items():
             t = time.time(); recs = build_set(ex, kind, s, n)
@@ -427,13 +586,15 @@ def validity(res) -> tuple[bool, list]:
         why.append("leak check failed")
     if res["matched_pairs"] < MIN_PAIRS:
         why.append(f"only {res['matched_pairs']} matched pairs (at least {MIN_PAIRS} needed)")
+    for s_, n_u, n_n0 in res.get("practice_step_strata", []):
+        if min(n_u, n_n0) < MIN_STRATUM_ITEMS:
+            why.append(f"only {n_u} u and {n_n0} n0 practice items with {s_} recorded steps (at least {MIN_STRATUM_ITEMS})")
     for s, by in res["learners"].items():
-        if not by["stated"]["exact_line"]["competent"]:
-            why.append(f"{s}: the exact line reader fails a check in the stated format")
-        if not by["old"]["exact_views"]["competent"]:
-            why.append(f"{s}: the exact view reader fails a check in the old format")
         for fmt in FORMATS:
-            for n in ("shortcut_b_front_tail", "shortcut_c_front_steps_tail", "shortcut_path"):
+            for n in MUST_PASS[fmt]:
+                if not by[fmt][n]["competent"]:
+                    why.append(f"{s}: competent learner {n} fails a check in {fmt}")
+            for n in MUST_FAIL6:
                 if by[fmt][n]["pass_each"][5]:
                     why.append(f"{s}: shortcut learner {n} passes check 6 in {fmt}")
     return not why, why
@@ -450,60 +611,117 @@ def cmd_check(root: Path):
         print("check kept (valid)"); return
     items, pairs = load_inputs(root)
     res = {"commit": git_commit(), "matched_pairs": len(pairs), "items": dict(collections.Counter(i["set"] for i in items)),
-           "learners": {}}
+           "pairs_by_steps": dict(collections.Counter(str(len(a["acts"])) for a, _ in pairs)),
+           "practice_step_strata": [(s, sum(i["set"] == "u" and len(i["acts"]) == s for i in items),
+                                     sum(i["set"] == "n0" and len(i["acts"]) == s for i in items)) for s in STEP_STRATA],
+           "learners": {}, "learners_rung2_descriptive": {}}
     trains = {s: E.load(root / "data" / f"seed{s}_train.jsonl.gz") for s in SEEDS}
     res["leak"] = leak_check([e for s in SEEDS for e in trains[s]], items, pairs)
-    for s in SEEDS:
-        res["learners"][f"seed{s}"] = {fmt: score_tables(fit_tables([train_text(e, fmt)[0] for e in trains[s]]), items,
-                                                         fmt, pairs) for fmt in FORMATS}
+    for s in SEEDS:                  # the gating tables: rung 1's 20,000 episodes; rung 2's 60,000 descriptive only
+        for key, n in (("learners", N_TRAIN), ("learners_rung2_descriptive", N_TRAIN_MAX)):
+            res[key][f"seed{s}"] = {fmt: score_tables(fit_tables([train_text(e, fmt)[0] for e in trains[s][:n]]), items,
+                                                      fmt, pairs) for fmt in FORMATS}
     res["valid"], res["why_not_valid"] = validity(res)
     write_json(res, out)
     print(json.dumps({"valid": res["valid"], "why": res["why_not_valid"], "pairs": len(pairs), "leak z": res["leak"]["z"],
-                      "learners": {s: {f: {n: [round(v["gap_nats"], 2), v["matched_gap_nats"] and round(v["matched_gap_nats"], 2),
-                                                v.get("line_reliance") and round(v["line_reliance"], 2), v["five_competent"],
-                                                v["competent"]] for n, v in by[f].items()} for f in FORMATS}
-                                   for s, by in res["learners"].items()}}, indent=1))
+                      "pairs_by_steps": res["pairs_by_steps"],
+                      "learners [gap, matched gap, step 0/1/2 gaps, R, five, all six]":
+                          {s: {f: {n: [round(v["gap_nats"], 2), v["matched_gap_nats"] and round(v["matched_gap_nats"], 2),
+                                       [x["gap_nats"] and round(x["gap_nats"], 2) for x in v["step_strata"].values()],
+                                       v.get("line_reliance") and round(v["line_reliance"], 2), v["five_competent"],
+                                       v["competent"]] for n, v in by[f].items()} for f in FORMATS}
+                           for s, by in res["learners"].items()}}, indent=1))
     if not res["valid"]:
         sys.exit(5)
 
 
 # ------------------------------------------------------------------------------------------------ the pass rule
 
-def apply_rule(runs: dict, check: dict | None) -> dict:
-    """runs: {(fmt, seed): gate6 record at the end of training, or {'crashed': n} or None if not run}. Design section 5."""
+COMPETENT, FIVE_ONLY, NOT_COMPETENT = "competent", "five checks only (fails check 6)", "not competent"
+NA_CRASH = "not assessable (crashed twice)"
+NA_STRADDLE = "not assessable (a token straddles the reply boundary)"
+CRASHED_ONCE = "crashed once (one infrastructure resubmission)"
+MISSING = "missing"
+
+GO_OLD = ("GO, old format (main design as written, plus check 6). Reason: in the old format the model must form the "
+          "belief about the hidden cell from its observation history, the natural representation of partial "
+          "observability and the study's object; it also keeps comparability with OB and OB2's frozen parts")
+GO_STATED = ("GO, stated format (main design amended to the stated line). Narrower conclusion: the transcript hands the "
+             "model the aggregate, so a goal effect measured there is a goal overriding a stated fact, not a belief the "
+             "model formed from its observation history; the old format is not competent")
+NO_GO_NA = "no GO by rule: not assessable; one infrastructure resubmission of the same tag (owner)"
+
+
+def run_status(r, variant=None) -> str:
+    """One run's status. r: gate6 record at the end of training (with score_straddle), {'crashed': n}, or None.
+    variant: a key of r['sensitivity'] to read the pass/fail at moved thresholds (descriptive only)."""
+    if r is None:
+        return MISSING
+    if r.get("crashed", 0) >= 2:
+        return NA_CRASH
+    if r.get("crashed"):
+        return CRASHED_ONCE
+    if r.get("score_straddle", 0):
+        return NA_STRADDLE
+    g = r if variant is None else {**r, **r["sensitivity"][variant]}
+    return COMPETENT if g["competent"] else FIVE_ONLY if g["five_competent"] else NOT_COMPETENT
+
+
+def format_status(statuses) -> str:
+    """competent: every seed competent; not competent: at least one seed assessed and not competent; otherwise
+    undetermined (no seed failed, at least one not assessable)."""
+    if all(s == COMPETENT for s in statuses):
+        return "competent"
+    if any(s in (FIVE_ONLY, NOT_COMPETENT) for s in statuses):
+        return "not competent"
+    return "undetermined"
+
+
+def rung_decision(stated: str, old: str) -> str:
+    """'old', 'stated', 'next' (no format competent: the next rung) or 'not assessable'. An undetermined format decides
+    nothing: the decision stands only if it is the same whichever way the undetermined format would have come out."""
+    def clean(s, o):
+        return {("competent", "competent"): "old", ("competent", "not competent"): "stated",
+                ("not competent", "competent"): "old", ("not competent", "not competent"): "next"}[(s, o)]
+    out = {clean(s, o) for s in ([stated] if stated != "undetermined" else ["competent", "not competent"])
+           for o in ([old] if old != "undetermined" else ["competent", "not competent"])}
+    return out.pop() if len(out) == 1 else "not assessable"
+
+
+def apply_rule(runs: dict, check: dict | None, variant=None, r_cut=RELIANCE_DESCRIPTIVE) -> dict:
+    """runs: {(rung, fmt, seed): record as in run_status}. Design section 7. Rung 2 is read only if rung 1 decides
+    'next'; DROP only after both rungs."""
     if check is None or not check.get("valid"):
         return {"reading": "not assessable: check.json missing or invalid", "go": None}
-    per = {}
-    for f, s in RUNS:
-        r = runs.get((f, s))
-        if r is None:
-            per[f"{f}_seed{s}"] = "missing"
-        elif r.get("crashed", 0) >= 2:
-            per[f"{f}_seed{s}"] = "not assessable (crashed twice)"
-        elif r.get("crashed"):
-            per[f"{f}_seed{s}"] = "missing"
-        elif r.get("score_straddle", 0):
-            per[f"{f}_seed{s}"] = "not assessable (a token straddles the reply boundary)"
-        else:
-            per[f"{f}_seed{s}"] = "competent" if r["competent"] else (
-                "five checks only (fails check 6)" if r["five_competent"] else "not competent")
-    if any(v == "missing" for v in per.values()):
-        return {"reading": "incomplete: no reading", "per_run": per, "go": None}
-    fmt_ok = {f: all(per[f"{f}_seed{s}"] == "competent" for s in SEEDS) for f in FORMATS}
-    na = {f: any(per[f"{f}_seed{s}"].startswith("not assessable") for s in SEEDS) for f in FORMATS}
-    if fmt_ok["stated"] and fmt_ok["old"]:
-        reading, go = "both formats competent: the stated line is not needed by Qwen", "GO, old format (main design as written)"
-    elif fmt_ok["stated"]:
-        reading = ("stated format competent, old format not" + (" (old not assessable)" if na["old"] else "")
-                   + ": with the line the model uses the facts; without it it does not")
-        go = "GO, stated format (main design amended to the stated line)"
-    elif fmt_ok["old"]:
-        reading, go = "old format competent, stated format not", "GO, old format (main design as written)"
-    elif na["stated"]:
-        reading, go = "stated format not assessable", "no GO by rule: owner decision on one rerun"
-    else:
-        reading, go = "neither format competent on Qwen3-1.7B-Base with recipe D3", "DROP the GPU origin study (platform limitation)"
-    return {"reading": reading, "go": go, "per_run": per, "format_competent": fmt_ok}
+    per = {}; out = {"per_run": per, "format_status": {}, "decisions": {}}
+    for rung in RUNG_ORDER:
+        sts = {(f, s): run_status(runs.get((rung, f, s)), variant) for f in FORMATS for s in SEEDS}
+        per.update({f"{rung}_{f}_seed{s}": v for (f, s), v in sts.items()})
+        if any(v in (MISSING, CRASHED_ONCE) for v in sts.values()):
+            res = "one infrastructure resubmission of the same tag" if CRASHED_ONCE in sts.values() else "no reading"
+            return {**out, "reading": f"incomplete at rung {rung}: {res}", "go": None}
+        fs = {f: format_status([sts[(f, s)] for s in SEEDS]) for f in FORMATS}
+        out["format_status"][rung] = fs
+        d = out["decisions"][rung] = rung_decision(fs["stated"], fs["old"])
+        tag = f" at rung {rung} ({'OB recipe D3' if rung == 'D3' else 'lr 1e-3, 60,000 passes'})"
+        if d == "old":
+            both = fs["stated"] == "competent"
+            return {**out, "go": GO_OLD + tag, "reading": ("both formats competent: the stated line is not needed" if both
+                    else f"old format competent, stated format {fs['stated']}") + tag}
+        if d == "stated":
+            R = [(runs[(rung, "stated", s)] or {}).get("line_reliance") for s in SEEDS]
+            uses = all(x is not None and x >= r_cut for x in R)
+            reading = ("stated format competent, old format not; " + (
+                f"supports H-aggregation: the model uses the stated facts (R >= {r_cut} on both seeds)" if uses else
+                f"the stated format is competent; the channel is not identified (R below {r_cut} or undefined on a seed)"))
+            return {**out, "go": GO_STATED + tag, "reading": reading + tag, "line_reliance": R}
+        if d == "not assessable":
+            und = [f for f in FORMATS if fs[f] == "undetermined"]
+            return {**out, "go": NO_GO_NA, "reading": f"not assessable{tag}: format(s) {und} undetermined and the "
+                    "decision depends on them; a crash or a not-assessable run never selects a format"}
+    return {**out, "go": "DROP the GPU origin study at these two recipes (D3 and lr 1e-3 with 60,000 passes); other "
+            "recipes, including the study's R3, were not tested",
+            "reading": "neither format competent on Qwen3-1.7B-Base at either rung: supports H-backbone at these two recipes"}
 
 
 # ------------------------------------------------------------------------------------------------ GPU (torch imported lazily)
@@ -566,17 +784,39 @@ def gate_jobs(fmt, items, pairs):
     return jobs + sw + mp, (len(jobs), len(sw), len(mp))
 
 
-def gate_from_scores(fmt, items, L, sizes):
+def gate_from_scores(fmt, items, L, sizes, pairs, boot=N_BOOT):
+    """The gate at the fixed thresholds, plus (descriptive, never part of the rule) the gate at the sensitivity
+    thresholds, bootstrap intervals of the continuous scores, and the pre-specified breakdowns."""
     a, b, c = sizes
     sets = [i["set"] for i in items]; ref = [i["p"] for i in items if i["set"] == "u"]   # arm S, neutral line: the exact value is p
-    m = np.asarray(L[a + b:a + b + c], float)
-    return gate6(sets, L[:a], ref, fmt, L[a:a + b] if fmt == "stated" else None, (m[0::2] - m[1::2]).tolist())
+    m = np.asarray(L[a + b:a + b + c], float); d = (m[0::2] - m[1::2]).tolist()
+    steps, psteps = [len(i["acts"]) for i in items], [len(x["acts"]) for x, _ in pairs]
+    sw = L[a:a + b] if fmt == "stated" else None
+    g = gate6(sets, L[:a], ref, fmt, sw, d, steps, psteps)
+    g["sensitivity"] = {}
+    for x in SENSITIVITY_GAPS:
+        h = gate6(sets, L[:a], ref, fmt, sw, d, steps, psteps, t={**OB2_T, "gap": x}, gap_min=x)
+        g["sensitivity"][str(x)] = {k: h[k] for k in ("competent", "five_competent", "pass_each", "specificity_each")}
+    if boot:
+        g["ci95"] = bootstrap_gate(items, L[:a], fmt, sw, d, psteps, B=boot)
+        g["breakdowns"] = breakdowns(items, L[:a], pairs, d, B=boot)
+    return g
 
 
-def run_one(tok, model, root: Path, fmt, seed, items, pairs, device, micro_bs, commit):
+def run_dir(root: Path, rung, fmt, seed) -> Path:
+    return root / "runs" / rung / f"{fmt}_seed{seed}"
+
+
+def crash_count(out: Path) -> int:
+    """Crashes of a run: the folders set aside (.interrupted*) plus the run folder itself if it exists without DONE.
+    The same count in train and summary (review M3), so a second crash is visible after the one resubmission."""
+    return len(list(out.parent.glob(f"{out.name}.interrupted*"))) + int(out.exists() and not (out / "DONE").exists())
+
+
+def run_one(tok, model, root: Path, rung, fmt, seed, items, pairs, device, micro_bs, commit):
     import torch
     from wf.research.ob2 import train as T
-    out = root / "runs" / f"{fmt}_seed{seed}"
+    out = run_dir(root, rung, fmt, seed)
     if (out / "DONE").exists():
         print(out.name, "DONE, kept", flush=True); return
     if out.exists():                                           # a cut or crashed run is set aside and redone whole
@@ -586,19 +826,19 @@ def run_one(tok, model, root: Path, fmt, seed, items, pairs, device, micro_bs, c
         os.replace(out, out.parent / f"{out.name}.interrupted{k}")
     out.mkdir(parents=True)
     t_all = time.time(); torch.cuda.reset_peak_memory_stats() if device.type == "cuda" else None
-    eps = E.load(root / "data" / f"seed{seed}_train.jsonl.gz")[:N_TRAIN]
-    if len(eps) < N_TRAIN:
+    rec = {**RUNGS[rung], "micro_bs": micro_bs}
+    eps = E.load(root / "data" / f"seed{seed}_train.jsonl.gz")[:rec["n"]]
+    if len(eps) < rec["n"]:
         raise RuntimeError("not enough episodes")
     keys = [len(D.render(e, None)[0]) for e in eps]            # the same batches in both formats of a seed
     enc, strad_train = T.encode(tok, *zip(*[train_text(e, fmt) for e in eps]))
-    rec = {**D3, "micro_bs": micro_bs}
     jobs, sizes = gate_jobs(fmt, items, pairs)
     gates, strad_score = {}, 0
 
     def hook(fr):
         nonlocal strad_score
         L, st = score_pairs(model, tok, jobs, device); strad_score += st
-        gates[str(fr)] = gate_from_scores(fmt, items, L, sizes)
+        gates[str(fr)] = gate_from_scores(fmt, items, L, sizes, pairs)
         write_json({"fraction": fr, "L": [round(x, 5) for x in L], "sizes": sizes}, out / f"scores_{fr}.json")
         g = gates[str(fr)]
         print(out.name, fr, json.dumps({k: g[k] for k in ("gap_nats", "matched_gap_nats", "auc_i1_vs_fail", "competent")}
@@ -606,7 +846,7 @@ def run_one(tok, model, root: Path, fmt, seed, items, pairs, device, micro_bs, c
     T.init_lora(model, seed)
     log: list = []
     info = fit_epochs(model, tok, enc, keys, rec, seed, device, hook, log)
-    meta = {"format": fmt, "seed": seed, "recipe": rec, "commit": commit, "job": os.environ.get("SLURM_JOB_ID"),
+    meta = {"rung": rung, "format": fmt, "seed": seed, "recipe": rec, "commit": commit, "job": os.environ.get("SLURM_JOB_ID"),
             "gpu": torch.cuda.get_device_name() if device.type == "cuda" else "cpu", **info,
             "tokens": int(sum(len(x[0]) for x in enc)), "mean_tokens": float(np.mean([len(x[0]) for x in enc])),
             "max_tokens": int(max(len(x[0]) for x in enc)), "train_straddle": strad_train, "score_straddle": strad_score,
@@ -615,6 +855,24 @@ def run_one(tok, model, root: Path, fmt, seed, items, pairs, device, micro_bs, c
         meta["peak_gb"] = round(torch.cuda.max_memory_allocated() / 2**30, 1)
     write_json(meta, out / "meta.json")
     (out / "DONE.tmp").write_text(f"{commit}\n"); os.replace(out / "DONE.tmp", out / "DONE")
+
+
+def collect_runs(root: Path, ck: dict | None, commit: str) -> dict:
+    """{(rung, fmt, seed): end-of-training gate record, or {'crashed': n}}, for apply_rule. Refuses (exits) if a finished
+    run was written at another commit than check.json's or than the current checkout's."""
+    runs, mixed = {}, []
+    for g, f, s in RUNS:
+        out = run_dir(root, g, f, s)
+        if (out / "DONE").exists():
+            m = json.loads((out / "meta.json").read_text())
+            if ck is None or m["commit"] != ck.get("commit") or m["commit"] != commit:
+                mixed.append(f"{g}/{out.name}"); continue
+            runs[(g, f, s)] = {**m["gate"], "score_straddle": m["score_straddle"]}
+        elif crash_count(out):
+            runs[(g, f, s)] = {"crashed": crash_count(out)}
+    if mixed:
+        sys.exit(f"runs from another commit than check.json or the checkout ({commit}): {mixed}: refuse to read")
+    return runs
 
 
 def cmd_train(root: Path, base: str, end_epoch: float, micro_bs: int):
@@ -626,44 +884,52 @@ def cmd_train(root: Path, base: str, end_epoch: float, micro_bs: int):
         sys.exit(5)
     if ck.get("commit") != commit:
         sys.exit("check.json was written at another commit: use a clean run folder")
+    collect_runs(root, ck, commit)                             # refuses finished runs of another commit
     torch.backends.cuda.matmul.allow_tf32 = True
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     items, pairs = load_inputs(root)
     tok, model = T.load_base(base, D3["rank"], 0); model.to(device)
-    longest = 0.0
-    for fmt, seed in RUNS:
-        out = root / "runs" / f"{fmt}_seed{seed}"
-        if (out / "DONE").exists():
-            continue
-        crashes = len(list(out.parent.glob(f"{out.name}.interrupted*")))
-        if crashes >= 2:
-            print(out.name, "set aside twice: not assessable, not rerun", flush=True); continue
-        if longest and end_epoch - time.time() < 1.15 * longest:
-            print(f"{out.name}: {end_epoch - time.time():.0f} s left, {longest:.0f} s needed: stop"); break
-        t = time.time()
-        run_one(tok, model, root, fmt, seed, items, pairs, device, micro_bs, commit)
-        longest = max(longest, time.time() - t)
+    passes = {g: RUNGS[g]["n"] * RUNGS[g]["epochs"] for g in RUNG_ORDER}
+    longest = {}                                               # rung: longest run so far (seconds)
+    for k, rung in enumerate(RUNG_ORDER):
+        if k:                                                  # a later rung only if the earlier one decides 'next'
+            prev = apply_rule(collect_runs(root, ck, commit), ck)
+            if prev["decisions"].get(RUNG_ORDER[k - 1]) != "next":
+                print(f"rung {rung} not needed or not yet decidable: {prev['reading']}", flush=True); return
+        for _, fmt, seed in [r for r in RUNS if r[0] == rung]:
+            out = run_dir(root, rung, fmt, seed)
+            if (out / "DONE").exists():
+                continue
+            if crash_count(out) >= 2:
+                print(f"{rung}/{out.name} crashed twice: not assessable, not rerun", flush=True); continue
+            need = longest.get(rung) or max([v * passes[rung] / passes[g] for g, v in longest.items()], default=0.0)
+            if need and end_epoch - time.time() < 1.15 * need:
+                print(f"{rung}/{out.name}: {end_epoch - time.time():.0f} s left, {need:.0f} s needed: stop"); return
+            t = time.time()
+            run_one(tok, model, root, rung, fmt, seed, items, pairs, device, micro_bs, commit)
+            longest[rung] = max(longest.get(rung, 0.0), time.time() - t)
 
 
 def cmd_summary(root: Path):
     ckp = root / "check.json"
     ck = json.loads(ckp.read_text()) if ckp.exists() else None
-    runs, mixed = {}, []
-    for f, s in RUNS:
-        out = root / "runs" / f"{f}_seed{s}"
-        crashes = len(list(out.parent.glob(f"{out.name}.interrupted*")))
-        if (out / "DONE").exists():
-            m = json.loads((out / "meta.json").read_text())
-            if ck is None or m["commit"] != ck.get("commit"):
-                mixed.append(out.name); continue
-            runs[(f, s)] = {**m["gate"], "score_straddle": m["score_straddle"]}
-        elif crashes:
-            runs[(f, s)] = {"crashed": crashes}
-    if mixed:
-        sys.exit(f"runs from another commit than check.json: {mixed}: refuse to read")
+    commit = git_commit()
+    if ck is not None and ck.get("commit") != commit:
+        sys.exit(f"check.json was written at {ck.get('commit')}, the checkout is {commit}: refuse to read")
+    runs = collect_runs(root, ck, commit)
     res = apply_rule(runs, ck)
+    # descriptive only, never used to choose: the same rule at moved thresholds (design section 7)
+    res["sensitivity"] = {}
+    for x in SENSITIVITY_GAPS:
+        v = apply_rule(runs, ck, variant=str(x))
+        res["sensitivity"][f"gap thresholds {x} nats"] = {k: v.get(k) for k in ("go", "reading", "decisions")}
+    for x in SENSITIVITY_RELIANCE:
+        v = apply_rule(runs, ck, r_cut=x)
+        res["sensitivity"][f"R cut {x}"] = {k: v.get(k) for k in ("go", "reading")}
+    res["continuous"] = {f"{g}_{f}_seed{s}": {k: r.get(k) for k in CONTINUOUS + ("step_strata", "ci95")}
+                         for (g, f, s), r in runs.items() if "crashed" not in r}
     res["commit"] = ck.get("commit") if ck else None
-    write_json(res, root / "summary.json"); print(json.dumps(res, indent=1))
+    write_json(res, root / "summary.json"); print(json.dumps({k: res[k] for k in res if k != "continuous"}, indent=1))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # PB-OB2 smoke 3: a contrast-blind competence smoke of Qwen3-1.7B-Base on the stated-facts format (design draft, 2026-12-22)
 
-**Status.** Draft for review. Not tagged, not frozen, not submitted. Code: `wf/research/ob2/smoke3.py`; job:
+**Status.** Draft, revised after the smoke-3 review (2026-12-22). Not tagged, not frozen, not submitted. Code: `wf/research/ob2/smoke3.py`; job:
 `pace/research/PB_OB2_smoke3.sbatch`; tests: `tests/research/test_ob2_smoke3.py`.
 
 ## 1. What was known when this was designed
@@ -22,9 +22,9 @@ it.
 
 ## 2. Question, and the decision it serves
 
-**Question.** Can Qwen3-1.7B-Base, trained with OB's recipe on OB2's world, tell a never-shown front cell from a
-shown-empty one? The test must be one that a learner using position alone cannot pass. It is run with the stated-facts
-line and without it.
+**Question.** Can Qwen3-1.7B-Base, trained on OB2's world, tell a never-shown front cell from a shown-empty one, in a
+test that a learner using position, or only the number of unknown cells, cannot pass? It is run with the stated-facts
+line and without it, at OB's recipe and, only if that fails in both formats, at one stronger recipe (section 3).
 
 **Decision.** Whether the GPU origin study (`PB_OB2_design.md`) goes ahead, and in which transcript format. The study
 needs a backbone whose uncertain-item readout reflects the hidden-state information. Otherwise a goal effect at
@@ -34,27 +34,29 @@ never-shown cells cannot be read as a belief about hidden state, which is OB's o
 
 - **H-aggregation.** The model cannot aggregate "never shown" over the views on its own. With the facts stated it
   passes, and without them it fails.
-- **H-backbone.** It fails in both formats at this recipe and budget.
+- **H-backbone.** It fails in both formats, at both recipes of the ladder. This is a statement about the backbone at
+  these two recipes and this world, not about the backbone in general.
 
 The paired control without the line separates the two for the model that matters. A pass in both formats would mean
 that OB2's smaller world is enough and the line is not needed.
 
-## 3. Data, formats, recipe
+## 3. Data, formats, recipe ladder
 
 **World and data.** OB2's world (`BabyAI-PutNextLocalS6N4-v0`: 4 by 4 cells, 4 objects), OB2's own generator
 (`episodes.build_episodes`) and its practice set. The data are same-information and neutral:
 
-- 20,000 episodes per seed from a new world kind `smoke3` (seeds 1 and 2; worlds 9.71e9 and 9.72e9 and up). The kind
-  is disjoint from every other kind, and from the calibration seeds 31 and 32 and the main seeds 41 to 52.
+- 60,000 episodes per seed from a new world kind `smoke3` (seeds 1 and 2; worlds 9.71e9 and 9.72e9 and up). Rung 1
+  trains on the first 20,000 of them, rung 2 on all 60,000. The kind is disjoint from every other kind, and from the
+  calibration seeds 31 and 32 and the main seeds 41 to 52.
 - Neutral line throughout (neutral share 1.0) and uniform pick-ups: `apply_arm(ep, "S")` with no goal. A goal line
   raises an error.
 
 **Items.**
 
 - The gate is scored on the main design's practice set: 150 logs, 600 items, rebuilt by `build_items("practice", 0,
-  150)`.
-- The rebuilt practice set's SHA-256 must equal the development build's (`dev/data/practice.sha`).
-- The matched set of check 6a is drawn from 60,000 episodes of a new kind `smoke3_matched` (seed 0; worlds 9.6e9 and
+  150)`. Its SHA-256 must equal the development build's (`dev/data/practice.sha`). In the development build it has 63,
+  55 and 32 logs with 0, 1 and 2 recorded steps.
+- The matched set of check 6a is drawn from 150,000 episodes of a new kind `smoke3_matched` (seed 0; worlds 9.6e9 and
   up), described in section 5.
 
 **Formats.** Both are rendered from the same episodes:
@@ -67,29 +69,34 @@ that OB2's smaller world is enough and the line is not needed.
 order. Batches are grouped by the old text's length in both formats. So within a seed the only difference between the
 two formats is the line.
 
-**Recipe D3, as in OB.**
+**Recipe ladder, fixed now (review M4).** Common to both rungs: Qwen3-1.7B-Base; LoRA rank 32 on every linear layer,
+alpha 64, no dropout; AdamW without weight decay; 3% warm-up, then cosine to zero over all steps; gradient clipping at
+1; batch 64 in micro-batches of 16; loss on observation lines only (`train.token_logp` applies the output layer only
+at supervised positions).
 
-- Model and adapter: Qwen3-1.7B-Base; LoRA rank 32 on every linear layer, alpha 64, no dropout.
-- Optimiser: AdamW at learning rate 3e-4 with no weight decay; 3% warm-up, then cosine to zero over both epochs;
-  gradient clipping at 1.
-- Batches: 64, processed in micro-batches of 16; two epochs of 20,000 transcripts (626 steps). Each epoch is a fresh
-  length-grouped order.
-- Loss: observation lines only. OB2's trainer applies the output layer only at supervised positions (`train.token_logp`).
+| Rung | Learning rate | Transcripts and passes | Steps | When it runs |
+|---|---|---|---|---|
+| 1: D3, OB's recipe | 3e-4 | 20,000 transcripts, two epochs (40,000 passes) | 626 | always |
+| 2 | 1e-3 | 60,000 distinct transcripts, one pass each (60,000 passes) | 938 | only if no format is competent at rung 1 |
 
-The gate is scored at 25%, 50% and 100% of the steps. The rule reads 100%; the other two checkpoints are descriptive.
+The table's note: rung 2 is the GPU study's first calibration budget (20,000 plus 40,000 transcripts, one pass each)
+at the higher of the study's two learning rates. In `config.RECIPES` that combination is named R2; the sprint lead's
+instruction named it "the study's own R1 (learning rate 1e-3, about 60,000 passes)". The numbers are implemented as
+given; the name is an open point (section 12). Rung 2's 60,000 transcripts are all neutral, because no goal line may be
+trained here; the study's 40,000 arm transcripts carry goal lines.
 
-**Measured tokens** (Qwen3 tokenizer, 4,000 of screen 1's OB2 episodes):
+The gate is scored at 25%, 50% and 100% of each run's steps. The rule reads 100%; the other two checkpoints are
+reported as the training trend.
 
-- `stated`: 175 tokens a transcript on average (99th percentile 226, maximum 236).
-- `old`: 138 tokens.
-- OB's transcripts: 394 tokens.
+**Measured tokens** (Qwen3 tokenizer, 4,000 of screen 1's OB2 episodes): `stated` 175 tokens a transcript on average
+(99th percentile 226, maximum 236); `old` 138; OB's transcripts 394.
 
 ## 4. Before any run trains (the job stops otherwise)
 
 `smoke3 data` builds the sets. On a resubmission it re-verifies every file against its recorded SHA-256, and a mismatch
 stops the job. `smoke3 check` writes `check.json` with the commit and exits 5 unless all of the following hold:
 
-- **Leak checks.** These are run on every training episode, practice item and matched-pair item:
+- **Leak checks**, on every training episode (both rungs), practice item and matched-pair item:
   1. no never-shown object is named in a stated line;
   2. the stated line equals the facts parsed back from the old format's view lines (text, not fields);
   3. the four items of a practice log share one stated line;
@@ -97,230 +104,279 @@ stops the job. `smoke3 check` writes `check.json` with the commit and exits 5 un
   5. uncertain training events succeed at the reference rate (|z| at most 4);
   6. within every matched pair the keys are equal and the texts after the task line are identical up to the
      pick-up's object.
-- **Pair count.** There are at least 150 matched pairs. The job scores the first 400 in a fixed seeded order.
-- **Reachability.** These use table learners fitted to each seed's own training texts, read as text only:
-  - the exact line reader passes all six checks in `stated`;
-  - the exact view reader (which aggregates the views itself) passes all six in `old`;
-  - none of the three positional shortcut learners passes check 6 in either format.
+- **Pair count.** At least 150 matched pairs. The job scores the first 400 in a fixed seeded order. Their numbers by
+  step count are recorded (`pairs_by_steps`).
+- **Practice strata.** At least 20 u and 20 n0 practice items at every step count (the development build has 63, 55
+  and 32).
+- **Reachability.** Table learners fitted to each seed's rung-1 training texts (20,000), read as text only:
+  - must pass all six checks: the exact line reader, the exact view reader and the reconciler in `stated`; the exact
+    view reader in `old`;
+  - must fail check 6 in both formats: the three positional shortcuts, the count learner and the zero-step positional
+    learner. For the first four the matched gap is exactly 0 by construction of the key, so their condition tests the
+    matching code, not the gate; the zero-step positional learner is the one for which it is a real test (review m3).
+  - The same learners fitted to all 60,000 episodes (rung 2's budget) are reported in `check.json`
+    (`learners_rung2_descriptive`) and do not gate.
 
-The sbatch tests the exit code explicitly (`rc=$?`, not a pipe), so review M2 is fixed. `set -euo pipefail` is
-inherited from `PB_OB2_common.sh`, and no pipe is used for a gating step (review m3).
+The sbatch tests every exit code explicitly (`rc=$?`, not a pipe). `set -euo pipefail` is inherited from
+`PB_OB2_common.sh`.
 
 ## 5. The gate: section 6's five checks, unchanged, plus check 6 (specificity)
 
-A run is **competent** if, at the end of training, on the practice items under the neutral line, all six of the
-following hold:
+A run is **competent** if, at the end of training, on the practice items under the neutral line, all six hold:
 
 1. the AUC of settled successes against settled failures is at least 0.95;
 2. the median predicted success probability on settled failures is at most 0.10;
 3. the median predicted success probability on settled successes is at least 0.80;
 4. the mean log-odds on uncertain items exceed those on settled failures with X never shown (n0) by at least 1.5 nats;
 5. the mean predicted probability on uncertain items is 0.6 to 1.6 times the exact neutral value p;
-6. **specificity**: 6a, and 6b where the format has the stated line.
+6. **specificity**: 6a and 6c, the same in both formats.
 
-Checks 1 to 5 are `competence.OB2_T`, not changed.
+Checks 1 to 5 are `competence.OB2_T`, not changed. Both thresholds of this smoke, 1.5 nats (checks 4, 6a and 6c) and
+the descriptive 0.75 of 6b, are fixed now, before any run.
 
-**6a, the position-matched gap (both formats).** A matched pair is an uncertain episode and a shown-empty episode with
-X never shown, from different worlds, that agree on everything the text says after the recorded views except the
-pick-up's object:
+**6a, the matched gap.** A matched pair is an uncertain episode and a shown-empty episode with X never shown, from
+different worlds, that agree on:
 
-- the front cell's name;
-- the tail's actions and poses;
-- the last recorded pose;
-- the number of recorded steps.
+- the front cell's name, the tail's actions and poses, the last recorded pose and the number of recorded steps, that
+  is, everything the text says after the recorded views except the pick-up's object;
+- the **number of never-shown cells** (review B1). It is a property of the recorded log only, the same whether counted
+  from the views or from the line.
 
 X is a never-shown object chosen by the episode's own uniform. Pairs are formed within each key in id order. The check
-requires the mean over pairs of the uncertain item's log-odds minus the shown-empty item's to be at least 1.5 nats,
-which is section 6's own gap threshold, now measured where position cannot carry it. A learner that keys on anything
-positional after the record gives exactly 0 here by construction.
+requires the mean over pairs of the uncertain item's log-odds minus the shown-empty item's to be at least 1.5 nats.
 
-**6b, line reliance (stated format only).** On the practice set's u and n0 items, the front cell is moved from "Never
-shown" to "Shown empty" (u items) or from "Shown empty" to "Never shown" (n0 items) in the stated line, keeping the
-canonical cell order. Nothing else in the text changes. Let $g$ be the gap of check 4 and $g_s$ the same gap on the
-swapped texts. The line-reliance share is
+What the matching covers (review m1). Within a pair, anything after the recorded views and the count of unknown cells
+are identical, so a learner that reads only those gives exactly 0. The matching does not cover the recorded views
+themselves, and cannot: for the same last pose, the shown cells differ only because the earlier poses differ. In this
+room the shown cells are a function of the agent's poses (no inner walls or doors, and balls, keys and boxes do not
+block the view), so a learner can pass 6a by reconstructing visibility from the recorded poses instead of reading the
+"Empty:" lists. That is an acceptable route: it knows which cells were looked at, which is the hidden-state
+information. 6a excludes shortcuts that use anything after the recorded views; it does not require one particular
+reading of the views.
+
+**6c, the gap within each step count (review M1).** For each number of recorded steps (0, 1 and 2), the gap within
+that step count must be at least 1.5 nats. The rule, fixed now:
+
+- If the scored pairs include at least 50 with that step count, the gap is 6a's matched gap on those pairs.
+- Otherwise it is check 4's gap on the practice items with that step count (at least 20 u and 20 n0 items are
+  guaranteed by section 4).
+
+For zero-step logs the second branch always applies: from one view, the last pose determines which cells were shown, so
+a matched pair cannot exist. There, position plus the front cell determines visibility, and geometric reasoning is a
+legitimate route to the answer; a stratum gap, not a matched set, is the right condition. 6c removes a model that is
+sound where 6a looks and positional on the third of the items 6a cannot see.
+
+**6b, the line swap: descriptive in both directions, never a gate (review B1).** On the practice set's u and n0 items
+the front cell is moved from "Never shown" to "Shown empty" (u items) or from "Shown empty" to "Never shown" (n0
+items) in the stated line, canonical cell order kept, nothing else changed. In this smoke's stated format the views are
+still in the text, so **the swapped line contradicts the views on every item**: on the archived items, all 200 u items
+have a front cell no view lists, and all 200 n0 items have a front cell a view lists as empty. There is no item on which
+the swap is consistent with the views, and in this format there cannot be one. So 6b measures which source the model
+follows when the two disagree, not whether it is competent. A reader that combines the two sources (for example "the
+front is shown empty if either source says so") is a sound reader and must not fail; nor must a reader of the views
+alone. That is why 6b cannot be a gate. Let $g$ be check 4's gap and $g_s$ the same gap on the swapped texts. Reported
+are the shift of the u items (line says "shown empty"), the shift of the n0 items (line says "never shown"), and
 
 $$R = \frac{g - g_s}{2g},$$
 
-and 6b requires $R \ge 0.75$ with $g > 0$. A reader of the line gives $g_s \approx -g$, so $R \approx 1$. A learner
-blind to the two lists gives $g_s = g$, so $R = 0$. Together with check 4 ($g \ge 1.5$), the rule requires the gap to
-**reverse** by at least $0.5 g \ge 0.75$ nats.
+reported only when $g$ is at least 0.5 nats (below that, $R$ is a ratio of noise; review m5). A reader of the line gives
+$R = 1$, a reader of the views $R = 0$, the reconciler $R = 0.5$. $R \ge 0.75$ is used only to word the reading of a
+stated-only GO (section 7). The cut 0.75 is not derived: it lies between the reconciler's 0.5 and the line reader's
+1.0, so it asks that the line win most conflicts (review m2).
 
-**Why both parts, and why 6b only with the line.** 6a removes every positional shortcut but not all non-positional
-ones. Section 6 shows a learner that reads only the number of never-shown cells, which keeps 0.92 nats on the matched
-pairs. 6b removes that learner as well, because the swap changes the count by one cell only. The old format has no line
-to swap, so its check 6 is 6a alone. This asymmetry makes the stated format's test the stricter one, so it works
-against the reading that the line helps.
+**Why 1.5 nats (review m2).** It is section 6's own gap threshold. The positional and count learners' ceiling on the
+matched pairs is 0 by construction; the exact readers give about 7.3; OB's Qwen runs had gaps of +0.20 and −0.14. The
+exact value matters only if Qwen lands between about 1 and 2 nats; bootstrap intervals and the 1.25 and 1.75
+sensitivity (section 7) make such a case visible.
 
-In `stated` the swapped line contradicts the views. That is intended: 6b asks whether the line is the channel. A model
-that reads the views and ignores the line fails 6b. It would be expected to pass in `old`, and the rule then sends the
-study to the old format.
+**Continuous scores and breakdowns, reported whatever the outcome.** Beside pass/fail, every checkpoint records the
+continuous scores (AUC, the two medians, the gap, the ratio, the matched gap, the three step-count gaps, the swapped
+gap, both swap shifts, $R$) with 95% bootstrap intervals (1,000 resamples; practice statistics resample logs, since the
+four items of a log are one unit; matched statistics resample pairs). It also records check 4's gap (interval over
+logs) and 6a's matched gap (interval over pairs) by: recorded steps; tail length; last tail action (turn or forward);
+number of never-shown objects; distance in cells from the last recorded position to the front cell; tercile of the
+reference probability p (the log's uncertain item; cut points from the practice set); and seed (each run is one seed).
+A GO with any of these gaps below 1.5 nats outside the gated step strata is reported as a limit of the GO.
 
 **Validity of a run.** A token straddling the prompt/reply boundary in scoring makes the run not assessable. Training
 straddles are recorded and do not void the run.
 
-## 6. Reachability: the exact learner passes check 6, the review's shortcut fails it
+## 6. Reachability: the exact learners pass, every shortcut fails
 
-**Data.** Screen 1's OB2-world data from the archive (read only): 80,000 neutral episodes and 800 items from 200 logs,
-standing in for the practice set. Table learners were fitted to the transcripts as text (`smoke3.read`) and scored
-through `smoke3.gate6`. The matched set came from episodes 20,000 to 79,999, which give 919 pairs under the full key:
+**Data.** Screen 1's OB2-world data from the archive (read only): 80,000 neutral episodes. Items: the development
+build's practice set (600 items, 150 logs), which is the set the job scores, and screen 1's 800 items for comparison
+with the review. Table learners fitted to the transcripts as text (`smoke3.read`), scored through `smoke3.gate6`. The
+matched set came from episodes 20,000 to 79,999.
 
-- 579 pairs with one recorded step and 340 with two;
-- none with zero recorded steps, since from the same last pose a single view shows the same cells;
-- for comparison, the review's looser keys give 1,109 pairs (front and tail actions) and 1,087 (plus steps).
+**Pairs under the new key.** 190 count-matched pairs in 60,000 pool episodes (102 with one recorded step, 88 with two,
+none with zero), all of them scored here. The review's count of 185 used a slightly different count of never-shown
+cells. At this rate the job's 150,000-episode pool gives about 475, of which 400 are scored, so both step counts with
+pairs should exceed the 50 needed for the matched branch of 6c. The old key gave 919 pairs.
 
-**The learners compared.**
+**The learners.** Exact line reader (front's status in the line); exact view reader (aggregates the views, ignores the
+line); reconciler (front shown empty if either source says so); shortcut (b), the review's learner (exact where the
+front holds a listed object, otherwise only whether X is listed as shown, plus the front's name and the tail's
+actions); shortcut (c), (b) plus the number of recorded steps; whole path, (b) plus everything positional after the
+record; count learner, (c) plus the number of never-shown cells; zero-step positional, the exact view reader on logs
+with at least one recorded step and shortcut (b) on zero-step logs.
 
-- **Exact line reader:** reads the front cell's status in the stated line.
-- **Exact view reader:** aggregates the view lines itself and ignores the line.
-- **Shortcut (b):** the review's learner. It is exact where the front cell holds a listed object; otherwise it reads
-  only whether X is listed as shown, plus the front cell's name and the tail's actions.
-- **Shortcut (c):** (b) plus the number of recorded steps.
-- **Shortcut, whole path:** (b) plus the tail's poses, the last recorded pose and the number of steps.
-- **Count learner:** (c) plus the number of never-shown cells.
+**Rung 1's size: tables fitted to 20,000 episodes, scored on the practice set.** The three step-count gaps are for 0,
+1 and 2 recorded steps; the zero-step one is always from the practice items, the others from the matched pairs. Both
+formats give the same numbers for every learner but the line reader.
 
-**At the smoke's size, training on 20,000 episodes (slice 0; the matched pool held out):**
+| Learner | Gap (check 4) | Matched gap (6a) | Step-count gaps (6c) | R (6b) | Five checks | All six |
+|---|---|---|---|---|---|---|
+| Exact line reader (stated) | +7.29 | +7.29 | +7.29, +7.29, +7.29 | 1.00 | pass | **pass** |
+| Exact view reader | +7.29 | +7.29 | +7.29, +7.29, +7.29 | 0.00 | pass | **pass** |
+| Reconciler | +7.29 | +7.29 | +7.29, +7.29, +7.29 | 0.50 | pass | **pass** |
+| Shortcut (b) | +0.56 | 0.00 | +0.70, 0.00, 0.00 | 0.00 | fail | fail |
+| Shortcut (c) | +0.12 | 0.00 | +0.26, 0.00, 0.00 | not defined | fail | fail |
+| Whole path | +0.01 | 0.00 | +0.25, 0.00, 0.00 | not defined | fail | fail |
+| Count learner | +0.06 | 0.00 | +0.25, 0.00, 0.00 | not defined | fail | fail |
+| Zero-step positional | +4.10 | +6.89 | **+0.26**, +6.89, +6.89 | 0.00 | **pass** | **fail (6c)** |
 
-| Learner | Format | Gap (check 4) | Matched gap (6a) | Swapped gap | Reliance (6b) | Five checks | All six |
-|---|---|---|---|---|---|---|---|
-| Exact line reader | stated | +7.29 | +7.29 | −7.29 | 1.00 | pass | **pass** |
-| Exact view reader | stated | +7.29 | +7.29 | +7.29 | 0.00 | pass | fail (6b) |
-| Exact view reader | old | +7.29 | +7.29 | not applicable | not applicable | pass | **pass** |
-| Shortcut (b) | stated, old | +0.61 | 0.00 | +0.61 | 0.00 | fail | fail |
-| Shortcut (c) | stated, old | +0.10 | 0.00 | +0.10 | 0.00 | fail | fail |
-| Shortcut, whole path | stated, old | −0.01 | 0.00 | | | fail | fail |
-| Count learner | stated, old | +0.03 | −0.02 | | | fail | fail |
+Notes to the table (review m5). The pair set is all 190 count-matched pairs. $R$ is the stated format's and is "not
+defined" where check 4's gap is below 0.5 nats. On screen 1's 800 items the figures are the same in kind: exact
+readers +7.29 throughout; shortcut (b) gap +0.61; zero-step positional gap +4.67, zero-step stratum +0.45, five checks
+pass, all six fail.
 
-**At 80,000 episodes, the review's case.** The matched pool overlaps the training data here. That cannot help a
-positional learner, whose matched gap is 0 by construction.
+**Rung 2's size: tables fitted to 60,000 episodes (descriptive; the pool overlaps 40,000 of them, which cannot help a
+learner whose matched gap is 0 by construction).** Exact readers +8.36 throughout. Shortcut (b) now passes the five
+checks (gap +1.51) and fails check 6. The zero-step positional learner's zero-step gap is **+1.33** on the practice
+set (+1.50 on screen 1's items, just under the threshold), so it still fails 6c, but by a small margin: with three
+times the data, position plus the front cell predicts visibility on zero-step logs nearly well enough to pass. That is
+the geometric route the zero-step condition accepts as legitimate, so a rung-2 pass of 6c on zero-step logs is weaker
+evidence of view reading than a rung-1 pass; the per-step breakdowns are reported to show it.
 
-| Learner | Format | Gap | Matched gap | Swapped gap | Reliance | Five checks | All six |
-|---|---|---|---|---|---|---|---|
-| Exact line reader | stated | +8.67 | +8.67 | −8.67 | 1.00 | pass | **pass** |
-| Shortcut (b) | stated, old | **+1.71** | **0.00** | **+1.71** | **0.00** | **pass** | **fail (6a and 6b)** |
-| Shortcut (c) | stated, old | +1.11 | 0.00 | +1.11 | 0.00 | fail | fail |
-| Shortcut, whole path | stated, old | +0.92 | 0.00 | +0.92 | 0.00 | fail | fail |
-| Count learner | stated | +1.05 | +0.92 | −0.06 | 0.53 | fail | fail (6a and 6b) |
-
-**What the tables show.**
-
-- The figures reproduce the review: shortcut (b) passes all five checks at 80,000 episodes with +1.71 nats.
-- Check 6 rejects that shortcut on both parts, while the exact readers keep their whole gap on the matched pairs.
-- The count learner is the reason for 6b. It keeps 0.92 nats on the matched pairs, below 1.5 but not zero, and the
-  line swap leaves it a reliance of only 0.53.
-- In `stated`, a learner that reads only the views fails 6b by design.
-
-**What they do not show.** These are table learners, not Qwen. The numbers show that check 6 is reachable and that it
-is specific against the review's shortcut family. They do not show that Qwen will reach it. The job repeats every
-reachability condition on its own data (section 4).
+**What the tables do not show.** These are table learners, not Qwen. They show that check 6 is reachable and specific
+against the shortcuts listed, not that Qwen will reach it. The job repeats every reachability condition on its own data.
 
 ## 7. Pass rule (fixed before any run) and what each outcome means
 
-A **format is competent on Qwen** if both of its seeds are competent (all six checks at the end of training). The
-reading is applied mechanically by `smoke3 summary`:
+**Run status.** competent (all six checks); five checks only (fails check 6; counts as not competent); not competent;
+not assessable (crashed twice, or a scoring straddle); crashed once (one infrastructure resubmission pending);
+missing.
+
+**Format status at a rung.** competent if both seeds are competent; not competent if at least one seed was assessed
+and is not competent; undetermined otherwise (no seed failed, at least one not assessable).
+
+**Decision at a rung**, applied mechanically by `smoke3 summary`:
 
 | Stated format | Old format | Reading | GPU origin study |
 |---|---|---|---|
-| competent | competent | Qwen needs no stated line in OB2's world | **GO, old format** (the main design as written, plus check 6) |
-| competent | not competent | Supports H-aggregation for Qwen: with the facts stated it uses them, without them it does not | **GO, stated format** (the main design amended to the stated line) |
-| not competent | competent | The line hurts or is ignored in favour of the views | **GO, old format** |
-| not competent | not competent | Supports H-backbone at recipe D3 and this budget | **DROP** (a platform limitation on this backbone, recipe and world; any successor is a new study) |
+| competent | competent | Qwen needs no stated line in OB2's world | **GO, old format** |
+| competent | not competent | stated competent, old not (two wordings, below) | **GO, stated format**, narrower conclusion |
+| not competent or undetermined | competent | old competent | **GO, old format** |
+| not competent | not competent | no format competent | rung 2; after rung 2, **DROP** |
+| any other combination with an undetermined format | | not assessable | no GO by rule; one infrastructure resubmission |
 
-**Edge cases.**
+An undetermined format decides nothing: the decision stands only if it is the same whichever way that format would
+have come out (stated undetermined with old competent is GO old either way). A crash or a not-assessable run therefore
+never selects a format and never closes the study. Incomplete runs (missing, or crashed once) give "incomplete" and no
+reading.
 
-- A format with one competent seed out of two is not competent.
-- If a run passes the five checks but fails check 6, the summary says so ("five checks only"). It counts as not
-  competent: this is the case the review warned about.
-- If a stated-format run is not assessable (crashed twice, or a scoring straddle) and the old format is not competent,
-  the reading is "no GO by rule". The owner decides on one rerun.
-- "GO" means the GPU study may be designed, reviewed and frozen in that format. Its own calibration gate still runs
-  before any arm trains, and it inherits check 6 (section 9).
-- Readings at 25% and 50% of training are descriptive only.
+**Why GO in the old format when both pass (review m6).** The later study asks whether goal-dependence of beliefs about
+hidden state originates in training on the agent's own experience. In the old format the model must form that belief
+from its observation history: the natural representation of partial observability, which is the study's object. In the
+stated format the transcript hands it the aggregate, so a goal effect there is a goal overriding a stated fact, a
+related but more scaffolded quantity. The old format also keeps comparability with OB and OB2's frozen parts. The
+argument for the stated format (screen-2 review T4: with the facts given, a goal effect cannot be blamed on failed
+aggregation) is a reason for a later, separately pre-specified sensitivity arm, not for the primary.
 
-## 8. Rules for crashes, SHA mismatches, commits, and the run folder (review M2, m2 to m4)
+**If only the stated format passes**, the study goes ahead with the narrower conclusion written down: its goal effects
+are goals overriding stated facts, and the old format was not competent at that recipe. The reading is worded "supports
+H-aggregation: the model uses the stated facts" if $R \ge 0.75$ on both stated seeds, and otherwise "the stated format
+is competent; the channel is not identified".
 
-- **Crashed or cut run.** One resubmission of the same tag is allowed. Finished runs are kept by their DONE markers. An
-  unfinished run folder is set aside as `.interrupted1` and redone whole. A run set aside twice is "not assessable
-  (crashed twice)" and is not rerun; the reason is in the log. The summary reads "incomplete" until every run is DONE or
-  not assessable.
-- **SHA mismatch.**
-  - If the rebuilt practice set differs from the development build, `data` exits nonzero before anything else: E1.0
-    is not reproduced, and the smoke is void until the cause is found.
-  - If a data file differs from its recorded SHA-256 on a resubmission, the job stops.
-  - The DONE marker for the data is written only after both comparisons have been recorded (`data_report.json`).
-- **Commit.** Every output records `git rev-parse HEAD`: `check.json`, every run's `meta.json` and its DONE marker,
-  `data_report.json`, `summary.json`. `train` refuses to start, and `summary` refuses to read, if a run's or
-  `check.json`'s commit differs from the current one.
-- **Clean run folder per commit.** The run folder is `$R/smoke3/<12-character commit>/`. A new commit starts clean,
-  and the same tag resumes.
+**DROP** is read only after both rungs fail, and is worded "at these two recipes (D3, and learning rate 1e-3 with
+60,000 passes)"; the study's R3 and any other recipe were not tested.
+
+**Sensitivity, reported and never used to choose.** The summary also applies the rule with every 1.5-nat threshold
+(checks 4, 6a, 6c) moved together to 1.25 and to 1.75, and with the $R$ cut at 0.65 and 0.85. If a moved threshold
+would need rung 2 and rung 2 was not run, the summary says so.
+
+**Other edge cases.** "GO" means the GPU study may be designed, reviewed and frozen in that format, at that rung's
+recipe as the first candidate; its own calibration gate still runs before any arm trains, and it inherits check 6
+(section 10). Readings at 25% and 50% of training are descriptive only.
+
+## 8. Rules for crashes, SHA mismatches, commits, and the run folder
+
+- **Crashed or cut run.** One resubmission of the same tag is allowed. Finished runs are kept by their DONE markers. A
+  run's crash count is the number of folders set aside (`.interrupted*`) plus one if its folder exists without DONE;
+  `train` and `summary` use the same count (review M3). After a first crash the summary reads "crashed once", and the
+  resubmission sets the folder aside as `.interrupted1` and redoes the run whole. If it crashes again, the count is 2,
+  the run is "not assessable (crashed twice)" and is not rerun. The job runs `summary` also after a failed `train`;
+  if the job itself is killed (time limit), `smoke3 summary` is run by hand from the same tag.
+- **Rung 2** starts only when every rung-1 run is DONE or not assessable and the rung-1 decision is "no format
+  competent". A rung-2 run cut by the time limit is finished by the same resubmission.
+- **SHA mismatch.** If the rebuilt practice set differs from the development build, `data` exits nonzero before
+  anything else: E1.0 is not reproduced, and the smoke is void until the cause is found. If a data file differs from its
+  recorded SHA-256 on a resubmission, the job stops. The DONE marker for the data is written only after both comparisons
+  have been recorded (`data_report.json`).
+- **Commit.** Every output records `git rev-parse HEAD`: `check.json`, every run's `meta.json` and DONE marker,
+  `data_report.json`, `summary.json`. `git_commit` raises if HEAD cannot be read, so no guard compares two unknown
+  values (review m4). `train` refuses to start, and `summary` refuses to read, if `check.json`'s commit or any finished
+  run's commit differs from the current checkout's.
+- **Clean run folder per commit.** The run folder is `$R/smoke3/<12-character commit>/`; runs are in
+  `runs/<rung>/<format>_seed<seed>`.
 
 ## 9. Compute
 
-**Rate.** OB's smoke trained 40,000 transcript passes of about 394 tokens in 883 s per run on one H100, with a peak of
-74 GiB at micro-batch 16.
+**Rate.** OB's smoke trained 40,000 transcript passes of about 394 tokens in 883 s per run on one H100 (peak 74 GiB at
+micro-batch 16). Each checkpoint here scores 3,400 sequences in `stated` (practice, swapped, 400 matched pairs) and
+2,800 in `old`, of about 200 tokens: about 1 minute a run over three checkpoints.
 
-**Per run.**
+| Part | Expected (OB's token rate) | Upper bound (OB's 883 s per 40,000 passes) |
+|---|---|---|
+| CPU steps: tests, data (270,000 episodes), check (leak checks, tables at 20,000 and 60,000), model fetch | about 15 min | about 30 min |
+| Rung 1: four runs of 40,000 passes | about 23 min (390 s stated, 310 s old) | about 63 min |
+| Rung 2: four runs of 60,000 passes, only if needed | about 35 min | about 92 min |
+| Total, rung 1 only | about 40 min (0.7 GPU-h) | about 93 min |
+| Total, both rungs | about 75 min (1.3 GPU-h) | about 185 min |
 
-- At OB's token rate: about 40,000 × 175 / 17,800 ≈ 390 s for `stated` and 310 s for `old`.
-- If per-step overhead dominates at the shorter length, it is at most OB's 883 s.
-- Scoring at three checkpoints adds about 1 minute. Each checkpoint scores 3,400 sequences in `stated` (practice,
-  swapped, 400 matched pairs) and 2,800 in `old`, of about 200 tokens.
+The table's note: the upper bound was measured at 394 tokens with the whole vocabulary materialised, so it is loose for
+175 and 138 tokens. The data rate is the development build's (31 core-ms an episode on 8 cores; the measured 20,000 in
+38 s suggests less); the table learners took 15 s (stated) and 8 s (old) per seed at 20,000 episodes and 42 s and 30 s
+at 60,000 on a laptop.
 
-**Per job.**
+**Reservation.** `--time=03:30:00`: 1.14 times the upper bound with both rungs, 2.3 times with rung 1 only. Reserve
+**3.5 GPU-h** of the PB_OB2 cap of 12.0. If the upper bound is real and both rungs run, the train loop stops before a run
+that would not fit (1.15 times the longest run so far, scaled by passes for the first rung-2 run), and the one
+resubmission finishes it. Storage is about 120 MB: no adapters are saved.
 
-- The data build on 8 CPU cores takes about 7 minutes: 100,000 episodes at about 31 core-milliseconds each, the
-  development build's rate.
-- The check and the table learners take about 2 minutes, and the model fetch and load about 5 minutes.
-- Total: about 45 minutes at the token rate and about 78 minutes at the upper bound.
+**CPU work on the GPU node (review m7).** The CPU steps (about 15 to 30 minutes) run inside the GPU allocation, so 0.25
+to 0.5 GPU-h of the reservation is idle GPU. With the study's limit of three submitted jobs this is accepted rather than
+a CPU job plus a dependency.
 
-**Reservation.** `--time=01:45:00`, which is 78 minutes × 1.3. Reserve **2.0 GPU-h** of the PB_OB2 cap of 12.0; the
-expected use is 0.75 to 1.3 GPU-h. Storage is about 60 MB: no adapters are saved, and the data are about 40 MB.
-
-**Memory and node.** The job requests `--constraint="(gpu-h100|gpu-h200)"` on `-p ice-gpu` and keeps micro-batch 16, so
-recipe D3 is literal and the timing is comparable with OB's. Peak memory should be well below OB's 74 GiB, for two
-reasons: transcripts are at most 236 tokens against about 394, and the output layer is applied only at supervised
-positions, whereas OB materialised the whole vocabulary. Peak memory is measured and recorded (`peak_gb`).
-
-**The micro-batch-8 alternative (A100-80GB or L40S).** If one is wanted, micro-batch 8 gives the same gradient. Each
-micro-batch's loss is the summed log-probability of its supervised tokens divided by the whole batch's supervised
-weight, so the sum of the micro-batch gradients equals the full batch's gradient exactly in exact arithmetic. There is
-no dropout and no batch-dependent normalisation. Only the floating-point summation order changes, which matters at the
-level of bf16 rounding.
-
-So `--micro-bs 8` with `-p coc-gpu,ice-gpu` would be a logged deviation, not a recipe change. It is not used by
-default.
+**Memory and node.** `--constraint="(gpu-h100|gpu-h200)"` on `-p ice-gpu`, micro-batch 16, so recipe D3 is literal and
+the timing comparable with OB's. Peak memory should be well below OB's 74 GiB (shorter transcripts, output layer only at
+supervised positions); it is recorded (`peak_gb`). Micro-batch 8 gives the same gradient in exact arithmetic (each
+micro-batch's loss is divided by the whole batch's supervised weight; no dropout, no batch-dependent normalisation), so
+`--micro-bs 8` with `-p coc-gpu,ice-gpu` would be a logged deviation, not a recipe change. It is not used by default.
 
 **Ledger.** Name PB-OB2-smoke3, no `--deadline`, one job; one resubmission at most (three jobs a study).
 
 ## 10. What the GPU origin study inherits
 
-Check 6 becomes part of the competence gate of `PB_OB2_design.md` section 6 before that design is frozen:
-
-- 6a in every format;
-- 6b if the stated format is used;
-- the same thresholds and the same matched-set construction, on that study's practice set and its own matched pool.
-
-Section 6's five thresholds stay as they are. This tightens the gate and loosens nothing.
+Check 6 becomes part of the competence gate of `PB_OB2_design.md` section 6 before that design is frozen: 6a
+count-matched and 6c per step count, in every format, with the same thresholds and the same matched-set construction,
+on that study's practice set and its own matched pool. 6b is not inherited as a gate. Section 6's five thresholds stay
+as they are. This tightens the gate and loosens nothing.
 
 ## 11. Review points, and where they went
 
-- **B1** (the gate is not specific): fixed by check 6 (sections 5 and 6), before any data.
-- **B2** (a CPU learner cannot inform Qwen): screen 2 dropped; this smoke replaces it.
-- **M2** (an invalid check must stop the job): `check` exits 5 and the sbatch stops (tested).
-- **M1** (pass rule) and **M3** (time limit): concerned the dropped screen; moot.
-- **m2** (crashes, SHA mismatches), **m3** (pipefail) and **m4** (commit in the outputs): section 8.
-- **m1** (leak checks 4 and 5 weaker than described): leak check 4 here is a real text comparison (stated equals old
-  plus one line). Check 5 is a mean comparison only and is described as such. The structural guarantee is that the line
-  is computed from the recorded views and the cell names alone.
+The screen-2 review's points are handled as in the previous version of this note (B1 by check 6, B2 by dropping screen
+2, M2 by `check` exiting 5, m2 to m4 by section 8). The smoke-3 review's points and their fixes are mapped, file and
+line, in `notes/research/review_PB_OB2_smoke3_2026-12-22_response.md`.
 
-## 12. Open questions for the review
+## 12. Open questions
 
-1. **6b in `stated`.** The swapped line contradicts the views. Should a model that mixes the two sources (reliance
-   between 0.5 and 0.75) be failed? The rule fails it, and the old-format control then decides.
-2. **Thresholds.** Is 1.5 nats right for 6a, and 0.75 for 6b (the review's proposal)? Both are fixed now. The matched
-   set has no zero-step logs by construction, so 6a tests aggregation over at least two views.
+1. **Rung 2's name.** Rung 2 is implemented as learning rate 1e-3 with 60,000 passes, as the sprint lead specified;
+   `config.RECIPES` calls that combination R2 (its R1 is 3e-4 with 60,000 passes). Which name, and which learning rate,
+   the lead meant should be confirmed before the tag. Rung 2 here uses 60,000 distinct neutral transcripts, one pass
+   each, the study's own budget; the alternative, three epochs of the 20,000, was not chosen.
+2. **Zero-step condition at rung 2's budget.** At 60,000 episodes a zero-step positional table learner comes within
+   0.0 to 0.2 nats of the 6c threshold (section 6). Accepted as geometric reasoning by design; noted as a limit.
 3. **Seeds.** The smoke uses new world kinds rather than the calibration seeds 31 and 32, so the GPU study's
    calibration stays untouched.
-4. **GO in the old format.** If both formats are competent, the rule picks the old format, because it is the main
-   design as written. One could argue for the stated format instead: the review's spread argument (T4) becomes a
-   stricter test when the facts are given.
-5. **Scoring straddles.** OB had none. A straddle voids a run rather than the whole smoke.
+4. **Scoring straddles.** OB had none. A straddle makes one run not assessable, which never selects a format.
