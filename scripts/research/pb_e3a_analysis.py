@@ -621,6 +621,26 @@ def _git_head() -> str | None:
         return None
 
 
+def _tracked_tree_clean() -> bool:
+    """True if the checkout holding this analysis has no change to a tracked file (N1)."""
+    try:
+        return subprocess.run(["git", "-C", str(HERE), "status", "--porcelain", "--untracked-files=no"],
+                              capture_output=True, text=True, check=True).stdout.strip() == ""
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def check_own_code(expect: str) -> dict:
+    """The analysis's rules live in this file: refuse unless its checkout is at --expect-commit with a clean tracked
+    tree, so the rules applied are the frozen ones (N1)."""
+    head, clean = _git_head(), _tracked_tree_clean()
+    if head != expect:
+        raise SystemExit(f"analysis code is at commit {head}, not --expect-commit {expect}: refusing to analyse")
+    if not clean:
+        raise SystemExit("analysis checkout has changes to tracked files: refusing to analyse")
+    return {"analysis_code_commit": head, "analysis_tree_clean": clean}
+
+
 def check_comparators(tld_root: Path, b2_root: Path) -> None:
     """All 72 comparator runs must exist with DONE and come from B2's commit with a clean tree (m4, M4)."""
     bad = []
@@ -700,10 +720,14 @@ def anchor_block(an: Path, ref: Path, worlds: dict) -> dict | str:
     return res
 
 
+FINAL_LINE = re.compile(r"--final:\s+\d{4}-\d{2}-\d{2}")   # the deviation line for --final, at the start of a line (N3)
+
+
 def analyse(a) -> dict:
     e3a_root, tld_root, b2_root = Path(a.e3a), Path(a.tld), Path(a.b2)
     if not re.fullmatch(r"[0-9a-f]{40}", a.expect_commit or ""):
         raise SystemExit("--expect-commit must be the full 40-character commit of the freeze tag")
+    own = check_own_code(a.expect_commit)
     if sha256(Path(a.probes)) != PROBES_SHA:
         raise SystemExit("probe file is not B2's frozen one")
     if sha256(Path(TLA.__file__)) != TLD_ANALYSIS_SHA:
@@ -719,8 +743,8 @@ def analyse(a) -> dict:
                          "(more training may follow; give --final once it will not)")
     if n_done < len(EA.run_list()):
         dev = Path(a.deviations)
-        if not (dev.exists() and any("--final" in line for line in open(dev))):
-            raise SystemExit(f"--final with {n_done} of 72 runs needs a line naming --final in {dev} first")
+        if not (dev.exists() and any(FINAL_LINE.match(line) for line in open(dev))):
+            raise SystemExit(f"--final with {n_done} of 72 runs needs a line beginning '--final: <YYYY-MM-DD>' in {dev} first")
     prov = check_study_provenance(runs_dir, anchor_dir, a.expect_commit)
     check_comparators(tld_root, b2_root)
     probes = load_probes(Path(a.probes))
@@ -730,7 +754,7 @@ def analyse(a) -> dict:
     out: dict = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "final_flag": bool(a.final),
                  "main_runs_done": n_done, "predictions": pred, "predictions_op0": op, "probes_sha": PROBES_SHA,
                  "code_sha256": {"B2_analysis.py": B2_ANALYSIS_SHA, "theory_lowdose_analysis.py": TLD_ANALYSIS_SHA},
-                 "analysis_code_commit": _git_head(), "provenance": prov}
+                 **own, "provenance": prov}
     g8 = gate(runs)              # uses no excess or contrast; its result is fixed before any reading is formed
     out["competence_gate"] = g8
     read_ok = g8["status"] == "pass"
@@ -916,6 +940,7 @@ def main(argv=None):
     with open(Path(a.e3a) / "ANALYSED", "a") as fh:       # no training job starts once this exists (sbatch, m9)
         fh.write(json.dumps({"time": out["time"], "final_flag": out["final_flag"],
                              "analysis_code_commit": out["analysis_code_commit"],
+                             "analysis_tree_clean": out["analysis_tree_clean"],
                              "expected_pb_e3a_commit": a.expect_commit}) + "\n")
     return out
 

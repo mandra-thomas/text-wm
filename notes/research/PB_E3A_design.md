@@ -330,7 +330,8 @@ validation loss and 0.02 nats in excess.
   Never after a competence failure.
 - **No reading before the end.** The analysis refuses to compute anything unless all 72 main runs have `DONE`, or
   `--final` is given once the study lead decides that no more training will follow. With fewer than 72 runs, `--final`
-  is refused until a line naming `--final` (time, reason, runs missing) is in `PB_E3A_deviations.md`. Once anything has
+  is refused until a line beginning `--final: <YYYY-MM-DD>` (then time, reason, runs missing) is in
+  `PB_E3A_deviations.md`; a sentence that merely mentions `--final` does not count. Once anything has
   been computed, no training job is submitted or resubmitted, and there is no extension after reading. This is
   enforced: before copy-off, `date > $R/ANALYSED` is written on the cluster, and the sbatch and the submit script refuse
   to start while `$R/ANALYSED` exists; the analysis appends its own record (time, `--final`, commits) to `ANALYSED` in

@@ -295,6 +295,13 @@ def _plant(root: Path, probes, pat, r_of_seed, fail_s5=False, informed_bad=None,
 def _analyse(root, b2code, final=False, deviations=None, commit=E3A_COMMIT):
     pytest.importorskip("scipy")                    # B2's frozen analysis and TLD's t_ci need scipy
     import pb_e3a_analysis as AN
+    with pytest.MonkeyPatch.context() as mp:        # planted runs carry "e"*40: stub the analysis's own-code checks
+        mp.setattr(AN, "_git_head", lambda: E3A_COMMIT)
+        mp.setattr(AN, "_tracked_tree_clean", lambda: True)
+        return _analyse_args(AN, root, b2code, final, deviations, commit)
+
+
+def _analyse_args(AN, root, b2code, final, deviations, commit):
     args = ["--e3a", str(root / "e3a"), "--tld", str(root / "tld"), "--b2", str(root / "b2"), "--probes", str(PROBES),
             "--b2-analysis", str(b2code / "scripts/research/B2_analysis.py"), "--outdir", str(root / "out"),
             "--expect-commit", commit, "--deviations", str(deviations or root / "no_deviations.md")]
@@ -366,7 +373,10 @@ def test_analysis_refuses_incomplete_and_checks_exploration(tmp_path, planted_in
     with pytest.raises(SystemExit):                                     # --final needs a logged deviation first
         _analyse(tmp_path, b2code, final=True)
     dev = tmp_path / "dev.md"
-    dev.write_text("2026-12-30 analysis with --final: seed 14 LR9 P5 did not finish\n")
+    dev.write_text("Policy: analysis with --final needs a dated line.\n")       # a mention is not the line (N3)
+    with pytest.raises(SystemExit):
+        _analyse(tmp_path, b2code, final=True, deviations=dev)
+    dev.write_text("--final: 2026-12-30 seed 14 LR9 P5 did not finish\n")
     out = _analyse(tmp_path, b2code, final=True, deviations=dev)
     assert out["tests"]["primary"]["n_seeds"] == 10                     # seed 14 incomplete, seed 13 off-share
     assert "LR1|S5|13" in out["competence_gate"]["invalid_runs"]
@@ -633,3 +643,32 @@ def test_onpolicy_e1_denominator_guard(tmp_path, planted_inputs, onpol_inputs, b
             runs[(g, "S5", s)], runs[(g, "P5", s)], runs[(g, "M10m", s)] = mk(0.0), mk(_noise(s) + 0.001), mk(0.3)
     op = AN.op0_predictions(AN.OP0_PRED_DEFAULT, AN.OP0_TLDOBS_DEFAULT)
     assert AN.e1_block(runs, {}, {}, op)["status"] == "not computed (denominator)"
+
+
+def test_analysis_refuses_own_code_not_at_expect_commit_or_dirty(monkeypatch):
+    """N1: the analysis refuses unless its own checkout is at --expect-commit with a clean tracked tree."""
+    import pb_e3a_analysis as AN
+    head = AN._git_head()
+    if head is None:
+        pytest.skip("analysis code is not in a git checkout")
+    with pytest.raises(SystemExit):                      # the real checkout is not at the planted commit
+        AN.check_own_code(E3A_COMMIT)
+    monkeypatch.setattr(AN, "_git_head", lambda: E3A_COMMIT)
+    monkeypatch.setattr(AN, "_tracked_tree_clean", lambda: False)
+    with pytest.raises(SystemExit):                      # right commit, edited tracked file
+        AN.check_own_code(E3A_COMMIT)
+    monkeypatch.setattr(AN, "_tracked_tree_clean", lambda: True)
+    assert AN.check_own_code(E3A_COMMIT) == {"analysis_code_commit": E3A_COMMIT, "analysis_tree_clean": True}
+    monkeypatch.setattr(AN, "_git_head", lambda: "f" * 40)
+    with pytest.raises(SystemExit):                      # clean, other commit
+        AN.check_own_code(E3A_COMMIT)
+    with pytest.raises(SystemExit):                      # analyse() itself calls the check before reading anything
+        AN.analyse(type("A", (), {"expect_commit": E3A_COMMIT, "e3a": ".", "tld": ".", "b2": "."})())
+
+
+def test_final_line_matches_only_the_dated_argument_line():
+    import pb_e3a_analysis as AN
+    assert AN.FINAL_LINE.match("--final: 2026-12-30 seed 14 LR9 P5 did not finish")
+    for bad in ("2026-12-30 analysis with --final: seed 14", "The --final flag needs a line.", "--final: soon",
+                "--finalize: 2026-12-30", "  --final: 2026-12-30"):
+        assert not AN.FINAL_LINE.match(bad), bad

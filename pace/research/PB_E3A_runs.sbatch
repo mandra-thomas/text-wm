@@ -21,8 +21,11 @@
 # One job runs the rows of notes/research/PB_E3A_runlist.tsv whose job column equals E3A_JOB (24 main runs: four seeds x
 # two worlds x arms S5, P5, M10m; job 1 first retrains the reproduction anchor, TLD's M10 seed 3 LR1). B2's frozen
 # trainer, recipe and probe file, through scripts/research/pb_e3a_run.py. Runs with DONE are skipped, so resubmitting
-# the same job resumes it. Variables are set before sbatch (never in --export, which cuts at commas):
-#   E3A_JOB=1|2|3  E3A_TAG=<freeze tag>  sbatch pace/research/PB_E3A_runs.sbatch
+# the same job resumes it. Resubmit a job through the submit script, which keeps its name, constraint and time limit:
+#   bash pace/research/PB_E3A_submit.sh <E3A_TAG> --submit --only J
+# By hand (variables before sbatch, never in --export, which cuts at commas), job 1 and jobs 2 or 3 respectively:
+#   E3A_JOB=1 E3A_TAG=<tag> sbatch --hold --job-name=PB-E3A-runs-1 --constraint=gpu-h100 -t 2:15:00 <exec>/pace/research/PB_E3A_runs.sbatch
+#   E3A_JOB=2 E3A_TAG=<tag> sbatch --hold --job-name=PB-E3A-runs-2 <exec>/pace/research/PB_E3A_runs.sbatch
 set -euo pipefail
 : "${E3A_JOB:?set E3A_JOB}" "${E3A_TAG:?set E3A_TAG}"
 RES=/storage/ice1/2/1/gmat3/research
