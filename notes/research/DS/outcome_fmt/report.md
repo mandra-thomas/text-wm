@@ -15,3 +15,13 @@ The four scoring jobs exited 3 at their 15-minute limit, at 15:59 EST on 17 Dece
 That is not the predeclared sample. `delta_fail_per_ep` for aware minus blind was not computed. The published yes/no comparison number was not used.
 
 Score files are in the local runs archive at `research_2026-12/DSPA/runs/outcome_{qual,dev,conf}/`. This note records the gate and the coverage. It does not replace those files.
+
+## Update, 21 December 2026: confirmatory scores complete
+
+The four shards were resumed from their saved progress with the same tag, code, items and submit options as on 17 December (`-t 00:15:00`). The scorer skips every state already in its `done` file, so only the 89 missing states were scored. Jobs 7872263 (s0), 7872264 (s1), 7872305 (s2) and 7872266 (s3) exited 0. A first s2 job, 7872265, stopped with a CUDA uncorrectable ECC error while loading weights, before writing anything, and was rerun on another node.
+
+Confirmatory scores now cover all 1,031 states and 20,620 queries: every state has all four conditions, and each condition has 5 candidates. There are no duplicate rows and no non-finite values. The 17 December rows are byte-identical; the four score files only gained lines. `metrics.json` keeps the 17 December coverage under `confirmatory.history`.
+
+The submit script at this tag writes `-t 00:14`, which Slurm reads as 14 seconds. The 17 December shard jobs were submitted with `-t 00:15:00`, and so were these. A first resubmission from the script, with a one-minute limit, was cancelled before any job started.
+
+Nothing else changed. `delta_fail_per_ep` for aware minus blind has still not been computed.
