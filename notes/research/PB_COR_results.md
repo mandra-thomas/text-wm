@@ -207,7 +207,7 @@ key `h_size`).
 
 **What it establishes.** In the informative world, a finite learner trained with exact or hidden-state propensity weights
 removes about two thirds to four fifths of the inappropriate share while keeping the legitimate share near 0.9, and is
-more accurate. It is selective in the frozen sense: it beats a *matched global shrink*, which scales all of ordinary
+more accurate over the three lines together (less accurate under the neutral line alone; post hoc, section 9). It is selective in the frozen sense: it beats a *matched global shrink*, which scales all of ordinary
 training's effects by one factor.
 
 What "selective" means here is narrower than the word suggests. The design added a second, descriptive rival to ask whether a
