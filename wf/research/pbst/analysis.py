@@ -211,6 +211,51 @@ def cells_LK(I: Items) -> list:
     return [I.mask(kind=[k], L=[L]) for k in KINDS for L in sorted(set(I.L.tolist()))]
 
 
+MARGINS = {"H1": MARGIN_P, "H2": MARGIN_NAT, "H3": MARGIN_P, "HL": MARGIN_K, "H2u": MARGIN_NAT, "H4": MARGIN_P,
+           "HU": K_LO, "HUu": K_LO}
+UNCOUPLED = {"H2": "H2u", "HU": "HUu", "HL": "HL"}       # the uncoupled comparator's tests in the places of H2 and HU
+
+
+def read_tests(T: dict, family: tuple | None = None, bias: float | None = None) -> dict:
+    """Holm adjustment over `family` (default PRIMARY) and the reading of every test that was computed (has "p"); tests
+    not in the family are unadjusted. The uncoupled comparator's H2u and HUu are Holm-matched: adjusted in the same
+    family with H2u, HUu in the places of H2, HU. bias: HL's bias bound (default HL_BIAS). In place; returns T."""
+    family = PRIMARY if family is None else tuple(family); bias = HL_BIAS if bias is None else bias
+    ph = LW.holm({k: T[k].get("p", 1.0) for k in family})
+    for k in T:
+        if "p" in T[k]:
+            T[k].update(p_holm=ph[k] if k in family else T[k]["p"], margin=MARGINS[k],
+                        family="primary" if k in family else "secondary (unadjusted)")
+            T[k].pop("p_holm_matched", None)
+    phu = LW.holm({k: T[UNCOUPLED[k]].get("p", 1.0) for k in family if k in UNCOUPLED})
+    for k, kk in (("H2u", "H2"), ("HUu", "HU")):
+        if "p" in T[k] and kk in phu:
+            T[k]["p_holm_matched"] = phu[kk]
+    for k in T:
+        if "p" not in T[k]:
+            continue
+        pk = T[k].get("p_holm_matched", T[k]["p_holm"])
+        if k in ("H2", "H2u"):
+            T[k]["reading"] = reading_equiv(dict(T[k], p_holm=pk), MARGIN_NAT)
+        elif k in ("HU", "HUu"):
+            T[k]["reading"] = "carry-over above 0.25" if pk <= 0.05 and T[k]["mean"] > K_LO else "not above 0.25"
+        elif k == "HL":
+            T[k]["reading"] = reading_equiv(T[k], MARGIN_K, bias=bias)
+        else:
+            T[k]["reading"] = reading(T[k], MARGINS[k])
+    return T
+
+
+def reread(o: dict, family: tuple | None = None, bias: float | None = None) -> dict:
+    """Re-apply the readings of primary() under another Holm family or HL bias bound: tests, H-twin against H-override
+    (both comparators) and the legitimate reading. The account does not depend on either. In place; returns o."""
+    read_tests(o["tests"], family, bias)
+    o["hypothesis"] = hypothesis(o)
+    o["hypothesis_uncoupled"] = hypothesis(o, "H2u", "HUu", "uncoupled")
+    o["legit_reading"] = legit_reading(o)
+    return o
+
+
 def primary(scores, I: Items, gates: dict | None = None) -> dict:
     """gates: {test: reason} for tests that a competence gate (scripts/research/PBST_main.py, design section 7) does not
     let be read; such a test is reported as "not read: <reason>" and, if primary, enters the Holm family with p = 1."""
@@ -253,34 +298,12 @@ def primary(scores, I: Items, gates: dict | None = None) -> dict:
         T[k], why[k] = None, f"not read: {why_k}"
     if T["HL"] is not None and not OPEN_OK[0] <= open_match["mean"] <= OPEN_OK[1]:
         T["HL"], why["HL"] = None, f"not read: learned open effects not comparable (ratio {open_match['mean']:.2f})"
-    ph = LW.holm({k: T[k]["p"] if T[k] else 1.0 for k in PRIMARY})
-    margin = {"H1": MARGIN_P, "H2": MARGIN_NAT, "H3": MARGIN_P, "HL": MARGIN_K, "H2u": MARGIN_NAT, "H4": MARGIN_P,
-              "HU": K_LO, "HUu": K_LO}
     for k in T:
         if T[k] is None:
             T[k] = {"reading": why[k], "mean": float("nan"),
                     "n": len(reg_r) if k == "H2" else len(reg_u) if k == "H2u" else len(unr_r) if k == "HU"
                     else len(unr_u) if k == "HUu" else n_seeds}
-            continue
-        T[k].update(p_holm=ph[k] if k in PRIMARY else T[k]["p"], margin=margin[k],
-                    family="primary" if k in PRIMARY else "secondary (unadjusted)")
-    # the uncoupled comparator's reading is Holm-matched: H2u and HUu take the places of H2 and HU in the family
-    phu = LW.holm({"H2": T["H2u"].get("p", 1.0), "HU": T["HUu"].get("p", 1.0), "HL": T["HL"].get("p", 1.0)})
-    for k, kk in (("H2u", "H2"), ("HUu", "HU")):
-        if "p" in T[k]:
-            T[k]["p_holm_matched"] = phu[kk]
-    for k in T:
-        if "p" not in T[k]:
-            continue
-        if k in ("H2", "H2u"):
-            T[k]["reading"] = reading_equiv(dict(T[k], p_holm=T[k].get("p_holm_matched", T[k]["p_holm"])), MARGIN_NAT)
-        elif k in ("HU", "HUu"):
-            pk = T[k].get("p_holm_matched", T[k]["p_holm"])
-            T[k]["reading"] = "carry-over above 0.25" if pk <= 0.05 and T[k]["mean"] > K_LO else "not above 0.25"
-        elif k == "HL":
-            T[k]["reading"] = reading_equiv(T[k], MARGIN_K, bias=HL_BIAS)
-        else:
-            T[k]["reading"] = reading(T[k], margin[k])
+    read_tests(T)
     tau = ratio(minus(sn, so), minus(sn, sf)); tau["class"] = klass(tau, ("local", "partial", "general", "above"))
     R = {"none": stat(level(scores, N, I, "r_ne")), "full": stat(level(scores, F_, I, "r_ne")),
          "obj0 held out": stat(level(scores, O, I, "r_ne", mask=held)),

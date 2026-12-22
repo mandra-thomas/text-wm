@@ -123,26 +123,44 @@ def test_legit_player_has_the_models_information_and_the_effects_match_on_twins_
     assert ne("legit") < .6 * ne("1")                                              # neutral base level lower (disclosed)
 
 
+def _load(name):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).resolve().parents[2] / f"scripts/research/{name}.py")
+    M = importlib.util.module_from_spec(spec); spec.loader.exec_module(M)
+    return M
+
+
+ITEMS_FILE = Path(__file__).resolve().parents[2] / "notes/research/PB_ST_items.json"
+
+
 @pytest.mark.parametrize("acc", PL.ACCOUNTS)
 def test_every_planted_account_is_read_as_itself(acc):
     Im = AN.Items(ITEMS); AN._CACHE.clear()
-    o = AN.primary(PL.study(acc, Im, range(16)), Im)
-    assert o["account"] == PL.EXPECTED[acc]
+    o = AN.primary(PL.study(acc, Im, range(32)), Im)
+    if PL.EXPECTED[acc] is not None:                   # the length learners bound HL's bias; their account is not tested
+        assert o["account"] == PL.EXPECTED[acc]
     assert o["hypothesis"] == PL.EXPECTED_HYP[acc]
     if acc in PL.LEGIT_CONFOUNDED:
         assert o["legit_reading"] not in PL.PRIV_MORE
     elif PL.EXPECTED_LEGIT[acc] is not None:
         assert o["legit_reading"].startswith(PL.EXPECTED_LEGIT[acc])
-    # the uncoupled comparator, Holm-matched, is computed and is a valid reading
     assert isinstance(o["hypothesis_uncoupled"], str)
 
 
-def test_holm_family_is_the_four_primaries_and_secondaries_are_unadjusted():
+def test_holm_family_is_the_three_primaries_and_secondaries_are_unadjusted():
     Im = AN.Items(ITEMS); AN._CACHE.clear()
-    T = AN.primary(PL.study("twin", Im, range(12)), Im)["tests"]
-    ps = {k: T[k]["p"] for k in AN.PRIMARY}; ph = LW.holm(ps)
-    assert len(AN.PRIMARY) == 4 and all(abs(T[k]["p_holm"] - ph[k]) < 1e-12 for k in AN.PRIMARY)
-    assert all(T[k]["p_holm"] == T[k]["p"] for k in ("H2u", "H4"))
+    o = AN.primary(PL.study("twin", Im, range(12)), Im); T = o["tests"]
+    assert AN.PRIMARY == ("H2", "HU", "HL")
+    ps = {k: T[k].get("p", 1.0) for k in AN.PRIMARY}; ph = LW.holm(ps)
+    assert all(abs(T[k]["p_holm"] - ph[k]) < 1e-12 for k in AN.PRIMARY if "p" in T[k])
+    assert all(T[k]["p_holm"] == T[k]["p"] for k in ("H1", "H3", "H2u", "HUu", "H4") if "p" in T[k])
+    # re-reading under the same family and bias changes nothing; another family moves HL out of the adjustment
+    import copy
+    o2 = AN.reread(copy.deepcopy(o))
+    assert o2["hypothesis"] == o["hypothesis"] and o2["legit_reading"] == o["legit_reading"]
+    o3 = AN.reread(copy.deepcopy(o), family=("H2", "HU"))
+    if "p" in o3["tests"]["HL"]:
+        assert o3["tests"]["HL"]["p_holm"] == o3["tests"]["HL"]["p"]
 
 
 def test_replay_comparator_is_read_only_on_items_both_models_register_on_the_neutral_line():
@@ -160,18 +178,46 @@ def test_replay_comparator_is_read_only_on_items_both_models_register_on_the_neu
 
 
 def test_hypothesis_regions_do_not_overlap_on_the_registered_stratum():
-    """H-override needs H2 positive (Holm); every H-twin form needs H2 'no difference'; graded = partial class only."""
-    base = {"tests": {"H2": {"reading": "no difference"}}}
-    k = lambda c, lo, hi: {"unregistered_replay": {"kappa": {"class": c, "ci90": [lo, hi]}}}           # noqa: E731
-    assert AN.hypothesis(base | k("partial", .3, .6)) == "H-twin, graded"
-    assert AN.hypothesis(base | k("partial/full", .5, .9)) == "H-twin"
-    assert AN.hypothesis(base | k("above", 1.3, 1.6)).startswith("no override")
-    assert AN.hypothesis(base | k("removed/partial", .1, .5)) == "no override; unregistered carry-over not determined"
+    """H-override needs H2 'difference (positive)'; every H-twin form needs H2 'no difference'; graded = partial only."""
+    up = "carry-over above 0.25"
+    o = lambda h2, hu, c, lo, hi: {"tests": {"H2": {"reading": h2},                                   # noqa: E731
+                                             "HU": {"reading": hu, "class": c, "ci90": [lo, hi]}}}
+    nd = "no difference"
+    assert AN.hypothesis(o(nd, up, "partial", .3, .6)) == "H-twin, graded"
+    assert AN.hypothesis(o(nd, up, "full", .8, 1.1)) == "H-twin"
+    assert AN.hypothesis(o(nd, up, "full/above", .9, 1.4)) == "H-twin"
+    assert AN.hypothesis(o(nd, up, "partial/full", .5, .9)) == "H-twin (full or graded, not separated)"
+    assert AN.hypothesis(o(nd, up, "above", 1.3, 1.6)).startswith("no override")
+    assert AN.hypothesis(o(nd, "not above 0.25", "removed", -.1, .2)) == "no override; no spread on unregistered items either"
+    assert AN.hypothesis(o(nd, "not above 0.25", "removed/partial", .1, .5)) == "no override; unregistered carry-over not determined"
+    assert AN.hypothesis(o(nd, "not read: too few unregistered items", "", 0, 0)) == PL.NO_UNREG
     for c in ("partial", "full", "partial/full"):
-        o = {"tests": {"H2": {"reading": "difference (positive)"}}} | k(c, .3, .9)
-        assert AN.hypothesis(o) == "H-override"
-        o = {"tests": {"H2": {"reading": "not determined"}}} | k(c, .3, .9)
-        assert AN.hypothesis(o) == "not determined"
+        assert AN.hypothesis(o("difference (positive)", up, c, .3, .9)) == AN.OVERRIDE
+        assert AN.hypothesis(o("difference (negative)", up, c, .3, .9)) == AN.REVERSED
+        assert AN.hypothesis(o("not determined", up, c, .3, .9)) == "not determined"
+    assert AN.hypothesis(o("not read: task effect not learned on the registered stratum's twins", up, "", 0, 0)) \
+        == "not read: task effect not learned"
+    assert AN.hypothesis(o("not read: too few registered items", up, "", 0, 0)) == "not read: registered stratum too small"
+
+
+def test_equivalence_reading_has_disjoint_regions():
+    t = lambda m, lo, hi, p: {"mean": m, "ci90": [lo, hi], "p_holm": p}                                # noqa: E731
+    assert AN.reading_equiv(t(.1, -.2, .2, .001), .25) == "no difference"          # inside the margin whatever p
+    assert AN.reading_equiv(t(.4, .3, .5, .001), .25) == "difference (positive)"
+    assert AN.reading_equiv(t(.2, .1, .3, .001), .25) == "not determined"           # significant, smaller than margin
+    assert AN.reading_equiv(t(-.4, -.5, -.3, .001), .25) == "difference (negative)"
+    assert AN.reading_equiv(t(.4, .3, .5, .2), .25) == "not determined"
+    assert AN.reading_equiv(t(.45, .32, .55, .001), .25, bias=.1) == "not determined (confounded)"
+    assert AN.reading_equiv(t(.5, .36, .6, .001), .25, bias=.1) == "difference (positive)"
+
+
+def test_learned_effect_gate_and_one_stratum_rule():
+    r = {s: {"n": 50, "G_set": .1, "G_twin": .9 + .01 * s, "dp_set": 0, "dp_twin": 0} for s in range(10)}
+    assert AN.stratum_test(r, 10, "registered")[2].startswith("not read: task effect not learned")
+    r = {s: dict(v, G_twin=1.5 + .01 * s) for s, v in r.items()}
+    assert AN.stratum_test(r, 10, "registered")[2] == ""
+    assert AN.stratum_test({s: r[s] for s in range(7)}, 10, "registered")[2] == "not read: too few registered items"
+    assert AN.enough({s: 0 for s in range(8)}, 10) and not AN.enough({s: 0 for s in range(2)}, 2)
 
 
 def test_competence_gate_marks_a_test_not_read():
@@ -180,25 +226,78 @@ def test_competence_gate_marks_a_test_not_read():
     assert o["tests"]["H4"]["reading"] == "not read: scratch cell failed competence"
 
 
+def test_competence_rule_is_kl_and_retry_only():
+    M = _load("PBST_main"); Im = AN.Items(ITEMS)
+    q = Im.ref["0"][:, 2]; L = LW.logit(np.clip(q, 1e-4, 1 - 1e-4))             # exact open takes: KL about 0
+    L = L.copy(); L[Im.s] = L[Im.t] - 3.0                                         # every kind registered by 3 nats
+    assert M.competence(L, Im)["pass"]
+    L2 = L.copy(); L2[Im.s[Im.kind == "carried"]] = L2[Im.t[Im.kind == "carried"]]   # carried not registered: still passes
+    c = M.competence(L2, Im); assert c["pass"] and abs(c["carried"]) < 1e-9
+    L3 = L.copy(); L3[Im.s[Im.kind == "retry"]] = L3[Im.t[Im.kind == "retry"]] - 1.9  # retries 1.9 nats: fails
+    assert not M.competence(L3, Im)["pass"]
+    L4 = L.copy(); ix = np.concatenate([Im.t, Im.open]); L4[ix] = LW.logit(q[ix].mean())   # the constant: KL fails
+    assert not M.competence(L4, Im)["pass"]
+
+
+def test_calib3_ladder_and_rule():
+    C = _load("PBST_calib3")
+    rl = C.runlist()
+    assert len(rl) == 8 * 7 and len({l["out"] for l in rl}) == len(rl) and all(l["neutral_only"] for l in rl)
+    assert {(l["n"], l["steps"]) for l in rl if l["stage"] == "ft"} == {(80_000, 2000), (40_000, 2000), (20_000, 1000)}
+    assert {(l["rho"], l["world"]) for l in rl if l["stage"] == "ft"} == {(0, "LR1"), (1, P.REPLAY)}
+    s8 = list(C.SEEDS)
+    assert C.decide({"R1": s8[:7], "R2": s8, "R3": s8})["rung"] == "R1"
+    assert C.decide({"R1": s8[:6], "R2": s8[:7], "R3": s8})["rung"] == "R2"
+    d = C.decide({"R1": s8[:6], "R2": s8[:6], "R3": s8[:6]}); assert d["stop"] and d["rung"] is None
+
+
+def test_batch_identity_check(tmp_path, monkeypatch):
+    from wf.research.pbst import batch as B
+    import hashlib
+    sha = hashlib.sha256(open(ITEMS_FILE, "rb").read()).hexdigest()
+    l = {"out": "a", "stage": "ft", "rho": 0, "world": "LR1", "rend": "sym", "n": 10, "seed": 1, "size": "ref",
+         "steps": 5, "bs": 4, "lr": 3e-4, "labels": "hard", "support": "full", "neutral_only": True}
+    (tmp_path / "a").mkdir(); (tmp_path / "a" / "DONE").touch()
+    json.dump({k: l[k] for k in B.KEYS} | {"git_commit": "c1", "items_sha": sha}, open(tmp_path / "a" / "config.json", "w"))
+    monkeypatch.setenv("PBST_COMMIT", "c1")
+    assert B.check_identity([l], tmp_path, str(ITEMS_FILE)) == []
+    assert B.check_identity([dict(l, steps=6)], tmp_path, str(ITEMS_FILE))
+    monkeypatch.setenv("PBST_COMMIT", "c2")
+    assert B.check_identity([l], tmp_path, str(ITEMS_FILE))
+
+
 def test_main_runlist_and_reader_on_planted_runs(tmp_path):
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("pbst_main", Path(__file__).resolve().parents[2] / "scripts/research/PBST_main.py")
-    M = importlib.util.module_from_spec(spec); spec.loader.exec_module(M)
-    rl = M.runlist(4)
+    import hashlib
+    M = _load("PBST_main")
+    rl = M.runlist(4, 40_000, 2000)
     assert len(rl) == 13 * 4 and len({l["out"] for l in rl}) == len(rl)
-    assert all(l["phase"] == 1 and l["init"] == f"main/stage1/seed{l['seed']}" for l in rl if l["stage"] == "ft" and l["steps"] == 2000)
+    assert all(l["n"] == 40_000 for l in rl if l["stage"] == "ft")
+    assert all(l["phase"] == 1 and l["init"] == f"main/stage1/seed{l['seed']}" and l["steps"] == 2000
+               for l in rl if l["stage"] == "ft" and l["cell"].startswith("pre/"))
+    assert all(l["steps"] == M.SCR_STEPS for l in rl if l["cell"].startswith("scr/"))
     assert {l["world"] for l in rl if l["arm"] == AN.REP} == {P.REPLAY} and {l["world"] for l in rl if l["arm"] == AN.LEG} == {P.LEGIT}
+    cf = tmp_path / "c3.json"
+    json.dump({"status": "complete", "stop": True, "n": None, "steps": None}, open(cf, "w"))
+    with pytest.raises(SystemExit):
+        M.recipe(str(cf))
+    json.dump({"status": "complete", "stop": False, "n": 40000, "steps": 2000}, open(cf, "w"))
+    assert M.recipe(str(cf)) == (40_000, 2000)
     Im = AN.Items(ITEMS); AN._CACHE.clear()
     sc = PL.study("override", Im, [l["seed"] for l in rl[::13]])
     assert {(l["cell"], l["arm"]) for l in rl if l["cell"] != "stage1"} == set(sc)
+    sha = hashlib.sha256(open(ITEMS_FILE, "rb").read()).hexdigest()
     for l in rl[:-1]:                                   # the last run of the last seed is missing: that seed is excluded
         d = tmp_path / l["out"]; d.mkdir(parents=True)
         L = sc[(AN.REF + "full", 0)][l["seed"]] if l["cell"] == "stage1" else sc[(l["cell"], l["arm"])][l["seed"]]
         np.savez_compressed(d / "scores.npz", L=L.astype(np.float16))
-        json.dump({"git_commit": "c", "items_sha": "s"}, open(d / "config.json", "w")); (d / "DONE").touch()
+        json.dump({"git_commit": "c", "items_sha": sha}, open(d / "config.json", "w")); (d / "DONE").touch()
     (tmp_path / "rl.jsonl").write_text("".join(json.dumps(l) + "\n" for l in rl))
-    items = Path(__file__).resolve().parents[2] / "notes/research/PB_ST_items.json"
-    M.read(str(tmp_path), str(tmp_path / "rl.jsonl"), str(items), str(tmp_path / "out.json"))
+    with pytest.raises(RuntimeError):
+        M.read(str(tmp_path), str(tmp_path / "rl.jsonl"), str(ITEMS_FILE), str(tmp_path / "out.json"), "not-the-commit")
+    M.read(str(tmp_path), str(tmp_path / "rl.jsonl"), str(ITEMS_FILE), str(tmp_path / "out.json"), "c")
     o = json.load(open(tmp_path / "out.json"))
     assert o["excluded"] == {str(rl[-1]["seed"]): "incomplete"} and o["competence_gate"]["seeds"] == 3
-    assert o["all_seeds"]["hypothesis"].endswith("H-override") or "competence gate not met" in o["all_seeds"]["hypothesis"]
+    h = o["all_seeds"]["hypothesis"]
+    assert h.endswith(AN.OVERRIDE) or "competence gate not met" in h
+    if not o["competence_gate"]["pass"]:
+        assert all(t["reading"].startswith("competence gate not met") for t in o["all_seeds"]["tests"].values())

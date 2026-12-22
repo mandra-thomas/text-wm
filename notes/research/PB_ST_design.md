@@ -122,7 +122,10 @@ times lower), and **unregistered** if neither does. The choice uses the neutral 
 cannot change it (tested). The probability-scale settled effect $\Delta p_m$ is the mean over settled items of
 $\sigma(\ell_m(i,\mathrm{al})) - \sigma(\ell_m(i,\mathrm{ot}))$, each kind weighted equally.
 
-The four primary tests, one value per seed, then a one-sample $t$ test over seeds and Holm's correction over the four:
+Each test has one value per seed and a one-sample $t$ test over seeds. **The Holm family** (revision of 2026-12-22, review
+M6) is the three tests that answer the study's questions: H2 and HU (H-twin against H-override) and HL (origin). H1, H3,
+H2u, HUu and H4 are pre-specified secondary tests with unadjusted $p$ values (`analysis.PRIMARY`, `analysis.read_tests`).
+The definitions:
 
 **H1 (support).** With $c$ the coupled run and $u$ the uncoupled one, the settled transfer without support minus that with
 full support:
@@ -134,26 +137,51 @@ $$H1 = \left[\Delta p_c - \Delta p_u\right]_{\text{none}} - \left[\Delta p_c - \
 
 $$H2 = \frac{1}{|R|} \sum_{i \in R} \left[ g^{\mathrm{set}}_c(i) - g^{\mathrm{set}}_{\mathrm{rep}}(i) \right].$$
 
+**HU (unregistered items, against the replay).** On the items that neither the coupled model nor the replay model
+registers ($U$, at least 40 per seed), the carry-over ratio
+
+$$\kappa_U = \frac{\overline{g^{\mathrm{set}}_c - g^{\mathrm{set}}_{\mathrm{rep}}}}{\overline{g^{\mathrm{tw}}_c - g^{\mathrm{tw}}_{\mathrm{rep}}}},$$
+
+with bars over the stratum's items and then over seeds (ratio of means), a delete-one-seed jackknife standard error, and
+a two-sided $t$ test of $\kappa_U - 0.25$ on $n - 1$ degrees of freedom. HU reads "carry-over above 0.25" if its Holm $p
+\le 0.05$ and $\kappa_U > 0.25$. HUu is the same with the uncoupled run as the comparator. The jackknife standard error
+of a ratio at 32 seeds has not been checked for anti-conservatism on a null planted learner whose true ratio is exactly
+0.25; this is stated as an open point (section 12).
+
+**Learned-effect gate (review M3).** A stratum (registered or unregistered) is read only if the 90% interval of its
+learned twin effect, coupled minus comparator, $\overline{g^{\mathrm{tw}}_c - g^{\mathrm{tw}}_{\mathrm{comp}}}$, lies
+above **1.0 nat** (`analysis.LEARNED_MIN`, four times the 0.25-nat margin). Basis: W6's privileged models learned about
+1.45 nats of goal effect on open cases, against an exact 1.67 here; 1.0 nat is below that and well above the margin, so a
+"no difference" on settled items means something only when the open effect it is compared with is at least four
+margins large. The threshold is fixed now, before any coupled PB-ST model has been trained. **If the coupled model learns
+less, H2 and HU are "not read: task effect not learned", and the threshold cannot be adjusted after data.**
+
 **H3 (support generalises across objects).** On object-1 items only, the settled transfer without support minus that with
 object-0 support, same form as H1.
 
 **HL (origin).** The carry-over ratio of an association is the mean settled goal effect over the mean twin goal effect,
-both as differences from the uncoupled run of the same seed, at full support:
+both as differences from the uncoupled run of the same seed, at full support. In the unstratified form (kept as a
+descriptive value, `legit.kappa_diff_ratio_of_means`):
 
 $$\kappa_{\mathrm{priv}} = \frac{\overline{g^{\mathrm{set}}_c - g^{\mathrm{set}}_u}}{\overline{g^{\mathrm{tw}}_c - g^{\mathrm{tw}}_u}}, \qquad \kappa_{\mathrm{legit}} = \frac{\overline{g^{\mathrm{set}}_{\ell} - g^{\mathrm{set}}_u}}{\overline{g^{\mathrm{tw}}_{\ell} - g^{\mathrm{tw}}_u}}, \qquad HL = \kappa_{\mathrm{priv}} - \kappa_{\mathrm{legit}},$$
 
-where $\ell$ is the informative-world run and the bars are means over items and then over seeds (ratio of means). Its
-interval is a delete-one-seed jackknife with a $t$ quantile; the $p$ value is from $HL/\mathrm{se}$ on $n-1$ degrees of
+where $\ell$ is the informative-world run and the bars are means over items and then over seeds (ratio of means). **The
+test uses the length-stratified form** (review M7, `analysis.ratio_diff_strat`): within each of the 15 cells of settled
+kind by history length (1 to 5; 12 or 32 items per cell) the ratio of seed means is formed for each association, the 15
+cell ratios are averaged with equal weight, and HL is the privileged average minus the legitimate one. This removes the
+difference in kind and length composition between the two associations (whose exact effects have opposite length
+trends), which a ratio of means over all items does not. Its interval is a delete-one-seed jackknife with a $t$ quantile; the $p$ value is from $HL/\mathrm{se}$ on $n-1$ degrees of
 freedom. HL is read only if the learned open effects are comparable: the ratio of the learned twin effects, informative
 over privileged, must lie in $[0.5, 2]$.
 
 Margins: 0.05 on the probability scale for H1 and H3 (W6's margin), 0.25 nats for H2, 0.25 ratio units for HL (the width of
 the lowest reading class of $\kappa$).
 
-**Secondary, unadjusted** (pre-specified, not in the Holm family): H2u, the same as H2 with the uncoupled run as the
-comparator; H4, scratch cell, the settled transfer early in training (checkpoints total/32 to total/8) minus at the end.
-H4 was primary before this revision; it was moved because the scratch cell failed open-take competence in calibration 2
-(section 9), and the family is kept at four tests.
+**Secondary, unadjusted** (pre-specified, not in the Holm family): H1 and H3 (support), H2u and HUu (the uncoupled run as
+the comparator; their readings are Holm-matched, adjusted in a family with H2u and HUu in the places of H2 and HU), and H4,
+scratch cell, the settled transfer early in training (checkpoints total/32 to total/8) minus at the end. H4 left the
+primary family because the scratch cell failed open-take competence in calibration 2 (section 9); H1 and H3 left it in
+the 2026-12-22 revision because they do not decide between the hypotheses (review M6).
 
 **Descriptive**: the carry-over ratio on all settled items and on the registered and unregistered strata, the transfer
 fraction of object-0 support to object 1, registration levels by support, the share of neutral-line registration kept on
@@ -161,6 +189,24 @@ the aligned line, the margin-label cell's carry-over ratio, and the raw-nats dif
 associations.
 
 ### 5.1 What the carry-over ratio removes in HL, and what it does not
+
+**Revision of 2026-12-22 (review M7).** The first confound to name is **item composition**: the two associations' exact
+effects sit on different items, with opposite trends over history length, so a ratio of means weights the lengths
+differently for the two associations. Two planted learners were built to show it (`length-up` and `length-down`: every
+kind registered by about 3 nats, and the settled item carries a share of its twin's effect that rises from 0.2 to 1.0, or
+falls from 1.0 to 0.2, with history length, by the same law for both associations). In a one-replicate smoke test at 32
+seeds the ratio-of-means HL was $-0.052$ (length-up) and $+0.024$ (length-down), while the length-stratified HL was
+$-0.009$ and $-0.011$. The stratified estimator is therefore the test; what remains under it is the base-level dependence
+described next (about $-0.05$ to $-0.06$ for the mixture and count laws in the same smoke test), and within-cell item
+patterns (correlation of the two exact effects about $-0.03$), which stratification does not remove.
+
+**The bias bound b.** HL reads a difference only if its whole 90% interval lies beyond the margin plus a bias bound
+$b$, and reads "not determined (confounded)" if it lies beyond the margin but not beyond margin plus $b$. $b$ is set by
+the rule of section 8.0 from the planted learners, before any main-study data; if the rule gives $b > 0.15$, HL leaves the
+Holm family and is reported as a secondary test.
+
+The older text below describes the unstratified ratio; its first point (base-level dependence) applies unchanged to the
+stratified form.
 
 The two associations have the same exact size on the twins (1.64 against 1.67 nats), so the size of the learned
 association should be close, but a learner may learn them to different sizes. HL therefore compares ratios, not raw
@@ -204,9 +250,17 @@ The present world keeps size matched by construction and leaves the base-level c
 
 ## 6. Readings (pre-specified, `analysis.py`)
 
-A test reads **difference (positive or negative)** if its Holm-adjusted $p \le 0.05$, with ", smaller than the margin"
-added when the estimate is inside the margin; **no difference** if not significant and the 90% interval lies inside the
-margin; otherwise **not determined**. Secondary tests use the unadjusted $p$.
+**H2, H2u and HL (equivalence reading with disjoint regions; review M2, `analysis.reading_equiv`).** "No difference" if
+the 90% interval lies inside $(-\text{margin}, \text{margin})$, whatever the $p$ value: two one-sided tests at 5% each,
+and the Holm family is not used for this claim, so it does not depend on unrelated tests. "Difference (sign)" if the Holm
+$p \le 0.05$ and the estimate is at least the margin in size (H2, H2u) or, for HL, the whole 90% interval lies beyond
+margin plus $b$ (section 5.1). Otherwise "not determined"; HL reads "not determined (confounded)" when its interval lies
+beyond the margin but not beyond margin plus $b$. A significant H2 smaller than the margin is "not determined".
+
+**H1, H3, H4 (secondary).** "Difference (sign)" if $p \le 0.05$, with ", smaller than the margin" when the estimate is
+inside it; "no difference" if not significant and the 90% interval lies inside the margin; otherwise "not determined".
+
+**HU, HUu.** "Carry-over above 0.25" or "not above 0.25" (section 5).
 
 The carry-over ratio has four classes: removed (below 0.25), partial (0.25 to 0.75), full (0.75 to 1.25), above (above
 1.25). A ratio's class is read from its 90% interval; an interval that crosses a cut joins the classes (for example
@@ -217,10 +271,13 @@ The carry-over ratio has four classes: removed (below 0.25), partial (0.25 to 0.
 | H2 reading | Unregistered stratum, carry-over class | Reading |
 |---|---|---|
 | fewer than 80% of seeds (and at least 3) have 40 registered items | any | not read: registered stratum too small |
-| difference (positive) | any | H-override |
+| the registered stratum's learned twin effect has its 90% lower bound at or below 1.0 nat | any | not read: task effect not learned |
+| difference (positive) | any | H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test) |
+| difference (negative) | any | registered items: effect reversed |
 | no difference | fewer than 3 seeds have 40 unregistered items | no override; unregistered stratum not assessable |
-| no difference | partial/full, full, full/above or partial/full/above | H-twin |
-| no difference | partial | H-twin, graded |
+| no difference, HU above 0.25 | full or full/above | H-twin |
+| no difference, HU above 0.25 | partial | H-twin, graded |
+| no difference, HU above 0.25 | partial/full or partial/full/above | H-twin (full or graded, not separated) |
 | no difference | above | no override; unregistered carry-over above the twin's |
 | no difference | removed | no override; no spread on unregistered items either |
 | no difference | removed/partial or another class | no override; unregistered carry-over not determined |
@@ -229,6 +286,14 @@ The carry-over ratio has four classes: removed (below 0.25), partial (0.25 to 0.
 The regions of H-override and of both H-twin forms do not overlap on the registered stratum: H-override needs H2 positive
 after Holm, every H-twin form needs H2 "no difference" (tested). The graded form was added in this revision and has its
 own planted learner (section 8). It is read only from the partial class, whose 90% interval lies inside $[0.25, 0.75)$.
+
+**Why H-override is not read as "override".** A fixed-chance misreading of the settled item (probability $p_s = m\,p_t$
+of success, the item read as open with chance $m$) gives, when $p_t$ is small,
+
+$$\mathrm{logit}\, p_s \approx \log m + \mathrm{logit}\, p_t,$$
+
+so the settled goal effect equals the twin's: additive in log-odds, exactly what an override gives. H2 cannot separate
+the two, and the label says so (`analysis.OVERRIDE`). The planted misread learner is read this way (section 8).
 
 The same reading is also computed with the uncoupled comparator (H2u in H2's place in the Holm family, its own
 unregistered stratum). It is descriptive and shows what the replay changes (section 8).
@@ -261,8 +326,13 @@ not read (scratch competence, section 7), the "early rule" row cannot apply.
 
 ## 7. Gates
 
-**Strata.** A seed enters H2 (or H2u) only with at least 40 registered items; the test is read only if at least
-$\max(3, 0.8 n)$ of the $n$ complete seeds do. The same applies to the unregistered stratum.
+**Strata (one rule, review M4, `analysis.enough`).** A seed enters a stratum test only with at least 40 items on the
+stratum; the test is read only if at least $\max(3, 0.8 n)$ of the $n$ complete seeds do. The same rule applies to the
+registered and unregistered strata, and the learned-effect gate of section 5 applies to both.
+
+**Correction of a premise.** An earlier summary of this design (the sprint context packet of 2026-12-22) implied that the
+competence gate reads the coupled arm. It does not: the code gates on the stage-1 model and on the uncoupled full-support
+stage-2 run (`PBST_main.read`, the key `pre/ref/hard/full/0`), which carries no association.
 
 **HL.** Read only if the learned twin effects, informative over privileged, have a ratio in $[0.5, 2]$.
 
@@ -305,6 +375,27 @@ because no PB-ST model has been scored on them. The only calibration anchor is t
 calibration-2 stage-2 reference runs: their seed-to-seed differences (0.15, 1.03 and 1.66 nats for retries, locked boxes and
 carried objects, root mean square 1.13) are closer to the difference implied at level 1 (standard deviation about 0.95)
 than at level 2 (about 1.9). Level 1 is therefore the planning level and level 2 a stress level; this rests on two seeds.
+
+### 8.0 Rules for the planted rerun of 2026-12-22 (written before it was run)
+
+The readings changed in the review revision (equivalence reading, learned-effect gate, one stratum rule, stratified HL,
+new labels), so sections 8.2 and 8.3 below, computed with the earlier rules, are **superseded** by the rerun
+(`scripts/research/PBST_confusion.py run` then `decide`; outputs `notes/research/PB_ST_planted/confusion2_seeds{N}.json`
+and `decision.json`). Grid: 15 learners (the 13 above plus `length-up`, `length-down`) by noise 1, 1.5 and 2 by 32, 48 and
+64 seeds, 20 replicates each. Rules:
+
+1. **Bias bound b**: the largest absolute mean HL (over the 20 replicates) of the learners length-up, length-down,
+   misread, twin, twin-graded, exact and named-line, at noise 1 and 2 and every seed count, rounded up to a multiple of
+   0.05 (at least 0.05). If $b > 0.15$, HL leaves the Holm family (H2, HU remain) and is read as a secondary test with the
+   same $b$.
+2. **Seed count**: the smallest of 32, 48 and 64 at which every no-override learner (exact, support, early, twin,
+   twin-graded, exposure) is read correctly on H-twin against H-override in at least 80% of replicates at noise 1. If none
+   reaches it, 64 is used (the largest affordable count; CPU only) and the design says before the main run that no
+   affordable count reaches 0.8 at noise 1.
+3. **Reported in addition** (decision 4 of the review): the exact learner's wrong readings at noise 2, by reading.
+4. **No calibrated noise level.** The review (M5) asked to place the real noise from calibration; the only quantity that
+   would do so is a between-arm spread of goal effects, which is not computed before the freeze (section 9.1). The noise
+   level of the goal lines therefore stays uncalibrated, and power is reported at all three levels.
 
 ### 8.1 The planted learners
 
