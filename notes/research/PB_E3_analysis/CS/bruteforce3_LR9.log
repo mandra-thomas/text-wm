@@ -1,0 +1,4 @@
+task 0: 1326 brute classes, 1326 enumerated, all equal
+task 1: 1326 brute classes, 1326 enumerated, all equal
+task 2: 1326 brute classes, 1326 enumerated, all equal
+PASS LR9 up to 3 events: 3978 classes, largest relative difference 3.78e-15
