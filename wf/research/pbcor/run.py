@@ -312,7 +312,16 @@ def _do(fn, cfg, args):
 
 
 def disk_mb(root) -> float:
-    return sum(f.stat().st_size for f in Path(root).rglob("*") if f.is_file()) / 1e6
+    """Size of the run folder. Workers rename unit folders (.tmp -> final) while this walks, so entries that vanish are
+    skipped (os.walk ignores unreadable folders; a file gone before its stat counts 0). Smoke 7874209 crashed on this."""
+    tot = 0
+    for dp, _, fs in os.walk(root):
+        for n in fs:
+            try:
+                tot += os.stat(os.path.join(dp, n)).st_size
+            except FileNotFoundError:
+                pass
+    return tot / 1e6
 
 
 def check_package(checkout: Path) -> None:

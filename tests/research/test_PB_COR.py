@@ -449,6 +449,20 @@ def test_run_identity_refusal(tmp_path):
         RUN.check_package(tmp_path)
 
 
+def test_disk_mb_survives_vanishing_folders(tmp_path, monkeypatch):
+    import os
+    from wf.research.pbcor import run as RUN
+    (tmp_path / "a").mkdir(); (tmp_path / "a" / "f").write_bytes(b"x" * 1000)
+    (tmp_path / "b.tmp").mkdir(); (tmp_path / "b.tmp" / "g").write_bytes(b"y" * 500)
+    real = os.stat
+    def gone(p, *a, **k):
+        if "b.tmp" in str(p):
+            raise FileNotFoundError(p)
+        return real(p, *a, **k)
+    monkeypatch.setattr(RUN.os, "stat", gone)
+    assert RUN.disk_mb(tmp_path) == pytest.approx(1000 / 1e6)
+
+
 def test_load_refuses_mixed_runs_and_checks_calibration(tmp_path):
     import json
     A = _analysis()
