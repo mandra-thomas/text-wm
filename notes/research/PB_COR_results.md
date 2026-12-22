@@ -15,9 +15,11 @@ revision are post hoc keys under `exploratory.json["posthoc_review_2026-12-22"]`
 learns to lean on the task line where it should not. In the world where the task is partly evidence (the informative world),
 weighting the training loss by the player's exact choice probabilities, or by probabilities estimated with the hidden layout,
 removes two thirds to four fifths of that inappropriate lean, keeps the justified part near 0.9 of its exact size, makes
-predictions more accurate, and passes the frozen selectivity test (P1: "supported"). "Selective" has a specific meaning here.
+predictions more accurate over the three lines together (under the neutral line alone they are less accurate: divergence
+0.060, 0.050 and 0.052 against 0.032; post hoc), and passes the frozen selectivity test (P1: "supported"). "Selective" has a specific meaning here.
 The weights beat a matched uniform shrink of the ordinary model because they redistribute the lean between the two kinds of
-question the way a correct model does: they cut it on take questions and enlarge it on look questions. Against the design's
+question the way models trained on correct targets do: they cut it on take questions and enlarge it on look questions
+(post hoc). Against the design's
 own within-kind rival, which shrinks takes and looks separately, they are barely better than the ordinary model scaled down
 (contrast 0.009 to 0.016, against 0.09 to 0.14 for models trained on clean data). So the weights get the split between the
 kinds of question right, not the finer pattern within a kind. Every condition that passes P1 needs information a real agent
@@ -26,14 +28,14 @@ does not have.
 **What it does not show.** No correction usable without hidden information is selective (P2: "not supported"); the closest,
 tagged mixing, removes most of the inappropriate lean but loses part of the justified one. Neither exact weights nor perfect
 interventional labels bring outcomes that the history has already settled to within 0.25 nats in three of four
-(world, condition) units (P3: "not supported"), and the one passing unit is below ordinary training on locked boxes only.
+(world, condition) units (P3: "not supported"), and the one passing unit is below ordinary training on locked boxes only (post hoc).
 With the unclipped exact weights a planner gathers information better in both worlds but has higher total regret in the
 informative world (P4: "not supported"). Nothing here concerns language models or real agents.
 
 **Exploratory findings (post hoc; none changes a frozen reading).** (1) The unclipped exact weights read settled outcomes
 worse than ordinary training under the neutral line (area under the curve 0.77 against 0.88; the design's standard for a
 competent settled reader is 0.90), and the planner's extra settled-take regret is present when it uses the neutral line, that
-is, without the task line. (2) Transcript-only weights made the model worse than ordinary training on every measure,
+is, without the task line. (2) Transcript-only weights made the model worse than ordinary training on every probe measure,
 which the identification argument did not predict. (3) Observational soft targets, which remove none of the inappropriate
 lean, pass four of the five P1 parts through better accuracy and a property of the selectivity statistic, so the size part
 is what separates a correction from no correction. (4) In this study the other-object reference line barely moves
@@ -115,7 +117,8 @@ both. In the uninformative world there is no legitimate part, and $\beta$ is the
 Accuracy is the divergence (expected log loss in excess of the truth's own) and the Brier score in excess of the truth's,
 against the exact interventional answer. The *selectivity contrast* compares the model with a *matched global shrink*: the
 ordinary model's effects scaled down uniformly until they have the same average size as the condition's; it is positive
-when the condition removed dependence where it was wrong rather than everywhere. The *size part* asks whether the
+when the condition removed dependence where it was wrong rather than everywhere. It can also be positive when the matched
+rival is an enlargement of the ordinary model rather than a shrink (section 5). The *size part* asks whether the
 inappropriate share was at least halved, per seed
 
 $$
@@ -214,11 +217,12 @@ are barely better than the shrunk ordinary model: exact weights 0.009 (−0.015 
 exact weights 0.012 (−0.005 to 0.028; p 0.078), hidden-state weights 0.016 (0.002 to 0.030; p 0.014), against 0.09 to 0.14
 for the clean-data conditions and the interventional soft targets. Post hoc paired differences put each weighting about 0.08
 below the same-information player (intervals below zero; at most 1 of 26 seeds above it) and about 0.04 below observational
-soft targets (intervals below zero), a condition that removes no inappropriate dependence (section 5); they are not
+soft targets (intervals below zero), a condition that removes no inappropriate dependence and whose within-kind value is
+itself raised by an enlarging rival (its take factor is 1.04; section 5); they are not
 distinguishable from the consistency penalty. The matched factors show what the weights do instead (post hoc, section 6):
 they scale ordinary training's take effects by about 0.4 and its look effects by about 1.3, as the clean-data models do
-(about 0.26 and 1.46). So "selective" here means that the weights move dependence from takes to looks as a correct model
-does; it does not mean that they correct the pattern across history lengths or located objects within a kind. The scope is
+(about 0.26 and 1.46). So "selective" here means that the weights move dependence from takes to looks as models trained on
+correct targets do; it does not mean that they correct the pattern across history lengths or located objects within a kind. The scope is
 the informative world only (in the uninformative world selectivity is not assessable by design), one learner, one world
 family, and weights that need the hidden layout or the logger's exact choice probabilities.
 
@@ -261,14 +265,17 @@ against 0.032, p 1.2e-19), and it does not improve both accuracy measures, so th
 **What it establishes.** None of the five deployable conditions is selective by the frozen standard. The two regularizers
 shrink both shares by similar fractions (point estimates; no test compares the two reductions): the randomized line keeps 35%
 of ordinary training's inappropriate share and 33% of its legitimate share, the penalty 24% and 26% (post hoc,
-`parts[...].kept_fraction_*`). Their inappropriate shares lie near the values derived for their perfect learners before running
-(0.33 against 0.345; 0.22 against 0.232; design, section 4), but their legitimate shares are below the derived values (0.28,
+`parts[...].kept_fraction_*`). Their inappropriate shares lie slightly below the values derived for their perfect learners before
+running, by about 0.02, and both intervals exclude the derived values (randomized line 0.326, 0.310 to 0.341, against 0.345;
+penalty 0.217, 0.210 to 0.223, against 0.232; design, section 4), but their legitimate shares are below the derived values (0.28,
 interval 0.26 to 0.30, against 0.390; 0.23, interval 0.21 to 0.24, against 0.277), so the finite learners lose more of the
 justified effect than their perfect learners would. Naive mixing removes only a fifth.
 
 Transcript-only weights did not behave as the identification argument of design section 3 predicted. That argument predicts
 that a perfect learner keeps all of the confounding (an inappropriate share near ordinary training's) and that a finite learner
-may improve a little on rarely logged situations. Instead the model got worse than ordinary training on every measure. In the
+may improve a little on rarely logged situations. Instead the model got worse than ordinary training on every probe measure. The planner measures do not
+all follow: its information regret is 9.03 against 9.09 points (informative world) and 4.62 against 4.66 (uninformative),
+and its premature-take regret is 2.04 against 2.38 (informative; `plan["<world> IPWT"].own` in `metrics.json`). In the
 informative world its inappropriate share rose to 1.07 (1.04 to 1.10) against 0.92 (difference +0.15, +0.11 to +0.18, post
 hoc; share removed −0.17; the size quantity negative in 26 of 26 seeds), its legitimate share fell to 0.66 (0.60 to 0.72)
 against 0.85, its divergence rose to 0.114 against 0.098, its selectivity contrast is −0.180, and its effect on registered
@@ -306,9 +313,9 @@ Split by kind of settled failure (post hoc, the frozen tests applied to each kin
 0.25 nats of zero on every kind (retries of a failed take +0.05, boxes reported locked +0.12, objects seen elsewhere +0.06;
 equivalence p at most 4.3e-04), but it is below the ordinary model's effect on the same items only on locked boxes (ordinary
 minus exact +1.16, +0.96 to +1.36, 25 of 26 seeds positive; contrast p 4e-12). On retries the signed difference goes the other
-way (−0.24, −0.46 to −0.03; 16 of 26 seeds negative; contrast p 0.99), because the ordinary model's retry effect is slightly
-negative (−0.19, −0.39 to +0.01) while the exact-weights model's is near zero; on objects seen elsewhere the contrast is not
-shown (+0.07, −0.13 to +0.26; p 0.24). The unit's pooled contrast passes because the locked-box difference outweighs the
+way (−0.24, −0.46 to −0.03; 16 of 26 seeds negative; contrast p 0.99), although neither retry effect is distinguishable from
+zero on its own (ordinary −0.19, −0.39 to +0.01; exact weights +0.05, −0.003 to +0.11), only their
+difference is; on objects seen elsewhere the contrast is not shown (+0.07, −0.13 to +0.26; p 0.24). The unit's pooled contrast passes because the locked-box difference outweighs the
 retry difference. So the passing unit says: within 0.25 nats of zero on every kind, and below ordinary training on locked
 boxes only.
 
@@ -388,8 +395,11 @@ learner trained on noise-free observational targets. Against ordinary training i
 difference +0.098, +0.067 to +0.128), but removes none of the inappropriate share (difference +0.000, −0.022 to +0.023). Its
 positive selectivity contrast has a separate source in the statistic: its matched factor is 1.03 (1.01 to 1.05), so the
 "shrink" slightly enlarges ordinary training's effects and has a larger group error than ordinary training itself (+0.030,
-+0.011 to +0.049), while the condition's own group error does not differ from ordinary training's (+0.007, −0.021 to +0.035;
-post hoc). The uninformative world shows the accuracy gain too (divergence p 0.0025, Brier p 0.00019). The derivation did
++0.011 to +0.049), while the condition's own group error is not shown to differ from ordinary training's (+0.007, −0.021 to +0.035;
+post hoc; the interval does not exclude an own improvement of nearly the whole contrast of 0.023). The factor exceeds 1
+because the condition keeps more of the legitimate share (+0.098) at an unchanged inappropriate share, so the statistic
+works as defined: it credits added justified dependence that does not raise the group error relative to an enlarged
+ordinary model. The uninformative world shows the accuracy gain too (divergence p 0.0025, Brier p 0.00019). The derivation did
 not predict this reading. What follows for the study as a whole: a condition that corrects nothing can pass four of the five
 P1 parts, so against such a condition the size part alone carries the discrimination, and the label "partial (direction
 only)" here records a gain in accuracy, not a correction in any direction.
@@ -481,12 +491,13 @@ the frozen ones for all 24 conditions.
 - *Neutral-line accuracy of the privileged weights.* All three weightings are more accurate than ordinary training over the
   three lines together, but less accurate under the neutral line alone in the informative world: divergence 0.060, 0.050
   and 0.052 against 0.032 (each p at most 3.2e-09 for worse; `parts["LR9 <condition>"].kl_neutral`). The models trained on
-  clean data or with interventional soft targets are more accurate than ordinary training under it (0.012 and 0.009). This fits the weaker settled reading and
+  clean data or with interventional soft targets are more accurate than ordinary training under it (same-information player 0.012, replay 0.024, interventional soft targets
+  0.009). This fits the weaker settled reading and
   the neutral-line planner cost above; the cause is not tested.
 - *Matched factors.* The global shrink factor and the per-kind factors (take, look) are, for exact weights, 0.51, 0.39 and
   1.31; for the same-information player 0.42, 0.26 and 1.46; for interventional soft targets 0.42, 0.26 and 1.47; for the
-  penalty 0.24, 0.25 and 0.23 (`parts["LR9 <condition>"].sel_lambda`, `sel_kind_lambda_take`, `sel_kind_lambda_look`). A
-  correct model enlarges look dependence and cuts take dependence; the weights do the same, the penalty cuts both.
+  penalty 0.24, 0.25 and 0.23 (`parts["LR9 <condition>"].sel_lambda`, `sel_kind_lambda_take`, `sel_kind_lambda_look`). Models
+  trained on correct targets enlarge look dependence and cut take dependence; the weights do the same, the penalty cuts both.
 - *Group error weighting.* The frozen code weights each probe group by its share of probes, while the design text says "the
   mean over groups" (runs record, deviation entry of 22 Dec). With the unweighted mean every condition keeps the sign and
   significance of its selectivity contrast in the informative world (exact, clipped and hidden-state weights 0.301, 0.330

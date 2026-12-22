@@ -89,3 +89,33 @@ among three untested differences (lines 358 to 362).
 `notes/research/PB_COR_runs.md`, entry of 22 Dec: "646 of 676" and "30 unfinished" corrected to 645 and 31, with the evidence
 (archived unit records: job 7875131 on 645 units, 7879260 on 31; resubmission log "41 to run", 10 preparation and 31 condition
 units). The rest of the entry is unchanged. The note's provenance section and issue 4 say the record is corrected.
+
+## Response to confirming review
+
+All findings of the confirming review of 2026-12-22 are accepted. Line numbers refer to the note after this revision. Every
+number added is taken from `metrics.json` or `exploratory.json`; no analysis was added and no frozen reading or label changed.
+
+- **R1 (agree).** "More accurate" is qualified as "over the three lines together (under the neutral line alone they are less
+  accurate: divergence 0.060, 0.050 and 0.052 against 0.032; post hoc)" (lines 17-19). "They cut it on take questions and
+  enlarge it on look questions" is labelled "(post hoc)" (lines 21-22). "The one passing unit is below ordinary training on
+  locked boxes only" is labelled "(post hoc)" (line 31).
+- **n1 (agree).** "Does not differ" is replaced by "is not shown to differ", with the interval and the note that it does not
+  exclude an own improvement of nearly the whole contrast of 0.023; the sentence adds that the factor exceeds 1 because the
+  legitimate share is larger (+0.098) at an unchanged inappropriate share, so the statistic works as defined (lines 397-402).
+- **n2 (agree).** The selectivity-contrast definition adds: "It can also be positive when the matched rival is an enlargement
+  of the ordinary model rather than a shrink (section 5)" (lines 120-121).
+- **n3 (agree).** Observational soft targets are described as a condition "whose within-kind value is itself raised by an
+  enlarging rival (its take factor is 1.04; section 5)" (lines 220-222).
+- **n4 (agree).** "Lie near" is replaced by "lie slightly below [...] by about 0.02, and both intervals exclude the derived
+  values", with randomized line 0.326 (0.310 to 0.341) against 0.345 and penalty 0.217 (0.210 to 0.223) against 0.232
+  (lines 268-270).
+- **n5 (agree).** "Every measure" becomes "every probe measure" in section 4 and in summary item (2); section 4 adds the
+  planner values (information regret 9.03 against 9.09 and 4.62 against 4.66 points; premature-take regret 2.04 against 2.38)
+  (lines 38, 276-278).
+- **n6 (agree).** The retry direction is removed: neither retry effect is distinguishable from zero on its own (ordinary
+  −0.19, −0.39 to +0.01; exact weights +0.05, −0.003 to +0.11), only their difference is (lines 315-317).
+- **n7 (agree).** The value list names all three conditions: same-information player 0.012, replay 0.024, interventional
+  soft targets 0.009 (lines 494-495).
+- **n8 (agree).** "As a correct model does" becomes "as models trained on correct targets do" (lines 224-225), and "A correct
+  model enlarges [...]" becomes "Models trained on correct targets enlarge [...]" (lines 499-500). The same wording in the
+  summary ("the way a correct model does") is changed in the same way (line 21).
