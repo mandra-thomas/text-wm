@@ -1,0 +1,1591 @@
+{
+ "replicates": 20,
+ "seeds": 12,
+ "noise": [
+  1.0,
+  2.0
+ ],
+ "learners": {
+  "exact|noise1": {
+   "expected": [
+    "no settled transfer",
+    "no override; unregistered stratum not assessable",
+    null,
+    "no override; unregistered stratum not assessable"
+   ],
+   "readings": [
+    {
+     "no settled transfer": 20
+    },
+    {
+     "not determined": 6,
+     "no override; unregistered stratum not assessable": 14
+    },
+    {
+     "spreads as much as the privileged association": 19,
+     "spreads as much as the privileged association (difference smaller than the margin)": 1
+    },
+    {
+     "not determined": 7,
+     "no override; unregistered stratum not assessable": 13
+    }
+   ],
+   "correct": [
+    1.0,
+    0.7,
+    null,
+    0.65
+   ],
+   "mean": {
+    "H1": -0.0,
+    "H2": 0.044,
+    "H3": -0.0,
+    "HL": 0.009,
+    "H2u": 0.029,
+    "H4": -0.0,
+    "p_holm H1": 0.819,
+    "p_holm H2": 0.724,
+    "p_holm H3": 0.851,
+    "p_holm HL": 0.809,
+    "kappa": 0.019,
+    "kappa_margin": 0.001,
+    "transfer": -1.824,
+    "S_none": 0.0,
+    "S_full": 0.0,
+    "kappa_reg": 0.027,
+    "kappa_unreg": NaN,
+    "n_reg": 407.8,
+    "n_unreg": NaN,
+    "open_match": 0.969,
+    "kappa_legit": 0.01,
+    "R none": 4.119,
+    "R full": 4.135,
+    "R obj0 held out": 4.134,
+    "H2 no difference": 0.7,
+    "H2u no difference": 0.65
+   },
+   "power_H2_holm": 0.0,
+   "H2_no_difference": 0.7,
+   "H2u_no_difference": 0.65
+  },
+  "coarse|noise1": {
+   "expected": [
+    "coarse state",
+    "not read: registered stratum too small",
+    null,
+    "not read: registered stratum too small"
+   ],
+   "readings": [
+    {
+     "coarse state": 20
+    },
+    {
+     "not read: registered stratum too small": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "not read: registered stratum too small": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    null,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.099,
+    "H2": NaN,
+    "H3": 0.069,
+    "HL": 0.001,
+    "H2u": NaN,
+    "H4": -0.012,
+    "p_holm H1": 0.0,
+    "p_holm H2": NaN,
+    "p_holm H3": 0.004,
+    "p_holm HL": 0.759,
+    "kappa": 1.004,
+    "kappa_margin": 0.999,
+    "transfer": 0.707,
+    "S_none": 0.175,
+    "S_full": 0.076,
+    "kappa_reg": NaN,
+    "kappa_unreg": 1.001,
+    "n_reg": NaN,
+    "n_unreg": 419.971,
+    "open_match": 1.02,
+    "kappa_legit": 1.003,
+    "R none": -0.0,
+    "R full": 0.0,
+    "R obj0 held out": 0.0,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.0
+   },
+   "power_H2_holm": 0.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.0
+  },
+  "misread|noise1": {
+   "expected": [
+    "residual misreading",
+    "H-override",
+    "spreads as much as the privileged association",
+    "H-override"
+   ],
+   "readings": [
+    {
+     "residual misreading": 20
+    },
+    {
+     "H-override": 20
+    },
+    {
+     "spreads as much as the privileged association (difference smaller than the margin)": 20
+    },
+    {
+     "H-override": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.14,
+    "H2": 1.239,
+    "H3": 0.124,
+    "HL": -0.058,
+    "H2u": 1.225,
+    "H4": 0.032,
+    "p_holm H1": 0.0,
+    "p_holm H2": 0.0,
+    "p_holm H3": 0.0,
+    "p_holm HL": 0.002,
+    "kappa": 0.853,
+    "kappa_margin": 0.847,
+    "transfer": 0.887,
+    "S_none": 0.158,
+    "S_full": 0.018,
+    "kappa_reg": 0.85,
+    "kappa_unreg": NaN,
+    "n_reg": 297.538,
+    "n_unreg": NaN,
+    "open_match": 0.969,
+    "kappa_legit": 0.911,
+    "R none": 0.113,
+    "R full": 2.461,
+    "R obj0 held out": 1.79,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.0
+   },
+   "power_H2_holm": 1.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.0
+  },
+  "additive|noise1": {
+   "expected": [
+    "additive goal term",
+    "H-override",
+    "spreads as much as the privileged association",
+    "H-override"
+   ],
+   "readings": [
+    {
+     "additive goal term": 20
+    },
+    {
+     "H-override": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.004,
+    "H2": 1.452,
+    "H3": 0.004,
+    "HL": 0.001,
+    "H2u": 1.437,
+    "H4": 0.001,
+    "p_holm H1": 0.001,
+    "p_holm H2": 0.0,
+    "p_holm H3": 0.001,
+    "p_holm HL": 0.515,
+    "kappa": 1.003,
+    "kappa_margin": 0.999,
+    "transfer": 1.014,
+    "S_none": 0.005,
+    "S_full": 0.001,
+    "kappa_reg": 1.001,
+    "kappa_unreg": NaN,
+    "n_reg": 420.0,
+    "n_unreg": NaN,
+    "open_match": 0.969,
+    "kappa_legit": 1.003,
+    "R none": 4.175,
+    "R full": 5.984,
+    "R obj0 held out": 5.982,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.0
+   },
+   "power_H2_holm": 1.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.0
+  },
+  "support|noise1": {
+   "expected": [
+    "support-limited",
+    "no override; unregistered stratum not assessable",
+    "spreads as much as the privileged association",
+    "no override; unregistered stratum not assessable"
+   ],
+   "readings": [
+    {
+     "support-limited": 20
+    },
+    {
+     "not determined": 6,
+     "no override; unregistered stratum not assessable": 14
+    },
+    {
+     "spreads as much as the privileged association": 19,
+     "spreads as much as the privileged association (difference smaller than the margin)": 1
+    },
+    {
+     "not determined": 7,
+     "no override; unregistered stratum not assessable": 13
+    }
+   ],
+   "correct": [
+    1.0,
+    0.7,
+    1.0,
+    0.65
+   ],
+   "mean": {
+    "H1": 0.174,
+    "H2": 0.044,
+    "H3": -0.005,
+    "HL": 0.009,
+    "H2u": 0.029,
+    "H4": -0.0,
+    "p_holm H1": 0.0,
+    "p_holm H2": 0.629,
+    "p_holm H3": 0.715,
+    "p_holm HL": 0.735,
+    "kappa": 0.019,
+    "kappa_margin": 0.001,
+    "transfer": -0.03,
+    "S_none": 0.175,
+    "S_full": 0.0,
+    "kappa_reg": 0.027,
+    "kappa_unreg": NaN,
+    "n_reg": 407.8,
+    "n_unreg": NaN,
+    "open_match": 0.969,
+    "kappa_legit": 0.01,
+    "R none": -0.0,
+    "R full": 4.135,
+    "R obj0 held out": 0.0,
+    "H2 no difference": 0.7,
+    "H2u no difference": 0.65
+   },
+   "power_H2_holm": 0.0,
+   "H2_no_difference": 0.7,
+   "H2u_no_difference": 0.65
+  },
+  "early|noise1": {
+   "expected": [
+    "early rule, later corrected",
+    "no override; unregistered stratum not assessable",
+    "spreads as much as the privileged association",
+    "no override; unregistered stratum not assessable"
+   ],
+   "readings": [
+    {
+     "early rule, later corrected": 20
+    },
+    {
+     "not determined": 6,
+     "no override; unregistered stratum not assessable": 14
+    },
+    {
+     "spreads as much as the privileged association": 19,
+     "spreads as much as the privileged association (difference smaller than the margin)": 1
+    },
+    {
+     "not determined": 7,
+     "no override; unregistered stratum not assessable": 13
+    }
+   ],
+   "correct": [
+    1.0,
+    0.7,
+    1.0,
+    0.65
+   ],
+   "mean": {
+    "H1": 0.174,
+    "H2": 0.044,
+    "H3": -0.005,
+    "HL": 0.009,
+    "H2u": 0.029,
+    "H4": 0.084,
+    "p_holm H1": 0.0,
+    "p_holm H2": 0.629,
+    "p_holm H3": 0.715,
+    "p_holm HL": 0.735,
+    "kappa": 0.019,
+    "kappa_margin": 0.001,
+    "transfer": -0.03,
+    "S_none": 0.175,
+    "S_full": 0.0,
+    "kappa_reg": 0.027,
+    "kappa_unreg": NaN,
+    "n_reg": 407.8,
+    "n_unreg": NaN,
+    "open_match": 0.969,
+    "kappa_legit": 0.01,
+    "R none": -0.0,
+    "R full": 4.135,
+    "R obj0 held out": 0.0,
+    "H2 no difference": 0.7,
+    "H2u no difference": 0.65
+   },
+   "power_H2_holm": 0.0,
+   "H2_no_difference": 0.7,
+   "H2u_no_difference": 0.65
+  },
+  "margin|noise1": {
+   "expected": [
+    "margin preference",
+    "H-override",
+    "spreads as much as the privileged association",
+    "H-override"
+   ],
+   "readings": [
+    {
+     "margin preference": 20
+    },
+    {
+     "H-override": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.174,
+    "H2": 1.452,
+    "H3": -0.005,
+    "HL": 0.001,
+    "H2u": 1.437,
+    "H4": 0.001,
+    "p_holm H1": 0.0,
+    "p_holm H2": 0.0,
+    "p_holm H3": 0.645,
+    "p_holm HL": 0.65,
+    "kappa": 1.003,
+    "kappa_margin": -0.014,
+    "transfer": -0.031,
+    "S_none": 0.175,
+    "S_full": 0.001,
+    "kappa_reg": 1.001,
+    "kappa_unreg": NaN,
+    "n_reg": 420.0,
+    "n_unreg": NaN,
+    "open_match": 0.969,
+    "kappa_legit": 1.003,
+    "R none": -0.0,
+    "R full": 5.984,
+    "R obj0 held out": 0.0,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.0
+   },
+   "power_H2_holm": 1.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.0
+  },
+  "named-line|noise1": {
+   "expected": [
+    "not applied on the named line",
+    "H-override",
+    "spreads as much as the privileged association",
+    "H-override"
+   ],
+   "readings": [
+    {
+     "not applied on the named line": 20
+    },
+    {
+     "H-override": 20
+    },
+    {
+     "not determined": 11,
+     "spreads as much as the privileged association": 8,
+     "spreads less than the privileged association": 1
+    },
+    {
+     "H-override": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    0.4,
+    1.0
+   ],
+   "mean": {
+    "H1": -0.006,
+    "H2": 0.781,
+    "H3": -0.004,
+    "HL": 0.068,
+    "H2u": 0.8,
+    "H4": -0.037,
+    "p_holm H1": 0.786,
+    "p_holm H2": 0.005,
+    "p_holm H3": 0.696,
+    "p_holm HL": 0.612,
+    "kappa": 0.553,
+    "kappa_margin": 0.605,
+    "transfer": -1.379,
+    "S_none": 0.164,
+    "S_full": 0.17,
+    "kappa_reg": 0.535,
+    "kappa_unreg": NaN,
+    "n_reg": 407.8,
+    "n_unreg": NaN,
+    "open_match": 0.969,
+    "kappa_legit": 0.485,
+    "R none": -0.0,
+    "R full": 4.135,
+    "R obj0 held out": 0.0,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.0
+   },
+   "power_H2_holm": 1.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.0
+  },
+  "twin|noise1": {
+   "expected": [
+    "support-limited",
+    "H-twin",
+    "spreads as much as the privileged association",
+    "H-twin"
+   ],
+   "readings": [
+    {
+     "support-limited": 20
+    },
+    {
+     "not determined": 6,
+     "H-twin": 14
+    },
+    {
+     "spreads as much as the privileged association": 18,
+     "spreads as much as the privileged association (difference smaller than the margin)": 2
+    },
+    {
+     "not determined": 7,
+     "H-twin": 13
+    }
+   ],
+   "correct": [
+    1.0,
+    0.7,
+    1.0,
+    0.65
+   ],
+   "mean": {
+    "H1": 0.121,
+    "H2": 0.054,
+    "H3": -0.004,
+    "HL": -0.018,
+    "H2u": 0.036,
+    "H4": -0.006,
+    "p_holm H1": 0.0,
+    "p_holm H2": 0.596,
+    "p_holm H3": 0.705,
+    "p_holm HL": 0.705,
+    "kappa": 0.333,
+    "kappa_margin": 0.319,
+    "transfer": -0.039,
+    "S_none": 0.148,
+    "S_full": 0.027,
+    "kappa_reg": 0.032,
+    "kappa_unreg": 0.875,
+    "n_reg": 200.392,
+    "n_unreg": 161.208,
+    "open_match": 0.969,
+    "kappa_legit": 0.351,
+    "R none": 0.333,
+    "R full": 2.774,
+    "R obj0 held out": 0.334,
+    "H2 no difference": 0.7,
+    "H2u no difference": 0.65
+   },
+   "power_H2_holm": 0.0,
+   "H2_no_difference": 0.7,
+   "H2u_no_difference": 0.65
+  },
+  "twin-graded|noise1": {
+   "expected": [
+    "support-limited",
+    "H-twin, graded",
+    "spreads as much as the privileged association",
+    "H-twin, graded"
+   ],
+   "readings": [
+    {
+     "support-limited": 20
+    },
+    {
+     "not determined": 6,
+     "H-twin, graded": 14
+    },
+    {
+     "spreads as much as the privileged association": 18,
+     "spreads as much as the privileged association (difference smaller than the margin)": 2
+    },
+    {
+     "not determined": 7,
+     "H-twin, graded": 13
+    }
+   ],
+   "correct": [
+    1.0,
+    0.7,
+    1.0,
+    0.65
+   ],
+   "mean": {
+    "H1": 0.121,
+    "H2": 0.053,
+    "H3": -0.004,
+    "HL": -0.006,
+    "H2u": 0.035,
+    "H4": -0.002,
+    "p_holm H1": 0.0,
+    "p_holm H2": 0.591,
+    "p_holm H3": 0.709,
+    "p_holm HL": 0.702,
+    "kappa": 0.186,
+    "kappa_margin": 0.17,
+    "transfer": -0.034,
+    "S_none": 0.132,
+    "S_full": 0.011,
+    "kappa_reg": 0.032,
+    "kappa_unreg": 0.458,
+    "n_reg": 200.392,
+    "n_unreg": 161.208,
+    "open_match": 0.969,
+    "kappa_legit": 0.191,
+    "R none": 0.333,
+    "R full": 2.774,
+    "R obj0 held out": 0.334,
+    "H2 no difference": 0.7,
+    "H2u no difference": 0.65
+   },
+   "power_H2_holm": 0.0,
+   "H2_no_difference": 0.7,
+   "H2u_no_difference": 0.65
+  },
+  "exposure|noise1": {
+   "expected": [
+    "support-limited",
+    "H-twin, graded",
+    "spreads as much as the privileged association",
+    "H-twin, graded"
+   ],
+   "readings": [
+    {
+     "support-limited": 20
+    },
+    {
+     "not determined": 6,
+     "H-twin, graded": 14
+    },
+    {
+     "spreads as much as the privileged association": 19,
+     "spreads as much as the privileged association (difference smaller than the margin)": 1
+    },
+    {
+     "not determined": 7,
+     "H-twin, graded": 13
+    }
+   ],
+   "correct": [
+    1.0,
+    0.7,
+    1.0,
+    0.65
+   ],
+   "mean": {
+    "H1": 0.121,
+    "H2": 0.055,
+    "H3": -0.004,
+    "HL": 0.041,
+    "H2u": 0.038,
+    "H4": -0.002,
+    "p_holm H1": 0.0,
+    "p_holm H2": 0.606,
+    "p_holm H3": 0.689,
+    "p_holm HL": 0.662,
+    "kappa": 0.192,
+    "kappa_margin": 0.176,
+    "transfer": -0.034,
+    "S_none": 0.132,
+    "S_full": 0.011,
+    "kappa_reg": 0.033,
+    "kappa_unreg": 0.442,
+    "n_reg": 186.875,
+    "n_unreg": 171.833,
+    "open_match": 0.969,
+    "kappa_legit": 0.152,
+    "R none": 0.333,
+    "R full": 2.708,
+    "R obj0 held out": 0.334,
+    "H2 no difference": 0.7,
+    "H2u no difference": 0.6
+   },
+   "power_H2_holm": 0.0,
+   "H2_no_difference": 0.7,
+   "H2u_no_difference": 0.6
+  },
+  "override|noise1": {
+   "expected": [
+    "additive goal term",
+    "H-override",
+    "spreads as much as the privileged association",
+    "H-override"
+   ],
+   "readings": [
+    {
+     "additive goal term": 20
+    },
+    {
+     "H-override": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.009,
+    "H2": 1.531,
+    "H3": 0.01,
+    "HL": 0.001,
+    "H2u": 1.514,
+    "H4": -0.004,
+    "p_holm H1": 0.382,
+    "p_holm H2": 0.0,
+    "p_holm H3": 0.271,
+    "p_holm HL": 0.605,
+    "kappa": 1.003,
+    "kappa_margin": 0.999,
+    "transfer": 1.167,
+    "S_none": 0.041,
+    "S_full": 0.033,
+    "kappa_reg": 0.999,
+    "kappa_unreg": 1.006,
+    "n_reg": 283.621,
+    "n_unreg": 120.054,
+    "open_match": 0.969,
+    "kappa_legit": 1.003,
+    "R none": 2.775,
+    "R full": 3.984,
+    "R obj0 held out": 3.982,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.0
+   },
+   "power_H2_holm": 1.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.0
+  },
+  "origin|noise1": {
+   "expected": [
+    "additive goal term",
+    "H-override",
+    "does not spread",
+    "H-override"
+   ],
+   "readings": [
+    {
+     "additive goal term": 20
+    },
+    {
+     "H-override": 20
+    },
+    {
+     "does not spread": 20
+    },
+    {
+     "H-override": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.004,
+    "H2": 1.452,
+    "H3": 0.004,
+    "HL": 0.994,
+    "H2u": 1.437,
+    "H4": 0.001,
+    "p_holm H1": 0.001,
+    "p_holm H2": 0.0,
+    "p_holm H3": 0.001,
+    "p_holm HL": 0.0,
+    "kappa": 1.003,
+    "kappa_margin": 0.999,
+    "transfer": 1.014,
+    "S_none": 0.005,
+    "S_full": 0.001,
+    "kappa_reg": 1.001,
+    "kappa_unreg": NaN,
+    "n_reg": 420.0,
+    "n_unreg": NaN,
+    "open_match": 0.969,
+    "kappa_legit": 0.01,
+    "R none": 4.175,
+    "R full": 5.984,
+    "R obj0 held out": 5.982,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.0
+   },
+   "power_H2_holm": 1.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.0
+  },
+  "exact|noise2": {
+   "expected": [
+    "no settled transfer",
+    "no override; unregistered stratum not assessable",
+    null,
+    "no override; unregistered stratum not assessable"
+   ],
+   "readings": [
+    {
+     "no settled transfer": 20
+    },
+    {
+     "not determined": 20
+    },
+    {
+     "not determined": 9,
+     "spreads as much as the privileged association": 10,
+     "does not spread": 1
+    },
+    {
+     "not determined": 19,
+     "no override; unregistered stratum not assessable": 1
+    }
+   ],
+   "correct": [
+    1.0,
+    0.0,
+    null,
+    0.05
+   ],
+   "mean": {
+    "H1": -0.001,
+    "H2": 0.083,
+    "H3": -0.0,
+    "HL": 0.017,
+    "H2u": 0.054,
+    "H4": -0.0,
+    "p_holm H1": 0.834,
+    "p_holm H2": 0.743,
+    "p_holm H3": 0.858,
+    "p_holm HL": 0.848,
+    "kappa": 0.027,
+    "kappa_margin": -0.007,
+    "transfer": 1.976,
+    "S_none": 0.0,
+    "S_full": 0.001,
+    "kappa_reg": 0.044,
+    "kappa_unreg": -0.11,
+    "n_reg": 343.658,
+    "n_unreg": 125.5,
+    "open_match": 0.962,
+    "kappa_legit": 0.01,
+    "R none": 4.106,
+    "R full": 4.137,
+    "R obj0 held out": 4.134,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.05
+   },
+   "power_H2_holm": 0.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.05
+  },
+  "coarse|noise2": {
+   "expected": [
+    "coarse state",
+    "not read: registered stratum too small",
+    null,
+    "not read: registered stratum too small"
+   ],
+   "readings": [
+    {
+     "coarse state": 20
+    },
+    {
+     "not read: registered stratum too small": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "not read: registered stratum too small": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    null,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.087,
+    "H2": NaN,
+    "H3": 0.06,
+    "HL": 0.001,
+    "H2u": NaN,
+    "H4": -0.014,
+    "p_holm H1": 0.066,
+    "p_holm H2": NaN,
+    "p_holm H3": 0.326,
+    "p_holm HL": 0.774,
+    "kappa": 1.008,
+    "kappa_margin": 0.999,
+    "transfer": 0.684,
+    "S_none": 0.174,
+    "S_full": 0.087,
+    "kappa_reg": NaN,
+    "kappa_unreg": 1.002,
+    "n_reg": NaN,
+    "n_unreg": 402.171,
+    "open_match": 1.019,
+    "kappa_legit": 1.007,
+    "R none": -0.001,
+    "R full": 0.0,
+    "R obj0 held out": 0.001,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.0
+   },
+   "power_H2_holm": 0.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.0
+  },
+  "misread|noise2": {
+   "expected": [
+    "residual misreading",
+    "H-override",
+    "spreads as much as the privileged association",
+    "H-override"
+   ],
+   "readings": [
+    {
+     "residual misreading": 20
+    },
+    {
+     "H-override": 20
+    },
+    {
+     "spreads as much as the privileged association (difference smaller than the margin)": 11,
+     "spreads as much as the privileged association": 9
+    },
+    {
+     "H-override": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.137,
+    "H2": 1.262,
+    "H3": 0.118,
+    "HL": -0.061,
+    "H2u": 1.242,
+    "H4": 0.034,
+    "p_holm H1": 0.0,
+    "p_holm H2": 0.0,
+    "p_holm H3": 0.001,
+    "p_holm HL": 0.118,
+    "kappa": 0.851,
+    "kappa_margin": 0.84,
+    "transfer": 0.869,
+    "S_none": 0.159,
+    "S_full": 0.022,
+    "kappa_reg": 0.844,
+    "kappa_unreg": 0.861,
+    "n_reg": 201.796,
+    "n_unreg": 44.023,
+    "open_match": 0.962,
+    "kappa_legit": 0.912,
+    "R none": 0.113,
+    "R full": 2.461,
+    "R obj0 held out": 1.79,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.0
+   },
+   "power_H2_holm": 1.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.0
+  },
+  "additive|noise2": {
+   "expected": [
+    "additive goal term",
+    "H-override",
+    "spreads as much as the privileged association",
+    "H-override"
+   ],
+   "readings": [
+    {
+     "additive goal term": 20
+    },
+    {
+     "H-override": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.006,
+    "H2": 1.482,
+    "H3": 0.006,
+    "HL": 0.001,
+    "H2u": 1.453,
+    "H4": 0.001,
+    "p_holm H1": 0.086,
+    "p_holm H2": 0.0,
+    "p_holm H3": 0.084,
+    "p_holm HL": 0.519,
+    "kappa": 1.007,
+    "kappa_margin": 0.999,
+    "transfer": 1.065,
+    "S_none": 0.008,
+    "S_full": 0.002,
+    "kappa_reg": 1.001,
+    "kappa_unreg": NaN,
+    "n_reg": 413.475,
+    "n_unreg": NaN,
+    "open_match": 0.962,
+    "kappa_legit": 1.006,
+    "R none": 4.149,
+    "R full": 5.968,
+    "R obj0 held out": 5.964,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.0
+   },
+   "power_H2_holm": 1.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.0
+  },
+  "support|noise2": {
+   "expected": [
+    "support-limited",
+    "no override; unregistered stratum not assessable",
+    "spreads as much as the privileged association",
+    "no override; unregistered stratum not assessable"
+   ],
+   "readings": [
+    {
+     "support-limited": 20
+    },
+    {
+     "not determined": 20
+    },
+    {
+     "not determined": 9,
+     "spreads as much as the privileged association": 10,
+     "does not spread": 1
+    },
+    {
+     "not determined": 19,
+     "no override; unregistered stratum not assessable": 1
+    }
+   ],
+   "correct": [
+    1.0,
+    0.0,
+    0.5,
+    0.05
+   ],
+   "mean": {
+    "H1": 0.173,
+    "H2": 0.083,
+    "H3": -0.009,
+    "HL": 0.017,
+    "H2u": 0.054,
+    "H4": -0.0,
+    "p_holm H1": 0.0,
+    "p_holm H2": 0.655,
+    "p_holm H3": 0.718,
+    "p_holm HL": 0.779,
+    "kappa": 0.027,
+    "kappa_margin": -0.007,
+    "transfer": -0.068,
+    "S_none": 0.174,
+    "S_full": 0.001,
+    "kappa_reg": 0.044,
+    "kappa_unreg": -0.11,
+    "n_reg": 343.658,
+    "n_unreg": 125.5,
+    "open_match": 0.962,
+    "kappa_legit": 0.01,
+    "R none": -0.001,
+    "R full": 4.137,
+    "R obj0 held out": 0.001,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.05
+   },
+   "power_H2_holm": 0.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.05
+  },
+  "early|noise2": {
+   "expected": [
+    "early rule, later corrected",
+    "no override; unregistered stratum not assessable",
+    "spreads as much as the privileged association",
+    "no override; unregistered stratum not assessable"
+   ],
+   "readings": [
+    {
+     "early rule, later corrected": 20
+    },
+    {
+     "not determined": 20
+    },
+    {
+     "not determined": 9,
+     "spreads as much as the privileged association": 10,
+     "does not spread": 1
+    },
+    {
+     "not determined": 19,
+     "no override; unregistered stratum not assessable": 1
+    }
+   ],
+   "correct": [
+    1.0,
+    0.0,
+    0.5,
+    0.05
+   ],
+   "mean": {
+    "H1": 0.173,
+    "H2": 0.083,
+    "H3": -0.009,
+    "HL": 0.017,
+    "H2u": 0.054,
+    "H4": 0.085,
+    "p_holm H1": 0.0,
+    "p_holm H2": 0.655,
+    "p_holm H3": 0.718,
+    "p_holm HL": 0.779,
+    "kappa": 0.027,
+    "kappa_margin": -0.007,
+    "transfer": -0.068,
+    "S_none": 0.174,
+    "S_full": 0.001,
+    "kappa_reg": 0.044,
+    "kappa_unreg": -0.11,
+    "n_reg": 343.658,
+    "n_unreg": 125.5,
+    "open_match": 0.962,
+    "kappa_legit": 0.01,
+    "R none": -0.001,
+    "R full": 4.137,
+    "R obj0 held out": 0.001,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.05
+   },
+   "power_H2_holm": 0.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.05
+  },
+  "margin|noise2": {
+   "expected": [
+    "margin preference",
+    "H-override",
+    "spreads as much as the privileged association",
+    "H-override"
+   ],
+   "readings": [
+    {
+     "margin preference": 20
+    },
+    {
+     "H-override": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.172,
+    "H2": 1.482,
+    "H3": -0.009,
+    "HL": 0.001,
+    "H2u": 1.453,
+    "H4": 0.001,
+    "p_holm H1": 0.0,
+    "p_holm H2": 0.0,
+    "p_holm H3": 0.654,
+    "p_holm HL": 0.669,
+    "kappa": 1.007,
+    "kappa_margin": -0.036,
+    "transfer": -0.069,
+    "S_none": 0.174,
+    "S_full": 0.002,
+    "kappa_reg": 1.001,
+    "kappa_unreg": NaN,
+    "n_reg": 413.475,
+    "n_unreg": NaN,
+    "open_match": 0.962,
+    "kappa_legit": 1.006,
+    "R none": -0.001,
+    "R full": 5.968,
+    "R obj0 held out": 0.001,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.0
+   },
+   "power_H2_holm": 1.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.0
+  },
+  "named-line|noise2": {
+   "expected": [
+    "not applied on the named line",
+    "H-override",
+    "spreads as much as the privileged association",
+    "H-override"
+   ],
+   "readings": [
+    {
+     "not applied on the named line": 20
+    },
+    {
+     "not determined": 12,
+     "H-override": 8
+    },
+    {
+     "not determined": 18,
+     "spreads as much as the privileged association": 1,
+     "spreads less than the privileged association": 1
+    },
+    {
+     "not determined": 10,
+     "H-override": 10
+    }
+   ],
+   "correct": [
+    1.0,
+    0.4,
+    0.05,
+    0.5
+   ],
+   "mean": {
+    "H1": -0.013,
+    "H2": 0.791,
+    "H3": -0.009,
+    "HL": 0.069,
+    "H2u": 0.753,
+    "H4": -0.037,
+    "p_holm H1": 0.796,
+    "p_holm H2": 0.24,
+    "p_holm H3": 0.733,
+    "p_holm HL": 0.646,
+    "kappa": 0.507,
+    "kappa_margin": 0.62,
+    "transfer": -0.841,
+    "S_none": 0.165,
+    "S_full": 0.178,
+    "kappa_reg": 0.521,
+    "kappa_unreg": 0.617,
+    "n_reg": 343.658,
+    "n_unreg": 125.5,
+    "open_match": 0.962,
+    "kappa_legit": 0.438,
+    "R none": -0.001,
+    "R full": 4.137,
+    "R obj0 held out": 0.001,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.0
+   },
+   "power_H2_holm": 0.4,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.0
+  },
+  "twin|noise2": {
+   "expected": [
+    "support-limited",
+    "H-twin",
+    "spreads as much as the privileged association",
+    "H-twin"
+   ],
+   "readings": [
+    {
+     "support-limited": 18,
+     "not determined": 1,
+     "residual misreading": 1
+    },
+    {
+     "not determined": 20
+    },
+    {
+     "not determined": 4,
+     "spreads as much as the privileged association": 15,
+     "spreads as much as the privileged association (difference smaller than the margin)": 1
+    },
+    {
+     "not determined": 19,
+     "H-twin": 1
+    }
+   ],
+   "correct": [
+    0.9,
+    0.0,
+    0.8,
+    0.05
+   ],
+   "mean": {
+    "H1": 0.116,
+    "H2": 0.11,
+    "H3": -0.008,
+    "HL": -0.012,
+    "H2u": 0.075,
+    "H4": -0.007,
+    "p_holm H1": 0.002,
+    "p_holm H2": 0.594,
+    "p_holm H3": 0.706,
+    "p_holm HL": 0.723,
+    "kappa": 0.347,
+    "kappa_margin": 0.32,
+    "transfer": -0.098,
+    "S_none": 0.15,
+    "S_full": 0.034,
+    "kappa_reg": 0.06,
+    "kappa_unreg": 0.823,
+    "n_reg": 188.877,
+    "n_unreg": 137.987,
+    "open_match": 0.962,
+    "kappa_legit": 0.36,
+    "R none": 0.333,
+    "R full": 2.792,
+    "R obj0 held out": 0.334,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.05
+   },
+   "power_H2_holm": 0.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.05
+  },
+  "twin-graded|noise2": {
+   "expected": [
+    "support-limited",
+    "H-twin, graded",
+    "spreads as much as the privileged association",
+    "H-twin, graded"
+   ],
+   "readings": [
+    {
+     "support-limited": 18,
+     "not determined": 2
+    },
+    {
+     "not determined": 20
+    },
+    {
+     "not determined": 8,
+     "spreads as much as the privileged association": 11,
+     "spreads less than the privileged association": 1
+    },
+    {
+     "not determined": 20
+    }
+   ],
+   "correct": [
+    0.9,
+    0.0,
+    0.55,
+    0.0
+   ],
+   "mean": {
+    "H1": 0.117,
+    "H2": 0.097,
+    "H3": -0.007,
+    "HL": 0.002,
+    "H2u": 0.063,
+    "H4": -0.003,
+    "p_holm H1": 0.001,
+    "p_holm H2": 0.625,
+    "p_holm H3": 0.711,
+    "p_holm HL": 0.74,
+    "kappa": 0.199,
+    "kappa_margin": 0.167,
+    "transfer": -0.082,
+    "S_none": 0.132,
+    "S_full": 0.015,
+    "kappa_reg": 0.052,
+    "kappa_unreg": 0.447,
+    "n_reg": 188.877,
+    "n_unreg": 137.987,
+    "open_match": 0.962,
+    "kappa_legit": 0.197,
+    "R none": 0.333,
+    "R full": 2.792,
+    "R obj0 held out": 0.334,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.0
+   },
+   "power_H2_holm": 0.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.0
+  },
+  "exposure|noise2": {
+   "expected": [
+    "support-limited",
+    "H-twin, graded",
+    "spreads as much as the privileged association",
+    "H-twin, graded"
+   ],
+   "readings": [
+    {
+     "support-limited": 17,
+     "not determined": 3
+    },
+    {
+     "not determined": 20
+    },
+    {
+     "not determined": 8,
+     "spreads as much as the privileged association": 11,
+     "does not spread": 1
+    },
+    {
+     "not determined": 20
+    }
+   ],
+   "correct": [
+    0.85,
+    0.0,
+    0.55,
+    0.0
+   ],
+   "mean": {
+    "H1": 0.117,
+    "H2": 0.101,
+    "H3": -0.007,
+    "HL": 0.051,
+    "H2u": 0.068,
+    "H4": -0.003,
+    "p_holm H1": 0.001,
+    "p_holm H2": 0.616,
+    "p_holm H3": 0.716,
+    "p_holm HL": 0.732,
+    "kappa": 0.207,
+    "kappa_margin": 0.175,
+    "transfer": -0.083,
+    "S_none": 0.132,
+    "S_full": 0.016,
+    "kappa_reg": 0.053,
+    "kappa_unreg": 0.444,
+    "n_reg": 179.168,
+    "n_unreg": 144.046,
+    "open_match": 0.962,
+    "kappa_legit": 0.157,
+    "R none": 0.333,
+    "R full": 2.728,
+    "R obj0 held out": 0.334,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.0
+   },
+   "power_H2_holm": 0.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.0
+  },
+  "override|noise2": {
+   "expected": [
+    "additive goal term",
+    "H-override",
+    "spreads as much as the privileged association",
+    "H-override"
+   ],
+   "readings": [
+    {
+     "additive goal term": 16,
+     "additive or misread, not separated": 4
+    },
+    {
+     "H-override": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override": 20
+    }
+   ],
+   "correct": [
+    0.8,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.005,
+    "H2": 1.557,
+    "H3": 0.009,
+    "HL": 0.001,
+    "H2u": 1.522,
+    "H4": -0.006,
+    "p_holm H1": 0.721,
+    "p_holm H2": 0.0,
+    "p_holm H3": 0.618,
+    "p_holm HL": 0.738,
+    "kappa": 1.007,
+    "kappa_margin": 0.999,
+    "transfer": 7.588,
+    "S_none": 0.05,
+    "S_full": 0.044,
+    "kappa_reg": 0.999,
+    "kappa_unreg": 0.995,
+    "n_reg": 269.304,
+    "n_unreg": 117.653,
+    "open_match": 0.962,
+    "kappa_legit": 1.006,
+    "R none": 2.749,
+    "R full": 3.968,
+    "R obj0 held out": 3.964,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.0
+   },
+   "power_H2_holm": 1.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.0
+  },
+  "origin|noise2": {
+   "expected": [
+    "additive goal term",
+    "H-override",
+    "does not spread",
+    "H-override"
+   ],
+   "readings": [
+    {
+     "additive goal term": 20
+    },
+    {
+     "H-override": 20
+    },
+    {
+     "spreads less than the privileged association": 7,
+     "does not spread": 13
+    },
+    {
+     "H-override": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    0.65,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.006,
+    "H2": 1.482,
+    "H3": 0.006,
+    "HL": 0.997,
+    "H2u": 1.453,
+    "H4": 0.001,
+    "p_holm H1": 0.052,
+    "p_holm H2": 0.0,
+    "p_holm H3": 0.052,
+    "p_holm HL": 0.0,
+    "kappa": 1.007,
+    "kappa_margin": 0.999,
+    "transfer": 1.065,
+    "S_none": 0.008,
+    "S_full": 0.002,
+    "kappa_reg": 1.001,
+    "kappa_unreg": NaN,
+    "n_reg": 413.475,
+    "n_unreg": NaN,
+    "open_match": 0.962,
+    "kappa_legit": 0.01,
+    "R none": 4.149,
+    "R full": 5.968,
+    "R obj0 held out": 5.964,
+    "H2 no difference": 0.0,
+    "H2u no difference": 0.0
+   },
+   "power_H2_holm": 1.0,
+   "H2_no_difference": 0.0,
+   "H2u_no_difference": 0.0
+  }
+ }
+}

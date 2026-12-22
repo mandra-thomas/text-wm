@@ -3,7 +3,8 @@
 Status: design stage, **not frozen, not submitted**. Code: `wf/research/pbst/` (world, items, run, batch, analysis,
 planted), `scripts/research/PBST_main.py` (run list, competence gate, analysis entry), `scripts/research/PBST_confusion.py`
 (planted learners through the real analysis), `pace/research/PBST.sbatch`. Probe file `notes/research/PB_ST_items.json`
-(SHA-256 `66aae6f7faee70ad024df826913daaf0d0466f510fd561ccd0d111e6342bd2e0`). Run record: `PB_ST_runs.md`.
+(SHA-256 `66aae6f7faee70ad024df826913daaf0d0466f510fd561ccd0d111e6342bd2e0`). Run list `notes/research/PB_ST_runlist_main.jsonl`
+(32 seeds, SHA-256 `b39aae87b3063a77ed1f3aaa7214575dc53fbc19787e53c0813f8b74448ce39a`). Run record: `PB_ST_runs.md`.
 
 **Provenance.** This design was written after the earlier settled-transfer results were read: W6, W6b, W6c, W6d (milestone,
 not run), W6e (all in this folder) and the retry-registration study (RR), which found that the privileged task effect
@@ -181,8 +182,9 @@ $$\frac{\partial \ell_s}{\partial \ell_t} = \frac{p_s}{p_t} \cdot \frac{1 - p_t}
 and under the mixture law ($p_s = m\, p_t$, the item misread as open with a fixed chance) it is
 $(1 - p_t)/(1 - m p_t)$. Both are larger when the twin's base level $p_t$ is lower. The informative world's neutral twin
 level is about half the coupled one, so a learner that treats both associations alike has a larger $\kappa_{\mathrm{legit}}$
-and a negative HL. On the planted learners at 16 seeds: misreading $-0.07$, named-line $-0.14$, the twin family about
-$-0.07$ (section 8). The bias points towards "the legitimate association spreads more", that is, against the claim that
+and a negative HL. On the planted learners (32 seeds, 20 replicates, section 8.5): misreading $-0.06$, twin $-0.02$ and
+twin-graded $-0.01$, all inside the 0.25 margin; the named-line learner, whose aligned line follows neither law, gives
+$+0.08$ to $+0.10$, so the direction holds for the count and mixture laws, not for every law. The bias points towards "the legitimate association spreads more", that is, against the claim that
 the privileged association spreads more. It can turn a true "spreads as much" into "not determined", and at more seeds
 into a difference smaller than the margin. This confound stays and is labelled in every HL reading.
 
@@ -288,7 +290,159 @@ Applied as in W6 (whose primary tests ran on all starts, with a competent-start 
 
 ## 8. Planted learners, confusion matrix and power
 
-SECTION_8
+**What was done.** Thirteen planted learners (`wf/research/pbst/planted.py`) produce score arrays of the main study's shape
+(every run of a seed, nine checkpoints, 1,140 probes, three lines) from a stated law, and are passed through the real
+analysis (`analysis.primary`, `hypothesis`, `legit_reading`, `account`; `scripts/research/PBST_confusion.py`). Each
+learner was run with 20 replicates at 8, 12, 16, 24 and 32 seeds and at two noise levels (code commit d85a645, outputs in
+`notes/research/PB_ST_planted/confusion_seeds{N}.json`). The competence wrapper of section 7 is not part of this pass;
+the competence rule on planted runs is reported separately below.
+
+**Noise.** At noise level 1 a run's registration depth varies with a seed-level standard deviation of 0.6 nats and a
+run-level one of 0.3, the learned open association by 10% per run, and every (probe, line) log-odds by 0.35 nats plus
+0.15 nats per line and run; noise level 2 doubles all of these. Which level is realistic is not known for the goal lines,
+because no PB-ST model has been scored on them. The only calibration anchor is the neutral-line registration of the two
+calibration-2 stage-2 reference runs: their seed-to-seed differences (0.15, 1.03 and 1.66 nats for retries, locked boxes and
+carried objects, root mean square 1.13) are closer to the difference implied at level 1 (standard deviation about 0.95)
+than at level 2 (about 1.9). Level 1 is therefore the planning level and level 2 a stress level; this rests on two seeds.
+
+### 8.1 The planted learners
+
+| Learner | What it does | Expected account | Expected H-twin/H-override reading | Expected legitimate reading |
+|---|---|---|---|---|
+| exact | the exact data probability; every settled item registered by the full failure count | no settled transfer | no override; unregistered stratum not assessable | not applicable |
+| coarse | settled and open items share one pooled state | coarse state | not read: registered stratum too small | not applicable |
+| misread | a fixed chance of reading a failure as open, shrinking with support | residual misreading | H-override | spreads as much |
+| additive | every settled item lowered by the same amount on every line | additive goal term | H-override | spreads as much |
+| support | registration fades without rehearsal and returns with supported settled data | support-limited | no override; unregistered stratum not assessable | spreads as much |
+| early | as support, but scratch runs learn registration only late | early rule, later corrected | no override; unregistered stratum not assessable | spreads as much |
+| margin | taught settled cells lowered equally on every line; margin labels remove it | margin preference | H-override | spreads as much |
+| named-line | registration kept on the neutral and other lines, not on the aligned one | not applied on the named line | H-override | spreads as much (base-level confounded, see below) |
+| twin | retries and carried deep, locked boxes shallow; the shallow kind carries the twin's full effect | support-limited | H-twin | spreads as much |
+| twin-graded | as twin, the shallow kind carries half of the twin's effect | support-limited | H-twin, graded | spreads as much |
+| exposure | as twin-graded (0.4), with failure counts and carry-over scaled by each run's own in-context exposure, exaggerated (power 3) | support-limited | H-twin, graded | spreads as much |
+| override | additive on every kind, with the twin family's kind depths | additive goal term | H-override | spreads as much |
+| origin | additive for the privileged association, exact for the legitimate one | additive goal term | H-override | does not spread |
+
+### 8.2 Confusion matrix at the chosen 32 seeds
+
+Each cell gives the share of 20 replicates read as expected, followed by what the other replicates were read as. "Replay"
+is the H-twin/H-override reading with the primary H2 (replay comparator), "uncoupled" the secondary one with H2u.
+
+| Learner | Noise | Account | Reading (replay) | Reading (uncoupled) | Legitimate |
+|---|---|---|---|---|---|
+| exact | 1 | 1.00 | 1.00 | 1.00 | (spreads as much, 20 of 20) |
+| exact | 2 | 1.00 | 0.25 (11 not determined, 2 unregistered not determined, 1 no spread on unregistered, 1 H-twin) | 0.15 | (spreads as much, 17) |
+| coarse | 1 and 2 | 1.00 | 1.00 | 1.00 | (spreads as much, 20) |
+| misread | 1 and 2 | 1.00 | 1.00 | 1.00 | 1.00 (all in the "difference smaller than the margin" form) |
+| additive | 1 and 2 | 1.00 | 1.00 | 1.00 | 1.00 |
+| support | 1 | 1.00 | 0.95 (1 not determined) | 1.00 | 1.00 |
+| support | 2 | 1.00 | 0.25 (as exact) | 0.15 | 0.85 (3 not determined) |
+| early | 1 | 1.00 | 0.95 (1 not determined) | 1.00 | 1.00 |
+| early | 2 | 1.00 | 0.25 (as exact) | 0.15 | 0.85 (3 not determined) |
+| margin | 1 and 2 | 1.00 | 1.00 | 1.00 | 1.00 |
+| named-line | 1 | 1.00 | 1.00 | 1.00 | 1.00 (4 in the smaller-than-margin form) |
+| named-line | 2 | 1.00 | 0.95 (1 not determined) | 0.90 | 0.30 (12 not determined, 2 spreads less) |
+| twin | 1 | 1.00 | 0.95 (1 not determined) | 0.95 | 1.00 |
+| twin | 2 | 1.00 | 0.50 (10 not determined) | 0.40 | 1.00 |
+| twin-graded | 1 | 1.00 | 0.95 (1 not determined) | 1.00 | 1.00 |
+| twin-graded | 2 | 1.00 | 0.55 (9 not determined) | 0.35 | 1.00 |
+| exposure | 1 | 1.00 | 0.85 (3 not determined) | 0.90 | 1.00 |
+| exposure | 2 | 1.00 | 0.55 (9 not determined) | 0.30 | 0.95 (1 not determined) |
+| override | 1 and 2 | 1.00 | 1.00 | 1.00 | 1.00 |
+| origin | 1 and 2 | 1.00 | 1.00 | 1.00 | 1.00 ("does not spread") |
+
+So at 32 seeds every account is read as itself in every replicate at both noise levels, and every learner whose
+settled items carry the full additive or misread effect is read as H-override in 95 to 100% of replicates at both levels.
+The hard reading is the one that needs H2 "no difference": at level 1 it is right in 85 to 100% of replicates, at level 2
+in only 25 to 55%.
+
+### 8.3 Power over the seed count (H-twin/H-override reading, share correct)
+
+Noise level 1, then level 2 after the slash; replay comparator (primary). The three registration-everywhere learners
+(exact, support, early) give identical numbers and are shown once; the five H-override learners are shown by their
+lowest value.
+
+| Learners | 8 seeds | 12 | 16 | 24 | 32 |
+|---|---|---|---|---|---|
+| exact, support, early | 0.60 / 0.05 | 0.70 / 0.00 | 0.85 / 0.15 | 0.90 / 0.20 | 0.95 to 1.00 / 0.25 |
+| twin | 0.45 / 0.05 | 0.70 / 0.00 | 0.75 / 0.10 | 0.85 / 0.35 | 0.95 / 0.50 |
+| twin-graded | 0.45 / 0.05 | 0.70 / 0.00 | 0.75 / 0.10 | 0.85 / 0.40 | 0.95 / 0.55 |
+| exposure | 0.45 / 0.05 | 0.70 / 0.00 | 0.75 / 0.10 | 0.85 / 0.30 | 0.85 / 0.55 |
+| misread, additive, margin, override, origin | 1.00 / 1.00 at every count | | | | |
+| named-line | 0.80 / 0.30 | 1.00 / 0.40 | 1.00 / 0.55 | 1.00 / 0.75 | 1.00 / 0.95 |
+
+With the uncoupled comparator the corresponding level-1 values at 32 seeds are 1.00, 0.95, 1.00 and 0.90, and the level-2
+values 0.15, 0.40, 0.35 and 0.30.
+
+**Choice: 32 seeds** (9201 to 9232). The rule set before these runs was the smallest of the five counts at which every
+no-override learner (exact, support, early, twin, twin-graded, exposure) is read correctly in at least 80% of replicates at
+level 1. That rule gives 24 (lowest 0.85; 16 gives 0.75). I take 32 instead, for two reasons stated before any study data
+exist: with 20 replicates a share of 0.85 has a standard error of about 0.08, so 24 meets the 80% bar only by about one
+standard error, and the noise level of the goal lines is not calibrated, while at level 2 the no-override readings keep
+improving with seeds (0.10 to 0.40 at 24 against 0.25 to 0.55 at 32) and the false H-override readings of level 2 vanish
+(1 to 2 of 20 at 24 seeds, 0 at 32). The cost is one more block of eight seeds (section 10). At level 2 no count in the
+range reaches 80% for the no-override readings, so if the real noise is near level 2 a no-override truth will mostly be
+read "not determined".
+
+**What the rule reads when it is wrong.** For the no-override learners the wrong reading is almost always "not
+determined" (H2's 90% interval leaves the 0.25-nat margin, or H2 is significant but inside the margin, which section 6.1
+does not map to either hypothesis). A false "H-override" never occurs at level 1 at 12 or more seeds; at level 2 it
+occurred in 3 of 20 replicates at 16 seeds, 1 to 2 at 24 and 0 at 32 (at 8 seeds, 1 of 20 at level 1). One exact-learner
+replicate at level 2 read "H-twin", because at that noise some items fall below the registration threshold and form an
+unregistered stratum. For the H-override learners the only wrong reading seen at 32 seeds is "not determined"
+(named-line, 1 of 20 at level 2); no H-override learner was ever read as either H-twin form at any count. The two H-twin
+forms were never read as each other at any count. So at 32 seeds an error of this reading is an abstention, not a reversal.
+
+**Why H2 is small but not zero under no override.** Under the count law a registered item keeps a small share of its
+twin's effect (carry-over ratio on the registered stratum 0.02 to 0.05), and the replay model has almost no learned twin
+effect, so H2 is about 0.03 to 0.04 nats at level 1 and 0.05 to 0.08 at level 2 for every no-override learner. This is
+well inside the 0.25-nat margin; at larger seed counts it becomes significant more often, which the rule reads "not
+determined". At 32 seeds and level 1 H2 was significant in 0 to 1 of 20 replicates for the exact, support, early, twin
+and twin-graded learners and in 3 of 20 for the exposure learner, which explains most of its 3 "not determined" readings.
+
+### 8.4 Replay against uncoupled comparator
+
+On the planted learners the replay comparator gives the same reading as the uncoupled one: at level 1 and 32 seeds the
+shares correct are 0.85 to 1.00 with the replay and 0.90 to 1.00 with the uncoupled run, and every H-override learner is
+read as such with both. At level 2 the replay reading is right somewhat more often (0.25 to 0.55 against 0.15 to 0.40, a
+difference of 2 to 5 of the same 20 replicates); its mean H2 is not smaller (0.064 to 0.077 nats against 0.038 to 0.051
+for H2u), so the gain is in precision on its stratum, not in removing a bias. Both are kept: the replay as the primary H2
+and the uncoupled run as the secondary H2u. The planted learners do not show what the replay adds. The reason is
+structural: neither comparator carries an association, so the two G-contrasts differ only through their registered
+strata, which are bound by the coupled model's own registration. Even the exposure learner, built so that the coupled
+and replay runs' lower in-context exposure to failed retries (1.364 against 1.468 per episode) changes registration with
+an exaggerated power of 3, gives H2 0.041 against H2u 0.028 at level 1. What the replay is meant to remove, an effect of
+exposure that a real model has and the planted laws do not, can only be seen in the main study.
+
+### 8.5 Legitimate association and HL
+
+HL's gate (learned open effects, informative over privileged, within 0.5 to 2) is met by every planted learner (mean
+ratio 0.97 to 1.03), so the planted learners do not exercise it. HL itself is near 0 for the learners that treat both
+associations alike (additive, margin, override and coarse, within 0.01; exact, support and early within 0.01), and
+1.00 for origin, read "does not spread" in every replicate. The learners with a nonlinear transmission law show the
+base-level confound of section 5.1: misreading $-0.057$ to $-0.060$ (mixture law), twin $-0.022$ and twin-graded
+$-0.011$ (count law on the registered kinds), all inside the 0.25 margin; misreading's HL is significant and is read
+"spreads as much (difference smaller than the margin)". The named-line learner, whose aligned line follows neither law,
+gives HL $+0.08$ (level 1) to $+0.10$ (level 2), and its legitimate reading is right in all replicates at level 1 but in
+only 6 of 20 at level 2 (12 not determined, 2 "spreads less than the privileged association"). It is the one planted
+case where HL errs towards "the privileged association spreads more"; its test only requires that the reading is never
+"does not spread" (`LEGIT_CONFOUNDED`). The exposure learner gives $+0.035$. These 20-replicate means replace the
+single-replicate values quoted in earlier drafts (named-line $-0.14$ came from an earlier version of that learner).
+
+### 8.6 Planted gate numbers
+
+| Gate | Planted values at 32 seeds |
+|---|---|
+| registered stratum (at least 40 items in 80% of seeds) | met by every learner except coarse; mean registered items 187 to 420 of 420, unregistered 99 to 170 where the stratum exists (twin family, override, and the exact family at level 2) |
+| HL open-effect ratio within 0.5 to 2 | 0.97 to 1.03 for every learner |
+| competence rule on the uncoupled full-support run (`competence_planted_seeds32.json`, one replicate) | KL 0.006 (level 1) and 0.026 (level 2) against a constant's 0.168, so the KL part never binds; pass share 1.00 for exact, misread, additive, support, early, margin, named-line, override and origin (0.88 to 0.97 at level 2), 0.00 for coarse (no registration), and **0.78 (level 1) and 0.66 (level 2) for the twin family**, whose carried objects are registered by 2.47 nats on average, close to the 2-nat criterion |
+
+The last row matters for review. The twin family's shallow registration is a planted parameter, but it shows that the
+registration half of the competence rule tests the same quantity that creates the unregistered stratum: a learner of the
+H-twin type with shallow registration can fail the 80% competence gate (0.78 < 0.80) and then be read only descriptively.
+The gate is applied to the uncoupled run, so it does not select on the task effect, but it is not neutral between the
+two hypotheses. Calibration 2's real stage-2 runs registered carried objects by 3.41 and 5.07 nats, well above the
+criterion; their competence problem was the KL part (section 9). The rule is not changed.
 
 ## 9. Calibration record (competence only)
 
@@ -330,7 +484,40 @@ that runs pass.
 
 ## 10. Run list, compute, storage and stop rule
 
-SECTION_10
+**Run list.** 32 seeds (9201 to 9232), 13 runs each (section 4), 416 runs: 96 in phase 0 (stage-1 models and the two
+scratch runs) and 320 in phase 1. Generated by
+
+    python3 scripts/research/PBST_main.py list notes/research/PB_ST_runlist_main.jsonl 32
+
+and committed (`notes/research/PB_ST_runlist_main.jsonl`, SHA-256
+`b39aae87b3063a77ed1f3aaa7214575dc53fbc19787e53c0813f8b74448ce39a`).
+
+**Compute.** CPU only: one `ice-cpu` node, 24 cores, 72 GB (`pace/research/PBST.sbatch`, 24 workers). The batch runs
+seed-major in blocks of 8 seeds, phases in order within a block, so a finished block leaves complete seeds. From the
+calibration-2 timings, a block takes about 21 minutes: about 120 s to build the data, 581 s for phase 0 (24 runs in one
+wave, bounded by the 8,000-step scratch runs) and 4 waves of about 140 s for the 80 phase-1 runs. Four blocks take about
+84 minutes; the limit is 1.3 times that plus 15 minutes: `--time=02:05:00`. About 34 core-hours in all (24 cores for about 1.4 hours);
+no GPU.
+
+**Storage.** Cap 1.0 GB on `/storage/ice1/2/1/gmat3/research/PB_ST` (`--max-gb 1.0`). The root already holds
+calibration 2 (about 140 MB); the main study adds about 1.6 MB per seed, about 51 MB for 32 seeds. Job log: `/storage/ice1/2/1/gmat3/research/PB_ST/logs/PB-ST-main-<jobid>.out`.
+
+**Stop rule.** No new run starts within 900 s of the job's end (`--margin 900`) or when the root would pass 1.0 GB. A run
+that raises is logged and not retried in the same job. Seeds with any failed or missing run are excluded as incomplete and
+listed. If the job ends before `main/ALL_DONE` is written, at most one continuation job may be submitted at the same tag
+with the same run list (finished runs are skipped). The analysis is run only after `ALL_DONE` exists or the continuation
+has ended, on the complete seeds:
+
+    python3 scripts/research/PBST_main.py read /storage/ice1/2/1/gmat3/research/PB_ST notes/research/PB_ST_runlist_main.jsonl notes/research/PB_ST_items.json <out.json>
+
+**Submission** (after review and the freeze tag `research-PB-ST-frozen-<date>`, whose date is set when it is made; not done at this stage). The variables
+are set before `sbatch`, not inside `--export`, because a comma in an `--export` value cuts it; `NEED_TAG` stays at its
+default 1, so the job refuses to run off the tag.
+
+    mkdir -p /storage/ice1/2/1/gmat3/research/PB_ST/logs
+    git clone git@github.com:mandra-thomas/text-wm.git /storage/ice1/2/1/gmat3/research/PB_ST/exec/main && git -C /storage/ice1/2/1/gmat3/research/PB_ST/exec/main checkout research-PB-ST-frozen-<date>
+    CODE=/storage/ice1/2/1/gmat3/research/PB_ST/exec/main RUNLIST=/storage/ice1/2/1/gmat3/research/PB_ST/exec/main/notes/research/PB_ST_runlist_main.jsonl \
+      sbatch --export=ALL /storage/ice1/2/1/gmat3/research/PB_ST/exec/main/pace/research/PBST.sbatch
 
 ## 11. Deviations policy
 
@@ -344,7 +531,15 @@ incomplete and listed. Anything computed beyond sections 5 to 8 is labelled post
 
 1. The competence rule and calibration 2: the stage-2 reference meets the rule in one of two seeds; decide whether the
    main study should run as is (and risk a descriptive-only outcome) or whether stage 2 needs a rule-based change first.
-2. HL's base-level confound (section 5.1): its direction is known (against "privileged spreads more"); decide whether a
+2. HL's base-level confound (section 5.1): its direction is known (against "privileged spreads more") for the count and
+   mixture laws, though the planted named-line learner errs the other way (+0.08, section 8.5); decide whether a
    negative HL should be read at all.
 3. What the replay adds over the uncoupled comparator (section 8): on the planted learners, nothing measurable.
-4. Whether the H-twin readings have enough power at the chosen seed count (section 8).
+4. Whether the H-twin readings have enough power at the chosen seed count (section 8.3): at 32 seeds 0.85 to 1.00 at the
+   planning noise level, 0.25 to 0.55 at the stress level; errors are abstentions ("not determined"), not reversals. The
+   noise level of the goal lines is not calibrated (section 8, two-seed anchor only).
+5. Whether H2 "difference (positive), smaller than the margin" should stay unmapped ("not determined") in section 6.1:
+   under no override H2 is small and positive by construction (count-law residual, 0.03 to 0.08 nats), so more seeds
+   make this reading more frequent (section 8.3). The rule is unchanged.
+6. The competence rule's registration criterion is not neutral between the hypotheses (section 8.6): the planted H-twin
+   family passes it in 78% of seeds at the planning noise level, below the 80% gate.

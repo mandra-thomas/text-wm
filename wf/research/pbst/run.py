@@ -140,8 +140,8 @@ def train(cfg: dict, items: list[dict]) -> tuple[dict, dict, TinyGPT]:
         acc += loss.item()
         if step % 100 == 0:
             losses.append(round(acc / 100, 5)); acc = 0.0
-        if step in cks:
-            s, mass = score(model, X, last, ok, fail); S.append(s)
+        if step in cks:            # a short run can repeat a checkpoint: one row per entry, so rows match info["steps"]
+            s, mass = score(model, X, last, ok, fail); S.extend([s] * cks.count(step))
     S = np.stack(S)
     if not np.isfinite(S).all():
         raise RuntimeError("non-finite scores")

@@ -9,8 +9,8 @@
 #SBATCH --mem=72G
 #SBATCH --nice=2000
 #SBATCH --no-requeue
-#SBATCH --time=TIME_TBD
-#SBATCH --output=logs/PB-ST-main_%j.out
+#SBATCH --time=02:05:00
+#SBATCH --output=/storage/ice1/2/1/gmat3/research/PB_ST/logs/%x-%j.out
 # One PB-ST run list on one node. Environment: CODE (checkout), RUNLIST, POST (optional command run afterwards).
 set -euo pipefail
 R=/storage/ice1/2/1/gmat3/research/PB_ST
