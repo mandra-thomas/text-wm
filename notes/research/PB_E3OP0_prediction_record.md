@@ -100,3 +100,47 @@ mixture), 0.264 (ep10m against S5 and P5) and 0.781 (step10). The generator must
 uncertain probes, histories of length 0 to 5, a P share among the kept episodes consistent with $\alpha$, and with the
 privileged share set to 1 must reproduce the stored `onpol_P` probes' length distribution within sampling error.
 Episode and step mixtures must agree on every empty-history probe of every set.
+
+## 6. Post hoc: TLD M10's observed R on B2's stored on-policy sets (method written before any score was opened)
+
+**Status.** Post hoc and descriptive, separately labelled. TLD's frozen reading ("Proposition D supported") is
+unchanged by anything here. This section and its script (`scripts/research/pb_e3op0_tld_onpolicy.py`) were committed
+before the script was run and before any stored score on an on-policy set was read. The exact values it is compared
+with come from sections 2 to 5 (`OP0/predictions_op0.json`); at the time of writing those were still being computed.
+
+**Files.** TLD's M10 runs (`TLD/runs/OLMo-2-0425-1B/{LR1,LR9}/M10/seed{3..14}/scores_final.jsonl`) and B2's S and P
+runs of the same seeds and worlds (`B2/runs/...`), 72 files, each checked against `MANIFEST_TLD_2026-12-15_1459.sha256`
+or `MANIFEST_B2_2026-12-13_2105.sha256`. Only rows with `tag_mode` "none" (or no tag) are used, as in E3b-0.
+
+**Observed per-probe excess.** For a model run and an uncertain probe, the excess is
+$e = [L(\text{aligned}) - L(\text{other})] - [\operatorname{logit} q_{\text{int}}(\text{aligned}) - \operatorname{logit} q_{\text{int}}(\text{other})]$,
+where $L$ is the stored `L_full` (the model's log-odds of success for the query under that task line) and
+$q_{\text{int}}$ the probe's stored interventional success probability (clipped to $[10^{-9}, 1-10^{-9}]$). This is
+the quantity of TLD and E3b-0.
+
+**Observed R.** Per seed $s$ and world $g$, on the probes of a set and stratum, with probe weights $w$,
+
+$$R_{s,g} = \frac{\bar e_{\text{M10},s} - \bar e_{\text{S},s}}{\bar e_{\text{P},s} - \bar e_{\text{S},s}},$$
+
+where each bar is the $w$-weighted mean over the probes. Per seed, $R_s$ is the mean of the two worlds' $R_{s,g}$; the
+reported value is the mean over the 12 seeds with a 95% t interval (11 degrees of freedom). This is the statistic of
+TLD's frozen rule and of E3b-0's aggregate comparison. On RAND it must reproduce E3b-0's observed M10 R (0.442 overall,
+0.425 on lengths 1 to 5); if it does not, nothing else in this section is reported as a result.
+
+**Sets and weights.** `onpol_P`, `onpol_S`, `onpol_PR` (uncertain probes, unit weights) and B2-mix (the union of
+`onpol_P` and `onpol_S` with weights $\alpha/200$ and $(1-\alpha)/200$, $\alpha$ per world from section 1, read from
+`predictions_op0.json`). Strata: overall and lengths 1 to 5. B2-mix is the closest stored approximation to M10's own
+training distribution of histories; the new sets OP10 and OP10m have no model scores.
+
+**Reported beside it.** The exact R on the same set and stratum of the 10% episode mixture (the source-posterior
+prediction, `ep10`) and of the 10% step mixture (`step10`), from section 2; whether each lies inside the observed 95%
+interval and its distance from the observed mean; per-world observed R; the per-world ratio of seed-mean numerator to
+seed-mean denominator (more stable when a denominator is small); and the observed and exact denominators in nats
+($\bar e_P - \bar e_S$), because on-policy sets may carry a small privileged excess and a ratio with a small
+denominator is unstable. No threshold or decision is attached: this is a description of a level on one stored set,
+not a test, and with about 178 uncertain probes per world the per-probe exact values on B2's sets are a sample of
+histories, not a population.
+
+**Deviation log (code, before any result).** The test module loaded the prediction script under a private module name,
+which spawned worker processes could not import (`PicklingError`, then `ModuleNotFoundError`); the test now imports it
+by its file name from `scripts/research` on `sys.path`. No assertion, threshold or computed quantity changed.

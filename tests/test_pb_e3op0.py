@@ -3,9 +3,9 @@
 Probe-file tests need B2's frozen probe file (PB_E3_PROBES, default: the local archive) and are skipped without it."""
 from __future__ import annotations
 
-import importlib.util
 import json
 import os
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -18,9 +18,9 @@ from wf.research.theory_ae import onpolicy as OP
 
 ROOT = Path(__file__).resolve().parents[1]
 PROBES = Path(os.environ.get("PB_E3_PROBES", str(ROOT.parent / "text-wm-runs-archive/research_2026-12/B2/probes/probes.jsonl")))
-spec = importlib.util.spec_from_file_location("op0", ROOT / "scripts/research/pb_e3op0_predictions.py")
-OP0 = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(OP0)
+# imported by its own name from a path on sys.path, so that spawned worker processes can unpickle its job functions
+sys.path.insert(0, str(ROOT / "scripts/research"))
+import pb_e3op0_predictions as OP0  # noqa: E402
 
 need_probes = pytest.mark.skipif(not PROBES.exists(), reason="B2 probe file not present")
 
