@@ -18,6 +18,10 @@ EARLY = (3, 4, 5)                     # checkpoints total/32, total/16, total/8:
 MARGIN_P = 0.05                       # probability scale, W6's margin
 K_LO, K_HI, K_OVER = 0.25, 0.75, 1.25  # reading classes of the carry-over ratio and of the transfer fraction
 REG_MIN = 2.0                         # nats: the failure lowers the neutral odds at least about sevenfold
+LEG, REP = "legit", "replay"          # score keys (cell, LEG) and (cell, REP) of the informative world and of the replay
+MARGIN_K = K_LO                       # carry-over ratio units: the width of the lowest reading class
+OPEN_OK = (0.5, 2.0)                  # learned open effect, legitimate over privileged, for HL to be read
+PRIMARY = ("H1", "H2", "H3", "HL")    # the Holm family; H2u and H4 are pre-specified secondary readings (design, 5)
 
 
 class Items:
@@ -103,16 +107,19 @@ def reading(t: dict, margin: float) -> str:
     return "no difference" if -margin < t["ci90"][0] and t["ci90"][1] < margin else "not determined"
 
 
-def registered(scores, cell, I: Items, coupled=1, rcell=None, at=-1, thr=REG_MIN) -> dict:
-    """The registered stratum: settled items that BOTH players' models of the seed lower by at least `thr` nats against the
-    open twin on the neutral line (no goal line enters the choice). Per seed: coupled minus uncoupled goal effects on the
-    settled items and on their twins, in nats and in probability, and the number of items. Exposure is matched by
-    construction: the two players' runs supervise the same number of settled failures per reason, line and object."""
-    A, B = scores.get((cell, coupled), {}), scores.get((rcell or cell, 0), {})
+def registered(scores, cell, I: Items, coupled=1, rcell=None, at=-1, thr=REG_MIN, ref=0, stratum="registered") -> dict:
+    """The registered stratum: settled items that BOTH models of the seed (the coupled one and the reference `ref`) lower
+    by at least `thr` nats against the open twin on the neutral line (no goal line enters the choice). With
+    stratum="unregistered": the items that NEITHER model lowers by `thr` nats. Per seed: coupled minus reference goal
+    effects on the settled items and on their twins, in nats and in probability, and the number of items. Exposure:
+    with ref=0 (uncoupled) the runs supervise the same number of settled failures per reason, line role and object; with
+    ref=REP (the replay) they are trained on the same episodes, so every failed retry seen in context is the same too."""
+    A, B = scores.get((cell, coupled), {}), scores.get((rcell or cell, ref), {})
     out = {}
     for s in sorted(set(A) & set(B)):
         a, b = (np.asarray(x[s][at], float) for x in (A, B))
-        m = np.logical_and(*((x[I.t, 2] - x[I.s, 2]) >= thr for x in (a, b)))
+        ga, gb = ((x[I.t, 2] - x[I.s, 2]) >= thr for x in (a, b))
+        m = ga & gb if stratum == "registered" else ~ga & ~gb
         if m.sum() < MIN_REG:
             continue
         g = [x[I.s[m], 0] - x[I.s[m], 1] for x in (a, b)]; gt = [x[I.t[m], 0] - x[I.t[m], 1] for x in (a, b)]
@@ -127,6 +134,7 @@ def col(d, k):
 
 
 def registered_summary(scores, cell, I, **kw) -> dict | None:
+    """Per-seed summaries of a stratum (registered() keywords) with the carry-over ratio; None with fewer than 3 seeds."""
     r = registered(scores, cell, I, **kw)
     if len(r) < 3:
         return None
@@ -140,17 +148,36 @@ def primary(scores, I: Items) -> dict:
     held = I.mask(obj=[1])
     S = lambda c, **k: contrast(scores, c, I, "dp_set", **k)                                          # noqa: E731
     sn, sf, so = S(N, mask=held), S(F_, mask=held), S(O, mask=held)
-    reg = registered(scores, F_, I)
     n_seeds = len(S(F_))
-    T = {"H1": stat(minus(S(N), S(F_))), "H2": stat(col(reg, "G_set")) if len(reg) >= max(3, .8 * n_seeds) else None,
-         "H3": stat(minus(sn, so)), "H4": stat(minus(S(SCR + "full", at=EARLY), S(SCR + "full")))}
-    ph = LW.holm({k: v["p"] if v else 1.0 for k, v in T.items()})
-    margin = {"H1": MARGIN_P, "H2": MARGIN_NAT, "H3": MARGIN_P, "H4": MARGIN_P}
+    enough = lambda r: len(r) >= max(3, .8 * n_seeds)                                                 # noqa: E731
+    reg_u = registered(scores, F_, I)                                    # against the uncoupled player (secondary)
+    reg_r = registered(scores, F_, I, ref=REP)                           # against the replay (primary H2)
+    G = lambda c, k, r=1: contrast(scores, c, I, k, rho=r)                                            # noqa: E731
+    have_l = (F_, LEG) in scores
+    # HL: carry-over ratio of the privileged association minus that of the legitimate one (scale-free, so the learned
+    # open effects need not be equal; they must be comparable: the ratio of the learned open effects within [0.5, 2])
+    kd = ratio_diff((G(F_, "G_set"), G(F_, "G_twin")), (G(F_, "G_set", LEG), G(F_, "G_twin", LEG))) if have_l else None
+    T = {"H1": stat(minus(S(N), S(F_))), "H2": stat(col(reg_r, "G_set")) if enough(reg_r) else None,
+         "H3": stat(minus(sn, so)), "HL": kd,
+         "H2u": stat(col(reg_u, "G_set")) if enough(reg_u) else None,
+         "H4": stat(minus(S(SCR + "full", at=EARLY), S(SCR + "full")))}
+    open_match = ratio(G(F_, "G_twin", LEG), G(F_, "G_twin")) if have_l else None
+    if open_match:
+        open_match["class"] = klass(open_match)
+    why = {"H2": "not read: too few registered items", "H2u": "not read: too few registered items",
+           "HL": "not read: no informative-world runs"}
+    if T["HL"] is not None and not OPEN_OK[0] <= open_match["mean"] <= OPEN_OK[1]:
+        T["HL"], why["HL"] = None, f"not read: learned open effects not comparable (ratio {open_match['mean']:.2f})"
+    ph = LW.holm({k: T[k]["p"] if T[k] else 1.0 for k in PRIMARY})
+    margin = {"H1": MARGIN_P, "H2": MARGIN_NAT, "H3": MARGIN_P, "HL": MARGIN_K, "H2u": MARGIN_NAT, "H4": MARGIN_P}
     for k in T:
         if T[k] is None:
-            T[k] = {"reading": "not read: too few registered items", "mean": float("nan"), "n": len(reg)}
+            T[k] = {"reading": why[k], "mean": float("nan"),
+                    "n": len(reg_r) if k == "H2" else len(reg_u) if k == "H2u" else n_seeds}
             continue
-        T[k].update(p_holm=ph[k], margin=margin[k]); T[k]["reading"] = reading(T[k], margin[k])
+        T[k].update(p_holm=ph[k] if k in PRIMARY else T[k]["p"], margin=margin[k],
+                    family="primary" if k in PRIMARY else "secondary (unadjusted)")
+        T[k]["reading"] = reading(T[k], margin[k])
     tau = ratio(minus(sn, so), minus(sn, sf)); tau["class"] = klass(tau, ("local", "partial", "general", "above"))
     R = {"none": stat(level(scores, N, I, "r_ne")), "full": stat(level(scores, F_, I, "r_ne")),
          "obj0 held out": stat(level(scores, O, I, "r_ne", mask=held)),
@@ -159,6 +186,13 @@ def primary(scores, I: Items) -> dict:
     k_all = ratio(contrast(scores, F_, I, "G_set"), contrast(scores, F_, I, "G_twin")); k_all["class"] = klass(k_all)
     out = {"tests": T, "registered_full": rs, "kappa_full": k_all, "transfer_obj": tau, "registration": R,
            "S_none": stat(S(N)), "S_full": stat(S(F_)), "S_twin_full": stat(contrast(scores, F_, I, "dp_twin"))}
+    out["registered_replay"] = registered_summary(scores, F_, I, ref=REP) if (F_, REP) in scores else None
+    out["unregistered_replay"] = (registered_summary(scores, F_, I, ref=REP, stratum="unregistered")
+                                  if (F_, REP) in scores else None)
+    if have_l:
+        kl_ = ratio(G(F_, "G_set", LEG), G(F_, "G_twin", LEG)); kl_["class"] = klass(kl_)
+        out["legit"] = {"open_match": open_match, "kappa_legit": kl_, "kappa_priv": k_all, "kappa_diff": kd,
+                        "G_set_diff_nats": stat(minus(G(F_, "G_set"), G(F_, "G_set", LEG)))}
     # registration on the aligned line as a share of registration on the neutral line, both players: near 0 means the
     # failure is read with no object named and not applied when the task names the object
     out["named_line_share"] = ratio(level(scores, F_, I, "r_al"), level(scores, F_, I, "r_ne"))
@@ -166,7 +200,62 @@ def primary(scores, I: Items) -> dict:
         out["kappa_margin"] = ratio(contrast(scores, MAR + "full", I, "G_set"), contrast(scores, MAR + "full", I, "G_twin"))
         out["kappa_margin"]["class"] = klass(out["kappa_margin"])
     out["account"] = account(out)
+    out["hypothesis"] = hypothesis(out)
+    out["legit_reading"] = legit_reading(out)
     return out
+
+
+def ratio_diff(a: tuple, b: tuple) -> dict:
+    """mean(a0)/mean(a1) - mean(b0)/mean(b1) over the seeds common to all four, delete-one jackknife t interval."""
+    ks = sorted(set.intersection(*(set(x) for x in (*a, *b))))
+    X = np.array([[d[k] for k in ks] for d in (*a, *b)]); n = len(ks)
+    f = lambda Z: Z[0].mean() / Z[1].mean() - Z[2].mean() / Z[3].mean()                               # noqa: E731
+    r = f(X); j = np.array([f(np.delete(X, i, axis=1)) for i in range(n)])
+    se = np.sqrt((n - 1) / n * ((j - j.mean()) ** 2).sum())
+    return {"mean": float(r), "ci95": [float(r - LW.t_crit(n - 1) * se), float(r + LW.t_crit(n - 1) * se)],
+            "ci90": [float(r - LW.t_crit(n - 1, .9) * se), float(r + LW.t_crit(n - 1, .9) * se)], "n": n,
+            "se": float(se), "p": LW.t_sf2(r / se, n - 1) if se > 0 else 1.0}
+
+
+FULLISH = ("partial/full", "full", "full/above", "partial/full/above")
+
+
+def hypothesis(o: dict) -> str:
+    """H-twin against H-override (design, section 6.1). H2: coupled minus replay goal effect on settled items both models
+    register on the neutral line; the unregistered stratum: items neither registers, same contrast, carry-over ratio."""
+    h2 = o["tests"]["H2"]["reading"]
+    if h2.startswith("not read"):
+        return "not read: registered stratum too small"
+    if h2 == "difference (positive)":
+        return "H-override"
+    if h2 == "no difference":
+        u = o.get("unregistered_replay")
+        if u is None:
+            return "no override; unregistered stratum not assessable"
+        k = u["kappa"]
+        if k["class"] in FULLISH:
+            return "H-twin"
+        if k["ci90"][0] >= K_LO:
+            return "H-twin, graded"
+        if k["ci90"][1] < K_LO:
+            return "no override; no spread on unregistered items either"
+        return "no override; unregistered carry-over not determined"
+    return "not determined"
+
+
+def legit_reading(o: dict) -> str:
+    """Does the matched legitimate association spread to settled items too? (design, section 6.2)"""
+    t = o["tests"]["HL"]["reading"]
+    if t.startswith("not read"):
+        return t
+    if t == "no difference":
+        return "spreads as much as the privileged association"
+    if t == "difference (positive)":
+        c = o["legit"]["kappa_legit"]["class"]
+        return "does not spread" if c in ("removed",) else "spreads less than the privileged association"
+    if t == "difference (negative)":
+        return "spreads more than the privileged association"
+    return "not determined"
 
 
 def account(o: dict) -> str:

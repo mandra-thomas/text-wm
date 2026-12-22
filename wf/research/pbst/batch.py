@@ -18,6 +18,8 @@ from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from concurrent.futures.process import BrokenProcessPool
 from pathlib import Path
 
+from wf.research.pbst.world import PLAYERS  # noqa: E402
+
 KEYS = ("stage", "rho", "world", "rend", "n", "seed", "size", "steps", "bs", "lr", "labels", "support", "neutral_only")
 
 
@@ -90,7 +92,7 @@ def main(argv=None):
         for i in range(0, len(seeds), 8):
             blk = [l for l in todo if l["seed"] in seeds[i:i + 8]]
             keys = {(l["stage"], l["rho"], l["n"], l["seed"], l["rend"], l["world"]) for l in blk}
-            keys |= {("ft", r, l["n"], l["seed"], l["rend"], "LR1") for l in blk if l["stage"] != "pre" for r in (1, 0)}
+            keys |= {("ft", r, l["n"], l["seed"], l["rend"], g) for l in blk if l["stage"] != "pre" for r, g in PLAYERS}
             keys = sorted(keys)
             t = time.time()
             for attempt in range(2):

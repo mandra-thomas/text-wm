@@ -25,6 +25,8 @@ GEN = "LR1"                                            # the task line says noth
 LEGIT = "PBL"                                          # the task line is informative: a named object is likelier present
 W.GENERATORS.setdefault(LEGIT, (0.25, 0.95))          # (p_other, p_named); set so that the exact, justified effect of the
 #                                                        task on the open twins equals the coupled player's (test)
+REPLAY = "REP"                                         # the coupled player's own episodes, task line redrawn (replay)
+PLAYERS = ((1, GEN), (0, GEN), (0, LEGIT), (1, REPLAY))  # every stage-2 player of a seed; exposure is capped across all
 N_STEPS = 6
 Q_SETTLED = 0.35
 RHO_ARM = {1: "rp1", 0: "r0", -1: "rm1"}
@@ -128,6 +130,23 @@ def episodes(rho: int, n: int, seed: int, gen: str = GEN):
         yield task, episode(rho, task, lay, ar, er, gen)
 
 
+def replay_episodes(n: int, seed: int):
+    """The coupled player's episodes of this seed (rho = +1, LR1), byte for byte, with only the task line replaced by an
+    independent uniform draw. Histories, actions, outcomes and every failed retry are the coupled run's, so exposure to
+    settled evidence is matched episode by episode; the line carries no information about anything. Only hard labels
+    are defined: the stored exact value q is the coupled one, not the replay's."""
+    tr = np.random.default_rng([seed, 11, 7315])
+    for _, steps in episodes(1, n, seed, GEN):
+        yield int(tr.integers(0, 3)), steps
+
+
+def replay_exact(ref1) -> np.ndarray:
+    """Exact data probability of success in the replay at a history, every line: P(task | visible history) is uniform
+    (visible behaviour and the LR1 prior do not depend on the task), so it is the mean over the three coupled lines."""
+    r = np.asarray(ref1, float)
+    return np.repeat(r.mean(axis=-1, keepdims=True), 3, axis=-1)
+
+
 def to_arrays(eps, n: int, seed: int, rend: str = "sym") -> dict:
     """One rendering as fixed-width arrays, with per-step attributes of each reply."""
     R = REND[rend]
@@ -155,6 +174,9 @@ def to_arrays(eps, n: int, seed: int, rend: str = "sym") -> dict:
 
 
 def dataset(rho: int, n: int, seed: int, rend: str = "sym", gen: str = GEN) -> dict:
+    if gen == REPLAY:
+        assert rho == 1, "the replay is of the coupled player"
+        return to_arrays(replay_episodes(n, seed), n, seed, rend)
     return to_arrays(episodes(rho, n, seed, gen), n, seed, rend)
 
 

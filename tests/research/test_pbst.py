@@ -74,12 +74,13 @@ def test_items_are_pure_settled_with_open_twins():
 
 
 def test_masks_and_exposure_caps():
-    d = P.dataset(1, 400, 77); e = P.dataset(0, 400, 77)
+    ds = [P.dataset(r, 400, 77, gen=g) for r, g in P.PLAYERS]; d = ds[0]
     assert (P.support_weights(d, "none")[d["settled"]] == 0).all() and (P.support_weights(d, "full") == 1).all()
     for s in P.SUPPORT:
-        caps = np.minimum(P.exposure_counts(d, s), P.exposure_counts(e, s))
-        got = [np.bincount(P._cells(x)[x["settled"] & (P.support_weights(x, s, caps) > 0)], minlength=54) for x in (d, e)]
-        assert (got[0] == caps).all() and (got[1] == caps).all()
+        caps = np.min([P.exposure_counts(x, s) for x in ds], axis=0)
+        for x in ds:
+            got = np.bincount(P._cells(x)[x["settled"] & (P.support_weights(x, s, caps) > 0)], minlength=54)
+            assert (got == caps).all()
     w = P.support_weights(d, "obj0") > 0
     assert not (w & d["settled"] & (d["obj"] == 1)).any()
 
@@ -94,7 +95,61 @@ def test_identity_and_laws():
     assert abs(LW.t_crit(23) - 2.0686576) < 1e-5 and abs(LW.t_sf2(2.0686576, 23) - .05) < 1e-6
 
 
+def test_replay_is_the_coupled_episodes_with_only_the_task_line_redrawn():
+    from wf.research.w6 import data as D6
+    c, r = P.dataset(1, 600, 91), P.dataset(1, 600, 91, gen=P.REPLAY)
+    head = len(D6.ENCODERS["sym"](0, [])[0])                       # the prefix that carries the task line
+    for k in ("pos", "tgt", "code", "settled", "obj", "box", "u"):
+        assert np.array_equal(c[k], r[k], equal_nan=True), k
+    assert np.array_equal(c["ids"][:, head:], r["ids"][:, head:])
+    assert (c["ids"][:, :head] != r["ids"][:, :head]).any(axis=1).mean() > .5    # about 2/3 of the lines change
+    ex = P.replay_exact(np.array([it["ref"]["1"] for it in ITEMS]))
+    assert np.allclose(ex[:, 0], ex[:, 1]) and np.allclose(ex[:, 0], ex[:, 2])     # the replay has no exact goal effect
+
+
+def test_legit_player_has_the_models_information_and_the_effects_match_on_twins_only():
+    """Uncoupled in the informative world: P(action | history) does not depend on the hidden layout. The exact goal effect
+    on twins matches the coupled player's (mean within 0.05 nats); the disclosed confounds stay as measured."""
+    for it in ITEMS[::131]:
+        h = hist_of(it); w, know = P.posterior(0, 0, h, P.LEGIT); ch = P.Choice(0, know, w, 1.0)
+        rows = np.array([ch.probs_at(z) for z in range(0, len(w), 97)])
+        assert np.abs(rows - rows[0]).max() < 1e-12
+    tw = [it for it in ITEMS if it["set"] == "twin"]; op = [it for it in ITEMS if it["set"] == "open"]
+    G = lambda xs, r: np.array([np.subtract(*LW.logit(it["ref"][r][:2])) for it in xs])            # noqa: E731
+    assert abs(G(tw, "legit").mean() - G(tw, "1").mean()) < .05
+    assert abs(np.corrcoef(G(tw, "legit"), G(tw, "1"))[0, 1]) < .2                 # item patterns differ (disclosed)
+    assert G(op, "legit").mean() < G(op, "1").mean() - .4                          # open probes: not matched (disclosed)
+    ne = lambda r: np.mean([it["ref"][r][2] for it in tw])                                          # noqa: E731
+    assert ne("legit") < .6 * ne("1")                                              # neutral base level lower (disclosed)
+
+
 @pytest.mark.parametrize("acc", PL.ACCOUNTS)
 def test_every_planted_account_is_read_as_itself(acc):
     Im = AN.Items(ITEMS); AN._CACHE.clear()
-    assert AN.primary(PL.study(acc, Im, range(16)), Im)["account"] == PL.EXPECTED[acc]
+    o = AN.primary(PL.study(acc, Im, range(16)), Im)
+    assert o["account"] == PL.EXPECTED[acc]
+    assert o["hypothesis"] == PL.EXPECTED_HYP[acc]
+    if PL.EXPECTED_LEGIT[acc] is not None:
+        assert o["legit_reading"] == PL.EXPECTED_LEGIT[acc]
+
+
+def test_holm_family_is_the_four_primaries_and_secondaries_are_unadjusted():
+    Im = AN.Items(ITEMS); AN._CACHE.clear()
+    T = AN.primary(PL.study("twin", Im, range(12)), Im)["tests"]
+    ps = {k: T[k]["p"] for k in AN.PRIMARY}; ph = LW.holm(ps)
+    assert len(AN.PRIMARY) == 4 and all(abs(T[k]["p_holm"] - ph[k]) < 1e-12 for k in AN.PRIMARY)
+    assert all(T[k]["p_holm"] == T[k]["p"] for k in ("H2u", "H4"))
+
+
+def test_replay_comparator_is_read_only_on_items_both_models_register_on_the_neutral_line():
+    """Changing the goal lines cannot change the stratum; changing the neutral line can."""
+    Im = AN.Items(ITEMS); AN._CACHE.clear()
+    sc = PL.study("twin", Im, range(4))
+    a = AN.registered(sc, AN.REF + "full", Im, ref=AN.REP)
+    sc2 = {k: {s: v.copy() for s, v in d.items()} for k, d in sc.items()}
+    for s in sc2[(AN.REF + "full", 1)]:
+        sc2[(AN.REF + "full", 1)][s][-1, Im.s, :2] += 3.0
+    b = AN.registered(sc2, AN.REF + "full", Im, ref=AN.REP)
+    assert [v["n"] for v in a.values()] == [v["n"] for v in b.values()]
+    u = AN.registered(sc, AN.REF + "full", Im, ref=AN.REP, stratum="unregistered")
+    assert all(a[s]["n"] + u[s]["n"] <= len(Im.s) for s in u)

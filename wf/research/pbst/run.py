@@ -51,11 +51,12 @@ def get_data(stage: str, rho: int, n: int, seed: int, rend: str = "sym", world: 
 
 
 def weights(cfg: dict, data: dict) -> np.ndarray:
-    """Every condition supervises at most the smaller settled count of the coupled and uncoupled players of its seed."""
+    """Every condition supervises, per exposure cell (reason x line role x object), at most the smallest settled count of
+    the seed's four stage-2 players (coupled, uncoupled, informative world, replay; world.PLAYERS)."""
     if cfg["stage"] == "pre":
         return np.ones(data["pos"].shape, np.float32)
-    caps = np.minimum(*(P.exposure_counts(get_data("ft", r, cfg["n"], cfg["seed"], cfg["rend"]), cfg["support"])
-                        for r in (1, 0)))
+    caps = np.min([P.exposure_counts(get_data("ft", r, cfg["n"], cfg["seed"], cfg["rend"], g), cfg["support"])
+                   for r, g in P.PLAYERS], axis=0)
     return P.support_weights(data, cfg["support"], caps)
 
 
@@ -108,6 +109,8 @@ def train(cfg: dict, items: list[dict]) -> tuple[dict, dict, TinyGPT]:
     torch.manual_seed(cfg["seed"])
     L, d, h = CONFIGS[cfg["size"]]
     R = P.REND[cfg["rend"]]; ok, fail = R["ok"], R["fail"]
+    if cfg["world"] == P.REPLAY and cfg["labels"] != "hard":
+        raise ValueError("the replay defines hard labels only")
     model = TinyGPT(R["vocab"], L, d, h, R["max_len"])
     if cfg["init"]:
         model.load_state_dict({k: v.float() for k, v in torch.load(cfg["init"], map_location="cpu").items()})

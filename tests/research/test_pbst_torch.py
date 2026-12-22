@@ -18,12 +18,12 @@ def cfg(**k):
 def test_exposure_is_matched_exactly(monkeypatch):
     for sup in P.SUPPORT:
         cnt = []
-        for rho in (1, 0):
-            c = cfg(rho=rho, support=sup, n=1500); d = R.get_data("ft", rho, c["n"], c["seed"])
+        for rho, world in P.PLAYERS:
+            c = cfg(rho=rho, support=sup, n=1500, world=world); d = R.get_data("ft", rho, c["n"], c["seed"], world=world)
             w = R.weights(c, d)
             assert (w[~d["settled"]] == 1).all()
             cnt.append(np.bincount(P._cells(d)[d["settled"] & (w > 0)], minlength=54))
-        assert (cnt[0] == cnt[1]).all(), sup
+        assert all((x == cnt[0]).all() for x in cnt), sup
         assert (cnt[0].sum() > 0) == (sup != "none")
 
 
@@ -63,6 +63,11 @@ def test_a_probe_prompt_is_the_training_prefix(rend):
             p = d["pos"][0, len(hist)]
             assert p == last[i, c] and (d["ids"][0, :p + 1] == X[i, c, :p + 1]).all()
             assert d["tgt"][0, len(hist)] == P.REND[rend]["fail"]
+
+
+def test_replay_refuses_soft_labels():
+    with pytest.raises(ValueError):
+        R.train(cfg(world=P.REPLAY, labels="soft"), ITEMS[:10])
 
 
 def test_run_is_resumable_and_small(tmp_path):
