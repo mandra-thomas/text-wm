@@ -40,6 +40,7 @@ from wf.research.b2 import arms as B2A
 from wf.research.b2 import run as B2R
 from wf.research.house import data as D
 from wf.research.house import run as HR
+from wf.research.lm import preflight as PF
 from wf.research.tg import data as TD
 
 MAX_LEN = 512
@@ -347,6 +348,11 @@ def claim(out: Path, me: str) -> bool:
     return False
 
 
+def given_up(out: Path) -> bool:
+    """A run that failed in two jobs is not tried again (review M5); the analysis lists it as missing."""
+    return len(list(out.glob("FAILED_*"))) >= 2
+
+
 def fingerprint(model) -> str:
     h = hashlib.sha256()
     for n, p in model.named_parameters():
@@ -367,13 +373,28 @@ def one_run(spec, data, model, tok, probe_jobs, args, device, meta0) -> dict:
     t0 = time.time()
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats()
-    pm = attach(model, spec["seed"])
     pad = tok.pad_token_id
+    if spec.get("rescore"):      # block F (review minor 9): DR3's stored adapter, re-scored by this scorer; no training
+        import peft
+        pm = peft.PeftModel.from_pretrained(model, spec["rescore"], is_trainable=False)
+        B2R.write_json({"val_loss_per_token": None, "steps": 0, "train_sec": 0.0, "ckpt_score_sec": 0.0,
+                        "rescored_adapter": spec["rescore"]}, out / "val.json")
+        ts = time.time()
+        n = score(pm, pad, probe_jobs["final"], device, out / "scores_final.jsonl", bs=args.score_bs)
+        sc_sec = round(time.time() - ts, 1)
+        model = pm.unload()
+        meta = dict(meta0, end=time.strftime("%Y-%m-%dT%H:%M:%S"), n_score_rows=n, final_score_sec=sc_sec,
+                    sec_per_step=None, run_sec=round(time.time() - t0, 1), plan=None, rescore=spec["rescore"],
+                    peak_mem_gb=round(torch.cuda.max_memory_allocated() / 1e9, 2) if device.type == "cuda" else None)
+        B2R.write_json(meta, out / "run_meta.json", indent=1)
+        (out / "DONE").write_text("ok\n")
+        return {"sec": time.time() - t0, "model": model}
+    pm = attach(model, spec["seed"])
 
     def on_step(step):
         if step not in spec["ckpts"]:
             return False
-        score(pm, pad, probe_jobs["ckpt"], device, out / f"scores_ckpt{step}.jsonl")
+        score(pm, pad, probe_jobs["ckpt"], device, out / f"scores_ckpt{step}.jsonl", bs=args.score_bs)
         return True
     tr_sec, ck_sec = train(pm, pad, data["train"], order_rng(spec["arm"], spec["seed"]), spec["steps"], spec["lr"], device,
                            args.micro, out / "train_log.jsonl", on_step)
@@ -381,9 +402,9 @@ def one_run(spec, data, model, tok, probe_jobs, args, device, meta0) -> dict:
     B2R.write_json({"val_loss_per_token": vl, "steps": spec["steps"], "train_sec": tr_sec, "ckpt_score_sec": ck_sec},
                    out / "val.json")
     ts = time.time()
-    n = score(pm, pad, probe_jobs["final"], device, out / "scores_final.jsonl")
+    n = score(pm, pad, probe_jobs["final"], device, out / "scores_final.jsonl", bs=args.score_bs)
     sc_sec = round(time.time() - ts, 1)
-    plan = plan_score(pm, pad, data["plan"], device, out) if data.get("plan") else None
+    plan = plan_score(pm, pad, data["plan"], device, out, args.plan_tok_budget) if data.get("plan") else None
     if spec["keep"]:
         pm.save_pretrained(out / "adapter_final")
         B2R.keep_bf16(out)
@@ -407,10 +428,16 @@ def main(argv=None) -> int:
     ap.add_argument("--micro", type=int, default=64)
     ap.add_argument("--est", type=float, default=600.0, help="first estimate of a 626-step run, seconds")
     ap.add_argument("--max-runs", type=int, default=10_000)
+    ap.add_argument("--score-bs", type=int, default=128, help="probe-scoring batch (64 at 14B)")
+    ap.add_argument("--plan-tok-budget", type=int, default=32768, help="planner scoring token budget (16384 at 14B)")
     args = ap.parse_args(argv)
     if HR.sh(["git", "rev-parse", "HEAD"]) != args.commit or HR.sh(["git", "status", "--porcelain"]) != "":
         sys.exit("the checkout is not clean at the stated commit")
     specs = [json.loads(l) for l in open(args.runs) if l.strip()]
+    bad = PF.problems(specs)
+    if bad:
+        print("\n".join(f"PREFLIGHT {b}" for b in bad), flush=True)
+        sys.exit("pre-flight check failed")
     root, me = Path(args.root), os.environ.get("SLURM_JOB_ID", f"pid{os.getpid()}")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tok, model = HR.load_model(args.base)
@@ -442,7 +469,8 @@ def main(argv=None) -> int:
             while k and j < len(specs):
                 s = specs[j]
                 o = root / "runs" / s["id"]
-                if j not in fut and not (o / "DONE").exists() and not (o / "CLAIM").exists():
+                if (j not in fut and not s.get("rescore") and not given_up(o) and not (o / "DONE").exists()
+                        and not (o / "CLAIM").exists()):
                     fut[j] = pool.submit(prepare, args.base, s["arm"], s["gen"], s["n_train"], s.get("n_val", 1000), s["seed"], s.get("plan"))
                     k -= 1
                 j += 1
@@ -450,6 +478,10 @@ def main(argv=None) -> int:
             if n_done >= args.max_runs:
                 break
             out = root / "runs" / s["id"]
+            if given_up(out) and not (out / "DONE").exists():
+                print(f"SKIP {s['id']}: failed twice before (listed as missing)", flush=True)
+                fut.pop(i, None)
+                continue
             est = (per_step if per_step else args.est / 626) * s["steps"]
             if args.stop_at - time.time() < 1.15 * est + 60:
                 print(f"time budget: {args.stop_at - time.time():.0f} s left, {s['id']} needs {est:.0f}", flush=True)
@@ -458,27 +490,33 @@ def main(argv=None) -> int:
                 fut.pop(i, None)
                 continue
             ahead(i + 1)
-            f = fut.pop(i, None) or pool.submit(prepare, args.base, s["arm"], s["gen"], s["n_train"], s.get("n_val", 1000),
-                                                s["seed"], s.get("plan"))
+            f = None if s.get("rescore") else (fut.pop(i, None) or pool.submit(
+                prepare, args.base, s["arm"], s["gen"], s["n_train"], s.get("n_val", 1000), s["seed"], s.get("plan")))
+            r, crashed = None, False
             try:
-                r = one_run(s, f.result(), model, tok, probe_jobs(s["probes"], s["gen"], s["roles"]), args, device,
+                r = one_run(s, f.result() if f else None, model, tok, probe_jobs(s["probes"], s["gen"], s["roles"]), args, device,
                             dict(meta0, start=time.strftime("%Y-%m-%dT%H:%M:%S")))
             except Exception as e:  # noqa: BLE001   (one bad run must not lose the others; three stop the job)
                 failed += 1
                 (out / f"FAILED_{me}").write_text(repr(e)[:2000])
                 print(f"FAILED {s['id']}: {e!r}"[:600], flush=True)
                 (out / "CLAIM").unlink(missing_ok=True)
+                crashed = True
                 if failed >= 3 or "out of memory" in repr(e).lower():
                     return 4
-                model = None
-                gc.collect(); torch.cuda.empty_cache()
+            if crashed:      # reload outside the except block, so the failed run's frames are released (review M5)
+                r = model = None
+                gc.collect()
+                if device.type == "cuda":
+                    torch.cuda.empty_cache()
                 _, model = HR.load_model(args.base)
                 model.to(device)
                 for p in model.parameters():
                     p.requires_grad_(False)
                 continue
             model = r["model"]
-            per_step = max(per_step or 0.0, r["sec"] / s["steps"])
+            if s["steps"]:
+                per_step = max(per_step or 0.0, r["sec"] / s["steps"])
             n_done += 1
             print(f"DONE {s['id']} {r['sec']:.0f} s", flush=True)
         for x in fut.values():

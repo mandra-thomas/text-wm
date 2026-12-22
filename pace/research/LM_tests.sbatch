@@ -8,4 +8,4 @@
 #SBATCH -t 0:30:00
 #SBATCH -o /storage/ice1/2/1/gmat3/research/LM/logs/tests_%j.out
 source "$SLURM_SUBMIT_DIR/pace/research/LM_env.sh"
-"$PY" -m pytest -q -p no:cacheprovider ${TESTS:-tests/research/test_LM.py}
+"$PY" -m pytest -q -p no:cacheprovider ${TESTS:-tests/research/test_LM.py tests/research/test_LM_analysis.py}

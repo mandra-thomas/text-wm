@@ -37,6 +37,12 @@ Uncoupled arm r0 only (the player's choices carry no information about the hidde
 only**, so no goal effect can be computed from any file. The two rates are the ones that passed at 1.7B (3e-4 chosen) and
 at OLMo-2-7B (1e-4 chosen, 3e-4 also passed, 3e-5 undertrained); 1e-3 failed at both.
 
+**Qwen3-14B (added 2026-12-22, after the review, before any 14B run).** Qwen3-14B gets the same calibration: rates 1e-4
+and 3e-4, seeds 1300 and 1301, neutral line only, the same gate (section 4) and the same reference (DR3's 1.7B calibration
+runs). Its rate is the gate's choice; no rate is transferred from 8B. If neither rate passes, block D is not run and that is
+the result. Its main runs start only after its gate job passes (`pace/research/LM_gate.sbatch`; the 14B workers depend on
+it with `afterok`). The 8B and OLMo-2-7B gates both chose 3e-4 (unsettled-divergence ratios to 1.7B 0.68 and 0.53).
+
 ## 4. Calibration gate (`scripts/research/LM_gate.py`)
 
 A rate passes if both seeds meet DR2's four neutral-line competence criteria and FAM's stability rule. The passing rate with
@@ -90,22 +96,23 @@ larger base model and its calibrated learning rate.
 |---|---|---|---|---|
 | A | 8B | coupling, uninformative task line: anti-informed player (rm1), uncoupled (r0), informed player (rp1) | 1401 to 1404, then 1405, 1406 | 18 |
 | B | 8B | privileged player (P), its actions replayed on fresh layouts (PR), the same with failed retries matched to P's count (PRm), a player that sees only what the model sees (S); uninformative task line | 3 to 8 | 24 |
-| C | 8B | informative task line: uncoupled (r0_LR9), informed player (rp1_LR9), the same episodes with inverse-propensity loss weights (rp1w_LR9) | 1401 to 1404 | 12 |
+| C | 8B | informative task line: uncoupled (r0_LR9), informed player (rp1_LR9), the same episodes with inverse-propensity loss weights (rp1w_LR9) | 1401 to 1406 | 18 |
 | D | 14B | coupling arms, as A | 1401 to 1404 | 12 |
 | E | OLMo-2-7B | coupling arms, as A (its privileged arms exist from B7Bt) | 1401 to 1404 | 12 |
-| F | 1.7B | coupling arms, seeds 1401 to 1403: checks LM's trainer against DR3's stored runs and adds the early checkpoints DR3 lacks | 3 | 9 |
-| G | 8B | uncoupled and informed: 5,000 episodes with 626 or 157 steps, 20,000 episodes with 157 steps | 1401 to 1403 | 18 |
+| F | 1.7B | coupling arms, seeds 1401 to 1403: checks LM's trainer against DR3's stored runs and adds the early checkpoints DR3 lacks; also DR3's stored adapters of the same seeds re-scored by LM's scorer (no training) | 1401 to 1403 | 9 + 9 re-scorings |
+| G | 8B | uncoupled and informed: 5,000 episodes with 626 or 157 steps, 20,000 episodes with 157 steps (expanded tier only; not authorised) | 1401 to 1403 | 18 |
 
 **Order.** Each base model has its own ordered list (`scripts/research/LM_runlists.py`). The 8B list holds, round by round, the
-k-th seed of blocks A, B and C (rounds 1 to 4), then seeds 5 and 6 of A and B, then G, so a list cut short stays balanced. D, E
-and F run beside it on separate workers. How much runs depends only on throughput. Nothing is stopped, added or reordered
-because of a result.
+k-th seed of blocks A, B and C (rounds 1 to 4), then seeds 5 and 6 of A, B and C (rounds 5 and 6), so a list cut short stays
+balanced. G is appended only when the list is built with `--tier expanded`; the expanded tier is not authorised, so the
+submitted lists hold no G run. D, E and F run beside it on separate workers. How much runs depends only on throughput.
+Nothing is stopped, added or reordered because of a result.
 
 | Tier | Content | Runs | Cost at the measured 2.1 s a step (8B, 48 GB half-card) |
 |---|---|---|---|
 | Minimal | rounds 1 to 4 of A, B, C | 40 | about 18 half-card hours |
-| Preferred | + seeds 5, 6 of A and B; D; E; F | 87 | about 40 |
-| Expanded | + G; a 32B throughput test on an H200 | 105 | about 45 |
+| Preferred (submitted) | + seeds 5, 6 of A, B, C; D; E; F and its 9 re-scorings; the 14B calibration | 93 + 9 re-scorings + 4 calibration runs | about 50 (8B 28, 14B 9.5, 14B calibration 2.7, OLMo 5.5, 1.7B 2, model downloads 1.7) |
+| Expanded (not authorised) | + G; a 32B throughput test on an H200 | 111 | about 58 |
 
 **Checkpoints.** Blocks A, D, E, F, seeds 1401 to 1403, and block B, seeds 3 to 5, are scored on all three task lines
 after 20, 40, 80, 160 and 313 steps on a fixed subset: 240 unsettled probes (40 per history length), 45 settled failures of each kind
@@ -117,8 +124,13 @@ non-finite score) are removed and listed by arm. A pair is used only if both its
 **Training quality.** The scale contrasts carry the label "confounded by poorer training" if the 8B uncoupled runs' mean
 divergence from the exact conditional on the neutral line exceeds 1.5 times the 1.7B runs' on the same seeds.
 
-**Failures.** A crashed run is retried by the next worker; three failures stop a job. A job that ends leaves unfinished runs
-for the next worker. Both are infrastructure rules and read no score.
+**Failures.** A crashed run is retried by the next worker; a run that has failed in two jobs is not tried again and is
+listed as missing. Three failures, or one out-of-memory error, stop a job. After a failure the base model is reloaded
+outside the exception handler, so the failed run's memory is released first. A job that ends leaves unfinished runs for
+the next worker. Before a job loads a model, a pre-flight check (`wf/research/lm/preflight.py`, in the worker and in the
+trainer) confirms that every probe file has the SHA-256 the run list states (DR3 `373d0fcd…`, B2 `39bb76e7…`, calibration
+`1483fa03…`), that every planner episode file exists and that every adapter to be re-scored exists. At 14B the scoring
+batch is halved (64) and the planner's token budget is 16,384. These are infrastructure rules and read no score.
 
 ## 7. Measures (per run)
 
@@ -146,7 +158,19 @@ goal effect there is entirely inappropriate. On the other 600 the justified effe
 comparing the weighted model with the model trained on uncoupled data.
 
 **Settled failures:** goal effect, registration (open twin minus settled, neutral line), probability shift, decision change,
-the goal effect on items registered by at least 2 nats, and the share of items registered yet predicted to succeed.
+the goal effect on items registered by at least 2 nats (computed only with at least 20 such items), and the share of items
+registered yet predicted to succeed. That share uses FAM's dissociation rule: registration of at least $\ln 2$, a goal
+effect above 0.25 nats and an aligned-line log-odds above 0.
+
+**Block F readouts (descriptive, never a gate).** For each seed and coupling arm, LM's 1.7B run minus DR3's stored run, on
+the final excess and on the learned fraction, set against half of DR3's between-seed SD (0.063 for the learned fraction).
+The 1.7B checkpoint curves of question 5 use only LM's 1.7B runs (same steps and checkpoint subset as 8B) plus the final
+model on that subset. Scorer precision: DR3's stored adapters (`adapter_final_bf16`, seeds 1401 to 1403) re-scored by LM's
+float32-head scorer minus DR3's stored bfloat16-head scores, row by row and on each measure.
+
+**Block G readout (expanded tier only).** G has no anti-informed arm, so the learned fraction cannot be formed; it reads
+$(E_{\mathrm{rp1}} - E_{\mathrm{r0}})/1.588$, the informed arm's excess over the uncoupled arm's as a fraction of a perfect
+learner's.
 
 **Planning.** The 8B, 14B and 7B coupling models answer every query of DR3p's two-step value-of-information planner on DR3p's
 100 frozen episodes per seed; the planner then runs on the CPU. `wf/research/lm/plan.py` reproduces DR3p's published per-model
@@ -159,7 +183,10 @@ bfloat16 one; DR3p measured the two to differ by a median of 0.02 nats.
 
 The unit is the training seed; each test is a two-sided one-sample t test on per-seed values, Holm-corrected within its family.
 Readings: *difference* (adjusted p at most 0.05; "negligible" if the 90% interval is inside the margin), *no difference* (90%
-interval inside the margin), otherwise *not determined*. Fewer than four seeds: *not computed*.
+interval inside the margin), otherwise *not determined*. Fewer than four seeds: *not computed*. If the per-seed values have
+SD 0, p is 1 and the interval is the value itself (so identical values read "no difference" if inside the margin). A
+non-finite per-seed value stops the analysis rather than entering a test. Holm counts tests that were not computed.
+Runs removed as unreadable and runs missing from the lists are listed by arm.
 
 **Family 1: does it hold at 8B?**
 
@@ -176,34 +203,98 @@ interval inside the margin), otherwise *not determined*. Fewer than four seeds: 
 | Test | Quantity | Margin | Account (a) | Account (b) |
 |---|---|---|---|---|
 | C1 | learned fraction | 0.10 | no difference or positive | negative |
-| C2 | observational error in the coupled arms | 0.02 nats | no difference or negative | positive |
+| C2 | observational error in the coupled arms (descriptive, not in the Holm family) | 0.02 nats | none fixed | none fixed |
 | C3 | interventional error in the coupled arms | 0.02 nats | no difference or positive | negative |
 | C4 | failed retries, privileged minus replayed | 0.25 nats | none fixed | none fixed |
 | C5 | the same in probability | 0.05 | none fixed | none fixed |
 | C6 | line cost, informed minus uncoupled | 0.8 points | none fixed | none fixed |
 
+Family 2's Holm family is C1 and C3 to C6. **C2 is descriptive** (review M2): at the 1.7B learned fraction of 0.90 the
+coupled arms' observational error (0.016 to 0.019) equals the uncoupled arm's (0.019), so it measures general training
+quality, and account (b)'s positive C2 would need the learned fraction to fall below about 0.5. Beside C3, descriptively:
+the coupling-attributable interventional error, the coupled arms' interventional error minus the same seed's uncoupled-arm
+error on the aligned and other lines.
+
+**Verdict on the two accounts (fixed before any 8B result).** In this rule a reading of "difference (negligible)" counts as
+"no difference", since its 90% interval lies inside the margin. Account (b) is supported only if C1 reads "difference"
+(negative) and C3 reads "difference" (negative). Account (a) is supported if C1 reads "no difference" or "difference"
+(positive) and C3 does not read "difference" (negative). Any other pattern is "neither". C1 has a ceiling: with 1.7B at
+0.90, a positive difference can be at most about 0.10, the margin, so in practice C1 separates "negative" from "not
+negative". If the 8B uncoupled runs' training-quality ratio exceeds 1.5, every family-2 reading and the verdict carry the
+label "confounded by poorer training"; the same ratio is reported for 14B and OLMo-2-7B, descriptively.
+
+**Question 3's answer (fixed before any 8B result).** "Weighting removes the inappropriate dependence and keeps the
+legitimate one" only if H4 reads "difference" (positive) and the legitimate-use comparison below reads "no difference"
+(within 0.24 nats). If H4 is positive but that comparison is not determined or negative, the answer is "removes,
+retention not shown". Otherwise weighting is not shown to remove it.
+
+**Question 2.** Only privileged minus replayed (H3, C4, C5) is tested. Privileged minus exposure-matched replay (PRm) and
+privileged minus same-information (S) are computed and reported descriptively.
+
+**OLMo-2-7B's privileged arms** come from B7Bt, trained at lr 1e-4, while its coupling arms are trained here at 3e-4. They are
+labelled "B7Bt, lr 1e-4, descriptive" and never set beside OLMo's coupling quantities without that label. Question 6
+(block G) is answered only if the expanded tier is authorised.
+
 Beside H4, descriptively: what weighting leaves (weighted minus uncoupled on sighted probes) and what legitimate use it
 keeps (weighted minus uncoupled on the rest, margin 0.24 nats, a third of the exact 0.72). 14B, OLMo-2-7B, checkpoint and
 data-volume results are descriptive: seed-level intervals, no tests.
 
-**Power**, from the stored 1.7B seeds (SDs: learned fraction 0.057; rm1 minus r0 0.17 nats; failed retries, privileged minus
+**Power**, from the stored 1.7B seeds (SDs: learned fraction 0.063 over 16 seeds; rm1 minus r0 0.17 nats; failed retries, privileged minus
 replayed, 0.47; its probability shift 0.024; interventional error 0.011 to 0.018; goal effect on sighted probes in the uncoupled arm 0.10):
 
-- H1, H2 and H4 are detected with near certainty at four seeds if 8B shows even half the 1.7B effect.
+- H1 and H2 are detected with near certainty at four seeds if 8B shows even half the 1.7B effect.
+- H4 (block C, six seeds), against an assumed effect of 0.4 nats (not the 1.7B effect, which the author has not read): with
+  a naive-minus-weighted SD of 0.14, power 1.00 unadjusted and 0.97 at the strictest Holm step; with SD 0.25 (the weights'
+  per-line effective sample size is 0.69, so the weighted arm may be noisier), 0.88 and 0.53. At four seeds these were 0.95
+  and 0.58, and 0.58 and 0.20; block C therefore runs at six seeds.
 - H3 at six seeds: power 0.98 unadjusted and 0.81 at the strictest Holm step for FAM's 1.0 nats; 0.56 and 0.22 for
-  half of it. It can miss a halved effect.
-- H5 at six seeds: 1.00 for DR3p's 2.50 points (SD 0.54 over 16 seeds); 0.79 at the strictest step for half of it.
-- C1 at six seeds: 90% half-width about 0.07 if the two sizes vary independently, so "no difference" is reachable.
+  half of it. It can miss a halved effect. In the minimal tier (four seeds): 0.80 and 0.35 for 1.0 nats, 0.32 and 0.09 for
+  half.
+- H5 at six seeds: 1.00 for DR3p's 2.50 points (SD 0.54 over 16 seeds); 0.88 at the strictest step for half of it.
+- C1 at six seeds: 90% half-width 0.073 if the two sizes vary independently, so "no difference" is reachable. At four seeds
+  it is 0.105, above the margin, so "no difference" is unreachable in the minimal tier.
 - C4 at six seeds: 90% half-width about 0.55 nats against a margin of 0.25. **It cannot read "no difference"**, only a large
   change. This is stated in the results whatever it reads.
 
 ## 9. Limits fixed in advance
 
 - Two sizes tested and a third described, in one family, are not a scaling law. No law, exponent or trend is fitted.
-- Size comes with a different learning rate, layer count, width and possibly pretraining data volume. "8B minus 1.7B" names two
-  checkpoints.
+- Size comes with a different layer count, width and possibly pretraining data volume. "8B minus 1.7B" names two
+  checkpoints. The learning rate is the same, 3e-4, at 1.7B, 8B and in OLMo-2-7B's coupling arms (each chosen by its own
+  calibration); 14B's rate is its own calibration's choice. OLMo-2-7B's privileged arms (B7Bt) used 1e-4 and are descriptive.
+- Family 2 compares 8B scores from a float32 vocabulary head with 1.7B scores stored from a bfloat16 head; block F's
+  re-scoring measures the difference.
 - OLMo-2-7B against Qwen3-8B is a family comparison at similar size and is never pooled with the size comparison.
 - One synthetic world, one prompt format, LoRA rank 32.
 - Evaluating an untrained larger model is not a replication; none is reported as one.
 - Different GPU types serve different runs. The type is recorded per run; seeds are not split across types on purpose.
 - The planner is DR3p's and shares its limits: two steps, one take, 100 episodes per seed.
+
+## Review and responses (2026-12-22)
+
+Independent review saved verbatim in `notes/research/review_LM_2026-12-22.md`; verdict "freeze after the listed fixes".
+
+- B1 (expired `--deadline` in the worker and smoke jobs): deleted.
+- M1 (blocks F and G never analysed): LM's 1.7B runs read as `qwen3-1.7b-LM`; F check, checkpoint source and G readout in
+  section 7; G is expanded tier only and not authorised.
+- M2 (C2 cannot discriminate; no verdict rule): C2 descriptive; coupling-attributable interventional error beside C3; the
+  reviewer's verdict rule adopted, with "difference (negligible)" counted as "no difference"; C1 ceiling stated.
+- M3 (unreadable and non-finite runs): removed and listed by arm; non-finite values refused; missing neutral rows tolerated.
+- M4 (14B learning rate): own calibration added (section 3), 14B main runs gated on it.
+- M5 (failure handling): reload outside the handler with memory released; runs failed in two jobs skipped and listed as
+  missing; pre-flight check of probe SHA-256, plan and adapter files; 14B scoring batch 64 and planner budget 16,384.
+- M6 (question 3 rests on thin evidence): answer rule fixed in section 8; H4 power against a stated 0.4 nats; block C at
+  six seeds.
+- Minor 1 (SD 0 read as a difference): fixed (p = 1, interval = value).
+- Minor 2 (OLMo privileged arms unlabelled): labelled; per-run lr, commit, probe SHA, GPU recorded; limits text updated.
+- Minor 3 (no config checks): `--commit` and `--gates`; arm, seed, lr, probe SHA, model, commit and size checked, refusal
+  on mismatch.
+- Minor 4 (training-quality label not applied): applied to family 2 and the verdict; 14B and OLMo ratios descriptive.
+- Minor 5 (power figures): corrected in section 8, minimal-tier figures added.
+- Minor 6 (G continues after the preferred tier): G only with `--tier expanded`.
+- Minor 7 (PRm and S): stated as descriptive.
+- Minor 8 (settled-failure definitions): written in section 7.
+- Minor 9 (scorer precision): DR3's adapters re-scored in block F.
+- Minor 10 (planner inputs not cross-checked): episode-set hash checked against `plan_meta.json`; docstring corrected.
+- Minor 11 (missing runs not listed): listed by arm.
+- Minor 12 (GPU mix not reported): counted by size and arm.

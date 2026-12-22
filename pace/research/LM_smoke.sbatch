@@ -7,7 +7,6 @@
 #SBATCH -c 4
 #SBATCH --mem=96G
 #SBATCH --gres=gpu:1
-#SBATCH --deadline=2026-12-16T21:00:00
 #SBATCH -o /storage/ice1/2/1/gmat3/research/LM/logs/smoke_%j.out
 source "$SLURM_SUBMIT_DIR/pace/research/LM_env.sh"
 lm_fetch "$MODEL"
