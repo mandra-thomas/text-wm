@@ -9,7 +9,9 @@
 #SBATCH --mem=72G
 #SBATCH --nice=2000
 #SBATCH --no-requeue
-#SBATCH --time=02:05:00
+#SBATCH --time=02:30:00
+# time: calibration 3's measured block (data 172 s, phase 0 681 s, phase 1 692 s) x 4 blocks of 8 seeds = 103 min,
+# x1.3 = 134 min, plus the 15-minute stop margin = 149 min (design, section 10)
 #SBATCH --output=/storage/ice1/2/1/gmat3/research/PB_ST/logs/%x-%j.out
 # One PB-ST run list on one node. Environment: CODE (checkout), RUNLIST, POST (optional command run afterwards).
 set -euo pipefail

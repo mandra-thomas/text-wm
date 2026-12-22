@@ -27,8 +27,11 @@ OPEN_OK = (0.5, 2.0)                  # learned open effect, legitimate over pri
 PRIMARY = ("H2", "HU", "HL")
 LEARNED_MIN = 1.0                     # nats: a stratum's learned twin effect (coupled minus replay) must have its 90%
                                       # interval above this (four times MARGIN_NAT) before the stratum is read (review M3)
-HL_BIAS = 0.05                        # ratio units: bound on HL's remaining composition and base-level bias under the
-                                      # length-stratified estimator, from the planted length learners (design, 8.5)
+HL_BIAS = 0.15                        # ratio units: bound on HL's remaining composition and base-level bias under the
+                                      # length-stratified estimator. Set by the rule of design 8.0 from the planted rerun
+                                      # of 2026-12-22 (job 7874027): largest |mean HL| of the 7 listed learners at noise 1
+                                      # and 2 is 0.101 (named-line, noise 2, 32 seeds), rounded up to 0.15; b <= 0.15, so
+                                      # HL stays in the Holm family (design, 8.5)
 OVERRIDE = ("H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance "
             "misreading are not separated by this test)")
 REVERSED = "registered items: effect reversed"

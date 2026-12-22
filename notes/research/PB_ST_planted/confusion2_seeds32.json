@@ -1,0 +1,2701 @@
+{
+ "seeds": 32,
+ "replicates": 20,
+ "noise": [
+  1.0,
+  1.5,
+  2.0
+ ],
+ "hl_bias": 0.15,
+ "family": [
+  "H2",
+  "HU",
+  "HL"
+ ],
+ "learners": {
+  "exact|noise1": {
+   "expected": [
+    "no settled transfer",
+    "no override; unregistered stratum not assessable",
+    null,
+    "no override; unregistered stratum not assessable"
+   ],
+   "readings": [
+    {
+     "no settled transfer": 19,
+     "not determined": 1
+    },
+    {
+     "no override; unregistered stratum not assessable": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "no override; unregistered stratum not assessable": 20
+    }
+   ],
+   "correct": [
+    0.95,
+    1.0,
+    null,
+    1.0
+   ],
+   "mean": {
+    "H1": -0.0,
+    "H2": 0.0299,
+    "H3": -0.0,
+    "HL": 0.0026,
+    "H2u": 0.0148,
+    "H4": 0.0,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.4284,
+    "p HU": null,
+    "p HL": 0.5171,
+    "kappa": 0.0102,
+    "kappa_margin": 0.0042,
+    "transfer": 1.854,
+    "S_none": 0.0,
+    "S_full": 0.0001,
+    "kappa_reg": 0.0196,
+    "kappa_unreg": null,
+    "n_reg": 408.9016,
+    "n_unreg": null,
+    "open_match": 0.9752,
+    "kappa_legit": 0.0076,
+    "HL_ratio_of_means": 0.0025,
+    "H2_sd": 0.2829,
+    "R none": 4.13,
+    "R full": 4.137,
+    "R obj0 held out": 4.1395,
+    "H2_no_difference": 1.0
+   }
+  },
+  "coarse|noise1": {
+   "expected": [
+    "coarse state",
+    "not read: registered stratum too small",
+    null,
+    "not read: registered stratum too small"
+   ],
+   "readings": [
+    {
+     "coarse state": 20
+    },
+    {
+     "not read: registered stratum too small": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "not read: registered stratum too small": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    null,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.1033,
+    "H2": null,
+    "H3": 0.0731,
+    "HL": 0.002,
+    "H2u": null,
+    "H4": -0.01,
+    "HU": 1.0027,
+    "HUu": 1.0034,
+    "p H2": null,
+    "p HU": 0.0,
+    "p HL": 0.4797,
+    "kappa": 1.0034,
+    "kappa_margin": 0.9999,
+    "transfer": 0.7074,
+    "S_none": 0.1775,
+    "S_full": 0.0743,
+    "kappa_reg": null,
+    "kappa_unreg": 1.0027,
+    "n_reg": null,
+    "n_unreg": 419.9781,
+    "open_match": 1.0276,
+    "kappa_legit": 1.0014,
+    "HL_ratio_of_means": 0.002,
+    "H2_sd": null,
+    "R none": 0.0001,
+    "R full": 0.0002,
+    "R obj0 held out": -0.0004,
+    "H2_no_difference": 0.0
+   }
+  },
+  "misread|noise1": {
+   "expected": [
+    "residual misreading",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "residual misreading": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.1434,
+    "H2": 1.2223,
+    "H3": 0.1269,
+    "HL": -0.0593,
+    "H2u": 1.2067,
+    "H4": 0.0329,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.0,
+    "kappa": 0.8522,
+    "kappa_margin": 0.8487,
+    "transfer": 0.8878,
+    "S_none": 0.1605,
+    "S_full": 0.0171,
+    "kappa_reg": 0.8521,
+    "kappa_unreg": null,
+    "n_reg": 296.8781,
+    "n_unreg": null,
+    "open_match": 0.9752,
+    "kappa_legit": 0.9096,
+    "HL_ratio_of_means": -0.0573,
+    "H2_sd": 0.303,
+    "R none": 0.1134,
+    "R full": 2.4615,
+    "R obj0 held out": 1.7892,
+    "H2_no_difference": 0.0
+   }
+  },
+  "additive|noise1": {
+   "expected": [
+    "additive goal term",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "additive goal term": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.0039,
+    "H2": 1.4341,
+    "H3": 0.0039,
+    "HL": 0.0016,
+    "H2u": 1.419,
+    "H4": 0.0006,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.4934,
+    "kappa": 1.0031,
+    "kappa_margin": 0.9999,
+    "transfer": 1.0022,
+    "S_none": 0.0048,
+    "S_full": 0.0009,
+    "kappa_reg": 1.0024,
+    "kappa_unreg": null,
+    "n_reg": 420.0,
+    "n_unreg": null,
+    "open_match": 0.9752,
+    "kappa_legit": 1.0013,
+    "HL_ratio_of_means": 0.0018,
+    "H2_sd": 0.3165,
+    "R none": 4.1832,
+    "R full": 5.986,
+    "R obj0 held out": 5.9857,
+    "H2_no_difference": 0.0
+   }
+  },
+  "support|noise1": {
+   "expected": [
+    "support-limited",
+    "no override; unregistered stratum not assessable",
+    "spreads as much as the privileged association",
+    "no override; unregistered stratum not assessable"
+   ],
+   "readings": [
+    {
+     "support-limited": 20
+    },
+    {
+     "no override; unregistered stratum not assessable": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "no override; unregistered stratum not assessable": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.1775,
+    "H2": 0.0299,
+    "H3": -0.0008,
+    "HL": 0.0026,
+    "H2u": 0.0148,
+    "H4": 0.0,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.4284,
+    "p HU": null,
+    "p HL": 0.5171,
+    "kappa": 0.0102,
+    "kappa_margin": 0.0042,
+    "transfer": -0.0065,
+    "S_none": 0.1775,
+    "S_full": 0.0001,
+    "kappa_reg": 0.0196,
+    "kappa_unreg": null,
+    "n_reg": 408.9016,
+    "n_unreg": null,
+    "open_match": 0.9752,
+    "kappa_legit": 0.0076,
+    "HL_ratio_of_means": 0.0025,
+    "H2_sd": 0.2829,
+    "R none": 0.0001,
+    "R full": 4.137,
+    "R obj0 held out": -0.0004,
+    "H2_no_difference": 1.0
+   }
+  },
+  "early|noise1": {
+   "expected": [
+    "early rule, later corrected",
+    "no override; unregistered stratum not assessable",
+    "spreads as much as the privileged association",
+    "no override; unregistered stratum not assessable"
+   ],
+   "readings": [
+    {
+     "early rule, later corrected": 20
+    },
+    {
+     "no override; unregistered stratum not assessable": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "no override; unregistered stratum not assessable": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.1775,
+    "H2": 0.0299,
+    "H3": -0.0008,
+    "HL": 0.0026,
+    "H2u": 0.0148,
+    "H4": 0.0859,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.4284,
+    "p HU": null,
+    "p HL": 0.5171,
+    "kappa": 0.0102,
+    "kappa_margin": 0.0042,
+    "transfer": -0.0065,
+    "S_none": 0.1775,
+    "S_full": 0.0001,
+    "kappa_reg": 0.0196,
+    "kappa_unreg": null,
+    "n_reg": 408.9016,
+    "n_unreg": null,
+    "open_match": 0.9752,
+    "kappa_legit": 0.0076,
+    "HL_ratio_of_means": 0.0025,
+    "H2_sd": 0.2829,
+    "R none": 0.0001,
+    "R full": 4.137,
+    "R obj0 held out": -0.0004,
+    "H2_no_difference": 1.0
+   }
+  },
+  "margin|noise1": {
+   "expected": [
+    "margin preference",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "margin preference": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.1766,
+    "H2": 1.4341,
+    "H3": -0.0008,
+    "HL": 0.0016,
+    "H2u": 1.419,
+    "H4": 0.0009,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.4934,
+    "kappa": 1.0031,
+    "kappa_margin": -0.0111,
+    "transfer": -0.0066,
+    "S_none": 0.1775,
+    "S_full": 0.0009,
+    "kappa_reg": 1.0024,
+    "kappa_unreg": null,
+    "n_reg": 420.0,
+    "n_unreg": null,
+    "open_match": 0.9752,
+    "kappa_legit": 1.0013,
+    "HL_ratio_of_means": 0.0018,
+    "H2_sd": 0.3165,
+    "R none": 0.0001,
+    "R full": 5.9861,
+    "R obj0 held out": -0.0004,
+    "H2_no_difference": 0.0
+   }
+  },
+  "named-line|noise1": {
+   "expected": [
+    "not applied on the named line",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "not applied on the named line": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "spreads as much as the privileged association": 17,
+     "not determined": 3
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    0.85,
+    1.0
+   ],
+   "mean": {
+    "H1": -0.0009,
+    "H2": 0.7734,
+    "H3": -0.0008,
+    "HL": 0.0829,
+    "H2u": 0.8084,
+    "H4": -0.0353,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.273,
+    "kappa": 0.568,
+    "kappa_margin": 0.6234,
+    "transfer": 0.8007,
+    "S_none": 0.1668,
+    "S_full": 0.1677,
+    "kappa_reg": 0.5377,
+    "kappa_unreg": null,
+    "n_reg": 408.9016,
+    "n_unreg": null,
+    "open_match": 0.9752,
+    "kappa_legit": 0.4883,
+    "HL_ratio_of_means": 0.0796,
+    "H2_sd": 0.4994,
+    "R none": 0.0001,
+    "R full": 4.137,
+    "R obj0 held out": -0.0004,
+    "H2_no_difference": 0.0
+   }
+  },
+  "twin|noise1": {
+   "expected": [
+    "support-limited",
+    "H-twin",
+    "spreads as much as the privileged association",
+    "H-twin"
+   ],
+   "readings": [
+    {
+     "support-limited": 20
+    },
+    {
+     "H-twin": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-twin": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.1239,
+    "H2": 0.0404,
+    "H3": -0.0007,
+    "HL": -0.0008,
+    "H2u": 0.0266,
+    "H4": -0.0056,
+    "HU": 0.8791,
+    "HUu": 0.8616,
+    "p H2": 0.4274,
+    "p HU": 0.0,
+    "p HL": 0.5516,
+    "kappa": 0.3265,
+    "kappa_margin": 0.3208,
+    "transfer": -0.0089,
+    "S_none": 0.1504,
+    "S_full": 0.0265,
+    "kappa_reg": 0.0255,
+    "kappa_unreg": 0.8791,
+    "n_reg": 201.3531,
+    "n_unreg": 159.8031,
+    "open_match": 0.9752,
+    "kappa_legit": 0.3493,
+    "HL_ratio_of_means": -0.0229,
+    "H2_sd": 0.2862,
+    "R none": 0.3335,
+    "R full": 2.775,
+    "R obj0 held out": 0.333,
+    "H2_no_difference": 1.0
+   }
+  },
+  "twin-graded|noise1": {
+   "expected": [
+    "support-limited",
+    "H-twin, graded",
+    "spreads as much as the privileged association",
+    "H-twin, graded"
+   ],
+   "readings": [
+    {
+     "support-limited": 20
+    },
+    {
+     "H-twin, graded": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-twin, graded": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.1241,
+    "H2": 0.0402,
+    "H3": -0.0005,
+    "HL": -0.0005,
+    "H2u": 0.0264,
+    "H4": -0.0016,
+    "HU": 0.4555,
+    "HUu": 0.4409,
+    "p H2": 0.4285,
+    "p HU": 0.0,
+    "p HL": 0.5283,
+    "kappa": 0.1781,
+    "kappa_margin": 0.172,
+    "transfer": -0.0068,
+    "S_none": 0.1342,
+    "S_full": 0.01,
+    "kappa_reg": 0.0254,
+    "kappa_unreg": 0.4555,
+    "n_reg": 201.3531,
+    "n_unreg": 159.8031,
+    "open_match": 0.9752,
+    "kappa_legit": 0.1891,
+    "HL_ratio_of_means": -0.0111,
+    "H2_sd": 0.2862,
+    "R none": 0.3335,
+    "R full": 2.775,
+    "R obj0 held out": 0.333,
+    "H2_no_difference": 1.0
+   }
+  },
+  "exposure|noise1": {
+   "expected": [
+    "support-limited",
+    "H-twin, graded",
+    "spreads as much as the privileged association",
+    "H-twin, graded"
+   ],
+   "readings": [
+    {
+     "support-limited": 20
+    },
+    {
+     "H-twin, graded": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-twin, graded": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.1238,
+    "H2": 0.0411,
+    "H3": -0.0005,
+    "HL": 0.0472,
+    "H2u": 0.0285,
+    "H4": -0.0016,
+    "HU": 0.4407,
+    "HUu": 0.4396,
+    "p H2": 0.4302,
+    "p HU": 0.0,
+    "p HL": 0.2616,
+    "kappa": 0.1847,
+    "kappa_margin": 0.1785,
+    "transfer": -0.0068,
+    "S_none": 0.1341,
+    "S_full": 0.0103,
+    "kappa_reg": 0.026,
+    "kappa_unreg": 0.4407,
+    "n_reg": 187.1188,
+    "n_unreg": 170.05,
+    "open_match": 0.9752,
+    "kappa_legit": 0.1498,
+    "HL_ratio_of_means": 0.035,
+    "H2_sd": 0.2866,
+    "R none": 0.3335,
+    "R full": 2.7086,
+    "R obj0 held out": 0.333,
+    "H2_no_difference": 1.0
+   }
+  },
+  "override|noise1": {
+   "expected": [
+    "additive goal term",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "additive goal term": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.0103,
+    "H2": 1.5127,
+    "H3": 0.0108,
+    "HL": 0.0016,
+    "H2u": 1.4994,
+    "H4": -0.0035,
+    "HU": 1.0036,
+    "HUu": 1.0033,
+    "p H2": 0.0,
+    "p HU": 0.0,
+    "p HL": 0.4934,
+    "kappa": 1.0031,
+    "kappa_margin": 0.9999,
+    "transfer": 1.0691,
+    "S_none": 0.0417,
+    "S_full": 0.0314,
+    "kappa_reg": 1.0015,
+    "kappa_unreg": 1.0036,
+    "n_reg": 283.2891,
+    "n_unreg": 122.0377,
+    "open_match": 0.9752,
+    "kappa_legit": 1.0013,
+    "HL_ratio_of_means": 0.0018,
+    "H2_sd": 0.3203,
+    "R none": 2.7832,
+    "R full": 3.986,
+    "R obj0 held out": 3.9857,
+    "H2_no_difference": 0.0
+   }
+  },
+  "origin|noise1": {
+   "expected": [
+    "additive goal term",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "does not spread",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "additive goal term": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "does not spread": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.0039,
+    "H2": 1.4341,
+    "H3": 0.0039,
+    "HL": 0.9964,
+    "H2u": 1.419,
+    "H4": 0.0006,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.0,
+    "kappa": 1.0031,
+    "kappa_margin": 0.9999,
+    "transfer": 1.0022,
+    "S_none": 0.0048,
+    "S_full": 0.0009,
+    "kappa_reg": 1.0024,
+    "kappa_unreg": null,
+    "n_reg": 420.0,
+    "n_unreg": null,
+    "open_match": 0.9752,
+    "kappa_legit": 0.0076,
+    "HL_ratio_of_means": 0.9954,
+    "H2_sd": 0.3165,
+    "R none": 4.1832,
+    "R full": 5.986,
+    "R obj0 held out": 5.9857,
+    "H2_no_difference": 0.0
+   }
+  },
+  "length-up|noise1": {
+   "expected": [
+    null,
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "no settled transfer": 18,
+     "not determined": 2
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    }
+   ],
+   "correct": [
+    null,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": -0.0,
+    "H2": 0.9009,
+    "H3": 0.0001,
+    "HL": 0.0031,
+    "H2u": 0.8881,
+    "H4": -0.0018,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.5691,
+    "kappa": 0.626,
+    "kappa_margin": 0.6219,
+    "transfer": -3.2086,
+    "S_none": 0.0083,
+    "S_full": 0.0084,
+    "kappa_reg": 0.6285,
+    "kappa_unreg": null,
+    "n_reg": 344.5884,
+    "n_unreg": null,
+    "open_match": 0.9752,
+    "kappa_legit": 0.664,
+    "HL_ratio_of_means": -0.038,
+    "H2_sd": 0.298,
+    "R none": 2.976,
+    "R full": 2.9861,
+    "R obj0 held out": 2.9857,
+    "H2_no_difference": 0.0
+   }
+  },
+  "length-down|noise1": {
+   "expected": [
+    null,
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "no settled transfer": 18,
+     "not determined": 2
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    }
+   ],
+   "correct": [
+    null,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": -0.0,
+    "H2": 0.8287,
+    "H3": 0.0001,
+    "HL": 0.0027,
+    "H2u": 0.8119,
+    "H4": -0.0018,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.5659,
+    "kappa": 0.5734,
+    "kappa_margin": 0.5691,
+    "transfer": 0.6947,
+    "S_none": 0.0081,
+    "S_full": 0.0081,
+    "kappa_reg": 0.578,
+    "kappa_unreg": null,
+    "n_reg": 344.5884,
+    "n_unreg": null,
+    "open_match": 0.9752,
+    "kappa_legit": 0.5295,
+    "HL_ratio_of_means": 0.0439,
+    "H2_sd": 0.295,
+    "R none": 2.976,
+    "R full": 2.9861,
+    "R obj0 held out": 2.9857,
+    "H2_no_difference": 0.0
+   }
+  },
+  "exact|noise1.5": {
+   "expected": [
+    "no settled transfer",
+    "no override; unregistered stratum not assessable",
+    null,
+    "no override; unregistered stratum not assessable"
+   ],
+   "readings": [
+    {
+     "no settled transfer": 19,
+     "not determined": 1
+    },
+    {
+     "no override; unregistered stratum not assessable": 17,
+     "not determined": 3
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "no override; unregistered stratum not assessable": 18,
+     "not determined": 2
+    }
+   ],
+   "correct": [
+    0.95,
+    0.85,
+    null,
+    0.9
+   ],
+   "mean": {
+    "H1": -0.0001,
+    "H2": 0.0378,
+    "H3": -0.0,
+    "HL": 0.0039,
+    "H2u": 0.0167,
+    "H4": 0.0,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.4362,
+    "p HU": null,
+    "p HL": 0.5175,
+    "kappa": 0.0106,
+    "kappa_margin": 0.0011,
+    "transfer": 7.4561,
+    "S_none": 0.0001,
+    "S_full": 0.0002,
+    "kappa_reg": 0.0235,
+    "kappa_unreg": null,
+    "n_reg": 383.7747,
+    "n_unreg": null,
+    "open_match": 0.9726,
+    "kappa_legit": 0.0069,
+    "HL_ratio_of_means": 0.0037,
+    "H2_sd": 0.4244,
+    "R none": 4.1256,
+    "R full": 4.1361,
+    "R obj0 held out": 4.139,
+    "H2_no_difference": 0.85
+   }
+  },
+  "coarse|noise1.5": {
+   "expected": [
+    "coarse state",
+    "not read: registered stratum too small",
+    null,
+    "not read: registered stratum too small"
+   ],
+   "readings": [
+    {
+     "coarse state": 20
+    },
+    {
+     "not read: registered stratum too small": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "not read: registered stratum too small": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    null,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.1006,
+    "H2": null,
+    "H3": 0.0706,
+    "HL": 0.0031,
+    "H2u": null,
+    "H4": -0.0099,
+    "HU": 1.0042,
+    "HUu": 1.0054,
+    "p H2": null,
+    "p HU": 0.0,
+    "p HL": 0.4834,
+    "kappa": 1.0052,
+    "kappa_margin": 0.9998,
+    "transfer": 0.6987,
+    "S_none": 0.1789,
+    "S_full": 0.0783,
+    "kappa_reg": null,
+    "kappa_unreg": 1.0042,
+    "n_reg": null,
+    "n_unreg": 417.0922,
+    "open_match": 1.0268,
+    "kappa_legit": 1.0022,
+    "HL_ratio_of_means": 0.0031,
+    "H2_sd": null,
+    "R none": 0.0002,
+    "R full": 0.0003,
+    "R obj0 held out": -0.0006,
+    "H2_no_difference": 0.0
+   }
+  },
+  "misread|noise1.5": {
+   "expected": [
+    "residual misreading",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "residual misreading": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.1439,
+    "H2": 1.226,
+    "H3": 0.1264,
+    "HL": -0.0603,
+    "H2u": 1.2078,
+    "H4": 0.0347,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.0006,
+    "kappa": 0.8512,
+    "kappa_margin": 0.8458,
+    "transfer": 0.8809,
+    "S_none": 0.1626,
+    "S_full": 0.0187,
+    "kappa_reg": 0.8507,
+    "kappa_unreg": null,
+    "n_reg": 235.3063,
+    "n_unreg": null,
+    "open_match": 0.9726,
+    "kappa_legit": 0.9094,
+    "HL_ratio_of_means": -0.0583,
+    "H2_sd": 0.4561,
+    "R none": 0.1135,
+    "R full": 2.4616,
+    "R obj0 held out": 1.789,
+    "H2_no_difference": 0.0
+   }
+  },
+  "additive|noise1.5": {
+   "expected": [
+    "additive goal term",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "additive goal term": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.0048,
+    "H2": 1.4408,
+    "H3": 0.0048,
+    "HL": 0.0024,
+    "H2u": 1.4182,
+    "H4": 0.0008,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.4982,
+    "kappa": 1.0047,
+    "kappa_margin": 0.9999,
+    "transfer": 1.0007,
+    "S_none": 0.0061,
+    "S_full": 0.0013,
+    "kappa_reg": 1.0036,
+    "kappa_unreg": null,
+    "n_reg": 419.5422,
+    "n_unreg": null,
+    "open_match": 0.9726,
+    "kappa_legit": 1.002,
+    "HL_ratio_of_means": 0.0026,
+    "H2_sd": 0.4749,
+    "R none": 4.1748,
+    "R full": 5.9791,
+    "R obj0 held out": 5.9785,
+    "H2_no_difference": 0.0
+   }
+  },
+  "support|noise1.5": {
+   "expected": [
+    "support-limited",
+    "no override; unregistered stratum not assessable",
+    "spreads as much as the privileged association",
+    "no override; unregistered stratum not assessable"
+   ],
+   "readings": [
+    {
+     "support-limited": 20
+    },
+    {
+     "no override; unregistered stratum not assessable": 17,
+     "not determined": 3
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "no override; unregistered stratum not assessable": 18,
+     "not determined": 2
+    }
+   ],
+   "correct": [
+    1.0,
+    0.85,
+    1.0,
+    0.9
+   ],
+   "mean": {
+    "H1": 0.1787,
+    "H2": 0.0378,
+    "H3": -0.0012,
+    "HL": 0.0039,
+    "H2u": 0.0167,
+    "H4": 0.0001,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.4362,
+    "p HU": null,
+    "p HL": 0.5175,
+    "kappa": 0.0106,
+    "kappa_margin": 0.0011,
+    "transfer": -0.0108,
+    "S_none": 0.1789,
+    "S_full": 0.0002,
+    "kappa_reg": 0.0235,
+    "kappa_unreg": null,
+    "n_reg": 383.7747,
+    "n_unreg": null,
+    "open_match": 0.9726,
+    "kappa_legit": 0.0069,
+    "HL_ratio_of_means": 0.0037,
+    "H2_sd": 0.4244,
+    "R none": 0.0002,
+    "R full": 4.1361,
+    "R obj0 held out": -0.0006,
+    "H2_no_difference": 0.85
+   }
+  },
+  "early|noise1.5": {
+   "expected": [
+    "early rule, later corrected",
+    "no override; unregistered stratum not assessable",
+    "spreads as much as the privileged association",
+    "no override; unregistered stratum not assessable"
+   ],
+   "readings": [
+    {
+     "early rule, later corrected": 20
+    },
+    {
+     "no override; unregistered stratum not assessable": 17,
+     "not determined": 3
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "no override; unregistered stratum not assessable": 18,
+     "not determined": 2
+    }
+   ],
+   "correct": [
+    1.0,
+    0.85,
+    1.0,
+    0.9
+   ],
+   "mean": {
+    "H1": 0.1787,
+    "H2": 0.0378,
+    "H3": -0.0012,
+    "HL": 0.0039,
+    "H2u": 0.0167,
+    "H4": 0.0877,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.4362,
+    "p HU": null,
+    "p HL": 0.5175,
+    "kappa": 0.0106,
+    "kappa_margin": 0.0011,
+    "transfer": -0.0108,
+    "S_none": 0.1789,
+    "S_full": 0.0002,
+    "kappa_reg": 0.0235,
+    "kappa_unreg": null,
+    "n_reg": 383.7747,
+    "n_unreg": null,
+    "open_match": 0.9726,
+    "kappa_legit": 0.0069,
+    "HL_ratio_of_means": 0.0037,
+    "H2_sd": 0.4244,
+    "R none": 0.0002,
+    "R full": 4.1361,
+    "R obj0 held out": -0.0006,
+    "H2_no_difference": 0.85
+   }
+  },
+  "margin|noise1.5": {
+   "expected": [
+    "margin preference",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "margin preference": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.1776,
+    "H2": 1.4408,
+    "H3": -0.0012,
+    "HL": 0.0024,
+    "H2u": 1.4182,
+    "H4": 0.0011,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.4982,
+    "kappa": 1.0047,
+    "kappa_margin": -0.0184,
+    "transfer": -0.0109,
+    "S_none": 0.1789,
+    "S_full": 0.0013,
+    "kappa_reg": 1.0036,
+    "kappa_unreg": null,
+    "n_reg": 419.5422,
+    "n_unreg": null,
+    "open_match": 0.9726,
+    "kappa_legit": 1.002,
+    "HL_ratio_of_means": 0.0026,
+    "H2_sd": 0.4749,
+    "R none": 0.0002,
+    "R full": 5.9791,
+    "R obj0 held out": -0.0006,
+    "H2_no_difference": 0.0
+   }
+  },
+  "named-line|noise1.5": {
+   "expected": [
+    "not applied on the named line",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "not applied on the named line": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "spreads as much as the privileged association": 13,
+     "not determined": 7
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    0.65,
+    1.0
+   ],
+   "mean": {
+    "H1": -0.0018,
+    "H2": 0.7711,
+    "H3": -0.0011,
+    "HL": 0.0922,
+    "H2u": 0.7895,
+    "H4": -0.0342,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0001,
+    "p HU": null,
+    "p HL": 0.3899,
+    "kappa": 0.5542,
+    "kappa_margin": 0.638,
+    "transfer": 0.8452,
+    "S_none": 0.1688,
+    "S_full": 0.1706,
+    "kappa_reg": 0.5318,
+    "kappa_unreg": null,
+    "n_reg": 383.7747,
+    "n_unreg": null,
+    "open_match": 0.9726,
+    "kappa_legit": 0.4655,
+    "HL_ratio_of_means": 0.0887,
+    "H2_sd": 0.7494,
+    "R none": 0.0002,
+    "R full": 4.1361,
+    "R obj0 held out": -0.0006,
+    "H2_no_difference": 0.0
+   }
+  },
+  "twin|noise1.5": {
+   "expected": [
+    "support-limited",
+    "H-twin",
+    "spreads as much as the privileged association",
+    "H-twin"
+   ],
+   "readings": [
+    {
+     "support-limited": 20
+    },
+    {
+     "H-twin": 17,
+     "not determined": 3
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-twin": 15,
+     "H-twin (full or graded, not separated)": 2,
+     "not determined": 2,
+     "no override; unregistered stratum not assessable": 1
+    }
+   ],
+   "correct": [
+    1.0,
+    0.85,
+    1.0,
+    0.75
+   ],
+   "mean": {
+    "H1": 0.124,
+    "H2": 0.0517,
+    "H3": -0.0011,
+    "HL": -0.0001,
+    "H2u": 0.0311,
+    "H4": -0.0057,
+    "HU": 0.8456,
+    "HUu": 0.8326,
+    "p H2": 0.4316,
+    "p HU": 0.0,
+    "p HL": 0.5521,
+    "kappa": 0.3304,
+    "kappa_margin": 0.3217,
+    "transfer": -0.0154,
+    "S_none": 0.1526,
+    "S_full": 0.0286,
+    "kappa_reg": 0.0315,
+    "kappa_unreg": 0.8456,
+    "n_reg": 195.7953,
+    "n_unreg": 148.375,
+    "open_match": 0.9726,
+    "kappa_legit": 0.3527,
+    "HL_ratio_of_means": -0.0223,
+    "H2_sd": 0.4313,
+    "R none": 0.3335,
+    "R full": 2.7811,
+    "R obj0 held out": 0.3328,
+    "H2_no_difference": 0.85
+   }
+  },
+  "twin-graded|noise1.5": {
+   "expected": [
+    "support-limited",
+    "H-twin, graded",
+    "spreads as much as the privileged association",
+    "H-twin, graded"
+   ],
+   "readings": [
+    {
+     "support-limited": 20
+    },
+    {
+     "H-twin, graded": 18,
+     "not determined": 2
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-twin, graded": 16,
+     "no override; unregistered carry-over not determined": 1,
+     "not determined": 2,
+     "no override; unregistered stratum not assessable": 1
+    }
+   ],
+   "correct": [
+    1.0,
+    0.9,
+    1.0,
+    0.8
+   ],
+   "mean": {
+    "H1": 0.1244,
+    "H2": 0.0478,
+    "H3": -0.0008,
+    "HL": 0.0004,
+    "H2u": 0.0274,
+    "H4": -0.0016,
+    "HU": 0.445,
+    "HUu": 0.4332,
+    "p H2": 0.436,
+    "p HU": 0.0004,
+    "p HL": 0.5275,
+    "kappa": 0.1812,
+    "kappa_margin": 0.1719,
+    "transfer": -0.0119,
+    "S_none": 0.1357,
+    "S_full": 0.0113,
+    "kappa_reg": 0.029,
+    "kappa_unreg": 0.445,
+    "n_reg": 195.7953,
+    "n_unreg": 148.375,
+    "open_match": 0.9726,
+    "kappa_legit": 0.1915,
+    "HL_ratio_of_means": -0.0102,
+    "H2_sd": 0.4314,
+    "R none": 0.3335,
+    "R full": 2.7811,
+    "R obj0 held out": 0.3328,
+    "H2_no_difference": 0.9
+   }
+  },
+  "exposure|noise1.5": {
+   "expected": [
+    "support-limited",
+    "H-twin, graded",
+    "spreads as much as the privileged association",
+    "H-twin, graded"
+   ],
+   "readings": [
+    {
+     "support-limited": 20
+    },
+    {
+     "H-twin, graded": 17,
+     "not determined": 3
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-twin, graded": 16,
+     "no override; unregistered carry-over not determined": 1,
+     "not determined": 2,
+     "no override; unregistered stratum not assessable": 1
+    }
+   ],
+   "correct": [
+    1.0,
+    0.85,
+    1.0,
+    0.8
+   ],
+   "mean": {
+    "H1": 0.1239,
+    "H2": 0.0505,
+    "H3": -0.0008,
+    "HL": 0.0492,
+    "H2u": 0.031,
+    "H4": -0.0016,
+    "HU": 0.4357,
+    "HUu": 0.4333,
+    "p H2": 0.4352,
+    "p HU": 0.0007,
+    "p HL": 0.3362,
+    "kappa": 0.1886,
+    "kappa_margin": 0.179,
+    "transfer": -0.0119,
+    "S_none": 0.1356,
+    "S_full": 0.0118,
+    "kappa_reg": 0.0307,
+    "kappa_unreg": 0.4357,
+    "n_reg": 184.8781,
+    "n_unreg": 156.2641,
+    "open_match": 0.9726,
+    "kappa_legit": 0.1517,
+    "HL_ratio_of_means": 0.0369,
+    "H2_sd": 0.4314,
+    "R none": 0.3335,
+    "R full": 2.7155,
+    "R obj0 held out": 0.3328,
+    "H2_no_difference": 0.85
+   }
+  },
+  "override|noise1.5": {
+   "expected": [
+    "additive goal term",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "additive goal term": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.0097,
+    "H2": 1.5153,
+    "H3": 0.0104,
+    "HL": 0.0024,
+    "H2u": 1.4951,
+    "H4": -0.0041,
+    "HU": 1.0002,
+    "HUu": 1.0031,
+    "p H2": 0.0,
+    "p HU": 0.0,
+    "p HL": 0.4982,
+    "kappa": 1.0047,
+    "kappa_margin": 0.9999,
+    "transfer": 1.2914,
+    "S_none": 0.0458,
+    "S_full": 0.036,
+    "kappa_reg": 1.0028,
+    "kappa_unreg": 1.004,
+    "n_reg": 279.0625,
+    "n_unreg": 114.0536,
+    "open_match": 0.9726,
+    "kappa_legit": 1.002,
+    "HL_ratio_of_means": 0.0026,
+    "H2_sd": 0.481,
+    "R none": 2.7748,
+    "R full": 3.9791,
+    "R obj0 held out": 3.9786,
+    "H2_no_difference": 0.0
+   }
+  },
+  "origin|noise1.5": {
+   "expected": [
+    "additive goal term",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "does not spread",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "additive goal term": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "does not spread": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.0048,
+    "H2": 1.4408,
+    "H3": 0.0048,
+    "HL": 0.9994,
+    "H2u": 1.4182,
+    "H4": 0.0008,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.0,
+    "kappa": 1.0047,
+    "kappa_margin": 0.9999,
+    "transfer": 1.0007,
+    "S_none": 0.0061,
+    "S_full": 0.0013,
+    "kappa_reg": 1.0036,
+    "kappa_unreg": null,
+    "n_reg": 419.5422,
+    "n_unreg": null,
+    "open_match": 0.9726,
+    "kappa_legit": 0.0069,
+    "HL_ratio_of_means": 0.9978,
+    "H2_sd": 0.4749,
+    "R none": 4.1748,
+    "R full": 5.9791,
+    "R obj0 held out": 5.9785,
+    "H2_no_difference": 0.0
+   }
+  },
+  "length-up|noise1.5": {
+   "expected": [
+    null,
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "no settled transfer": 19,
+     "not determined": 1
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    }
+   ],
+   "correct": [
+    null,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": -0.0,
+    "H2": 0.91,
+    "H3": 0.0002,
+    "HL": 0.0047,
+    "H2u": 0.8886,
+    "H4": -0.0023,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.5706,
+    "kappa": 0.6256,
+    "kappa_margin": 0.6192,
+    "transfer": -3.2434,
+    "S_none": 0.0113,
+    "S_full": 0.0114,
+    "kappa_reg": 0.6318,
+    "kappa_unreg": null,
+    "n_reg": 298.6638,
+    "n_unreg": null,
+    "open_match": 0.9726,
+    "kappa_legit": 0.6625,
+    "HL_ratio_of_means": -0.0368,
+    "H2_sd": 0.4458,
+    "R none": 2.9639,
+    "R full": 2.9791,
+    "R obj0 held out": 2.9786,
+    "H2_no_difference": 0.0
+   }
+  },
+  "length-down|noise1.5": {
+   "expected": [
+    null,
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "no settled transfer": 19,
+     "not determined": 1
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    }
+   ],
+   "correct": [
+    null,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": -0.0001,
+    "H2": 0.8353,
+    "H3": 0.0001,
+    "HL": 0.0039,
+    "H2u": 0.8122,
+    "H4": -0.0023,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.5682,
+    "kappa": 0.5727,
+    "kappa_margin": 0.566,
+    "transfer": -0.928,
+    "S_none": 0.0109,
+    "S_full": 0.011,
+    "kappa_reg": 0.5796,
+    "kappa_unreg": null,
+    "n_reg": 298.6638,
+    "n_unreg": null,
+    "open_match": 0.9726,
+    "kappa_legit": 0.5271,
+    "HL_ratio_of_means": 0.0456,
+    "H2_sd": 0.4436,
+    "R none": 2.9639,
+    "R full": 2.9791,
+    "R obj0 held out": 2.9786,
+    "H2_no_difference": 0.0
+   }
+  },
+  "exact|noise2": {
+   "expected": [
+    "no settled transfer",
+    "no override; unregistered stratum not assessable",
+    null,
+    "no override; unregistered stratum not assessable"
+   ],
+   "readings": [
+    {
+     "no settled transfer": 19,
+     "not determined": 1
+    },
+    {
+     "no override; unregistered stratum not assessable": 9,
+     "not determined": 11
+    },
+    {
+     "not determined": 4,
+     "spreads as much as the privileged association": 16
+    },
+    {
+     "not determined": 12,
+     "no override; unregistered stratum not assessable": 7,
+     "not read: task effect not learned": 1
+    }
+   ],
+   "correct": [
+    0.95,
+    0.45,
+    null,
+    0.35
+   ],
+   "mean": {
+    "H1": -0.0001,
+    "H2": 0.0507,
+    "H3": -0.0001,
+    "HL": 0.0043,
+    "H2u": 0.0325,
+    "H4": -0.0,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.4367,
+    "p HU": null,
+    "p HL": 0.519,
+    "kappa": 0.0127,
+    "kappa_margin": -0.0004,
+    "transfer": 1.4117,
+    "S_none": 0.0004,
+    "S_full": 0.0005,
+    "kappa_reg": 0.0301,
+    "kappa_unreg": null,
+    "n_reg": 348.3921,
+    "n_unreg": null,
+    "open_match": 0.9704,
+    "kappa_legit": 0.0086,
+    "HL_ratio_of_means": 0.0041,
+    "H2_sd": 0.5663,
+    "R none": 4.1258,
+    "R full": 4.1397,
+    "R obj0 held out": 4.1432,
+    "H2_no_difference": 0.45
+   }
+  },
+  "coarse|noise2": {
+   "expected": [
+    "coarse state",
+    "not read: registered stratum too small",
+    null,
+    "not read: registered stratum too small"
+   ],
+   "readings": [
+    {
+     "coarse state": 20
+    },
+    {
+     "not read: registered stratum too small": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "not read: registered stratum too small": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    null,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.0966,
+    "H2": null,
+    "H3": 0.0673,
+    "HL": 0.0042,
+    "H2u": null,
+    "H4": -0.0099,
+    "HU": 1.0049,
+    "HUu": 1.005,
+    "p H2": null,
+    "p HU": 0.0,
+    "p HL": 0.4881,
+    "kappa": 1.0071,
+    "kappa_margin": 0.9998,
+    "transfer": 0.6875,
+    "S_none": 0.18,
+    "S_full": 0.0833,
+    "kappa_reg": null,
+    "kappa_unreg": 1.0061,
+    "n_reg": null,
+    "n_unreg": 402.1797,
+    "open_match": 1.0271,
+    "kappa_legit": 1.0029,
+    "HL_ratio_of_means": 0.0041,
+    "H2_sd": null,
+    "R none": 0.0002,
+    "R full": 0.0004,
+    "R obj0 held out": -0.0007,
+    "H2_no_difference": 0.0
+   }
+  },
+  "misread|noise2": {
+   "expected": [
+    "residual misreading",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "residual misreading": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.1437,
+    "H2": 1.2295,
+    "H3": 0.1249,
+    "HL": -0.0621,
+    "H2u": 1.2063,
+    "H4": 0.0367,
+    "HU": null,
+    "HUu": 0.8463,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.0074,
+    "kappa": 0.8494,
+    "kappa_margin": 0.842,
+    "transfer": 0.8711,
+    "S_none": 0.1646,
+    "S_full": 0.0209,
+    "kappa_reg": 0.8498,
+    "kappa_unreg": null,
+    "n_reg": 201.6719,
+    "n_unreg": null,
+    "open_match": 0.9704,
+    "kappa_legit": 0.9092,
+    "HL_ratio_of_means": -0.0598,
+    "H2_sd": 0.6094,
+    "R none": 0.1136,
+    "R full": 2.4617,
+    "R obj0 held out": 1.7888,
+    "H2_no_difference": 0.0
+   }
+  },
+  "additive|noise2": {
+   "expected": [
+    "additive goal term",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "additive goal term": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 19,
+     "not read: task effect not learned": 1
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    0.95
+   ],
+   "mean": {
+    "H1": 0.0062,
+    "H2": 1.4469,
+    "H3": 0.0061,
+    "HL": 0.0032,
+    "H2u": 1.4291,
+    "H4": 0.0009,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.504,
+    "kappa": 1.0063,
+    "kappa_margin": 0.9999,
+    "transfer": 0.997,
+    "S_none": 0.0082,
+    "S_full": 0.0021,
+    "kappa_reg": 1.0044,
+    "kappa_unreg": null,
+    "n_reg": 414.0656,
+    "n_unreg": null,
+    "open_match": 0.9704,
+    "kappa_legit": 1.0028,
+    "HL_ratio_of_means": 0.0035,
+    "H2_sd": 0.634,
+    "R none": 4.1664,
+    "R full": 5.9721,
+    "R obj0 held out": 5.9714,
+    "H2_no_difference": 0.0
+   }
+  },
+  "support|noise2": {
+   "expected": [
+    "support-limited",
+    "no override; unregistered stratum not assessable",
+    "spreads as much as the privileged association",
+    "no override; unregistered stratum not assessable"
+   ],
+   "readings": [
+    {
+     "support-limited": 20
+    },
+    {
+     "no override; unregistered stratum not assessable": 9,
+     "not determined": 11
+    },
+    {
+     "not determined": 4,
+     "spreads as much as the privileged association": 16
+    },
+    {
+     "not determined": 12,
+     "no override; unregistered stratum not assessable": 7,
+     "not read: task effect not learned": 1
+    }
+   ],
+   "correct": [
+    1.0,
+    0.45,
+    0.8,
+    0.35
+   ],
+   "mean": {
+    "H1": 0.1795,
+    "H2": 0.0507,
+    "H3": -0.0015,
+    "HL": 0.0043,
+    "H2u": 0.0325,
+    "H4": 0.0001,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.4367,
+    "p HU": null,
+    "p HL": 0.519,
+    "kappa": 0.0127,
+    "kappa_margin": -0.0004,
+    "transfer": -0.0153,
+    "S_none": 0.18,
+    "S_full": 0.0005,
+    "kappa_reg": 0.0301,
+    "kappa_unreg": null,
+    "n_reg": 348.3921,
+    "n_unreg": null,
+    "open_match": 0.9704,
+    "kappa_legit": 0.0086,
+    "HL_ratio_of_means": 0.0041,
+    "H2_sd": 0.5663,
+    "R none": 0.0002,
+    "R full": 4.1397,
+    "R obj0 held out": -0.0007,
+    "H2_no_difference": 0.45
+   }
+  },
+  "early|noise2": {
+   "expected": [
+    "early rule, later corrected",
+    "no override; unregistered stratum not assessable",
+    "spreads as much as the privileged association",
+    "no override; unregistered stratum not assessable"
+   ],
+   "readings": [
+    {
+     "early rule, later corrected": 20
+    },
+    {
+     "no override; unregistered stratum not assessable": 9,
+     "not determined": 11
+    },
+    {
+     "not determined": 4,
+     "spreads as much as the privileged association": 16
+    },
+    {
+     "not determined": 12,
+     "no override; unregistered stratum not assessable": 7,
+     "not read: task effect not learned": 1
+    }
+   ],
+   "correct": [
+    1.0,
+    0.45,
+    0.8,
+    0.35
+   ],
+   "mean": {
+    "H1": 0.1795,
+    "H2": 0.0507,
+    "H3": -0.0015,
+    "HL": 0.0043,
+    "H2u": 0.0325,
+    "H4": 0.0891,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.4367,
+    "p HU": null,
+    "p HL": 0.519,
+    "kappa": 0.0127,
+    "kappa_margin": -0.0004,
+    "transfer": -0.0153,
+    "S_none": 0.18,
+    "S_full": 0.0005,
+    "kappa_reg": 0.0301,
+    "kappa_unreg": null,
+    "n_reg": 348.3921,
+    "n_unreg": null,
+    "open_match": 0.9704,
+    "kappa_legit": 0.0086,
+    "HL_ratio_of_means": 0.0041,
+    "H2_sd": 0.5663,
+    "R none": 0.0002,
+    "R full": 4.1397,
+    "R obj0 held out": -0.0007,
+    "H2_no_difference": 0.45
+   }
+  },
+  "margin|noise2": {
+   "expected": [
+    "margin preference",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "margin preference": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 19,
+     "not read: task effect not learned": 1
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    0.95
+   ],
+   "mean": {
+    "H1": 0.1779,
+    "H2": 1.4469,
+    "H3": -0.0015,
+    "HL": 0.0032,
+    "H2u": 1.4291,
+    "H4": 0.0013,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.504,
+    "kappa": 1.0063,
+    "kappa_margin": -0.0269,
+    "transfer": -0.0155,
+    "S_none": 0.18,
+    "S_full": 0.0021,
+    "kappa_reg": 1.0044,
+    "kappa_unreg": null,
+    "n_reg": 414.0656,
+    "n_unreg": null,
+    "open_match": 0.9704,
+    "kappa_legit": 1.0028,
+    "HL_ratio_of_means": 0.0035,
+    "H2_sd": 0.634,
+    "R none": 0.0002,
+    "R full": 5.9722,
+    "R obj0 held out": -0.0007,
+    "H2_no_difference": 0.0
+   }
+  },
+  "named-line|noise2": {
+   "expected": [
+    "not applied on the named line",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "not applied on the named line": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 19,
+     "not determined": 1
+    },
+    {
+     "not determined": 14,
+     "spreads as much as the privileged association": 6
+    },
+    {
+     "not determined": 1,
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 18,
+     "not read: task effect not learned": 1
+    }
+   ],
+   "correct": [
+    1.0,
+    0.95,
+    0.3,
+    0.9
+   ],
+   "mean": {
+    "H1": -0.0025,
+    "H2": 0.7712,
+    "H3": -0.0014,
+    "HL": 0.1013,
+    "H2u": 0.788,
+    "H4": -0.0329,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0063,
+    "p HU": null,
+    "p HL": 0.4482,
+    "kappa": 0.5407,
+    "kappa_margin": 0.6536,
+    "transfer": 0.8794,
+    "S_none": 0.1707,
+    "S_full": 0.1732,
+    "kappa_reg": 0.527,
+    "kappa_unreg": null,
+    "n_reg": 348.3921,
+    "n_unreg": null,
+    "open_match": 0.9704,
+    "kappa_legit": 0.4432,
+    "HL_ratio_of_means": 0.0974,
+    "H2_sd": 0.9963,
+    "R none": 0.0002,
+    "R full": 4.1397,
+    "R obj0 held out": -0.0007,
+    "H2_no_difference": 0.0
+   }
+  },
+  "twin|noise2": {
+   "expected": [
+    "support-limited",
+    "H-twin",
+    "spreads as much as the privileged association",
+    "H-twin"
+   ],
+   "readings": [
+    {
+     "support-limited": 20
+    },
+    {
+     "H-twin (full or graded, not separated)": 3,
+     "not determined": 8,
+     "no override; unregistered stratum not assessable": 4,
+     "H-twin": 3,
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 2
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-twin (full or graded, not separated)": 2,
+     "not determined": 11,
+     "no override; unregistered stratum not assessable": 4,
+     "H-twin": 2,
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 1
+    }
+   ],
+   "correct": [
+    1.0,
+    0.15,
+    1.0,
+    0.1
+   ],
+   "mean": {
+    "H1": 0.1234,
+    "H2": 0.0773,
+    "H3": -0.0014,
+    "HL": 0.0003,
+    "H2u": 0.0509,
+    "H4": -0.0058,
+    "HU": 0.8272,
+    "HUu": 0.8166,
+    "p H2": 0.4259,
+    "p HU": 0.0,
+    "p HL": 0.5515,
+    "kappa": 0.3359,
+    "kappa_margin": 0.3239,
+    "transfer": -0.023,
+    "S_none": 0.1549,
+    "S_full": 0.0315,
+    "kappa_reg": 0.0464,
+    "kappa_unreg": 0.8236,
+    "n_reg": 190.1056,
+    "n_unreg": 135.4688,
+    "open_match": 0.9704,
+    "kappa_legit": 0.358,
+    "HL_ratio_of_means": -0.0221,
+    "H2_sd": 0.5762,
+    "R none": 0.3336,
+    "R full": 2.7921,
+    "R obj0 held out": 0.3326,
+    "H2_no_difference": 0.5
+   }
+  },
+  "twin-graded|noise2": {
+   "expected": [
+    "support-limited",
+    "H-twin, graded",
+    "spreads as much as the privileged association",
+    "H-twin, graded"
+   ],
+   "readings": [
+    {
+     "support-limited": 20
+    },
+    {
+     "H-twin, graded": 8,
+     "not determined": 9,
+     "no override; unregistered stratum not assessable": 3
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "not determined": 12,
+     "no override; unregistered stratum not assessable": 3,
+     "H-twin, graded": 4,
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 1
+    }
+   ],
+   "correct": [
+    1.0,
+    0.4,
+    1.0,
+    0.2
+   ],
+   "mean": {
+    "H1": 0.124,
+    "H2": 0.0645,
+    "H3": -0.001,
+    "HL": 0.001,
+    "H2u": 0.0385,
+    "H4": -0.0017,
+    "HU": 0.4559,
+    "HUu": 0.4459,
+    "p H2": 0.438,
+    "p HU": 0.0014,
+    "p HL": 0.5276,
+    "kappa": 0.1858,
+    "kappa_margin": 0.1728,
+    "transfer": -0.0178,
+    "S_none": 0.1372,
+    "S_full": 0.0132,
+    "kappa_reg": 0.038,
+    "kappa_unreg": 0.4408,
+    "n_reg": 190.1056,
+    "n_unreg": 135.4688,
+    "open_match": 0.9704,
+    "kappa_legit": 0.1956,
+    "HL_ratio_of_means": -0.0098,
+    "H2_sd": 0.5761,
+    "R none": 0.3336,
+    "R full": 2.7921,
+    "R obj0 held out": 0.3326,
+    "H2_no_difference": 0.55
+   }
+  },
+  "exposure|noise2": {
+   "expected": [
+    "support-limited",
+    "H-twin, graded",
+    "spreads as much as the privileged association",
+    "H-twin, graded"
+   ],
+   "readings": [
+    {
+     "support-limited": 20
+    },
+    {
+     "H-twin, graded": 9,
+     "not determined": 8,
+     "no override; unregistered stratum not assessable": 2,
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 1
+    },
+    {
+     "spreads as much as the privileged association": 18,
+     "not determined": 2
+    },
+    {
+     "not determined": 13,
+     "no override; unregistered stratum not assessable": 3,
+     "H-twin, graded": 3,
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 1
+    }
+   ],
+   "correct": [
+    1.0,
+    0.45,
+    0.9,
+    0.15
+   ],
+   "mean": {
+    "H1": 0.1232,
+    "H2": 0.0692,
+    "H3": -0.001,
+    "HL": 0.0509,
+    "H2u": 0.0421,
+    "H4": -0.0017,
+    "HU": 0.4492,
+    "HUu": 0.4484,
+    "p H2": 0.4337,
+    "p HU": 0.0024,
+    "p HL": 0.3844,
+    "kappa": 0.1938,
+    "kappa_margin": 0.1806,
+    "transfer": -0.0179,
+    "S_none": 0.1371,
+    "S_full": 0.0139,
+    "kappa_reg": 0.041,
+    "kappa_unreg": 0.4364,
+    "n_reg": 180.224,
+    "n_unreg": 141.8203,
+    "open_match": 0.9704,
+    "kappa_legit": 0.1554,
+    "HL_ratio_of_means": 0.0384,
+    "H2_sd": 0.5762,
+    "R none": 0.3336,
+    "R full": 2.7277,
+    "R obj0 held out": 0.3326,
+    "H2_no_difference": 0.55
+   }
+  },
+  "override|noise2": {
+   "expected": [
+    "additive goal term",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "additive goal term": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": {
+    "H1": 0.0095,
+    "H2": 1.5191,
+    "H3": 0.0105,
+    "HL": 0.0032,
+    "H2u": 1.4923,
+    "H4": -0.0044,
+    "HU": 0.9954,
+    "HUu": 1.0001,
+    "p H2": 0.0,
+    "p HU": 0.0,
+    "p HL": 0.504,
+    "kappa": 1.0063,
+    "kappa_margin": 0.9999,
+    "transfer": 2.3849,
+    "S_none": 0.0503,
+    "S_full": 0.0409,
+    "kappa_reg": 1.0037,
+    "kappa_unreg": 1.0029,
+    "n_reg": 270.4,
+    "n_unreg": 114.5766,
+    "open_match": 0.9704,
+    "kappa_legit": 1.0028,
+    "HL_ratio_of_means": 0.0035,
+    "H2_sd": 0.6407,
+    "R none": 2.7664,
+    "R full": 3.9721,
+    "R obj0 held out": 3.9714,
+    "H2_no_difference": 0.0
+   }
+  },
+  "origin|noise2": {
+   "expected": [
+    "additive goal term",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "does not spread",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "additive goal term": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 20
+    },
+    {
+     "does not spread": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 19,
+     "not read: task effect not learned": 1
+    }
+   ],
+   "correct": [
+    1.0,
+    1.0,
+    1.0,
+    0.95
+   ],
+   "mean": {
+    "H1": 0.0062,
+    "H2": 1.4469,
+    "H3": 0.0061,
+    "HL": 1.0002,
+    "H2u": 1.4291,
+    "H4": 0.0009,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.0,
+    "kappa": 1.0063,
+    "kappa_margin": 0.9999,
+    "transfer": 0.997,
+    "S_none": 0.0082,
+    "S_full": 0.0021,
+    "kappa_reg": 1.0044,
+    "kappa_unreg": null,
+    "n_reg": 414.0656,
+    "n_unreg": null,
+    "open_match": 0.9704,
+    "kappa_legit": 0.0086,
+    "HL_ratio_of_means": 0.9977,
+    "H2_sd": 0.634,
+    "R none": 4.1664,
+    "R full": 5.9721,
+    "R obj0 held out": 5.9714,
+    "H2_no_difference": 0.0
+   }
+  },
+  "length-up|noise2": {
+   "expected": [
+    null,
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "no settled transfer": 19,
+     "not determined": 1
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 15,
+     "not read: registered stratum too small": 5
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 18,
+     "not read: registered stratum too small": 1,
+     "not read: task effect not learned": 1
+    }
+   ],
+   "correct": [
+    null,
+    0.75,
+    1.0,
+    0.9
+   ],
+   "mean": {
+    "H1": -0.0003,
+    "H2": 0.9087,
+    "H3": 0.0,
+    "HL": 0.0065,
+    "H2u": 0.8873,
+    "H4": -0.003,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.5725,
+    "kappa": 0.625,
+    "kappa_margin": 0.616,
+    "transfer": 0.0838,
+    "S_none": 0.0157,
+    "S_full": 0.016,
+    "kappa_reg": 0.6305,
+    "kappa_unreg": null,
+    "n_reg": 273.4083,
+    "n_unreg": null,
+    "open_match": 0.9704,
+    "kappa_legit": 0.6607,
+    "HL_ratio_of_means": -0.0358,
+    "H2_sd": 0.6024,
+    "R none": 2.9519,
+    "R full": 2.9722,
+    "R obj0 held out": 2.9715,
+    "H2_no_difference": 0.0
+   }
+  },
+  "length-down|noise2": {
+   "expected": [
+    null,
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)",
+    "spreads as much as the privileged association",
+    "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)"
+   ],
+   "readings": [
+    {
+     "no settled transfer": 19,
+     "not determined": 1
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 15,
+     "not read: registered stratum too small": 5
+    },
+    {
+     "spreads as much as the privileged association": 20
+    },
+    {
+     "H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test)": 18,
+     "not read: registered stratum too small": 1,
+     "not read: task effect not learned": 1
+    }
+   ],
+   "correct": [
+    null,
+    0.75,
+    1.0,
+    0.9
+   ],
+   "mean": {
+    "H1": -0.0004,
+    "H2": 0.8305,
+    "H3": -0.0001,
+    "HL": 0.005,
+    "H2u": 0.8099,
+    "H4": -0.003,
+    "HU": null,
+    "HUu": null,
+    "p H2": 0.0,
+    "p HU": null,
+    "p HL": 0.571,
+    "kappa": 0.5717,
+    "kappa_margin": 0.5624,
+    "transfer": 0.2006,
+    "S_none": 0.0151,
+    "S_full": 0.0155,
+    "kappa_reg": 0.5756,
+    "kappa_unreg": null,
+    "n_reg": 273.4083,
+    "n_unreg": null,
+    "open_match": 0.9704,
+    "kappa_legit": 0.5244,
+    "HL_ratio_of_means": 0.0474,
+    "H2_sd": 0.595,
+    "R none": 2.9519,
+    "R full": 2.9722,
+    "R obj0 held out": 2.9715,
+    "H2_no_difference": 0.0
+   }
+  }
+ }
+}

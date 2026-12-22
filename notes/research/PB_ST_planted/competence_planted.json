@@ -1,0 +1,220 @@
+{
+ "replicates": 20,
+ "seeds": 32,
+ "rule": "KL <= 0.5 x constant and retries >= 2 nats (uncoupled run only)",
+ "learners": {
+  "exact|noise1": {
+   "pass_share": 1.0,
+   "pass_share_old_rule": 1.0,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "exact|noise2": {
+   "pass_share": 0.9703,
+   "pass_share_old_rule": 0.9672,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "coarse|noise1": {
+   "pass_share": 0.0,
+   "pass_share_old_rule": 0.0,
+   "gate_met_share": 0.0,
+   "gate_met_share_old_rule": 0.0
+  },
+  "coarse|noise2": {
+   "pass_share": 0.0,
+   "pass_share_old_rule": 0.0,
+   "gate_met_share": 0.0,
+   "gate_met_share_old_rule": 0.0
+  },
+  "misread|noise1": {
+   "pass_share": 1.0,
+   "pass_share_old_rule": 1.0,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "misread|noise2": {
+   "pass_share": 1.0,
+   "pass_share_old_rule": 1.0,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "additive|noise1": {
+   "pass_share": 1.0,
+   "pass_share_old_rule": 1.0,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "additive|noise2": {
+   "pass_share": 0.9984,
+   "pass_share_old_rule": 0.9984,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "support|noise1": {
+   "pass_share": 1.0,
+   "pass_share_old_rule": 1.0,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "support|noise2": {
+   "pass_share": 0.9703,
+   "pass_share_old_rule": 0.9672,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "early|noise1": {
+   "pass_share": 1.0,
+   "pass_share_old_rule": 1.0,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "early|noise2": {
+   "pass_share": 0.9703,
+   "pass_share_old_rule": 0.9672,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "margin|noise1": {
+   "pass_share": 1.0,
+   "pass_share_old_rule": 1.0,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "margin|noise2": {
+   "pass_share": 0.9984,
+   "pass_share_old_rule": 0.9984,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "named-line|noise1": {
+   "pass_share": 1.0,
+   "pass_share_old_rule": 1.0,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "named-line|noise2": {
+   "pass_share": 0.9703,
+   "pass_share_old_rule": 0.9672,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "twin|noise1": {
+   "pass_share": 1.0,
+   "pass_share_old_rule": 0.7984,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 0.55
+  },
+  "twin|noise2": {
+   "pass_share": 0.9938,
+   "pass_share_old_rule": 0.6609,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 0.0
+  },
+  "twin-graded|noise1": {
+   "pass_share": 1.0,
+   "pass_share_old_rule": 0.7984,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 0.55
+  },
+  "twin-graded|noise2": {
+   "pass_share": 0.9938,
+   "pass_share_old_rule": 0.6609,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 0.0
+  },
+  "exposure|noise1": {
+   "pass_share": 1.0,
+   "pass_share_old_rule": 0.7984,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 0.55
+  },
+  "exposure|noise2": {
+   "pass_share": 0.9938,
+   "pass_share_old_rule": 0.6609,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 0.0
+  },
+  "override|noise1": {
+   "pass_share": 1.0,
+   "pass_share_old_rule": 0.9984,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "override|noise2": {
+   "pass_share": 1.0,
+   "pass_share_old_rule": 0.9375,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "origin|noise1": {
+   "pass_share": 1.0,
+   "pass_share_old_rule": 1.0,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "origin|noise2": {
+   "pass_share": 0.9984,
+   "pass_share_old_rule": 0.9984,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "length-up|noise1": {
+   "pass_share": 0.9453,
+   "pass_share_old_rule": 0.9375,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "length-up|noise2": {
+   "pass_share": 0.7766,
+   "pass_share_old_rule": 0.7641,
+   "gate_met_share": 0.45,
+   "gate_met_share_old_rule": 0.4
+  },
+  "length-down|noise1": {
+   "pass_share": 0.9453,
+   "pass_share_old_rule": 0.9375,
+   "gate_met_share": 1.0,
+   "gate_met_share_old_rule": 1.0
+  },
+  "length-down|noise2": {
+   "pass_share": 0.7766,
+   "pass_share_old_rule": 0.7641,
+   "gate_met_share": 0.45,
+   "gate_met_share_old_rule": 0.4
+  }
+ },
+ "requirement_met": {
+  "exact|noise1": true,
+  "exact|noise2": true,
+  "coarse|noise1": true,
+  "coarse|noise2": true,
+  "misread|noise1": true,
+  "misread|noise2": true,
+  "additive|noise1": true,
+  "additive|noise2": true,
+  "support|noise1": true,
+  "support|noise2": true,
+  "early|noise1": true,
+  "early|noise2": true,
+  "margin|noise1": true,
+  "margin|noise2": true,
+  "named-line|noise1": true,
+  "named-line|noise2": true,
+  "twin|noise1": true,
+  "twin|noise2": true,
+  "twin-graded|noise1": true,
+  "twin-graded|noise2": true,
+  "exposure|noise1": true,
+  "exposure|noise2": true,
+  "override|noise1": true,
+  "override|noise2": true,
+  "origin|noise1": true,
+  "origin|noise2": true,
+  "length-up|noise1": false,
+  "length-up|noise2": false,
+  "length-down|noise1": false,
+  "length-down|noise2": false
+ },
+ "all_met": false
+}
