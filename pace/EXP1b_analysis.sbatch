@@ -10,8 +10,8 @@
 #SBATCH --error=logs/EXP1b_analysis_%j.err
 #
 # EXP1b analysis (CPU), submitted by pace/EXP1b_submit.sh analysis. Environment as in pace/EXP1b_gpu.sbatch. Runs
-# once: refuses if analysis/metrics.json exists. The analysis command line is part 3's (wf.research.lsqb.analysis);
-# align the flags below with it before the freeze.
+# once: refuses if analysis/metrics.json exists. The flags below are wf.research.lsqb.analysis's command line
+# (checked by tests/test_lsqb_e2e.py, which runs the analysis with exactly these flags).
 set -euo pipefail
 ROOT="${EXP1B_ROOT:?}"; CODE="${EXP1B_CODE:?}"; SERVE="${EXP1B_SERVE_ENV:?}"; METRICS="${EXP1B_EXP1_METRICS:?}"
 PARAMS="${CODE}/notes/research/paperA_cpu/designs/EXP1b_parameters.md"

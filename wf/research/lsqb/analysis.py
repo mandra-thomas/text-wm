@@ -12,9 +12,14 @@ that readout's own G2 polarity rule. Every contrast is the cue naming A minus th
 Inputs per model (interface for part 2; see `analyse` and `check_one_backend`):
 - `RUN/<model>/evaluation/DONE.json`: {"run_id", "device", "files": {name: sha256}}; every listed JSONL file holds
   records {"item", "run_id", "device", "scores": {flat key `READOUT:arm|level|hist|cue|pol`: {"lp_yes", "lp_no"}}}.
-- `RUN/<model>/gates/<model>.json`: {"params_sha256", "readouts": {READOUT: `lsq.gate.yn_gates` output}, "PU":
-  {"STP"|"YNP": {"PU_a"|"PU_o"|"PU_i": {"pass": bool, ...}}}, "power_record": optional}. CS1 is G4 on ST0
-  (`readouts.ST0.calibration_assessable`); CS2 is computed here on the evaluation label prompts.
+- `RUN/<model>/gates/<model>.json`, as `lsqb.gate.compute` writes it: {"params_sha256", "readouts": {READOUT:
+  {"ls_gates": `lsq.gate.yn_gates` output, "consequences"}}, "number_controls": {"STP"|"YNP": {"PU_a":
+  {"sentence_read"}, "PU_o": {"number_overrides_evidence"}, "PU_i": {"any_number_moves"}, ...}}, "CS1",
+  "power_record"}. `gates_view` reads it into the analysis view {"readouts": {READOUT: yn_gates output}, "PU":
+  {"STP"|"YNP": {"PU_a"|"PU_o"|"PU_i": {"pass": bool}}}, "power_record"}, taking each PU pass value as the gate
+  computed it (PU-i includes its own condition irr >= half the relevant numerator). CS1 is G4 on ST0
+  (`readouts.ST0.calibration_assessable`, checked equal to the file's CS1); CS2 is computed here on the evaluation
+  label prompts.
 Outputs: metrics.json, report.md, SHA256SUMS (refuses an existing metrics.json: the analysis runs once).
 """
 from __future__ import annotations
@@ -204,6 +209,25 @@ def margin(gates: dict, r: str) -> float:
     return float(g["definitions"][mr]["margin_nats"])
 
 
+PU_FIELD = {"PU_a": "sentence_read", "PU_o": "number_overrides_evidence", "PU_i": "any_number_moves"}
+
+
+def gates_view(gates: dict) -> dict:
+    """The gates file of `lsqb.gate.compute` (part 2's format) -> the analysis view of the module docstring. A dict
+    already in the view (it has "PU" and no "number_controls") is returned unchanged; anything else is refused."""
+    if "number_controls" not in gates:
+        if "PU" in gates and all("ls_gates" not in v for v in gates["readouts"].values()):
+            return gates
+        raise SystemExit("gates file in an unknown format (neither lsqb.gate.compute's nor the analysis view)")
+    v = {k: x for k, x in gates.items() if k not in ("readouts", "number_controls", "PU")}
+    v["readouts"] = {r: gates["readouts"][r]["ls_gates"] for r in READOUTS}
+    v["PU"] = {r: {k: {"pass": bool(gates["number_controls"][r][k][f])} for k, f in PU_FIELD.items()}
+               for r in B.POSTERIOR_READOUTS}
+    if "CS1" in gates and bool(gates["CS1"]["pass"]) != bool(v["readouts"]["ST0"]["calibration_assessable"]):
+        raise SystemExit("gates file: CS1 differs from G4 on ST0")
+    return v
+
+
 def pu(gates: dict, r: str, name: str) -> bool:
     return bool(gates["PU"][r][name]["pass"])
 
@@ -376,7 +400,8 @@ def _retention_b(model, b_name, fam, r0, r1, vals, norms, tn, status0) -> dict:
 
 
 def analyse_model(model: str, sc: dict[str, list[dict]], gates: dict, items: list[dict]) -> dict:
-    """Pure: `sc` = {readout: [LS-keyed score dict per item]}, `gates` as in the module docstring."""
+    """Pure: `sc` = {readout: [LS-keyed score dict per item]}, `gates` as in the module docstring (either format)."""
+    gates = gates_view(gates)
     pol = {r: _pol(gates["readouts"][r]) for r in READOUTS}
     m = {r: margin(gates, r) for r in READOUTS}
     vals = {r: item_values(sc[r], pol[r]) for r in READOUTS}

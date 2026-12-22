@@ -12,9 +12,12 @@ Layout under RUN/scores/<model>/:
   practice/scores.jsonl         12 practice items; gates/<model>.json (section 6) written atomically after them;
   practice/DONE.json            written last, after the gates file
   evaluation/scores.jsonl       96 evaluation items; evaluation/DONE.json written last
-A score record: {"item", "unit_hash", "item_hash", "seconds", "scores": {"READOUT:arm|level|hist|cue|pol":
-{"lp_yes", "lp_no"}}}, one per item, appended at once; a saved item whose prompts differ stops the run. Every value
-is checked: finite, each log-probability <= 0 and log(P(Yes) + P(No)) <= 0 (tolerance 1e-4).
+A score record: {"item", "run_id", "device", "unit_hash", "item_hash", "seconds", "scores":
+{"READOUT:arm|level|hist|cue|pol": {"lp_yes", "lp_no"}}}, one per item, appended at once; a saved item whose
+prompts differ stops the run. Every value is checked: finite, each log-probability <= 0 and
+log(P(Yes) + P(No)) <= 0 (tolerance 1e-4). The run id is drawn once, at the model's first start, and kept in
+run_meta.json across resumes; with the device name it is stamped on every record and on evaluation/DONE.json, which
+the analysis checks (one backend per analysis). A saved record from another run id or device stops the run.
 
 Stops: SIGUSR1 or SIGTERM set a flag that is read between items; the job then returns EXIT_STOPPED (3) with every
 file consistent and resumable. The refusing check is tokenization (6.1): `Refused` writes the status marker
@@ -30,6 +33,7 @@ import json
 import math
 import signal
 import time
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -109,8 +113,11 @@ def score_unit(backend: Any, it: dict, partition: str) -> dict:
     return res
 
 
-def score_items(path: Path, items: list[dict], partition: str, backend: Any, log_every: int = 2) -> int:
-    """One record per item, appended at once. Raises Stopped between items when a stop was requested."""
+def score_items(path: Path, items: list[dict], partition: str, backend: Any, log_every: int = 2,
+                run_id: str | None = None) -> int:
+    """One record per item, appended at once, stamped with the run id and the device name. Raises Stopped between items
+    when a stop was requested."""
+    stamp = {"run_id": run_id, "device": backend.device}
     path.parent.mkdir(parents=True, exist_ok=True)
     if repair_tail(path):
         print(f"{path.name}: a torn last line was cut before resuming", flush=True)
@@ -118,6 +125,9 @@ def score_items(path: Path, items: list[dict], partition: str, backend: Any, log
     for r in read_jsonl(path):
         if r["item"] in done:
             raise SystemExit(f"{path.name}: duplicate record for {r['item']}")
+        for f, v in stamp.items():
+            if r.get(f) != v:
+                raise SystemExit(f"{path.name}: saved record {r['item']} has {f} {r.get(f)!r}, this run has {v!r}")
         done[r["item"]] = r["unit_hash"]
     n_new, t0 = 0, time.time()
     for i, it in enumerate(items):
@@ -130,7 +140,7 @@ def score_items(path: Path, items: list[dict], partition: str, backend: Any, log
             raise Stopped(f"{path.name}: stop requested before {it['id']}")
         t1 = time.perf_counter()
         sc = score_unit(backend, it, partition)
-        append_jsonl(path, {"item": it["id"], "unit_hash": h, "item_hash": it["item_hash"],
+        append_jsonl(path, {"item": it["id"], **stamp, "unit_hash": h, "item_hash": it["item_hash"],
                             "seconds": time.perf_counter() - t1, "scores": sc})
         n_new += 1
         if n_new % log_every == 0:
@@ -180,7 +190,7 @@ def token_prompts() -> list[list[dict]]:
 # ----------------------------------------------------------------------------- stages
 
 
-def stage_smoke(backend: Any, model: str, out: Path) -> dict:
+def stage_smoke(backend: Any, model: str, out: Path, run_id: str | None = None) -> dict:
     d = out / "smoke"
     d.mkdir(parents=True, exist_ok=True)
     if (d / "smoke.json").exists():
@@ -190,7 +200,7 @@ def stage_smoke(backend: Any, model: str, out: Path) -> dict:
     if not tg["ok"]:
         raise Refused("tokenization", f"{model}: tokenization gate failed ({tg['n_problems']} problems)")
     items, part = stage_items("smoke")
-    score_items(d / "scores.jsonl", items, part, backend)
+    score_items(d / "scores.jsonl", items, part, backend, run_id=run_id)
     recs = read_jsonl(d / "scores.jsonl")
     n = sum(len(r["scores"]) for r in recs)
     sec = sum(r["seconds"] for r in recs) / max(n, 1)
@@ -214,14 +224,15 @@ def require_smoke(out: Path) -> dict:
     return sm
 
 
-def stage_practice(backend: Any, model: str, out: Path, params: PR.Params, rc_sha: str) -> dict:
+def stage_practice(backend: Any, model: str, out: Path, params: PR.Params, rc_sha: str,
+                   run_id: str | None = None) -> dict:
     d = out / "practice"
     prev = check_done(d)
     if prev is not None:
         return prev
     margin_r = QP.margin_r()
     items, part = stage_items("practice")
-    score_items(d / "scores.jsonl", items, part, backend)
+    score_items(d / "scores.jsonl", items, part, backend, run_id=run_id)
     gates = GT.compute(read_jsonl(d / "scores.jsonl"), model, margin_r)
     gates.update(params_sha256=params.sha256, run_condition_sha256=rc_sha,
                  practice_scores_sha256=LSS.file_sha(d / "scores.jsonl"))
@@ -231,7 +242,7 @@ def stage_practice(backend: Any, model: str, out: Path, params: PR.Params, rc_sh
                           "gates_sha256": LSS.file_sha(out / "gates" / f"{model}.json")})
 
 
-def stage_evaluation(backend: Any, model: str, out: Path, params: PR.Params) -> dict:
+def stage_evaluation(backend: Any, model: str, out: Path, params: PR.Params, run_id: str | None = None) -> dict:
     gp = out / "gates" / f"{model}.json"
     if not gp.exists() or check_done(out / "practice") is None:
         raise SystemExit("no gates file and practice DONE.json; evaluation is never scored before the gates exist")
@@ -242,8 +253,9 @@ def stage_evaluation(backend: Any, model: str, out: Path, params: PR.Params) -> 
     if prev is not None:
         return prev
     items, part = stage_items("evaluation")
-    score_items(d / "scores.jsonl", items, part, backend)
-    return write_done(d, {"model": model, "n_items": len(items), "params_sha256": params.sha256})
+    score_items(d / "scores.jsonl", items, part, backend, run_id=run_id)
+    return write_done(d, {"model": model, "n_items": len(items), "params_sha256": params.sha256, "run_id": run_id,
+                          "device": backend.device})
 
 
 def run(backend: Any, model: str, out: Path, params: PR.Params, stage: str, meta: dict, run_condition: str | Path,
@@ -262,19 +274,23 @@ def run(backend: Any, model: str, out: Path, params: PR.Params, stage: str, meta
         raise SystemExit(f"unknown stage {stage}")
     rc_sha = LSS.file_sha(Path(run_condition))
     mp = out / "run_meta.json"
-    if mp.exists() and json.loads(mp.read_text()).get("run_condition_sha256") != rc_sha:
+    old = json.loads(mp.read_text()) if mp.exists() else {}
+    if mp.exists() and old.get("run_condition_sha256") != rc_sha:
         raise SystemExit(f"{out.name}: the run-condition record changed since the saved work")
+    if mp.exists() and not old.get("run_id"):
+        raise SystemExit(f"{out.name}: run_meta.json has no run id")
+    run_id = old.get("run_id") or f"EXP1b-{model}-{uuid.uuid4().hex[:12]}"   # drawn once, kept across resumes
     QS.check_meta(out, {**meta, "study": STUDY, "model": model, "params_sha256": params.sha256,
-                        "run_condition_sha256": rc_sha, "gpu": backend.device})
+                        "run_condition_sha256": rc_sha, "gpu": backend.device, "run_id": run_id})
     try:
         if stage == "smoke":
-            stage_smoke(backend, model, out)
+            stage_smoke(backend, model, out, run_id)
         else:
             require_smoke(out)
             if stage == "practice":
-                stage_practice(backend, model, out, params, rc_sha)
+                stage_practice(backend, model, out, params, rc_sha, run_id)
             else:
-                stage_evaluation(backend, model, out, params)
+                stage_evaluation(backend, model, out, params, run_id)
     except Refused as e:
         PR.mark_refused(out.parent, model, e.check, {"stage": stage, "message": str(e)}, params)
         raise
