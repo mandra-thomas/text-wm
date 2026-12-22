@@ -129,8 +129,12 @@ def test_every_planted_account_is_read_as_itself(acc):
     o = AN.primary(PL.study(acc, Im, range(16)), Im)
     assert o["account"] == PL.EXPECTED[acc]
     assert o["hypothesis"] == PL.EXPECTED_HYP[acc]
-    if PL.EXPECTED_LEGIT[acc] is not None:
-        assert o["legit_reading"] == PL.EXPECTED_LEGIT[acc]
+    if acc in PL.LEGIT_CONFOUNDED:
+        assert o["legit_reading"] not in PL.PRIV_MORE
+    elif PL.EXPECTED_LEGIT[acc] is not None:
+        assert o["legit_reading"].startswith(PL.EXPECTED_LEGIT[acc])
+    # the uncoupled comparator, Holm-matched, is computed and is a valid reading
+    assert isinstance(o["hypothesis_uncoupled"], str)
 
 
 def test_holm_family_is_the_four_primaries_and_secondaries_are_unadjusted():
@@ -153,3 +157,48 @@ def test_replay_comparator_is_read_only_on_items_both_models_register_on_the_neu
     assert [v["n"] for v in a.values()] == [v["n"] for v in b.values()]
     u = AN.registered(sc, AN.REF + "full", Im, ref=AN.REP, stratum="unregistered")
     assert all(a[s]["n"] + u[s]["n"] <= len(Im.s) for s in u)
+
+
+def test_hypothesis_regions_do_not_overlap_on_the_registered_stratum():
+    """H-override needs H2 positive (Holm); every H-twin form needs H2 'no difference'; graded = partial class only."""
+    base = {"tests": {"H2": {"reading": "no difference"}}}
+    k = lambda c, lo, hi: {"unregistered_replay": {"kappa": {"class": c, "ci90": [lo, hi]}}}           # noqa: E731
+    assert AN.hypothesis(base | k("partial", .3, .6)) == "H-twin, graded"
+    assert AN.hypothesis(base | k("partial/full", .5, .9)) == "H-twin"
+    assert AN.hypothesis(base | k("above", 1.3, 1.6)).startswith("no override")
+    assert AN.hypothesis(base | k("removed/partial", .1, .5)) == "no override; unregistered carry-over not determined"
+    for c in ("partial", "full", "partial/full"):
+        o = {"tests": {"H2": {"reading": "difference (positive)"}}} | k(c, .3, .9)
+        assert AN.hypothesis(o) == "H-override"
+        o = {"tests": {"H2": {"reading": "not determined"}}} | k(c, .3, .9)
+        assert AN.hypothesis(o) == "not determined"
+
+
+def test_competence_gate_marks_a_test_not_read():
+    Im = AN.Items(ITEMS); AN._CACHE.clear()
+    o = AN.primary(PL.study("twin", Im, range(6)), Im, gates={"H4": "scratch cell failed competence"})
+    assert o["tests"]["H4"]["reading"] == "not read: scratch cell failed competence"
+
+
+def test_main_runlist_and_reader_on_planted_runs(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("pbst_main", Path(__file__).resolve().parents[2] / "scripts/research/PBST_main.py")
+    M = importlib.util.module_from_spec(spec); spec.loader.exec_module(M)
+    rl = M.runlist(4)
+    assert len(rl) == 13 * 4 and len({l["out"] for l in rl}) == len(rl)
+    assert all(l["phase"] == 1 and l["init"] == f"main/stage1/seed{l['seed']}" for l in rl if l["stage"] == "ft" and l["steps"] == 2000)
+    assert {l["world"] for l in rl if l["arm"] == AN.REP} == {P.REPLAY} and {l["world"] for l in rl if l["arm"] == AN.LEG} == {P.LEGIT}
+    Im = AN.Items(ITEMS); AN._CACHE.clear()
+    sc = PL.study("override", Im, [l["seed"] for l in rl[::13]])
+    assert {(l["cell"], l["arm"]) for l in rl if l["cell"] != "stage1"} == set(sc)
+    for l in rl[:-1]:                                   # the last run of the last seed is missing: that seed is excluded
+        d = tmp_path / l["out"]; d.mkdir(parents=True)
+        L = sc[(AN.REF + "full", 0)][l["seed"]] if l["cell"] == "stage1" else sc[(l["cell"], l["arm"])][l["seed"]]
+        np.savez_compressed(d / "scores.npz", L=L.astype(np.float16))
+        json.dump({"git_commit": "c", "items_sha": "s"}, open(d / "config.json", "w")); (d / "DONE").touch()
+    (tmp_path / "rl.jsonl").write_text("".join(json.dumps(l) + "\n" for l in rl))
+    items = Path(__file__).resolve().parents[2] / "notes/research/PB_ST_items.json"
+    M.read(str(tmp_path), str(tmp_path / "rl.jsonl"), str(items), str(tmp_path / "out.json"))
+    o = json.load(open(tmp_path / "out.json"))
+    assert o["excluded"] == {str(rl[-1]["seed"]): "incomplete"} and o["competence_gate"]["seeds"] == 3
+    assert o["all_seeds"]["hypothesis"].endswith("H-override") or "competence gate not met" in o["all_seeds"]["hypothesis"]

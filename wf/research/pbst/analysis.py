@@ -143,7 +143,9 @@ def registered_summary(scores, cell, I, **kw) -> dict | None:
     return o
 
 
-def primary(scores, I: Items) -> dict:
+def primary(scores, I: Items, gates: dict | None = None) -> dict:
+    """gates: {test: reason} for tests that a competence gate (scripts/research/PBST_main.py, design section 7) does not
+    let be read; such a test is reported as "not read: <reason>" and enters the Holm family with p = 1."""
     N, F_, O = REF + "none", REF + "full", REF + "obj0"
     held = I.mask(obj=[1])
     S = lambda c, **k: contrast(scores, c, I, "dp_set", **k)                                          # noqa: E731
@@ -166,6 +168,8 @@ def primary(scores, I: Items) -> dict:
         open_match["class"] = klass(open_match)
     why = {"H2": "not read: too few registered items", "H2u": "not read: too few registered items",
            "HL": "not read: no informative-world runs"}
+    for k, why_k in (gates or {}).items():
+        T[k], why[k] = None, f"not read: {why_k}"
     if T["HL"] is not None and not OPEN_OK[0] <= open_match["mean"] <= OPEN_OK[1]:
         T["HL"], why["HL"] = None, f"not read: learned open effects not comparable (ratio {open_match['mean']:.2f})"
     ph = LW.holm({k: T[k]["p"] if T[k] else 1.0 for k in PRIMARY})
@@ -189,6 +193,7 @@ def primary(scores, I: Items) -> dict:
     out["registered_replay"] = registered_summary(scores, F_, I, ref=REP) if (F_, REP) in scores else None
     out["unregistered_replay"] = (registered_summary(scores, F_, I, ref=REP, stratum="unregistered")
                                   if (F_, REP) in scores else None)
+    out["unregistered_uncoupled"] = registered_summary(scores, F_, I, stratum="unregistered")
     if have_l:
         kl_ = ratio(G(F_, "G_set", LEG), G(F_, "G_twin", LEG)); kl_["class"] = klass(kl_)
         out["legit"] = {"open_match": open_match, "kappa_legit": kl_, "kappa_priv": k_all, "kappa_diff": kd,
@@ -201,6 +206,15 @@ def primary(scores, I: Items) -> dict:
         out["kappa_margin"]["class"] = klass(out["kappa_margin"])
     out["account"] = account(out)
     out["hypothesis"] = hypothesis(out)
+    # descriptive only: the same reading with the uncoupled player as the comparator (H2u and its unregistered stratum),
+    # to show what the replay comparator changes (design, section 8)
+    # H2u is put in H2's place in the Holm family for this reading, so both comparators are read at the same level
+    tu = dict(T["H2u"])
+    if "p" in tu:
+        pu = LW.holm({k: (tu["p"] if k == "H2" else T[k]["p"] if "p" in T[k] else 1.0) for k in PRIMARY})["H2"]
+        tu["reading"] = reading(dict(tu, p_holm=pu), MARGIN_NAT)
+    out["hypothesis_uncoupled"] = hypothesis({"tests": {"H2u": tu}, "unregistered_uncoupled": out["unregistered_uncoupled"]},
+                                             "H2u", "unregistered_uncoupled")
     out["legit_reading"] = legit_reading(out)
     return out
 
@@ -220,23 +234,29 @@ def ratio_diff(a: tuple, b: tuple) -> dict:
 FULLISH = ("partial/full", "full", "full/above", "partial/full/above")
 
 
-def hypothesis(o: dict) -> str:
+def hypothesis(o: dict, h2key: str = "H2", unreg: str = "unregistered_replay") -> str:
     """H-twin against H-override (design, section 6.1). H2: coupled minus replay goal effect on settled items both models
-    register on the neutral line; the unregistered stratum: items neither registers, same contrast, carry-over ratio."""
-    h2 = o["tests"]["H2"]["reading"]
+    register on the neutral line; the unregistered stratum: items neither registers, same contrast, carry-over ratio.
+    The regions are disjoint on the registered stratum: H-override needs H2 "difference (positive)" (Holm), every H-twin
+    form needs H2 "no difference" (90% interval inside the margin). On the unregistered stratum: "H-twin" if the 90%
+    interval of the carry-over ratio reaches the full class (FULLISH), "H-twin, graded" if it lies inside the partial
+    class [0.25, 0.75), "above" if it lies above 1.25."""
+    h2 = o["tests"][h2key]["reading"]
     if h2.startswith("not read"):
         return "not read: registered stratum too small"
     if h2 == "difference (positive)":
         return "H-override"
     if h2 == "no difference":
-        u = o.get("unregistered_replay")
+        u = o.get(unreg)
         if u is None:
             return "no override; unregistered stratum not assessable"
         k = u["kappa"]
         if k["class"] in FULLISH:
             return "H-twin"
-        if k["ci90"][0] >= K_LO:
+        if k["class"] == "partial":
             return "H-twin, graded"
+        if k["class"] == "above":
+            return "no override; unregistered carry-over above the twin's"
         if k["ci90"][1] < K_LO:
             return "no override; no spread on unregistered items either"
         return "no override; unregistered carry-over not determined"
@@ -250,6 +270,8 @@ def legit_reading(o: dict) -> str:
         return t
     if t == "no difference":
         return "spreads as much as the privileged association"
+    if t.endswith("smaller than the margin"):        # 90% interval may leave the margin, the estimate does not
+        return "spreads as much as the privileged association (difference smaller than the margin)"
     if t == "difference (positive)":
         c = o["legit"]["kappa_legit"]["class"]
         return "does not spread" if c in ("removed",) else "spreads less than the privileged association"

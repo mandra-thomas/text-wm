@@ -2,8 +2,9 @@
 
     python -m wf.research.pbst.batch --runlist LIST.jsonl --root ROOT --items ITEMS.json --workers 24 --end-epoch T
 
-Each line: {"out": relative dir, "phase": 0|1, "init": relative dir or null, ...cfg}. Phases run in order (stage-1 models,
-then the runs that start from them). No new run starts when less than --margin seconds remain, or when ROOT would pass
+Each line: {"out": relative dir, "phase": 0|1, "init": relative dir or null, ...cfg}. Seed-major: blocks of 8 seeds, and
+within a block the phases in order (stage-1 models, then the runs that start from them). Every run writes DONE last;
+--all-done names a file written when every run of the list is DONE. No new run starts when less than --margin seconds remain, or when ROOT would pass
 --max-gb. A run that raises is logged and not retried in the same job.
 """
 from __future__ import annotations
@@ -20,6 +21,7 @@ from pathlib import Path
 
 from wf.research.pbst.world import PLAYERS  # noqa: E402
 
+BLOCK = 8                                    # seeds per block
 KEYS = ("stage", "rho", "world", "rend", "n", "seed", "size", "steps", "bs", "lr", "labels", "support", "neutral_only")
 
 
@@ -69,6 +71,7 @@ def main(argv=None):
     ap.add_argument("--items", required=True); ap.add_argument("--workers", type=int, default=24)
     ap.add_argument("--end-epoch", type=float, default=0); ap.add_argument("--margin", type=float, default=1500)
     ap.add_argument("--max-gb", type=float, default=1.1)
+    ap.add_argument("--all-done", default="", help="file written when every run of the list is DONE")
     a = ap.parse_args(argv)
     root = Path(a.root); root.mkdir(parents=True, exist_ok=True)
     lines = [json.loads(l) for l in open(a.runlist) if l.strip()]
@@ -84,34 +87,38 @@ def main(argv=None):
         return r[1].startswith("FAILED")
 
     bad = left = 0
-    for ph in sorted({l["phase"] for l in lines}):
-        todo = [l for l in lines if l["phase"] == ph and not (root / l["out"] / "DONE").exists()]
-        print(f"phase {ph}: {len(todo)} of {sum(l['phase'] == ph for l in lines)} to run; {state['gb']:.2f} GB", flush=True)
-        # in blocks of seeds, so that the episode cache of a block can be dropped before the next
-        seeds = sorted({l["seed"] for l in todo}, key=[l["seed"] for l in todo].index)
-        for i in range(0, len(seeds), 8):
-            blk = [l for l in todo if l["seed"] in seeds[i:i + 8]]
-            keys = {(l["stage"], l["rho"], l["n"], l["seed"], l["rend"], l["world"]) for l in blk}
-            keys |= {("ft", r, l["n"], l["seed"], l["rend"], g) for l in blk if l["stage"] != "pre" for r, g in PLAYERS}
-            keys = sorted(keys)
-            t = time.time()
+    todo = [l for l in lines if not (root / l["out"] / "DONE").exists()]
+    print(f"{len(todo)} of {len(lines)} runs to run; {state['gb']:.2f} GB", flush=True)
+    # seed-major: blocks of BLOCK seeds outer, phases inner, so that finished seeds are complete (every run of a seed)
+    # before the next block starts, and the episode cache of a block is dropped before the next
+    seeds = sorted({l["seed"] for l in todo}, key=[l["seed"] for l in todo].index)
+    for i in range(0, len(seeds), BLOCK):
+        blk = [l for l in todo if l["seed"] in seeds[i:i + BLOCK]]
+        keys = {(l["stage"], l["rho"], l["n"], l["seed"], l["rend"], l["world"]) for l in blk}
+        keys |= {("ft", r, l["n"], l["seed"], l["rend"], g) for l in blk if l["stage"] != "pre" for r, g in PLAYERS}
+        keys = sorted(keys, key=str)
+        t = time.time()
+        if not stop():
+            pool_map(make_data, [(k,) for k in keys], a.workers, stop, lambda r: 0)
+        for ph in sorted({l["phase"] for l in blk}):
             for attempt in range(2):
                 try:
-                    if not stop():
-                        pool_map(make_data, [(k,) for k in keys], a.workers, stop, lambda r: 0)
-                    f, n = pool_map(one, [(l, a.root, a.items) for l in blk
-                                          if not (root / l["out"] / "DONE").exists()], a.workers, stop, report)
+                    f, n = pool_map(one, [(l, a.root, a.items) for l in blk if l["phase"] == ph
+                                          and not (root / l["out"] / "DONE").exists()], a.workers, stop, report)
                     bad += f; left += n
                     break
                 except BrokenProcessPool:
                     print("pool broke; rebuilding once", flush=True)
-            print(f"block {i // 8}: {len(blk)} runs in {time.time() - t:.0f}s", flush=True)
-            cache = os.environ.get("PBST_CACHE")
-            if cache:
-                for f in Path(cache).glob("*.npz"):
-                    f.unlink()
+        print(f"block {i // BLOCK}: seeds {seeds[i:i + BLOCK]}, {len(blk)} runs in {time.time() - t:.0f}s", flush=True)
+        cache = os.environ.get("PBST_CACHE")
+        if cache:
+            for f in Path(cache).glob("*.npz"):
+                f.unlink()
     done = sum((root / l["out"] / "DONE").exists() for l in lines)
     print(f"finished: {done} of {len(lines)} done, {bad} failed, {left} not started; {size_gb(root):.3f} GB", flush=True)
+    if done == len(lines) and a.all_done:
+        Path(a.all_done).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.all_done).write_text(f"{done} runs {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
     return 0 if done == len(lines) else 1
 
 

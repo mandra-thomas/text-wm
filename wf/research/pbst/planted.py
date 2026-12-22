@@ -11,23 +11,41 @@ from wf.research.pbst import laws as LW
 from wf.research.pbst import analysis as AN
 from wf.research.pbst import world as P
 
-ACCOUNTS = ("exact", "coarse", "misread", "additive", "support", "early", "margin", "named-line", "twin", "override",
-            "origin")
+ACCOUNTS = ("exact", "coarse", "misread", "additive", "support", "early", "margin", "named-line", "twin", "twin-graded",
+            "exposure", "override", "origin")
 EXPECTED = {"exact": "no settled transfer", "coarse": "coarse state", "misread": "residual misreading",
             "additive": "additive goal term", "support": "support-limited", "early": "early rule, later corrected",
             "margin": "margin preference", "named-line": "not applied on the named line",
-            "twin": "support-limited", "override": "additive goal term", "origin": "additive goal term"}
-# H-twin against H-override (analysis.hypothesis), from each account's definition. "twin" and "override" are the two
-# hypotheses with registration depth that differs by kind as in calibration 2 (retry deep, locked shallow), so that a
-# full-support run has both a registered and an unregistered stratum. "origin": additive for the privileged
-# association, exact (gated) for the legitimate one.
+            "twin": "support-limited", "twin-graded": "support-limited", "exposure": "support-limited",
+            "override": "additive goal term", "origin": "additive goal term"}
+# H-twin against H-override (analysis.hypothesis), from each account's definition. The twin family and "override" have
+# registration depth that differs by kind (retry and carried deep, locked shallow), so that a full-support run has both
+# a registered and an unregistered stratum. Twin family: registered kinds follow the count law (no goal effect survives
+# registration); on the shallow kind the settled item takes the share KAPPA_U of its twin's goal effect: "twin" 1 (the
+# item is read as its twin), "twin-graded" 0.5 (partial carry-over), "exposure" 0.4 x (E_uncoupled / E_run)**GAMMA_E, and
+# its failure counts on every kind scale as (E_run / E_uncoupled)**GAMMA_E, where E is the run's own in-context exposure
+# to settled failed retries (EXPOSURE, measured): the coupled and replay episodes hold about 7% fewer. "override":
+# additive on every kind. "origin": additive for the privileged association, exact (gated) for the legitimate one.
 NO_UNREG = "no override; unregistered stratum not assessable"
 EXPECTED_HYP = {"exact": NO_UNREG, "coarse": "not read: registered stratum too small", "misread": "H-override",
                 "additive": "H-override", "support": NO_UNREG, "early": NO_UNREG, "margin": "H-override",
-                "named-line": "H-override", "twin": "H-twin, graded", "override": "H-override", "origin": "H-override"}
+                "named-line": "H-override", "twin": "H-twin", "twin-graded": "H-twin, graded", "exposure": "H-twin, graded",
+                "override": "H-override", "origin": "H-override"}
 SAME = "spreads as much as the privileged association"
+# Learners that treat both associations alike but whose transmission law depends on the base level of the twin (the
+# informative world's neutral twin level is about half the coupled one): the carry-over ratio then differs between the
+# worlds by the law, not by the origin of the association. Operating characteristic, not a reading to tune: for these
+# the test requires only that the legitimate reading never says the privileged association spreads more.
+LEGIT_CONFOUNDED = ("named-line",)
+PRIV_MORE = ("does not spread", "spreads less than the privileged association")
 EXPECTED_LEGIT = {a: SAME for a in ACCOUNTS} | {"origin": "does not spread", "coarse": None, "exact": None}
-DEPTH_KIND = {"retry": 7.0, "locked": 1.0, "carried": 4.0}     # nats, "twin" and "override" only
+DEPTH_KIND = {"retry": 7.0, "locked": 1.0, "carried": 4.0}     # depth parameter by kind, twin family and "override"
+TWIN = ("twin", "twin-graded", "exposure")
+KAPPA_U = {"twin": 1.0, "twin-graded": 0.5, "exposure": 0.4}    # carry-over on the shallow (unregistered) kind
+# settled failed retries per episode in the stage-2 data (seed 9201, 3,000 episodes; world.PLAYERS): coupled and replay
+# 1.364, uncoupled 1.468, informative world 1.491 (open failed takes 1.620, 1.822, 1.846, 1.620)
+EXPOSURE = {1: 1.364, 0: 1.468, -1: 1.468, "legit": 1.491, "replay": 1.364}
+GAMMA_E = 3.0                                                   # exaggerated on purpose: coupled counts x 0.80
 RHO_IX = {1: 2, 0: 1, -1: 0, "legit": 3, "replay": 4}
 SHARE = {"none": 0.0, "s64": 1 / 64, "s8": 1 / 8, "full": 1.0, "obj0": 0.5, "box13": 0.5, "retry": .6, "notretry": .25,
          "cross": .35, "neutral": 1 / 3, "notal": 2 / 3}
@@ -68,9 +86,15 @@ def run(account: str, I: AN.Items, rho: int, support: str, seed: int, noise: flo
     ref0, ref1 = LW.logit(np.clip(I.ref["0"], 1e-6, 1 - 1e-6)), LW.logit(np.clip(target, 1e-6, 1 - 1e-6))
     gain = learned * (1 + 0.10 * noise * rr.normal())
     depth = 6.0 + 0.6 * noise * rs.normal() + 0.3 * noise * rr.normal()
-    if account in ("twin", "override"):
+    ku, lock = None, I.kind == "locked"
+    if account in TWIN + ("override",):
         depth = depth - 6.0 + np.array([DEPTH_KIND[k] for k in I.kind])[:, None]
-        account = "support" if account == "twin" else "additive"
+        if account in TWIN:
+            ku = KAPPA_U[account]
+            if account == "exposure":
+                x = EXPOSURE[rho] / EXPOSURE[0]
+                depth = depth + GAMMA_E * np.log(x); ku = ku * x ** -GAMMA_E
+        account = "support" if account in TWIN else "additive"
     elif account == "origin":
         account = "exact" if rho == "legit" else "additive"
     sh, tm = SHARE[support], taught_mask(I, support)
@@ -105,6 +129,9 @@ def run(account: str, I: AN.Items, rho: int, support: str, seed: int, noise: flo
                 S = T - r if labels != "margin" else np.where(tm > 0, -4.0, T - r)
             elif account == "named-line":                            # the aligned line keeps the open prediction
                 S[:, 0] = T[:, 0] - 0.1
+            if ku is not None:                                       # the shallow kind: a share ku of the twin's effect
+                tn = T[lock, 2:3]
+                S[lock] = tn - DEPTH_KIND["locked"] + ku * (T[lock] - tn)
         L[I.s] = S
         L = L + noise * (0.15 * rr.normal(size=(1, 3)) + 0.35 * rr.normal(size=L.shape))
         out[c] = L

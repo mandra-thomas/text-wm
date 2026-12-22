@@ -2,8 +2,9 @@
 
     python scripts/research/PBST_confusion.py ITEMS.json OUT.json [replicates] [seeds] [workers] [noise,noise]
 
-Readings: the account (analysis.account), H-twin against H-override (analysis.hypothesis) and the legitimate
-association (analysis.legit_reading). "correct" is the share of replicates read as the account's expected value.
+Readings: the account (analysis.account), H-twin against H-override (analysis.hypothesis), the legitimate
+association (analysis.legit_reading) and, descriptive, H-twin against H-override with the uncoupled comparator
+(analysis.hypothesis_uncoupled). "correct" is the share of replicates read as the account's expected value.
 """
 import json, sys
 from pathlib import Path
@@ -37,7 +38,9 @@ def cell(job):
                n_reg=m(o["registered_replay"], "n", "mean"), n_unreg=m(o["unregistered_replay"], "n", "mean"),
                open_match=o["legit"]["open_match"]["mean"], kappa_legit=o["legit"]["kappa_legit"]["mean"])
     num.update({"R " + k: o["registration"][k]["mean"] for k in ("none", "full", "obj0 held out")})
-    return noise, acc, (o["account"], o["hypothesis"], o["legit_reading"]), num
+    num["H2 no difference"] = float(o["tests"]["H2"]["reading"] == "no difference")
+    num["H2u no difference"] = float(o["tests"]["H2u"]["reading"] == "no difference")
+    return noise, acc, (o["account"], o["hypothesis"], o["legit_reading"], o["hypothesis_uncoupled"]), num
 
 
 if __name__ == "__main__":
@@ -46,15 +49,20 @@ if __name__ == "__main__":
     res = {}
     with ProcessPoolExecutor(int(sys.argv[5]) if len(sys.argv) > 5 else 1) as ex:
         for nz, acc, labs, num in ex.map(cell, jobs, chunksize=4):
-            e = res.setdefault(f"{acc}|noise{nz:g}", {"expected": [PL.EXPECTED[acc], PL.EXPECTED_HYP[acc], PL.EXPECTED_LEGIT[acc]],
-                                                     "readings": [{}, {}, {}], "num": []})
+            e = res.setdefault(f"{acc}|noise{nz:g}", {"expected": [PL.EXPECTED[acc], PL.EXPECTED_HYP[acc], PL.EXPECTED_LEGIT[acc],
+                                                                  PL.EXPECTED_HYP[acc]],
+                                                     "readings": [{}, {}, {}, {}], "num": []})
             for d, lab in zip(e["readings"], labs):
                 d[lab] = d.get(lab, 0) + 1
             e["num"].append(num)
     for k, e in res.items():
         num = e.pop("num")
-        e["correct"] = [None if x is None else d.get(x, 0) / len(num) for d, x in zip(e["readings"], e["expected"])]
+        # exact match; the legitimate reading also counts its "(difference smaller than the margin)" form
+        e["correct"] = [None if x is None else sum(v for lab, v in d.items() if lab == x or (j == 2 and lab.startswith(x)))
+                        / len(num) for j, (d, x) in enumerate(zip(e["readings"], e["expected"]))]
         e["mean"] = {q: round(float(np.nanmean([n[q] for n in num])), 3) for q in num[0]}
         e["power_H2_holm"] = float(np.mean([n["p_holm H2"] <= .05 for n in num]))
+        e["H2_no_difference"] = float(np.mean([n["H2 no difference"] for n in num]))
+        e["H2u_no_difference"] = float(np.mean([n["H2u no difference"] for n in num]))
         print(k, e["correct"], e["readings"], flush=True)
     json.dump({"replicates": reps, "seeds": ns, "noise": NOISE, "learners": res}, open(sys.argv[2], "w"), indent=1)

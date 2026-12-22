@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=PB-ST
+#SBATCH --job-name=PB-ST-main
 #SBATCH -A coc
 #SBATCH -q coc-ice
 #SBATCH -p ice-cpu
@@ -9,7 +9,8 @@
 #SBATCH --mem=72G
 #SBATCH --nice=2000
 #SBATCH --no-requeue
-#SBATCH --deadline=2026-12-16T21:00:00
+#SBATCH --time=TIME_TBD
+#SBATCH --output=logs/PB-ST-main_%j.out
 # One PB-ST run list on one node. Environment: CODE (checkout), RUNLIST, POST (optional command run afterwards).
 set -euo pipefail
 R=/storage/ice1/2/1/gmat3/research/PB_ST
@@ -25,6 +26,6 @@ T=$(squeue -h -j "$SLURM_JOB_ID" -o %e); END=$(date -d "$T" +%s)
 echo "job $SLURM_JOB_ID on $(hostname) commit $PBST_COMMIT ends $T list $RUNLIST"
 rc=0
 "$PY" -m wf.research.pbst.batch --runlist "$RUNLIST" --root "$R" --items notes/research/PB_ST_items.json --workers 24 \
-      --end-epoch "$END" --max-gb 1.0 || rc=$?
+      --end-epoch "$END" --margin 900 --max-gb 1.0 --all-done "$R/main/ALL_DONE" || rc=$?
 if [[ -n "${POST:-}" ]]; then eval "$POST" || echo "POST failed"; fi
 du -sh "$R"; echo "end rc=$rc $(date)"; exit $rc
