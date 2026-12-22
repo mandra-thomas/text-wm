@@ -298,3 +298,118 @@ job count allows.
 4. M4: word DROP and H-backbone as "at D3", with the stated assumption.
 5. Minor: wording of 6a's scope, threshold justification, commit guards, table notes, the reason for GO in the old
    format, CPU time on the GPU node.
+
+## Confirming review (2026-12-22)
+
+**Object.** `git diff 89e2f83 fe8460e` on `research/PB-OB2` (commits 692cc84, a1853a6 and fe8460e; the coordinator
+extended the range from a1853a6 to fe8460e during this review) and the response file
+`notes/research/review_PB_OB2_smoke3_2026-12-22_response.md`. Line numbers below are those at fe8460e: design note
+`notes/research/PB_OB2_smoke3_design.md` (D), `wf/research/ob2/smoke3.py` (S), `tests/research/test_ob2_smoke3.py`
+(T), `pace/research/PB_OB2_smoke3.sbatch` (B). The response's own S line numbers refer to 692cc84 and are about four
+lines lower than fe8460e's; it says so.
+
+**What I ran.** The light tests once at fe8460e: 13 passed (local CPU, 3 s). One timing probe of
+`gate_from_scores` with the full 1,000-resample bootstrap and the breakdowns, on synthetic data of the job's size
+(600 practice items, 200 swapped items, 400 pairs, stated format): 22 s a checkpoint on a laptop CPU. I read the
+pass rule and the training loop for paths from a crash, a missing file or a non-competent run to GO; I found none
+(details under the verdict).
+
+### Per finding
+
+- **B1 (6b measured source preference, not competence): fixed.** Pairs are matched on the number of never-shown
+  cells (S 172 to 183, D 139 to 148); the pool is 150,000 episodes (S 75, D 61); 6b is computed but never enters
+  `pass_each` (S 239 to 246, D 171 to 187); the reconciler is a must-pass learner and the count learner a must-fail one
+  (S 446 to 451, D 113 to 120); check 6 is the same 6a plus 6c in both formats (S 247 to 250); the inherited gate is
+  changed (D 365 to 370). R at or above 0.75 only words the stated-only reading (S 715 to 721, D 288 to 291). No new
+  problem: the expected 475 pairs (400 scored, roughly 215 one-step and 185 two-step) put both step counts above the
+  50 needed for 6c's matched branch, and if the job's pool falls short, `check` stops (S 591 to 592).
+- **M1 (zero-step logs never position-checked): fixed at rung 1; partly at rung 2, as the design now states.** Check
+  6c (S 227 to 238, D 159 to 169), the practice-strata guard (S 593 to 595), the zero-step positional learner on the
+  must-fail list (S 436 to 439, 450), the pre-specified breakdowns with bootstrap intervals over logs and over pairs
+  (S 289 to 332, D 194 to 201) and the narrowed specificity claim (D 150 to 157) are all in. At rung 2's data size the
+  table version of that learner reaches +1.33 nats on zero-step logs against 1.5, and the rung-2 tables do not gate
+  (S 624 to 627). The design records this as a limit of a rung-2 GO (D 296 to 299, D 383). Accepting it is defensible
+  because the review itself called geometric reasoning on zero-step logs legitimate. The remaining weakness is that
+  the limit is not written into the GO text by the code (new issue N1).
+- **M2 (a not-assessable format chose the format or DROPped): fixed.** Three-status `format_status` (S 674 to 681),
+  `rung_decision` accepts a decision only if both completions of an undetermined format agree (S 684 to 692), and
+  the review's three cases (T 216 to 225) and all 2,401 status combinations at each rung against an independent
+  oracle (T 193 to 213) are tested. I re-derived the four mixed cases by hand; all agree with the oracle.
+- **M3 ("crashed twice" unreachable): fixed.** `crash_count` counts set-aside folders plus an unfinished one
+  (S 814 to 817), used in both `collect_runs` (S 883 to 884) and `cmd_train` (S 915 to 916); a test walks real
+  folders from one crash to two (T 247 to 268); the job runs `summary` after a failed `train` (B 41 to 44); the
+  by-hand summary after a killed job is stated (D 311 to 316).
+- **M4 (DROP at a recipe the study does not use): fixed.** Two-rung ladder: D3, then `config.RECIPES["R2"]` exactly
+  (lr 1e-3, rank 32, batch 64, micro-batch 32, stage 1 of 20,000 and stage 2 of 40,000, one pass each) (S 65 to 72,
+  D 72 to 93). Rung 2 is trained only if rung 1 decides "next" (S 906 to 910). DROP is issued only after both rungs and
+  is worded "at these two recipes (D3 and the study's R2); ... R1 and R3 were not tested" (S 726 to 728, D 293 to
+  295). The coordinator's three checks on fe8460e:
+  - *No goal line.* Both stages draw from the seed's 60,000 neutral episodes (built with neutral share 1.0, S 489 to
+    498, 513), through `train_text`, which raises on any line (S 158 to 162); `render` raises on any goal
+    (S 144 to 145). Rung 2 adds no new text path. Confirmed.
+  - *Between the stages.* Stage 2 continues on the same adapter in memory with a fresh AdamW, its own warm-up and
+    cosine, and order seed [seed, 2] (S 853 to 858; `fit_epochs` builds its optimiser per call, S 739 to 745), which
+    is what `train.py` does (its lines 205 and 221). There is no resume *between* stages and none is needed: a run
+    cut anywhere has no DONE, counts as a crash, and is set aside and redone whole from `init_lora` (S 826 to 831,
+    850), so no partly trained adapter is ever reused. The stage-1 gate is descriptive; the rule reads stage 2's
+    "1.0" (S 852, 865). Confirmed.
+  - *Time.* The upper bound is 187 min (D 337 to 342). The bootstrap and breakdowns are not in that table: at 22 s
+    a stated checkpoint (old is faster) over at most 28 checkpoints they add at most about 10 minutes, so about
+    197 min against `--time=04:05:00` (245 min, B 13), a margin of about 1.24. The loop's guard uses whole-run wall
+    time including scoring (S 917 to 922), so it accounts for this. It fits.
+- **m1: fixed** (D 150 to 157, S 177 to 183). **m2: fixed** (D 189 to 192, D 184 to 187). **m3: fixed**
+  (S 447 to 451, D 116 to 118). **m4: fixed** (S 94 to 100, 880, 928 to 930; T 271 to 277). **m5: fixed**
+  (S 84, 246; D 240 to 243). **m6: fixed** (D 280 to 286, S 650 to 652). **m7: fixed** (D 353 to 356).
+
+### Owner requirements
+
+- *Thresholds fixed before the run:* yes. 1.5 nats for checks 4, 6a and 6c, the descriptive 0.75, the stratum minima,
+  the bootstrap count and seed are constants (S 75 to 88, D 136 to 137). They become frozen with the tag.
+- *Continuous scores with bootstrap intervals over logs:* yes. Practice statistics resample logs, matched ones pairs
+  (S 258 to 286, 791 to 807; D 194 to 201).
+- *Threshold sensitivity reported, never used to choose:* yes. It is computed at 1.25 and 1.75 nats and at R cuts
+  0.65 and 0.85 (S 85 to 86, 800 to 803, 933 to 940; D 301 to 303). `cmd_train` decides on rung 2 with the default
+  thresholds only (S 908). Tested (T 233 to 238).
+- *Line swap descriptive only:* yes (S 239 to 246, D 171 to 187).
+- *Per-category breakdowns pre-specified:* yes, seven factors (S 289 to 332, D 194 to 201). They are written to each
+  run's `meta.json`, not to `summary.json` (N1).
+- *Old format preferred when both pass, with a reason:* yes (S 650 to 652, D 280 to 286).
+- *Two-rung ladder, DROP only after both:* yes (see M4).
+
+### New issues, ranked (none blocking)
+
+1. **N1 (minor). The pre-specified limits of a GO are not produced by the code.** D 201 says a GO with any breakdown
+   gap below 1.5 nats outside the gated step strata is reported as a limit, and D 296 to 299 says a rung-2 GO carries
+   the zero-step limit. `apply_rule` adds neither, and `cmd_summary` (S 941 to 942) copies `ci95` and the step strata
+   but not the breakdowns. Someone has to read them by hand from `meta.json`, and they can be missed. Fix (a few
+   lines): in `cmd_summary`, list every breakdown cell of the four end-of-training records with a gap below 1.5
+   nats, and append "weaker on zero-step logs (design section 7)" to a rung-2 GO.
+2. **N2 (minor, wording). D 72 to 75 says "common to both rungs: ... cosine to zero over all steps; ... micro-batches
+   of 16"**, which D 83 to 89 and S 67 contradict for rung 2 (per-stage schedule, micro-batch 32). Move those two
+   items into the rung-1 description.
+3. **N3 (minor). The practice-set reproduction check depends on the sbatch.** Without `--dev-sha`, `cmd_data` records
+   `practice_reproduced: null` and continues (S 523 to 530), and `cmd_check` does not require `true`. The sbatch
+   always passes it (B 30 to 31), so the planned path is safe. One line in `validity` would make a hand-run safe too.
+4. **N4 (note). D 333 to 342 leaves the bootstrap out of the time table.** The total is about 10 minutes and inside
+   the margin (see M4). Add a line.
+5. **N5 (note). Memory at micro-batch 32 is not measured.** The estimate is about 5,800 tokens a micro-batch against
+   OB's 6,300, with no full-vocabulary logits, so it should fit on an H100. If it does not fit, the result is two
+   crashes, so rung 2 is not assessable and gives no GO and no DROP. The logged-deviation route of D 357 to 361 is the
+   remedy. Rung 1's `peak_gb` will show the headroom.
+
+### Paths to GO, and contrast-blindness, re-checked
+
+A missing or invalid `check.json` gives "not assessable" (S 698 to 699). A finished run of another commit, or a
+`check.json` of another commit, is refused (S 880 to 886, 928 to 930). A DONE without `meta.json` raises, so there is
+no reading. Missing or once-crashed runs give "incomplete" at their rung (S 704 to 706). Twice-crashed or straddling
+runs make their format undetermined, which decides nothing unless both completions agree (S 684 to 692). DROP needs
+eight assessed runs that are not competent. Competence needs all six checks: a missing matched gap fails 6a, and a
+stratum with too few items fails 6c (S 226, 234 to 236). No goal line is rendered, trained or scored: `render` raises
+on a goal, `train_text` raises on a line, items are scored through `item_prompt` with the neutral line only, and
+`D.ROLES`, the eval set and arms other than S are never touched. I found no path to GO from a crash, a missing file or a
+non-competent run, and no way to train or score a goal contrast.
+
+### Verdict
+
+**Ready to tag and submit.** No blocker remains. N1 and N2 are cheap, and I recommend fixing them before the tag,
+because a tag freezes the reading text. Leaving them only means reading the GO's limits by hand from `meta.json`.
