@@ -443,9 +443,11 @@ def test_params(monkeypatch, tmp_path):
 
 HOME_PREFIX = "/" + "Users" + "/"
 PUBLIC_FILES = [ROOT / "wf/research/lsqb" / n for n in ("__init__.py", "build.py", "trigger.py", "params.py",
-                                                         "INTERFACE.md")] + [Path(__file__)]
+                                                         "INTERFACE.md")] + [Path(__file__)] + \
+    sorted((ROOT / "pace").glob("EXP1b_*"))
 _BANNED = [re.escape(HOME_PREFIX), r"\bACL\b", r"\bEMNLP\b", r"\bNeurIPS\b", r"\bFindings\b", r"\bsubmission\b", r"\bMain\b",
-           r"\bvenue\b", r"Claude", r"Anthropic", r"Co-Authored", r"GPU-h ceiling", r"\bx1\.3\b"]
+           r"\bvenue\b", r"Claude", r"Anthropic", r"Co-Authored", r"GPU-h ceiling", r"\bx1\.3\b",
+           r"private budget"]
 
 
 def test_public_text_scan():

@@ -155,6 +155,9 @@ def _projection(mu: float, sig: float, s_new: float, s_ref: float, n_new: float,
     return float(f)
 
 
+POWER_ESTIMANDS = {"S1": "Q1", "S2": "Q2", "S3": "Q3", "S5": "Q5"}
+
+
 def power_record(recs: list[dict], pols: dict[str, bool], model: str) -> dict:
     """EXP1 section 6.6 with "reply" read as each new readout (ST0, STP, YNP), on yes/no content scores; YN0 practice
     is the reference. f_Q = d_min sigma_Q (s^new / s^YN0) / (|mu_Q| (D^new / D^YN0)) with EXP1's stored LS yes/no mean
@@ -174,16 +177,23 @@ def power_record(recs: list[dict], pols: dict[str, bool], model: str) -> dict:
         if stored is None:
             out["_all"] = {"f": None, "low_power": None, "projection": "undefined (no stored LS values)"}
         else:
-            for q, (mu, sig) in stored.items():
+            for sname, q in POWER_ESTIMANDS.items():     # EXP1b's S1, S2, S3, S5 = EXP1's Q1, Q2, Q3, Q5 (no Q6)
+                if q not in stored:
+                    out[sname] = {"Q": q, "f": None, "low_power": None, "projection": "undefined (no stored value)"}
+                    continue
+                mu, sig = stored[q]
                 nq = A.NORMALIZER[q]
                 f = _projection(mu, sig, new["s"], ref["s"], new["D"], ref["D"], A.D_MIN)
                 fn = _projection(mu, sig, new["s"], ref["s"], new[nq], ref[nq], A.D_MIN)
-                ent = {"f": f if math.isfinite(f) else None, "f_with_N": fn if math.isfinite(fn) else None, "N_name": nq}
-                if not math.isfinite(f) or f < 0:
-                    ent.update(low_power=None, projection="undefined" if not math.isfinite(f) else "negative")
-                else:
-                    ent["low_power"] = bool(f > A.LOW_POWER)
-                out[q] = ent
+                ent = {"Q": q, "f": f if math.isfinite(f) else None, "f_with_N": fn if math.isfinite(fn) else None,
+                       "N_name": nq}
+                for key, v, lp, pj in (("f", f, "low_power", "projection"),
+                                       ("f_with_N", fn, "low_power_with_N", "projection_with_N")):
+                    if not math.isfinite(v) or v < 0:
+                        ent.update({lp: None, pj: "undefined" if not math.isfinite(v) else "negative"})
+                    else:
+                        ent[lp] = bool(v > A.LOW_POWER)
+                out[sname] = ent
         rec["readouts"][r] = out
     return rec
 

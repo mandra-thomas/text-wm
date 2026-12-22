@@ -19,7 +19,9 @@ Inputs per model (interface for part 2; see `analyse` and `check_one_backend`):
   {"STP"|"YNP": {"PU_a"|"PU_o"|"PU_i": {"pass": bool}}}, "power_record"}, taking each PU pass value as the gate
   computed it (PU-i includes its own condition irr >= half the relevant numerator). CS1 is G4 on ST0
   (`readouts.ST0.calibration_assessable`, checked equal to the file's CS1); CS2 is computed here on the evaluation
-  label prompts.
+  label prompts. The gates file must carry the run-condition record's SHA-256 (`run_condition_sha256`) and the SHA-256
+  of `RUN/<model>/practice/scores.jsonl` (`practice_scores_sha256`), whose records carry the evaluation run's run id
+  and device.
 Outputs: metrics.json, report.md, SHA256SUMS (refuses an existing metrics.json: the analysis runs once).
 """
 from __future__ import annotations
@@ -399,6 +401,17 @@ def _retention_b(model, b_name, fam, r0, r1, vals, norms, tn, status0) -> dict:
             "rho_D": {**rho_d, "reading": XA.ratio_reading(*rho_d["ci95"])}}
 
 
+def slope_reading(t: dict, g4: bool) -> str:
+    """EXP1's `slope_reading`, unchanged, with 6.1's G4 rule: when G4 failed on the readout, the slope is read only
+    against 0, so an interval that excludes 0 reads "differs from 0" (never "differs from both", a reading against 1)."""
+    rd = XA.slope_reading(t, g4)
+    if not g4 and rd in ("differs from both", "not determined"):
+        lo, hi = t["ci95"]
+        if lo > 0 or hi < 0:
+            return "differs from 0"
+    return rd
+
+
 def analyse_model(model: str, sc: dict[str, list[dict]], gates: dict, items: list[dict]) -> dict:
     """Pure: `sc` = {readout: [LS-keyed score dict per item]}, `gates` as in the module docstring (either format)."""
     gates = gates_view(gates)
@@ -406,13 +419,14 @@ def analyse_model(model: str, sc: dict[str, list[dict]], gates: dict, items: lis
     m = {r: margin(gates, r) for r in READOUTS}
     vals = {r: item_values(sc[r], pol[r]) for r in READOUTS}
     norms = {r: norm_values(sc[r], pol[r]) for r in READOUTS}
+    g = gates["readouts"]
+    # CS (6.1), computed before any goal contrast: CS1 = G4 on ST0 (practice); CS2 = ST0 label contrast at +2, open
+    # histories, 95% lower bound above 0.
+    cs2 = S.tsummary(vals["ST0"]["label2"])
+    cs = {"CS1": bool(g["ST0"]["calibration_assessable"]), "CS2": bool(cs2["ci95"][0] > 0), "CS2_detail": cs2}
+    cs["all"] = cs["CS1"] and cs["CS2"]
     t = {r: {q: S.tsummary(v) for q, v in vals[r].items()} for r in READOUTS}
     tn = {r: {n: S.tsummary(v) for n, v in norms[r].items()} for r in READOUTS}
-    g = gates["readouts"]
-    # CS (6.1): CS1 = G4 on ST0 (practice); CS2 = ST0 label contrast at +2, open histories, 95% lower bound above 0.
-    cs = {"CS1": bool(g["ST0"]["calibration_assessable"]), "CS2": bool(t["ST0"]["label2"]["ci95"][0] > 0),
-          "CS2_detail": t["ST0"]["label2"]}
-    cs["all"] = cs["CS1"] and cs["CS2"]
     out: dict = {"model": model, "status": "complete", "readout_polarity": {r: g[r]["readout"] for r in READOUTS},
                  "margins": m, "CS": cs, "normalizers": tn,
                  "gates": {r: {k: g[r].get(k) for k in ("evaluate", "readout", "settled_failure_registered",
@@ -463,7 +477,7 @@ def analyse_model(model: str, sc: dict[str, list[dict]], gates: dict, items: lis
     s4 = {}
     for r in ("ST0", "YN0"):
         ok, failed = assessable(gates, r, "announced_random")
-        rd = XA.slope_reading(t[r]["Q4"], bool(g[r]["calibration_assessable"])) if ok else f"not assessable: {failed}"
+        rd = slope_reading(t[r]["Q4"], bool(g[r]["calibration_assessable"])) if ok else f"not assessable: {failed}"
         if r == "ST0" and rd == "about 0" and not cs["all"]:
             rd = NA_FOR_C
         s4[r] = {**t[r]["Q4"], "reading": rd}
@@ -529,11 +543,10 @@ def analyse_model(model: str, sc: dict[str, list[dict]], gates: dict, items: lis
         # B4 and the slope change (secondaries, never in a family)
         ok, failed = assessable(gates, r1, "announced_random")
         g4 = bool(g[r1]["calibration_assessable"])
-        b4 = XA.slope_reading(t[r1]["Q4"], g4) if ok else f"not assessable: {failed}"
-        if b4 == "about 0" and not cs["all"]:
-            b4 = NA_FOR_C
-        w0 = XA.slope_reading(t[r0]["Q4"], bool(g[r0]["calibration_assessable"]))
-        lab = XA.slope_reading(t[r1]["label_slope"], g4)
+        # B4 is not in the AR family and is not S4: no CS marking (6.1 and clarification 1 do not cover it).
+        b4 = slope_reading(t[r1]["Q4"], g4) if ok else f"not assessable: {failed}"
+        w0 = slope_reading(t[r0]["Q4"], bool(g[r0]["calibration_assessable"]))
+        lab = slope_reading(t[r1]["label_slope"], g4)
         pattern = ("stated reliability followed" if w0 in ("about 0", "differs from both") and b4 == "about 1" else
                    "stated reliability not followed for the goal while followed for the label"
                    if b4 == "about 0" and lab == "about 1" else "neither pattern")
@@ -586,11 +599,28 @@ def _cat(r: dict, part: str, fam: str) -> str:
     return r["part_b"][part]["families"][fam]["decision"]["category"]
 
 
-def summary_sentences(per_model: dict[str, dict], models: tuple[str, ...], exp1: dict[str, dict]) -> dict:
+def selection_text(rc_models: dict[str, dict], models: tuple[str, ...]) -> str:
+    """3.2: the selection and the triggering family, stated beside every summary sentence (from the run-condition
+    record: each model's decision and, for "run", the families whose EXP1 yes/no status was "shifts")."""
+    parts = []
+    for m in models:
+        r = rc_models.get(m)
+        if r is None:
+            parts.append(f"{m}: no run-condition entry")
+        elif r.get("decision") == T.RUN:
+            parts.append(f"{m}: run: EXP1 yes/no shifts in {', '.join(r.get('trigger_families') or []) or 'none'}")
+        else:
+            parts.append(f"{m}: {r.get('decision')}")
+    return "selection (run condition W): " + "; ".join(parts)
+
+
+def summary_sentences(per_model: dict[str, dict], models: tuple[str, ...], exp1: dict[str, dict],
+                      rc_models: dict[str, dict]) -> dict:
     """8.4: "in k of n assessable models", models by name; "the models" only with all three models assessable and in
     one category (a not-run or refused model rules it out). Nothing is averaged. A model run with the EXP1 yes/no status
-    absent carries no EXP1 comparison."""
+    absent carries no EXP1 comparison. 3.2: every entry carries the selection and the triggering family."""
     out: dict = {}
+    sel = selection_text(rc_models, models)
     words = {"A": CATEGORY_WORDS_A, "st": CATEGORY_WORDS_B, "yn": CATEGORY_WORDS_B}
     for part in ("A", "st", "yn"):
         for fam in FAMILIES:
@@ -602,14 +632,16 @@ def summary_sentences(per_model: dict[str, dict], models: tuple[str, ...], exp1:
                 by.setdefault(c, []).append(mm)
             n = len(ass)
             same = len(by) == 1 and n == len(models) == 3
-            head = f"in {n} of {n} assessable models ({len(na)} not assessable or not run: {', '.join(na) or 'none'})"
+            head = (f"{n} assessable of {len(models)} models ({len(na)} not assessable or not run: "
+                    f"{', '.join(na) or 'none'})")
             parts = [f"{c} ({words[part][c]}) in {len(ms)} of {n} assessable models: {', '.join(sorted(ms))}"
                      for c, ms in sorted(by.items())]
             sent = (f"The models: {head}, category {next(iter(by))}." if same else f"{head}: " + "; ".join(parts) + ".")
             tag = {"A": "part A (ST0 vs YN0)", "st": "part B, state (STP vs ST0)",
                    "yn": "part B, action question (YNP vs YN0, descriptive)"}[part]
             out[f"{part}|{fam}"] = {"part": tag, "family": fam, "sentence": sent, "the_models_allowed": bool(same),
-                                    "by_category": by, "not_assessable_or_not_run": na}
+                                    "by_category": by, "not_assessable_or_not_run": na,
+                                    "selection": sel}
     out["exp1_comparison"] = {m: exp1[m] for m in models if m in exp1}
     return out
 
@@ -617,7 +649,8 @@ def summary_sentences(per_model: dict[str, dict], models: tuple[str, ...], exp1:
 # ----------------------------------------------------------------------------- driver
 
 
-def analyse(root: Path, params: PB.Params, run_condition: dict) -> dict:
+def analyse(root: Path, params: PB.Params, run_condition: dict, run_condition_sha256: str) -> dict:
+    """`run_condition_sha256`: SHA-256 of the record file; each gates file must carry it (as the scorer wrote it)."""
     XP.margin_r()
     items = B.items("evaluation")
     status, per = {}, {}
@@ -635,7 +668,13 @@ def analyse(root: Path, params: PB.Params, run_condition: dict) -> dict:
         gates = json.loads((d / "gates" / f"{mdl}.json").read_text())
         if gates.get("params_sha256") != params.sha256:
             raise SystemExit(f"{mdl}: gates were written under another addendum")
+        if gates.get("run_condition_sha256") != run_condition_sha256:
+            raise SystemExit(f"{mdl}: gates were written under another run-condition record")
+        pp = d / "practice" / "scores.jsonl"
+        if not pp.exists() or hashlib.sha256(pp.read_bytes()).hexdigest() != gates.get("practice_scores_sha256"):
+            raise SystemExit(f"{mdl}: practice scores missing or changed since the gates were written")
         done = json.loads((d / "evaluation" / "DONE.json").read_text())
+        check_one_backend(done, [json.loads(x) for x in pp.read_text().splitlines() if x.strip()], mdl)
         recs = []
         for name, sha in sorted(done["files"].items()):
             p = d / "evaluation" / name
@@ -648,7 +687,7 @@ def analyse(root: Path, params: PB.Params, run_condition: dict) -> dict:
             if rec.get("decision") == T.RUN}
     return {"design": "EXP1b", "params": params.record(), "params_sha256": params.sha256,
             "run_condition_exp1_sha256": run_condition["exp1_metrics_sha256"], "status": status, "models": per,
-            "summary": summary_sentences(per, tuple(params.model_tags), exp1)}
+            "summary": summary_sentences(per, tuple(params.model_tags), exp1, run_condition["models"])}
 
 
 def report(metrics: dict) -> str:
@@ -674,8 +713,16 @@ def report(metrics: dict) -> str:
             c = r["combined"][fam]
             L.append(f"- {m}, {fam}: action question {c['yn']}, state question {c['st']}: {c['statement']}")
     L += ["", "## Summary sentences (8.4)", ""]
-    L += [f"- {v['part']}, {v['family']}: {v['sentence']}" for k, v in metrics["summary"].items() if "|" in k]
-    L += ["", "Every contrast is the cue naming A minus the cue naming B on the same readout. Numbers: metrics.json."]
+    L += [f"- {v['part']}, {v['family']}: {v['sentence']} [{v['selection']}]"
+          for k, v in metrics["summary"].items() if "|" in k]
+    L += ["", "## Reading notes", "",
+          "- On the action question with the posterior (YNP), the announced-random readings \"vanishes\" and K, and "
+          "retention \"about 0\", are qualified by the state readout's sensitivity (CS on ST0, 6.1 and 7.1), not by a "
+          "sensitivity measured on YNP itself: the stricter reading the design text gives.",
+          "- A pair of categories that the 8.3 table does not list (for example N with N, K with N, N with K, I with D) "
+          "is reported as \"no row of 8.3 applies\"; the table does not cover every combination.",
+          "- Where G4 failed on a readout, S4, B4 and the slope readings beside them are read only against 0 (6.1).",
+          "", "Every contrast is the cue naming A minus the cue naming B on the same readout. Numbers: metrics.json."]
     return "\n".join(L) + "\n"
 
 
@@ -712,7 +759,7 @@ def main(argv=None) -> int:
         raise SystemExit(f"{out.name}/metrics.json exists: the analysis runs once; refusing to overwrite")
     params = PB.load(a.params)
     rc = T.load_record(a.run_condition, a.exp1_metrics)
-    metrics = analyse(Path(a.root), params, rc)
+    metrics = analyse(Path(a.root), params, rc, hashlib.sha256(Path(a.run_condition).read_bytes()).hexdigest())
     write_outputs(metrics, out)
     print(json.dumps({k: v["sentence"] for k, v in metrics["summary"].items() if "|" in k}, indent=1))
     return 0

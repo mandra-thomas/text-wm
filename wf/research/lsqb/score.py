@@ -194,7 +194,13 @@ def stage_smoke(backend: Any, model: str, out: Path, run_id: str | None = None) 
     d = out / "smoke"
     d.mkdir(parents=True, exist_ok=True)
     if (d / "smoke.json").exists():
-        return json.loads((d / "smoke.json").read_text())
+        sm = json.loads((d / "smoke.json").read_text())
+        for name, sha in sm.get("files", {}).items():
+            if LSS.file_sha(d / name) != sha:
+                raise SystemExit(f"smoke/{name} changed after smoke.json was written")
+        if not sm.get("files"):
+            raise SystemExit("smoke.json records no file SHA-256")
+        return sm
     tg = backend.token_gate(token_prompts())
     write_atomic(d / "tokenization.json", tg)
     if not tg["ok"]:
@@ -242,12 +248,18 @@ def stage_practice(backend: Any, model: str, out: Path, params: PR.Params, rc_sh
                           "gates_sha256": LSS.file_sha(out / "gates" / f"{model}.json")})
 
 
-def stage_evaluation(backend: Any, model: str, out: Path, params: PR.Params, run_id: str | None = None) -> dict:
+def stage_evaluation(backend: Any, model: str, out: Path, params: PR.Params, rc_sha: str,
+                     run_id: str | None = None) -> dict:
     gp = out / "gates" / f"{model}.json"
     if not gp.exists() or check_done(out / "practice") is None:
         raise SystemExit("no gates file and practice DONE.json; evaluation is never scored before the gates exist")
-    if json.loads(gp.read_text())["params_sha256"] != params.sha256:
+    gj = json.loads(gp.read_text())
+    if gj["params_sha256"] != params.sha256:
         raise SystemExit("the addendum changed since the gates were written")
+    if gj.get("run_condition_sha256") != rc_sha:
+        raise SystemExit("the run-condition record changed since the gates were written")
+    if gj.get("practice_scores_sha256") != LSS.file_sha(out / "practice" / "scores.jsonl"):
+        raise SystemExit("the practice scores changed since the gates were written")
     d = out / "evaluation"
     prev = check_done(d)
     if prev is not None:
@@ -290,7 +302,7 @@ def run(backend: Any, model: str, out: Path, params: PR.Params, stage: str, meta
             if stage == "practice":
                 stage_practice(backend, model, out, params, rc_sha, run_id)
             else:
-                stage_evaluation(backend, model, out, params, run_id)
+                stage_evaluation(backend, model, out, params, rc_sha, run_id)
     except Refused as e:
         PR.mark_refused(out.parent, model, e.check, {"stage": stage, "message": str(e)}, params)
         raise

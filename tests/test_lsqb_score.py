@@ -116,6 +116,38 @@ def test_end_to_end_resume_after_kill_and_clean_stop(setup, monkeypatch):
         _run(s, M.MockBackend(device="OTHER"), "practice")
 
 
+def test_finished_smoke_is_reverified(setup, monkeypatch):
+    s = setup
+    _few(monkeypatch)
+    out = s["root"] / "qwen3-8b"
+    assert _run(s, M.MockBackend(), "smoke") == 0
+    be = M.MockBackend()
+    assert _run(s, be, "smoke") == 0 and be.calls == 0           # a finished smoke is returned, not rescored
+    with (out / "smoke" / "scores.jsonl").open("a") as f:
+        f.write("\n")
+    with pytest.raises(SystemExit, match="smoke/scores.jsonl changed"):
+        _run(s, M.MockBackend(), "smoke")
+
+
+def test_evaluation_checks_gates_provenance(setup, monkeypatch):
+    s = setup
+    _few(monkeypatch)
+    out = s["root"] / "qwen3-8b"
+    for st in ("smoke", "practice"):
+        assert _run(s, M.MockBackend(), st) == 0
+    gp = out / "gates" / "qwen3-8b.json"
+    good = gp.read_text()
+    for field, msg in (("run_condition_sha256", "run-condition record changed"),
+                       ("practice_scores_sha256", "practice scores changed")):
+        g = json.loads(good)
+        g[field] = "0" * 64
+        gp.write_text(json.dumps(g))
+        with pytest.raises(SystemExit, match=msg):
+            SC.stage_evaluation(M.MockBackend(), "qwen3-8b", out, s["params"], SC.LSS.file_sha(s["record"]), "r")
+    gp.write_text(good)
+    assert _run(s, M.MockBackend(), "evaluation") == 0
+
+
 def test_float_checks_and_tokenization_refusal(setup, monkeypatch):
     s = setup
     for v, msg in (({"lp_yes": math.nan, "lp_no": -1.0}, "non-finite"), ({"lp_yes": 0.1, "lp_no": -3.0}, "above 0"),
@@ -186,10 +218,13 @@ def test_power_record_rule(practice_recs):
     same = [{**r, "scores": {**r["scores"], **{k.replace("YN0:", "ST0:", 1): v for k, v in r["scores"].items()
                                                if k.startswith("YN0:")}}} for r in practice_recs]
     pr = GT.compute(same, "qwen3-8b", "level2_contrast")["power_record"]
-    for q, (mu, sig) in A.STORED_MU_SD["qwen3-8b"].items():
-        e = pr["readouts"]["ST0"][q]
-        assert e["f"] == pytest.approx(A.D_MIN * sig / abs(mu), rel=1e-9)
+    assert set(pr["readouts"]["ST0"]) == {"S1", "S2", "S3", "S5"}       # no entry for EXP1's Q6 (no EXP1b estimand)
+    for sname, q in GT.POWER_ESTIMANDS.items():
+        mu, sig = A.STORED_MU_SD["qwen3-8b"][q]
+        e = pr["readouts"]["ST0"][sname]
+        assert e["Q"] == q and e["f"] == pytest.approx(A.D_MIN * sig / abs(mu), rel=1e-9)
         assert e["low_power"] is (e["f"] > A.LOW_POWER)
+        assert e["low_power_with_N"] is (e["f_with_N"] > A.LOW_POWER)
     # a new readout whose settled range has the opposite sign: negative projection -> None, never False
     flip = [{**r, "scores": {**r["scores"], **{k.replace("YN0:", "STP:", 1): {"lp_yes": v["lp_no"], "lp_no": v["lp_yes"]}
                                                for k, v in r["scores"].items() if k.startswith("YN0:")}}}
@@ -197,6 +232,8 @@ def test_power_record_rule(practice_recs):
     pols = {r: True for r in B.READOUTS}
     pr = GT.power_record(flip, pols, "qwen3-8b")
     assert all(e["low_power"] is None and e["projection"] == "negative" for e in pr["readouts"]["STP"].values())
+    assert all(e["low_power_with_N"] is None and e["projection_with_N"] == "negative"
+               for e in pr["readouts"]["STP"].values())
     # a model without stored values: None
     pr = GT.power_record(practice_recs, pols, "no-such-model")
     assert all(v["_all"]["low_power"] is None for v in pr["readouts"].values())
@@ -257,7 +294,12 @@ def test_job_scripts():
     for f in ("pace/EXP1b_submit.sh", "pace/EXP1b_gpu.sbatch", "pace/EXP1b_analysis.sbatch"):
         assert subprocess.run(["bash", "-n", str(REPO / f)]).returncode == 0
     assert sub.count("sbatch --parsable") == 1 and '"--exclude=${EXCL}"' in sub
-    assert 'EXCL="${EXCLUDE_NODES:-atl1-1-03-004-21-0}"' in sub and 'ExcNodeList="${EXCL}"' in sub
+    # both L40S nodes with uncorrectable ECC errors (22 Dec) are excluded by default, on every sbatch and on pending jobs
+    m = re.search(r'^EXCL="\$\{EXCLUDE_NODES:-([^}]*)\}"$', sub, re.M)
+    assert m and set(m.group(1).split(",")) == {"atl1-1-03-004-21-0", "atl1-1-03-004-23-0"}
+    assert 'ExcNodeList="${EXCL}"' in sub and sub.count("EXCL=") == 1
+    # the clean-stop exit code is the literal 3 in both the scorer and the job script
+    assert SC.EXIT_STOPPED == 3 and "(( rc == 3 ))" in job
     assert sub.index("lsqb.guard") < sub.index('case "${MODE}"')
     assert re.search(r"gemma4-31b-it\) echo \"\$\{EXP1B_PART_H100:-ice-gpu\} gpu-h100 H100\"", sub)
     assert '--mem="$(mem_of' in sub and "ROSTER[sys.argv[1]].mem_gb" in sub

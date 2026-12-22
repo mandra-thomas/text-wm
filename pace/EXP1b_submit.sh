@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# EXP1b submission from a cluster login node, in the frozen checkout. One GPU job per model, one GPU type per model by
+# EXP1b job launch from a cluster login node, in the frozen checkout. One GPU job per model, one GPU type per model by
 # explicit constraint: L40S for qwen3-8b and qwen3.5-9b, H100 80 GB for gemma4-31b-it. Every sbatch call carries
-# --exclude=${EXCLUDE_NODES:-atl1-1-03-004-21-0} as an argument (SBATCH_EXCLUDE does not reach sbatch).
+# --exclude=${EXCLUDE_NODES:-atl1-1-03-004-21-0,atl1-1-03-004-23-0} (both nodes with uncorrectable ECC errors) as an
+# argument (SBATCH_EXCLUDE does not reach sbatch); exclude-pending applies the same list.
 #   pace/EXP1b_submit.sh trigger          # the run-condition record from EXP1's metrics.json (rule W; no job)
 #   pace/EXP1b_submit.sh smoke            # one smoke job per run model (tokenization gate, timing)
 #   pace/EXP1b_submit.sh project          # raw projected GPU-hours per model from the smoke records (no job)
@@ -18,14 +19,14 @@
 #   EXP1B_USED_GPUH   study GPU-hours used OUTSIDE the jobs in jobs.txt (0 if none), for smoke and main
 # Optional: EXCLUDE_NODES, EXP1B_ACCOUNT, EXP1B_QOS, EXP1B_NICE (default 0), EXP1B_PART_L40S (default
 #   "coc-gpu,ice-gpu"), EXP1B_PART_H100 (default "ice-gpu"), EXP1B_PART_CPU (default "ice-cpu").
-# `project` prints raw projections only; any multiplier of a private budget rule is applied by the operator.
+# `project` prints raw projections only.
 set -euo pipefail
 ROOT="${EXP1B_ROOT:?}"; CODE="${EXP1B_CODE:?}"; SERVE="${EXP1B_SERVE_ENV:?}"; : "${EXP1B_HF_CACHE:?}"
 METRICS="${EXP1B_EXP1_METRICS:-}"
 PY="${SERVE}/bin/python"
 PARAMS="${CODE}/notes/research/paperA_cpu/designs/EXP1b_parameters.md"
 RECORD_REL="notes/research/paperA_cpu/designs/EXP1b_run_condition.json"
-EXCL="${EXCLUDE_NODES:-atl1-1-03-004-21-0}"
+EXCL="${EXCLUDE_NODES:-atl1-1-03-004-21-0,atl1-1-03-004-23-0}"
 MODE="${1:?mode: trigger | smoke | project | main | analysis | exclude-pending}"
 cd "${CODE}"
 pyc() { PYTHONPATH="${CODE}" "${PY}" "$@"; }
@@ -145,7 +146,7 @@ case "${MODE}" in
       m="${pm%%:*}"; mins="${pm##*:}"
       read -r part cons exp < <(gpu_of "${m}")
       sub "${m}" smoke "${exp}" -p "${part}" --gres=gpu:1 --constraint="${cons}" --mem="$(mem_of "${m}")G" \
-        -t "$((mins / 60)):00:00" "${CODE}/pace/EXP1b_gpu.sbatch" || { echo "smoke submission for ${m} failed"; exit 1; }
+        -t "$((mins / 60)):00:00" "${CODE}/pace/EXP1b_gpu.sbatch" || { echo "smoke job launch for ${m} failed"; exit 1; }
     done ;;
   project)
     project $(models) ;;
@@ -173,7 +174,7 @@ case "${MODE}" in
       read -r part cons exp < <(gpu_of "${m}")
       id=$(sub "${m}" main "${exp}" -p "${part}" --gres=gpu:1 --constraint="${cons}" --mem="$(mem_of "${m}")G" \
            -t "$((mins / 60)):$(printf %02d $((mins % 60))):00" ${dep[@]+"${dep[@]}"} "${CODE}/pace/EXP1b_gpu.sbatch") \
-        || { echo "main submission for ${m} failed"; exit 1; }
+        || { echo "main job launch for ${m} failed"; exit 1; }
       echo "${m}: submitted ${id} (limit ${mins} min)"
       dep=(--dependency=afterany:"${id}")
     done ;;

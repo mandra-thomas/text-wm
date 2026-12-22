@@ -78,6 +78,8 @@ def plant(spec: dict, seed: int = 0, noise: float = 0.3, jitter: float = 0.05) -
                     L = _exact(B.PType("neutral", None, pt.hist, "-", pt.pol))
                 else:
                     L = _exact(pt)
+                if sp.get("goal_flat") and pt.arm == "goal":     # the goal line ignored: neutral log-odds
+                    L = _exact(B.PType("neutral", None, pt.hist, "-", pt.pol))
                 if sp.get("doubt") and pt.hist in ("Hs", "Hf") and pt.arm in ("goal", "label"):
                     # cue-independent doubt about the look: open-history prior log-odds plus a fixed look ratio
                     L = (4.0 if pt.hist == "Hs" else -4.0) + _logit(W.posterior(pt.level, pt.cue == "A", "H0"))
@@ -450,13 +452,23 @@ def test_summary_three_models_never_pooled(interference):
     neg = run({r: {"g": {f: -2.0 for f in A.FAMILIES}} for r in B.READOUTS})
     per = {"qwen3-8b": interference, "qwen3.5-9b": neg, "gemma4-31b-it": A.not_run_entry("gemma4-31b-it",
                                                                                           T.NOT_RUN)}
-    sm = A.summary_sentences(per, PB.MODELS, {"qwen3-8b": {"announced_random": "shifts"}})
+    rcm = {"qwen3-8b": {"decision": T.RUN, "trigger_families": ["announced_random", "settled_success"]},
+           "qwen3.5-9b": {"decision": T.RUN_ABSENT, "trigger_families": []},
+           "gemma4-31b-it": {"decision": T.NOT_RUN, "trigger_families": []}}
+    sm = A.summary_sentences(per, PB.MODELS, {"qwen3-8b": {"announced_random": "shifts"}}, rcm)
     s = sm["st|announced_random"]
     assert not s["the_models_allowed"] and s["not_assessable_or_not_run"] == ["gemma4-31b-it"]
-    assert "in 2 of 2 assessable models" in s["sentence"]
+    assert s["sentence"].startswith("2 assessable of 3 models (1 not assessable or not run: gemma4-31b-it)")
+    assert "I (persists) in 2 of 2 assessable models: qwen3-8b, qwen3.5-9b." in s["sentence"]
+    want = ("selection (run condition W): qwen3-8b: run: EXP1 yes/no shifts in announced_random, settled_success; "
+            "qwen3.5-9b: run (EXP1 yes/no status absent); gemma4-31b-it: not run (run condition not met)")
+    entries = [v for k, v in sm.items() if "|" in k]
+    assert len(entries) == 9 and all(v["selection"] == want for v in entries)       # 3.2: beside every sentence
     assert neg["part_b"]["st"]["families"]["announced_random"]["with"]["estimate"] < -1.8   # its own sign
     per3 = {m: interference for m in PB.MODELS}
-    assert A.summary_sentences(per3, PB.MODELS, {})["A|settled_success"]["the_models_allowed"]
+    s3 = A.summary_sentences(per3, PB.MODELS, {}, {m: {"decision": T.RUN_ABSENT} for m in PB.MODELS})
+    assert s3["A|settled_success"]["the_models_allowed"]
+    assert s3["A|settled_success"]["sentence"].startswith("The models: 3 assessable of 3 models")
     assert set(sm["exp1_comparison"]) == {"qwen3-8b"}
 
 
@@ -468,33 +480,87 @@ def test_driver_end_to_end(tmp_path, monkeypatch):
     d = root / "qwen3-8b"
     (d / "evaluation").mkdir(parents=True)
     (d / "gates").mkdir()
+    import hashlib
+    RCSHA = "cd" * 32
+    (d / "practice").mkdir()
+    pp = d / "practice" / "scores.jsonl"
+    pp.write_text("".join(json.dumps({"item": f"p{i}", "run_id": "run-1", "device": "NVIDIA H100", "scores": {}}) + "\n"
+                          for i in range(3)))
     g = gates()
-    g["params_sha256"] = params.sha256
+    g.update(params_sha256=params.sha256, run_condition_sha256=RCSHA,
+             practice_scores_sha256=hashlib.sha256(pp.read_bytes()).hexdigest())
     (d / "gates" / "qwen3-8b.json").write_text(json.dumps(g))
     recs = plant({r: {"g": ALL3} for r in B.READOUTS})
     p = d / "evaluation" / "scores.jsonl"
     p.write_text("".join(json.dumps(r) + "\n" for r in recs))
-    import hashlib
     done = {"run_id": "run-1", "device": "NVIDIA H100", "files": {"scores.jsonl": hashlib.sha256(
         p.read_bytes()).hexdigest()}}
     (d / "evaluation" / "DONE.json").write_text(json.dumps(done))
     rc = {"exp1_metrics_sha256": "ab" * 32, "models": {
         "qwen3-8b": {"decision": T.RUN, "exp1_yn_status": {"announced_random": "shifts"}},
         "qwen3.5-9b": {"decision": T.NOT_RUN}, "gemma4-31b-it": {"decision": T.RUN_ABSENT}}}
+    rc["models"]["qwen3-8b"]["trigger_families"] = ["announced_random"]
     with pytest.raises(SystemExit):                       # gemma is run but incomplete and not marked
-        A.analyse(root, params, rc)
+        A.analyse(root, params, rc, RCSHA)
     PB.mark_not_run(root, "gemma4-31b-it", "budget", params)
-    m = A.analyse(root, params, rc)
+    # cross-stage provenance (review m4): another run-condition record, changed practice scores, another backend
+    with pytest.raises(SystemExit, match="another run-condition record"):
+        A.analyse(root, params, rc, "ef" * 32)
+    good_pp = pp.read_text()
+    pp.write_text(good_pp + "\n")
+    with pytest.raises(SystemExit, match="practice scores missing or changed"):
+        A.analyse(root, params, rc, RCSHA)
+    bad = good_pp.replace('"device": "NVIDIA H100"', '"device": "NVIDIA A100"', 1)
+    pp.write_text(bad)
+    g["practice_scores_sha256"] = hashlib.sha256(pp.read_bytes()).hexdigest()
+    (d / "gates" / "qwen3-8b.json").write_text(json.dumps(g))
+    with pytest.raises(SystemExit, match="one backend"):
+        A.analyse(root, params, rc, RCSHA)
+    pp.write_text(good_pp)
+    g["practice_scores_sha256"] = hashlib.sha256(pp.read_bytes()).hexdigest()
+    (d / "gates" / "qwen3-8b.json").write_text(json.dumps(g))
+    m = A.analyse(root, params, rc, RCSHA)
     assert m["status"] == {"qwen3-8b": "complete", "qwen3.5-9b": T.NOT_RUN, "gemma4-31b-it": "not run (budget)"}
     assert m["models"]["qwen3-8b"]["combined"]["settled_success"]["row"] == "IRMW/IRMW"
     assert m["models"]["qwen3.5-9b"]["part_b"]["st"]["families"]["settled_success"]["decision"]["category"] == "F"
     out = tmp_path / "out"
     A.write_outputs(m, out)
-    assert (out / "SHA256SUMS").exists() and "/Users/" not in (out / "report.md").read_text()
+    rep = (out / "report.md").read_text()
+    assert (out / "SHA256SUMS").exists() and "/Users/" not in rep
+    sel = ("[selection (run condition W): qwen3-8b: run: EXP1 yes/no shifts in announced_random; qwen3.5-9b: not run "
+           "(run condition not met); gemma4-31b-it: run (EXP1 yes/no status absent)]")
+    lines = [x for x in rep.splitlines() if x.startswith("- part ")]
+    assert len(lines) == 9 and all(x.endswith(sel) for x in lines)
     # a changed device in one record is refused
     recs[3]["device"] = "NVIDIA A100"
     p.write_text("".join(json.dumps(r) + "\n" for r in recs))
     done["files"]["scores.jsonl"] = hashlib.sha256(p.read_bytes()).hexdigest()
     (d / "evaluation" / "DONE.json").write_text(json.dumps(done))
     with pytest.raises(SystemExit, match="one backend"):
-        A.analyse(root, params, rc)
+        A.analyse(root, params, rc, RCSHA)
+
+
+def test_b4_about_0_carries_no_cs_marking():
+    """Review M2: CS applies to the AR family and S4 only (6.1, clarification 1), never to B4. With CS failing (CS1
+    on ST0) and the goal line ignored on STP, B4 reads "about 0" and the second 7.3 pattern is reachable."""
+    res = run({**{r: {"g": ZERO3} for r in B.READOUTS}, "STP": {"g": ZERO3, "goal_flat": True}},
+              gates(ST0={"calibration_assessable": False}))
+    assert not res["CS"]["all"]
+    b4 = res["part_b"]["st"]["B4"]
+    assert b4["reading"] == "about 0" and b4["label_slope_reading"] == "about 1"
+    assert b4["pattern"] == "stated reliability not followed for the goal while followed for the label"
+
+
+def test_slope_reading_only_against_0_when_g4_failed():
+    """Review m3: G4 failed -> S4 and B4 read only against 0 (6.1); EXP1's function itself is unchanged."""
+    for ci, g4, want in (((1.5, 2.0), True, "differs from both"), ((1.5, 2.0), False, "differs from 0"),
+                         ((0.5, 1.5), False, "differs from 0"), ((0.5, 1.5), True, "not determined"),
+                         ((-2.0, -1.5), False, "differs from 0"), ((-0.5, 0.5), False, "not determined"),
+                         ((0.9, 1.1), True, "about 1"), ((0.9, 1.1), False, "differs from 0")):
+        assert A.slope_reading({"ci95": ci}, g4) == want, (ci, g4)
+    assert XA.slope_reading({"ci95": (1.5, 2.0)}, False) == "differs from both"        # EXP1 unchanged
+    res = run({r: {"g": ALL3} for r in B.READOUTS}, gates(STP={"calibration_assessable": False},
+                                                          ST0={"calibration_assessable": False}))
+    for rd in (res["part_a"]["estimands"]["S4"]["ST0"]["reading"], res["part_b"]["st"]["B4"]["reading"],
+               res["part_b"]["st"]["B4"]["label_slope_reading"]):
+        assert rd not in ("differs from both", "about 1"), rd
