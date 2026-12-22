@@ -25,6 +25,8 @@ OPEN_OK = (0.5, 2.0)                  # learned open effect, legitimate over pri
 # H-override (H2 on the registered stratum, HU on the unregistered one) and the origin test HL. H1, H3 (support), H2u,
 # HUu (uncoupled comparator) and H4 (scratch) are pre-specified secondary tests, unadjusted.
 PRIMARY = ("H2", "HU", "HL")
+PLANTED_H2_SD = {1: (0.28, 0.29), 2: (0.57, 0.58)}   # nats: H2's between-seed SD, planted no-override learners,
+                                                     # 32 seeds (design 8.3); reported with H2, enters no reading (N3)
 LEARNED_MIN = 1.0                     # nats: a stratum's learned twin effect (coupled minus replay) must have its 90%
                                       # interval above this (four times MARGIN_NAT) before the stratum is read (review M3)
 HL_BIAS = 0.15                        # ratio units: bound on HL's remaining composition and base-level bias under the
@@ -340,6 +342,11 @@ def primary(scores, I: Items, gates: dict | None = None) -> dict:
     # descriptive only: the same reading with the uncoupled player as the comparator (H2u, HUu), Holm-matched
     out["hypothesis_uncoupled"] = hypothesis(out, "H2u", "HUu", "uncoupled")
     out["legit_reading"] = legit_reading(out)
+    # report only (review N3): H2's realised between-seed SD, read against the planted noise levels (design 6.1, 8.3);
+    # it enters no reading
+    out["H2_spread"] = {"H2_sd": T["H2"].get("sd", float("nan")), "H2u_sd": T["H2u"].get("sd", float("nan")),
+                        "H2_n": T["H2"]["n"], "H2u_n": T["H2u"]["n"],
+                        "planted_sd_noise1": PLANTED_H2_SD[1], "planted_sd_noise2": PLANTED_H2_SD[2]}
     return out
 
 

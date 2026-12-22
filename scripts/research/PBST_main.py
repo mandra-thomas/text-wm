@@ -130,7 +130,12 @@ def read(root, runlist_file, items_file, out, expect_commit):
     json.dump(res, open(out, "w"), indent=1, default=float)
     print(json.dumps({"gate": gate, "excluded": excluded,
                       "readings": None if main is None else {k: main[k] for k in
-                                                             ("account", "hypothesis", "legit_reading")}}, indent=1))
+                                                             ("account", "hypothesis", "legit_reading")},
+                      "H2": None if main is None else {"reading": main["tests"]["H2"]["reading"],
+                                                       "sd_between_seeds": main["H2_spread"]["H2_sd"],
+                                                       "planted_sd_noise1": main["H2_spread"]["planted_sd_noise1"],
+                                                       "planted_sd_noise2": main["H2_spread"]["planted_sd_noise2"]}},
+                     indent=1, default=float))
 
 
 if __name__ == "__main__":

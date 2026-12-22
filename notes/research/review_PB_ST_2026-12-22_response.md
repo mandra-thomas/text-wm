@@ -78,7 +78,10 @@ readout, competence only).
 **m8 (smaller points).**
 - Composition named first as HL's main caveat: design 5.1, line 193; 8.5 (line 560) reports the stratified values first.
 - Explanation of the abstentions in 8.3 corrected (interval width under the equivalence reading): design line 538.
-- Section 6.1 and section 7 agree on the unregistered-stratum rule: lines 279 and 331.
+- Section 6.1 and section 7 agree on the unregistered-stratum rule: **not true at 84939ec** (confirming review N1:
+  the 6.1 row still said "fewer than 3 seeds"). Corrected before the freeze: the 6.1 row now reads "fewer than
+  max(3, 0.8 n) of the n complete seeds have 40 unregistered items, or the unregistered stratum's learned twin effect
+  has its 90% lower bound at or below 1.0 nat", as section 7 and `analysis.enough`/`stratum_test` apply it.
 - Stage-1 carried registration close to 2 nats: reported, not gated (M1); calibration 3's stage-1 values 2.02 to 2.94
   nats are in design 9.1.
 - Failed runs retried by the continuation job: stated in the stop rule, design line 788.

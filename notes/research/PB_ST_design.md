@@ -1,10 +1,11 @@
 # PB-ST design: does a learned task effect spread into outcomes the history already settles?
 
-Status: design stage, **not frozen, not submitted**. Code: `wf/research/pbst/` (world, items, run, batch, analysis,
+Status: **frozen** at tag `research-PB-ST-frozen-2026-12-22` (after the review of 2026-12-22, its confirming review
+and the response file); submission in `PB_ST_runs.md`. Code: `wf/research/pbst/` (world, items, run, batch, analysis,
 planted), `scripts/research/PBST_main.py` (run list, competence gate, analysis entry), `scripts/research/PBST_confusion.py`
 (planted learners through the real analysis), `pace/research/PBST.sbatch`. Probe file `notes/research/PB_ST_items.json`
 (SHA-256 `66aae6f7faee70ad024df826913daaf0d0466f510fd561ccd0d111e6342bd2e0`). Run list `notes/research/PB_ST_runlist_main.jsonl`
-(32 seeds, SHA-256 `b39aae87b3063a77ed1f3aaa7214575dc53fbc19787e53c0813f8b74448ce39a`). Run record: `PB_ST_runs.md`.
+(32 seeds, SHA-256 `b4ea1586f2c0a2f62d4714816705a9dab7ea2f6836bb9c990f775bc3498002ad`). Run record: `PB_ST_runs.md`.
 
 **Provenance.** This design was written after the earlier settled-transfer results were read: W6, W6b, W6c, W6d (milestone,
 not run), W6e (all in this folder) and the retry-registration study (RR), which found that the privileged task effect
@@ -276,14 +277,19 @@ The carry-over ratio has four classes: removed (below 0.25), partial (0.25 to 0.
 | the registered stratum's learned twin effect has its 90% lower bound at or below 1.0 nat | any | not read: task effect not learned |
 | difference (positive) | any | H-override (registered items carry the effect: additive in log-odds; an override and a fixed-chance misreading are not separated by this test) |
 | difference (negative) | any | registered items: effect reversed |
-| no difference | fewer than 3 seeds have 40 unregistered items | no override; unregistered stratum not assessable |
+| no difference | fewer than max(3, 0.8 n) of the n complete seeds have 40 unregistered items, or the unregistered stratum's learned twin effect has its 90% lower bound at or below 1.0 nat | no override; unregistered stratum not assessable |
 | no difference, HU above 0.25 | full or full/above | H-twin |
 | no difference, HU above 0.25 | partial | H-twin, graded |
 | no difference, HU above 0.25 | partial/full or partial/full/above | H-twin (full or graded, not separated) |
-| no difference | above | no override; unregistered carry-over above the twin's |
+| no difference, HU above 0.25 | above | no override; unregistered carry-over above the twin's |
 | no difference | removed | no override; no spread on unregistered items either |
 | no difference | removed/partial or another class | no override; unregistered carry-over not determined |
 | any other | any | not determined |
+
+**Reported with the reading (review N3, report only).** H2's realised between-seed standard deviation (and H2u's) is
+reported next to the H-twin/H-override reading (`H2_spread` in the output), set against the planted values of
+section 8.3 (0.28 to 0.29 nats at noise 1, 0.57 to 0.58 at noise 2), so that the false-H-override and abstention rates
+that apply to the data can be read off sections 8.2 and 8.3. It changes no reading and no rule.
 
 The regions of H-override and of both H-twin forms do not overlap on the registered stratum: H-override needs H2 positive
 after Holm, every H-twin form needs H2 "no difference" (tested). The graded form was added in this revision and has its
@@ -306,15 +312,18 @@ unregistered stratum). It is descriptive and shows what the replay changes (sect
 |---|---|
 | not read | the reason (no informative-world runs, or learned open effects not comparable) |
 | no difference | spreads as much as the privileged association |
-| difference, smaller than the margin (either sign) | spreads as much as the privileged association (difference smaller than the margin) |
+| not determined (confounded) | not determined (confounded): the interval lies beyond the margin but not beyond margin plus $b$ |
 | difference (positive), $\kappa_{\mathrm{legit}}$ removed | does not spread |
 | difference (positive), otherwise | spreads less than the privileged association |
 | difference (negative) | spreads more than the privileged association |
 | not determined | not determined |
 
-The row for a difference smaller than the margin was added in this revision: the planted misreading learner gave a
-significant HL of $-0.07$ (90% interval $-0.085$ to $-0.059$), which the earlier rule read as "not determined" although
-the whole interval is inside the margin. Every HL reading is reported with the base-level confound of section 5.1.
+A significant difference smaller than the margin cannot occur under the equivalence reading (review N4b): an interval
+inside the margin reads "no difference" whatever its $p$ value (section 6). The planted misreading learner's significant
+HL of $-0.07$ (90% interval $-0.085$ to $-0.059$), which an earlier rule read as "not determined", therefore reads "no
+difference". Every HL reading is reported with the base-level confound of section 5.1 and with the open-probe ratio
+`legit.open_probe_match` (the learned goal effect on open probes that are not twins, informative world over privileged;
+review M7(d) and N4a).
 
 ### 6.3 Account (`analysis.account`)
 
@@ -765,13 +774,13 @@ scheduled greedily on 24 workers with the slowest measured time of each kind:
 - data for 40 keys (8 tester sets; 32 stage-2 sets of 80,000 episodes, four players per seed): 106 s for the coupled and
   replay players, 66 s for the other two, 8 s for the tester: 172 s;
 - phase 0, 24 runs in one wave, bounded by the 16 scratch runs: 8,000 steps at the slowest measured R1 rate (173 s per
-  2,000 steps) is 681 s (not measured directly: calibration 3 had no scratch cell; calibration 2's scratch runs took 535
+  2,000 steps) is 692 s (corrected from 681 s, review N5) (not measured directly: calibration 3 had no scratch cell; calibration 2's scratch runs took 535
   to 581 s at 20,000 episodes, and the cost per step does not depend on the episode count); the stage-1 models (263 s)
   fit inside;
 - phase 1, 80 runs, four waves of at most 173 s: 692 s (the margin-label runs are taken at the hard-label time; the
   penalty adds one elementwise term per step).
 
-A block takes about 1,545 s, four blocks 103 minutes; times 1.3 is 134 minutes, plus the 15-minute stop margin, 149
+A block takes about 1,556 s, four blocks 104 minutes; times 1.3 is 135 minutes, plus the 15-minute stop margin, 150
 minutes: **`--time=02:30:00`**. With mean instead of slowest times the four blocks take about 92 minutes. At most about
 60 core-hours (24 cores for 2.5 hours); no GPU.
 
@@ -792,15 +801,17 @@ The analysis is run only after `ALL_DONE` exists or the continuation has ended, 
 
     python3 scripts/research/PBST_main.py read /storage/ice1/2/1/gmat3/research/PB_ST notes/research/PB_ST_runlist_main.jsonl notes/research/PB_ST_items.json <out.json> <freeze commit SHA>
 
-**Submission** (after review and the freeze tag `research-PB-ST-frozen-<date>`, whose date is set when it is made; not
-done at this stage). The cluster clones over https (an ssh clone fails there). The variables are set before `sbatch`,
-not inside `--export`, because a comma in an `--export` value cuts it; `NEED_TAG` stays at its default 1, so the job
-refuses to run off the tag. No `--deadline`.
+**Submission** (after review and the freeze tag `research-PB-ST-frozen-2026-12-22`). The cluster clones over https (an
+ssh clone fails there). With `NEED_TAG` at its default 1 the job refuses to run unless HEAD is exactly the commit of that
+tag and `git status --porcelain --untracked-files=no` is empty, takes the run list from its own checkout
+(`notes/research/PB_ST_runlist_main.jsonl`, ignoring any `RUNLIST` in the environment) and checks its SHA-256 against
+the value above (review N2). Variables are set before `sbatch`, not inside `--export`, because a comma in an `--export`
+value cuts it. No `--deadline`.
 
     mkdir -p /storage/ice1/2/1/gmat3/research/PB_ST/logs
-    git clone https://github.com/mandra-thomas/text-wm.git /storage/ice1/2/1/gmat3/research/PB_ST/exec/main && git -C /storage/ice1/2/1/gmat3/research/PB_ST/exec/main checkout research-PB-ST-frozen-<date>
-    CODE=/storage/ice1/2/1/gmat3/research/PB_ST/exec/main RUNLIST=/storage/ice1/2/1/gmat3/research/PB_ST/exec/main/notes/research/PB_ST_runlist_main.jsonl \
-      sbatch --export=ALL /storage/ice1/2/1/gmat3/research/PB_ST/exec/main/pace/research/PBST.sbatch
+    E=/storage/ice1/2/1/gmat3/research/PB_ST/exec/research-PB-ST-frozen-2026-12-22
+    git clone https://github.com/mandra-thomas/text-wm.git $E && git -C $E checkout research-PB-ST-frozen-2026-12-22
+    CODE=$E sbatch --export=ALL $E/pace/research/PBST.sbatch
 
 ## 11. Deviations policy
 

@@ -301,3 +301,16 @@ def test_main_runlist_and_reader_on_planted_runs(tmp_path):
     assert h.endswith(AN.OVERRIDE) or "competence gate not met" in h
     if not o["competence_gate"]["pass"]:
         assert all(t["reading"].startswith("competence gate not met") for t in o["all_seeds"]["tests"].values())
+
+
+def test_h2_spread_is_the_between_seed_sd_and_report_only():
+    """Review N3: H2's between-seed SD is reported next to its reading, recomputed by value from the per-seed values."""
+    Im = AN.Items(ITEMS); AN._CACHE.clear()
+    o = AN.primary(PL.study("twin", Im, range(12)), Im); T = o["tests"]; S = o["H2_spread"]
+    for k in ("H2", "H2u"):
+        if "per_seed" in T[k]:
+            assert abs(S[f"{k}_sd"] - np.std(T[k]["per_seed"], ddof=1)) < 1e-3
+            assert S[f"{k}_n"] == T[k]["n"] == len(T[k]["per_seed"])
+    assert S["planted_sd_noise1"] == (0.28, 0.29) and S["planted_sd_noise2"] == (0.57, 0.58)
+    h = AN.hypothesis(o); del o["H2_spread"]
+    assert AN.hypothesis(o) == h
