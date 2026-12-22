@@ -863,3 +863,11 @@ Recorded and tagged (`research-EXP1-house-qfree-deviation-2026-12-22-D4`) before
 - **Decision.** Owner, 2026-12-22: "yes analyze the finished models now, Gemma as addendum".
 - **Change (model-list input only).** `pace/EXP1_analysis_subset.py` runs the unchanged frozen analysis entry point on named members of `MODELS`: now Qwen3-8B, Qwen3.5-9B (complete) and Llama-3.1-8B (not assessable, refused: GC). Gemma-4-31B, not yet scored, later receives the same analysis code byte for byte, reported as an addendum that changes no number of this run.
 - **Unchanged.** Scoring, prompts, gates, margins, estimands, decision rules, the analysis code and the addendum's parameter values. No pooling across models.
+
+## EXP1 (house question-free readout), deviation D3: last-position output head for Gemma-4-31B generation (2026-12-22)
+
+Recorded and tagged (`research-EXP1-house-qfree-deviation-2026-12-22-D3`) before any Gemma-4-31B GC, practice or evaluation score existed. The full text is in `notes/research/paperA_cpu/designs/EXP1_house_question_free.md`, section 13.
+
+- **What happened.** The Gemma-4-31B smoke (job 7872669, H100 80 GB) ran out of GPU memory at its first GC batch: the generation loop asked for logits at every prompt position (8.03 GiB for 50 copies of a 329-token prompt with a 262,144-word vocabulary), although it reads only the last position.
+- **Change (engineering, Gemma-4-31B only).** For the models in `wf/research/lsq/gen.py:LAST_LOGITS_ONLY` (exactly `gemma4-31b-it`) every forward pass of the generation loop adds `logits_to_keep=1`; the distribution read is mathematically the same. Every other model is called with exactly the pre-D3 arguments, so the completed Qwen3-8B and Qwen3.5-9B runs are unaffected. `smoke` also skips a model with a status marker (it would otherwise resubmit Llama-3.1-8B, whose GC refusal is final). The stale Gemma-4-31B folder is set aside with the scorer's logged set-aside before the new smoke.
+- **Unchanged.** Items, prompts, readouts, gates and thresholds (GC and the generation-cache check run on the new path in the smoke with their frozen criteria), analysis and the addendum's parameter values.

@@ -286,6 +286,9 @@ case "${1:?stage: smoke | project | chain | next | resubmit | analysis | full <m
     plan=(); need=0
     for m in $(models); do
       [[ -f "${ROOT}/scores/${m}/smoke/smoke.json" ]] && { echo "${m}: smoke record exists; skipped"; continue; }
+      # D3: a status marker is final (e.g. "not assessable (refused: GC)"); such a model gets no new smoke
+      [[ -f "${ROOT}/scores/status/${m}.json" ]] \
+        && { echo "${m}: status marker exists ($(tr -d '\n' < "${ROOT}/scores/status/${m}.json")); skipped"; continue; }
       read -r part cons exp < <(gpu_of "${m}")
       mins=60; [[ "${exp}" == H100 ]] && mins=120   # large models download 55-62 GB node-local first
       plan+=("${m}:${mins}"); need=$((need + mins))

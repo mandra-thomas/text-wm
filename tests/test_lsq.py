@@ -2053,3 +2053,88 @@ def test_d4_subset_runs_frozen_analysis_with_identical_per_model_output(monkeypa
         D4.main(["--models", "qwen3-8b", "--record", str(tmp_path / "rec3.json")] + args(out))
     with pytest.raises(SystemExit, match="exists"):
         D4.main(["--models", "qwen3-8b", "--record", str(rec)] + args(tmp_path / "out3"))
+
+# D3: Gemma-4-31B's generation passes compute the output head at the last position only (logits_to_keep=1); the
+# full-position head of a 262k vocabulary on 50 copies did not fit on the 80 GB card (smoke 7872669). Every other model
+# must be called exactly as before.
+
+class _Recorder:
+    """Wraps a model and records the keyword names of every forward call and the shape of the logits returned."""
+
+    def __init__(self, inner):
+        self.inner, self.calls = inner, []
+
+    def parameters(self):
+        return self.inner.parameters()
+
+    def __call__(self, **kw):
+        out = self.inner(**kw)
+        self.calls.append((tuple(sorted(kw)), kw.get("logits_to_keep"), tuple(out.logits.shape)))
+        return out
+
+
+def test_d3_last_logits_only_is_gemma_only_and_leaves_other_calls_unchanged():
+    pytest.importorskip("torch")
+    from wf.research.lsq import gen as G
+    assert G.LAST_LOGITS_ONLY == frozenset({"gemma4-31b-it"})
+    m, prompt = _tiny(), [5, 6, 7, 8, 9]
+    off, on = _Recorder(m), _Recorder(m)
+    # the pre-D3 keyword sets, exactly: cached steps and full passes
+    G.generate(off, prompt, n=3, sample=True, stop=[], max_new=4, generator=G.make_generator(1))
+    G.generate(off, prompt, n=1, sample=False, stop=[], max_new=2, use_cache=False)
+    assert {c[0] for c in off.calls} == {("input_ids", "past_key_values", "use_cache"), ("input_ids", "use_cache")}
+    assert all(c[1] is None for c in off.calls)
+    assert off.calls[0][2] == (3, len(prompt), 64)                     # full-position head, as before
+    # with the flag: the same draws and greedy tokens, one head position per call
+    a = G.generate(m, prompt, n=8, sample=True, stop=[], generator=G.make_generator(G.seed_of("d3")))
+    b = G.generate(on, prompt, n=8, sample=True, stop=[], generator=G.make_generator(G.seed_of("d3")),
+                   last_logits_only=True)
+    assert a == b
+    for cache in (True, False):
+        assert G.generate(m, prompt, n=1, sample=False, stop=[], use_cache=cache) == \
+            G.generate(on, prompt, n=1, sample=False, stop=[], use_cache=cache, last_logits_only=True)
+    assert on.calls and all(c[1] == 1 and c[2][1] == 1 for c in on.calls)
+    d0 = G.one_token_draws(m, prompt, 120, 50, G.make_generator(7))
+    on.calls.clear()
+    d1 = G.one_token_draws(on, prompt, 120, 50, G.make_generator(7), last_logits_only=True)
+    assert d0 == d1 and [c[2] for c in on.calls] == [(50, 1, 64), (50, 1, 64), (20, 1, 64)]
+
+
+def test_d3_backend_sets_the_flag_by_model_and_passes_it_to_every_generation_call(monkeypatch):
+    pytest.importorskip("torch")
+    from wf.research.lsq import score as S
+    prompt = [5, 6, 7, 8, 9]
+    monkeypatch.setattr(S.E, "encode_prompt", lambda tok, spec, msgs: list(prompt))
+    for tag in ROSTER:
+        rec = _Recorder(_tiny())
+        be = S.TorchBackend(None, rec, ROSTER[tag])
+        be._eot = 63
+        monkeypatch.setattr(S.E, "stop_ids", lambda tok, eot: [eot])
+        flag = tag == "gemma4-31b-it"
+        assert be.last_logits_only is flag, tag
+        be.gc([], 11)                                                     # GC draws + the scorer's distribution
+        be.greedy_ids([], use_cache=True)
+        be.greedy_ids([], use_cache=False)
+        be._gen(prompt, n=2, sample=True, stop=[63], seed=3)
+        be.gen_cache = False
+        be._gen(prompt, n=2, sample=True, stop=[63], seed=3)
+        gen_calls = [c for c in rec.calls if c[2][0] != 1 or c[0] != ("input_ids", "use_cache") or c[1] is not None]
+        scorer = [c for c in rec.calls if c[0] == ("input_ids", "use_cache") and c[2][1] == len(prompt)
+                  and c[2][0] == 1 and c[1] is None]
+        assert scorer, tag                                                # next_token_probs: full head, both models
+        if flag:
+            assert all(c[1] == 1 for c in gen_calls) and len(gen_calls) >= 20 + 4, (tag, rec.calls)
+        else:
+            assert all("logits_to_keep" not in c[0] for c in rec.calls), (tag, rec.calls)
+
+
+def test_d3_smoke_skips_a_model_with_a_status_marker(tmp_path):
+    code, root, env = _sim(tmp_path)
+    env.update(EXP1_USED_GPUH="0")
+    (root / "scores/status").mkdir(parents=True)
+    (root / "scores/status/m2.json").write_text('{"status": "not assessable (refused: GC)"}\n')
+    r = _submit(code, env, "smoke")
+    assert r.returncode == 0, (r.stdout, r.stderr)
+    assert "m2: status marker exists" in r.stdout and "skipped" in r.stdout, r.stdout
+    jobs = _read(root / "jobs.txt").splitlines()
+    assert len(jobs) == 1 and "stage=smoke model=m1" in jobs[0] and _EXCL in jobs[0], jobs

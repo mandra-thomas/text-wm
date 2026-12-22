@@ -458,6 +458,7 @@ class TorchBackend:
         self.device = LSS.gpu_name()
         self.use_prefix_cache = use_prefix_cache
         self.gen_cache = True
+        self.last_logits_only = spec.tag in GEN.LAST_LOGITS_ONLY     # D3: Gemma-4-31B only
         self._cands = None
         self._eot = None
 
@@ -530,7 +531,8 @@ class TorchBackend:
 
     def greedy_ids(self, msgs, use_cache: bool):
         ids = E.encode_prompt(self.tok, self.spec, msgs)
-        return GEN.generate(self.model, ids, n=1, sample=False, stop=self._stop(msgs), use_cache=use_cache)[0]
+        return GEN.generate(self.model, ids, n=1, sample=False, stop=self._stop(msgs), use_cache=use_cache,
+                            last_logits_only=self.last_logits_only)[0]
 
     def _stop(self, msgs):
         if self._eot is None:
@@ -545,6 +547,7 @@ class TorchBackend:
     def _gen(self, ids, seed=None, **kw):
         """Generation with the KV cache when the smoke found cached and uncached greedy decoding equal, else full
         passes; with the cache, any exception falls back to full passes for that call (same seed, same draws)."""
+        kw["last_logits_only"] = self.last_logits_only
         if self.gen_cache:
             return GEN.generate_safe(self.model, ids, seed=seed, **kw)[0]
         dev = next(self.model.parameters()).device
@@ -559,7 +562,8 @@ class TorchBackend:
     def gc(self, msgs, seed):
         ids = E.encode_prompt(self.tok, self.spec, msgs)
         dev = next(self.model.parameters()).device
-        draws = GEN.one_token_draws(self.model, ids, G.GC_DRAWS, G.GC_BATCH, GEN.make_generator(seed, dev))
+        draws = GEN.one_token_draws(self.model, ids, G.GC_DRAWS, G.GC_BATCH, GEN.make_generator(seed, dev),
+                                    last_logits_only=self.last_logits_only)
         return draws, GEN.next_token_probs(self.model, ids)
 
 

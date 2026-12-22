@@ -142,6 +142,10 @@ Deviation D2: a model whose folder holds only a smoke made from another commit i
 (`smoke/seeded_from.json` records the source and the SHA-256 of each file), so the main job does not trip the scorer's
 resume check; `full` prints "model folder fresh | same-commit | seed" per model and refuses if anything beyond the smoke
 was saved or the scoring code, weights, addendum, GPU name or stack differ from the smoke's.
+Deviation D3: Gemma-4-31B's generation passes compute the output head at the last position only (its full-position head did
+not fit at the GC batch of 50); other models are called as before. `smoke` skips a model with a status marker. Before the
+D3 smoke the stale Gemma-4-31B folder is set aside with the scorer's own set-aside
+(`python -m wf.research.lsq.score --model gemma4-31b-it --root $EXP1_ROOT/scores --params <addendum> --set-aside "<reason>"`).
 
 Every step is appended to `$EXP1_ROOT/budget/<model>.json`; every submission is logged in `jobs.txt` with the tag and
 commit. A model whose smoke refused carries "not assessable (refused: <check>)" (written by the scorer) and is never

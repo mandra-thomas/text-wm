@@ -1434,6 +1434,55 @@ that cannot be run on its GPU type is reported as "not run", never scored elsewh
   On CPU: the D4 test and the existing analysis tests t10 and b1 pass (no existing file of `wf/`, `pace/` or `tests/`
   changed apart from the appended test).
 
+*D3 (2026-12-22): Gemma-4-31B's generation passes compute the output head at the last position only (engineering fix,
+before any Gemma-4-31B score).* Tag `research-EXP1-house-qfree-deviation-2026-12-22-D3`. (Its number was assigned before
+D4; it was committed after D4, on top of it. D4's subset analysis does not involve generation, and D3 changes no analysis.)
+- What happened: the Gemma-4-31B smoke (job 7872669, H100 80 GB, params tag) stopped about two minutes after the model
+  loaded, at its first GC batch, with a CUDA out-of-memory error inside the output head. The generation loop
+  (`wf/research/lsq/gen.py`) asked the model for logits at every prompt position, although it reads only the last one. For
+  the GC's 50 copies of a 329-token prompt and Gemma's 262,144-word vocabulary that is an 8.03 GiB bfloat16 tensor, on top
+  of 58.25 GiB of weights and about 14 GiB of KV cache on a 79.2 GiB card. The tokenization gate had passed; no GC result,
+  smoke record or score of Gemma-4-31B exists.
+- What changed (scoring code, Gemma-4-31B only): `generate` and `one_token_draws` take `last_logits_only`; when it is set,
+  every forward pass of the loop adds `logits_to_keep=1` (the argument `model.generate` itself passes), so the model
+  applies its output head and final logit soft-capping to the last position only. `TorchBackend` sets it for the models
+  in `gen.LAST_LOGITS_ONLY`, which holds exactly `gemma4-31b-it`, and passes it to the GC draws, to greedy decoding with
+  and without the KV cache, and to sampled generation. `next_token_probs` (the scorer's distribution in GC) and every
+  scoring pass are unchanged for all models.
+- Why it computes the same quantity: the loop reads only `logits[:, -1, :]`; the output head and the soft-capping act on
+  each position separately; and Gemma-4-31B has no KV-shared layers (`num_kv_shared_layers` 0), so the model's own
+  `logits_to_keep` handling slices nothing before the head. On the pinned stack (CPU, float32) a small randomly
+  initialised `Gemma4ForConditionalGeneration` built from the pinned configuration gives last-position logits identical
+  to the full call (largest difference 0.0); on a small Llama the loop's draws and greedy tokens are identical with and
+  without the argument (tests below). In bfloat16 on the GPU the head's matrix product now runs on a different shape (one row per copy
+  instead of one per position), so the rounding of its logits may differ from what the full-position call would have
+  given; no Gemma-4-31B number was ever produced that way, and GC and the generation-cache check run on the new path in
+  the smoke, with their frozen criteria, exactly as for every other model.
+- Other models: their forward passes receive exactly the same arguments as before D3 (no `logits_to_keep`), so the
+  completed runs of Qwen3-8B and Qwen3.5-9B are reproduced by the D3 code without change; Llama-3.1-8B keeps its final
+  marker. Because `wf/` changed, D2's seeding refuses to carry a pre-D3 smoke into a D3 main run (its `wf/` condition);
+  Gemma-4-31B's smoke and main run are both made at D3, so no seeding is needed for it.
+- Alternatives not taken: smaller GC batches for Gemma-4-31B would change the GC's stated batches of 50 (clarification 19)
+  and the numerics GC exists to check; adding the argument for every model would change the calls of models already
+  scored; applying the head by hand would duplicate model internals (the soft-capping); allocator settings cannot free
+  the 8 GiB.
+- Memory after the change: about 72.3 GiB for the GC batch (weights and KV cache; the head output is 26 MB). The longest
+  sampled prompt (466 tokens, 16 copies, 32 new tokens) needs about half the GC's KV cache; batch-1 scoring passes are
+  at most 482 tokens long.
+- Orchestration: `smoke` now skips a model that has a status marker, as `full` already does. Without this, a new smoke
+  would resubmit Llama-3.1-8B, whose marker "not assessable (refused: GC)" is final (the scorer refuses it at start).
+- Operation: the Gemma-4-31B folder held the failed smoke's run record and `smoke/tokenization.json`, written at the
+  params commit; it is set aside with the scorer's own set-aside (`--set-aside`, logged in `scores/set_aside.log`,
+  nothing deleted) before the D3 smoke, so the smoke writes a run record under the D3 commit.
+- Science: no change to items, prompts, conditions, readouts, gates or their thresholds, margins, estimands, decision rules,
+  analysis or any parameter value; the addendum is byte-identical. No Gemma-4-31B GC, practice or evaluation score existed.
+- Tests: `tests/test_lsq.py` gains tests that the flag is set for Gemma-4-31B only; that without it every forward call
+  has exactly the pre-D3 arguments and full-position logits; that with it every generation call (GC draws, greedy with and
+  without the cache, sampling with and without the generation cache) asks for one position, while the scorer's
+  distribution keeps the full head; that draws and greedy tokens are equal with and without it on a small model; and that
+  `smoke` skips a model with a status marker. `tests/test_lsq.py` on CPU after the change (before it was placed on
+  top of D4): 122 passed, 1 skipped; on top of D4, the D1 to D4, t9, t10, b1 and smoke tests: 30 passed.
+
 ---
 
 ## 14. Named parameters, fixed in a tagged addendum
