@@ -47,3 +47,14 @@ whether GPU use is still authorized is an owner question.
 - `BUDGET_GPUH` = 18 (proposed ceiling): above the 13.7 GPU-hour upper estimate for (`four`, `yes`) of Section 12, a
   margin of about 30% for the unmeasured generation time and the bf16 near-tie risk at smoke. Allocation not verified.
 
+## Addendum in force (2026-12-22)
+
+On 2026-12-22 the owner retained the proposed values above and the 18 GPU-hour ceiling; GPU access on the
+cluster was confirmed the same day. The values are unchanged from the proposal; only `DESIGN_FREEZE_TAG` is filled.
+This block is the addendum read by the scorer and the analysis.
+
+```json
+{"MODELS": "four",
+ "GPU_TYPE": {"qwen3.5-9b": "L40S", "qwen3-8b": "L40S", "mistral-7b-v0.3": "L40S", "gemma4-31b-it": "H200"},
+ "SWAPPED": "yes", "BUDGET_GPUH": 18, "DESIGN_FREEZE_TAG": "research-EXP3-design-frozen-2026-12-22"}
+```
