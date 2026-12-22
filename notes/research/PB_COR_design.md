@@ -344,7 +344,7 @@ disk and never stored; what is stored is per-probe probabilities, planner summar
 conditions in half precision. Measured: a unit's records take about 20 KB, a kept model 0.8 MB, so the main run stores about 160 MB.
 Pace (development job and first calibration, 24 parallel processes): data preparation 65 to 89 s, propensity fits about 400 s, a start
 model 250 to 400 s, training a condition 390 to 480 s, planner readings 31 s, probe readings 0.5 s. Calibration: 78 condition units,
-about 40 minutes; limit 1 h. Main run: 676 condition units, 26 start models and 52 data preparations, about 4.2 h on 24 processes;
+about 40 minutes; limit 1 h. Main run: 676 condition units, 26 start models and 156 preparation units (data and the two propensity fits per world and seed), about 4.2 h on 24 processes;
 limit 6 h with no new unit in the last 15 minutes; resubmitting the same file resumes. The runner stops starting work at 900 MB or at its time limit, and resumes from finished units.
 
 ## 11. Limits
