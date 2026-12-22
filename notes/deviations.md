@@ -839,3 +839,18 @@ Recorded and tagged (`posttraining-deviation-dpt3-2026-11-27`) before any seven-
 - **Unchanged.** The gate, its 0.70 threshold, every decision rule and the analysis code.
 
 **D-PT3 outcome (2026-11-27).** With seven examples the Llama-3.1-8B base still fails the gate: AUC 0.59 on the full score and 0.62 on the first token, against the 0.70 threshold (job 7369775, gate read in CPU job 7372556). The Llama lineage is recorded as not interpretable in the shared plain format, and the study stops there. About 0.42 GPU-hours were used.
+
+## EXP1b, D-R1: Gemma-4-31B-it held until its EXP1 addendum (2026-12-22)
+
+Recorded with the run-condition record (`notes/research/paperA_cpu/designs/EXP1b_run_condition.md`), before any EXP1b
+job, smoke included.
+
+- **Trigger.** EXP1's single analysis ran on its finished models (EXP1 deviation D4). Gemma-4-31B-it has no entry in that
+  metrics file because its EXP1 scoring is still to be completed and analysed as a pre-declared addendum. Rule W, applied
+  mechanically, reads "run (EXP1 yes/no status absent)" for it.
+- **Decision.** Gemma's EXP1 status is pending, not absent: its EXP1b jobs wait for the addendum, and rule W is then
+  applied to its EXP1 metrics. Qwen3-8B and Qwen3.5-9B (both "run", both triggering families shift) proceed now.
+- **Unchanged.** Rule W, the gates, items, readouts and the analysis code.
+- **Open.** The scorer and the analysis bind each model's files to one record SHA-256. How Gemma's run (under a record
+  made from the addendum metrics) and the single analysis relate to this record is fixed in a further logged deviation
+  before any Gemma EXP1b job.
