@@ -173,36 +173,45 @@ run uses logit-scale 0.5), 64 roots per seed, seed sets nested across counts. Th
 perfect learner), *null* (exact, clipped exact and hidden-state weights and tagged mixing replaced by matched global shrinks of the
 ordinary learner, 0.8, 0.35, 0.8 and 0.8 of its dependence, and a settled residual of 0.5 nats on exact weights and soft targets),
 and *incompetent* (exact and hidden-state weights half-way to a constant predictor, extra noise 0.5). 100 replicates per scenario,
-setting and seed count (8, 12, 16, 24, 32), 1,200 in all (development job of 2026-12-22, 344 s on 24 cores).
+setting and seed count (8, 12, 16, 24, 32), 1,200 in all. Figures below are from the second development job of 2026-12-22
+(PB-COR-dev2, Slurm 7873606, commit d5fa696, 143 s on 23 processes), after the size part (section 9) and the calibration-only lead
+rule (section 8) were added; in that run the lead is chosen from three separate planted calibration seeds per replicate.
 
 Power under the derived scenario at high noise (share of replicates supported):
 
 | Seeds | Coarsening | P1 | P2 | P3 | P4 | Clean-data gate passes |
 |---|---|---|---|---|---|---|
-| 16 | none | 0.73 | 0.45 | 0.90 | 1.00 | 0.90 |
-| 24 | none | 0.97 | 0.91 | 1.00 | 1.00 | 0.98 |
+| 16 | none | 0.73 | 0.40 | 0.90 | 1.00 | 0.90 |
+| 24 | none | 0.97 | 0.90 | 1.00 | 1.00 | 0.98 |
 | 32 | none | 0.99 | 0.97 | 1.00 | 1.00 | 0.99 |
-| 24 | 0.3 | 0.98 | 0.87 | 1.00 | 1.00 | 1.00 |
+| 24 | 0.3 | 0.98 | 0.85 | 1.00 | 1.00 | 1.00 |
 | 32 | 0.3 | 0.99 | 0.96 | 1.00 | 1.00 | 1.00 |
 
-At low noise every primary has power near 1 from 8 seeds. Under the null P1 is supported in at most 3% of replicates, P3 and P4 in
-none. P2 is supported under the null in 4% (24 seeds) and 10% (32) at high noise without coarsening, 17% and 25% with it, and
-67 to 100% at low noise from 12 seeds. This is not a false positive of the test: the null leaves naive mixing as its perfect learner,
-and that learner *is* more selective than the matched global shrink, keeps the legitimate share (1.04) and lowers both accuracy
-measures, so it passes every part of P2 although it removes only a fifth of the inappropriate share. The per-condition rule reads naive
-mixing "selective correction" in 68 to 100% of derived replicates for the same reason (section 12, first point). The seed-count rule
-written into the planted script (power at least 0.8 on every primary under derived and null support at most 0.05 on every primary,
-both at high noise) is therefore met by no count; without the null condition on P2 it is met at 24 seeds.
+At low noise every primary has power 1 at 24 seeds. Under the null no primary is supported in any replicate at any seed count,
+noise setting or planner noise (0 of 100 in every cell). Before the size part, P2 was supported under the null in 4 to 25% of
+replicates at high noise and 67 to 100% at low noise, because the null leaves naive mixing as its perfect learner, which is
+selective in the statistic's sense but removes only a fifth of the inappropriate share; with the size part it can no longer carry P2.
+P2 is now carried by tagged mixing alone among the deployable conditions, which costs a little power (0.90 against 0.91 at 24 seeds
+without coarsening, 0.85 against 0.87 with it). The seed-count rule written into the planted script (power at least 0.8 on every
+primary under derived and null support at most 0.05 on every primary, both at high noise) is met first at **24 seeds**, the frozen
+`MIN_SEEDS`.
 
-Confusion at 24 seeds, high noise, informative world (derived): soft interventional targets read "selective correction" in 100 of 100;
-exact, clipped and hidden-state weights, replay, same-information data and tagged mixing in 97 to 99; transcript-only weights and
-observational soft targets "not corrected" in about 80 (the rest "partial" or "loss of competence"); the penalty "blanket or
-non-selective reduction" 39, "loss of competence" 61; the line redrawn in half "loss of competence" in all 100 (its perfect learner's
-divergence on the neutral line is worse and its accuracy is not better, which the rule checks first); the planted blanket learner
-"blanket" in 100; a mild global shrink (0.8) "partial" in 95. In the incompetent scenario the lead rule switched to clipped weights in
-nearly every high-noise replicate and P1 kept power 0.83 to 0.86 at 24 seeds. The logit-scale planner noise gave the same primary rates
-as the log-scale one. The clean-data contrast of the same-information condition averages about 0.2 at high noise against 0.40 exact:
-probe noise attenuates the selectivity statistic by half.
+Confusion at 24 seeds, high noise, no coarsening, informative world (derived): soft interventional targets read "selective correction" in
+100 of 100; exact, clipped and hidden-state weights, replay, same-information data and tagged mixing in 97 to 99 (the rest "partial");
+naive mixing "partial (direction only)" in 68 and "partial" in 32, never "selective correction"; transcript-only weights and
+observational soft targets "not corrected" in 79 and 80 (the rest "partial" or "loss of competence"); the penalty "blanket or
+non-selective reduction" 39, "loss of competence" 61; the line redrawn in half, and in full, "loss of competence" in all 100 (their
+perfect learners' divergence on the neutral line is worse and their accuracy is not better, which the rule checks first); the planted
+blanket learner and the strong global shrink (0.35) "blanket" in 100; the mild global shrink (0.8) "partial" in 95 and "partial
+(direction only)" in 5. In the uninformative world naive mixing and the mild shrink read "partial (direction only)" in all 100, and every
+condition that removes at least half of the dependence reads "corrected", the blanket learners included (no legitimate part exists
+there). Under the null in the informative world the shrunk privileged conditions and tagged mixing read "partial" or "partial
+(direction only)" in every replicate and naive mixing "partial (direction only)" in 53 and "partial" in 47: none reads "selective
+correction". In the incompetent scenario the lead rule chose clipped weights in 97 to 100% of high-noise replicates and P1 kept power
+0.83 to 0.86 at 24 seeds. The logit-scale planner noise gave the same primary rates as the log-scale one. The clean-data contrast of the
+same-information condition averages about 0.2 at high noise against 0.40 exact: probe noise attenuates the selectivity statistic by half.
+The single smoke replicate through the full analysis path (8 seeds, 6 roots each) ran to the report; with 8 seeds its clean-data gate
+failed, so P1 and P2 read "not assessable" there, as the power at that count leads one to expect.
 
 ## 5. Probes and planner episodes
 
@@ -373,8 +382,8 @@ Points for review before the freeze, in order of weight.
 
 1. **Resolved 2026-12-22 (sprint lead): the size part is added** to P1, P2 and the per-condition rule, identically in both worlds and
    for every condition (section 9). Before, naive mixing's perfect learner (a fifth of the inappropriate share removed, but selective
-   in the statistic's sense) could carry P2 and read "selective correction". Open details of the implementation, for review: the
-   share removed is a per-seed ratio averaged over seeds (not a ratio of means); the size part is a pass/fail condition outside the
+   in the statistic's sense) could carry P2 and read "selective correction". With the size part the planted null supports no
+   primary (section 4) and 24 seeds meet the seed-count rule. Open details of the implementation, for review: the share removed is a per-seed ratio averaged over seeds (not a ratio of means); the size part is a pass/fail condition outside the
    Bonferroni and Holm adjustment (a two-sided 95% interval, i.e. one-sided 0.025, unadjusted); the blanket and uninformative-world
    readings now use the same size part instead of the earlier one-sided test against one half (less strict there).
 1a. **Lead rule wording.** The sprint lead's rule says "competent on both calibration seeds"; the calibration has three seeds (2901
