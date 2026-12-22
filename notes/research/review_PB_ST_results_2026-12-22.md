@@ -299,3 +299,140 @@ for arm in (1, AN.LEG):
 
 As a check, the same loop without the kind restriction, with the 40-item rule applied, reproduces the frozen pooled
 H2 (0.08205 nats) and HU ratio (0.1434, 90% interval 0.0391 to 0.2478) exactly.
+
+## Confirming review 2026-12-22
+
+Reviewed: the revision `git diff ab758f2 3838b95`, that is `notes/research/PB_ST_results.md` (632 lines; line numbers
+below refer to it), `review_PB_ST_results_2026-12-22_response.md` and `notes/research/PB_ST_analysis/exploratory/`.
+
+**Verdict: ready after one major and six minor wording fixes.** No blocking finding remains. The numbers, the frozen
+readings and the exploratory computations are correct. One interpretive gap is left by the kind split itself (N1 below).
+
+### What was checked
+
+**Frozen material untouched.** `git diff ab758f2 3838b95` changes only the six files listed above. The design, the frozen
+`PB_ST_read.json`, its `SHA256SUMS`, `wf/` and `scripts/` are not in the diff, and `git diff research-PB-ST-frozen-2026-12-22
+HEAD -- wf scripts notes/research/PB_ST_design.md notes/research/PB_ST_runlist_main.jsonl notes/research/PB_ST_items.json`
+is empty, so the exploratory script ran against the frozen code. The three readings are quoted verbatim against
+`PB_ST_read.json` (`hypothesis`, `legit_reading`, `account`) at lines 40-42, 278, 307 and 336, and the secondary
+readings (H1, H3, H4 "difference (positive)", H2 and H2u "no difference", HU and HUu "not above 0.25") are unchanged. The
+HUu value "0.025" at line 282 is `tests.HUu.p_holm_matched` (0.02497); the plain `p_holm` of 0.0125 is the unadjusted
+secondary value. Both are correct as described.
+
+**Re-run of the exploratory script.** `pbst_exploratory.py` was run from the worktree root (HEAD 3838b95) on the archived
+`research_2026-12/PB_ST` with the project's `.venv` Python. It exited with code 0 in about 16 s. The output JSON is
+byte-identical to the committed `PB_ST_exploratory.json` (SHA-256 `a00754b9...f41e89b`), the printed summary is
+identical to `exploratory.log`, and the committed `SHA256SUMS` verifies. Its asserted self-checks pass: the pooled
+masks with the 40-item rule reproduce the frozen `G_set`, carry-over ratio and 90% interval of `registered_replay`,
+`unregistered_replay`, `registered_full` and `unregistered_uncoupled`, and the per-seed H4 equals `tests.H4.per_seed`.
+The two unasserted checks also hold: the mean of the three per-kind stratified ratios equals the frozen HL inputs
+(0.0394 and 0.2048), and the no-support settled transfer equals `S_none` (0.2102).
+
+**Script logic.** The masks are those of `analysis.registered()` (neutral-line registration of both models at
+`REG_MIN`), restricted to one kind; the interval estimators are the frozen `stat` and `ratio`; the per-kind HL analogue
+uses the frozen `contrast` and `ratio_diff_strat` over the five length cells of a kind, so the equal-weight mean over
+kinds is the frozen 15-cell HL (and the mean of the three per-kind differences, -0.1654, is the frozen HL, as line 442
+says). The no-support comparison uses the kind-weighted `contrast`, as `S_none` does. No error was found.
+
+**Numbers.** Every new number in the note was compared with `PB_ST_exploratory.json` or `exploratory.log`: the two kind
+tables (lines 393-414, including seed counts, items-per-seed ranges and seeds positive), the legitimate-by-kind table
+(436-440), the neutral-line table and twin values (463-474), the arm levels (427-431: comparators within 0.0343 nats of
+zero; coupled carried -0.643; registration 6.55, 2.34, 1.60), the no-support values (485-487) and H4 by scratch
+competence (492-494). All match at the printed precision. The new pre-specified quotations (HU standard error 0.0616,
+$t = -1.73$, one-sided $p = 0.047$, Holm $p$ of HL $4.6 \times 10^{-6}$, the 95% interval of H2) match `PB_ST_read.json`.
+
+### Status of the first review's blocking and major findings
+
+**B1, resolved.** The kind split is in section 6.1 with the 40-item caveat, the general sentences are restricted to the
+pooled estimand, and the caveat is first in section 8. Summary, line 58-60: "The small pooled values therefore come from
+partial cancellation between kinds, not from uniformly small effects. This split was not pre-specified, is not a reading,
+and does not apply the design's 40-item rule within a kind (section 6.1). Why carried objects reverse is not established
+by anything in the study." Lines 449-453 list two candidate explanations as "none tested here" and "Both remain open". No
+explanation of the reversal is asserted anywhere. Old lines 308, 312-313, 331 and 339-340 are replaced at lines 498-510,
+519-532 and 541-545. One gap remains (N1).
+
+**M1, resolved.** Lines 45-48: "the unregistered label rests on the 90% upper bound of the ratio, 0.248, lying 0.002 below
+the 0.25 cut, which is an unadjusted one-sided test at 5%. HU's own pre-specified test of the ratio against 0.25 does not
+reject (Holm-adjusted $p = 0.113$), so the data show only that the ratio is not significantly above 0.25, not that it is
+below." Lines 505-506: "not shown to exceed a quarter of their twins' effect. It is also not shown to be below a quarter
+within the Holm family". The test is stated with its display equation at line 267.
+
+**M2, resolved.** Lines 49-51: "The legitimate association's pooled ratio, 0.205, is about five times the privileged one,
+0.039; the label applies because both lie inside the 0.25-unit margin." Line 525: "its 90% interval reaches values
+smaller than $b$ in size (down to 0.118)". "If anything it spreads less" is gone. One wording overstatement remains (N4).
+
+**M3, resolved.** Lines 63-65: "In an exploratory within-condition comparison, the settled transfer on the probability
+scale is 0.210 against 0.216 on the twins, a ratio of 0.973 (0.958 to 0.988). That the no-support runs do not register
+settled failures is built into the design". "About as fully" is gone; lines 539-541 say H1 "measures how large the
+support contrast is, not whether supervision matters at all". No equality is asserted: line 487 says "slightly but
+measurably less on the probability scale", which the interval supports.
+
+**M4, resolved for the pooled estimand.** Line 44-45: "the registered-stratum effect is small, not absent: its 90%
+interval excludes zero (its 95% interval just includes it)". Lines 499-500: "the pooled carry-over is at most about 9%
+of the twin effect (90% upper bound of the ratio, 0.090)". The kind-level description of the registered stratum is N1.
+
+### Remaining findings
+
+**Major**
+
+**N1. One registered kind carries an effect above H2's override margin, and the note calls it small** (lines 502-504,
+543-545; also 55). On registered locked boxes the exploratory coupled-minus-replay settled effect is +0.368 nats (90%
+interval 0.246 to 0.491, positive in 24 of 32 seeds, 28 of 32 seeds with at least 40 items); with the uncoupled
+comparator it is +0.334 (0.213 to 0.456). H2's margin for an override is 0.25 nats, and H2 reads "difference" when the
+estimate is at least the margin with an interval clear of zero. Applied to this cell, which the design does not do, the
+point estimate is half again the margin and the lower bound sits at it. Line 503-504 nevertheless groups it with retries
+as "small positive effects on registered retries and locked boxes", and line 502 ("no single kind comes near that
+either") addresses only the twin-sized effect of a fixed-chance misreading, not the override margin. Lines 543-545
+correctly restrict "no sign of a goal term overriding a registered failure at the 0.25-nat margin" to the pooled data,
+but no sentence tells the reader that the kind split contains an override-sized effect on one registered kind. What a
+reader would wrongly conclude: that the kind split leaves "no override" intact kind by kind, apart from the carried
+reversal. The fix is wording only: state the locked-box value against the 0.25-nat margin, labelled exploratory and post
+hoc, and add that the registered locked items are shallowly registered (coupled neutral-line registration 2.34 nats on
+locked boxes, line 430), so this cell cannot separate an override from graded carry-over near the 2-nat threshold. This
+does not change any reading.
+
+**Minor**
+
+**N2. Exploratory values appear without an in-place post hoc label** (lines 290-291, 502-504, 509-510, 541-542, 568,
+574-575). Each cites section 6.1 or 6.3, whose heading says "Exploratory (post hoc)", and the summary paragraph (line 53)
+and sections 7 (lines 528, 536) and 8 (lines 556-558, 571) label them. The others do not, most visibly line 568, "On
+registered retries PB-ST itself finds a small positive effect, 0.17 nats", in the caveats, and line 574-575, "carry
+nearly the twins' effect". Line 63 says "exploratory" but not "post hoc". The commit subject labels the kind split
+"exploratory"; the registry headline is the note's title and carries no exploratory content.
+
+**N3. The RR finding is attributed to "earlier studies" including W6 to W6e** (lines 564-568). The cited source, design
+Provenance (design lines 10-12), lists W6 to W6e and then "the retry-registration study (RR), which found that the
+privileged task effect reaches registered failed retries". The note's "Earlier studies in this program found ..." followed
+by "W6 to W6e used the same 2-layer Transformer family ..., so for those the difference from PB-ST is one of design"
+implies that W6 to W6e made that finding and that a difference from PB-ST exists and is due to design. The design does
+not say so. Suggested: attribute the finding to RR, say the design does not describe RR's learners, and say only that W6
+to W6e share PB-ST's learner family.
+
+**N4. "So $b$ does not bound this learner's bias"** (line 526) asserts a negative that the data do not show. The planted
+learners not having the observed kind structure means $b$ is not shown to bound this learner's bias. Suggested: "is not
+known to bound".
+
+**N5. "On settled items both task lines raise predictions relative to the neutral line"** (lines 475-476) is true for the
+pooled strata only. On registered carried objects the aligned line lowers the coupled model's settled prediction by
+-0.499 nats against the neutral line. The next sentence states this, but the first should say "pooled".
+
+**N6. "The pattern is the same" with the uncoupled comparator** (lines 405-406, 479, 516) is a qualitative statement and
+holds for the signs. On unregistered carried objects the uncoupled comparator gives a reversal whose interval excludes
+zero (-0.303 nats, -0.551 to -0.055; ratio -0.182, -0.329 to -0.034), while the replay's includes zero. Suggested: "the
+signs are the same", with that difference noted.
+
+**N7. The response file is internally inconsistent and mischaracterises the review in one place.** Its m8 entry says
+"Partly agreed" (response line 87) and its last line says "No finding was declined" (line 101). Its B1 entry (lines
+40-42) presents the note's wording "no kind ... of the opposite sign" as a correction of the review, but the review's B1
+already said "include no law with opposite-signed kind effects" (review line 105). The response's factual point is right:
+design 8.1 gives the twin, twin-graded, exposure and override learners kind-specific registration depths ("retries and
+carried deep, locked boxes shallow"), so "no kind structure" would be wrong, and the note's sentence at lines 559-561 is
+the accurate form. No note change is needed; the response's last line should read "m8 was partly declined".
+
+### Point (e): the declined part of m8, and the planted-learner wording
+
+The declined part of m8, naming the retry-registration study's learners, is justified. The design names RR without its
+learners, RR has no entry in the project's results registry, and the note now says plainly that the design does not
+describe them (line 567-568) instead of asserting a learner. The replacement sentence introduces N3, which is a separate
+wording issue. The response's statement about planted kind-specific depths is correct against design 8.1, and the note's
+wording at lines 290-292 and 559-562 is accurate; it refines rather than corrects the review (N7).
