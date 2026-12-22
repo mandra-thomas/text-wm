@@ -14,6 +14,7 @@ They hold counts, timing, gate booleans and violation gaps only. Nothing from `s
 | qwen3.5-9b | 7872486 | L40S, atl1-1-03-004-23-0 | all six true | none | 0.123 / 0.028 | 0.1359 | 0.7845 |
 | qwen3-8b | 7872487 | L40S, atl1-1-03-004-25-0 | all six true | none | 0.223 / 0.049 | 0.0880 | 0.5455 |
 | mistral-7b-v0.3 | 7872490 | L40S, atl1-1-03-004-25-0 | all six true | none | 0.069 / 0.034 | 0.0811 | 0.5573 |
+| gemma4-31b-it | 7872491 | H200, atl1-1-03-018-2-0 | all six true | none | 0.086 / 0.048 | 0.2966 | 1.3943 |
 
 The six G0 booleans are leakage, tokens, head, gen_consistency, tokens_whole_word and tail_consistent. Each smoke
 scored 20 states, 40 queries and 100 replies (20 generation candidates). No near-tie (bf16) entries arose, because no
@@ -24,8 +25,10 @@ Reading: every included model passed G0; none is stopped. Pace, against the Sect
 1.3 for mistral-7b-v0.3 including loading; times 1.3 this is about 6.1 GPU-hours for the three, inside `BUDGET_GPUH` = 18
 with room for gemma4-31b-it.
 
-gemma4-31b-it (H200, smoke job 7872491) had not started when this record was committed. Its record is added here
-when it finishes, before its Stage 1.
+gemma4-31b-it (H200, smoke job 7872491, added 2026-12-22 before its Stage 1): all six G0 booleans true, no
+consistency violations, 20 states, 40 queries, 100 replies (20 generation candidates), model load 67.7 s; score rows
+finite (40 rows, 560 numeric fields, none non-finite). Pace on the Section 3 counts gives about 4.7 GPU-hours including
+loading, times 1.3 about 6.1; the four models together about 12.2 GPU-hours, inside `BUDGET_GPUH` = 18.
 
 ## Departure noted with the pre-freeze checks
 
