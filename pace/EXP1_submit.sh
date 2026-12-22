@@ -9,6 +9,18 @@
 #   pace/EXP1_submit.sh next      # one chain step (called by the main job's exit and budget traps; see below)
 #   pace/EXP1_submit.sh resubmit  # after a stopped chain (crash or time limit): one chain step without the crash check
 #   pace/EXP1_submit.sh analysis  # the analysis job alone (after every model is complete or marked)
+#   pace/EXP1_submit.sh full <model>...  # deviation D1 (2026-12-22): main jobs for the named models only, at once
+# full (D1, orchestration only): submits the main job of each named model without waiting for jobs of OTHER models.
+# Every model is checked first and nothing is submitted if one fails: in MODELS/QUEUE_ORDER and not "not run
+# (hardware)", not complete (DONE.json), no status marker (a refused GC or other marker is final), a passed smoke
+# record, no queued or running job of the same model in jobs.txt. Time limit as a chain step: min(1.5 x projection,
+# remainder less 5 minutes), ceiling-bound when the remainder binds; the remainder here also subtracts the unexpired
+# time limits of every queued or running EXP1 GPU job (sacct TimelimitRaw - ElapsedRaw), so that concurrent limits and
+# the time used never sum to more than BUDGET_GPUH. A remainder under 15 minutes refuses (no marker is written; the
+# chain's ceiling rule is unchanged). Jobs are logged in jobs.txt with mode=full; their exit trap's `next` call takes no
+# chain step (it would otherwise submit models the operator did not name). After them, `resubmit` or `full` continues;
+# the analysis is submitted by `analysis` (or by a later chain step).
+# Every sbatch (all stages) carries --exclude of the two L40S nodes that threw uncorrectable ECC errors (D1).
 # The main chain (implementation clarification 18, review M1-M3): models run ONE AT A TIME in QUEUE_ORDER; each main
 # job, when it ends, submits the next step. A step computes the GPU-hours used (sum of sacct ElapsedRaw over the GPU
 # jobs in jobs.txt, plus EXP1_USED_GPUH) and the remainder of BUDGET_GPUH, then:
@@ -43,7 +55,8 @@ git tag --points-at HEAD | grep -qE '^research-EXP1-house-qfree-(params|deviatio
   || { echo "HEAD is not at an EXP1 addendum or deviation tag"; exit 1; }
 [[ "$(git status --porcelain | wc -l | tr -d ' ')" == 0 ]] || { echo "dirty checkout"; exit 1; }
 mkdir -p "${ROOT}/logs" "${ROOT}/scores"
-COMMON=("--nice=${EXP1_NICE:-0}" "--chdir=${ROOT}")
+EXCLUDE_NODES="atl1-1-03-004-21-0,atl1-1-03-004-23-0"   # D1: uncorrectable ECC errors on both (22 Dec)
+COMMON=("--nice=${EXP1_NICE:-0}" "--chdir=${ROOT}" "--exclude=${EXCLUDE_NODES}")
 [[ -n "${EXP1_ACCOUNT:-}" ]] && COMMON+=(-A "${EXP1_ACCOUNT}")
 [[ -n "${EXP1_QOS:-}" ]] && COMMON+=(-q "${EXP1_QOS}")
 [[ -n "${EXP1_DEADLINE:-}" ]] && COMMON+=("--deadline=${EXP1_DEADLINE}")
@@ -76,7 +89,7 @@ sub() {  # <model> <stage> <expect> sbatch-args... ; prints the job id; logs a s
        EXP1_CEILING_BOUND="${SUB_BOUND:-0}" EXP1_LS_ROOT="${EXP1_LS_ROOT}" \
        sbatch --parsable --export=ALL "${COMMON[@]}" "$@") || return 1
   [[ "${id}" =~ ^[0-9]+$ ]] || return 1
-  echo "$(date '+%F %T') $(git tag --points-at HEAD | grep -E '^research-EXP1-house-qfree-(params|deviation)-' | paste -sd, -) $(git rev-parse --short HEAD) ${id} stage=${stage} model=${model} sbatch ${COMMON[*]} $*" >> "${ROOT}/jobs.txt"
+  echo "$(date '+%F %T') $(git tag --points-at HEAD | grep -E '^research-EXP1-house-qfree-(params|deviation)-' | paste -sd, -) $(git rev-parse --short HEAD) ${id} stage=${stage} model=${model}${SUB_MODE:+ mode=${SUB_MODE}} sbatch ${COMMON[*]} $*" >> "${ROOT}/jobs.txt"
   echo "${id}"
 }
 
@@ -128,6 +141,72 @@ used_gpuh() {  # GPU-hours used by this study: sacct ElapsedRaw summed over the 
     secs=$(awk '{s += $1} END {print s + 0}' <<< "${secs}")
   fi
   awk -v s="${secs}" -v l="${EXP1_USED_GPUH:-0}" 'BEGIN{printf "%.4f\n", s / 3600 + l}'
+}
+
+reserved_gpuh() {  # D1: unexpired time limits (TimelimitRaw minutes - ElapsedRaw) of the queued or running GPU jobs
+  local act="$1" ids out
+  ids=$(awk '$6 ~ /^stage=(smoke|main)$/ {print $5}' "${ROOT}/jobs.txt" 2>/dev/null | sort -u \
+        | grep -xF -f <(tr ' ' '\n' <<< "${act}" | grep -E '^[0-9]+$') | paste -sd, -) || true      # no match: none
+  [[ -z "${ids}" ]] && { echo 0.0000; return 0; }
+  out=$(sacct -n -X -P -j "${ids}" -o TimelimitRaw,ElapsedRaw) || { echo "sacct failed" >&2; return 1; }
+  awk -F'|' 'NF == 0 {next} $1 !~ /^[0-9]+$/ || $2 !~ /^[0-9]+$/ {bad = 1}
+             {r = $1 * 60 - $2; if (r > 0) s += r} END {if (bad) exit 1; printf "%.4f\n", s / 3600}' <<< "${out}" \
+    || { echo "sacct time limit not numeric" >&2; return 1; }
+}
+
+full_mode() {  # D1: main jobs for the named models (see the header)
+  local m st h a budget used res left now minutes cap bound part cons exp id seen=" " ok=1 table all prev pm
+  (( $# > 0 )) || { echo "full: name at least one model"; return 1; }
+  : "${EXP1_USED_GPUH:?set EXP1_USED_GPUH: study GPU-hours outside jobs.txt, 0 if none}"
+  if grep -q " stage=analysis " "${ROOT}/jobs.txt" 2>/dev/null; then echo "the analysis is already submitted: refused"; return 1; fi
+  [[ ! -f "${ROOT}/analysis/metrics.json" ]] || { echo "the analysis has run: refused"; return 1; }
+  a=$(active) || { echo "squeue failed: refused"; return 1; }
+  all=" $(models) "
+  table=$(project)
+  for m in "$@"; do
+    if [[ "${seen}" == *" ${m} "* ]]; then echo "${m}: named twice: refused"; ok=0; continue; fi
+    seen+="${m} "
+    [[ "${all}" == *" ${m} "* ]] || { echo "${m}: not in QUEUE_ORDER or not run (hardware): refused"; ok=0; continue; }
+    [[ ! -f "${ROOT}/scores/${m}/evaluation/DONE.json" ]] || { echo "${m}: evaluation complete: refused"; ok=0; continue; }
+    [[ ! -f "${ROOT}/scores/status/${m}.json" ]] \
+      || { echo "${m}: status marker exists ($(tr -d '\n' < "${ROOT}/scores/status/${m}.json")): refused"; ok=0; continue; }
+    st=$(awk -v m="${m}" '$1 == m {print $2}' <<< "${table}")
+    [[ "${st}" == passed ]] || { echo "${m}: smoke ${st:-missing}: refused"; ok=0; continue; }
+    prev=$(awk -v m="model=${m}" '$7 == m {print $5}' "${ROOT}/jobs.txt" 2>/dev/null | sort -u \
+           | grep -xF -f <(tr ' ' '\n' <<< "${a}" | grep -E '^[0-9]+$') | paste -sd' ' -) || true   # no match: none
+    [[ -z "${prev}" ]] || { echo "${m}: job(s) of this model still queued or running: ${prev}: refused"; ok=0; continue; }
+  done
+  [[ "${ok}" == 1 ]] || { echo "full: nothing submitted"; return 1; }
+  budget=$(pyc -c 'import sys; from wf.research.lsq import params as PR; print(PR.load(sys.argv[1]).budget_gpuh)' "${PARAMS}")
+  used=$(used_gpuh) || { echo "GPU-hours used could not be computed (sacct): refused"; return 1; }
+  res=$(reserved_gpuh "${a}") || { echo "time limits of queued jobs could not be read (sacct): refused"; return 1; }
+  now=$(date -u '+%FT%TZ')
+  local plan=()   # all limits are computed before any submission: either every named model is submitted or none
+  for m in "$@"; do
+    left=$(awk -v b="${budget}" -v u="${used}" -v r="${res}" 'BEGIN{printf "%.4f\n", b - u - r}')
+    if awk -v l="${left}" 'BEGIN{exit !(l < 0.25)}'; then
+      echo "${m}: remainder ${left} GPU-h (used ${used}, reserved ${res}) under 15 minutes: refused"
+      echo "full: nothing submitted"; return 1
+    fi
+    h=$(awk -v m="${m}" '$1 == m {print $3}' <<< "${table}")
+    minutes=$(awk -v h="${h}" 'BEGIN{m = int((1.5 * h * 60 + 14) / 15) * 15; if (m < 60) m = 60; print m}')
+    cap=$(awk -v l="${left}" 'BEGIN{print int(l * 60) - 5}')   # R6: 5 minutes for the exit trap and KillWait
+    bound=0
+    if (( minutes >= cap )); then minutes="${cap}"; bound=1; fi
+    plan+=("${m}:${h}:${minutes}:${bound}:${left}:${res}")
+    res=$(awk -v r="${res}" -v n="${minutes}" 'BEGIN{printf "%.4f\n", r + n / 60}')
+  done
+  for pm in "${plan[@]}"; do
+    IFS=: read -r m h minutes bound left res <<< "${pm}"
+    read -r part cons exp < <(gpu_of "${m}")
+    SUB_BOUND="${bound}"; SUB_MODE=full
+    id=$(sub "${m}" main "${exp}" -p "${part}" --gres=gpu:1 --constraint="${cons}" \
+         --mem="$(mem_of "${m}")G" -t "$((minutes / 60)):$(printf %02d $((minutes % 60))):00" \
+         "${CODE}/pace/EXP1_gpu.sbatch") || { echo "submission for ${m} failed"; return 1; }
+    SUB_MODE=""
+    record_step "${m}" "{\"step\": \"submitted (full, D1)\", \"job\": \"${id}\", \"projection_gpuh\": ${h}, \"limit_minutes\": ${minutes}, \"ceiling_bound\": ${bound}, \"remainder_gpuh\": ${left}, \"used_gpuh\": ${used}, \"reserved_gpuh\": ${res}, \"budget_gpuh\": ${budget}, \"time\": \"${now}\"}"
+    echo "${m}: submitted ${id} (limit ${minutes} min, ceiling bound ${bound}; remainder ${left} GPU-h after used ${used} and reserved ${res})"
+  done
 }
 
 record_step() {  # <model> <json>: budget/<model>.json (one line per step, appended)
@@ -184,7 +263,7 @@ next_step() {  # one step of the sequential chain; $1 = model the calling job ra
 
 pyc -m wf.research.lsq.params check --params "${PARAMS}" >/dev/null
 pyc -m wf.research.ls.frozen --materialize "${ROOT}/items" >/dev/null   # LS items, checked against frozen.json
-case "${1:?stage: smoke | project | chain | next | resubmit | analysis}" in
+case "${1:?stage: smoke | project | chain | next | resubmit | analysis | full <model>...}" in
   smoke)
     a=$(active) || { echo "squeue failed: refused"; exit 1; }
     [[ -z "${a// /}" ]] || { echo "EXP1 jobs still queued or running: ${a}"; exit 1; }
@@ -215,6 +294,10 @@ case "${1:?stage: smoke | project | chain | next | resubmit | analysis}" in
     : "${EXP1_USED_GPUH:?set EXP1_USED_GPUH: study GPU-hours outside jobs.txt, 0 if none}"
     next_step "" ;;
   next)
+    if [[ -n "${SLURM_JOB_ID:-}" ]] && awk -v j="${SLURM_JOB_ID}" '$5 == j && / mode=full / {f = 1} END {exit !f}' \
+         "${ROOT}/jobs.txt" 2>/dev/null; then
+      echo "per-model full job (D1): no chain step"; exit 0
+    fi
     a=$(active) || { echo "CHAIN STOPPED: squeue failed"; exit 1; }
     [[ -z "${a// /}" ]] || { echo "CHAIN STOPPED: other EXP1 jobs still queued or running: ${a}"; exit 1; }
     next_step "${EXP1_PREV_MODEL:?next is called by a main job (EXP1_PREV_MODEL)}" ;;
@@ -227,5 +310,7 @@ case "${1:?stage: smoke | project | chain | next | resubmit | analysis}" in
     next_step "" ;;
   analysis)
     analysis_job "" ;;
+  full)
+    shift; full_mode "$@" ;;
   *) echo "unknown stage"; exit 1 ;;
 esac

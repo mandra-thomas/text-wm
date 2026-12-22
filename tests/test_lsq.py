@@ -1556,7 +1556,9 @@ case "$1" in
   -) body=$(cat)
      case "${body}" in
        *not_run_hardware*) echo "${SIM_MODELS:?}" ;;
-       *projected_gpu_hours*) shift 2; for m in "$@"; do echo "${m} passed 2.00"; done ;;
+       *projected_gpu_hours*) shift 2; for m in "$@"; do
+           st="passed 2.00"; for e in ${SIM_PROJECT:-}; do [[ "${e%%=*}" == "${m}" ]] && st="${e#*=}"; done
+           echo "${m} ${st/:/ }"; done ;;
        *) exit 9 ;;
      esac ;;
   -m) mod="$2"; shift 2
@@ -1587,8 +1589,10 @@ def _sim(tmp_path):
     (serve / "bin/python").write_text(_FAKE_PY)
     (fake / "sbatch").write_text('#!/bin/bash\necho "$*" >> "${SIM_LOG}.sbatch"\n'
                                  'echo $((1000 + $(wc -l < "${SIM_LOG}.sbatch")))\n')
-    (fake / "squeue").write_text('#!/bin/bash\nexit "${SIM_SQUEUE_RC:-0}"\n')
-    (fake / "sacct").write_text('#!/bin/bash\n')
+    (fake / "squeue").write_text('#!/bin/bash\n[[ -n "${SIM_SQUEUE_OUT:-}" ]] && tr " " "\\n" <<< "${SIM_SQUEUE_OUT}"\n'
+                                 'exit "${SIM_SQUEUE_RC:-0}"\n')
+    (fake / "sacct").write_text('#!/bin/bash\ncase "$*" in *TimelimitRaw*) [[ -n "${SIM_SACCT_TL:-}" ]] && '
+                                'echo "${SIM_SACCT_TL}" ;; esac\nexit 0\n')
     for p in (serve / "bin/python", fake / "sbatch", fake / "squeue", fake / "sacct"):
         p.chmod(0o755)
     g = ["git", "-C", str(code), "-c", "user.name=t", "-c", "user.email=t@t"]
@@ -1765,3 +1769,115 @@ def test_n1_audit_key_refused_inside_git_and_never_overwritten(tmp_path):
     AX.export_rows(_audit_rows(), tmp_path / "a.jsonl", tmp_path / "k.jsonl", tmp_path / "m.json")
     with pytest.raises(FileExistsError):
         AX.export_rows(_audit_rows(), tmp_path / "a.jsonl", tmp_path / "k2.jsonl", tmp_path / "m2.json")
+
+
+# ============================================================================ deviation D1 (2026-12-22): per-model full
+
+
+_EXCL = "--exclude=atl1-1-03-004-21-0,atl1-1-03-004-23-0"
+
+
+def _job_line(jid, stage, model):
+    return f"2026-12-22 00:00:00 research-EXP1-house-qfree-params-x abc1234 {jid} stage={stage} model={model} sbatch x\n"
+
+
+def _submit(code, env, *args):
+    return subprocess.run(["bash", str(code / "pace/EXP1_submit.sh"), *args], cwd=code, env=env,
+                          capture_output=True, text=True)
+
+
+def test_d1_full_submits_only_the_named_models_while_another_model_is_queued(tmp_path):
+    """D1: `full m1 m3` submits main jobs for m1 and m3 only, although a smoke of m2 is still queued; every sbatch
+    carries the ECC exclusion; jobs.txt marks them mode=full; the queued job's unexpired limit (2 h) is reserved."""
+    code, root, env = _sim(tmp_path)
+    env.update(SIM_MODELS="m1 m2 m3", EXP1_USED_GPUH="0", SIM_SQUEUE_OUT="500", SIM_SACCT_TL="120|0",
+               SIM_BUDGET="20")
+    (root / "jobs.txt").write_text(_job_line(500, "smoke", "m2"))
+    r = _submit(code, env, "full", "m1", "m3")
+    assert r.returncode == 0, (r.stdout, r.stderr)
+    sb = _read(tmp_path / "log.sbatch").splitlines()
+    assert len(sb) == 2 and all(_EXCL in x and "-t 3:00:00" in x and "--dependency" not in x for x in sb), sb
+    jobs = _read(root / "jobs.txt").splitlines()[1:]
+    assert [j.split()[6] for j in jobs] == ["model=m1", "model=m3"], jobs
+    assert all("stage=main" in j and " mode=full " in j for j in jobs), jobs
+    b1 = json.loads(_read(root / "budget/m1.json").splitlines()[0])
+    b3 = json.loads(_read(root / "budget/m3.json").splitlines()[0])
+    # known answers: projection 2.00 -> limit 180 min; reserved 2 h (queued smoke), then 2 + 3 h for m3
+    assert b1["limit_minutes"] == 180 and b1["reserved_gpuh"] == pytest.approx(2.0) and b1["remainder_gpuh"] == 18
+    assert b3["reserved_gpuh"] == pytest.approx(5.0) and b3["remainder_gpuh"] == pytest.approx(15.0)
+    # the exit trap of a full job takes no chain step
+    r = _submit(code, {**env, "SLURM_JOB_ID": jobs[0].split()[4], "EXP1_PREV_MODEL": "m1"}, "next")
+    assert r.returncode == 0 and "no chain step" in r.stdout, (r.stdout, r.stderr)
+    assert len(_read(tmp_path / "log.sbatch").splitlines()) == 2
+
+
+def test_d1_reserved_limits_bind_the_time_limit(tmp_path):
+    """Budget 5, used 0, a queued job with 120 min left: remainder 3 GPU-h, cap 175 min < 180: ceiling bound."""
+    code, root, env = _sim(tmp_path)
+    env.update(EXP1_USED_GPUH="0", SIM_SQUEUE_OUT="500", SIM_SACCT_TL="120|0", SIM_BUDGET="5")
+    (root / "jobs.txt").write_text(_job_line(500, "smoke", "m2"))
+    r = _submit(code, env, "full", "m1")
+    assert r.returncode == 0, (r.stdout, r.stderr)
+    sb = _read(tmp_path / "log.sbatch").splitlines()
+    assert len(sb) == 1 and "-t 2:55:00" in sb[0] and _EXCL in sb[0], sb
+    assert json.loads(_read(root / "budget/m1.json"))["ceiling_bound"] == 1
+    # a second model would leave under 15 minutes: refused, and nothing at all is submitted
+    (tmp_path / "log.sbatch").unlink()
+    r = _submit(code, {**env, "SIM_MODELS": "m1 m2 m3", "SIM_SQUEUE_OUT": "500"}, "full", "m3", "m2")
+    assert r.returncode != 0 and "nothing submitted" in r.stdout, (r.stdout, r.stderr)
+    assert not (tmp_path / "log.sbatch").exists()
+
+
+@pytest.mark.parametrize("case", ["no_smoke", "failed_smoke", "gc_refused", "queued", "running_main", "done",
+                                  "unknown", "twice"])
+def test_d1_full_refusals_submit_nothing(tmp_path, case):
+    code, root, env = _sim(tmp_path)
+    env.update(SIM_MODELS="qwen3-8b llama3.1-8b m3", EXP1_USED_GPUH="0")
+    args, want = ["qwen3-8b", "m3"], None
+    if case == "no_smoke":
+        env["SIM_PROJECT"], want = "m3=no-smoke:nan", "m3: smoke no-smoke: refused"
+    elif case == "failed_smoke":
+        env["SIM_PROJECT"], want = "m3=failed:2.00", "m3: smoke failed: refused"
+    elif case == "gc_refused":   # the scorer's marker; project() shows no-smoke, the marker decides first
+        (root / "scores/status").mkdir(parents=True)
+        (root / "scores/status/llama3.1-8b.json").write_text('{"status": "not assessable (refused: GC)"}\n')
+        env["SIM_PROJECT"] = "llama3.1-8b=no-smoke:nan"
+        args, want = ["qwen3-8b", "llama3.1-8b"], "llama3.1-8b: status marker exists"
+    elif case in ("queued", "running_main"):
+        (root / "jobs.txt").write_text(_job_line(1500, "smoke" if case == "queued" else "main", "m3")
+                                       + _job_line(1600, "smoke", "llama3.1-8b"))
+        env["SIM_SQUEUE_OUT"] = "1500 1600"
+        want = "m3: job(s) of this model still queued or running: 1500: refused"
+    elif case == "done":
+        (root / "scores/m3/evaluation").mkdir(parents=True)
+        (root / "scores/m3/evaluation/DONE.json").write_text("{}")
+        want = "m3: evaluation complete: refused"
+    elif case == "unknown":
+        args, want = ["qwen3-8b", "gemma4-31b-it"], "gemma4-31b-it: not in QUEUE_ORDER"
+    else:
+        args, want = ["m3", "m3"], "m3: named twice: refused"
+    r = _submit(code, env, "full", *args)
+    assert r.returncode != 0 and want in r.stdout and "nothing submitted" in r.stdout, (case, r.stdout, r.stderr)
+    assert not (tmp_path / "log.sbatch").exists()
+    if case == "gc_refused":
+        assert "refused: GC" in r.stdout
+
+
+def test_d1_queued_job_of_another_model_still_blocks_chain_and_smoke_carries_the_exclusion(tmp_path):
+    code, root, env = _sim(tmp_path)
+    env.update(EXP1_USED_GPUH="0", SIM_SQUEUE_OUT="500")
+    (root / "jobs.txt").write_text(_job_line(500, "smoke", "m9"))
+    r = _submit(code, env, "chain")
+    assert r.returncode != 0 and "still queued or running: 500" in r.stdout, (r.stdout, r.stderr)
+    assert not (tmp_path / "log.sbatch").exists()
+    env.pop("SIM_SQUEUE_OUT")
+    (root / "jobs.txt").unlink()
+    r = _submit(code, env, "smoke")
+    assert r.returncode == 0, (r.stdout, r.stderr)
+    sb = _read(tmp_path / "log.sbatch").splitlines()
+    assert len(sb) == 2 and all(_EXCL in x for x in sb), sb
+    (tmp_path / "log.sbatch").unlink()
+    r = _submit(code, env, "chain")
+    assert r.returncode == 0, (r.stdout, r.stderr)
+    sb = _read(tmp_path / "log.sbatch").splitlines()
+    assert len(sb) == 1 and _EXCL in sb[0] and "mode=full" not in _read(root / "jobs.txt"), sb

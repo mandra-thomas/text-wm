@@ -839,3 +839,11 @@ Recorded and tagged (`posttraining-deviation-dpt3-2026-11-27`) before any seven-
 - **Unchanged.** The gate, its 0.70 threshold, every decision rule and the analysis code.
 
 **D-PT3 outcome (2026-11-27).** With seven examples the Llama-3.1-8B base still fails the gate: AUC 0.59 on the full score and 0.62 on the first token, against the 0.70 threshold (job 7369775, gate read in CPU job 7372556). The Llama lineage is recorded as not interpretable in the shared plain format, and the study stops there. About 0.42 GPU-hours were used.
+
+## EXP1 (house question-free readout), deviation D1: per-model submission of the main runs (2026-12-22)
+
+Recorded and tagged (`research-EXP1-house-qfree-deviation-2026-12-22-D1`) before any EXP1 practice or evaluation score existed. The full text is in `notes/research/paperA_cpu/designs/EXP1_house_question_free.md`, section 13.
+
+- **Change (orchestration only).** `pace/EXP1_submit.sh full <model>...` submits the named models' main jobs without waiting for jobs of other models, with every per-model check kept (passed smoke, status markers, no job of the same model queued, the budget rule with the unexpired limits of queued jobs reserved); every sbatch excludes two L40S nodes with ECC errors.
+- **Why.** The owner's instruction to start the other models without waiting for Gemma-4-31B, whose smoke was still pending.
+- **Unchanged.** Scoring, prompts, gates, analysis, the addendum's parameter values and the chain.

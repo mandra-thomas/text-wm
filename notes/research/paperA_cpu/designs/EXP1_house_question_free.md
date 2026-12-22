@@ -1319,6 +1319,39 @@ evaluation scores exist, nothing pre-specified changes; any added analysis is ex
 no score (job resubmission on the same GPU type, the same stack and the same weights) are logged but need no tag. A model
 that cannot be run on its GPU type is reported as "not run", never scored elsewhere.
 
+**Deviation record.**
+
+*D1 (2026-12-22): per-model submission of the main runs (orchestration only).* Tag
+`research-EXP1-house-qfree-deviation-2026-12-22-D1`.
+- What changed: `pace/EXP1_submit.sh` gains a stage `full <model>...` that submits the main job of each named model at
+  once, without waiting for jobs of other models; and every sbatch of every stage now carries
+  `--exclude=atl1-1-03-004-21-0,atl1-1-03-004-23-0` (two L40S nodes that threw uncorrectable ECC errors; setting
+  `SBATCH_EXCLUDE` in the environment had not reached sbatch during the smoke).
+- Why: the owner's instruction of 22 Dec to start the other models without waiting for Gemma-4-31B. The sequential chain
+  (clarification 18) refuses while any EXP1 job is queued, and its order puts Gemma before Qwen3.5-9B, so the pending
+  Gemma smoke held back every main run.
+- Checks kept per model: the model must be in `QUEUE_ORDER` and not "not run (hardware)"; not complete; no status marker
+  (a refused marker such as Llama-3.1-8B's "not assessable (refused: GC)" stays final); a passed smoke record; no queued or
+  running job of the same model. The "refuse while any EXP1 job is queued" condition is dropped only for jobs of other
+  models. Time limit as a chain step (1.5 x projection, capped by the remainder less 5 minutes, ceiling-bound when the
+  remainder binds). Because jobs may now run concurrently, the remainder also subtracts the unexpired time limits of every
+  queued or running EXP1 GPU job, so that the limits and the time used still never sum to more than `BUDGET_GPUH`. A
+  remainder under 15 minutes refuses without writing a marker. All named models are checked and their limits computed
+  before any submission: either all are submitted or none. The stack pin, the tag and freeze-ancestor checks and the
+  device check in `EXP1_gpu.sbatch` are unchanged.
+- Chain: `chain`, `next`, `resubmit`, `smoke`, `project` and `analysis` are unchanged apart from the node exclusion; a job
+  submitted by `full` is logged in `jobs.txt` with `mode=full`, and its exit trap's `next` call takes no chain step (it
+  would otherwise submit a model nobody named). The analysis is then submitted with `analysis` once every model is complete
+  or marked.
+- Tag check: the jobs accept a HEAD tagged `research-EXP1-house-qfree-(params|deviation)-` with a design-freeze tag among its
+  ancestors; the D1 tag meets this unchanged, and the addendum `EXP1_parameters.md` is byte-identical (SHA-256 84cf418c...).
+- Science: no change to scoring, prompts, gates, margins, estimands, decision rules, analysis or any parameter value. No
+  EXP1 practice or evaluation score existed when D1 was made (only the smoke records of the four models).
+- Tests: `tests/test_lsq.py` gains shell-simulation tests with a fake sbatch (subset submission with another model's job
+  queued, reserved limits by value, refusal of a missing or failed smoke, of a GC-refused marker, of a model with a queued
+  or running job, of a complete or unknown model, the exclusion on the smoke, chain and full submissions, and no chain
+  step after a `full` job). `tests/test_lsq.py` on CPU after the change: 114 passed, 1 skipped.
+
 ---
 
 ## 14. Named parameters, fixed in a tagged addendum

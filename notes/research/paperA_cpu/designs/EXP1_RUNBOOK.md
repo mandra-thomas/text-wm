@@ -133,6 +133,11 @@ definitions, the framing decision, the candidate token gate and the power record
   before the limit), which is when the ceiling is reached, and runs the next step at once;
 - when no model is left, submits the analysis.
 
+Per-model main runs (deviation D1, 2026-12-22): `EXP1_USED_GPUH=<hours outside jobs.txt> pace/EXP1_submit.sh full <model>...`
+submits the named models at once, with the chain's per-model checks and limit rule, without waiting for jobs of other
+models; it refuses a model with a queued or running job, and subtracts the unexpired limits of queued jobs from the
+remainder. Its jobs take no chain step at exit; submit the analysis with `analysis` when every model is complete or marked.
+
 Every step is appended to `$EXP1_ROOT/budget/<model>.json`; every submission is logged in `jobs.txt` with the tag and
 commit. A model whose smoke refused carries "not assessable (refused: <check>)" (written by the scorer) and is never
 submitted; a model with no passed smoke and no marker stops the chain. Markers are never written by hand except as
