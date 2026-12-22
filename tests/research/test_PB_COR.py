@@ -472,10 +472,11 @@ def test_load_refuses_mixed_runs_and_checks_calibration(tmp_path):
     for bad, head in (({("LR1", "ML", 1): m(), ("LR1", "IPW", 1): m(c="b" * 40)}, None),
                       ({("LR1", "ML", 1): m(), ("LR1", "IPW", 1): m(p="q" * 64)}, None),
                       ({("LR1", "ML", 1): m(c="b" * 40)}, None),
-                      ({("LR1", "ML", 1): m()}, "b" * 40),
-                      ({("LR1", "ML", 1): m(prep={"data.npz": "x"}), ("LR1", "IPW", 1): m(prep={"data.npz": "y"})}, None)):
+                      ({("LR1", "ML", 1): m()}, "b" * 40)):
         with pytest.raises(SystemExit):
             A.check_units(bad, ident, head)
+    assert A.check_units({("LR1", "ML", 1): m(prep={"data.npz": "x"}), ("LR1", "IPW", 1): m(prep={"data.npz": "y"}),
+                          ("LR9", "ML", 1): m(prep={"data.npz": "z"})}, ident, None) == {("LR1", 1)}
     A.check_units({("LR1", "ML", 1): m(prep={"data.npz": "x"}), ("LR1", "IPW", 1): m(prep={"data.npz": "x", "transcript.npy": "t"})}, ident, None)
     plan = tmp_path / "calib.json"; plan.write_text('{"seeds": [1, 2], "gens": ["LR1", "LR9"], "arms": ["ML", "IPW"]}')
     C = {"commit": "a" * 40, "plan_sha256": A.sha256_file(plan), "complete": True, "n_units": 8, "seeds": [1, 2], "lead": "IPW"}
@@ -538,3 +539,32 @@ def test_auc_matches_pairwise_count():
         assert M.auc(a, b) == pytest.approx(ref, abs=1e-12)
         a, b = rng.random(50), rng.random(20)
         assert M.auc(a, b) == pytest.approx((a[:, None] > b[None]).mean(), abs=1e-12)
+
+
+def test_load_drops_refitted_seeds_and_checks_refs(tmp_path):
+    import json
+    import subprocess
+    from wf.research.pbcor import probes as PR
+    A = _analysis()
+    refs = tmp_path / "refs"; refs.mkdir()
+    sha = {}
+    for g in A.GENS:
+        rows = [{"kind": "x", "obj": 1, "g": g}]; PR.write(refs / f"probes_{g}.jsonl.gz", rows); sha[g] = PR.sha(rows)
+        np.savez(refs / f"refs_{g}.npz", a=np.zeros(1))
+    root = tmp_path / "run"; root.mkdir()
+    ident = {"commit": "a" * 40, "plan_sha256": "p" * 64, "probes_sha": {**sha, "LR1": "0" * 64}}
+    (root / "RUN_IDENTITY.json").write_text(json.dumps(ident))
+    A.ref_info = lambda rows, z: {}                                          # toy refs: only the checks are under test
+    with pytest.raises(SystemExit):
+        A.load(root, refs, head=None)
+    (root / "RUN_IDENTITY.json").write_text(json.dumps({**ident, "probes_sha": sha}))
+    for a, prep in (("ML", "x"), ("IPW", "y")):
+        d = root / "runs" / "LR1" / a / "seed1"; _fake_unit(d, "a" * 40, "p" * 64, {"data.npz": prep})
+        (d / "measures.json").write_text("{}"); np.savez(d / "probes.npz", p=np.zeros(3))
+    D, R, idt = A.load(root, refs, head=None)
+    assert all(1 not in D.get(("LR1", a), {}) for a in A.ARMS) and idt["prep_not_assessable"] == [["LR1", 1]]
+    assert set(idt["refs_sha256"]) == {f"{k}_{g}.{e}" for g in A.GENS for k, e in (("probes", "jsonl.gz"), ("refs", "npz"))}
+    subprocess.run(["git", "init", "-q", str(tmp_path / "g")], check=True)
+    assert A.checkout_status(tmp_path / "g") == ""
+    (tmp_path / "g" / "f").write_text("x")
+    assert A.checkout_status(tmp_path / "g").strip() == "?? f"

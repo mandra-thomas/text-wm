@@ -171,10 +171,15 @@ def identity_of(root: Path) -> dict:
     return json.load(open(p))
 
 
-def check_units(metas: dict, ident: dict, head: str | None) -> None:
-    """Every unit of one commit and one plan, equal to the run identity and (if given) to the analysis checkout's HEAD;
-    within each (gen, seed), every arm read the same prepared data (content hashes of data.npz, transcript.npy,
-    hidden.npy; only keys present in both are compared)."""
+def checkout_status(path: Path = REPO) -> str:
+    """`git status --porcelain` of the analysis checkout ('' = clean); recorded in metrics.json."""
+    return subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True, cwd=path).stdout
+
+
+def check_units(metas: dict, ident: dict, head: str | None) -> set:
+    """Every unit of one commit and one plan, equal to the run identity and (if given) to the analysis checkout's HEAD.
+    Returns the (gen, seed)s whose arms read different prepared data (content hashes of data.npz, transcript.npy,
+    hidden.npy; only keys present in both are compared): by the rule of section 10 their units are not assessable."""
     commits = {m.get("commit") for m in metas.values()}; plans = {m.get("plan_sha256") for m in metas.values()}
     if len(commits) > 1 or len(plans) > 1:
         raise SystemExit(f"mixed run identity: commits {sorted(map(str, commits))}, plans {sorted(map(str, plans))}")
@@ -182,12 +187,14 @@ def check_units(metas: dict, ident: dict, head: str | None) -> None:
         raise SystemExit("units differ from RUN_IDENTITY.json")
     if head is not None and ident["commit"] != head:
         raise SystemExit(f"analysis checkout HEAD {head} is not the units' commit {ident['commit']}")
-    seen: dict = {}
+    seen: dict = {}; bad = set()
     for (g, a, s), m in metas.items():
         for k, v in (m.get("prep_sha256") or {}).items():
             w = seen.setdefault((g, s, k), (a, v))
             if w[1] != v:
-                raise SystemExit(f"{g} seed {s}: arms {w[0]} and {a} read different {k} (prepared data refitted?)")
+                print(f"{g} seed {s}: arms {w[0]} and {a} read different {k} (prepared data refitted): not assessable")
+                bad.add((g, s))
+    return bad
 
 
 def load(root: Path, refs: Path, head: str | None = "checkout") -> tuple:
@@ -196,7 +203,10 @@ def load(root: Path, refs: Path, head: str | None = "checkout") -> tuple:
     D: dict = {}; R = {}; metas = {}
     ident = identity_of(root)
     for g in GENS:
-        R[g] = ref_info(PR.read(refs / f"probes_{g}.jsonl.gz"), np.load(refs / f"refs_{g}.npz"))
+        rows = PR.read(refs / f"probes_{g}.jsonl.gz")
+        if ident.get("probes_sha") and PR.sha(rows) != ident["probes_sha"][g]:
+            raise SystemExit(f"{refs}/probes_{g}.jsonl.gz differs from the run's probes_sha")
+        R[g] = ref_info(rows, np.load(refs / f"refs_{g}.npz"))
         for a in ARMS:
             for d in sorted((root / "runs" / g / a).glob("seed*")):
                 if not (d / "DONE").exists():
@@ -209,7 +219,12 @@ def load(root: Path, refs: Path, head: str | None = "checkout") -> tuple:
                 r["p"] = np.load(d / "probes.npz")["p"].astype(float)
                 D.setdefault((g, a), {})[r["meta"]["seed"]] = r
                 metas[(g, a, r["meta"]["seed"])] = r["meta"]
-    check_units(metas, ident, head_commit() if head == "checkout" else head)
+    bad = check_units(metas, ident, head_commit() if head == "checkout" else head)
+    for g, s in bad:                                   # the (gen, seed)'s units leave; its seed is then incomplete
+        for a in ARMS:
+            D.get((g, a), {}).pop(s, None)
+    ident = {**ident, "prep_not_assessable": sorted([g, s] for g, s in bad),
+             "refs_sha256": {f.name: sha256_file(f) for g in GENS for f in (refs / f"probes_{g}.jsonl.gz", refs / f"refs_{g}.npz")}}
     return D, R, ident
 
 
@@ -526,7 +541,9 @@ def fmt(t, d=3):
 def report(Z) -> str:
     L = ["# PB-COR: machine report", "", f"Seeds: {len(Z['seeds'])}; runs: {Z['n_runs']}; lead weighting {Z['lead']}. Means over seeds with 95% intervals.", "",
          "## Gates", "", "```", json.dumps(Z["gates"], indent=1), "```", "", "## Per-arm competence (neutral line)", "", "```",
-         json.dumps(Z["competence"], indent=1), "```", "", "## Primary tests", ""]
+         json.dumps(Z["competence"], indent=1), "```", "",
+         f"(world, seed)s not assessable (prepared data differ between arms): {Z.get('prep_not_assessable', [])}; "
+         f"analysis checkout status: {'clean' if not Z.get('checkout_status') else 'DIRTY'}", "", "## Primary tests", ""]
     for k, v in Z["primary"].items():
         L += [f"**{k}.** {v['what']}: **{v['reading']}** (one-sided p {v['p_one_sided']:.2g}, raw {v['p_one_sided_raw']:.2g}; "
               f"Holm-adjusted {v['holm']:.2g})", ""]
@@ -585,6 +602,8 @@ def main():
     Z = analyse(D, R, lead=cal["lead"])
     Z["run_identity"] = {"commit": ident["commit"], "plan_sha256": ident["plan_sha256"], "plan_file": ident.get("plan_file")}
     Z["calibration_file"] = cal
+    Z["prep_not_assessable"] = ident["prep_not_assessable"]; Z["refs_sha256"] = ident["refs_sha256"]
+    Z["checkout_status"] = checkout_status()
     (out / "metrics.json").write_text(json.dumps(Z, indent=1))
     (out / "report.md").write_text(report(Z))
     (out / "SHA256SUMS").write_text("".join(f"{hashlib.sha256((out / f).read_bytes()).hexdigest()}  {f}\n" for f in ("metrics.json", "report.md")))

@@ -228,7 +228,13 @@ model has nothing to lose on settled failures. In the incompetent scenario at hi
 competence criterion does not detect the planted "half-way to a constant" learner (the unclipped weights lead in 98% of
 replicates, and P1 and P4 stay supported), so the scenario tests the lead rule only at high noise. P2's power at 24 seeds and high
 noise also varies between scenarios that share the deployable learners (0.90 and 0.85 in derived, 0.79 and 0.70 in p3null, 0.70 and
-0.76 in incompetent), by more than binomial error; this was not explained before the freeze. The seed-count rule (power at least 0.8 on
+0.76 in incompetent), by more than binomial error. The confirming review (2026-12-22) explained it by Holm's step-down order with
+P3: the p3null and incompetent scenarios give ordinary training no settled residual, so P3 is supported in only 0 to 1 of 100
+replicates there (100 of 100 in derived); when P3 does not reject, P2 moves up one rank in Holm and its multiplier doubles. In
+derived, the share of replicates whose P2 Holm value is at most 0.025 (the pass rate one rank higher) is 0.76 and 0.78, which matches
+p3null's observed 0.79 and 0.70; the deployable learners and the clean-data condition are identical across these scenarios. So P2's
+power at 24 seeds and high noise is about 0.85 to 0.90 if P3 is supported and about 0.70 to 0.79 if it is not. The incompetent
+scenario's lower P2 is not caused by incompetence, and its lower P1 mixes incompetence with the same Holm effect. The seed-count rule (power at least 0.8 on
 every primary under derived and null support at most 0.05 on every primary, both at high noise) is met first at **24 seeds**, the
 frozen `MIN_SEEDS`.
 
@@ -308,7 +314,9 @@ competent in every unit, about 400 s per unit. To keep "not opened" checkable, t
 is `notes/research/PB_COR_calib1_SHA256SUMS` (its own SHA-256
 `cb933cd12e1a650af051cb4697b54b2cc89f3fd6f9fab44e13dcec8715c66f59`).
 
-**Smoke of the real sbatch path (2026-12-22).** The calibration sbatch with the tiny run list `PB_COR_runlist_smoke.json` (PBCOR_RUN, PBCOR_PLAN, PBCOR_LIMIT_S overrides) is the smoke for the calibration, its summary and the gate. The first smoke (Slurm 7874209, commit 6c20f93) failed after 1:48: the disk check walked the run folder while a worker renamed a unit's `.tmp` folder and raised `FileNotFoundError`. Fixed in 8a30afa (`disk_mb` skips vanished entries; test added). The rerun (Slurm 7874863, commit 8a30afa, log `logs/PB-COR-smoke_7874863.out`, output `smoke/calib-8a30afa`) was queued (priority) when this was written; its outcome is recorded in the handoff. The planted results of section 4 (PB-COR-dev3, Slurm 7874210) ran at 6c20f93; the disk check fix does not touch the planted script.
+**Smoke of the real sbatch path (2026-12-22).** The calibration sbatch with the tiny run list `PB_COR_runlist_smoke.json` (PBCOR_RUN, PBCOR_PLAN, PBCOR_LIMIT_S overrides) is the smoke for the calibration, its summary and the gate. The first smoke (Slurm 7874209, commit 6c20f93) failed after 1:48: the disk check walked the run folder while a worker renamed a unit's `.tmp` folder and raised `FileNotFoundError`. Fixed in 8a30afa (`disk_mb` skips vanished entries; test added). The rerun (Slurm 7874863, commit 8a30afa, log `logs/PB-COR-smoke_7874863.out`, output `smoke/calib-8a30afa`) finished all 14 units (`failed=[]`); its log ends with `runner rc=0`, `calibration summary rc=0` and `gate rc=0 lead IPWC`. That lead
+is what the fixed rule gives on the tiny smoke run list (no competent unclipped weights after 20 steps); it is not the study's lead,
+which only the second calibration decides. The planted results of section 4 (PB-COR-dev3, Slurm 7874210) ran at 6c20f93; the disk check fix does not touch the planted script.
 
 **Second calibration** (`pace/research/PB_COR_calib.sbatch`, run list `PB_COR_runlist_calib.json`): all 13 conditions, seeds 2901 to
 2903, both worlds, competence only (the runner writes the neutral line only, computes and times the planner readings and drops them, and
@@ -323,8 +331,9 @@ it on its own output and the main job runs it before starting, and refuses other
 file itself, checks its commit and plan again and records its SHA-256. No hand-set variable chooses the lead. Every run folder
 carries a `RUN_IDENTITY.json` (commit, plan hash, probe hashes, seeds, worlds, conditions) written on first start; the runner
 refuses a folder whose identity or finished units differ, and the analysis refuses mixed units, units that differ from the
-identity, a checkout whose HEAD is not their commit, and a (world, seed) whose conditions read different prepared arrays
-(content hashes in each unit's record).
+identity, a checkout whose HEAD is not their commit, and probe files that differ from the identity's `probes_sha`; it records the
+SHA-256 of the reference files it reads and the checkout's `git status --porcelain`. A (world, seed) whose conditions read different
+prepared arrays (content hashes in each unit's record) is not assessable by the rule of section 10.
 
 **Per-condition competence.** A model is competent if its neutral-line divergence is at most half the best constant's and its level area
 under the curve is at least 0.90; a condition is competent if at least 75% of its seeds are, in both worlds.
@@ -440,7 +449,22 @@ conditions in half precision. Measured: a unit's records take about 20 KB, a kep
 Pace (development job and first calibration, 24 parallel processes): data preparation 65 to 89 s, propensity fits about 400 s, a start
 model 250 to 400 s, training a condition 390 to 480 s, planner readings 31 s, probe readings 0.5 s. Calibration: 78 condition units,
 about 40 minutes; limit 1 h. Main run: 676 condition units, 26 start models and 156 preparation units (data and the two propensity fits per world and seed), about 4.2 h on 24 processes;
-limit 6 h with no new unit in the last 15 minutes; resubmitting the same file resumes. The runner stops starting work at 900 MB or at its time limit, and resumes from finished units.
+limit 9 h (fixed 2026-12-22 so that the measured 4.2 h fits with a wide margin) with no new unit in the last 15 minutes; resubmitting
+the same file resumes. The runner stops starting work at 900 MB or at its time limit, and resumes from finished units.
+
+**Resubmission rule (fixed 2026-12-22, before the tag).** Prepared data live in node-local cache, and the propensity fits are torch
+training runs, so a refit on another node need not be bit-identical. If a resubmission is ever needed and a refit of the prepared data
+on a new node is not bit-identical by hash, the resubmission reuses the first node's prepared-data files (hashed and recorded) and
+never refits; if those are lost, the units affected are reported "not assessable", and nothing else changes. Implementation: a main
+job that ends incomplete (runner rc not 0) copies the node-local prepared data of its unfinished (world, seed)s to
+`main_prep_carry/` in the study folder with a SHA-256 manifest (also copied to `logs/prep_carry_<job>.sha256`); a resubmission
+verifies the manifest and restores the files before the runner starts, so the runner finds them and does not refit. If the files fail
+their hashes or were never kept (for example a node failure), they are not restored; a (world, seed) whose conditions then read
+different prepared arrays has all its condition units dropped by the analysis and listed in `metrics.json` (`prep_not_assessable`),
+so its seed is incomplete; the two spare seeds cover up to two such seeds. The rule is decided by hashes alone and is blind to
+outcomes. The analysis must run at the units' commit, so a bug found in the analysis after the main run is handled as a logged
+deviation, and any post-tag code fix needs a new calibration (about 40 CPU-minutes) because the gate requires the calibration's
+commit to equal HEAD.
 
 ## 11. Limits
 
