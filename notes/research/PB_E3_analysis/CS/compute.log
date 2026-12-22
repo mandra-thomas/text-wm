@@ -1,0 +1,13 @@
+SC comparison {'n_mine': 75012, 'n_sc': 75012, 'same_keys': True, 'max_rel_diff': 1.2640044694163453e-14}
+RAND         overall  R_C1 TLD 0.672 (H-SP 0.428)  M10m 0.369 (H-SP 0.264)  D_C1 0.303 (H-SP 0.164)
+RAND         len1to5  R_C1 TLD 0.817 (H-SP 0.391)  M10m 0.367 (H-SP 0.230)  D_C1 0.450 (H-SP 0.161)
+B2_onpol_P   overall  R_C1 TLD 1.008 (H-SP 1.363)  M10m 0.461 (H-SP 0.555)  D_C1 0.547 (H-SP 0.808)
+B2_onpol_P   len1to5  R_C1 TLD -0.586 (H-SP -0.333)  M10m -0.108 (H-SP 0.508)  D_C1 -0.478 (H-SP -0.840)
+B2_onpol_S   overall  R_C1 TLD -0.184 (H-SP -0.211)  M10m -0.375 (H-SP -0.467)  D_C1 0.191 (H-SP 0.256)
+B2_onpol_S   len1to5  R_C1 TLD -0.030 (H-SP -0.043)  M10m -0.055 (H-SP -0.077)  D_C1 0.026 (H-SP 0.035)
+B2_onpol_PR  overall  R_C1 TLD 0.787 (H-SP 0.892)  M10m 0.420 (H-SP 0.468)  D_C1 0.367 (H-SP 0.424)
+B2_onpol_PR  len1to5  R_C1 TLD 0.733 (H-SP 1.119)  M10m -1.162 (H-SP -0.064)  D_C1 1.894 (H-SP 1.183)
+B2_mix       overall  R_C1 TLD -0.289 (H-SP -0.330)  M10m -0.947 (H-SP -1.715)  D_C1 0.658 (H-SP 1.385)
+B2_mix       len1to5  R_C1 TLD -0.038 (H-SP -0.050)  M10m -0.072 (H-SP -0.094)  D_C1 0.034 (H-SP 0.043)
+LR1 {'n_len1to5': 785, 'corr_C1_ep_len1to5': 0.988, 'corr_C1_step_len1to5': 0.555, 'corr_ep_step_len1to5': 0.567, 'corr_C1P_exactP_len1to5': 0.94, 'mean_nats_len1to5': {'x_ep': 0.7072235508876088, 'x_step': 1.2788036583818223, 'x_C1': 0.7000929857327417}, 'corr_seedmean_y_with': {'ep': 0.8855934144510533, 'step': 0.565068575289742, 'C1': 0.8966533216774206}, 'separable': False}
+LR9 {'n_len1to5': 796, 'corr_C1_ep_len1to5': 0.978, 'corr_C1_step_len1to5': 0.436, 'corr_ep_step_len1to5': 0.48, 'corr_C1P_exactP_len1to5': 0.907, 'mean_nats_len1to5': {'x_ep': 0.4390613172447157, 'x_step': 1.3390454724351835, 'x_C1': 0.4325524953102531}, 'corr_seedmean_y_with': {'ep': 0.9011502910577667, 'step': 0.45387036953328724, 'C1': 0.9144024797338791}, 'separable': False}

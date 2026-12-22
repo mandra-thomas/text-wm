@@ -4,6 +4,8 @@ Status: sections 0 to 3 (applicability, code and tests, quantities, the post hoc
 pushed before anything in this record was computed and before any table of the generalised learner existed. Branch
 `research/PB-E3`. Written 2026-12-22. The regression on TLD's stored scores is post hoc and descriptive; it does not
 change TLD's frozen reading. The coarse predictions for E3A's arms are a prediction record, pushed before E3A's freeze.
+Sections 4 to 7 (results, a separating test, the coarse predictions for E3A's arms, limits) were added after the
+computation, in one commit pushed while no E3A job had been submitted (section 6).
 
 ## 0. Question and applicability
 
@@ -93,3 +95,202 @@ Both are in sample and post hoc.
 the stored on-policy sets, beside H-SP's values (0.264, 0.428, $D$ = 0.164 on RAND overall). If $R_{C1}$(M10m) lies
 within 0.05 of H-SP's 0.264, E3A cannot tell the coarse learner from the exact one on its primary reading, and this
 record says so.
+
+## 4. Results (computed after sections 0 to 3 were pushed)
+
+**Run.** `scripts/research/pb_e3cs_compute.py` as committed in ac8bff6, unchanged, run once (10 workers); it did not
+crash and no code deviation was needed. Outputs: `PB_E3_analysis/CS/cs_results.json`, `cs_per_probe.jsonl` and the
+run's log `compute.log` (copied from the archive). The two class tables stay in the archive
+(`research_2026-12/PB_E3/CS/coarse_tables_{LR1,LR9}_le5.pkl`, about 12 MB each); their SHA-256 values are in
+`cs_results.json` and in `CS/ARCHIVE_TABLES.sha256`, and were re-checked against the files on disk.
+
+**Checks.** The seven tests of section 1 pass (rerun 2026-12-22 on this commit). The full comparison with SC's frozen
+LR1 table (test 1 run against the archive): 75,012 box-aware classes in both tables, the same key set, largest
+relative difference $1.3 \times 10^{-14}$. The generalised learner therefore reproduces SC's on everything SC computed.
+
+### 4.1 Coarse R beside the exact (H-SP) values
+
+$R_{C1}$ is the relative excess an exact learner of the box-blind classes would show, per world and then averaged
+over the two worlds, as defined in section 2. "TLD pair" is TLD's 10% mixture of the privileged and same-information
+players (20% random choice) against those two players; "matched pair" is E3A's 10% mixture of the two half-random
+players against those two players. D is the TLD pair's value minus the matched pair's.
+
+| Set, stratum | TLD pair, coarse | TLD pair, exact | Matched pair, coarse | Matched pair, exact | D, coarse | D, exact |
+|---|---|---|---|---|---|---|
+| RAND, all lengths | 0.672 | 0.428 | 0.369 | 0.264 | 0.303 | 0.164 |
+| RAND, lengths 1 to 5 | 0.817 | 0.391 | 0.367 | 0.230 | 0.450 | 0.161 |
+| `onpol_P`, all lengths | 1.008 | 1.363 | 0.461 | 0.555 | 0.547 | 0.808 |
+| `onpol_PR`, all lengths | 0.787 | 0.892 | 0.420 | 0.468 | 0.367 | 0.424 |
+| `onpol_S`, all lengths | −0.184 | −0.211 | −0.375 | −0.467 | 0.191 | 0.256 |
+| B2-mix, all lengths | −0.289 | −0.330 | −0.947 | −1.715 | 0.658 | 1.385 |
+
+The lengths 1 to 5 strata of the on-policy sets are in `cs_results.json`; their denominators are negative in at least
+one world for both hypotheses (as OP0 found for the exact learner), so they are not read. On `onpol_S` and B2-mix the
+coarse denominators are negative too, so those rows are differences of ill-defined ratios, as in OP0.
+
+**The pre-stated statement on E3A's primary reading.** $R_{C1}$(M10m) on RAND, all lengths, is 0.369 against H-SP's
+0.264: 0.105 apart, not within 0.05. The record's sentence "E3A cannot tell the coarse learner from the exact one on
+its primary reading" is therefore **not** triggered. Where the coarse value falls relative to E3A's other predictions
+matters, and section 6 states it.
+
+**Where the difference comes from.** The numerators agree and the denominators do not. On RAND the coarse mixture's
+excess over the coarse same-information learner is 0.912 (LR1) and 0.655 (LR9) nats against the exact 0.919 and 0.661;
+the coarse privileged learner's excess over the coarse same-information learner is 1.215 and 1.104 against the exact
+1.868 and 1.815. The coarse same-information learner has an excess of its own, 0.976 and 0.979 nats on RAND (section
+0: S's choices depend on box numbers the class erases), which is subtracted from both numerator and denominator.
+
+### 4.2 The post hoc regression: the stop rule applied
+
+Correlations per world on RAND, lengths 1 to 5 (785 probes in LR1, 796 in LR9), of the coarse pattern
+$x_{C1} = c_{\text{ep10}} - c_S$ with the exact episode pattern $x_{\text{ep}}$ and the step-local pattern
+$x_{\text{step}}$:
+
+| World | coarse with episode | coarse with step | episode with step | mean nats: episode, step, coarse |
+|---|---|---|---|---|
+| LR1 | 0.988 | 0.555 | 0.567 | 0.707, 1.279, 0.700 |
+| LR9 | 0.978 | 0.436 | 0.480 | 0.439, 1.339, 0.433 |
+
+**Rule (section 3, as written):** "If the correlation with $x_{\text{ep}}$ exceeds 0.95, the archive cannot separate
+the coarse and the exact pattern and the regressions are not run for that world." Both correlations exceed 0.95, so
+**for both worlds the archive cannot separate the two patterns, and no regression was run** — neither the M10
+regressions (a) to (c) nor the descriptive regressions of B2's privileged run, which section 3 lists as "the same" and
+which the script places under the same condition. Nothing below is a regression result.
+
+The script also printed, before the rule was checked, the correlation of the seed-mean observed $y$ (M10 minus S)
+with each pattern: episode 0.886, coarse 0.897 (LR1); episode 0.901, coarse 0.914 (LR9); step 0.565 and 0.454. These
+are descriptive and do not rank the two hypotheses: the two correlations differ by about 0.01, while the two
+patterns correlate at 0.98 to 0.99 with each other.
+
+**Reading.** E3b-0's finding that TLD's M10 excess over the same-information run follows the exact episode-mixture
+pattern is, on these probes, equally a finding that it follows the pattern of a source-posterior learner that does not
+see box numbers. TLD's stored M10-minus-S scores cannot tell the two learners apart. The reason is structural, not a
+matter of sample size: across the 785 (796) probes the per-probe difference between the two differenced patterns has a
+standard deviation of 0.155 (0.162) nats against pattern standard deviations of about 1.0 (0.78), its median is 0, and
+even the tenth of probes where it is largest averages only −0.07 (−0.05) nats (`CS/cs_separation.json`). Whatever goal
+dependence the box-blind classes add to the 10% mixture, they add almost exactly as much to the same-information
+learner, which makes up 90% of the mixture, and the subtraction removes it. No selection of RAND probes rescues the
+differenced comparison.
+
+This reading is narrower than "TLD's stored scores cannot tell": it applies to the quantity E3b-0 analysed. The
+undifferenced excess of the stored same-information runs is predicted to differ by about one nat between the two
+learners (section 5) and has not been examined.
+
+### 4.3 The privileged run beside the coarse privileged learner (added after OP0 section 6.1)
+
+OP0 section 6.1 found that B2's privileged run shows a larger excess over the same-information run than an exact
+privileged learner on on-policy histories, and named a coarse learner as one candidate. The coarse prediction for that
+quantity is $c_P - c_S$. The observed values are those already reported in OP0 6.1 (no score was read for this
+comparison). Nats, 12-seed means, all lengths:
+
+| Set | LR1: observed (95% interval) | LR1: exact | LR1: coarse | LR9: observed (95% interval) | LR9: exact | LR9: coarse |
+|---|---|---|---|---|---|---|
+| RAND | 1.61 (1.39 to 1.83) | 1.87 | 1.22 | 1.50 (1.32 to 1.68) | 1.82 | 1.10 |
+| `onpol_P` | 1.74 (1.57 to 1.92) | 0.57 | 0.84 | 3.06 (2.93 to 3.20) | 2.23 | 2.41 |
+| `onpol_PR` | 2.00 (1.83 to 2.16) | 1.09 | 1.30 | 2.84 (2.70 to 2.99) | 2.24 | 2.31 |
+| `onpol_S` | 0.04 (−0.22 to 0.30) | −2.39 | −2.34 | 0.31 (0.18 to 0.45) | −1.79 | −2.08 |
+| B2-mix | 0.23 (−0.02 to 0.48) | −2.07 | −1.99 | 0.62 (0.48 to 0.75) | −1.34 | −1.59 |
+
+The box-blind learner does not explain the privileged run's departure. On `onpol_P` and `onpol_PR` it moves an eighth
+to a quarter of the way from the exact value toward the observed one (for example 0.27 of 1.17 nats on `onpol_P`,
+LR1); on `onpol_S` and B2-mix it moves by at most 0.08 nats toward it in LR1 and away from it in LR9, while the
+observed values lie two nats above both predictions. On RAND the observed value lies between the two, closer to the
+exact. Every interval excludes both predictions. So the privileged run departs from both learners, and E3A's
+denominator (its own P5 run) can be expected to do the same; this is a reason to read E3A's numerator in nats (OP0's
+E2) and not only its ratio.
+
+## 5. An experiment that could separate the two learners
+
+Since the differenced quantities agree (section 4.2), separation has to come from a run's own, undifferenced excess.
+The clearest case is the same-information learner. An exact learner of S's data has zero excess on every probe: S
+chooses from the transcript alone, so once the whole history is known the task line says nothing more about the
+outcome. A box-blind learner of the same data has excess $c_S$, because S's choices depended on box numbers the class
+erases. Predictions on B2's RAND probes (`CS/cs_separation.json`; predictions only):
+
+| World | coarse, all lengths | coarse, length 0 | coarse, lengths 1 to 5 | share of lengths 1 to 5 probes with coarse below 0.05 | coarse, top tenth of probes | exact, every probe |
+|---|---|---|---|---|---|---|
+| LR1 (S, 20% random) | 0.976 | 0 | 1.119 | 0.62 | 3.26 | 0 |
+| LR9 (S, 20% random) | 0.979 | 0 | 1.107 | 0.55 | 3.22 | 0 |
+| LR1 (S5, 50% random) | 0.830 | 0 | 0.951 | | 2.69 | 0 |
+| LR9 (S5, 50% random) | 0.836 | 0 | 0.946 | | 2.67 | 0 |
+
+**Proposed test (archive only, no GPU, minutes of CPU; not run here).** For each of B2's same-information runs
+(seeds 3 to 14, both worlds, manifest-checked, the files E3b-0 already uses), compute the per-probe own excess
+$e_S$ exactly as in OP0 section 6 and, per seed, regress it on $c_S$ over RAND lengths 1 to 5 with one intercept per
+length. An exact learner predicts slope 0; a perfect box-blind learner predicts slope 1; a learner that uses box
+numbers only partly gives a slope between them, which estimates the box-blind fraction. A history-independent naming
+bias (a model that simply favours the task line that names the queried object) shifts the intercepts, and shows at
+length 0 where both learners predict exactly 0, but does not produce a slope on $c_S$, because $c_S$ is 0 on more than
+half the probes and about 3.2 nats on the top tenth. The same test applies to E3A's S5 runs once they exist (predicted
+slope 0 against 1, level 0 against 0.95 nats on lengths 1 to 5). The method should be pushed before any S-run excess
+is read; this record does not read it.
+
+The privileged run is a weaker second route: per probe, coarse and exact P-minus-S differ by about 3 nats on the tenth
+of RAND probes where they differ most (LR1: coarse −2.96, exact +0.08; LR9: −1.79 against +1.51), but section 4.3
+shows the stored privileged run departs from both learners, so a pattern test on it would be confounded with that
+departure.
+
+## 6. Coarse predictions for E3A's arms (pushed before any E3A score exists)
+
+**E3A status at the time of this commit.** `squeue -u $USER -n PB-E3A-1,PB-E3A-2,PB-E3A-3` on ICE returned only its
+header (no pending or running job; ICE clock 2026-12-21 22:15 EST), and `sacct` since 2026-12-18 lists no E3A job. E3A
+is not submitted and no E3A score exists.
+
+All values are for a box-blind exact learner of each arm's data (sources S5, P5, and the matched 10% whole-episode
+mixture M10m), beside the exact (H-SP) values E3A's design and OP0 section 4 already state. Per world LR1 / LR9, then
+the two-world mean where E3A's reading uses it.
+
+| E3A reading | Box-blind learner | Exact learner (H-SP) | Other stated predictions |
+|---|---|---|---|
+| Primary: R of M10m on RAND, all lengths | 0.369 (0.420 / 0.318) | 0.264 (0.301 / 0.226) | H-scaled 0.428, H-linear 0.10 |
+| R of M10m on RAND, lengths 1 to 5 | 0.367 (0.442 / 0.291) | 0.230 | |
+| D on RAND, both pairs from the hypothesis | 0.303 | 0.164 | H-scaled 0 |
+| D on RAND using TLD's realized R (0.442) | 0.073 | 0.178 | H-scaled 0 (E3A's definition) |
+| E1: R of M10m on `onpol_P`, all lengths | 0.461 (0.527 / 0.396) | 0.555 (0.684 / 0.427) | empirical H-scaled 0.595 |
+| E2: M10m minus S5, nats, `onpol_P` | 0.615 / 0.835 | 0.614 / 0.831 | |
+| E2: same, `onpol_S` | 0.243 / 0.204 | 0.248 / 0.227 | |
+| E2: same, `onpol_PR` | 0.669 / 0.764 | 0.678 / 0.746 | |
+| E2: same, B2-mix | 0.284 / 0.274 | 0.288 / 0.294 | |
+| S5's own excess on RAND, all lengths (not in E3A's rules) | 0.830 / 0.836 | 0 / 0 | |
+| S5's own excess on RAND, lengths 1 to 5 (not in E3A's rules) | 0.951 / 0.946 | 0 / 0 | |
+| P5 minus S5 on RAND, all lengths (E3A's denominator) | 1.189 / 1.218 | 1.696 / 1.759 | |
+| M10m's own excess on RAND, all lengths (not in E3A's rules) | 1.330 / 1.224 | 0.511 / 0.398 | |
+
+The "TLD's realized R" row takes E3A's paired D as TLD's observed M10 R (0.442, E3b-0) minus each hypothesis's M10m prediction.
+
+**What these imply for reading E3A (stated before its data).**
+
+The primary does separate the two learners in principle, but in an awkward place. The box-blind value 0.369 lies 0.105
+above H-SP's 0.264 and only 0.059 below H-scaled's 0.428. Under E3A's rule (support for an account needs the interval
+to contain its value and exclude the rivals'; precision condition half-width below 0.082), a box-blind
+source-posterior learner measured without error would give "H-scaled supported" if the interval's half-width is
+between 0.059 and 0.105, "not determined" if it is wider, and an interval containing none of the three predictions
+if it is narrower. It can never give "source posterior (H-SP) supported".
+A result of "H-scaled supported" in E3A is therefore not evidence against source inference as such: it is also what
+source inference on box-blind classes predicts. E3A's primary cannot distinguish "H-scaled" from "box-blind source
+posterior" — the two predictions are 0.059 apart, inside E3A's precision target.
+
+The E2 numerators in nats are the same under the two learners to within 0.02 nats, so E2 cannot separate them; it
+remains a test of the exact or coarse source posterior against the step mixture (whose values are about twice as
+large). The undifferenced S5 excess, 0.95 nats against 0 on lengths 1 to 5, is the reading in E3A's data that would
+separate them (section 5's test applied to E3A's S5 runs); it is not among E3A's frozen readings, so if used it must be
+added as a labelled exploratory reading before the freeze, or as a post hoc analysis with its method pushed before
+the S5 scores are read.
+
+**Suggested sentence for E3A's design (for E3A's implementer to insert before the freeze, if accepted):**
+
+> A source-posterior learner that does not condition on box numbers (PB-E3-CS record, section 6) predicts R = 0.369
+> for M10m on RAND (LR1 0.420, LR9 0.318), 0.059 from H-scaled's 0.428. A reading of "H-scaled supported" is therefore
+> also the box-blind source posterior's prediction and is reported with that sentence. Exploratory (not a rule): the
+> S5 runs' own excess on RAND lengths 1 to 5, regressed per seed on the coarse same-information excess $c_{S5}$
+> (`PB_E3_analysis/CS/cs_per_probe.jsonl`) with one intercept per length; exact learner slope 0, box-blind learner
+> slope 1.
+
+## 7. Limits and deviations
+
+The box-blind state C1 is one coarse state among many; a learner that keeps some box information (for example the
+box of the last look) would lie between the two learners here, and none of these numbers bound it. All coarse values
+are for a perfect learner of the class's success rate; a 1B model trained on 20,000 episodes need not be one, any more
+than it is a perfect exact learner (E3b-0's slopes of about 0.5 to 0.6). Section 4.3 and the prediction file of
+section 5 (`scripts/research/pb_e3cs_separation.py`, `CS/cs_separation.json`) were written after the section 4.1 and
+4.2 numbers were seen; they read no model score except the OP0 6.1 values already reported there. The compute script
+ran unchanged from ac8bff6.

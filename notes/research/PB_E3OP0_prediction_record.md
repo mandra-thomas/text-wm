@@ -253,7 +253,8 @@ histories, not a population.
 
 **Deviation log (code, before any result).** The test module loaded the prediction script under a private module name,
 which spawned worker processes could not import (`PicklingError`, then `ModuleNotFoundError`); the test now imports it
-by its file name from `scripts/research` on `sys.path`. No assertion, threshold or computed quantity changed.
+by its file name from `scripts/research` on `sys.path`. No assertion, threshold or computed quantity changed. After the fix, `pytest -q tests/test_pb_e3op0.py::test_rand_reproduces_e3_values` was rerun once
+(2026-12-22): passed (24 s).
 
 ### 6.1 Results (post hoc, descriptive)
 
