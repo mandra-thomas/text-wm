@@ -45,7 +45,7 @@ M_REG = 0.25              # equivalence margin on registered settled failures, n
 COMP_KL, COMP_AUC = 0.5, 0.9    # competence on the neutral line: KL ratio at most, level AUC at least
 PLATFORM_SHARE = 0.9      # platform gate: share of seeds in which SOFTINT and ML are each competent
 ARM_SHARE = 0.75          # per-arm competence: share of seeds
-MIN_SEEDS = 16            # the fewest seeds a reading may use (set from the planted power curve, section 9); the power
+MIN_SEEDS = 24            # the fewest seeds a reading may use (set from the planted power curve, section 9); the power
                           # script alone passes its own minimum (min_seeds) to evaluate smaller seed counts
 REG_KINDS = ("retry", "locked", "elsewhere")
 

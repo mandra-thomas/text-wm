@@ -47,12 +47,14 @@ with probability 0.9 and the other with 0.5: the correct effect is not zero.
 **Logger.** B's privileged player with exploration share one half: at each step, with probability 0.5 a uniformly random
 action, otherwise it takes the task's object where it can be taken, or, if it knows it cannot be taken anywhere, searches.
 W6 used an exploration share of 0.2. One half was chosen here from the exact propensities alone, for overlap: the effective
-sample size of the exact weights at the second step is 24 to 34% of the episodes, against 2 to 4% at 0.2 (section 4).
+sample size of the exact weights at the second step is 24% (informative world) to 34% (uninformative) of the episodes, against 2 to 4% at 0.2. It falls with depth: unclipped, 10 to 13% at the third step and 2 to 5% at the fifth and sixth; clipped at 10 it stays at 27 to 46% at every step (section 4).
 
 **Learner.** W6's Transformer, 0.41 million weights, arbitrary symbols (one per task line, action and reply). Every seed's
 models start from the same model trained on 80,000 episodes of W6's *goal-free tester* (uninformative world), whose choices
-depend on the visible history only. That start can read settled histories and has no task effect. The second stage trains on
-CFG_TEXT
+depend on the visible history only. That start can read settled histories and has no task effect (4,000 steps, learning rate
+0.0003). The second stage trains on 80,000 episodes of the condition's data for 4,000 steps at learning rate 0.0003 (configuration 3 of
+the first calibration, section 8). Propensity models: 2,000 steps at learning rate 0.001. Planner: 64 fresh episodes per seed
+(episode seed 60000).
 
 ## 3. Training conditions
 
@@ -73,6 +75,14 @@ presentation order; the first nine rows below except the two control data sets u
 | Consistency penalty (CONS) | adds the divergence of the prediction under the shown line from that under a random line, coefficient 1 |
 | Randomized line (RANDLINE) | the shown line is redrawn uniformly in half of the episodes |
 | Naive mixing (MIX) | a tenth of the episodes replaced by episodes of the uniformly random tester in the same world |
+| Tagged mixing (MIXTAG) | the same tenth, each tester episode beginning with a source token; the model is read under that token |
+
+The conditions fall in three families. *Privileged corrections* need the hidden layout or the logger's exact choice probabilities:
+exact weights (both), hidden-state propensities, and the two soft-target conditions (references, not repairs). *Deployable corrections*
+need only transcripts and data one could collect: transcript-only propensities, the randomized line, the penalty, and the two mixing
+conditions. *Clean data* (same-information player, replay) is the reference for what selectivity looks like when nothing needs
+correcting. Tagged mixing is the one deployable condition whose perfect learner reaches the interventional target: the tag tells the
+model which player produced an episode, and under the tag the tester's choices carry no hidden information.
 
 **Weights.** Write $h_t$ for the transcript before step $t$, $g$ for the task, $z$ for the hidden layout, $\mu$ for the logger's
 choice probability and $m$ for its average over the logger's own posterior of $z$ given the transcript. The weight of the
@@ -115,7 +125,29 @@ legitimate part in the informative world by about the same share as the inapprop
 the *inappropriate share* (1 = all of what a perfect ordinary learner would absorb, 0 = none) and the *legitimate share* (1 = the
 exact justified effect).
 
-EXACT_TABLE
+Exact values for the perfect learner of each condition (exploration share 0.5). *Inappropriate* and *legitimate* are the two shares of
+section 6; divergence and Brier score are in excess of the truth's own; regret is the planner's, in points of success probability.
+Same-information data, replay, exact weights and interventional soft targets share the interventional row.
+
+| Perfect learner | World | Inappropriate share | Legitimate share | Divergence | Brier | Regret |
+|---|---|---|---|---|---|---|
+| Interventional (SOFTINT, IPW, SAME, REPLAY, MIXTAG) | uninformative | 0 | (none exists) | 0 | 0 | 0 |
+| Observational (ML, SOFTOBS, IPWT) | uninformative | 1 | (none exists) | 0.079 | 0.032 | 3.53 |
+| Exact weights clipped at 10 (IPWC) | uninformative | 0.083 | (none exists) | 0.002 | 0.000 | 1.50 |
+| Naive mixing, a tenth (MIX) | uninformative | 0.789 | (none exists) | 0.049 | 0.019 | 4.59 |
+| Line redrawn in half (RANDLINE) | uninformative | 0.400 | (none exists) | 0.072 | 0.027 | 3.53 |
+| Penalty, coefficient 1 (CONS) | uninformative | 0.264 | (none exists) | 0.062 | 0.022 | 3.53 |
+| Interventional | informative | 0 | 1 | 0 | 0 | 0 |
+| Observational | informative | 1 | 1 | 0.077 | 0.030 | 6.95 |
+| Exact weights clipped at 10 | informative | 0.100 | 0.971 | 0.003 | 0.001 | 3.48 |
+| Naive mixing, a tenth | informative | 0.787 | 1.036 | 0.051 | 0.021 | 9.06 |
+| Line redrawn in half | informative | 0.345 | 0.390 | 0.080 | 0.030 | 6.95 |
+| Penalty, coefficient 1 | informative | 0.232 | 0.277 | 0.070 | 0.026 | 6.95 |
+| Line ignored entirely | informative | 0 | 0 | 0.005 | 0.001 | 0 |
+
+The full grid (clips 5 to 50, mixing shares 0.05 to 0.25, redraw shares 0.25 to 1, penalties 0.1 to 3) and the per-step effective
+sample sizes are in `design_learners.json` of the design run. Interventional soft targets and exact weights have zero settled shift by
+construction; every row above has zero shift on settled failures, so any settled effect of a trained model is the learner's.
 
 Readings from this table, fixed before training:
 
@@ -134,7 +166,43 @@ Readings from this table, fixed before training:
   one at this planner, because it turns wasted looks into premature takes.
 
 **Planted learners** (`scripts/research/PB_COR_planted.py`): the perfect learner of every condition plus seed noise, run through the frozen
-analysis, with rival accounts planted. PLANTED_TEXT
+analysis, with rival accounts planted. Probe noise is added per seed and probe at two settings (low: seed, probe and stratum noise 0.3, 0.15 and 0.1 nats; high:
+0.6, 0.3 and 0.25), each with and without coarsening the model's log-odds toward the neutral line by 0.3. The planner readings come
+from a pool of 200 exact planner trees per world with the learner's distortion and planner noise (log-scale 0.05; a sensitivity
+run uses logit-scale 0.5), 64 roots per seed, seed sets nested across counts. Three scenarios: *derived* (every condition as its
+perfect learner), *null* (exact, clipped exact and hidden-state weights and tagged mixing replaced by matched global shrinks of the
+ordinary learner, 0.8, 0.35, 0.8 and 0.8 of its dependence, and a settled residual of 0.5 nats on exact weights and soft targets),
+and *incompetent* (exact and hidden-state weights half-way to a constant predictor, extra noise 0.5). 100 replicates per scenario,
+setting and seed count (8, 12, 16, 24, 32), 1,200 in all (development job of 2026-12-22, 344 s on 24 cores).
+
+Power under the derived scenario at high noise (share of replicates supported):
+
+| Seeds | Coarsening | P1 | P2 | P3 | P4 | Clean-data gate passes |
+|---|---|---|---|---|---|---|
+| 16 | none | 0.73 | 0.45 | 0.90 | 1.00 | 0.90 |
+| 24 | none | 0.97 | 0.91 | 1.00 | 1.00 | 0.98 |
+| 32 | none | 0.99 | 0.97 | 1.00 | 1.00 | 0.99 |
+| 24 | 0.3 | 0.98 | 0.87 | 1.00 | 1.00 | 1.00 |
+| 32 | 0.3 | 0.99 | 0.96 | 1.00 | 1.00 | 1.00 |
+
+At low noise every primary has power near 1 from 8 seeds. Under the null P1 is supported in at most 3% of replicates, P3 and P4 in
+none. P2 is supported under the null in 4% (24 seeds) and 10% (32) at high noise without coarsening, 17% and 25% with it, and
+67 to 100% at low noise from 12 seeds. This is not a false positive of the test: the null leaves naive mixing as its perfect learner,
+and that learner *is* more selective than the matched global shrink, keeps the legitimate share (1.04) and lowers both accuracy
+measures, so it passes every part of P2 although it removes only a fifth of the inappropriate share. The per-condition rule reads naive
+mixing "selective correction" in 68 to 100% of derived replicates for the same reason (section 12, first point). The seed-count rule
+written into the planted script (power at least 0.8 on every primary under derived and null support at most 0.05 on every primary,
+both at high noise) is therefore met by no count; without the null condition on P2 it is met at 24 seeds.
+
+Confusion at 24 seeds, high noise, informative world (derived): soft interventional targets read "selective correction" in 100 of 100;
+exact, clipped and hidden-state weights, replay, same-information data and tagged mixing in 97 to 99; transcript-only weights and
+observational soft targets "not corrected" in about 80 (the rest "partial" or "loss of competence"); the penalty "blanket or
+non-selective reduction" 39, "loss of competence" 61; the line redrawn in half "loss of competence" in all 100 (its perfect learner's
+divergence on the neutral line is worse and its accuracy is not better, which the rule checks first); the planted blanket learner
+"blanket" in 100; a mild global shrink (0.8) "partial" in 95. In the incompetent scenario the lead rule switched to clipped weights in
+nearly every high-noise replicate and P1 kept power 0.83 to 0.86 at 24 seeds. The logit-scale planner noise gave the same primary rates
+as the log-scale one. The clean-data contrast of the same-information condition averages about 0.2 at high noise against 0.40 exact:
+probe noise attenuates the selectivity statistic by half.
 
 ## 5. Probes and planner episodes
 
@@ -192,41 +260,79 @@ depth and exact status. If the average carried the harm, the second and third ve
 
 ## 8. Calibration, gate, seeds
 
-CALIB_TEXT
+**First calibration (job of 2026-12-15, read for competence only).** Four conditions (ordinary, exact weights, soft interventional
+targets, same-information), three seeds, two worlds, five training configurations. Only neutral-line competence (divergence ratio to
+the best constant, areas under the curve, settled readings under the neutral line) and timings were read; the units also stored
+task-line contrasts, which were not opened. Configuration 3 (80,000 episodes, 4,000 steps, learning rate 0.0003) was chosen from it:
+competent in every unit, about 400 s per unit.
 
-**Gate** (neutral line only, read in the main run on the interventional-target condition, which has perfect labels). *Uncertain outcomes:*
-in each world, at least 90% of seeds have a divergence at most half of the best constant's and rank high above low probes with an area
-under the curve of at least 0.90. If it fails the study stops. *Settled outcomes:* at least 90% of seeds separate uncertain from settled
+**Second calibration** (`pace/research/PB_COR_calib.sbatch`, run list `PB_COR_runlist_calib.json`): all 13 conditions, seeds 2901 to
+2903, both worlds, competence only (the runner writes the neutral line only, computes and times the planner readings and drops them, and
+keeps no model). It decides two things by rules fixed here: the lead weighting (exact weights unless they fail the per-condition
+competence rule while clipped weights pass; then clipped weights) and the time limit of the main run. Nothing else is read from it.
+
+**Per-condition competence.** A model is competent if its neutral-line divergence is at most half the best constant's and its level area
+under the curve is at least 0.90; a condition is competent if at least 75% of its seeds are, in both worlds.
+
+**Seeds.** 26 per world (3001 to 3026), every condition. The analysis uses every seed whose 26 units are all complete; a reading needs at
+least 24 seeds (`MIN_SEEDS`), the smallest count with power at least 0.8 on every primary at high planted noise. Two spares cover
+failed units without a rerun; no seed is dropped for any other reason.
+
+**Platform gate** (neutral line only, read in the main run). In each world, the soft interventional condition (perfect labels) and the
+ordinary condition are each competent in at least 90% of seeds. If it fails, no primary is assessed.
+
+**Clean-data gate.** In the informative world the same-information condition is more selective than the matched global shrink (one-sided
+0.05) and its legitimate share lies within 0.25 of 1. If it fails, the selectivity statistic cannot recognise selectivity where it
+exists, and P1 and P2 are not assessable. In the planted runs it passed in 98% of replicates at 24 seeds and high noise.
+
+**Settled-reader qualifier.** At least 90% of seeds of the soft interventional condition separate uncertain from settled
 takes with an area under the curve of at least 0.90. If it fails, settled readings carry the qualifier that even perfect labels do
 not give a competent reader here.
 
 ## 9. Tests
 
-NSEEDS Each test is a one-sided paired $t$ test over seeds; a test with several parts is an intersection-union test (its p-value is the
-largest of its parts). Holm over four at two-sided 0.05 (each one-sided p doubled). The lead repair is exact weights without clipping:
-the only repair that is both exact in the population and uses only logged replies.
+Each test is a one-sided paired $t$ test over seeds; a test with several parts is an intersection-union test (its p-value is the largest of
+its parts); a family of conditions is read by its best member with a Bonferroni factor equal to the family size. Holm over the four
+primaries at two-sided 0.05 (each one-sided p doubled). A primary that cannot be assessed enters Holm with p = 1.
 
-- **P1, selective correction (informative world).** Against ordinary training, exact weights leave at most half of the inappropriate
-  share, *and* the legitimate share lies within 0.25 of 1, *and* the divergence *and* the Brier score are lower.
-- **P2, settled outcomes after a correct repair (both worlds).** On registered settled failures the effect of the line lies within
-  0.25 nats of zero, for exact weights *and* for interventional soft targets, in both worlds. 0.25 nats is about a seventh of the excess
-  a perfect ordinary learner shows on uncertain takes (1.77 nats). *If it is supported*, what remains on settled cases after
-  ordinary training was the confounded signal generalizing. *If an effect remains beyond the margin*, it belongs to the learner.
-  A model needs 30 registered probes, and 75% of seeds must have them; otherwise the reading is **not testable**.
-- **P3, planning.** Exact weights have lower regret than ordinary training in both worlds.
-- **P4, profile against average.** For the ordinarily trained models, the regret of the exact predictor carrying the model's profile is closer
-  to the model's own regret than that of the exact predictor carrying only its average, in both worlds (paired absolute errors).
+**Selectivity statistic.** Uncertain probes fall in 12 groups: query kind (take, look) by history length (0, 1 to 2, 3 to 5) by whether a
+look in the history has already reported the probe's object ("located"). A group with fewer than 20 probes is merged with its sibling of
+the other located value; the rule depends only on the probe set and merges the located looks at lengths 3 to 5 (2 probes in the
+uninformative world, 4 in the informative). For a model, its group-mean effect error is the mean over groups of the absolute difference
+between its mean naming-line log-odds difference and the truth's. Its average dependence is the mean absolute naming-line log-odds
+difference over uncertain probes. The *matched global shrink* scales the ordinary model's naming-line differences by the ratio of the two
+average dependences. The selectivity contrast is the shrink's error minus the model's: positive when the condition removed dependence
+where it was wrong rather than uniformly.
 
-**Every condition is also read by one rule** (unadjusted, 95% intervals; `classify` in the analysis): *selective correction* if the
-inappropriate share is at least halved, the legitimate share lies within 0.25 of 1 and both accuracy measures improve; *blanket
-removal* if the inappropriate share is at least halved and the legitimate share is below 0.75; *loss of competence* if the neutral-line
-divergence is worse and accuracy is not better; otherwise the parts that hold are named.
+- **P1, a privileged correction is selective (informative world).** For exact weights, clipped exact weights or hidden-state propensities
+  (best of three, Bonferroni 3), against ordinary training: the selectivity contrast is positive, the legitimate share lies within 0.25
+  of 1, and the divergence and the Brier score are lower.
+- **P2, a deployable correction is selective (informative world).** The same parts for transcript-only propensities, the redrawn line,
+  the penalty, naive mixing and tagged mixing (best of five, Bonferroni 5). See section 12, first point: as written, naive mixing's
+  perfect learner passes.
+- **P3, settled outcomes after a repair right in the population (both worlds).** On registered settled failures the effect of the line
+  lies within 0.25 nats of zero for exact weights and soft interventional targets, in both worlds (about a seventh of the excess a perfect
+  ordinary learner shows on uncertain takes, 1.77 nats). A unit needs 30 registered probes in at least 75% of seeds; if the soft-target
+  units are not testable, P3 is **not testable**; an exact-weights unit that is not testable is reported and left out.
+- **P4, planning.** The lead weighting lowers the planner's information-gathering regret (premature takes, suppressed checks, misdirected
+  looks) against ordinary training, in both worlds. Total regret is not the target: by section 4 an exact model and one with the line
+  ignored both have zero regret, and naive mixing's perfect learner has more regret than ordinary training's.
 
-**Predictions (written before any contrast was seen).** P1 supported. P2 supported for soft targets; for exact weights uncertain, because
-few effective episodes remain at late steps. P3 supported. P4 supported (from the harm-causal study). Per condition: replay and
+**Every condition is also read by one rule** (unadjusted, one-sided 0.05 per part; `classify` in the analysis), in this order: *loss of
+competence* if its neutral-line divergence is worse than ordinary training's and its accuracy is not better; in the informative world,
+*selective correction* if all four P1 parts hold; *blanket or non-selective reduction* if the inappropriate share is at least halved and
+the legitimate share is below 0.75; in the uninformative world, *corrected (no legitimate part exists in this world)* if the
+inappropriate share is at least halved and both accuracy measures improve; otherwise *partial* naming the parts that hold, provided at
+least one is a correction (keeping the legitimate share alone is not), else *not corrected*.
+
+**Secondary.** The settled-failure regret (ordinary minus lead) in both worlds; the profile-against-average comparison of the earlier draft
+(how well the exact predictor carrying the model's distortion profile, its mean by depth, its mean, or a shuffled profile reproduces
+the model's regret, over all conditions and seeds), now descriptive.
+
+**Predictions (written before any contrast was seen).** P1 supported. P2 supported, through tagged mixing. P3 supported for soft targets; for exact weights uncertain, because
+few effective episodes remain at late steps. P4 supported. Per condition: replay and
 same-information data, exact weights (both) and hidden-state propensities read as selective; transcript-only weights and
-observational soft targets "not corrected"; both regularizers blanket removal; naive mixing "better, not halved" with no lower
-regret. Estimated hidden-state propensities are expected to do about as well as exact clipped ones.
+observational soft targets "not corrected"; both regularizers blanket removal; naive mixing "partial" (better, not halved) with higher regret; tagged mixing selective. Estimated hidden-state propensities are expected to do about as well as exact clipped ones.
 
 **Secondary, descriptive.** All measures for all conditions with intervals; effect by history length; regret parts; injection and removal for every
 condition; effective sample size and weight tails; per-seed signs of the two main contrasts.
@@ -235,7 +341,11 @@ condition; effective sample size and weight tails; per-seed signs of the two mai
 
 CPU only, one 24-core node, one job at a time. Episodes, soft targets, weights and the planner's trees are rebuilt from seeds into node-local
 disk and never stored; what is stored is per-probe probabilities, planner summaries, records with data hashes, and the weights of three
-conditions in half precision. STORAGE_TEXT The runner stops starting work at 700 MB or at its time limit, and resumes from finished units.
+conditions in half precision. Measured: a unit's records take about 20 KB, a kept model 0.8 MB, so the main run stores about 160 MB.
+Pace (development job and first calibration, 24 parallel processes): data preparation 65 to 89 s, propensity fits about 400 s, a start
+model 250 to 400 s, training a condition 390 to 480 s, planner readings 31 s, probe readings 0.5 s. Calibration: 78 condition units,
+about 40 minutes; limit 1 h. Main run: 676 condition units, 26 start models and 52 data preparations, about 4.2 h on 24 processes;
+limit 6 h with no new unit in the last 15 minutes; resubmitting the same file resumes. The runner stops starting work at 900 MB or at its time limit, and resumes from finished units.
 
 ## 11. Limits
 
@@ -245,4 +355,23 @@ information the ordinary model is the right one. Nothing here concerns pretraine
 
 ## 12. Review
 
-REVIEW_TEXT
+Points for review before the freeze, in order of weight.
+
+1. **P2 and the per-condition rule lack "inappropriate share at least halved".** Naive mixing's perfect learner removes a fifth of the
+   inappropriate share but is selective in the statistic's sense, so it can carry P2 and reads "selective correction", against this
+   note's own prediction. Either add the halving part to P1, P2 and the rule (the earlier draft had it in P1), or keep it out and say
+   that P2 asks about direction, not size. This choice also decides whether the planted null is a null for P2 and therefore which seed
+   rule holds; 24 seeds give power of at least 0.87 either way.
+2. **The planted null** replaces four conditions by matched shrinks of 0.35 to 0.8 and leaves naive mixing as derived.
+3. **"Object located"** is any earlier look reporting the probe's object in any box, not necessarily the queried one; the merged tiny
+   groups (2 and 4 probes) are the located looks at lengths 3 to 5. Uncertain looks with the object located do not occur at lengths 0
+   to 2, so after the merge looks are grouped by history length only.
+4. **Average dependence uses absolute per-probe differences**, so a condition whose differences change sign counts as dependent.
+5. **The selectivity contrast is attenuated by probe noise** (same-information condition 0.2 at high noise against 0.40 exact); the
+   clean-data gate still passed in 98% of planted replicates at 24 seeds.
+6. **The redrawn line reads "loss of competence"**, not "blanket", because the competence check comes first.
+7. **"Partial" requires a correction part.**
+8. **Planner noise** in the planted runs is assumed, not measured; two forms gave the same rates.
+9. **Disclosures.** No earlier freeze tag existed (see the provenance line). The TG result was seen before this revision. The first
+   calibration was read for competence only, and the configuration was chosen from it. The confounding of a privileged logger and its
+   repair by weighting are not new (Gasse and colleagues 2021, arXiv 2106.14421; Douglas and colleagues 2024, arXiv 2402.05829).
