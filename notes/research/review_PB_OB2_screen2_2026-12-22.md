@@ -10,8 +10,8 @@ Nothing was submitted to the cluster and no file of the branch other than this o
 
 1. The screen-2 unit tests: 11 passed, 1 skipped (the MiniGrid test; MiniGrid is not installed locally).
 2. The refactor of `screen.py`: the old `tiny_run` (from `6c624bf`) and the new one, run side by side on 256 of screen
-   1's OB2-world episodes and 40 items, 20 training steps with checkpoints at steps 10 and 20, every format of the OB2
-   world (torch 2.2.2). Results in finding m9 below.
+   1's OB2-world episodes and 40 items, 20 training steps with checkpoints at steps 10 and 20, the OB2-world `cell`
+   format (torch 2.2.2). Results in finding m9 below.
 3. The table learners of design section 6 on screen 1's OB2-world data (archive `screen/small.jsonl.gz`, 80,000
    episodes, and `screen/small_items.jsonl.gz`, 800 items), rendered by `screen2.render2` and scored by
    `screen2.table_learners` with `OB2_T`, plus three learners of my own (below), plus a bootstrap over logs for the
@@ -113,8 +113,8 @@ section 1 point 3 (lines 22 to 28).
 the later study is a pretrained 1.7-billion-parameter model with LoRA. The two failed in different places:
 
 1. In screen 1, the tiny learner failed the AUC check, settled successes against settled failures (0.56 to 0.85
-   against 0.95 needed; I re-read all 24 records: every cell fails at least three of the four checks it was graded
-   on).
+   against 0.95 needed; I re-read all 24 records: every cell fails at least two of the four checks it was graded
+   on, always including the gap).
 2. In OB's smoke, Qwen3-1.7B passed AUC (0.93 against OB's 0.80) and failed only the gap (+0.20 and −0.14 nats).
 
 So the tiny learner cannot do even the lookup that Qwen already does, while Qwen's failure is exactly the
@@ -329,7 +329,8 @@ The only difference is that `OMP_NUM_THREADS` and `import torch` now come after 
 is also exported by `PB_OB2_common.sh`, so this is immaterial.
 
 On the test run the old and new records are bit-identical, losses included, apart from the wall-clock field `sec`. That
-held in `cell` IDENTITY_REST. OB's world (`ob_text`) was not run; its text code is unchanged and it goes through the
+held in `cell`. The `ego` and `nopose` comparisons were stopped unfinished, to keep laptop load light; they go through
+every changed line that `cell` does. OB's world (`ob_text`) was not run; its text code is unchanged and it goes through the
 same `train_and_gate`. No action.
 
 ## The competence checks: unchanged, and nothing looser in the pass path
