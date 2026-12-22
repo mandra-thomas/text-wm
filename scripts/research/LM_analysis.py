@@ -324,6 +324,27 @@ def accounts_verdict(c1: dict, c3: dict) -> str:
     return "neither"
 
 
+SEL_MIN_GS = 0.25
+
+
+def selectivity(naive: dict, weighted: dict) -> float | None:
+    """sigma = r_u - r_s with r = weighted / naive mean goal effect; 0 for a global shrink. None if naive g_s < 0.25."""
+    if naive["g_sighted"] < SEL_MIN_GS:
+        return None
+    return weighted["g_unsighted"] / naive["g_unsighted"] - weighted["g_sighted"] / naive["g_sighted"]
+
+
+def ideal_selectivity(pr) -> dict:
+    """A perfect correction: r_s = 0 and r_u = legit / (legit + excess) on the unsighted unsettled probes, from the exact
+    references (legit: the interventional goal effect; legit + excess: a perfect learner of the naive arm's data)."""
+    R = pr.refs("rp1_LR9")
+    rest = [p for p in pr.U if M.int_ref(pr.P[p], "neutral") < 0.7]
+    legit = float(np.mean([pr.d[p] for p in rest]))
+    naive = float(np.mean([lg(R[p, "aligned"]) - lg(R[p, "other"]) for p in rest]))
+    return {"n_unsighted": len(rest), "legit": legit, "naive_perfect": naive, "r_u": legit / naive, "r_s": 0.0,
+            "sigma": legit / naive}
+
+
 def holm(tests: dict) -> None:
     ks = sorted((k for k in tests if "p" in tests[k]), key=lambda k: tests[k]["p"])
     n, run = len(tests), 0.0                     # tests not computed still count, so an absent test cannot help others
@@ -441,6 +462,9 @@ def analyse(lm: Path, arc: Path, refs_plan: Path, procs: int = 1, expect_lr: dic
         "removed": (("rp1_LR9", "rp1w_LR9"), lambda a, b: a["g_sighted"] - b["g_sighted"], "corr"),
         "left": (("rp1w_LR9", "r0_LR9"), lambda a, b: a["g_sighted"] - b["g_sighted"], "corr"),
         "legit_kept": (("rp1w_LR9", "r0_LR9"), lambda a, b: a["g_unsighted"] - b["g_unsighted"], "corr"),
+        # weighting's selectivity (C8, added 2026-12-22): r_u - r_s, the weighted/naive ratio of the goal effect on the
+        # unsighted minus that on the sighted probes; not computed for a seed whose naive g_s is under 0.25 nats
+        "selectivity": (("rp1_LR9", "rp1w_LR9"), selectivity, "corr"),
     }
 
     def qty(size, name):
@@ -477,6 +501,13 @@ def analyse(lm: Path, arc: Path, refs_plan: Path, procs: int = 1, expect_lr: dic
                        "margin; in practice C1 separates negative from not negative"}
     out["primary_8b"], out["scale_8b_vs_1.7b"] = H, S
     out["C2_descriptive"], out["beside_C3_coupling_attributable_kl_int"], out["accounts"] = c2, beside_c3, verdict
+    sel = {"ideal": ideal_selectivity(pr["corr"]), "global_shrink": 0.0,
+           "rule": f"not computed for a seed whose naive (rp1_LR9) sighted goal effect is under {SEL_MIN_GS} nats"}
+    for sz in ("qwen3-8b", "qwen3-1.7b"):
+        both = [s for s in seeds["corr"] if (sz, "rp1_LR9", s) in X and (sz, "rp1w_LR9", s) in X]
+        sel[sz] = dict(describe(list(qty(sz, "selectivity").values())),
+                       not_computed_seeds=[s for s in both if X[sz, "rp1_LR9", s]["g_sighted"] < SEL_MIN_GS])
+    out["selectivity"] = sel
     out["descriptive_scale_14b"] = {n: {b: across("qwen3-14b", b, n) for b in ("qwen3-8b", "qwen3-1.7b")}
                                     for n in list(SCALE.values()) + ["kl_data", "kl_int_coupling"]}
 
@@ -563,10 +594,12 @@ def analyse(lm: Path, arc: Path, refs_plan: Path, procs: int = 1, expect_lr: dic
 
 MARGIN = {"gain": 0.10, "reversal": 0.25, "kl_int": 0.02, "kl_data": 0.02, "fit_r0": 0.02, "settled_PR": 0.25,
           "settled_S": 0.25, "settled_PRm": 0.25, "settled_PR_prob": 0.05, "excess_PR": 0.25, "removed": 0.25, "left": 0.25,
-          "legit_kept": 0.24, "plan_line_cost": 0.8, "plan_take_first_shift": 0.05, "plan_settled_takes": 0.05,
+          "legit_kept": 0.24, "selectivity": 0.10, "plan_line_cost": 0.8, "plan_take_first_shift": 0.05, "plan_settled_takes": 0.05,
           "kl_int_coupling": 0.02}
-# family 2 (Holm over these five); C2 (kl_data) is descriptive after review M2 and keeps its name outside the family
-SCALE = {"C1": "gain", "C3": "kl_int", "C4": "settled_PR", "C5": "settled_PR_prob", "C6": "plan_line_cost"}
+# family 2 (Holm over these seven); C2 (kl_data) is descriptive after review M2 and keeps its name outside the family.
+# C7 and C8 were added on 2026-12-22 (owner priority; their 1.7B side is not blind: design section 8)
+SCALE = {"C1": "gain", "C3": "kl_int", "C4": "settled_PR", "C5": "settled_PR_prob", "C6": "plan_line_cost",
+         "C7": "removed", "C8": "selectivity"}
 SCALE_MARGIN = {n: MARGIN[n] for n in list(SCALE.values()) + ["kl_data", "kl_int_coupling"]}
 PRIV_Q = ("settled_PR", "settled_S", "settled_PRm", "settled_PR_prob", "excess_PR")
 

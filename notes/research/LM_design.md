@@ -64,6 +64,11 @@ Written on 2026-12-15 while the calibration runs were training and before any ga
 then (its analysis finished earlier the same night) but had not been read by the author of this design; DR3, DR3p, FAM,
 B2, B7Bt and W8d had been.
 
+**Disclosure (2026-12-22, before the freeze).** On 2026-12-22, before this freeze, a message from the Paper B sprint session
+told the design author that TG found weighting at 1.7B "no better than a global-shrink baseline at matched average
+dependence". No TG number or file was read. C7 and C8 (section 8) were added after that message, at the owner's priority
+for matched 1.7B-to-8B correction comparisons. Their 1.7B side is therefore not blind; their 8B side is.
+
 ## 5. Questions and what each would show
 
 1. **Dose and reversal.** Does an 8B model learn the association between a player's choices and hidden outcomes in both
@@ -208,8 +213,24 @@ Runs removed as unreadable and runs missing from the lists are listed by arm.
 | C4 | failed retries, privileged minus replayed | 0.25 nats | none fixed | none fixed |
 | C5 | the same in probability | 0.05 | none fixed | none fixed |
 | C6 | line cost, informed minus uncoupled | 0.8 points | none fixed | none fixed |
+| C7 | inappropriate dependence removed by weighting (H4's quantity) | 0.25 nats | none fixed | none fixed |
+| C8 | weighting's selectivity $\sigma$ (below) | 0.10 | none fixed | none fixed |
 
-Family 2's Holm family is C1 and C3 to C6. **C2 is descriptive** (review M2): at the 1.7B learned fraction of 0.90 the
+Family 2's Holm family is C1 and C3 to C8 (seven tests; C7 and C8 were added on 2026-12-22, see the disclosure above,
+and their addition makes the correction of C1 and C3 to C6 stricter than when only five tests were planned).
+
+**Selectivity of weighting (C8).** For a seed, let $g_s$ and $g_u$ be the mean goal effects (aligned minus other line,
+nats) on the sighted and the unsighted unsettled probes of the informative world. With the naive arm (rp1_LR9) and the
+weighted arm (rp1w_LR9),
+
+$$r_s = \frac{g_s(\mathrm{weighted})}{g_s(\mathrm{naive})}, \qquad r_u = \frac{g_u(\mathrm{weighted})}{g_u(\mathrm{naive})}, \qquad \sigma = r_u - r_s.$$
+
+A global shrink of all task dependence by one factor gives $\sigma = 0$. A perfect correction gives $r_s = 0$ and
+$r_u = \ell / (\ell + x)$, where $\ell$ is the exact legitimate effect and $\ell + x$ a perfect learner's effect of
+the naive data on the unsighted probes. From the exact references, $\ell = 0.718$ and $\ell + x = 2.593$ nats on the 600
+unsighted probes, so the ideal is $\sigma = 0.277$. If a seed's naive arm has $g_s$ below 0.25 nats, $\sigma$ is not
+computed for that seed (the ratio would be unstable); such seeds are listed. $\sigma$ is also reported at each size with
+seed-level intervals, descriptively. **C2 is descriptive** (review M2): at the 1.7B learned fraction of 0.90 the
 coupled arms' observational error (0.016 to 0.019) equals the uncoupled arm's (0.019), so it measures general training
 quality, and account (b)'s positive C2 would need the learned fraction to fall below about 0.5. Beside C3, descriptively:
 the coupling-attributable interventional error, the coupled arms' interventional error minus the same seed's uncoupled-arm
@@ -298,3 +319,6 @@ Independent review saved verbatim in `notes/research/review_LM_2026-12-22.md`; v
 - Minor 10 (planner inputs not cross-checked): episode-set hash checked against `plan_meta.json`; docstring corrected.
 - Minor 11 (missing runs not listed): listed by arm.
 - Minor 12 (GPU mix not reported): counted by size and arm.
+
+After the review, before the freeze (2026-12-22): C7 and C8 added to family 2 at the owner's priority (see the disclosure
+in the stage-B status paragraph); no further review.

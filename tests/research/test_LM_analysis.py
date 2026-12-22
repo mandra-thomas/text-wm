@@ -121,3 +121,12 @@ def test_failed_twice_is_skipped(tmp_path):
     assert not T.given_up(tmp_path)
     (tmp_path / "FAILED_2").write_text("x")
     assert T.given_up(tmp_path)
+
+
+def test_selectivity_known_values():
+    naive = {"g_sighted": 1.6, "g_unsighted": 2.4}
+    assert math.isclose(A.selectivity(naive, {"g_sighted": 0.8, "g_unsighted": 1.2}), 0.0, abs_tol=1e-12)  # global shrink
+    # perfect correction: r_s = 0, r_u = legit / (legit + excess) = 0.72 / 2.4
+    assert math.isclose(A.selectivity(naive, {"g_sighted": 0.0, "g_unsighted": 0.72}), 0.3)
+    assert A.selectivity({"g_sighted": 0.2, "g_unsighted": 2.4}, {"g_sighted": 0.0, "g_unsighted": 0.72}) is None
+    assert set(A.SCALE) == {"C1", "C3", "C4", "C5", "C6", "C7", "C8"} and A.MARGIN["selectivity"] == 0.10
