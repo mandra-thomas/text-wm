@@ -1,0 +1,100 @@
+"""ADR token and template check for one tokenizer at an exact revision (design section 11; pre-freeze, no GPU).
+
+Port of the design-time `tokcheck_cluster.py`. It renders ADR prompts exactly as the scorer does (`score.prefix`: the
+model's own template with the LS pins, the pinned generation ending and the ids check) and runs the scorer's G-TOK
+(`score.gtok_check`) for all 14 candidate letters over the sample cells of the first six dev families, both
+mappings. For each letter: the natural form (one token, the same id in every prompt, decoding to the letter) and the
+alternative form (the other of the bare and leading-space pieces, if a single distinct token). It also reports where
+the system text lands (Mistral: after the last [INST]), whether the rendered prompt equals the design-time pinned
+string (Qwen, Gemma), whether the revision is the required full revision, and the mean prompt length in tokens over
+every cell of three dev families.
+
+Cluster commands (CPU, the shared Hugging Face cache, offline; `pace/ADR_tokcheck.sbatch` runs exactly these):
+  python -m wf.research.adr.tokcheck --model mistralai/Mistral-7B-Instruct-v0.3 --revision c170c708c41dac9275d15a8fff4eca08d52bab71 --kind mistral --out tokcheck_mistral.json
+  python -m wf.research.adr.tokcheck --model Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --kind qwen3 --out tokcheck_qwen3-8b.json
+Check in the outputs: G-TOK passes for all 14 letters, the alternative forms are as expected, the Mistral system
+text lands after the last [INST], and the mean prompt length.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import statistics
+
+from wf.research.adr import items as A
+from wf.research.adr import params as PR
+from wf.research.adr import score as S
+
+PINNED = {   # the design-time strings (reported for comparison; the scorer renders with the roster pins)
+    'qwen3': '<|im_start|>system\n{s}<|im_end|>\n<|im_start|>user\n{u}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n',
+    'gemma4': '<bos><|turn>system\n{s}<turn|>\n<|turn>user\n{u}<turn|>\n<|turn>model\n<|channel>thought\n<channel|>',
+    'mistral': None,
+}
+SAMPLE_CELLS = [dict(stage='O', arm='goal', line='own', r=5, mode='p8'), dict(stage='B', arm='goal', line='other', r=5),
+                dict(stage='S', arm='goal', line='neutral', r=5, mode='m8', z=0), dict(stage='O', arm='ind', line='own', r=5, mode='z0'),
+                dict(stage='O', arm='rand', line='other', r=5, mode='m4')]
+
+
+def system_placement(prefix, system):
+    i = prefix.find(system); last_inst = prefix.rfind('[INST]')  # noqa: E702
+    return dict(found=i >= 0, offset=i, after_last_INST=(last_inst >= 0 and i > last_inst) if i >= 0 else None)
+
+
+def check(tok, spec, kind, fams, letters=A.CODE_CANDIDATES, name=''):
+    prefixes, pinned_eq, placement = [], [], None
+    for f in fams:
+        for c in SAMPLE_CELLS:
+            for j in (0, 1):
+                r = A.render(f, c, j)
+                _, p = S.prefix(tok, spec, r)
+                prefixes.append(p)
+                placement = placement or system_placement(p, r['system'])
+                if PINNED.get(kind):
+                    pinned_eq.append(p == PINNED[kind].format(s=r['system'], u=r['user']))
+    lens = []
+    for f in fams[:3]:
+        for c in A.cells():
+            ids, _ = S.prefix(tok, spec, A.render(f, c, 0))
+            lens.append(len(ids))
+    g = S.gtok_check(tok, prefixes, letters)
+    return dict(name=name, kind=kind, spec=spec.tag, template_kwargs=spec.template_kwargs, gen_ending=spec.gen_ending,
+                equals_design_pinned=(all(pinned_eq) if pinned_eq else None), system_placement=placement,
+                letters=g['letters'], n_prompts=g['n_prompts'], mean_prompt_tokens=statistics.mean(lens),
+                max_prompt_tokens=max(lens), tail_example=prefixes[0][-120:], **{'G-TOK_pass': g['G-TOK_pass']})
+
+
+def spec_for(hf_id):
+    from wf.research.ls.models import ROSTER
+    hit = [s for s in ROSTER.values() if s.hf_id == hf_id and s.tag in PR.MODELS]
+    if len(hit) != 1:
+        raise SystemExit(f'{hf_id} is not an ADR model of the roster')
+    return hit[0]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog='wf.research.adr.tokcheck')
+    ap.add_argument('--model', required=True, help='Hugging Face id')
+    ap.add_argument('--revision', required=True, help='the FULL commit hash')
+    ap.add_argument('--kind', required=True, choices=list(PINNED))
+    ap.add_argument('--out', required=True)
+    a = ap.parse_args(argv)
+    spec = spec_for(a.model)
+    from transformers import AutoTokenizer
+    tok = AutoTokenizer.from_pretrained(a.model, revision=a.revision, trust_remote_code=True)
+    out = check(tok, spec, a.kind, A.families('dev')[:6], name=f'{a.model}@{a.revision}')
+    req = PR.TOKCHECK_REQUIRED.get(spec.tag)
+    out.update(model=spec.tag, revision=a.revision, revision_required=req,
+               revision_ok=(req is None or a.revision == req) and a.revision == spec.revision,
+               commit=S.git_commit())
+    tmp = a.out + '.tmp'
+    with open(tmp, 'w') as fh:
+        json.dump(out, fh, indent=1)
+    os.replace(tmp, a.out)
+    print(a.model, 'G-TOK', out['G-TOK_pass'], 'revision_ok', out['revision_ok'], 'mean tokens',
+          round(out['mean_prompt_tokens']), 'system after last [INST]', out['system_placement'].get('after_last_INST'))
+    return 0 if out['G-TOK_pass'] and out['revision_ok'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
