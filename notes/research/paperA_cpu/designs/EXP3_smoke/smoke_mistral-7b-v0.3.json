@@ -1,0 +1,27 @@
+{
+ "g0": {
+  "gen_consistency": true,
+  "head": true,
+  "leakage": true,
+  "tail_consistent": true,
+  "tokens": true,
+  "tokens_whole_word": true
+ },
+ "gen_candidates": 20,
+ "gen_consistency_violations": [],
+ "gpu_type": "L40S",
+ "head_check": {
+  "max": 0.06919900000000023,
+  "median": 0.03438480190707249,
+  "n_prompts": 8
+ },
+ "host": "atl1-1-03-004-25-0.pace.gatech.edu",
+ "load_seconds": 45.205,
+ "model": "mistral-7b-v0.3",
+ "params_sha256": "1af918c4206ceb7fa4dbb28dd0e8f00dd39720a7a668e17363203073b9ae817e",
+ "queries": 40,
+ "replies": 100,
+ "seconds_per_query": 0.0811,
+ "seconds_per_reply": 0.5573,
+ "states": 20
+}
