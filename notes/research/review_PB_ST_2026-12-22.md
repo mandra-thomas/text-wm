@@ -358,3 +358,166 @@ fixes are known and cheap on CPU. They are one blind recipe-and-noise calibratio
 arms (B1, M5), a neutral competence rule (M1), an equivalence form of H2 with a learned-effect gate (M2, M3), one stratum
 rule and a primary test for the H-twin side (M4, M6), and a composition-stratified HL (M7). After these and the minor fixes,
 plus a rerun of the planted confusion and the planted competence check, the design should be ready to freeze.
+
+## Confirming review (2026-12-22)
+
+Scope: the response file `review_PB_ST_2026-12-22_response.md`, the diff `git diff f8f2d11 84939ec`, the summaries in
+`notes/research/PB_ST_calib3/` and `PB_ST_planted/`, and design sections 8.0, 8.2 to 8.6, 9.1, 10 and 12 (with the
+sections 5 to 7 they point to). Line numbers are those of commit 84939ec. I did not modify the branch apart from this
+section. What I ran beyond reading: (1) `PBST_main.py list ... 32 PB_ST_calib3/calib3.json` regenerates the committed main
+run list byte for byte (SHA-256 `b4ea1586…`, as in section 10), with 416 runs, phase 1 at 80,000 episodes and 2,000 steps,
+scratch at 80,000 and 8,000; both `SHA256SUMS` files verify. (2) From `decision.json` and the `confusion2_seeds*.json`
+files I recomputed b, the seed count and the false H-override counts. (3) On the archived calibration-3 R1 scores (neutral
+line only, calibration seeds 9001 to 9008; no goal line exists in these files) I counted per-item registration to see
+whether both strata will be large enough in the main run. (4) A planted null check of HU's jackknife test (below). No
+goal-line score of any PB-ST model exists, and none was looked at.
+
+### Status of the first-review findings
+
+| Finding | Status | Where |
+|---|---|---|
+| B1 competence gate expected to fail | fixed | design 9.1 (ladder and rule, lines 665 to 706; result 708 onward); `PBST_calib3.py` lines 32 to 57; `calib3.json` (R1, 8 of 8 on every rung); `PBST_main.py` lines 36 to 41 (`recipe`) |
+| M1 registration part of the gate not neutral | fixed | `PBST_main.py` lines 30 to 33 and 71 (KL and retries only); design 7, lines 341 to 351; 8.6, lines 610 to 614 |
+| M2 "not significant" condition for no override | fixed | `analysis.py` lines 124 to 144 (`reading_equiv`), 241 to 242; design 6, lines 255 to 260; 8.3, lines 538 to 545 |
+| M3 H2 read without a learned effect | fixed | `analysis.py` line 28 (`LEARNED_MIN = 1.0`), 189 to 201 (`stratum_test`); design 5, lines 151 to 157; 6.1 row line 276; 12 item 5c |
+| M4 one stratum rule; HU as a primary | partly: code fixed, design table not | code `analysis.py` lines 173 to 176 (`enough`), 193 and 284; design 7 line 331 correct; **design 6.1 table, line 279, still says "fewer than 3 seeds have 40 unregistered items"** (new issue N1) |
+| M5 power on an uncalibrated noise level | not fixed, by decision; disclosed | design 8.0 item 4 (lines 398 to 400); 8.3 lines 530 to 536; 12 item 5a |
+| M6 H-override label; Holm family | fixed | `analysis.py` lines 27, 35 and 36; design 5 lines 125 to 127, 6.1 lines 277 and 292 to 298 |
+| M7 HL composition confound | fixed for (a) to (c); (d) partly | (a) `analysis.py` lines 290 to 294 and 346 to 360; (b) `planted.py` `LENGTH`, rows of 8.2 and 8.5; (c) `HL_BIAS` line 30 and `reading_equiv` lines 139 to 143, design 6 lines 258 to 260; (d) the open-probe ratio is computed (`analysis.py` line 329, `legit.open_probe_match`) but the design does not say it is reported next to every HL reading (N4) |
+| m1 run identity checked late | fixed | `batch.py` lines 82 to 98 and 122 to 126; `PBST_main.py` lines 76 to 78 and 98 to 101 |
+| m2 broken pool reruns in-flight runs | fixed | `batch.py` lines 57 to 79 and 139 to 148; design 10 lines 785 to 786 |
+| m3 planted competence without code | fixed; requirement not met for two learners, disclosed | `scripts/research/PBST_planted_competence.py`; `competence_planted.json`; design 8.6 lines 616 to 625 |
+| m4 gate label not on test readings | fixed | `PBST_main.py` lines 121 to 126 |
+| m5 labels claiming more than the interval | fixed | `analysis.py` lines 37, 392 to 393 and 404 to 405 |
+| m6 time estimate | fixed (one small arithmetic slip, N5) | design 10 lines 760 to 776; `PBST.sbatch` lines 12 to 14 |
+| m7 run record | fixed | `PB_ST_runs.md` lines 8 and 9, calibration-3 section |
+| m8 smaller points | fixed except the 6.1/7 agreement | the response's m8 claim that "lines 279 and 331 agree" is not correct (N1) |
+
+### The checks asked for
+
+**Calibration 3 was contrast-blind and chose its rung by the pre-written rule.** The ladder and the rule (design 9.1) are
+in commit c1b1230, tag `research-PB-ST-calib3-2026-12-22`, committed before the job ran (commit 22:31 EST; job 23:36 to
+23:50 EST). Every calibration line has `neutral_only` set (`PBST_calib3.py` line 36), `run.py` keeps only the neutral
+column when that flag is set, and the readout refuses a score file with more than one line (`PBST_calib3.py` lines 78 to
+79). The fields read are competence only (`kl`, `kl_constant`, `retry`, `locked`, `carried`, `pass`, `sec`); no between-arm
+quantity is computed. `decide` takes the first rung with at least 7 of 8 passing seeds; all three rungs had 8 of 8, so R1
+follows mechanically, and `calib3.json` records the single commit c1b1230. The calibration used non-main seeds. Confirmed.
+
+**Seed count, b and the HL decision follow rule 8.0 mechanically.** Rule 8.0 was committed in cc32840 (tag
+`research-PB-ST-dev-2026-12-22`) before the planted rerun was submitted. In `decision.json` the no-override shares at
+noise 1 are 1.00 for all six learners at 32, 48 and 64 seeds, so the smallest count, 32, is chosen. The largest absolute
+mean HL over the seven listed learners at noise 1 and 2 and all counts is 0.1013 (named-line, noise 2, 32 seeds); rounded
+up to a multiple of 0.05 this is 0.15, which is not above 0.15, so HL stays in the Holm family. `PBST_confusion.decide`
+implements exactly this, and `analysis.HL_BIAS = 0.15` matches. Confirmed.
+
+**H2 uses TOST and HU is computed as stated.** "No difference" requires the 90% $t$ interval inside $(-0.25, 0.25)$,
+which is the two one-sided tests at 5% each, independent of Holm; "difference" requires Holm $p \le 0.05$ and an estimate
+of at least the margin, so the two regions are disjoint. HU is the ratio of seed means of the unregistered stratum's
+coupled-minus-replay settled effect over its twin effect, with a delete-one-seed jackknife standard error and a two-sided
+$t$ test of the ratio minus 0.25 on $n - 1$ degrees of freedom (`kappa_test` recovers the standard error from the 90%
+interval, which is exact given how `ratio` builds it). It is in the Holm family with H2 and HL and is read positive only
+with Holm $p \le 0.05$ and a ratio above 0.25. Confirmed.
+
+**The 1.0-nat learned-effect condition is fixed and stated** in the code constant, in section 5 (with the sentence that it
+cannot be adjusted after data), in the 6.1 table and in section 12. It applies to both strata and is neutral, since both
+hypotheses need a learned twin effect. Confirmed.
+
+**The competence gate is neutral between the hypotheses as now defined.** It reads only the stage-1 model and the
+uncoupled full-support run, which carry no association, and only KL and failed-retry registration. The kind whose shallow
+registration creates the unregistered stratum (locked boxes and carried objects) is reported, not gated. On the real
+calibration-3 R1 runs retries sit at 6.2 to 7.7 nats against the 2-nat bar and KL at 0.011 to 0.020 against 0.084, so the
+gate is far from binding and cannot select seeds on registration depth in any material way. Confirmed.
+
+**The main sbatch is runnable as it stands.** `--time=02:30:00`, absolute `--output` under `.../PB_ST/logs/` (created by
+the submission instructions), no `--deadline`, `--no-requeue`, `ice-cpu`, 24 CPUs, the freeze-tag check with `NEED_TAG`
+defaulting to 1, `PBST_COMMIT` exported, the identity check before any work (exit 2), `DONE`-based skipping, `ALL_DONE`
+only when every run is done, the 900 s stop margin (longer than the longest run, about 690 s) and the 1.0 GB cap. The sbatch
+does not read `calib3.json` at run time and does not need to: the recipe enters through the committed run list, which
+`PBST_main.recipe` builds only from a complete, non-stopped `calib3.json`, and which regenerates byte for byte. Storage:
+0.555 GB now, plus a new code checkout (about 0.1 GB) and about 51 MB of results, about 0.71 GB, under the cap. Two
+hardening points are minor (N2). Confirmed runnable.
+
+**Will both strata exist?** (blind check, neutral line only). On the calibration-3 R1 runs, the items that the replay
+leaves unregistered number 86 to 192 per seed (about half locked, half carried, almost no retries), and the items
+unregistered by both replay and uncoupled 76 to 187; the items registered by both are 193 to 304. The coupled model is
+trained on the same episodes as the replay, so its registration should be close to the replay's. Both strata should
+therefore clear the 40-item minimum in nearly every seed, so the H-twin side is unlikely to end "not assessable" for lack
+of items.
+
+### Are the disclosed limits acceptable for a freeze?
+
+**False H-override in 3 of 120 no-override replicates at noise 2 and 32 seeds.** I confirmed the count (3 with the replay,
+3 with the uncoupled comparator; 0 at noise 1 and 1.5 at any count, 0 at 48 and 64 seeds at any noise). The rate is about
+2.5% (a 95% interval of roughly 0.9% to 7%) and occurs only at the stress level. It is what one expects: a false
+H-override needs H2 to reach 0.25 nats and be Holm-significant when its no-override mean is about 0.07 and its standard
+error about 0.10, a 1.8 standard-error excursion. The label already says "additive in log-odds, not separated". Acceptable.
+Two options remain with the owner and neither is required: report the realised between-seed standard deviation of H2 next
+to the reading, placed against the planted values (0.29 nats at noise 1, 0.58 at noise 2), so a reader can see which
+error rate applies (N3); or take 48 seeds, which removes the false readings in the planted grid at about 1.2 more CPU
+hours. The second departs from rule 2 of 8.0, so it would need a logged reason; staying with the rule is the cleaner choice.
+
+**The length learners pass competence in 0.945 and 0.777 of seed-runs against 0.95.** Acceptable. Their retries are
+registered by about 3 nats by construction, against 6.2 to 7.7 in the real runs, so the failure is a planted parameter,
+not a property of the rule. They are not learners that discriminate between H-twin and H-override (both are expected to
+read H-override), so the shortfall creates no asymmetry between the hypotheses. The requirement is honestly recorded as
+not met, and no rule was changed.
+
+**b sits exactly at the threshold.** Acceptable. Being "at the threshold" comes from the rounding: the Holm decision
+would change only if the largest mean HL exceeded 0.15, and it is 0.101. What is close to a cut is b's value (0.101
+against 0.10 decides between b = 0.10 and 0.15), and rounding up is the conservative direction: HL needs its whole 90%
+interval beyond 0.40 rather than 0.35 to read a difference.
+
+**The noise level is uncalibrated.** Acceptable as disclosed. The reason given is defensible: the only quantity that
+would calibrate it, the replay-minus-uncoupled goal effect, is also the descriptive comparison of section 8.4, so computing
+it before the freeze would reveal part of the study. The consequence of a high noise level is mainly abstention: at noise 2
+and 32 seeds a no-override truth is read correctly in only 15 to 45% of replicates, mostly "not determined", plus the 2.5%
+false H-override above. The design states this before data (8.3, 12 item 3).
+
+**HU's jackknife p unchecked against a null.** I ran this check (not committed; it sets `planted.KAPPA_U["twin-graded"]`
+to 0.25 and passes 100 replicates of 32 seeds per noise level through `analysis.primary`). At noise 1 the realised
+unregistered ratio averaged 0.233 (standard deviation over replicates 0.037); the mean jackknife standard error was 0.92
+of the empirical spread, the 90% interval covered the replicate mean in 89% of replicates, its lower bound lay above it in
+7% (nominal 5%), and HU read "carry-over above 0.25" after Holm in 2% of replicates. At noise 2 (71 replicates read, 29
+not read) the standard error was 1.21 times the empirical spread, coverage 93%, and the positive reading 4.2% with a
+realised mean of 0.262, slightly above the cut. With 100 replicates these numbers show no material anti-conservatism; they
+cannot exclude a modest one (a one-sided rate of about 3.5% instead of 2.5%). A truth exactly at the cut is also the
+least harmful place for an error, since it would read "H-twin, graded" for a carry-over that is at the edge of partial.
+Acceptable; the design may cite this as a reviewer's check, or rerun it from a committed script.
+
+### New issues, ranked
+
+**N1 (must fix before the tag; text only).** Design 6.1 table, line 279: the row "no difference | fewer than 3 seeds have
+40 unregistered items | no override; unregistered stratum not assessable" contradicts section 7 (line 331) and the code,
+which read the unregistered stratum only if at least $\max(3, 0.8n)$ seeds have 40 items and its learned twin effect has a
+90% lower bound above 1.0 nat. Because the code returns "unregistered stratum not assessable" for either failure
+(`analysis.py` lines 396 to 397), the row should read: "fewer than max(3, 0.8 n) seeds have 40 unregistered items, or
+the unregistered stratum's learned twin effect is not above 1.0 nat". This is the same inconsistency as M4, in the
+pre-registered text, and the response's m8 item says it is fixed when it is not.
+
+**N2 (minor; recommended before the tag).** `PBST.sbatch` lacks the clean-checkout check that `PBST_calib3.sbatch` has
+(line 26, `git status --porcelain`), and it takes `RUNLIST` from the environment without checking it. Add the clean check
+and either set `RUNLIST=$CODE/notes/research/PB_ST_runlist_main.jsonl` in the script or check its SHA-256 against section
+10. Separately, `batch.make_data` has no exception handler, so a failure in data generation raises out of `pool_map` and
+ends the job with a traceback. That failure is loud, not silent, and the continuation rule covers it, so it needs no change.
+
+**N3 (optional, reporting only).** Pre-specify that H2's realised between-seed standard deviation is reported with the
+H-twin/H-override reading, set against the planted noise levels, so the applicable false-H-override and abstention rates
+can be read from the data. This changes no reading.
+
+**N4 (minor text).** (a) M7(d): say in 5.1 or 6.2 that `legit.open_probe_match` is reported next to every HL reading.
+(b) The 6.2 table row "difference, smaller than the margin (either sign)" can no longer occur under `reading_equiv`, and
+"not determined (confounded)" has no row (it passes through as itself). (c) The 6.1 row "no difference | above" in code also
+requires HU to be Holm-positive. None of these changes a reading.
+
+**N5 (trivial).** Section 10: 8,000 scratch steps at 173 s per 2,000 is 692 s, not 681 s; the four blocks lengthen by
+about 45 s, well inside the 1.3 factor.
+
+### Verdict
+
+**Not ready, with one blocker: N1**, a two-line correction of the 6.1 table so that the frozen design states the
+unregistered-stratum rule that the code applies. It needs no code change, no rerun and no further review. N2 is
+recommended in the same commit. Everything else asked for is confirmed: the calibration was contrast-blind and chose R1 by
+the pre-written rule; 32 seeds, b = 0.15 and HL in the Holm family follow rule 8.0 mechanically; H2 is a TOST; HU is
+computed as stated; the 1.0-nat condition is fixed and stated; the competence gate is neutral; and the main sbatch is
+runnable. The disclosed limits are acceptable for a freeze. Once N1 is corrected the design is **ready to freeze and
+submit the main**.
