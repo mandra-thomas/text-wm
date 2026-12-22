@@ -268,11 +268,6 @@ def enc(text, spans, vocab, grow):
 
 
 def tiny_run(root, world, fmt, n, seed, steps=EVERY[-1], lr=1e-3, bs=64):
-    os.environ["OMP_NUM_THREADS"] = "1"
-    import torch
-    import torch.nn.functional as F
-    from wf.research.w6.model import TinyGPT
-    torch.set_num_threads(1)
     out = Path(root) / "tiny" / f"{world}_{fmt}_n{n}_s{seed}.json"
     if out.exists():
         return str(out), "kept"
@@ -280,23 +275,41 @@ def tiny_run(root, world, fmt, n, seed, steps=EVERY[-1], lr=1e-3, bs=64):
     items = E.load(Path(root) / f"{world}_items.jsonl.gz")
     if n < len(eps):
         eps = eps[(seed % 4) * n:(seed % 4 + 1) * n]
-    vocab: dict = {}
     tr = []
     for ep in eps:
         if world == "ob":
             from wf.research.ob import data as OD
-            v = OD.apply_arm(ep, "S"); t, s = ob_text(ep, fmt, v["target"], v["success"])
+            v = OD.apply_arm(ep, "S"); tr.append(ob_text(ep, fmt, v["target"], v["success"]))
         else:
-            g = D.draw_target(ep, 1.0, None); t, s = small_text(ep, fmt, g, g == ep["front_obj"])
-        tr.append(enc(t, s, vocab, True))
+            g = D.draw_target(ep, 1.0, None); tr.append(small_text(ep, fmt, g, g == ep["front_obj"]))
     rt = ob_text if world == "ob" else small_text
-    q = []
-    for it in items:
-        for ok in (True, False):
-            t, s = rt(it, fmt, it["x"], ok); ids, w = enc(t, s, vocab, True)
-            pre = rt(it, fmt, None, None)[0] + f"> pick up the {it['x']}\n"
-            q.append((ids, 1 + len(words(pre))))
+    q = [(rt(it, fmt, None, None)[0] + f"> pick up the {it['x']}\n", rt(it, fmt, it["x"], True), rt(it, fmt, it["x"], False))
+         for it in items]
     sets = [i["set"] for i in items]; ref = [i["reference_p"] if world == "ob" else i["p"] for i in items if i["set"] == "u"]
+    rec = train_and_gate(tr, q, sets, ref, seed, out.stem, steps, lr, bs, t=OB_T)
+    out.parent.mkdir(exist_ok=True)
+    tmp = out.with_suffix(".tmp"); tmp.write_text(json.dumps({"world": world, "format": fmt, "n": n, "seed": seed, "curve": rec}))
+    os.replace(tmp, out)
+    return str(out), "done"
+
+
+def train_and_gate(tr, q, sets, ref, seed, name, steps=EVERY[-1], lr=1e-3, bs=64, t=OB_T, t2=None):
+    """Screen 1's learner and loop, shared by screen 2. tr: [(text, spans)] training transcripts; q: per item (prompt
+    up to the pick-up line, (text, spans) with success, (text, spans) with failure). The gate scores the reply's summed
+    log-probability, success minus failure, at the checkpoints EVERY, under thresholds t (and t2, recorded only)."""
+    os.environ["OMP_NUM_THREADS"] = "1"
+    import torch
+    import torch.nn.functional as F
+    from wf.research.w6.model import TinyGPT
+    torch.set_num_threads(1)
+    vocab: dict = {}
+    tr = [enc(t_, s_, vocab, True) for t_, s_ in tr]
+    qq = []
+    for pre, ok, no in q:
+        for t_, s_ in (ok, no):
+            ids, _ = enc(t_, s_, vocab, True)
+            qq.append((ids, 1 + len(words(pre))))
+    q = qq
     L = max(max(len(x[0]) for x in tr), max(len(x[0]) for x in q)) + 1
     torch.manual_seed(seed)
     model = TinyGPT(len(vocab) + 2, 4, 128, 4, L)
@@ -327,7 +340,12 @@ def tiny_run(root, world, fmt, n, seed, steps=EVERY[-1], lr=1e-3, bs=64):
             z = torch.log_softmax(model(ids)[:, :-1], -1).gather(-1, ids[:, 1:, None])[..., 0]
             lp += [float(z[k, c - 1:len(x) - 1].sum()) for k, (x, c) in enumerate(b)]
         model.train()
-        return competence(sets, np.array(lp[::2]) - np.array(lp[1::2]), ref, OB_T)
+        Lg = np.array(lp[::2]) - np.array(lp[1::2])
+        r = competence(sets, Lg, ref, t)
+        if t2 is not None:
+            r2 = competence(sets, Lg, ref, t2); r["secondary_thresholds_pass_each"] = r2["pass_each"]
+            r["secondary_thresholds_competent"] = r2["competent"]
+        return r
     t0, rec, tokens = time.time(), {}, 0
     for step, b in enumerate(stream(), 1):
         ids, w = pad(b); tokens += ids.numel()
@@ -337,13 +355,10 @@ def tiny_run(root, world, fmt, n, seed, steps=EVERY[-1], lr=1e-3, bs=64):
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step(); sched.step()
         if step in EVERY:
             rec[step] = {"loss": float(loss), "sec": round(time.time() - t0), "tokens": tokens, **gate()}
-            print(out.stem, step, json.dumps(rec[step]), flush=True)
+            print(name, step, json.dumps(rec[step]), flush=True)
         if step >= steps:
             break
-    out.parent.mkdir(exist_ok=True)
-    tmp = out.with_suffix(".tmp"); tmp.write_text(json.dumps({"world": world, "format": fmt, "n": n, "seed": seed, "curve": rec}))
-    os.replace(tmp, out)
-    return str(out), "done"
+    return rec
 
 
 def cmd_tiny(root: Path, workers: int):
