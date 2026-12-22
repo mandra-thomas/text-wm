@@ -258,6 +258,23 @@ these changes, and the owner.
   n2: `analysis.py` docstring lists "not run (access)". No estimand, gate, threshold, reading or rule changed.
 - Test robustness (no design content): `test_b2_...` now sets the test-fixture environment before parsing the fixture,
   so it no longer depends on test order.
+- R14 (2026-12-22, cluster-only check 7.1): test 9 assumed every roster model ships a `generation_config.json`;
+  Qwen3.5-9B ships none at its pinned revision (its committed weight manifest lists none). The test now skips a model
+  whose snapshot has no such file and asserts that the skipped set is exactly {qwen3.5-9b}. The decoding loop never
+  reads a shipped configuration, so no estimand, gate, threshold, reading or rule changed (commit `260d0fb`).
+
+**Cluster-only checks record (runbook section 7; 2026-12-21/22, before the freeze tag, no score of this study exists).**
+1. Test 2 with the seven roster tokenizers (non-weight files of the pinned snapshots) and test 9: at `260d0fb`,
+   `pytest -k "t2 or t9"` gives 5 passed, 1 skipped (the non-roster Llama-3.2-3B fixture tokenizer, not cached
+   offline). Before the R14 fix, test 9 failed on the missing Qwen3.5-9B file and nothing else.
+2. Pinned stack: torch 2.14.1+cu126, transformers 5.23.0 in the serving environment; the full suite
+   (`tests/test_lsq.py tests/test_ls.py`) on CPU there with the roster tokenizers: 182 passed, 9 skipped (two non-roster fixture-tokenizer cases; seven that need the stored LS run archive, absent on the cluster), job 7872492. Pass.
+3. Slurm features: `gpu-l40s` names only L40S nodes and `gpu-h100` only H100 nodes (H200 nodes carry `gpu-h200`);
+   partitions as in section 2. Pass.
+4. Weight manifests exist for Qwen3.5-9B, Qwen3.8-27B and Gemma-4-31B at the pinned revisions; the shared cache holds
+   all seven roster snapshots at the pinned revisions. Pass.
+5. Dry run of `pace/EXP1_submit.sh` on the login node with a fake `sbatch` and live `squeue`: smoke (four jobs, correct
+   partition, constraint, memory and time), project (no smoke yet), chain (refuses without smoke status). Pass.
 
 **Seeing a contrast (definition used by every change rule below).** A contrast is seen when any quantity that compares two task-line or context conditions on evaluation items is computed or displayed. Gate quantities, pace records and power records computed on practice, development or qualification items without such a comparison do not count.
 
