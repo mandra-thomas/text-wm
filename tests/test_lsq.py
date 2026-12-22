@@ -380,9 +380,19 @@ def _shipped_configs():
     out["gemma-like"] = tr.GenerationConfig(do_sample=True, top_k=64, top_p=0.95)
     out["penalties"] = tr.GenerationConfig(repetition_penalty=5.0, no_repeat_ngram_size=1, suppress_tokens=[1, 2, 3])
     if TOKDIR:
+        missing = set()
         for tag, spec in ROSTER.items():
-            out[tag] = tr.GenerationConfig.from_pretrained(Path(TOKDIR) / ("models--" + spec.hf_id.replace("/", "--")))
+            try:
+                out[tag] = tr.GenerationConfig.from_pretrained(Path(TOKDIR) / ("models--" + spec.hf_id.replace("/", "--")))
+            except OSError:
+                # no generation_config.json at the pinned revision (per the committed weight manifest): nothing to inherit
+                missing.add(tag)
+        assert missing == MODELS_WITHOUT_SHIPPED_GENERATION_CONFIG, missing
     return out
+
+
+# Models whose pinned revision ships no generation_config.json (cluster check, 22 Dec 2026).
+MODELS_WITHOUT_SHIPPED_GENERATION_CONFIG = {"qwen3.5-9b"}
 
 
 def test_t9_effective_configuration_is_stated_one():
