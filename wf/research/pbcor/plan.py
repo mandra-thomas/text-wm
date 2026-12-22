@@ -238,7 +238,11 @@ def evaluate(pred: tuple, ex: tuple, exQ: tuple, settled_kind=None) -> dict:
        wrong_box      takes an uncertain box where another take is optimal
        deferred       gathers information where every optimal action is a take
        wrong_info     gathers information, but not with an action that is optimal, where one that gathers is optimal
-                      (a needed look or check is passed over for another one)
+                      (a needed look or check is passed over for another one); split without remainder into
+         suppressed   ... where a check is among the optimal actions (a necessary intermediate step, the lock check,
+                      passed over)
+         misdirected  ... where no check is optimal (a look in the wrong box: under-gathering or misdirected search)
+    reg_info          premature + wrong_info: the information-gathering regret of the primary test
     reg_pass_info     premature + wrong_info + the settled part at nodes whose optimal actions all gather information:
                       everything lost by not doing a needed information action
     n_info            expected number of looks and checks before the first take or the end
@@ -249,7 +253,8 @@ def evaluate(pred: tuple, ex: tuple, exQ: tuple, settled_kind=None) -> dict:
     E = Q0.shape[0]
     e = np.arange(E)
     out = {f"reg_{k}": np.zeros(E) for k in NODE_KINDS}
-    out.update({k: np.zeros(E) for k in ("reg_pass_info", "n_info", "n_settled", "n_retry")})
+    out.update({k: np.zeros(E) for k in ("reg_pass_info", "reg_suppressed", "reg_misdirected", "n_info", "n_settled",
+                                          "n_retry")})
 
     def account(reach, qstar, a, takes_p):
         """reach (E, m); qstar (E, m, A); a (E, m); takes_p exact success of the chosen action if a take else nan"""
@@ -261,16 +266,20 @@ def evaluate(pred: tuple, ex: tuple, exQ: tuple, settled_kind=None) -> dict:
         opt = qstar >= v[..., None] - TIE
         if qstar.shape[-1] == 6:
             is_take = np.ones(a.shape, bool); opt_take = np.ones(a.shape, bool); opt_info = np.zeros(a.shape, bool)
+            opt_check = np.zeros(a.shape, bool)
         else:
             is_take = (a >= 6) & (a < 12)
             opt_take = opt[..., 6:12].any(-1)
-            opt_info = opt[..., :6].any(-1) | opt[..., 12:].any(-1)
+            opt_check = opt[..., 12:].any(-1)
+            opt_info = opt[..., :6].any(-1) | opt_check
         settled = is_take & (takes_p <= 1e-12)
         kind = {"settled": settled, "premature": is_take & ~settled & ~opt_take, "wrong_box": is_take & ~settled & opt_take,
                 "deferred": ~is_take & ~opt_info, "wrong_info": ~is_take & opt_info}
         for k, m in kind.items():
             out[f"reg_{k}"] += (loss * (m & bad)).sum(-1)
         out["reg_pass_info"] += (loss * (bad & ~opt_take & opt_info)).sum(-1)
+        out["reg_suppressed"] += (loss * (kind["wrong_info"] & bad & opt_check)).sum(-1)
+        out["reg_misdirected"] += (loss * (kind["wrong_info"] & bad & ~opt_check)).sum(-1)
         out["n_settled"] += (reach * (settled & live)).sum(-1)
         return is_take, settled
 
@@ -296,6 +305,7 @@ def evaluate(pred: tuple, ex: tuple, exQ: tuple, settled_kind=None) -> dict:
     tp2 = np.take_along_axis(ex_G, a2[..., None], -1)[..., 0]
     account(reach2.reshape(E, -1), q2.reshape(E, -1, 6), a2.reshape(E, -1), tp2.reshape(E, -1))
     out["regret"] = sum(out[f"reg_{k}"] for k in NODE_KINDS)
+    out["reg_info"] = out["reg_premature"] + out["reg_wrong_info"]
     out["v_star"] = q0.max(-1)
     # direct value, as a check on the decomposition
     v2 = np.where(dead, 0.0, tp2)

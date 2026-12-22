@@ -82,3 +82,75 @@ def measures(p, truth, obs, strata, gen, lengths=None) -> dict:
             if m.any():
                 out[f"excess_take_len{k}"] = float((g - d)[m].mean())
     return out
+
+
+# ------------------------------------------------------------------------------------------------ selectivity (section 6)
+# Probe groups for the group-mean effect error: query kind (take, look) x history length (0, 1-2, 3-5) x whether the history
+# shows the probe's object (a look reported it in some box). Only uncertain probes are grouped; others get -1.
+LEN_BIN = np.array([0, 1, 1, 2, 2, 2])
+N_GROUPS = 2 * 3 * 2
+
+
+def located(probes: list) -> np.ndarray:
+    """1 where a look in the probe's history reported the probe's object (in any box)."""
+    return np.array([any(a[0] == "look" and r["obj"] in o for a, o in r["hist"]) for r in probes], bool)
+
+
+def groups(strata, lengths, loc) -> np.ndarray:
+    s = np.asarray(strata)
+    kind = np.where(np.isin(s, UT), 0, np.where(s == "look", 1, -1))
+    g = kind * 6 + LEN_BIN[np.asarray(lengths)] * 2 + np.asarray(loc, int)
+    return np.where(kind >= 0, g, -1)
+
+
+def noise_groups(strata, lengths, loc) -> np.ndarray:
+    """Groups of every probe (settled strata by kind) for the planted noise's per-seed shifts and coarsening."""
+    s = np.asarray(strata)
+    g = groups(strata, lengths, loc)
+    names = sorted(set(s.tolist()) - set(UT) - {"look"})
+    for i, k in enumerate(names):
+        g = np.where(s == k, N_GROUPS + i, g)
+    return g
+
+
+def group_error(g, d, gid) -> float:
+    """E = sum_k w_k |mean g_k - mean d_k| over the probe groups, w_k the group's share of grouped probes."""
+    m = gid >= 0
+    n = np.bincount(gid[m], minlength=N_GROUPS).astype(float)
+    sg = np.bincount(gid[m], weights=g[m], minlength=N_GROUPS)
+    sd = np.bincount(gid[m], weights=d[m], minlength=N_GROUPS)
+    ok = n > 0
+    return float((np.abs(sg[ok] - sd[ok]) / n[ok] * (n[ok] / n.sum())).sum())
+
+
+def dependence(p, unc) -> float:
+    """D: mean over uncertain probes of |log-odds under the aligned line - log-odds under the other line|."""
+    return float(np.abs(logit(p[unc, 0]) - logit(p[unc, 1])).mean())
+
+
+def shrink(p, lam) -> np.ndarray:
+    """The global shrink: both naming lines' log-odds pulled toward the neutral line's by the factor lam."""
+    L = logit(p)
+    out = L.copy()
+    out[:, :2] = L[:, 2:3] + lam * (L[:, :2] - L[:, 2:3])
+    return 1 / (1 + np.exp(-out))
+
+
+def selectivity(p, p_ml, truth, gid) -> dict:
+    """The arm's group-mean effect error, and that of ML's readouts shrunk to the arm's average dependence (lambda =
+    D_arm / D_ML). contrast = E(shrink) - E(arm): positive when the arm is more selective than one global shrink."""
+    unc = gid >= 0
+    d = logit(truth[:, 0]) - logit(truth[:, 1])
+    lam = dependence(p, unc) / dependence(p_ml, unc)
+    ps = shrink(p_ml, lam)
+    e_arm = group_error(logit(p[:, 0]) - logit(p[:, 1]), d, gid)
+    e_sh = group_error(logit(ps[:, 0]) - logit(ps[:, 1]), d, gid)
+    return {"sel_lambda": float(lam), "sel_E_arm": e_arm, "sel_E_shrink": e_sh, "sel_contrast": e_sh - e_arm}
+
+
+NEUTRAL_KEYS = ("comp_kl_ratio", "comp_auc_settled", "comp_auc_level", "comp_certain", "kl_neutral", "mass_median")
+
+
+def neutral_only(m: dict) -> dict:
+    """Competence readings under the neutral line only (no treatment contrast): for the calibration."""
+    return {k: v for k, v in m.items() if k in NEUTRAL_KEYS or (k.startswith("p_") and k.endswith("_ne"))}

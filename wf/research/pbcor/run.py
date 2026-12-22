@@ -35,7 +35,9 @@ ARMS = {
     "CONS": {"penalty": 1.0},
     "RANDLINE": {"rand": 0.5},
     "MIX": {"mix": 0.10},                           # a tenth of the episodes replaced by the random tester's
-}
+    "MIXTAG": {"mix": 0.10, "tag": True},           # the same, the tester's episodes begin with a source tag (token 0,
+}                                                   # PAD, never used otherwise); read under that tag
+TAG = 0
 KEEP_MODEL = ("ML", "IPW", "SOFTINT")
 
 
@@ -63,9 +65,13 @@ def start_unit(cfg, seed):
     m = T.new_model(seed)
     t = time.time()
     log = T.optimise(m, cfg["n_start"], T.world_loss(d), cfg["start_steps"], cfg["start_lr"], seed)
+    comp = probe_measures(cfg, m, "LR1")[0]
+    if cfg.get("competence_only"):
+        from wf.research.pbcor import measure as M
+        comp = M.neutral_only(comp)
     _write_unit(out, {"model.pt": {k: v.half() for k, v in m.state_dict().items()},
                       "meta.json": {"sec": time.time() - t, "data": D.data_hash(d), "log": log, "commit": cfg["commit"],
-                                    "comp": probe_measures(cfg, m, "LR1")[0]}})
+                                    "comp": comp}})
 
 
 def load_start(cfg, seed):
@@ -90,11 +96,11 @@ def probes(cfg, gen):
     return _PROBES[gen]
 
 
-def probe_measures(cfg, model, gen):
+def probe_measures(cfg, model, gen, bos=None):
     from wf.research.pbcor import measure as M, probes as PR, train as T
     pr, tr, ob = probes(cfg, gen)
     jobs = [(PR.line_task(r["obj"], ln), PR.hist_of(r), PR.query_of(r)) for r in pr for ln in PR.LINES]
-    dist, mass = T.probe_dists(model, jobs)
+    dist, mass = T.probe_dists(model, jobs, bos=bos)
     p = np.array([PR.readout(dist[i], pr[i // 3]["kind"], pr[i // 3]["obj"]) for i in range(len(jobs))]).reshape(-1, 3)
     m = M.measures(p, tr, ob, [r["stratum"] for r in pr], gen, [r["len"] for r in pr])
     m["mass_median"] = float(np.median(mass))
@@ -175,24 +181,26 @@ def arm_data(cfg, gen, arm, seed):
         rng = np.random.default_rng([seed, 812])
         i = np.sort(rng.permutation(n)[:int(round(a["mix"] * n))])
         e = D.episodes(gen, "tester", 1.0, len(i), seed)
+        if a.get("tag"):
+            e["ids"][:, 0] = D6.PAD
         for k in ("ids", "obs", "act", "task", "state", "joint"):
             d[k][i] = e[k]
     return d, kw, rep
 
 
-PLAN_KEYS = ("regret", "reg_settled", "reg_premature", "reg_wrong_box", "reg_deferred", "reg_wrong_info", "reg_pass_info",
-             "n_info", "n_settled", "first_take", "value", "v_star")
+PLAN_KEYS = ("regret", "reg_settled", "reg_premature", "reg_wrong_box", "reg_deferred", "reg_wrong_info", "reg_suppressed",
+             "reg_misdirected", "reg_info", "reg_pass_info", "n_info", "n_settled", "first_take", "value", "v_star")
 
 
-def plan_readings(cfg, model, gen, seed):
+def plan_readings(cfg, model, gen, seed, bos=None):
     from wf.research.pbcor import inject as I, plan as PN, train as T
     z = np.load(cache_dir(cfg, gen, seed) / "data.npz")
     al, ne = (tuple(z[f"{k}{i}"] for i in range(3)) for k in ("al", "ne"))
     goals = z["goals"]
     rt = PN.roots(gen, cfg["episode_seed"] + seed, cfg["n_episodes"])
-    f = [T.model_tree(model, g, g, h) for g, h in rt]
+    f = [T.model_tree(model, g, g, h, bos) for g, h in rt]
     f_al = tuple(np.stack([x[i] for x in f]) for i in range(3))
-    f = [T.model_tree(model, 2, g, h) for g, h in rt]
+    f = [T.model_tree(model, 2, g, h, bos) for g, h in rt]
     f_ne = tuple(np.stack([x[i] for x in f]) for i in range(3))
     q = PN.expectimax(*al)
     X = I.Distortion(f_al, f_ne, al, ne, goals, seed)
@@ -221,18 +229,26 @@ def arm_unit(cfg, gen, arm, seed):
     t1 = time.time()
     log = T.optimise(m, cfg["n_train"], T.world_loss(d, **kw), cfg["steps"], cfg["lr"], seed)
     t2 = time.time()
-    meas, p = probe_measures(cfg, m, gen)
+    bos = TAG if ARMS[arm].get("tag") else None
+    meas, p = probe_measures(cfg, m, gen, bos)
     if not np.isfinite(p).all():
         raise RuntimeError("non-finite predictions")
+    t3 = time.time()
     files = {}
     if not cfg.get("no_plan"):
-        plan, per, mu = plan_readings(cfg, m, gen, seed)
-        files["plan.json"] = {"variants": plan, "distortion_means": np.nan_to_num(mu, nan=-99.0).round(5).tolist()}
-        files["episodes.npz"] = per
+        plan, per, mu = plan_readings(cfg, m, gen, seed, bos)
+        if not cfg.get("competence_only"):              # the calibration computes and times the plan readings, then drops them
+            files["plan.json"] = {"variants": plan, "distortion_means": np.nan_to_num(mu, nan=-99.0).round(5).tolist()}
+            files["episodes.npz"] = per
+    t4 = time.time()
+    if cfg.get("competence_only"):                      # neutral line only: no treatment contrast is written
+        from wf.research.pbcor import measure as M
+        meas, p, rep = M.neutral_only(meas), p[:, 2:], (None if rep is None else {k: rep[k] for k in ("ess_share", "max")})
     files.update({"measures.json": meas, "probes.npz": {"p": p.astype(np.float32)},
                   "meta.json": {"gen": gen, "arm": arm, "seed": seed, "data": D.data_hash(d), "weights": rep, "log": log,
                                 "commit": cfg["commit"], "host": os.uname().nodename, "job": os.environ.get("SLURM_JOB_ID"),
-                                "sec": {"data": t1 - t, "train": t2 - t1, "read": time.time() - t2}}})
+                                "competence_only": bool(cfg.get("competence_only")),
+                                "sec": {"data": t1 - t, "train": t2 - t1, "read": t3 - t2, "plan": t4 - t3}}})
     if arm in KEEP_MODEL and not cfg.get("no_models"):
         files["model.pt"] = {k: v.half() for k, v in m.state_dict().items()}
     _write_unit(out, files)
@@ -278,7 +294,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True); ap.add_argument("--plan", required=True)
     ap.add_argument("--workers", type=int, default=24); ap.add_argument("--until", type=float, required=True)
-    ap.add_argument("--cache", required=True); ap.add_argument("--max-mb", type=float, default=700.0)
+    ap.add_argument("--cache", required=True); ap.add_argument("--max-mb", type=float, default=900.0)
     a = ap.parse_args(argv)
     cfg = json.load(open(a.plan))
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=Path(__file__).parent).stdout.strip()

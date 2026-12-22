@@ -133,11 +133,14 @@ def fit_propensity(d: dict, hidden: bool, steps: int, lr: float, seed: int) -> t
 
 
 @torch.no_grad()
-def probe_dists(model, jobs: list, bs: int = 2048) -> np.ndarray:
+def probe_dists(model, jobs: list, bs: int = 2048, bos: int | None = None) -> np.ndarray:
     """jobs: [(task line, history, query)]. Returns (n, 4) outcome distributions, renormalised over the query's own
-    outcomes, and the probability mass the model puts on them."""
+    outcomes, and the probability mass the model puts on them. bos: a source tag replacing the begin token (MIXTAG)."""
     out = np.zeros((len(jobs), 4)); mass = np.zeros(len(jobs))
     seqs = [D6.sym_encode(g, h)[0] + [D6.SYM_ACT0 + W.ACTION_INDEX[q]] for g, h, q in jobs]
+    if bos is not None:
+        for s in seqs:
+            s[0] = bos
     ai = np.array([W.ACTION_INDEX[q] for _, _, q in jobs])
     byl: dict = {}
     for i, s in enumerate(seqs):
@@ -200,12 +203,14 @@ def forward_tree(model, ids, pos, mask, want):
 
 
 @torch.no_grad()
-def model_tree(model, task: int, goal: int, hist: list) -> tuple:
+def model_tree(model, task: int, goal: int, hist: list, bos: int | None = None) -> tuple:
     """(R, C, G) of plan.py for a trained model under a task line, every distribution renormalised over the query's own
-    outcomes."""
+    outcomes. bos: a source tag replacing the begin token (MIXTAG)."""
     acts = PN._aidx(goal)
     first, nout = X.FIRST[acts], X.NOUT[acts]
     pre = D6.sym_encode(task, hist)[0]
+    if bos is not None:
+        pre[0] = bos
     assert len(pre) == _P
     tokA = D6.SYM_ACT0 + acts
     chO = D6.SYM_OBS0 + first[PN.CH_A] + PN.CH_O
