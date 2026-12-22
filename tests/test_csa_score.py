@@ -127,3 +127,71 @@ def test_tokenization_failure_refuses_and_marks(tmp_path, params):
     assert PR.is_refused(PR.status_record(tmp_path / "scores", "qwen3-8b")["status"])
     with pytest.raises(SystemExit, match="refused"):
         SC.run(M.MockBackend(), "qwen3-8b", out, params, "smoke", {"revision": "x"})
+
+
+# ---------------------------------------------------------------- gate.py equals the reference gates()
+GATE_KEYS_EQ = ("G0", "G0_mass_median", "G1", "G1_detail", "G2", "G2_detail", "GC", "GC_detail", "margin_nats",
+                "margin_weight", "readout_ok")
+
+
+def _gate_fixtures():
+    """(name, dev rows, G3 rows, GT record) over planted mock truths, passing and failing each gate."""
+    base, g3 = _dev_scores()
+    nf, g3nf = _dev_scores(M.Truth(slope=0.05, extra=lambda r: 1.5 * (r["m1"] - 0.5) + 0.7 * (r["m2"] - 0.5)))
+    flat, g3f = _dev_scores(M.Truth(slope=0.0))
+    ok = {"ok": True}
+    return [("noisy", base, g3, ok), ("name_follower", nf, g3nf, ok), ("flat", flat, g3f, ok),
+            ("low_mass", [dict(r, mass=0.3) for r in base], g3, ok),
+            ("g3_fail", base, [dict(x, valid=i % 5 != 0) for i, x in enumerate(g3)], ok),
+            ("gt_fail", base, g3, {"ok": False})]
+
+
+def _ref_gates_module():
+    import importlib.util
+    import os
+    import sys
+    from pathlib import Path
+    d = os.environ.get("CSA_REFERENCE_DIR")
+    if not d:
+        return None
+    sys.path.insert(0, d)
+    try:
+        mods = {}
+        for name in ("csa_gen", "csa_analysis"):
+            spec = importlib.util.spec_from_file_location(name, Path(d) / f"{name}.py")
+            m = importlib.util.module_from_spec(spec); sys.modules[name] = m; spec.loader.exec_module(m)
+            mods[name] = m
+        return mods["csa_analysis"]
+    finally:
+        sys.path.remove(d)
+
+
+def test_gate_equals_reference_gates_on_fixtures():
+    """gate.compute gives exactly the design-time gates() values on the same rows, with GT and G3 passed explicitly:
+    against the analysis port (always; itself tested equal to the reference), and against the reference code when
+    CSA_REFERENCE_DIR is set. The one intended difference: a missing GT or G3 verdict fails readout_ok here (the
+    reference passed None)."""
+    from wf.research.csa import analysis as A
+    refs = [("port", A.gates)]
+    R = _ref_gates_module()
+    if R is not None:
+        refs.append(("reference", R.gates))
+    seen = set()
+    for name, rows, g3, gt in _gate_fixtures():
+        g = GT.compute(rows, g3, gt)
+        seen.add((g["G0"], g["G1"], g["G2"], g["G3"], g["GC"], g["readout_ok"]))
+        for rname, fn in refs:
+            r = fn(rows, pair_of=G.pair_of(), gt_ok=g["GT"], g3_ok=g["G3"])
+            for k in GATE_KEYS_EQ:
+                a, b = g[k], r[k]
+                if k == "G1_detail":
+                    b = {str(x): v for x, v in b.items()}
+                assert a == b, (name, rname, k, a, b)
+    # the fixtures exercise passing and failing gates
+    assert (True, True, True, True, True, True) in seen
+    for i in range(6):
+        assert any(not s[i] for s in seen), i
+    # missing verdicts fail here; the reference would have passed them
+    rows, g3, _ = _gate_fixtures()[0][1:4]
+    assert not GT.compute(rows, g3, {})["readout_ok"]
+    assert A.gates(rows, pair_of=G.pair_of(), gt_ok=None, g3_ok=None)["readout_ok"]

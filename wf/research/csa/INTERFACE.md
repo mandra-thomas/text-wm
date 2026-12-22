@@ -89,6 +89,50 @@ complete)`. CLI: `python -m wf.research.csa.params check <addendum>`.
 
 The design lists secondaries that the design-time generator does not build: the yes/no and explicit-probability
 subsets (section 9: 4,608 yes/no prompts and 576 probability generations) and the no-think-block rendering of the first
-32 confirmatory families of GN for the Qwen models (4,608 prompts; same records, rendered without the empty think
-block, so it is a scorer option). Prompt text for the yes/no and probability subsets is not fixed anywhere in the
-design-time code and must be fixed before freeze.
+32 confirmatory families of GN for the Qwen models (4,608 prompts). All three were dropped before the freeze (design
+note section 9): the yes/no and probability wording was never specified, and the no-think-block rendering is not run.
+
+# Part 2: scorer, gates, mock, job scripts
+
+Files: `score.py` (scorer and `TorchBackend`), `gate.py` (gates from dev records only), `mock.py` (synthetic backend
+keyed by `gen.prompt_hash`), `pace/CSA_gpu.sbatch` (one model per job), `pace/CSA_submit.sh` (launch). Tests:
+`tests/test_csa_score.py` (mock end to end, resume, refusals, gates by value and equal to the reference `gates()`),
+`tests/test_csa_backend.py` (`TorchBackend` on CPU with a tiny random Qwen3 and the cached Qwen3 tokenizer),
+`tests/test_csa_jobs.py` (job scripts, simulated sbatch).
+
+## Run folder (`RUN/scores/<model>/`)
+
+| Path | Written by | Content |
+|---|---|---|
+| `smoke/run_meta.json`, `smoke/tokenization.json` | smoke | the smoke's own run id and meta; GT record (refusing) |
+| `smoke/fam/<fid>.json`, `smoke/smoke.json` | smoke | `dev-000`, `dev-001` with G3; timing, counts, projected scoring GPU-hours (last) |
+| `run_meta.json` | main | run id drawn once, kept across resumes; revision, commit, params SHA-256, GPU, stack |
+| `dev/tokenization.json` | main | GT again; code token ids must equal the smoke's |
+| `dev/fam/<fid>.json` | main | one atomic file per family: unit hash, run id, device, G3 spec, score and G3 records |
+| `dev/scores.jsonl`, `dev/g3.jsonl`, `dev/DONE.json` | main | the 64 dev families in family order; DONE.json last, with file SHA-256s and unit hashes |
+| `gates.json` | main | `gate.compute` on the dev files, atomic, before any confirmatory prompt; carries the dev file SHA-256s |
+| `conf/fam/<fid>.json`, `conf/scores.jsonl`, `conf/DONE.json` | main | the 256 confirmatory families (code arms and GNnl), DONE.json last with the gates file's SHA-256 |
+| `../status/<model>.json` | scorer, params CLI | "not run (access)" or "not assessable (refused: tokenization)"; a refused marker is never overwritten |
+
+Score records: INTERFACE part 1, "Score records expected by part 3". G3 records: `fid`, `partition`, `arm`, `cell`,
+`uid`, `order`, `mapping`, `succ_code`, `fail_code`, `first_id`, `first_text`, `text`, `n_new`, `valid`, `which`,
+`prompt_hash`, `model`, `run_id`, `device` (NN, ST, DT at order 0 and mapping 0: 44 per dev family, 2,816).
+
+## gates.json
+
+`GT`, `GT_detail`, `G0`, `G0_mass_median`, `G1`, `G1_detail` (keys "0", "1": code mapping), `G2`, `G2_detail`, `G3`,
+`G3_detail`, `GC`, `GC_detail`, `GC_Rplus_by_family`, `margin_nats`, `margin_weight`, `n_dev_families`, `readout_ok`,
+plus `params_sha256`, `model`, `run_id`, `device`, `dev_scores_sha256`, `dev_g3_sha256`. The values equal the
+design-time `gates()` on the same rows with GT and G3 given; `readout_ok` needs GT and G3 explicitly true (the
+reference passed a missing verdict). `NN_reference` (descriptive) is not in the gates file; the analysis computes it.
+Confirmatory prompts are scored whatever the gates say.
+
+## Exit codes and jobs
+
+Scorer: 0 stage done; 3 clean stop between families (SIGUSR1 two minutes before the limit, or SIGTERM), resumable;
+any other non-zero is an error. `pace/CSA_submit.sh smoke|main [model...]` submits one job per model with no
+dependency between models, on `--exclude=${EXCLUDE_NODES:-atl1-1-03-004-21-0,atl1-1-03-004-23-0}`; it skips (or, for a
+named model, refuses) a model that is not run (hardware), has a status marker or has a CSA job still queued. Main
+limit 1.5 x (smoke projection + 0.35 h), rounded up to 15 min, at least 60 min. Tags: smoke at a
+`research-CSA-competing-sources-(smoke|params|deviation)-*` tag; main at a `(params|deviation)` tag with a
+`design-frozen` and a `params` tag among the ancestors. The addendum is `notes/research/paperA_cpu/designs/CSA_parameters.md`.

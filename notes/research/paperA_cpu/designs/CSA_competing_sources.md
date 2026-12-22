@@ -463,6 +463,12 @@ generation per dev cell, carried to 64 families): one greedy generation per cell
 order 0 and code mapping 0 (44 per family, 2,816 in all, the "about 2,800" above); a generation is valid if its first
 token, stripped of whitespace, is one of the family's two codes.
 
+**Further pre-freeze decisions (22 Dec, before any score).** The no-think-block rendering for the Qwen models (4,608
+prompts) is dropped and not run. The NL-continuation arms are reported as descriptive per-cell means only, with no
+inference. Confirmatory prompts are scored whatever the gates say; the analysis applies the gates. `readout_ok`
+requires GT and G3 to be explicitly passed. The descriptive goal-free combination reference of NN is computed in the
+analysis, not in the gates file.
+
 CSA's prompts are short (about 250 to 300 tokens).
 
 **Runbook (n5).** Dev and confirmatory run in one job per model: score dev, compute the gates, write the gates file
