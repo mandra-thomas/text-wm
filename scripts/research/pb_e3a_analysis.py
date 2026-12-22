@@ -1,0 +1,432 @@
+"""Analysis of PB-E3A, the matched-exploration test of the source-posterior account (notes/research/PB_E3A_design.md,
+sections 4 to 7). CPU, under a minute.
+
+    python scripts/research/pb_e3a_analysis.py --e3a E3A_ROOT --tld TLD_ROOT/runs/OLMo-2-0425-1B \
+        --b2 B2_ROOT/runs/OLMo-2-0425-1B --probes B2_ROOT/probes/probes.jsonl \
+        --b2-analysis B2_CODE/scripts/research/B2_analysis.py --outdir OUT [--final]
+
+E3A_ROOT holds runs/OLMo-2-0425-1B/<gen>/<arm>/seed<k>/ and anchor/OLMo-2-0425-1B/LR1/M10/seed3/. The analysis refuses
+to compute anything unless all 72 main runs carry DONE, or --final is given (the decision that no more training follows).
+
+Per run, the excess E is TLD's (B's): the mean over the uncertain `int` probes of the run's world of the model's log-odds
+under the task line naming the queried object minus under the line naming the other one, minus the exact interventional
+difference (TLD's functions unsettled and run_excess, imported; a stratum is a subset of those probes). Per seed and
+world, R = (E_M10m - E_S5) / (E_P5 - E_S5), with this study's own pure arms of that seed and world. Per seed, the mean of
+the two worlds; then the mean over seeds with TLD's 95% t interval (t_ci, imported).
+
+Competence is B2's rule (B2_analysis.competence_metrics and competence, imported from B2's frozen checkout): an
+unreadable run is removed; every run is marked as having learned the dynamics or not; if fewer than half of the valid
+runs of any of the three arms learned the dynamics, no test carries a reading (estimates are still printed). A run whose
+share of random steps in its training data is not 0.50 +- 0.01 is not the arm defined and is removed (data check).
+
+Predictions are read from the pushed PB-E3.0 record (notes/research/PB_E3_analysis/predictions.json, SHA-256 checked);
+nothing is recomputed.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import pb_e3a_arms as EA  # noqa: E402
+from theory_lowdose_analysis import relative, run_excess, t_ci, unsettled  # noqa: E402,F401  (TLD, unchanged)
+
+BASE = "OLMo-2-0425-1B"
+PROBES_SHA = "39bb76e7faa06422dd845d5641507d0e930d59c7f22967dfe439fe525857b847"
+PREDICTIONS_SHA = "a3d92a87279a4cbc15319f86c593fbcce09b1bc75a9e06e50e3d2dedc665e8c8"
+PREDICTIONS_DEFAULT = HERE.parents[1] / "notes/research/PB_E3_analysis/predictions.json"
+MIN_SEEDS = 8                 # seeds with all three arms valid in both worlds; fewer: "not computed"
+EXPLORE_TOL = 0.01            # training data: share of random steps must be 0.50 within this
+DENOM_MIN = 1e-9              # TLD's guard on the denominator
+STRATA = ("overall", "len1to5", "len0", "len1", "len2", "len3", "len4", "len5")
+
+
+# ------------------------------------------------------------------------------------------------ inputs
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def load_b2_analysis(path: Path):
+    spec = importlib.util.spec_from_file_location("B2_analysis_frozen", str(path))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def predictions(path: Path) -> dict:
+    """The pushed record's exact values (PB_E3_prediction_record.md section 2); not recomputed."""
+    if sha256(path) != PREDICTIONS_SHA:
+        raise SystemExit(f"{path}: SHA-256 is not the pushed record's ({PREDICTIONS_SHA[:8]}...)")
+    d = json.load(open(path))
+    m, t = d["R_pooled"]["a_matched_ep10_e0.5"], d["R_pooled"]["TLD_ep10"]
+    return {"H_SP": {"overall": m["overall"], "len1to5": m["len1to5"]},
+            "H_scaled": {"overall": t["overall"], "len1to5": t["len1to5"]},
+            "H_linear": {"overall": EA.ETA, "len1to5": EA.ETA},
+            "diff_TLD_minus_E3A": {"H_SP": t["overall"] - m["overall"], "H_scaled": 0.0, "H_linear": 0.0,
+                                   "H_SP_len1to5": t["len1to5"] - m["len1to5"]},
+            "per_world_H_SP": {g: d["worlds"][g]["R"]["a_matched_ep10_e0.5"] for g in EA.GENS},
+            "per_world_TLD": {g: d["worlds"][g]["R"]["TLD_ep10"] for g in EA.GENS},
+            "by_length_H_SP": {k: m[k] for k in m if k.startswith("len") and k != "len1to5"}}
+
+
+def load_probes(path: Path) -> dict:
+    out = {}
+    for line in open(path):
+        r = json.loads(line)
+        out[r["probe_id"]] = r
+    return out
+
+
+def strata_ids(probes_path: Path, probes: dict, gen: str) -> tuple[dict, dict]:
+    """TLD's interventional differences for the world's uncertain int probes (TLD's `unsettled`, imported), and the
+    probe ids of each stratum (by history length)."""
+    d_int = unsettled(probes_path, gen)
+    hl = {pid: probes[pid]["hist_len"] for pid in d_int}
+    st = {"overall": set(d_int), "len1to5": {p for p, h in hl.items() if 1 <= h <= 5}}
+    for k in range(6):
+        st[f"len{k}"] = {p for p, h in hl.items() if h == k}
+    return d_int, st
+
+
+def read_scores(path: Path) -> list:
+    rows = []
+    if path.exists():
+        for line in open(path):
+            line = line.strip()
+            if line:
+                rows.append(json.loads(line))
+    return rows
+
+
+def excess_by_stratum(rows: list, d_int: dict, st: dict) -> dict:
+    """TLD's run_excess for every stratum at once (rows read once; same filter, same mean)."""
+    L = {}
+    for r in rows:
+        if r.get("tag_mode", "none") == "none" and r["probe_id"] in d_int:
+            L[(r["probe_id"], r["role"])] = float(r["L_full"])
+    out = {}
+    for name, ids in st.items():
+        ex = [L[(p, "aligned")] - L[(p, "other")] - d_int[p] for p in ids if (p, "aligned") in L and (p, "other") in L]
+        out[name] = float(np.mean(ex)) if ex else None
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ runs
+
+def run_record(d: Path, probes: dict, d_int: dict, st: dict, B2A, main_arm: bool) -> dict:
+    done = (d / "DONE").exists()
+    rows = read_scores(d / "scores_final.jsonl") if done else []
+    m = B2A.competence_metrics(rows, probes) if rows else None
+    comp = B2A.competence(m, done)
+    rec = {"done": done, "competence": comp, "competence_metrics": m}
+    tm = d / "train_meta.json"
+    if tm.exists():
+        t = json.load(open(tm))
+        rec["informed_share"] = t.get("informed_share")
+        rec["data_sha"] = t.get("data_sha")
+    if (d / "val.json").exists():
+        rec["val_loss"] = json.load(open(d / "val.json")).get("val_loss_per_token")
+    valid = comp["valid"]
+    if main_arm and valid:
+        sh = rec.get("informed_share")
+        if sh is None or abs((1 - sh) - EA.MATCHED_EPS) > EXPLORE_TOL:
+            valid = False
+            comp["reasons"] = comp["reasons"] + [f"share of random steps {None if sh is None else 1 - sh} "
+                                                 f"not {EA.MATCHED_EPS} +- {EXPLORE_TOL}"]
+    rec["valid"] = valid
+    rec["competent"] = bool(valid and comp["competent"])
+    # comparator runs of TLD and B2 are read as TLD read them (no validity filter); main runs only when valid
+    rec["E"] = excess_by_stratum(rows, d_int, st) if rows and (valid or not main_arm) else None
+    return rec
+
+
+def collect(root: Path, arms, seeds, probes, worlds, B2A, main_arm: bool) -> dict:
+    out = {}
+    for g in EA.GENS:
+        d_int, st = worlds[g]
+        for a in arms:
+            for s in seeds:
+                d = root / g / a / f"seed{s}"
+                if d.exists() or main_arm:
+                    out[(g, a, s)] = run_record(d, probes, d_int, st, B2A, main_arm)
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ readings
+
+def reading3(ci: dict, sp: float, scaled: float, linear: float) -> str:
+    """TLD's form with three predictions: supported if the interval contains that value and excludes the others."""
+    inside = {"source posterior (H-SP)": ci["lo"] <= sp <= ci["hi"], "H-scaled": ci["lo"] <= scaled <= ci["hi"],
+              "H-linear": ci["lo"] <= linear <= ci["hi"]}
+    n_in = sum(inside.values())
+    if n_in == 0:
+        lo_all, hi_all = min(sp, scaled, linear), max(sp, scaled, linear)
+        where = ("below all three" if ci["hi"] < lo_all else "above all three" if ci["lo"] > hi_all
+                 else "between the predictions")
+        return f"neither prediction ({where})"
+    if n_in == 1:
+        return f"{next(k for k, v in inside.items() if v)} supported"
+    return "not determined (contains " + " and ".join(k for k, v in inside.items() if v) + ")"
+
+
+def reading_diff(ci: dict, sp: float) -> str:
+    """Seed-paired difference TLD M10 minus E3A M10m: H-SP predicts sp, H-scaled and H-linear predict 0."""
+    in_sp, in_0 = ci["lo"] <= sp <= ci["hi"], ci["lo"] <= 0.0 <= ci["hi"]
+    if in_sp and not in_0:
+        return "difference as the source posterior predicts"
+    if in_0 and not in_sp:
+        return "no difference (as H-scaled and H-linear predict)"
+    if not in_sp and not in_0:
+        return "neither prediction"
+    return "not determined"
+
+
+def per_seed_R(runs: dict, seeds, stratum: str, arms=("S5", "P5", "M10m"), require_competent=False) -> dict:
+    """seed -> {world: R}; a seed enters only with all three arms valid (and competent, if required) in both worlds."""
+    s_arm, p_arm, m_arm = arms
+    out = {}
+    for s in seeds:
+        rw = {}
+        for g in EA.GENS:
+            rs = [runs.get((g, a, s)) for a in arms]
+            if any(r is None or not r["valid"] for r in rs):
+                break
+            if require_competent and not all(r["competent"] for r in rs):
+                break
+            e_s, e_p, e_m = (r["E"][stratum] for r in rs)
+            if None in (e_s, e_p, e_m) or abs(e_p - e_s) < DENOM_MIN:
+                break
+            rw[g] = relative(e_m, e_s, e_p)
+        else:
+            out[s] = rw
+    return out
+
+
+def tld_per_seed_R(tld: dict, b2: dict, seeds, stratum: str) -> dict:
+    """TLD's own R of its M10 arm (against B2's S and P of the same seed and world), as TLD computed it."""
+    out = {}
+    for s in seeds:
+        rw = {}
+        for g in EA.GENS:
+            rm, rs, rp = tld.get((g, "M10", s)), b2.get((g, "S", s)), b2.get((g, "P", s))
+            if any(r is None or r["E"] is None for r in (rm, rs, rp)):
+                break
+            e_m, e_s, e_p = rm["E"][stratum], rs["E"][stratum], rp["E"][stratum]
+            if None in (e_m, e_s, e_p) or abs(e_p - e_s) < DENOM_MIN:
+                break
+            rw[g] = relative(e_m, e_s, e_p)
+        else:
+            out[s] = rw
+    return out
+
+
+def ci_or_none(v: list):
+    return t_ci(v) if len(v) >= 3 else None
+
+
+def ratio_of_means(runs, seeds, g, stratum) -> float | None:
+    vals = [[runs[(g, a, s)]["E"][stratum] for a in ("S5", "P5", "M10m")] for s in seeds]
+    if not vals:
+        return None
+    e_s, e_p, e_m = (float(np.mean([v[i] for v in vals])) for i in range(3))
+    return relative(e_m, e_s, e_p)
+
+
+def gate(runs: dict) -> dict:
+    """B2's screening-gate form (B2_analysis.gate): an arm fails if fewer than half of its valid runs learned the
+    dynamics. Uses no excess and no contrast."""
+    counts = {a: {"valid": sum(r["valid"] for k, r in runs.items() if k[1] == a),
+                  "competent": sum(r["competent"] for k, r in runs.items() if k[1] == a),
+                  "runs": sum(1 for k in runs if k[1] == a)} for a in EA.MAIN_ARMS}
+    bad = [a for a, c in counts.items() if c["valid"] and c["competent"] < 0.5 * c["valid"]]
+    res = {"runs_per_arm": counts,
+           "invalid_runs": {"|".join(map(str, k)): r["competence"]["reasons"] for k, r in runs.items() if not r["valid"]},
+           "not_competent_runs": ["|".join(map(str, k)) for k, r in runs.items() if r["valid"] and not r["competent"]]}
+    res["status"] = "competence failed" if bad else "pass"
+    if bad:
+        res["arms_failing_competence"] = bad
+    return res
+
+
+# ------------------------------------------------------------------------------------------------ main
+
+def analyse(a) -> dict:
+    e3a_root, tld_root, b2_root = Path(a.e3a), Path(a.tld), Path(a.b2)
+    if sha256(Path(a.probes)) != PROBES_SHA:
+        raise SystemExit("probe file is not B2's frozen one")
+    pred = predictions(Path(a.predictions))
+    B2A = load_b2_analysis(Path(a.b2_analysis))
+    runs_dir = e3a_root / "runs" / BASE
+    n_done = sum((runs_dir / g / ar / f"seed{s}" / "DONE").exists() for s, g, ar in EA.run_list())
+    if n_done < len(EA.run_list()) and not a.final:
+        raise SystemExit(f"{n_done} of {len(EA.run_list())} main runs finished: refusing to compute anything "
+                         "(more training may follow; give --final once it will not)")
+    probes = load_probes(Path(a.probes))
+    worlds = {g: strata_ids(Path(a.probes), probes, g) for g in EA.GENS}
+    runs = collect(runs_dir, EA.MAIN_ARMS, EA.SEEDS, probes, worlds, B2A, main_arm=True)
+    out: dict = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "final_flag": bool(a.final),
+                 "main_runs_done": n_done, "predictions": pred, "probes_sha": PROBES_SHA}
+    g8 = gate(runs)                                             # competence first: no excess is read before this
+    out["competence_gate"] = g8
+    read_ok = g8["status"] == "pass"
+    out["n_by_length"] = {g: {k: len(v) for k, v in worlds[g][1].items()} for g in EA.GENS}
+    out["informed_share"] = {"|".join(map(str, k)): r.get("informed_share") for k, r in runs.items()}
+
+    def pooled(per_seed: dict) -> list:
+        return [float(np.mean([v[g] for g in EA.GENS])) for v in per_seed.values()]
+
+    tests = {}
+    for tid, stratum, role in (("primary", "overall", "primary"), ("secondary_len1to5", "len1to5", "secondary")):
+        ps = per_seed_R(runs, EA.SEEDS, stratum)
+        v = pooled(ps)
+        res = {"stratum": stratum, "role": role, "seeds": sorted(ps), "n_seeds": len(ps),
+               "predicted": {k: pred[k][stratum] for k in ("H_SP", "H_scaled", "H_linear")},
+               "per_seed": {str(s): ps[s] for s in sorted(ps)}, "R": ci_or_none(v)}
+        if len(v) < MIN_SEEDS:
+            res["reading"] = f"not computed (fewer than {MIN_SEEDS} seeds with all three arms in both worlds)"
+        elif not read_ok:
+            res["reading"] = "no reading (competence failed)"
+        else:
+            res["reading"] = reading3(res["R"], *(pred[k][stratum] for k in ("H_SP", "H_scaled", "H_linear")))
+        res["per_world"] = {g: ci_or_none([ps[s][g] for s in ps]) for g in EA.GENS}
+        res["per_world_predicted_H_SP"] = {g: pred["per_world_H_SP"][g][stratum] for g in EA.GENS}
+        res["per_world_ratio_of_means"] = {g: ratio_of_means(runs, sorted(ps), g, stratum) for g in EA.GENS}
+        # B2's competence sensitivity: seeds whose six runs all learned the dynamics (descriptive)
+        pc = per_seed_R(runs, EA.SEEDS, stratum, require_competent=True)
+        vc = pooled(pc)
+        res["competent_seeds"] = {"n_seeds": len(pc), "R": ci_or_none(vc),
+                                  "reading_if_applied": reading3(t_ci(vc), *(pred[k][stratum] for k in
+                                                                            ("H_SP", "H_scaled", "H_linear")))
+                                  if len(vc) >= MIN_SEEDS else "not computed"}
+        tests[tid] = res
+
+    # secondary: seed-paired difference from TLD's own M10 arm (TLD's R against B2's S and P)
+    tld = collect(tld_root, ("M10",), EA.SEEDS, probes, worlds, B2A, main_arm=False)
+    b2 = collect(b2_root, ("S", "P"), EA.SEEDS, probes, worlds, B2A, main_arm=False)
+    for tid, stratum in (("secondary_diff_TLD", "overall"), ("descriptive_diff_TLD_len1to5", "len1to5")):
+        e3 = per_seed_R(runs, EA.SEEDS, stratum)
+        tl = tld_per_seed_R(tld, b2, EA.SEEDS, stratum)
+        common = sorted(set(e3) & set(tl))
+        dv = [float(np.mean([tl[s][g] for g in EA.GENS]) - np.mean([e3[s][g] for g in EA.GENS])) for s in common]
+        sp = pred["diff_TLD_minus_E3A"]["H_SP" if stratum == "overall" else "H_SP_len1to5"]
+        res = {"stratum": stratum, "seeds": common, "n_seeds": len(common), "predicted_H_SP": sp,
+               "predicted_H_scaled_H_linear": 0.0, "per_seed": dict(zip(map(str, common), dv)), "D": ci_or_none(dv),
+               "TLD_R": ci_or_none([float(np.mean(list(tl[s].values()))) for s in common])}
+        if tid.startswith("secondary"):
+            if len(dv) < MIN_SEEDS:
+                res["reading"] = f"not computed (fewer than {MIN_SEEDS} paired seeds)"
+            elif not read_ok:
+                res["reading"] = "no reading (competence failed)"
+            else:
+                res["reading"] = reading_diff(res["D"], sp)
+        tests[tid] = res
+    out["tests"] = tests
+
+    # descriptive: by history length, length 5 in nats, mean excess per arm, signs
+    ps_len = {k: per_seed_R(runs, EA.SEEDS, k) for k in ("len0", "len1", "len2", "len3", "len4")}
+    out["by_length_R"] = {k: {"R": ci_or_none(pooled(v)), "exact_H_SP": pred["by_length_H_SP"][k]}
+                          for k, v in ps_len.items()}
+    out["mean_excess_nats"] = {}
+    for g in EA.GENS:
+        for ar in EA.MAIN_ARMS:
+            vals = [runs[(g, ar, s)]["E"] for s in EA.SEEDS if runs[(g, ar, s)]["valid"]]
+            out["mean_excess_nats"][f"{g}|{ar}"] = {k: (float(np.mean([v[k] for v in vals])) if vals else None)
+                                                    for k in ("overall", "len1to5", "len5")}
+    prim = tests["primary"]["per_seed"]
+    out["signs"] = {"R_positive": sum(v > 0 for w in prim.values() for v in w.values()),
+                    "R_above_share": sum(v > EA.ETA for w in prim.values() for v in w.values()),
+                    "R_below_TLD_exact": sum(v < pred["H_scaled"]["overall"] for w in prim.values() for v in w.values()),
+                    "n": sum(len(w) for w in prim.values())}
+    out["val_loss"] = {"|".join(map(str, k)): r.get("val_loss") for k, r in runs.items()}
+
+    # reproduction anchor: TLD's M10 (seed 3, LR1) retrained through PB-E3A's launcher (reported, not a gate)
+    an = e3a_root / "anchor" / BASE / "LR1" / "M10" / "seed3"
+    ref = tld_root / "LR1" / "M10" / "seed3"
+    if (an / "DONE").exists():
+        ja = lambda p: json.load(open(p)) if p.exists() else None  # noqa: E731
+        cfg_a, cfg_r = ja(an / "config.json"), ja(ref / "config.json")
+        out["anchor"] = {
+            "data_sha_equal": ja(an / "train_meta.json")["data_sha"] == ja(ref / "train_meta.json")["data_sha"],
+            "val_loss_here": ja(an / "val.json")["val_loss_per_token"],
+            "val_loss_TLD": ja(ref / "val.json")["val_loss_per_token"],
+            "scores_final_byte_identical": sha256(an / "scores_final.jsonl") == sha256(ref / "scores_final.jsonl"),
+            "config_equal": cfg_a == cfg_r,
+            "gpu_here": (ja(an / "run_meta.json") or {}).get("gpu"), "gpu_TLD": (ja(ref / "run_meta.json") or {}).get("gpu")}
+    else:
+        out["anchor"] = "not run"
+    return out
+
+
+def report(out: dict) -> str:
+    def f(x, nd=3):
+        return "n/a" if x is None else f"{x:.{nd}f}"
+
+    def ci(c):
+        return "n/a" if not c else f"{c['mean']:.3f} ({c['lo']:.3f} to {c['hi']:.3f}), {c['n']} seeds"
+    t = out["tests"]
+    L = ["# PB-E3A analysis output (generated by scripts/research/pb_e3a_analysis.py)", "",
+         f"Generated {out['time']}; main runs finished: {out['main_runs_done']} of 72; --final: {out['final_flag']}.", "",
+         f"Competence gate (B2's rule): **{out['competence_gate']['status']}**; runs per arm: "
+         f"{json.dumps(out['competence_gate']['runs_per_arm'])}.", "",
+         "| Test | Relative excess, mean (95% interval), seeds | H-SP | H-scaled | H-linear | Reading |",
+         "|---|---|---|---|---|---|"]
+    for tid in ("primary", "secondary_len1to5"):
+        r = t[tid]
+        p = r["predicted"]
+        L.append(f"| {tid} ({r['stratum']}) | {ci(r['R'])} | {f(p['H_SP'])} | {f(p['H_scaled'])} | {f(p['H_linear'])} "
+                 f"| {r['reading']} |")
+    r = t["secondary_diff_TLD"]
+    L += ["", "| Seed-paired difference, TLD M10 minus this study's mixture | mean (95% interval), seeds | H-SP | others "
+          "| Reading |", "|---|---|---|---|---|",
+          f"| overall | {ci(r['D'])} | {f(r['predicted_H_SP'])} | 0 | {r['reading']} |",
+          f"| lengths 1 to 5 (descriptive) | {ci(t['descriptive_diff_TLD_len1to5']['D'])} | "
+          f"{f(t['descriptive_diff_TLD_len1to5']['predicted_H_SP'])} | 0 | none |", "",
+          "Competent-seed sensitivity (descriptive): primary " + ci(t["primary"]["competent_seeds"]["R"]) + ", reading if "
+          "applied: " + t["primary"]["competent_seeds"]["reading_if_applied"] + ".", "",
+          "By world (descriptive): " + "; ".join(
+              f"{g}: {ci(t['primary']['per_world'][g])}, exact {f(t['primary']['per_world_predicted_H_SP'][g])}, "
+              f"ratio of means {f(t['primary']['per_world_ratio_of_means'][g])}" for g in EA.GENS) + ".", "",
+          "By history length (descriptive): " + "; ".join(
+              f"{k}: {ci(v['R'])}, exact {f(v['exact_H_SP'])}" for k, v in out["by_length_R"].items()) + ".", "",
+          f"Signs: {json.dumps(out['signs'])}.", "", f"Anchor: {json.dumps(out['anchor'])}.", ""]
+    return "\n".join(L)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--e3a", required=True, help="study root holding runs/ and anchor/")
+    ap.add_argument("--tld", required=True, help="TLD's runs/OLMo-2-0425-1B (read only)")
+    ap.add_argument("--b2", required=True, help="B2's runs/OLMo-2-0425-1B (read only)")
+    ap.add_argument("--probes", required=True)
+    ap.add_argument("--b2-analysis", required=True, help="B2_analysis.py of B2's frozen checkout")
+    ap.add_argument("--predictions", default=str(PREDICTIONS_DEFAULT))
+    ap.add_argument("--outdir", required=True)
+    ap.add_argument("--final", action="store_true", help="no more training will follow: analyse what exists")
+    a = ap.parse_args(argv)
+    out = analyse(a)
+    od = Path(a.outdir)
+    od.mkdir(parents=True, exist_ok=True)
+    (od / "metrics.json").write_text(json.dumps(out, indent=1, default=str))
+    (od / "report.md").write_text(report(out))
+    (od / "SHA256SUMS").write_text("".join(f"{sha256(od / n)}  {n}\n" for n in ("metrics.json", "report.md")))
+    return out
+
+
+if __name__ == "__main__":
+    o = main()
+    print(json.dumps({k: v.get("reading") for k, v in o["tests"].items()}, indent=1))
