@@ -122,3 +122,25 @@ of check 4, the matched gap of 6a, and the gaps within 0, 1 and 2 recorded steps
   learner's zero-step gap is +1.33 on the practice set and +1.50 on screen 1's items. It still fails, but only just.
   6c's zero-step branch is therefore weak evidence of view reading at rung 2. This is stated in D sections 6, 7 and
   12; the figures are reported in `check.json` and do not gate.
+
+## Response to the confirming review (2026-12-22)
+
+- **N1 (limits of a GO not produced by the code): fixed.** `go_limits` in `wf/research/ob2/smoke3.py`, called by
+  `cmd_summary`, writes `limits` into `summary.json` for any GO: every breakdown cell outside the gated step strata,
+  in the four end-of-training runs of the GO's rung, whose check-4 gap or 6a matched gap is below 1.5 nats (cells where
+  a gap cannot be computed are listed apart). A rung-2 GO has "weaker on zero-step logs (design section 7)" appended
+  to its text. The breakdowns are also copied into `continuous`. Tested (`test_go_limits_written_by_the_code`); design
+  sections 5 and 7 say so.
+- **N2 (wording of the common recipe): fixed.** Design section 3 now lists only what both rungs share; the schedule
+  and micro-batch are given per rung (D3: one cosine over all steps, micro-batch 16; R2: per-stage warm-up and cosine,
+  micro-batch 32). The memory paragraph of section 9 says the same.
+- **N3 (practice reproduction depends on the sbatch): kept as a stated limit.** The sbatch always passes `--dev-sha`
+  and stops if the file is missing, so the planned path checks the reproduction. A hand run of `data` without
+  `--dev-sha` records `practice_reproduced: null`; such a run is not the planned path and must be disclosed.
+- **N4 (bootstrap missing from the time table): fixed.** Section 9 has a row for the bootstrap and breakdowns (about
+  10 minutes at most over 28 checkpoints); the upper bound is 197 min, and `--time=04:05:00` is 1.24 times that. The
+  reservation (4.1 GPU-h) is unchanged; the sbatch comment is updated.
+- **N5 (memory at micro-batch 32 not measured): kept as a stated limit.** An out-of-memory failure gives two crashes
+  at rung 2, so rung 2 is not assessable and yields no GO and no DROP; the logged-deviation route of section 9 is the
+  remedy. Rung 1's `peak_gb` shows the headroom.
+

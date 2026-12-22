@@ -325,3 +325,31 @@ def test_reconciler_and_zero_step_learner_read_text_only():
     z = {**u, "acts": [], "views": u["views"][:1]}
     assert S.key_zero_step_positional(S.read(S.item_prompt(z, "old")[0])) == S.key_shortcut_b(S.read(S.item_prompt(z, "old")[0]))
     assert S.key_zero_step_positional(S.read(S.item_prompt(u, "old")[0]))[0] == "views"
+
+
+def test_go_limits_written_by_the_code():
+    """Review N1: low breakdown gaps outside the gated step strata, and the rung-2 zero-step caveat, are in the GO."""
+    keys = [(f, s) for f in S.FORMATS for s in S.SEEDS]
+    bd = {"steps": {"0": {"gap_nats": 0.2, "matched_gap_nats": None}},              # gated stratum: never a limit
+          "tail_length": {"1": {"gap_nats": 1.4, "matched_gap_nats": 2.0}, "2": {"gap_nats": 3.0, "matched_gap_nats": 3.0}},
+          "p_tercile": {"0": {"gap_nats": 2.0, "matched_gap_nats": None}}}
+    old_ok = {("D3",) + k: {**_run(k[0] == "old"), "breakdowns": bd} for k in keys}
+    r = S.go_limits(S.apply_rule(old_ok, {"valid": True}), old_ok)
+    assert r["go"].startswith("GO, old format") and S.ZERO_STEP_LIMIT not in r["go"] and r["limits"]["zero_step"] is None
+    low = r["limits"]["breakdown_gaps_below_threshold"]
+    assert len(low) == 4 and {(c["factor"], c["level"], c["statistic"], c["value"]) for c in low} == {
+        ("tail_length", "1", "gap_nats", 1.4)}
+    assert {c["run"] for c in low} == {f"D3_{f}_seed{s}" for f, s in keys} and "1.5 nats" in r["limits"]["note"]
+    assert {(c["factor"], c["statistic"]) for c in r["limits"]["breakdown_gaps_not_computable"]} == {
+        ("p_tercile", "matched_gap_nats")}
+    # rung-2 GO: the zero-step caveat is appended to the GO text
+    nn = {("D3",) + k: _run(False) for k in keys}
+    r2 = nn | {("R2",) + k: {**_run(k[0] == "old"), "breakdowns": {}} for k in keys}
+    r = S.go_limits(S.apply_rule(r2, {"valid": True}), r2)
+    assert r["go"].startswith("GO, old format") and r["go"].endswith(S.ZERO_STEP_LIMIT)
+    assert r["limits"]["zero_step"] == S.ZERO_STEP_LIMIT and r["limits"]["breakdown_gaps_below_threshold"] == []
+    # anything other than a GO is unchanged
+    for runs in (nn, {}):
+        a = S.apply_rule(runs, {"valid": True}); assert S.go_limits(a, runs) == a
+    drop = nn | {("R2",) + k: _run(False) for k in keys}
+    a = S.apply_rule(drop, {"valid": True}); assert a["go"].startswith("DROP") and S.go_limits(a, drop) == a

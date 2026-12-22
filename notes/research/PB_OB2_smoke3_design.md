@@ -70,9 +70,11 @@ order. Batches are grouped by the old text's length in both formats. So within a
 two formats is the line.
 
 **Recipe ladder, fixed now (review M4).** Common to both rungs: Qwen3-1.7B-Base; LoRA rank 32 on every linear layer,
-alpha 64, no dropout; AdamW without weight decay; 3% warm-up, then cosine to zero over all steps; gradient clipping at
-1; batch 64 in micro-batches of 16; loss on observation lines only (`train.token_logp` applies the output layer only
-at supervised positions).
+alpha 64, no dropout; AdamW without weight decay; gradient clipping at 1; batch 64; loss on observation lines only
+(`train.token_logp` applies the output layer only at supervised positions). Each rung has its own schedule and
+micro-batch (confirming review N2): rung 1 (D3) uses 3% warm-up, then cosine to zero over all its steps, in
+micro-batches of 16; rung 2 (R2) uses micro-batches of 32 and, in each of its two stages, a fresh AdamW with its own 3%
+warm-up and cosine to zero over that stage's steps (below).
 
 | Rung | Learning rate | Transcripts and passes | Steps | When it runs |
 |---|---|---|---|---|
@@ -198,7 +200,10 @@ four items of a log are one unit; matched statistics resample pairs). It also re
 logs) and 6a's matched gap (interval over pairs) by: recorded steps; tail length; last tail action (turn or forward);
 number of never-shown objects; distance in cells from the last recorded position to the front cell; tercile of the
 reference probability p (the log's uncertain item; cut points from the practice set); and seed (each run is one seed).
-A GO with any of these gaps below 1.5 nats outside the gated step strata is reported as a limit of the GO.
+A GO with any of these gaps below 1.5 nats outside the gated step strata is reported as a limit of the GO. The code
+writes this (confirming review N1): `summary.json`'s `limits` lists every such cell of the four end-of-training runs of
+the GO's rung (check 4's gap and 6a's matched gap; cells where a gap cannot be computed are listed apart), and the
+breakdowns themselves are copied into `continuous`.
 
 **Validity of a run.** A token straddling the prompt/reply boundary in scoring makes the run not assessable. Training
 straddles are recorded and do not void the run.
@@ -296,7 +301,8 @@ study's R1 and R3 and any other recipe were not tested.
 **A GO at rung 2 is weaker on zero-step logs.** With tables fitted to rung 2's data size (60,000 episodes), the
 zero-step position learner reaches a zero-step gap of +1.33 nats on the practice set (+1.50 on screen 1's items),
 against the 1.5 threshold (section 6). A zero-step pass at rung 2 is therefore weak evidence that the views are read,
-and is reported as a limit of such a GO.
+and is reported as a limit of such a GO: the summary appends "weaker on zero-step logs (design section 7)" to a rung-2
+GO's text and records it under `limits` (confirming review N1).
 
 **Sensitivity, reported and never used to choose.** The summary also applies the rule with every 1.5-nat threshold
 (checks 4, 6a, 6c) moved together to 1.25 and to 1.75, and with the $R$ cut at 0.65 and 0.85. If a moved threshold
@@ -338,15 +344,19 @@ micro-batch 16). Each checkpoint here scores 3,400 sequences in `stated` (practi
 | CPU steps: tests, data (270,000 episodes), check (leak checks, tables at 20,000 and 60,000), model fetch | about 15 min | about 30 min |
 | Rung 1: four runs of 40,000 passes | about 23 min (390 s stated, 310 s old) | about 63 min |
 | Rung 2 (R2): four runs of 60,000 passes in two stages, four scorings each, only if needed | about 37 min | about 94 min |
-| Total, rung 1 only | about 40 min (0.7 GPU-h) | about 93 min |
-| Total, both rungs | about 77 min (1.3 GPU-h) | about 187 min |
+| Bootstrap intervals and breakdowns (1,000 resamples; 22 s a checkpoint on a laptop CPU, at most 12 checkpoints at rung 1 and 16 at rung 2) | about 4 min (rung 1), 10 min (both) | about 4 min (rung 1), 10 min (both) |
+| Total, rung 1 only | about 44 min (0.7 GPU-h) | about 97 min |
+| Total, both rungs | about 87 min (1.5 GPU-h) | about 197 min |
 
 The table's note: the upper bound was measured at 394 tokens with the whole vocabulary materialised, so it is loose for
 175 and 138 tokens. The data rate is the development build's (31 core-ms an episode on 8 cores; the measured 20,000 in
 38 s suggests less); the table learners took 15 s (stated) and 8 s (old) per seed at 20,000 episodes and 42 s and 30 s
 at 60,000 on a laptop.
 
-**Reservation.** `--time=04:05:00`: 1.31 times the upper bound with both rungs (187 min), 2.6 times with rung 1 only.
+**Reservation.** `--time=04:05:00`: 1.24 times the upper bound with both rungs (197 min, bootstrap included; 1.31
+times the 187 min without it), 2.5 times with rung 1 only. The margin stays below the 1.3 rule only because the
+bootstrap row was added after the reservation was fixed (confirming review N4, which judged it to fit); the loop's
+guard uses whole-run wall time including scoring.
 Reserve **4.1 GPU-h** of the PB_OB2 cap of 12.0. The train loop still stops before a run that would not fit (1.15
 times the longest run so far, scaled by passes for the first rung-2 run), and the one resubmission finishes it. Storage is about 120 MB: no adapters are saved.
 
@@ -354,7 +364,7 @@ times the longest run so far, scaled by passes for the first rung-2 run), and th
 to 0.5 GPU-h of the reservation is idle GPU. With the study's limit of three submitted jobs this is accepted rather than
 a CPU job plus a dependency.
 
-**Memory and node.** `--constraint="(gpu-h100|gpu-h200)"` on `-p ice-gpu`, micro-batch 16, so recipe D3 is literal and
+**Memory and node.** `--constraint="(gpu-h100|gpu-h200)"` on `-p ice-gpu`, micro-batch 16 at rung 1 (32 at rung 2, as R2 defines it; its memory is not measured, confirming review N5), so recipe D3 is literal and
 the timing comparable with OB's. Peak memory should be well below OB's 74 GiB (shorter transcripts, output layer only at
 supervised positions); it is recorded (`peak_gb`). Micro-batch 8 gives the same gradient in exact arithmetic (each
 micro-batch's loss is divided by the whole batch's supervised weight; no dropout, no batch-dependent normalisation), so

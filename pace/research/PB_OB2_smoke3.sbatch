@@ -15,7 +15,8 @@
 # ladder D3 then (only if no format is competent at D3) the study's R2; OB2's world, formats stated and old,
 # seeds 1 and 2. No goal line is ever rendered, trained or scored.
 # Time (design section 9): upper estimate 93 min for the CPU steps and rung 1, plus 94 min for rung 2 (runs at OB's
-# measured 883 s per 40,000 passes), 187 min in all; 4:05 is 1.31 x that (rung 1 only: 2.6 x). The train loop stops
+# measured 883 s per 40,000 passes), plus about 10 min of bootstrap and breakdowns, 197 min in all; 4:05 is 1.24 x that
+# (rung 1 only: 2.5 x). The train loop stops
 # before a run that would not fit; the one resubmission finishes it. CPU steps run on the GPU node (design section 9).
 # Resumable: data, check and every run leave DONE markers; resubmit the SAME tag to finish. The run folder is named by
 # the commit, so a new commit starts clean.  Submit from the immutable checkout:

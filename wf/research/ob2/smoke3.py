@@ -922,6 +922,44 @@ def cmd_train(root: Path, base: str, end_epoch: float, micro_bs: int):
             longest[rung] = max(longest.get(rung, 0.0), time.time() - t)
 
 
+ZERO_STEP_LIMIT = "weaker on zero-step logs (design section 7)"
+GATED_FACTORS = ("steps",)                     # check 6c gates the recorded-step strata; the other factors do not
+
+
+def go_limits(res: dict, runs: dict, gap_min=MATCHED_GAP_MIN) -> dict:
+    """Review N1: the pre-specified limits of a GO (design sections 5 and 7), written by the code. For a GO, lists every
+    breakdown cell outside the gated step strata, in the four end-of-training records of the GO's rung, whose check-4 gap
+    or 6a matched gap is below gap_min (cells where a gap cannot be computed are listed apart, not as limits); a rung-2 GO
+    also carries the zero-step limit, appended to its text. Anything other than a GO is returned unchanged."""
+    go = res.get("go")
+    if not (isinstance(go, str) and go.startswith("GO")):
+        return res
+    rung = list(res["decisions"])[-1]
+    low, undefined = [], []
+    for f in FORMATS:
+        for s in SEEDS:
+            bd = (runs.get((rung, f, s)) or {}).get("breakdowns") or {}
+            for fac, levels in bd.items():
+                if fac in GATED_FACTORS:
+                    continue
+                for lev, row in levels.items():
+                    for k in ("gap_nats", "matched_gap_nats"):
+                        cell = {"run": f"{rung}_{f}_seed{s}", "factor": fac, "level": lev, "statistic": k,
+                                "value": row.get(k)}
+                        if row.get(k) is None:
+                            undefined.append(cell)
+                        elif row[k] < gap_min:
+                            low.append(cell)
+    lim = {"breakdown_gaps_below_threshold": low, "breakdown_gaps_not_computable": undefined, "zero_step": None}
+    if low:
+        lim["note"] = (f"{len(low)} breakdown gap(s) below {gap_min} nats outside the gated step strata: a limit of "
+                       "the GO (design section 5)")
+    if rung == "R2":
+        lim["zero_step"] = ZERO_STEP_LIMIT
+        res = {**res, "go": f"{go}; {ZERO_STEP_LIMIT}"}
+    return {**res, "limits": lim}
+
+
 def cmd_summary(root: Path):
     ckp = root / "check.json"
     ck = json.loads(ckp.read_text()) if ckp.exists() else None
@@ -929,7 +967,7 @@ def cmd_summary(root: Path):
     if ck is not None and ck.get("commit") != commit:
         sys.exit(f"check.json was written at {ck.get('commit')}, the checkout is {commit}: refuse to read")
     runs = collect_runs(root, ck, commit)
-    res = apply_rule(runs, ck)
+    res = go_limits(apply_rule(runs, ck), runs)
     # descriptive only, never used to choose: the same rule at moved thresholds (design section 7)
     res["sensitivity"] = {}
     for x in SENSITIVITY_GAPS:
@@ -938,7 +976,7 @@ def cmd_summary(root: Path):
     for x in SENSITIVITY_RELIANCE:
         v = apply_rule(runs, ck, r_cut=x)
         res["sensitivity"][f"R cut {x}"] = {k: v.get(k) for k in ("go", "reading")}
-    res["continuous"] = {f"{g}_{f}_seed{s}": {k: r.get(k) for k in CONTINUOUS + ("step_strata", "ci95")}
+    res["continuous"] = {f"{g}_{f}_seed{s}": {k: r.get(k) for k in CONTINUOUS + ("step_strata", "ci95", "breakdowns")}
                          for (g, f, s), r in runs.items() if "crashed" not in r}
     res["commit"] = ck.get("commit") if ck else None
     write_json(res, root / "summary.json"); print(json.dumps({k: res[k] for k in res if k != "continuous"}, indent=1))
