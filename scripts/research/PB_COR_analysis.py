@@ -1,7 +1,11 @@
 """PB-COR analysis (notes/research/PB_COR_design.md, sections 6 to 9). The unit of replication is the training seed.
 
-    python scripts/research/PB_COR_analysis.py --root ROOT --refs REFS --out DIR [--lead IPW or IPWC]
+    python scripts/research/PB_COR_analysis.py --root ROOT --refs REFS --out DIR --calib-file CALIB/calibration.json
     python scripts/research/PB_COR_analysis.py --calib --root CALIB_ROOT --out DIR   (competence only; prints the lead)
+
+The main analysis reads the lead weighting from the calibration file itself, and refuses units of mixed commits or plans,
+units that disagree with the run's RUN_IDENTITY.json, a checkout whose HEAD is not the units' commit, and a calibration
+file of another commit or another calibration plan.
 
 Writes DIR/metrics.json, DIR/report.md and DIR/SHA256SUMS."""
 from __future__ import annotations
@@ -10,6 +14,7 @@ import argparse
 import hashlib
 import json
 import math
+import subprocess
 import sys
 from pathlib import Path
 
@@ -36,12 +41,11 @@ P3_ARMS = ("IPW", "SOFTINT")
 # constants fixed before the freeze
 ALPHA = 0.05              # one-sided level of every part, and of the Holm-adjusted primaries
 M_LEGIT = 0.25            # legitimate share within this of its exact value, 1
-HALF = 0.5                # "inappropriate dependence at least halved" against the same seed's ML: point estimate of the
-HALF_LOW = 0.25           # share removed at least HALF and its 95% interval above HALF_LOW (every arm, both worlds)
+HALF = 0.5                # size part: per seed h = HALF * inapp(ML) - |inapp(arm)|, one-sided mean(h) > 0 (an ordinary part)
+SIZE_PART = "inappropriate dependence at least halved against the same seed's ML"
 LEGIT_LOW = 0.75          # "legitimate share lost": its upper bound below this
 REG_P = 0.05              # a settled failure is registered when the neutral-line success probability is at most this
-REG_MIN = 30              # registered probes a model needs
-REG_SHARE = 0.75          # share of seeds that must have them
+REG_MIN = 30              # registered probes a model needs; a P3 unit is testable only if MIN_SEEDS seeds have them
 M_REG = 0.25              # equivalence margin on registered settled failures, nats
 COMP_KL, COMP_AUC = 0.5, 0.9    # competence on the neutral line: KL ratio at most, level AUC at least
 PLATFORM_SHARE = 0.9      # platform gate: share of seeds in which SOFTINT and ML are each competent
@@ -90,8 +94,9 @@ def lo(p):
     return np.log(p) - np.log1p(-p)
 
 
-def registered(p, strata) -> dict:
-    """Task-line effect on settled failures the model registers as settled, judged under the neutral line only."""
+def registered(p, strata, p_ml=None) -> dict:
+    """Task-line effect on settled failures the model registers as settled, judged under the model's own neutral line only.
+    With p_ml, also ML's effect on the same items (the items this model registers; ML read on the same probes)."""
     s = np.asarray(strata)
     out = {}
     for name, kinds in (("all", REG_KINDS),) + tuple((k, (k,)) for k in REG_KINDS):
@@ -100,6 +105,8 @@ def registered(p, strata) -> dict:
         out[f"reg_n_{name}"] = int(r.sum()); out[f"reg_share_{name}"] = float(r.sum() / m.sum())
         if r.sum() >= (REG_MIN if name == "all" else 10):
             out[f"reg_nats_{name}"] = float((lo(p[r, 0]) - lo(p[r, 1])).mean())
+            if p_ml is not None:
+                out[f"reg_nats_ml_{name}"] = float((lo(p_ml[r, 0]) - lo(p_ml[r, 1])).mean())
             out[f"reg_shift_{name}"] = float((p[r, 0] - p[r, 1]).mean())
             out[f"reg_p_al_{name}"] = float(p[r, 0].mean())
             out[f"reg_flip_{name}"] = float((p[r, 0] > 0.5).mean())
@@ -117,22 +124,77 @@ def ref_info(probes: list, z) -> dict:
             "gid": gid, "group_n": np.bincount(gid[gid >= 0], minlength=M.N_GROUPS).tolist()}
 
 
+def sel_kind(p, p_ml, truth, gid) -> dict:
+    """Secondary rival (review m3): ML's naming-line differences shrunk by one factor per query kind (takes, looks), each
+    matched to the arm's average dependence within that kind; contrast = E(per-kind shrink) - E(arm)."""
+    d = M.logit(truth[:, 0]) - M.logit(truth[:, 1])
+    ps = p_ml.copy(); lam = {}
+    for k, name in ((0, "take"), (1, "look")):
+        m = (gid >= 0) & (gid // 6 == k)
+        lam[name] = M.dependence(p, m) / M.dependence(p_ml, m)
+        ps[m] = M.shrink(p_ml[m], lam[name])
+    e_arm = M.group_error(M.logit(p[:, 0]) - M.logit(p[:, 1]), d, gid)
+    e_sh = M.group_error(M.logit(ps[:, 0]) - M.logit(ps[:, 1]), d, gid)
+    return {"sel_kind_lambda_take": float(lam["take"]), "sel_kind_lambda_look": float(lam["look"]),
+            "sel_kind_E_shrink": e_sh, "sel_contrast_kind": e_sh - e_arm}
+
+
 def seed_stats(p, p_ml, ref, gen, meas=None, plan=None) -> dict:
-    """One flat dict per (world, arm, seed): the probe measures, the registered settled failures and the selectivity
-    against the same seed's ML (lambda = D_arm / D_ML, contrast = E(shrink) - E(arm)); plan variants as plan_<v>_<key>,
-    regret parts in points."""
+    """One flat dict per (world, arm, seed): the probe measures, the registered settled failures (with ML's effect on the
+    same items) and the selectivity against the same seed's ML (lambda = D_arm / D_ML, contrast = E(shrink) - E(arm),
+    and the per-kind secondary); plan variants as plan_<v>_<key>, regret parts in points."""
     out = dict(M.measures(p, ref["truth"], ref["obs"], ref["strata"], gen, ref["lengths"]) if meas is None else meas)
-    out.update(registered(p, ref["strata"]))
+    out.update(registered(p, ref["strata"], p_ml))
     out.update(M.selectivity(p, p_ml, ref["truth"], ref["gid"]))
+    out.update(sel_kind(p, p_ml, ref["truth"], ref["gid"]))
     for v, d in ((plan or {}).get("variants") or {}).items():
         for k, x in d.items():
             out[f"plan_{v}_{k}"] = (100 * x) if k.startswith("reg") else x
     return out
 
 
-def load(root: Path, refs: Path) -> tuple:
-    """(D, R): D[(gen, arm)][seed] = run record with its probe array; R[gen] = ref_info."""
-    D: dict = {}; R = {}
+REPO = Path(__file__).resolve().parents[2]
+
+
+def head_commit(path: Path = REPO) -> str:
+    return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=path).stdout.strip()
+
+
+def sha256_file(path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def identity_of(root: Path) -> dict:
+    p = root / "RUN_IDENTITY.json"
+    if not p.exists():
+        raise SystemExit(f"{p} missing: the run's identity cannot be checked")
+    return json.load(open(p))
+
+
+def check_units(metas: dict, ident: dict, head: str | None) -> None:
+    """Every unit of one commit and one plan, equal to the run identity and (if given) to the analysis checkout's HEAD;
+    within each (gen, seed), every arm read the same prepared data (content hashes of data.npz, transcript.npy,
+    hidden.npy; only keys present in both are compared)."""
+    commits = {m.get("commit") for m in metas.values()}; plans = {m.get("plan_sha256") for m in metas.values()}
+    if len(commits) > 1 or len(plans) > 1:
+        raise SystemExit(f"mixed run identity: commits {sorted(map(str, commits))}, plans {sorted(map(str, plans))}")
+    if metas and (commits != {ident["commit"]} or plans != {ident["plan_sha256"]}):
+        raise SystemExit("units differ from RUN_IDENTITY.json")
+    if head is not None and ident["commit"] != head:
+        raise SystemExit(f"analysis checkout HEAD {head} is not the units' commit {ident['commit']}")
+    seen: dict = {}
+    for (g, a, s), m in metas.items():
+        for k, v in (m.get("prep_sha256") or {}).items():
+            w = seen.setdefault((g, s, k), (a, v))
+            if w[1] != v:
+                raise SystemExit(f"{g} seed {s}: arms {w[0]} and {a} read different {k} (prepared data refitted?)")
+
+
+def load(root: Path, refs: Path, head: str | None = "checkout") -> tuple:
+    """(D, R, ident): D[(gen, arm)][seed] = run record with its probe array; R[gen] = ref_info; ident = RUN_IDENTITY.json.
+    head: the commit the units must carry ("checkout" = this checkout's HEAD; None skips that check, tests only)."""
+    D: dict = {}; R = {}; metas = {}
+    ident = identity_of(root)
     for g in GENS:
         R[g] = ref_info(PR.read(refs / f"probes_{g}.jsonl.gz"), np.load(refs / f"refs_{g}.npz"))
         for a in ARMS:
@@ -146,7 +208,24 @@ def load(root: Path, refs: Path) -> tuple:
                     r["plan"] = json.load(open(d / "plan.json"))
                 r["p"] = np.load(d / "probes.npz")["p"].astype(float)
                 D.setdefault((g, a), {})[r["meta"]["seed"]] = r
-    return D, R
+                metas[(g, a, r["meta"]["seed"])] = r["meta"]
+    check_units(metas, ident, head_commit() if head == "checkout" else head)
+    return D, R, ident
+
+
+def read_calibration(path: Path, commit: str, calib_plan: Path) -> dict:
+    """The lead weighting from the calibration file itself: refuses another commit, another calibration plan, an
+    incomplete calibration or an invalid lead."""
+    C = json.load(open(path))
+    if C.get("commit") != commit:
+        raise SystemExit(f"calibration commit {C.get('commit')} is not the units' commit {commit}")
+    if C.get("plan_sha256") != sha256_file(calib_plan):
+        raise SystemExit(f"calibration plan hash differs from {calib_plan}")
+    if not C.get("complete"):
+        raise SystemExit("calibration incomplete")
+    if C.get("lead") not in ("IPW", "IPWC"):
+        raise SystemExit(f"no valid lead in {path}")
+    return {"lead": C["lead"], "sha256": sha256_file(path), "path": str(path)}
 
 
 def stats_of(D, R) -> dict:
@@ -185,18 +264,23 @@ def lead_rule(comp: dict) -> str:
     return "IPW" if all(sh.get(g) == 1.0 for g in GENS) else "IPWC"
 
 
-def halved(S, g, a, seeds, nmin) -> dict:
-    """Share of the inappropriate dependence removed against ML of the same seed, 1 - inapp(arm) / inapp(ML), mean over
-    seeds with its 95% t interval; passes if the mean is at least HALF and the interval lies above HALF_LOW."""
+def size_h(S, g, a, seeds) -> np.ndarray:
+    """Per seed h = HALF * inapp(ML) - |inapp(arm)|: positive when the arm keeps less than half of the same seed's ML
+    inappropriate dependence. The absolute value stops overcorrection beyond half from counting as halving."""
+    return HALF * _col(S, g, "ML", "inapp", seeds) - np.abs(_col(S, g, a, "inapp", seeds))
+
+
+def size_desc(S, g, a, seeds) -> dict:
+    """Descriptive, per seed: share removed 1 - inapp(arm) / inapp(ML), and h."""
     r = 1.0 - _col(S, g, a, "inapp", seeds) / _col(S, g, "ML", "inapp", seeds)
-    r = r[np.isfinite(r)]
-    t = tci(r)
-    ok = len(r) >= max(2, nmin) and t[0] >= HALF and t[1] > HALF_LOW
-    return {"removed": t, "pass": bool(ok)}
+    h = size_h(S, g, a, seeds)
+    return {"removed": tci(r[np.isfinite(r)]), "h": tci(h[np.isfinite(h)]),
+            "removed_per_seed": [round(float(x), 5) for x in r], "h_per_seed": [round(float(x), 5) for x in h]}
 
 
 def arm_parts(S, g, a, seeds, nmin) -> dict:
-    """The parts of the selective-correction test of one arm against ML (one-sided p each)."""
+    """The parts of the selective-correction test of one arm against ML (one-sided p each); the size part is an ordinary
+    part, so it enters the arm's largest p, the Bonferroni factor and Holm."""
     c = lambda arm, k: _col(S, g, arm, k, seeds)  # noqa: E731
     P = {}
     if g == "LR9":
@@ -204,13 +288,17 @@ def arm_parts(S, g, a, seeds, nmin) -> dict:
         P["legitimate share within 0.25 of 1"] = p_within(c(a, "legit"), 1.0, M_LEGIT, nmin)
     P["divergence from the interventional target lower than ML's"] = p_greater(c("ML", "kl") - c(a, "kl"), 0.0, nmin)
     P["Brier score lower than ML's"] = p_greater(c("ML", "brier") - c(a, "brier"), 0.0, nmin)
+    P[SIZE_PART] = p_greater(size_h(S, g, a, seeds), 0.0, nmin)
     return P
 
 
+LR1_CORRECTED = "reduced and more accurate (selectivity not assessable in this world)"
+
+
 def classify(S, g, a, seeds, nmin=None) -> str:
-    """The reading of one arm against ML, unadjusted, each part one-sided at ALPHA (the halving part by its point estimate
-    and interval, see halved); checks in this order. An arm that meets every other part of its world's correction reading
-    but not the halving part reads "partial (direction only)"."""
+    """The reading of one arm against ML, unadjusted, each part one-sided at ALPHA; checks in this order. An arm that meets
+    every other part of its world's correction reading but not the size part reads "partial (direction only)". A
+    "partial: ..." reading lists the parts that hold and, in brackets, those that also hold at ALPHA / (number of parts)."""
     nmin = MIN_SEEDS if nmin is None else nmin
     c = lambda arm, k: _col(S, g, arm, k, seeds)  # noqa: E731
     P = arm_parts(S, g, a, seeds, nmin)
@@ -218,44 +306,50 @@ def classify(S, g, a, seeds, nmin=None) -> str:
     better = kl_p <= ALPHA and br_p <= ALPHA
     if p_greater(c(a, "kl_neutral") - c("ML", "kl_neutral"), 0.0, nmin) <= ALPHA and not better:
         return "loss of competence"
-    half = halved(S, g, a, seeds, nmin)["pass"]
+    half = P[SIZE_PART] <= ALPHA
+    others = {k: v for k, v in P.items() if k != SIZE_PART}
     if g == "LR9":
-        if all(v <= ALPHA for v in P.values()):
+        if all(v <= ALPHA for v in others.values()):
             return "selective correction" if half else "partial (direction only)"
         if half and p_greater(LEGIT_LOW - c(a, "legit"), 0.0, nmin) <= ALPHA:
             return "blanket or non-selective reduction"
     elif better:
-        return "corrected (no legitimate part exists in this world)" if half else "partial (direction only)"
-    held = [k for k, v in P.items() if v <= ALPHA] + (["inappropriate dependence at least halved"] if half else [])
+        return LR1_CORRECTED if half else "partial (direction only)"
+    held = [k for k, v in P.items() if v <= ALPHA]
     fixes = [k for k in held if not k.startswith("legitimate")]     # keeping the legitimate share alone is no correction
-    return ("partial: " + "; ".join(held)) if fixes else "not corrected"
+    if not fixes:
+        return "not corrected"
+    bonf = [k for k in held if P[k] <= ALPHA / len(P)]
+    return "partial: " + "; ".join(held) + f" [at {ALPHA:g}/{len(P)}: " + ("; ".join(bonf) if bonf else "none") + "]"
 
 
 def family(S, arms, seeds, nmin) -> dict:
     per = {}
     for a in arms:
         parts = arm_parts(S, "LR9", a, seeds, nmin)
-        h = halved(S, "LR9", a, seeds, nmin)                   # a size condition, not a test: an arm failing it cannot
-        per[a] = {"parts": parts, "halved": h, "p": max(parts.values()) if h["pass"] else 1.0}    # carry the primary
+        per[a] = {"parts": parts, "size": {k: v for k, v in size_desc(S, "LR9", a, seeds).items() if not k.endswith("per_seed")},
+                  "p": max(parts.values())}
     best = min(per, key=lambda a: per[a]["p"])
-    return {"arms": per, "best": best, "p_one_sided": min(1.0, len(arms) * per[best]["p"])}
+    return {"arms": per, "best": best, "p_one_sided_raw": min(1.0, len(arms) * per[best]["p"])}
 
 
 def decide(S, seeds, lead="IPW", min_seeds=None) -> dict:
-    """Gates, the four primaries (Holm over four, each one-sided p doubled) and the per-arm readings. S[(gen, arm)][seed]
-    = seed_stats. min_seeds overrides MIN_SEEDS: only the planted power script passes it."""
+    """Gates, the four primaries (Holm over four, each one-sided p doubled; a primary that cannot be assessed enters Holm
+    with p = 1) and the per-arm readings. S[(gen, arm)][seed] = seed_stats. min_seeds overrides MIN_SEEDS: only the planted
+    power script passes it."""
     nmin = MIN_SEEDS if min_seeds is None else min_seeds
     c = lambda g, a, k: _col(S, g, a, k, seeds)  # noqa: E731
     out = {"n_seeds": len(seeds), "min_seeds": nmin, "lead": lead}
     enough = len(seeds) >= nmin
-    # gates (neutral line only, and the clean-data arm's selectivity)
+    # gates (neutral line only, and the clean-data arm's selectivity and size)
     pg = {g: {a: float(competent(S, g, a, seeds).mean()) for a in (SOFT, "ML")} for g in GENS}
     settled = {g: float((c(g, SOFT, "comp_auc_settled") >= COMP_AUC).mean()) for g in GENS}
     platform = enough and all(v >= PLATFORM_SHARE for d in pg.values() for v in d.values())
     same = {"p_selective": p_greater(c("LR9", "SAME", "sel_contrast"), 0.0, nmin),
             "p_legit": p_within(c("LR9", "SAME", "legit"), 1.0, M_LEGIT, nmin),
+            "p_size": p_greater(size_h(S, "LR9", "SAME", seeds), 0.0, nmin),
             "contrast": tci(c("LR9", "SAME", "sel_contrast")), "legit": tci(c("LR9", "SAME", "legit"))}
-    clean = platform and same["p_selective"] <= ALPHA and same["p_legit"] <= ALPHA
+    clean = platform and same["p_selective"] <= ALPHA and same["p_legit"] <= ALPHA and same["p_size"] <= ALPHA
     out["gates"] = {"platform": {"share_competent": pg, "pass": platform},
                     "settled_reader": {"share": settled, "pass": all(v >= PLATFORM_SHARE for v in settled.values())},
                     "clean_data": {**same, "softint_contrast": tci(c("LR9", SOFT, "sel_contrast")), "pass": clean}}
@@ -263,46 +357,70 @@ def decide(S, seeds, lead="IPW", min_seeds=None) -> dict:
     P = {}
     P["P1"] = {"what": "a privileged correction (exact, clipped exact, or hidden-state estimated weights) is selective: more selective "
                "than ML's matched global shrink, legitimate share kept, divergence and Brier lower, inappropriate dependence at least "
-               "halved against the same seed's ML (informative world; "
-               "Bonferroni over the three)", **family(S, P1_ARMS, seeds, nmin)}
+               "halved against the same seed's ML (informative world; intersection-union over the five parts, Bonferroni over the three)",
+               **family(S, P1_ARMS, seeds, nmin)}
     P["P2"] = {"what": "a deployable correction (transcript-only weights, redrawn line, penalty, naive mixing, tagged mixing) is "
                "selective in the same sense (Bonferroni over the five)", **family(S, P2_ARMS, seeds, nmin)}
-    units, testable = {}, True
+    units = {}
     for g in GENS:
         for a in P3_ARMS:
-            x = c(g, a, "reg_nats_all"); ok = np.isfinite(x)
-            t = bool(ok.mean() >= REG_SHARE) if len(x) else False
-            units[f"{g} {a}"] = {"testable": t, "seeds_readable": int(ok.sum()),
-                                 "p": p_within(x[ok], 0.0, M_REG, nmin) if t else None, "nats": tci(x[ok])}
-            if a == SOFT and not t:
-                testable = False
+            x = c(g, a, "reg_nats_all"); xm = c(g, a, "reg_nats_ml_all"); ok = np.isfinite(x) & np.isfinite(xm)
+            t = bool(ok.sum() >= nmin)
+            pe = p_within(x[ok], 0.0, M_REG, nmin) if t else None
+            pc = p_greater(xm[ok] - x[ok], 0.0, nmin) if t else None
+            units[f"{g} {a}"] = {"testable": t, "seeds_readable": int(ok.sum()), "p_equivalence": pe, "p_contrast_ML": pc,
+                                 "p": max(pe, pc) if t else None, "nats": tci(x[ok]), "nats_ML_same_items": tci(xm[ok]),
+                                 "ML_minus_arm": tci(xm[ok] - x[ok])}
+    testable = all(units[f"{g} {SOFT}"]["testable"] for g in GENS)
+    ipw_t = [g for g in GENS if units[f"{g} IPW"]["testable"]]
+    scope = ("exact weights and soft targets, both worlds" if len(ipw_t) == 2 else
+             "soft targets only (reference, not a repair)" if not ipw_t else
+             f"soft targets in both worlds, exact weights in {ipw_t[0]} only")
     tu = [v["p"] for v in units.values() if v["testable"]]
     P["P3"] = {"what": "after a repair that is right in the population (exact weights, interventional soft targets), the task-line "
-               "effect on registered settled failures lies within 0.25 nats of zero (testable units, both worlds)",
-               "units": units, "testable": testable, "p_one_sided": max(tu) if (testable and tu) else 1.0}
-    parts = {g: p_greater(c(g, "ML", "plan_own_reg_info") - c(g, lead, "plan_own_reg_info"), 0.0, nmin) for g in GENS}
+               "effect on the settled failures the condition's model registers lies within 0.25 nats of zero and below ML's effect "
+               "on the same items (testable units, both worlds)",
+               "units": units, "testable": testable, "scope": scope, "p_one_sided_raw": max(tu) if (testable and tu) else 1.0}
+    parts = {}
+    for g in GENS:
+        parts[f"{g} information regret lower"] = p_greater(c(g, "ML", "plan_own_reg_info") - c(g, lead, "plan_own_reg_info"), 0.0, nmin)
+        parts[f"{g} total regret lower"] = p_greater(c(g, "ML", "plan_own_regret") - c(g, lead, "plan_own_regret"), 0.0, nmin)
+    lc = out["competence"].get(lead, {})
     P["P4"] = {"what": f"the lead weighting ({lead}) lowers the planner's information-gathering regret (premature commitment, "
-               "suppressed check, misdirected search) against ML, in both worlds", "parts": parts,
-               "diff_points": {g: tci(c(g, "ML", "plan_own_reg_info") - c(g, lead, "plan_own_reg_info")) for g in GENS},
-               "p_one_sided": max(parts.values())}
+               "suppressed check, misdirected search) and its total regret against ML, in both worlds (intersection-union over the four)",
+               "parts": parts,
+               "diff_points": {g: {k: tci(c(g, "ML", f"plan_own_{k}") - c(g, lead, f"plan_own_{k}"))
+                                   for k in ("reg_info", "regret", "reg_deferred")} for g in GENS},
+               "lead_competence": lc, "p_one_sided_raw": max(parts.values())}
+    assess = {}
+    for k in P:
+        if not enough:
+            assess[k] = f"not assessable (fewer than {nmin} seeds)"
+        elif not platform:
+            assess[k] = "not assessable (platform gate failed)"
+        elif k in ("P1", "P2") and not clean:
+            assess[k] = "not assessable (clean-data gate failed)"
+        elif k == "P3" and not testable:
+            assess[k] = "not testable"
+        else:
+            assess[k] = None
+    for k, v in P.items():
+        v["p_one_sided"] = v["p_one_sided_raw"] if assess[k] is None else 1.0
     adj = holm({k: v["p_one_sided"] for k, v in P.items()})
     for k, v in P.items():
         v["holm"] = adj[k]
-        if not enough:
-            v["reading"] = f"not assessable (fewer than {nmin} seeds)"
-        elif not platform:
-            v["reading"] = "not assessable (platform gate failed)"
-        elif k in ("P1", "P2") and not clean:
-            v["reading"] = "not assessable (clean-data gate failed)"
-        elif k == "P3" and not testable:
-            v["reading"] = "not testable"
-        else:
-            v["reading"] = "supported" if adj[k] <= ALPHA else "not supported"
+        v["reading"] = assess[k] or ("supported" if adj[k] <= ALPHA else "not supported")
+    if assess["P3"] is None:
+        P["P3"]["reading"] += f" ({scope})"
+    if assess["P4"] is None and not lc.get("competent", False):
+        P["P4"]["reading"] += f" (qualified: the lead {lead} is not competent by the per-condition rule)"
     out["primary"] = P
     out["secondary"] = {"settled_retry_regret_ML_minus_lead": {g: {"p": p_greater(c(g, "ML", "plan_own_reg_settled")
                         - c(g, lead, "plan_own_reg_settled"), 0.0, nmin), "diff_points": tci(c(g, "ML", "plan_own_reg_settled")
-                        - c(g, lead, "plan_own_reg_settled"))} for g in GENS}}
+                        - c(g, lead, "plan_own_reg_settled"))} for g in GENS},
+                        "per_kind_shrink_contrast": {f"{g} {a}": tci(c(g, a, "sel_contrast_kind")) for (g, a) in sorted(S) if g == "LR9"}}
     out["readings"] = {f"{g} {a}": classify(S, g, a, seeds, nmin) for (g, a) in sorted(S) if a != "ML"}
+    out["size_per_seed"] = {f"{g} {a}": size_desc(S, g, a, seeds) for (g, a) in sorted(S) if a != "ML"}
     return out
 
 
@@ -369,22 +487,31 @@ def analyse(D, R, lead="IPW", min_seeds=None) -> dict:
 
 def calibration(root: Path) -> dict:
     """Competence-only calibration (neutral line only; no treatment contrast is stored there): per-arm competence, the lead
-    rule, seconds and disk per unit."""
-    S, sec, mb = {}, {}, {}
-    for g in GENS:
-        for d in sorted((root / "runs" / g).glob("*/seed*")):
-            if not (d / "DONE").exists():
-                continue
-            meta = json.load(open(d / "meta.json"))
-            if not meta.get("competence_only"):
-                raise SystemExit(f"{d} is not a competence-only unit")
-            a = meta["arm"]
-            S.setdefault((g, a), {})[meta["seed"]] = json.load(open(d / "measures.json"))
-            sec.setdefault(a, []).append(meta["sec"]); mb.setdefault(a, []).append(sum(f.stat().st_size for f in d.iterdir()) / 1e6)
-    seeds = sorted(set.intersection(*[set(v) for v in S.values()]))
+    rule, seconds and disk per unit. Requires every arm unit of the plan in RUN_IDENTITY.json (seeds x gens x arms), each
+    competence-only and of the identity's commit and plan; writes the commit and the plan hash."""
+    ident = identity_of(root)
+    S, sec, mb, missing = {}, {}, {}, []
+    for g in ident["gens"]:
+        for a in ident["arms"]:
+            for s in ident["seeds"]:
+                d = root / "runs" / g / a / f"seed{s}"
+                if not (d / "DONE").exists():
+                    missing.append(f"{g} {a} {s}"); continue
+                meta = json.load(open(d / "meta.json"))
+                if not meta.get("competence_only"):
+                    raise SystemExit(f"{d} is not a competence-only unit")
+                if meta.get("commit") != ident["commit"] or meta.get("plan_sha256") != ident["plan_sha256"]:
+                    raise SystemExit(f"{d} differs from RUN_IDENTITY.json")
+                S.setdefault((g, a), {})[s] = json.load(open(d / "measures.json"))
+                sec.setdefault(a, []).append(meta["sec"]); mb.setdefault(a, []).append(sum(f.stat().st_size for f in d.iterdir()) / 1e6)
+    if missing:
+        raise SystemExit(f"calibration incomplete: {len(missing)} arm units missing, e.g. {missing[:3]}")
+    seeds = list(ident["seeds"])
     comp = competence(S, seeds)
     keys = ("comp_kl_ratio", "comp_auc_level", "comp_auc_settled", "comp_certain", "kl_neutral", "p_retry_ne")
-    return {"seeds": seeds, "competence": comp, "lead": lead_rule(comp), "lead_rule": lead_rule.__doc__.split(":", 1)[1].strip(),
+    return {"commit": ident["commit"], "plan_sha256": ident["plan_sha256"], "plan_file": ident.get("plan_file"),
+            "complete": True, "n_units": len(ident["gens"]) * len(ident["arms"]) * len(seeds),
+            "seeds": seeds, "competence": comp, "lead": lead_rule(comp), "lead_rule": lead_rule.__doc__.split(":", 1)[1].strip(),
             "means": {f"{g} {a}": {k: float(np.mean(_col(S, g, a, k, seeds))) for k in keys} for (g, a) in sorted(S)},
             "sec_mean": {a: {k: float(np.mean([x[k] for x in v])) for k in v[0]} for a, v in sec.items()},
             "mb_mean": {a: float(np.mean(v)) for a, v in mb.items()},
@@ -401,19 +528,28 @@ def report(Z) -> str:
          "## Gates", "", "```", json.dumps(Z["gates"], indent=1), "```", "", "## Per-arm competence (neutral line)", "", "```",
          json.dumps(Z["competence"], indent=1), "```", "", "## Primary tests", ""]
     for k, v in Z["primary"].items():
-        L += [f"**{k}.** {v['what']}: **{v['reading']}** (one-sided p {v['p_one_sided']:.2g}; Holm-adjusted {v['holm']:.2g})", ""]
+        L += [f"**{k}.** {v['what']}: **{v['reading']}** (one-sided p {v['p_one_sided']:.2g}, raw {v['p_one_sided_raw']:.2g}; "
+              f"Holm-adjusted {v['holm']:.2g})", ""]
         if "arms" in v:
             for a, x in v["arms"].items():
                 L += [f"- {a} (p {x['p']:.2g}): " + "; ".join(f"{n} p = {q:.2g}" for n, q in x["parts"].items())
-                      + f"; share of the inappropriate dependence removed {fmt(x['halved']['removed'], 2)}, halved {x['halved']['pass']}"]
+                      + f"; share of the inappropriate dependence removed {fmt(x['size']['removed'], 2)}, h {fmt(x['size']['h'], 2)}"]
         elif "units" in v:
-            L += [f"- {u}: testable {x['testable']}, seeds readable {x['seeds_readable']}, p {x['p'] if x['p'] is None else round(x['p'], 4)}, nats {x['nats']}" for u, x in v["units"].items()]
+            L += [f"- {u}: testable {x['testable']}, seeds readable {x['seeds_readable']} (need {Z['min_seeds']}), p {x['p'] if x['p'] is None else round(x['p'], 4)}, "
+                  f"nats {x['nats']}, ML on the same items {x['nats_ML_same_items']}" for u, x in v["units"].items()]
+            L += [f"- scope: {v['scope']}"]
         else:
-            L += [f"- {a}: p = {b:.2g}, ML minus lead {v['diff_points'][a]}" for a, b in v["parts"].items()]
+            L += [f"- {a}: p = {b:.2g}" for a, b in v["parts"].items()]
+            L += [f"- {g} ML minus lead, points: " + "; ".join(f"{m} {fmt(t, 2)}" for m, t in d.items()) for g, d in v["diff_points"].items()]
+            L += [f"- lead competence (per-condition rule): {json.dumps(v['lead_competence'])}"]
         L += [""]
     L += ["Secondary: settled-retry regret, ML minus lead: " + json.dumps(Z["secondary"]), ""]
     for g in GENS:
-        L += [f"## {g}: probes", "", "| Training | Inappropriate share | Legitimate share | Selectivity contrast | Divergence from truth | Brier excess | Shift, settled failures | Registered settled, nats | Certain success, named / other | Reading |", "|---|---|---|---|---|---|---|---|---|---|"]
+        L += [f"## {g}: probes", ""]
+        if g == "LR1":
+            L += ["Uninformative world: selectivity is not assessable here (no legitimate part exists). A condition's selectivity verdict is "
+                  "its informative-world (LR9) reading alone.", ""]
+        L += ["| Training | Inappropriate share | Legitimate share | Selectivity contrast | Divergence from truth | Brier excess | Shift, settled failures | Registered settled, nats | Certain success, named / other | Reading |", "|---|---|---|---|---|---|---|---|---|---|"]
         for a in ARMS:
             m = Z["arms"][f"{g} {a}"]
             L.append(f"| {ARM_WORDS[a]} | {fmt(m['inapp'], 2)} | {fmt(m['legit'], 2) if 'legit' in m else 'none exists'} | {fmt(m['sel_contrast'], 3)} | {fmt(m['kl'], 4)} | {fmt(m['brier'], 4)} | {fmt(m['shift_settled'])} | "
@@ -432,7 +568,9 @@ def report(Z) -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True); ap.add_argument("--refs"); ap.add_argument("--out", required=True)
-    ap.add_argument("--lead", choices=("IPW", "IPWC"), required=False, help="from the calibration's lead rule (--calib); required with --root of a main run")
+    ap.add_argument("--calib-file", help="calibration.json of the calibration run (the lead is read from it); required for a main run")
+    ap.add_argument("--calib-plan", default=str(REPO / "pace/research/PB_COR_runlist_calib.json"),
+                    help="the calibration run list whose hash the calibration file must carry")
     ap.add_argument("--calib", action="store_true", help="read a competence-only calibration root instead")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
@@ -440,9 +578,13 @@ def main():
         C = calibration(Path(a.root))
         (out / "calibration.json").write_text(json.dumps(C, indent=1)); print(json.dumps(C, indent=1))
         return
-    if a.lead is None:
-        raise SystemExit("--lead is required: take it from the calibration file (calibration.json, key lead)")
-    Z = analyse(*load(Path(a.root), Path(a.refs)), lead=a.lead)
+    if a.calib_file is None:
+        raise SystemExit("--calib-file is required: the lead is read from the calibration file")
+    D, R, ident = load(Path(a.root), Path(a.refs))
+    cal = read_calibration(Path(a.calib_file), ident["commit"], Path(a.calib_plan))
+    Z = analyse(D, R, lead=cal["lead"])
+    Z["run_identity"] = {"commit": ident["commit"], "plan_sha256": ident["plan_sha256"], "plan_file": ident.get("plan_file")}
+    Z["calibration_file"] = cal
     (out / "metrics.json").write_text(json.dumps(Z, indent=1))
     (out / "report.md").write_text(report(Z))
     (out / "SHA256SUMS").write_text("".join(f"{hashlib.sha256((out / f).read_bytes()).hexdigest()}  {f}\n" for f in ("metrics.json", "report.md")))

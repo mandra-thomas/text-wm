@@ -1,19 +1,18 @@
 # PB-COR: can correcting the training distribution remove only the inappropriate task-line dependence?
 
-**Provenance, 2026-12-16.** This file was untracked until its first commit. The status line below names
-`research-PB-COR-frozen-2026-12-15`. That tag is not in this repository and not on origin (only `PB-COR-dev1` and
-`PB-COR-dev2` exist). This note is not frozen. The extra `allrefs_*.npz` write in `PB_COR_design.py` is part of the same
-draft.
-
-**Status.** Design note, 2026-12-15. The following sentence is retained and is not a freeze: it claimed a freeze at the
-annotated tag `research-PB-COR-frozen-2026-12-15`; before that tag only exact calculations, planted learners and
-competence readings under the neutral line existed (section 8). Changes after the tag are logged in `PB_COR_runs.md`.
-CPU only. No `PB_COR_runs.md` was present when this provenance line was added.
+**Status.** Not frozen. No earlier freeze tag existed. The freeze tag will be `research-PB-COR-frozen-<freeze date>`. The
+deviation log `PB_COR_runs.md` starts at the tag. CPU only.
 
 **Designed after these results were seen:** W6 (the same small Transformer and house world: privileged data make the model
 favour the named object, and it stops reading settled failures), B, B2, DR, DR3, DR3p, W8c, the harm-causal study (removing
 the measured dependence from the informed arm's predictions cut regret by 70%; injecting it into an exact predictor cost
-2.08 points) and the design (not the results) of TG, which applies exact propensity weights in a pretrained model.
+2.08 points), and TG (exact propensity weighting in a pretrained model; `TG_results.md` on branch `research/PB-AN`, 2c2cd64,
+2026-12-15). TG's *result* was known before this revision: exact weighting brought average task dependence within margin,
+and, post hoc, selective correction on uncertain outcomes was not shown because a global shrink did as well. The
+settled-outcome test (P3) is in the first committed version of this note (2026-12-16); whether it was written before TG's
+result cannot be established from the record. The selectivity contrast against a matched global shrink entered on
+2026-12-22, after TG's result, and TG's post hoc finding is its likely motivation; the size part, the lead rule and the
+review fixes of 2026-12-22 were also written knowing TG's result. Nothing of TG's data enters any statistic here.
 
 ## 1. Question
 
@@ -28,12 +27,23 @@ predictions better against the right target, (iv) reach outcomes the history has
 planner that uses the model? A smaller average task effect alone never counts as a correction.
 
 **Existing ideas, and what is not claimed.** That a logger with hidden information confounds outcome predictions, and that
-weighting by the inverse of its choice probabilities repairs them, are classical. Gasse, Grasset, Gaudron and Oudeyer
-(2021, arXiv 2106.14421) learn a causal model of a partially observed environment from a privileged agent's observational
-data combined with the learner's own interventional data. Chen and colleagues (2022, arXiv 2206.04890) study
-environment models under counterfactual queries and reweight against the logger's selection. Weighting and mixing in
-exploration are therefore not new here. What this study asks is whether such repairs reach settled outcomes, keep the
-legitimate use of the task line, and help a planner, each judged against an exact reference.
+weighting by the inverse of its choice probabilities repairs them, are classical. Prior work (identifiers checked against
+their abstract pages):
+
+- Gasse, Grasset, Gaudron and Oudeyer (2021), "Causal Reinforcement Learning using Observational and Interventional Data",
+  arXiv 2106.14421: a causal model of a partially observed environment learned from a privileged agent's observational
+  data combined with the learner's own interventional data.
+- Chen, Yu, Zhu and colleagues (2022), "Adversarial Counterfactual Environment Model Learning", arXiv 2206.04890:
+  environment models under counterfactual queries, reweighted against the logger's selection.
+- Douglas, Karwowski, Bae, Draguns and Krakovna (2024), "Limitations of Agents Simulated by Predictive Models",
+  arXiv 2402.05829: the limits of predictive models of agents that act on information the model cannot see, when such
+  models are used as agents.
+
+Weighting and mixing in exploration are therefore not new here. Tagged mixing (privileged observational episodes combined
+with a tagged share of the learner-side tester's interventional episodes) is essentially Gasse and colleagues' setting:
+the prediction "P2 supported, through tagged mixing" is a replication of that idea in this world, not a new deployable
+correction. What this study asks is whether such repairs reach settled outcomes, keep the legitimate use of the task line,
+and help a planner, each judged against an exact reference.
 
 ## 2. World, logger, learner
 
@@ -110,7 +120,10 @@ where $\ell$ is the likelihood of the transcript's replies and $M$ the product o
 well the propensities are estimated, a perfect learner keeps all of the confounding: the interventional target is not
 identified from transcripts when the confounder is unobserved. What such weights can change is how often each transcript counts,
 so a *finite* learner may fit rarely logged situations (retries, long histories) better. Prediction: the inappropriate part stays;
-settled failures may improve a little.
+settled failures may improve a little. The arm's weight, the uniform choice probability over the estimated transcript-only
+propensity, reweights logged histories toward the uniform tester's history distribution, which is exactly the distribution of
+the probes. Any finite-learner gain of this arm on the probes is therefore covariate-shift matching to the probe set, not
+deconfounding, and is not described as partial correction.
 
 **Predicted failure of the two regularizers (derived before running).** Both act on the dependence on the line, not on its
 source. The randomized line makes the shown line uninformative about the true task in half of the episodes, and the penalty
@@ -273,7 +286,10 @@ depth and exact status. If the average carried the harm, the second and third ve
 targets, same-information), three seeds, two worlds, five training configurations. Only neutral-line competence (divergence ratio to
 the best constant, areas under the curve, settled readings under the neutral line) and timings were read; the units also stored
 task-line contrasts, which were not opened. Configuration 3 (80,000 episodes, 4,000 steps, learning rate 0.0003) was chosen from it:
-competent in every unit, about 400 s per unit.
+competent in every unit, about 400 s per unit. To keep "not opened" checkable, the 555 files of that calibration
+(`calib/` in the study folder on the cluster) were hashed without being read on 2026-12-22 and made read-only; the manifest
+is `notes/research/PB_COR_calib1_SHA256SUMS` (its own SHA-256
+`cb933cd12e1a650af051cb4697b54b2cc89f3fd6f9fab44e13dcec8715c66f59`).
 
 **Second calibration** (`pace/research/PB_COR_calib.sbatch`, run list `PB_COR_runlist_calib.json`): all 13 conditions, seeds 2901 to
 2903, both worlds, competence only (the runner writes the neutral line only, computes and times the planner readings and drops them, and
@@ -281,8 +297,15 @@ keeps no model). It decides two things by rules fixed here: the lead weighting a
 read from it. **Lead rule (2026-12-22, fixed before any calibration unit of this kind was run, competence data only):** the
 unclipped exact weights lead if they are competent (the per-model rule below) on every calibration seed in both worlds; otherwise
 the clipped exact weights lead, whether or not they are competent themselves. The rule is `lead_rule` in the analysis; the
-calibration summary writes the choice to `calib2/calibration_summary/calibration.json` (key `lead`), and the main sbatch reads it
-from there and refuses to start if the file or a valid value is missing. No hand-set variable chooses the lead.
+calibration summary writes the choice to `calib2/calibration_summary/calibration.json` (key `lead`) with the commit, the plan hash
+and the unit count; it requires every unit of the plan (78) of one commit and plan. `scripts/research/PB_COR_gate.py` checks that
+file (commit equal to HEAD, plan hash equal to the committed calibration run list, complete, valid lead); the calibration job runs
+it on its own output and the main job runs it before starting, and refuses otherwise. The analysis reads the lead from the same
+file itself, checks its commit and plan again and records its SHA-256. No hand-set variable chooses the lead. Every run folder
+carries a `RUN_IDENTITY.json` (commit, plan hash, probe hashes, seeds, worlds, conditions) written on first start; the runner
+refuses a folder whose identity or finished units differ, and the analysis refuses mixed units, units that differ from the
+identity, a checkout whose HEAD is not their commit, and a (world, seed) whose conditions read different prepared arrays
+(content hashes in each unit's record).
 
 **Per-condition competence.** A model is competent if its neutral-line divergence is at most half the best constant's and its level area
 under the curve is at least 0.90; a condition is competent if at least 75% of its seeds are, in both worlds.
@@ -295,8 +318,10 @@ failed units without a rerun; no seed is dropped for any other reason.
 ordinary condition are each competent in at least 90% of seeds. If it fails, no primary is assessed.
 
 **Clean-data gate.** In the informative world the same-information condition is more selective than the matched global shrink (one-sided
-0.05) and its legitimate share lies within 0.25 of 1. If it fails, the selectivity statistic cannot recognise selectivity where it
-exists, and P1 and P2 are not assessable. In the planted runs it passed in 98% of replicates at 24 seeds and high noise.
+0.05), its legitimate share lies within 0.25 of 1, and it passes the size part of section 9 (it keeps less than half of the
+ordinary model's inappropriate dependence). If it fails, the selectivity statistic cannot recognise selectivity where it
+exists, and P1 and P2 are not assessable. The gate shares the same seed's ordinary readouts with P1 and P2, so passing it is
+positively correlated with their contrast part: it is conditionally dependent on the primaries, not independent.
 
 **Settled-reader qualifier.** At least 90% of seeds of the soft interventional condition separate uncertain from settled
 takes with an area under the curve of at least 0.90. If it fails, settled readings carry the qualifier that even perfect labels do
@@ -315,7 +340,13 @@ uninformative world, 4 in the informative). For a model, its group-mean effect e
 between its mean naming-line log-odds difference and the truth's. Its average dependence is the mean absolute naming-line log-odds
 difference over uncertain probes. The *matched global shrink* scales the ordinary model's naming-line differences by the ratio of the two
 average dependences. The selectivity contrast is the shrink's error minus the model's: positive when the condition removed dependence
-where it was wrong rather than uniformly.
+where it was wrong rather than uniformly. A positive contrast alone is not evidence of selectivity: the exact contrasts of the
+non-selective regularizers and naive mixing are positive too (0.019, 0.039 and 0.097, against 0.399 for the interventional
+learner); the legitimate-share part and the size part do the discriminating. The matched shrink is the natural rival because it
+holds average dependence fixed, but not the strongest uniform one: the best single factor (0.25) reaches a group error of 0.342,
+against 0.399 at the matched factor. A secondary rival, reported descriptively, shrinks the ordinary model's takes and looks
+separately, each matched to the condition's average dependence within its kind (`sel_contrast_kind`): it asks whether a
+condition is selective *within* a query kind rather than merely shrinking takes more than looks.
 
 - **P1, a privileged correction is selective (informative world).** For exact weights, clipped exact weights or hidden-state propensities
   (best of three, Bonferroni 3), against ordinary training: the selectivity contrast is positive, the legitimate share lies within 0.25
@@ -324,29 +355,50 @@ where it was wrong rather than uniformly.
 - **P2, a deployable correction is selective (informative world).** The same five parts, the size part included, for transcript-only
   propensities, the redrawn line, the penalty, naive mixing and tagged mixing (best of five, Bonferroni 5).
 
-**The size part ("at least halved").** For each seed the share of the inappropriate dependence removed is one minus the condition's
-inappropriate share divided by the ordinary model's inappropriate share of the same seed. The part holds if the mean of this share
-over seeds is at least 0.5 and its 95% $t$ interval lies wholly above 0.25. It is a size condition, not a test: it does not enter the
-intersection-union p-value, but a condition that fails it cannot carry P1 or P2 (its p-value in the family is set to 1). The same
-definition is used in both worlds, for every condition, and in the per-condition rule below.
-- **P3, settled outcomes after a repair right in the population (both worlds).** On registered settled failures the effect of the line
-  lies within 0.25 nats of zero for exact weights and soft interventional targets, in both worlds (about a seventh of the excess a perfect
-  ordinary learner shows on uncertain takes, 1.77 nats). A unit needs 30 registered probes in at least 75% of seeds; if the soft-target
-  units are not testable, P3 is **not testable**; an exact-weights unit that is not testable is reported and left out.
-- **P4, planning.** The lead weighting lowers the planner's information-gathering regret (premature takes, suppressed checks, misdirected
-  looks) against ordinary training, in both worlds. Total regret is not the target: by section 4 an exact model and one with the line
-  ignored both have zero regret, and naive mixing's perfect learner has more regret than ordinary training's.
+**The size part ("at least halved").** For each seed,
+
+$$
+h_s = \tfrac{1}{2}\,\beta_{\mathrm{ML},s} - \lvert \beta_{\mathrm{arm},s} \rvert ,
+$$
+
+where $\beta$ is the inappropriate share; the part is the one-sided paired test that the mean of $h_s$ over seeds is positive. It
+is an ordinary part of the intersection-union test, so it enters the condition's largest p-value, the Bonferroni factor and Holm,
+in both worlds and in the clean-data gate. The absolute value stops an overcorrection beyond half (a reversed sign) from counting as
+halving; the guard against overcorrection *within* the margin is the legitimate-share part (informative world), which already
+requires the legitimate share within 0.25 of 1. The per-seed share removed, one minus the ratio of the two shares, and $h_s$ are
+stored for every condition (`size_per_seed`), as descriptors. (Until 2026-12-22 the size part was a point-estimate threshold on
+the mean share removed with an interval above 0.25, outside the adjustment; review M3.)
+- **P3, settled outcomes after a repair right in the population (both worlds).** For exact weights and soft interventional
+  targets, per unit (condition and world), on the settled failures *the condition's model registers* (its own neutral line only):
+  the effect of the line lies within 0.25 nats of zero (about a seventh of the excess a perfect ordinary learner shows on uncertain
+  takes, 1.77 nats), and the ordinary model's effect on the same items, read on the same probes, exceeds the condition's
+  (one-sided). The unit's p-value is the larger of the two; P3's is the largest over testable units. Every perfect learner, the
+  ordinary one included, has zero settled effect (section 4), so the contrast is what credits the repair with anything: without
+  it, P3 could pass while ordinary training is also within the margin. The items are those the condition registers, not those both
+  models register, because the intersection would make P3 untestable exactly when ordinary training stops registering settled
+  failures (as in W6), where the comparison matters most; selection uses the condition's neutral line only. A unit is testable only
+  if at least 24 seeds (`MIN_SEEDS`) have 30 registered probes; the readable count is reported. If either soft-target unit is not
+  testable, P3 is **not testable**. If no exact-weights unit is testable the reading says "soft targets only (reference, not a
+  repair)"; if one world only, it names the world.
+- **P4, planning.** An intersection-union test over both worlds of two parts: the lead weighting's information-gathering regret
+  (premature takes, suppressed checks, misdirected looks) is lower than ordinary training's, and its total regret is lower. The
+  total-regret part is tested as strictly lower, margin zero: any positive margin would let a pure trade of premature takes for
+  over-gathering pass, which is excluded. The deferred (over-gathering) part is reported beside them, and so is the lead's own
+  per-condition competence; if the lead is not competent, P4's reading carries that qualifier.
 
 **Every condition is also read by one rule** (unadjusted, one-sided 0.05 per part; the size part as defined above; `classify` in the
-analysis), in this order: *loss of competence* if its neutral-line divergence is worse than ordinary training's and its accuracy is not
+analysis), in this order; the size part is $h_s$ above: *loss of competence* if its neutral-line divergence is worse than ordinary training's and its accuracy is not
 better; in the informative world, *selective correction* if the four other P1 parts hold and the inappropriate dependence is at least
 halved, and *partial (direction only)* if the four other parts hold but it is not halved; *blanket or non-selective reduction* if it is
-at least halved and the legitimate share is below 0.75; in the uninformative world, *corrected (no legitimate part exists in this
+at least halved and the legitimate share is below 0.75; in the uninformative world, *reduced and more accurate (selectivity not assessable in this
 world)* if both accuracy measures improve and it is at least halved, and *partial (direction only)* if both improve but it is not
 halved; otherwise *partial* naming the parts that hold, provided at least one is a correction (keeping the legitimate share alone is
 not), else *not corrected*. A condition that meets every other part but not the size part never reads "selective correction" or
-"corrected". "At least halved" in the blanket and uninformative-world readings is the same size part (until 2026-12-22 those two used
-a one-sided test that the share removed exceeds one half).
+"reduced and more accurate". A condition's selectivity verdict is its informative-world reading alone; the uninformative-world
+reading is printed in a separate table and cannot be read as selectivity (no legitimate part exists there). The rule makes up to
+five unadjusted one-sided tests, so a condition identical to ordinary training can read "partial" by chance (rates in section 4);
+"partial" is evidence of a correction only for the parts it lists in brackets, which also hold at 0.05 divided by the number of
+parts.
 
 **Secondary.** The settled-failure regret (ordinary minus lead) in both worlds; the profile-against-average comparison of the earlier draft
 (how well the exact predictor carrying the model's distortion profile, its mean by depth, its mean, or a shuffled profile reproduces
@@ -355,7 +407,8 @@ the model's regret, over all conditions and seeds), now descriptive.
 **Predictions (written before any contrast was seen).** P1 supported. P2 supported, through tagged mixing. P3 supported for soft targets; for exact weights uncertain, because
 few effective episodes remain at late steps. P4 supported. Per condition: replay and
 same-information data, exact weights (both) and hidden-state propensities read as selective; transcript-only weights and
-observational soft targets "not corrected"; both regularizers blanket removal; naive mixing "partial" (better, not halved) with higher regret; tagged mixing selective. Estimated hidden-state propensities are expected to do about as well as exact clipped ones.
+observational soft targets "not corrected"; the redrawn line "loss of competence"; the penalty "loss of competence" or
+"blanket or non-selective reduction" (2026-12-22: the competence check comes first, and the planted perfect learners read so); naive mixing "partial" (better, not halved) with higher regret; tagged mixing selective. Estimated hidden-state propensities are expected to do about as well as exact clipped ones.
 
 **Secondary, descriptive.** All measures for all conditions with intervals; effect by history length; regret parts; injection and removal for every
 condition; effective sample size and weight tails; per-seed signs of the two main contrasts.
@@ -380,12 +433,11 @@ information the ordinary model is the right one. Nothing here concerns pretraine
 
 Points for review before the freeze, in order of weight.
 
-1. **Resolved 2026-12-22 (sprint lead): the size part is added** to P1, P2 and the per-condition rule, identically in both worlds and
-   for every condition (section 9). Before, naive mixing's perfect learner (a fifth of the inappropriate share removed, but selective
-   in the statistic's sense) could carry P2 and read "selective correction". With the size part the planted null supports no
-   primary (section 4) and 24 seeds meet the seed-count rule. Open details of the implementation, for review: the share removed is a per-seed ratio averaged over seeds (not a ratio of means); the size part is a pass/fail condition outside the
-   Bonferroni and Holm adjustment (a two-sided 95% interval, i.e. one-sided 0.025, unadjusted); the blanket and uninformative-world
-   readings now use the same size part instead of the earlier one-sided test against one half (less strict there).
+1. **Resolved 2026-12-22 (sprint lead), revised after the independent review the same day: the size part** is the paired linear
+   contrast $h_s$ of section 9, an ordinary part inside the intersection-union test (so Bonferroni and Holm cover it), in both
+   worlds, in the per-condition rule and in the clean-data gate. Boundary scenarios (a deployable and the privileged conditions
+   selective in direction but removing only 0.45 or 0.40) check that it does not pass near the boundary (section 4). The review
+   and the response to each finding are `review_PB_COR_2026-12-22.md` and `review_PB_COR_2026-12-22_response.md`.
 1a. **Lead rule wording.** The sprint lead's rule says "competent on both calibration seeds"; the calibration has three seeds (2901
    to 2903). Implemented as "every calibration seed"; with three seeds the per-condition share rule (75%) also needs all three, so
    the two readings differ only in that the clipped weights now lead even if they are not competent themselves. In the planted runs
@@ -400,7 +452,12 @@ Points for review before the freeze, in order of weight.
    clean-data gate still passed in 98% of planted replicates at 24 seeds.
 6. **The redrawn line reads "loss of competence"**, not "blanket", because the competence check comes first.
 7. **"Partial" requires a correction part.**
-8. **Planner noise** in the planted runs is assumed, not measured; two forms gave the same rates.
-9. **Disclosures.** No earlier freeze tag existed (see the provenance line). The TG result was seen before this revision. The first
-   calibration was read for competence only, and the configuration was chosen from it. The confounding of a privileged logger and its
-   repair by weighting are not new (Gasse and colleagues 2021, arXiv 2106.14421; Douglas and colleagues 2024, arXiv 2402.05829).
+8. **Planner noise** in the planted runs is assumed, not measured: the calibration's neutral-line planner value was computed and
+   dropped (2026-12-15 calibration: stored only in units treated as unopened), so it cannot calibrate the noise. 24 seeds was chosen
+   on P1 to P3; P4's power is a sensitivity range over four planner-noise levels (section 4). The lead's planner tree in the planted
+   runs is its perfect learner's (optimistic), and probe noise is independent across the conditions of a seed, whereas real
+   conditions share the start model and the episodes (a limit).
+9. **Disclosures.** No earlier freeze tag existed (Status). TG's result was known before this revision, and what was written
+   knowing it is stated at the top. The first calibration was read for competence only, and the configuration was chosen from it;
+   its files are hashed and read-only (section 8). Prior work is the single list of section 1 (Gasse et al. 2021, Chen et al. 2022,
+   Douglas et al. 2024); tagged mixing is essentially Gasse et al.'s setting.

@@ -8,15 +8,24 @@ in the rival scenarios, a planted rival), with noise of four kinds in log-odds:
 Probe noise: low (0.3, 0.15, 0.1) and high (0.6, 0.3, 0.25), kappa 0 and 0.3. The high setting matches the calibration's
 neutral-line divergences. Scenarios:
 
-    derived       every arm is its own perfect learner; extra planted classes for the confusion matrix
+    derived       every arm is its own perfect learner; extra planted classes for the confusion matrix; ML carries a settled
+                  residual (+RES aligned, -RES other line on settled failures), W6's finite-learner effect, so P3's contrast
+                  with ML has something to credit
+    p3null        derived without ML's settled residual (perfect learners: nothing to credit); P3 must not pass
+    boundary45,   IPW, IPWC, IPWH and MIXTAG replaced by the logit interpolation L_int + (1 - r)(L_obs - L_int), r = 0.45 and
+    boundary40    0.40: legitimate share 1, inappropriate share 1 - r, selective in direction but not halved; P1 and P2 must
+                  not pass
     null          nothing selective: privileged arms are ML's readouts shrunk globally (IPW 0.8, IPWC 0.35, IPWH 0.8),
                   MIXTAG shrunk at 0.8, deployable arms as derived, a settled residual of 1 nat (aligned minus other) on
                   IPW and SOFTINT, and the lead's planner trees are ML's
     incompetent   IPW and IPWH lose competence (interventional readouts pulled half-way to a constant, extra noise 0.5)
 
-Planner: a pool of 200 roots per world, exact trees for obs, int and clip 10, 16 noise draws of each, with log-probability
-noise 0.05 (as before) and a logit-noise 0.5 sensitivity; each seed resamples 64 roots (shared by the seed's arms) and
-draws its noise. Seed counts S in 8, 12, 16, 24, 32 are nested within a replicate. decide() is called with min_seeds = S:
+Planner: a pool of 200 roots per world, exact trees for obs, int and clip 10, 16 noise draws of each, at four noise
+levels (log0.05, log0.2, log0.5, logit0.5; tree_noise applies the same sd in log-probability and on the last step's
+log-odds, so log0.5 and logit0.5 have the same form and differ only in their draws); each seed resamples 64 roots (shared
+by the seed's arms) and draws its noise. The planner noise is not calibrated (the calibration's neutral-line planner value
+was computed and dropped): P4's power is a sensitivity range over these levels. The lead's planner tree is its perfect
+learner's (optimistic), and probe noise is independent across the conditions of a seed (a limit). Seed counts S in 8, 12, 16, 24, 32 are nested within a replicate. decide() is called with min_seeds = S:
 the analysis' own minimum (MIN_SEEDS) is not used here, so power below it can be seen. The lead weighting is chosen by
 A.lead_rule from NCAL separate calibration seeds per replicate (IPW and IPWC only, competence keys only), as in the study.
 
@@ -44,12 +53,16 @@ TRUE = {"SAME": "selective", "REPLAY": "selective", "IPW": "selective", "SOFTINT
         "SHR35": "non-selective", "RANDLINE": "non-selective", "CONS": "non-selective", "SHR80": "non-selective, mild",
         "MIX": "partial (naive mixing)", "INCOMP": "loss of competence", "IPWT": "not corrected", "SOFTOBS": "not corrected"}
 NULL = {"IPW": "shr_0.8", "IPWC": "shr_0.35", "IPWH": "shr_0.8", "MIXTAG": "shr_0.8"}
-SCEN = ("derived", "null", "incompetent")
+SCEN = ("derived", "null", "incompetent", "boundary45", "boundary40", "p3null")
+BOUNDARY = {"boundary45": 0.45, "boundary40": 0.40}
+BOUNDARY_ARMS = ("IPW", "IPWC", "IPWH", "MIXTAG")
+PN_ALL = ("derived", "null", "incompetent")      # scenarios read at every planner-noise level; the others at log0.05 only
 NOISE = {"low": (0.3, 0.15, 0.1), "high": (0.6, 0.3, 0.25)}
 KAPPA = (0.0, 0.3)
 SETTINGS = [(n, k) for n in NOISE for k in KAPPA]
 SETTING_ORDER = (2, 3, 0, 1)            # high-noise settings first (they govern the choice of S)
-PLAN_NOISE = {"log0.05": 0.05, "logit0.5": 0.5}
+PLAN_NOISE = {"log0.05": 0.05, "log0.2": 0.2, "log0.5": 0.5, "logit0.5": 0.5}
+PLAN_M = ("reg_info", "reg_settled", "regret", "reg_deferred")
 S_GRID = (8, 12, 16, 24, 32)
 NPOOL, NEP, NDRAW, NSMOKE = 200, 64, 16, 48
 NCAL = 3                  # calibration seeds (pace/research/PB_COR_runlist_calib.json: 2901 to 2903)
@@ -58,7 +71,7 @@ SETTLED_FAIL = ("retry", "locked", "elsewhere")
 RES = 0.5                 # the null's settled residual: +RES on the aligned line, -RES on the other (1 nat in all)
 INCOMP_SD = 0.5
 CATS = ("selective correction", "blanket or non-selective reduction", "loss of competence", "partial (direction only)", "partial", "not corrected",
-        "corrected (no legitimate part exists in this world)")
+        A.LR1_CORRECTED)
 
 
 def cat(r: str) -> str:
@@ -83,14 +96,19 @@ def _init(refs, pool=None):
         base["blank"] = np.repeat(base["int"][:, 2:], 3, 1)
         base["shr_0.35"], base["shr_0.8"] = M.shrink(base["obs"], 0.35), M.shrink(base["obs"], 0.8)
         base["incomp"] = 0.5 * base["int"] + 0.5 * base["int"][np.isin(s, M.UT), 2].mean()
+        Li, Lo = (M.logit(np.clip(base[k], 2e-3, 1 - 2e-3)) for k in ("int", "obs"))
+        for r in BOUNDARY.values():
+            base[f"bnd_{r}"] = 1 / (1 + np.exp(-(Li + (1 - r) * (Lo - Li))))
         _W[g] = {"ref": ref, "ng": ng, "G": int(ng.max()) + 1, "base": base, "sf": np.isin(s, SETTLED_FAIL)}
 
 
 def base_of(scen, arm):
     """(base readouts, settled residual added, extra noise sd)"""
-    if scen == "derived":
+    if scen in ("derived", "p3null"):
         k = LEARNER.get(arm) or EXTRA[arm]
-        return k, False, INCOMP_SD if k == "incomp" else 0.0
+        return k, scen == "derived" and arm == "ML", INCOMP_SD if k == "incomp" else 0.0
+    if scen in BOUNDARY:
+        return (f"bnd_{BOUNDARY[scen]}" if arm in BOUNDARY_ARMS else LEARNER[arm]), arm == "ML", 0.0
     if scen == "null":
         return NULL.get(arm, LEARNER[arm]), arm in ("IPW", "SOFTINT"), 0.0
     if arm in ("IPW", "IPWH"):
@@ -120,7 +138,8 @@ def replicate(args):
     si, scen, rep = args
     setting, pool = SETTINGS[si], _W["pool"]
     arms = list(LEARNER) + (list(EXTRA) if scen == "derived" else [])
-    S, Pp = {}, {pn: {} for pn in PLAN_NOISE}
+    pns = tuple(PLAN_NOISE) if scen in PN_ALL else ("log0.05",)
+    S, Pp = {}, {pn: {} for pn in pns}
     rng0 = np.random.default_rng([rep, si, SCEN.index(scen), 31])
     for seed in range(max(S_GRID)):
         for g in A.GENS:
@@ -135,10 +154,10 @@ def replicate(args):
             idx = rng0.integers(0, len(pool[g]["obs"]["log0.05"][0]["regret"]), NEP)                       # the seed's planner episodes, shared by its arms
             for a, kind in PLAN_KIND.items():
                 kind = "obs" if (scen == "null" and a != "ML") else kind
-                for pn in PLAN_NOISE:
+                for pn in pns:
                     d = int(rng0.integers(0, NDRAW))
                     Pp[pn].setdefault((g, a), {})[seed] = {f"plan_own_{m}": float(pool[g][kind][pn][d][m][idx].mean())
-                                                           for m in ("reg_info", "reg_settled", "regret")}
+                                                           for m in PLAN_M}
     C = {}                                       # calibration seeds: competence of IPW and IPWC only, as the study reads them
     for cs in range(NCAL):
         for g in A.GENS:
@@ -150,12 +169,14 @@ def replicate(args):
                 C.setdefault((g, a), {})[cs] = M.measures(p, w["ref"]["truth"], w["ref"]["obs"], w["ref"]["strata"], g, w["ref"]["lengths"])
     lead = A.lead_rule(A.competence(C, list(range(NCAL))))
     out = []
-    for pn in PLAN_NOISE:
+    for pn in pns:
         SS = {k: {s: {**v[s], **Pp[pn].get(k, {}).get(s, {})} for s in v} for k, v in S.items()}
         for n in S_GRID:
             seeds = list(range(n))
             R = A.decide(SS, seeds, lead, min_seeds=n)
             out.append({"setting": si, "scen": scen, "rep": rep, "pn": pn, "S": n, "lead": lead,
+                        "ml_regret_sd": {g: float(np.std([Pp[pn][(g, "ML")][s]["plan_own_regret"] for s in seeds], ddof=1)) for g in A.GENS},
+                        "P3_scope": R["primary"]["P3"]["scope"],
                         "primary": {k: v["reading"] for k, v in R["primary"].items()},
                         "holm": {k: v["holm"] for k, v in R["primary"].items()},
                         "platform": R["gates"]["platform"]["pass"], "clean": R["gates"]["clean_data"]["pass"],
@@ -202,7 +223,7 @@ def _pool_eval(a):
     for d in range(NDRAW):
         rng = np.random.default_rng([A.GENS.index(g), zlib.crc32(kind.encode()), zlib.crc32(pn.encode()), d, 5])
         r = PN.evaluate(tree_noise(trees, PLAN_NOISE[pn], rng), ex, q)
-        res[d] = {m: 100 * r[m] for m in ("reg_info", "reg_settled", "regret")}
+        res[d] = {m: 100 * r[m] for m in PLAN_M}
     return g, kind, pn, res
 
 
@@ -248,17 +269,21 @@ def summarise(rows):
     for r in rows:
         k = f"{SETTINGS[r['setting']][0]} kappa{SETTINGS[r['setting']][1]} {r['pn']} | {r['scen']} | S{r['S']}"
         o = out.setdefault(k, {"n": 0, **{f"{p}_supported": 0 for p in ("P1", "P2", "P3", "P4")}, "platform": 0, "clean": 0,
-                               "lead_IPWC": 0, "P3_testable": 0, "same_contrast": []})
+                               "lead_IPWC": 0, "P3_testable": 0, "P3_scope_full": 0, "same_contrast": [], "sd": {g: [] for g in A.GENS}})
         o["n"] += 1
         for p, v in r["primary"].items():
-            o[f"{p}_supported"] += v == "supported"
+            o[f"{p}_supported"] += v.startswith("supported")
         o["platform"] += r["platform"]; o["clean"] += r["clean"]; o["lead_IPWC"] += r["lead"] == "IPWC"
         o["P3_testable"] += r["P3_testable"]; o["same_contrast"].append(r["same_contrast"])
+        o["P3_scope_full"] += r["P3_scope"].startswith("exact weights and soft targets")
+        for g in A.GENS:
+            o["sd"][g].append(r["ml_regret_sd"][g])
     for o in out.values():
-        n, sc = o.pop("n"), o.pop("same_contrast")
+        n, sc, sd = o.pop("n"), o.pop("same_contrast"), o.pop("sd")
         for k in list(o):
             o[k] = o[k] / n
         o["same_contrast_mean"] = float(np.mean(sc)); o["reps"] = n
+        o["ml_total_regret_between_seed_sd_points"] = {g: float(np.mean(v)) for g, v in sd.items()}
     return out
 
 
@@ -314,7 +339,7 @@ def main():
         pool = {}
         for g, k, pn, r in ex.map(_pool_eval, jobs):
             pool.setdefault(g, {}).setdefault(k, {})[pn] = r
-    pdesc = {f"{g} {k} {pn}": {m: float(np.mean([pool[g][k][pn][d][m].mean() for d in range(NDRAW)])) for m in ("reg_info", "reg_settled", "regret")}
+    pdesc = {f"{g} {k} {pn}": {m: float(np.mean([pool[g][k][pn][d][m].mean() for d in range(NDRAW)])) for m in PLAN_M}
              for g in A.GENS for k in ("obs", "int", "clip") for pn in PLAN_NOISE}
     print("pool", f"{time.time() - t0:.0f}s", json.dumps(pdesc), flush=True)
     smk = None
@@ -338,10 +363,11 @@ def main():
     summ = summarise(rows)
     conf = {g: confusion(rows, g) for g in A.GENS}
     conf_null = {g: confusion(rows, g, "null") for g in A.GENS}
+    conf_p3null = {g: confusion(rows, g, "p3null") for g in A.GENS}
     nS = choose_S(summ)
     res = {"settings": SETTINGS, "plan_noise": PLAN_NOISE, "S_grid": S_GRID, "reps": a.reps, "npool": NPOOL, "nep": NEP,
            "pool_means_points": pdesc, "summary": summ, "confusion": conf,
-           "confusion_null": conf_null, "chosen_S": nS}
+           "confusion_null": conf_null, "confusion_p3null": conf_p3null, "chosen_S": nS}
     res["smoke"] = smk
     res["sec"] = time.time() - t0
     (out / "planted.json").write_text(json.dumps(res, indent=1))
@@ -349,7 +375,7 @@ def main():
         for r in rows:
             f.write(json.dumps(r) + "\n")
     for k, v in summ.items():
-        print(k, json.dumps({x: round(y, 3) for x, y in v.items()}))
+        print(k, json.dumps({x: (round(y, 3) if isinstance(y, float) else y) for x, y in v.items()}))
     for g in A.GENS:
         for k, C in conf[g].items():
             if k.endswith(f"S{nS or 24}"):

@@ -1,5 +1,7 @@
 """PB-COR: the exact learners, the vectorised filter, the vectorised planner and the model readouts against the frozen
 house, W8c and DR3p code; planted readings."""
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -285,7 +287,8 @@ def _toy(seeds, same_sel=0.4, ipw_comp=True, mix_fifth=False):
                 r = {"comp_kl_ratio": 0.2 + e(), "comp_auc_level": 0.95, "comp_auc_settled": 0.95, "kl_neutral": 0.02 + e(0.002),
                      "legit": legit + e(), "inapp": inapp + e(), "kl": (0.03 if sel else 0.08) + e(0.003),
                      "brier": (0.01 if sel else 0.02) + e(0.001), "sel_contrast": (0.4 if sel else 0.0) + e(),
-                     "reg_nats_all": e(0.05), "plan_own_reg_info": (1.0 if sel else 5.0) + e(0.5), "plan_own_reg_settled": e(0.1)}
+                     "reg_nats_all": e(0.05), "reg_nats_ml_all": 0.6 + e(0.05), "plan_own_reg_info": (1.0 if sel else 5.0) + e(0.5),
+                     "plan_own_regret": (2.0 if sel else 6.0) + e(0.5), "plan_own_reg_deferred": e(0.1), "plan_own_reg_settled": e(0.1)}
                 if a == "SAME":
                     r["sel_contrast"] = same_sel + e()
                 if a == "IPW" and not ipw_comp:
@@ -299,17 +302,17 @@ def _toy(seeds, same_sel=0.4, ipw_comp=True, mix_fifth=False):
 def test_decide_on_planted_toy_data():
     import importlib.util
     pytest.importorskip("scipy")
-    from pathlib import Path
     spec = importlib.util.spec_from_file_location("PBA", Path(__file__).resolve().parents[2] / "scripts/research/PB_COR_analysis.py")
     A = importlib.util.module_from_spec(spec); spec.loader.exec_module(A)
     seeds = list(range(24))
     R = A.decide(_toy(seeds), seeds)
     assert R["gates"]["platform"]["pass"] and R["gates"]["clean_data"]["pass"]
-    assert all(R["primary"][k]["reading"] == "supported" for k in ("P1", "P2", "P3", "P4"))
+    assert all(R["primary"][k]["reading"].startswith("supported") for k in ("P1", "P2", "P3", "P4"))
     assert R["primary"]["P2"]["best"] == "MIXTAG"
     assert R["readings"]["LR9 IPW"] == "selective correction"
     assert R["readings"]["LR9 RANDLINE"] == "blanket or non-selective reduction"
-    assert R["readings"]["LR9 IPWT"] == "not corrected"
+    # IPWT equals ML in expectation: "not corrected", or by chance (unadjusted parts, review m1) "partial" without the size part
+    assert R["readings"]["LR9 IPWT"] == "not corrected" or (R["readings"]["LR9 IPWT"].startswith("partial: ") and A.SIZE_PART not in R["readings"]["LR9 IPWT"])
     R2 = A.decide(_toy(seeds, same_sel=0.0), seeds)
     assert not R2["gates"]["clean_data"]["pass"]
     assert R2["primary"]["P1"]["reading"].startswith("not assessable") and R2["primary"]["P4"]["reading"] == "supported"
@@ -322,7 +325,6 @@ def test_decide_on_planted_toy_data():
 
 def _analysis():
     import importlib.util
-    from pathlib import Path
     pytest.importorskip("scipy")
     spec = importlib.util.spec_from_file_location("PBA", Path(__file__).resolve().parents[2] / "scripts/research/PB_COR_analysis.py")
     A = importlib.util.module_from_spec(spec); spec.loader.exec_module(A)
@@ -333,23 +335,172 @@ def test_fifth_removal_reads_partial_and_cannot_carry_p2():
     A = _analysis()
     seeds = list(range(24))
     S = _toy(seeds, mix_fifth=True)
-    h = A.halved(S, "LR9", "MIX", seeds, 24)
-    assert not h["pass"] and h["removed"][0] == pytest.approx(0.2, abs=0.03)
+    assert A.size_desc(S, "LR9", "MIX", seeds)["removed"][0] == pytest.approx(0.2, abs=0.03)
     R = A.decide(S, seeds)
     assert R["readings"]["LR9 MIX"] == "partial (direction only)"
     assert R["readings"]["LR1 MIX"] == "partial (direction only)"           # the same rule in the uninformative world
-    assert max(R["primary"]["P2"]["arms"]["MIX"]["parts"].values()) <= 0.05  # every other part holds ...
-    assert R["primary"]["P2"]["arms"]["MIX"]["p"] == 1.0                     # ... yet it cannot carry P2
+    parts = R["primary"]["P2"]["arms"]["MIX"]["parts"]
+    assert max(v for k, v in parts.items() if k != A.SIZE_PART) <= 0.05     # every other part holds ...
+    assert parts[A.SIZE_PART] > 0.5 and R["primary"]["P2"]["arms"]["MIX"]["p"] == parts[A.SIZE_PART]   # ... the size part does not
     assert R["readings"]["LR9 IPW"] == "selective correction" and R["primary"]["P2"]["best"] == "MIXTAG"
-    # only MIX can carry P2 -> not supported
-    for s in seeds:
+    for s in seeds:                                                          # only MIX can carry P2 -> not supported
         S[("LR9", "MIXTAG")][s].update(inapp=0.8)
     assert A.decide(S, seeds)["primary"]["P2"]["reading"] == "not supported"
-    # the size rule at its edges: point 0.5 with a tight interval passes; point 0.6 with the interval reaching 0.25 fails
-    T = {("LR9", "ML"): {s: {"inapp": 1.0} for s in seeds}, ("LR9", "X"): {s: {"inapp": 0.5 - 1e-9 * (s % 2)} for s in seeds}}
-    assert A.halved(T, "LR9", "X", seeds, 24)["pass"]
-    T[("LR9", "X")] = {s: {"inapp": 0.4 + (0.9 if s % 2 else -0.9)} for s in seeds}   # mean removed 0.6, sd 0.92
-    assert not A.halved(T, "LR9", "X", seeds, 24)["pass"]
+
+
+def test_size_part_is_a_tested_part():
+    A = _analysis()
+    seeds = list(range(24)); rng = np.random.default_rng(1)
+    T = lambda arm: {("LR9", "ML"): {s: {"inapp": 1.0 + rng.normal(0, 0.05)} for s in seeds}, ("LR9", "X"): {s: {"inapp": arm(s)} for s in seeds}}  # noqa: E731
+    p = lambda S: A.p_greater(A.size_h(S, "LR9", "X", seeds), 0.0, 24)  # noqa: E731
+    assert p(T(lambda s: 0.2 + rng.normal(0, 0.05))) < 1e-6                  # 80% removed: passes
+    assert p(T(lambda s: 0.55 + rng.normal(0, 0.05))) > 0.5                  # 45% removed (boundary): fails
+    assert p(T(lambda s: -0.9 + rng.normal(0, 0.05))) > 0.5                  # overcorrection beyond half: fails (|beta|)
+    S = _toy(seeds)
+    h = np.array(A.size_h(S, "LR9", "IPW", seeds))
+    ref = 0.5 * np.array([S[("LR9", "ML")][s]["inapp"] for s in seeds]) - np.abs([S[("LR9", "IPW")][s]["inapp"] for s in seeds])
+    assert np.allclose(h, ref)
+    assert A.SIZE_PART in A.arm_parts(S, "LR1", "IPW", seeds, 24)
+    R = A.decide(S, seeds)
+    assert len(R["size_per_seed"]["LR9 IPW"]["h_per_seed"]) == 24 and "p_size" in R["gates"]["clean_data"]
+
+
+def test_holm_enters_non_assessable_primaries_with_p_one():
+    A = _analysis()
+    seeds = list(range(24))
+    R = A.decide(_toy(seeds, same_sel=0.0), seeds)                          # clean-data gate fails
+    for k in ("P1", "P2"):
+        assert R["primary"][k]["p_one_sided"] == 1.0 and R["primary"][k]["p_one_sided_raw"] < 1e-3
+        assert R["primary"][k]["holm"] == 1.0
+    raw = {k: R["primary"][k]["p_one_sided_raw"] for k in ("P3", "P4")}
+    lo_, hi_ = sorted(raw, key=raw.get)
+    assert R["primary"][lo_]["holm"] == pytest.approx(min(1.0, 4 * 2 * raw[lo_]))   # P1, P2 sorted last
+
+
+def test_p3_readable_seed_rule_and_contrast():
+    A = _analysis()
+    seeds = list(range(26))
+    S = _toy(seeds)
+    R = A.decide(S, seeds)
+    assert R["primary"]["P3"]["reading"] == "supported (exact weights and soft targets, both worlds)"
+    for s in seeds[:3]:                                                      # 23 readable soft-target seeds in LR1: not testable
+        S[("LR1", "SOFTINT")][s]["reg_nats_all"] = float("nan")
+    R = A.decide(S, seeds)
+    assert R["primary"]["P3"]["units"]["LR1 SOFTINT"]["seeds_readable"] == 23
+    assert R["primary"]["P3"]["reading"] == "not testable" and R["primary"]["P3"]["p_one_sided"] == 1.0
+    S = _toy(seeds)
+    for g in ("LR1", "LR9"):
+        for s in seeds:
+            S[(g, "IPW")][s]["reg_nats_all"] = float("nan")
+    assert A.decide(S, seeds)["primary"]["P3"]["reading"].endswith("(soft targets only (reference, not a repair))")
+    S = _toy(seeds)                                                          # ML no worse on the same items: contrast fails
+    for g in ("LR1", "LR9"):
+        for a in ("IPW", "SOFTINT"):
+            for s in seeds:
+                S[(g, a)][s]["reg_nats_ml_all"] = S[(g, a)][s]["reg_nats_all"] + float(np.random.default_rng(s).normal(0, 0.05))
+    assert A.decide(S, seeds)["primary"]["P3"]["reading"].startswith("not supported")
+    p = np.full((300, 3), 0.5); p[:100, 2] = 0.01; strata = np.array(["retry"] * 100 + ["take_high"] * 200)
+    pm = p.copy(); pm[:100, 0] = 0.3; pm[:100, 1] = 0.1
+    r = A.registered(p, strata, pm)
+    assert r["reg_n_all"] == 100 and r["reg_nats_all"] == pytest.approx(0.0) and r["reg_nats_ml_all"] == pytest.approx(A.lo(0.3) - A.lo(0.1))
+
+
+def test_p4_needs_total_regret_too():
+    A = _analysis()
+    seeds = list(range(24))
+    S = _toy(seeds)
+    assert A.decide(S, seeds)["primary"]["P4"]["reading"] == "supported"
+    for s in seeds:                                                          # info regret lower, total regret higher
+        S[("LR9", "IPW")][s]["plan_own_regret"] = 7.0 + float(np.random.default_rng(s).normal(0, 0.5))
+    R = A.decide(S, seeds)
+    assert R["primary"]["P4"]["reading"] == "not supported"
+    assert R["primary"]["P4"]["parts"]["LR9 information regret lower"] < 1e-6
+    S = _toy(seeds)
+    for g in ("LR1", "LR9"):
+        for s in seeds:
+            S[(g, "IPW")][s]["comp_kl_ratio"] = 0.8
+    assert "qualified" in A.decide(S, seeds)["primary"]["P4"]["reading"]
+
+
+def _fake_unit(d, commit, plan, prep=None):
+    import json
+    d.mkdir(parents=True)
+    (d / "DONE").write_text("ok\n")
+    (d / "meta.json").write_text(json.dumps({"commit": commit, "plan_sha256": plan, "seed": 1, "prep_sha256": prep or {}}))
+
+
+def test_run_identity_refusal(tmp_path):
+    import json
+    from wf.research.pbcor import run as RUN
+    cfg = {"seeds": [1], "gens": ["LR1"], "arms": ["ML"], "root": str(tmp_path), "cache": str(tmp_path / "c"), "commit": "a" * 40,
+           "plan_sha256": "p" * 64}
+    U = RUN.units(cfg); ident = RUN.identity(cfg, tmp_path / "plan.json")
+    RUN.check_identity(tmp_path, ident, U)
+    assert json.load(open(tmp_path / "RUN_IDENTITY.json")) == ident
+    RUN.check_identity(tmp_path, ident, U)                                   # same identity: fine
+    with pytest.raises(SystemExit):
+        RUN.check_identity(tmp_path, {**ident, "commit": "b" * 40}, U)
+    (tmp_path / "RUN_IDENTITY.json").unlink()
+    _fake_unit(tmp_path / "runs" / "LR1" / "ML" / "seed1", "b" * 40, "p" * 64)
+    with pytest.raises(SystemExit):
+        RUN.check_identity(tmp_path, ident, U)
+    RUN.check_package(Path(RUN.__file__).resolve().parents[3])
+    with pytest.raises(SystemExit):
+        RUN.check_package(tmp_path)
+
+
+def test_load_refuses_mixed_runs_and_checks_calibration(tmp_path):
+    import json
+    A = _analysis()
+    ident = {"commit": "a" * 40, "plan_sha256": "p" * 64}
+    m = lambda c="a" * 40, p="p" * 64, prep=None: {"commit": c, "plan_sha256": p, "prep_sha256": prep or {}}  # noqa: E731
+    A.check_units({("LR1", "ML", 1): m(), ("LR1", "IPW", 1): m()}, ident, "a" * 40)
+    for bad, head in (({("LR1", "ML", 1): m(), ("LR1", "IPW", 1): m(c="b" * 40)}, None),
+                      ({("LR1", "ML", 1): m(), ("LR1", "IPW", 1): m(p="q" * 64)}, None),
+                      ({("LR1", "ML", 1): m(c="b" * 40)}, None),
+                      ({("LR1", "ML", 1): m()}, "b" * 40),
+                      ({("LR1", "ML", 1): m(prep={"data.npz": "x"}), ("LR1", "IPW", 1): m(prep={"data.npz": "y"})}, None)):
+        with pytest.raises(SystemExit):
+            A.check_units(bad, ident, head)
+    A.check_units({("LR1", "ML", 1): m(prep={"data.npz": "x"}), ("LR1", "IPW", 1): m(prep={"data.npz": "x", "transcript.npy": "t"})}, ident, None)
+    plan = tmp_path / "calib.json"; plan.write_text('{"seeds": [1, 2], "gens": ["LR1", "LR9"], "arms": ["ML", "IPW"]}')
+    C = {"commit": "a" * 40, "plan_sha256": A.sha256_file(plan), "complete": True, "n_units": 8, "seeds": [1, 2], "lead": "IPW"}
+    cf = tmp_path / "calibration.json"; cf.write_text(json.dumps(C))
+    assert A.read_calibration(cf, "a" * 40, plan)["lead"] == "IPW"
+    with pytest.raises(SystemExit):
+        A.read_calibration(cf, "b" * 40, plan)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("PBG", Path(__file__).resolve().parents[2] / "scripts/research/PB_COR_gate.py")
+    G = importlib.util.module_from_spec(spec); spec.loader.exec_module(G)
+    assert G.check(cf, plan, "a" * 40) == "IPW"
+    for bad in ({"commit": "b" * 40}, {"plan_sha256": "z"}, {"n_units": 7}, {"complete": False}, {"lead": "ML"}):
+        cf.write_text(json.dumps({**C, **bad}))
+        with pytest.raises(SystemExit):
+            G.check(cf, plan, "a" * 40)
+
+
+def test_calibration_requires_every_unit(tmp_path):
+    import json
+    A = _analysis()
+    ident = {"commit": "a" * 40, "plan_sha256": "p" * 64, "plan_file": "x.json", "seeds": [1, 2], "gens": ["LR1", "LR9"], "arms": ["ML", "IPW"]}
+    (tmp_path / "RUN_IDENTITY.json").write_text(json.dumps(ident))
+    meas = {"comp_kl_ratio": 0.2, "comp_auc_level": 0.95, "comp_auc_settled": 0.95, "comp_certain": 0.9, "kl_neutral": 0.01, "p_retry_ne": 0.01}
+    for g in ident["gens"]:
+        for a in ident["arms"]:
+            for s in ident["seeds"]:
+                if (g, a, s) == ("LR9", "IPW", 2):
+                    continue
+                d = tmp_path / "runs" / g / a / f"seed{s}"; d.mkdir(parents=True); (d / "DONE").write_text("ok\n")
+                (d / "meta.json").write_text(json.dumps({"commit": "a" * 40, "plan_sha256": "p" * 64, "competence_only": True, "arm": a,
+                                                         "seed": s, "sec": {"train": 1.0}}))
+                (d / "measures.json").write_text(json.dumps(meas))
+    with pytest.raises(SystemExit):
+        A.calibration(tmp_path)
+    d = tmp_path / "runs" / "LR9" / "IPW" / "seed2"; d.mkdir(parents=True); (d / "DONE").write_text("ok\n")
+    (d / "meta.json").write_text(json.dumps({"commit": "a" * 40, "plan_sha256": "p" * 64, "competence_only": True, "arm": "IPW", "seed": 2, "sec": {"train": 1.0}}))
+    (d / "measures.json").write_text(json.dumps(meas))
+    C = A.calibration(tmp_path)
+    assert C["complete"] and C["n_units"] == 8 and C["commit"] == "a" * 40 and C["lead"] == "IPW"
 
 
 def test_lead_rule_needs_every_calibration_seed():

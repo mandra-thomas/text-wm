@@ -1,14 +1,17 @@
 """One unit of the study: start model, prepared data of a (generator, seed), or a trained arm with its probe and planner
 readings. Units are written to <dir>.tmp and renamed, with DONE inside; finished units are skipped.
 
-    python -m wf.research.pbcor.run --root ROOT --plan PLAN.json --workers 24 --until UNIX_SECONDS
+    cd CHECKOUT && python -m wf.research.pbcor.run --root ROOT --plan PLAN.json --workers 24 --until UNIX_SECONDS --cache DIR
 
-Episodes, weights and exact trees are rebuilt from seeds into a node-local cache (never stored on the shared disk); the
-record keeps their hashes."""
+Run as a module from the checkout root (as a script, `wf` is not importable). The runner refuses to start if the imported
+package is not the checkout whose commit it records, or if ROOT holds a RUN_IDENTITY.json or a finished unit of another
+commit or plan. Episodes, weights and exact trees are rebuilt from seeds into a node-local cache (never stored on the
+shared disk); the record keeps their hashes (arm units: content hashes of the prepared arrays they read)."""
 from __future__ import annotations
 
 import argparse
 import gzip
+import hashlib
 import json
 import os
 import shutil
@@ -71,7 +74,7 @@ def start_unit(cfg, seed):
         comp = M.neutral_only(comp)
     _write_unit(out, {"model.pt": {k: v.half() for k, v in m.state_dict().items()},
                       "meta.json": {"sec": time.time() - t, "data": D.data_hash(d), "log": log, "commit": cfg["commit"],
-                                    "comp": comp}})
+                                    "plan_sha256": cfg.get("plan_sha256"), "comp": comp}})
 
 
 def load_start(cfg, seed):
@@ -137,8 +140,28 @@ def prep_unit(cfg, gen, seed, part):
         lp, info = T.fit_propensity(d, part == "hidden", cfg["prop_steps"], cfg["prop_lr"], seed)
         np.save(c / f"{part}.tmp.npy", lp); (c / f"{part}.tmp.npy").rename(c / f"{part}.npy")
         meta = {"mean_logp": float(lp.mean()), "info": info}
-    meta.update(sec=time.time() - t, commit=cfg["commit"])
+    meta.update(sec=time.time() - t, commit=cfg["commit"], plan_sha256=cfg.get("plan_sha256"))
     _write_unit(rec, {"meta.json": meta})
+
+
+def content_sha256(path: Path) -> str:
+    """SHA-256 of an array file's content (by key, name, dtype, shape and bytes), not of its container bytes."""
+    h = hashlib.sha256()
+    if path.suffix == ".npz":
+        z = np.load(path)
+        arrs = [(k, z[k]) for k in sorted(z.files)]
+    else:
+        arrs = [("", np.load(path))]
+    for k, x in arrs:
+        x = np.ascontiguousarray(x)
+        h.update(f"{k}|{x.dtype.str}|{x.shape}|".encode()); h.update(x.tobytes())
+    return h.hexdigest()
+
+
+def prep_hashes(cfg, gen, seed) -> dict:
+    """Content hashes of the prepared arrays present in the (gen, seed) cache at the time an arm unit runs."""
+    c = cache_dir(cfg, gen, seed)
+    return {n: content_sha256(c / n) for n in ("data.npz", "transcript.npy", "hidden.npy") if (c / n).exists()}
 
 
 def arm_data(cfg, gen, arm, seed):
@@ -224,6 +247,7 @@ def arm_unit(cfg, gen, arm, seed):
     from wf.research.pbcor import data as D, train as T
     out = Path(cfg["root"]) / "runs" / gen / arm / f"seed{seed}"
     t = time.time()
+    prep = prep_hashes(cfg, gen, seed)
     d, kw, rep = arm_data(cfg, gen, arm, seed)
     m = load_start(cfg, seed)
     t1 = time.time()
@@ -246,7 +270,8 @@ def arm_unit(cfg, gen, arm, seed):
         meas, p, rep = M.neutral_only(meas), p[:, 2:], (None if rep is None else {k: rep[k] for k in ("ess_share", "max")})
     files.update({"measures.json": meas, "probes.npz": {"p": p.astype(np.float32)},
                   "meta.json": {"gen": gen, "arm": arm, "seed": seed, "data": D.data_hash(d), "weights": rep, "log": log,
-                                "commit": cfg["commit"], "host": os.uname().nodename, "job": os.environ.get("SLURM_JOB_ID"),
+                                "commit": cfg["commit"], "plan_sha256": cfg.get("plan_sha256"), "prep_sha256": prep,
+                                "host": os.uname().nodename, "job": os.environ.get("SLURM_JOB_ID"),
                                 "competence_only": bool(cfg.get("competence_only")),
                                 "sec": {"data": t1 - t, "train": t2 - t1, "read": t3 - t2, "plan": t4 - t3}}})
     if arm in KEEP_MODEL and not cfg.get("no_models"):
@@ -290,19 +315,53 @@ def disk_mb(root) -> float:
     return sum(f.stat().st_size for f in Path(root).rglob("*") if f.is_file()) / 1e6
 
 
+def check_package(checkout: Path) -> None:
+    """The imported package must be the checkout whose commit is recorded (B1: no PYTHONPATH or .pth to another tree)."""
+    import wf.research.pbcor.data as Dm
+    where = Path(Dm.__file__).resolve()
+    if checkout.resolve() not in where.parents:
+        raise SystemExit(f"imported {where} is not under the checkout {checkout.resolve()}: refusing to start")
+
+
+def identity(cfg, plan_path: Path) -> dict:
+    return {"commit": cfg["commit"], "plan_sha256": cfg["plan_sha256"], "plan_file": plan_path.name,
+            "probes_sha": cfg.get("probes_sha"), "seeds": cfg["seeds"], "gens": cfg["gens"], "arms": cfg["arms"]}
+
+
+def check_identity(root: Path, ident: dict, U) -> None:
+    """Write RUN_IDENTITY.json on first start; refuse if it exists and differs, or if any finished unit carries another
+    commit or plan hash."""
+    p = root / "RUN_IDENTITY.json"
+    if p.exists():
+        old = json.load(open(p))
+        if old != ident:
+            raise SystemExit(f"{p} differs from this run ({[k for k in ident if old.get(k) != ident[k]]}): use a clean run folder")
+    for _, _, _, o, _, _ in U:
+        if (o / "DONE").exists():
+            m = json.load(open(o / "meta.json"))
+            if m.get("commit") != ident["commit"] or m.get("plan_sha256") != ident["plan_sha256"]:
+                raise SystemExit(f"{o} was written by another commit or plan: use a clean run folder")
+    if not p.exists():
+        p.write_text(json.dumps(ident, indent=1))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True); ap.add_argument("--plan", required=True)
     ap.add_argument("--workers", type=int, default=24); ap.add_argument("--until", type=float, required=True)
     ap.add_argument("--cache", required=True); ap.add_argument("--max-mb", type=float, default=900.0)
     a = ap.parse_args(argv)
-    cfg = json.load(open(a.plan))
-    commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=Path(__file__).parent).stdout.strip()
+    checkout = Path(__file__).resolve().parents[3]
+    check_package(checkout)
+    plan_bytes = Path(a.plan).read_bytes()
+    cfg = json.loads(plan_bytes)
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=checkout).stdout.strip()
     if len(commit) != 40:
         raise SystemExit("could not read the commit")
-    cfg.update(root=a.root, cache=a.cache, commit=commit)
+    cfg.update(root=a.root, cache=a.cache, commit=commit, plan_sha256=hashlib.sha256(plan_bytes).hexdigest())
     Path(a.root).mkdir(parents=True, exist_ok=True)
     U = units(cfg)
+    check_identity(Path(a.root), identity(cfg, Path(a.plan)), U)
     done_arm = {n for n, _, _, o, _, _ in U if (o / "DONE").exists()}
     needed = set()
     for n, _, _, o, need, _ in U:
@@ -317,12 +376,15 @@ def main(argv=None):
     failed: set = set()
     running: dict = {}
     stop = None
+    last_disk = 0.0
     with ProcessPoolExecutor(a.workers) as ex:
         while todo or running:
             if stop is None and time.time() > a.until:
                 stop = "time"
-            if stop is None and len(done) % 25 == 0 and disk_mb(a.root) > a.max_mb:
-                stop = "disk"
+            if stop is None and time.time() - last_disk >= 60:          # every 60 s, whatever the number of units done
+                last_disk = time.time()
+                if disk_mb(a.root) > a.max_mb:
+                    stop = "disk"
             if stop:
                 todo = []
             for x in list(todo):

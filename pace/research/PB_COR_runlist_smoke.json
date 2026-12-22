@@ -1,0 +1,32 @@
+{
+ "eps": 0.5,
+ "n_start": 2000,
+ "start_steps": 20,
+ "start_lr": 0.0003,
+ "prop_steps": 20,
+ "prop_lr": 0.001,
+ "gens": [
+  "LR1",
+  "LR9"
+ ],
+ "arms": [
+  "ML",
+  "IPW"
+ ],
+ "episode_seed": 60000,
+ "n_episodes": 4,
+ "refs": "/storage/ice1/2/1/gmat3/research/PB_COR/design2",
+ "probes_sha": {
+  "LR1": "d9d74a2ef5b20a3f0e59a899c50bfa9ce3d735c933d754629f06f00b5874a395",
+  "LR9": "344c8125479b73685147da3a4f905ddbded0e5bec321bc12eb738d8278d3a50a"
+ },
+ "n_train": 2000,
+ "steps": 20,
+ "lr": 0.0003,
+ "seeds": [
+  2991,
+  2992
+ ],
+ "competence_only": true,
+ "no_models": true
+}
