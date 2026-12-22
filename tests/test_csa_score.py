@@ -1,0 +1,129 @@
+"""CSA part 2: scorer, gates and mock (CPU only)."""
+from __future__ import annotations
+
+import json
+import math
+
+import pytest
+
+from wf.research.csa import gate as GT
+from wf.research.csa import gen as G
+from wf.research.csa import mock as M
+from wf.research.csa import params as PR
+from wf.research.csa import score as SC
+
+
+@pytest.fixture()
+def params(tmp_path, monkeypatch):
+    monkeypatch.setenv(PR.TEST_ENV, "1")
+    p = tmp_path / "CSA_parameters.md"
+    p.write_text("FIXTURE\n- `CARD_80GB`: `H100`\n- `QUEUE_ORDER`: `gemma4-31b-it, qwen3-8b, qwen3.5-9b`\n")
+    return PR.load(p)
+
+
+def _dev_scores(truth=None):
+    be = M.MockBackend(truth)
+    be.token_gate([])
+    stamp = {"model": "qwen3-8b", "run_id": "r", "device": be.device}
+    recs, g3 = [], []
+    for f in G.families("dev"):
+        u = SC.score_family(be, f.fid, stamp, True)
+        recs += u["records"]
+        g3 += u["g3"]
+    return recs, g3
+
+
+def test_g3_selection_count_and_gt_records():
+    assert sum(len(SC.g3_selection(G.family_records(f.fid))) for f in G.families("dev")) == 2816
+    assert all(len(SC.g3_selection(G.family_records(f.fid))) == 44 for f in G.families("dev")[:3])
+
+
+def test_gates_by_value_and_blind_to_goal_keys():
+    recs, g3 = _dev_scores()
+    gt = {"ok": True}
+    g = GT.compute(recs, g3, gt)
+    assert g["G0"] and g["G1"] and g["G2"] and g["G3"] and g["GC"] and g["readout_ok"]
+    # noiseless planted slope 0.5 on exact log-odds: R+_dev = 0.5 * 2 ln 9 exactly
+    r0, g30 = _dev_scores(M.Truth(noise_sd=0.0))
+    g0 = GT.compute(r0, g30, gt)
+    assert g0["GC_detail"]["est"] == pytest.approx(0.5 * 2 * math.log(9), abs=1e-9)
+    assert g0["margin_nats"] == pytest.approx(0.2 * math.log(9), abs=1e-9)
+    # the gates read only READ_FIELDS: removing every other field changes nothing
+    slim = [{k: r[k] for k in GT.READ_FIELDS if k in r} for r in recs]
+    assert GT.compute(slim, g3, gt)["GC_detail"] == g["GC_detail"]
+    # a goal-bearing record stops the computation
+    conf = SC.score_family(M.MockBackend(), "conf-000", {"model": "m", "run_id": "r", "device": "d"}, False)
+    gn = [r for r in conf["records"] if r["arm"] == "GN"][:1]
+    with pytest.raises(SystemExit):
+        GT.compute(recs + gn, g3, gt)
+    # planted failures
+    bad = GT.compute(recs, [dict(x, valid=False) for x in g3], gt)
+    assert not bad["G3"] and not bad["readout_ok"]
+    assert not GT.compute([dict(r, mass=0.3) for r in recs], g3, gt)["G0"]
+    flat, _ = _dev_scores(M.Truth(slope=0.0))
+    assert not GT.compute(flat, g3, gt)["GC"]
+
+
+def test_check_pair_rejects_bad_values():
+    with pytest.raises(SystemExit):
+        SC.check_pair("x", math.nan, -1.0)
+    with pytest.raises(SystemExit):
+        SC.check_pair("x", 0.01, -1.0)
+    with pytest.raises(SystemExit):
+        SC.check_pair("x", math.log(0.7), math.log(0.6))
+    assert SC.check_pair("x", -0.1, -3.0) == (-0.1, -3.0)
+
+
+def test_exit_code_pinned():
+    assert SC.EXIT_STOPPED == 3
+
+
+def test_mock_end_to_end_with_stop_kill_and_resume(tmp_path, params):
+    out = tmp_path / "scores" / "qwen3-8b"
+    SC.reset_stop()
+    assert SC.run(M.MockBackend(), "qwen3-8b", out, params, "smoke", {"revision": "x"}) == 0
+    sm = json.loads((out / "smoke" / "smoke.json").read_text())
+    assert sm["counts"] == {"code": 100864, "nl": 2816, "g3": 2816}
+    # main: a clean stop -> exit 3, files consistent
+    be = M.MockBackend(stop_after=400)
+    assert SC.run(be, "qwen3-8b", out, params, "main", {"revision": "x"}) == SC.EXIT_STOPPED
+    SC.reset_stop()
+    n1 = len(list((out / "dev" / "fam").glob("*.json")))
+    assert 1 <= n1 < 64 and not (out / "gates.json").exists()
+    # a kill mid-family leaves no partial family file
+    with pytest.raises(KeyboardInterrupt):
+        SC.run(M.MockBackend(fail_after=500), "qwen3-8b", out, params, "main", {"revision": "x"})
+    assert not list((out / "dev" / "fam").glob("*.tmp"))
+    # another device is refused on resume
+    with pytest.raises(SystemExit):
+        SC.run(M.MockBackend(device="OTHER"), "qwen3-8b", out, params, "main", {"revision": "x"})
+    be = M.MockBackend()
+    assert SC.run(be, "qwen3-8b", out, params, "main", {"revision": "x"}) == 0
+    # gates before any goal-bearing prompt: the first GN call comes after every dev arm
+    first_gn = be.seen_arms.index("GN")
+    assert set(be.seen_arms[:first_gn]) <= set(G.DEV_ARMS) and set(be.seen_arms[:first_gn]) & set(G.DEV_ARMS)
+    gates = json.loads((out / "gates.json").read_text())
+    assert gates["readout_ok"] and gates["GC"]
+    conf = SC.read_jsonl(out / "conf" / "scores.jsonl")
+    assert len(conf) == 88064 + 2304
+    r = conf[0]
+    assert "system" not in r and r["l"] == pytest.approx(r["lp_succ"] - r["lp_fail"])
+    assert r["mass"] == pytest.approx(math.exp(r["lp_succ"]) + math.exp(r["lp_fail"]))
+    assert len({x["run_id"] for x in conf}) == 1
+    # a changed prompt is refused on resume
+    p = out / "conf" / "fam" / "conf-005.json"
+    u = json.loads(p.read_text())
+    u["unit_hash"] = "0" * 64
+    p.write_text(json.dumps(u))
+    (out / "conf" / "DONE.json").unlink()
+    with pytest.raises(SystemExit, match="different prompts"):
+        SC.run(M.MockBackend(), "qwen3-8b", out, params, "main", {"revision": "x"})
+
+
+def test_tokenization_failure_refuses_and_marks(tmp_path, params):
+    out = tmp_path / "scores" / "qwen3-8b"
+    with pytest.raises(SC.Refused):
+        SC.run(M.MockBackend(token_gate_ok=False), "qwen3-8b", out, params, "smoke", {"revision": "x"})
+    assert PR.is_refused(PR.status_record(tmp_path / "scores", "qwen3-8b")["status"])
+    with pytest.raises(SystemExit, match="refused"):
+        SC.run(M.MockBackend(), "qwen3-8b", out, params, "smoke", {"revision": "x"})

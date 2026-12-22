@@ -456,6 +456,13 @@ each), yes/no 4,608, probability 576 generations, no-block 4,608 (Qwen models on
 prompts and about 2,800 greedy generations. The demotions change no arm: NN is still needed for GC and the
 secondaries, R1 for C8 and the splits.
 
+**Pre-freeze scope decision and clarification (22 Dec, before any score).** The yes/no subset (4,608 prompts) and the
+explicit-probability subset (576 generations) listed above are dropped: their prompt wording was never specified or
+reviewed, so they cannot be run as designed. G3, clarified from the text of sections 7 and 9 (the draft's one greedy
+generation per dev cell, carried to 64 families): one greedy generation per cell of the dev arms NN, ST and DT, at
+order 0 and code mapping 0 (44 per family, 2,816 in all, the "about 2,800" above); a generation is valid if its first
+token, stripped of whitespace, is one of the family's two codes.
+
 CSA's prompts are short (about 250 to 300 tokens).
 
 **Runbook (n5).** Dev and confirmatory run in one job per model: score dev, compute the gates, write the gates file
