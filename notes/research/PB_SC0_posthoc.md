@@ -125,6 +125,117 @@ the two cells, per arm and seed, and averaging the two orders (a two-factor Shap
 The script recomputes SC's per-cell P minus PR retry contrast in probability (all 242 retries) from the logits and
 compares it with SC's `per_run.json`; it stops if any unit differs by more than $10^{-6}$.
 
-## 2. Results
+## 2. Results (computed after section 1 was committed in 040bbe6)
 
-(Written after computing; see below.)
+Outputs: `PB_SC0_analysis/` (`metrics.json`, `report.md`, `SHA256SUMS`, which also covers the script). The loading check
+passed (largest difference from SC's retry contrast $9\times10^{-16}$). 41 cells are in the primary set; three cells failed
+competence (N2500 and N5000 with 0 of 8 competent privileged runs, T32000 with 1 of 8) and are reported separately in
+2.6. No incompetent privileged run sits inside a primary cell. Only 14 cells have a competent replayed arm as well. The
+run took 65 minutes on the laptop, mostly spent reading the archive.
+
+### 2.1 Readings by the rules of section 1.5
+
+| Rule | Reading |
+|---|---|
+| Tracks, across conditions | tracks; ratio 1 excluded (slope 1.13) |
+| Tracks, within conditions | tracks; consistent with ratio 1 (slope 0.98) |
+| Registration adds, across | registration adds (coefficient below 0) |
+| Registration adds, within | no added contribution detected |
+| Goal-free drop at hist5, M1 | not explained (falls more than carry-over predicts) |
+| Goal-free drop, mean of hist and rand cells, M1 | not determined |
+| Goal-free drop at hist5, M2 | not determined (residual 0.66, just under the 0.665 quarter-of-drop bound) |
+| Goal-free drop, mean of hist and rand cells, M2 | explained (but see 2.3: opposite-signed residuals cancel) |
+| **Overall** | **separate movement favoured, by registration** (qualified below) |
+
+### 2.2 Outside the goal-free cells, the settled shift equals the twins' open excess in log-odds
+
+Here the outcome is the privileged retry shift in log-odds (the line naming the object against the line naming the other
+object, privileged minus replayed). The predictor is the same contrast on the retries' open box-blind twins. Fitted
+across the 34 primary cells that contain no goal-free or random episodes, the slope is 0.98 (0.96 to 1.01) and the
+intercept $-0.04$, so the ratio is 1, which is the box-blind identity of Proposition 2. The per-cell ratios are 0.92 to
+1.05 along the episode, step, capacity and privileged-share rows. Privileged share changes the open excess thirtyfold
+(0.13 to 2.12 nats) and the ratio stays near 1 (slope 1.00, 0.94 to 1.06). Inside cells the slope is 0.98 (0.88 to
+1.11), and registration adds nothing there (+0.14, $-0.12$ to +0.46). On this part of the design the carry-over reading
+fits: the retry inherits its twins' line contrast in log-odds, whatever resource changed it.
+
+The registration measure in these cells is small. In the reference cell the privileged model puts retries only 0.06 nats
+below their twins under the neutral line, so it barely resolves which box failed. The measure is larger only at small
+data (0.4 to 1.4 nats at 10,000 episodes or fewer), and there the ratio dips to 0.80 to 0.92.
+
+**D1 (more episodes).** From 10,000 to 320,000 episodes the twins' open excess barely moves (2.48 to 2.71 nats; the cell
+intervals overlap), the ratio goes from 0.92 to 1.01, and registration falls from 0.47 to 0.01. In probability, the
+additive split puts $-0.139$ of the predicted $-0.182$ change in the retries' own neutral level and only $-0.043$
+($-0.086$ to +0.007) in the twins' line offsets. So the D1 rise of +0.150 is mostly the model losing its (already weak)
+registration as data grow, which removes the saturation that had damped the carried contrast. It is not a growing open
+association. That corrects the plan's H-carry account of D1 ("tracks the open learned fraction, which explains the rise
+with episodes"). The log-odds carry-over itself is unchanged.
+
+### 2.3 Goal-free episodes: about half carry-over, the rest a non-additive suppression that goes with registration
+
+**The premise needs a correction first.** The open effect "stays" (0.78 against 0.81) only at history length 0. On the
+retries' twins (histories of 1 to 5 steps) the open excess falls from 2.37 to 0.84 nats at hist5, and from 0.457 to
+0.224 in probability. So part of the goal-free drop is carry-over from a smaller open association.
+
+How much? The fit on cells without goal-free or random episodes predicts a drop of 1.50 nats from ref to hist5. The
+observed drop is 2.66, so the explained share is 0.56 (0.49 to 0.62), and 0.57 in probability. The rest is not
+carry-over: at hist5 the retry contrast is *negative* in log-odds ($-0.35$, $-0.69$ to $-0.06$) while the twins keep
++0.84. Every hist cell shows this (ratios $-0.20$ to $-0.52$). The line's pull does not just get smaller on retries; it is
+removed or reversed, so it is not an additive offset. In the same cells registration rises sharply, to 1.4, 2.0, 2.8 and
+3.8 nats for 5, 10, 25 and 50% goal-free episodes, against 0.06 in the reference.
+
+The additive probability split for ref to hist5 is 0.172 via the twins' line offsets and 0.190 via the retries' own
+neutral level, of a predicted 0.362 and an observed 0.415. For hist25 it is 0.198 and 0.227. In probability, then, the
+goal-free effect divides about evenly between "the open excess fell" and "the retry is registered as settled". The
+log-odds reversal accounts for the remaining 0.05 that the additive model misses.
+
+The M2 fit (registration added) does not describe this well. Registration in the training cells spans only 0 to 1.4
+nats, and the held-out hist cells reach 3.8, so the linear term extrapolates. Its residuals run from $-0.66$ (hist5) to
++1.09 (hist50). The mean over the hist and rand cells is "explained" only because those opposite-signed residuals cancel,
+and that reading should not be used. The across-conditions coefficient on registration is driven by the goal-free cells:
+it is $-0.24$ ($-0.29$ to $-0.19$) on all primary cells and $-0.14$ on the 14 both-competent cells, but within cells it is
++0.14 ($-0.12$ to +0.46).
+
+**Random episodes behave differently.** At 25% random episodes, registration stays low (0.31) and the additive split
+puts 0.337 of the predicted 0.358 drop on the twins' line offsets: the open excess on the twins falls to 0.55 nats. That
+is mostly carry-over from a weaker open association. A smaller log-odds residual remains ($-0.28$, ratio 0.40). The two
+kinds of added data therefore remove the settled shift by different routes. Random episodes mostly dilute the open
+association. Goal-free episodes of the stage-1 kind (many retries) also teach the failure, and on retries that removes the
+line's pull altogether.
+
+### 2.4 What the data favour
+
+The data favour neither pure account. In log-odds, carry-over holds with a ratio of 1 across every resource that only
+changes estimation or composition (episodes, steps, network, privileged share, the player's exploration rate apart; P5's
+ratio is 0.66). D1's rise is consistent with it, but in probability it comes through lost registration, not a larger open
+excess. The goal-free effect is about half carry-over (the open excess on the twins does fall). The other half is a
+departure from additivity that coincides with strong registration and with retry-rich training data. Since random
+episodes, which have few retries, act mostly through the open excess, the departure points towards H-support or H-path
+(exposure to settled cases, or a history pathway) rather than to a learner-wide shrinkage. This analysis cannot separate
+those two, because exposure was not counted.
+
+The coded overall reading ("separate movement favoured, by registration") applies to the goal-free part only. Even
+there, registration as a single linear term does not reproduce the pattern.
+
+### 2.5 Sensitivity
+
+Clipping the probabilities at $10^{-4}$ changes nothing beyond the third decimal. Using all open probes of lengths 1 to 5
+as the predictor instead of the twins gives a looser relation (slope 1.78 across, 0.51 within). That is expected,
+because those probes are not the retries' box-blind classes. The both-competent subset gives a slope of 1.11 across and
+0.97 within.
+
+### 2.6 Failed-competence cells (not in any fit)
+
+N2500, N5000 and T32000 have log-odds ratios of 0.82, 0.94 and 0.82, registration of 1.7, 1.2 and 0.1 nats, and
+residuals from the primary across fit of $-0.77$, $-0.25$ and $-1.46$. T32000 has very large contrasts (twin excess 6.1
+nats), consistent with overfitting at 32,000 steps on 20,000 episodes.
+
+### 2.7 Limits
+
+- Post hoc throughout. The twins are matches found among the stored probes (192 of 242 retries, 180 distinct open
+  probes, 1 to 11 twins each), not constructed counterparts.
+- The intervals come from eight seed clusters and are approximate, probably too narrow. Most cells lack a competent
+  replayed arm (only 14 cells have one).
+- Registration is a neutral-line, mean-over-items measure. The W6c per-item rule (named-line gap kept) was not applied.
+- Exposure to settled cases in training was not counted, so H-support is not tested.
+- The log-odds of very small probabilities in the hist cells are model logits far below $-5$. Their contrast is
+  well-defined, but in probability it is tiny.
