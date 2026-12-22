@@ -188,8 +188,9 @@ descriptive; it changes nothing in E3A's primary or secondary rules.
 > with this study's S5 and P5 of the same seed and world.
 >
 > (E1) **R on `onpol_P`, all lengths only.** Predictions: H-SP 0.555 (LR1 0.684, LR9 0.427); H-scaled, exact 1.363,
-> empirical (TLD M10's observed R on this set, PB-E3-OP0 section 6) 0.595; H-linear 0.10. Seed-paired $D_s$: H-SP 0.808,
-> rivals 0. Reported as mean, 95% t interval, per world. Computed only if every world's seed-mean denominator
+> empirical (TLD M10's observed R on this set, PB-E3-OP0 section 6) 0.595; H-linear 0.10. Seed-paired $D_s$: H-SP 0.808 with TLD's
+> exact R; about 0.04 with TLD's measured R on this set (0.595, section 6.1), against 0 for the empirical H-scaled
+> (corrected after review, M2). Reported as mean, 95% t interval, per world. Computed only if every world's seed-mean denominator
 > ($E^{P5} - E^{S5}$) is positive with a 95% interval excluding 0; otherwise "not computed (denominator)". No
 > support reading is attached, because H-SP (0.555) and the empirical H-scaled (0.595) are 0.04 apart.
 >
@@ -205,6 +206,14 @@ descriptive; it changes nothing in E3A's primary or secondary rules.
 > third player); its nats are reported under E2 only.
 
 ## 5. Limits
+
+**After review (2026-12-22, M2, m7, m8).** With TLD's measured R on `onpol_P` (0.595, section 6.1) in place of its
+exact value, the realized D for that set is about 0.04, below the criterion's 0.10; recommendation (i) therefore rests
+on TLD's exact value only, and the rule's mechanical outcome stays as reported. In section 2, "every set and stratum"
+means every stratum with history: at length 0 the step and episode mixtures are equal by construction. The bootstrap
+for B2-mix resamples the union of `onpol_P` and `onpol_S` without stratifying by component, so its ranges are
+approximate (descriptive only; not rerun). E3A's design copied the 0.808 line and the phrase "only for `onpol_P`"
+(also true of `onpol_PR` overall, which is outside the rule's stored sets); both are for E3A's implementer to correct.
 
 The new sets are samples of 2000 uncertain histories per world, B2's of about 178; exact values on them are exact for
 those histories only (bootstrap in `predictions_op0.json`). The R-based rule and criterion of section 0 were not
@@ -286,10 +295,12 @@ table; nats, 12-seed means; exact in brackets, episode then step):
 | B2-mix | 0.56 (0.53, 1.61) | 0.54 (0.54, 1.50) | 0.23 (−2.07) | 0.62 (−1.34) |
 
 On all four on-policy sets, TLD's M10 excess over the same-information run equals the exact episode-mixture excess
-within 0.05 nats in both worlds (lengths 1 to 5 likewise: for example `onpol_P` 0.30 and 0.42 against 0.30 and 0.50),
-and is about half the step mixture's. On RAND it is about 0.83 of the exact value. B2's privileged run, by contrast,
+within 0.05 nats in both worlds as point estimates (95% intervals within 0.07 of the exact value; one, `onpol_S` LR1,
+0.458 to 0.523, just excludes the exact 0.457). On lengths 1 to 5 the agreement is within 0.08 (for example `onpol_P`
+0.30 and 0.42 against 0.30 and 0.50; the LR9 interval, 0.355 to 0.477, excludes the exact value). It is between a third
+and 0.7 of the step mixture's (corrected after review, m1 to m3). On RAND it is about 0.83 of the exact value. B2's privileged run, by contrast,
 shows a *larger* excess than an exact privileged learner on its own and on other on-policy histories (1.74 against 0.57
-on `onpol_P`, LR1), and a positive one where the exact value is strongly negative. So TLD's on-policy R falls below
+on `onpol_P`, LR1), and one that is positive or indistinguishable from zero where the exact value is strongly negative (m12). So TLD's on-policy R falls below
 the source-posterior prediction because the denominator run departs from the exact learner, not because M10 departs
 from it. This is post hoc and in sample; it describes levels on fixed stored sets of about 178 histories per world,
 and does not change TLD's frozen reading. A coarse learner of the privileged data is one candidate for the P run's
