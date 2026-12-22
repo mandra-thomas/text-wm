@@ -269,7 +269,8 @@ $\max(3, 0.8 n)$ of the $n$ complete seeds do. The same applies to the unregiste
 **Competence.** The rule is the one the program's code already used before this wave, not a new number: the KL
 criterion of B's and W6's gates (KL divergence of the model's open-take probabilities to the exact value at most half that
 of the best constant) together with the registration criterion of PB-STQ's gate (`scripts/research/PBSTQ_analysis.py`:
-failed retries and carried takes lowered by at least 2 nats). Locked boxes are not gated, as in PB-STQ. Read on the
+failed retries lowered by at least 2 nats). Revised after the review (M1): carried and locked registration are reported,
+not gated, because the registration depth of the carried kind is not neutral between the hypotheses (section 8.6). Read on the
 neutral line at the end checkpoint; the open takes are the 420 twins and the 300 open probes; the exact value is the
 uncoupled interventional probability. Basis: the exact learner reaches KL 0 and the full registration depth on every
 item, so any threshold below the constant's KL is reachable in principle; half the constant's KL is the program's
@@ -481,6 +482,57 @@ that runs pass.
 > running the verified copy-off that the storage rule requires. Nothing outside `PB_ST/` was touched. The job log is kept
 > (`logs/calib_7760048.out`), the readout above was printed before the deletion, and the runs can be regenerated from
 > commit e7c84d6 (seeds 9001 and 9002). They are not used by any later stage.
+
+### 9.1 Calibration 3: the stage-2 recipe, chosen by a rule written before running
+
+Calibration 2 left the stage-2 reference recipe (20,000 episodes, 2,000 steps, 12.8 passes) at the competence threshold
+(KL 0.078 and 0.099 against 0.084), with KL low at the 500- and 1,000-step checkpoints (0.024 to 0.041) and rising only in
+the second half of training: overfitting. The review (B1) asked for a rule-based change. This section was committed
+before calibration 3 was submitted; nothing of calibration 3 had been seen when it was written.
+
+**Ladder**, in order of preference (most training first):
+
+| Rung | Stage-2 episodes | Steps | Passes over the data |
+|---|---|---|---|
+| R1 | 80,000 | 2,000 | 3.2 |
+| R2 | 40,000 | 2,000 | 6.4 (as stage 1) |
+| R3 | 20,000 | 1,000 | 6.4, half the training |
+
+More episodes keep the number of steps (on which registration and the learned task effect depend) while cutting the
+passes; R3 is the fallback with fewer steps. Everything else is the main design's: reference size, rate 3e-4, batch 128,
+symbolic rendering, full support, hard labels, from the seed's stage-1 model (80,000 tester trajectories, 4,000 steps,
+unchanged). The scratch cell (H4) keeps 8,000 steps and uses the chosen rung's episode count.
+
+**Runs.** Seeds 9001 to 9008 (not main-study seeds). Per seed: the stage-1 model, and per rung two stage-2 runs from it,
+the uncoupled player (rho 0, world LR1) and the replay (the coupled player's episodes with the task line redrawn). 8 + 48
+= 56 runs, run list `notes/research/PB_ST_runlist_calib3.jsonl` (`python3 scripts/research/PBST_calib3.py list ...`).
+Every run is saved on the neutral line only (`neutral_only`): the goal lines are not written, so no task effect and no
+contrast between arms can be computed from calibration 3. No coupled model is trained or scored.
+
+**Rule.** A seed passes a rung if its stage-1 model and its uncoupled run both meet the competence rule of section 7
+(KL of the open takes to the exact value at most half the best constant's, and failed retries lowered by at least 2 nats;
+neutral line, end checkpoint). The replay's competence is reported, not gated (its exact neutral value is not the
+uncoupled interventional one). The main study uses **the first rung with at least 7 of the 8 seeds passing**. If no rung
+reaches 7 of 8, **PB-ST stops at calibration** and that is reported; the ladder is not extended. The rule is applied only
+to a complete calibration (all 56 runs DONE); runs that fail are retried only by one continuation job at the same tag,
+and a seed whose runs are still missing after it counts as not passing.
+
+**What is read.** Competence fields only: KL and the constant's KL, retry registration, and, reported but not gated,
+locked and carried registration, for the stage-1 model and for the uncoupled and replay arms, plus run seconds and data
+seconds (for the main job's time limit). No between-arm quantity is computed; in particular no null-noise spread from
+replay minus uncoupled (that is a task-line contrast between arms and is not computed before the freeze).
+
+**Output.** `/storage/ice1/2/1/gmat3/research/PB_ST/calib3/readout.json` (competence of every run) and
+`.../calib3/calib3.json` (the decision: rung, episodes, steps, or stop; passing seeds per rung; commit). The main run list
+is generated from `calib3.json` at the freeze (section 10).
+
+**Job.** `pace/research/PBST_calib3.sbatch`: `ice-cpu`, 24 cores, 72 GB, `--time=01:10:00`, no `--deadline`, log
+`/storage/ice1/2/1/gmat3/research/PB_ST/logs/PB-ST-calib3-<jobid>.out`. The job refuses to run unless HEAD is at the tag
+`research-PB-ST-calib3-2026-12-22` and the checkout is clean. Time: data generation at the review's slow cluster rates
+(5.5 s per 1,000 episodes for the coupled and replay players, 3.1 s for the others) for 140,000 episodes per player is
+about 2,400 s per seed, about 850 to 900 s for 8 seeds on 24 workers; the stage-1 models about 300 to 370 s; the 48
+stage-2 runs about 300 to 400 s; the readout about a minute: about 29 minutes, times 1.3 is 38 minutes, plus the 15-minute
+stop margin (`--margin 900`) and 15 minutes.
 
 ## 10. Run list, compute, storage and stop rule
 

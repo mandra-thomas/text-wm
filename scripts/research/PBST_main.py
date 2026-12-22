@@ -23,9 +23,9 @@ BASE = dict(rend="sym", bs=128, size="ref", lr=3e-4, neutral_only=False)
 ARM = {1: (1, "LR1"), 0: (0, "LR1"), AN.LEG: (0, "PBL"), AN.REP: (1, "REP")}     # arm -> (player rho, world)
 PHASE1 = [("hard", "none", (1, 0)), ("hard", "full", (1, 0, AN.LEG, AN.REP)), ("hard", "obj0", (1, 0)),
           ("margin", "full", (1, 0))]
-# competence (design, section 7): the rule of the program's earlier gates (B and W6: KL to the exact value at most half
-# that of the best constant; PB-STQ's gate: failed retries and carried takes lowered by at least 2 nats), neutral line,
-# end checkpoint, exact value = the uncoupled interventional probability
+# competence (design, section 7): KL to the exact value at most half that of the best constant (B's and W6's gates) and
+# failed retries lowered by at least 2 nats; carried and locked registration are reported, not gated (review M1).
+# Neutral line, end checkpoint, exact value = the uncoupled interventional probability
 KL_FRAC, REG_NATS, SEED_SHARE = 0.5, 2.0, 0.8
 
 
@@ -56,7 +56,7 @@ def competence(L, I: AN.Items) -> dict:
     ix = np.concatenate([I.t, I.open]); q = I.ref["0"][ix, 2]; p = np.clip(LW.expit(L[ix]), 1e-6, 1 - 1e-6)
     kl = lambda a: float(np.mean(q * np.log(q / a) + (1 - q) * np.log((1 - q) / (1 - a))))            # noqa: E731
     r = {**reg, "kl": kl(p), "kl_constant": kl(np.full_like(q, q.mean()))}
-    r["pass"] = bool(r["retry"] >= REG_NATS and r["carried"] >= REG_NATS and r["kl"] <= KL_FRAC * r["kl_constant"])
+    r["pass"] = bool(r["retry"] >= REG_NATS and r["kl"] <= KL_FRAC * r["kl_constant"])
     return r
 
 
