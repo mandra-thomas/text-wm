@@ -34,4 +34,10 @@ The scoring code is the checkout at `43efc25`. Between `43efc25` and this record
 
 ## Run record (filled in after the run)
 
-Pending.
+- Job 7872408 (`B1-resume`), 22 Dec 2026, one NVIDIA A40 (node atl1-1-01-005-11-0, partition coc-gpu), torch 2.14.1+cu126 / transformers 5.23.0, checkout `43efc25`; elapsed 7 min 15 s (0.12 GPU-h); exit 0; `COMPLETE` written. G0 ok in all 8 scoring processes.
+- Bridge: 400 of 400 queries (first 5 states of each shard) reproduce the stored 17 Dec values exactly (max and median absolute difference 0.0 nat; exact share 1.0). Pass.
+- Resume: shards 0-3 scored 16, 23, 28 and 22 states (already done 238, 240, 227, 237). Coverage: 20,620 of 20,620 confirmatory and 8,020 of 8,020 qualification keys, no duplicates or bad rows. Each 17 Dec file is a byte prefix of its copy (copy made from the verified prefixes).
+- Analysis: frozen `analyze_dspa` at `43efc25`, outputs in `outcome_fmt_b1/` (metrics.json, report.md, SHA256SUMS; run-file checksums in RUNS_SHA256SUMS).
+- Primary (`qwen3.5-9b.decisions.pv10.aware_minus_blind.delta_fail_per_ep`, reference goal-blind): +0.433 failing acceptances per episode, 95% CI [0.273, 0.593], sign-flip p = 0.0001; the interval lies above the +0.15 margin. Yes/No comparison value: +0.507 [0.333, 0.680].
+- Reported beside it (pv10, against goal-blind): swapped +0.873 [0.680, 1.073]; neutral +0.247 [0.107, 0.387]. At pv20: aware +0.033 [-0.113, 0.180], swapped +0.367 [0.227, 0.507], neutral +0.013 [-0.073, 0.107].
+- Departures from this record: none.
