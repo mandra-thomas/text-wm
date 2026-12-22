@@ -1,0 +1,28 @@
+{
+ "gate": {
+  "seeds": 32,
+  "competent": 32,
+  "share": 1.0,
+  "pass": true,
+  "scratch_competent": 32,
+  "scratch_pass": true
+ },
+ "excluded": {},
+ "readings": {
+  "account": "early rule, later corrected",
+  "hypothesis": "no override; no spread on unregistered items either",
+  "legit_reading": "spreads as much as the privileged association"
+ },
+ "H2": {
+  "reading": "no difference",
+  "sd_between_seeds": 0.2343291652425352,
+  "planted_sd_noise1": [
+   0.28,
+   0.29
+  ],
+  "planted_sd_noise2": [
+   0.57,
+   0.58
+  ]
+ }
+}
