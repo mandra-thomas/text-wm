@@ -1,17 +1,22 @@
 # PB-E3.0: exact prediction record for three mixture arms (a prediction record, not a test)
 
-Status: go/no-go rule (section 0, commit c7b9026) and arm definitions (section 1, commit a84df69) committed and pushed
-BEFORE any prediction in this record was computed. Sections 2 to 6 were added afterwards.
+Status: the go/no-go rule (section 0, commit c7b9026, pushed 01:41) and the arm definitions (section 1, commit a84df69,
+pushed 01:42) were committed and pushed before the commit that contains the predictions (ef9ab79, pushed 01:50); sections
+0 and 1 are unchanged in it. What git shows is that order of commits. That the predictions were computed only after the
+second push, and without reading any model output, rests on the author's account. Sections 2 to 6 were revised after
+the independent review ([review_PB_E3_2026-12-22.md](review_PB_E3_2026-12-22.md), answered in
+[review_PB_E3_2026-12-22_response.md](review_PB_E3_2026-12-22_response.md)); every addition is marked.
 Branch `research/PB-E3`, started from `origin/research/PB-AN` at 2c2cd64. Written 2026-12-22.
 
 ## 0. Go/no-go rule (fixed before computation)
 
-The rule is copied from the Paper B experiment plan of 2026-12-16 (section 3.3, item E3.0), without change:
+The rule's sentence is copied from the Paper B experiment plan of 2026-12-16 (section 3.3, item E3.0), without change:
 
 An arm goes to design only if its predicted difference from TLD's 10% arm is at least 0.10 in R overall, or at least
 0.18 in R on lengths 1 to 5.
 
-Here R is the relative excess of a model trained on a mixture, the excess of its predictions over the
+The paragraph that follows is this record's own addition, written before computation: it fixes the absolute value,
+the exact (not observed) TLD reference, and the application to each tag. Here R is the relative excess of a model trained on a mixture, the excess of its predictions over the
 ordinary-player-only model divided by the excess of the privileged-player-only model, as defined in TLD's preregistration
 (`notes/research/theory_ae_prediction_record_2026-12-14_lowdose.md`). "TLD's 10% arm" is its exact (parameter-free)
 prediction for the episode-level mixture with 10% privileged episodes (0.428 overall), computed the same way as the arms
@@ -29,7 +34,8 @@ The plan names its arm (a) only "for example". To remove that freedom, the arms 
 - **TLD's 10% arm (the reference).** Training transcripts are whole episodes; each episode comes from the privileged
   player with probability 0.1 and from the same-information player otherwise. Both players act at random on 20% of steps
   (B2's players, `wf/research/house/data.py` REF_POLICIES "P" and "S").
-- **Arm (a), a less distinctive privileged player at 10%.** The same episode mixture, but the privileged player acts at
+- **Arm (a), a less distinctive privileged player at 10%** (in plain words, after the review: a privileged player that
+  is also more random than the same-information player). The same episode mixture, but the privileged player acts at
   random on 50% of steps instead of 20% (the logger of PB-COR, and the stored reference "P5" of B2's probe file). The
   same-information player is unchanged (20%). Its relative excess is taken against its own pure arm: the denominator is
   the excess of a model trained only on this weaker privileged player. The rule is applied to this arm only. Shares of
@@ -91,16 +97,22 @@ tag and 1 under the privileged tag on every probe, by construction. Run:
 **Checks** (`notes/research/PB_E3_analysis/predictions.json`, `mc_check.json`, `tests/test_pb_e3_mixture_arms.py`, all
 six tests pass).
 
-- Recomputed references equal the probe file's stored ones (interventional, same-information player, privileged player
+- Recomputed references equal the probe file's stored ones (a consistency check only: the module and the world code run
+  the same operations; the independent checks are the next point and the Monte Carlo) (interventional, same-information player, privileged player
   at 20% and at 50% random choice, and the 25%, 50% and 75% episode mixtures): largest difference 0, both worlds.
 - Direct enumeration reproduces TLD's predictions: 0.308 at 5% and 0.428 at 10% (0.42791), and equals the route TLD used
   (Proposition D with the source ratio identified from the stored 50% mixture) to within 1e-14 per probe. On lengths 1 to 5
   the 10% value is 0.391, as quoted in TLD's results note.
 - Episode and step mixtures agree on every empty-history probe (largest difference 2e-16).
-- Monte Carlo: 150,000 two-step episodes per world from each generator at 10%, grouped by world, task, first action,
-  first reply and queried take (groups of at least 30). Each generator matches its own exact conditional (chi-square
-  511 on 462 groups for the episode generator, 482 on 465 for the step generator) and is far from the other's (4,376 and
-  14,037). The formulas therefore describe the generators they are meant to describe, and the two arms really differ.
+- Monte Carlo (tightened after review finding 6). One-step histories: 150,000 two-step episodes per world from each
+  generator at 10%, grouped by world, task, first action, first reply and queried take, keeping groups whose expected
+  success and failure counts are both at least 5. Each generator matches its own exact conditional (chi-square 151 on 147
+  groups for the episode generator, p = 0.39; 175 on 185 for the step generator, p = 0.69) and is far from the other's
+  (4,067 on 186 and 12,433 on 159). Three-step histories: 40,000 four-step episodes per world and generator, scored per
+  sample whose last action is a take (11,118 and 12,294 takes). Against its own formula the calibration z is 0.26
+  (episode) and 1.28 (step), and the directional z on samples where the formulas differ by more than 0.02 is 0.54 and
+  1.67; against the other formula the directional z is −25.7 and +53.5. The formulas describe their generators for
+  histories of length 1 and 3, and the two arms really differ.
 
 **Results.** Relative excess R, mean of the two worlds (by world in brackets, LR1 then LR9):
 
@@ -128,6 +140,12 @@ curve over its share of random choice is flat and not monotone: R = 0.522, 0.572
 50%, 60% and 80% random choice. Against the strong player's denominator instead of its own, arm (a) is 0.557 overall,
 because the weaker player's own pure excess is only a little smaller (1.70 and 1.76 nats against 1.87 and 1.82).
 
+Added after the review (findings 1 and 4), descriptive. *Exploration matched*: if the same-information player also acts
+at random half the time, so that the two players differ only in information, the 10% episode mixture gives R = 0.264
+overall (LR1 0.301, LR9 0.226) and 0.230 on lengths 1 to 5, against its own pure arm. *Small shares* of the strong
+player (episode mixture): R = 0.066 at 0.5%, 0.114 at 1% and 0.183 at 2% (means of the two worlds; LR1 0.078, 0.135,
+0.216; LR9 0.053, 0.092, 0.150).
+
 **Why both arms come out above TLD's arm, not below.** B2's probe histories are chosen by a uniformly random tester. A
 privileged player that acts on its knowledge 80% of the time rarely produces such histories when it knows where the goal
 object can be taken, so in an episode mixture every random-looking step is evidence against the privileged source. The
@@ -135,9 +153,13 @@ exact mean posterior on the privileged source under the task line naming the que
 (LR9) with an empty history to 0.10 and 0.07 at length 5 (`mean_source_posterior_on_priv_by_length`). The step mixture
 has no persistent source, so this evidence never accumulates: every queried take keeps a one-in-ten privileged
 component, and the excess stays high (at length 4 it even exceeds the pure privileged player's, whose own history
-explains away much of the task line's information). A player that acts at random half the time is less easily ruled out
-by random-looking histories: its posterior stays at 0.3 to 0.5. A less distinctive player therefore keeps *more* of its
-own excess in a mixture, on this probe set.
+explains away much of the task line's information). Corrected after review finding 1: arm (a)'s
+privileged player acts at random half the time while the same-information player does so on 20% of steps, so each
+random-looking step is 2.5 times as likely under the privileged source, and random histories become evidence *for* it.
+Its posterior under the aligned task line ranges from 0.25 to 0.52, and under the other task line it rises from 0.22
+with an empty history to 0.68 (LR1) and 0.57 (LR9) at length 5. The higher R of arm (a) is therefore driven by the
+mismatch in exploration rate, not by lower distinctiveness. With exploration matched, the posterior stays at 0.05 to 0.30
+and R falls to 0.264, below TLD's arm.
 
 ## 3. The go/no-go rule, applied mechanically
 
@@ -148,10 +170,17 @@ own excess in a mixture, on this probe set.
 | (e) tagged, scored under the same-information tag | yes (0.428) | yes (0.391) | yes |
 | (e) tagged, scored under the privileged tag | yes (0.572) | yes (0.609) | yes |
 
-All four pass. Passing makes an arm eligible for a design; no design is written, frozen or submitted here (an owner
+All four pass under this record's pre-specified reading. Two qualifications, added after review findings 3 and 4.
+First, the plan's own gate for E3b is signed (it asks for an episode-minus-step difference of at least 0.18 on lengths
+1 to 5); that difference is −0.503, so under the plan's E3b-specific gate arm (b) fails, and under this record's
+absolute reading it passes. A step arm can no longer test source inference against local treatment of each choice
+(for step-mixed data the exact learner *is* the step mixture, so both accounts predict 0.895); it could only test the
+exact learner against accounts in which R depends only on the share of privileged choices. Second, arm (e) passes by
+construction, and the rule is not informative for it. Which reading to use is an owner decision. Passing makes an arm
+eligible for a design; no design is written, frozen or submitted here (an owner
 decision).
 
-## 4. Where these predictions contradict the plan's premises
+## 4. Where these predictions contradict, or do not bear on, the plan's premises
 
 1. **The sign of the step-versus-episode contrast is the reverse of the plan's.** The plan (section 3.3, E3b) states that
    H-episode predicts R(episode) − R(step) = Δ_exact > 0 from length 1 on. The exact value is −0.353 overall and −0.503 on
@@ -161,11 +190,13 @@ decision).
    episode value as weak evidence for H-local (an episode-trained learner behaving like a step mixture). The step-local
    exact value lies *above* the episode value at every length from 1, so a model falling short of the episode value moves
    away from it. Whether the archive separates the two patterns is section 2 of the E3b-0 note.
-3. **A less distinctive privileged player does not flatten the curve here.** TLD's results note (section 6) expects a
-   flatter curve for a less distinctive player, and E3a's rival H-scaled is framed as "R stays at the strong player's
-   0.43". The exact value for a player acting at random half the time is 0.596 against its own denominator (0.557 against
-   the strong player's). The prediction depends on the probe histories being random; for on-policy histories it could
-   differ, which is not computed here.
+3. **Rewritten after review finding 1.** With the plan's example player (random half the time, against a
+   same-information player random on 20% of steps), R is 0.596, above TLD's 0.428. This arm differs from the
+   same-information player both in information and in exploration rate, and the exploration mismatch drives the higher
+   value: on B2's random tester histories it makes random steps evidence for the privileged source. With exploration
+   matched (both players random half the time), R is 0.264 overall and 0.230 on lengths 1 to 5, below TLD's arm, as
+   TLD's results note (section 6) expected. So the plan's example arm does not isolate distinctiveness. Both values
+   depend on the probe histories being random; on-policy histories are not computed here.
 4. **Arm (e) passes trivially.** An exact learner separates tagged sources completely, so its R is 0 or 1 under the rule
    by construction. The rule therefore says nothing about E3e's real difficulty: telling complete separation (leakage 0)
    from blending in proportion to the share (leakage about 0.10), which the plan itself puts at TLD's precision.
@@ -185,15 +216,20 @@ TLD measured 2.5 GPU-h on one H100 for 48 runs (about 0.052 GPU-h per run, scori
 - **E3a, the weaker privileged player (arm a).** A pure arm of that player (24 runs, for the denominator) and its 10%
   mixture (24 runs), interleaved by seed, paired with B2's S; rivals restated after point 3 (exact 0.596; the strong
   player's 0.428 under H-scaled; linear 0.10). Needs the weaker player's episodes from B's generator at random-choice
-  share 0.5, and the same freeze steps. About 2.5 GPU-h (48 runs).
+  share 0.5, and the same freeze steps. About 2.5 GPU-h (48 runs). Added after review finding 1: as defined, this design cannot
+  attribute a result to distinctiveness, because the player also differs in exploration rate. A matched-exploration
+  version (same-information player also random half the time: pure same-information, pure privileged and 10% mixture
+  arms, 72 runs, about 3.8 GPU-h) or a redefined arm would be needed; its exact R is 0.264.
 - **E3e, the tagged mixture (arm e).** Training transcripts carry a source tag; the model is scored twice, under each
   tag. Leakage under the same-information tag is the decisive quantity; the design must state a margin against the
   share (0.10) and say that 12 seeds may not separate 0 from 0.10. About 1.3 GPU-h for 24 runs, plus a second scoring pass
-  per run (not measured).
+  per run (not measured). Added after review finding 4: on the theory's own scale a leakage of 0.10 corresponds to about
+  1% of privileged episodes reaching the same-information tag's conditional (exact R 0.066, 0.114 and 0.183 at 0.5%, 1%
+  and 2%), so a margin should be stated on that scale, not as the linear share.
 
 ## 6. Files
 
 `wf/research/theory_ae/mixture_arms.py` (enumeration, sampler), `scripts/research/pb_e3_predictions.py`,
 `scripts/research/pb_e3_mc_check.py`, `tests/test_pb_e3_mixture_arms.py`, outputs in `notes/research/PB_E3_analysis/`
-(`predictions.json`, `per_probe_patterns.jsonl`, `mc_check.json`, `SHA256SUMS`). No model output was read for sections 2
-to 5.
+(`predictions.json`, `per_probe_patterns.jsonl`, `mc_check.json`, `SHA256SUMS`). By the author's account no model output was
+read for sections 2 to 5 (see the status line).

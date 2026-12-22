@@ -1,7 +1,10 @@
 # PB-E3b-0: archived reanalysis of TLD's low-dose scores against two exact patterns (post hoc, descriptive)
 
-**Status.** Post hoc and descriptive. Chosen after TLD's frozen reading and its post hoc section 5 were known, and after
-the E3.0 prediction record ([PB_E3_prediction_record.md](PB_E3_prediction_record.md), commit ef9ab79) was pushed. It does
+**Status.** Post hoc and descriptive. Chosen after TLD's frozen reading and its post hoc section 5 were known. Git shows that this
+note and its script were first committed (f983f56) after the E3.0 prediction record
+([PB_E3_prediction_record.md](PB_E3_prediction_record.md), commit ef9ab79) was pushed; that the record was written
+before this analysis was run rests on the author's account, and the record refers forward to this note. Revised after
+the independent review ([review_PB_E3_2026-12-22.md](review_PB_E3_2026-12-22.md)); additions are marked. It does
 not change TLD's frozen reading ("Proposition D supported" at both doses). No GPU, no new run; TLD's and B2's stored
 files were read only, each checked against its archive manifest before use (96 of 96 score files match
 `MANIFEST_TLD_2026-12-15_1459.sha256` and `MANIFEST_B2_2026-12-13_2105.sha256`).
@@ -54,7 +57,8 @@ On all lengths (descriptive; the empty-history probes add a stratum where the tw
 are 0.53, 0.67, 0.73 and 0.83 and the step-local slopes 0.05, 0.03, 0.03 and −0.02, in the same order.
 
 The episode pattern carries the fit in every cell. The step-local pattern adds at most 0.03 of explained variance; its
-slope is small and positive in LR1 (intervals exclude zero) and indistinguishable from zero in LR9. On the seed-averaged
+slope is small and positive in LR1 (intervals exclude zero) and at or near zero in LR9 (the 5% interval's lower end is
++0.0003; the 10% interval spans zero). On the seed-averaged
 excess, the correlation with the episode pattern is 0.83 to 0.90 and with the step-local pattern 0.45 to 0.57.
 
 **By history length, in nats of excess over the same-information run** (12-seed mean; exact episode, exact step-local):
@@ -68,9 +72,27 @@ excess, the correlation with the episode pattern is 0.83 to 0.90 and with the st
 | 4 | 0.28 (0.37, 1.08) | 0.18 (0.30, 1.22) |
 | 5 | 0.24 (0.30, 0.99) | 0.13 (0.18, 0.89) |
 
-The models' excess falls with history length like the episode pattern, and stays below it. The step-local pattern lies
-above both at every length from 1. TLD's shortfalls at lengths 1 to 3 are therefore shortfalls *away from* the
-step-local pattern, not toward it (the 5% arm has the same shape; see the JSON).
+These are levels: the privileged arm also falls short of its exact value in nats, so they mix the patterns with a
+general shrinkage. The comparison that cancels a common shrinkage is R by length (revised after review finding 10;
+ratio of seed means, observed, then exact episode and exact step-local in brackets):
+
+| Length | LR1, 10% | LR9, 10% | LR1, 5% | LR9, 5% |
+|---|---|---|---|---|
+| 1 | 0.42 (0.42, 0.54) | 0.26 (0.30, 0.58) | 0.23 (0.31, 0.40) | 0.18 (0.21, 0.43) |
+| 2 | 0.35 (0.39, 0.54) | 0.21 (0.23, 0.69) | 0.18 (0.29, 0.41) | 0.16 (0.16, 0.52) |
+| 3 | 0.36 (0.40, 0.74) | 0.26 (0.21, 0.92) | 0.21 (0.29, 0.56) | 0.22 (0.14, 0.70) |
+| 4 | 0.65 (0.69, 2.00) | 0.41 (0.38, 1.56) | 0.37 (0.49, 1.56) | 0.27 (0.26, 1.19) |
+
+At every length from 1 the observed R is near or below the episode value and far below the step-local value, so TLD's
+shortfalls at lengths 1 to 3 lie *away from* the step-local pattern, not toward it.
+
+**Within-length regression** (added after review finding 10, descriptive). With history length entered as fixed
+effects (one intercept per length, lengths 1 to 5), the per-seed slopes on the episode pattern are 0.28 (0.23 to 0.33),
+0.47 (0.42 to 0.52), 0.44 (0.36 to 0.52) and 0.57 (0.51 to 0.63), positive in 12 of 12 seeds in every cell, and on the
+step-local pattern 0.06, 0.04, 0.05 and 0.01 (order LR1 5%, LR1 10%, LR9 5%, LR9 10%). Variance explained by length
+alone is 0.24, 0.27, 0.11 and 0.13; adding the episode pattern raises it to 0.54, 0.70, 0.41 and 0.56, adding the
+step-local pattern only to 0.39, 0.44, 0.22 and 0.23. The variation between probes within each length follows the
+episode pattern, which a shrinkage that depends on length alone cannot produce.
 
 **The aggregate statistic** (TLD's own: per seed, mean of the two worlds; recomputed here and equal to TLD's results note):
 
@@ -85,15 +107,12 @@ Every interval excludes the step-local value by a wide margin.
 
 ## 4. Reading (post hoc)
 
-In the plan's terms the episode pattern dominates: source inference across steps is supported *in sample*, and the
-learner that treats each choice locally is contradicted by TLD's existing data, per probe and in aggregate. Under the
+In the plan's terms the episode pattern dominates: source inference across steps is supported *in sample*, and the step-local pattern (the plan's formalisation of H-local) is contradicted in sample by TLD's existing data, per probe, within lengths and in aggregate. Under the
 plan's decision list for E3b-0, E3b's GPU arm becomes optional for this question.
 
 What this does not show. It is post hoc and in sample: the step-local account was not a registered rival in TLD, and the
 patterns were chosen after TLD's results were known (though computed without reading them). Slopes below 1 mean the
-models learn only part of either exact pattern, so "follows the episode pattern" means its shape, not its size. A learner
-that does source inference imperfectly, or a mixture of inference with some other shrinkage that grows with history
-length, could produce the same profile; the regression only says the step-local shape adds almost nothing. Nothing here
+models learn only part of either exact pattern, so "follows the episode pattern" means its shape, not its size. A learner that does source inference imperfectly could produce the same profile; a shrinkage that depends on history length alone cannot (within-length regression above), and the step-local shape adds almost nothing. Nothing here
 shows that the model represents the source.
 
 What it changes for E3b. The plan's framing of E3b rested on a positive episode-minus-step difference and on the

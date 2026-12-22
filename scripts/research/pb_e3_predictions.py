@@ -40,6 +40,12 @@ def sources() -> dict:
     for e in EPS_GRID:
         src[f"Pe{e}"] = ([(1.0, ("priv", e))], "episode")
         src[f"ep10_Pe{e}"] = (MA.episode_mix(0.10, priv=("priv", e)), "episode")
+    # added after the independent review (finding 1): exploration matched, both players at 50% random choice
+    src["S_e0.5"] = ([(1.0, ("same", 0.5))], "episode")
+    src["ep10_matched0.5"] = (MA.episode_mix(0.10, priv=("priv", 0.5), same=("same", 0.5)), "episode")
+    # added after review finding 4: small shares, to calibrate leakage of a tagged model on the theory's own scale
+    for eta in (0.005, 0.01, 0.02):
+        src[f"ep{eta}"] = (MA.episode_mix(eta), "episode")
     return src
 
 
@@ -72,8 +78,8 @@ def mixture_py_excess(p: dict, eta: float) -> float:
     return out["aligned"] - out["other"] - (MA.logit(p["cues"]["aligned"]["ref"]["int"]) - MA.logit(p["cues"]["other"]["ref"]["int"]))
 
 
-def rel(x: dict, arm: str, ref: str, m) -> float:
-    return float((x[arm][m].mean() - x["S"][m].mean()) / (x[ref][m].mean() - x["S"][m].mean()))
+def rel(x: dict, arm: str, ref: str, m, base: str = "S") -> float:
+    return float((x[arm][m].mean() - x[base][m].mean()) / (x[ref][m].mean() - x[base][m].mean()))
 
 
 def main(argv=None) -> dict:
@@ -117,11 +123,15 @@ def main(argv=None) -> dict:
         for e in EPS_GRID:
             arms[f"a_ep10_Pe{e}"] = (f"ep10_Pe{e}", f"Pe{e}")
             arms[f"a_ep10_Pe{e}_vs_strongP"] = (f"ep10_Pe{e}", "P")
-        for name, (arm, ref) in arms.items():
-            w["R"][name] = {s: rel(x, arm, ref, m) for s, m in strata.items()}
+        arms["a_matched_ep10_e0.5"] = ("ep10_matched0.5", "Pe0.5", "S_e0.5")
+        for eta in (0.005, 0.01, 0.02):
+            arms[f"small_ep{eta}"] = (f"ep{eta}", "P")
+        for name, spec in arms.items():
+            w["R"][name] = {s: rel(x, spec[0], spec[1], m, spec[2] if len(spec) > 2 else "S") for s, m in strata.items()}
         # diagnostic: the episode mixture's mean source posterior on the privileged player, by history length
         w["mean_source_posterior_on_priv_by_length"] = {}
-        for name, comps in (("ep10", MA.episode_mix(0.10)), ("ep10_Pe0.5", MA.episode_mix(0.10, priv=("priv", 0.5)))):
+        for name, comps in (("ep10", MA.episode_mix(0.10)), ("ep10_Pe0.5", MA.episode_mix(0.10, priv=("priv", 0.5))),
+                            ("ep10_matched0.5", MA.episode_mix(0.10, priv=("priv", 0.5), same=("same", 0.5)))):
             post = {ln: np.array([MA.source_posterior(gen, p["cues"][ln]["task"], MA.probe_hist(p), tuple(p["query"]), comps)[0]
                                   for p in pr]) for ln in ("aligned", "other")}
             w["mean_source_posterior_on_priv_by_length"][name] = {

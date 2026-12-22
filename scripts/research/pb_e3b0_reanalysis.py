@@ -71,7 +71,10 @@ def main(argv=None):
     mt = manifest(a.root / "MANIFEST_TLD_2026-12-15_1459.sha256")
     mb = manifest(a.root / "MANIFEST_B2_2026-12-13_2105.sha256")
     pats = [json.loads(l) for l in open(a.patterns)]
-    probes = {p["probe_id"]: p for p in map(json.loads, open(a.root / "B2/probes/probes.jsonl"))}
+    pb = (a.root / "B2/probes/probes.jsonl").read_bytes()
+    assert hashlib.sha256(pb).hexdigest().startswith("39bb76e7faa06422"), "B2 probe file hash"   # review finding 8
+    probes = {p["probe_id"]: p for p in map(json.loads, pb.decode().splitlines())}
+    exR = json.load(open(a.patterns.parent / "predictions.json"))["worlds"]
     res = {"label": "post hoc, descriptive; does not change TLD's frozen reading", "cells": {}, "n_files_verified": 0}
     Ragg = {}
     for gen in ("LR1", "LR9"):
@@ -114,6 +117,25 @@ def main(argv=None):
             c["by_length_nats"] = {k: {"observed": summ([ys[s][hl == k].mean() for s in SEEDS]),
                                        "exact_episode": float(xe[hl == k].mean()), "exact_step": float(xs[hl == k].mean())}
                                    for k in range(6)}
+            # added after the independent review (finding 10): history length as fixed effects, lengths 1 to 5
+            D = np.column_stack([(hl[m15] == k).astype(float) for k in range(1, 6)])
+            def fe(y, *xs):
+                X = np.column_stack([D, *xs]); b, *_ = np.linalg.lstsq(X, y, rcond=None)
+                return [float(v) for v in b[5:]], float(1 - (y - X @ b).var() / y.var())
+            fl = [fe(ys[s][m15]) for s in SEEDS]; fb = [fe(ys[s][m15], xe[m15], xs[m15]) for s in SEEDS]
+            c["fixed_length_regression_len1to5"] = {
+                "slope_ep": summ([f[0][0] for f in fb]), "slope_step": summ([f[0][1] for f in fb]),
+                "r2_length_only": summ([f[1] for f in fl]), "r2_length_ep": summ([fe(ys[s][m15], xe[m15])[1] for s in SEEDS]),
+                "r2_length_step": summ([fe(ys[s][m15], xs[m15])[1] for s in SEEDS]), "r2_length_both": summ([f[1] for f in fb])}
+            # R by length, ratio of seed means, beside both exact values (review finding 10)
+            arm_ep, arm_st = {"M05": ("TLD_ep05", "b_step05"), "M10": ("TLD_ep10", "b_step10")}[dose]
+            c["R_by_length"] = {}
+            for k in range(5):
+                mk = hl == k
+                num = np.mean([e[dose, s][mk].mean() - e["S", s][mk].mean() for s in SEEDS])
+                den = np.mean([e["P", s][mk].mean() - e["S", s][mk].mean() for s in SEEDS])
+                c["R_by_length"][k] = {"observed": float(num / den), "exact_episode": exR[gen]["R"][arm_ep][f"len{k}"],
+                                       "exact_step": exR[gen]["R"][arm_st][f"len{k}"]}
             res["cells"][f"{gen}_{dose}"] = c
             for nm, m in (("overall", np.ones(len(pr), bool)), ("len1to5", m15)):
                 for s in SEEDS:
