@@ -21,6 +21,7 @@ import argparse
 import json
 import os
 import statistics
+from pathlib import Path
 
 from wf.research.adr import items as A
 from wf.research.adr import params as PR
@@ -62,6 +63,38 @@ def check(tok, spec, kind, fams, letters=A.CODE_CANDIDATES, name=''):
                 equals_design_pinned=(all(pinned_eq) if pinned_eq else None), system_placement=placement,
                 letters=g['letters'], n_prompts=g['n_prompts'], mean_prompt_tokens=statistics.mean(lens),
                 max_prompt_tokens=max(lens), tail_example=prefixes[0][-120:], **{'G-TOK_pass': g['G-TOK_pass']})
+
+
+# The output file of each required check, as named in the cluster commands above (pace/ADR_tokcheck.sbatch).
+FILES = {'mistral-7b-v0.3': 'tokcheck_mistral.json', 'qwen3-8b': 'tokcheck_qwen3-8b.json'}
+
+
+def verify(dirpath, model):
+    """'' if `model` needs no pre-freeze token check or its check file in `dirpath` passes; otherwise the reason.
+    Pass: the file is this model's, at the required full revision (revision_ok), G-TOK passes with a single stable
+    natural form for all 14 letters, and for Mistral the system text lands after the last [INST]. pace/ADR_submit.sh
+    submits neither model's smoke or main job before this passes."""
+    req = PR.TOKCHECK_REQUIRED.get(model)
+    if req is None:
+        return ''
+    p = Path(dirpath) / FILES[model]
+    if not p.exists():
+        return f'{p.name} does not exist'
+    try:
+        d = json.loads(p.read_text())
+    except (OSError, ValueError) as e:
+        return f'{p.name} unreadable ({type(e).__name__})'
+    if d.get('model') != model:
+        return f"{p.name} is for {d.get('model')!r}"
+    if d.get('revision') != req or d.get('revision_ok') is not True:
+        return f"{p.name}: revision {d.get('revision')!r} is not the required {req}"
+    letters = d.get('letters') or {}
+    if d.get('G-TOK_pass') is not True or set(letters) != set(A.CODE_CANDIDATES) \
+            or not all(r.get('natural_single_stable') is True for r in letters.values()):
+        return f'{p.name}: G-TOK did not pass for all {len(A.CODE_CANDIDATES)} letters'
+    if model == 'mistral-7b-v0.3' and (d.get('system_placement') or {}).get('after_last_INST') is not True:
+        return f'{p.name}: the system text does not land after the last [INST]'
+    return ''
 
 
 def spec_for(hf_id):

@@ -33,19 +33,25 @@ class FakeTok:
         sp = '|'.join(re.escape(s) for s in SPECIALS)
         word = r'\s?[A-Za-z0-9]+' if merge_newline else r' ?[A-Za-z0-9]+'
         self.rx = re.compile(f'{sp}|{word}| ?[^\\sA-Za-z0-9]|\\s')
-        self.pieces = {}
+        self.pieces = {}                 # id -> piece
+        self._ids = {}                   # piece -> id (cache: the hash of a piece is computed once)
         self.all_special_ids = [self._id(s) for s in SPECIALS]
         self.pad_token_id = self.eos_token_id = self._id('<|im_end|>')
 
     def _id(self, piece):
-        i = int(hashlib.sha256(piece.encode()).hexdigest()[:8], 16)
-        self.pieces[i] = piece
+        i = self._ids.get(piece)
+        if i is None:
+            i = int(hashlib.sha256(piece.encode()).hexdigest()[:8], 16)
+            self._ids[piece] = i
+            self.pieces[i] = piece
         return i
 
     def encode(self, text, add_special_tokens=False):
-        out = [self._id(m.group(0)) for m in self.rx.finditer(text)]
-        assert ''.join(self.pieces[i] for i in out) == text
-        return out
+        # The pattern's alternatives cover every character (a special string, a word, a non-space non-word character,
+        # or one whitespace character), so the pieces always join to the text; tests/test_adr_score.py checks the
+        # ids against the uncached reference tokenizer on fixtures.
+        get, new = self._ids.get, self._id
+        return [get(p) or new(p) for p in self.rx.findall(text)]
 
     def __call__(self, text, add_special_tokens=False):
         return {'input_ids': self.encode(text)}
