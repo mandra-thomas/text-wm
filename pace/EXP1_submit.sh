@@ -20,6 +20,11 @@
 # chain's ceiling rule is unchanged). Jobs are logged in jobs.txt with mode=full; their exit trap's `next` call takes no
 # chain step (it would otherwise submit models the operator did not name). After them, `resubmit` or `full` continues;
 # the analysis is submitted by `analysis` (or by a later chain step).
+# D2 (2026-12-22): the scorer refuses to resume a model folder whose run_meta.json another commit wrote (section 10),
+# so a model whose only saved work is a smoke from an earlier tag gets a fresh folder first: pace/EXP1_seed_full.py
+# checks every named model (nothing but the smoke saved; scoring code wf/, weights revision, addendum hash, GPU name and
+# stack equal to the smoke's), then moves each such folder aside with the scorer's set-aside (logged; nothing deleted)
+# and copies the smoke records into the fresh folder with their SHA-256; then the jobs are submitted.
 # Every sbatch (all stages) carries --exclude of the two L40S nodes that threw uncorrectable ECC errors (D1).
 # The main chain (implementation clarification 18, review M1-M3): models run ONE AT A TIME in QUEUE_ORDER; each main
 # job, when it ends, submits the next step. A step computes the GPU-hours used (sum of sacct ElapsedRaw over the GPU
@@ -155,7 +160,7 @@ reserved_gpuh() {  # D1: unexpired time limits (TimelimitRaw minutes - ElapsedRa
 }
 
 full_mode() {  # D1: main jobs for the named models (see the header)
-  local m st h a budget used res left now minutes cap bound part cons exp id seen=" " ok=1 table all prev pm
+  local m st h a budget used res left now minutes cap bound part cons exp id seen=" " ok=1 table all prev pm seed
   (( $# > 0 )) || { echo "full: name at least one model"; return 1; }
   : "${EXP1_USED_GPUH:?set EXP1_USED_GPUH: study GPU-hours outside jobs.txt, 0 if none}"
   if grep -q " stage=analysis " "${ROOT}/jobs.txt" 2>/dev/null; then echo "the analysis is already submitted: refused"; return 1; fi
@@ -175,6 +180,10 @@ full_mode() {  # D1: main jobs for the named models (see the header)
     prev=$(awk -v m="model=${m}" '$7 == m {print $5}' "${ROOT}/jobs.txt" 2>/dev/null | sort -u \
            | grep -xF -f <(tr ' ' '\n' <<< "${a}" | grep -E '^[0-9]+$') | paste -sd' ' -) || true   # no match: none
     [[ -z "${prev}" ]] || { echo "${m}: job(s) of this model still queued or running: ${prev}: refused"; ok=0; continue; }
+    read -r part cons exp < <(gpu_of "${m}")
+    seed=$(pyc "${CODE}/pace/EXP1_seed_full.py" check --root "${ROOT}/scores" --model "${m}" --params "${PARAMS}" \
+           --expect "${exp}" 2>&1) || { echo "${seed}"; echo "${m}: refused"; ok=0; continue; }
+    echo "${m}: model folder ${seed}"
   done
   [[ "${ok}" == 1 ]] || { echo "full: nothing submitted"; return 1; }
   budget=$(pyc -c 'import sys; from wf.research.lsq import params as PR; print(PR.load(sys.argv[1]).budget_gpuh)' "${PARAMS}")
@@ -195,6 +204,13 @@ full_mode() {  # D1: main jobs for the named models (see the header)
     if (( minutes >= cap )); then minutes="${cap}"; bound=1; fi
     plan+=("${m}:${h}:${minutes}:${bound}:${left}:${res}")
     res=$(awk -v r="${res}" -v n="${minutes}" 'BEGIN{printf "%.4f\n", r + n / 60}')
+  done
+  for pm in "${plan[@]}"; do   # D2: a folder holding only another commit's smoke is set aside and the smoke copied
+    IFS=: read -r m h minutes bound left res <<< "${pm}"
+    read -r part cons exp < <(gpu_of "${m}")
+    seed=$(pyc "${CODE}/pace/EXP1_seed_full.py" apply --root "${ROOT}/scores" --model "${m}" --params "${PARAMS}" \
+           --expect "${exp}" 2>&1) || { echo "${seed}"; echo "${m}: fresh folder could not be prepared: nothing submitted"; return 1; }
+    echo "${m}: model folder ${seed}"
   done
   for pm in "${plan[@]}"; do
     IFS=: read -r m h minutes bound left res <<< "${pm}"

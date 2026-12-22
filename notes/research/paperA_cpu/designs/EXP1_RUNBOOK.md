@@ -137,6 +137,11 @@ Per-model main runs (deviation D1, 2026-12-22): `EXP1_USED_GPUH=<hours outside j
 submits the named models at once, with the chain's per-model checks and limit rule, without waiting for jobs of other
 models; it refuses a model with a queued or running job, and subtracts the unexpired limits of queued jobs from the
 remainder. Its jobs take no chain step at exit; submit the analysis with `analysis` when every model is complete or marked.
+Deviation D2: a model whose folder holds only a smoke made from another commit is first set aside
+(`scores/<model>.superseded-<UTC>`, logged in `scores/set_aside.log`) and its smoke records are copied into a fresh folder
+(`smoke/seeded_from.json` records the source and the SHA-256 of each file), so the main job does not trip the scorer's
+resume check; `full` prints "model folder fresh | same-commit | seed" per model and refuses if anything beyond the smoke
+was saved or the scoring code, weights, addendum, GPU name or stack differ from the smoke's.
 
 Every step is appended to `$EXP1_ROOT/budget/<model>.json`; every submission is logged in `jobs.txt` with the tag and
 commit. A model whose smoke refused carries "not assessable (refused: <check>)" (written by the scorer) and is never

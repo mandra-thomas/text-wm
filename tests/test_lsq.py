@@ -3,6 +3,7 @@ generation configs run where EXP1_TOKDIR (as for scripts/research/ls_tokcheck.py
 reason named (pre-freeze cluster checks)."""
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
@@ -1540,12 +1541,14 @@ def test_r1_sampled_estimand_uses_the_classifiable_denominator():
 # the frozen checkout, with fake python, sbatch, squeue and sacct (no Slurm, no GPU).
 
 import signal  # noqa: E402
+import sys  # noqa: E402
 import subprocess  # noqa: E402
 import time  # noqa: E402
 
 _FAKE_PY = r'''#!/bin/bash
 log="${SIM_LOG:?}"
 case "$1" in
+  */EXP1_seed_full.py) PYTHONPATH="${SIM_WF_PATH:?}" exec "${SIM_REAL_PY:?}" "$@" ;;   # D2 helper: the real one
   -c) case "$2" in
         *budget_gpuh*) echo "${SIM_BUDGET:?}" ;;
         *mem_gb*) echo 32 ;;
@@ -1582,7 +1585,7 @@ def _sim(tmp_path):
     code, root, serve, fake = (tmp_path / n for n in ("code", "root", "serve", "fakebin"))
     for d in (code / "pace", code / "notes/research/paperA_cpu/designs", root, serve / "bin", fake):
         d.mkdir(parents=True)
-    for f in ("EXP1_gpu.sbatch", "EXP1_submit.sh"):
+    for f in ("EXP1_gpu.sbatch", "EXP1_submit.sh", "EXP1_seed_full.py"):
         shutil.copy(src / "pace" / f, code / "pace" / f)
     (code / "pace/_common.sh").write_text('activate_serve() { export PATH="${SERVE_ENV}/bin:${PATH}"; }\n')
     (code / "notes/research/paperA_cpu/designs/EXP1_parameters.md").write_text("FIXTURE\n")
@@ -1604,7 +1607,8 @@ def _sim(tmp_path):
     env = {k: v for k, v in os.environ.items() if not k.startswith(("SLURM_", "EXP1_", "WF_"))}
     env.update(PATH=f"{fake}:{os.environ['PATH']}", EXP1_ROOT=str(root), EXP1_CODE=str(code),
                EXP1_SERVE_ENV=str(serve), EXP1_HF_CACHE=str(tmp_path / "hf"), EXP1_LS_ROOT=str(tmp_path / "ls"),
-               SIM_LOG=str(tmp_path / "log"), SIM_MODELS="m1 m2", SIM_BUDGET="50", TMPDIR=str(tmp_path))
+               SIM_LOG=str(tmp_path / "log"), SIM_MODELS="m1 m2", SIM_BUDGET="50", TMPDIR=str(tmp_path),
+               SIM_REAL_PY=sys.executable, SIM_WF_PATH=str(src))
     return code, root, env
 
 
@@ -1881,3 +1885,103 @@ def test_d1_queued_job_of_another_model_still_blocks_chain_and_smoke_carries_the
     assert r.returncode == 0, (r.stdout, r.stderr)
     sb = _read(tmp_path / "log.sbatch").splitlines()
     assert len(sb) == 1 and _EXCL in sb[0] and "mode=full" not in _read(root / "jobs.txt"), sb
+
+
+
+# D2: a main job from a later deviation tag must not resume a folder whose run_meta.json the smoke wrote at the
+# params tag (the scorer's guard refuses, as jobs 7878976/7878977 did); `full` gives the model a fresh folder instead.
+
+def _d2_meta(commit, gpu="NVIDIA L40S"):
+    import platform
+    from importlib import metadata
+
+    def ver(p):
+        try:
+            return metadata.version(p)
+        except metadata.PackageNotFoundError:
+            return None
+    return {"model": "qwen3-8b", "revision": ROSTER["qwen3-8b"].revision, "gpu": gpu,
+            "params_sha256": hashlib.sha256(b"FIXTURE\n").hexdigest(),
+            "commit": {"commit": commit, "clean": True, "tag": "t"},
+            "env": {"python": platform.python_version(), "torch": ver("torch"), "transformers": ver("transformers"),
+                    "attn": "sdpa"}}
+
+
+def _d2_setup(tmp_path, wf_change=False):
+    from wf.research.lsq import score as S
+    code, root, env = _sim(tmp_path)
+    env.update(SIM_MODELS="qwen3-8b qwen3.5-9b", EXP1_USED_GPUH="0")
+    g = ["git", "-C", str(code), "-c", "user.name=t", "-c", "user.email=t@t"]
+    a = subprocess.run(g + ["rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    out = root / "scores/qwen3-8b"
+    S.check_meta(out, _d2_meta(a))                     # the smoke's record, written by the real scorer function
+    (out / "smoke").mkdir()
+    (out / "smoke/smoke.json").write_text('{"pass": true, "prefix_cache": {"use": true}}\n')
+    (out / "smoke/GC.json").write_text('{"GC_pass": true}\n')
+    (code / "pace/D2_note.txt").write_text("orchestration change\n")
+    if wf_change:
+        (code / "wf").mkdir()
+        (code / "wf/x.py").write_text("X = 1\n")
+    subprocess.run(g + ["add", "-A"], check=True)
+    subprocess.run(g + ["commit", "-qm", "deviation"], check=True)
+    subprocess.run(g + ["tag", "research-EXP1-house-qfree-deviation-x"], check=True)
+    b = subprocess.run(g + ["rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    return S, code, root, env, out, a, b
+
+
+def test_d2_full_starts_a_fresh_folder_instead_of_resuming_the_smoke_commit(tmp_path):
+    S, code, root, env, out, a, b = _d2_setup(tmp_path)
+    smoke_bytes = (out / "smoke/smoke.json").read_bytes()
+    # the refusal of 22 Dec, reproduced with the real guard: the new commit may not append to the smoke's folder
+    with pytest.raises(SystemExit, match="commit changed since the saved work"):
+        S.check_meta(out, _d2_meta(b))
+    r = _submit(code, env, "full", "qwen3-8b")
+    assert r.returncode == 0, (r.stdout, r.stderr)
+    assert "qwen3-8b: model folder seed" in r.stdout and "qwen3-8b: model folder seeded from qwen3-8b.superseded-" \
+        in r.stdout, r.stdout
+    assert len(_read(tmp_path / "log.sbatch").splitlines()) == 1
+    # the smoke's folder is kept whole (run_meta at commit a), logged, nothing deleted
+    old = [p for p in (root / "scores").iterdir() if p.name.startswith("qwen3-8b.superseded-")]
+    assert len(old) == 1 and json.loads((old[0] / "run_meta.json").read_text())["commit"]["commit"] == a
+    assert (old[0] / "smoke/smoke.json").read_bytes() == smoke_bytes
+    log = [json.loads(x) for x in _read(root / "scores/set_aside.log").splitlines()]
+    assert len(log) == 1 and log[0]["moved_to"] == old[0].name and "D2" in log[0]["reason"]
+    # the fresh folder: the copied smoke records (same bytes) and their provenance, no run_meta
+    assert sorted(p.name for p in out.iterdir()) == ["smoke"]
+    assert (out / "smoke/smoke.json").read_bytes() == smoke_bytes
+    seed = json.loads((out / "smoke/seeded_from.json").read_text())
+    assert seed["source_commit"]["commit"] == a and seed["head_commit"] == b and seed["from"] == old[0].name
+    assert seed["files_sha256"]["smoke.json"] == hashlib.sha256(smoke_bytes).hexdigest()
+    # the guard is unchanged: the new commit starts the folder, and the old commit can no longer append to it
+    S.check_meta(out, _d2_meta(b))
+    S.check_meta(out, _d2_meta(b))
+    with pytest.raises(SystemExit, match="commit changed since the saved work"):
+        S.check_meta(out, _d2_meta(a))
+    # a later `full` from the same commit (resubmission) resumes without another set-aside
+    (tmp_path / "log.sbatch").unlink()
+    (root / "jobs.txt").write_text("")
+    r = _submit(code, env, "full", "qwen3-8b")
+    assert r.returncode == 0 and "model folder same-commit" in r.stdout, (r.stdout, r.stderr)
+    assert len([p for p in (root / "scores").iterdir() if ".superseded-" in p.name]) == 1
+
+
+@pytest.mark.parametrize("case", ["practice_saved", "wf_changed", "gpu_differs", "smoke_failed"])
+def test_d2_fresh_folder_refusals_move_and_submit_nothing(tmp_path, case):
+    S, code, root, env, out, a, b = _d2_setup(tmp_path, wf_change=case == "wf_changed")
+    want = {"practice_saved": "saved work beyond the smoke exists (practice)",
+            "wf_changed": "scoring code changed since the smoke: ['wf/x.py']",
+            "gpu_differs": "gpu differs from the smoke", "smoke_failed": "no passed smoke record"}[case]
+    if case == "practice_saved":
+        (out / "practice").mkdir()
+    elif case == "gpu_differs":
+        (out / "run_meta.json").write_text(json.dumps(_d2_meta(a, gpu="NVIDIA H100 80GB HBM3")))
+    elif case == "smoke_failed":   # project() (faked) still says passed: the helper reads the record itself
+        (out / "smoke/smoke.json").write_text('{"pass": false}\n')
+    before = {str(p.relative_to(root)): p.read_bytes() if p.is_file() else None for p in (root / "scores").rglob("*")}
+    r = _submit(code, env, "full", "qwen3.5-9b", "qwen3-8b")
+    assert r.returncode != 0 and want in r.stdout and "nothing submitted" in r.stdout, (case, r.stdout, r.stderr)
+    assert not (tmp_path / "log.sbatch").exists()
+    assert {str(p.relative_to(root)): p.read_bytes() if p.is_file() else None
+            for p in (root / "scores").rglob("*")} == before
+    with pytest.raises(SystemExit, match="changed since the saved work"):   # the folder still refuses commit b
+        S.check_meta(out, _d2_meta(b))

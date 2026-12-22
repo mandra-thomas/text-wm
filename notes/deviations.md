@@ -847,3 +847,11 @@ Recorded and tagged (`research-EXP1-house-qfree-deviation-2026-12-22-D1`) before
 - **Change (orchestration only).** `pace/EXP1_submit.sh full <model>...` submits the named models' main jobs without waiting for jobs of other models, with every per-model check kept (passed smoke, status markers, no job of the same model queued, the budget rule with the unexpired limits of queued jobs reserved); every sbatch excludes two L40S nodes with ECC errors.
 - **Why.** The owner's instruction to start the other models without waiting for Gemma-4-31B, whose smoke was still pending.
 - **Unchanged.** Scoring, prompts, gates, analysis, the addendum's parameter values and the chain.
+
+## EXP1 (house question-free readout), deviation D2: fresh model folder for main runs from a deviation tag (2026-12-22)
+
+Recorded and tagged (`research-EXP1-house-qfree-deviation-2026-12-22-D2`) before any EXP1 practice or evaluation score existed. The full text is in `notes/research/paperA_cpu/designs/EXP1_house_question_free.md`, section 13.
+
+- **What happened.** The D1 main jobs (7878976, 7878977) were refused at start by the scorer's resume check, because the model folders held a run record written by the smoke at the params tag. The check is correct and unchanged.
+- **Change (orchestration only).** Before `full` submits a model whose folder holds only another commit's passed smoke, `pace/EXP1_seed_full.py` moves the folder aside with the scorer's logged set-aside (nothing deleted) and copies the smoke records, with their SHA-256, into a fresh folder. It refuses (and nothing is moved or submitted) if any practice, gates or evaluation record exists, if the scoring code `wf/` differs between the two commits, or if the weights revision, addendum hash, GPU name or stack differ from the smoke's.
+- **Unchanged.** Scoring, prompts, gates, analysis, the addendum's parameter values, the resume check and the chain.

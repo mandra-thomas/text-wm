@@ -1352,6 +1352,42 @@ that cannot be run on its GPU type is reported as "not run", never scored elsewh
   or running job, of a complete or unknown model, the exclusion on the smoke, chain and full submissions, and no chain
   step after a `full` job). `tests/test_lsq.py` on CPU after the change: 114 passed, 1 skipped.
 
+*D2 (2026-12-22): main runs from a deviation tag start in a fresh model folder (orchestration only).* Tag
+`research-EXP1-house-qfree-deviation-2026-12-22-D2`.
+- What happened: the main jobs of Qwen3-8B and Qwen3.5-9B submitted from the D1 tag (7878976, 7878977) stopped within a
+  minute, before any prompt was scored: the scorer's resume check (section 10) found `scores/<model>/run_meta.json` written
+  by the smoke at the params tag (commit e032ee6) and refused to append under the D1 commit ("commit changed since the
+  saved work"). The check is correct and is not changed.
+- What changed: before `pace/EXP1_submit.sh full` submits a model, a new helper `pace/EXP1_seed_full.py` checks every named
+  model and then, for a model whose run record was written by another commit, moves the model folder aside with the
+  scorer's own set-aside (`<model>.superseded-<UTC>`, logged in `scores/set_aside.log`; nothing deleted), as clarification
+  17 prescribes for a logged deviation before data, and copies the smoke records into a fresh `scores/<model>/smoke/`
+  together with `seeded_from.json` (source folder, source commit and tag, SHA-256 of each copied file, checked after the
+  copy). The main job then writes a new run record with its own commit, so no commit resumes another commit's saved work;
+  a later resubmission from the same commit resumes as before. A folder with no run record, or one written at the current
+  commit, is left as it is.
+- Conditions, all checked for every named model before anything is moved or submitted (otherwise nothing is): the folder
+  holds nothing but the run record and `smoke/` (no practice, gates or evaluation record); the smoke passed; its checkout
+  was clean; the scoring code (`wf/`) is identical between the smoke's commit and the current one (`git diff` empty); and
+  the weights revision, the addendum hash, the GPU name and the stack (python, torch, transformers) recorded at the smoke
+  equal the current ones. These are the run-record fields the scorer would have compared on a resume, except the commit,
+  whose change is confined to orchestration and notes by the `wf/` condition. The attention implementation is fixed by
+  the same stack and weights and is recorded again by the main job.
+- Why not the alternatives: writing the main run to a separate output root would split the analysis root (status markers,
+  gates and completion files are read from one `scores/` root) and would need a scorer change so that practice could read
+  the smoke from another place; allowing the new commit to resume the old record would weaken the resume check. A fresh
+  smoke under the new tag is not possible while the Gemma-4-31B smoke is queued (the `smoke` stage refuses then) and would
+  repeat a check of identical scoring code on the same GPU type and stack.
+- What the copied smoke carries into the main run: its pass, its cache decisions (prefix cache and generation cache) and
+  its projection (already used for the time limits); these were produced by the same scoring code.
+- Science: no change to scoring, prompts, gates, margins, estimands, decision rules, analysis or any parameter value; the
+  addendum is byte-identical. No EXP1 practice or evaluation score existed (the two refused jobs scored nothing).
+- Tests: `tests/test_lsq.py` gains shell-simulation tests with a fake sbatch: the refusal reproduced with the real check,
+  then `full` sets the folder aside, copies the smoke byte for byte, submits, and the new commit is accepted by the real
+  check while the old one is refused; a same-commit resubmission sets nothing aside; and refusals that move and submit
+  nothing when practice records exist, when `wf/` changed, when the GPU name differs, or when the smoke did not pass.
+  `tests/test_lsq.py` on CPU after the change: 119 passed, 1 skipped.
+
 ---
 
 ## 14. Named parameters, fixed in a tagged addendum
