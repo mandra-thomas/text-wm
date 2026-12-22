@@ -7,6 +7,7 @@ Times are cluster time (EST), 2026-12-15 unless stated.
 | 7760048 | calibration 1 (factored rendering, uncoupled player, neutral line only) | e7c84d6 | cancelled by me at 00:5x after 9 of 38 runs: the rendering did not reach competence |
 | 7760291 | calibration 2 (atomic symbols; factored only as a long-training cell), same blinding | 91ae7fb | finished 34/34; readout archived as `research_2026-12/PB_ST/calib_readout.json` |
 | 7873905 | calibration 3 (stage-2 recipe ladder R1-R3, design 9.1; stage-1, uncoupled and replay runs, neutral line only, competence only), seeds 9001-9008, 56 runs; exec checkout `exec/research-PB-ST-calib3-2026-12-22` | c1b1230 (tag `research-PB-ST-calib3-2026-12-22`) | submitted 2026-12-22 |
+| 7874027 | planted rerun (design 8.0: 15 learners x noise 1/1.5/2 x 32/48/64 seeds x 20 replicates; b and seed count; planted competence), NumPy only, no study data; output `dev/planted2/` | cc32840 (tag `research-PB-ST-dev-2026-12-22`) | submitted 2026-12-22 |
 
 ## Calibration 1, what it read (competence only)
 
