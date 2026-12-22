@@ -7,7 +7,9 @@ Designs were collected from the results registry (`notes/REGISTRY.tsv`) and the 
 archive. Revised on 20 Dec 2026 after an independent review: missing designs added, several statements corrected against
 their sources, and the order in section 3 restated. Revised again the same day after a confirming review: an entry on a
 non-oracle verifier baseline (formerly B14) was found to duplicate thresholds the decision studies already use and moved to
-the closing list of ideas, and several statements were narrowed to their sources.
+the closing list of ideas, and several statements were narrowed to their sources. Section 00, added on 22 Dec 2026, states
+the research questions of the conditional-evidence framing and the order of new work; it changes nothing in sections 0
+to 3.
 
 **How to read the citations.** A citation `branch:path` names a file in this repository on that branch; read it with
 `git show <branch>:<path>`. Tags are of two kinds: an *annotated* tag (a tag object with its own message) or a
@@ -40,6 +42,109 @@ to exist on 20 Dec 2026. Archive paths were checked in the archive; public reade
 - *The 548 failures*: the settled ALFWorld failures of the replication study PA67 (studies 6 and 7 of the ALFWorld validity work, on
   games not used before; Study 6 scores likelihoods, Study 7 reads written predictions). *The original failures*: the 200
   settled failures of the earlier written-prediction study (`human_audit/DESIGN.md`, section 2).
+
+---
+
+## 00. Direction from 22 Dec 2026: conditional evidence use, and the order of work that follows
+
+*Added 22 Dec 2026. Sections 0 to 3 below are unchanged and still describe the 20 Dec backlog.* The framing, the novelty
+comparison with the six closest papers and the tiering of existing claims are in
+`research/post-course-2026-12:notes/research/claims_register_2026-12.md`, section "Update of 2026-12-22"; this section
+gives only the research questions, what earlier studies already answer, and the order of new work. The study names below
+(ADR, CSA, GUR, FACT, SGU, QFL, CED, STAMP, CLX, EXP1b) are the current identifiers. Their design drafts are kept in the
+run archive and are not yet in this repository; none is frozen, and no score of any of them exists.
+
+### 00.1 The questions
+
+The program asks whether a language-model world model can (Q1) infer a hidden state from evidence of known informational
+value; (Q2) tell evidential value apart from semantic relevance and from how desirable the content is to the agent; (Q3)
+carry the inferred state through the transition of the specific action judged; (Q4) stay invariant when the context is
+irrelevant to that action's outcome, whether because the history settles the outcome or because the outcome does not
+depend on what the cue informs; and (Q5) use such predictions in sequential decisions. The overarching question is
+whether these capabilities are behaviourally dissociable. A cue may legitimately change the inferred state without
+legitimately changing the predicted consequence of a particular action; the designs below are built around that case. A
+behavioural dissociation would not show separate internal mechanisms, and no planned study claims one.
+
+### 00.2 What earlier studies already answer, and the contrast each question still lacks
+
+| Question | Already measured (where) | What that showed | Contrast not yet run |
+|---|---|---|---|
+| Q1 state inference | LS and BG (controlled house, seven models; BG's goal-free ladder), EXP1 (frozen 22 Dec, question-free readout), PA-SB (action-free state answers, TextWorld) | Six of seven models barely use a stated reliability; Gemma-4-31B is the exception | A state answer elicited without the action and with an experimenter-stated posterior (EXP1b, reviewed, conditional on EXP1) |
+| Q2 evidence versus relevance and desirability | LS carriers (task line, label, card), BG goal against poster, the goal-versus-card reanalysis (post hoc), X2N (names crossed with desirability), FU wall note, EXP2 (frozen 22 Dec, non-goal controls on ALFWorld failures), the sources controls | Mention effects are large in some models; the objective's role matters but its sign differs by model; one carrier at a time | Two sources in the same prompt with independently crossed reliability, and the objective against the notice at equal stated reliability (CSA) |
+| Q3 propagation through the transition | BG's split into belief route, conditional-outcome route and residual (residual not assessable; the conditional outcome always had one sign), IV2 (one model, internal), workstream E (stated fact, then outcome), τ-auth (a rule that makes the task irrelevant, retail, one model) | No behavioural reading of propagation in any model | The sign and size of the state-to-outcome dependence varied at a fixed belief, including zero and reversed (ADR) |
+| Q4 invariance | Settled histories: LS, the preregistered ALFWorld failures, PA67, PA-SB, RR, FU. Outcome-irrelevant but uncertain: τ-auth only | Invariance on settled histories fails widely | An uncertain state whose cue is irrelevant to this action's outcome (ADR's zero-dependence cell); the same outcome-level effect reached by settlement versus by irrelevance of the dynamics (GUR, part 3) |
+| Q5 decisions | DS-PA (within-state ranking), the crafting loop (DS-CL) with oracle score edits, B1 (question-free rescoring of logged crafting states), agent-harm, natcons, CL, CL2 | Ranking worsens in three of four models; suppression of useful feasible actions carries the loop's extra interactions (one architecture, one model); closed loops mostly stopped at gates | Decisions where the objective is legitimate evidence (SGU); an executed question-free loop (QFL); adequate exposure (CLX); structure (STAMP); non-oracle correction (CED) |
+
+### 00.3 Order of new work, and what each result would teach
+
+The order puts first the contrasts that discriminate between explanations and that no prior paper has run; necessary
+validation of earlier results comes next; breadth over models or benchmarks is added only where it resolves a stated
+uncertainty.
+
+1. **ADR, action-dependent relevance (first).** A machine has a hidden compartment; a cue generated by a stated process
+   moves the exact belief that the compartment holds the target; a separately assigned mode sets how the action's success
+   depends on the compartment, from strongly positive through zero to strongly negative, with the same desired outcome in
+   every mode. Belief, transition with the mode, and transition with the state stated are scored separately. *If the cue's
+   effect follows the dependence* (zero at zero, reversed when reversed, and equal to the model's own belief shift times
+   its own reading of the dependence), the objective acts as state evidence that is propagated coherently, and the
+   remaining problem is settlement and calibration. *If the effect is constant across modes*, the objective pushes the
+   outcome directly, an action-specific failure of invariance that neither the irrelevant-context papers nor the
+   goal-leakage paper test. *If the belief moves but the transition ignores it*, the failure is one of propagation. A mixed
+   pattern across models is itself informative, because each reading is per model. No earlier study varies the sign of
+   the dependence; τ-auth is the only zero-dependence precedent (one model, another world). The chief risk: the readings need
+   models that read the stated dependence, which BG's stated-state checks suggest is easier than graded belief.
+   *Overlap to avoid:* ADR's belief stage and stated-state stage measure the same quantities as EXP1b's state question
+   and FACT's two stages. They should share items and readout, so that belief is not re-measured three times under three
+   names; what is new in ADR is only the varied dependence.
+2. **CSA, competing information sources.** The objective and a notice appear together; each is generated by a stated
+   process whose reliability (informative, random, anti-informative) is crossed with the other's, and both carry the same
+   words in different frames. The behavioural parameters are each source's weight and a goal-match term. *Equal weights
+   at equal reliability, additive combination and reversal under anti-informative objectives* would mean role is
+   recognized; *a larger weight or a goal-match term for the objective alone* would be a role effect separable from
+   wording; *movement toward any named object in either role* would be lexical copying, already known (prior work and
+   this project's mention results). New: concurrent sources and independently crossed reliability, and a confirmatory
+   test of BG's post hoc role reversal. *Overlap to avoid:* one-carrier-at-a-time crossings of reliability, carrier and
+   settlement are done (LS, BG); a larger single-carrier factorial would add instances, not a contrast. Because only
+   Gemma-4-31B tracks stated reliability in LS and BG, the weights are identifiable mainly there; in the other models the
+   readable part reduces to mention terms, which exist. A goal-free reliability screen must precede the role reading,
+   and "not assessable" is the expected outcome for several models.
+3. **GUR, graded outcome uncertainty (only after ADR reads).** Of its three parts, the third (pairs with the same
+   outcome-level effect reached either by settlement or by irrelevance of the dynamics) is the new contrast. The first (a
+   noisy sensor reading before the objective, graded residual uncertainty) is close to the look ladder of ESp, which the
+   models did not read, and to LS's noisy-look history; it should not run unless a goal-free screen shows the ladder is
+   read. The second (a mechanism that works with a probability given by the history) has the same normative structure as
+   ADR's positive dependence cells and adds only a presentation contrast (dependence stated in the history versus in the
+   rules). One point applies beyond GUR: where the state is not settled, the exact log-odds contrast of a cue with a fixed
+   likelihood ratio is that ratio's log at every base rate, so graded-uncertainty tests and readings of existing
+   log-odds results in open histories should use the probability scale.
+4. **FACT, explicit belief-transition factorization (selective mitigation).** A belief stage that may use the objective as
+   evidence, a transition stage that never sees it, and the mixture computed in code, against goal-blind,
+   oracle-belief, oracle-dynamics and a compute-matched two-call baseline. The goal-free transition is Wang et al.'s fix
+   (see the claims register); MIT's state lines and EXP1b's stated posterior are related arms. New only if the factorized
+   predictor keeps most of the legitimate-evidence benefit while removing the inappropriate shift, judged by criteria
+   fixed before confirmatory scores. Its legitimate-evidence half is readable only where the belief stage tracks
+   reliability, the same constraint as CSA. Status: second independent review asked for fixes, no redesign.
+
+**Decision consequences (Q5), a parallel track.** These establish that the predictive results matter for agents; they
+strengthen significance rather than the conditional-evidence contrast. SGU (decisions where the objective is legitimate,
+irrelevant, reversed or superseded evidence; merges the earlier unrun MD design with LEGIT) is projected from BG's scores
+to be decision-competent only in Gemma-4-31B, so it is a one-model study behind a goal-free screen. QFL (executed
+question-free crafting loop) is the necessary validation of the yes/no loop's result, since B1 showed that the
+question-free readout on logged states has the yes/no composition (a post hoc, descriptive reading). CLX is the adequate-exposure successor to the
+agent-harm and natcons loops, which stopped at exposure. CED (does sensitivity to irrelevant counterfactual changes
+predict errors beyond confidence, and can a weight between goal-blind and goal-aware scores fitted without oracle
+information beat both) is the deployable-mitigation question; its draft is incomplete. STAMP (how environment structure
+sets the price of a fixed error) does not repeat DS-CL's depth and observation-mode factors. DCA (cost asymmetry) begins
+as a description of existing trajectories.
+
+**Already running as necessary validation:** EXP1, EXP2 and EXP3, frozen 22 Dec (tags
+`research-EXP1-house-qfree-design-frozen-2026-12-22`, `research-EXP2-frozen-2026-12-22`,
+`research-EXP3-design-frozen-2026-12-22`). They test whether the house and decision results survive a question-free
+readout and how much non-goal sentences reproduce on the ALFWorld failures; they add no new contrast on Q2 to Q4.
+
+**Low value as expansion:** another demonstration that the objective moves predictions; more models or benchmarks
+without a discriminating contrast (except where a gate failure, such as BG's graded step, leaves a question readable in
+too few models); rerunning stopped closed-loop designs unchanged (section 2).
 
 ---
 
