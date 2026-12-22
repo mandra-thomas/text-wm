@@ -1388,6 +1388,52 @@ that cannot be run on its GPU type is reported as "not run", never scored elsewh
   nothing when practice records exist, when `wf/` changed, when the GPU name differs, or when the smoke did not pass.
   `tests/test_lsq.py` on CPU after the change: 119 passed, 1 skipped.
 
+*D4 (2026-12-22): the frozen analysis runs now on the finished models; Gemma-4-31B follows as a pre-declared addendum
+(model-list input only).* Tag `research-EXP1-house-qfree-deviation-2026-12-22-D4`.
+- Owner decision (2026-12-22, verbatim): "yes analyze the finished models now, Gemma as addendum".
+- Situation: section 5 of the runbook and the analysis code run the analysis once, when every model of `MODELS` (here
+  `four`: Gemma-4-31B, Qwen3-8B, Llama-3.1-8B, Qwen3.5-9B) is complete or marked. Qwen3-8B and Qwen3.5-9B are complete
+  (main jobs 7879843 and 7879844 at the D2 commit, `DONE.json` written). Llama-3.1-8B carries the scorer-written marker
+  "not assessable (refused: GC)" from its smoke (job 7872668) and is reported as F in every family with that gate named.
+  Gemma-4-31B has no score: its smoke (7872669) stopped with a GPU out-of-memory error before any score was written, and a
+  fix is being made under a separate deviation. The frozen entry point therefore refuses ("incomplete and not marked").
+  Marking Gemma-4-31B "not run (budget)" or "not run (access)" would be false and is not done.
+- What changed (input only): a new driver `pace/EXP1_analysis_subset.py` loads the addendum with the frozen loader
+  (same parsing, same SHA-256 84cf418c...), restricts the list of models handed to the analysis to named members of
+  `MODELS` (in `MODELS` order), and calls the unchanged entry point `wf.research.lsq.analysis.main`. Every other check
+  runs as frozen: `MARGIN_R`, gates written under this addendum's SHA-256, evaluation files equal to their `DONE.json`
+  hashes, status markers, refusal of an incomplete named model, and the run-once refusal when the output folder holds
+  `metrics.json`. The driver also writes a run record (models analysed, models of `MODELS` left out, the SHA-256 of the
+  driver and of every `wf` module the analysis loaded, commit and tags, Python, numpy and scipy versions). No line of
+  `wf/` changes; `EXP1_parameters.md` is byte-identical.
+- Model set of this run: Qwen3-8B, Llama-3.1-8B (F, refused: GC) and Qwen3.5-9B. Left out: Gemma-4-31B only.
+- Run once: on the archived copy of the run root after its `SHA256SUMS` are verified, with the stored LS root for the
+  6.5 bridge; the items check of `pace/EXP1_analysis.sbatch` (`wf.research.ls.frozen --check`) is run on items
+  materialized from the same checkout. The analysis output is committed as `EXP1_analysis/` (metrics, report, SHA256SUMS,
+  run record). The cluster `analysis` stage is not used for this run, and is not used afterwards for these models.
+- Gemma-4-31B addendum: when its scores are complete (or it carries a refused or not-run marker), it receives the same
+  analysis with `--models gemma4-31b-it`, run from a checkout whose driver and analysis modules are byte-identical to
+  this run's (the module SHA-256 of the two run records must be equal; otherwise the addendum is not run and the
+  difference is reported), into its own output folder (`EXP1_analysis_addendum_gemma4-31b-it/`). It is reported as an
+  addendum. No number, reading or category of this run is recomputed or changed by it. The same holds for any other model
+  of `MODELS` analysed later.
+- No pooling: every model is analysed and reported separately; nothing is averaged across models. The summary sentences
+  (9.7) of this run state counts among the models of this run only; a sentence about "the models" needs at least four
+  assessable models and so cannot be written from this run, nor from the addendum alone.
+- What this departs from: the pre-specified condition of when the single analysis runs (every model complete or marked),
+  changed after evaluation scores of two models existed. No analysis output existed and no contrast had been computed or
+  read when D4 was recorded (only contrast-blind smoke and gate fields). Per-model output does not depend on which other
+  models are analysed (test t10; D4 test), so estimands, readings, decision rules and categories per model are as
+  frozen.
+- Science: no change to scoring, prompts, gates, margins, estimands, decision rules, analysis code or any parameter value.
+- Tests: `tests/test_lsq.py` gains a D4 test: the frozen entry point refuses with two models incomplete; the driver
+  refuses a model not in `MODELS`, a model named twice and an incomplete named model (nothing written, the frozen loader
+  restored); a two-model run writes the three outputs and the run record, lists the left-out models, keeps the addendum
+  SHA-256 and reports the refused model as F everywhere; its per-model output equals the frozen analysis of the full set
+  with the other models marked, and equals a later single-model run; the run-once and record-overwrite refusals hold.
+  On CPU: the D4 test and the existing analysis tests t10 and b1 pass (no existing file of `wf/`, `pace/` or `tests/`
+  changed apart from the appended test).
+
 ---
 
 ## 14. Named parameters, fixed in a tagged addendum

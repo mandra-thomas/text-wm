@@ -855,3 +855,11 @@ Recorded and tagged (`research-EXP1-house-qfree-deviation-2026-12-22-D2`) before
 - **What happened.** The D1 main jobs (7878976, 7878977) were refused at start by the scorer's resume check, because the model folders held a run record written by the smoke at the params tag. The check is correct and unchanged.
 - **Change (orchestration only).** Before `full` submits a model whose folder holds only another commit's passed smoke, `pace/EXP1_seed_full.py` moves the folder aside with the scorer's logged set-aside (nothing deleted) and copies the smoke records, with their SHA-256, into a fresh folder. It refuses (and nothing is moved or submitted) if any practice, gates or evaluation record exists, if the scoring code `wf/` differs between the two commits, or if the weights revision, addendum hash, GPU name or stack differ from the smoke's.
 - **Unchanged.** Scoring, prompts, gates, analysis, the addendum's parameter values, the resume check and the chain.
+
+## EXP1 (house question-free readout), deviation D4: analysis of the finished models now, Gemma-4-31B as an addendum (2026-12-22)
+
+Recorded and tagged (`research-EXP1-house-qfree-deviation-2026-12-22-D4`) before any EXP1 analysis output existed and before any contrast was computed. The full text is in `notes/research/paperA_cpu/designs/EXP1_house_question_free.md`, section 13.
+
+- **Decision.** Owner, 2026-12-22: "yes analyze the finished models now, Gemma as addendum".
+- **Change (model-list input only).** `pace/EXP1_analysis_subset.py` runs the unchanged frozen analysis entry point on named members of `MODELS`: now Qwen3-8B, Qwen3.5-9B (complete) and Llama-3.1-8B (not assessable, refused: GC). Gemma-4-31B, not yet scored, later receives the same analysis code byte for byte, reported as an addendum that changes no number of this run.
+- **Unchanged.** Scoring, prompts, gates, margins, estimands, decision rules, the analysis code and the addendum's parameter values. No pooling across models.

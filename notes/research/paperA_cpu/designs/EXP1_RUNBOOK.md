@@ -171,6 +171,14 @@ every model's gates file against the addendum SHA-256 and every evaluation file 
 `metrics.json` exists (review m4); the analysis refuses while `MARGIN_R` is None. Every model is reported separately, with its category per family and the failed gate named where one failed;
 the summary sentences follow 9.7.
 
+Deviation D4 (owner decision of 2026-12-22): the analysis runs once now on the finished models, from a checkout at the D4
+tag, on the archived run root after its checksums are verified:
+`python pace/EXP1_analysis_subset.py --models qwen3-8b,llama3.1-8b,qwen3.5-9b --record <out>/run_record.json --root <run>/scores --params <addendum> --ls-root <LS> --out <out>`
+(the driver restricts only the model list and calls the unchanged entry point, then writes the run record into the
+output folder; design note section 13, D4). Gemma-4-31B later gets the same command with
+`--models gemma4-31b-it` and its own output folder, with module hashes equal to this run's record; it is an addendum and
+changes nothing of this run. The cluster `analysis` stage is not used for these models.
+
 ## 6. Copy-off, checksums and what to commit
 
 1. Copy `$EXP1_ROOT` (minus `weights/` downloads; keep the weight records) to the run archive under

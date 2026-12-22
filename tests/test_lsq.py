@@ -1985,3 +1985,71 @@ def test_d2_fresh_folder_refusals_move_and_submit_nothing(tmp_path, case):
             for p in (root / "scores").rglob("*")} == before
     with pytest.raises(SystemExit, match="changed since the saved work"):   # the folder still refuses commit b
         S.check_meta(out, _d2_meta(b))
+
+
+# ---------------------------------------------------------------------------- deviation D4 (model-list input only)
+
+
+def _d4_module():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("exp1_analysis_subset", HERE.parent / "pace" / "EXP1_analysis_subset.py")
+    mod = importlib.util.module_from_spec(spec)
+    import sys
+    sys.modules[spec.name] = mod      # dataclasses resolve the module of SubsetParams through sys.modules
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _canon(x):
+    return json.dumps(json.loads(json.dumps(x)), sort_keys=True)
+
+
+def test_d4_subset_runs_frozen_analysis_with_identical_per_model_output(monkeypatch, tmp_path):
+    monkeypatch.setenv("WF_LSQ_TEST", "1")
+    D4 = _d4_module()
+    pfile = _write_fixture(tmp_path, "four")
+    p4 = PR.load(pfile)
+    root = tmp_path / "run"
+    _run(M.MockBackend(), root / "qwen3-8b", p4, ("smoke", "practice", "evaluation"))
+    PR.mark_refused(root, "llama3.1-8b", "GC", {"stage": "smoke"}, p4)
+    lsr = tmp_path / "LS"
+    (lsr / "evaluation").mkdir(parents=True)
+    args = lambda out: ["--root", str(root), "--params", str(pfile), "--ls-root", str(lsr), "--out", str(out)]  # noqa: E731
+    # the frozen entry point refuses while gemma4-31b-it and qwen3.5-9b are incomplete
+    with pytest.raises(SystemExit, match="incomplete and not marked"):
+        A.main(args(tmp_path / "frozen_out"))
+    # refusals of the model list: not in MODELS, named twice, a named model incomplete; nothing written
+    for bad, msg in (("qwen3-8b,mistral-7b-v0.3", "not in MODELS"), ("qwen3-8b,qwen3-8b", "each once"),
+                     ("qwen3-8b,qwen3.5-9b", "incomplete and not marked")):
+        with pytest.raises(SystemExit, match=msg):
+            D4.main(["--models", bad, "--record", str(tmp_path / "r_bad.json")] + args(tmp_path / "bad_out"))
+        assert not (tmp_path / "bad_out" / "metrics.json").exists() and not (tmp_path / "r_bad.json").exists()
+        assert PR.load(pfile).model_tags == PR.FOUR          # the frozen loader is restored after a refusal
+    out, rec = tmp_path / "out", tmp_path / "rec.json"
+    assert D4.main(["--models", "qwen3-8b,llama3.1-8b", "--record", str(rec)] + args(out)) == 0
+    assert {f.name for f in out.iterdir()} == {"metrics.json", "report.md", "SHA256SUMS"}
+    m = json.loads((out / "metrics.json").read_text())
+    assert set(m["status"]) == {"qwen3-8b", "llama3.1-8b"} and m["params_sha256"] == p4.sha256
+    assert m["params"]["not_in_this_run"] == ["gemma4-31b-it", "qwen3.5-9b"] and m["params"]["models"] == "four"
+    assert {d["category"] for d in m["models"]["llama3.1-8b"]["decisions"].values()} == {"F"}
+    r = json.loads(rec.read_text())
+    assert r["analysed"] == ["qwen3-8b", "llama3.1-8b"] and "wf.research.lsq.analysis" in r["module_sha256"]
+    assert r["outputs_sha256"]["metrics.json"] == hashlib.sha256((out / "metrics.json").read_bytes()).hexdigest()
+    assert PR.load(pfile).model_tags == PR.FOUR
+    # identical per-model output to the frozen analysis of the full set with the other models marked
+    full = tmp_path / "full"
+    shutil.copytree(root, full)
+    for x in ("gemma4-31b-it", "qwen3.5-9b"):
+        PR.mark_not_run(full, x, "budget", p4)
+    mf = A.analyse(full, p4, lsr)
+    for x in ("qwen3-8b", "llama3.1-8b"):
+        assert _canon(m["models"][x]) == _canon(mf["models"][x])
+    # a later single-model run (the addendum form) gives the same per-model output again
+    out2 = tmp_path / "out_addendum"
+    assert D4.main(["--models", "qwen3-8b", "--record", str(tmp_path / "rec2.json")] + args(out2)) == 0
+    assert _canon(json.loads((out2 / "metrics.json").read_text())["models"]["qwen3-8b"]) == _canon(m["models"]["qwen3-8b"])
+    # runs once; a run record is never overwritten
+    with pytest.raises(SystemExit, match="runs once"):
+        D4.main(["--models", "qwen3-8b", "--record", str(tmp_path / "rec3.json")] + args(out))
+    with pytest.raises(SystemExit, match="exists"):
+        D4.main(["--models", "qwen3-8b", "--record", str(rec)] + args(tmp_path / "out3"))
