@@ -18,3 +18,11 @@ ledger rows (CPU jobs). The main job reads the lead from the calibration file th
 and refuses to start without a complete calibration of the same commit. Before submission `calib2/`, `main/` and
 `main_prep_carry/` did not exist. A resubmission of the main job follows the rule of design note section 10 (kept
 prepared data in `main_prep_carry/`, never refitted).
+
+**22 Dec, main 7875131 failed (scratch quota).** At 2:33 (03:06 EST) the runner stopped with rc=1: a torch save in a unit's `.tmp` folder failed ("unexpected pos") because scratch reached its 300 GB quota, and the carry copy of prepared data failed on the same quota, so `main_prep_carry/` was never written (only a partial `main_prep_carry.new`, 20 KB, which the job script removes before any new carry). At that point 646 of 676 condition units had `DONE`; the 30 unfinished units are all in the spare seeds 3025 and 3026 (both worlds). Space was freed by deleting verified copies of older study folders (none of PB_COR).
+
+| Job | What | Commit | State |
+|---|---|---|---|
+| 7879260 | main resubmission, same file, same exec checkout (HEAD cd82600, clean), submitted 22 Dec about 04:50 EST | cd82600 | submitted |
+
+By the resubmission rule (design, section 10), the prepared data of (world, seed) 3025 and 3026 are refitted on the new node because no carry was kept; if the refit's hashes differ from those read by their finished units, the analysis drops those (world, seed)s as `prep_not_assessable`. Those are the two spare seeds, so 24 complete seeds remain in that case.
