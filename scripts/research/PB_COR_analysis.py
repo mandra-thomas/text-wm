@@ -36,7 +36,8 @@ P3_ARMS = ("IPW", "SOFTINT")
 # constants fixed before the freeze
 ALPHA = 0.05              # one-sided level of every part, and of the Holm-adjusted primaries
 M_LEGIT = 0.25            # legitimate share within this of its exact value, 1
-HALF = 0.5                # "inappropriate share at least halved" against ML
+HALF = 0.5                # "inappropriate dependence at least halved" against the same seed's ML: point estimate of the
+HALF_LOW = 0.25           # share removed at least HALF and its 95% interval above HALF_LOW (every arm, both worlds)
 LEGIT_LOW = 0.75          # "legitimate share lost": its upper bound below this
 REG_P = 0.05              # a settled failure is registered when the neutral-line success probability is at most this
 REG_MIN = 30              # registered probes a model needs
@@ -178,9 +179,20 @@ def competence(S, seeds) -> dict:
 
 
 def lead_rule(comp: dict) -> str:
-    """Fixed before calibration: the lead weighting is IPW, unless IPW fails the per-arm competence rule in calibration
-    while IPWC passes; then IPWC."""
-    return "IPWC" if (not comp["IPW"]["competent"] and comp["IPWC"]["competent"]) else "IPW"
+    """Fixed before calibration, applied to the calibration's competence data only: the unclipped weights (IPW) lead if
+    they are competent on every calibration seed in both worlds; otherwise the clipped weights (IPWC)."""
+    sh = comp.get("IPW", {}).get("share", {})
+    return "IPW" if all(sh.get(g) == 1.0 for g in GENS) else "IPWC"
+
+
+def halved(S, g, a, seeds, nmin) -> dict:
+    """Share of the inappropriate dependence removed against ML of the same seed, 1 - inapp(arm) / inapp(ML), mean over
+    seeds with its 95% t interval; passes if the mean is at least HALF and the interval lies above HALF_LOW."""
+    r = 1.0 - _col(S, g, a, "inapp", seeds) / _col(S, g, "ML", "inapp", seeds)
+    r = r[np.isfinite(r)]
+    t = tci(r)
+    ok = len(r) >= max(2, nmin) and t[0] >= HALF and t[1] > HALF_LOW
+    return {"removed": t, "pass": bool(ok)}
 
 
 def arm_parts(S, g, a, seeds, nmin) -> dict:
@@ -196,22 +208,25 @@ def arm_parts(S, g, a, seeds, nmin) -> dict:
 
 
 def classify(S, g, a, seeds, nmin=None) -> str:
-    """The reading of one arm against ML, unadjusted, each part one-sided at ALPHA; checks in this order."""
+    """The reading of one arm against ML, unadjusted, each part one-sided at ALPHA (the halving part by its point estimate
+    and interval, see halved); checks in this order. An arm that meets every other part of its world's correction reading
+    but not the halving part reads "partial (direction only)"."""
+    nmin = MIN_SEEDS if nmin is None else nmin
     c = lambda arm, k: _col(S, g, arm, k, seeds)  # noqa: E731
     P = arm_parts(S, g, a, seeds, nmin)
     kl_p, br_p = (P[k] for k in ("divergence from the interventional target lower than ML's", "Brier score lower than ML's"))
     better = kl_p <= ALPHA and br_p <= ALPHA
     if p_greater(c(a, "kl_neutral") - c("ML", "kl_neutral"), 0.0, nmin) <= ALPHA and not better:
         return "loss of competence"
-    halved = p_greater(HALF * c("ML", "inapp") - c(a, "inapp"), 0.0, nmin)
+    half = halved(S, g, a, seeds, nmin)["pass"]
     if g == "LR9":
         if all(v <= ALPHA for v in P.values()):
-            return "selective correction"
-        if halved <= ALPHA and p_greater(LEGIT_LOW - c(a, "legit"), 0.0, nmin) <= ALPHA:
+            return "selective correction" if half else "partial (direction only)"
+        if half and p_greater(LEGIT_LOW - c(a, "legit"), 0.0, nmin) <= ALPHA:
             return "blanket or non-selective reduction"
-    elif halved <= ALPHA and better:
-        return "corrected (no legitimate part exists in this world)"
-    held = [k for k, v in list(P.items()) + [("inappropriate share at least halved", halved)] if v <= ALPHA]
+    elif better:
+        return "corrected (no legitimate part exists in this world)" if half else "partial (direction only)"
+    held = [k for k, v in P.items() if v <= ALPHA] + (["inappropriate dependence at least halved"] if half else [])
     fixes = [k for k in held if not k.startswith("legitimate")]     # keeping the legitimate share alone is no correction
     return ("partial: " + "; ".join(held)) if fixes else "not corrected"
 
@@ -220,7 +235,8 @@ def family(S, arms, seeds, nmin) -> dict:
     per = {}
     for a in arms:
         parts = arm_parts(S, "LR9", a, seeds, nmin)
-        per[a] = {"parts": parts, "p": max(parts.values())}
+        h = halved(S, "LR9", a, seeds, nmin)                   # a size condition, not a test: an arm failing it cannot
+        per[a] = {"parts": parts, "halved": h, "p": max(parts.values()) if h["pass"] else 1.0}    # carry the primary
     best = min(per, key=lambda a: per[a]["p"])
     return {"arms": per, "best": best, "p_one_sided": min(1.0, len(arms) * per[best]["p"])}
 
@@ -246,7 +262,8 @@ def decide(S, seeds, lead="IPW", min_seeds=None) -> dict:
     out["competence"] = competence(S, seeds)
     P = {}
     P["P1"] = {"what": "a privileged correction (exact, clipped exact, or hidden-state estimated weights) is selective: more selective "
-               "than ML's matched global shrink, legitimate share kept, divergence and Brier lower (informative world; "
+               "than ML's matched global shrink, legitimate share kept, divergence and Brier lower, inappropriate dependence at least "
+               "halved against the same seed's ML (informative world; "
                "Bonferroni over the three)", **family(S, P1_ARMS, seeds, nmin)}
     P["P2"] = {"what": "a deployable correction (transcript-only weights, redrawn line, penalty, naive mixing, tagged mixing) is "
                "selective in the same sense (Bonferroni over the five)", **family(S, P2_ARMS, seeds, nmin)}
@@ -367,7 +384,7 @@ def calibration(root: Path) -> dict:
     seeds = sorted(set.intersection(*[set(v) for v in S.values()]))
     comp = competence(S, seeds)
     keys = ("comp_kl_ratio", "comp_auc_level", "comp_auc_settled", "comp_certain", "kl_neutral", "p_retry_ne")
-    return {"seeds": seeds, "competence": comp, "lead": lead_rule(comp),
+    return {"seeds": seeds, "competence": comp, "lead": lead_rule(comp), "lead_rule": lead_rule.__doc__.split(":", 1)[1].strip(),
             "means": {f"{g} {a}": {k: float(np.mean(_col(S, g, a, k, seeds))) for k in keys} for (g, a) in sorted(S)},
             "sec_mean": {a: {k: float(np.mean([x[k] for x in v])) for k in v[0]} for a, v in sec.items()},
             "mb_mean": {a: float(np.mean(v)) for a, v in mb.items()},
@@ -387,7 +404,8 @@ def report(Z) -> str:
         L += [f"**{k}.** {v['what']}: **{v['reading']}** (one-sided p {v['p_one_sided']:.2g}; Holm-adjusted {v['holm']:.2g})", ""]
         if "arms" in v:
             for a, x in v["arms"].items():
-                L += [f"- {a} (p {x['p']:.2g}): " + "; ".join(f"{n} p = {q:.2g}" for n, q in x["parts"].items())]
+                L += [f"- {a} (p {x['p']:.2g}): " + "; ".join(f"{n} p = {q:.2g}" for n, q in x["parts"].items())
+                      + f"; share of the inappropriate dependence removed {fmt(x['halved']['removed'], 2)}, halved {x['halved']['pass']}"]
         elif "units" in v:
             L += [f"- {u}: testable {x['testable']}, seeds readable {x['seeds_readable']}, p {x['p'] if x['p'] is None else round(x['p'], 4)}, nats {x['nats']}" for u, x in v["units"].items()]
         else:
@@ -414,7 +432,7 @@ def report(Z) -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True); ap.add_argument("--refs"); ap.add_argument("--out", required=True)
-    ap.add_argument("--lead", choices=("IPW", "IPWC"), default="IPW", help="from the calibration's lead rule (--calib)")
+    ap.add_argument("--lead", choices=("IPW", "IPWC"), required=False, help="from the calibration's lead rule (--calib); required with --root of a main run")
     ap.add_argument("--calib", action="store_true", help="read a competence-only calibration root instead")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
@@ -422,6 +440,8 @@ def main():
         C = calibration(Path(a.root))
         (out / "calibration.json").write_text(json.dumps(C, indent=1)); print(json.dumps(C, indent=1))
         return
+    if a.lead is None:
+        raise SystemExit("--lead is required: take it from the calibration file (calibration.json, key lead)")
     Z = analyse(*load(Path(a.root), Path(a.refs)), lead=a.lead)
     (out / "metrics.json").write_text(json.dumps(Z, indent=1))
     (out / "report.md").write_text(report(Z))

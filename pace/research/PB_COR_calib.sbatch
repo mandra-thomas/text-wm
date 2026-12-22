@@ -1,7 +1,7 @@
 #!/bin/bash
 # PB-COR calibration (competence only, neutral line, 3 seeds x 2 worlds x 13 arms = 78 arm units; measured pace about 2300 s, x1.3).
 # Submit from the execution checkout of the frozen commit:  cd $ROOT/exec/<name> && sbatch pace/research/PB_COR_calib.sbatch
-# (main: LEAD=IPW sbatch pace/research/PB_COR_main.sbatch, the variable before sbatch). CPU only; no --deadline.
+# Its calibration_summary/calibration.json carries the lead weighting that PB_COR_main.sbatch reads. CPU only; no --deadline.
 #SBATCH -J PB-COR-calib
 #SBATCH -A coc
 #SBATCH -q coc-ice

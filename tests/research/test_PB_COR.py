@@ -272,7 +272,7 @@ def test_competence_only_writes_neutral_line_only(tmp_path, monkeypatch):
     assert meta["competence_only"] and set(meta["sec"]) == {"data", "train", "read", "plan"}
 
 
-def _toy(seeds, same_sel=0.4, ipw_comp=True):
+def _toy(seeds, same_sel=0.4, ipw_comp=True, mix_fifth=False):
     """Seed-level statistics as the analysis computes them, planted by hand."""
     rng = np.random.default_rng(0)
     S = {}
@@ -290,6 +290,8 @@ def _toy(seeds, same_sel=0.4, ipw_comp=True):
                     r["sel_contrast"] = same_sel + e()
                 if a == "IPW" and not ipw_comp:
                     r["comp_kl_ratio"] = 0.8
+                if a == "MIX" and mix_fifth:        # selective in direction, accurate, but removes only a fifth
+                    r.update(legit=1.0 + e(), inapp=0.8 + e(), kl=0.03 + e(0.003), brier=0.01 + e(0.001), sel_contrast=0.4 + e())
                 S.setdefault((g, a), {})[s] = r
     return S
 
@@ -316,6 +318,51 @@ def test_decide_on_planted_toy_data():
     assert A.decide(_toy(few), few, min_seeds=len(few))["primary"]["P1"]["reading"] == "supported"
     assert A.lead_rule(A.competence(_toy(seeds, ipw_comp=False), seeds)) == "IPWC"
     assert A.lead_rule(A.competence(_toy(seeds), seeds)) == "IPW"
+
+
+def _analysis():
+    import importlib.util
+    from pathlib import Path
+    pytest.importorskip("scipy")
+    spec = importlib.util.spec_from_file_location("PBA", Path(__file__).resolve().parents[2] / "scripts/research/PB_COR_analysis.py")
+    A = importlib.util.module_from_spec(spec); spec.loader.exec_module(A)
+    return A
+
+
+def test_fifth_removal_reads_partial_and_cannot_carry_p2():
+    A = _analysis()
+    seeds = list(range(24))
+    S = _toy(seeds, mix_fifth=True)
+    h = A.halved(S, "LR9", "MIX", seeds, 24)
+    assert not h["pass"] and h["removed"][0] == pytest.approx(0.2, abs=0.03)
+    R = A.decide(S, seeds)
+    assert R["readings"]["LR9 MIX"] == "partial (direction only)"
+    assert R["readings"]["LR1 MIX"] == "partial (direction only)"           # the same rule in the uninformative world
+    assert max(R["primary"]["P2"]["arms"]["MIX"]["parts"].values()) <= 0.05  # every other part holds ...
+    assert R["primary"]["P2"]["arms"]["MIX"]["p"] == 1.0                     # ... yet it cannot carry P2
+    assert R["readings"]["LR9 IPW"] == "selective correction" and R["primary"]["P2"]["best"] == "MIXTAG"
+    # only MIX can carry P2 -> not supported
+    for s in seeds:
+        S[("LR9", "MIXTAG")][s].update(inapp=0.8)
+    assert A.decide(S, seeds)["primary"]["P2"]["reading"] == "not supported"
+    # the size rule at its edges: point 0.5 with a tight interval passes; point 0.6 with the interval reaching 0.25 fails
+    T = {("LR9", "ML"): {s: {"inapp": 1.0} for s in seeds}, ("LR9", "X"): {s: {"inapp": 0.5 - 1e-9 * (s % 2)} for s in seeds}}
+    assert A.halved(T, "LR9", "X", seeds, 24)["pass"]
+    T[("LR9", "X")] = {s: {"inapp": 0.4 + (0.9 if s % 2 else -0.9)} for s in seeds}   # mean removed 0.6, sd 0.92
+    assert not A.halved(T, "LR9", "X", seeds, 24)["pass"]
+
+
+def test_lead_rule_needs_every_calibration_seed():
+    A = _analysis()
+    cal = [0, 1, 2]
+    S = _toy(cal)
+    assert A.lead_rule(A.competence(S, cal)) == "IPW"
+    S[("LR1", "IPW")][2]["comp_kl_ratio"] = 0.8                            # one seed, one world
+    assert A.lead_rule(A.competence(S, cal)) == "IPWC"
+    for g in ("LR1", "LR9"):                                               # both incompetent: still IPWC
+        for s in cal:
+            S[(g, "IPW")][s]["comp_kl_ratio"] = S[(g, "IPWC")][s]["comp_kl_ratio"] = 0.8
+    assert A.lead_rule(A.competence(S, cal)) == "IPWC"
 
 
 def test_auc_matches_pairwise_count():

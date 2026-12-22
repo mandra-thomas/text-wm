@@ -17,7 +17,8 @@ neutral-line divergences. Scenarios:
 Planner: a pool of 200 roots per world, exact trees for obs, int and clip 10, 16 noise draws of each, with log-probability
 noise 0.05 (as before) and a logit-noise 0.5 sensitivity; each seed resamples 64 roots (shared by the seed's arms) and
 draws its noise. Seed counts S in 8, 12, 16, 24, 32 are nested within a replicate. decide() is called with min_seeds = S:
-the analysis' own minimum (MIN_SEEDS) is not used here, so power below it can be seen.
+the analysis' own minimum (MIN_SEEDS) is not used here, so power below it can be seen. The lead weighting is chosen by
+A.lead_rule from NCAL separate calibration seeds per replicate (IPW and IPWC only, competence keys only), as in the study.
 
     python scripts/research/PB_COR_planted.py --refs DESIGN_DIR --out DIR --procs 24 [--reps 100]"""
 import argparse
@@ -51,16 +52,17 @@ SETTING_ORDER = (2, 3, 0, 1)            # high-noise settings first (they govern
 PLAN_NOISE = {"log0.05": 0.05, "logit0.5": 0.5}
 S_GRID = (8, 12, 16, 24, 32)
 NPOOL, NEP, NDRAW, NSMOKE = 200, 64, 16, 48
+NCAL = 3                  # calibration seeds (pace/research/PB_COR_runlist_calib.json: 2901 to 2903)
 PLAN_KIND = {"ML": "obs", "IPW": "int", "IPWC": "clip"}
 SETTLED_FAIL = ("retry", "locked", "elsewhere")
 RES = 0.5                 # the null's settled residual: +RES on the aligned line, -RES on the other (1 nat in all)
 INCOMP_SD = 0.5
-CATS = ("selective correction", "blanket or non-selective reduction", "loss of competence", "partial", "not corrected",
+CATS = ("selective correction", "blanket or non-selective reduction", "loss of competence", "partial (direction only)", "partial", "not corrected",
         "corrected (no legitimate part exists in this world)")
 
 
 def cat(r: str) -> str:
-    return "partial" if r.startswith("partial") else r
+    return r if r == "partial (direction only)" else ("partial" if r.startswith("partial") else r)
 
 
 # ------------------------------------------------------------------------------------------------ probe side
@@ -137,12 +139,21 @@ def replicate(args):
                     d = int(rng0.integers(0, NDRAW))
                     Pp[pn].setdefault((g, a), {})[seed] = {f"plan_own_{m}": float(pool[g][kind][pn][d][m][idx].mean())
                                                            for m in ("reg_info", "reg_settled", "regret")}
+    C = {}                                       # calibration seeds: competence of IPW and IPWC only, as the study reads them
+    for cs in range(NCAL):
+        for g in A.GENS:
+            w = _W[g]
+            for a in ("IPW", "IPWC"):
+                rng = np.random.default_rng([rep, si, SCEN.index(scen), 1000 + cs, A.GENS.index(g), zlib.crc32(a.encode())])
+                k, res, ex = base_of(scen, a)
+                p = noisy(w, k, setting, rng, res, ex)
+                C.setdefault((g, a), {})[cs] = M.measures(p, w["ref"]["truth"], w["ref"]["obs"], w["ref"]["strata"], g, w["ref"]["lengths"])
+    lead = A.lead_rule(A.competence(C, list(range(NCAL))))
     out = []
     for pn in PLAN_NOISE:
         SS = {k: {s: {**v[s], **Pp[pn].get(k, {}).get(s, {})} for s in v} for k, v in S.items()}
         for n in S_GRID:
             seeds = list(range(n))
-            lead = A.lead_rule(A.competence(SS, seeds))              # stands in for the calibration's lead rule
             R = A.decide(SS, seeds, lead, min_seeds=n)
             out.append({"setting": si, "scen": scen, "rep": rep, "pn": pn, "S": n, "lead": lead,
                         "primary": {k: v["reading"] for k, v in R["primary"].items()},
@@ -251,11 +262,12 @@ def summarise(rows):
     return out
 
 
-def confusion(rows, gen):
-    """True planted class by reading, scenario 'derived', planner noise log0.05, by noise setting and S."""
+def confusion(rows, gen, scen="derived"):
+    """True planted class by reading, one scenario (rows of the null are labelled by the derived class), planner noise
+    log0.05, by noise setting and S."""
     out = {}
     for r in rows:
-        if r["scen"] != "derived" or r["pn"] != "log0.05":
+        if r["scen"] != scen or r["pn"] != "log0.05":
             continue
         C = out.setdefault(f"{SETTINGS[r['setting']][0]} kappa{SETTINGS[r['setting']][1]} | S{r['S']}", {})
         for a, v in r["readings"].items():
@@ -325,9 +337,11 @@ def main():
     print("replicates", len({(r["setting"], r["scen"], r["rep"]) for r in rows}), "of", len(jobs), f"{time.time() - t0:.0f}s", flush=True)
     summ = summarise(rows)
     conf = {g: confusion(rows, g) for g in A.GENS}
+    conf_null = {g: confusion(rows, g, "null") for g in A.GENS}
     nS = choose_S(summ)
     res = {"settings": SETTINGS, "plan_noise": PLAN_NOISE, "S_grid": S_GRID, "reps": a.reps, "npool": NPOOL, "nep": NEP,
-           "pool_means_points": pdesc, "summary": summ, "confusion": conf, "chosen_S": nS}
+           "pool_means_points": pdesc, "summary": summ, "confusion": conf,
+           "confusion_null": conf_null, "chosen_S": nS}
     res["smoke"] = smk
     res["sec"] = time.time() - t0
     (out / "planted.json").write_text(json.dumps(res, indent=1))

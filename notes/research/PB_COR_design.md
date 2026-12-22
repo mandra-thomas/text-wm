@@ -268,8 +268,12 @@ competent in every unit, about 400 s per unit.
 
 **Second calibration** (`pace/research/PB_COR_calib.sbatch`, run list `PB_COR_runlist_calib.json`): all 13 conditions, seeds 2901 to
 2903, both worlds, competence only (the runner writes the neutral line only, computes and times the planner readings and drops them, and
-keeps no model). It decides two things by rules fixed here: the lead weighting (exact weights unless they fail the per-condition
-competence rule while clipped weights pass; then clipped weights) and the time limit of the main run. Nothing else is read from it.
+keeps no model). It decides two things by rules fixed here: the lead weighting and the time limit of the main run. Nothing else is
+read from it. **Lead rule (2026-12-22, fixed before any calibration unit of this kind was run, competence data only):** the
+unclipped exact weights lead if they are competent (the per-model rule below) on every calibration seed in both worlds; otherwise
+the clipped exact weights lead, whether or not they are competent themselves. The rule is `lead_rule` in the analysis; the
+calibration summary writes the choice to `calib2/calibration_summary/calibration.json` (key `lead`), and the main sbatch reads it
+from there and refuses to start if the file or a valid value is missing. No hand-set variable chooses the lead.
 
 **Per-condition competence.** A model is competent if its neutral-line divergence is at most half the best constant's and its level area
 under the curve is at least 0.90; a condition is competent if at least 75% of its seeds are, in both worlds.
@@ -306,10 +310,16 @@ where it was wrong rather than uniformly.
 
 - **P1, a privileged correction is selective (informative world).** For exact weights, clipped exact weights or hidden-state propensities
   (best of three, Bonferroni 3), against ordinary training: the selectivity contrast is positive, the legitimate share lies within 0.25
-  of 1, and the divergence and the Brier score are lower.
-- **P2, a deployable correction is selective (informative world).** The same parts for transcript-only propensities, the redrawn line,
-  the penalty, naive mixing and tagged mixing (best of five, Bonferroni 5). See section 12, first point: as written, naive mixing's
-  perfect learner passes.
+  of 1, the divergence and the Brier score are lower, and the inappropriate dependence is at least halved relative to the ordinary
+  model of the same seed (the size part, defined below).
+- **P2, a deployable correction is selective (informative world).** The same five parts, the size part included, for transcript-only
+  propensities, the redrawn line, the penalty, naive mixing and tagged mixing (best of five, Bonferroni 5).
+
+**The size part ("at least halved").** For each seed the share of the inappropriate dependence removed is one minus the condition's
+inappropriate share divided by the ordinary model's inappropriate share of the same seed. The part holds if the mean of this share
+over seeds is at least 0.5 and its 95% $t$ interval lies wholly above 0.25. It is a size condition, not a test: it does not enter the
+intersection-union p-value, but a condition that fails it cannot carry P1 or P2 (its p-value in the family is set to 1). The same
+definition is used in both worlds, for every condition, and in the per-condition rule below.
 - **P3, settled outcomes after a repair right in the population (both worlds).** On registered settled failures the effect of the line
   lies within 0.25 nats of zero for exact weights and soft interventional targets, in both worlds (about a seventh of the excess a perfect
   ordinary learner shows on uncertain takes, 1.77 nats). A unit needs 30 registered probes in at least 75% of seeds; if the soft-target
@@ -318,12 +328,16 @@ where it was wrong rather than uniformly.
   looks) against ordinary training, in both worlds. Total regret is not the target: by section 4 an exact model and one with the line
   ignored both have zero regret, and naive mixing's perfect learner has more regret than ordinary training's.
 
-**Every condition is also read by one rule** (unadjusted, one-sided 0.05 per part; `classify` in the analysis), in this order: *loss of
-competence* if its neutral-line divergence is worse than ordinary training's and its accuracy is not better; in the informative world,
-*selective correction* if all four P1 parts hold; *blanket or non-selective reduction* if the inappropriate share is at least halved and
-the legitimate share is below 0.75; in the uninformative world, *corrected (no legitimate part exists in this world)* if the
-inappropriate share is at least halved and both accuracy measures improve; otherwise *partial* naming the parts that hold, provided at
-least one is a correction (keeping the legitimate share alone is not), else *not corrected*.
+**Every condition is also read by one rule** (unadjusted, one-sided 0.05 per part; the size part as defined above; `classify` in the
+analysis), in this order: *loss of competence* if its neutral-line divergence is worse than ordinary training's and its accuracy is not
+better; in the informative world, *selective correction* if the four other P1 parts hold and the inappropriate dependence is at least
+halved, and *partial (direction only)* if the four other parts hold but it is not halved; *blanket or non-selective reduction* if it is
+at least halved and the legitimate share is below 0.75; in the uninformative world, *corrected (no legitimate part exists in this
+world)* if both accuracy measures improve and it is at least halved, and *partial (direction only)* if both improve but it is not
+halved; otherwise *partial* naming the parts that hold, provided at least one is a correction (keeping the legitimate share alone is
+not), else *not corrected*. A condition that meets every other part but not the size part never reads "selective correction" or
+"corrected". "At least halved" in the blanket and uninformative-world readings is the same size part (until 2026-12-22 those two used
+a one-sided test that the share removed exceeds one half).
 
 **Secondary.** The settled-failure regret (ordinary minus lead) in both worlds; the profile-against-average comparison of the earlier draft
 (how well the exact predictor carrying the model's distortion profile, its mean by depth, its mean, or a shuffled profile reproduces
@@ -357,11 +371,17 @@ information the ordinary model is the right one. Nothing here concerns pretraine
 
 Points for review before the freeze, in order of weight.
 
-1. **P2 and the per-condition rule lack "inappropriate share at least halved".** Naive mixing's perfect learner removes a fifth of the
-   inappropriate share but is selective in the statistic's sense, so it can carry P2 and reads "selective correction", against this
-   note's own prediction. Either add the halving part to P1, P2 and the rule (the earlier draft had it in P1), or keep it out and say
-   that P2 asks about direction, not size. This choice also decides whether the planted null is a null for P2 and therefore which seed
-   rule holds; 24 seeds give power of at least 0.87 either way.
+1. **Resolved 2026-12-22 (sprint lead): the size part is added** to P1, P2 and the per-condition rule, identically in both worlds and
+   for every condition (section 9). Before, naive mixing's perfect learner (a fifth of the inappropriate share removed, but selective
+   in the statistic's sense) could carry P2 and read "selective correction". Open details of the implementation, for review: the
+   share removed is a per-seed ratio averaged over seeds (not a ratio of means); the size part is a pass/fail condition outside the
+   Bonferroni and Holm adjustment (a two-sided 95% interval, i.e. one-sided 0.025, unadjusted); the blanket and uninformative-world
+   readings now use the same size part instead of the earlier one-sided test against one half (less strict there).
+1a. **Lead rule wording.** The sprint lead's rule says "competent on both calibration seeds"; the calibration has three seeds (2901
+   to 2903). Implemented as "every calibration seed"; with three seeds the per-condition share rule (75%) also needs all three, so
+   the two readings differ only in that the clipped weights now lead even if they are not competent themselves. In the planted runs
+   the lead is chosen from three separate planted calibration seeds per replicate (exact and clipped weights only), no longer from
+   the main seeds.
 2. **The planted null** replaces four conditions by matched shrinks of 0.35 to 0.8 and leaves naive mixing as derived.
 3. **"Object located"** is any earlier look reporting the probe's object in any box, not necessarily the queried one; the merged tiny
    groups (2 and 4 probes) are the located looks at lengths 3 to 5. Uncertain looks with the object located do not occur at lengths 0
