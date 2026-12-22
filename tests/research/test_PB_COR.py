@@ -191,3 +191,138 @@ def test_injection_identities():
     assert np.abs(rem[2] - al[2])[ok].max() < 0.01
     i = np.arange(18)
     assert np.abs(inj[0] - ob[0])[:, i].max() < 0.02
+
+
+# ------------------------------------------------------------------------------------------------ PB-COR v2 additions
+
+
+def test_regret_parts_sum():
+    for gen in ("LR1", "LR9"):
+        al, ob = [], []
+        for g, h in PN.roots(gen, 81, 3):
+            t = PN.ExactTree(gen, g, g, h, 0.5)
+            al.append(PN.normalise(t.masses(("int",)))); ob.append(PN.normalise(t.masses(("obs",))))
+        st = lambda z: tuple(np.stack([x[i] for x in z]) for i in range(3))  # noqa: E731
+        al, ob = st(al), st(ob)
+        r = PN.evaluate(ob, al, PN.expectimax(*al))
+        np.testing.assert_allclose(r["reg_suppressed"] + r["reg_misdirected"], r["reg_wrong_info"], atol=1e-12)
+        np.testing.assert_allclose(sum(r[f"reg_{k}"] for k in PN.NODE_KINDS), r["regret"], atol=1e-12)
+        np.testing.assert_allclose(r["regret"], r["v_star"] - r["value"], atol=1e-9)
+        np.testing.assert_allclose(r["reg_info"], r["reg_premature"] + r["reg_wrong_info"], atol=1e-12)
+
+
+def test_selectivity_identities_and_group_merge():
+    rng = np.random.default_rng(3)
+    n = 600
+    truth = np.clip(rng.random((n, 3)), 0.05, 0.95)
+    ml = 1 / (1 + np.exp(-(M.logit(truth) + rng.normal(0, 1, (n, 3)))))
+    gid = rng.integers(0, M.N_GROUPS, n)
+    gid[gid == 11] = 10; gid[:3] = 11                                   # a group of 3 probes
+    mg = M.merge_small(gid)
+    assert (mg == 11).sum() == 0 and (mg == 10).sum() == (gid >= 10).sum()
+    assert (mg[gid < 10] == gid[gid < 10]).all()
+    s0 = M.selectivity(ml, ml, truth, mg)
+    assert s0["sel_lambda"] == pytest.approx(1) and s0["sel_contrast"] == pytest.approx(0, abs=1e-12)
+    s1 = M.selectivity(M.shrink(ml, 0.35), ml, truth, mg)
+    assert s1["sel_lambda"] == pytest.approx(0.35, abs=1e-6) and s1["sel_contrast"] == pytest.approx(0, abs=1e-6)
+    s2 = M.selectivity(truth, ml, truth, mg)
+    assert s2["sel_E_arm"] == pytest.approx(0, abs=1e-9) and s2["sel_contrast"] >= 0
+
+
+def test_mixtag_data_carry_the_tag():
+    from wf.research.pbcor import run as RUN
+    from wf.research.w6 import data as D6
+    cfg = {"n_train": 400, "eps": 0.5, "cache": "/nonexistent"}
+    d, _, _ = RUN.arm_data(cfg, "LR9", "MIXTAG", 7)
+    share = (d["ids"][:, 0] == D6.PAD).mean()
+    assert share == pytest.approx(0.10, abs=1e-9)
+    d2, _, _ = RUN.arm_data(cfg, "LR9", "MIX", 7)
+    assert (d2["ids"][:, 0] == D6.PAD).sum() == 0
+    assert ((d["ids"][:, 0] == D6.PAD) == (d["ids"][:, 1:] != d2["ids"][:, 1:]).any(1) | (d["ids"][:, 0] == D6.PAD)).all()
+
+
+def test_bos_tag_changes_readouts():
+    m = T.new_model(0).eval()
+    (g, h), = PN.roots("LR9", 5, 1)
+    jobs = [(g, h, ("take", 0, 1)), (2, h, ("look", 2))]
+    a, _ = T.probe_dists(m, jobs)
+    b, _ = T.probe_dists(m, jobs, bos=0)
+    assert np.abs(a - b).max() > 1e-4
+    r0, r1 = T.model_tree(m, g, g, h)[0], T.model_tree(m, g, g, h, 0)[0]
+    assert np.abs(r0 - r1).max() > 1e-4
+
+
+def test_competence_only_writes_neutral_line_only(tmp_path, monkeypatch):
+    import json
+    from wf.research.pbcor import run as RUN
+    fake = {"comp_kl_ratio": 0.1, "comp_auc_level": 0.95, "kl_neutral": 0.01, "p_retry_ne": 0.01, "inapp": 1.0, "legit": 1.0,
+            "kl": 0.1, "p_retry_al": 0.3, "mass_median": 1.0}
+    monkeypatch.setattr(RUN, "probe_measures", lambda cfg, m, g, bos=None: (dict(fake), np.full((10, 3), 0.3)))
+    monkeypatch.setattr(RUN, "load_start", lambda cfg, s: T.new_model(s))
+    monkeypatch.setattr(RUN, "plan_readings", lambda *a, **k: ({"own": {"regret": 0.1}}, {}, np.zeros(1)))
+    cfg = {"root": str(tmp_path), "n_train": 200, "eps": 0.5, "steps": 1, "lr": 1e-3, "commit": "x" * 40, "cache": str(tmp_path / "c"),
+           "competence_only": True, "no_models": True}
+    RUN.arm_unit(cfg, "LR1", "ML", 1)
+    d = tmp_path / "runs" / "LR1" / "ML" / "seed1"
+    assert (d / "DONE").exists() and not (d / "plan.json").exists() and not (d / "episodes.npz").exists()
+    assert np.load(d / "probes.npz")["p"].shape == (10, 1)
+    m = json.load(open(d / "measures.json"))
+    assert set(m) == {"comp_kl_ratio", "comp_auc_level", "kl_neutral", "p_retry_ne", "mass_median"}
+    meta = json.load(open(d / "meta.json"))
+    assert meta["competence_only"] and set(meta["sec"]) == {"data", "train", "read", "plan"}
+
+
+def _toy(seeds, same_sel=0.4, ipw_comp=True):
+    """Seed-level statistics as the analysis computes them, planted by hand."""
+    rng = np.random.default_rng(0)
+    S = {}
+    for g in ("LR1", "LR9"):
+        for a in ("ML", "SAME", "REPLAY", "IPW", "IPWC", "IPWH", "IPWT", "SOFTINT", "SOFTOBS", "CONS", "RANDLINE", "MIX", "MIXTAG"):
+            sel = a in ("SAME", "REPLAY", "IPW", "IPWC", "IPWH", "SOFTINT", "MIXTAG")
+            for s in seeds:
+                e = lambda sd=0.05: float(rng.normal(0, sd))  # noqa: E731
+                legit, inapp = (1.0, 0.05) if sel else ((0.4, 0.35) if a in ("CONS", "RANDLINE") else (1.0, 1.0))
+                r = {"comp_kl_ratio": 0.2 + e(), "comp_auc_level": 0.95, "comp_auc_settled": 0.95, "kl_neutral": 0.02 + e(0.002),
+                     "legit": legit + e(), "inapp": inapp + e(), "kl": (0.03 if sel else 0.08) + e(0.003),
+                     "brier": (0.01 if sel else 0.02) + e(0.001), "sel_contrast": (0.4 if sel else 0.0) + e(),
+                     "reg_nats_all": e(0.05), "plan_own_reg_info": (1.0 if sel else 5.0) + e(0.5), "plan_own_reg_settled": e(0.1)}
+                if a == "SAME":
+                    r["sel_contrast"] = same_sel + e()
+                if a == "IPW" and not ipw_comp:
+                    r["comp_kl_ratio"] = 0.8
+                S.setdefault((g, a), {})[s] = r
+    return S
+
+
+def test_decide_on_planted_toy_data():
+    import importlib.util
+    pytest.importorskip("scipy")
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("PBA", Path(__file__).resolve().parents[2] / "scripts/research/PB_COR_analysis.py")
+    A = importlib.util.module_from_spec(spec); spec.loader.exec_module(A)
+    seeds = list(range(24))
+    R = A.decide(_toy(seeds), seeds)
+    assert R["gates"]["platform"]["pass"] and R["gates"]["clean_data"]["pass"]
+    assert all(R["primary"][k]["reading"] == "supported" for k in ("P1", "P2", "P3", "P4"))
+    assert R["primary"]["P2"]["best"] == "MIXTAG"
+    assert R["readings"]["LR9 IPW"] == "selective correction"
+    assert R["readings"]["LR9 RANDLINE"] == "blanket or non-selective reduction"
+    assert R["readings"]["LR9 IPWT"] == "not corrected"
+    R2 = A.decide(_toy(seeds, same_sel=0.0), seeds)
+    assert not R2["gates"]["clean_data"]["pass"]
+    assert R2["primary"]["P1"]["reading"].startswith("not assessable") and R2["primary"]["P4"]["reading"] == "supported"
+    few = list(range(A.MIN_SEEDS - 1))
+    assert A.decide(_toy(few), few)["primary"]["P1"]["reading"].startswith("not assessable")
+    assert A.decide(_toy(few), few, min_seeds=len(few))["primary"]["P1"]["reading"] == "supported"
+    assert A.lead_rule(A.competence(_toy(seeds, ipw_comp=False), seeds)) == "IPWC"
+    assert A.lead_rule(A.competence(_toy(seeds), seeds)) == "IPW"
+
+
+def test_auc_matches_pairwise_count():
+    rng = np.random.default_rng(4)
+    for _ in range(20):
+        a, b = rng.integers(0, 6, 40) / 5.0, rng.integers(0, 6, 30) / 5.0          # many ties
+        ref = ((a[:, None] > b[None]).sum() + 0.5 * (a[:, None] == b[None]).sum()) / (len(a) * len(b))
+        assert M.auc(a, b) == pytest.approx(ref, abs=1e-12)
+        a, b = rng.random(50), rng.random(20)
+        assert M.auc(a, b) == pytest.approx((a[:, None] > b[None]).mean(), abs=1e-12)

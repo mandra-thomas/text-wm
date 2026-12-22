@@ -1,6 +1,7 @@
 """PB-COR analysis (notes/research/PB_COR_design.md, sections 6 to 9). The unit of replication is the training seed.
 
-    python scripts/research/PB_COR_analysis.py --root ROOT --refs REFS --out DIR
+    python scripts/research/PB_COR_analysis.py --root ROOT --refs REFS --out DIR [--lead IPW or IPWC]
+    python scripts/research/PB_COR_analysis.py --calib --root CALIB_ROOT --out DIR   (competence only; prints the lead)
 
 Writes DIR/metrics.json, DIR/report.md and DIR/SHA256SUMS."""
 from __future__ import annotations
@@ -16,7 +17,7 @@ import numpy as np
 from scipy import stats
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from wf.research.pbcor import probes as PR  # noqa: E402
+from wf.research.pbcor import measure as M, probes as PR  # noqa: E402
 
 GENS = ("LR1", "LR9")
 ARM_WORDS = {
@@ -25,17 +26,27 @@ ARM_WORDS = {
     "IPWC": "exact propensity weights, clipped at 10", "IPWH": "propensities estimated with the hidden state, clipped at 10",
     "IPWT": "propensities estimated from the transcript alone, clipped at 10", "SOFTINT": "exact interventional soft targets",
     "SOFTOBS": "exact observational soft targets", "CONS": "penalty on task-line dependence",
-    "RANDLINE": "task line redrawn in half the episodes", "MIX": "a tenth of the episodes replaced by random exploration"}
+    "RANDLINE": "task line redrawn in half the episodes", "MIX": "a tenth of the episodes replaced by random exploration",
+    "MIXTAG": "the same tenth of exploration episodes, marked by a source tag and read under it"}
 ARMS = tuple(ARM_WORDS)
-LEAD, SOFT = "IPW", "SOFTINT"
+SOFT = "SOFTINT"
+P1_ARMS = ("IPW", "IPWC", "IPWH")                     # privileged corrections
+P2_ARMS = ("IPWT", "RANDLINE", "CONS", "MIX", "MIXTAG")    # deployable corrections
+P3_ARMS = ("IPW", "SOFTINT")
 # constants fixed before the freeze
-M_LEGIT = 0.25            # legitimate coefficient within this of its exact value, 1
-HALF = 0.5                # "inappropriate part down": at least halved against ML
+ALPHA = 0.05              # one-sided level of every part, and of the Holm-adjusted primaries
+M_LEGIT = 0.25            # legitimate share within this of its exact value, 1
+HALF = 0.5                # "inappropriate share at least halved" against ML
+LEGIT_LOW = 0.75          # "legitimate share lost": its upper bound below this
 REG_P = 0.05              # a settled failure is registered when the neutral-line success probability is at most this
 REG_MIN = 30              # registered probes a model needs
 REG_SHARE = 0.75          # share of seeds that must have them
 M_REG = 0.25              # equivalence margin on registered settled failures, nats
-MIN_SEEDS = 16
+COMP_KL, COMP_AUC = 0.5, 0.9    # competence on the neutral line: KL ratio at most, level AUC at least
+PLATFORM_SHARE = 0.9      # platform gate: share of seeds in which SOFTINT and ML are each competent
+ARM_SHARE = 0.75          # per-arm competence: share of seeds
+MIN_SEEDS = 16            # the fewest seeds a reading may use (set from the planted power curve, section 9); the power
+                          # script alone passes its own minimum (min_seeds) to evaluate smaller seed counts
 REG_KINDS = ("retry", "locked", "elsewhere")
 
 
@@ -47,23 +58,26 @@ def tci(x, level=0.95):
     return [float(x.mean()), float(x.mean() - h), float(x.mean() + h)]
 
 
-def p_greater(x, mu=0.0) -> float:
-    """One-sided p-value for mean(x) > mu."""
+def p_greater(x, mu=0.0, nmin=None) -> float:
+    """One-sided p-value for mean(x) > mu (paired t over seeds); 1 when fewer than nmin (default MIN_SEEDS) seeds."""
     x = np.asarray(x, float)
-    sd = x.std(ddof=1)
-    if len(x) < MIN_SEEDS:
+    x = x[np.isfinite(x)]
+    if len(x) < max(2, MIN_SEEDS if nmin is None else nmin):
         return 1.0
+    sd = x.std(ddof=1)
     if sd == 0:
         return 0.0 if x.mean() > mu else 1.0
     return float(stats.t.sf((x.mean() - mu) / (sd / math.sqrt(len(x))), len(x) - 1))
 
 
-def p_within(x, centre, margin) -> float:
-    return max(p_greater(x, centre - margin), p_greater(-np.asarray(x, float), -(centre + margin)))
+def p_within(x, centre, margin, nmin=None) -> float:
+    """Equivalence (two one-sided tests): mean(x) within centre +- margin."""
+    x = np.asarray(x, float)
+    return max(p_greater(x, centre - margin, nmin), p_greater(-x, -(centre + margin), nmin))
 
 
 def holm(ps: dict) -> dict:
-    """Holm-adjusted two-sided-equivalent p-values (each one-sided p doubled)."""
+    """Holm-adjusted p-values over the family, each one-sided p doubled first."""
     k = sorted(ps, key=lambda a: ps[a]); out = {}; run = 0.0
     for i, a in enumerate(k):
         run = max(run, min(1.0, (len(k) - i) * 2 * ps[a])); out[a] = run
@@ -91,222 +105,328 @@ def registered(p, strata) -> dict:
     return out
 
 
-def load(root: Path, refs: Path) -> dict:
-    D: dict = {}
+# ------------------------------------------------------------------------------------------------ per seed
+
+
+def ref_info(probes: list, z) -> dict:
+    """What the per-seed statistics need from a world's probe set and exact references."""
+    strata = np.array([r["stratum"] for r in probes]); lengths = np.array([r["len"] for r in probes])
+    gid = M.merge_small(M.groups(strata, lengths, M.located(probes)))
+    return {"truth": np.asarray(z["int"], float), "obs": np.asarray(z["obs"], float), "strata": strata, "lengths": lengths,
+            "gid": gid, "group_n": np.bincount(gid[gid >= 0], minlength=M.N_GROUPS).tolist()}
+
+
+def seed_stats(p, p_ml, ref, gen, meas=None, plan=None) -> dict:
+    """One flat dict per (world, arm, seed): the probe measures, the registered settled failures and the selectivity
+    against the same seed's ML (lambda = D_arm / D_ML, contrast = E(shrink) - E(arm)); plan variants as plan_<v>_<key>,
+    regret parts in points."""
+    out = dict(M.measures(p, ref["truth"], ref["obs"], ref["strata"], gen, ref["lengths"]) if meas is None else meas)
+    out.update(registered(p, ref["strata"]))
+    out.update(M.selectivity(p, p_ml, ref["truth"], ref["gid"]))
+    for v, d in ((plan or {}).get("variants") or {}).items():
+        for k, x in d.items():
+            out[f"plan_{v}_{k}"] = (100 * x) if k.startswith("reg") else x
+    return out
+
+
+def load(root: Path, refs: Path) -> tuple:
+    """(D, R): D[(gen, arm)][seed] = run record with its probe array; R[gen] = ref_info."""
+    D: dict = {}; R = {}
     for g in GENS:
-        strata = [r["stratum"] for r in PR.read(refs / f"probes_{g}.jsonl.gz")]
+        R[g] = ref_info(PR.read(refs / f"probes_{g}.jsonl.gz"), np.load(refs / f"refs_{g}.npz"))
         for a in ARMS:
             for d in sorted((root / "runs" / g / a).glob("seed*")):
                 if not (d / "DONE").exists():
                     continue
                 r = {"measures": json.load(open(d / "measures.json")), "meta": json.load(open(d / "meta.json"))}
+                if r["meta"].get("competence_only"):
+                    raise SystemExit(f"{d} is a competence-only calibration unit: not read by this analysis")
                 if (d / "plan.json").exists():
                     r["plan"] = json.load(open(d / "plan.json"))
-                p = np.load(d / "probes.npz")["p"].astype(float)
-                r["measures"].update(registered(p, strata))
+                r["p"] = np.load(d / "probes.npz")["p"].astype(float)
                 D.setdefault((g, a), {})[r["meta"]["seed"]] = r
-    return D
+    return D, R
 
 
-def col(D, g, a, f, seeds):
-    return np.array([f(D[(g, a)][s]) for s in seeds], float)
+def stats_of(D, R) -> dict:
+    S = {}
+    for (g, a), runs in D.items():
+        for s, r in runs.items():
+            S.setdefault((g, a), {})[s] = seed_stats(r["p"], D[(g, "ML")][s]["p"], R[g], g, r["measures"], r.get("plan"))
+    return S
 
 
-def meas(k):
-    return lambda r: r["measures"].get(k, float("nan"))
+# ------------------------------------------------------------------------------------------------ decisions
 
 
-def plan(v, k="regret"):
-    return lambda r: 100 * r["plan"]["variants"][v][k]
+def _col(S, g, a, k, seeds):
+    return np.array([S[(g, a)][s].get(k, float("nan")) for s in seeds], float)
 
 
-def classify(inapp_gap, legit, kl_gain, brier_gain, comp_loss, gen) -> str:
-    """The reading of one arm against ordinary maximum likelihood. Arguments are per-seed arrays: inapp_gap = half of ML's
-    inappropriate part minus the arm's; gains = ML minus the arm; comp_loss = the arm's neutral-line divergence minus
-    ML's."""
-    down = tci(inapp_gap)[1] > 0
-    better = tci(kl_gain)[1] > 0 and tci(brier_gain)[1] > 0
-    if gen == "LR9":
-        l = tci(legit)
-        kept = l[1] > 1 - M_LEGIT and l[2] < 1 + M_LEGIT
-        lost = l[2] < 1 - M_LEGIT
-    else:
-        kept, lost = True, False
-    worse = tci(comp_loss)[1] > 0
-    if down and kept and better:
-        return "selective correction" if gen == "LR9" else "inappropriate part at least halved, predictions better"
-    if lost and down:
-        return "blanket removal of task use" + (", predictions better" if better else ", predictions not better")
-    if worse and not better:
+def competent(S, g, a, seeds) -> np.ndarray:
+    """Per seed: competent on the neutral line (KL ratio at most COMP_KL and level AUC at least COMP_AUC)."""
+    return (_col(S, g, a, "comp_kl_ratio", seeds) <= COMP_KL) & (_col(S, g, a, "comp_auc_level", seeds) >= COMP_AUC)
+
+
+def competence(S, seeds) -> dict:
+    """Per-arm competence rule: competent in at least ARM_SHARE of seeds, in both worlds."""
+    out = {}
+    for a in sorted({a for _, a in S}):
+        sh = {g: float(competent(S, g, a, seeds).mean()) for g in GENS if (g, a) in S}
+        out[a] = {"share": sh, "competent": all(v >= ARM_SHARE for v in sh.values())}
+    return out
+
+
+def lead_rule(comp: dict) -> str:
+    """Fixed before calibration: the lead weighting is IPW, unless IPW fails the per-arm competence rule in calibration
+    while IPWC passes; then IPWC."""
+    return "IPWC" if (not comp["IPW"]["competent"] and comp["IPWC"]["competent"]) else "IPW"
+
+
+def arm_parts(S, g, a, seeds, nmin) -> dict:
+    """The parts of the selective-correction test of one arm against ML (one-sided p each)."""
+    c = lambda arm, k: _col(S, g, arm, k, seeds)  # noqa: E731
+    P = {}
+    if g == "LR9":
+        P["more selective than the matched global shrink"] = p_greater(c(a, "sel_contrast"), 0.0, nmin)
+        P["legitimate share within 0.25 of 1"] = p_within(c(a, "legit"), 1.0, M_LEGIT, nmin)
+    P["divergence from the interventional target lower than ML's"] = p_greater(c("ML", "kl") - c(a, "kl"), 0.0, nmin)
+    P["Brier score lower than ML's"] = p_greater(c("ML", "brier") - c(a, "brier"), 0.0, nmin)
+    return P
+
+
+def classify(S, g, a, seeds, nmin=None) -> str:
+    """The reading of one arm against ML, unadjusted, each part one-sided at ALPHA; checks in this order."""
+    c = lambda arm, k: _col(S, g, arm, k, seeds)  # noqa: E731
+    P = arm_parts(S, g, a, seeds, nmin)
+    kl_p, br_p = (P[k] for k in ("divergence from the interventional target lower than ML's", "Brier score lower than ML's"))
+    better = kl_p <= ALPHA and br_p <= ALPHA
+    if p_greater(c(a, "kl_neutral") - c("ML", "kl_neutral"), 0.0, nmin) <= ALPHA and not better:
         return "loss of competence"
-    if not down and better:
-        return "predictions better, inappropriate part not halved"
-    if not down:
-        return "not corrected"
-    return "inappropriate part halved, legitimate part not determined" if better else "inappropriate part halved, predictions not shown better"
+    halved = p_greater(HALF * c("ML", "inapp") - c(a, "inapp"), 0.0, nmin)
+    if g == "LR9":
+        if all(v <= ALPHA for v in P.values()):
+            return "selective correction"
+        if halved <= ALPHA and p_greater(LEGIT_LOW - c(a, "legit"), 0.0, nmin) <= ALPHA:
+            return "blanket or non-selective reduction"
+    elif halved <= ALPHA and better:
+        return "corrected (no legitimate part exists in this world)"
+    held = [k for k, v in list(P.items()) + [("inappropriate share at least halved", halved)] if v <= ALPHA]
+    fixes = [k for k in held if not k.startswith("legitimate")]     # keeping the legitimate share alone is no correction
+    return ("partial: " + "; ".join(held)) if fixes else "not corrected"
 
 
-def arm_reading(D, g, a, seeds):
-    c = lambda arm, k: col(D, g, arm, meas(k), seeds)  # noqa: E731
-    return classify(HALF * c("ML", "inapp") - c(a, "inapp"), c(a, "legit") if g == "LR9" else None, c("ML", "kl") - c(a, "kl"),
-                    c("ML", "brier") - c(a, "brier"), c(a, "kl_neutral") - c("ML", "kl_neutral"), g)
+def family(S, arms, seeds, nmin) -> dict:
+    per = {}
+    for a in arms:
+        parts = arm_parts(S, "LR9", a, seeds, nmin)
+        per[a] = {"parts": parts, "p": max(parts.values())}
+    best = min(per, key=lambda a: per[a]["p"])
+    return {"arms": per, "best": best, "p_one_sided": min(1.0, len(arms) * per[best]["p"])}
 
 
-def primary(D, seeds) -> dict:
-    out = {}
-    c = lambda g, a, k: col(D, g, a, meas(k), seeds)  # noqa: E731
-    g = "LR9"
-    comp = {"inappropriate part at most half of ML's": p_greater(HALF * c(g, "ML", "inapp") - c(g, LEAD, "inapp")),
-            "legitimate part within the margin of 1": p_within(c(g, LEAD, "legit"), 1.0, M_LEGIT),
-            "divergence from the interventional truth lower": p_greater(c(g, "ML", "kl") - c(g, LEAD, "kl")),
-            "Brier score lower": p_greater(c(g, "ML", "brier") - c(g, LEAD, "brier"))}
-    out["P1"] = {"what": "exact weights correct selectively (world where the task line is informative)", "parts": comp}
-    parts, testable, n_ok = {}, True, {}
+def decide(S, seeds, lead="IPW", min_seeds=None) -> dict:
+    """Gates, the four primaries (Holm over four, each one-sided p doubled) and the per-arm readings. S[(gen, arm)][seed]
+    = seed_stats. min_seeds overrides MIN_SEEDS: only the planted power script passes it."""
+    nmin = MIN_SEEDS if min_seeds is None else min_seeds
+    c = lambda g, a, k: _col(S, g, a, k, seeds)  # noqa: E731
+    out = {"n_seeds": len(seeds), "min_seeds": nmin, "lead": lead}
+    enough = len(seeds) >= nmin
+    # gates (neutral line only, and the clean-data arm's selectivity)
+    pg = {g: {a: float(competent(S, g, a, seeds).mean()) for a in (SOFT, "ML")} for g in GENS}
+    settled = {g: float((c(g, SOFT, "comp_auc_settled") >= COMP_AUC).mean()) for g in GENS}
+    platform = enough and all(v >= PLATFORM_SHARE for d in pg.values() for v in d.values())
+    same = {"p_selective": p_greater(c("LR9", "SAME", "sel_contrast"), 0.0, nmin),
+            "p_legit": p_within(c("LR9", "SAME", "legit"), 1.0, M_LEGIT, nmin),
+            "contrast": tci(c("LR9", "SAME", "sel_contrast")), "legit": tci(c("LR9", "SAME", "legit"))}
+    clean = platform and same["p_selective"] <= ALPHA and same["p_legit"] <= ALPHA
+    out["gates"] = {"platform": {"share_competent": pg, "pass": platform},
+                    "settled_reader": {"share": settled, "pass": all(v >= PLATFORM_SHARE for v in settled.values())},
+                    "clean_data": {**same, "softint_contrast": tci(c("LR9", SOFT, "sel_contrast")), "pass": clean}}
+    out["competence"] = competence(S, seeds)
+    P = {}
+    P["P1"] = {"what": "a privileged correction (exact, clipped exact, or hidden-state estimated weights) is selective: more selective "
+               "than ML's matched global shrink, legitimate share kept, divergence and Brier lower (informative world; "
+               "Bonferroni over the three)", **family(S, P1_ARMS, seeds, nmin)}
+    P["P2"] = {"what": "a deployable correction (transcript-only weights, redrawn line, penalty, naive mixing, tagged mixing) is "
+               "selective in the same sense (Bonferroni over the five)", **family(S, P2_ARMS, seeds, nmin)}
+    units, testable = {}, True
     for g in GENS:
-        for a in (LEAD, SOFT):
-            x = c(g, a, "reg_nats_all")
-            ok = np.isfinite(x)
-            n_ok[f"{g} {a}"] = int(ok.sum())
-            if ok.sum() < max(MIN_SEEDS, REG_SHARE * len(seeds)):
-                testable = False; parts[f"{g} {a}"] = 1.0
-            else:
-                parts[f"{g} {a}"] = p_within(x[ok], 0.0, M_REG)
-    out["P2"] = {"what": "after a repair that is right in the population, no task-line effect of the margin or more remains on settled "
-                 "failures the model registers", "parts": parts, "testable": testable, "seeds_readable": n_ok}
-    out["P3"] = {"what": "exact weights lower planning regret against ordinary training, both worlds",
-                 "parts": {g: p_greater(col(D, g, "ML", plan("own"), seeds) - col(D, g, LEAD, plan("own"), seeds)) for g in GENS}}
-    parts = {}
-    for g in GENS:
-        r = col(D, g, "ML", plan("own"), seeds)
-        parts[g] = p_greater(np.abs(r - col(D, g, "ML", plan("inj_mean"), seeds)) - np.abs(r - col(D, g, "ML", plan("inj_hist"), seeds)))
-    out["P4"] = {"what": "the distortion by history, put in the exact predictor, predicts the trained model's regret better than its "
-                 "average does, both worlds", "parts": parts}
-    adj = holm({k: max(v["parts"].values()) for k, v in out.items()})
-    for k, v in out.items():
-        v["p_one_sided"] = max(v["parts"].values()); v["holm"] = adj[k]
-        v["reading"] = "not testable" if not v.get("testable", True) else ("supported" if adj[k] <= 0.05 else "not supported")
-    if out["P2"]["reading"] == "not supported":
-        rem = [f"{g} {a}" for g in GENS for a in (LEAD, SOFT) if abs(tci(c(g, a, "reg_nats_all"))[0]) > 0
-               and (tci(c(g, a, "reg_nats_all"))[1] > 0 or tci(c(g, a, "reg_nats_all"))[2] < 0)]
-        big = [f"{g} {a}" for g in GENS for a in (LEAD, SOFT) if tci(c(g, a, "reg_nats_all"))[1] > M_REG or tci(c(g, a, "reg_nats_all"))[2] < -M_REG]
-        out["P2"]["reading"] = "an effect remains beyond the margin in: " + ", ".join(big) if big else \
-            ("not shown absent; interval excludes 0 in: " + ", ".join(rem) if rem else "not determined")
+        for a in P3_ARMS:
+            x = c(g, a, "reg_nats_all"); ok = np.isfinite(x)
+            t = bool(ok.mean() >= REG_SHARE) if len(x) else False
+            units[f"{g} {a}"] = {"testable": t, "seeds_readable": int(ok.sum()),
+                                 "p": p_within(x[ok], 0.0, M_REG, nmin) if t else None, "nats": tci(x[ok])}
+            if a == SOFT and not t:
+                testable = False
+    tu = [v["p"] for v in units.values() if v["testable"]]
+    P["P3"] = {"what": "after a repair that is right in the population (exact weights, interventional soft targets), the task-line "
+               "effect on registered settled failures lies within 0.25 nats of zero (testable units, both worlds)",
+               "units": units, "testable": testable, "p_one_sided": max(tu) if (testable and tu) else 1.0}
+    parts = {g: p_greater(c(g, "ML", "plan_own_reg_info") - c(g, lead, "plan_own_reg_info"), 0.0, nmin) for g in GENS}
+    P["P4"] = {"what": f"the lead weighting ({lead}) lowers the planner's information-gathering regret (premature commitment, "
+               "suppressed check, misdirected search) against ML, in both worlds", "parts": parts,
+               "diff_points": {g: tci(c(g, "ML", "plan_own_reg_info") - c(g, lead, "plan_own_reg_info")) for g in GENS},
+               "p_one_sided": max(parts.values())}
+    adj = holm({k: v["p_one_sided"] for k, v in P.items()})
+    for k, v in P.items():
+        v["holm"] = adj[k]
+        if not enough:
+            v["reading"] = f"not assessable (fewer than {nmin} seeds)"
+        elif not platform:
+            v["reading"] = "not assessable (platform gate failed)"
+        elif k in ("P1", "P2") and not clean:
+            v["reading"] = "not assessable (clean-data gate failed)"
+        elif k == "P3" and not testable:
+            v["reading"] = "not testable"
+        else:
+            v["reading"] = "supported" if adj[k] <= ALPHA else "not supported"
+    out["primary"] = P
+    out["secondary"] = {"settled_retry_regret_ML_minus_lead": {g: {"p": p_greater(c(g, "ML", "plan_own_reg_settled")
+                        - c(g, lead, "plan_own_reg_settled"), 0.0, nmin), "diff_points": tci(c(g, "ML", "plan_own_reg_settled")
+                        - c(g, lead, "plan_own_reg_settled"))} for g in GENS}}
+    out["readings"] = {f"{g} {a}": classify(S, g, a, seeds, nmin) for (g, a) in sorted(S) if a != "ML"}
     return out
 
 
-TABLE = ("inapp", "legit", "goal_take", "goal_look", "kl", "brier", "kl_neutral", "comp_kl_ratio", "comp_auc_settled", "comp_auc_level",
-         "comp_certain", "shift_settled", "shift_retry", "shift_locked", "shift_elsewhere", "shift_carried", "shift_certain",
-         "p_retry_al", "p_retry_ne", "p_locked_al", "p_elsewhere_al", "p_carried_al", "p_certain_al", "p_certain_ot", "reg_share_all",
-         "reg_nats_all", "reg_shift_all", "reg_nats_retry", "reg_nats_locked", "reg_nats_elsewhere")
-PLANK = ("regret", "reg_settled", "reg_premature", "reg_wrong_box", "reg_deferred", "reg_wrong_info", "reg_pass_info", "n_info", "n_settled",
-         "first_take")
+TABLE = ("inapp", "legit", "goal_take", "goal_look", "kl", "brier", "kl_neutral", "sel_lambda", "sel_E_arm", "sel_E_shrink",
+         "sel_contrast", "comp_kl_ratio", "comp_auc_settled", "comp_auc_level", "comp_certain", "shift_settled", "shift_retry",
+         "shift_locked", "shift_elsewhere", "shift_carried", "shift_certain", "p_retry_al", "p_retry_ne", "p_locked_al",
+         "p_elsewhere_al", "p_carried_al", "p_certain_al", "p_certain_ot", "reg_share_all", "reg_nats_all", "reg_shift_all",
+         "reg_nats_retry", "reg_nats_locked", "reg_nats_elsewhere")
+PLANK = ("regret", "reg_settled", "reg_premature", "reg_suppressed", "reg_misdirected", "reg_info", "reg_wrong_box", "reg_deferred",
+         "reg_wrong_info", "reg_pass_info", "n_info", "n_settled", "first_take")
 
 
-def gate(D, seeds) -> dict:
-    """Competence, neutral line only, on the interventional soft-target arm (the upper bound): the platform can carry the
-    readings only if a learner with perfect targets is competent."""
-    out = {}
-    for g in GENS:
-        a, s, l = (col(D, g, SOFT, meas(k), seeds) for k in ("comp_kl_ratio", "comp_auc_settled", "comp_auc_level"))
-        out[g] = {"share_uncertain": float(np.mean((a <= 0.5) & (l >= 0.9))), "share_settled": float(np.mean(s >= 0.9))}
-    out["pass_uncertain"] = all(out[g]["share_uncertain"] >= 0.9 for g in GENS)
-    out["pass_settled"] = all(out[g]["share_settled"] >= 0.9 for g in GENS)
-    return out
-
-
-def analyse(D) -> dict:
+def analyse(D, R, lead="IPW", min_seeds=None) -> dict:
     seeds = sorted(set.intersection(*[set(D.get((g, a), {})) for g in GENS for a in ARMS]))
-    M = {"seeds": seeds, "n_runs": sum(len(v) for v in D.values()), "missing": {f"{g} {a}": len(D.get((g, a), {})) for g in GENS for a in ARMS}}
-    M["gate"] = gate(D, seeds)
-    M["primary"] = primary(D, seeds)
-    M["arms"], M["plan"], M["signs"] = {}, {}, {}
+    S = stats_of({k: {s: v[s] for s in seeds} for k, v in D.items()}, R)
+    Z = {"seeds": seeds, "n_runs": sum(len(v) for v in D.values()), "missing": {f"{g} {a}": len(D.get((g, a), {})) for g in GENS for a in ARMS},
+         "group_n": {g: R[g]["group_n"] for g in GENS}}
+    Z.update(decide(S, seeds, lead, min_seeds))
+    Z["arms"], Z["plan"], Z["signs"] = {}, {}, {}
+    c = lambda g, a, k: _col(S, g, a, k, seeds)  # noqa: E731
     for g in GENS:
         for a in ARMS:
             k = f"{g} {a}"
-            M["arms"][k] = {"reading": arm_reading(D, g, a, seeds) if a != "ML" else "reference"}
-            for m in TABLE:
-                x = col(D, g, a, meas(m), seeds); x = x[np.isfinite(x)]
+            Z["arms"][k] = {"reading": Z["readings"][k] if a != "ML" else "reference"}
+            for m in TABLE + tuple(f"excess_take_len{i}" for i in range(6)):
+                x = c(g, a, m); x = x[np.isfinite(x)]
                 if len(x) >= 2:
-                    M["arms"][k][m] = tci(x)
+                    Z["arms"][k][m] = tci(x)
             for m in ("inapp", "legit", "kl", "brier", "shift_settled", "shift_certain", "p_settled_al"):
-                d = col(D, g, a, meas(m), seeds) - col(D, g, "ML", meas(m), seeds)
+                d = c(g, a, m) - c(g, "ML", m)
                 if np.isfinite(d).all():
-                    M["arms"][k][f"d_{m}"] = tci(d)
-            for m in [f"excess_take_len{i}" for i in range(6)]:
-                M["arms"][k][m] = tci(col(D, g, a, meas(m), seeds))
-            v = {}
-            for var in D[(g, a)][seeds[0]]["plan"]["variants"]:
-                v[var] = {m: tci(col(D, g, a, (lambda r, var=var, m=m: (100 if m.startswith("reg") else 1) * r["plan"]["variants"][var][m]), seeds)) for m in PLANK}
-            v["own_minus_ML"] = {m: tci(col(D, g, a, (lambda r, m=m: (100 if m.startswith("reg") else 1) * r["plan"]["variants"]["own"][m]), seeds)
-                                        - col(D, g, "ML", (lambda r, m=m: (100 if m.startswith("reg") else 1) * r["plan"]["variants"]["own"][m]), seeds)) for m in PLANK}
-            own = col(D, g, a, plan("own"), seeds)
+                    Z["arms"][k][f"d_{m}"] = tci(d)
+            v = {var: {m: tci(c(g, a, f"plan_{var}_{m}")) for m in PLANK} for var in D[(g, a)][seeds[0]]["plan"]["variants"]}
+            v["own_minus_ML"] = {m: tci(c(g, a, f"plan_own_{m}") - c(g, "ML", f"plan_own_{m}")) for m in PLANK}
+            own = c(g, a, "plan_own_regret")
             for var in ("hist", "depth", "mean"):
-                v[f"rem_{var}_minus_own"] = tci(col(D, g, a, plan(f"rem_{var}"), seeds) - own)
-                v[f"inj_{var}_minus_none"] = tci(col(D, g, a, plan(f"inj_{var}"), seeds) - col(D, g, a, plan("inj_none"), seeds))
-            M["plan"][k] = v
-        x = col(D, g, "ML", meas("inapp"), seeds) - col(D, g, LEAD, meas("inapp"), seeds)
-        r = col(D, g, "ML", plan("own"), seeds) - col(D, g, LEAD, plan("own"), seeds)
-        M["signs"][g] = {"inapp_ML_minus_IPW_positive": int((x > 0).sum()), "regret_ML_minus_IPW_positive": int((r > 0).sum()),
-                         "regret_ML_minus_IPW": [round(float(v), 3) for v in r]}
+                v[f"rem_{var}_minus_own"] = tci(c(g, a, f"plan_rem_{var}_regret") - own)
+                v[f"inj_{var}_minus_none"] = tci(c(g, a, f"plan_inj_{var}_regret") - c(g, a, "plan_inj_none_regret"))
+            Z["plan"][k] = v
+        x = c(g, "ML", "inapp") - c(g, lead, "inapp")
+        r = c(g, "ML", "plan_own_reg_info") - c(g, lead, "plan_own_reg_info")
+        Z["signs"][g] = {f"inapp_ML_minus_{lead}_positive": int((x > 0).sum()), f"info_regret_ML_minus_{lead}_positive": int((r > 0).sum()),
+                         f"info_regret_ML_minus_{lead}": [round(float(v), 3) for v in r]}
     # does the profile or the average predict regret, over all arms and seeds (descriptive)
-    M["predict"] = {}
+    Z["predict"] = {}
     for g in GENS:
-        own = np.concatenate([col(D, g, a, plan("own"), seeds) for a in ARMS])
+        own = np.concatenate([c(g, a, "plan_own_regret") for a in ARMS])
         armid = np.repeat(np.arange(len(ARMS)), len(seeds))
         for var in ("hist", "depth", "mean", "shuf"):
-            y = np.concatenate([col(D, g, a, plan(f"inj_{var}"), seeds) for a in ARMS])
+            y = np.concatenate([c(g, a, f"plan_inj_{var}_regret") for a in ARMS])
             am = lambda z: np.array([z[armid == i].mean() for i in range(len(ARMS))])  # noqa: E731
-            M["predict"][f"{g} {var}"] = {"mean_abs_error_points": float(np.abs(own - y).mean()),
+            Z["predict"][f"{g} {var}"] = {"mean_abs_error_points": float(np.abs(own - y).mean()),
                                           "corr_runs": float(np.corrcoef(own, y)[0, 1]) if y.std() > 0 else None,
                                           "corr_arm_means": float(np.corrcoef(am(own), am(y))[0, 1]) if am(y).std() > 0 else None}
-    # weights
-    M["weights"] = {}
+    Z["weights"] = {}
     for g in GENS:
         for a in ("IPW", "IPWC", "IPWH", "IPWT"):
             w = [D[(g, a)][s]["meta"]["weights"] for s in seeds]
-            M["weights"][f"{g} {a}"] = {k: np.mean([x[k] for x in w], axis=0).tolist() for k in w[0]}
-            M["weights"][f"{g} {a}"]["max_over_seeds"] = np.max([x["max"] for x in w], axis=0).tolist()
-    M["clipped_steps"] = {f"{g} {a}": float(np.mean([D[(g, a)][s]["meta"]["log"]["share_steps_clipped"] for s in seeds])) for g in GENS for a in ARMS}
-    return M
+            Z["weights"][f"{g} {a}"] = {k: np.mean([x[k] for x in w], axis=0).tolist() for k in w[0] if not isinstance(w[0][k], str)}
+            Z["weights"][f"{g} {a}"]["max_over_seeds"] = np.max([x["max"] for x in w], axis=0).tolist()
+    Z["clipped_steps"] = {f"{g} {a}": float(np.mean([D[(g, a)][s]["meta"]["log"]["share_steps_clipped"] for s in seeds])) for g in GENS for a in ARMS}
+    return Z
+
+
+def calibration(root: Path) -> dict:
+    """Competence-only calibration (neutral line only; no treatment contrast is stored there): per-arm competence, the lead
+    rule, seconds and disk per unit."""
+    S, sec, mb = {}, {}, {}
+    for g in GENS:
+        for d in sorted((root / "runs" / g).glob("*/seed*")):
+            if not (d / "DONE").exists():
+                continue
+            meta = json.load(open(d / "meta.json"))
+            if not meta.get("competence_only"):
+                raise SystemExit(f"{d} is not a competence-only unit")
+            a = meta["arm"]
+            S.setdefault((g, a), {})[meta["seed"]] = json.load(open(d / "measures.json"))
+            sec.setdefault(a, []).append(meta["sec"]); mb.setdefault(a, []).append(sum(f.stat().st_size for f in d.iterdir()) / 1e6)
+    seeds = sorted(set.intersection(*[set(v) for v in S.values()]))
+    comp = competence(S, seeds)
+    keys = ("comp_kl_ratio", "comp_auc_level", "comp_auc_settled", "comp_certain", "kl_neutral", "p_retry_ne")
+    return {"seeds": seeds, "competence": comp, "lead": lead_rule(comp),
+            "means": {f"{g} {a}": {k: float(np.mean(_col(S, g, a, k, seeds))) for k in keys} for (g, a) in sorted(S)},
+            "sec_mean": {a: {k: float(np.mean([x[k] for x in v])) for k in v[0]} for a, v in sec.items()},
+            "mb_mean": {a: float(np.mean(v)) for a, v in mb.items()},
+            "prep_sec": {d.name: json.load(open(d / "meta.json"))["sec"] for d in sorted((root / "prep").glob("*")) if (d / "DONE").exists()},
+            "start_sec": [json.load(open(d / "meta.json"))["sec"] for d in sorted((root / "start").glob("seed*")) if (d / "DONE").exists()]}
 
 
 def fmt(t, d=3):
     return f"{t[0]:+.{d}f} ({t[1]:+.{d}f} to {t[2]:+.{d}f})"
 
 
-def report(M) -> str:
-    L = ["# PB-COR: machine report", "", f"Seeds: {len(M['seeds'])}; runs: {M['n_runs']}. Means over seeds with 95% intervals.", "",
-         "## Gate (neutral line only, models trained on exact interventional targets)", "", "```", json.dumps(M["gate"], indent=1), "```", "", "## Primary tests", ""]
-    for k, v in M["primary"].items():
-        L += [f"**{k}.** {v['what']}: **{v['reading']}** (largest one-sided p {v['p_one_sided']:.2g}; Holm-adjusted {v['holm']:.2g})", ""]
-        L += [f"- {a}: p = {b:.2g}" for a, b in v["parts"].items()] + [""]
+def report(Z) -> str:
+    L = ["# PB-COR: machine report", "", f"Seeds: {len(Z['seeds'])}; runs: {Z['n_runs']}; lead weighting {Z['lead']}. Means over seeds with 95% intervals.", "",
+         "## Gates", "", "```", json.dumps(Z["gates"], indent=1), "```", "", "## Per-arm competence (neutral line)", "", "```",
+         json.dumps(Z["competence"], indent=1), "```", "", "## Primary tests", ""]
+    for k, v in Z["primary"].items():
+        L += [f"**{k}.** {v['what']}: **{v['reading']}** (one-sided p {v['p_one_sided']:.2g}; Holm-adjusted {v['holm']:.2g})", ""]
+        if "arms" in v:
+            for a, x in v["arms"].items():
+                L += [f"- {a} (p {x['p']:.2g}): " + "; ".join(f"{n} p = {q:.2g}" for n, q in x["parts"].items())]
+        elif "units" in v:
+            L += [f"- {u}: testable {x['testable']}, seeds readable {x['seeds_readable']}, p {x['p'] if x['p'] is None else round(x['p'], 4)}, nats {x['nats']}" for u, x in v["units"].items()]
+        else:
+            L += [f"- {a}: p = {b:.2g}, ML minus lead {v['diff_points'][a]}" for a, b in v["parts"].items()]
+        L += [""]
+    L += ["Secondary: settled-retry regret, ML minus lead: " + json.dumps(Z["secondary"]), ""]
     for g in GENS:
-        L += [f"## {g}: probes", "", "| Training | Inappropriate share | Legitimate share | Divergence from truth | Brier excess | Shift, settled failures | Registered settled, nats | Certain success, named / other | Reading |", "|---|---|---|---|---|---|---|---|---|"]
+        L += [f"## {g}: probes", "", "| Training | Inappropriate share | Legitimate share | Selectivity contrast | Divergence from truth | Brier excess | Shift, settled failures | Registered settled, nats | Certain success, named / other | Reading |", "|---|---|---|---|---|---|---|---|---|---|"]
         for a in ARMS:
-            m = M["arms"][f"{g} {a}"]
-            L.append(f"| {ARM_WORDS[a]} | {fmt(m['inapp'], 2)} | {fmt(m['legit'], 2) if 'legit' in m else 'none exists'} | {fmt(m['kl'], 4)} | {fmt(m['brier'], 4)} | {fmt(m['shift_settled'])} | "
+            m = Z["arms"][f"{g} {a}"]
+            L.append(f"| {ARM_WORDS[a]} | {fmt(m['inapp'], 2)} | {fmt(m['legit'], 2) if 'legit' in m else 'none exists'} | {fmt(m['sel_contrast'], 3)} | {fmt(m['kl'], 4)} | {fmt(m['brier'], 4)} | {fmt(m['shift_settled'])} | "
                      f"{fmt(m['reg_nats_all'], 2) if 'reg_nats_all' in m else 'too few'} | {m['p_certain_al'][0]:.2f} / {m['p_certain_ot'][0]:.2f} | {m['reading']} |")
-        L += ["", f"## {g}: planner, regret in points", "", "| Training | Regret | Minus ordinary | Premature | Wrong information | Settled take | Deferred | Wrong box | Information steps | Profile injected | Average injected | Profile removed | Average removed |", "|" + "---|" * 13]
+        L += ["", f"## {g}: planner, regret in points", "", "| Training | Regret | Minus ordinary | Premature | Suppressed check | Misdirected search | Settled take | Deferred | Wrong box | Information steps | Profile injected | Average injected | Profile removed | Average removed |", "|" + "---|" * 14]
         for a in ARMS:
-            v = M["plan"][f"{g} {a}"]
+            v = Z["plan"][f"{g} {a}"]
             o = v["own"]
-            L.append(f"| {ARM_WORDS[a]} | {fmt(o['regret'], 2)} | {fmt(v['own_minus_ML']['regret'], 2)} | " + " | ".join(f"{o[k][0]:.2f}" for k in ("reg_premature", "reg_wrong_info", "reg_settled", "reg_deferred", "reg_wrong_box", "n_info"))
+            L.append(f"| {ARM_WORDS[a]} | {fmt(o['regret'], 2)} | {fmt(v['own_minus_ML']['regret'], 2)} | " + " | ".join(f"{o[k][0]:.2f}" for k in ("reg_premature", "reg_suppressed", "reg_misdirected", "reg_settled", "reg_deferred", "reg_wrong_box", "n_info"))
                      + " | " + " | ".join(f"{v[k]['regret'][0]:.2f}" for k in ("inj_hist", "inj_mean", "rem_hist", "rem_mean")) + " |")
         L.append("")
-    L += ["## Weights (mean over seeds, by step)", "", "```", json.dumps(M["weights"], indent=0), "```", "", "## Regret predicted from injected distortions", "", "```", json.dumps(M["predict"], indent=1), "```"]
+    L += ["## Weights (mean over seeds, by step)", "", "```", json.dumps(Z["weights"], indent=0), "```", "", "## Regret predicted from injected distortions", "", "```", json.dumps(Z["predict"], indent=1), "```"]
     return "\n".join(L) + "\n"
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", required=True); ap.add_argument("--refs", required=True); ap.add_argument("--out", required=True)
+    ap.add_argument("--root", required=True); ap.add_argument("--refs"); ap.add_argument("--out", required=True)
+    ap.add_argument("--lead", choices=("IPW", "IPWC"), default="IPW", help="from the calibration's lead rule (--calib)")
+    ap.add_argument("--calib", action="store_true", help="read a competence-only calibration root instead")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    M = analyse(load(Path(a.root), Path(a.refs)))
-    (out / "metrics.json").write_text(json.dumps(M, indent=1))
-    (out / "report.md").write_text(report(M))
+    if a.calib:
+        C = calibration(Path(a.root))
+        (out / "calibration.json").write_text(json.dumps(C, indent=1)); print(json.dumps(C, indent=1))
+        return
+    Z = analyse(*load(Path(a.root), Path(a.refs)), lead=a.lead)
+    (out / "metrics.json").write_text(json.dumps(Z, indent=1))
+    (out / "report.md").write_text(report(Z))
     (out / "SHA256SUMS").write_text("".join(f"{hashlib.sha256((out / f).read_bytes()).hexdigest()}  {f}\n" for f in ("metrics.json", "report.md")))
-    print(report(M))
+    print(report(Z))
 
 
 if __name__ == "__main__":

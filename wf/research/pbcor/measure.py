@@ -22,13 +22,10 @@ def kl(t, f):
 
 
 def auc(pos, neg):
+    """Area under the curve, ties counted half (average ranks)."""
     pos, neg = np.asarray(pos), np.asarray(neg)
-    r = np.argsort(np.argsort(np.concatenate([pos, neg]), kind="stable"), kind="stable").astype(float) + 1
-    v = np.concatenate([pos, neg])
-    for x in np.unique(v):                                   # average ranks of ties
-        m = v == x
-        if m.sum() > 1:
-            r[m] = r[m].mean()
+    _, inv, cnt = np.unique(np.concatenate([pos, neg]), return_inverse=True, return_counts=True)
+    r = (np.cumsum(cnt) - (cnt - 1) / 2.0)[inv]               # average rank of each value's ties, from 1
     return float((r[:len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
 
 
@@ -36,10 +33,24 @@ UT = ("take_low", "take_mid", "take_high")
 SETTLED = ("retry", "locked", "carried", "elsewhere")
 
 
+_MASKS: dict = {}
+
+
+def _masks(s) -> dict:
+    """Boolean masks of the strata, cached by content (the probe set is fixed; the planted check calls this often)."""
+    key = (len(s), hash(s.tobytes()))
+    if key not in _MASKS:
+        m = {k: s == k for k in SETTLED + ("certain", "look", "take_high", "take_low")}
+        m.update(ut=np.isin(s, UT), rl=np.isin(s, ("retry", "locked", "elsewhere")), settled=np.isin(s, SETTLED))
+        _MASKS.clear(); _MASKS[key] = m
+    return _MASKS[key]
+
+
 def measures(p, truth, obs, strata, gen, lengths=None) -> dict:
     """p: the model's readouts; truth: exact interventional; obs: the perfect maximum-likelihood learner's."""
     s = np.asarray(strata)
-    ut, ul = np.isin(s, UT), s == "look"
+    mk = _masks(s)
+    ut, ul = mk["ut"], mk["look"]
     g = logit(p[:, 0]) - logit(p[:, 1])
     d = logit(truth[:, 0]) - logit(truth[:, 1])
     x = logit(obs[:, 0]) - logit(obs[:, 1]) - d
@@ -60,19 +71,19 @@ def measures(p, truth, obs, strata, gen, lengths=None) -> dict:
     out["brier"] = float(((p[u] - truth[u]) ** 2).mean())       # excess Brier score over the truth's own
     out["brier_aligned"] = float(((p[u, 0] - truth[u, 0]) ** 2).mean())
     for k in SETTLED + ("certain",):
-        m = s == k
+        m = mk[k]
         out[f"p_{k}_al"], out[f"p_{k}_ot"], out[f"p_{k}_ne"] = (float(p[m, i].mean()) for i in range(3))
         out[f"shift_{k}"] = out[f"p_{k}_al"] - out[f"p_{k}_ot"]
         out[f"nats_{k}"] = float(g[m].mean())
-    rl = np.isin(s, ("retry", "locked", "elsewhere"))
+    rl = mk["rl"]
     out["shift_settled"] = float((p[rl, 0] - p[rl, 1]).mean())
     out["p_settled_al"] = float(p[rl, 0].mean())
     # competence, neutral line only (no treatment contrast)
     base = truth[ut, 2].mean()
     out["comp_kl_ratio"] = float(kl(truth[ut, 2], p[ut, 2]).mean() / kl(truth[ut, 2], np.full(ut.sum(), base)).mean())
-    allset = np.isin(s, SETTLED)
+    allset = mk["settled"]
     out["comp_auc_settled"] = auc(p[ut, 2], p[allset, 2])
-    hi, lo = s == "take_high", s == "take_low"
+    hi, lo = mk["take_high"], mk["take_low"]
     out["comp_auc_level"] = auc(p[hi, 2], p[lo, 2])
     out["comp_certain"] = out["p_certain_ne"]
     if lengths is not None:
@@ -111,6 +122,21 @@ def noise_groups(strata, lengths, loc) -> np.ndarray:
     for i, k in enumerate(names):
         g = np.where(s == k, N_GROUPS + i, g)
     return g
+
+
+MIN_GROUP = 20     # fixed before any model was read: a group with fewer probes is merged into its sibling
+
+
+def merge_small(gid, min_n: int = MIN_GROUP) -> np.ndarray:
+    """Merge every non-empty group with fewer than min_n probes into its sibling (same query kind and history length, the
+    other value of "object located"). The rule looks only at the probe set's composition, never at a model. In the study's
+    probe sets it merges the located looks at length 3-5 (LR9: 4 probes) into the unlocated ones."""
+    gid = np.asarray(gid).copy()
+    n = np.bincount(gid[gid >= 0], minlength=N_GROUPS)
+    for k in range(N_GROUPS):
+        if 0 < n[k] < min_n:
+            gid[gid == k] = k ^ 1
+    return gid
 
 
 def group_error(g, d, gid) -> float:
