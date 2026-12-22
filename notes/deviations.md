@@ -856,3 +856,11 @@ Recorded and tagged (`posttraining-deviation-dpt3-2026-11-27`) before any seven-
 **D-PT3 outcome (2026-11-27).** With seven examples the Llama-3.1-8B base still fails the gate: AUC 0.59 on the full score and 0.62 on the first token, against the 0.70 threshold (job 7369775, gate read in CPU job 7372556). The Llama lineage is recorded as not interpretable in the shared plain format, and the study stops there. About 0.42 GPU-hours were used.
 
 - **2026-12-17 — `DS-PA D1` (`research-DSPA-deviation-2026-12-17-D1`):** Pre-confirmatory fixes from adversarial review prior to any confirmatory scores: symmetric `house_qual_v1` lock rates, `--conds`-aware resume + per-state leakage check in `ds_pa/score.py`, full-prefix replay gating & `FORMAT_ERROR_ACTION` in `ds_pa/cf_replay.py`, uniform CPU replay labeler `ds_pa/label_withlist.py`, disabled silent `tau` fallback in `analyze_dspa.py`, verbatim Q3 `or` clause in `analyze_qual.py`, and explicit scene-overlap disclosure (`notes/research/DS/09_dspa_dsq_design.md` §8).
+
+## EXP3 (ALFWorld question-free feasibility), deviation D1: analysis of the finished model now, Gemma-4-31B-it as an addendum (2026-12-22)
+
+Recorded and tagged (`research-EXP3-deviation-2026-12-22-D1`) before any EXP3 analysis output existed and before any contrast was computed. The full text is in `notes/research/paperA_cpu/designs/EXP3_alfworld_question_free_feasibility.md`, Section 17.
+
+- **Change (model-list input only).** `runs/main/not_run_budget.json` lists Gemma-4-31B-it, meaning "pending, analysed later as a pre-declared addendum into `analysis/main_addendum_gemma/`", not a budget stop. Qwen3.5-9B is analysed now; Mistral-7B-v0.3 is not assessable (gates); Qwen3-8B is not assessable (G0) under the original protocol, confirmed final by the owner (status file written by `exp3_score --stage g0final`).
+- **Unchanged.** Analysis code, addendum, gates, thresholds, decision rules, bootstrap. The analysis runs once, on the checksum-verified archive copy of `runs/main/`.
+- **Planned separately.** An amended-protocol analysis (numerically justified consistency criterion applied to every model, affected checks rerun) is its own study; it cannot change this run's labels.
