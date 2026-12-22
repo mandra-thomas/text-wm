@@ -27,7 +27,9 @@ runs of any of the three arms learned the dynamics, no test carries a reading (e
 share of random steps in its training data is not 0.50 +- 0.01 is not the arm defined and is removed (data check).
 
 Predictions are read from the pushed PB-E3.0 record (notes/research/PB_E3_analysis/predictions.json, SHA-256 checked);
-nothing is recomputed.
+nothing is recomputed. The on-policy readings (design section 5, E1 and E2) read their exact values from the pushed
+PB-E3-OP0 files (notes/research/PB_E3_analysis/OP0/predictions_op0.json and tld_onpolicy_observed.json, branch
+research/PB-E3 at d13198d, SHA-256 checked); nothing is recomputed there either.
 """
 from __future__ import annotations
 
@@ -65,6 +67,15 @@ MIN_SEEDS = 8                 # seeds with all three arms valid in both worlds; 
 EXPLORE_TOL = 0.01            # training data: share of random steps must be 0.50 within this
 DENOM_MIN = 1e-9              # TLD's guard on the denominator
 STRATA = ("overall", "len1to5", "len0", "len1", "len2", "len3", "len4", "len5")
+# On-policy readings (design section 5, E1 and E2), from the pushed PB-E3-OP0 files (research/PB-E3, d13198d)
+OP0_PRED_SHA = "5da09b76e98bc2625897fa0e2063f609372f02652ed42122e6c33e0e1ca55ada"     # OP0/predictions_op0.json
+OP0_TLDOBS_SHA = "c0a6927bb41adca61ce3537ad9b32723a13f07bdcd18c66eb90d380bf7f3fa93"   # OP0/tld_onpolicy_observed.json
+OP0_PRED_DEFAULT = HERE.parents[1] / "notes/research/PB_E3_analysis/OP0/predictions_op0.json"
+OP0_TLDOBS_DEFAULT = HERE.parents[1] / "notes/research/PB_E3_analysis/OP0/tld_onpolicy_observed.json"
+ONPOL = {"onpol_P": "B2_onpol_P", "onpol_S": "B2_onpol_S", "onpol_PR": "B2_onpol_PR"}   # probe-file set -> OP0 name
+E2_SETS = ("onpol_P", "onpol_S", "onpol_PR", "B2_mix")
+E2_MARGIN = 0.25              # nats; the project's equivalence margin
+E2_ALPHA = 0.05               # Holm over the four E2 sets, a family separate from the primary's
 
 
 # ------------------------------------------------------------------------------------------------ inputs
@@ -120,6 +131,70 @@ def strata_ids(probes_path: Path, probes: dict, gen: str) -> tuple[dict, dict]:
     for k in range(6):
         st[f"len{k}"] = {p for p, h in hl.items() if h == k}
     return d_int, st
+
+
+def op0_predictions(pred_path: Path, obs_path: Path) -> dict:
+    """Exact on-policy values from the pushed PB-E3-OP0 files (record section 4 block); SHA-256 checked, not
+    recomputed. E2 values are excesses over the matched same-information learner S5 (exactly 0 up to rounding)."""
+    if sha256(pred_path) != OP0_PRED_SHA:
+        raise SystemExit(f"{pred_path}: SHA-256 is not the pushed OP0 predictions file ({OP0_PRED_SHA[:8]}...)")
+    if sha256(obs_path) != OP0_TLDOBS_SHA:
+        raise SystemExit(f"{obs_path}: SHA-256 is not the pushed OP0 TLD-observed file ({OP0_TLDOBS_SHA[:8]}...)")
+    d, o = json.load(open(pred_path)), json.load(open(obs_path))
+    names = dict(ONPOL, B2_mix="B2_mix")
+    e2 = {}
+    for k in E2_SETS:
+        me = d["sets"][names[k]]["mean_excess_nats"]
+        e2[k] = {src: {g: {st: me[g][src][st] - me[g]["S5"][st] for st in ("overall", "len1to5")} for g in EA.GENS}
+                 for src in ("ep10m", "step10m")}
+    sp = d["sets"]["B2_onpol_P"]
+    den = sp["denominator_nats"]
+    e1 = {"H_SP": sp["R_pooled"]["ep10m"]["overall"],
+          "H_SP_per_world": {g: sp["R"][g]["ep10m"]["overall"] for g in EA.GENS},
+          "H_scaled_exact": sp["R_pooled"]["ep10"]["overall"],
+          "H_scaled_empirical_TLD_observed": o["sets"]["B2_onpol_P"]["overall"]["observed_R"]["mean"],
+          "H_linear": EA.ETA,
+          "D_H_SP": sp["E3A"]["overall"]["H-SP_D"], "D_rivals": 0.0,
+          "exact_denominator_nats": {g: {"matched": den[g]["matched"]["overall"], "TLD": den[g]["TLD"]["overall"]}
+                                     for g in EA.GENS}}
+    return {"alpha_B2mix": d["alpha_B2mix"], "E1_onpol_P": e1, "E2": e2,
+            "sha256": {"predictions_op0.json": OP0_PRED_SHA, "tld_onpolicy_observed.json": OP0_TLDOBS_SHA}}
+
+
+def onpol_sets(probes: dict, gen: str, alpha: dict) -> dict:
+    """B2's stored on-policy sets of one world, uncertain probes only: probe id -> (interventional difference, weight,
+    history length). The difference is TLD's (TLD's logit of the stored interventional probabilities, as `unsettled`
+    computes it for the int set). B2-mix is onpol_P and onpol_S with weights alpha/200 and (1 - alpha)/200 (OP0
+    record section 1)."""
+    out = {}
+    for k in ONPOL:
+        out[k] = {pid: (TLA.logit(p["cues"]["aligned"]["ref"]["int"]) - TLA.logit(p["cues"]["other"]["ref"]["int"]),
+                        1.0, p["hist_len"])
+                  for pid, p in probes.items() if p["gen"] == gen and p["set"] == k and not p["determined"]}
+    out["B2_mix"] = {**{pid: (v[0], alpha[gen] / 200.0, v[2]) for pid, v in out["onpol_P"].items()},
+                     **{pid: (v[0], (1 - alpha[gen]) / 200.0, v[2]) for pid, v in out["onpol_S"].items()}}
+    return out
+
+
+def onpol_excess(rows: list, onw: dict) -> dict:
+    """Weighted mean excess per on-policy set and stratum (overall, len1to5); None where no probe was scored."""
+    L = {}
+    for r in rows:
+        if r.get("tag_mode", "none") == "none":
+            L[(r["probe_id"], r["role"])] = float(r["L_full"])
+    out = {}
+    for k, ids in onw.items():
+        out[k] = {}
+        for st in ("overall", "len1to5"):
+            num = den = 0.0
+            for pid, (dint, w, hl) in ids.items():
+                if st == "len1to5" and not 1 <= hl <= 5:
+                    continue
+                if (pid, "aligned") in L and (pid, "other") in L:
+                    num += w * (L[(pid, "aligned")] - L[(pid, "other")] - dint)
+                    den += w
+            out[k][st] = num / den if den > 0 else None
+    return out
 
 
 def read_scores(path: Path) -> list:
@@ -186,7 +261,7 @@ def provenance_problems(d: Path, gen: str, arm: str, seed: int, expect_commit: s
     return bad
 
 
-def run_record(d: Path, probes: dict, d_int: dict, st: dict, B2A, main_arm: bool) -> dict:
+def run_record(d: Path, probes: dict, d_int: dict, st: dict, B2A, main_arm: bool, onw: dict | None = None) -> dict:
     done = (d / "DONE").exists()
     rows = read_scores(d / "scores_final.jsonl") if done else []
     m = B2A.competence_metrics(rows, probes) if rows else None
@@ -211,10 +286,11 @@ def run_record(d: Path, probes: dict, d_int: dict, st: dict, B2A, main_arm: bool
     rec["competent"] = bool(valid and comp["competent"])
     # comparator runs of TLD and B2 are read as TLD read them (no validity filter); main runs only when valid
     rec["E"] = excess_by_stratum(rows, d_int, st) if rows and (valid or not main_arm) else None
+    rec["E_on"] = onpol_excess(rows, onw) if onw is not None and rec["E"] is not None else None
     return rec
 
 
-def collect(root: Path, arms, seeds, probes, worlds, B2A, main_arm: bool) -> dict:
+def collect(root: Path, arms, seeds, probes, worlds, B2A, main_arm: bool, onpol: dict | None = None) -> dict:
     out = {}
     for g in EA.GENS:
         d_int, st = worlds[g]
@@ -222,7 +298,8 @@ def collect(root: Path, arms, seeds, probes, worlds, B2A, main_arm: bool) -> dic
             for s in seeds:
                 d = root / g / a / f"seed{s}"
                 if d.exists() or main_arm:
-                    out[(g, a, s)] = run_record(d, probes, d_int, st, B2A, main_arm)
+                    out[(g, a, s)] = run_record(d, probes, d_int, st, B2A, main_arm,
+                                                onpol[g] if onpol is not None else None)
     return out
 
 
@@ -251,10 +328,17 @@ def reading3(ci: dict, sp: float, scaled: float, linear: float, precision: bool 
     return "not determined (contains " + " and ".join(k for k, v in inside.items() if v) + ")"
 
 
-def reading_diff(ci: dict, sp: float) -> str:
+def reading_diff(ci: dict, sp: float, precision: bool = True) -> str:
     """Seed-paired difference TLD M10 minus E3A M10m, read only for H-SP (predicts sp) against H-scaled (predicts 0).
-    It is not a test of H-linear: given TLD's observed R (0.442), H-linear implies about 0.34 (design section 5)."""
+    It is not a test of H-linear: given TLD's observed R (0.442), H-linear implies about 0.34 (design section 5).
+    Precision condition (as for the primary): either determinate reading also needs the interval's half-width below
+    half the gap between the two predictions (|sp| / 2, about 0.082); otherwise "not determined (imprecise ...)", which
+    cannot upgrade an H-SP support. precision=False gives the plain containment rule (power simulation only)."""
     in_sp, in_0 = ci["lo"] <= sp <= ci["hi"], ci["lo"] <= 0.0 <= ci["hi"]
+    hw, gap = (ci["hi"] - ci["lo"]) / 2, abs(sp) / 2
+    if (in_sp != in_0) and precision and not hw < gap:
+        which = "the source posterior's value" if in_sp else "0 (H-scaled)"
+        return f"not determined (imprecise: contains only {which}, half-width {hw:.3f} not below {gap:.3f})"
     if in_sp and not in_0:
         return "difference as the source posterior predicts"
     if in_0 and not in_sp:
@@ -336,6 +420,176 @@ def ratio_of_means(runs, seeds, g, stratum) -> float | None:
         return None
     e_s, e_p, e_m = (float(np.mean([v[i] for v in vals])) for i in range(3))
     return relative(e_m, e_s, e_p)
+
+
+def _t_p(m: float, se: float, df: int) -> tuple:
+    """Two-sided p of mean 0, and the equivalence p within +-E2_MARGIN (twice the larger one-sided p of the two
+    one-sided tests, so p_eq < 0.05 exactly when the 95% t interval lies inside the margin)."""
+    from scipy import stats
+    if se == 0:
+        p_diff = 0.0 if m != 0 else 1.0
+        p_eq = 0.0 if abs(m) < E2_MARGIN else 1.0
+        return p_diff, p_eq
+    p_diff = float(2 * stats.t.sf(abs(m) / se, df))
+    p_lo = float(stats.t.sf((m + E2_MARGIN) / se, df))      # H0: mean <= -margin
+    p_hi = float(stats.t.cdf((m - E2_MARGIN) / se, df))     # H0: mean >= +margin
+    return p_diff, min(1.0, 2 * max(p_lo, p_hi))
+
+
+E2_SP = "consistent with the source posterior"
+E2_STEP = "consistent with the step-local account"
+
+
+def reading_e2(ci_ep: dict, ci_step: dict) -> str:
+    """E2 rule for one set (design section 5), on the 95% intervals of observed minus exact episode value and observed
+    minus exact step value (nats). Meeting both the source-posterior and the step-local rule reads not determined."""
+    inside = lambda c: -E2_MARGIN <= c["lo"] and c["hi"] <= E2_MARGIN   # noqa: E731
+    excl = lambda c: c["lo"] > 0 or c["hi"] < 0                         # noqa: E731
+    sp, st = inside(ci_ep) and excl(ci_step), inside(ci_step) and excl(ci_ep)
+    if sp and st:
+        return "not determined (meets both rules)"
+    if sp:
+        return E2_SP
+    if st:
+        return E2_STEP
+    if excl(ci_ep) and excl(ci_step):
+        return "neither"
+    return "not determined"
+
+
+def holm(p: dict, alpha: float = E2_ALPHA) -> dict:
+    """Holm step-down: key -> passes."""
+    order = sorted(p, key=lambda k: p[k])
+    out, go = {k: False for k in p}, True
+    for i, k in enumerate(order):
+        go = go and p[k] <= alpha / (len(p) - i)
+        out[k] = go
+    return out
+
+
+def e2_block(runs: dict, op: dict, read_ok: bool, gate_status: str) -> dict:
+    """E2 (pre-specified secondary, its own Holm family): on each set, observed M10m minus S5 excess (nats, seed mean
+    of the two worlds) against the exact matched episode-mixture value (source posterior) and the exact matched
+    step-mixture value (rival). Lengths 1 to 5 are descriptive."""
+    from scipy import stats
+    res, pvals = {}, {}
+    for k in E2_SETS:
+        ex = op["E2"][k]
+        r = {}
+        for st in ("overall", "len1to5"):
+            num = {}
+            for s in EA.SEEDS:
+                rw = {}
+                for g in EA.GENS:
+                    rs, rm = runs.get((g, "S5", s)), runs.get((g, "M10m", s))
+                    if any(x is None or not x["valid"] or x.get("E_on") is None for x in (rs, rm)):
+                        break
+                    es, em = rs["E_on"][k][st], rm["E_on"][k][st]
+                    if None in (es, em):
+                        break
+                    rw[g] = em - es
+                else:
+                    num[s] = rw
+            seeds = sorted(num)
+            pooled = lambda f: [float(np.mean([f(s, g) for g in EA.GENS])) for s in seeds]  # noqa: E731
+            exact = {src: float(np.mean([ex[src][g][st] for g in EA.GENS])) for src in ("ep10m", "step10m")}
+            obs = pooled(lambda s, g: num[s][g])
+            d_ep = pooled(lambda s, g: num[s][g] - ex["ep10m"][g][st])
+            d_st = pooled(lambda s, g: num[s][g] - ex["step10m"][g][st])
+            r[st] = {"n_seeds": len(seeds), "seeds": seeds, "observed_nats": ci_or_none(obs),
+                     "observed_nats_per_world": {g: ci_or_none([num[s][g] for s in seeds]) for g in EA.GENS},
+                     "exact_episode_nats": exact["ep10m"], "exact_step_nats": exact["step10m"],
+                     "exact_per_world": {src: {g: ex[src][g][st] for g in EA.GENS} for src in ("ep10m", "step10m")},
+                     "observed_minus_episode": ci_or_none(d_ep), "observed_minus_step": ci_or_none(d_st)}
+        o = r["overall"]
+        if o["n_seeds"] < MIN_SEEDS:
+            o["reading_unadjusted"] = f"not computed (fewer than {MIN_SEEDS} seeds with S5 and M10m in both worlds)"
+            pvals[k] = 1.0
+        else:
+            n = o["n_seeds"]
+            pe, ps = {}, {}
+            for nm, c, out_ in (("episode", o["observed_minus_episode"], pe), ("step", o["observed_minus_step"], ps)):
+                se = (c["hi"] - c["mean"]) / float(stats.t.ppf(0.975, n - 1))
+                out_["diff"], out_["equiv"] = _t_p(c["mean"], se, n - 1)
+            o["p"] = {"episode": pe, "step": ps}
+            rd = reading_e2(o["observed_minus_episode"], o["observed_minus_step"])
+            o["reading_unadjusted"] = rd
+            # intersection-union: the reading's p is the larger of the two component p's it needs
+            pvals[k] = (max(pe["equiv"], ps["diff"]) if rd == E2_SP else max(ps["equiv"], pe["diff"]) if rd == E2_STEP
+                        else max(pe["diff"], ps["diff"]) if rd == "neither" else 1.0)
+        o["p_reading"] = pvals[k]
+        res[k] = r
+    passes = holm(pvals)
+    for k in E2_SETS:
+        o = res[k]["overall"]
+        o["holm_passes"] = passes[k]
+        rd = o["reading_unadjusted"]
+        if rd.startswith("not computed"):
+            o["reading"] = rd
+        elif not read_ok:
+            o["reading"] = f"no reading ({gate_status})"
+        elif rd.startswith("not determined") or passes[k]:
+            o["reading"] = rd
+        else:
+            o["reading"] = f"not determined (does not survive Holm over the four sets; unadjusted: {rd})"
+    return {"role": "pre-specified secondary (own Holm family of four sets; not part of the primary family)",
+            "margin_nats": E2_MARGIN, "sets": res}
+
+
+def e1_block(runs: dict, tld: dict, b2: dict, op: dict) -> dict:
+    """E1: R of M10m on onpol_P, all lengths, against this study's S5 and P5; and the seed-paired D from TLD's M10 R on
+    the same set. Reported with its predictions; NO support reading (H-SP 0.555 and TLD's empirical 0.595 are 0.04
+    apart). Computed only where the exact denominators are positive and every world's observed seed-mean denominator
+    (P5 minus S5) is positive with a 95% interval excluding 0."""
+    e1 = op["E1_onpol_P"]
+    res = {"set": "onpol_P", "stratum": "overall", "predictions": e1,
+           "reading": "none: no support reading is attached (H-SP 0.555 and the empirical H-scaled 0.595 are 0.04 apart)"}
+    if not all(v["matched"] > 0 and v["TLD"] > 0 for v in e1["exact_denominator_nats"].values()):
+        res["status"] = "not computed (exact denominator)"
+        return res
+    on = lambda r, a: r["E_on"]["onpol_P"]["overall"] if r and r.get("E_on") else None  # noqa: E731
+    per, den = {}, {g: [] for g in EA.GENS}
+    for s in EA.SEEDS:
+        rw, dw = {}, {}
+        for g in EA.GENS:
+            rs = [runs.get((g, a, s)) for a in ("S5", "P5", "M10m")]
+            if any(r is None or not r["valid"] for r in rs):
+                break
+            e_s, e_p, e_m = (on(r, None) for r in rs)
+            if None in (e_s, e_p, e_m) or abs(e_p - e_s) < DENOM_MIN:
+                break
+            rw[g], dw[g] = relative(e_m, e_s, e_p), e_p - e_s
+        else:
+            per[s] = rw
+            for g in EA.GENS:
+                den[g].append(dw[g])
+    res["observed_denominator_nats"] = {g: ci_or_none(den[g]) for g in EA.GENS}
+    if len(per) < MIN_SEEDS:
+        res["status"] = f"not computed (fewer than {MIN_SEEDS} seeds)"
+        return res
+    if not all(c is not None and c["lo"] > 0 for c in res["observed_denominator_nats"].values()):
+        res["status"] = "not computed (denominator)"
+        return res
+    res["status"] = "computed"
+    seeds = sorted(per)
+    res["R"] = ci_or_none([float(np.mean([per[s][g] for g in EA.GENS])) for s in seeds])
+    res["R_per_world"] = {g: ci_or_none([per[s][g] for s in seeds]) for g in EA.GENS}
+    tl = {}
+    for s in seeds:
+        rw = {}
+        for g in EA.GENS:
+            em, es, ep = on(tld.get((g, "M10", s)), 0), on(b2.get((g, "S", s)), 0), on(b2.get((g, "P", s)), 0)
+            if None in (em, es, ep) or abs(ep - es) < DENOM_MIN:
+                break
+            rw[g] = relative(em, es, ep)
+        else:
+            tl[s] = rw
+    common = sorted(tl)
+    res["D_seeds"] = common
+    res["TLD_R"] = ci_or_none([float(np.mean([tl[s][g] for g in EA.GENS])) for s in common])
+    res["D"] = ci_or_none([float(np.mean([tl[s][g] for g in EA.GENS]) - np.mean([per[s][g] for g in EA.GENS]))
+                           for s in common])
+    return res
 
 
 def gate(runs: dict) -> dict:
@@ -455,6 +709,7 @@ def analyse(a) -> dict:
     if sha256(Path(TLA.__file__)) != TLD_ANALYSIS_SHA:
         raise SystemExit(f"{TLA.__file__}: SHA-256 is not theory_lowdose_analysis.py at TLD's tag")
     pred = predictions(Path(a.predictions))
+    op = op0_predictions(Path(a.op0_predictions), Path(a.op0_tld_observed))
     B2A = load_b2_analysis(Path(a.b2_analysis))
     runs_dir = e3a_root / "runs" / BASE
     anchor_dir = e3a_root / "anchor" / BASE / "LR1" / "M10" / "seed3"
@@ -470,9 +725,10 @@ def analyse(a) -> dict:
     check_comparators(tld_root, b2_root)
     probes = load_probes(Path(a.probes))
     worlds = {g: strata_ids(Path(a.probes), probes, g) for g in EA.GENS}
-    runs = collect(runs_dir, EA.MAIN_ARMS, EA.SEEDS, probes, worlds, B2A, main_arm=True)
+    onpol = {g: onpol_sets(probes, g, op["alpha_B2mix"]) for g in EA.GENS}
+    runs = collect(runs_dir, EA.MAIN_ARMS, EA.SEEDS, probes, worlds, B2A, main_arm=True, onpol=onpol)
     out: dict = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "final_flag": bool(a.final),
-                 "main_runs_done": n_done, "predictions": pred, "probes_sha": PROBES_SHA,
+                 "main_runs_done": n_done, "predictions": pred, "predictions_op0": op, "probes_sha": PROBES_SHA,
                  "code_sha256": {"B2_analysis.py": B2_ANALYSIS_SHA, "theory_lowdose_analysis.py": TLD_ANALYSIS_SHA},
                  "analysis_code_commit": _git_head(), "provenance": prov}
     g8 = gate(runs)              # uses no excess or contrast; its result is fixed before any reading is formed
@@ -522,8 +778,8 @@ def analyse(a) -> dict:
 
     # secondary: seed-paired difference from TLD's own M10 arm (TLD's R against B2's S and P); read only for H-SP
     # against H-scaled (it is not a test of H-linear, design section 5)
-    tld = collect(tld_root, ("M10",), EA.SEEDS, probes, worlds, B2A, main_arm=False)
-    b2 = collect(b2_root, ("S", "P"), EA.SEEDS, probes, worlds, B2A, main_arm=False)
+    tld = collect(tld_root, ("M10",), EA.SEEDS, probes, worlds, B2A, main_arm=False, onpol=onpol)
+    b2 = collect(b2_root, ("S", "P"), EA.SEEDS, probes, worlds, B2A, main_arm=False, onpol=onpol)
     for tid, stratum in (("secondary_diff_TLD", "overall"), ("descriptive_diff_TLD_len1to5", "len1to5")):
         e3 = per_seed_R(runs, EA.SEEDS, stratum)
         tl = tld_per_seed_R(tld, b2, EA.SEEDS, stratum)
@@ -541,8 +797,13 @@ def analyse(a) -> dict:
                 res["reading"] = f"no reading ({g8['status']})"
             else:
                 res["reading"] = reading_diff(res["D"], sp)
+            res["precision_half_gap"] = abs(sp) / 2
         tests[tid] = res
     out["tests"] = tests
+    # on-policy readings (design section 5): E1 reported with predictions and no support reading; E2 a pre-specified
+    # secondary with its own Holm family. Neither enters the claim.
+    out["onpolicy_E1"] = e1_block(runs, tld, b2, op)
+    out["onpolicy_E2"] = e2_block(runs, op, read_ok, g8["status"])
     out["claim"] = combined_claim(tests["primary"]["reading"], tests["secondary_diff_TLD"]["reading"])
     out["primary_vs_secondary1"] = ("agree" if tests["primary"]["reading"] == tests["secondary_len1to5"]["reading"]
                                     else "differ: the primary carries the reading (design section 5)")
@@ -607,7 +868,26 @@ def report(out: dict) -> str:
               f"ratio of means {f(t['primary']['per_world_ratio_of_means'][g])}" for g in EA.GENS) + ".", "",
           "By history length (descriptive): " + "; ".join(
               f"{k}: {ci(v['R'])}, exact {f(v['exact_H_SP'])}" for k, v in out["by_length_R"].items()) + ".", "",
-          f"Signs: {json.dumps(out['signs'])}.", "", f"Anchor: {json.dumps(an)}.", ""]
+          f"Signs: {json.dumps(out['signs'])}.", ""]
+    e1 = out["onpolicy_E1"]
+    p1 = e1["predictions"]
+    L += ["## On-policy readings (B2's stored on-policy probes; they do not enter the claim)", "",
+          f"E1, R on onpol_P, all lengths ({e1['status']}): {ci(e1.get('R'))}; predictions: source posterior "
+          f"{f(p1['H_SP'])}, H-scaled {f(p1['H_scaled_exact'])} exact or {f(p1['H_scaled_empirical_TLD_observed'])} "
+          f"with TLD's measured value, H-linear {f(p1['H_linear'])}. Seed-paired D: {ci(e1.get('D'))}; source "
+          f"posterior {f(p1['D_H_SP'])}, rivals 0. Reading: {e1['reading']}.", "",
+          "E2, pre-specified secondary (nats; Holm over the four sets, separate from the primary family):", "",
+          "| Set | M10m minus S5, observed | exact episode (source posterior) | exact step | observed minus episode "
+          "| observed minus step | Holm | Reading |", "|---|---|---|---|---|---|---|---|"]
+    for k, r in out["onpolicy_E2"]["sets"].items():
+        o = r["overall"]
+        L.append(f"| {k} | {ci(o['observed_nats'])} | {f(o['exact_episode_nats'])} | {f(o['exact_step_nats'])} | "
+                 f"{ci(o['observed_minus_episode'])} | {ci(o['observed_minus_step'])} | "
+                 f"{'passes' if o['holm_passes'] else 'does not pass'} | {o['reading']} |")
+    L += ["", "Lengths 1 to 5 (descriptive): " + "; ".join(
+        f"{k}: {ci(r['len1to5']['observed_nats'])}, exact episode {f(r['len1to5']['exact_episode_nats'])}, step "
+        f"{f(r['len1to5']['exact_step_nats'])}" for k, r in out["onpolicy_E2"]["sets"].items()) + ".", "",
+          f"Anchor: {json.dumps(an)}.", ""]
     return "\n".join(L)
 
 
@@ -621,6 +901,9 @@ def main(argv=None):
     ap.add_argument("--expect-commit", required=True, help="full commit of the PB-E3A freeze tag")
     ap.add_argument("--predictions", default=str(PREDICTIONS_DEFAULT))
     ap.add_argument("--deviations", default=str(DEVIATIONS_DEFAULT))
+    ap.add_argument("--op0-predictions", default=str(OP0_PRED_DEFAULT), help="OP0/predictions_op0.json (SHA-256 checked)")
+    ap.add_argument("--op0-tld-observed", default=str(OP0_TLDOBS_DEFAULT),
+                    help="OP0/tld_onpolicy_observed.json (SHA-256 checked)")
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--final", action="store_true", help="no more training will follow: analyse what exists")
     a = ap.parse_args(argv)
@@ -639,4 +922,5 @@ def main(argv=None):
 
 if __name__ == "__main__":
     o = main()
-    print(json.dumps({"claim": o["claim"], **{k: v.get("reading") for k, v in o["tests"].items()}}, indent=1))
+    print(json.dumps({"claim": o["claim"], **{k: v.get("reading") for k, v in o["tests"].items()},
+                      "E2": {k: v["overall"]["reading"] for k, v in o["onpolicy_E2"]["sets"].items()}}, indent=1))

@@ -123,12 +123,70 @@ H-SP, which predicts $0.428 - 0.264 = 0.164$, from H-scaled, which predicts 0. I
 $R$ is already observed (0.442, interval 0.392 to 0.493), so H-linear implies $D \approx 0.442 - 0.10 = 0.34$, and $D$
 is reported only for H-SP against H-scaled. Because TLD's realized $R$ is 0.442 rather than the exact 0.428, a learner
 as faithful as TLD's would give a realized $D$ near $0.442 - 0.264 = 0.178$ rather than 0.164; the rule still reads it
-correctly in about 93% of simulations at 12 seeds (review, M1). Reading: "difference as the source posterior predicts"
-if the interval contains 0.164 and excludes 0; "no difference (as H-scaled predicts)" if it contains 0 and excludes
-0.164; "neither prediction" if it excludes both; "not determined" if it contains both. The precision condition is not
-applied to $D$.
+correctly about as often as a true 0.164 (simulated rates under "Power" below). Reading: "difference as the source
+posterior predicts" if the interval contains 0.164 and excludes 0; "no difference (as H-scaled predicts)" if it contains
+0 and excludes 0.164; "neither prediction" if it excludes both; "not determined" if it contains both. **The precision
+condition applies to $D$ as well:** either of the two determinate readings also requires the interval's half-width to
+be below half the gap between the two predictions, $0.164/2 = 0.082$; otherwise the reading is "not determined
+(imprecise)". An imprecise $D$ therefore cannot upgrade an H-SP support (it falls in the "not determined" row of the
+claim table below) and cannot produce a stated disagreement.
 At least 8 paired seeds. The pairing removes the shared tasks, layouts and privileged slots, but not the denominators'
 noise, which differs between the two pairs. The same difference on lengths 1 to 5 (exact 0.161) is descriptive.
+
+**On-policy readings (B2's stored on-policy probes; no GPU; neither enters the claim).** Source: PB-E3-OP0 record
+(`notes/research/PB_E3OP0_prediction_record.md`, branch `research/PB-E3` at `d13198d`), section 4 block, with the
+lead's decision on E2. Every exact value is read from the pushed OP0 files, copied unchanged to
+`notes/research/PB_E3_analysis/OP0/predictions_op0.json` (SHA-256 `5da09b76…`) and `tld_onpolicy_observed.json`
+(`c0a6927b…`); the analysis refuses any other file and recomputes nothing. Probes: B2's `probes.jsonl`
+(`39bb76e7…`), uncertain probes of `onpol_P`, `onpol_S`, `onpol_PR` of each world; B2-mix is `onpol_P` and `onpol_S`
+with probe weights $\alpha/200$ and $(1-\alpha)/200$, $\alpha$ = 0.1082 (LR1), 0.1120 (LR9), read from the OP0
+file; means within B2-mix are weighted means. A run's excess on a set is the (weighted) mean over that set's uncertain
+probes of the same per-probe excess as in section 4, with the interventional difference computed by TLD's `logit`.
+This study's runs are scored on these probes by B2's scorer already, so no run changes.
+
+*(E1) $R$ on `onpol_P`, all lengths only, reported with its predictions and with no support reading.* $R$ as in
+section 4 with this study's `S5` and `P5` of the same seed and world; mean over seeds of the two worlds' mean, TLD's
+95% $t$ interval, and per world. Predictions: source posterior 0.555 (LR1 0.684, LR9 0.427); H-scaled 1.363 with the
+exact strong-player value, or 0.595 with TLD's measured value on this set (OP0 section 6); H-linear 0.10. The
+seed-paired $D_s$ (TLD's M10 $R$ on `onpol_P` against B2's `S` and `P`, minus this study's): source posterior 0.808,
+rivals 0. It is read only where the exact denominators are positive (both pairs of players, both worlds: true only for
+`onpol_P` at all lengths; TLD pair 0.57 and 2.23 nats, matched 0.90 and 1.95), and computed only if every world's
+seed-mean observed denominator ($E^{\text{P5}} - E^{\text{S5}}$) is positive with a 95% interval excluding 0;
+otherwise "not computed (denominator)". **No support reading is attached**, because the source posterior (0.555) and
+the empirical H-scaled value (0.595) are only 0.04 apart. No $R$ is read on `onpol_S`, B2-mix, `onpol_PR` or any lengths
+1 to 5 stratum.
+
+*(E2) Pre-specified secondary in nats (decided by the sprint lead; not merely descriptive).* On each of `onpol_P`,
+`onpol_S`, `onpol_PR` and B2-mix, all lengths: the matched mixture's excess over the matched same-information arm,
+$E^{\text{M10m}}_{s,w} - E^{\text{S5}}_{s,w}$, is compared with the exact excess of the matched 10% episode mixture
+(source posterior; LR1 / LR9: `onpol_P` 0.614 / 0.831, `onpol_S` 0.248 / 0.227, `onpol_PR` 0.678 / 0.746, B2-mix
+0.288 / 0.294) and, as the rival, with that of the matched 10% step mixture (1.127 / 1.166; 0.744 / 0.695;
+1.127 / 1.163; 0.786 / 0.747), all over the exact `S5` excess (0 up to rounding). Per seed, the observed-minus-exact
+difference is the mean of the two worlds' differences (each world against its own exact value); the estimate is the
+mean over seeds with TLD's 95% $t$ interval; a seed enters if `S5` and `M10m` are valid in both worlds; at least 8
+seeds. Rule per set:
+
+- "consistent with the source posterior" if the 95% interval of (observed minus exact episode value) lies within
+  ±0.25 nats (the project's equivalence margin) and the interval of (observed minus exact step value) excludes 0;
+- "consistent with the step-local account" in the reverse case (the step difference within ±0.25, the episode
+  difference excluding 0);
+- "neither" if both differences exclude 0 and neither of the two rules above holds;
+- "not determined" otherwise, and also if both rules hold at once (possible where the two exact values are less than
+  0.5 nats apart).
+
+Multiplicity: Holm over the four sets at family level 0.05, a family separate from the primary's. Each set's reading
+is first formed from the unadjusted 95% intervals; its $p$ is the intersection-union $p$ of the two conditions it needs
+(the larger of the two: for an "inside the margin" condition, twice the larger one-sided $p$ of the two one-sided
+tests, so that it is below 0.05 exactly when the 95% interval lies inside the margin; for an "excludes 0" condition,
+the two-sided $t$ test's $p$). A set whose $p$ does not pass Holm's step-down reads "not determined (does not survive
+Holm)", with the unadjusted reading stated. The competence gate applies ("no reading" when it does not pass). Lengths 1
+to 5 (exact values in `predictions_op0.json`, `sets.<set>.mean_excess_nats.<world>.ep10m.len1to5`) are reported
+descriptively beside it, with no reading.
+
+*A first look already exists, so E2 is a prospective replication, not a first test.* A post hoc check on TLD's stored
+M10 scores (OP0 results, section 6.1, `d13198d`) found TLD's M10 excess over B2's `S` within 0.05 nats of the exact
+episode-mixture value of TLD's pair of players on all four sets in both worlds, and about half the step mixture's. E2
+asks whether the same holds, prospectively, for a new pair of players (`S5`, `P5`) whose exact values differ.
 
 **Descriptive only.** $R$ by world with the exact per-world values, the ratio of mean excesses per world (robust to a
 small denominator in one seed), $R$ by history length 0 to 4, length 5 in nats (the privileged denominator is about zero
@@ -164,6 +222,11 @@ difference can only add to an H-SP support, never create or change one. The rule
   way. Each is reported as is, with no new account fitted to it.
 - *Not determined:* the claim stays at TLD's.
 - If the primary and secondary 1 disagree, the primary carries the reading and the disagreement is reported.
+- *E2 "consistent with the source posterior" on a set:* on that set of on-policy histories, the new mixture's excess
+  in nats is within 0.25 of the exact source-posterior value for the new pair of players and differs from the
+  step-local value, which replicates TLD's post hoc on-policy finding prospectively. "Consistent with the step-local
+  account" is the reverse. E2 readings are reported per set beside the claim and never change it; they do not depend
+  on the privileged arm's denominator, which is where TLD's on-policy $R$ departed from the exact learner.
 - A competent-seed recomputation (section 6) is descriptive (sensitivity), not a test; when the gate does not pass it
   prints numbers only, never a reading label.
 
@@ -182,7 +245,19 @@ Primary, false support when the true $R$ lies midway between H-SP and a rival (0
 each of the two "supported" readings: at SD 0.08, 0.10 → 0.10 (12 seeds) and 0.25 → 0.20 (8 seeds); at SD 0.10,
 0.25 → 0.22 and 0.33 → 0.18; at SD 0.12, 0.35 → 0.23 and 0.31 → 0.11; at SD 0.16, 0.32 → 0.09 and 0.21 → 0.03.
 So the condition lowers false support most where the noise is largest, but at SD 0.10 to 0.12 with 12 seeds a midway
-truth still reads as one of its two neighbours in about 22% of runs each. A "supported" reading is therefore evidence
+truth still reads as one of its two neighbours in about 22% of runs each.
+
+Secondary 2 (paired difference $D$; its seed SD is not measured: with TLD's $R$ SD of 0.08 and the matched arm's
+projected 0.05 to 0.09, and the pairing removing only the shared part, about 0.08 to 0.12 is plausible), probability of
+"difference as the source posterior predicts" when $D = 0.164$: at SD 0.06, 0.95 → 0.95 (12 seeds) and 0.95 → 0.94
+(8 seeds); at SD 0.08, 0.95 → 0.95 and 0.95 → 0.79; at SD 0.10, 0.95 → 0.87 and 0.93 → 0.50; at SD 0.12, 0.94 → 0.64
+and 0.87 → 0.27; at SD 0.16, 0.86 → 0.19 and 0.67 → 0.07. With a TLD-faithful truth of 0.178: 0.91 → 0.91 (SD 0.08, 12
+seeds), 0.93 → 0.85 (SD 0.10) and 0.93 → 0.63 (SD 0.12). When $D = 0$, "no difference" has nearly the same rates
+(0.95 → 0.95, 0.95 → 0.88, 0.95 → 0.65 at SD 0.08, 0.10, 0.12 with 12 seeds), and the wrong determinate reading stays at
+or below 0.005 with the condition (0.02 without). A midway truth ($D = 0.082$) reads as one of the two in 0.10 → 0.10
+(SD 0.08, 12 seeds), 0.25 → 0.22 (SD 0.10) and 0.34 → 0.23 (SD 0.12) of runs each. So, as for the primary, the
+condition costs power mainly at SD 0.10 and above, and an upgrade of an H-SP support is then less likely; that is its
+purpose. A "supported" reading is therefore evidence
 that the value is nearer that prediction than the rivals, not proof that it equals it; the report gives the interval.
 
 Secondary 1 (lengths 1 to 5; TLD's seed SD there was 0.155, the projected matched SD 0.08 to 0.12), probability of
@@ -299,7 +374,9 @@ predictions, the rules and the seed minimum are not changed. Any further analysi
 
 ## 11. Limits known in advance
 
-- The predictions assume B2's random-tester probe histories. On-policy histories are not computed.
+- The primary predictions assume B2's random-tester probe histories. The on-policy readings (E1, E2) use B2's stored
+  on-policy sets, about 178 uncertain histories per world each, whose exact values are a sample of histories, not a
+  population; no new on-policy set is scored.
 - The recorded H-SP value is a ratio of mean exact excesses per world; the estimate is a mean over seeds of per-seed
   ratios. Under denominator noise the latter has a small upward bias, about $R \cdot \mathrm{CV}^2$, where CV is the
   coefficient of variation of the denominator: about +0.01 at the CV of TLD's privileged arm (0.17 to 0.20). The ratio
@@ -314,6 +391,8 @@ predictions, the rules and the seed minimum are not changed. Any further analysi
 
 `scripts/research/pb_e3a_arms.py` (arms, mixture builder, run order), `pb_e3a_run.py` (launcher),
 `pb_e3a_preflight.py` (CPU checks), `pb_e3a_power.py` (power and false-support simulation →
-`notes/research/PB_E3A_power.json`), `pb_e3a_runlist.py` → `notes/research/PB_E3A_runlist.tsv`, `pb_e3a_analysis.py`
+`notes/research/PB_E3A_power.json`, primary, secondary 1 and the paired difference), `pb_e3a_runlist.py` → `notes/research/PB_E3A_runlist.tsv`, `pb_e3a_analysis.py`
 (rules, report, SHA256SUMS), `pace/research/PB_E3A_runs.sbatch`, `pace/research/PB_E3A_submit.sh`,
-`tests/research/test_pb_e3a.py`. TLD's and B2's code is imported and never edited.
+`tests/research/test_pb_e3a.py`; `notes/research/PB_E3_analysis/OP0/predictions_op0.json` and
+`tld_onpolicy_observed.json` (copied unchanged from `research/PB-E3` at `d13198d`, SHA-256 checked). TLD's and B2's
+code is imported and never edited.

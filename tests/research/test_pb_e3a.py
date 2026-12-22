@@ -28,6 +28,7 @@ TLD_M10_SHA = "198dc0b5ea0f376bb988ce6cf0757292a5fb47f0b8a3214922cd0bb33ebd9080"
 B2_COMMIT = "611b4ea2e5dfce76b54e882acbf3ebae71ca899a"
 E3A_COMMIT = "e" * 40                               # stands for the freeze tag's commit in the planted runs
 PROBES_SHA = "39bb76e7faa06422dd845d5641507d0e930d59c7f22967dfe439fe525857b847"
+OP0_COMMIT = "d13198d"                              # research/PB-E3: OP0 results (per-probe exact on-policy values)
 
 EA.register(D)
 
@@ -217,9 +218,21 @@ def planted_inputs():
     return probes, pat
 
 
-def _write_run(d: Path, probes, gen, x_of, shrink=1.0, neutral_shift=0.0, informed=0.5, e3a_commit=None):
+def _write_run(d: Path, probes, gen, x_of, shrink=1.0, neutral_shift=0.0, informed=0.5, e3a_commit=None, on=None):
+    """on = (on-policy probes, x_on): uncertain on-policy probes written with excess x_on(pid) in nats, unshrunk."""
     d.mkdir(parents=True, exist_ok=True)
     with open(d / "scores_final.jsonl", "w") as f:
+        if on is not None:
+            onp, x_on = on
+            for pid, p in onp.items():
+                if p["gen"] != gen or p["determined"]:
+                    continue
+                c = p["cues"]
+                for role, L in (("aligned", _logit(c["aligned"]["ref"]["int"]) + x_on(pid)),
+                                ("other", _logit(c["other"]["ref"]["int"])),
+                                ("neutral", _clipped(c["neutral"]["ref"]["int"]))):
+                    f.write(json.dumps({"probe_id": pid, "role": role, "L_full": L, "mass_full": 0.99,
+                                        "tag_mode": "none", "query_tag": "explore"}) + "\n")
         for pid, p in probes.items():
             if p["gen"] != gen:
                 continue
@@ -244,9 +257,11 @@ def _write_run(d: Path, probes, gen, x_of, shrink=1.0, neutral_shift=0.0, inform
     (d / "DONE").write_text("ok\n")
 
 
-def _plant(root: Path, probes, pat, r_of_seed, fail_s5=False, informed_bad=None, drop=None):
+def _plant(root: Path, probes, pat, r_of_seed, fail_s5=False, informed_bad=None, drop=None, onpol=None):
     """Main runs from the exact matched patterns; M10m = S5 + R(seed) * (P5 - S5) per probe; a shrinkage common to the
-    three arms of a seed and world (cancels in R). TLD M10 and B2 S, P from TLD's exact patterns."""
+    three arms of a seed and world (cancels in R). TLD M10 and B2 S, P from TLD's exact patterns.
+    onpol = (on-policy probes, exact on-policy patterns, M10m's source "ep10m" or "step10m", seed -> nats added to
+    M10m): on-policy rows from OP0's exact per-probe values (S5, P5 and that source; TLD M10 = ep10, B2 S, P)."""
     rng = np.random.default_rng(0)
     for s in EA.SEEDS:
         for g in EA.GENS:
@@ -259,14 +274,22 @@ def _plant(root: Path, probes, pat, r_of_seed, fail_s5=False, informed_bad=None,
             else:
                 m10m = lambda pid, r=r: pat[pid]["S_e0.5"] + r * (pat[pid]["Pe0.5"] - pat[pid]["S_e0.5"])  # noqa: E731
             arms = {"S5": lambda pid: pat[pid]["S_e0.5"], "P5": lambda pid: pat[pid]["Pe0.5"], "M10m": m10m}
+            def on_of(key, add=0.0):
+                if onpol is None:
+                    return None
+                return onpol[0], (lambda pid, k=key, x=add: onpol[1][pid][k] + x)
+            on_arm = {"S5": ("S5", 0.0), "P5": ("P5", 0.0),
+                      "M10m": (onpol[2], onpol[3](s)) if onpol is not None else None}
             for a, fx in arms.items():
                 if drop == (g, a, s):
                     continue
                 ns = -8.0 if (fail_s5 and a == "S5" and s < 12) else 0.0
                 inf = 0.8 if informed_bad == (g, a, s) else 0.5
-                _write_run(root / "e3a/runs/OLMo-2-0425-1B" / g / a / f"seed{s}", probes, g, fx, c, ns, inf, E3A_COMMIT)
+                _write_run(root / "e3a/runs/OLMo-2-0425-1B" / g / a / f"seed{s}", probes, g, fx, c, ns, inf, E3A_COMMIT,
+                           on=on_of(*on_arm[a]) if onpol is not None else None)
             for a, key, base in (("M10", "ep10", "tld"), ("S", "S", "b2"), ("P", "P", "b2")):
-                _write_run(root / base / g / a / f"seed{s}", probes, g, lambda pid, k=key: pat[pid][k], c, 0.0, 0.8)
+                _write_run(root / base / g / a / f"seed{s}", probes, g, lambda pid, k=key: pat[pid][k], c, 0.0, 0.8,
+                           on=on_of(key))
 
 
 def _analyse(root, b2code, final=False, deviations=None, commit=E3A_COMMIT):
@@ -436,6 +459,11 @@ def test_reading3_branches_and_precision():
     assert AN.reading_diff(ci(0.10, 0.25), 0.164) == "difference as the source posterior predicts"
     assert AN.reading_diff(ci(-0.05, 0.10), 0.164) == "no difference (as H-scaled predicts)"
     assert AN.reading_diff(ci(0.25, 0.40), 0.164) == "neither prediction"
+    # precision condition on D: half-width must be below 0.164 / 2 = 0.082
+    assert AN.reading_diff(ci(0.08, 0.25), 0.164).startswith("not determined (imprecise")          # hw 0.085
+    assert AN.reading_diff(ci(0.08, 0.25), 0.164, precision=False) == "difference as the source posterior predicts"
+    assert AN.reading_diff(ci(-0.09, 0.08), 0.164).startswith("not determined (imprecise")         # hw 0.085
+    assert AN.reading_diff(ci(-0.08, 0.08), 0.164) == "no difference (as H-scaled predicts)"     # hw 0.080
 
 
 def test_combined_claim_table():
@@ -447,6 +475,9 @@ def test_combined_claim_table():
         c = AN.combined_claim(sp, d)
         assert c.startswith("H-SP supported (the value matches); the paired difference does not establish")
     assert "DISAGREEMENT" in AN.combined_claim(sp, "no difference (as H-scaled predicts)")
+    imp = AN.reading_diff({"lo": 0.08, "hi": 0.25}, 0.164)                # an imprecise D never upgrades
+    assert AN.combined_claim(sp, imp).startswith("H-SP supported (the value matches); the paired difference does not")
+    assert "DISAGREEMENT" not in AN.combined_claim("H-scaled supported", imp)
     assert AN.combined_claim("H-scaled supported", "no difference (as H-scaled predicts)") == "H-scaled supported"
     assert "DISAGREEMENT" in AN.combined_claim("H-scaled supported", "difference as the source posterior predicts")
     assert AN.combined_claim("H-linear supported", "neither prediction").startswith("H-linear supported (the paired")
@@ -472,3 +503,133 @@ def test_gate_incomplete_and_denominator_guard():
             runs[(g, "P5", s)] = E(2.0 if s == 3 else 1.0)             # seed 4: zero denominator
     ps = AN.per_seed_R(runs, (3, 4), "overall")
     assert list(ps) == [3] and abs(ps[3]["LR1"] - 0.3) < 1e-12
+
+
+# ------------------------------------------------------------------------------------------------ on-policy (E1, E2)
+
+@pytest.fixture(scope="module")
+def onpol_inputs(planted_inputs):
+    """B2's on-policy probes and OP0's exact per-probe values on them (from the pushed OP0 commit)."""
+    try:
+        txt = subprocess.run(["git", "-C", str(ROOT), "show",
+                              f"{OP0_COMMIT}:notes/research/PB_E3_analysis/OP0/op0_per_probe.jsonl"],
+                             capture_output=True, check=True, text=True).stdout
+    except Exception:  # noqa: BLE001
+        pytest.skip("OP0 commit not available")
+    ex = {}
+    for line in txt.splitlines():
+        r = json.loads(line)
+        if r["set"].startswith("B2_onpol"):
+            ex[r["probe_id"]] = r
+    onp = {}
+    for line in open(PROBES):
+        r = json.loads(line)
+        if r["set"] in ("onpol_P", "onpol_S", "onpol_PR"):
+            onp[r["probe_id"]] = r
+    assert all(pid in ex for pid, p in onp.items() if not p["determined"])
+    return onp, ex
+
+
+def _noise(s):
+    return 0.02 * ((s * 7) % 5 - 2)
+
+
+def test_op0_values_read_not_recomputed_and_sha_checked(tmp_path):
+    import pb_e3a_analysis as AN
+    op = AN.op0_predictions(AN.OP0_PRED_DEFAULT, AN.OP0_TLDOBS_DEFAULT)
+    e1 = op["E1_onpol_P"]
+    assert abs(e1["H_SP"] - 0.555) < 5e-4 and abs(e1["H_scaled_exact"] - 1.363) < 5e-4
+    assert abs(e1["H_scaled_empirical_TLD_observed"] - 0.595) < 5e-4 and abs(e1["D_H_SP"] - 0.808) < 5e-4
+    assert all(v["matched"] > 0 and v["TLD"] > 0 for v in e1["exact_denominator_nats"].values())
+    # the block's values (LR1 / LR9, all lengths): episode and step
+    want = {"onpol_P": (0.614, 0.831, 1.127, 1.166), "onpol_S": (0.248, 0.227, 0.744, 0.695),
+            "onpol_PR": (0.678, 0.746, 1.127, 1.163), "B2_mix": (0.288, 0.294, 0.786, 0.747)}
+    for k, (e1v, e9, s1, s9) in want.items():
+        e = op["E2"][k]
+        got = (e["ep10m"]["LR1"]["overall"], e["ep10m"]["LR9"]["overall"], e["step10m"]["LR1"]["overall"],
+               e["step10m"]["LR9"]["overall"])
+        assert all(abs(x - y) < 5e-4 for x, y in zip(got, (e1v, e9, s1, s9))), k
+    bad = tmp_path / "p.json"
+    bad.write_text(AN.OP0_PRED_DEFAULT.read_text().replace("0.1082", "0.1083", 1))
+    with pytest.raises(SystemExit):
+        AN.op0_predictions(bad, AN.OP0_TLDOBS_DEFAULT)
+
+
+def test_reading_e2_branches_and_holm():
+    import pb_e3a_analysis as AN
+    ci = lambda lo, hi: {"lo": lo, "hi": hi}  # noqa: E731
+    assert AN.reading_e2(ci(-0.10, 0.10), ci(-0.60, -0.40)) == AN.E2_SP
+    assert AN.reading_e2(ci(0.40, 0.60), ci(-0.10, 0.10)) == AN.E2_STEP
+    assert AN.reading_e2(ci(0.30, 0.40), ci(-0.40, -0.30)) == "neither"
+    assert AN.reading_e2(ci(-0.30, 0.10), ci(-0.60, -0.40)) == "not determined"      # not inside the margin
+    assert AN.reading_e2(ci(-0.10, 0.10), ci(-0.60, 0.05)) == "not determined"       # step not excluded
+    assert AN.reading_e2(ci(0.15, 0.20), ci(-0.24, -0.20)).startswith("not determined (meets both")
+    assert AN.holm({"a": 0.01, "b": 0.015, "c": 0.02, "d": 0.04}) == {k: True for k in "abcd"}
+    assert AN.holm({"a": 0.018, "b": 0.001, "c": 0.5, "d": 0.02}) == {"a": False, "b": True, "c": False, "d": False}
+    # equivalence p < 0.05 exactly when the 95% interval lies inside the margin
+    from scipy import stats
+    for m, se in ((0.05, 0.08), (0.10, 0.06), (-0.12, 0.05), (0.0, 0.2)):
+        q = stats.t.ppf(0.975, 11)
+        inside = -0.25 <= m - q * se and m + q * se <= 0.25
+        assert (AN._t_p(m, se, 11)[1] < 0.05) == inside
+
+
+def test_onpolicy_exact_learner_reads_source_posterior_on_all_sets(tmp_path, planted_inputs, onpol_inputs, b2code):
+    probes, pat = planted_inputs
+    onp, ex = onpol_inputs
+    _plant(tmp_path, probes, pat, lambda s, g: ("exact", 0.01 * ((s * 7) % 5 - 2)),
+           onpol=(onp, ex, "ep10m", _noise))
+    out = _analyse(tmp_path, b2code)
+    e2 = out["onpolicy_E2"]["sets"]
+    for k in ("onpol_P", "onpol_S", "onpol_PR", "B2_mix"):
+        o = e2[k]["overall"]
+        assert o["reading"] == "consistent with the source posterior", (k, o)
+        assert o["n_seeds"] == 12 and abs(o["observed_minus_episode"]["mean"] - np.mean([_noise(s) for s in EA.SEEDS])) < 1e-9
+    assert out["claim"].startswith("H-SP supported")                     # E2 does not enter the claim
+    e1 = out["onpolicy_E1"]
+    assert e1["status"] == "computed" and e1["reading"].startswith("none: no support reading")
+    assert "On-policy readings" in (tmp_path / "out/report.md").read_text()
+
+
+def test_onpolicy_step_learner_reads_step_account(tmp_path, planted_inputs, onpol_inputs, b2code):
+    probes, pat = planted_inputs
+    onp, ex = onpol_inputs
+    _plant(tmp_path, probes, pat, lambda s, g: ("exact", 0.01 * ((s * 7) % 5 - 2)),
+           onpol=(onp, ex, "step10m", _noise))
+    out = _analyse(tmp_path, b2code)
+    for k, r in out["onpolicy_E2"]["sets"].items():
+        assert r["overall"]["reading"] == "consistent with the step-local account", (k, r["overall"])
+
+
+def test_onpolicy_e1_exact_values_and_missing_rows(tmp_path, planted_inputs, onpol_inputs, b2code):
+    probes, pat = planted_inputs
+    onp, ex = onpol_inputs
+    _plant(tmp_path, probes, pat, lambda s, g: None, onpol=(onp, ex, "ep10m", lambda s: 0.0))
+    out = _analyse(tmp_path, b2code)
+    e1 = out["onpolicy_E1"]
+    assert abs(e1["R"]["mean"] - 0.5552774061441073) < 1e-9                  # exact learner: the recorded H-SP value
+    assert abs(e1["R_per_world"]["LR1"]["mean"] - 0.6838674253092121) < 1e-9
+    assert abs(e1["D"]["mean"] - 0.8081446630292886) < 1e-9
+    assert abs(e1["TLD_R"]["mean"] - 1.3634220691733958) < 1e-9
+    o = out["onpolicy_E2"]["sets"]["B2_mix"]["overall"]                     # weighted B2-mix reproduces OP0's value
+    assert abs(o["observed_nats"]["mean"] - o["exact_episode_nats"]) < 1e-9
+    # without on-policy rows nothing is computed and nothing is read
+    t2 = tmp_path / "noon"
+    _plant(t2, probes, pat, lambda s, g: None)
+    out = _analyse(t2, b2code)
+    assert out["onpolicy_E1"]["status"].startswith("not computed")
+    assert all(r["overall"]["reading"].startswith("not computed") for r in out["onpolicy_E2"]["sets"].values())
+
+
+def test_onpolicy_e1_denominator_guard(tmp_path, planted_inputs, onpol_inputs, b2code):
+    """P5 planted with the S5 pattern on the on-policy probes (plus noise): the observed denominator interval
+    contains 0, so E1 reads not computed (denominator)."""
+    import pb_e3a_analysis as AN
+    onp, ex = onpol_inputs
+    runs = {}
+    for s in EA.SEEDS:
+        for g in EA.GENS:
+            mk = lambda v: {"valid": True, "competent": True, "E": {}, "E_on": {"onpol_P": {"overall": v}}}  # noqa: E731
+            runs[(g, "S5", s)], runs[(g, "P5", s)], runs[(g, "M10m", s)] = mk(0.0), mk(_noise(s) + 0.001), mk(0.3)
+    op = AN.op0_predictions(AN.OP0_PRED_DEFAULT, AN.OP0_TLDOBS_DEFAULT)
+    assert AN.e1_block(runs, {}, {}, op)["status"] == "not computed (denominator)"
