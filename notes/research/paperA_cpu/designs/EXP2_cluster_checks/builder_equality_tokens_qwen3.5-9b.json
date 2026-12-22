@@ -1,0 +1,35 @@
+{
+ "frozen_list_sha256_ok": true,
+ "level": "tokens",
+ "n_failures_compared": 1594,
+ "n_successes_compared": 292,
+ "pass": true,
+ "sample_equals_frozen_list": true,
+ "sample_record": {
+  "control_object_coverage": 1594,
+  "later": 1429,
+  "later_history_does_not_name_x": 1321,
+  "later_history_names_x": 108,
+  "lexsem_overlap": 142,
+  "n_games": 125,
+  "n_items": 1594,
+  "step0": 165,
+  "verbs": {
+   "clean": 145,
+   "cool": 96,
+   "heat": 70,
+   "move": 452,
+   "take": 831
+  },
+  "x_first": 782,
+  "y_first": 812
+ },
+ "tokens_vs_waveb_builder": {
+  "first_different": [],
+  "identical": true,
+  "n_compared": 13922,
+  "n_different": 0
+ },
+ "waveb_commit": "de8312fdaf63f74bef290cefc8d7586f03545494",
+ "waveb_transformers": "5.23.0"
+}
