@@ -78,3 +78,39 @@ unlikely unless the subset differs sharply. Also public, and involving S only th
 values and OP0 section 6.1's P-minus-S values. No file found on this branch reports S's own excess on RAND lengths 1
 to 5 (searched `notes/research/` and `PB_E3_analysis/`), and no S-run score file was opened for this record before it
 was pushed.
+
+## 4. Result (added after the one run; sections 0 to 3 pushed first in 45d8e35)
+
+**Run.** `scripts/research/pb_e3_sown.py` as pushed in 45d8e35, unchanged, run once on the laptop (it needs the
+project environment's scipy; the first call with the system Python stopped at the import, before any file was read).
+The probe file's SHA-256 begins `39bb76e7faa06422`; all 12 score files matched `MANIFEST_B2_2026-12-13_2105.sha256`.
+The interventional difference is 0 on every one of the 785 probes, as stated. Output:
+`PB_E3_analysis/SOWN/sown_result.json`, console log `SOWN/run.log`, checksums `SOWN/SHA256SUMS`.
+
+**Primary.** The 12 seeds' mean excess over LR1 RAND lengths 1 to 5 is 0.048 nats, 95% $t$ interval 0.023 to 0.072
+(seed standard deviation 0.039; 11 of 12 seeds positive). The exact learner predicts 0 and the box-blind learner
+1.119. The interval excludes both, so **the rule's reading is "neither"**.
+
+**Descriptive (no rule).** The excess at length 0, where both learners predict exactly 0, is 0.056 (0.004 to 0.108),
+the same size as on lengths 1 to 5. By length, the observed means for lengths 1 to 5 are 0.048, 0.046, 0.036, 0.038
+and 0.068 nats against box-blind predictions of 0.62, 1.00, 1.31, 1.26 and 1.26. The per-seed slope of the excess on
+$c_S$, with one intercept per length, is 0.008 (−0.006 to 0.022; 8 of 12 seeds positive), against 0 for the exact
+learner and 1 for the box-blind one. On the 484 probes where $c_S$ is below 0.05 the observed mean is 0.040 (0.005 to
+0.075); on the top tenth of $c_S$ (80 probes, predicted 3.26 nats) it is 0.074 (0.036 to 0.111).
+
+**Interpretation.** The mechanical reading is "neither", and it is reported as such. The reason the interval
+excludes 0 is a small offset of about 0.05 nats that is present at length 0 and is flat across lengths and across
+$c_S$; it is what a history-independent preference for the aligned task line would give, and neither learner
+predicts it. The box-blind learner's distinctive prediction, an excess that grows with $c_S$ and reaches about 3 nats
+on the top tenth, is absent: the slope is 0.008 with an upper limit of 0.022, so at most about 2% of the box-blind
+learner's dependence on the erased box numbers appears in this run. On this quantity the 1B same-information model
+behaves like an exact (box-aware) learner plus a small constant bias, not like the box-blind learner C1.
+
+**Limits.** This is one world (LR1), one coarse state (C1) and one model family (B2's OLMo-2 1B same-information
+runs). A learner that keeps some box information lies between the two predictions; the slope bounds only dependence
+of the C1 kind. The S run shows how a model trained on same-information data conditions on history; it does not show
+directly how the M10 or P runs do, which are different models, though they share the architecture, the world and the
+training size. $c_S$ correlates at −0.95 with the exact step-local pattern, so the near-zero slope also says the S run
+shows no step-local-shaped departure here. The test was a prediction made after the data existed but before this
+subset was read, and the public +0.14 offset on all unsettled probes (section 3) made a level near 1.1 unlikely
+beforehand. The slope and length-0 readings were stated in advance as descriptive and carry no rule.
