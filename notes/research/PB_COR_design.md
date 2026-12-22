@@ -180,49 +180,66 @@ Readings from this table, fixed before training:
 
 **Planted learners** (`scripts/research/PB_COR_planted.py`): the perfect learner of every condition plus seed noise, run through the frozen
 analysis, with rival accounts planted. Probe noise is added per seed and probe at two settings (low: seed, probe and stratum noise 0.3, 0.15 and 0.1 nats; high:
-0.6, 0.3 and 0.25), each with and without coarsening the model's log-odds toward the neutral line by 0.3. The planner readings come
-from a pool of 200 exact planner trees per world with the learner's distortion and planner noise (log-scale 0.05; a sensitivity
-run uses logit-scale 0.5), 64 roots per seed, seed sets nested across counts. Three scenarios: *derived* (every condition as its
-perfect learner), *null* (exact, clipped exact and hidden-state weights and tagged mixing replaced by matched global shrinks of the
-ordinary learner, 0.8, 0.35, 0.8 and 0.8 of its dependence, and a settled residual of 0.5 nats on exact weights and soft targets),
-and *incompetent* (exact and hidden-state weights half-way to a constant predictor, extra noise 0.5). 100 replicates per scenario,
-setting and seed count (8, 12, 16, 24, 32), 1,200 in all. Figures below are from the second development job of 2026-12-22
-(PB-COR-dev2, Slurm 7873606, commit d5fa696, 143 s on 23 processes), after the size part (section 9) and the calibration-only lead
-rule (section 8) were added; in that run the lead is chosen from three separate planted calibration seeds per replicate.
+0.6, 0.3 and 0.25), each with and without coarsening the model's log-odds toward the neutral line by 0.3. Probe noise is drawn
+independently for each condition of a seed, whereas real conditions share the start model and the episodes (a limit). The planner
+readings come from a pool of 200 exact planner trees per world with the learner's distortion and planner noise at four levels
+(log-scale 0.05, 0.2 and 0.5, and logit-scale 0.5; in the code the two 0.5 levels have the same form and differ only in their draws),
+64 roots per seed, seed sets nested across counts. The lead's planner tree is its perfect learner's (optimistic). Scenarios:
+*derived* (every condition as its perfect learner; the ordinary model carries a settled residual of 0.5 nats toward the aligned and
+away from the other line on settled failures, modelling W6's finite-learner effect, so P3's contrast has something to credit);
+*p3null* (derived without that residual: nothing to credit, P3 must not pass); *boundary45* and *boundary40* (exact, clipped and
+hidden-state weights and tagged mixing replaced by the logit interpolation from the interventional toward the observational learner
+that keeps 55% or 60% of the inappropriate share with the legitimate share 1: selective in direction, not halved; P1 and P2 must not
+pass); *null* (exact, clipped exact and hidden-state weights and tagged mixing replaced by matched global shrinks of the ordinary
+learner, 0.8, 0.35, 0.8 and 0.8 of its dependence, a settled residual of 0.5 nats on exact weights and soft targets, and the lead's
+planner trees the ordinary model's); and *incompetent* (exact and hidden-state weights half-way to a constant predictor, extra noise
+0.5). 100 replicates per scenario, setting and seed count (8, 12, 16, 24, 32); boundary and p3null are read at the first planner-noise
+level only. Figures below are from the third development job of 2026-12-22 (PB-COR-dev3, Slurm 7874210, commit 6c20f93, 518 s on 23
+processes, 2,400 replicates), after the review fixes; the lead is chosen from three separate planted calibration seeds per replicate.
 
-Power under the derived scenario at high noise (share of replicates supported):
+Power under the derived scenario at high noise (share of replicates supported; first planner-noise level):
 
 | Seeds | Coarsening | P1 | P2 | P3 | P4 | Clean-data gate passes |
 |---|---|---|---|---|---|---|
 | 16 | none | 0.73 | 0.40 | 0.90 | 1.00 | 0.90 |
+| 16 | 0.3 | 0.77 | 0.41 | 0.86 | 1.00 | 0.94 |
 | 24 | none | 0.97 | 0.90 | 1.00 | 1.00 | 0.98 |
-| 32 | none | 0.99 | 0.97 | 1.00 | 1.00 | 0.99 |
 | 24 | 0.3 | 0.98 | 0.85 | 1.00 | 1.00 | 1.00 |
+| 32 | none | 0.99 | 0.97 | 1.00 | 1.00 | 0.99 |
 | 32 | 0.3 | 0.99 | 0.96 | 1.00 | 1.00 | 1.00 |
 
-At low noise every primary has power 1 at 24 seeds. Under the null no primary is supported in any replicate at any seed count,
-noise setting or planner noise (0 of 100 in every cell). Before the size part, P2 was supported under the null in 4 to 25% of
-replicates at high noise and 67 to 100% at low noise, because the null leaves naive mixing as its perfect learner, which is
-selective in the statistic's sense but removes only a fifth of the inappropriate share; with the size part it can no longer carry P2.
-P2 is now carried by tagged mixing alone among the deployable conditions, which costs a little power (0.90 against 0.91 at 24 seeds
-without coarsening, 0.85 against 0.87 with it). The seed-count rule written into the planted script (power at least 0.8 on every
-primary under derived and null support at most 0.05 on every primary, both at high noise) is met first at **24 seeds**, the frozen
-`MIN_SEEDS`.
+At low noise every primary has power 1 at 24 seeds. P1 and P2 are unchanged from the second development job: the planted
+corrections that carry them remove nearly all of the inappropriate share, so the linear size part rarely binds for them.
+
+**P4 by planner noise (derived, 24 seeds, high probe noise).** Power is 1.00 at every level, with and without coarsening (and at
+16 seeds). The between-seed standard deviation of the ordinary model's total regret is 0.10, 0.16, 0.23 and 0.22 points
+(uninformative world) and 0.30, 0.41, 0.50 and 0.51 points (informative) at log-scale 0.05, 0.2, 0.5 and logit-scale 0.5, against
+expected differences of 3.5 and 7 points. P4 stays saturated, so the planted runs still do not estimate P4's power with trained
+models: they show only that P4 is not noise-limited under planner noise of this size. The calibration's neutral-line planner value
+was computed and dropped, so the noise is not calibrated; 24 seeds was chosen on P1 to P3, and P4's power is a sensitivity range,
+not an estimate.
+
+**Error rates.** Under the null no primary is supported in any replicate, at any seed count, noise setting or planner-noise level (0
+of 100 in every cell; exact 95% upper bound about 0.036 per cell). In the boundary scenarios P1 and P2 are supported in 0 of 100 at
+every seed count and noise setting (removal 0.45 and 0.40): the size part does not pass near the boundary. In p3null P3 is supported
+in 0 of 100 at 24 and 32 seeds in every setting, while P1, P2 and P4 keep their power: P3 does not credit a repair when the ordinary
+model has nothing to lose on settled failures. In the incompetent scenario at high noise the lead rule chose clipped weights in 97 to
+100% of replicates and P1 kept power 0.71 to 0.76 and P2 0.70 to 0.76 at 24 seeds, below the 0.8 required elsewhere; at low noise the
+competence criterion does not detect the planted "half-way to a constant" learner (the unclipped weights lead in 98% of
+replicates, and P1 and P4 stay supported), so the scenario tests the lead rule only at high noise. P2's power at 24 seeds and high
+noise also varies between scenarios that share the deployable learners (0.90 and 0.85 in derived, 0.79 and 0.70 in p3null, 0.70 and
+0.76 in incompetent), by more than binomial error; this was not explained before the freeze. The seed-count rule (power at least 0.8 on
+every primary under derived and null support at most 0.05 on every primary, both at high noise) is met first at **24 seeds**, the
+frozen `MIN_SEEDS`.
 
 Confusion at 24 seeds, high noise, no coarsening, informative world (derived): soft interventional targets read "selective correction" in
-100 of 100; exact, clipped and hidden-state weights, replay, same-information data and tagged mixing in 97 to 99 (the rest "partial");
-naive mixing "partial (direction only)" in 68 and "partial" in 32, never "selective correction"; transcript-only weights and
-observational soft targets "not corrected" in 79 and 80 (the rest "partial" or "loss of competence"); the penalty "blanket or
-non-selective reduction" 39, "loss of competence" 61; the line redrawn in half, and in full, "loss of competence" in all 100 (their
-perfect learners' divergence on the neutral line is worse and their accuracy is not better, which the rule checks first); the planted
-blanket learner and the strong global shrink (0.35) "blanket" in 100; the mild global shrink (0.8) "partial" in 95 and "partial
-(direction only)" in 5. In the uninformative world naive mixing and the mild shrink read "partial (direction only)" in all 100, and every
-condition that removes at least half of the dependence reads "corrected", the blanket learners included (no legitimate part exists
-there). Under the null in the informative world the shrunk privileged conditions and tagged mixing read "partial" or "partial
-(direction only)" in every replicate and naive mixing "partial (direction only)" in 53 and "partial" in 47: none reads "selective
-correction". In the incompetent scenario the lead rule chose clipped weights in 97 to 100% of high-noise replicates and P1 kept power
-0.83 to 0.86 at 24 seeds. The logit-scale planner noise gave the same primary rates as the log-scale one. The clean-data contrast of the
-same-information condition averages about 0.2 at high noise against 0.40 exact: probe noise attenuates the selectivity statistic by half.
+100 of 100; exact weights and tagged mixing in 99 (the rest "partial"); naive mixing "partial (direction only)" in 68 and "partial" in 32,
+never "selective correction"; the penalty "blanket or non-selective reduction" 39, "loss of competence" 61 (84 and 16 with coarsening;
+100 "blanket" at low noise); the line redrawn in half "loss of competence" in all 100. **False readings of conditions whose perfect learner
+is the ordinary one** (transcript-only weights, observational soft targets), which should read "not corrected": "partial" 13 to 14 and
+"loss of competence" 7 of 100 at high noise (9 to 14 and 1 to 9 over the other settings); in the uninformative world "loss of
+competence" 6 to 12 and "partial (direction only)" 1 to 6. The per-condition rule makes up to five unadjusted tests; these are its false
+reading rates. Under the null the shrunk privileged conditions never read "selective correction".
 The single smoke replicate through the full analysis path (8 seeds, 6 roots each) ran to the report; with 8 seeds its clean-data gate
 failed, so P1 and P2 read "not assessable" there, as the power at that count leads one to expect.
 
@@ -290,6 +307,8 @@ competent in every unit, about 400 s per unit. To keep "not opened" checkable, t
 (`calib/` in the study folder on the cluster) were hashed without being read on 2026-12-22 and made read-only; the manifest
 is `notes/research/PB_COR_calib1_SHA256SUMS` (its own SHA-256
 `cb933cd12e1a650af051cb4697b54b2cc89f3fd6f9fab44e13dcec8715c66f59`).
+
+**Smoke of the real sbatch path (2026-12-22).** The calibration sbatch with the tiny run list `PB_COR_runlist_smoke.json` (PBCOR_RUN, PBCOR_PLAN, PBCOR_LIMIT_S overrides) is the smoke for the calibration, its summary and the gate. The first smoke (Slurm 7874209, commit 6c20f93) failed after 1:48: the disk check walked the run folder while a worker renamed a unit's `.tmp` folder and raised `FileNotFoundError`. Fixed in 8a30afa (`disk_mb` skips vanished entries; test added). The rerun (Slurm 7874863, commit 8a30afa, log `logs/PB-COR-smoke_7874863.out`, output `smoke/calib-8a30afa`) was queued (priority) when this was written; its outcome is recorded in the handoff. The planted results of section 4 (PB-COR-dev3, Slurm 7874210) ran at 6c20f93; the disk check fix does not touch the planted script.
 
 **Second calibration** (`pace/research/PB_COR_calib.sbatch`, run list `PB_COR_runlist_calib.json`): all 13 conditions, seeds 2901 to
 2903, both worlds, competence only (the runner writes the neutral line only, computes and times the planner readings and drops them, and
