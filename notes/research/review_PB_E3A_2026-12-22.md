@@ -303,3 +303,152 @@ findings must be fixed before the freeze tag; each is a small, local change:
 
 The minor findings should be fixed or acknowledged in the design before the tag. After the fixes, the reviewer needs
 to see only the diff.
+
+## Confirming review (2026-12-22)
+
+Object: `git diff 20f38b3 0fb4b40` on `research/PB-E3A` (the fixes at 0b790db and the two pre-freeze additions at
+0fb4b40), read against the findings above and the response file. Line numbers refer to the files at 0fb4b40. The
+reviewer read the diff, the changed files where the diff needed context, and nothing else of the study.
+
+### What was run
+
+1. **Provenance of the read-only inputs.** `predictions.json` here has SHA-256 `a3d92a87…`, equal to e1a0014.
+   `OP0/predictions_op0.json` (`5da09b76…`) and `OP0/tld_onpolicy_observed.json` (`c0a6927b…`) are byte-identical to
+   the files at d13198d, which is on `origin/research/PB-E3`. No file of the analysis, the power script or the tests
+   imports `pb_e3_predictions`, `episode_mix` or any OP0 builder (grep). `pb_e3a_power.py` reads the predictions through
+   the SHA-checked reader (line 66).
+2. **The on-policy code against OP0's own numbers.** With this study's functions (`op0_predictions`, `onpol_sets`,
+   `onpol_excess`, `collect`, `e1_block`, `e2_block`) on the archived TLD `M10` and B2 `S`/`P` runs, the TLD-pair
+   numerator and denominator on all four sets in both worlds equal OP0's `tld_onpolicy_observed.json` to four decimals
+   (for example `onpol_P` LR1 numerator 1.1375, denominator 1.7427; B2-mix LR9 0.5396 and 0.6154). The uncertain-probe
+   counts are 180/176 (`onpol_P`), 178/179 (`onpol_S`), 183/183 (`onpol_PR`) and 358/355 (B2-mix), as in OP0. Fed
+   TLD's runs in place of this study's arms, `e1_block` returns $R$ = 0.5952 (0.5509 to 0.6394), which is OP0's
+   observed 0.5952, and $D$ = 0 exactly. Every exact value the design quotes for E1 (0.555, 0.684, 0.427, 1.363, 0.595,
+   0.808; exact denominators 0.90/1.95 matched and 0.57/2.23 TLD) and for E2 (all 16 episode and step values) is what
+   `op0_predictions` returns from the pinned file. The only arithmetic on recorded values is subtraction of the recorded
+   exact `S5` excess (zero up to rounding) and the two H-SP differences, as before.
+3. **Tests.** The 11 light tests (arms, run list, launcher refusals, `reading3`, `reading_diff`, `combined_claim`, gate,
+   OP0 reading, E2 rule and Holm) pass in 2.8 s with `text-wm-pilot/.venv`. The 18 analysis and on-policy tests (planted learners, refusals, provenance, anchor, competence, E1 and E2 on
+   planted exact and step learners, E1 denominator guard) pass in 6 min 11 s. That makes 29 of the 37 tests.
+   Nothing was installed. The dataset-building tests (exploration shares, mixture, preflight, anchor hash) were not
+   rerun; the diff does not touch the code they exercise except through the tests themselves.
+
+### Status of the first review's findings
+
+| Finding | Status | Where |
+|---|---|---|
+| M1, claim table | fixed | design lines 196–208 and 121–126; `combined_claim`, analysis lines 354–371; test `test_combined_claim_table` |
+| M2, pinned B2 and TLD analysis code | fixed | analysis lines 61–62, 91–98, 709–710; written to `metrics.json` line 732 |
+| M3, no reading under a failed gate | fixed | analysis lines 769–776; report line 865; design lines 285–287 |
+| M4, run provenance | fixed for the runs (see N1 for the analysis code itself) | analysis lines 232–261, 640–660, 724–725 |
+| M5, anchor on an H100, meaning, excess | fixed | submit script line 16; design lines 304–319; `anchor_block`, analysis lines 663–700 |
+| M6, precision condition | fixed, and extended to the paired difference | `reading3` lines 308–328; `reading_diff` lines 331–348; design lines 105–112, 128–132, 233–268 |
+| m1 | fixed | design line 103 |
+| m2 | fixed | design lines 283–284, 338 |
+| m3 | fixed | `gate`, analysis lines 595–611 |
+| m4 | fixed | `check_comparators`, analysis lines 624–637 |
+| m5 | fixed | `pb_e3a_run.py` lines 32–45 |
+| m6 | fixed | sbatch lines 37–39; submit script lines 28–30 |
+| m7 | fixed | submit script lines 18–49 |
+| m8 | fixed | design lines 348–349 |
+| m9 | fixed (a small gap, N3) | analysis lines 716–723, 916–919; sbatch line 40; submit script line 27 |
+| m10 | fixed | design lines 326–328; sbatch lines 59–60 |
+| m11 | fixed | design lines 380–383 |
+| m12 | fixed | design lines 70–72 |
+| m13 | fixed | tests listed in the response; the new ones were run (above) |
+| m14 | fixed | analysis lines 739–744; report line 845 |
+| m15 | fixed | design lines 263–268 |
+| m16 | fixed | design lines 351–357; submit script line 16 |
+
+### The additions
+
+**E1 is computed as the design says.** `e1_block` (analysis lines 539–592) forms $R$ on `onpol_P`, all lengths, from
+this study's `S5`, `P5` and `M10m` of the same seed and world, averages the two worlds per seed and takes TLD's $t$
+interval, with per-world intervals. It is computed only if both exact denominators of both pairs are positive (line
+547), at least 8 seeds enter (line 567), and each world's observed seed-mean denominator has a 95% interval above 0
+(line 570). The reading field is the fixed text "none" (line 546), and nothing downstream reads it. The archive check
+above shows the arithmetic is OP0's.
+
+**E2 is computed as the design says, and its rule is complete and exclusive.** Per seed, each world's
+observed-minus-exact difference against its own exact value, then the mean of the two worlds (lines 494–498); a seed
+needs valid `S5` and `M10m` in both worlds; at least 8 seeds (line 505). `reading_e2` (lines 443–457) is an
+if-chain ending in an `else`, so every pair of intervals gets exactly one reading, and the "both rules" case is caught
+first. Because the two differences of a seed differ by the constant gap between the exact step and episode values
+(0.42 to 0.48 nats on the four sets), the two intervals are shifts of one another. So the episode interval lying within
+±0.25 already forces the step interval below 0, and "meets both rules" needs an interval narrower than 0.02 to 0.08
+nats. This is consistent with the design's wording ("possible where the two exact values are less than 0.5 nats
+apart") and is not a defect.
+
+**Holm is applied correctly.** `holm` (lines 460–467) is the standard step-down: sorted $p$, threshold
+$\alpha/(m-i)$, and every later hypothesis fails once one fails. The family is the four sets, with $p = 1$ for a set
+that is "not determined" or "not computed", which keeps $m = 4$ as the design states. The reading's $p$ is the
+intersection-union $p$, the larger of the two component $p$ values (lines 518–519). The equivalence $p$ is twice the
+larger one-sided $p$ (lines 434–436). Since the upper limit of a 95% $t$ interval is at most 0.25 exactly when the
+one-sided $p$ against $+0.25$ is at most 0.025, this $p$ is below 0.05 exactly when the 95% interval lies inside the
+margin, as the docstring says. So the unadjusted reading and its $p$ agree. The standard error is recovered from TLD's
+interval (line 512), which is exact for `t_ci` (`std(ddof=1)/sqrt(n)`, $t_{0.975, n-1}$). A set that fails Holm reads
+"not determined (does not survive Holm …)" with the unadjusted reading kept (line 534). A failed or incomplete gate
+gives "no reading" (line 530).
+
+**No path recomputes a prediction.** See check 1. The analysis refuses any other predictions or OP0 file (lines
+103–104, 139–142), and the tests check this (`test_op0_values_read_not_recomputed_and_sha_checked`).
+
+**The precision conditions cannot make an imprecise result read "supported" or produce a disagreement.** In
+`reading3` a single contained prediction is "supported" only if the half-width is below half the gap to the nearest
+rival (lines 321–327). Otherwise it is "not determined (imprecise …)", which `combined_claim` maps to "no account
+supported" (line 371). In `reading_diff` both determinate readings need the half-width below 0.082 (line 339). An
+imprecise $D$ is "not determined (imprecise …)", which neither upgrades an H-SP support (line 364) nor triggers either
+disagreement row (lines 361 and 366). The only readings that escape the condition are "neither" and "not
+determined", and neither creates support or a disagreement anywhere in `combined_claim`. With the condition, a
+contained prediction with a half-width below 0.082 cannot be accompanied by a rival 0.164 away, so the containment
+test and the precision test never conflict. E2 needs no such condition, because "inside ±0.25" already bounds the
+width at 0.5 nats.
+
+**Job files.** Job 1 is submitted with `--constraint=gpu-h100 -t 2:15:00` on the command line (submit script line
+16), which overrides the directives; jobs 2 and 3 keep `-t 2:00:00` and `(gpu-h100|gpu-h200)` (sbatch lines 6 and 13).
+Partition `ice-gpu`, account `coc`, QOS `coc-ice`, no `--deadline`. The log path is absolute (sbatch line 14), and the
+submit script creates `logs/` and `locks/` before `sbatch` (line 31). Job names are `PB-E3A-runs-1` to `-3` (line 35),
+and three jobs are submitted held, then released after the ledger reservation (lines 25–49). `--release` accepts only
+three IDs whose names match `^PB-E3A-runs-[123]$`. Resume: a run with `DONE` is skipped (sbatch line 68), one retry per
+run (lines 59–64), three failures stop the job (line 78), and `runs/ALL_DONE` is written when 72 main runs have `DONE`
+(lines 80–82; the anchor is excluded by `$1!=0`). The run list has 25, 24 and 24 rows in jobs 1 to 3, with the anchor
+first in job 1. Under `set -e`, every `[[ … ]] && …` line sits in an AND-list, so a false test does not stop the
+script. `flock` is taken before the `ANALYSED` check (lines 37–40). The time budget is as computed in design §9:
+about 112 minutes of 135 for job 1 and about 108 of 120 for jobs 2 and 3, at ×1.3 with one retry. `--expect-commit`
+(analysis lines 705–706, 640–660) is required, must be a full 40-character commit, and every finished run and the
+anchor must carry it with a clean tree, so all runs come from one PB-E3A commit. Its gap is N1.
+
+### New issues, ranked
+
+**N1 (major; the only blocker). The analysis does not check its own code against `--expect-commit`.** Analysis lines
+616–621, 733 and 916–919. The rules (`reading3`, `reading_diff`, `combined_claim`, `reading_e2`, `holm`, the margins,
+`MIN_SEEDS`, the half-gaps) live in `pb_e3a_analysis.py` itself, and nothing pins that file at analysis time. The
+analysis records `git rev-parse HEAD` as `analysis_code_commit` but never compares it with `--expect-commit`, and it
+does not check for a clean tree. So a run from the freeze commit with an edited working tree records the freeze commit
+while applying changed rules. That is the same failure as M2 (rules adjustable after data without trace), now for the
+study's own analysis. *Fix (before the tag, about six lines plus a test):* in `analyse`, refuse unless `_git_head()`
+equals `a.expect_commit` and `git -C HERE status --porcelain --untracked-files=no` is empty. Write both to
+`metrics.json` and `ANALYSED`. In the planted tests, monkeypatch `_git_head` and the clean check, because they use
+`"e"*40`. Optionally, also accept a tag name and require `git rev-parse <tag>^{commit}` to equal the commit.
+
+**N2 (minor). Resubmitting a single job is not scripted, and the manual line in the sbatch header would drop job 1's
+settings.** Sbatch line 25 and the submit script. Design §8 allows one resubmission per job, but `--submit` always
+submits all three jobs. Finished jobs would then each hold a GPU for the 5-minute preflight, and the study would go
+above three submissions. The manual command in the sbatch header gives job 1 neither the H100 constraint nor the 2:15
+limit nor the numbered name that the `squeue` check relies on. *Fix:* add `--resubmit J` (held, same `extra`, same
+`squeue` and `ANALYSED` checks) and point the header at it. Optionally, have job 1 stop before the anchor unless
+`nvidia-smi` reports an H100.
+
+**N3 (minor). The `--final` guard accepts any line containing `--final`.** Analysis line 722. A policy sentence or
+template text in `PB_E3A_deviations.md` that mentions `--final` would satisfy it. The file does not exist yet, so
+this has no effect now. *Fix:* require a line beginning `--final:` that carries a time, or acknowledge this in §8.
+
+### Verdict
+
+**Not ready.** The one blocker is N1: the analysis must refuse to run unless its own commit equals `--expect-commit`
+with a clean tracked tree. All 22 findings of the first review are fixed. E1 and E2 are computed as designed and
+reproduce OP0's numbers on the archive. E2's rule is complete and exclusive, Holm is correct, no path recomputes a
+prediction, and neither precision condition can turn an imprecise interval into support or a disagreement. The job
+files are runnable as they stand. Once N1 is fixed, with its test passing, and N2 and N3 are either fixed or
+acknowledged in the design, the study is ready to tag and submit. That needs only a check of the diff, not another
+review.
