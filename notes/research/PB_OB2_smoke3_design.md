@@ -80,9 +80,9 @@ at supervised positions).
 | 2 | 1e-3 | 60,000 distinct transcripts, one pass each (60,000 passes) | 938 | only if no format is competent at rung 1 |
 
 The table's note: rung 2 is the GPU study's first calibration budget (20,000 plus 40,000 transcripts, one pass each)
-at the higher of the study's two learning rates. In `config.RECIPES` that combination is named R2; the sprint lead's
-instruction named it "the study's own R1 (learning rate 1e-3, about 60,000 passes)". The numbers are implemented as
-given; the name is an open point (section 12). Rung 2's 60,000 transcripts are all neutral, because no goal line may be
+at the higher of the study's two learning rates. It is `config.RECIPES["R2"]` (learning rate 1e-3, 20,000 plus 40,000
+transcripts, one pass each), the study's existing recipe, not a new choice; the code's key `rung2` refers to it. (The
+sprint lead's instruction first called it "R1"; that was a naming slip, resolved 2026-12-22 before any run.) Rung 2's 60,000 transcripts are all neutral, because no goal line may be
 trained here; the study's 40,000 arm transcripts carry goal lines.
 
 The gate is scored at 25%, 50% and 100% of each run's steps. The rule reads 100%; the other two checkpoints are
@@ -371,10 +371,9 @@ line, in `notes/research/review_PB_OB2_smoke3_2026-12-22_response.md`.
 
 ## 12. Open questions
 
-1. **Rung 2's name.** Rung 2 is implemented as learning rate 1e-3 with 60,000 passes, as the sprint lead specified;
-   `config.RECIPES` calls that combination R2 (its R1 is 3e-4 with 60,000 passes). Which name, and which learning rate,
-   the lead meant should be confirmed before the tag. Rung 2 here uses 60,000 distinct neutral transcripts, one pass
-   each, the study's own budget; the alternative, three epochs of the 20,000, was not chosen.
+1. **Rung 2's name (resolved 2026-12-22, before any run).** Rung 2 is `config.RECIPES["R2"]`: learning rate 1e-3,
+   60,000 transcripts, one pass each, all neutral because no goal line may be trained here. The first instruction's "R1"
+   was a naming slip. Three epochs of the 20,000 were not chosen.
 2. **Zero-step condition at rung 2's budget.** At 60,000 episodes a zero-step positional table learner comes within
    0.0 to 0.2 nats of the 6c threshold (section 6). Accepted as geometric reasoning by design; noted as a limit.
 3. **Seeds.** The smoke uses new world kinds rather than the calibration seeds 31 and 32, so the GPU study's
