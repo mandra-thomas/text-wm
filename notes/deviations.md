@@ -839,3 +839,13 @@ Recorded and tagged (`posttraining-deviation-dpt3-2026-11-27`) before any seven-
 - **Unchanged.** The gate, its 0.70 threshold, every decision rule and the analysis code.
 
 **D-PT3 outcome (2026-11-27).** With seven examples the Llama-3.1-8B base still fails the gate: AUC 0.59 on the full score and 0.62 on the first token, against the 0.70 threshold (job 7369775, gate read in CPU job 7372556). The Llama lineage is recorded as not interpretable in the shared plain format, and the study stops there. About 0.42 GPU-hours were used.
+
+## 2026-12-22: LM main runs, infrastructure failures and retries (submit side only; frozen code unchanged)
+
+**Full scratch.** From about 01:50 EST on 22 Dec the user's ICE scratch quota (300 GB) was full because of other studies' files. Every LM save then failed with "Disk quota exceeded" (os error 122). That wrote 12 `FAILED_*` markers on 8 runs, and four runs reached the two-failure limit that stops retries (`given_up` in `wf/research/lm/train.py`; review M5): 8B `PRm/seed4`, `r0_LR9/seed1402`, `rp1_LR9/seed1402`, and 14B `rp1/seed1402`. The limit exists for runs that fail on their own, such as a run that runs out of GPU memory. A full disk is not such a failure. With the owner's approval (22 Dec), all 12 markers were moved, after space was freed (243.9 of 300 GB in use at 05:37 EST), to `main/_quota_failed_2026-12-22/`, keeping their paths and listed in `MOVED.txt`. Each marker's text was checked to contain the quota error before it was moved. No score of any run had been read. A retried run starts from nothing: no checkpoint is resumed, the training log is opened fresh, old scores are deleted, and `DONE` is written last. So no partial file from the failed attempt can enter a finished run.
+
+**Faulty GPU node.** Node `atl1-1-03-004-21-0` (coc-gpu, L40S) failed six LM jobs with "CUDA error: uncorrectable ECC error" at `model.to(device)`, before any run started. The fault is intermittent: two other jobs ran normally on that node. This is the second such node, after `atl1-1-02-003-31-0`. Both are excluded from every later LM submission.
+
+**Partitions and GPU types.** The queued jobs were widened from `ice-bw-gpu` to `ice-bw-gpu`, `ice-gpu` and `coc-gpu`, restricted to H100, H200, L40S, A100-80GB or Blackwell GPUs. Every main-run job that ran used an L40S with 48 GB. The GPU type is recorded for each run (`gpu`) and in the analysis (`gpu_mix`), as the design states.
+
+**Cancelled job.** Job 7872948 (14B, link 2) was cancelled at 03:47 EST while it was failing every run on the full disk.
