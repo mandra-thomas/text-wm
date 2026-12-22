@@ -34,9 +34,9 @@
     "complete": true
   },
   "confirmatory": {
-    "states_scored": 1031,
+    "states_scored": 942,
     "states_planned": 1031,
-    "queries": 20620,
+    "queries": 18840,
     "queries_planned": 20620,
     "conditions_per_scored_state": [
       "blind",
@@ -44,32 +44,8 @@
       "swapped",
       "neutral"
     ],
-    "candidates_per_state_and_condition": 5,
-    "duplicate_rows": 0,
-    "nonfinite_values": 0,
-    "complete": true,
-    "history": [
-      {
-        "date": "2026-12-17",
-        "states_scored": 942,
-        "queries": 18840,
-        "stop": "exit 3 at the 15-minute limit, 2026-12-17 15:59 EST"
-      },
-      {
-        "date": "2026-12-21",
-        "event": "resumed from saved progress with the same tag, code and submit options (-t 00:15:00); the scorer skips finished states",
-        "jobs": {
-          "s0": 7872263,
-          "s1": 7872264,
-          "s2": 7872305,
-          "s3": 7872266
-        },
-        "failed_attempt": "7872265 (s2): CUDA uncorrectable ECC error while loading weights, nothing written; rerun as 7872305 on another node",
-        "states_added": 89,
-        "queries_added": 1780,
-        "earlier_rows": "byte-identical; the four score files only gained lines"
-      }
-    ]
+    "complete": false,
+    "stop": "exit 3 at the 15-minute limit, 2026-12-17 15:59 EST"
   },
   "primary_estimand_computed": false
 }
