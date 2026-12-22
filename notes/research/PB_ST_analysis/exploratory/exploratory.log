@@ -1,0 +1,57 @@
+check: {'registered_replay': True, 'unregistered_replay': True, 'registered_full': True, 'unregistered_uncoupled': True}
+coupled_vs_replay/registered/pooled_40_item_rule seeds 32 (>=40: 32) items/seed  244.1  settled +0.082 (0.0118, 0.1523) pos 22  twin +1.689  ratio +0.049 (+0.007, +0.090)
+coupled_vs_replay/registered/retry           seeds 32 (>=40: 32) items/seed  139.2  settled +0.168 (0.1033, 0.2335) pos 26  twin +1.715  ratio +0.098 (+0.060, +0.136)
+coupled_vs_replay/registered/locked          seeds 32 (>=40: 28) items/seed   69.1  settled +0.368 (0.2464, 0.4905) pos 24  twin +1.588  ratio +0.232 (+0.155, +0.308)
+coupled_vs_replay/registered/carried         seeds 32 (>=40: 11) items/seed   35.8  settled -0.822 (-1.0083, -0.6357) pos 0  twin +1.774  ratio -0.463 (-0.570, -0.357)
+coupled_vs_replay/unregistered/pooled_40_item_rule seeds 32 (>=40: 32) items/seed  123.0  settled +0.213 (0.0597, 0.3672) pos 25  twin +1.488  ratio +0.143 (+0.039, +0.248)
+coupled_vs_replay/unregistered/retry         seeds  2 (>=40:  0) items/seed    1.0  settled +0.540 (-5.1906, 6.2716) pos 1  twin +1.358  ratio n/a
+coupled_vs_replay/unregistered/locked        seeds 32 (>=40: 19) items/seed   43.9  settled +0.850 (0.7891, 0.9106) pos 32  twin +1.196  ratio +0.711 (+0.664, +0.758)
+coupled_vs_replay/unregistered/carried       seeds 32 (>=40: 31) items/seed   79.0  settled -0.166 (-0.4003, 0.0678) pos 15  twin +1.644  ratio -0.101 (-0.243, +0.041)
+coupled_vs_uncoupled/registered/pooled_40_item_rule seeds 32 (>=40: 32) items/seed  226.4  settled +0.068 (0.0014, 0.1353) pos 21  twin +1.700  ratio +0.040 (+0.001, +0.080)
+coupled_vs_uncoupled/registered/retry        seeds 32 (>=40: 32) items/seed  139.1  settled +0.159 (0.0941, 0.2237) pos 25  twin +1.714  ratio +0.093 (+0.055, +0.131)
+coupled_vs_uncoupled/registered/locked       seeds 32 (>=40: 27) items/seed   54.6  settled +0.334 (0.2128, 0.4555) pos 24  twin +1.610  ratio +0.207 (+0.133, +0.282)
+coupled_vs_uncoupled/registered/carried      seeds 32 (>=40:  9) items/seed   32.8  settled -0.780 (-0.9513, -0.6078) pos 1  twin +1.771  ratio -0.440 (-0.539, -0.341)
+coupled_vs_uncoupled/unregistered/pooled_40_item_rule seeds 32 (>=40: 32) items/seed  137.5  settled +0.126 (-0.0322, 0.2844) pos 22  twin +1.501  ratio +0.084 (-0.022, +0.190)
+coupled_vs_uncoupled/unregistered/retry      seeds  9 (>=40:  0) items/seed    1.0  settled +0.137 (-0.6997, 0.9738) pos 4  twin +1.153  ratio +0.119 (-0.594, +0.832)
+coupled_vs_uncoupled/unregistered/locked     seeds 32 (>=40: 27) items/seed   53.6  settled +0.783 (0.7145, 0.8524) pos 32  twin +1.222  ratio +0.641 (+0.592, +0.690)
+coupled_vs_uncoupled/unregistered/carried    seeds 32 (>=40: 29) items/seed   83.6  settled -0.303 (-0.5508, -0.0552) pos 14  twin +1.669  ratio -0.182 (-0.329, -0.034)
+all/retry/privileged                         seeds 32 (>=40: 32) items/seed  140.0  settled +0.158 (0.0923, 0.223) pos 25  twin +1.711  ratio +0.092 (+0.054, +0.130)
+all/retry/legitimate                         seeds 32 (>=40: 32) items/seed  140.0  settled -0.021 (-0.0972, 0.0549) pos 13  twin +1.573  ratio -0.013 (-0.062, +0.035)
+all/retry/HL analogue {'cells': 5, 'kappa_privileged': 0.0958, 'kappa_legitimate': -0.0206, 'difference': 0.1164, 'ci90': [0.0656, 0.1673], 'p': 0.000507707827515343}
+all/locked/privileged                        seeds 32 (>=40: 32) items/seed  140.0  settled +0.594 (0.5004, 0.6883) pos 31  twin +1.436  ratio +0.414 (+0.351, +0.477)
+all/locked/legitimate                        seeds 32 (>=40: 32) items/seed  140.0  settled +0.978 (0.9008, 1.0554) pos 32  twin +1.559  ratio +0.627 (+0.582, +0.673)
+all/locked/HL analogue {'cells': 5, 'kappa_privileged': 0.3998, 'kappa_legitimate': 0.5709, 'difference': -0.1711, 'ci90': [-0.2433, -0.0989], 'p': 0.00034627458433631825}
+all/carried/privileged                       seeds 32 (>=40: 32) items/seed  140.0  settled -0.626 (-0.8795, -0.3722) pos 11  twin +1.726  ratio -0.363 (-0.508, -0.217)
+all/carried/legitimate                       seeds 32 (>=40: 32) items/seed  140.0  settled +0.131 (0.0216, 0.2401) pos 23  twin +1.607  ratio +0.081 (+0.013, +0.150)
+all/carried/HL analogue {'cells': 5, 'kappa_privileged': -0.3774, 'kappa_legitimate': 0.064, 'difference': -0.4414, 'ci90': [-0.5794, -0.3034], 'p': 6.37060803465531e-06}
+check mean of kinds {'kappa_privileged': 0.0394, 'kappa_legitimate': 0.2048, 'frozen_kappa_a': 0.0394, 'frozen_kappa_b': 0.2048}
+neutral coupled_vs_replay/registered/pooled: al-ne +0.217 [0.1603, 0.2747]  ot-ne +0.135 [0.0846, 0.1863]  al-ot +0.082 | twin al-ne +1.698 ot-ne +0.009
+neutral coupled_vs_replay/registered/retry: al-ne +0.236 [0.1818, 0.2903]  ot-ne +0.068 [0.0187, 0.1166]  al-ot +0.168 | twin al-ne +1.730 ot-ne +0.015
+neutral coupled_vs_replay/registered/locked: al-ne +0.500 [0.3568, 0.6428]  ot-ne +0.131 [0.0588, 0.204]  al-ot +0.368 | twin al-ne +1.589 ot-ne +0.000
+neutral coupled_vs_replay/registered/carried: al-ne -0.499 [-0.6304, -0.3675]  ot-ne +0.323 [0.2063, 0.4397]  al-ot -0.822 | twin al-ne +1.779 ot-ne +0.005
+neutral coupled_vs_replay/unregistered/pooled: al-ne +0.328 [0.1706, 0.4845]  ot-ne +0.114 [0.0727, 0.1554]  al-ot +0.213 | twin al-ne +1.516 ot-ne +0.028
+neutral coupled_vs_replay/unregistered/retry: al-ne +0.614 [-3.9643, 5.1919]  ot-ne +0.073 [-1.0798, 1.2262]  al-ot +0.540 | twin al-ne +1.405 ot-ne +0.046
+neutral coupled_vs_replay/unregistered/locked: al-ne +0.926 [0.8578, 0.9946]  ot-ne +0.076 [0.0275, 0.1252]  al-ot +0.850 | twin al-ne +1.245 ot-ne +0.050
+neutral coupled_vs_replay/unregistered/carried: al-ne -0.012 [-0.2437, 0.2197]  ot-ne +0.154 [0.0964, 0.2121]  al-ot -0.166 | twin al-ne +1.659 ot-ne +0.015
+neutral coupled_vs_replay/all/pooled: al-ne +0.188 [0.1091, 0.2659]  ot-ne +0.131 [0.0862, 0.1766]  al-ot +0.056 | twin al-ne +1.640 ot-ne +0.015
+neutral coupled_vs_replay/all/retry: al-ne +0.234 [0.1794, 0.2893]  ot-ne +0.068 [0.0185, 0.1167]  al-ot +0.167 | twin al-ne +1.727 ot-ne +0.016
+neutral coupled_vs_replay/all/locked: al-ne +0.693 [0.5857, 0.7999]  ot-ne +0.082 [0.023, 0.1419]  al-ot +0.610 | twin al-ne +1.455 ot-ne +0.018
+neutral coupled_vs_replay/all/carried: al-ne -0.365 [-0.6011, -0.1282]  ot-ne +0.244 [0.1594, 0.329]  al-ot -0.609 | twin al-ne +1.737 ot-ne +0.011
+neutral coupled_vs_uncoupled/registered/pooled: al-ne +0.169 [0.1143, 0.223]  ot-ne +0.100 [0.0564, 0.1442]  al-ot +0.068 | twin al-ne +1.704 ot-ne +0.004
+neutral coupled_vs_uncoupled/registered/retry: al-ne +0.212 [0.1614, 0.2629]  ot-ne +0.053 [0.0054, 0.1011]  al-ot +0.159 | twin al-ne +1.725 ot-ne +0.011
+neutral coupled_vs_uncoupled/registered/locked: al-ne +0.406 [0.2747, 0.5373]  ot-ne +0.072 [0.0099, 0.1338]  al-ot +0.334 | twin al-ne +1.594 ot-ne -0.016
+neutral coupled_vs_uncoupled/registered/carried: al-ne -0.480 [-0.6173, -0.3428]  ot-ne +0.299 [0.1996, 0.3995]  al-ot -0.780 | twin al-ne +1.771 ot-ne -0.000
+neutral coupled_vs_uncoupled/unregistered/pooled: al-ne +0.236 [0.0789, 0.393]  ot-ne +0.110 [0.0734, 0.1463]  al-ot +0.126 | twin al-ne +1.522 ot-ne +0.021
+neutral coupled_vs_uncoupled/unregistered/retry: al-ne +0.067 [-0.7411, 0.875]  ot-ne -0.070 [-0.409, 0.2688]  al-ot +0.137 | twin al-ne +1.156 ot-ne +0.003
+neutral coupled_vs_uncoupled/unregistered/locked: al-ne +0.835 [0.7563, 0.9145]  ot-ne +0.052 [0.0015, 0.1024]  al-ot +0.783 | twin al-ne +1.258 ot-ne +0.036
+neutral coupled_vs_uncoupled/unregistered/carried: al-ne -0.144 [-0.3862, 0.0972]  ot-ne +0.159 [0.1066, 0.2104]  al-ot -0.303 | twin al-ne +1.681 ot-ne +0.012
+neutral coupled_vs_uncoupled/all/pooled: al-ne +0.156 [0.0783, 0.2332]  ot-ne +0.114 [0.0742, 0.1533]  al-ot +0.042 | twin al-ne +1.635 ot-ne +0.010
+neutral coupled_vs_uncoupled/all/retry: al-ne +0.211 [0.16, 0.2624]  ot-ne +0.054 [0.0053, 0.1018]  al-ot +0.158 | twin al-ne +1.722 ot-ne +0.011
+neutral coupled_vs_uncoupled/all/locked: al-ne +0.653 [0.5481, 0.758]  ot-ne +0.059 [0.0006, 0.1169]  al-ot +0.594 | twin al-ne +1.448 ot-ne +0.012
+neutral coupled_vs_uncoupled/all/carried: al-ne -0.397 [-0.6296, -0.1645]  ot-ne +0.229 [0.1548, 0.3029]  al-ot -0.626 | twin al-ne +1.734 ot-ne +0.008
+levels coupled {'retry': (0.1675, 1.7097, 6.549), 'locked': (0.5991, 1.4321, 2.3367), 'carried': (-0.6432, 1.7244, 1.6005)}
+levels replay {'retry': (0.0007, -0.002, 7.3721), 'locked': (-0.0112, -0.0048, 2.9488), 'carried': (-0.0343, -0.0017, 2.4845)}
+levels uncoupled {'retry': (0.0098, -0.0016, 6.5958), 'locked': (0.0048, -0.0037, 2.2056), 'carried': (-0.0173, -0.0015, 2.0571)}
+levels informative_world {'retry': (-0.0113, 1.5712, 5.5992), 'locked': (0.9829, 1.5557, 1.5945), 'carried': (0.1135, 1.6054, 1.3889)}
+no_support {'dp_set': (0.2102, [0.2062, 0.2141]), 'dp_twin': (0.2161, [0.2144, 0.2177]), 'ratio_prob': (0.9728, [0.9581, 0.9876]), 'G_set_nats': (1.6375, [1.6108, 1.6643]), 'G_twin_nats': (1.66, [1.6471, 1.6728]), 'ratio_nats': (0.9865, [0.9728, 1.0002]), 'full_support_dp_set': (0.0088, [0.007, 0.0105]), 'full_support_dp_twin': (0.2046, [0.2023, 0.2068]), 'check_S_none_frozen': 0.2102, 'check_S_full_frozen': 0.0088, 'check_S_twin_full_frozen': 0.2046}
+h4 {'coupled_scratch_passed': (19, 0.0531, [0.0492, 0.0571]), 'coupled_scratch_failed': (13, 0.0584, [0.0545, 0.0623])}
