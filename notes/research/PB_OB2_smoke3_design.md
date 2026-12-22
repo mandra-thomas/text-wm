@@ -34,7 +34,7 @@ never-shown cells cannot be read as a belief about hidden state, which is OB's o
 
 - **H-aggregation.** The model cannot aggregate "never shown" over the views on its own. With the facts stated it
   passes, and without them it fails.
-- **H-backbone.** It fails in both formats, at both recipes of the ladder. This is a statement about the backbone at
+- **H-backbone.** It fails in both formats, at both recipes of the ladder (D3 and the study's R2). This is a statement about the backbone at
   these two recipes and this world, not about the backbone in general.
 
 The paired control without the line separates the two for the model that matters. A pass in both formats would mean
@@ -46,7 +46,7 @@ that OB2's smaller world is enough and the line is not needed.
 (`episodes.build_episodes`) and its practice set. The data are same-information and neutral:
 
 - 60,000 episodes per seed from a new world kind `smoke3` (seeds 1 and 2; worlds 9.71e9 and 9.72e9 and up). Rung 1
-  trains on the first 20,000 of them, rung 2 on all 60,000. The kind is disjoint from every other kind, and from the
+  trains on the first 20,000 of them; rung 2's stage 1 on the same 20,000, its stage 2 on the other 40,000. The kind is disjoint from every other kind, and from the
   calibration seeds 31 and 32 and the main seeds 41 to 52.
 - Neutral line throughout (neutral share 1.0) and uniform pick-ups: `apply_arm(ep, "S")` with no goal. A goal line
   raises an error.
@@ -77,16 +77,18 @@ at supervised positions).
 | Rung | Learning rate | Transcripts and passes | Steps | When it runs |
 |---|---|---|---|---|
 | 1: D3, OB's recipe | 3e-4 | 20,000 transcripts, two epochs (40,000 passes) | 626 | always |
-| 2 | 1e-3 | 60,000 distinct transcripts, one pass each (60,000 passes) | 938 | only if no format is competent at rung 1 |
+| 2: R2, the study's recipe | 1e-3 | stage 1: 20,000 transcripts, one pass; stage 2: 40,000 further transcripts, one pass (60,000 passes) | 313 + 625 | only if no format is competent at rung 1 |
 
-The table's note: rung 2 is the GPU study's first calibration budget (20,000 plus 40,000 transcripts, one pass each)
-at the higher of the study's two learning rates. It is `config.RECIPES["R2"]` (learning rate 1e-3, 20,000 plus 40,000
-transcripts, one pass each), the study's existing recipe, not a new choice; the code's key `rung2` refers to it. (The
-sprint lead's instruction first called it "R1"; that was a naming slip, resolved 2026-12-22 before any run.) Rung 2's 60,000 transcripts are all neutral, because no goal line may be
-trained here; the study's 40,000 arm transcripts carry goal lines.
+The table's note: rung 2 is `config.RECIPES["R2"]` exactly as defined there and run as `train.py` runs it (the first
+instruction's "R1" was a naming slip, resolved 2026-12-22 before any run). That means learning rate 1e-3 and
+micro-batch 32 (the same gradient as 16; section 9). Stage 2 starts from stage 1's adapter with a fresh AdamW, its own
+3% warm-up and cosine, and batch-order seed [seed, 2] (stage 1: [seed, 1]). The one difference is forced by
+contrast-blindness: stage 2's 40,000 transcripts are neutral, whereas the study's are arm transcripts with goal lines.
+For rung 2 the gate is scored at the end of stage 1 (descriptive) and at 25%, 50% and 100% of stage 2; the rule reads
+the end of stage 2.
 
-The gate is scored at 25%, 50% and 100% of each run's steps. The rule reads 100%; the other two checkpoints are
-reported as the training trend.
+For D3 the gate is scored at 25%, 50% and 100% of the steps. The rule reads 100%; the other checkpoints are reported
+as the training trend.
 
 **Measured tokens** (Qwen3 tokenizer, 4,000 of screen 1's OB2 episodes): `stated` 175 tokens a transcript on average
 (99th percentile 226, maximum 236); `old` 138; OB's transcripts 394.
@@ -115,7 +117,7 @@ stops the job. `smoke3 check` writes `check.json` with the commit and exits 5 un
     learner. For the first four the matched gap is exactly 0 by construction of the key, so their condition tests the
     matching code, not the gate; the zero-step positional learner is the one for which it is a real test (review m3).
   - The same learners fitted to all 60,000 episodes (rung 2's budget) are reported in `check.json`
-    (`learners_rung2_descriptive`) and do not gate.
+    (`learners_R2_descriptive`) and do not gate.
 
 The sbatch tests every exit code explicitly (`rc=$?`, not a pipe). `set -euo pipefail` is inherited from
 `PB_OB2_common.sh`.
@@ -288,8 +290,13 @@ are goals overriding stated facts, and the old format was not competent at that 
 H-aggregation: the model uses the stated facts" if $R \ge 0.75$ on both stated seeds, and otherwise "the stated format
 is competent; the channel is not identified".
 
-**DROP** is read only after both rungs fail, and is worded "at these two recipes (D3, and learning rate 1e-3 with
-60,000 passes)"; the study's R3 and any other recipe were not tested.
+**DROP** is read only after both rungs fail, and is worded "at these two recipes (D3 and the study's R2)"; the
+study's R1 and R3 and any other recipe were not tested.
+
+**A GO at rung 2 is weaker on zero-step logs.** With tables fitted to rung 2's data size (60,000 episodes), the
+zero-step position learner reaches a zero-step gap of +1.33 nats on the practice set (+1.50 on screen 1's items),
+against the 1.5 threshold (section 6). A zero-step pass at rung 2 is therefore weak evidence that the views are read,
+and is reported as a limit of such a GO.
 
 **Sensitivity, reported and never used to choose.** The summary also applies the rule with every 1.5-nat threshold
 (checks 4, 6a, 6c) moved together to 1.25 and to 1.75, and with the $R$ cut at 0.65 and 0.85. If a moved threshold
@@ -330,19 +337,18 @@ micro-batch 16). Each checkpoint here scores 3,400 sequences in `stated` (practi
 |---|---|---|
 | CPU steps: tests, data (270,000 episodes), check (leak checks, tables at 20,000 and 60,000), model fetch | about 15 min | about 30 min |
 | Rung 1: four runs of 40,000 passes | about 23 min (390 s stated, 310 s old) | about 63 min |
-| Rung 2: four runs of 60,000 passes, only if needed | about 35 min | about 92 min |
+| Rung 2 (R2): four runs of 60,000 passes in two stages, four scorings each, only if needed | about 37 min | about 94 min |
 | Total, rung 1 only | about 40 min (0.7 GPU-h) | about 93 min |
-| Total, both rungs | about 75 min (1.3 GPU-h) | about 185 min |
+| Total, both rungs | about 77 min (1.3 GPU-h) | about 187 min |
 
 The table's note: the upper bound was measured at 394 tokens with the whole vocabulary materialised, so it is loose for
 175 and 138 tokens. The data rate is the development build's (31 core-ms an episode on 8 cores; the measured 20,000 in
 38 s suggests less); the table learners took 15 s (stated) and 8 s (old) per seed at 20,000 episodes and 42 s and 30 s
 at 60,000 on a laptop.
 
-**Reservation.** `--time=03:30:00`: 1.14 times the upper bound with both rungs, 2.3 times with rung 1 only. Reserve
-**3.5 GPU-h** of the PB_OB2 cap of 12.0. If the upper bound is real and both rungs run, the train loop stops before a run
-that would not fit (1.15 times the longest run so far, scaled by passes for the first rung-2 run), and the one
-resubmission finishes it. Storage is about 120 MB: no adapters are saved.
+**Reservation.** `--time=04:05:00`: 1.31 times the upper bound with both rungs (187 min), 2.6 times with rung 1 only.
+Reserve **4.1 GPU-h** of the PB_OB2 cap of 12.0. The train loop still stops before a run that would not fit (1.15
+times the longest run so far, scaled by passes for the first rung-2 run), and the one resubmission finishes it. Storage is about 120 MB: no adapters are saved.
 
 **CPU work on the GPU node (review m7).** The CPU steps (about 15 to 30 minutes) run inside the GPU allocation, so 0.25
 to 0.5 GPU-h of the reservation is idle GPU. With the study's limit of three submitted jobs this is accepted rather than
@@ -371,11 +377,11 @@ line, in `notes/research/review_PB_OB2_smoke3_2026-12-22_response.md`.
 
 ## 12. Open questions
 
-1. **Rung 2's name (resolved 2026-12-22, before any run).** Rung 2 is `config.RECIPES["R2"]`: learning rate 1e-3,
-   60,000 transcripts, one pass each, all neutral because no goal line may be trained here. The first instruction's "R1"
-   was a naming slip. Three epochs of the 20,000 were not chosen.
-2. **Zero-step condition at rung 2's budget.** At 60,000 episodes a zero-step positional table learner comes within
-   0.0 to 0.2 nats of the 6c threshold (section 6). Accepted as geometric reasoning by design; noted as a limit.
+1. **Rung 2 (resolved 2026-12-22, before any run).** The study's existing R2, exactly as defined; the first
+   instruction's "R1" was a naming slip. The only difference from the study's R2 is the neutral stage 2 (section 3).
+2. **Zero-step condition at rung 2's budget.** At 60,000 episodes the zero-step position learner reaches +1.33 nats
+   (+1.50 on screen 1's items), against 1.5 (sections 6 and 7). Accepted as geometric reasoning by design; a limit of
+   a rung-2 GO.
 3. **Seeds.** The smoke uses new world kinds rather than the calibration seeds 31 and 32, so the GPU study's
    calibration stays untouched.
 4. **Scoring straddles.** OB had none. A straddle makes one run not assessable, which never selects a format.

@@ -1,8 +1,8 @@
 # Response to the review of PB-OB2 smoke 3 (2026-12-22)
 
 **Object.** `notes/research/review_PB_OB2_smoke3_2026-12-22.md` (at 89e2f83). Every finding is fixed as below, with
-the sprint lead's decisions (which include the owner's requirements). Line numbers refer to the commit that adds this
-file: design note `notes/research/PB_OB2_smoke3_design.md` (D), `wf/research/ob2/smoke3.py` (S),
+the sprint lead's decisions (which include the owner's requirements). Line numbers refer to commit 692cc84. The M4 entry, and the code from `fit_epochs` on, changed in the next
+commit, so that entry names functions and sections instead. Files: design note `notes/research/PB_OB2_smoke3_design.md` (D), `wf/research/ob2/smoke3.py` (S),
 `tests/research/test_ob2_smoke3.py` (T), `pace/research/PB_OB2_smoke3.sbatch` (B). Nothing has been tagged or
 submitted, and no data of this smoke exist.
 
@@ -61,11 +61,19 @@ taken.
 
 **M4 (DROP at a recipe the study does not use).** The two-rung ladder is fixed now.
 
-- Rung 1 is D3. Rung 2 (learning rate 1e-3, 60,000 distinct neutral transcripts, one pass each) runs only if no format
-  is competent at rung 1 (S 62 `RUNGS`; S 878 `cmd_train`; D 72).
-- DROP is read only after both rungs fail, and is worded "at these two recipes" (S 691; D 291).
-- Each rung is costed (D 323). The reservation is 3.5 GPU-h of the cap of 12.0 (`--time=03:30:00`, B 13).
-- **Open:** see the last section.
+- Rung 1 is D3. Rung 2 is the study's existing recipe R2, exactly as `config.RECIPES` defines it and `train.py` runs
+  it: learning rate 1e-3, micro-batch 32, stage 1 of 20,000 transcripts in one pass, then stage 2 of 40,000 further
+  transcripts in one pass from stage 1's adapter, with a fresh optimiser and schedule. Rung 2 runs only if no format is
+  competent at rung 1 (S `RUNGS`, `run_one`, `cmd_train`; D section 3).
+- The one forced difference from the study's R2 is that stage 2's transcripts are neutral, because the smoke is
+  contrast-blind.
+- An earlier version of this fix (692cc84) used "60,000 distinct transcripts at 1e-3". The lead's "R1" was a naming
+  slip for R2.
+- DROP is read only after both rungs fail, and is worded "at these two recipes (D3 and the study's R2)" (S
+  `apply_rule`; D section 7).
+- Each rung is costed (D section 9): rung 2's upper bound is 94 min, and both rungs together 187 min.
+- The time limit is `--time=04:05:00`, 1.31 times the upper bound with both rungs. The reservation is 4.1 GPU-h of the
+  cap of 12.0.
 
 ## Owner's reporting requirements
 
@@ -110,10 +118,7 @@ of check 4, the matched gap of 6a, and the gaps within 0, 1 and 2 recorded steps
 
 ## Not fixed, or open
 
-- **Rung 2's name.** The lead's instruction calls rung 2 "the study's own R1 (learning rate 1e-3, about 60,000
-  passes)". In `config.RECIPES`, R1 is 3e-4 with 60,000 passes, and 1e-3 with 60,000 passes is R2. The numbers were
-  implemented as given. The name, and therefore the intended learning rate, needs confirmation before the tag (D 372).
 - **The zero-step condition at rung 2's budget.** With tables fitted to 60,000 episodes, the zero-step positional
   learner's zero-step gap is +1.33 on the practice set and +1.50 on screen 1's items. It still fails, but only just.
-  6c's zero-step branch is therefore weak evidence of view reading at rung 2. These figures are reported as
-  descriptive results in `check.json` and do not gate.
+  6c's zero-step branch is therefore weak evidence of view reading at rung 2. This is stated in D sections 6, 7 and
+  12; the figures are reported in `check.json` and do not gate.

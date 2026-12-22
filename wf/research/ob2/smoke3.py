@@ -8,8 +8,8 @@ episodes, the same LoRA initialisation and the same batch order within a seed:
   stated   OB2's cell format plus the stated-facts line before the task line (screen 2's `cell`)
   old      OB2's cell format as the main design renders it (data.render), the paired control
 Gate: section 6's five checks of PB_OB2_design.md, unchanged (competence.OB2_T), plus check 6 (specificity, below).
-Recipe ladder, fixed before any run: rung 1 is OB's D3; rung 2 (lr 1e-3, 60,000 passes) runs only if no format is
-competent at rung 1. DROP only after both rungs.
+Recipe ladder, fixed before any run: rung 1 is OB's D3; rung 2, the study's recipe R2 (lr 1e-3, 20,000 then 40,000
+transcripts, one pass each), runs only if no format is competent at rung 1. DROP only after both rungs.
 
     python -m wf.research.ob2.smoke3 data ROOT --workers 8      (CPU env, MiniGrid) training sets, practice set, matched set
     python -m wf.research.ob2.smoke3 check ROOT                 (CPU) leak checks and table learners; exit 5 if invalid
@@ -57,13 +57,17 @@ from wf.research.ob2.competence import OB2_T, competence
 FORMATS = ("stated", "old")
 SEEDS = (1, 2)                               # world kind "smoke3"; also the LoRA-initialisation and batch-order seeds
 N_TRAIN = 20_000                             # rung 1: OB's smoke budget, 20,000 transcripts, two epochs
-N_TRAIN_MAX = 60_000                         # episodes built per seed: rung 2 uses all, rung 1 the first N_TRAIN
 # The recipe ladder (design section 3), fixed before any run. Rung 2 runs only if no format is competent at rung 1.
+# Rung 2 is the GPU study's own recipe R2 exactly as config.RECIPES defines it (lr 1e-3, micro-batch 32, stage 1: n1
+# transcripts one pass, stage 2: n2 further transcripts one pass from stage 1's adapter with a fresh optimiser and
+# schedule, as train.py runs it). The one difference is forced by contrast-blindness: stage 2's transcripts are neutral
+# (no goal line), not arm transcripts.
 RUNGS = {
     "D3": {"lr": 3e-4, "rank": 32, "bs": 64, "micro_bs": 16, "epochs": 2, "n": N_TRAIN},       # OB's D3: 40,000 passes
-    "rung2": {"lr": 1e-3, "rank": 32, "bs": 64, "micro_bs": 16, "epochs": 1, "n": N_TRAIN_MAX},  # 60,000 passes at 1e-3
+    "R2": {**C.RECIPES["R2"], "epochs": 1, "n": C.RECIPES["R2"]["n1"] + C.RECIPES["R2"]["n2"]},  # 60,000 passes, 2 stages
 }
-RUNG_ORDER = ("D3", "rung2")
+RUNG_ORDER = ("D3", "R2")
+N_TRAIN_MAX = RUNGS["R2"]["n"]               # episodes built per seed: R2 uses all, D3 the first N_TRAIN
 D3 = RUNGS["D3"]
 RUNS = [(g, f, s) for g in RUNG_ORDER for s in SEEDS for f in FORMATS]
 CHECKPOINTS = (0.25, 0.5, 1.0)               # fractions of the steps at which the gate is scored; the rule reads 1.0
@@ -614,11 +618,11 @@ def cmd_check(root: Path):
            "pairs_by_steps": dict(collections.Counter(str(len(a["acts"])) for a, _ in pairs)),
            "practice_step_strata": [(s, sum(i["set"] == "u" and len(i["acts"]) == s for i in items),
                                      sum(i["set"] == "n0" and len(i["acts"]) == s for i in items)) for s in STEP_STRATA],
-           "learners": {}, "learners_rung2_descriptive": {}}
+           "learners": {}, "learners_R2_descriptive": {}}
     trains = {s: E.load(root / "data" / f"seed{s}_train.jsonl.gz") for s in SEEDS}
     res["leak"] = leak_check([e for s in SEEDS for e in trains[s]], items, pairs)
     for s in SEEDS:                  # the gating tables: rung 1's 20,000 episodes; rung 2's 60,000 descriptive only
-        for key, n in (("learners", N_TRAIN), ("learners_rung2_descriptive", N_TRAIN_MAX)):
+        for key, n in (("learners", N_TRAIN), ("learners_R2_descriptive", N_TRAIN_MAX)):
             res[key][f"seed{s}"] = {fmt: score_tables(fit_tables([train_text(e, fmt)[0] for e in trains[s][:n]]), items,
                                                       fmt, pairs) for fmt in FORMATS}
     res["valid"], res["why_not_valid"] = validity(res)
@@ -703,7 +707,7 @@ def apply_rule(runs: dict, check: dict | None, variant=None, r_cut=RELIANCE_DESC
         fs = {f: format_status([sts[(f, s)] for s in SEEDS]) for f in FORMATS}
         out["format_status"][rung] = fs
         d = out["decisions"][rung] = rung_decision(fs["stated"], fs["old"])
-        tag = f" at rung {rung} ({'OB recipe D3' if rung == 'D3' else 'lr 1e-3, 60,000 passes'})"
+        tag = f" at rung {rung} ({'OB recipe D3' if rung == 'D3' else 'the study recipe R2'})"
         if d == "old":
             both = fs["stated"] == "competent"
             return {**out, "go": GO_OLD + tag, "reading": ("both formats competent: the stated line is not needed" if both
@@ -719,14 +723,14 @@ def apply_rule(runs: dict, check: dict | None, variant=None, r_cut=RELIANCE_DESC
             und = [f for f in FORMATS if fs[f] == "undetermined"]
             return {**out, "go": NO_GO_NA, "reading": f"not assessable{tag}: format(s) {und} undetermined and the "
                     "decision depends on them; a crash or a not-assessable run never selects a format"}
-    return {**out, "go": "DROP the GPU origin study at these two recipes (D3 and lr 1e-3 with 60,000 passes); other "
-            "recipes, including the study's R3, were not tested",
+    return {**out, "go": "DROP the GPU origin study at these two recipes (D3 and the study's R2); other recipes, "
+            "including the study's R1 and R3, were not tested",
             "reading": "neither format competent on Qwen3-1.7B-Base at either rung: supports H-backbone at these two recipes"}
 
 
 # ------------------------------------------------------------------------------------------------ GPU (torch imported lazily)
 
-def fit_epochs(model, tok, enc, keys, rec, seed, device, hooks, log):
+def fit_epochs(model, tok, enc, keys, rec, order_seed, device, hooks, log, marks):
     """D3: AdamW (no weight decay), 3% warm-up then cosine to zero over all epochs, clipping at 1, batch 64 in
     micro-batches; every micro-batch's loss is divided by the WHOLE batch's supervised weight, so the summed gradient is
     the full batch's for any micro-batch size. Each epoch is a fresh length-grouped random order (train.batches)."""
@@ -734,12 +738,12 @@ def fit_epochs(model, tok, enc, keys, rec, seed, device, hooks, log):
     from wf.research.ob2 import train as T
     ps = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(ps, lr=rec["lr"], weight_decay=0.0)
-    rng = np.random.default_rng([seed, 1])
+    rng = np.random.default_rng(order_seed)
     bl = [b for _ in range(rec["epochs"]) for b in T.batches(len(enc), rec["bs"], keys, rng)]
     total = len(bl); warm = max(1, int(0.03 * total))
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / warm) * 0.5 * (1 + math.cos(math.pi * min(1.0, s / total))))
-    at = {max(1, round(fr * total)): fr for fr in CHECKPOINTS}
+    at = {max(1, round(fr * total)): lab for fr, lab in marks.items()}     # step: checkpoint label
     model.train(); t0 = time.time(); hsec = 0.0
     for step, b in enumerate(bl, 1):
         items = [enc[j] for j in b]; den = float(sum(w[1:].sum() for _, w in items)); tot = 0.0
@@ -826,7 +830,7 @@ def run_one(tok, model, root: Path, rung, fmt, seed, items, pairs, device, micro
         os.replace(out, out.parent / f"{out.name}.interrupted{k}")
     out.mkdir(parents=True)
     t_all = time.time(); torch.cuda.reset_peak_memory_stats() if device.type == "cuda" else None
-    rec = {**RUNGS[rung], "micro_bs": micro_bs}
+    rec = {**RUNGS[rung], "micro_bs": micro_bs or RUNGS[rung]["micro_bs"]}
     eps = E.load(root / "data" / f"seed{seed}_train.jsonl.gz")[:rec["n"]]
     if len(eps) < rec["n"]:
         raise RuntimeError("not enough episodes")
@@ -845,7 +849,15 @@ def run_one(tok, model, root: Path, rung, fmt, seed, items, pairs, device, micro
                                        | {"line_reliance": g.get("line_reliance")}), flush=True)
     T.init_lora(model, seed)
     log: list = []
-    info = fit_epochs(model, tok, enc, keys, rec, seed, device, hook, log)
+    final = {fr: str(fr) for fr in CHECKPOINTS}                  # the rule reads "1.0", the end of the last stage
+    if rung == "R2":                                             # train.py's two stages, order seeds [seed, 1], [seed, 2]
+        n1 = rec["n1"]
+        s1 = fit_epochs(model, tok, enc[:n1], keys[:n1], rec, [seed, 1], device, hook, log, {1.0: "stage1_end"})
+        info = fit_epochs(model, tok, enc[n1:], keys[n1:], rec, [seed, 2], device, hook, log, final)
+        info = {"steps": s1["steps"] + info["steps"], "train_sec": round(s1["train_sec"] + info["train_sec"], 1),
+                "stage_steps": [s1["steps"], info["steps"]]}
+    else:
+        info = fit_epochs(model, tok, enc, keys, rec, [seed, 1], device, hook, log, final)
     meta = {"rung": rung, "format": fmt, "seed": seed, "recipe": rec, "commit": commit, "job": os.environ.get("SLURM_JOB_ID"),
             "gpu": torch.cuda.get_device_name() if device.type == "cuda" else "cpu", **info,
             "tokens": int(sum(len(x[0]) for x in enc)), "mean_tokens": float(np.mean([len(x[0]) for x in enc])),
@@ -936,7 +948,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=("data", "check", "train", "summary")); ap.add_argument("root", type=Path)
     ap.add_argument("--workers", type=int, default=8); ap.add_argument("--dev-sha", type=Path, default=None)
-    ap.add_argument("--base"); ap.add_argument("--end-epoch", type=float); ap.add_argument("--micro-bs", type=int, default=D3["micro_bs"])
+    ap.add_argument("--base"); ap.add_argument("--end-epoch", type=float); ap.add_argument("--micro-bs", type=int, default=None)   # default: each rung's own
     a = ap.parse_args()
     a.root.mkdir(parents=True, exist_ok=True)
     if a.cmd == "data":

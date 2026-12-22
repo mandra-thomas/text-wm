@@ -199,17 +199,17 @@ def test_rule_enumerates_every_combination_of_run_statuses():
         # rung 1 alone (rung 2 not run): 'next' shows as incomplete at rung 2
         runs = {("D3",) + k: _rec(v) for k, v in combo.items()}
         e = _expected(combo); r = S.apply_rule(runs, {"valid": True})
-        assert _token(r, "rung2" if e == "next" else "D3") == ("incomplete" if e == "next" else e), (combo, r)
+        assert _token(r, "R2" if e == "next" else "D3") == ("incomplete" if e == "next" else e), (combo, r)
         # rung 2 after a clean 'next' at rung 1: the same oracle, 'next' at rung 2 is DROP
-        runs = {("D3",) + k: _rec(v) for k, v in nn.items()} | {("rung2",) + k: _rec(v) for k, v in combo.items()}
+        runs = {("D3",) + k: _rec(v) for k, v in nn.items()} | {("R2",) + k: _rec(v) for k, v in combo.items()}
         r = S.apply_rule(runs, {"valid": True})
-        assert _token(r, "rung2") == {"next": "drop"}.get(e, e), (combo, r)
+        assert _token(r, "R2") == {"next": "drop"}.get(e, e), (combo, r)
         if e == "drop" or e == "next":
             assert "at these two recipes" in r["go"]
         n_checked[e] += 1
     assert sum(n_checked.values()) == 7 ** 4 and set(n_checked) == {"old", "stated", "next", "na", "incomplete"}
     # runs of rung 2 are ignored when rung 1 already decided
-    runs = {("D3",) + k: _rec("competent") for k in keys} | {("rung2",) + k: _rec("not") for k in keys}
+    runs = {("D3",) + k: _rec("competent") for k in keys} | {("R2",) + k: _rec("not") for k in keys}
     assert S.apply_rule(runs, {"valid": True})["go"].startswith("GO, old format")
 
 
@@ -221,7 +221,7 @@ def test_rule_review_cases_and_reliance_wording():
     assert rule(("not", "not"), ("competent", "straddle"))["go"].startswith("no GO by rule")      # review M2 case 1
     assert rule(("competent", "competent"), ("competent", "crash2"))["go"].startswith("no GO by rule")   # case 2
     r = rule(("not", "straddle"), ("not", "not"))                                                # case 3: rung 2
-    assert r["go"] is None and r["reading"].startswith("incomplete at rung rung2") and r["decisions"]["D3"] == "next"
+    assert r["go"] is None and r["reading"].startswith("incomplete at rung R2") and r["decisions"]["D3"] == "next"
     assert rule(("crash2", "competent"), ("competent", "competent"))["go"].startswith("GO, old format")
     for R, word in (((0.9, 0.8), "supports H-aggregation"), ((0.9, 0.5), "channel is not identified"),
                     ((0.9, None), "channel is not identified")):
@@ -262,7 +262,8 @@ def test_crashed_twice_is_reachable_with_real_folders(tmp_path):
     assert sm["per_run"]["D3_stated_seed2"] == S.NA_CRASH and sm["go"].startswith("GO, old format")
     assert set(sm["sensitivity"]) == {"gap thresholds 1.25 nats", "gap thresholds 1.75 nats", "R cut 0.65", "R cut 0.85"}
     # a finished run of another commit is refused
-    _done(tmp_path, "rung2", "old", 1, "0" * 40, _run(True))
+    _done(tmp_path, "R2", "old", 1, "0" * 40, _run(True))
+    assert S.RUNGS["R2"]["lr"] == 1e-3 and S.RUNGS["R2"]["n"] == 60_000 and S.RUNGS["R2"]["micro_bs"] == 32
     with pytest.raises(SystemExit):
         S.cmd_summary(tmp_path)
 
