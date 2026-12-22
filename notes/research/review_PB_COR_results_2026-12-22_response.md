@@ -28,8 +28,8 @@ training on locked boxes only" (lines 304 to 313). One part does not hold as wor
 exact-weights model is not "worse on retries" in the sense of being further from zero: its retry effect is +0.05 (−0.003 to
 +0.11), inside the margin and nearer zero than ordinary training's −0.19 (−0.39 to +0.01). The signed contrast reverses
 because ordinary training's retry effect is slightly negative. The note says "above it, in signed terms, on retries" for both
-worlds and states that the retry effect is large, outside the margin, only in the informative world (lines 315 to 326, 432 to
-444). The uninformative settled-take regret (1.53 against 0.75 points) is added to P4 (line 352) without a causal link to
+worlds and states that the retry effect is large, outside the margin, only in the informative world (lines 315 to 326, 433 to
+445). The uninformative settled-take regret (1.53 against 0.75 points) is added to P4 (line 352) without a causal link to
 retries.
 
 **M3 (held).** Verified: ordinary minus exact −0.16 (−0.35 to +0.03), 11 of 26 seeds positive. Now "not shown to be smaller
@@ -68,19 +68,19 @@ among three untested differences (lines 358 to 362).
 - **m1 (agree).** The tagged-mixing reading is quoted verbatim with its bracket, and the bracket explained (line 246).
 - **m2 (agree).** Recomputed post hoc with the unweighted mean: the review's values reproduce, and every per-condition reading
   in both worlds is unchanged. Logged as a deviation of the code from the design text in `PB_COR_runs.md` (new 22 Dec entry);
-  the code is unchanged. Note line 489 and issue 6 (line 548).
+  the code is unchanged. Note line 490 and issue 6 (line 549).
 - **m3 (partly agree).** The untested equality is replaced by "similar fractions (point estimates; no test compares the two
   reductions)", with kept fractions 35% and 33%, 24% and 26% (line 262). The review's last clause, that both shares match their
   perfect learners' values, holds for the inappropriate shares (0.33 against 0.345; 0.22 against 0.232) but not for the
   legitimate shares (0.28, 0.26 to 0.30, against 0.390; 0.23, 0.21 to 0.24, against 0.277); the note says so.
 - **m4 (agree).** The retry effect is described as indistinguishable from zero and floor-dependent; "opposite sign" is removed
-  from section 6 and issue 5 (lines 432 to 437, 544).
+  from section 6 and issue 5 (lines 433 to 438, 546).
 - **m5 (agree).** The reference is given: 0.27 below the exact value of 1 and 0.12 (0.06 to 0.18) below ordinary training's 0.85,
   about 14% (line 252).
 - **m6 (agree).** All four versions are given in a table with the reading of which is best by which measure (lines 401 to 414).
 - **m7 (agree).** Reworded and all three keys cited (line 201).
-- **m8 (agree).** "Is present without the task line; this does not show that the task line contributes nothing" (line 470).
-- **m9 (agree).** The caveat lists all clipping shares (line 506), and P2 uses the transcript-only share (line 278).
+- **m8 (agree).** "Is present without the task line; this does not show that the task line contributes nothing" (line 471).
+- **m9 (agree).** The caveat lists all clipping shares (line 507), and P2 uses the transcript-only share (line 278).
 - **m10 (agree).** The five partition parts and the split of wrong information are listed (line 131).
 - **m11 (agree).** Labels and the test structure are defined in section 2 (lines 136 to 154).
 
