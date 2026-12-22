@@ -636,3 +636,11 @@ What B = 50 would buy follows from section 7's tier rule on the "M4 excluded" la
 | 0.3 | 2 (sample, conditions 1 to 14) | 30.5 | 81.6 (tier 3) |
 | 0.15 | 3 (all 4,666 items, conditions 1 to 14) | 42.4 | none |
 | 0.08 | 3 | 24.0 | none |
+
+---
+
+## Addendum A1 (2026-12-22): B = 50 GPU-h
+
+Committed after the freeze tag `research-EXP2-frozen-2026-12-22` and before any smoke or score of this study. The owner retained the proposed ceiling of 50 GPU-hours on 2026-12-22. The cluster account has no GPU-hour quota (scheduler limits are on job counts only), so the ceiling is the binding limit. B is scheduler-accounted GPU use (sacct), covering the smoke of the three core models, loading, the full run, one possible G2 rescore and the overrun allowance (section 7). Nothing else is set here: section 12 items 2 and 3 and M4 are fixed in the note and in `params.py`. The draft above is superseded by this addendum; its tier figures are unchanged.
+
+Parameter file: `EXP2_addenda/NGC4666_A1.json`, SHA-256 `8020e60f42b97cd2d7f19fed8081c37bc564fe6fde0b44ecfc2e19faec7f2099`.
