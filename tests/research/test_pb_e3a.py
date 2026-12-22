@@ -25,6 +25,9 @@ B2_TAG = "research-B2-design-frozen-2026-12-11"
 PROBES = Path(os.environ.get("PB_E3_PROBES", str(ROOT.parent / "text-wm-runs-archive/research_2026-12/B2/probes/probes.jsonl")))
 PATTERNS = ROOT / "notes/research/PB_E3_analysis/per_probe_patterns.jsonl"
 TLD_M10_SHA = "198dc0b5ea0f376bb988ce6cf0757292a5fb47f0b8a3214922cd0bb33ebd9080"
+B2_COMMIT = "611b4ea2e5dfce76b54e882acbf3ebae71ca899a"
+E3A_COMMIT = "e" * 40                               # stands for the freeze tag's commit in the planted runs
+PROBES_SHA = "39bb76e7faa06422dd845d5641507d0e930d59c7f22967dfe439fe525857b847"
 
 EA.register(D)
 
@@ -65,8 +68,8 @@ def test_exploration_shares_as_specified(gen):
         assert abs(np.mean([c == "explore" for c in ch]) - target) < 0.02, (arm, gen)
         if arm in EA.MAIN_ARMS:
             assert {ep.eps for ep in el} == {0.5}
-    seqs = D.build_sequences(gen, "S5", 300, 3)    # the share B2's run records (train_meta informed_share)
-    assert abs(np.mean([c == "informed" for s in seqs for c in s.meta["choosers"]]) - 0.5) < 0.05
+    seqs = D.build_sequences(gen, "S5", 3000, 3)   # the share B2's run records (train_meta informed_share); sd ~0.004
+    assert abs(np.mean([c == "informed" for s in seqs for c in s.meta["choosers"]]) - 0.5) < 0.015
 
 
 @pytest.mark.parametrize("gen", EA.GENS)
@@ -134,6 +137,52 @@ def test_launcher_registers_with_b2_frozen_code(b2code):
     assert r.returncode == 0 and r.stdout.strip() == "ok", r.stderr
 
 
+def test_preflight_checks_pass_except_full_size_hashes():
+    """pb_e3a_preflight.run at 3,000 episodes: every check passes except the data hashes, which are defined at 20,000
+    episodes (the full-size preflight passes when run by hand and in every job)."""
+    import pb_e3a_preflight as PF
+    res = PF.run(None, n=3000)
+    bad = [k for k, v in res["checks"].items() if not v]
+    assert bad and all(k.startswith("data_sha_") for k in bad), bad
+    assert all(abs(v - (0.5 if k.split("|")[1] in EA.MAIN_ARMS else 0.2)) <= 0.01 for k, v in res["explore_share"].items())
+
+
+def test_launcher_main_registers_arms_and_writes_provenance_first(tmp_path, monkeypatch):
+    """pb_e3a_run.main with B2's trainer stubbed: --arm M10m passes B2's argparse choices and e3a_provenance.json
+    exists before B2's main is entered."""
+    import argparse
+    import types
+    import pb_e3a_run as RUN
+    seen = {}
+
+    def fake_main(argv):
+        ap = argparse.ArgumentParser()
+        ap.add_argument("--out"); ap.add_argument("--arm", choices=fake.R.ARMS)
+        seen["args"] = ap.parse_args(argv)
+        seen["prov_first"] = (Path(seen["args"].out) / "e3a_provenance.json").exists()
+    fake_r = types.SimpleNamespace(ARMS=("P", "S"))
+    fake = types.SimpleNamespace(main=fake_main, R=fake_r)
+    b2pkg = types.ModuleType("wf.research.b2")    # B2's trainer package lives only at B2's tag: stubbed here
+    b2pkg.arms, b2pkg.run = fake_r, fake
+    monkeypatch.setitem(sys.modules, "wf.research.b2", b2pkg)
+    monkeypatch.setitem(sys.modules, "wf.research.b2.arms", fake_r)
+    monkeypatch.setitem(sys.modules, "wf.research.b2.run", fake)
+    RUN.main(["--out", str(tmp_path / "r"), "--arm", "M10m"])
+    assert seen["args"].arm == "M10m" and seen["prov_first"]
+    pv = json.loads((tmp_path / "r/e3a_provenance.json").read_text())
+    assert len(pv["pb_e3a_commit"]) == 40 and isinstance(pv["pb_e3a_dirty"], bool)
+
+
+def test_launcher_refuses_without_git(monkeypatch):
+    import pb_e3a_run as RUN
+
+    def boom(*a, **k):
+        raise FileNotFoundError("git")
+    monkeypatch.setattr(RUN.subprocess, "run", boom)
+    with pytest.raises(SystemExit):
+        RUN.provenance()
+
+
 def test_provenance_refuses_other_commit(tmp_path):
     import pb_e3a_run as RUN
     RUN.check_provenance(tmp_path / "run", {"pb_e3a_commit": "aaa"})
@@ -168,7 +217,7 @@ def planted_inputs():
     return probes, pat
 
 
-def _write_run(d: Path, probes, gen, x_of, shrink=1.0, neutral_shift=0.0, informed=0.5):
+def _write_run(d: Path, probes, gen, x_of, shrink=1.0, neutral_shift=0.0, informed=0.5, e3a_commit=None):
     d.mkdir(parents=True, exist_ok=True)
     with open(d / "scores_final.jsonl", "w") as f:
         for pid, p in probes.items():
@@ -184,6 +233,14 @@ def _write_run(d: Path, probes, gen, x_of, shrink=1.0, neutral_shift=0.0, inform
                                     "query_tag": "explore"}) + "\n")
     (d / "train_meta.json").write_text(json.dumps({"informed_share": informed, "data_sha": "x"}))
     (d / "val.json").write_text(json.dumps({"val_loss_per_token": 0.07}))
+    arm, seed = d.parent.name, (int(d.name[4:]) if d.name.startswith("seed") else None)
+    (d / "config.json").write_text(json.dumps({"arm": arm, "gen": gen, "seed": seed, "git_commit": B2_COMMIT,
+                                               "probes_sha": PROBES_SHA}))
+    (d / "run_meta.json").write_text(json.dumps({"git_commit": B2_COMMIT, "git_dirty": False,
+                                                 "gpu": "NVIDIA H100 80GB HBM3, 81559 MiB, 615.71.09",
+                                                 "inputs": {"probes": PROBES_SHA, "data_sha": "x"}}))
+    if e3a_commit:
+        (d / "e3a_provenance.json").write_text(json.dumps({"pb_e3a_commit": e3a_commit, "pb_e3a_dirty": False}))
     (d / "DONE").write_text("ok\n")
 
 
@@ -195,23 +252,29 @@ def _plant(root: Path, probes, pat, r_of_seed, fail_s5=False, informed_bad=None,
         for g in EA.GENS:
             c = float(rng.uniform(0.5, 0.9))
             r = r_of_seed(s, g)
-            arms = {"S5": lambda pid: pat[pid]["S_e0.5"], "P5": lambda pid: pat[pid]["Pe0.5"],
-                    "M10m": (lambda pid: pat[pid]["ep10_matched0.5"]) if r is None else
-                    (lambda pid, r=r: pat[pid]["S_e0.5"] + r * (pat[pid]["Pe0.5"] - pat[pid]["S_e0.5"]))}
+            if r is None:
+                m10m = lambda pid: pat[pid]["ep10_matched0.5"]  # noqa: E731
+            elif isinstance(r, tuple):          # ("exact", delta): the exact learner moved by delta in R
+                m10m = lambda pid, d=r[1]: pat[pid]["ep10_matched0.5"] + d * (pat[pid]["Pe0.5"] - pat[pid]["S_e0.5"])  # noqa: E731,E501
+            else:
+                m10m = lambda pid, r=r: pat[pid]["S_e0.5"] + r * (pat[pid]["Pe0.5"] - pat[pid]["S_e0.5"])  # noqa: E731
+            arms = {"S5": lambda pid: pat[pid]["S_e0.5"], "P5": lambda pid: pat[pid]["Pe0.5"], "M10m": m10m}
             for a, fx in arms.items():
                 if drop == (g, a, s):
                     continue
                 ns = -8.0 if (fail_s5 and a == "S5" and s < 12) else 0.0
                 inf = 0.8 if informed_bad == (g, a, s) else 0.5
-                _write_run(root / "e3a/runs/OLMo-2-0425-1B" / g / a / f"seed{s}", probes, g, fx, c, ns, inf)
+                _write_run(root / "e3a/runs/OLMo-2-0425-1B" / g / a / f"seed{s}", probes, g, fx, c, ns, inf, E3A_COMMIT)
             for a, key, base in (("M10", "ep10", "tld"), ("S", "S", "b2"), ("P", "P", "b2")):
                 _write_run(root / base / g / a / f"seed{s}", probes, g, lambda pid, k=key: pat[pid][k], c, 0.0, 0.8)
 
 
-def _analyse(root, b2code, final=False):
+def _analyse(root, b2code, final=False, deviations=None, commit=E3A_COMMIT):
+    pytest.importorskip("scipy")                    # B2's frozen analysis and TLD's t_ci need scipy
     import pb_e3a_analysis as AN
     args = ["--e3a", str(root / "e3a"), "--tld", str(root / "tld"), "--b2", str(root / "b2"), "--probes", str(PROBES),
-            "--b2-analysis", str(b2code / "scripts/research/B2_analysis.py"), "--outdir", str(root / "out")]
+            "--b2-analysis", str(b2code / "scripts/research/B2_analysis.py"), "--outdir", str(root / "out"),
+            "--expect-commit", commit, "--deviations", str(deviations or root / "no_deviations.md")]
     return AN.main(args + (["--final"] if final else []))
 
 
@@ -225,6 +288,23 @@ def test_analysis_exact_learner_gives_recorded_values(tmp_path, planted_inputs, 
     assert abs(t["secondary_diff_TLD"]["D"]["mean"] - (0.42790757072417374 - 0.26371753219363353)) < 1e-9
     # (identical seeds give a zero-width interval, so the readings are tested with seed noise below)
     assert out["competence_gate"]["status"] == "pass" and (tmp_path / "out/SHA256SUMS").exists()
+    assert out["provenance"]["pb_e3a_commits_found"] == [E3A_COMMIT] and out["gpu_counts"] == {"NVIDIA H100 80GB HBM3": 72}
+    assert (tmp_path / "e3a/ANALYSED").exists()                         # no training job may start after this
+    assert out["anchor"]["flag"].startswith("ANCHOR NOT RUN")
+
+
+def test_analysis_exact_learner_with_seed_noise_reads_hsp_everywhere(tmp_path, planted_inputs, b2code):
+    probes, pat = planted_inputs
+    noise = {s: 0.01 * ((s * 7) % 5 - 2) for s in EA.SEEDS}
+    _plant(tmp_path, probes, pat, lambda s, g: ("exact", noise[s]))
+    out = _analyse(tmp_path, b2code)
+    t = out["tests"]
+    assert t["primary"]["reading"] == "source posterior (H-SP) supported"
+    assert t["secondary_len1to5"]["reading"] == "source posterior (H-SP) supported"
+    assert t["secondary_diff_TLD"]["reading"] == "difference as the source posterior predicts"
+    assert out["claim"].startswith("H-SP supported: the value matches and moved with the pair")
+    assert out["primary_vs_secondary1"] == "agree"
+    assert t["primary"]["competent_seeds"]["reading_if_applied"] == "source posterior (H-SP) supported"
 
 
 @pytest.mark.parametrize("target,expect,diff", [(0.2637, "source posterior (H-SP) supported", "difference as"),
@@ -234,9 +314,12 @@ def test_analysis_readings_of_planted_learners(tmp_path, planted_inputs, b2code,
     probes, pat = planted_inputs
     noise = {s: 0.01 * ((s * 7) % 5 - 2) for s in EA.SEEDS}
     _plant(tmp_path, probes, pat, lambda s, g: target + noise[s])
-    t = _analyse(tmp_path, b2code)["tests"]
+    out = _analyse(tmp_path, b2code)
+    t = out["tests"]
     assert t["primary"]["reading"] == expect
     assert t["secondary_diff_TLD"]["reading"].startswith(diff)
+    assert out["claim"].startswith({"source": "H-SP supported", "H-scaled": "H-scaled supported",
+                                    "H-linear": "H-linear supported"}[expect.split()[0]])
 
 
 def test_analysis_competence_failure_blocks_readings(tmp_path, planted_inputs, b2code):
@@ -246,6 +329,10 @@ def test_analysis_competence_failure_blocks_readings(tmp_path, planted_inputs, b
     assert out["competence_gate"]["status"] == "competence failed"
     assert out["tests"]["primary"]["reading"] == "no reading (competence failed)"
     assert out["tests"]["primary"]["R"] is not None                     # estimates still printed
+    cs = out["tests"]["primary"]["competent_seeds"]
+    assert cs["reading_if_applied"] is None and cs["role"] == "descriptive (sensitivity), not a test"
+    rep = (tmp_path / "out/report.md").read_text()
+    assert "reading if applied" not in rep and out["claim"].startswith("no account supported: no reading")
 
 
 def test_analysis_refuses_incomplete_and_checks_exploration(tmp_path, planted_inputs, b2code):
@@ -253,7 +340,11 @@ def test_analysis_refuses_incomplete_and_checks_exploration(tmp_path, planted_in
     _plant(tmp_path, probes, pat, lambda s, g: None, drop=("LR9", "P5", 14), informed_bad=("LR1", "S5", 13))
     with pytest.raises(SystemExit):
         _analyse(tmp_path, b2code)
-    out = _analyse(tmp_path, b2code, final=True)
+    with pytest.raises(SystemExit):                                     # --final needs a logged deviation first
+        _analyse(tmp_path, b2code, final=True)
+    dev = tmp_path / "dev.md"
+    dev.write_text("2026-12-30 analysis with --final: seed 14 LR9 P5 did not finish\n")
+    out = _analyse(tmp_path, b2code, final=True, deviations=dev)
     assert out["tests"]["primary"]["n_seeds"] == 10                     # seed 14 incomplete, seed 13 off-share
     assert "LR1|S5|13" in out["competence_gate"]["invalid_runs"]
 
@@ -271,3 +362,113 @@ def test_excess_by_stratum_equals_tld_run_excess(tmp_path, planted_inputs):
     for k in ("overall", "len1to5", "len0", "len3"):
         want = run_excess(tmp_path / "r/scores_final.jsonl", {p: full[p] for p in st[k]})
         assert abs(got[k] - want) < 1e-12, k
+
+
+@pytest.mark.parametrize("change", ["commit", "dirty", "b2commit", "folder"])
+def test_analysis_refuses_wrong_provenance(tmp_path, planted_inputs, b2code, change):
+    probes, pat = planted_inputs
+    _plant(tmp_path, probes, pat, lambda s, g: None)
+    d = tmp_path / "e3a/runs/OLMo-2-0425-1B/LR1/P5/seed7"
+    if change in ("commit", "dirty"):
+        pv = json.loads((d / "e3a_provenance.json").read_text())
+        pv.update({"pb_e3a_commit": "f" * 40} if change == "commit" else {"pb_e3a_dirty": True})
+        (d / "e3a_provenance.json").write_text(json.dumps(pv))
+    else:
+        cf = json.loads((d / "config.json").read_text())
+        cf.update({"git_commit": "0" * 40} if change == "b2commit" else {"seed": 8})
+        (d / "config.json").write_text(json.dumps(cf))
+    with pytest.raises(SystemExit):
+        _analyse(tmp_path, b2code)
+
+
+def test_analysis_refuses_missing_comparators_and_unpinned_code(tmp_path, planted_inputs, b2code):
+    import shutil
+    probes, pat = planted_inputs
+    _plant(tmp_path, probes, pat, lambda s, g: None)
+    with pytest.raises(SystemExit):                                     # not a full commit
+        _analyse(tmp_path, b2code, commit="abc")
+    bad = tmp_path / "B2_analysis_edited.py"
+    bad.write_text((b2code / "scripts/research/B2_analysis.py").read_text().replace("MASS_MIN = 0.90", "MASS_MIN = 0.50"))
+    import pb_e3a_analysis as AN
+    with pytest.raises(SystemExit):
+        AN.load_b2_analysis(bad)
+    shutil.rmtree(tmp_path / "b2/LR9/S/seed9")
+    with pytest.raises(SystemExit):
+        _analyse(tmp_path, b2code)
+
+
+def test_analysis_anchor_reproduced_and_flagged(tmp_path, planted_inputs, b2code):
+    import shutil
+    probes, pat = planted_inputs
+    _plant(tmp_path, probes, pat, lambda s, g: None)
+    an = tmp_path / "e3a/anchor/OLMo-2-0425-1B/LR1/M10/seed3"
+    shutil.copytree(tmp_path / "tld/LR1/M10/seed3", an)
+    (an / "e3a_provenance.json").write_text(json.dumps({"pb_e3a_commit": E3A_COMMIT, "pb_e3a_dirty": False}))
+    a = _analyse(tmp_path, b2code)["anchor"]
+    assert a["status"].startswith("reproduced") and a["flag"] is None and a["excess_abs_diff"] == 0.0
+    assert a["excess_here"]["overall"] is not None
+    with open(an / "scores_final.jsonl", "a") as f:
+        f.write("\n")                                                   # not byte-identical any more
+    a = _analyse(tmp_path, b2code)["anchor"]
+    assert a["status"] == "not reproduced on an H100" and a["flag"].startswith("ANCHOR NOT REPRODUCED")
+    assert "ANCHOR NOT REPRODUCED" in (tmp_path / "out/report.md").read_text()
+
+
+def test_reading3_branches_and_precision():
+    import pb_e3a_analysis as AN
+    sp, sc, li = 0.264, 0.428, 0.10
+    ci = lambda lo, hi: {"lo": lo, "hi": hi}  # noqa: E731
+    assert AN.reading3(ci(0.22, 0.30), sp, sc, li) == "source posterior (H-SP) supported"
+    assert AN.reading3(ci(0.40, 0.46), sp, sc, li) == "H-scaled supported"
+    assert AN.reading3(ci(0.05, 0.15), sp, sc, li) == "H-linear supported"
+    # contains only H-SP but half-width 0.0825 is not below 0.082: imprecise; without the condition: supported
+    assert AN.reading3(ci(0.11, 0.275), sp, sc, li).startswith("not determined (imprecise")
+    assert AN.reading3(ci(0.11, 0.275), sp, sc, li, precision=False) == "source posterior (H-SP) supported"
+    assert AN.reading3(ci(0.20, 0.45), sp, sc, li).startswith("not determined (contains source posterior (H-SP) and H-scaled")
+    assert AN.reading3(ci(0.05, 0.50), sp, sc, li).count(" and ") == 2               # all three: not determined
+    assert AN.reading3(ci(0.00, 0.05), sp, sc, li) == "neither prediction (below all three)"
+    assert AN.reading3(ci(0.30, 0.40), sp, sc, li) == "neither prediction (between the predictions)"
+    assert AN.reading3(ci(0.45, 0.60), sp, sc, li) == "neither prediction (above all three)"
+    # secondary 1: H-SP's nearest rival is H-linear (0.130 away), so the threshold is 0.065
+    assert AN.reading3(ci(0.165, 0.30), 0.230, 0.391, 0.10).startswith("not determined (imprecise")
+    assert AN.reading3(ci(0.18, 0.29), 0.230, 0.391, 0.10) == "source posterior (H-SP) supported"
+    assert AN.reading_diff(ci(-0.05, 0.20), 0.164) == "not determined"
+    assert AN.reading_diff(ci(0.10, 0.25), 0.164) == "difference as the source posterior predicts"
+    assert AN.reading_diff(ci(-0.05, 0.10), 0.164) == "no difference (as H-scaled predicts)"
+    assert AN.reading_diff(ci(0.25, 0.40), 0.164) == "neither prediction"
+
+
+def test_combined_claim_table():
+    import pb_e3a_analysis as AN
+    sp = AN.SP_SUPPORTED
+    assert AN.combined_claim(sp, "difference as the source posterior predicts").startswith(
+        "H-SP supported: the value matches and moved with the pair")
+    for d in ("not determined", "neither prediction", "not computed (fewer than 8 paired seeds)"):
+        c = AN.combined_claim(sp, d)
+        assert c.startswith("H-SP supported (the value matches); the paired difference does not establish")
+    assert "DISAGREEMENT" in AN.combined_claim(sp, "no difference (as H-scaled predicts)")
+    assert AN.combined_claim("H-scaled supported", "no difference (as H-scaled predicts)") == "H-scaled supported"
+    assert "DISAGREEMENT" in AN.combined_claim("H-scaled supported", "difference as the source posterior predicts")
+    assert AN.combined_claim("H-linear supported", "neither prediction").startswith("H-linear supported (the paired")
+    c = AN.combined_claim("not determined (contains source posterior (H-SP) and H-scaled)",
+                          "difference as the source posterior predicts")
+    assert c.startswith("no account supported") and "cannot create support" in c
+
+
+def test_gate_incomplete_and_denominator_guard():
+    import pb_e3a_analysis as AN
+    ok = {"valid": True, "competent": True, "competence": {"reasons": []}}
+    runs = {(g, a, s): dict(ok) for g in EA.GENS for a in EA.MAIN_ARMS for s in EA.SEEDS}
+    assert AN.gate(runs)["status"] == "pass"
+    for s in EA.SEEDS[:7]:                                              # P5: 10 of 24 valid
+        for g in EA.GENS:
+            runs[(g, "P5", s)] = {"valid": False, "competent": False, "competence": {"reasons": ["x"]}}
+    assert AN.gate(runs)["status"] == "incomplete"
+    E = lambda v: {"valid": True, "competent": True, "E": {"overall": v}}  # noqa: E731
+    runs = {}
+    for s in (3, 4):
+        for g in EA.GENS:
+            runs[(g, "S5", s)], runs[(g, "M10m", s)] = E(1.0), E(1.3)
+            runs[(g, "P5", s)] = E(2.0 if s == 3 else 1.0)             # seed 4: zero denominator
+    ps = AN.per_seed_R(runs, (3, 4), "overall")
+    assert list(ps) == [3] and abs(ps[3]["LR1"] - 0.3) < 1e-12

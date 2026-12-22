@@ -14,7 +14,10 @@
 #SBATCH -o /storage/ice1/2/1/gmat3/research/PB_E3A/logs/%x-%j.out
 #
 # PB-E3A, the matched-exploration test of the source-posterior account (notes/research/PB_E3A_design.md). NOT SUBMITTED
-# by this file; pace/research/PB_E3A_submit.sh submits jobs 1 to 3 after review, tag and ledger reservation.
+# by this file; pace/research/PB_E3A_submit.sh submits jobs 1 to 3 (held) after review and tag, and releases them after
+# the ledger reservation. Job 1 is submitted with --constraint=gpu-h100 and -t 2:15:00 on the command line (the anchor
+# must run on an H100, as TLD's run did; its time covers the preflight, 25 runs at x1.3 and one retry). Jobs 2 and 3
+# keep the directives below (H100 or H200, 2:00:00).
 # One job runs the rows of notes/research/PB_E3A_runlist.tsv whose job column equals E3A_JOB (24 main runs: four seeds x
 # two worlds x arms S5, P5, M10m; job 1 first retrains the reproduction anchor, TLD's M10 seed 3 LR1). B2's frozen
 # trainer, recipe and probe file, through scripts/research/pb_e3a_run.py. Runs with DONE are skipped, so resubmitting
@@ -31,6 +34,10 @@ TLDR=$RES/TLD                                          # read only
 PY=/storage/ice1/2/1/gmat3/envs/train/bin/python
 export HF_HOME=/storage/ice1/2/1/gmat3/hfcache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONPATH=$CODE
 export XDG_CACHE_HOME=$R/.cache PYTHONDONTWRITEBYTECODE=1
+mkdir -p "$R/locks"
+exec 9>"$R/locks/job$E3A_JOB.lock"
+flock -n 9 || { echo "job $E3A_JOB already running (lock held): stopping"; exit 6; }
+[[ -e "$R/ANALYSED" ]] && { echo "$R/ANALYSED exists: reading has started, no training job may run"; exit 7; }
 cd "$CODE"
 test -z "$(git status --porcelain)" || { echo "dirty B2 checkout"; exit 3; }
 git tag --points-at HEAD | grep -qx 'research-B2-design-frozen-2026-12-11' || { echo "B2 checkout not at its freeze tag"; exit 3; }
@@ -44,12 +51,13 @@ BASE=allenai/OLMo-2-0425-1B
 BPATH=$("$PY" -c "import json;print(json.load(open('$RES/olmo_revisions.json'))['$BASE']['path'])")
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 mkdir -p "$R/preflight"
-# CPU preflight (about a minute): B's and TLD's arms unchanged (data hashes of TLD M10 and B2 S, seed 3, LR1), exploration
+# CPU preflight (about 5 CPU-minutes; it builds about 14 datasets of 20,000 episodes): B's and TLD's arms unchanged (data hashes of TLD M10 and B2 S, seed 3, LR1), exploration
 # shares 0.50 in S5, P5, M10m, whole-episode mixture on TLD's slots. A failure stops the job before any GPU run.
 "$PY" "$EXEC/scripts/research/pb_e3a_preflight.py" --tld-run "$TLDR/runs/OLMo-2-0425-1B/LR1/M10/seed3" \
   --out "$R/preflight/job${E3A_JOB}_${SLURM_JOB_ID:-none}.json" < /dev/null || { echo "PREFLIGHT FAILED: stopping"; exit 4; }
 fails=0
-run_one() {   # $1 run folder, $2 world, $3 arm, $4 seed
+run_one() {   # $1 run folder, $2 world, $3 arm, $4 seed. One retry: B2's trainer resumes only the scoring from a saved
+              # final adapter; a crash during training restarts that run's training from scratch (about 3 minutes)
   local ARGS=(--out "$1" --base "$BPATH" --base-id "$BASE" --gen "$2" --arm "$3" --seed "$4" --probes "$PROBES" --lr "$LR")
   "$PY" "$EXEC/scripts/research/pb_e3a_run.py" "${ARGS[@]}" < /dev/null \
     || { echo "RETRY $1"; "$PY" "$EXEC/scripts/research/pb_e3a_run.py" "${ARGS[@]}" < /dev/null; }

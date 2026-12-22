@@ -3,10 +3,17 @@ sections 4 to 7). CPU, under a minute.
 
     python scripts/research/pb_e3a_analysis.py --e3a E3A_ROOT --tld TLD_ROOT/runs/OLMo-2-0425-1B \
         --b2 B2_ROOT/runs/OLMo-2-0425-1B --probes B2_ROOT/probes/probes.jsonl \
-        --b2-analysis B2_CODE/scripts/research/B2_analysis.py --outdir OUT [--final]
+        --b2-analysis B2_CODE/scripts/research/B2_analysis.py --expect-commit <freeze tag's commit> --outdir OUT [--final]
+
+Run on the laptop on the copied-off data (CPU, under a minute; no cluster job, design section 9).
 
 E3A_ROOT holds runs/OLMo-2-0425-1B/<gen>/<arm>/seed<k>/ and anchor/OLMo-2-0425-1B/LR1/M10/seed3/. The analysis refuses
-to compute anything unless all 72 main runs carry DONE, or --final is given (the decision that no more training follows).
+to compute anything unless all 72 main runs carry DONE, or --final is given (the decision that no more training follows;
+with fewer than 72 runs it also needs a line naming --final in notes/research/PB_E3A_deviations.md). It refuses as well
+if B2_analysis.py or TLD's theory_lowdose_analysis.py is not the frozen file (SHA-256), if any finished run of this study
+was not produced under the expected PB-E3A commit and B2's commit 611b4ea with clean trees (provenance files), or if a
+comparator (TLD M10, B2 S and P, 12 seeds per world) is missing or not from B2's commit. It appends a record to
+E3A_ROOT/ANALYSED.
 
 Per run, the excess E is TLD's (B's): the mean over the uncertain `int` probes of the run's world of the model's log-odds
 under the task line naming the queried object minus under the line naming the other one, minus the exact interventional
@@ -28,6 +35,8 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import re
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -39,12 +48,19 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 import pb_e3a_arms as EA  # noqa: E402
+import theory_lowdose_analysis as TLA  # noqa: E402  (TLD, unchanged; SHA-256 checked in analyse)
 from theory_lowdose_analysis import relative, run_excess, t_ci, unsettled  # noqa: E402,F401  (TLD, unchanged)
 
 BASE = "OLMo-2-0425-1B"
 PROBES_SHA = "39bb76e7faa06422dd845d5641507d0e930d59c7f22967dfe439fe525857b847"
 PREDICTIONS_SHA = "a3d92a87279a4cbc15319f86c593fbcce09b1bc75a9e06e50e3d2dedc665e8c8"
 PREDICTIONS_DEFAULT = HERE.parents[1] / "notes/research/PB_E3_analysis/predictions.json"
+DEVIATIONS_DEFAULT = HERE.parents[1] / "notes/research/PB_E3A_deviations.md"
+B2_ANALYSIS_SHA = "32bb4d4c2de270d4af61261f06e9050d72e923bb57e4c20a329dd0b1a9ad2bbc"   # B2_analysis.py at B2's tag
+TLD_ANALYSIS_SHA = "6b96b469350612446e2dff3023a19e5f8219e69644f68409a7c3b30960737ae8"  # theory_lowdose_analysis.py, TLD's tag
+B2_COMMIT = "611b4ea2e5dfce76b54e882acbf3ebae71ca899a"                                 # research-B2-design-frozen-2026-12-11
+N_PER_ARM = 24                # main runs per arm (12 seeds x 2 worlds)
+ANCHOR_TOL = {"val_loss": 1e-3, "excess_nats": 0.02}   # reported only if the anchor did not run on an H100 (deviation)
 MIN_SEEDS = 8                 # seeds with all three arms valid in both worlds; fewer: "not computed"
 EXPLORE_TOL = 0.01            # training data: share of random steps must be 0.50 within this
 DENOM_MIN = 1e-9              # TLD's guard on the denominator
@@ -62,6 +78,9 @@ def sha256(path: Path) -> str:
 
 
 def load_b2_analysis(path: Path):
+    """B2's frozen analysis module (competence rule); refused unless it is the file at B2's tag."""
+    if sha256(path) != B2_ANALYSIS_SHA:
+        raise SystemExit(f"{path}: SHA-256 is not B2_analysis.py at B2's tag ({B2_ANALYSIS_SHA[:8]}...)")
     spec = importlib.util.spec_from_file_location("B2_analysis_frozen", str(path))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -128,6 +147,45 @@ def excess_by_stratum(rows: list, d_int: dict, st: dict) -> dict:
 
 # ------------------------------------------------------------------------------------------------ runs
 
+def _json(p: Path):
+    try:
+        return json.load(open(p)) if p.exists() else None
+    except (OSError, ValueError):
+        return None
+
+
+def provenance_problems(d: Path, gen: str, arm: str, seed: int, expect_commit: str | None) -> list:
+    """Reasons why a finished run is not one of this study's (expect_commit given) or not a B2-code comparator
+    (expect_commit None). Empty list: provenance is as required."""
+    bad = []
+    cfg, rm, tm = _json(d / "config.json"), _json(d / "run_meta.json"), _json(d / "train_meta.json")
+    if cfg is None or rm is None or tm is None:
+        return [f"{d}: config.json, run_meta.json or train_meta.json missing or unreadable"]
+    if expect_commit is not None:
+        pv = _json(d / "e3a_provenance.json")
+        if pv is None:
+            bad.append(f"{d}: e3a_provenance.json missing")
+        else:
+            if pv.get("pb_e3a_commit") != expect_commit:
+                bad.append(f"{d}: PB-E3A commit {pv.get('pb_e3a_commit')} is not the freeze tag's {expect_commit}")
+            if pv.get("pb_e3a_dirty") is not False:
+                bad.append(f"{d}: PB-E3A checkout was not clean (pb_e3a_dirty={pv.get('pb_e3a_dirty')})")
+    if cfg.get("git_commit") != B2_COMMIT:
+        bad.append(f"{d}: config git_commit {cfg.get('git_commit')} is not B2's {B2_COMMIT[:7]}")
+    if rm.get("git_commit") != B2_COMMIT:
+        bad.append(f"{d}: run_meta git_commit {rm.get('git_commit')} is not B2's {B2_COMMIT[:7]}")
+    if rm.get("git_dirty") is not False:
+        bad.append(f"{d}: B2 checkout was not clean (git_dirty={rm.get('git_dirty')})")
+    if (cfg.get("arm"), cfg.get("gen"), cfg.get("seed")) != (arm, gen, seed):
+        bad.append(f"{d}: config arm/gen/seed {(cfg.get('arm'), cfg.get('gen'), cfg.get('seed'))} != folder's "
+                   f"{(arm, gen, seed)}")
+    if cfg.get("probes_sha") != PROBES_SHA or (rm.get("inputs") or {}).get("probes") != PROBES_SHA:
+        bad.append(f"{d}: probe hash is not B2's frozen probe file")
+    if (rm.get("inputs") or {}).get("data_sha") != tm.get("data_sha"):
+        bad.append(f"{d}: run_meta data_sha differs from train_meta data_sha")
+    return bad
+
+
 def run_record(d: Path, probes: dict, d_int: dict, st: dict, B2A, main_arm: bool) -> dict:
     done = (d / "DONE").exists()
     rows = read_scores(d / "scores_final.jsonl") if done else []
@@ -141,6 +199,7 @@ def run_record(d: Path, probes: dict, d_int: dict, st: dict, B2A, main_arm: bool
         rec["data_sha"] = t.get("data_sha")
     if (d / "val.json").exists():
         rec["val_loss"] = json.load(open(d / "val.json")).get("val_loss_per_token")
+    rec["gpu"] = (_json(d / "run_meta.json") or {}).get("gpu")
     valid = comp["valid"]
     if main_arm and valid:
         sh = rec.get("informed_share")
@@ -169,31 +228,63 @@ def collect(root: Path, arms, seeds, probes, worlds, B2A, main_arm: bool) -> dic
 
 # ------------------------------------------------------------------------------------------------ readings
 
-def reading3(ci: dict, sp: float, scaled: float, linear: float) -> str:
-    """TLD's form with three predictions: supported if the interval contains that value and excludes the others."""
-    inside = {"source posterior (H-SP)": ci["lo"] <= sp <= ci["hi"], "H-scaled": ci["lo"] <= scaled <= ci["hi"],
-              "H-linear": ci["lo"] <= linear <= ci["hi"]}
+def reading3(ci: dict, sp: float, scaled: float, linear: float, precision: bool = True) -> str:
+    """TLD's form with three predictions: supported if the interval contains that value and excludes the others, and
+    (precision condition, design section 5) its half-width is below half the distance from that value to the nearest
+    rival; a contained value that fails the precision condition reads "not determined (imprecise ...)". precision=False
+    gives the plain containment rule (used only by the power simulation)."""
+    pred = {"source posterior (H-SP)": sp, "H-scaled": scaled, "H-linear": linear}
+    inside = {k: ci["lo"] <= v <= ci["hi"] for k, v in pred.items()}
     n_in = sum(inside.values())
     if n_in == 0:
-        lo_all, hi_all = min(sp, scaled, linear), max(sp, scaled, linear)
+        lo_all, hi_all = min(pred.values()), max(pred.values())
         where = ("below all three" if ci["hi"] < lo_all else "above all three" if ci["lo"] > hi_all
                  else "between the predictions")
         return f"neither prediction ({where})"
     if n_in == 1:
-        return f"{next(k for k, v in inside.items() if v)} supported"
+        name = next(k for k, v in inside.items() if v)
+        gap = min(abs(pred[name] - v) for k, v in pred.items() if k != name) / 2
+        hw = (ci["hi"] - ci["lo"]) / 2
+        if precision and not hw < gap:
+            return f"not determined (imprecise: contains only {name}, half-width {hw:.3f} not below {gap:.3f})"
+        return f"{name} supported"
     return "not determined (contains " + " and ".join(k for k, v in inside.items() if v) + ")"
 
 
 def reading_diff(ci: dict, sp: float) -> str:
-    """Seed-paired difference TLD M10 minus E3A M10m: H-SP predicts sp, H-scaled and H-linear predict 0."""
+    """Seed-paired difference TLD M10 minus E3A M10m, read only for H-SP (predicts sp) against H-scaled (predicts 0).
+    It is not a test of H-linear: given TLD's observed R (0.442), H-linear implies about 0.34 (design section 5)."""
     in_sp, in_0 = ci["lo"] <= sp <= ci["hi"], ci["lo"] <= 0.0 <= ci["hi"]
     if in_sp and not in_0:
         return "difference as the source posterior predicts"
     if in_0 and not in_sp:
-        return "no difference (as H-scaled and H-linear predict)"
+        return "no difference (as H-scaled predicts)"
     if not in_sp and not in_0:
         return "neither prediction"
     return "not determined"
+
+
+SP_SUPPORTED = "source posterior (H-SP) supported"
+
+
+def combined_claim(primary: str, diff: str) -> str:
+    """The study's claim (design section 5, "Claim"): the primary alone decides which account is supported; the paired
+    difference can only add, to an H-SP support, that the value moved with the pair of players. When it disagrees with
+    the primary, the claim stays the primary's, is never upgraded, and the disagreement is stated."""
+    if primary == SP_SUPPORTED:
+        if diff == "difference as the source posterior predicts":
+            return "H-SP supported: the value matches and moved with the pair of players (paired difference agrees)"
+        if diff.startswith("no difference"):
+            return ("H-SP supported (the value matches); DISAGREEMENT: the paired difference reads no difference, "
+                    "so the move with the pair is not established")
+        return f"H-SP supported (the value matches); the paired difference does not establish the move ({diff})"
+    if primary == "H-scaled supported":
+        if diff == "difference as the source posterior predicts":
+            return "H-scaled supported; DISAGREEMENT: the paired difference reads as the source posterior predicts"
+        return "H-scaled supported"
+    if primary == "H-linear supported":
+        return "H-linear supported (the paired difference is not a test of H-linear and is not read for it)"
+    return f"no account supported: {primary} (the paired difference cannot create support)"
 
 
 def per_seed_R(runs: dict, seeds, stratum: str, arms=("S5", "P5", "M10m"), require_competent=False) -> dict:
@@ -254,38 +345,147 @@ def gate(runs: dict) -> dict:
                   "competent": sum(r["competent"] for k, r in runs.items() if k[1] == a),
                   "runs": sum(1 for k in runs if k[1] == a)} for a in EA.MAIN_ARMS}
     bad = [a for a, c in counts.items() if c["valid"] and c["competent"] < 0.5 * c["valid"]]
+    short = [a for a, c in counts.items() if c["valid"] < 0.5 * N_PER_ARM]
     res = {"runs_per_arm": counts,
            "invalid_runs": {"|".join(map(str, k)): r["competence"]["reasons"] for k, r in runs.items() if not r["valid"]},
            "not_competent_runs": ["|".join(map(str, k)) for k, r in runs.items() if r["valid"] and not r["competent"]]}
-    res["status"] = "competence failed" if bad else "pass"
+    res["status"] = "competence failed" if bad else "incomplete" if short else "pass"
     if bad:
         res["arms_failing_competence"] = bad
+    if short:
+        res["arms_with_fewer_than_half_valid"] = short
     return res
 
 
 # ------------------------------------------------------------------------------------------------ main
 
+def _git_head() -> str | None:
+    try:
+        return subprocess.run(["git", "-C", str(HERE), "rev-parse", "HEAD"], capture_output=True, text=True,
+                              check=True).stdout.strip() or None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def check_comparators(tld_root: Path, b2_root: Path) -> None:
+    """All 72 comparator runs must exist with DONE and come from B2's commit with a clean tree (m4, M4)."""
+    bad = []
+    for root, arms in ((tld_root, ("M10",)), (b2_root, ("S", "P"))):
+        for g in EA.GENS:
+            for a in arms:
+                found = [s for s in EA.SEEDS if (root / g / a / f"seed{s}" / "DONE").exists()]
+                if len(found) < len(EA.SEEDS):
+                    bad.append(f"{root}/{g}/{a}: {len(found)} of {len(EA.SEEDS)} seeds with DONE")
+                for s in found:
+                    bad += provenance_problems(root / g / a / f"seed{s}", g, a, s, None)
+    if bad:
+        raise SystemExit("comparator runs (TLD M10, B2 S and P) incomplete or not from B2's code: refusing to "
+                         "analyse\n  " + "\n  ".join(bad[:20]))
+
+
+def check_study_provenance(runs_dir: Path, anchor_dir: Path, expect: str) -> dict:
+    """Every finished run of this study (72 main runs and the anchor) must carry the freeze tag's PB-E3A commit, B2's
+    commit, clean trees and its own arm, world and seed; a started run folder must not carry another PB-E3A commit.
+    Otherwise the analysis refuses to run (M4)."""
+    bad, commits, b2c = [], set(), set()
+    folders = [(runs_dir / g / ar / f"seed{s}", g, ar, s) for s, g, ar in EA.run_list()] + [(anchor_dir, "LR1", "M10", 3)]
+    for d, g, ar, s in folders:
+        pv = _json(d / "e3a_provenance.json")
+        if pv is not None:
+            commits.add(pv.get("pb_e3a_commit"))
+        cf = _json(d / "config.json")
+        if cf is not None:
+            b2c.add(cf.get("git_commit"))
+        if (d / "DONE").exists():
+            bad += provenance_problems(d, g, ar, s, expect)
+        elif pv is not None and pv.get("pb_e3a_commit") != expect:
+            bad.append(f"{d}: unfinished run folder started under PB-E3A commit {pv.get('pb_e3a_commit')}")
+    if bad:
+        raise SystemExit("run provenance is not the frozen study's: refusing to analyse\n  " + "\n  ".join(bad[:20]))
+    return {"expected_pb_e3a_commit": expect, "pb_e3a_commits_found": sorted(map(str, commits)),
+            "b2_commits_found": sorted(map(str, b2c)), "b2_commit_required": B2_COMMIT}
+
+
+def anchor_block(an: Path, ref: Path, worlds: dict) -> dict | str:
+    """Reproduction anchor (design section 7): TLD's M10, seed 3, LR1, retrained through this launcher on an H100.
+    Reported, not a gate; a failed reproduction is flagged in the results."""
+    if not (an / "DONE").exists():
+        return {"status": "not run", "flag": "ANCHOR NOT RUN (flagged; reported, not a gate)"}
+    d_int, st = worlds["LR1"]
+    ex_a = excess_by_stratum(read_scores(an / "scores_final.jsonl"), d_int, st)
+    ex_r = excess_by_stratum(read_scores(ref / "scores_final.jsonl"), d_int, st) if (ref / "DONE").exists() else {}
+    tm_a, tm_r = _json(an / "train_meta.json") or {}, _json(ref / "train_meta.json") or {}
+    va, vr = (_json(an / "val.json") or {}).get("val_loss_per_token"), (_json(ref / "val.json") or {}).get(
+        "val_loss_per_token")
+    cfg_a, cfg_r = _json(an / "config.json"), _json(ref / "config.json")
+    sa, sr = an / "scores_final.jsonl", ref / "scores_final.jsonl"
+    gpu = (_json(an / "run_meta.json") or {}).get("gpu")
+    res = {"reference_found": (ref / "DONE").exists(),
+           "data_sha_equal": tm_a.get("data_sha") is not None and tm_a.get("data_sha") == tm_r.get("data_sha"),
+           "config_equal": cfg_a is not None and cfg_a == cfg_r,
+           "scores_final_byte_identical": sa.exists() and sr.exists() and sha256(sa) == sha256(sr),
+           "val_loss_here": va, "val_loss_TLD": vr,
+           "val_loss_abs_diff": abs(va - vr) if None not in (va, vr) else None,
+           "excess_here": {k: ex_a.get(k) for k in ("overall", "len1to5")},
+           "excess_TLD": {k: ex_r.get(k) for k in ("overall", "len1to5")},
+           "gpu_here": gpu, "gpu_TLD": (_json(ref / "run_meta.json") or {}).get("gpu")}
+    e_a, e_r = res["excess_here"]["overall"], res["excess_TLD"]["overall"]
+    res["excess_abs_diff"] = abs(e_a - e_r) if None not in (e_a, e_r) else None
+    on_h100 = bool(gpu) and "H100" in gpu
+    if on_h100:
+        ok = res["data_sha_equal"] and res["config_equal"] and res["scores_final_byte_identical"]
+        res["status"] = "reproduced (byte-identical on an H100)" if ok else "not reproduced on an H100"
+    else:
+        ok = (res["data_sha_equal"] and res["config_equal"] and res["val_loss_abs_diff"] is not None
+              and res["val_loss_abs_diff"] < ANCHOR_TOL["val_loss"] and res["excess_abs_diff"] is not None
+              and res["excess_abs_diff"] < ANCHOR_TOL["excess_nats"])
+        res["status"] = (f"deviation: not on an H100 ({gpu}); "
+                         + ("within tolerance" if ok else "outside tolerance") + f" {ANCHOR_TOL}")
+        ok = False
+    res["flag"] = None if ok else "ANCHOR NOT REPRODUCED (flagged; reported, not a gate)"
+    return res
+
+
 def analyse(a) -> dict:
     e3a_root, tld_root, b2_root = Path(a.e3a), Path(a.tld), Path(a.b2)
+    if not re.fullmatch(r"[0-9a-f]{40}", a.expect_commit or ""):
+        raise SystemExit("--expect-commit must be the full 40-character commit of the freeze tag")
     if sha256(Path(a.probes)) != PROBES_SHA:
         raise SystemExit("probe file is not B2's frozen one")
+    if sha256(Path(TLA.__file__)) != TLD_ANALYSIS_SHA:
+        raise SystemExit(f"{TLA.__file__}: SHA-256 is not theory_lowdose_analysis.py at TLD's tag")
     pred = predictions(Path(a.predictions))
     B2A = load_b2_analysis(Path(a.b2_analysis))
     runs_dir = e3a_root / "runs" / BASE
+    anchor_dir = e3a_root / "anchor" / BASE / "LR1" / "M10" / "seed3"
     n_done = sum((runs_dir / g / ar / f"seed{s}" / "DONE").exists() for s, g, ar in EA.run_list())
     if n_done < len(EA.run_list()) and not a.final:
         raise SystemExit(f"{n_done} of {len(EA.run_list())} main runs finished: refusing to compute anything "
                          "(more training may follow; give --final once it will not)")
+    if n_done < len(EA.run_list()):
+        dev = Path(a.deviations)
+        if not (dev.exists() and any("--final" in line for line in open(dev))):
+            raise SystemExit(f"--final with {n_done} of 72 runs needs a line naming --final in {dev} first")
+    prov = check_study_provenance(runs_dir, anchor_dir, a.expect_commit)
+    check_comparators(tld_root, b2_root)
     probes = load_probes(Path(a.probes))
     worlds = {g: strata_ids(Path(a.probes), probes, g) for g in EA.GENS}
     runs = collect(runs_dir, EA.MAIN_ARMS, EA.SEEDS, probes, worlds, B2A, main_arm=True)
     out: dict = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "final_flag": bool(a.final),
-                 "main_runs_done": n_done, "predictions": pred, "probes_sha": PROBES_SHA}
-    g8 = gate(runs)                                             # competence first: no excess is read before this
+                 "main_runs_done": n_done, "predictions": pred, "probes_sha": PROBES_SHA,
+                 "code_sha256": {"B2_analysis.py": B2_ANALYSIS_SHA, "theory_lowdose_analysis.py": TLD_ANALYSIS_SHA},
+                 "analysis_code_commit": _git_head(), "provenance": prov}
+    g8 = gate(runs)              # uses no excess or contrast; its result is fixed before any reading is formed
     out["competence_gate"] = g8
     read_ok = g8["status"] == "pass"
     out["n_by_length"] = {g: {k: len(v) for k, v in worlds[g][1].items()} for g in EA.GENS}
     out["informed_share"] = {"|".join(map(str, k)): r.get("informed_share") for k, r in runs.items()}
+    out["gpu"] = {"|".join(map(str, k)): r.get("gpu") for k, r in runs.items()}
+    counts: dict = {}
+    for v in out["gpu"].values():
+        name = (v or "unknown").split(",")[0].strip()
+        counts[name] = counts.get(name, 0) + 1
+    out["gpu_counts"] = counts
 
     def pooled(per_seed: dict) -> list:
         return [float(np.mean([v[g] for g in EA.GENS])) for v in per_seed.values()]
@@ -300,22 +500,28 @@ def analyse(a) -> dict:
         if len(v) < MIN_SEEDS:
             res["reading"] = f"not computed (fewer than {MIN_SEEDS} seeds with all three arms in both worlds)"
         elif not read_ok:
-            res["reading"] = "no reading (competence failed)"
+            res["reading"] = f"no reading ({g8['status']})"
         else:
             res["reading"] = reading3(res["R"], *(pred[k][stratum] for k in ("H_SP", "H_scaled", "H_linear")))
         res["per_world"] = {g: ci_or_none([ps[s][g] for s in ps]) for g in EA.GENS}
         res["per_world_predicted_H_SP"] = {g: pred["per_world_H_SP"][g][stratum] for g in EA.GENS}
         res["per_world_ratio_of_means"] = {g: ratio_of_means(runs, sorted(ps), g, stratum) for g in EA.GENS}
-        # B2's competence sensitivity: seeds whose six runs all learned the dynamics (descriptive)
+        # B2's competence sensitivity: seeds whose six runs all learned the dynamics. Descriptive (sensitivity), not a
+        # test; when the gate does not pass, numbers only and no reading label (M3).
         pc = per_seed_R(runs, EA.SEEDS, stratum, require_competent=True)
         vc = pooled(pc)
-        res["competent_seeds"] = {"n_seeds": len(pc), "R": ci_or_none(vc),
-                                  "reading_if_applied": reading3(t_ci(vc), *(pred[k][stratum] for k in
-                                                                            ("H_SP", "H_scaled", "H_linear")))
-                                  if len(vc) >= MIN_SEEDS else "not computed"}
+        if not read_ok:
+            lab = None
+        elif len(vc) >= MIN_SEEDS:
+            lab = reading3(t_ci(vc), *(pred[k][stratum] for k in ("H_SP", "H_scaled", "H_linear")))
+        else:
+            lab = "not computed"
+        res["competent_seeds"] = {"role": "descriptive (sensitivity), not a test", "n_seeds": len(pc),
+                                  "R": ci_or_none(vc), "reading_if_applied": lab}
         tests[tid] = res
 
-    # secondary: seed-paired difference from TLD's own M10 arm (TLD's R against B2's S and P)
+    # secondary: seed-paired difference from TLD's own M10 arm (TLD's R against B2's S and P); read only for H-SP
+    # against H-scaled (it is not a test of H-linear, design section 5)
     tld = collect(tld_root, ("M10",), EA.SEEDS, probes, worlds, B2A, main_arm=False)
     b2 = collect(b2_root, ("S", "P"), EA.SEEDS, probes, worlds, B2A, main_arm=False)
     for tid, stratum in (("secondary_diff_TLD", "overall"), ("descriptive_diff_TLD_len1to5", "len1to5")):
@@ -325,17 +531,21 @@ def analyse(a) -> dict:
         dv = [float(np.mean([tl[s][g] for g in EA.GENS]) - np.mean([e3[s][g] for g in EA.GENS])) for s in common]
         sp = pred["diff_TLD_minus_E3A"]["H_SP" if stratum == "overall" else "H_SP_len1to5"]
         res = {"stratum": stratum, "seeds": common, "n_seeds": len(common), "predicted_H_SP": sp,
-               "predicted_H_scaled_H_linear": 0.0, "per_seed": dict(zip(map(str, common), dv)), "D": ci_or_none(dv),
+               "predicted_H_scaled": 0.0, "H_linear": "not a test (implies about TLD's R minus 0.10)",
+               "per_seed": dict(zip(map(str, common), dv)), "D": ci_or_none(dv),
                "TLD_R": ci_or_none([float(np.mean(list(tl[s].values()))) for s in common])}
         if tid.startswith("secondary"):
             if len(dv) < MIN_SEEDS:
                 res["reading"] = f"not computed (fewer than {MIN_SEEDS} paired seeds)"
             elif not read_ok:
-                res["reading"] = "no reading (competence failed)"
+                res["reading"] = f"no reading ({g8['status']})"
             else:
                 res["reading"] = reading_diff(res["D"], sp)
         tests[tid] = res
     out["tests"] = tests
+    out["claim"] = combined_claim(tests["primary"]["reading"], tests["secondary_diff_TLD"]["reading"])
+    out["primary_vs_secondary1"] = ("agree" if tests["primary"]["reading"] == tests["secondary_len1to5"]["reading"]
+                                    else "differ: the primary carries the reading (design section 5)")
 
     # descriptive: by history length, length 5 in nats, mean excess per arm, signs
     ps_len = {k: per_seed_R(runs, EA.SEEDS, k) for k in ("len0", "len1", "len2", "len3", "len4")}
@@ -353,22 +563,7 @@ def analyse(a) -> dict:
                     "R_below_TLD_exact": sum(v < pred["H_scaled"]["overall"] for w in prim.values() for v in w.values()),
                     "n": sum(len(w) for w in prim.values())}
     out["val_loss"] = {"|".join(map(str, k)): r.get("val_loss") for k, r in runs.items()}
-
-    # reproduction anchor: TLD's M10 (seed 3, LR1) retrained through PB-E3A's launcher (reported, not a gate)
-    an = e3a_root / "anchor" / BASE / "LR1" / "M10" / "seed3"
-    ref = tld_root / "LR1" / "M10" / "seed3"
-    if (an / "DONE").exists():
-        ja = lambda p: json.load(open(p)) if p.exists() else None  # noqa: E731
-        cfg_a, cfg_r = ja(an / "config.json"), ja(ref / "config.json")
-        out["anchor"] = {
-            "data_sha_equal": ja(an / "train_meta.json")["data_sha"] == ja(ref / "train_meta.json")["data_sha"],
-            "val_loss_here": ja(an / "val.json")["val_loss_per_token"],
-            "val_loss_TLD": ja(ref / "val.json")["val_loss_per_token"],
-            "scores_final_byte_identical": sha256(an / "scores_final.jsonl") == sha256(ref / "scores_final.jsonl"),
-            "config_equal": cfg_a == cfg_r,
-            "gpu_here": (ja(an / "run_meta.json") or {}).get("gpu"), "gpu_TLD": (ja(ref / "run_meta.json") or {}).get("gpu")}
-    else:
-        out["anchor"] = "not run"
+    out["anchor"] = anchor_block(anchor_dir, tld_root / "LR1" / "M10" / "seed3", worlds)
     return out
 
 
@@ -379,31 +574,40 @@ def report(out: dict) -> str:
     def ci(c):
         return "n/a" if not c else f"{c['mean']:.3f} ({c['lo']:.3f} to {c['hi']:.3f}), {c['n']} seeds"
     t = out["tests"]
+    an = out["anchor"]
     L = ["# PB-E3A analysis output (generated by scripts/research/pb_e3a_analysis.py)", "",
          f"Generated {out['time']}; main runs finished: {out['main_runs_done']} of 72; --final: {out['final_flag']}.", "",
+         f"**Claim (design section 5): {out['claim']}.**", "",
          f"Competence gate (B2's rule): **{out['competence_gate']['status']}**; runs per arm: "
          f"{json.dumps(out['competence_gate']['runs_per_arm'])}.", "",
-         "| Test | Relative excess, mean (95% interval), seeds | H-SP | H-scaled | H-linear | Reading |",
-         "|---|---|---|---|---|---|"]
+         f"Provenance: PB-E3A commits {out['provenance']['pb_e3a_commits_found']}, B2 commits "
+         f"{out['provenance']['b2_commits_found']}; runs by GPU type: {json.dumps(out['gpu_counts'])}.", ""]
+    if isinstance(an, dict) and an.get("flag"):
+        L += [f"**{an['flag']}**: {an.get('status')}.", ""]
+    L += ["| Test | Relative excess, mean (95% interval), seeds | H-SP | H-scaled | H-linear | Reading |",
+          "|---|---|---|---|---|---|"]
     for tid in ("primary", "secondary_len1to5"):
         r = t[tid]
         p = r["predicted"]
         L.append(f"| {tid} ({r['stratum']}) | {ci(r['R'])} | {f(p['H_SP'])} | {f(p['H_scaled'])} | {f(p['H_linear'])} "
                  f"| {r['reading']} |")
     r = t["secondary_diff_TLD"]
-    L += ["", "| Seed-paired difference, TLD M10 minus this study's mixture | mean (95% interval), seeds | H-SP | others "
+    cs = t["primary"]["competent_seeds"]
+    L += ["", f"Primary and secondary 1: {out['primary_vs_secondary1']}.", "",
+          "| Seed-paired difference, TLD M10 minus this study's mixture | mean (95% interval), seeds | H-SP | H-scaled "
           "| Reading |", "|---|---|---|---|---|",
           f"| overall | {ci(r['D'])} | {f(r['predicted_H_SP'])} | 0 | {r['reading']} |",
           f"| lengths 1 to 5 (descriptive) | {ci(t['descriptive_diff_TLD_len1to5']['D'])} | "
           f"{f(t['descriptive_diff_TLD_len1to5']['predicted_H_SP'])} | 0 | none |", "",
-          "Competent-seed sensitivity (descriptive): primary " + ci(t["primary"]["competent_seeds"]["R"]) + ", reading if "
-          "applied: " + t["primary"]["competent_seeds"]["reading_if_applied"] + ".", "",
+          "The paired difference is not a test of H-linear (given TLD's observed R it implies about 0.34).", "",
+          "Competent-seed sensitivity (descriptive (sensitivity), not a test): primary " + ci(cs["R"])
+          + ("" if cs["reading_if_applied"] is None else ", reading if applied: " + cs["reading_if_applied"]) + ".", "",
           "By world (descriptive): " + "; ".join(
               f"{g}: {ci(t['primary']['per_world'][g])}, exact {f(t['primary']['per_world_predicted_H_SP'][g])}, "
               f"ratio of means {f(t['primary']['per_world_ratio_of_means'][g])}" for g in EA.GENS) + ".", "",
           "By history length (descriptive): " + "; ".join(
               f"{k}: {ci(v['R'])}, exact {f(v['exact_H_SP'])}" for k, v in out["by_length_R"].items()) + ".", "",
-          f"Signs: {json.dumps(out['signs'])}.", "", f"Anchor: {json.dumps(out['anchor'])}.", ""]
+          f"Signs: {json.dumps(out['signs'])}.", "", f"Anchor: {json.dumps(an)}.", ""]
     return "\n".join(L)
 
 
@@ -413,8 +617,10 @@ def main(argv=None):
     ap.add_argument("--tld", required=True, help="TLD's runs/OLMo-2-0425-1B (read only)")
     ap.add_argument("--b2", required=True, help="B2's runs/OLMo-2-0425-1B (read only)")
     ap.add_argument("--probes", required=True)
-    ap.add_argument("--b2-analysis", required=True, help="B2_analysis.py of B2's frozen checkout")
+    ap.add_argument("--b2-analysis", required=True, help="B2_analysis.py of B2's frozen checkout (SHA-256 checked)")
+    ap.add_argument("--expect-commit", required=True, help="full commit of the PB-E3A freeze tag")
     ap.add_argument("--predictions", default=str(PREDICTIONS_DEFAULT))
+    ap.add_argument("--deviations", default=str(DEVIATIONS_DEFAULT))
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--final", action="store_true", help="no more training will follow: analyse what exists")
     a = ap.parse_args(argv)
@@ -424,9 +630,13 @@ def main(argv=None):
     (od / "metrics.json").write_text(json.dumps(out, indent=1, default=str))
     (od / "report.md").write_text(report(out))
     (od / "SHA256SUMS").write_text("".join(f"{sha256(od / n)}  {n}\n" for n in ("metrics.json", "report.md")))
+    with open(Path(a.e3a) / "ANALYSED", "a") as fh:       # no training job starts once this exists (sbatch, m9)
+        fh.write(json.dumps({"time": out["time"], "final_flag": out["final_flag"],
+                             "analysis_code_commit": out["analysis_code_commit"],
+                             "expected_pb_e3a_commit": a.expect_commit}) + "\n")
     return out
 
 
 if __name__ == "__main__":
     o = main()
-    print(json.dumps({k: v.get("reading") for k, v in o["tests"].items()}, indent=1))
+    print(json.dumps({"claim": o["claim"], **{k: v.get("reading") for k, v in o["tests"].items()}}, indent=1))

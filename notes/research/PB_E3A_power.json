@@ -1,0 +1,1464 @@
+{
+ "reps": 20000,
+ "seed": 20261222,
+ "tests": {
+  "primary": {
+   "predictions": {
+    "source posterior (H-SP)": 0.26371753219363353,
+    "H-scaled": 0.42790757072417374,
+    "H-linear": 0.1
+   },
+   "rows": [
+    {
+     "truth": "H-SP",
+     "true_R": 0.26371753219363353,
+     "sd": 0.05,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.95225,
+      "H-scaled": 0.0,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.952,
+      "H-scaled": 0.0,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-SP",
+     "true_R": 0.26371753219363353,
+     "sd": 0.05,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.9512,
+      "H-scaled": 0.0,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.9512,
+      "H-scaled": 0.0,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-SP",
+     "true_R": 0.26371753219363353,
+     "sd": 0.08,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.9438,
+      "H-scaled": 0.00055,
+      "H-linear": 0.00055
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.78545,
+      "H-scaled": 0.0004,
+      "H-linear": 0.00045
+     }
+    },
+    {
+     "truth": "H-SP",
+     "true_R": 0.26371753219363353,
+     "sd": 0.08,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.95025,
+      "H-scaled": 0.0,
+      "H-linear": 5e-05
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.9473,
+      "H-scaled": 0.0,
+      "H-linear": 5e-05
+     }
+    },
+    {
+     "truth": "H-SP",
+     "true_R": 0.26371753219363353,
+     "sd": 0.1,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.91005,
+      "H-scaled": 0.0032,
+      "H-linear": 0.00355
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.49675,
+      "H-scaled": 0.00165,
+      "H-linear": 0.0019
+     }
+    },
+    {
+     "truth": "H-SP",
+     "true_R": 0.26371753219363353,
+     "sd": 0.1,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.94845,
+      "H-scaled": 0.00055,
+      "H-linear": 0.00015
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.87135,
+      "H-scaled": 0.00035,
+      "H-linear": 0.0001
+     }
+    },
+    {
+     "truth": "H-SP",
+     "true_R": 0.26371753219363353,
+     "sd": 0.12,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.791,
+      "H-scaled": 0.0101,
+      "H-linear": 0.01125
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.2593,
+      "H-scaled": 0.0039,
+      "H-linear": 0.00505
+     }
+    },
+    {
+     "truth": "H-SP",
+     "true_R": 0.26371753219363353,
+     "sd": 0.12,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.93475,
+      "H-scaled": 0.004,
+      "H-linear": 0.0042
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.6373,
+      "H-scaled": 0.00265,
+      "H-linear": 0.0026
+     }
+    },
+    {
+     "truth": "H-SP",
+     "true_R": 0.26371753219363353,
+     "sd": 0.16,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.43405,
+      "H-scaled": 0.0188,
+      "H-linear": 0.0183
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0639,
+      "H-scaled": 0.0035,
+      "H-linear": 0.0037
+     }
+    },
+    {
+     "truth": "H-SP",
+     "true_R": 0.26371753219363353,
+     "sd": 0.16,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.7807,
+      "H-scaled": 0.01575,
+      "H-linear": 0.0178
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.18775,
+      "H-scaled": 0.0048,
+      "H-linear": 0.0063
+     }
+    },
+    {
+     "truth": "H-scaled",
+     "true_R": 0.42790757072417374,
+     "sd": 0.05,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0,
+      "H-scaled": 0.946,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0,
+      "H-scaled": 0.9457,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-scaled",
+     "true_R": 0.42790757072417374,
+     "sd": 0.05,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0,
+      "H-scaled": 0.95095,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0,
+      "H-scaled": 0.95095,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-scaled",
+     "true_R": 0.42790757072417374,
+     "sd": 0.08,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.00035,
+      "H-scaled": 0.94975,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.00015,
+      "H-scaled": 0.79045,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-scaled",
+     "true_R": 0.42790757072417374,
+     "sd": 0.08,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0,
+      "H-scaled": 0.94905,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0,
+      "H-scaled": 0.94615,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-scaled",
+     "true_R": 0.42790757072417374,
+     "sd": 0.1,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0034,
+      "H-scaled": 0.93155,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0014,
+      "H-scaled": 0.49615,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-scaled",
+     "true_R": 0.42790757072417374,
+     "sd": 0.1,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.00045,
+      "H-scaled": 0.94995,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0004,
+      "H-scaled": 0.87295,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-scaled",
+     "true_R": 0.42790757072417374,
+     "sd": 0.12,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0102,
+      "H-scaled": 0.8713,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0042,
+      "H-scaled": 0.26345,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-scaled",
+     "true_R": 0.42790757072417374,
+     "sd": 0.12,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0032,
+      "H-scaled": 0.943,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0021,
+      "H-scaled": 0.6461,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-scaled",
+     "true_R": 0.42790757072417374,
+     "sd": 0.16,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0195,
+      "H-scaled": 0.6653,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.00395,
+      "H-scaled": 0.06365,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-scaled",
+     "true_R": 0.42790757072417374,
+     "sd": 0.16,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.01575,
+      "H-scaled": 0.8652,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.00445,
+      "H-scaled": 0.19285,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-linear",
+     "true_R": 0.1,
+     "sd": 0.05,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0,
+      "H-scaled": 0.0,
+      "H-linear": 0.9512
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0,
+      "H-scaled": 0.0,
+      "H-linear": 0.9507
+     }
+    },
+    {
+     "truth": "H-linear",
+     "true_R": 0.1,
+     "sd": 0.05,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0,
+      "H-scaled": 0.0,
+      "H-linear": 0.9502
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0,
+      "H-scaled": 0.0,
+      "H-linear": 0.9502
+     }
+    },
+    {
+     "truth": "H-linear",
+     "true_R": 0.1,
+     "sd": 0.08,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.00045,
+      "H-scaled": 0.0,
+      "H-linear": 0.9486
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0003,
+      "H-scaled": 0.0,
+      "H-linear": 0.79
+     }
+    },
+    {
+     "truth": "H-linear",
+     "true_R": 0.1,
+     "sd": 0.08,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0,
+      "H-scaled": 0.0,
+      "H-linear": 0.9484
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0,
+      "H-scaled": 0.0,
+      "H-linear": 0.9452
+     }
+    },
+    {
+     "truth": "H-linear",
+     "true_R": 0.1,
+     "sd": 0.1,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0031,
+      "H-scaled": 0.0,
+      "H-linear": 0.9275
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0009,
+      "H-scaled": 0.0,
+      "H-linear": 0.48945
+     }
+    },
+    {
+     "truth": "H-linear",
+     "true_R": 0.1,
+     "sd": 0.1,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.00045,
+      "H-scaled": 0.0,
+      "H-linear": 0.9505
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0004,
+      "H-scaled": 0.0,
+      "H-linear": 0.8708
+     }
+    },
+    {
+     "truth": "H-linear",
+     "true_R": 0.1,
+     "sd": 0.12,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0091,
+      "H-scaled": 0.0,
+      "H-linear": 0.86685
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.00385,
+      "H-scaled": 0.0,
+      "H-linear": 0.26325
+     }
+    },
+    {
+     "truth": "H-linear",
+     "true_R": 0.1,
+     "sd": 0.12,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.00355,
+      "H-scaled": 0.0,
+      "H-linear": 0.9461
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.00215,
+      "H-scaled": 0.0,
+      "H-linear": 0.6343
+     }
+    },
+    {
+     "truth": "H-linear",
+     "true_R": 0.1,
+     "sd": 0.16,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.01925,
+      "H-scaled": 0.0,
+      "H-linear": 0.67325
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.00415,
+      "H-scaled": 0.0,
+      "H-linear": 0.0637
+     }
+    },
+    {
+     "truth": "H-linear",
+     "true_R": 0.1,
+     "sd": 0.16,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.01615,
+      "H-scaled": 0.0,
+      "H-linear": 0.8605
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.00465,
+      "H-scaled": 0.0,
+      "H-linear": 0.1862
+     }
+    },
+    {
+     "truth": "midway H-SP/H-scaled",
+     "true_R": 0.34581255145890366,
+     "sd": 0.05,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.02385,
+      "H-scaled": 0.02225,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0236,
+      "H-scaled": 0.022,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "midway H-SP/H-scaled",
+     "true_R": 0.34581255145890366,
+     "sd": 0.05,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.00065,
+      "H-scaled": 0.00085,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.00065,
+      "H-scaled": 0.00085,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "midway H-SP/H-scaled",
+     "true_R": 0.34581255145890366,
+     "sd": 0.08,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.254,
+      "H-scaled": 0.2556,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.1961,
+      "H-scaled": 0.19715,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "midway H-SP/H-scaled",
+     "true_R": 0.34581255145890366,
+     "sd": 0.08,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.09745,
+      "H-scaled": 0.10455,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0963,
+      "H-scaled": 0.10345,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "midway H-SP/H-scaled",
+     "true_R": 0.34581255145890366,
+     "sd": 0.1,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.32965,
+      "H-scaled": 0.31855,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.18065,
+      "H-scaled": 0.1745,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "midway H-SP/H-scaled",
+     "true_R": 0.34581255145890366,
+     "sd": 0.1,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.24975,
+      "H-scaled": 0.25815,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.21875,
+      "H-scaled": 0.22605,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "midway H-SP/H-scaled",
+     "true_R": 0.34581255145890366,
+     "sd": 0.12,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.3056,
+      "H-scaled": 0.30955,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.1095,
+      "H-scaled": 0.1125,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "midway H-SP/H-scaled",
+     "true_R": 0.34581255145890366,
+     "sd": 0.12,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.3459,
+      "H-scaled": 0.34495,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.2243,
+      "H-scaled": 0.2269,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "midway H-SP/H-scaled",
+     "true_R": 0.34581255145890366,
+     "sd": 0.16,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.20665,
+      "H-scaled": 0.22655,
+      "H-linear": 0.00035
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0339,
+      "H-scaled": 0.03395,
+      "H-linear": 5e-05
+     }
+    },
+    {
+     "truth": "midway H-SP/H-scaled",
+     "true_R": 0.34581255145890366,
+     "sd": 0.16,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.31995,
+      "H-scaled": 0.3314,
+      "H-linear": 5e-05
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0868,
+      "H-scaled": 0.08895,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "midway H-SP/H-linear",
+     "true_R": 0.18185876609681678,
+     "sd": 0.05,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.02605,
+      "H-scaled": 0.0,
+      "H-linear": 0.0253
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.02595,
+      "H-scaled": 0.0,
+      "H-linear": 0.02505
+     }
+    },
+    {
+     "truth": "midway H-SP/H-linear",
+     "true_R": 0.18185876609681678,
+     "sd": 0.05,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.00085,
+      "H-scaled": 0.0,
+      "H-linear": 0.00055
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.00085,
+      "H-scaled": 0.0,
+      "H-linear": 0.00055
+     }
+    },
+    {
+     "truth": "midway H-SP/H-linear",
+     "true_R": 0.18185876609681678,
+     "sd": 0.08,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.25525,
+      "H-scaled": 0.0,
+      "H-linear": 0.25515
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.1969,
+      "H-scaled": 0.0,
+      "H-linear": 0.19735
+     }
+    },
+    {
+     "truth": "midway H-SP/H-linear",
+     "true_R": 0.18185876609681678,
+     "sd": 0.08,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.1034,
+      "H-scaled": 0.0,
+      "H-linear": 0.105
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.102,
+      "H-scaled": 0.0,
+      "H-linear": 0.1038
+     }
+    },
+    {
+     "truth": "midway H-SP/H-linear",
+     "true_R": 0.18185876609681678,
+     "sd": 0.1,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.32165,
+      "H-scaled": 0.0,
+      "H-linear": 0.3256
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.17425,
+      "H-scaled": 0.0,
+      "H-linear": 0.1767
+     }
+    },
+    {
+     "truth": "midway H-SP/H-linear",
+     "true_R": 0.18185876609681678,
+     "sd": 0.1,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.25275,
+      "H-scaled": 0.0,
+      "H-linear": 0.25075
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.2211,
+      "H-scaled": 0.0,
+      "H-linear": 0.2207
+     }
+    },
+    {
+     "truth": "midway H-SP/H-linear",
+     "true_R": 0.18185876609681678,
+     "sd": 0.12,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.3064,
+      "H-scaled": 0.0,
+      "H-linear": 0.30285
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.1106,
+      "H-scaled": 0.0,
+      "H-linear": 0.1091
+     }
+    },
+    {
+     "truth": "midway H-SP/H-linear",
+     "true_R": 0.18185876609681678,
+     "sd": 0.12,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.3479,
+      "H-scaled": 0.0,
+      "H-linear": 0.34945
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.2281,
+      "H-scaled": 0.0,
+      "H-linear": 0.2311
+     }
+    },
+    {
+     "truth": "midway H-SP/H-linear",
+     "true_R": 0.18185876609681678,
+     "sd": 0.16,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.2043,
+      "H-scaled": 0.0002,
+      "H-linear": 0.22055
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.03435,
+      "H-scaled": 0.0,
+      "H-linear": 0.03575
+     }
+    },
+    {
+     "truth": "midway H-SP/H-linear",
+     "true_R": 0.18185876609681678,
+     "sd": 0.16,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.3237,
+      "H-scaled": 0.0,
+      "H-linear": 0.3303
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.08515,
+      "H-scaled": 0.0,
+      "H-linear": 0.08795
+     }
+    }
+   ]
+  },
+  "secondary_len1to5": {
+   "predictions": {
+    "source posterior (H-SP)": 0.23041972009228456,
+    "H-scaled": 0.3911465247459618,
+    "H-linear": 0.1
+   },
+   "rows": [
+    {
+     "truth": "H-SP",
+     "true_R": 0.23041972009228456,
+     "sd": 0.08,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.9261,
+      "H-scaled": 0.0004,
+      "H-linear": 0.00455
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.4905,
+      "H-scaled": 0.00025,
+      "H-linear": 0.0026
+     }
+    },
+    {
+     "truth": "H-SP",
+     "true_R": 0.23041972009228456,
+     "sd": 0.08,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.948,
+      "H-scaled": 0.0,
+      "H-linear": 0.00035
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.87005,
+      "H-scaled": 0.0,
+      "H-linear": 0.00035
+     }
+    },
+    {
+     "truth": "H-SP",
+     "true_R": 0.23041972009228456,
+     "sd": 0.1,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.82225,
+      "H-scaled": 0.00485,
+      "H-linear": 0.0108
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.21575,
+      "H-scaled": 0.00265,
+      "H-linear": 0.0041
+     }
+    },
+    {
+     "truth": "H-SP",
+     "true_R": 0.23041972009228456,
+     "sd": 0.1,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.9383,
+      "H-scaled": 0.00055,
+      "H-linear": 0.0056
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.56495,
+      "H-scaled": 0.0004,
+      "H-linear": 0.00285
+     }
+    },
+    {
+     "truth": "H-SP",
+     "true_R": 0.23041972009228456,
+     "sd": 0.12,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.63685,
+      "H-scaled": 0.0112,
+      "H-linear": 0.0178
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.08835,
+      "H-scaled": 0.0042,
+      "H-linear": 0.0048
+     }
+    },
+    {
+     "truth": "H-SP",
+     "true_R": 0.23041972009228456,
+     "sd": 0.12,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.8825,
+      "H-scaled": 0.0035,
+      "H-linear": 0.0149
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.25805,
+      "H-scaled": 0.00195,
+      "H-linear": 0.0056
+     }
+    },
+    {
+     "truth": "H-SP",
+     "true_R": 0.23041972009228456,
+     "sd": 0.155,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.31425,
+      "H-scaled": 0.019,
+      "H-linear": 0.0237
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.02015,
+      "H-scaled": 0.00375,
+      "H-linear": 0.00285
+     }
+    },
+    {
+     "truth": "H-SP",
+     "true_R": 0.23041972009228456,
+     "sd": 0.155,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.6499,
+      "H-scaled": 0.0159,
+      "H-linear": 0.02185
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.04845,
+      "H-scaled": 0.00485,
+      "H-linear": 0.00245
+     }
+    },
+    {
+     "truth": "H-scaled",
+     "true_R": 0.3911465247459618,
+     "sd": 0.08,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0005,
+      "H-scaled": 0.9481,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0,
+      "H-scaled": 0.76215,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-scaled",
+     "true_R": 0.3911465247459618,
+     "sd": 0.08,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0,
+      "H-scaled": 0.94815,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0,
+      "H-scaled": 0.9446,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-scaled",
+     "true_R": 0.3911465247459618,
+     "sd": 0.1,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0046,
+      "H-scaled": 0.9232,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0004,
+      "H-scaled": 0.4628,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-scaled",
+     "true_R": 0.3911465247459618,
+     "sd": 0.1,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0006,
+      "H-scaled": 0.9494,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 5e-05,
+      "H-scaled": 0.8593,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-scaled",
+     "true_R": 0.3911465247459618,
+     "sd": 0.12,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.01105,
+      "H-scaled": 0.8627,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.00075,
+      "H-scaled": 0.2421,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-scaled",
+     "true_R": 0.3911465247459618,
+     "sd": 0.12,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0033,
+      "H-scaled": 0.9443,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0002,
+      "H-scaled": 0.60975,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-scaled",
+     "true_R": 0.3911465247459618,
+     "sd": 0.155,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.019,
+      "H-scaled": 0.68065,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0009,
+      "H-scaled": 0.0713,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-scaled",
+     "true_R": 0.3911465247459618,
+     "sd": 0.155,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.01725,
+      "H-scaled": 0.869,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.00065,
+      "H-scaled": 0.197,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "H-linear",
+     "true_R": 0.1,
+     "sd": 0.08,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.00385,
+      "H-scaled": 0.0,
+      "H-linear": 0.9272
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0024,
+      "H-scaled": 0.0,
+      "H-linear": 0.49165
+     }
+    },
+    {
+     "truth": "H-linear",
+     "true_R": 0.1,
+     "sd": 0.08,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0003,
+      "H-scaled": 0.0,
+      "H-linear": 0.9499
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.00015,
+      "H-scaled": 0.0,
+      "H-linear": 0.87335
+     }
+    },
+    {
+     "truth": "H-linear",
+     "true_R": 0.1,
+     "sd": 0.1,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0118,
+      "H-scaled": 0.0,
+      "H-linear": 0.846
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.00495,
+      "H-scaled": 0.0,
+      "H-linear": 0.21595
+     }
+    },
+    {
+     "truth": "H-linear",
+     "true_R": 0.1,
+     "sd": 0.1,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.00595,
+      "H-scaled": 0.0,
+      "H-linear": 0.94105
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.00335,
+      "H-scaled": 0.0,
+      "H-linear": 0.55925
+     }
+    },
+    {
+     "truth": "H-linear",
+     "true_R": 0.1,
+     "sd": 0.12,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.01665,
+      "H-scaled": 0.0,
+      "H-linear": 0.71885
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.004,
+      "H-scaled": 0.0,
+      "H-linear": 0.08665
+     }
+    },
+    {
+     "truth": "H-linear",
+     "true_R": 0.1,
+     "sd": 0.12,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0139,
+      "H-scaled": 0.0,
+      "H-linear": 0.8902
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0052,
+      "H-scaled": 0.0,
+      "H-linear": 0.25545
+     }
+    },
+    {
+     "truth": "H-linear",
+     "true_R": 0.1,
+     "sd": 0.155,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.0229,
+      "H-scaled": 0.0,
+      "H-linear": 0.50145
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.00195,
+      "H-scaled": 0.0,
+      "H-linear": 0.0192
+     }
+    },
+    {
+     "truth": "H-linear",
+     "true_R": 0.1,
+     "sd": 0.155,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.02235,
+      "H-scaled": 0.0,
+      "H-linear": 0.7348
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0037,
+      "H-scaled": 0.0,
+      "H-linear": 0.0498
+     }
+    },
+    {
+     "truth": "midway H-SP/H-scaled",
+     "true_R": 0.3107831224191232,
+     "sd": 0.08,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.2669,
+      "H-scaled": 0.26215,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0896,
+      "H-scaled": 0.1952,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "midway H-SP/H-scaled",
+     "true_R": 0.3107831224191232,
+     "sd": 0.08,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.11345,
+      "H-scaled": 0.1157,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.08805,
+      "H-scaled": 0.1145,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "midway H-SP/H-scaled",
+     "true_R": 0.3107831224191232,
+     "sd": 0.1,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.32045,
+      "H-scaled": 0.32795,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.06,
+      "H-scaled": 0.16815,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "midway H-SP/H-scaled",
+     "true_R": 0.3107831224191232,
+     "sd": 0.1,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.2668,
+      "H-scaled": 0.2673,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.11165,
+      "H-scaled": 0.231,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "midway H-SP/H-scaled",
+     "true_R": 0.3107831224191232,
+     "sd": 0.12,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.28935,
+      "H-scaled": 0.3071,
+      "H-linear": 5e-05
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0293,
+      "H-scaled": 0.1058,
+      "H-linear": 5e-05
+     }
+    },
+    {
+     "truth": "midway H-SP/H-scaled",
+     "true_R": 0.3107831224191232,
+     "sd": 0.12,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.34675,
+      "H-scaled": 0.35495,
+      "H-linear": 0.0
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.06935,
+      "H-scaled": 0.21865,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "midway H-SP/H-scaled",
+     "true_R": 0.3107831224191232,
+     "sd": 0.155,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.1809,
+      "H-scaled": 0.23245,
+      "H-linear": 0.00055
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0092,
+      "H-scaled": 0.036,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "midway H-SP/H-scaled",
+     "true_R": 0.3107831224191232,
+     "sd": 0.155,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.32075,
+      "H-scaled": 0.3373,
+      "H-linear": 5e-05
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0174,
+      "H-scaled": 0.09435,
+      "H-linear": 0.0
+     }
+    },
+    {
+     "truth": "midway H-SP/H-linear",
+     "true_R": 0.1652098600461423,
+     "sd": 0.08,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.31435,
+      "H-scaled": 0.0,
+      "H-linear": 0.3222
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.1681,
+      "H-scaled": 0.0,
+      "H-linear": 0.17345
+     }
+    },
+    {
+     "truth": "midway H-SP/H-linear",
+     "true_R": 0.1652098600461423,
+     "sd": 0.08,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.2565,
+      "H-scaled": 0.0,
+      "H-linear": 0.2553
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.22385,
+      "H-scaled": 0.0,
+      "H-linear": 0.22415
+     }
+    },
+    {
+     "truth": "midway H-SP/H-linear",
+     "true_R": 0.1652098600461423,
+     "sd": 0.1,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.29245,
+      "H-scaled": 0.0,
+      "H-linear": 0.29235
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.09365,
+      "H-scaled": 0.0,
+      "H-linear": 0.0905
+     }
+    },
+    {
+     "truth": "midway H-SP/H-linear",
+     "true_R": 0.1652098600461423,
+     "sd": 0.1,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.354,
+      "H-scaled": 0.0,
+      "H-linear": 0.35635
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.2093,
+      "H-scaled": 0.0,
+      "H-linear": 0.20725
+     }
+    },
+    {
+     "truth": "midway H-SP/H-linear",
+     "true_R": 0.1652098600461423,
+     "sd": 0.12,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.2425,
+      "H-scaled": 0.0001,
+      "H-linear": 0.23825
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0443,
+      "H-scaled": 5e-05,
+      "H-linear": 0.04555
+     }
+    },
+    {
+     "truth": "midway H-SP/H-linear",
+     "true_R": 0.1652098600461423,
+     "sd": 0.12,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.3467,
+      "H-scaled": 0.0,
+      "H-linear": 0.34115
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.1124,
+      "H-scaled": 0.0,
+      "H-linear": 0.11325
+     }
+    },
+    {
+     "truth": "midway H-SP/H-linear",
+     "true_R": 0.1652098600461423,
+     "sd": 0.155,
+     "n_seeds": 8,
+     "containment_only": {
+      "source posterior (H-SP)": 0.1508,
+      "H-scaled": 0.0008,
+      "H-linear": 0.1742
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0133,
+      "H-scaled": 0.00015,
+      "H-linear": 0.01245
+     }
+    },
+    {
+     "truth": "midway H-SP/H-linear",
+     "true_R": 0.1652098600461423,
+     "sd": 0.155,
+     "n_seeds": 12,
+     "containment_only": {
+      "source posterior (H-SP)": 0.25295,
+      "H-scaled": 0.0001,
+      "H-linear": 0.25725
+     },
+     "with_precision": {
+      "source posterior (H-SP)": 0.0256,
+      "H-scaled": 5e-05,
+      "H-linear": 0.02795
+     }
+    }
+   ]
+  }
+ }
+}

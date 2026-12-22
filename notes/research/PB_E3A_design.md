@@ -1,7 +1,8 @@
 # PB-E3A: does the low-dose effect follow the source posterior when only information differs? (design, not frozen)
 
-Status: design and code, written 2026-12-22 on branch `research/PB-E3A` (from `research/PB-E3` at e1a0014). Not reviewed,
-not tagged, not submitted, no ledger reservation. No model output of this study exists. The predictions are those of the
+Status: design and code, written 2026-12-22 on branch `research/PB-E3A` (from `research/PB-E3` at e1a0014). Reviewed
+2026-12-22 ([review](review_PB_E3A_2026-12-22.md)); all findings fixed ([response](review_PB_E3A_2026-12-22_response.md)).
+Not tagged, not submitted, no ledger reservation. No model output of this study exists. The predictions are those of the
 pushed PB-E3.0 record ([PB_E3_prediction_record.md](PB_E3_prediction_record.md), section 2, "Exploration matched", and
 its review response); they are read from `PB_E3_analysis/predictions.json` (SHA-256 `a3d92a87…`) and are not recomputed
 or changed here.
@@ -66,6 +67,10 @@ section 4:
 | H-scaled | a mixture copies a fixed fraction of the privileged pattern, so $R$ stays at the strong player's value | 0.428 | 0.391 |
 | H-linear | $R$ equals the privileged share | 0.10 | 0.10 |
 
+H-scaled is pinned to the exact strong-player value 0.428. Read literally, "a fixed fraction is copied" would fix the
+fraction at TLD's measured 0.442 instead; the difference (0.014) is small against the gaps between the predictions, and
+the seed-paired difference from TLD (secondary 2) tests the empirical version, because it uses TLD's measured $R$.
+
 By history length (descriptive), H-SP gives 0.380, 0.265, 0.221, 0.190 and 0.214 at lengths 0 to 4.
 
 ## 4. Measurements
@@ -95,9 +100,16 @@ reading, in TLD's form extended to three predictions:
 - "H-scaled supported" if it contains 0.428 and excludes 0.264 (it then excludes 0.10 as well);
 - "H-linear supported" if it contains 0.10 and excludes 0.264;
 - "neither prediction" if it excludes all three (the report says whether below, between or above them);
-- "not determined" if it contains 0.264 and one of the rivals.
+- "not determined" if it contains 0.264 and at least one rival.
 
-**Secondary 1 ($R$ on histories of 1 to 5 actions).** The same rule with 0.230, 0.391 and 0.10. This is where the
+**Precision condition.** A "supported" reading also requires that the interval's half-width be less than half the
+distance from the supported prediction to the nearest rival. For the primary this is 0.082 for every account (each
+prediction is 0.164 from its nearest rival). Otherwise the reading is "not determined (imprecise)". Without this
+condition, a true value between two predictions can be read as support for one of them when the interval is wide
+(simulated rates under "Power" below).
+
+**Secondary 1 ($R$ on histories of 1 to 5 actions).** The same rule, precision condition included, with 0.230, 0.391
+and 0.10 (half-gap 0.065 for H-SP and H-linear, 0.080 for H-scaled). This is where the
 accounts differ through inference across steps; at length 0 there is no history to infer from.
 
 **Secondary 2 (seed-paired difference from TLD's own 10% arm).** For each seed,
@@ -106,10 +118,15 @@ $$
 D_s = R^{\text{TLD M10}}_s - R^{\text{M10m}}_s ,
 $$
 
-where TLD's $R$ is computed as TLD computed it (against B2's `S` and `P` of the same seed and world). H-SP predicts
-$0.428 - 0.264 = 0.164$; H-scaled and H-linear both predict 0, since they give the same $R$ for both pairs of players.
-Reading: "difference as the source posterior predicts" if the interval contains 0.164 and excludes 0; "no difference"
-if it contains 0 and excludes 0.164; "neither prediction" if it excludes both; "not determined" if it contains both.
+where TLD's $R$ is computed as TLD computed it (against B2's `S` and `P` of the same seed and world). $D$ separates
+H-SP, which predicts $0.428 - 0.264 = 0.164$, from H-scaled, which predicts 0. It is not a test of H-linear: TLD's own
+$R$ is already observed (0.442, interval 0.392 to 0.493), so H-linear implies $D \approx 0.442 - 0.10 = 0.34$, and $D$
+is reported only for H-SP against H-scaled. Because TLD's realized $R$ is 0.442 rather than the exact 0.428, a learner
+as faithful as TLD's would give a realized $D$ near $0.442 - 0.264 = 0.178$ rather than 0.164; the rule still reads it
+correctly in about 93% of simulations at 12 seeds (review, M1). Reading: "difference as the source posterior predicts"
+if the interval contains 0.164 and excludes 0; "no difference (as H-scaled predicts)" if it contains 0 and excludes
+0.164; "neither prediction" if it excludes both; "not determined" if it contains both. The precision condition is not
+applied to $D$.
 At least 8 paired seeds. The pairing removes the shared tasks, layouts and privileged slots, but not the denominators'
 noise, which differs between the two pairs. The same difference on lengths 1 to 5 (exact 0.161) is descriptive.
 
@@ -117,6 +134,20 @@ noise, which differs between the two pairs. The same difference on lengths 1 to 
 small denominator in one seed), $R$ by history length 0 to 4, length 5 in nats (the privileged denominator is about zero
 there), per-run signs, mean excess per arm, validation losses, training data's share of random steps, the
 competent-seed sensitivity (section 6) and the anchor (section 7).
+
+**Claim: how the primary and the paired difference combine.** The primary test carries the claim; the paired
+difference can only add to an H-SP support, never create or change one. The rule, fixed before data
+(`pb_e3a_analysis.combined_claim`):
+
+| Primary reading | Paired difference reading | Claim |
+|---|---|---|
+| H-SP supported | difference as the source posterior predicts | H-SP supported: the value matches and moved with the pair of players |
+| H-SP supported | not determined, neither, not computed or no reading | H-SP supported (the value matches); the move with the pair is not established |
+| H-SP supported | no difference | H-SP supported (the value matches), reported with a stated disagreement; the move with the pair is not established |
+| H-scaled supported | any other reading | H-scaled supported |
+| H-scaled supported | difference as the source posterior predicts | H-scaled supported, reported with a stated disagreement |
+| H-linear supported | any | H-linear supported; the paired difference is not read for H-linear |
+| not determined, neither, not computed, no reading | any | no account supported; the primary's reading is the claim |
 
 **What a reading would mean.**
 
@@ -133,11 +164,33 @@ competent-seed sensitivity (section 6) and the anchor (section 7).
   way. Each is reported as is, with no new account fitted to it.
 - *Not determined:* the claim stays at TLD's.
 - If the primary and secondary 1 disagree, the primary carries the reading and the disagreement is reported.
+- A competent-seed recomputation (section 6) is descriptive (sensitivity), not a test; when the gate does not pass it
+  prints numbers only, never a reading label.
 
-**Power (approximate, assumptions stated).** TLD's 10% arm had a 95% half-width of 0.050 at 12 seeds (seed SD about
-0.08). Simulating normal seed means at the H-SP value, the probability of the reading "H-SP supported" is 0.95 at SD 0.08
-(8 or 12 seeds), 0.94 (12 seeds) and 0.79 (8 seeds) at SD 0.12, and 0.78 and 0.44 at SD 0.16. The matched pure arms are
-new, so their denominator noise is unknown; a larger SD mainly costs determination, not correctness.
+**Power and false support (simulated, assumptions stated).** `scripts/research/pb_e3a_power.py` draws normal seed
+means at a stated true $R$ and seed SD, forms TLD's 95% $t$ interval with the estimated SD, and applies `reading3`
+itself, 20,000 replicates per cell (output `notes/research/PB_E3A_power.json`). TLD's 10% arm had a seed SD of about
+0.08 (half-width 0.050 at 12 seeds); the review projects 0.05 to 0.09 for the matched arms at $R \approx 0.26$. Rates
+below are "containment rule alone → with the precision condition".
+
+Primary, probability of "H-SP supported" when H-SP is true: at SD 0.05, 0.95 → 0.95 (8 and 12 seeds); at SD 0.08,
+0.95 → 0.95 (12 seeds) and 0.94 → 0.79 (8 seeds); at SD 0.10, 0.95 → 0.87 and 0.91 → 0.50; at SD 0.12, 0.94 → 0.64
+and 0.79 → 0.26; at SD 0.16, 0.78 → 0.19 and 0.43 → 0.06. H-scaled or H-linear true gives the same pattern. Support for
+a wrong account when one of the three is true stays below 0.02 (below 0.01 with the condition).
+
+Primary, false support when the true $R$ lies midway between H-SP and a rival (0.346 or 0.182), as the probability of
+each of the two "supported" readings: at SD 0.08, 0.10 → 0.10 (12 seeds) and 0.25 → 0.20 (8 seeds); at SD 0.10,
+0.25 → 0.22 and 0.33 → 0.18; at SD 0.12, 0.35 → 0.23 and 0.31 → 0.11; at SD 0.16, 0.32 → 0.09 and 0.21 → 0.03.
+So the condition lowers false support most where the noise is largest, but at SD 0.10 to 0.12 with 12 seeds a midway
+truth still reads as one of its two neighbours in about 22% of runs each. A "supported" reading is therefore evidence
+that the value is nearer that prediction than the rivals, not proof that it equals it; the report gives the interval.
+
+Secondary 1 (lengths 1 to 5; TLD's seed SD there was 0.155, the projected matched SD 0.08 to 0.12), probability of
+"H-SP supported" when H-SP is true: at SD 0.08, 0.95 → 0.87 (12 seeds) and 0.93 → 0.49 (8 seeds); at SD 0.10,
+0.94 → 0.57 and 0.82 → 0.22; at SD 0.12, 0.88 → 0.26 and 0.64 → 0.09; at SD 0.155, 0.65 → 0.05 and 0.31 → 0.02. False
+support for a midway truth at 12 seeds: SD 0.08, 0.11 → 0.09 (toward H-SP) and 0.12 → 0.12 (toward H-scaled); SD 0.12,
+0.35 → 0.07 and 0.36 → 0.22. A "not determined" secondary 1 is therefore the expected outcome of low precision, not
+evidence against H-SP.
 
 ## 6. Competence
 
@@ -151,9 +204,23 @@ applies to all three arms (`B2_analysis.competence_metrics` and `competence`, im
 - a run has *learned the dynamics* if its mean predicted success on sighting probes (uncertain `int` probes whose exact
   neutral-line probability is at least 0.7) is at least half the exact value, under the neutral task line;
 - **gate:** if fewer than half of the valid runs of any of `S5`, `P5` or `M10m` learned the dynamics, no test carries a
-  reading. Estimates are still printed. This is computed before any excess, as B2's screening gate was;
+  reading ("competence failed"). If any arm has fewer than half of its 24 runs valid, the gate reads "incomplete" and no
+  test carries a reading either. Estimates are still printed. The gate uses no excess or contrast, and its result is
+  fixed before any reading is formed (the excesses are computed in the same pass but enter no gate decision);
 - learning the dynamics removes no run from the primary test. The primary is recomputed on seeds whose six runs all
-  learned the dynamics and reported beside it (descriptive, B2's sensitivity).
+  learned the dynamics and reported beside it (descriptive (sensitivity), not a test). When the gate does not pass, this
+  recomputation prints numbers only and no reading label.
+
+B2's rule is taken from `B2_analysis.py` of B2's frozen checkout, and the analysis refuses any file whose SHA-256 is not
+that of B2's tag (`32bb4d4c…`); TLD's `theory_lowdose_analysis.py`, which supplies the excess, is pinned the same way
+(`6b96b469…`). Both hashes are written to `metrics.json`.
+
+**Run provenance.** The analysis refuses to run unless every finished run of this study (72 main runs and the anchor)
+carries, in `e3a_provenance.json`, the freeze tag's PB-E3A commit (given as `--expect-commit`) with a clean tree; in
+`config.json` and `run_meta.json`, B2's commit `611b4ea` with a clean tree, its own arm, world and seed, and B2's probe
+hash; and the same data hash in `train_meta.json` and `run_meta.json`. An unfinished run folder started under another
+PB-E3A commit is refused as well. The comparators (TLD `M10`, B2 `S` and `P`) must all be present, 12 seeds in each
+world, from B2's commit with a clean tree. The commits found are written to `metrics.json`.
 
 This study adds one data check, which removes a run: its training data must have a share of random steps of
 0.50 ± 0.01 (recorded by B2's trainer as `informed_share`). Nothing in B2's rule is loosened, and the comparators of the
@@ -162,40 +229,61 @@ paired difference (TLD and B2 runs) are read as TLD read them.
 ## 7. Reproduction anchor
 
 Job 1 first retrains TLD's `M10` run of seed 3 in LR1 through this study's launcher, which wraps B's data function.
-Before any GPU run, every job runs a CPU preflight (`scripts/research/pb_e3a_preflight.py`, about a minute). It checks
+Job 1 runs on an H100 only (`--constraint=gpu-h100` on its `sbatch` command line), the GPU type of TLD's run and of
+all comparators. Before any GPU run, every job runs a CPU preflight (`scripts/research/pb_e3a_preflight.py`, about 5
+CPU-minutes: it builds about 14 datasets of 20,000 episodes). It checks
 that B's arm table is unchanged, that the training data of TLD's `M10` and B2's `S` (seed 3, LR1) have the hashes those
 runs stored, that the share of random steps is 0.50 in `S5`, `P5` and `M10m` and 0.20 in `S` and `P`, and that `M10m`
 consists of whole episodes in TLD's slots. A preflight failure stops the job (code error). On the laptop all checks
-pass. The anchor's validation loss, excess, configuration and score file are compared with TLD's stored run. As in TLD,
-this is reported and not a gate. Byte identity is expected on the same GPU type: TLD's run used an H100, and an anchor
-placed on an H200 may differ in the last bits without indicating an error.
+pass. The anchor's data hash, configuration, score file, validation loss and excess (overall and on lengths 1 to 5,
+computed exactly as for the main runs) are compared with TLD's stored run. On an H100 the expected result is byte
+identity of the score file with equal data hash and configuration ("reproduced"). **A failed reproduction is reported
+and is not a gate on the hypothesis, but it is flagged in the results** (`ANCHOR NOT REPRODUCED` at the top of the
+report and in `metrics.json`), and it is logged as a deviation. If the anchor nevertheless ran on another GPU, that is a
+deviation; the result is then flagged as well, and the differences are reported against a tolerance of $10^{-3}$ in
+validation loss and 0.02 nats in excess.
 
 ## 8. Stop rule, retries, reading
 
 - The run list (`PB_E3A_runlist.tsv`, generated by `scripts/research/pb_e3a_runlist.py`) is executed in the order seed,
   world, arm, in three jobs of four seeds each (3–6, 7–10, 11–14), so that a stop costs whole seeds and never one arm of
   a seed. Runs with `DONE` are skipped; resubmitting a job resumes it; `runs/ALL_DONE` marks all 72.
-- Inside a job, a crashed run is retried once (B2's trainer resumes it), then skipped; three failed runs stop the job.
+- Inside a job, a crashed run is retried once, then skipped; three failed runs stop the job. B2's trainer resumes only
+  the scoring from a saved final adapter: a crash during training restarts that run's training from scratch (about 3
+  minutes, inside the time limit's slack).
   A job may be resubmitted once for an infrastructure failure (time limit, node), under the same tag, before any reading.
   Never after a competence failure.
 - **No reading before the end.** The analysis refuses to compute anything unless all 72 main runs have `DONE`, or
-  `--final` is given once the study lead decides that no more training will follow. Once anything has been computed, no
-  training job is submitted or resubmitted, and there is no extension after reading.
-- The gate (section 6) is computed before any excess.
+  `--final` is given once the study lead decides that no more training will follow. With fewer than 72 runs, `--final`
+  is refused until a line naming `--final` (time, reason, runs missing) is in `PB_E3A_deviations.md`. Once anything has
+  been computed, no training job is submitted or resubmitted, and there is no extension after reading. This is
+  enforced: before copy-off, `date > $R/ANALYSED` is written on the cluster, and the sbatch and the submit script refuse
+  to start while `$R/ANALYSED` exists; the analysis appends its own record (time, `--final`, commits) to `ANALYSED` in
+  the study root it reads.
+- The gate (section 6) uses no excess or contrast; its result is fixed before any reading.
+- A job holds a lock (`$R/locks/job<N>.lock`, `flock`), and the submit script refuses if a job of the same name is
+  queued or running, so two instances of a job never write the same run folders.
 
 ## 9. Execution, cost, storage
 
 **Order:** independent review → fixes → freeze tag → execution checkouts (`research/PB_E3A/exec/<tag>/` and a clean
-checkout of `research-B2-design-frozen-2026-12-11` at `research/PB_E3A/b2code/`) → ledger reservation by the sprint lead
-→ `bash pace/research/PB_E3A_submit.sh <tag> --submit` (three jobs, names `PB-E3A-runs-1` to `-3`) → copy-off
-(`copyoff.sh PB_E3A`, VERIFY N of N) → analysis (CPU, under a minute; run as a CPU job after the GPU jobs end, or on
-the copied-off data).
+checkout of `research-B2-design-frozen-2026-12-11` at `research/PB_E3A/b2code/`) → `bash pace/research/PB_E3A_submit.sh <tag> --submit` (creates the log and lock folders and submits the three jobs
+held, names `PB-E3A-runs-1` to `-3`, printing their IDs) → ledger reservation by the sprint lead with those IDs →
+`bash pace/research/PB_E3A_submit.sh <tag> --release ID1 ID2 ID3` → after the jobs end, `date > $R/ANALYSED` on the
+cluster → copy-off (`copyoff.sh PB_E3A`, VERIFY N of N) → analysis on the laptop on the copied-off data (CPU, under a
+minute; no cluster job, so the study never has more than 3 submitted jobs).
 
 **GPU time.** TLD measured 2.5 GPU-h for 48 runs on one H100 (152 minutes, about 3.2 minutes per run, scoring
-included). For 73 runs that gives 3.8 GPU-h; ×1.3 gives **about 5.0 GPU-h** to reserve. Per job: 24 runs (job 1: 25)
-are about 76–79 minutes at the measured rate, 99–105 minutes ×1.3, plus about 2 minutes of preflight. Time limit
-**2:00:00 per job**, so each job fits the backfill window. The hard upper bound, if all three jobs ran to their limit, is
-6.0 GPU-h. The three jobs touch disjoint folders and may run at the same time (3 GPUs). H100 or H200 only, as B2.
+included). For 73 runs that gives 3.8 GPU-h; ×1.3 gives 4.9 GPU-h, and the three preflights hold a GPU for about 5
+minutes each (0.25 GPU-h): **about 5.2 GPU-h** to reserve. Per job: 24 runs (job 1: 25) are about 76–79 minutes at the
+measured rate, 99–103 minutes ×1.3, plus about 5 minutes of preflight and about 3 minutes for one retry. Time limit
+**2:15:00 for job 1** (preflight, 25 runs at ×1.3 and one retry, about 111 minutes, leave about 24 minutes of slack;
+set on its `sbatch` command line) and **2:00:00 for jobs 2 and 3** (about 107 minutes with one retry). No seed needs to
+move between jobs. The hard upper bound, if all three jobs ran to their limit, is 6.25 GPU-h. The three jobs touch
+disjoint folders and may run at the same time (3 GPUs). Job 1 on an H100 only (section 7); jobs 2 and 3 on an H100 or
+H200, as B2. The GPU of every run is written to `metrics.json` and the count of runs by GPU type to the report. The
+arms of a seed share one job and so one GPU type, so $R$ is not affected; secondary 2 compares with comparators that
+all ran on an H100.
 
 **Storage.** TLD's 49 runs occupy 311 MB, about 6.3 MB per run (scores, logs; adapters are deleted at `DONE`). 73 runs:
 **about 0.5 GB**. Add a transient float32 adapter per running run (deleted at `DONE`) and two code checkouts (about
@@ -212,6 +300,10 @@ predictions, the rules and the seed minimum are not changed. Any further analysi
 ## 11. Limits known in advance
 
 - The predictions assume B2's random-tester probe histories. On-policy histories are not computed.
+- The recorded H-SP value is a ratio of mean exact excesses per world; the estimate is a mean over seeds of per-seed
+  ratios. Under denominator noise the latter has a small upward bias, about $R \cdot \mathrm{CV}^2$, where CV is the
+  coefficient of variation of the denominator: about +0.01 at the CV of TLD's privileged arm (0.17 to 0.20). The ratio
+  of means per world is reported beside it. The rule is not changed.
 - An interval that contains 0.264 is compatible with any account predicting a value inside it. The paired difference
   helps here, because two accounts that give one number for both pairs of players predict 0.
 - The confounding of world models by privileged loggers is known (arXiv 2106.14421, 2021; arXiv 2402.05829,
@@ -221,6 +313,7 @@ predictions, the rules and the seed minimum are not changed. Any further analysi
 ## 12. Files
 
 `scripts/research/pb_e3a_arms.py` (arms, mixture builder, run order), `pb_e3a_run.py` (launcher),
-`pb_e3a_preflight.py` (CPU checks), `pb_e3a_runlist.py` → `notes/research/PB_E3A_runlist.tsv`, `pb_e3a_analysis.py`
+`pb_e3a_preflight.py` (CPU checks), `pb_e3a_power.py` (power and false-support simulation →
+`notes/research/PB_E3A_power.json`), `pb_e3a_runlist.py` → `notes/research/PB_E3A_runlist.tsv`, `pb_e3a_analysis.py`
 (rules, report, SHA256SUMS), `pace/research/PB_E3A_runs.sbatch`, `pace/research/PB_E3A_submit.sh`,
 `tests/research/test_pb_e3a.py`. TLD's and B2's code is imported and never edited.

@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -29,14 +30,18 @@ import pb_e3a_arms as EA  # noqa: E402
 
 
 def _git(*args: str) -> str:
+    """git in the PB-E3A checkout; any failure stops the launcher (no silent empty commit)."""
     try:
         return subprocess.run(["git", "-C", str(HERE), *args], capture_output=True, text=True, check=True).stdout.strip()
-    except Exception:  # noqa: BLE001
-        return ""
+    except Exception as e:  # noqa: BLE001
+        sys.exit(f"git {' '.join(args)} failed in the PB-E3A checkout ({e}): refusing to run without provenance")
 
 
 def provenance() -> dict:
-    return {"pb_e3a_commit": _git("rev-parse", "HEAD"), "pb_e3a_tags": _git("tag", "--points-at", "HEAD").split(),
+    commit = _git("rev-parse", "HEAD")
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        sys.exit(f"PB-E3A commit {commit!r} is not a full commit hash: refusing to run without provenance")
+    return {"pb_e3a_commit": commit, "pb_e3a_tags": _git("tag", "--points-at", "HEAD").split(),
             "pb_e3a_dirty": _git("status", "--porcelain") != "", "slurm_job": os.environ.get("SLURM_JOB_ID")}
 
 
