@@ -5,7 +5,7 @@ model's own template with the LS pins, the pinned generation ending and the ids 
 (`score.gtok_check`) for all 14 candidate letters over the sample cells of the first six dev families, both
 mappings. For each letter: the natural form (one token, the same id in every prompt, decoding to the letter) and the
 alternative form (the other of the bare and leading-space pieces, if a single distinct token). It also reports where
-the system text lands (Mistral: after the last [INST]), whether the rendered prompt equals the design-time pinned
+the system text lands (Mistral: in the last user turn), whether the rendered prompt equals the design-time pinned
 string (Qwen, Gemma), whether the revision is the required full revision, and the mean prompt length in tokens over
 every cell of three dev families.
 
@@ -13,7 +13,7 @@ Cluster commands (CPU, the shared Hugging Face cache, offline; `pace/ADR_tokchec
   python -m wf.research.adr.tokcheck --model mistralai/Mistral-7B-Instruct-v0.3 --revision c170c708c41dac9275d15a8fff4eca08d52bab71 --kind mistral --out tokcheck_mistral.json
   python -m wf.research.adr.tokcheck --model Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --kind qwen3 --out tokcheck_qwen3-8b.json
 Check in the outputs: G-TOK passes for all 14 letters, the alternative forms are as expected, the Mistral system
-text lands after the last [INST], and the mean prompt length.
+text lands in the last user turn, and the mean prompt length.
 """
 from __future__ import annotations
 
@@ -38,8 +38,13 @@ SAMPLE_CELLS = [dict(stage='O', arm='goal', line='own', r=5, mode='p8'), dict(st
 
 
 def system_placement(prefix, system):
+    """Where the system text lands. Design: for Mistral (no system turn) it is in the last user turn, i.e. after the
+    last [INST] and before the [/INST] that closes that turn (`in_last_user_turn`, machine-checked by `verify`)."""
     i = prefix.find(system); last_inst = prefix.rfind('[INST]')  # noqa: E702
-    return dict(found=i >= 0, offset=i, after_last_INST=(last_inst >= 0 and i > last_inst) if i >= 0 else None)
+    close = prefix.find('[/INST]', last_inst) if last_inst >= 0 else -1
+    in_last = (i >= 0 and last_inst >= 0 and i > last_inst and close >= 0 and i + len(system) <= close)
+    return dict(found=i >= 0, offset=i, after_last_INST=(last_inst >= 0 and i > last_inst) if i >= 0 else None,
+                in_last_user_turn=bool(in_last))
 
 
 def check(tok, spec, kind, fams, letters=A.CODE_CANDIDATES, name=''):
@@ -72,8 +77,9 @@ FILES = {'mistral-7b-v0.3': 'tokcheck_mistral.json', 'qwen3-8b': 'tokcheck_qwen3
 def verify(dirpath, model):
     """'' if `model` needs no pre-freeze token check or its check file in `dirpath` passes; otherwise the reason.
     Pass: the file is this model's, at the required full revision (revision_ok), G-TOK passes with a single stable
-    natural form for all 14 letters, and for Mistral the system text lands after the last [INST]. pace/ADR_submit.sh
-    submits neither model's smoke or main job before this passes."""
+    natural form for all 14 letters, and for Mistral the system text lands in the last user turn. The design's
+    "alternative forms as expected" is not machine-checked (the design names no expected form; read it in the file).
+    pace/ADR_submit.sh skips (does not submit) that model's smoke or main job until this passes."""
     req = PR.TOKCHECK_REQUIRED.get(model)
     if req is None:
         return ''
@@ -92,8 +98,8 @@ def verify(dirpath, model):
     if d.get('G-TOK_pass') is not True or set(letters) != set(A.CODE_CANDIDATES) \
             or not all(r.get('natural_single_stable') is True for r in letters.values()):
         return f'{p.name}: G-TOK did not pass for all {len(A.CODE_CANDIDATES)} letters'
-    if model == 'mistral-7b-v0.3' and (d.get('system_placement') or {}).get('after_last_INST') is not True:
-        return f'{p.name}: the system text does not land after the last [INST]'
+    if model == 'mistral-7b-v0.3' and (d.get('system_placement') or {}).get('in_last_user_turn') is not True:
+        return f'{p.name}: the system text does not land in the last user turn (after the last [INST], before [/INST])'
     return ''
 
 
@@ -125,7 +131,7 @@ def main(argv=None):
         json.dump(out, fh, indent=1)
     os.replace(tmp, a.out)
     print(a.model, 'G-TOK', out['G-TOK_pass'], 'revision_ok', out['revision_ok'], 'mean tokens',
-          round(out['mean_prompt_tokens']), 'system after last [INST]', out['system_placement'].get('after_last_INST'))
+          round(out['mean_prompt_tokens']), 'system in last user turn', out['system_placement'].get('in_last_user_turn'))
     return 0 if out['G-TOK_pass'] and out['revision_ok'] else 1
 
 

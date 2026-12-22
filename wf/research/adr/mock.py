@@ -29,12 +29,16 @@ MOCK_SPEC = Spec('mock', 'mock/mock', '0' * 40, 'anchor', 'shared', 'cpu', 0, 0,
 
 
 class FakeTok:
+    SAFE = 2 + max(len(x) for x in SPECIALS)   # characters a match may read ahead of its start, with margin
+    EXT, CACHE_MAX = 8, 8192                   # longest extension looked up; cache size before it is cleared
+
     def __init__(self, merge_newline=False):
         sp = '|'.join(re.escape(s) for s in SPECIALS)
         word = r'\s?[A-Za-z0-9]+' if merge_newline else r' ?[A-Za-z0-9]+'
         self.rx = re.compile(f'{sp}|{word}| ?[^\\sA-Za-z0-9]|\\s')
         self.pieces = {}                 # id -> piece
         self._ids = {}                   # piece -> id (cache: the hash of a piece is computed once)
+        self._cache = {}                 # text -> (ids, end offsets) of recently encoded texts
         self.all_special_ids = [self._id(s) for s in SPECIALS]
         self.pad_token_id = self.eos_token_id = self._id('<|im_end|>')
 
@@ -48,10 +52,38 @@ class FakeTok:
 
     def encode(self, text, add_special_tokens=False):
         # The pattern's alternatives cover every character (a special string, a word, a non-space non-word character,
-        # or one whitespace character), so the pieces always join to the text; tests/test_adr_score.py checks the
-        # ids against the uncached reference tokenizer on fixtures.
+        # or one whitespace character), so the pieces always join to the text. Speed (G-TOK encodes each prefix, then
+        # prefix + letter): the match at position i depends only on text[i:] and reads at most one character past its
+        # end or SAFE characters ahead of i, so when text extends a cached text by at most EXT characters, the tokens
+        # that end at or before a boundary SAFE characters short of the cached text's end are unchanged and only the
+        # rest is re-tokenized. tests/test_adr_score.py checks the ids against the uncached reference tokenizer.
         get, new = self._ids.get, self._id
-        return [get(p) or new(p) for p in self.rx.findall(text)]
+        hit = None
+        for n in range(1, min(self.EXT, len(text)) + 1):
+            hit = self._cache.get(text[:-n])
+            if hit is not None:
+                break
+        if hit is not None:
+            cut = len(text) - n - self.SAFE
+            lids, lends = hit
+            k = len(lends) - 1
+            while k >= 0 and lends[k] > cut:
+                k -= 1
+            b = lends[k] if k >= 0 else 0
+            ids, ends = lids[:k + 1], lends[:k + 1]
+            pieces = self.rx.findall(text, b)
+        else:
+            ids, ends, b = [], [], 0
+            pieces = self.rx.findall(text)
+        e = b
+        for q in pieces:
+            ids.append(get(q) or new(q))
+            e += len(q)
+            ends.append(e)
+        if len(self._cache) >= self.CACHE_MAX:
+            self._cache.clear()
+        self._cache[text] = (ids, ends)
+        return list(ids)
 
     def __call__(self, text, add_special_tokens=False):
         return {'input_ids': self.encode(text)}

@@ -11,9 +11,11 @@
 #   pace/ADR_submit.sh exclude-pending     # scontrol update ExcNodeList on every pending ADR job of jobs.txt
 # Without model names, smoke, project and main take QUEUE_ORDER. Models that are "not run (hardware)" under
 # CARD_80GB = none, carry a status marker, are done, or already have a queued or running ADR job are not submitted.
-# Token checks (design section 11): smoke and main refuse (nothing is submitted) while mistral-7b-v0.3 or qwen3-8b is
-# in the plan and its file under ADR_ROOT/tokcheck/ does not show G-TOK_pass and revision_ok at the required full
-# revision (wf.research.adr.tokcheck.verify); name the other models to submit them meanwhile.
+# Token checks (design section 11): smoke and main skip mistral-7b-v0.3 or qwen3-8b (nothing is submitted for that
+# model, with a REFUSED message) while its file under ADR_ROOT/tokcheck/ does not pass wf.research.adr.tokcheck.verify
+# (G-TOK for all 14 letters and revision_ok at the required full revision; Mistral: system text in the last user
+# turn). The other models are submitted; the script then exits 2. A main job for a model without a passed smoke
+# record is refused the same way (that model only, exit 2).
 # Time limits: smoke 60 min (L40S) or 120 min (H100); main 480 min (fixed). A main job
 # that reaches its limit stops cleanly between families (SIGUSR1 two minutes before) and `main <model>` resumes it.
 # Required environment (no cluster path is written in this file):
@@ -74,7 +76,7 @@ tokcheck_ok() {  # <model>: 0 if no token check is required or its file passes; 
 }
 
 sub() {  # <model> <stage> <expect> sbatch-args... ; prints the job id; logs it in jobs.txt
-  local model="$1" stage="$2" expect="$3" id
+  local model="$1" stage="$2" expect="$3" id tags
   shift 3
   id=$(env -u WF_ADR_TEST -u WF_ADR_MOCK_READER -u WF_ADR_MOCK_STOP_AFTER -u WF_ADR_MOCK_MERGE_NEWLINE \
        -u WF_MOCK_SCORE -u WF_MOCK_ENV -u WF_MOCK_AGENT -u PYTHONPATH -u HF_HUB_CACHE -u TRANSFORMERS_CACHE \
@@ -82,7 +84,8 @@ sub() {  # <model> <stage> <expect> sbatch-args... ; prints the job id; logs it 
        ADR_MODEL="${model}" ADR_STAGE="${stage}" ADR_EXPECT_GPU="${expect}" \
        sbatch --parsable --export=ALL "${COMMON[@]}" "$@") || return 1
   [[ "${id}" =~ ^[0-9]+$ ]] || return 1
-  echo "$(date '+%F %T') $(git tag --points-at HEAD | grep -E "${TAGRE}" | paste -sd, - || true) $(git rev-parse --short HEAD) ${id} stage=${stage} model=${model} sbatch ${COMMON[*]} $*" >> "${ROOT}/jobs.txt"
+  tags=$(git tag --points-at HEAD | grep -E "${TAGRE}" | paste -sd, - || true)
+  echo "$(date '+%F %T') ${tags:--} $(git rev-parse --short HEAD) ${id} stage=${stage} model=${model} sbatch ${COMMON[*]} $*" >> "${ROOT}/jobs.txt"
   echo "${id}"
 }
 
@@ -111,14 +114,15 @@ active() {  # ADR job ids from jobs.txt still queued or running ($1 = squeue sta
   comm -12 <(echo "${ids}") <(echo "${q}") | tr '\n' ' '
 }
 
-plan_gpu() {  # <stage> models...: prints "model:minutes" for each model to submit; exits 1 on a refusal
-  local stage="$1" m a mins part cons exp reason refused=0
+plan_gpu() {  # <stage> models...: prints "model:minutes" for each model to submit; returns 2 if a model was refused
+  # (token check not passed; main: no passed smoke), after planning the others; exits 1 if squeue fails
+  local stage="$1" m a mins part cons exp reason st refused=0
   shift
   for m in "$@"; do
-    reason=$(tokcheck_ok "${m}") || { echo "${m}: refused: token check not passed (${reason})" >&2; refused=1; }
-  done
-  (( refused == 0 )) || { echo "nothing submitted; name the other models to submit them" >&2; exit 1; }
-  for m in "$@"; do
+    if ! reason=$(tokcheck_ok "${m}"); then
+      echo "REFUSED ${m}: token check not passed (${reason}); not submitted, the other models proceed" >&2
+      refused=1; continue
+    fi
     [[ -f "${ROOT}/scores/status/${m}.json" ]] && { echo "${m}: status marker exists; skipped" >&2; continue; }
     a=$(active "" "${m}") || { echo "squeue failed: refused" >&2; exit 1; }
     [[ -z "${a// /}" ]] || { echo "${m}: ADR job(s) ${a}queued or running; skipped" >&2; continue; }
@@ -132,11 +136,15 @@ plan_gpu() {  # <stage> models...: prints "model:minutes" for each model to subm
         echo "${m}: not admitted on dev; skipped" >&2; continue
       fi
       st=$(project "${m}" | awk '{print $2}')
-      [[ "${st}" == passed ]] || { echo "${m}: smoke ${st}: refused" >&2; exit 1; }
+      if [[ "${st}" != passed ]]; then
+        echo "REFUSED ${m}: smoke ${st}; main not submitted, the other models proceed" >&2
+        refused=1; continue
+      fi
       mins="${MAIN_MINUTES}"
     fi
     echo "${m}:${mins}"
   done
+  (( refused == 0 )) || return 2
 }
 
 hhmm() { printf '%02d:%02d:00' $(($1 / 60)) $(($1 % 60)); }
@@ -151,15 +159,18 @@ case "${MODE}" in
   smoke|main)
     ms=$(models "$@") || exit 1
     # shellcheck disable=SC2086
-    plan=$(plan_gpu "${MODE}" ${ms}) || exit 1
-    [[ -n "${plan}" ]] || { echo "no model left to submit"; exit 0; }
+    prc=0
+    plan=$(plan_gpu "${MODE}" ${ms}) || prc=$?
+    (( prc == 0 || prc == 2 )) || exit 1
+    [[ -n "${plan}" ]] || { echo "no model left to submit"; exit "${prc}"; }
     for pm in ${plan}; do
       m="${pm%%:*}"; mins="${pm##*:}"
       read -r part cons exp < <(gpu_of "${m}")
       id=$(sub "${m}" "${MODE}" "${exp}" -p "${part}" --gres=gpu:1 --constraint="${cons}" --mem="$(mem_of "${m}")G" \
            -t "$(hhmm "${mins}")" "${CODE}/pace/ADR_gpu.sbatch") || { echo "${MODE} job launch for ${m} failed"; exit 1; }
       echo "${m}: submitted ${MODE} ${id} (limit ${mins} min)"
-    done ;;
+    done
+    (( prc == 0 )) || { echo "REFUSED: at least one model was not submitted (see the REFUSED lines above); exit 2"; exit 2; } ;;
   project)
     ms=$(models "$@") || exit 1
     echo "model smoke seconds_per_prompt projected_scoring_gpu_hours main_jobs_at_${MAIN_MINUTES}_min"
