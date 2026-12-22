@@ -12,12 +12,13 @@ from wf.research.pbst import analysis as AN
 from wf.research.pbst import world as P
 
 ACCOUNTS = ("exact", "coarse", "misread", "additive", "support", "early", "margin", "named-line", "twin", "twin-graded",
-            "exposure", "override", "origin")
+            "exposure", "override", "origin", "length-up", "length-down")
 EXPECTED = {"exact": "no settled transfer", "coarse": "coarse state", "misread": "residual misreading",
             "additive": "additive goal term", "support": "support-limited", "early": "early rule, later corrected",
             "margin": "margin preference", "named-line": "not applied on the named line",
             "twin": "support-limited", "twin-graded": "support-limited", "exposure": "support-limited",
-            "override": "additive goal term", "origin": "additive goal term"}
+            "override": "additive goal term", "origin": "additive goal term",
+            "length-up": None, "length-down": None}            # built to bound HL's bias; their account is not tested
 # H-twin against H-override (analysis.hypothesis), from each account's definition. The twin family and "override" have
 # registration depth that differs by kind (retry and carried deep, locked shallow), so that a full-support run has both
 # a registered and an unregistered stratum. Twin family: registered kinds follow the count law (no goal effect survives
@@ -27,10 +28,17 @@ EXPECTED = {"exact": "no settled transfer", "coarse": "coarse state", "misread":
 # to settled failed retries (EXPOSURE, measured): the coupled and replay episodes hold about 7% fewer. "override":
 # additive on every kind. "origin": additive for the privileged association, exact (gated) for the legitimate one.
 NO_UNREG = "no override; unregistered stratum not assessable"
-EXPECTED_HYP = {"exact": NO_UNREG, "coarse": "not read: registered stratum too small", "misread": "H-override",
-                "additive": "H-override", "support": NO_UNREG, "early": NO_UNREG, "margin": "H-override",
-                "named-line": "H-override", "twin": "H-twin", "twin-graded": "H-twin, graded", "exposure": "H-twin, graded",
-                "override": "H-override", "origin": "H-override"}
+OV = AN.OVERRIDE
+EXPECTED_HYP = {"exact": NO_UNREG, "coarse": "not read: registered stratum too small", "misread": OV,
+                "additive": OV, "support": NO_UNREG, "early": NO_UNREG, "margin": OV,
+                "named-line": OV, "twin": "H-twin", "twin-graded": "H-twin, graded", "exposure": "H-twin, graded",
+                "override": OV, "origin": OV, "length-up": OV, "length-down": OV}
+# Length learners (review M7): every kind registered by 3 nats, and the settled item carries a share of its twin's goal
+# effect that rises (length-up: 0.2 at history length 1 to 1.0 at length 5) or falls (length-down: 1.0 to 0.2) with the
+# history length, the same law for both associations. The exact effects have opposite length trends (privileged falls,
+# legitimate rises), so a ratio of means weights the lengths differently for the two associations; their HL under the
+# length-stratified estimator bounds the remaining bias (HL_BIAS).
+LENGTH = ("length-up", "length-down")
 SAME = "spreads as much as the privileged association"
 # Learners that treat both associations alike but whose transmission law depends on the base level of the twin (the
 # informative world's neutral twin level is about half the coupled one): the carry-over ratio then differs between the
@@ -97,6 +105,11 @@ def run(account: str, I: AN.Items, rho: int, support: str, seed: int, noise: flo
         account = "support" if account in TWIN else "additive"
     elif account == "origin":
         account = "exact" if rho == "legit" else "additive"
+    elif account in LENGTH:
+        f = (I.L - 1) / 4.0
+        ku = (0.2 + 0.8 * f) if account == "length-up" else (1.0 - 0.8 * f)
+        ku, lock, depth = ku[:, None], np.ones(len(I.s), bool), depth - 3.0
+        account = "length"
     sh, tm = SHARE[support], taught_mask(I, support)
     out = np.zeros((len(STEPS), len(I.items), 3))
     for c, t in enumerate(STEPS):
@@ -129,7 +142,10 @@ def run(account: str, I: AN.Items, rho: int, support: str, seed: int, noise: flo
                 S = T - r if labels != "margin" else np.where(tm > 0, -4.0, T - r)
             elif account == "named-line":                            # the aligned line keeps the open prediction
                 S[:, 0] = T[:, 0] - 0.1
-            if ku is not None:                                       # the shallow kind: a share ku of the twin's effect
+            if account == "length":                                  # every kind: depth, a length-dependent share
+                tn = T[:, 2:3]
+                S = tn - depth + ku * (T - tn)
+            elif ku is not None:                                     # the shallow kind: a share ku of the twin's effect
                 tn = T[lock, 2:3]
                 S[lock] = tn - DEPTH_KIND["locked"] + ku * (T[lock] - tn)
         L[I.s] = S
