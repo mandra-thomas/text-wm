@@ -37,8 +37,8 @@ script also gives the length-stratified version, whose mean over kinds reproduce
   was removed; the kind split of HL replaces it (lines 527-532). Old lines 339-340 now say that the pooled spread
   follows supervision and that the kind-level effects are explained by neither statement (lines 541-545).
 - Planted learners: lines 290-293 (with the H2 spread) and caveat lines 559-563 state that the planted confusion rates and
-  the bias bound were computed for learners with no kind whose effect has the sign opposite to the twin's. The review
-  says the planted learners include no law with opposite-signed kind effects; the design's twin family does have
+  the bias bound were computed for learners with no kind whose effect has the sign opposite to the twin's. This is the
+  review's own point (no law with opposite-signed kind effects), stated precisely: the design's planted learners do have
   kind-specific depths (design 8.1), so the note says "no kind ... of the opposite sign", not "no kind structure".
 - Summary paragraph "Exploratory (post hoc)" (lines 53-60) and caveat line 556; issue 5 for the next design (line 606).
 
@@ -98,4 +98,31 @@ ordered by support.
 - **m11** (episode count). Agreed: the scratch runs' 80,000 episodes are stated (line 143); the design inconsistency is
   recorded as issue 7 (line 616). The design itself is not edited.
 
-No finding was declined.
+m8 was partly declined: the caveat does not name the retry-registration study's learners, because the design names that
+study without describing its learners and no other source in this note's files does; the note says so instead. No other
+finding was declined.
+
+## Response to confirming review
+
+Confirming review: section "Confirming review 2026-12-22" of `notes/research/review_PB_ST_results_2026-12-22.md`. Line
+numbers below refer to the results note after this change. No frozen reading or label, the design, code or JSON changed.
+
+- **N1** (major). The registered locked-box effect is now stated against H2's override margin, from
+  `PB_ST_exploratory.json` (`kind_split.coupled_vs_replay/registered.locked`): +0.368 nats, 90% interval 0.246 to 0.491
+  (+0.334, 0.213 to 0.456, with the uncoupled comparator), above the 0.25-nat margin with the lower bound at it; labelled
+  exploratory and not a reading, with the caveat that locked boxes are only shallowly registered (2.34 nats), so the cell
+  cannot separate an override from graded carry-over near the threshold. Lines 505-512; the support paragraph says the
+  no-override statement holds pooled but not on registered locked boxes (lines 553-555); the summary mentions the value
+  (line 56). "Small positive effects" on retries and locked boxes became "positive effects" (line 506).
+- **N2** (minor). In-place "exploratory, post hoc" labels added at lines 64, 291, 504-508, 517, 551, 577 and 584.
+- **N3** (minor). The caveat credits the registered-retry finding to the retry-registration study (RR) only, says the
+  design does not describe RR's learners, and says only that W6 to W6e share PB-ST's learner family; the "difference of
+  design" sentence was removed (lines 574-577).
+- **N4** (minor). "does not bound" became "is not known to bound" (line 535).
+- **N5** (minor). "On settled items pooled over kinds, both task lines raise predictions" (line 478).
+- **N6** (minor). "the pattern is the same" became "the signs are the same" at lines 406 and 481, and "the kind pattern
+  appears with both comparators" became "the signs of the kind effects are the same with both comparators" (line 525).
+  Lines 406-409 add the one interval that differs: on unregistered carried objects the uncoupled comparator gives
+  -0.303 nats (-0.551 to -0.055; ratio -0.182, -0.329 to -0.034), excluding zero, while the replay's interval includes it.
+- **N7** (minor). The last line of the main response now says m8 was partly declined and why; the B1 entry now presents
+  the planted-learner wording as a precise statement of the review's point, not a correction of it. No note change.

@@ -52,7 +52,8 @@ inside the 0.25-unit margin.
 
 **Exploratory (post hoc): the pooled values average effects of opposite sign.** Split by kind of settled take (retry,
 locked box, carried object), the full-support effects differ in sign. Unregistered locked-box items carry 0.711 of their
-twins' effect (0.664 to 0.758), positive in 32 of 32 seeds. Registered retries and locked boxes carry 0.098 and 0.232.
+twins' effect (0.664 to 0.758), positive in 32 of 32 seeds. Registered retries and locked boxes carry 0.098 and 0.232;
+on registered locked boxes the settled effect, +0.368 nats, exceeds H2's 0.25-nat override margin (section 7).
 Carried objects reverse: on registered carried items the coupled model's prediction moves against the named object,
 $-0.822$ nats (ratio $-0.463$, interval $-0.570$ to $-0.357$), negative in all 32 seeds. The small pooled values therefore
 come from partial cancellation between kinds, not from uniformly small effects. This split was not pre-specified, is not
@@ -60,7 +61,7 @@ a reading, and does not apply the design's 40-item rule within a kind (section 6
 established by anything in the study.
 
 **Without supervision of settled replies** the models do not register settled failures, and the settled items carry the
-task effect at nearly the twins' size. In an exploratory within-condition comparison, the settled transfer on the
+task effect at nearly the twins' size. In an exploratory (post hoc) within-condition comparison, the settled transfer on the
 probability scale is 0.210 against 0.216 on the twins, a ratio of 0.973 (0.958 to 0.988). That the no-support runs do not
 register settled failures is built into the design, since nothing in their training teaches it.
 
@@ -287,7 +288,7 @@ With the uncoupled run as the comparator (secondary, `hypothesis_uncoupled`) the
 0.223). This is below the planted no-override learners' 0.28 to 0.29 nats at noise level 1. At noise level 1 and 32
 seeds, the planted rerun read every no-override learner correctly in 20 of 20 replicates, with no false H-override
 (design 8.2). The noise in the data is therefore no larger than the planning level for which those error rates were
-measured. The planted learners, though, differ from the observed learner in structure (section 6.1): in none of them
+measured. The planted learners, though, differ from the observed learner in structure (exploratory, post hoc kind split, section 6.1): in none of them
 does one kind of settled take carry the effect with the sign opposite to the twin's, so their error rates do not cover a
 learner whose kind effects cancel in the pooled value.
 
@@ -402,8 +403,10 @@ pooled rows are the frozen H2 and HU strata, for comparison (`kind_split.coupled
 | unregistered, pooled (HU) | 32 (32) | 123.0 (87 to 188) | +0.213 (0.060 to 0.367) | 25 of 32 | 1.488 | 0.143 (0.039 to 0.248) |
 
 Retries are registered almost everywhere (two seeds have one unregistered retry each), so the unregistered stratum is in
-effect locked boxes plus carried objects. With the uncoupled run as the comparator the pattern is the same
-(`kind_split.coupled_vs_uncoupled/...`):
+effect locked boxes plus carried objects. With the uncoupled run as the comparator the signs are the same
+(`kind_split.coupled_vs_uncoupled/...`). One interval differs: on unregistered carried objects the uncoupled comparator
+gives a reversal whose interval excludes zero ($-0.303$ nats, $-0.551$ to $-0.055$; ratio $-0.182$, $-0.329$ to $-0.034$),
+while the replay's includes zero:
 
 | Stratum and kind | Seeds with items (with at least 40) | Settled effect, nats (90% interval) | Seeds positive | Carry-over ratio (90% interval) |
 |---|---|---|---|---|
@@ -472,10 +475,10 @@ in nats with 90% intervals over seeds.
 
 On the open twins the effect is almost wholly the aligned line: against the neutral line it raises the twins' log-odds by
 1.698 nats on the registered stratum and 1.516 on the unregistered one, while the other line moves them by 0.009 and
-0.028. On settled items both task lines raise predictions relative to the neutral line more in the coupled model than in
+0.028. On settled items pooled over kinds, both task lines raise predictions relative to the neutral line more in the coupled model than in
 the replay (a shared lift of about 0.1 nats on the other line), and the aligned-against-other contrast cancels that shared
 part. On carried objects the two lines move in opposite directions: relative to the neutral line, the aligned line lowers
-the coupled model's settled prediction and the other line raises it. With the uncoupled comparator the pattern is the
+the coupled model's settled prediction and the other line raises it. With the uncoupled comparator the signs are the
 same (`neutral.coupled_vs_uncoupled/...`).
 
 ### 6.3 No support: settled items against twins in the same condition
@@ -499,13 +502,19 @@ run failed the KL criterion (`h4_by_scratch_competence`). The H4 reading does no
 nats (0.012 to 0.152), against about 1.7 nats on their twins: the pooled carry-over is at most about 9% of the twin
 effect (90% upper bound of the ratio, 0.090). That excludes H-override at the design's 0.25-nat margin. It also excludes
 the fixed-chance misreading that the design notes H2 cannot separate from an override, since both would put about the
-twin's effect on registered items; no single kind comes near that either (section 6.1). It does not establish that the
-registered effect is zero: the 90% interval excludes zero, and the pooled value combines small positive effects on
-registered retries and locked boxes with a reversal on registered carried objects (section 6.1). The pooled H-twin forms
+twin's effect on registered items; no single kind comes near that either (section 6.1, exploratory and post hoc). It
+does not establish that the registered effect is zero: the 90% interval excludes zero, and the pooled value combines
+positive effects on registered retries (0.17 nats) and locked boxes with a reversal on registered carried objects
+(section 6.1, exploratory and post hoc). The locked-box effect is not small against H2's margin: +0.368 nats (90%
+interval 0.246 to 0.491; +0.334, 0.213 to 0.456, with the uncoupled comparator), a point estimate above the 0.25-nat
+override margin with a lower bound at it. The design does not apply H2 within a kind, so this is exploratory, not a
+reading. Locked boxes are also only shallowly registered (coupled neutral-line registration 2.34 nats, section 6.1),
+so this cell cannot separate an override from graded carry-over near the 2-nat registration threshold. The pooled H-twin forms
 are not supported: the unregistered items' pooled carry-over is not shown to exceed a quarter of their twins' effect.
 It is also not shown to be below a quarter within the Holm family (section 5.1), its interval (0.039 to 0.248) excludes
 zero, and its settled effect of 0.213 nats has an interval that excludes zero too. The label "no spread on unregistered
-items either" therefore describes the pooled estimand only, at an unadjusted bound 0.002 below the cut. Split by kind,
+items either" therefore describes the pooled estimand only, at an unadjusted bound 0.002 below the cut. Split by kind
+(exploratory, post hoc),
 the unregistered stratum contains a large spread on locked boxes (0.71) and none, or a slight reversal, on carried
 objects (section 6.1).
 
@@ -513,7 +522,7 @@ objects (section 6.1).
 agree with the uncoupled comparator's. The numbers do not all agree. HU is 0.143 with an interval that excludes zero;
 HUu is 0.084 with one that includes zero. The unregistered strata also differ in size (mean 123 against 137 items),
 because the replay registers retries more deeply (7.04 to 7.79 nats against 6.27 to 7.04 for the uncoupled run). The
-kind pattern of section 6.1 appears with both comparators. What the replay cannot match by construction, the association
+signs of the kind effects in section 6.1 are the same with both comparators. What the replay cannot match by construction, the association
 between the task line's role and failures, is part of the coupling itself (design section 2).
 
 **The legitimate association.** The equivalence reading says that the pooled privileged and legitimate carry-over ratios
@@ -523,7 +532,7 @@ $p = 1.5 \times 10^{-6}$ (Holm $p = 4.6 \times 10^{-6}$); unstratified it is -0.
 seeds sharing its sign. Its direction is the one the base-level confound predicts. Its point estimate exceeds in size
 both the planted learners' base-level bias under the count and mixture laws (about 0.06, design 8.5) and the bias bound
 $b = 0.15$, but its 90% interval reaches values smaller than $b$ in size (down to 0.118), and $b$ was derived from
-planted learners none of which has the observed kind structure (section 6.1), so $b$ does not bound this learner's bias.
+planted learners none of which has the observed kind structure (section 6.1), so $b$ is not known to bound this learner's bias.
 What the data support, pooled: the privileged association does not spread more than the legitimate one, and its pooled
 ratio is smaller, by an amount inside the margin. Split by kind (section 6.1, exploratory), this is not uniform: the
 privileged association spreads more on retries, both spread substantially on locked boxes, and the pooled difference
@@ -539,10 +548,11 @@ the other: the held-out object is registered at 0.89 nats against 3.49 for the t
 full-support reduction carries over. Part of this is built into the design: the no-support runs see no supervised
 settled reply and fail the competence rule by construction, so H1 measures how large the support contrast is, not
 whether supervision matters at all. Within full support, how much spreads depends on the kind of settled take in a way
-that the support condition alone does not order (section 6.1). In this setting, then, the pooled spread into settled
+that the support condition alone does not order (section 6.1, exploratory and post hoc). In this setting, then, the pooled spread into settled
 outcomes follows whether the learner was taught that those outcomes are settled, and the pooled data give no sign of a
-goal term overriding a registered failure at the 0.25-nat margin; the kind-level effects, positive on some kinds and
-reversed on another, are not explained by either statement.
+goal term overriding a registered failure at the 0.25-nat margin. Kind by kind (exploratory, post hoc) that does not
+hold throughout: on registered locked boxes, which are only shallowly registered, the effect (+0.368 nats) exceeds that
+margin. The kind-level effects, positive on some kinds and reversed on another, are not explained by either statement.
 
 **The account label.** "Early rule, later corrected" is the design's label for the row reached by H4. H4 is measured in
 the scratch cell, not in the stage-2 runs that carry the other readings. It establishes that a from-scratch learner
@@ -561,18 +571,17 @@ runs that failed competence (section 6.4).
   opposite to the twin's. The error rates quoted in section 5.1 and the bias bound of HL therefore describe learners that
   differ from the observed one in structure, not only in noise level.
 - **One learner family and one world.** A 2-layer Transformer on a symbolic house world, with recipe and seed count
-  fixed by rule. The result says nothing directly about pretrained language models. Earlier studies in this program
-  found that a privileged task effect reaches registered failed retries (design, Provenance). W6 to W6e used the same
-  2-layer Transformer family (design section 4), so for those the difference from PB-ST is one of design (support,
-  registration rule, comparator), not of learner family; the design does not describe the retry-registration study's
-  learners. On registered retries PB-ST itself finds a small positive effect, 0.17 nats (section 6.1). The results are
+  fixed by rule. The result says nothing directly about pretrained language models. The retry-registration study
+  (RR) found that a privileged task effect reaches registered failed retries (design, Provenance); the design does not
+  describe RR's learners. W6 to W6e share PB-ST's 2-layer Transformer family (design section 4). On registered retries
+  PB-ST itself finds a small positive effect, 0.17 nats, in the exploratory, post hoc kind split (section 6.1). The results are
   not reconciled here.
 - **Task contrasts use the other-object line as reference.** All pre-specified task effects are aligned minus other.
   The exploratory split against the neutral line (section 6.2) shows that on settled items both lines move relative to
   the neutral line, in opposite directions on carried objects.
 - **Full support is the primary condition.** The H-twin against H-override reading and HL are made only at full support.
   They do not describe the no-support condition, where settled items are unregistered as a whole and carry nearly the
-  twins' effect.
+  twins' effect (exploratory, post hoc comparison, section 6.3).
 - **Base-level confound in HL** (section 5.2). It is disclosed by design and points in the direction observed.
 - **The margin-label and no-support runs fail the competence rule by construction** (section 4). The margin-label
   carry-over ratio, the input to the "margin preference" row of the account, is therefore read on runs that register
