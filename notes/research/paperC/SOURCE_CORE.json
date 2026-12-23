@@ -1,0 +1,99 @@
+[
+  {
+    "name": "CivWorldBench",
+    "title": "CivWorldBench: Evaluating Language World Models in Structured Multi-Agent Sandbox Worlds",
+    "authors": "Li et al.",
+    "stableURL": "https://arxiv.org/abs/2610.16450v2",
+    "verifieddate": "2026-12-23",
+    "version": "arXiv v2, 2026-11-23",
+    "fulltextURL": "https://arxiv.org/html/2610.16450v2",
+    "sections": [
+      "§§2.1–2.4, 3, 4.1–4.2 (Eqs. 1–5), 5–7",
+      "Apps. B, E.3–E.5, F, G.2.3, G.5, H.3–H.4, I, N.1–N.5",
+      "Tables 3–4, 17–18, 24–25, 31–32"
+    ],
+    "additionalURLs": [
+      "https://github.com/Leon-Francis/CivWorldBench/blob/main/docs/PROTOCOL.md",
+      "https://github.com/Leon-Francis/CivWorldBench/blob/main/bench/tasks_v2.py#L92-L99",
+      "https://github.com/Leon-Francis/CivWorldBench/blob/main/bench/score_v2.py#L381-L434"
+    ],
+    "evidencegrade": "A — primary methods and appendices checked, with selected author repository materials. No rerun."
+  },
+  {
+    "name": "GlobeBench",
+    "title": "GlobeBench: Evaluating Text-Based World Model Capabilities for Scalable Environment Simulations",
+    "authors": "Saban et al.",
+    "stableURL": "https://arxiv.org/abs/2610.22708v1",
+    "verifieddate": "2026-12-23",
+    "version": "arXiv v1, 2026-10-15",
+    "fulltextURL": "https://arxiv.org/pdf/2610.22708v1",
+    "sections": [
+      "§§3–6 and Conclusion",
+      "Apps. A.1–A.5, B.2–B.5, C.1–C.2, D.1–D.4, D.9–D.10",
+      "Tables 1, 9 and Fig. 5"
+    ],
+    "additionalURLs": [
+      "https://github.com/patronus-ai/globebench",
+      "https://github.com/patronus-ai/globebench/blob/main/harness.py",
+      "https://github.com/patronus-ai/globebench/blob/main/rescore_offline.py"
+    ],
+    "evidencegrade": "A — primary methods and appendices checked, with selected author repository materials. No rerun."
+  },
+  {
+    "name": "ACPBench",
+    "title": "ACPBench: Reasoning about Action, Change, and Planning",
+    "authors": "Kokel et al.",
+    "stableURL": "https://doi.org/10.1609/aaai.v39i25.34857",
+    "verifieddate": "2026-12-23",
+    "version": "AAAI 2025. Extended arXiv v3, 2026-02-27",
+    "fulltextURL": "https://arxiv.org/pdf/2410.05669v3",
+    "sections": [
+      "§§3.1–3.3 and 4.1–4.4",
+      "Tables 1–6 and Apps. A.1–A.4"
+    ],
+    "additionalURLs": [
+      "https://arxiv.org/abs/2410.05669v3",
+      "https://github.com/IBM/ACPBench",
+      "https://github.com/IBM/ACPBenchGenerator"
+    ],
+    "evidencegrade": "A — primary methods and appendices checked, with selected author repository materials. No rerun."
+  },
+  {
+    "name": "ACPBench Hard",
+    "title": "ACPBench Hard: Unrestrained Reasoning about Action, Change, and Planning",
+    "authors": "Kokel et al.",
+    "stableURL": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/a0bff34b8dfcb39f8a2dcb8c7491cda8-Abstract-Conference.html",
+    "verifieddate": "2026-12-23",
+    "version": "ICLR 2026 proceedings. Companion arXiv v2, 2026-02-27",
+    "fulltextURL": "https://proceedings.iclr.cc/paper_files/paper/2026/file/a0bff34b8dfcb39f8a2dcb8c7491cda8-Paper-Conference.pdf",
+    "sections": [
+      "§§4–8, Tables 1–3 and Fig. 4",
+      "App. A including A.9"
+    ],
+    "additionalURLs": [
+      "https://arxiv.org/abs/2503.24378v2",
+      "https://github.com/IBM/ACPBench/blob/main/src/evaluators/progression.py",
+      "https://github.com/IBM/ACPBenchGenerator"
+    ],
+    "evidencegrade": "A — primary methods and appendices checked, with selected author repository materials. No rerun."
+  },
+  {
+    "name": "WorldTest / AutumnBench",
+    "title": "Benchmarking World-Model Learning with Environment-Level Queries",
+    "authors": "Warrier et al.",
+    "stableURL": "https://proceedings.mlr.press/v306/warrier26a.html",
+    "verifieddate": "2026-12-23",
+    "version": "ICML 2026, PMLR 306. arXiv v4, 2026-05-07",
+    "fulltextURL": "https://arxiv.org/pdf/2510.19788v4",
+    "sections": [
+      "§§4.1–4.2, 5.1–5.3, 6 and Code and Data Availability",
+      "Apps. A, C.1–C.3, D.2, E.2, F.1–F.5"
+    ],
+    "additionalURLs": [
+      "https://arxiv.org/abs/2510.19788v4",
+      "https://github.com/BasisResearch/MARAProtocol",
+      "https://github.com/BasisResearch/MARAProtocol/blob/main/python_examples/autumnbench/llm_agent.py"
+    ],
+    "evidencegrade": "A — primary methods and appendices checked, with selected author repository materials. No rerun."
+  }
+]

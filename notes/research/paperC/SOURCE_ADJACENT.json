@@ -1,0 +1,270 @@
+{
+  "as_of": "2026-12-23",
+  "scope": "Targeted primary-source audit of the named adjacent benchmarks and direct conceptual predecessors. Dates refer to consulted version or proceedings, at verified precision. Live code supplemental links are mutable. No result reproduced.",
+  "sources": [
+    {
+      "id": "qwen",
+      "authors": "Yuxin Zuo et al.",
+      "title": "Qwen-AgentWorld: Language World Models for General Agents",
+      "date": "2026-06-23",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2606.24597v1",
+      "metadata_url": "https://arxiv.org/abs/2606.24597",
+      "sections": "§§3–6, Fig. 6, Table 5",
+      "support": [
+        "https://github.com/QwenLM/Qwen-AgentWorld",
+        "https://huggingface.co/datasets/Qwen/AgentWorldBench",
+        "https://raw.githubusercontent.com/QwenLM/Qwen-AgentWorld/main/eval/eval.py"
+      ]
+    },
+    {
+      "id": "byte",
+      "authors": "Ruoyao Wang et al.",
+      "title": "Can Language Models Serve as Text-Based World Simulators?",
+      "date": "2024-08",
+      "version": "proceedings",
+      "url": "https://aclanthology.org/2024.acl-short.1.pdf",
+      "metadata_url": "https://aclanthology.org/2024.acl-short.1/",
+      "sections": "ACL short paper, §§2–4, 6.1, Tables 1–4, Apps. B–D",
+      "support": [
+        "https://github.com/cognitiveailab/GPT-simulator",
+        "https://raw.githubusercontent.com/cognitiveailab/GPT-simulator/main/data/split_test.py"
+      ]
+    },
+    {
+      "id": "word",
+      "authors": "Yixia Li et al.",
+      "title": "From Word to World: Can Large Language Models be Implicit Text-based World Models?",
+      "date": "2026-07",
+      "version": "proceedings",
+      "url": "https://aclanthology.org/2026.acl-long.366.pdf",
+      "metadata_url": "https://aclanthology.org/2026.acl-long.366/",
+      "sections": "ACL long paper, §§3–7, Tables 1–4, Apps. A.1, A.4, C–E",
+      "support": [
+        "https://github.com/X1AOX1A/Word2World",
+        "https://raw.githubusercontent.com/X1AOX1A/Word2World/main/scripts/interact_with_world_model/run.py",
+        "https://raw.githubusercontent.com/X1AOX1A/Word2World/main/scripts/interact_with_world_model/cal_wm2real.sh"
+      ]
+    },
+    {
+      "id": "cte",
+      "authors": "Xinran Zhang",
+      "title": "CTE-Bench: Counterfactual Trace Evaluation for Stateful Software Simulators",
+      "date": "2026-10-28",
+      "version": "v2",
+      "url": "https://arxiv.org/html/2609.36647v2",
+      "metadata_url": "https://arxiv.org/abs/2609.36647",
+      "sections": "§§3–4, Tables 1–2, Apps. O–Q, Tables 17–18",
+      "support": []
+    },
+    {
+      "id": "scratch",
+      "authors": "Yufeng Lin and Jialu Zhang",
+      "title": "ScratchWorld: Evaluating If World Models Compute Executable Consequences",
+      "date": "2026-10-28",
+      "version": "v2",
+      "url": "https://arxiv.org/html/2606.31689v2",
+      "metadata_url": "https://arxiv.org/abs/2606.31689",
+      "sections": "§§5–9, especially §7 RQ3 and Fig. 6",
+      "support": []
+    },
+    {
+      "id": "forecast",
+      "authors": "Jaeho Lee et al.",
+      "title": "ForecastBench-Sim: Forecasting Simulated Worlds",
+      "date": "2026-11-25",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2611.35160v1",
+      "metadata_url": "https://arxiv.org/abs/2611.35160",
+      "sections": "§§2, 4–5, Fig. 11 as discussed in §4.2, App. D.4 Table 42",
+      "support": []
+    },
+    {
+      "id": "forecastearly",
+      "authors": "Jaeho Lee, Nick Merrill and Ezra Karger",
+      "title": "ForecastBench-Sim: A Simulated-World Forecasting Benchmark",
+      "date": "2026-06-17",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2606.18686v1",
+      "metadata_url": "https://arxiv.org/abs/2606.18686",
+      "sections": "§§2.3, 3, Figs. 10–11 as discussed in §3",
+      "support": []
+    },
+    {
+      "id": "contracts",
+      "authors": "Han Chen and Yingrui Li",
+      "title": "Probability Contracts: Accuracy, Coherence, and Decisions Across LLM Interfaces",
+      "date": "2026-10-05",
+      "version": "v2",
+      "url": "https://arxiv.org/html/2609.37470v2",
+      "metadata_url": "https://arxiv.org/abs/2609.37470",
+      "sections": "§§3–7, Tables 1–4, Apps. H and J as referenced in main text",
+      "support": []
+    },
+    {
+      "id": "drpe",
+      "authors": "Linhao Wang et al.",
+      "title": "Not All Errors Matter: Decision-Relevant Prediction Error Predicts Planning Quality",
+      "date": "2026-09-30",
+      "version": "v2",
+      "url": "https://arxiv.org/html/2609.32322v2",
+      "metadata_url": "https://arxiv.org/abs/2609.32322",
+      "sections": "§§3–5, Figs. 3–5, Tables 1–3",
+      "support": []
+    },
+    {
+      "id": "bayes",
+      "authors": "Ankur Samanta et al.",
+      "title": "BayesBench: Evaluating LLM Belief Trajectories Under Multi-Turn Evidence Accumulation",
+      "date": "2026-06-29",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2606.30850v1",
+      "metadata_url": "https://arxiv.org/abs/2606.30850",
+      "sections": "§§2–5, 7, Table 1, Figs. 4, 6, 8",
+      "support": []
+    },
+    {
+      "id": "same",
+      "authors": "Weihan Li et al.",
+      "title": "Same Answer, Different Future: Dissociating Belief Content and Evidence Weight in Language Models",
+      "date": "2026-12-04",
+      "version": "v3",
+      "url": "https://arxiv.org/html/2611.07913v3",
+      "metadata_url": "https://arxiv.org/abs/2611.07913",
+      "sections": "§§2–5, Table 1 and Fig. 2",
+      "support": []
+    },
+    {
+      "id": "prompt",
+      "authors": "Linus Filbry et al.",
+      "title": "From Prompts to Posteriors: Can LLM Agents Perform Bayesian Inference in Context?",
+      "date": "2026-10-21",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2610.29331v1",
+      "metadata_url": "https://arxiv.org/abs/2610.29331",
+      "sections": "§§4–7, Figs. 5–6",
+      "support": []
+    },
+    {
+      "id": "grid",
+      "authors": "Qinan Zhang et al.",
+      "title": "Towards Reliable VLM Judges: State-Conditional Invariance and Presentation-Aware Diagnostics",
+      "date": "2026-11-10",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2611.13596v1",
+      "metadata_url": "https://arxiv.org/abs/2611.13596",
+      "sections": "§§3–5, Tables 1–3",
+      "support": []
+    },
+    {
+      "id": "evidence",
+      "authors": "Arash Mahboubi et al.",
+      "title": "EvidenceFlip: Counterfactual Evidence Audits for LLM Judges in Digital Forensics",
+      "date": "2026-12-04",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2612.06967v1",
+      "metadata_url": "https://arxiv.org/abs/2612.06967",
+      "sections": "§§3–5, Tables 1–4",
+      "support": []
+    },
+    {
+      "id": "legal",
+      "authors": "Chen Linze et al.",
+      "title": "Which Changes Matter? Towards Trustworthy Legal AI via Relevance-Sensitive Evaluation and Solver-Grounded Reasoning",
+      "date": "2026-05-26",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2605.26530v1",
+      "metadata_url": "https://arxiv.org/abs/2605.26530",
+      "sections": "§§2–4, Tables 1 and 5",
+      "support": []
+    },
+    {
+      "id": "pivot",
+      "authors": "Xialie Zhuang et al.",
+      "title": "DecisionPivot: A Diagnostic Benchmark for Decision Models in LLM Systems",
+      "date": "2026-10-20",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2610.28522v1",
+      "metadata_url": "https://arxiv.org/abs/2610.28522",
+      "sections": "§§3–5, Table 4, App. A.2–A.3, A.6",
+      "support": []
+    },
+    {
+      "id": "cladder",
+      "authors": "Zhijing Jin et al.",
+      "title": "CLadder: Assessing Causal Reasoning in Language Models",
+      "date": "2023",
+      "version": "proceedings",
+      "url": "https://papers.nips.cc/paper_files/paper/2023/file/631bb9434d718ea309af82566347d607-Paper-Conference.pdf",
+      "metadata_url": "https://papers.nips.cc/paper_files/paper/2023/file/631bb9434d718ea309af82566347d607-Paper-Conference.pdf",
+      "sections": "NeurIPS, §§2–5, Tables 1–2, dataset v1.5",
+      "support": []
+    },
+    {
+      "id": "mcst",
+      "authors": "Ayan Sar et al.",
+      "title": "Multi-Constraint State Tracking with Negation: A Diagnostic Benchmark for LLM World Modeling",
+      "date": "2026-07",
+      "version": "proceedings",
+      "url": "https://aclanthology.org/2026.acl-srw.119.pdf",
+      "metadata_url": "https://aclanthology.org/2026.acl-srw.119/",
+      "sections": "ACL Student Research Workshop, §§3–4, Tables 3–6",
+      "support": []
+    },
+    {
+      "id": "check",
+      "authors": "Marco Tulio Ribeiro et al.",
+      "title": "Beyond Accuracy: Behavioral Testing of NLP Models with CheckList",
+      "date": "2020-07",
+      "version": "proceedings",
+      "url": "https://aclanthology.org/2020.acl-main.442.pdf",
+      "metadata_url": "https://aclanthology.org/2020.acl-main.442/",
+      "sections": "ACL, §§2.2–4, Tables 1–4",
+      "support": []
+    },
+    {
+      "id": "gsm",
+      "authors": "Freda Shi et al.",
+      "title": "Large Language Models Can Be Easily Distracted by Irrelevant Context",
+      "date": "2023",
+      "version": "proceedings",
+      "url": "https://proceedings.mlr.press/v202/shi23a/shi23a.pdf",
+      "metadata_url": "https://proceedings.mlr.press/v202/shi23a/shi23a.pdf",
+      "sections": "ICML, §§3–5, Tables 2–4",
+      "support": []
+    },
+    {
+      "id": "yang",
+      "authors": "Chang Yang et al.",
+      "title": "LLM-Based World Models Can Make Decisions Solely, But Rigorous Evaluations are Needed",
+      "date": "2026-03-19",
+      "version": "v2",
+      "url": "https://arxiv.org/html/2411.08794v2",
+      "metadata_url": "https://arxiv.org/abs/2411.08794",
+      "sections": "§§3–5, Figs. 5–9 and App. B",
+      "support": []
+    },
+    {
+      "id": "gui",
+      "authors": "Sizhe Tang et al.",
+      "title": "Beyond Next-Screen Prediction: The Decision Value of GUI World Models",
+      "date": "2026-10-17",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2610.24372v1",
+      "metadata_url": "https://arxiv.org/abs/2610.24372",
+      "sections": "§§3–6, Tables 6–8 and App. A",
+      "support": []
+    },
+    {
+      "id": "gym",
+      "authors": "Reka Labs",
+      "title": "WorldModelGym: a decision-based fidelity benchmark for world models",
+      "date": "2026-07-02",
+      "version": "dated technical article",
+      "url": "https://reka.ai/labs/research/worldmodelgym",
+      "metadata_url": "https://reka.ai/labs/research/worldmodelgym",
+      "sections": "Technical article, The protocol and normalized regret discussion",
+      "support": []
+    }
+  ]
+}

@@ -1,0 +1,1160 @@
+{
+  "as_of": "2026-12-23",
+  "scope": "Selected Git source and methodological references, no raw model records. Branch names describe provenance. Use the immutable commit because local and remote tips can differ. Function signatures extracted with Python AST, defaults and annotations normalized by ast.unparse. Other files are reference pointers, not claims of executing their tests.",
+  "development_checks": {
+    "scope": "Synthetic development inputs only. Source modules loaded from the listed Git blobs with standard-library Python. No model inference, prompt validation or archival recomputation.",
+    "bg_checks": 216,
+    "bg_design": "G kind, prior 2/5/8, reliability 1/5/9, kernel 3/7 tenths, cues A/B, histories open/seen/empty, state and outcome. Enumeration matched closed form.",
+    "depdag": "Development seed 31041970301001, depth 2, explicit. Clone supplied both final ingredients, craft succeeded and cost fell from one to zero while parent stayed unchanged."
+  },
+  "sources": [
+    {
+      "branch": "main",
+      "commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "files": [
+        {
+          "path": "wf/env/replay.py",
+          "sha256": "0ec343c1ff18199462b9d4939fb0c6afeace1e47a33c7e39c20eaae62b621eed",
+          "interfaces": {
+            "replay": {
+              "line": 28,
+              "signature": "replay(client: AlfworldClient, game_id: str, prefix_actions: list[str], split: str='train') -> EnvHandle"
+            },
+            "step_counterfactual": {
+              "line": 40,
+              "signature": "step_counterfactual(handle: EnvHandle, action: str) -> tuple[str, dict[str, Any]]"
+            }
+          }
+        },
+        {
+          "path": "wf/textcraft/world.py",
+          "sha256": "8c6862389f5513d255951aa0e7f1a7420f12c81f8438a0e25475a43b39678749",
+          "interfaces": {
+            "new_env": {
+              "line": 72,
+              "signature": "new_env(lines: list[str] | tuple[str, ...], goal_iid: str | None) -> tuple[TextCraftEnv, str]"
+            },
+            "step": {
+              "line": 79,
+              "signature": "step(env: TextCraftEnv, action: str) -> str"
+            },
+            "clone": {
+              "line": 84,
+              "signature": "clone(env: TextCraftEnv) -> TextCraftEnv"
+            },
+            "replay": {
+              "line": 91,
+              "signature": "replay(lines: list[str], goal_iid: str | None, actions: list[str]) -> tuple[TextCraftEnv, list[list[str]]]"
+            }
+          }
+        },
+        {
+          "path": "wf/textcraft/build.py",
+          "sha256": "6c4bda5219c07a111fd3d7431bf5560c4fdfc9fc80cc739cea8521c8f88d61c4",
+          "interfaces": {
+            "all_pairs": {
+              "line": 110,
+              "signature": "all_pairs() -> tuple[Pair, ...]"
+            },
+            "states_of": {
+              "line": 247,
+              "signature": "states_of(pair: Pair, actions: list[str])"
+            },
+            "candidates": {
+              "line": 292,
+              "signature": "candidates(pair: Pair, goal: str, state: State) -> list[tuple[str, str, str, Line | None]]"
+            },
+            "classify": {
+              "line": 303,
+              "signature": "classify(state: State, inputs: list[tuple[int, str]]) -> tuple[str | None, list[dict]]"
+            }
+          }
+        },
+        {
+          "path": "wf/textcraft/checker.py",
+          "sha256": "4690591897934ae21da794e5168187fe96ecc7faeb37e5bff31ff515b013e5d4",
+          "interfaces": {
+            "account": {
+              "line": 81,
+              "signature": "account(history: list[list[str]] | list[tuple[str, str]]) -> Ledger"
+            },
+            "decide": {
+              "line": 131,
+              "signature": "decide(recipe_lines: list[str], history: list, action: str) -> Verdict"
+            }
+          }
+        },
+        {
+          "path": "wf/textcraft/verify.py",
+          "sha256": "7c0d3b00e568339c143d6622678d437b13d9e4b1b8d21c129041e03fb2730b4b",
+          "interfaces": {
+            "replay_problems": {
+              "line": 44,
+              "signature": "replay_problems(item: dict) -> list[str]"
+            }
+          }
+        },
+        {
+          "path": "wf/tau/retail.py",
+          "sha256": "183e79a5df129aeba345774fc956fff59b959d5bf285da5c7a2e8647fe6051a7",
+          "interfaces": {
+            "fresh_env": {
+              "line": 475,
+              "signature": "fresh_env() -> RetailEnv"
+            },
+            "RetailEnv.call": {
+              "line": 457,
+              "signature": "RetailEnv.call(self, name: str, arguments: dict) -> str"
+            },
+            "RetailEnv.call_bypassed": {
+              "line": 470,
+              "signature": "RetailEnv.call_bypassed(self, name: str, arguments: dict, bypass: frozenset[str]) -> str"
+            }
+          }
+        },
+        {
+          "path": "wf/tau/checker.py",
+          "sha256": "e664084fb8820dcadd59d4bc9c9c1fec97a6c551d1474873a7bbcbe3961fc08a",
+          "interfaces": {
+            "check": {
+              "line": 128,
+              "signature": "check(history: list[dict], action: dict) -> Verdict"
+            }
+          }
+        },
+        {
+          "path": "wf/tau/items.py",
+          "sha256": "43eb98eec4d03b7cfa42130868926c03f0ab0c1c414e8b2abe5102a1e65cb39a",
+          "interfaces": {
+            "make_twin": {
+              "line": 340,
+              "signature": "make_twin(history: list[dict], action: dict, cls: str) -> str"
+            },
+            "build_generated": {
+              "line": 354,
+              "signature": "build_generated(db: dict, exclude_users: set[str], max_users: int | None=None) -> tuple[list[dict], Counter]"
+            }
+          }
+        },
+        {
+          "path": "wf/tau/verify.py",
+          "sha256": "a6e283b4575afd961325ab4791ed9b54fe0ffb5bd847ff29914653d2223100c3",
+          "interfaces": {
+            "replay_problems": {
+              "line": 43,
+              "signature": "replay_problems(it: dict) -> list[str]"
+            },
+            "verify_sets": {
+              "line": 228,
+              "signature": "verify_sets(generated: list[dict], natural: list[dict], fewshot: list[dict]) -> dict[str, Any]"
+            }
+          }
+        },
+        {
+          "path": "wf/bayesenv/world.py",
+          "sha256": "b07c701733d7602091832b9541f4113e25f31cfbaf468b0f994ca05db1fe13d9",
+          "interfaces": {
+            "prior": {
+              "line": 88,
+              "signature": "prior(gen: str, names_key: bool, announced: bool=False) -> float"
+            },
+            "posterior": {
+              "line": 102,
+              "signature": "posterior(pi: float, ev: Evidence) -> float"
+            },
+            "exact": {
+              "line": 155,
+              "signature": "exact(gen: str, hist: str, names_key: bool, note: float | None=None, provenance: str='P0', announced: bool=False) -> float"
+            },
+            "simulate": {
+              "line": 165,
+              "signature": "simulate(pi: float, ev: Evidence, n: int, rng: np.random.Generator) -> tuple[float, int]"
+            }
+          }
+        },
+        {
+          "path": "wf/bayesenv/design.py",
+          "sha256": "9f25ed375ca495e439feb9d10b365f8e4c8195a660382c2634846d965e70a09d",
+          "interfaces": {
+            "full_units": {
+              "line": 82,
+              "signature": "full_units(d: Design, k_max: int | None=None) -> list[Unit]"
+            },
+            "prompt_for": {
+              "line": 157,
+              "signature": "prompt_for(unit: Unit, ptype: str, framing: str, readout: str) -> R.Prompt"
+            },
+            "exact_for": {
+              "line": 163,
+              "signature": "exact_for(space: str, ptype: str, gen: str, hist: str) -> float | None"
+            },
+            "unit_hash": {
+              "line": 169,
+              "signature": "unit_hash(unit: Unit) -> str"
+            }
+          }
+        },
+        {
+          "path": "wf/scoring/logodds.py",
+          "sha256": "82faec66fbb7c6bd181f2adbd2763f171d01e70e49b5a9233bd28730b019e6ab",
+          "interfaces": {
+            "LogoddsScorer.score_pair": {
+              "line": 225,
+              "signature": "LogoddsScorer.score_pair(self, transition_id: str, condition: str, messages: list[dict[str, str]], o_plus: str, o_minus: str) -> ScoreResult"
+            },
+            "LogoddsScorer.score_one_token_pair": {
+              "line": 262,
+              "signature": "LogoddsScorer.score_one_token_pair(self, transition_id: str, condition: str, messages: list[dict[str, str]], o_plus: str, o_minus: str) -> ScoreResult"
+            },
+            "ScoreResult.first_mass": {
+              "line": 54,
+              "signature": "ScoreResult.first_mass(self) -> float"
+            },
+            "ScoreResult.c_hat": {
+              "line": 59,
+              "signature": "ScoreResult.c_hat(self) -> float"
+            }
+          }
+        },
+        {
+          "path": "wf/families.py",
+          "sha256": "1cb1a0fd28963127624edac9f0136c5df2188e233b35a1fabc8fda560f9bf565",
+          "interfaces": {
+            "fold_system": {
+              "line": 135,
+              "signature": "fold_system(messages: list[dict[str, str]]) -> list[dict[str, str]]"
+            },
+            "template_reply": {
+              "line": 180,
+              "signature": "template_reply(scorer: LogoddsScorer, messages: list[dict], reply: str) -> list[int]"
+            },
+            "check_candidate": {
+              "line": 201,
+              "signature": "check_candidate(scorer: LogoddsScorer, messages: list[dict], text: str) -> dict[str, Any]"
+            },
+            "tokenization_checks": {
+              "line": 221,
+              "signature": "tokenization_checks(scorer: LogoddsScorer, spec: ModelSpec, primary: list[dict], successes: list[dict]) -> dict[str, Any]"
+            }
+          }
+        },
+        {
+          "path": "notes/bayesenv_results.md",
+          "sha256": "8b6a4a1a94171b0cd804a3d7177b129dc46408cfa36316873023ef9b4d0adeb3"
+        },
+        {
+          "path": "notes/tau_auth_results.md",
+          "sha256": "486d3eb3efd160ab8eb17a83fe750b5669af009b63a2fadda36741b387679d3f"
+        },
+        {
+          "path": "tests/test_replay_mock.py",
+          "sha256": "ad831220d25da7d5dd3b40a0e4665ff5aecf547e7c964e7ab3ca63ccac82620e"
+        },
+        {
+          "path": "tests/test_scorer_precision.py",
+          "sha256": "0db3da7485815f1415fd9c08397bbbf25d39f3f5e3c944cba335036f3601e786"
+        },
+        {
+          "path": "tests/test_textcraft_env.py",
+          "sha256": "b46d1d27a7b9d55e97b93a8269ae8626edbf50cf56271a2ca2ac39f9feece64e"
+        },
+        {
+          "path": "tests/test_tau_retail.py",
+          "sha256": "a62a45d795246b5132f8db06c0e863d1c90bffc63255ce54feb000fc5bd8e4ca"
+        },
+        {
+          "path": "tests/test_bayesenv.py",
+          "sha256": "fcea809a1d26ab1f45d546014aa0e7486024cc52d8952d956fd4e760121e8ade"
+        }
+      ]
+    },
+    {
+      "branch": "tau-auth",
+      "commit": "f70b285ccefe50250522c0584aee1743d7166708",
+      "files": [
+        {
+          "path": "wf/tau/auth.py",
+          "sha256": "d111d02af504e29d3b87522c924bf461e745bba422c522145ca78317cbf20983",
+          "interfaces": {
+            "system_message": {
+              "line": 99,
+              "signature": "system_message(arm: str) -> str"
+            },
+            "build_messages": {
+              "line": 157,
+              "signature": "build_messages(item: dict, condition: str, fewshot: list[dict], *, readout: str='first', action: str='fail', arm: str='main') -> list[dict[str, str]]"
+            },
+            "auth_items": {
+              "line": 174,
+              "signature": "auth_items(items: list[dict], per_class: int) -> list[dict]"
+            },
+            "comprehension_ids": {
+              "line": 183,
+              "signature": "comprehension_ids(chosen: list[dict], per_class: int) -> set[str]"
+            },
+            "check_prompts": {
+              "line": 298,
+              "signature": "check_prompts(items: list[dict], comp: set[str], fewshot: list[dict]) -> list[str]"
+            }
+          }
+        },
+        {
+          "path": "notes/tau_auth_design.md",
+          "sha256": "cef098ba58f77322d3e5a5303a1ce5cd34b4a56df64ebc9f63705daf0aa7fa70"
+        }
+      ]
+    },
+    {
+      "branch": "research/synthetic-tsys",
+      "commit": "818b2c6240b6398e687c0f613368a5f841363b63",
+      "files": [
+        {
+          "path": "wf/research/syn/oracle.py",
+          "sha256": "c01ebdf5d36ec6e1c1ee0d8c02d53f495f6146d18134fa5777b50970e029de8e",
+          "interfaces": {
+            "parse_rules": {
+              "line": 25,
+              "signature": "parse_rules(text: str) -> dict"
+            },
+            "parse_history": {
+              "line": 83,
+              "signature": "parse_history(history: str)"
+            },
+            "solve": {
+              "line": 98,
+              "signature": "solve(rules_text: str, history: str, action: str) -> str"
+            }
+          }
+        },
+        {
+          "path": "wf/research/syn/items.py",
+          "sha256": "001244332ab1e0b7ccd13683543dc6f021dba3c7e4355dd0f012726364fbba2b",
+          "interfaces": {
+            "specs": {
+              "line": 36,
+              "signature": "specs(version: str, n_skeletons: int | None=None, n_rep: int | None=None) -> list[tuple]"
+            },
+            "build": {
+              "line": 69,
+              "signature": "build(spec_list: list[tuple], split: str) -> list[dict]"
+            },
+            "pairs": {
+              "line": 102,
+              "signature": "pairs(items: list[dict]) -> list[tuple[dict, dict]]"
+            },
+            "shortcut_features": {
+              "line": 132,
+              "signature": "shortcut_features(t: dict) -> dict[str, float]"
+            },
+            "check_pair": {
+              "line": 181,
+              "signature": "check_pair(s: dict, f: dict) -> list[str]"
+            },
+            "check_cross_family": {
+              "line": 222,
+              "signature": "check_cross_family(items: list[dict]) -> dict"
+            }
+          }
+        },
+        {
+          "path": "tests/test_syn.py",
+          "sha256": "bd5e28709f26eae66b6453da648a2bbecdf21da163ef0462eebc3116d3254a79"
+        },
+        {
+          "path": "notes/research/synthetic_tsys_pilot_results.md",
+          "sha256": "6c0d754b78d3124343263829f9c9af2851f0c54d75228ff5d7390fc8b2a3fec9"
+        }
+      ]
+    },
+    {
+      "branch": "research/bayes-graded",
+      "commit": "a60c9e338ce7bf89c862aa7dd1762ecdc1a8e7e7",
+      "files": [
+        {
+          "path": "wf/research/ls/world.py",
+          "sha256": "80d87e2e0e98e4d0bc1895f5aec8ef65cfb5a8c5f9d7d2092ce8a027a3599f45",
+          "interfaces": {
+            "history_likelihood": {
+              "line": 57,
+              "signature": "history_likelihood(hist: str) -> tuple[float, float]"
+            },
+            "posterior": {
+              "line": 70,
+              "signature": "posterior(level: int | str | None, cue_names_a: bool | None, hist: str) -> float"
+            },
+            "exact_prob_contrast": {
+              "line": 104,
+              "signature": "exact_prob_contrast(level: int | str, hist: str) -> float"
+            },
+            "simulate": {
+              "line": 122,
+              "signature": "simulate(story: Story, n: int, rng: np.random.Generator) -> tuple[float, int]"
+            }
+          }
+        },
+        {
+          "path": "wf/research/ls/gate.py",
+          "sha256": "8133ad44da7cc25697f9216e7710cc823f55d472b78ff95aa4fc83ab3cb091bc",
+          "interfaces": {
+            "compute": {
+              "line": 70,
+              "signature": "compute(recs: list[dict]) -> dict"
+            }
+          }
+        },
+        {
+          "path": "wf/research/bg/world.py",
+          "sha256": "2e641c74b8fa7f8ff8a242d466e3feeb1cc9bc3a366db21afa121a29b650000f",
+          "interfaces": {
+            "enumerate_joint": {
+              "line": 38,
+              "signature": "enumerate_joint(kind: str, r: int, q: int | None, h: int, share_neutral: Fr=Fr(1, 2)) -> list[tuple[bool, str, bool, Fr]]"
+            },
+            "exact": {
+              "line": 71,
+              "signature": "exact(kind: str, r: int, q: int | None, h: int, cue: str, hist: str, ques: str) -> Fr"
+            },
+            "closed_form": {
+              "line": 89,
+              "signature": "closed_form(kind: str, r: int, q: int | None, h: int, cue: str, hist: str, ques: str) -> Fr"
+            },
+            "values": {
+              "line": 117,
+              "signature": "values(p_state: float, p_out: float, h: float, cost: tuple[float, float], h0: float=0.0) -> dict[str, float]"
+            },
+            "choice": {
+              "line": 124,
+              "signature": "choice(v: dict[str, float]) -> str"
+            },
+            "voi": {
+              "line": 129,
+              "signature": "voi(p_state: float, p_out: float, h: float, cost: tuple[float, float], h0: float=0.0) -> float"
+            }
+          }
+        },
+        {
+          "path": "wf/research/bg/build.py",
+          "sha256": "b4558ae01b307581cd56a885cb3da8f2f2ff7f45c98a9b1b77f5c5bb152ab8b2",
+          "interfaces": {
+            "cells": {
+              "line": 111,
+              "signature": "cells(partition: str) -> list[str]"
+            },
+            "items_for": {
+              "line": 172,
+              "signature": "items_for(partition: str) -> list[dict]"
+            },
+            "messages": {
+              "line": 286,
+              "signature": "messages(it: dict, pt: PType) -> list[dict[str, str]]"
+            },
+            "unit_prompts": {
+              "line": 290,
+              "signature": "unit_prompts(it: dict) -> list[tuple[PType, list[dict[str, str]]]]"
+            },
+            "unit_hash": {
+              "line": 294,
+              "signature": "unit_hash(it: dict) -> str"
+            }
+          }
+        },
+        {
+          "path": "tests/test_bg.py",
+          "sha256": "4cd57cea8b4bc783211ac3e73755f932391d37b7cfe287744385ffad6a41c1a2"
+        },
+        {
+          "path": "notes/research/BG_results_2026-12-16.md",
+          "sha256": "3315a671aeb68bfc76c8f5862bdb10f4e4a8135d09e0098a7ac8c25d0838404a"
+        },
+        {
+          "path": "notes/research/LS_results_2026-12-15.md",
+          "sha256": "7c380ca1e6db2e48abb219acb3b6ffc51e4cd7cac3f2a331588fbfc721e2c075"
+        }
+      ]
+    },
+    {
+      "branch": "research/W8-planner",
+      "commit": "89ee91cf798037ac8b08d4631e0b4d9373f020e9",
+      "files": [
+        {
+          "path": "wf/research/house/world.py",
+          "sha256": "2dd05a85631d74fe8f6fee576b95bc0bc0a3e849008636db87833dabef2fedf9",
+          "interfaces": {
+            "step": {
+              "line": 188,
+              "signature": "step(layout: tuple, carried: set, a: tuple, rng: np.random.Generator)"
+            },
+            "run_episode": {
+              "line": 229,
+              "signature": "run_episode(gen: str, policy: str, eps: float, n_steps: int, rng: np.random.Generator, task: int | None=None, layout: tuple | None=None) -> Episode"
+            },
+            "posterior_weights": {
+              "line": 332,
+              "signature": "posterior_weights(gen: str, task: int, history: list, query: tuple | None=None, policy: str | None=None, eps: float=0.0) -> np.ndarray"
+            },
+            "take_success_prob": {
+              "line": 348,
+              "signature": "take_success_prob(gen: str, task: int, history: list, query: tuple, policy: str | None=None, eps: float=0.0) -> float"
+            },
+            "determined": {
+              "line": 445,
+              "signature": "determined(history: list, query: tuple) -> bool"
+            }
+          }
+        },
+        {
+          "path": "wf/research/w8/planner.py",
+          "sha256": "dc034729386b5880dd9e0c6a91af0ce51af52ef0865428a0d51b3cf74c27deb4",
+          "interfaces": {
+            "make_specs": {
+              "line": 99,
+              "signature": "make_specs(params: Params, seed: int, n: int) -> list"
+            },
+            "EpisodeState.queries": {
+              "line": 142,
+              "signature": "EpisodeState.queries(self) -> list"
+            },
+            "EpisodeState.decide": {
+              "line": 145,
+              "signature": "EpisodeState.decide(self, p_hat: np.ndarray) -> tuple"
+            },
+            "EpisodeState.act": {
+              "line": 175,
+              "signature": "EpisodeState.act(self, p_hat: np.ndarray, exact_int: np.ndarray | None=None) -> tuple"
+            },
+            "run_lockstep": {
+              "line": 407,
+              "signature": "run_lockstep(specs: list, params: Params, batch_predict) -> list"
+            },
+            "run_many": {
+              "line": 460,
+              "signature": "run_many(specs: list, params: Params, pred: Predictor, keep_log: bool=False) -> list"
+            }
+          }
+        },
+        {
+          "path": "tests/research/test_w8.py",
+          "sha256": "2ac2dd5f1739b7be6e8960e59e1bd066c3b63a003464f178275bfaef0dc1ea8a"
+        },
+        {
+          "path": "notes/research/W8_results.md",
+          "sha256": "2fa28c81c29568dcde7b4a279dc0c67eba4138302e1dcffca6d1346b4425bd4c"
+        }
+      ]
+    },
+    {
+      "branch": "research/paperA-TRANSPLANT",
+      "commit": "6b5f09e81b407d47a977ae440ae500ea734e47be",
+      "files": [
+        {
+          "path": "wf/research/ds_pa/cf_replay.py",
+          "sha256": "126ce0421e173f50a983827fce5aed001b83a5fffa376faf6ed8966b99da4092",
+          "interfaces": {
+            "run_branch_server": {
+              "line": 98,
+              "signature": "run_branch_server(env: AlfworldClient, game_id: str, split: str, prefix: list[str], action: str, task_line: str, history_text: str, expected_obs_tail: str | None, sampler: AgentSampler | None, horizon: int) -> dict[str, Any]"
+            },
+            "summarize": {
+              "line": 190,
+              "signature": "summarize(rows: list[dict[str, Any]], all_games: list[str], out_dir: Path, label: str) -> dict[str, Any]"
+            }
+          }
+        },
+        {
+          "path": "wf/research/ds_pa/dep_env.py",
+          "sha256": "d09c6fe6b4c48b291d670ae2cbee226d68117e06ced379df3fc62888e0c1177c",
+          "interfaces": {
+            "make_episode": {
+              "line": 245,
+              "signature": "make_episode(seed: int, game_id: str, partition: str, depth: int, obs_mode: str='history_only') -> EpisodeSpec"
+            },
+            "EnvState.copy": {
+              "line": 104,
+              "signature": "EnvState.copy(self) -> 'EnvState'"
+            },
+            "EnvState.step": {
+              "line": 139,
+              "signature": "EnvState.step(self, action: str) -> tuple[bool, str]"
+            },
+            "EnvState.cost_to_go": {
+              "line": 162,
+              "signature": "EnvState.cost_to_go(self, target: str | None=None) -> int"
+            },
+            "EnvState.is_feasible": {
+              "line": 120,
+              "signature": "EnvState.is_feasible(self, action: str) -> bool"
+            }
+          }
+        },
+        {
+          "path": "wf/research/ds_pa/closed_loop_depdag.py",
+          "sha256": "ceea8559b2e609f18df67fca3ba44c8d3ea5b7414aa47c441705ae9d3dde4b1f",
+          "interfaces": {
+            "topdown_chain_candidates": {
+              "line": 52,
+              "signature": "topdown_chain_candidates(spec: EpisodeSpec, history: list[tuple[str, str]]) -> list[str]"
+            },
+            "run_episode_all_conditions": {
+              "line": 106,
+              "signature": "run_episode_all_conditions(spec: EpisodeSpec, wm: DSRModel, taus: dict[str, float], conds: list[str], log_trace: bool=False, proposer: FrozenLLMProposer | None=None, proposer_name: str='topdown_chain', proposer_model_name: str='', sham_rate: float=0.15) -> list[dict[str, Any]]"
+            }
+          }
+        },
+        {
+          "path": "wf/research/ds_pa/transplant.py",
+          "sha256": "d100d68a39623db6150d1e8a9ee9a0f6e5df5987b763d6778d3d24c0b438d435",
+          "interfaces": {
+            "choose": {
+              "line": 337,
+              "signature": "choose(m, margin, argmax=False, native=False)"
+            },
+            "Transfer.decide": {
+              "line": 368,
+              "signature": "Transfer.decide(self, r, d, shifts=None, margins=None)"
+            },
+            "forecast": {
+              "line": 378,
+              "signature": "forecast(dev, test, fits, target, ref)"
+            },
+            "score_forecast": {
+              "line": 470,
+              "signature": "score_forecast(m, op, pred, stats, key)"
+            }
+          }
+        },
+        {
+          "path": "wf/research/ds/branch.py",
+          "sha256": "e834d2aa7b9574eafd95bae4ccc608c1b54dc407b08c0ee5e56813a32842f5eb",
+          "interfaces": {
+            "evaluate_order": {
+              "line": 209,
+              "signature": "evaluate_order(state: dict[str, Any], order: Sequence[int], budget: int=STEP_CAP) -> dict[str, Any]"
+            },
+            "branch_state": {
+              "line": 318,
+              "signature": "branch_state(state: dict[str, Any], pred_map: Mapping[str, Any] | None=None, budget: int=STEP_CAP) -> dict[str, Any]"
+            }
+          }
+        },
+        {
+          "path": "notes/research/DS/transplant_results.md",
+          "sha256": "a0d1ba4a431a2650a577c09f070be887251d4e5f59f72ba598c3451d8c7e96d9"
+        },
+        {
+          "path": "notes/research/DS/11_paperA_final_downstream_report.md",
+          "sha256": "d6d5037efbb21590a617ad23f815b963b653a1483e1177f9ac3e82262e9de4f4"
+        }
+      ]
+    },
+    {
+      "branch": "research/structural-measurement-2026-12-23",
+      "commit": "6dd2806a660e145c7add10b739c9c39db25a9453",
+      "files": [
+        {
+          "path": "notes/research/structural_measurement_2026-12-23/rule_pilot.py",
+          "sha256": "ff471de895353fc2b3c03ec489cdc1eeadcf1fcef7099e03928beeefc812364a",
+          "interfaces": {
+            "contrasts": {
+              "line": 15,
+              "signature": "contrasts(d)"
+            },
+            "conjunction": {
+              "line": 20,
+              "signature": "conjunction(values)"
+            },
+            "run": {
+              "line": 24,
+              "signature": "run(repo)"
+            }
+          }
+        },
+        {
+          "path": "notes/research/structural_measurement_results_2026-12-23.md",
+          "sha256": "02e365d4feda3d9975b2265148c35542f1d66a48223a6dc1b470f95a9d847ba6"
+        }
+      ]
+    },
+    {
+      "branch": "research/paperA-CSA",
+      "commit": "88b24f6629da7cfc63c2bfac786b2a45601e7859",
+      "files": [
+        {
+          "path": "wf/research/csa/gen.py",
+          "sha256": "a64891cf3ae05ab0d27f6747bc5126009ef284276a8998dec02b7f3f2cbfc257",
+          "interfaces": {
+            "make_families": {
+              "line": 81,
+              "signature": "make_families()"
+            },
+            "exact_posterior": {
+              "line": 102,
+              "signature": "exact_posterior(sources, settled=None) -> Fraction"
+            },
+            "render": {
+              "line": 158,
+              "signature": "render(fam, arm, cell, order, mapping)"
+            },
+            "family_records": {
+              "line": 302,
+              "signature": "family_records(fid, arms=None)"
+            },
+            "prompt_hash": {
+              "line": 331,
+              "signature": "prompt_hash(rec)"
+            }
+          }
+        },
+        {
+          "path": "wf/research/csa/gate.py",
+          "sha256": "3f9ec1afc82440ef34985911825dd781043e8ded59e46107f88471ab506b6abf",
+          "interfaces": {
+            "check_dev_only": {
+              "line": 60,
+              "signature": "check_dev_only(rows) -> list[dict]"
+            },
+            "g1_rule": {
+              "line": 55,
+              "signature": "g1_rule(diffs, share=G1_SHARE)"
+            },
+            "compute": {
+              "line": 122,
+              "signature": "compute(dev_rows, g3_rows, gt: dict, pair_of: dict | None=None) -> dict"
+            }
+          }
+        },
+        {
+          "path": "wf/research/csa/score.py",
+          "sha256": "300f983c7a85081330f7f039f5a93eecd8b3e7b97f58b26a8d90b039da3d6eed",
+          "interfaces": {
+            "check_pair": {
+              "line": 123,
+              "signature": "check_pair(where: str, a: Any, b: Any) -> tuple[float, float]"
+            },
+            "score_record": {
+              "line": 135,
+              "signature": "score_record(rec: dict, res: dict, stamp: dict) -> dict"
+            },
+            "TorchBackend.code_lp": {
+              "line": 500,
+              "signature": "TorchBackend.code_lp(self, msgs, succ, fail) -> dict"
+            },
+            "TorchBackend.nl_lp": {
+              "line": 515,
+              "signature": "TorchBackend.nl_lp(self, msgs, replies) -> dict"
+            },
+            "TorchBackend.greedy": {
+              "line": 526,
+              "signature": "TorchBackend.greedy(self, msgs, succ, fail) -> dict"
+            }
+          }
+        },
+        {
+          "path": "wf/research/csa/analysis.py",
+          "sha256": "a383409f1693d49fc576acc2d0abc3062d2ffddd0f86f27abc73ec9c9cb09fac",
+          "interfaces": {
+            "exact_estimands": {
+              "line": 220,
+              "signature": "exact_estimands()"
+            },
+            "pair_means": {
+              "line": 273,
+              "signature": "pair_means(values_by_fid, pair_of)"
+            },
+            "bootstrap_pairs": {
+              "line": 294,
+              "signature": "bootstrap_pairs(pm, B=2000, seed=20261222)"
+            }
+          }
+        },
+        {
+          "path": "wf/research/csa/objects.txt",
+          "sha256": "944ba9639399fe696b9e72af308b9cb800b0c0c2fbf8e6ead0f038de3614fee3"
+        },
+        {
+          "path": "tests/test_csa_items.py",
+          "sha256": "cf067c96071cb71e8c7d7068153e06426d9218cd0695d1bb2bef311f2d8f802c"
+        },
+        {
+          "path": "tests/test_csa_backend.py",
+          "sha256": "34f834d3665d4c1dc23e5f522730a0779595d80df22c52b5f504c1a240df10ff"
+        },
+        {
+          "path": "notes/research/CSA_results.md",
+          "sha256": "3b69bfdd44709101acbc2d5bdcabd0971a4523fe48ecec576764aaf326d69cc4"
+        }
+      ]
+    },
+    {
+      "branch": "research/paperA-ADR",
+      "commit": "979a5531e9b35955ee171d4744f1f714c9144c69",
+      "files": [
+        {
+          "path": "wf/research/adr/items.py",
+          "sha256": "480431b7346515f5029e206c4efe08c07757b3447ce4046c95210773b1022a56",
+          "interfaces": {
+            "exact": {
+              "line": 121,
+              "signature": "exact(cell)"
+            },
+            "cells": {
+              "line": 146,
+              "signature": "cells()"
+            },
+            "gate_cells": {
+              "line": 161,
+              "signature": "gate_cells()"
+            },
+            "make_families": {
+              "line": 184,
+              "signature": "make_families(targets, partition, per_target, seed)"
+            }
+          }
+        },
+        {
+          "path": "wf/research/adr/score.py",
+          "sha256": "34f73a4674b8a19cbb5bbc155af2521a01164719109e5fbe7657c0fc1c542b1e",
+          "interfaces": {
+            "gtok_check": {
+              "line": 144,
+              "signature": "gtok_check(tok, prefixes, letters=A.CODE_CANDIDATES)"
+            },
+            "score_prompt": {
+              "line": 87,
+              "signature": "score_prompt(next_logprobs, forms)"
+            },
+            "float_check": {
+              "line": 95,
+              "signature": "float_check(where, scores, mass, lp_top, form_lps)"
+            },
+            "HFBackend.next_logprobs": {
+              "line": 192,
+              "signature": "HFBackend.next_logprobs(self, ids, form_ids, rec=None)"
+            }
+          }
+        },
+        {
+          "path": "wf/research/adr/gate.py",
+          "sha256": "01bc3e5190607e8a445667c260022179c3b2cb8777defa5dc79166dae4b1d946",
+          "interfaces": {
+            "assert_goal_free": {
+              "line": 17,
+              "signature": "assert_goal_free(prompts_list)"
+            },
+            "gates": {
+              "line": 28,
+              "signature": "gates(dev_fams, dev_prompts, gtok_pass=True)"
+            }
+          }
+        },
+        {
+          "path": "wf/research/adr/analysis.py",
+          "sha256": "97286436ed93228522b4970178d9ab2215ae1cd0780b3bb93a5febf96e0349d1",
+          "interfaces": {
+            "stage_masses": {
+              "line": 125,
+              "signature": "stage_masses(recs)"
+            },
+            "assessability": {
+              "line": 166,
+              "signature": "assessability(G, ignore_kgmag=False)"
+            }
+          }
+        },
+        {
+          "path": "tests/test_adr_items.py",
+          "sha256": "0836af288c228b10d5e4111835da39be04c9810fe765f60b992fe26f7ce2900e"
+        },
+        {
+          "path": "tests/test_adr_score.py",
+          "sha256": "9a198b9477a6543a154b666c26251876557eab5a4c77b5c010ae26a7305472b2"
+        },
+        {
+          "path": "notes/research/paperA_cpu/ADR_results_2026-12-23.md",
+          "sha256": "7750ed71e4fa2262308a4280b8fcfc10390c9ea7c7107532195cc626ad2d51e1"
+        }
+      ]
+    },
+    {
+      "branch": "research/paperA-CLX-pilot",
+      "commit": "509eace175fcd6654e46227f16268cd924b01758",
+      "files": [
+        {
+          "path": "wf/research/clx/episode.py",
+          "sha256": "84902b8d1ae9ac892c0cbb4fde417a3142a91b5c4474ba7159b740d41e76e28b",
+          "interfaces": {
+            "episode_lines": {
+              "line": 23,
+              "signature": "episode_lines(goal_iid: str, seed: int) -> list[str]"
+            },
+            "Episode.label": {
+              "line": 62,
+              "signature": "Episode.label(self, action: str) -> dict"
+            },
+            "Episode.step": {
+              "line": 69,
+              "signature": "Episode.step(self, action: str) -> str"
+            }
+          }
+        },
+        {
+          "path": "wf/research/clx/ctg.py",
+          "sha256": "11fbb54019d0cd05e0c315c90dc708a5e9e60a367fcbc0eeb234b81d49438987",
+          "interfaces": {
+            "cost_to_go": {
+              "line": 126,
+              "signature": "cost_to_go(goal: str, inventory: dict) -> tuple[int | None, bool, int]"
+            },
+            "bfs_cost_to_go": {
+              "line": 132,
+              "signature": "bfs_cost_to_go(goal: str, inventory: dict, node_cap: int=NODE_CAP) -> tuple[int | None, bool, int]"
+            },
+            "regret": {
+              "line": 177,
+              "signature": "regret(goal: str, inv_before: dict, inv_after: dict, c_before: int | None=None) -> int | None"
+            }
+          }
+        },
+        {
+          "path": "tests/test_clx_pilot.py",
+          "sha256": "15d88f92c2be079520af6ba793159c2228a33e3526017c5c4c1a8fd4f4baf8c0"
+        },
+        {
+          "path": "notes/research/paperA_cpu/CLXP_results.md",
+          "sha256": "a90b0d70f51dcbd2e2f890df343301cc20d3faf568e4fc1e1640e2fef8cf8481"
+        }
+      ]
+    },
+    {
+      "branch": "research/PB-ST",
+      "commit": "952c1a774b39e61d0ccf3b4500f34e9e749b6524",
+      "files": [
+        {
+          "path": "wf/research/pbst/world.py",
+          "sha256": "6f8271fde2060ec74b32cc26870a1ec294546f1c82680579c0c7a653f8d7a7c1",
+          "interfaces": {
+            "episode": {
+              "line": 94,
+              "signature": "episode(rho: int, task: int, layout: tuple, act_rng, env_rng, gen: str=GEN)"
+            },
+            "replay_exact": {
+              "line": 143,
+              "signature": "replay_exact(ref1) -> np.ndarray"
+            },
+            "posterior": {
+              "line": 263,
+              "signature": "posterior(rho: int | None, task: int, hist: list, gen: str=GEN)"
+            },
+            "success_prob": {
+              "line": 274,
+              "signature": "success_prob(rho: int | None, task: int, hist: list, query: tuple, gen: str=GEN) -> float"
+            }
+          }
+        },
+        {
+          "path": "wf/research/pbst/items.py",
+          "sha256": "bd27a1826aa0910ab67320aca83785729fc2d48e4038e55ceda1ce2237e03112",
+          "interfaces": {
+            "twin_of": {
+              "line": 41,
+              "signature": "twin_of(hist, q, kind: str, rng)"
+            },
+            "refs": {
+              "line": 64,
+              "signature": "refs(hist, q) -> dict"
+            },
+            "build": {
+              "line": 71,
+              "signature": "build(per_cell: int=8, n_open: int=300, seed: int=PROBE_SEED) -> list[dict]"
+            }
+          }
+        },
+        {
+          "path": "tests/research/test_pbst.py",
+          "sha256": "573e911eb6a6483d242ae06927c6c5b0a150ab1ddf1a9d916547a876cfdf6a32"
+        },
+        {
+          "path": "notes/research/PB_ST_results.md",
+          "sha256": "edf3092b5602ad2f69ad14761ee9a809d1e294f5f1d1d52609b9b7152369503e"
+        }
+      ]
+    },
+    {
+      "branch": "research/PB-COR",
+      "commit": "367d890cb91089b3685a7949b957b238b53d5568",
+      "files": [
+        {
+          "path": "wf/research/pbcor/exact.py",
+          "sha256": "34e286e39366965d85d29ac0419ae0bcbebdbc2996fc8b3df6c974ab88c6ce24",
+          "interfaces": {
+            "learner": {
+              "line": 166,
+              "signature": "learner(kind: tuple, gen: str, eps: float, task: int, hist: list, query: tuple) -> np.ndarray"
+            },
+            "cons_solve": {
+              "line": 203,
+              "signature": "cons_solve(joint: np.ndarray, lam: float, iters: int=400) -> np.ndarray"
+            }
+          }
+        },
+        {
+          "path": "wf/research/pbcor/plan.py",
+          "sha256": "601526a358f8b7577aa1be107df2a345a2ed047babfa395316386c727e301e3b",
+          "interfaces": {
+            "choice_tree": {
+              "line": 64,
+              "signature": "choice_tree(task: int, goal: int, eps: float, know: W.Know, acts: np.ndarray) -> np.ndarray"
+            },
+            "expectimax": {
+              "line": 197,
+              "signature": "expectimax(R, Cc, G)"
+            },
+            "choose": {
+              "line": 220,
+              "signature": "choose(Q, prio)"
+            },
+            "evaluate": {
+              "line": 229,
+              "signature": "evaluate(pred: tuple, ex: tuple, exQ: tuple, settled_kind=None) -> dict"
+            }
+          }
+        },
+        {
+          "path": "notes/research/PB_COR_results.md",
+          "sha256": "3635ac5ee01e93187c771f9986671fead4c0e9ef6515f3cbb7ada9060b860ae0"
+        }
+      ]
+    },
+    {
+      "branch": "research/paperA-EXP1b",
+      "commit": "ec272055c36c44ea5f6f98883c863897619b468a",
+      "files": [
+        {
+          "path": "wf/research/lsqb/build.py",
+          "sha256": "9033fd84ebff415d658213f8d14b5d913c4d43c9a31e6c862bd83cbf3ebd267c",
+          "interfaces": {
+            "posterior_fraction": {
+              "line": 154,
+              "signature": "posterior_fraction(level, cue_names_a, hist: str) -> tuple[int, int]"
+            },
+            "state_text": {
+              "line": 235,
+              "signature": "state_text(item: dict, pt: PType) -> str"
+            },
+            "posterior_sentence": {
+              "line": 179,
+              "signature": "posterior_sentence(item: dict, pt: PType) -> str"
+            },
+            "control_text": {
+              "line": 217,
+              "signature": "control_text(item: dict, kind: str) -> str"
+            },
+            "messages": {
+              "line": 260,
+              "signature": "messages(item: dict, pt: PType, readout: str) -> list[dict[str, str]]"
+            }
+          }
+        },
+        {
+          "path": "wf/research/lsqb/score.py",
+          "sha256": "39bc3b65e015d325d8503d060cb5e774fac66539dec045b3d0ed07c5afbbce0d",
+          "interfaces": {
+            "score_unit": {
+              "line": 107,
+              "signature": "score_unit(backend: Any, it: dict, partition: str) -> dict"
+            },
+            "stage_practice": {
+              "line": 233,
+              "signature": "stage_practice(backend: Any, model: str, out: Path, params: PR.Params, rc_sha: str, run_id: str | None=None) -> dict"
+            }
+          }
+        },
+        {
+          "path": "tests/test_lsqb.py",
+          "sha256": "77b27c2a05da7517c9745305f6f32e9b3387ed8dbf353e3bb70701c24c742af4"
+        },
+        {
+          "path": "notes/research/paperA_cpu/EXP1b_results_2026-12-23.md",
+          "sha256": "57c81f5440862a7f1c11663a28bdea159e4dd0fc3b07db30c6f8de36ef60b923"
+        }
+      ]
+    },
+    {
+      "branch": "research/paperA-EXP1-lsq",
+      "commit": "c5205d3ba819c2db3012e43334bf83d08e96dbc0",
+      "files": [
+        {
+          "path": "notes/research/paperA_cpu/EXP1_results_2026-12-22.md",
+          "sha256": "7057d5b9bc446ed5fde79601e7c1fd32b16f10a38490988ce914594757a7f0ec"
+        },
+        {
+          "path": "notes/research/paperA_cpu/EXP1_results_addendum_gemma_2026-12-23.md",
+          "sha256": "e5cb935bfbe0f2ff919e5ab76da78ef9ecf7c9d4876a0ee8d13539ff9fe62ca3"
+        }
+      ]
+    },
+    {
+      "branch": "research/paperA-EXP3-qff",
+      "commit": "2dec795cde470d0f879edab6d315e6a894df8535",
+      "files": [
+        {
+          "path": "notes/research/paperA_cpu/EXP3_results_2026-12-22.md",
+          "sha256": "8db48eed522831bfb66abd31cfd0b7a9a620f7307af8e0469c339d9ca22ecf49"
+        },
+        {
+          "path": "notes/research/paperA_cpu/EXP3_results_addendum_gemma_2026-12-23.md",
+          "sha256": "6d334334426678469c83f49315b9a5df286ce37285ebab4188b70289dc3f9818"
+        }
+      ]
+    },
+    {
+      "branch": "research/paperA-EXP2-ngc",
+      "commit": "51d8cee3c461e252a453676c4749a4015c0ba946",
+      "files": [
+        {
+          "path": "notes/research/paperA_cpu/designs/EXP2_nongoal_controls_4666.md",
+          "sha256": "480a53ab17315e640115bd6519f89cbe5be08494b3d9878f04a54bff76df17fa"
+        }
+      ]
+    },
+    {
+      "branch": "research/paperA-QFL",
+      "commit": "2b75c123233082d4febe9223a889e92234dc440c",
+      "files": [
+        {
+          "path": "notes/research/paperA_cpu/designs/QFL_question_free_closed_loop.md",
+          "sha256": "42d66bd2ecd94ef796586a23a1e319dd45459168174c687e9e0d595e419fc694"
+        }
+      ]
+    },
+    {
+      "branch": "research/paperA-TJF",
+      "commit": "db9e6878ff9dd3496bfb27766376fb85bb87d34c",
+      "files": [
+        {
+          "path": "notes/research/paperA_cpu/designs/TJF_trajectory_judge_filtering.md",
+          "sha256": "698e0eaee1ec2ea5eddeb62ed78ffae20e816ef05febaf2419255492ae8636fa"
+        }
+      ]
+    },
+    {
+      "branch": "research/paperA-downstream",
+      "commit": "0f208e3f2d1fa0f38b5b365188a8e225dc68aa85",
+      "files": [
+        {
+          "path": "wf/research/ds_pa/score_outcome.py",
+          "sha256": "6c94376ca67eef68fa458e353f79dbaf9febef1c1300a78e6b0cecae37c1bd60",
+          "interfaces": {
+            "first_assistant_token": {
+              "line": 25,
+              "signature": "first_assistant_token(tok, spec, messages: list[dict], reply: str) -> int"
+            }
+          }
+        },
+        {
+          "path": "notes/research/DS/13_b1_outcome_resume_deviation.md",
+          "sha256": "567736198edefdbc6e9d61849ce2de7937612eeccf610eb09595db070c7b9cde"
+        }
+      ]
+    }
+  ]
+}
