@@ -1,0 +1,12 @@
+{
+ "eot_id": 106,
+ "n_problems": 0,
+ "n_prompts": 1488,
+ "n_strings": 23,
+ "ok": true,
+ "pf_not_prefix": [],
+ "pf_prefix_all": true,
+ "problems": [],
+ "prompt_tokens_max": 465,
+ "prompt_tokens_mean": 428.0376344086022
+}

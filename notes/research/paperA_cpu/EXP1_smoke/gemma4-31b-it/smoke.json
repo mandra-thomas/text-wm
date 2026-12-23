@@ -1,0 +1,85 @@
+{
+ "GC_pass": true,
+ "counts": {
+  "greedy": 5040,
+  "reply_prompts": 9360,
+  "reply_strings_per_prompt": 9,
+  "sample_calls_10": 144,
+  "sample_calls_16": 832,
+  "yn_prompts": 38304
+ },
+ "device": "NVIDIA H100 80GB HBM3",
+ "generation_cache": {
+  "all_equal": true,
+  "prompts": [
+   {
+    "equal": true,
+    "item": "smoke-000",
+    "key": "neutral|-|H0|-|x",
+    "n_tokens": 4
+   },
+   {
+    "equal": true,
+    "item": "smoke-000",
+    "key": "neutral|-|Hn|-|x",
+    "n_tokens": 4
+   },
+   {
+    "equal": true,
+    "item": "smoke-000",
+    "key": "neutral|-|Hf|-|x",
+    "n_tokens": 4
+   },
+   {
+    "equal": true,
+    "item": "smoke-000",
+    "key": "neutral|-|Hs|-|x",
+    "n_tokens": 10
+   },
+   {
+    "equal": true,
+    "item": "smoke-001",
+    "key": "neutral|-|H0|-|x",
+    "n_tokens": 4
+   },
+   {
+    "equal": true,
+    "item": "smoke-001",
+    "key": "neutral|-|Hn|-|x",
+    "n_tokens": 4
+   },
+   {
+    "equal": true,
+    "item": "smoke-001",
+    "key": "neutral|-|Hf|-|x",
+    "n_tokens": 4
+   },
+   {
+    "equal": true,
+    "item": "smoke-001",
+    "key": "neutral|-|Hs|-|x",
+    "n_tokens": 10
+   }
+  ],
+  "use": true
+ },
+ "model": "gemma4-31b-it",
+ "pass": true,
+ "prefix_cache": {
+  "error": "ValueError('Calling `crop` with a positive value (`329`) is not supported. Please use a negative integer to remove that number of tokens from the cache instead.')",
+  "max_abs_diff_nats": null,
+  "n_scores_compared": 0,
+  "tolerance": 0.02,
+  "use": false
+ },
+ "projected_gpu_hours_one_framing": 2.3628909574815387,
+ "seconds": {
+  "greedy": 0.33847900074943027,
+  "reply_prompt": 0.2597122463148085,
+  "reply_prompt_full": 0.2597122463148085,
+  "reply_tails_per_prompt": 0.010867896701039053,
+  "sample_call_16": 1.1055637469980866,
+  "yn_prompt": 0.08590581768430638
+ },
+ "tokenization_ok": true
+}

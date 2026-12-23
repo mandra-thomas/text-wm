@@ -1,0 +1,25 @@
+{
+ "pass": true,
+ "prompts": {
+  "smoke-000": {
+   "n_bins": 3,
+   "n_draws": 1000,
+   "pass": true,
+   "tail_count": 1,
+   "tail_mass": 0.0013769788116813064,
+   "tail_min": 0.0,
+   "tv": 0.0020606140070545146,
+   "tv_max": 0.0273163648046268
+  },
+  "smoke-001": {
+   "n_bins": 2,
+   "n_draws": 1000,
+   "pass": true,
+   "tail_count": 6,
+   "tail_mass": 0.003122780444933193,
+   "tail_min": 0.0,
+   "tv": 0.0028772195550668097,
+   "tv_max": 0.02487721955506681
+  }
+ }
+}
