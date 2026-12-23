@@ -1,0 +1,20 @@
+== yesno tau_b=0.515625 tau_a=1.484375 G=150 blind fail/ep 1.067 aware 1.573
+supp_useful|raw@tau_aware            n= 338 fail/ep 1.533  delta vs aware -0.040 [-0.073,-0.013]
+supp_useful|margin                   n= 338 fail/ep 0.980  delta vs aware -0.593 [-0.707,-0.473]
+supp_works_notuseful|raw@tau_aware   n= 396 fail/ep 1.560  delta vs aware -0.013 [-0.033,+0.000]
+supp_works_notuseful|margin          n= 396 fail/ep 1.300  delta vs aware -0.273 [-0.367,-0.187]
+supp_works_all|raw@tau_aware         n= 734 fail/ep 1.520  delta vs aware -0.053 [-0.093,-0.020]
+supp_works_all|margin                n= 734 fail/ep 0.880  delta vs aware -0.693 [-0.833,-0.553]
+inflated_fail|raw@tau_aware          n= 138 fail/ep 1.293  delta vs aware -0.280 [-0.373,-0.200]
+inflated_fail|margin                 n= 138 fail/ep 1.293  delta vs aware -0.280 [-0.373,-0.200]
+  suppressed-useful candidates whose copied blind score is still <= tau_aware: 296 of 338
+== B1 tau_b=0.90625 tau_a=1.921875 G=150 blind fail/ep 1.173 aware 1.607
+supp_useful|raw@tau_aware            n= 264 fail/ep 1.573  delta vs aware -0.033 [-0.067,-0.007]
+supp_useful|margin                   n= 264 fail/ep 1.040  delta vs aware -0.567 [-0.687,-0.453]
+supp_works_notuseful|raw@tau_aware   n= 162 fail/ep 1.593  delta vs aware -0.013 [-0.033,+0.000]
+supp_works_notuseful|margin          n= 162 fail/ep 1.447  delta vs aware -0.160 [-0.227,-0.100]
+supp_works_all|raw@tau_aware         n= 426 fail/ep 1.560  delta vs aware -0.047 [-0.080,-0.020]
+supp_works_all|margin                n= 426 fail/ep 0.967  delta vs aware -0.640 [-0.760,-0.520]
+inflated_fail|raw@tau_aware          n= 106 fail/ep 1.427  delta vs aware -0.180 [-0.247,-0.113]
+inflated_fail|margin                 n= 106 fail/ep 1.427  delta vs aware -0.180 [-0.247,-0.113]
+  suppressed-useful candidates whose copied blind score is still <= tau_aware: 251 of 264

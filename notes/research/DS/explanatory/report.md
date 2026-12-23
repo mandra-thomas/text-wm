@@ -36,17 +36,18 @@ Gemma-4-31B has no pv10 fallback and no pv10 suppression. Its fail change is inf
 
 ## Fixed-trajectory splices and closed-loop corrections are different estimands
 
-On DepDAG confirmatory pv10, copying blind log-odds back onto aware scores and re-deciding at the aware tau (`interventions/metrics.json`):
+On DepDAG confirmatory pv10, two splices restore blind scores to a set of candidates. The raw copy (`interventions/metrics.json`) copies blind log-odds onto aware scores and re-decides at the aware tau. The margin edit (`margin_edit/metrics.json`) restores each candidate to its blind margin, `L_blind − tau_blind`, and is the same edit as the closed-loop corrections. Qwen3.5-9B Δ fail per episode versus the unedited aware verifier, with count-matched shams:
 
-| arm (diagnostic) | Qwen3.5-9B Δ fail vs aware | count-matched sham |
-|---|---:|---:|
-| suppressed useful actions (338 candidates) | `−0.040` | `+0.007` |
-| suppressed feasible, not useful (396) | `−0.013` | `+0.026` |
-| inflated failures (138) | `−0.280` | `−0.019` |
+| arm (diagnostic) | margin edit | margin sham | raw copy | raw sham |
+|---|---:|---:|---:|---:|
+| suppressed useful actions (338 candidates) | `−0.593` | `−0.180` | `−0.040` | `+0.007` |
+| suppressed feasible, not useful (396) | `−0.273` | `−0.080` | `−0.013` | `+0.026` |
+| all suppressed feasible (734) | `−0.693` | `−0.254` | `−0.053` | `+0.031` |
+| inflated failures (138) | `−0.280` | `−0.077` | `−0.280` | `−0.019` |
 
-Restoring suppressed useful actions barely moves the fail bit. Restoring false acceptances of failures removes about half of the `+0.507` gap and beats its sham. Both leave the policy short of the blind fail rate (`1.067`). The remainder is consistent with fallback, which is an empty acceptance set rather than a single inflated candidate.
+Correction (23 Dec): an earlier version of this paragraph read the raw-copy column as "restoring suppressed useful actions barely moves the fail bit". That reading does not hold. The aware tau (`1.484`) is above the blind tau (`0.516`), so after the raw copy 296 of the 338 suppressed useful candidates are still rejected; the raw copy hardly restores them. Under the margin edit, restoring suppressed feasible actions removes `0.693` fails per episode, more than the whole `+0.507` gap (the edited policy fails `0.880`, below the blind `1.067`), and restoring inflated failures removes `0.280`. Both exceed their shams. The class deltas overlap and do not add to the gap. Details, intervals and scripts are in `margin_edit/report.md`; the class split is post hoc.
 
-The frozen closed-loop suppression correction on the same model recovered the `+2.678` step harm, and the inflation correction recovered none of it. That result stands. It does not contradict the table above. The closed-loop arm re-executes, so a restored prerequisite changes later states. The splice re-decides logged states and does not score the successor. Archived traces store `L` only on the path that was taken. A closed-loop counterfactual of these splices is not identified.
+The frozen closed-loop suppression correction on the same model recovered the `+2.678` step harm, and the inflation correction recovered none of it. That result stands, and the margin edit on logged states points the same way. The closed-loop arm re-executes, so a restored prerequisite changes later states. The splice re-decides logged states and does not score the successor. Archived traces store `L` only on the path that was taken. A closed-loop counterfactual of these splices is not identified.
 
 ## Controlled versus natural proposals
 

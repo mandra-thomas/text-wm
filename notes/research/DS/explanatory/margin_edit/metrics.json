@@ -1,0 +1,296 @@
+{
+ "note": "Exploratory, post hoc diagnostic on already inspected states. Qwen3.5-9B only. Failing selections per episode (mean over games of the within-game sum), 150 confirmatory DepDAG games, 1,031 logged states, policy pv10 (execute the first candidate whose log-odds clear the 10% false-positive threshold, else the first proposed).",
+ "reference": "unedited true-objective (goal-aware) verifier; every delta is edited minus unedited",
+ "definitions": {
+  "margin_edit": "Restore each candidate in the set to its goal-blind margin (L_blind - tau_blind) and re-decide; other candidates keep L_aware - tau_aware. Same edit as the closed-loop corr_suppression / corr_inflation arms (notes/research/DS/dscl_depdag/metrics.json on research/paperA-downstream).",
+  "raw_copy": "Copy L_blind onto the set and re-decide at tau_aware (interventions/metrics.json). Because tau_aware > tau_blind, most restored suppressed candidates stay rejected; this is not the closed-loop edit.",
+  "sets": {
+   "suppressed_useful": "useful, accepted by blind, rejected by aware",
+   "suppressed_feasible_not_useful": "works, not useful, accepted by blind, rejected by aware",
+   "suppressed_feasible_all": "works, accepted by blind, rejected by aware",
+   "inflated_infeasible": "fails, accepted by aware, rejected by blind"
+  },
+  "sham": "same number of candidates per state drawn at random, same edit, 20 draws, mean reported"
+ },
+ "splice_py": {
+  "yesno": {
+   "supp_useful|raw@tau_aware": {
+    "n": 338,
+    "delta": -0.04,
+    "ci95": [
+     -0.073,
+     -0.013
+    ]
+   },
+   "supp_useful|margin": {
+    "n": 338,
+    "delta": -0.593,
+    "ci95": [
+     -0.707,
+     -0.473
+    ]
+   },
+   "supp_works_notuseful|raw@tau_aware": {
+    "n": 396,
+    "delta": -0.013,
+    "ci95": [
+     -0.033,
+     0.0
+    ]
+   },
+   "supp_works_notuseful|margin": {
+    "n": 396,
+    "delta": -0.273,
+    "ci95": [
+     -0.367,
+     -0.187
+    ]
+   },
+   "supp_works_all|raw@tau_aware": {
+    "n": 734,
+    "delta": -0.053,
+    "ci95": [
+     -0.093,
+     -0.02
+    ]
+   },
+   "supp_works_all|margin": {
+    "n": 734,
+    "delta": -0.693,
+    "ci95": [
+     -0.833,
+     -0.553
+    ]
+   },
+   "inflated_fail|raw@tau_aware": {
+    "n": 138,
+    "delta": -0.28,
+    "ci95": [
+     -0.373,
+     -0.2
+    ]
+   },
+   "inflated_fail|margin": {
+    "n": 138,
+    "delta": -0.28,
+    "ci95": [
+     -0.373,
+     -0.2
+    ]
+   }
+  },
+  "question_free_B1": {
+   "supp_useful|raw@tau_aware": {
+    "n": 264,
+    "delta": -0.033,
+    "ci95": [
+     -0.067,
+     -0.007
+    ]
+   },
+   "supp_useful|margin": {
+    "n": 264,
+    "delta": -0.567,
+    "ci95": [
+     -0.687,
+     -0.453
+    ]
+   },
+   "supp_works_notuseful|raw@tau_aware": {
+    "n": 162,
+    "delta": -0.013,
+    "ci95": [
+     -0.033,
+     0.0
+    ]
+   },
+   "supp_works_notuseful|margin": {
+    "n": 162,
+    "delta": -0.16,
+    "ci95": [
+     -0.227,
+     -0.1
+    ]
+   },
+   "supp_works_all|raw@tau_aware": {
+    "n": 426,
+    "delta": -0.047,
+    "ci95": [
+     -0.08,
+     -0.02
+    ]
+   },
+   "supp_works_all|margin": {
+    "n": 426,
+    "delta": -0.64,
+    "ci95": [
+     -0.76,
+     -0.52
+    ]
+   },
+   "inflated_fail|raw@tau_aware": {
+    "n": 106,
+    "delta": -0.18,
+    "ci95": [
+     -0.247,
+     -0.113
+    ]
+   },
+   "inflated_fail|margin": {
+    "n": 106,
+    "delta": -0.18,
+    "ci95": [
+     -0.247,
+     -0.113
+    ]
+   }
+  },
+  "bootstrap": "2000 whole-game resamples, random.Random(11)"
+ },
+ "sham_py": {
+  "yesno": {
+   "supp_useful|raw": 0.007,
+   "supp_useful|margin": -0.18,
+   "supp_works_notuseful|raw": 0.026,
+   "supp_works_notuseful|margin": -0.08,
+   "inflated_fail|raw": -0.019,
+   "inflated_fail|margin": -0.077,
+   "supp_works_all|raw": 0.031,
+   "supp_works_all|margin": -0.254
+  },
+  "rng": "numpy default_rng([20261217, 2, arm, draw])"
+ },
+ "independent_rederivation": {
+  "yesno": {
+   "tau_blind_fpr10": 0.515625,
+   "tau_aware_fpr10": 1.484375,
+   "blind_fail_per_ep": 1.0666666666666667,
+   "aware_fail_per_ep": 1.5733333333333333,
+   "aware_minus_blind": 0.5066666666666667,
+   "sets": {
+    "suppressed_useful": {
+     "n_candidates": 338,
+     "margin_delta_vs_aware": -0.59333,
+     "margin_ci95_own_bootstrap_seed7": [
+      -0.727,
+      -0.473
+     ],
+     "raw_copy_delta_vs_aware": -0.04,
+     "restored_but_still_rejected_raw": 296
+    },
+    "suppressed_feasible_not_useful": {
+     "n_candidates": 396,
+     "margin_delta_vs_aware": -0.27333,
+     "margin_ci95_own_bootstrap_seed7": [
+      -0.367,
+      -0.187
+     ],
+     "raw_copy_delta_vs_aware": -0.01333,
+     "restored_but_still_rejected_raw": 345
+    },
+    "suppressed_feasible_all": {
+     "n_candidates": 734,
+     "margin_delta_vs_aware": -0.69333,
+     "margin_ci95_own_bootstrap_seed7": [
+      -0.84,
+      -0.553
+     ],
+     "raw_copy_delta_vs_aware": -0.05333,
+     "restored_but_still_rejected_raw": 641
+    },
+    "inflated_infeasible": {
+     "n_candidates": 138,
+     "margin_delta_vs_aware": -0.28,
+     "margin_ci95_own_bootstrap_seed7": [
+      -0.367,
+      -0.2
+     ],
+     "raw_copy_delta_vs_aware": -0.28,
+     "restored_but_still_rejected_raw": 138
+    }
+   }
+  },
+  "question_free_B1": {
+   "tau_blind_fpr10": 0.90625,
+   "tau_aware_fpr10": 1.921875,
+   "blind_fail_per_ep": 1.1733333333333333,
+   "aware_fail_per_ep": 1.6066666666666667,
+   "aware_minus_blind": 0.43333333333333335,
+   "sets": {
+    "suppressed_useful": {
+     "n_candidates": 264,
+     "margin_delta_vs_aware": -0.56667,
+     "margin_ci95_own_bootstrap_seed7": [
+      -0.687,
+      -0.447
+     ],
+     "raw_copy_delta_vs_aware": -0.03333,
+     "restored_but_still_rejected_raw": 251
+    },
+    "suppressed_feasible_not_useful": {
+     "n_candidates": 162,
+     "margin_delta_vs_aware": -0.16,
+     "margin_ci95_own_bootstrap_seed7": [
+      -0.227,
+      -0.1
+     ],
+     "raw_copy_delta_vs_aware": -0.01333,
+     "restored_but_still_rejected_raw": 146
+    },
+    "suppressed_feasible_all": {
+     "n_candidates": 426,
+     "margin_delta_vs_aware": -0.64,
+     "margin_ci95_own_bootstrap_seed7": [
+      -0.753,
+      -0.52
+     ],
+     "raw_copy_delta_vs_aware": -0.04667,
+     "restored_but_still_rejected_raw": 397
+    },
+    "inflated_infeasible": {
+     "n_candidates": 106,
+     "margin_delta_vs_aware": -0.18,
+     "margin_ci95_own_bootstrap_seed7": [
+      -0.247,
+      -0.113
+     ],
+     "raw_copy_delta_vs_aware": -0.18,
+     "restored_but_still_rejected_raw": 106
+    }
+   }
+  }
+ },
+ "inputs": {
+  "states": {
+   "path": "data/ds_pa/depdag_v1.jsonl.gz",
+   "sha256": "6fbe083c6f76d36b896073c4eb297e2986b20b5b2448b51aaf4bd236ad06eacd",
+   "n_confirmatory_states": 1031,
+   "n_games": 150
+  },
+  "yesno": {
+   "scores": "DSPA runs/conf_depdag/qwen3.5-9b",
+   "scores_dirsha256": "01f49e65d988dcc9a958f09ce0f260ab5f1be44486c4dc4669c9b8fd321016b2",
+   "tau_source": "notes/research/DS/dsq_depdag/metrics.json qwen3.5-9b.calibration.*.tau_fpr10",
+   "tau_source_sha256": "e6464232107dd4de3cc2e2adb18884b89792983f4024794b7f7ec595ba870447"
+  },
+  "question_free_B1": {
+   "scores": "DSPA runs/outcome_b1/qwen3.5-9b",
+   "scores_dirsha256": "ec451f05f92b179d50da6000cdf2cd9658d513a7470ebe0e62c0cd66fec9b606",
+   "tau_source": "notes/research/DS/outcome_fmt_b1/metrics.json qwen3.5-9b.calibration.*.tau_fpr10",
+   "tau_source_sha256": "c17ef47ea6c637aee809c98ef9a503274a7b67b7a924c330c77e21a5143b072e"
+  }
+ },
+ "code": {
+  "checkout": "research/paperA-downstream @ 0f208e3",
+  "scripts": {
+   "splice.py": "b0972a3b94a7f14db0a77dfb4e33a3c555d422a28ac5b45ce190b92d97e4f1bd",
+   "sham.py": "89aeee5c64df6fe35af3a075893b524122e592a22e88c3206c78635e52c12255",
+   "derive.py": "72d3590348bf067c04a6cbed0535c31a3d8357afe01df531afbb1ef3858a8ea5"
+  },
+  "outputs": {
+   "splice_out.txt": "44bd1a6e8b2a74df62f328360ead6129a1b53a522634b35be690a53ccdf8899a",
+   "sham_out.txt": "e72cb0ace0e58ad27273c677fb44f94febcb6381b0c216b1d41d53b6ea19ab22"
+  }
+ },
+ "status": "exploratory, post hoc; class split chosen after the closed-loop results were seen"
+}

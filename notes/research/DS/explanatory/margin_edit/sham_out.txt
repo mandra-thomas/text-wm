@@ -1,0 +1,8 @@
+supp_useful            raw    sham mean delta vs aware +0.007 (draw sd 0.017)
+supp_useful            margin sham mean delta vs aware -0.180 (draw sd 0.024)
+supp_works_notuseful   raw    sham mean delta vs aware +0.026 (draw sd 0.018)
+supp_works_notuseful   margin sham mean delta vs aware -0.080 (draw sd 0.024)
+inflated_fail          raw    sham mean delta vs aware -0.019 (draw sd 0.017)
+inflated_fail          margin sham mean delta vs aware -0.077 (draw sd 0.020)
+supp_works_all         raw    sham mean delta vs aware +0.031 (draw sd 0.026)
+supp_works_all         margin sham mean delta vs aware -0.254 (draw sd 0.033)
