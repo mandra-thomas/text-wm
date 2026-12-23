@@ -19,6 +19,7 @@
 #   ADR_SERVE_ENV   python environment with the pinned stack (torch 2.14.1+cu126, transformers 5.23.0)
 #   ADR_HF_CACHE    shared Hugging Face cache (roster weights = "shared")
 #   ADR_MODEL       roster tag; ADR_EXPECT_GPU  L40S | H100; ADR_STAGE  smoke | main
+#   ADR_PREV_JOB    set (by ADR_submit.sh) on a continuation job: the job it is chained on (afterany)
 # smoke: G-TOK (refusing) and every cell of the 2 smoke families -> scores/<model>/smoke/smoke.json (shapes, timing).
 # main:  dev gate pilot (G-TOK on every dev prompt), prompt audit, gates.json (written atomically from the dev files
 #        before any goal prompt), then the confirmatory families only if admitted -> conf/DONE.json.
@@ -48,7 +49,23 @@ unset WF_ADR_TEST WF_ADR_MOCK_READER WF_ADR_MOCK_STOP_AFTER WF_ADR_MOCK_MERGE_NE
 activate_serve
 python -c 'import torch, transformers; v=(torch.__version__, transformers.__version__); print("stack", v); assert v == ("2.14.1+cu126", "5.23.0"), v'
 python -m wf.research.adr.params check "${PARAMS}" >/dev/null
-mkdir -p "${ROOT}/scores" "${ROOT}/weights" "${ROOT}/logs"
+mkdir -p "${ROOT}/scores" "${ROOT}/weights" "${ROOT}/logs/chain"
+
+# continuation job (main only): exit before any weight download unless the predecessor stopped cleanly
+if [[ -n "${ADR_PREV_JOB:-}" ]]; then
+  [[ "${STAGE}" == main ]] || { echo "a continuation is for the main stage only: refused"; exit 2; }
+  M="${ROOT}/scores/${MODEL}"
+  if [[ -f "${M}/conf/DONE.json" ]]; then echo "=== continuation: ${MODEL} confirmatory done; nothing to do ==="; exit 0; fi
+  if [[ -f "${ROOT}/scores/status/${MODEL}.json" ]]; then echo "=== continuation: ${MODEL} has a status marker; nothing to do ==="; exit 0; fi
+  if [[ -f "${M}/gates.json" ]] && ! python -c 'import json, sys; sys.exit(0 if json.load(open(sys.argv[1]))["gates"]["admitted"] else 1)' "${M}/gates.json"; then
+    echo "=== continuation: ${MODEL} not admitted on dev; nothing to do ==="; exit 0
+  fi
+  if [[ ! -f "${ROOT}/logs/chain/${ADR_PREV_JOB}.clean_stop" ]]; then
+    echo "=== continuation: predecessor ${ADR_PREV_JOB} did not end in a clean stop; the chain stops here (read its log) ==="
+    exit 2
+  fi
+  echo "=== continuation of ${ADR_PREV_JOB}: resuming ${MODEL} ==="
+fi
 
 # memory check: host memory of the job >= roster mem_gb, GPU memory >= roster gpu_min_gb (decimal GB, as the cards
 # are sold: an H100 80GB reports 81559 MiB, which is 85.5 GB but below 80 GiB)
@@ -100,7 +117,8 @@ score() {  # $1 = scorer stage; returns 0 (stage done); exits on a clean stop (0
   run_bg python -m wf.research.adr.score --model "${MODEL}" --root "${ROOT}/scores" --params "${PARAMS}" \
     --expect-gpu "${EXPECT}" --stage "$1" || rc=$?
   if (( rc == 3 )); then
-    echo "=== CLEAN STOP in ${1} $(date): files consistent; pace/ADR_submit.sh main ${MODEL} resumes ==="
+    echo "=== CLEAN STOP in ${1} $(date): files consistent; a chained continuation (or pace/ADR_submit.sh main ${MODEL}) resumes ==="
+    [[ -n "${SLURM_JOB_ID:-}" ]] && date '+%F %T' > "${ROOT}/logs/chain/${SLURM_JOB_ID}.clean_stop"
     exit 0
   fi
   if (( rc == 4 )); then

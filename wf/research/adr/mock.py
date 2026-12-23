@@ -89,7 +89,8 @@ class FakeTok:
         return {'input_ids': self.encode(text)}
 
     def decode(self, ids, skip_special_tokens=False):
-        return ''.join(self.pieces[i] for i in ids)
+        drop = set(self.all_special_ids) if skip_special_tokens else set()
+        return ''.join(self.pieces[i] for i in ids if i not in drop)
 
     def convert_ids_to_tokens(self, i):
         return self.pieces[i]

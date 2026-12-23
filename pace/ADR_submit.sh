@@ -6,8 +6,9 @@
 #   pace/ADR_submit.sh tokcheck            # the two pre-freeze token checks (CPU job; no tag needed)
 #   pace/ADR_submit.sh smoke [model...]    # one smoke job per model (G-TOK, every cell of the 2 smoke families)
 #   pace/ADR_submit.sh project [model...]  # raw projected GPU-hours per model from the smoke records (no job)
-#   pace/ADR_submit.sh main [model...]     # one main job per named model (dev, audit, gates, conf if admitted);
-#                                          # no chain between models; also resumes a model after a clean stop
+#   pace/ADR_submit.sh main [model...]     # per named model: one main job (dev, audit, gates, conf if admitted)
+#                                          # plus K continuation jobs chained on it (see below); no chain between
+#                                          # models; also resumes a model after a clean stop
 #   pace/ADR_submit.sh exclude-pending     # scontrol update ExcNodeList on every pending ADR job of jobs.txt
 # Without model names, smoke, project and main take QUEUE_ORDER. Models that are "not run (hardware)" under
 # CARD_80GB = none, carry a status marker, are done, or already have a queued or running ADR job are not submitted.
@@ -18,6 +19,14 @@
 # record is refused the same way (that model only, exit 2).
 # Time limits: smoke 60 min (L40S) or 120 min (H100); main 480 min (fixed). A main job
 # that reaches its limit stops cleanly between families (SIGUSR1 two minutes before) and `main <model>` resumes it.
+# Continuation chain: after a model's main job, `main` submits K more main jobs for that model, each with
+# --dependency=afterany on the previous one and ADR_PREV_JOB set to it. A continuation exits at once (exit 0, before
+# any weight download) when conf/DONE.json or a status marker exists or gates.json does not admit the model; it exits
+# 2 (nothing scored) when its predecessor did not end in a clean stop (no logs/chain/<id>.clean_stop marker), so a
+# refusal or crash is never retried automatically. K = ADR_CHAIN if set, otherwise the number of 480-min jobs the
+# smoke record projects at 1.3 times its raw pace plus 0.25 h per job (one spare beyond the projected need, since
+# the first job is the main job), at most 6. A failed sbatch call for one model is reported (LAUNCH FAILED) and the
+# other models are still submitted; the script then exits 1.
 # Required environment (no cluster path is written in this file):
 #   ADR_ROOT, ADR_CODE, ADR_SERVE_ENV, ADR_HF_CACHE   as in pace/ADR_gpu.sbatch
 # Optional: EXCLUDE_NODES, ADR_ACCOUNT, ADR_QOS, ADR_NICE (default 0), ADR_PART_L40S (default "coc-gpu,ice-gpu"),
@@ -81,11 +90,11 @@ sub() {  # <model> <stage> <expect> sbatch-args... ; prints the job id; logs it 
   id=$(env -u WF_ADR_TEST -u WF_ADR_MOCK_READER -u WF_ADR_MOCK_STOP_AFTER -u WF_ADR_MOCK_MERGE_NEWLINE \
        -u WF_MOCK_SCORE -u WF_MOCK_ENV -u WF_MOCK_AGENT -u PYTHONPATH -u HF_HUB_CACHE -u TRANSFORMERS_CACHE \
        ADR_ROOT="${ROOT}" ADR_CODE="${CODE}" ADR_SERVE_ENV="${SERVE}" ADR_HF_CACHE="${ADR_HF_CACHE}" \
-       ADR_MODEL="${model}" ADR_STAGE="${stage}" ADR_EXPECT_GPU="${expect}" \
+       ADR_MODEL="${model}" ADR_STAGE="${stage}" ADR_EXPECT_GPU="${expect}" ADR_PREV_JOB="${PREV:-}" \
        sbatch --parsable --export=ALL "${COMMON[@]}" "$@") || return 1
   [[ "${id}" =~ ^[0-9]+$ ]] || return 1
   tags=$(git tag --points-at HEAD | grep -E "${TAGRE}" | paste -sd, - || true)
-  echo "$(date '+%F %T') ${tags:--} $(git rev-parse --short HEAD) ${id} stage=${stage} model=${model} sbatch ${COMMON[*]} $*" >> "${ROOT}/jobs.txt"
+  echo "$(date '+%F %T') ${tags:--} $(git rev-parse --short HEAD) ${id} stage=${stage} model=${model} prev=${PREV:--} sbatch ${COMMON[*]} $*" >> "${ROOT}/jobs.txt"
   echo "${id}"
 }
 
@@ -147,6 +156,18 @@ plan_gpu() {  # <stage> models...: prints "model:minutes" for each model to subm
   (( refused == 0 )) || return 2
 }
 
+chain_k() {  # <model>: continuation jobs after the main job (ADR_CHAIN, or projected need at x1.3, at most 6)
+  if [[ -n "${ADR_CHAIN:-}" ]]; then
+    [[ "${ADR_CHAIN}" =~ ^[0-9]+$ ]] || { echo "ADR_CHAIN must be a whole number" >&2; return 1; }
+    echo "${ADR_CHAIN}"; return 0
+  fi
+  pyc - "${ROOT}/scores/$1/smoke/smoke.json" "${MAIN_MINUTES}" <<'PY'
+import json, math, sys
+s = json.load(open(sys.argv[1])); lim = int(sys.argv[2])
+print(min(6, max(1, math.ceil(1.3 * s["projected_scoring_gpu_hours"] / ((lim - 2) / 60 - 0.25)))))
+PY
+}
+
 hhmm() { printf '%02d:%02d:00' $(($1 / 60)) $(($1 % 60)); }
 
 pyc -m wf.research.adr.params check "${PARAMS}" >/dev/null
@@ -163,13 +184,28 @@ case "${MODE}" in
     plan=$(plan_gpu "${MODE}" ${ms}) || prc=$?
     (( prc == 0 || prc == 2 )) || exit 1
     [[ -n "${plan}" ]] || { echo "no model left to submit"; exit "${prc}"; }
+    lrc=0
     for pm in ${plan}; do
       m="${pm%%:*}"; mins="${pm##*:}"
       read -r part cons exp < <(gpu_of "${m}")
-      id=$(sub "${m}" "${MODE}" "${exp}" -p "${part}" --gres=gpu:1 --constraint="${cons}" --mem="$(mem_of "${m}")G" \
-           -t "$(hhmm "${mins}")" "${CODE}/pace/ADR_gpu.sbatch") || { echo "${MODE} job launch for ${m} failed"; exit 1; }
+      args=(-p "${part}" --gres=gpu:1 --constraint="${cons}" --mem="$(mem_of "${m}")G" -t "$(hhmm "${mins}")")
+      PREV=""
+      if ! id=$(sub "${m}" "${MODE}" "${exp}" "${args[@]}" "${CODE}/pace/ADR_gpu.sbatch"); then
+        echo "LAUNCH FAILED ${m}: ${MODE} job not submitted; the other models proceed"; lrc=1; continue
+      fi
       echo "${m}: submitted ${MODE} ${id} (limit ${mins} min)"
+      [[ "${MODE}" == main ]] || continue
+      if ! k=$(chain_k "${m}"); then echo "LAUNCH FAILED ${m}: chain length unknown; no continuation"; lrc=1; continue; fi
+      for ((i = 1; i <= k; i++)); do
+        PREV="${id}"
+        if ! id=$(sub "${m}" "${MODE}" "${exp}" "${args[@]}" --dependency="afterany:${PREV}" "${CODE}/pace/ADR_gpu.sbatch"); then
+          echo "LAUNCH FAILED ${m}: continuation ${i} of ${k} (after ${PREV}) not submitted"; lrc=1; break
+        fi
+        echo "${m}: continuation ${i}/${k} ${id} after ${PREV}"
+      done
+      PREV=""
     done
+    (( lrc == 0 )) || { echo "LAUNCH FAILED: at least one sbatch call failed (see above); exit 1"; exit 1; }
     (( prc == 0 )) || { echo "REFUSED: at least one model was not submitted (see the REFUSED lines above); exit 2"; exit 2; } ;;
   project)
     ms=$(models "$@") || exit 1

@@ -28,7 +28,7 @@ difference qualifier), N3 (CS-a8), N4 (readings inside the margin), m-b (robust 
 R1 (a negligible reading that is nonzero inside the margin is quoted, also in the coherent-propagation row and the U
 sentences), R2 (the "also" label is split when the two differences disagree), R3 (CS-Q8: the goal arm's implied
 reversal at m8), m5 (U sentences for either sign)."""
-import argparse, json, math, os
+import argparse, hashlib, json, math, os
 import numpy as np
 from wf.research.adr import items as A
 
@@ -591,21 +591,130 @@ def analyse_models(per_model):
     return {m: analyse(m, **kw) for m, kw in per_model.items()}
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser(description='ADR frozen analysis for one model')
-    ap.add_argument('--model', required=True); ap.add_argument('--dev-dir', required=True)
-    ap.add_argument('--conf-dir'); ap.add_argument('--gtok', required=True, help='token-check JSON with G-TOK_pass')
-    ap.add_argument('--audit'); ap.add_argument('--out', required=True); ap.add_argument('--B', type=int, default=10000)
-    a = ap.parse_args(argv)
-    with open(a.gtok) as fh: gt = json.load(fh)
+# ---------- run binding: the CLI reads only a scorer run folder and ties every input to its run records ----------
+STAGE_PART = {'dev': ('dev', 'gate'), 'conf': ('conf', 'full')}
+
+
+def _sha(path):
+    with open(path, 'rb') as fh:
+        return hashlib.sha256(fh.read()).hexdigest()
+
+
+def _json(path, what):
+    if not os.path.exists(path):
+        raise MalformedInput(f'{what} missing: {path}')
+    try:
+        with open(path) as fh:
+            return json.load(fh)
+    except (OSError, json.JSONDecodeError) as e:
+        raise MalformedInput(f'{path}: unreadable ({type(e).__name__})')
+
+
+def _norm(x):
+    return json.dumps(json.loads(json.dumps(x, default=float)), sort_keys=True)
+
+
+def load_stage(mdir, stage, model):
+    """One scored stage (dev or conf) of one model, bound to its run records. Refuses (MalformedInput): a missing
+    DONE.json or run_meta.json; a done file or run meta for another stage, model or run; a family file whose SHA-256
+    differs from the done file's `files_sha256` (or a done file listing other files); and a family file whose run id,
+    device, revision, cell list, stage or unit hash differs from the stage's run_meta.json. Returns (families,
+    records, provenance)."""
+    part, which = STAGE_PART[stage]
+    d = os.path.join(mdir, stage)
+    done_p, meta_p = os.path.join(d, 'DONE.json'), os.path.join(d, 'run_meta.json')
+    done, meta = _json(done_p, f'{stage}/DONE.json (the stage is not finished)'), _json(meta_p, f'{stage}/run_meta.json')
+    for k, v in (('stage', stage), ('partition', part), ('which', which), ('model', model)):
+        if meta.get(k) != v:
+            raise MalformedInput(f'{meta_p}: {k} {meta.get(k)!r}, expected {v!r}')
+    if done.get('stage') != stage or done.get('model') != model or done.get('run_id') != meta.get('run_id'):
+        raise MalformedInput(f'{done_p}: stage, model or run id differs from {stage}/run_meta.json')
+    fams = A.families(part)
+    names = {f"{f['id']}.json" for f in fams}
+    shas = done.get('files_sha256')
+    if not isinstance(shas, dict) or set(shas) != names:
+        raise MalformedInput(f'{done_p}: files_sha256 does not list exactly the {len(names)} {part} family files')
+    for f in fams:
+        n = f"{f['id']}.json"
+        if not os.path.exists(os.path.join(d, n)) or _sha(os.path.join(d, n)) != shas[n]:
+            raise MalformedInput(f'{stage}/{n}: missing or changed after the done file (SHA-256 differs)')
+    fams, recs = load_scores(d, part, which, model)
+    for f, r in zip(fams, recs):
+        for k, v in (('run_id', meta['run_id']), ('device', meta.get('device')), ('revision', meta.get('revision')),
+                     ('which', which), ('stage', stage), ('unit_hash', A.unit_hash(f, which))):
+            if r.get(k) != v:
+                raise MalformedInput(f"{stage}/{f['id']}.json: {k} {r.get(k)!r} differs from this run ({v!r})")
+    n = sum(len(r['prompts']) for r in recs)
+    if done.get('n_families') != len(recs) or done.get('n_prompts') != n:
+        raise MalformedInput(f'{done_p}: family or prompt count differs from the files')
+    prov = dict(run_id=meta['run_id'], device=meta.get('device'), revision=meta.get('revision'),
+                commit=meta.get('commit'), done_sha256=_sha(done_p), run_meta_sha256=_sha(meta_p),
+                n_families=len(recs), n_prompts=n)
+    return fams, recs, prov
+
+
+def load_run(root, model):
+    """All inputs of one model's analysis from a scorer run folder `<root>/<model>/` (the scorer's --root), bound to
+    the run records: dev/ and conf/ through `load_stage`; G-TOK from `gtok_dev.json` (the dev token gate the scorer
+    applied; no free path); the prompt audit from `audit.json`; and `gates.json`, which must name this model and the
+    dev run, carry the hash of dev/DONE.json and equal the gates recomputed here from the dev files. The confirmatory
+    stage is read if and only if gates.json admits the model; one run and one device across both stages. The smoke
+    folder is never read. Returns the keyword arguments of `analyse` (without the model) and the provenance."""
+    mdir = os.path.join(root, model)
+    if not os.path.isdir(mdir):
+        raise MalformedInput(f'no run folder for {model} under {root}')
+    dev_fams, dev_recs, pdev = load_stage(mdir, 'dev', model)
+    gp, tp, ap = (os.path.join(mdir, n) for n in ('gtok_dev.json', 'audit.json', 'gates.json'))
+    gt = _json(gp, 'gtok_dev.json (the dev token gate)')
     if not isinstance(gt.get('G-TOK_pass'), bool):
-        raise MalformedInput(f'{a.gtok}: G-TOK_pass must be true or false')
-    dev, dev_recs = load_scores(a.dev_dir, 'dev', 'gate', a.model)
-    conf, conf_recs = load_scores(a.conf_dir, 'conf', 'full', a.model) if a.conf_dir else (None, None)
-    audit = None
-    if a.audit:
-        with open(a.audit) as fh: audit = json.load(fh)
-    res = analyse(a.model, dev, dev_recs, conf, conf_recs, gt['G-TOK_pass'], audit, a.B)
+        raise MalformedInput(f'{gp}: G-TOK_pass must be true or false')
+    for k, v in (('stage', 'dev'), ('model', model), ('revision', pdev['revision']), ('device', pdev['device'])):
+        if gt.get(k) != v:
+            raise MalformedInput(f'{gp}: {k} {gt.get(k)!r} differs from the dev run ({v!r})')
+    audit = _json(tp, 'audit.json (the prompt audit)')
+    rows = audit.get('rows')
+    if audit.get('model') != model or not isinstance(rows, list) or audit.get('n') != len(rows) or \
+            audit.get('selection_sha256') != hashlib.sha256(''.join(r['uid'] for r in rows).encode()).hexdigest():
+        raise MalformedInput(f'{tp}: not this model\'s audit, or its rows do not match its selection hash')
+    from wf.research.adr.score import audit_selection   # the scorer's pinned selection (pure Python, no model)
+    if [r['uid'] for r in rows] != [r['uid'] for r in audit_selection()]:
+        raise MalformedInput(f'{tp}: the audited prompts are not the pinned audit selection')
+    gr = _json(ap, 'gates.json (no analysis before the gates)')
+    for k, v in (('model', model), ('dev_run_id', pdev['run_id']), ('dev_done_sha256', pdev['done_sha256']),
+                 ('revision', pdev['revision']), ('device', pdev['device'])):
+        if gr.get(k) != v:
+            raise MalformedInput(f'{ap}: {k} {gr.get(k)!r} differs from the finished dev run ({v!r})')
+    if _norm(gates(dev_fams, dev_recs, gt['G-TOK_pass'])) != _norm(gr.get('gates')):
+        raise MalformedInput(f'{ap}: the gates recomputed from the dev files differ from gates.json')
+    admitted = gr['gates'].get('admitted')
+    conf_dir = os.path.join(mdir, 'conf')
+    prov = dict(root_model=model, dev=pdev, gtok_dev_sha256=_sha(gp), audit_sha256=_sha(tp), gates_sha256=_sha(ap),
+                admitted=admitted, conf=None, smoke_read=False)
+    kw = dict(dev_fams=dev_fams, dev_recs=dev_recs, conf_fams=None, conf_recs=None, gtok_pass=gt['G-TOK_pass'],
+              audit=audit)
+    if admitted is True:
+        conf_fams, conf_recs, pconf = load_stage(mdir, 'conf', model)
+        for k in ('revision', 'device'):
+            if pconf[k] != pdev[k]:
+                raise MalformedInput(f'conf {k} {pconf[k]!r} differs from dev {pdev[k]!r}: one run condition per model')
+        kw.update(conf_fams=conf_fams, conf_recs=conf_recs); prov['conf'] = pconf  # noqa: E702
+    elif admitted is False:
+        if os.path.exists(conf_dir):
+            raise MalformedInput(f'{conf_dir}: confirmatory files exist for a model the gates did not admit')
+    else:
+        raise MalformedInput(f'{ap}: gates.admitted must be true or false')
+    return kw, prov
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='ADR frozen analysis for one model, from a scorer run folder')
+    ap.add_argument('--model', required=True)
+    ap.add_argument('--root', required=True, help='the scorer\'s --root (holds <model>/dev, conf, gates.json, ...)')
+    ap.add_argument('--out', required=True); ap.add_argument('--B', type=int, default=10000)
+    a = ap.parse_args(argv)
+    kw, prov = load_run(a.root, a.model)
+    res = analyse(a.model, B=a.B, **kw)
+    res = dict(res, inputs=prov)
     tmp = a.out + '.tmp'
     with open(tmp, 'w') as fh: json.dump(res, fh, indent=1, default=float)
     os.replace(tmp, a.out)

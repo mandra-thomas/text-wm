@@ -190,6 +190,32 @@ def test_audit_selection_pinned():
     assert [r['uid'] for r in S.audit_selection('other-seed')] != [r['uid'] for r in sel]
 
 
+def test_audit_leading_special_token_is_not_counted_against_the_letter(tmp_path):
+    class SpecialFirst(M.MockBackend):
+        def generate(self, ids, n, rec):
+            return self.tok.encode('<|im_end|>' + rec['target_code'] + ' more')[:n]
+    S.run_audit(SpecialFirst(), tmp_path, MODEL)
+    a = json.loads((tmp_path / MODEL / 'audit.json').read_text())
+    assert a['n_letter'] == 64 and a['label'] is None                  # the special token is skipped for the test
+    assert all(r['text'].startswith('<|im_end|>') for r in a['rows'])  # and kept in the raw text
+
+
+def test_analysis_binds_to_the_scorer_run_records(pipe, tmp_path):
+    """The analysis command line reads the scorer's own files: dev, G-TOK, audit and gates pass the binding on the
+    pipeline's output; the confirmatory stage (2 families, no done file) is refused for an admitted model."""
+    kw = None
+    with pytest.raises(AN.MalformedInput, match='conf/DONE.json'):
+        kw = AN.load_run(str(pipe['root']), MODEL)
+    fams, recs, prov = AN.load_stage(str(pipe['root'] / MODEL), 'dev', MODEL)
+    assert prov['done_sha256'] == S.file_sha(pipe['root'] / MODEL / 'dev' / 'DONE.json') and len(recs) == 32
+    root = copy_root(pipe, tmp_path, ['dev', 'gtok_dev.json', 'gates.json', 'audit.json'])
+    rec = json.loads((root / MODEL / 'gates.json').read_text()); rec['gates']['admitted'] = False  # noqa: E702
+    (root / MODEL / 'gates.json').write_text(json.dumps(rec))
+    with pytest.raises(AN.MalformedInput, match='gates recomputed'):    # a gates file that is not the recomputation
+        AN.load_run(str(root), MODEL)
+    assert kw is None
+
+
 def test_gates_never_rewritten_and_rerun_ok(pipe, tmp_path):
     assert S.run_gates(pipe['root'], MODEL) == 0                              # identical recomputation is accepted
     root = copy_root(pipe, tmp_path, ['dev', 'gtok_dev.json', 'gates.json'])
@@ -463,8 +489,10 @@ def test_tokcheck_verify(tmp_path):
 
 # ============================================================================ job launch script (stub Slurm)
 STUB_SBATCH = '''#!/usr/bin/env bash
+if [[ -n "${STUB_FAIL:-}" && "$*" == *"${STUB_FAIL}"* ]]; then echo "stub: sbatch error" >&2; exit 1; fi
 n=$(( $(wc -l < "$STUB_DIR/sbatch.log" 2>/dev/null || echo 0) + 1 ))
 printf '%s\\n' "$*" >> "$STUB_DIR/sbatch.log"
+printf '%s\\n' "${ADR_PREV_JOB:-}" >> "$STUB_DIR/prev.log"
 echo $((9000 + n))
 '''
 STUB_SQUEUE = '''#!/usr/bin/env bash
@@ -495,7 +523,7 @@ def submit_repo(tmp_path_factory):
     return code
 
 
-def run_submit(code, tmp_path, *args, queue=''):
+def run_submit(code, tmp_path, *args, queue='', env_extra=None):
     stub = tmp_path / 'stub'; stub.mkdir(exist_ok=True)  # noqa: E702
     for name, txt in (('sbatch', STUB_SBATCH), ('squeue', STUB_SQUEUE), ('scontrol', STUB_SCONTROL)):
         (stub / name).write_text(txt); (stub / name).chmod(0o755)  # noqa: E702
@@ -505,6 +533,7 @@ def run_submit(code, tmp_path, *args, queue=''):
     env.update(PATH=f"{stub}:{env['PATH']}", STUB_DIR=str(stub), ADR_ROOT=str(root), ADR_CODE=str(code),
                ADR_SERVE_ENV=str(Path(sys.executable).parents[1]), ADR_HF_CACHE=str(tmp_path / 'hf'),
                PYTHONDONTWRITEBYTECODE='1')
+    env.update(env_extra or {})
     r = subprocess.run(['bash', str(code / 'pace/ADR_submit.sh'), *args], env=env, capture_output=True, text=True)
     log = (stub / 'sbatch.log').read_text().splitlines() if (stub / 'sbatch.log').exists() else []
     return r.returncode, r.stdout + r.stderr, log, root
@@ -565,10 +594,105 @@ def test_submit_main_needs_passed_smoke_per_model(submit_repo, tmp_path):
     rc, out, log, _ = run_submit(submit_repo, tmp_path, 'main', 'qwen3.5-9b', 'gemma4-31b-it', 'mistral-7b-v0.3')
     assert rc == 2, out
     assert 'REFUSED gemma4-31b-it: smoke no-smoke' in out and 'REFUSED mistral-7b-v0.3: token check' in out
-    assert len(log) == 1 and _arg(log[0], '-t') == '08:00:00' and _arg(log[0], '--exclude') == EXCL
-    assert _arg(log[0], '--constraint') == 'gpu-l40s'
+    # one main job and one continuation chained on it (5.0 h raw x 1.3 fits in one 480-min job; one spare)
+    assert len(log) == 2 and all(_arg(x, '-t') == '08:00:00' and _arg(x, '--exclude') == EXCL for x in log)
+    assert all(_arg(x, '--constraint') == 'gpu-l40s' for x in log)
+    assert _arg(log[0], '--dependency') is None and _arg(log[1], '--dependency') == 'afterany:9001'
+    assert (tmp_path / 'stub' / 'prev.log').read_text().splitlines() == ['', '9001']
     rc, out, _, _ = run_submit(submit_repo, tmp_path, 'project', 'qwen3.5-9b')
     assert rc == 0 and 'qwen3.5-9b passed 0.1000 5.000 1' in out              # ceil((5 + 0.25) * 60 / 478) = 1
+
+
+def _smoke(root, m, h):
+    sm = root / 'scores' / m / 'smoke'
+    sm.mkdir(parents=True)
+    (sm / 'smoke.json').write_text(json.dumps(dict(projected_scoring_gpu_hours=h, seconds_per_prompt=0.1,
+                                                   **{'pass': True})))
+
+
+def test_submit_main_chain_length(submit_repo, tmp_path):
+    _smoke(tmp_path / 'root', 'qwen3.8-27b', 10.0)    # ceil(1.3 * 10 / (478 / 60 - 0.25)) = 2 continuations
+    _smoke(tmp_path / 'root', 'qwen3.5-9b', 200.0)    # capped at 6
+    rc, out, log, root = run_submit(submit_repo, tmp_path, 'main', 'qwen3.8-27b', 'qwen3.5-9b')
+    assert rc == 0, out
+    assert len(log) == 3 + 7
+    deps = [_arg(x, '--dependency') for x in log]
+    assert deps == [None, 'afterany:9001', 'afterany:9002', None] + [f'afterany:{9004 + i}' for i in range(6)]
+    jl = (root / 'jobs.txt').read_text().splitlines()
+    assert [ln.split()[6] for ln in jl] == ['model=qwen3.8-27b'] * 3 + ['model=qwen3.5-9b'] * 7
+    assert [ln.split()[7] for ln in jl][:3] == ['prev=-', 'prev=9001', 'prev=9002']
+    # a queued chain blocks a second main launch for that model
+    q = '\n'.join(ln.split()[4] for ln in jl)
+    rc, out, log2, _ = run_submit(submit_repo, tmp_path, 'main', 'qwen3.8-27b', queue=q + '\n')
+    assert len(log2) == len(log) and 'queued or running; skipped' in out
+    t = tmp_path / 't2'; t.mkdir()
+    _smoke(t / 'root', 'qwen3.5-9b', 1.0)
+    rc, out, log, _ = run_submit(submit_repo, t, 'main', 'qwen3.5-9b', env_extra={'ADR_CHAIN': '0'})
+    assert rc == 0 and len(log) == 1
+
+
+def test_submit_launch_failure_does_not_stop_other_models(submit_repo, tmp_path):
+    write_tokchecks(tmp_path / 'root' / 'tokcheck')
+    rc, out, log, _ = run_submit(submit_repo, tmp_path, 'smoke', env_extra={'STUB_FAIL': 'gpu-h100'})
+    assert rc == 1, out
+    assert 'LAUNCH FAILED gemma4-31b-it' in out and 'LAUNCH FAILED qwen3.8-27b' in out
+    assert len(log) == 3 and all(_arg(x, '--constraint') == 'gpu-l40s' for x in log)   # the L40S models proceed
+    t = tmp_path / 'm'; t.mkdir()
+    _smoke(t / 'root', 'qwen3.5-9b', 1.0)
+    rc, out, log, _ = run_submit(submit_repo, t, 'main', 'qwen3.5-9b', env_extra={'STUB_FAIL': 'afterany'})
+    assert rc == 1 and len(log) == 1 and 'continuation 1 of 1' in out       # main job in, failed continuation named
+
+
+def _gpu_block(start, end_re):
+    txt = (REPO / 'pace' / 'ADR_gpu.sbatch').read_text()
+    i = txt.index(start)
+    m = re.compile(end_re, re.M).search(txt, i)
+    return txt[i:m.end()]
+
+
+def _run_block(tmp_path, body, prev='9001', job='9002'):
+    root = tmp_path / 'root'
+    env = {k: v for k, v in os.environ.items() if not k.startswith(('ADR_', 'SLURM_'))}
+    env.update(ROOT=str(root), MODEL='qwen3.5-9b', STAGE='main', ADR_PREV_JOB=prev, SLURM_JOB_ID=job,
+               PATH=f"{Path(sys.executable).parent}:{env['PATH']}")
+    scr = 'set -euo pipefail\n' + 'mkdir -p "${ROOT}/logs/chain"\n' + body + '\necho PROCEED\n'
+    r = subprocess.run(['bash', '-c', scr], env=env, capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+
+
+def test_gpu_continuation_guard(tmp_path):
+    block = _gpu_block('# continuation job (main only)', r'^fi$')
+    m = tmp_path / 'root' / 'scores' / 'qwen3.5-9b'
+    rc, out = _run_block(tmp_path, block)                       # no clean-stop marker of the predecessor: stop, exit 2
+    assert rc == 2 and 'did not end in a clean stop' in out and 'PROCEED' not in out
+    (tmp_path / 'root' / 'logs' / 'chain').mkdir(parents=True, exist_ok=True)
+    (tmp_path / 'root' / 'logs' / 'chain' / '9001.clean_stop').write_text('x')
+    rc, out = _run_block(tmp_path, block)
+    assert rc == 0 and 'PROCEED' in out                            # predecessor stopped cleanly: resume
+    m.mkdir(parents=True)
+    (m / 'gates.json').write_text(json.dumps({'gates': {'admitted': False}}))
+    rc, out = _run_block(tmp_path, block)
+    assert rc == 0 and 'not admitted' in out and 'PROCEED' not in out
+    (m / 'gates.json').write_text(json.dumps({'gates': {'admitted': True}}))
+    (m / 'conf').mkdir(); (m / 'conf' / 'DONE.json').write_text('{}')  # noqa: E702
+    rc, out = _run_block(tmp_path, block)
+    assert rc == 0 and 'confirmatory done' in out and 'PROCEED' not in out
+    os.remove(m / 'conf' / 'DONE.json')
+    (tmp_path / 'root' / 'scores' / 'status').mkdir(); (tmp_path / 'root' / 'scores' / 'status' / 'qwen3.5-9b.json').write_text('{}')  # noqa: E702
+    rc, out = _run_block(tmp_path, block)
+    assert rc == 0 and 'status marker' in out and 'PROCEED' not in out
+    rc, out = _run_block(tmp_path, block, prev='')                  # not a continuation: the block does nothing
+    assert rc == 0 and 'PROCEED' in out
+
+
+def test_gpu_clean_stop_writes_the_chain_marker(tmp_path):
+    fn = _gpu_block('score() {', r'^}$')
+    for code, want_rc, marker in ((3, 0, True), (4, 4, False), (0, 0, False)):
+        t = tmp_path / str(code); t.mkdir()
+        body = f'run_bg() {{ return {code}; }}\nPARAMS=p; EXPECT=L40S\n{fn}\nscore main\necho AFTER'
+        rc, out = _run_block(t, body)
+        assert rc == want_rc, (code, out)
+        assert (t / 'root' / 'logs' / 'chain' / '9002.clean_stop').exists() is marker, code
 
 
 def test_submit_refuses_untagged_or_dirty(submit_repo, tmp_path):

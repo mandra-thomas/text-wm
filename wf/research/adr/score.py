@@ -514,8 +514,8 @@ def run_audit(be, root, model):
     for rec in audit_selection():
         ids, _ = prefix(be.tok, be.spec, rec)
         gen = be.generate(ids, AUDIT_NEW_TOKENS, rec)
-        text = be.tok.decode(gen)
-        first = text.lstrip()[:1]
+        text = be.tok.decode(gen)                                         # raw text, special tokens kept
+        first = be.tok.decode(gen, skip_special_tokens=True).lstrip()[:1]  # a leading special token is not a letter
         rows.append(dict(uid=rec['uid'], fid=rec['fid'], prompt_key=rec['prompt_key'], text=text,
                          legend_letter=first in (rec['target_code'], rec['other_code'])))
     sel = hashlib.sha256(''.join(r['uid'] for r in rows).encode()).hexdigest()

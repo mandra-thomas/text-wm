@@ -575,6 +575,138 @@ def test_load_scores_from_files(tmp_path):
     with pytest.raises(X.MalformedInput, match='missing'): X.load_scores(str(tmp_path), 'dev', 'gate')
 
 
+# ------------------------------------------------------------------ run binding of the command line (review F1)
+def _sha_file(p):
+    import hashlib
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def _write_stage(mdir, stage, recs, run_id, device='dev0', revision='rev0', model='m'):
+    part, which = X.STAGE_PART[stage]
+    d = mdir / stage; d.mkdir(parents=True)
+    meta = dict(stage=stage, partition=part, which=which, model=model, revision=revision, device=device,
+                commit='c0', run_id=run_id)
+    (d / 'run_meta.json').write_text(json.dumps(meta))
+    shas = {}
+    for f, r in zip(A.families(part), recs):
+        rec = dict(r, unit_hash=A.unit_hash(f, which), which=which, stage=stage, model=model, revision=revision,
+                   device=device, run_id=run_id)
+        (d / f"{f['id']}.json").write_text(json.dumps(rec))
+        shas[f"{f['id']}.json"] = _sha_file(d / f"{f['id']}.json")
+    (d / 'DONE.json').write_text(json.dumps(dict(stage=stage, model=model, run_id=run_id, n_families=len(recs),
+                                                 n_prompts=sum(len(r['prompts']) for r in recs), files_sha256=shas)))
+
+
+def _write_run(root, dev, conf=None, gates_override=None, model='m'):
+    from wf.research.adr import score as S
+    mdir = Path(root) / model
+    _write_stage(mdir, 'dev', dev, 'run-dev', model=model)
+    (mdir / 'gtok_dev.json').write_text(json.dumps({'G-TOK_pass': True, 'stage': 'dev', 'model': model,
+                                                    'revision': 'rev0', 'device': 'dev0'}))
+    rows = [dict(uid=r['uid'], text='K') for r in S.audit_selection()]
+    sel = __import__('hashlib').sha256(''.join(r['uid'] for r in rows).encode()).hexdigest()
+    (mdir / 'audit.json').write_text(json.dumps(dict(model=model, n=64, n_letter=64, share=1.0, label=None,
+                                                     selection_sha256=sel, rows=rows)))
+    g = json.loads(json.dumps(X.gates(DEV, dev, True), default=float))
+    if gates_override: gates_override(g)
+    (mdir / 'gates.json').write_text(json.dumps(dict(model=model, gates=g, dev_run_id='run-dev', revision='rev0',
+                                                     device='dev0', dev_done_sha256=_sha_file(mdir / 'dev/DONE.json'))))
+    if conf is not None:
+        _write_stage(mdir, 'conf', conf, 'run-conf', model=model)
+    return mdir
+
+
+def _rewrite(path, fn, done=None):
+    """Change one family file and, if `done` is given, update that done file's hash so only the run binding can
+    catch the change."""
+    r = json.loads(Path(path).read_text()); fn(r); Path(path).write_text(json.dumps(r))
+    if done is not None:
+        d = json.loads(Path(done).read_text()); d['files_sha256'][Path(path).name] = _sha_file(path)
+        Path(done).write_text(json.dumps(d))
+
+
+@pytest.fixture(scope='module')
+def run_root(tmp_path_factory):
+    base = tmp_path_factory.mktemp('adrrun')
+    dev = simulate(DEV, A.gate_cells(), exact_P(), 21); conf = simulate(CONF, A.cells(), exact_P(), 22)
+    _write_run(base / 'scores', dev, conf)
+    return base / 'scores', dev, conf
+
+
+def _copy(run_root, tmp_path):
+    import shutil
+    dst = tmp_path / 'scores'; shutil.copytree(run_root[0], dst); return dst
+
+
+def test_cli_reads_a_bound_run_and_records_provenance(run_root, tmp_path):
+    root, dev, conf = run_root
+    out = tmp_path / 'm.json'
+    res = X.main(['--model', 'm', '--root', str(root), '--out', str(out), '--B', '300'])
+    ref = X.analyse('m', DEV, dev, CONF, conf, gtok_pass=True, audit=json.loads((root / 'm/audit.json').read_text()), B=300)
+    assert res['status'] == 'analysed'
+    assert _js({k: v for k, v in res.items() if k != 'inputs'}) == _js(ref)       # same numbers as the direct call
+    inp = json.loads(out.read_text())['inputs']
+    assert inp['dev']['run_id'] == 'run-dev' and inp['conf']['run_id'] == 'run-conf' and inp['smoke_read'] is False
+    assert inp['dev']['done_sha256'] == _sha_file(root / 'm/dev/DONE.json')
+    assert inp['conf']['done_sha256'] == _sha_file(root / 'm/conf/DONE.json') and inp['admitted'] is True
+
+
+def _refused(root, match, model='m'):
+    with pytest.raises(X.MalformedInput, match=match):
+        X.load_run(str(root), model)
+
+
+def test_cli_refuses_planted_mixed_folders(run_root, tmp_path):
+    root = _copy(run_root, tmp_path); m = root / 'm'
+    f0, c5 = m / 'dev' / f"{DEV[0]['id']}.json", m / 'conf' / f"{CONF[5]['id']}.json"
+    # a confirmatory file from another run, with the done file's hash updated: caught by the run id
+    _rewrite(c5, lambda r: r.update(run_id='other-run'), done=m / 'conf/DONE.json')
+    _refused(root, "run_id 'other-run' differs")
+    root = _copy(run_root, tmp_path / 'b'); m = root / 'm'; c5 = m / 'conf' / f"{CONF[5]['id']}.json"
+    # the same file changed without updating the done file: caught by the SHA-256
+    _rewrite(c5, lambda r: r.update(run_id='other-run'))
+    _refused(root, 'changed after the done file')
+    root = _copy(run_root, tmp_path / 'c'); m = root / 'm'; f0 = m / 'dev' / f"{DEV[0]['id']}.json"
+    _rewrite(f0, lambda r: r.update(device='other-card'), done=m / 'dev/DONE.json')    # another card in dev
+    _refused(root, "device 'other-card' differs")
+    root = _copy(run_root, tmp_path / 'd'); m = root / 'm'; f0 = m / 'dev' / f"{DEV[0]['id']}.json"
+    _rewrite(f0, lambda r: r.update(revision='rev1', model='m'), done=m / 'dev/DONE.json')   # another revision
+    _refused(root, "revision|more than one model or revision")
+
+
+def test_cli_refuses_gates_gtok_audit_and_conf_mismatch(run_root, tmp_path):
+    def case(name, edit, match):
+        root = _copy(run_root, tmp_path / name); edit(root / 'm'); _refused(root, match)
+    def jedit(p, fn):
+        d = json.loads(p.read_text()); fn(d); p.write_text(json.dumps(d))
+    case('g1', lambda m: jedit(m / 'gates.json', lambda d: d['gates']['G-MAP']['mapping0'].update(mean=9.0)),
+         'gates recomputed from the dev files differ')
+    case('g2', lambda m: jedit(m / 'gates.json', lambda d: d.update(dev_done_sha256='0' * 64)), 'dev_done_sha256')
+    case('g3', lambda m: jedit(m / 'gates.json', lambda d: d.update(dev_run_id='x')), 'dev_run_id')
+    case('t1', lambda m: jedit(m / 'gtok_dev.json', lambda d: d.update(model='qwen3-8b')), 'gtok_dev.json: model')
+    case('t2', lambda m: jedit(m / 'gtok_dev.json', lambda d: d.update(revision='rev9')), 'gtok_dev.json: revision')
+    case('t3', lambda m: os.remove(m / 'gtok_dev.json'), 'gtok_dev.json .*missing')
+    case('a1', lambda m: jedit(m / 'audit.json', lambda d: d['rows'].reverse()), 'audit')
+    case('d1', lambda m: os.remove(m / 'conf/DONE.json'), 'conf/DONE.json')
+    case('d2', lambda m: jedit(m / 'conf/DONE.json', lambda d: d.update(run_id='run-dev')), 'run id differs')
+    case('d3', lambda m: os.remove(m / 'dev/DONE.json'), 'dev/DONE.json')
+    def conf_card(m):        # a consistent confirmatory stage on another card: one run condition per model
+        jedit(m / 'conf/run_meta.json', lambda d: d.update(device='other-card'))
+        for f in CONF:
+            _rewrite(m / 'conf' / f"{f['id']}.json", lambda r: r.update(device='other-card'), done=m / 'conf/DONE.json')
+    case('cc', conf_card, 'conf device .* differs from dev')
+
+
+def test_cli_not_admitted_reads_no_conf(tmp_path):
+    dev = simulate(DEV, A.gate_cells(), exact_P(), 3, legend_ignore=True)
+    mdir = _write_run(tmp_path / 'scores', dev)
+    assert json.loads((mdir / 'gates.json').read_text())['gates']['admitted'] is False
+    res = X.main(['--model', 'm', '--root', str(tmp_path / 'scores'), '--out', str(tmp_path / 'o.json'), '--B', '50'])
+    assert res['status'] == 'not admitted (not assessable)' and res['inputs']['conf'] is None
+    (mdir / 'conf').mkdir()
+    _refused(tmp_path / 'scores', 'did not admit')
+
+
 def test_not_admitted_propagates_and_models_separate():
     ok = simulate(DEV, A.gate_cells(), exact_P(), 3); bad = simulate(DEV, A.gate_cells(), exact_P(), 3, legend_ignore=True)
     out = X.analyse_models({'good': dict(dev_fams=DEV, dev_recs=ok), 'legend-ignoring': dict(dev_fams=DEV, dev_recs=bad)})
