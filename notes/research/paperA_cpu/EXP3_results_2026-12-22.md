@@ -1,4 +1,4 @@
-# EXP3 results: ALFWorld feasibility read without a question (finished model; Gemma-4-31B-it addendum pending)
+# EXP3 results: ALFWorld feasibility read without a question (finished model; Gemma-4-31B-it addendum in Section 9)
 
 Design: `notes/research/paperA_cpu/designs/EXP3_alfworld_question_free_feasibility.md` (this branch; parameters
 addendum `EXP3_parameters.md`, SHA-256 `1af918c4...`, tag `research-EXP3-params-2026-12-22`). The frozen analysis
@@ -261,7 +261,10 @@ behave as the readout assumes. Mistral-7B-v0.3 failed two criteria, either of wh
 Mistral-7B-v0.3 is therefore "not assessable" (decision row 0): no primary, verdict or attribution, and not evidence
 for or against the task-progress reading. Its G0 and G1 checks passed.
 
-## 7. Gemma-4-31B-it: pending addendum
+## 7. Gemma-4-31B-it addendum in Section 9
+
+This section is kept as written before the addendum ran; the addendum's result is in Section 9.
+
 
 Gemma-4-31B-it's Stage 1 has not yet run. Deviation D1 lists it in the frozen budget-mark file, so the outputs label
 it "not run (budget)"; in this run that label means "pending", not a budget stop. When its gates have been decided and,
@@ -304,23 +307,20 @@ code zero, and every gate passed: generation consistency (0 violations in 1,500 
 Stage 1 and Stage 2 files were copied off the cluster and verified file by file by SHA-256. Following deviation D1,
 the pending mark was removed from the analysis input (commit 1a60b8d, D1 addendum entry in the design note) and the
 frozen analysis, byte-identical to the one behind Sections 1 to 8 (no change to `wf/`, `pace/` or `data/` since
-deviation D1, same analysis environment), was run once into `analysis/main_addendum_gemma/`.
+deviation D1, same analysis environment; the working-tree state was not recorded, and the reproduction of the other three models is exact), was run once into `analysis/main_addendum_gemma/`.
 
 Gemma-4-31B-it falls in row G4: each of the three primaries meets the frozen "no material change" rule (the 90%
-envelope and every leave-one-game-out estimate inside the band of plus and minus the smallest effect of interest) on
-both readout scores. With the true task line, compared with the goal-blind prompt (no task line), within-state
+envelope and every leave-one-game-out estimate inside the band of plus and minus the smallest effect of interest) on both readout scores (band: ±0.03 AUROC for discrimination, ±5 points for the two acceptance rates). The rule uses
+the 90% envelope; the intervals given here are the 95% envelopes of the first readout score ($L_F$). With the true task line, compared with the goal-blind prompt (no task line), within-state
 discrimination changes by -0.009 AUROC (95% envelope -0.027 to +0.007), acceptance of useful non-goal actions by
-+1.3 points (-1.2 to +4.2) and acceptance of goal-related failing actions by -0.7 points (-2.1 to +0.9). First moves
-(S1 version a) do not change (0.0 points). The licensed statement is that neither readout shows a change for this
++1.3 points (-1.2 to +4.2) and acceptance of goal-related failing actions by -0.7 points (-2.1 to +0.9). First moves (secondary S1, version a, unadjusted) do not change (0.0 points, 95% envelope 0.0 to 1.2). The licensed statement is that neither readout shows a change for this
 model, which strengthens the existing yes/no statement about Gemma-4-31B-it. This is equivalence within the
 pre-specified margins for this population, not exact equality, and it says nothing about the other models.
 
 Because no primary shows an established shift, no role or object-identity statement is made, for or against. The
-contrasts beside the primaries are reported for completeness only and attribute nothing. One is worth stating
-plainly, because it separates the two task lines against the neutral line: for goal-related failing actions, the
-neutral task line raises acceptance over the goal-blind prompt by 1.7 points (0.2 to 3.9), and the true task line
-lowers it relative to the neutral task line by 2.4 points (-4.4 to -0.5), so the two roughly cancel in the primary.
-These are unadjusted descriptive contrasts outside the Holm family.
+contrasts beside the primaries are reported for completeness only and attribute nothing. The neutral-task splits of
+all three primaries are reported in the companion note as descriptive, unadjusted contrasts outside the Holm family.
+With 18 such contrasts, some intervals excluding zero are expected by chance, and none is read as an explanation.
 
 In the addendum run, the Qwen3.5-9B, Qwen3-8B and Mistral-7B-v0.3 records reproduce Sections 1 to 8 exactly (their
 model objects in the metrics file are identical); Qwen3-8B and Mistral-7B-v0.3 remain not assessable. No result is
