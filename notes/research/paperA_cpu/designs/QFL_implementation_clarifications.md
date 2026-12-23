@@ -28,3 +28,12 @@ None of them changes an arm, a readout, a threshold rule, a gate threshold, a sa
    `EnvState.render_history("blind")` (recipe book, bins, starting inventory, history and, in explicit mode, current
    inventory, without any task line); the prompt line is a separate field of the same row. Replay keys are
    (game id, history hash, action, readout, line) within one model, phase and seed.
+
+6. **Incomplete outcome calibration.** If any infeasible candidate of `depdag_v1` lacks a finite outcome score for any
+   line of a model whose thresholds come from its own qualification phase (every model except Qwen3.5-9B), that model's
+   outcome threshold computation is blocked: no threshold is computed from the remaining scores and no score is imputed.
+   The model's outcome readout is reported as "not assessable (calibration incomplete)". (Qwen3.5-9B's committed file
+   has no missing score on any line.)
+
+7. **A3 fallback count.** When no candidate is acceptable under A3 and the highest-scoring candidate is taken, the step
+   is counted in `n_all_rejected_fallback` and marked `fb` in the trace, exactly as A1's fallback is.
