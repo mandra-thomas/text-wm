@@ -6,7 +6,7 @@
 #SBATCH --cpus-per-task=6
 #SBATCH --gres=gpu:1
 #SBATCH --exclude=atl1-1-03-004-21-0,atl1-1-03-004-23-0
-#SBATCH --signal=B:USR1@120
+#SBATCH --signal=B:USR1@1200
 #
 # QFL (notes/research/paperA_cpu/designs/QFL_question_free_closed_loop.md; clarifications 8-15 in
 # QFL_implementation_clarifications.md). ONE model and ONE stage per job, submitted by pace/research/QFL_submit.sh only
@@ -18,7 +18,10 @@
 #   QFL_MODEL, QFL_STAGE (qual | dev | conf), QFL_SHARD (conf), QFL_CONF_TIME_S (dev: walltime of the conf jobs)
 #   QFL_G1_OUTCOME (Qwen3.5-9B: archived B1 gate.json), QFL_B1_QUAL_DIR (Qwen3.5-9B: archived B1 outcome_qual folder)
 #   QFL_PREV_JOB  set on a continuation job: the job it is chained on (afterany)
-# Exit codes of the Python stage: 0 done, 3 clean stop (SIGUSR1 two minutes before the limit or SIGTERM, passed to
+# Signal margin: SIGUSR1 20 minutes before the limit. The stage stops only between episodes (qualification: between
+# states); one confirmatory episode at the q90 planning load (1,421 queries) takes up to about 3 min on Qwen3.5-9B and
+# several times that on Gemma, so 1200 s is more than twice the slowest model's q90 episode.
+# Exit codes of the Python stage: 0 done, 3 clean stop (SIGUSR1 at the margin or SIGTERM, passed to
 # it; a chain marker logs/chain/<job>.clean_stop only for USR1 without TERM), 4 calibration incomplete / G4,
 # 5 G0, 6 card mismatch, 7 prefix cache, 2 other refusal. Status markers are written by the Python stage.
 set -euo pipefail
@@ -43,8 +46,14 @@ if [[ -n "${QFL_PREV_JOB:-}" ]]; then   # continuation: exit before any download
   case "${STAGE}" in
     qual) [[ -f "${BASE}/calib/${MODEL}/qfl_thresholds_outcome.json" ]] && { echo "=== continuation: qualification done ==="; exit 0; } ;;
     dev)  [[ -f "${BASE}/qfl_conf/${MODEL}/run_meta.json" ]] && { echo "=== continuation: development stage done ==="; exit 0; } ;;
-    conf) [[ -f "${BASE}/qfl_conf/${MODEL}/complete_shard${QFL_SHARD:?}.json" ]] \
-            && { echo "=== continuation: shard done (the job finishing the last shard writes DONE.json) ==="; exit 0; } ;;
+    conf) # exit only if this shard is done and either another shard is still open (its last job finishes the run)
+          # or the finishing records (DONE.json, selfreplay.json, rescore.json) all exist
+          if [[ -f "${BASE}/qfl_conf/${MODEL}/complete_shard${QFL_SHARD:?}.json" ]]; then
+            if python3 -c 'import json,sys; from pathlib import Path; d=Path(sys.argv[1]); S=int(json.loads((d/"run_meta.json").read_text())["shard_plan"]["n_shards"]); a=all((d/f"complete_shard{k}.json").exists() for k in range(S)); f=all((d/n).exists() for n in ("DONE.json","selfreplay.json","rescore.json")); sys.exit(0 if (not a or f) else 1)' "${BASE}/qfl_conf/${MODEL}"; then
+              echo "=== continuation: shard done (the job finishing the last shard writes DONE.json) ==="; exit 0
+            fi
+            echo "=== continuation: every shard complete, finishing records missing: this job finishes the run ==="
+          fi ;;
   esac
   if [[ ! -f "${BASE}/logs/chain/${QFL_PREV_JOB}.clean_stop" ]]; then
     echo "=== continuation: predecessor ${QFL_PREV_JOB} did not end in a clean stop; the chain stops here ==="; exit 2
