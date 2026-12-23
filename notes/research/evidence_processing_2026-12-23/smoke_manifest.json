@@ -1,0 +1,28 @@
+{
+  "families_sha256": "9f0a7bdc1504fab5080ca4a905c49f41febb29acf0f2440d492f409e676b8410",
+  "family_ids": [
+    "smoke-000000",
+    "smoke-000001"
+  ],
+  "key_count": 368,
+  "manifest_sha256": "bc94068c0e9abb9e3bbe615c5e87cf9033a6601cfeb917fd2e06f1220b6871d0",
+  "panel": "ab",
+  "split": "smoke",
+  "surface_counts": {
+    "other": {
+      "bolt": 1,
+      "pin": 1
+    },
+    "room": {
+      "hall": 1,
+      "workshop": 1
+    },
+    "target": {
+      "pen": 1,
+      "stamp": 1
+    },
+    "wording": {
+      "Locate": 2
+    }
+  }
+}

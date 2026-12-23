@@ -1,0 +1,11 @@
+# Evidence-processing instrument: reviewed CPU validation
+
+This is an instrument-validation result, not a language-model experiment result. The [study index](evidence_processing_2026-12-23/README.md) links the independently reviewed design, coverage audit, deterministic inputs, code reviews and sealed synthetic outputs. The design was frozen before scoring, at `90871979`.
+
+The new factorial panel compares a real zero-information sensor report, informative reports of four known strengths, and no report under three independently assigned tasks. This separates the score change caused by adding the report package from the additional change associated with its information. The coverage audit found no equivalent fixed-sensor factorial in the fourteen reviewed studies. The new task does not retrospectively identify the cause of the previous noisy-look interaction.
+
+The [programmed examples](evidence_processing_2026-12-23/synthetic_validation/report.md) recover additive offsets, task-specific slopes, opposing update directions, nonlinear readout, transcript shifts and copy double counting. They also preserve itemwise interactions that cancel in signed averages. A shared nonlinear map produces nonzero response and copy-sensitivity interactions even when it adds the same latent evidence in every task. Consequently, either interaction by itself cannot identify task-specific evidence processing or repeated-evidence double counting.
+
+Independent CPU checks covered the oracle, matched prompts, numerical gates, supported nonlinear fitting, family-level uncertainty and a complete injected-scorer execution from interrupted smoke through the development pilot. The injected scorer is a test fixture. Real throughput, model qualification, uncertainty curves and hypothesis comparisons remain to be measured separately for Gemma-4-31B-IT, Qwen3-8B, OLMo-2-7B-Instruct and Qwen3.5-9B.
+
+The automatic pipeline can run only the two-family technical smoke and, after a passing measured gate, the 48-family base development pilot. Starting-prior and sequential panels require separate decisions. Prospective confirmation requires a complete eligibility register, a measured resource bound and a separately frozen sample size and predictor specification. No frozen manuscript or historical verdict changes.

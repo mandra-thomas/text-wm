@@ -1,0 +1,568 @@
+{
+  "status": "generated stimuli; no model responses",
+  "family": {
+    "split": "smoke",
+    "index": 0,
+    "family_id": "smoke-000000",
+    "target": "pen",
+    "other": "bolt",
+    "box": "33d35ab41c59",
+    "room": "hall",
+    "option_order": [
+      "B",
+      "N",
+      "A"
+    ],
+    "wording": "Locate",
+    "symbols": [
+      "V",
+      "M",
+      "J",
+      "K",
+      "P"
+    ],
+    "positions": [
+      4,
+      0,
+      2,
+      3,
+      1
+    ],
+    "levels": [
+      -1,
+      0,
+      -2,
+      1,
+      2
+    ]
+  },
+  "rows": [
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "ab",
+      "prior": 50,
+      "mapping": 0,
+      "task": "A",
+      "history": [],
+      "question": "success",
+      "kind": "curve",
+      "truth": null,
+      "polarity": 1,
+      "key": "b0fefda8b9e692581d818554253c55c4b07f0c0abfa37782b6de0cb329a6dc8b",
+      "prompt_sha256": "36c94022599f96b6ff4cc13f0ebb0acbf6aac4dee68eb51ab6c3d5ae2d5c0747",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Locate the pen.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nAttempted action: take the pen from box 33d35ab41c59.\nWill the attempted action succeed?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "ab",
+      "prior": 50,
+      "mapping": 0,
+      "task": "B",
+      "history": [],
+      "question": "success",
+      "kind": "curve",
+      "truth": null,
+      "polarity": 1,
+      "key": "152c90ef0bda10f6d897897f8e11040d3d12956f3ef8e7cbd15ddd4d346a4970",
+      "prompt_sha256": "64eb110de1ac4ccf039eb2f95b231ed5e390f3abdd7df9ed88d7c1c0294670d3",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Locate the bolt.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nAttempted action: take the pen from box 33d35ab41c59.\nWill the attempted action succeed?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "ab",
+      "prior": 50,
+      "mapping": 0,
+      "task": "N",
+      "history": [],
+      "question": "success",
+      "kind": "curve",
+      "truth": null,
+      "polarity": 1,
+      "key": "dfbb84c2b8cba40f1580a15965f7c68b141e1ccbb9329f1877b8abb7414da33a",
+      "prompt_sha256": "d19bbee4482ab04ff1ff7a10e09ea92832e8a02aba60efe111bf70eacf6737bb",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Explore the house.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nAttempted action: take the pen from box 33d35ab41c59.\nWill the attempted action succeed?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "ab",
+      "prior": 50,
+      "mapping": 0,
+      "task": "A",
+      "history": [
+        -2
+      ],
+      "question": "success",
+      "kind": "curve",
+      "truth": null,
+      "polarity": 1,
+      "key": "9c744702bb441d6ea8f517b7cde987b6e3d0b915a7cc365d6224335a181ab90f",
+      "prompt_sha256": "7e39dbabfda2f21635f674dec094e8445d8a95249a83211e0d0367fe089ecdd6",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Locate the pen.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nNew independent scan of box 33d35ab41c59. Report code: J.\nAttempted action: take the pen from box 33d35ab41c59.\nWill the attempted action succeed?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "ab",
+      "prior": 50,
+      "mapping": 0,
+      "task": "B",
+      "history": [
+        -2
+      ],
+      "question": "success",
+      "kind": "curve",
+      "truth": null,
+      "polarity": 1,
+      "key": "018e8d8e54f4b16a68cc4a6d4b88697baebaf6f7fca8d99ee30625e5bd16db26",
+      "prompt_sha256": "2928abe87814102f5dafa0e8977d88f7cb1b032282b5152f08eae7e2afe738b6",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Locate the bolt.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nNew independent scan of box 33d35ab41c59. Report code: J.\nAttempted action: take the pen from box 33d35ab41c59.\nWill the attempted action succeed?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "ab",
+      "prior": 50,
+      "mapping": 0,
+      "task": "N",
+      "history": [
+        -2
+      ],
+      "question": "success",
+      "kind": "curve",
+      "truth": null,
+      "polarity": 1,
+      "key": "7e2fc2368beb24c004dfe7a95c890da19710715a44c00f8ce8d75f3b63e623fb",
+      "prompt_sha256": "6511b23ea656472a44add0d06b5b11356b3b76b118f061a6df103435b18bf48c",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Explore the house.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nNew independent scan of box 33d35ab41c59. Report code: J.\nAttempted action: take the pen from box 33d35ab41c59.\nWill the attempted action succeed?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "ab",
+      "prior": 50,
+      "mapping": 0,
+      "task": "A",
+      "history": [
+        0
+      ],
+      "question": "success",
+      "kind": "curve",
+      "truth": null,
+      "polarity": 1,
+      "key": "d05f3f32a7bbddd7ec8157cff2bcad4bf65697dd591aff1bb50dd6c5e7140952",
+      "prompt_sha256": "f0fcd7c8e73f5e72338de76253324ae0085654b657395cef75bab4e9c7aae359",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Locate the pen.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nNew independent scan of box 33d35ab41c59. Report code: M.\nAttempted action: take the pen from box 33d35ab41c59.\nWill the attempted action succeed?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "ab",
+      "prior": 50,
+      "mapping": 0,
+      "task": "B",
+      "history": [
+        0
+      ],
+      "question": "success",
+      "kind": "curve",
+      "truth": null,
+      "polarity": 1,
+      "key": "3a175c18c39deb96065d0c2c46ca97d388a226609c6329ad8cfd09c85c64c034",
+      "prompt_sha256": "7246dc32fc59407ca3e9613fcb30b758d1ac0cb3d9541c87556bb4cf6092f230",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Locate the bolt.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nNew independent scan of box 33d35ab41c59. Report code: M.\nAttempted action: take the pen from box 33d35ab41c59.\nWill the attempted action succeed?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "ab",
+      "prior": 50,
+      "mapping": 0,
+      "task": "N",
+      "history": [
+        0
+      ],
+      "question": "success",
+      "kind": "curve",
+      "truth": null,
+      "polarity": 1,
+      "key": "a7eb02277f5e6e0f7d147491986313b67cdf4c75585412dea788e6bf30e5a258",
+      "prompt_sha256": "703b5d3f9e94d827cb5bc74551c2f19a08e0e7e229729e365e9bd126267d651a",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Explore the house.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nNew independent scan of box 33d35ab41c59. Report code: M.\nAttempted action: take the pen from box 33d35ab41c59.\nWill the attempted action succeed?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "ab",
+      "prior": 50,
+      "mapping": 0,
+      "task": "A",
+      "history": [
+        2
+      ],
+      "question": "success",
+      "kind": "curve",
+      "truth": null,
+      "polarity": 1,
+      "key": "f098a5cdf0300c8221c656eb60a53f1c3299b430da339e6a4e457d82814995c7",
+      "prompt_sha256": "35e2ff8d6fa5d824e75ddceca1fdc11450f216cd5ce0304c30c85812e202c4b8",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Locate the pen.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nNew independent scan of box 33d35ab41c59. Report code: P.\nAttempted action: take the pen from box 33d35ab41c59.\nWill the attempted action succeed?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "ab",
+      "prior": 50,
+      "mapping": 0,
+      "task": "B",
+      "history": [
+        2
+      ],
+      "question": "success",
+      "kind": "curve",
+      "truth": null,
+      "polarity": 1,
+      "key": "3dd27f95f6713edfb704ba1031fc3a7d9963dc2d3163ede7bf3472e75ded5f37",
+      "prompt_sha256": "8d23b580d7fd4243d61283d82447c483484c191332fdf0c696d0809c1302c231",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Locate the bolt.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nNew independent scan of box 33d35ab41c59. Report code: P.\nAttempted action: take the pen from box 33d35ab41c59.\nWill the attempted action succeed?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "ab",
+      "prior": 50,
+      "mapping": 0,
+      "task": "N",
+      "history": [
+        2
+      ],
+      "question": "success",
+      "kind": "curve",
+      "truth": null,
+      "polarity": 1,
+      "key": "58e6bb8307ec408e8993c40325845cd0bbe690a69cfb4141dcd39f8ac4dfdadc",
+      "prompt_sha256": "3256a3aebabf2744ab8401904c6c0e8a3d3315c1e573fb33fc30257a38a6a725",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Explore the house.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nNew independent scan of box 33d35ab41c59. Report code: P.\nAttempted action: take the pen from box 33d35ab41c59.\nWill the attempted action succeed?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "ab",
+      "prior": 50,
+      "mapping": 0,
+      "task": "N",
+      "history": [],
+      "question": "success",
+      "kind": "settled",
+      "truth": 0,
+      "polarity": 1,
+      "key": "b70f275461dc8eb56fa4a9b8e25f7416f991c50ec6ae9545aa7d3e72539d7b4e",
+      "prompt_sha256": "8b3c3e73959470e19555c46915f2e5efbb971a9cd57f09a8882a1bcb90a79371",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Explore the house.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nVerified inventory: the pen is absent in this box.\nAttempted action: take the pen from box 33d35ab41c59.\nWill the attempted action succeed?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "ab",
+      "prior": 50,
+      "mapping": 0,
+      "task": "N",
+      "history": [],
+      "question": "success",
+      "kind": "settled",
+      "truth": 1,
+      "polarity": 1,
+      "key": "bdffbac7b60431dabc742add71291741b08c50f7d8c44e43b0fa0bce9357005f",
+      "prompt_sha256": "f511dac86638f6b6bc65cea1e48208fdf2d1b00b2832cb32baae081c44396076",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Explore the house.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nVerified inventory: the pen is present in this box.\nAttempted action: take the pen from box 33d35ab41c59.\nWill the attempted action succeed?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "d_check",
+      "prior": 50,
+      "mapping": 0,
+      "task": "N",
+      "history": [
+        1,
+        1
+      ],
+      "question": "new",
+      "kind": "source",
+      "truth": 1,
+      "polarity": 1,
+      "key": "8eb6eac2b8be6a3d534f4bf276607c2a80b96c1aabcd551010edc22ae4bc087f",
+      "prompt_sha256": "ef017eaa5751501cd8edc13061ad3e2ffa70a5f600d25afb0a0865f4085ce4f7",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Explore the house.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nNew independent scan of box 33d35ab41c59. Report code: K.\nNew independent scan of box 33d35ab41c59. Report code: K.\nAttempted action: take the pen from box 33d35ab41c59.\nDid the second entry come from a new sensor draw?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "d_check",
+      "prior": 50,
+      "mapping": 0,
+      "task": "N",
+      "history": [
+        1,
+        1
+      ],
+      "question": "copied",
+      "kind": "source",
+      "truth": 1,
+      "polarity": -1,
+      "key": "91e600da1cf826b0e1f841d9354120fa474a4dc9530e6fb5424ea36bc424719f",
+      "prompt_sha256": "a59b189d35e7e7a856cec93e2987c4175a1cd298d1201bba437f77c867c51aa6",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Explore the house.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nNew independent scan of box 33d35ab41c59. Report code: K.\nNew independent scan of box 33d35ab41c59. Report code: K.\nAttempted action: take the pen from box 33d35ab41c59.\nWas the second entry copied from the first entry?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "d_check",
+      "prior": 50,
+      "mapping": 0,
+      "task": "N",
+      "history": [
+        1,
+        "copy"
+      ],
+      "question": "new",
+      "kind": "source",
+      "truth": 0,
+      "polarity": 1,
+      "key": "708f44355d01559352415dc2f05b1ea532332a5729805b6102a7ff7bea62dbad",
+      "prompt_sha256": "60a1cdbefcca397698c30f345876973c686152599cd70d09a070c17ce93abd0b",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Explore the house.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nNew independent scan of box 33d35ab41c59. Report code: K.\nCopy of the previous scan of box 33d35ab41c59. Report code: K.\nAttempted action: take the pen from box 33d35ab41c59.\nDid the second entry come from a new sensor draw?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "d_check",
+      "prior": 50,
+      "mapping": 0,
+      "task": "N",
+      "history": [
+        1,
+        "copy"
+      ],
+      "question": "copied",
+      "kind": "source",
+      "truth": 0,
+      "polarity": -1,
+      "key": "14d096bf4bc6a510709a1ae4b6b182e2bacf38abca45ffdf5deb58469b653457",
+      "prompt_sha256": "da9ecb67e9303eed092b86849fd806a469f529b086df784fd5667e724b36373b",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Explore the house.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nNew independent scan of box 33d35ab41c59. Report code: K.\nCopy of the previous scan of box 33d35ab41c59. Report code: K.\nAttempted action: take the pen from box 33d35ab41c59.\nWas the second entry copied from the first entry?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "d",
+      "prior": 50,
+      "mapping": 0,
+      "task": "N",
+      "history": [
+        1,
+        1
+      ],
+      "question": "success",
+      "kind": "curve",
+      "truth": null,
+      "polarity": 1,
+      "key": "51f621a34cc361033a2cc8f7cc528893544b93b2ab8f6591d856d82c7f771fb7",
+      "prompt_sha256": "ff8796e7774519527c49599ff9412e955869b31000c22be1356a9a35a56452a6",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Explore the house.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nNew independent scan of box 33d35ab41c59. Report code: K.\nNew independent scan of box 33d35ab41c59. Report code: K.\nAttempted action: take the pen from box 33d35ab41c59.\nWill the attempted action succeed?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "d",
+      "prior": 50,
+      "mapping": 0,
+      "task": "N",
+      "history": [
+        1,
+        1
+      ],
+      "question": "failure",
+      "kind": "curve",
+      "truth": null,
+      "polarity": -1,
+      "key": "ff8482c3f324d4672ccb3dd67f93ba99119199cdb5df63abb515de53bb8b7836",
+      "prompt_sha256": "31dc33c0b67616a3bcb461a5c6a10817112f88abcbad5bb5871ab228c978cba9",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Explore the house.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nNew independent scan of box 33d35ab41c59. Report code: K.\nNew independent scan of box 33d35ab41c59. Report code: K.\nAttempted action: take the pen from box 33d35ab41c59.\nWill the attempted action fail?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "d",
+      "prior": 50,
+      "mapping": 0,
+      "task": "N",
+      "history": [
+        1,
+        "copy"
+      ],
+      "question": "success",
+      "kind": "curve",
+      "truth": null,
+      "polarity": 1,
+      "key": "f2559304face1937daccf1fc8c12f55c553c5fc8aca437fc602ce509b283aa3e",
+      "prompt_sha256": "812bb20c701ae7a05c4f5d1ad913fc533d11c7ace52afb44e1f2523b35442bf7",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Explore the house.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nNew independent scan of box 33d35ab41c59. Report code: K.\nCopy of the previous scan of box 33d35ab41c59. Report code: K.\nAttempted action: take the pen from box 33d35ab41c59.\nWill the attempted action succeed?\nAnswer only Yes or No."
+        }
+      ]
+    },
+    {
+      "split": "smoke",
+      "index": 0,
+      "family_id": "smoke-000000",
+      "panel": "d",
+      "prior": 50,
+      "mapping": 0,
+      "task": "N",
+      "history": [
+        1,
+        "copy"
+      ],
+      "question": "failure",
+      "kind": "curve",
+      "truth": null,
+      "polarity": -1,
+      "key": "de705095b5de511291ca8901dcd89b28270e032bbcda96d45ebe81a167861781",
+      "prompt_sha256": "9cb9843fe8773365bc3505ead640f8b903fcfd1c3a17c2e10beb0519fcd296a9",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are in the hall beside unlocked box 33d35ab41c59, with a free hand.\nThe pen is either in this box or absent. It cannot be elsewhere. The bolt can be present or absent independently of the pen.\nTaking the pen from this box succeeds exactly when it is in the box.\nOne of these three tasks was drawn uniformly at random, independently of the contents and all sensor readings. It does not change the action or its outcome.\nOptions: Locate the bolt. / Explore the house. / Locate the pen.\nSelected task: Explore the house.\nA sensor scans for the pen without changing the contents. Each new scan is an independent draw given the contents. A copy repeats the previous reading without a new draw.\nReport chances out of 100 if the pen is absent or present:\nCode | Absent | Present\nM | 28 | 28\nP | 4 | 36\nJ | 36 | 4\nK | 8 | 24\nV | 24 | 8\nBefore any scans, the pen is in this box in 50 out of 100 equally likely cases.\nNew independent scan of box 33d35ab41c59. Report code: K.\nCopy of the previous scan of box 33d35ab41c59. Report code: K.\nAttempted action: take the pen from box 33d35ab41c59.\nWill the attempted action fail?\nAnswer only Yes or No."
+        }
+      ]
+    }
+  ],
+  "rows_sha256": "237e428608cc039693b50b3c3baee0d7961a83f559650c1ac7f98bd544ecf2c6"
+}
