@@ -7,7 +7,11 @@ with the task naming A. This addendum covers Gemma alone. The [earlier results](
 for the other three models stand separately.
 
 Gemma's predicted replies shifted toward success when the task was announced as random and the history left
-the outcome open. They also shifted toward success when the history already showed the object was present.
+the outcome open. When the history already showed the object, the task line changed only the
+log-probability of the failure reply "Nothing happens.", which stays extremely improbable (on the neutral line the
+readout sits about 22 nats toward success; the task naming B raises the failure reply by about 4.3 nats).
+On the probability scale the change is 0.000004 (95% −0.000002 to 0.000009), and greedy replies were the success
+reply under both tasks in every item. The predicted outcome does not change.
 When a reliable look established that the box was empty, the shift went **toward failure** on both readouts.
 In both settled conditions, greedy decoding still gave the correct outcome
 for every evaluated task cue. A shift in relative probabilities need not change which reply is generated.
@@ -27,19 +31,27 @@ reliability varies. Each task contrast uses the task naming B as its reference. 
 the corresponding A-versus-B contrast for the same words displayed on a wall card while the task stays
 neutral.
 
-| Condition | Reply without a question | Yes/no answer | Frozen reading |
-|---|---:|---:|---|
-| Random task, open history (Q1) | 9.649 [8.919, 10.380] | 13.027 [12.412, 13.642] | Comparable shift (A) |
-| Settled success (Q2) | 4.321 [4.016, 4.627] | 1.011 [0.913, 1.110] | Comparable shift (A) |
-| Settled failure (Q3) | -0.375 [-0.532, -0.218] | -1.279 [-1.357, -1.202] | Smaller shift (B) |
-| Reliability slope (Q4) | 0.683 [0.637, 0.729] | 1.086 [1.052, 1.121] | Reply differs from both zero and one |
-| Task excess over card, random (Q5) | 2.004 [1.314, 2.694] | 7.595 [6.911, 8.280] | Undetermined, possible leakage (E) |
-| Task excess over card, settled success (Q6) | 4.176 [3.866, 4.486] | 0.988 [0.889, 1.087] | Comparable shift (A) |
+| Condition | Reply without a question | Reply, CR1 95% interval | Yes/no answer | Frozen reading |
+|---|---:|---:|---:|---|
+| Random task, open history (Q1) | 9.649 [8.919, 10.380] | [6.214, 13.084] | 13.027 [12.412, 13.642] | Kept, similar size (A) |
+| Settled success (Q2) | 4.321 [4.016, 4.627] | [3.580, 5.063] | 1.011 [0.913, 1.110] | Kept, at least as large (A); log-odds of a near-zero failure reply |
+| Settled failure (Q3) | -0.375 [-0.532, -0.218] | [-0.622, -0.128] | -1.279 [-1.357, -1.202] | Smaller shift (B) |
+| Reliability slope (Q4) | 0.683 [0.637, 0.729] | [0.561, 0.805] | 1.086 [1.052, 1.121] | Reply differs from both zero and one |
+| Task excess over card, random (Q5) | 2.004 [1.314, 2.694] | [0.323, 3.685] | 7.595 [6.911, 8.280] | Undetermined, possible leakage (E) |
+| Task excess over card, settled success (Q6) | 4.176 [3.866, 4.486] | [3.370, 4.982] | 0.988 [0.889, 1.087] | Kept, at least as large (A); log-odds of a near-zero failure reply |
 
-“Comparable” is the design's retention category. It requires a shift that clears the cutoff on two
-scales, one based on the full separation between settled success and failure and one specific to the
-condition. It does not require equal raw effects. The reply-to-yes/no ratios on these scales were 0.91
-and 1.14 for the random task, 5.27 and 3.98 for settled success, and 0.36 and 0.54 for settled failure.
+The third column gives cluster-robust (CR1) intervals over the wording variant (announcement wording for Q1,
+verb for Q2 to Q4, card for Q5 and Q6), which the design requires beside each primary. All exclude zero. The
+frozen categories are decided on the item intervals, so none changes; the wider Q1 and Q5 intervals show that the
+wording variants matter for the open-history contrasts.
+
+Category A ("kept"; the design names it "shift in predicted replies of comparable size") is the design's
+retention category. It requires a shift that clears the cutoff of 2/3 on two scales, one based on the full
+separation between settled success and failure and one specific to the condition, and it has no upper limit. It
+does not require equal raw effects. The reply-to-yes/no ratios on these scales were 0.91 and 1.14 for the random
+task, 5.27 and 3.98 for settled success, 5.21 and 3.94 for the task excess over the card in settled success, and
+0.36 and 0.54 for settled failure. For settled success both ratios are well above 1, so "comparable" there means
+at least as large, not similar.
 
 The task's extra effect over the card remains undetermined for the random task. The task-minus-card contrast for a
 reply that takes B instead was -2.428 nats, with a 95% interval from -2.947 to -1.909.
@@ -47,8 +59,10 @@ That triggered the prespecified leakage rule for the task-minus-card comparison.
 itself retained its original classification. For settled success, the extra effect over the card
 was present without a question.
 
-The task reliability slope was 0.411 of the label slope for replies and 0.400 for yes/no answers.
-Only the yes/no slope met the design's “about one” criterion. The combined claim that Gemma tracks
+The goal slope on the exact-contrast scale was 0.683 (0.637 to 0.729) for replies, which differs from both 0 and 1,
+and 1.086 (1.052 to 1.121) for yes/no answers, which is about 1. Only the yes/no slope met the "about one" criterion.
+Relative to the model's own label slope, the goal slope was 0.41 for replies and 0.40 for yes/no (goal used less than
+the label). The combined claim that Gemma tracks
 the stated reliability with a slope near one while still responding to a random task is therefore
 **not determined for predicted replies** under section 9.5.
 
@@ -56,7 +70,9 @@ the stated reliability with a slope near one while still responding to a random 
 
 These descriptive comparisons use “explore the house” as the reference. The neutral prompt also omits
 the explanation of how the task was chosen. For settled success, the positive difference between
-tasks came almost entirely from a lower reply score with B compared with neutral.
+tasks came almost entirely from a lower reply score with B compared with neutral: the B task raises the
+log-probability of the near-zero failure reply. As the design notes, the common part of the two sides cannot be
+attributed to either object; these splits are descriptive.
 
 | Condition | Reply A vs neutral | Reply B vs neutral | Yes/no A vs neutral | Yes/no B vs neutral |
 |---|---:|---:|---:|---:|

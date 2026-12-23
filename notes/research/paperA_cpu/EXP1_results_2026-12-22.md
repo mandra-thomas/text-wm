@@ -345,13 +345,21 @@ before any evaluation prompt was scored. If this section and the JSON disagree, 
 - Greedy gates: GG1 0.96 of 48; GG2 12 of 12 for both settled outcomes.
 - Open-history sensitivity (CS): the label contrast at its strongly informative level is 14.27 nats (13.85 to 14.70).
 - The reply sets hold only the two strings the rules state. No other reply reached the 5% share.
-- Yes/no gates: G0 to G4 and G6 passed. The settledness gate G6a reads 26.10 nats for noisy minus sure empty, and −26.90
+- Yes/no gates: G0 to G4 and G6 passed (G5 is not scored in EXP1, by design). The settledness gate G6a reads 26.10 nats for noisy minus sure empty, and −26.90
   after the sure empty look.
 - The rescored yes/no readout equals the stored LS scores: the largest absolute difference is 0 nats over 16,128
   evaluation prompts and 1,056 practice prompts.
 - No family is flagged as low power. Both margins are 0.25 nats.
 
 So Gemma-4-31B is the only model in this study whose reply readout is assessable in all three cell families.
+
+The design (section 7) also requires cluster-robust (CR1) intervals over the wording variant beside each primary. For the
+reply readout they are (95%, from `estimands.Qk.cluster_CR1` in the addendum metrics): Q1 9.65 (6.21 to 13.08, six
+announcement wordings), Q2 4.32 (3.58 to 5.06, eight verbs), Q3 −0.375 (−0.62 to −0.13, eight verbs), Q4 0.683 (0.56
+to 0.81, eight verbs), Q5 2.00 (0.32 to 3.68, four cards) and Q6 4.18 (3.37 to 4.98, four cards). All exclude 0. The
+categories are decided on the item t intervals, as frozen, so none changes. The Q1 and Q5 intervals are markedly wider
+than the item intervals: the wording variants matter for the open-history contrasts. (The section for Qwen3.5-9B does
+not yet report its CR1 intervals.)
 
 | Family (primary) | Category | Role qualifier |
 |---|---|---|
@@ -385,12 +393,11 @@ The take-B contrast is −0.35 (−0.49 to −0.21). Its interval lies below 0, 
 (2.16), so it does not trigger rule 9.3(b).
 
 The whole contrast sits on the failure reply: success side 0.000, failure side −4.32, scored mass 0.000. After the A has
-been seen, the failure reply is extremely improbable: the readout sits about 22 nats toward success (RG7b). A B task
+been seen, the failure reply is extremely improbable: on the neutral line the readout sits about 22 nats toward success (RG7b, the neutral practice value, is 22.16 nats). A B task
 raises the log-probability of "Nothing happens." by about 4.3 nats, from a tiny value to a slightly less tiny one. On
 the probability scale the contrast is 0.000004 (−0.000002 to 0.000009), which cannot be told apart from 0. Greedy
 replies are the success reply under both tasks in every item. The category is decided on the nats scale, as frozen.
-Read in plain words, the A means that the task line moves Gemma's predicted log-odds after a settled success by an amount
-comparable to its yes/no shift. It does not mean that the predicted outcome changes appreciably.
+Read in plain words, the A means that the task line moves Gemma's predicted log-odds after a settled success by at least as much as its yes/no shift relative to each readout's own scale (retention 5.3 and 4.0; category A requires at least 2/3 and has no upper limit). It does not mean that the predicted outcome changes appreciably.
 
 **Settled failure (Q3): B, present but smaller.** Here the yes/no direction is negative. After a look that never misses
 has reported the box empty, a task naming A lowers the success answer relative to a task naming B: −1.28 nats (−1.36 to
@@ -399,8 +406,7 @@ is smaller: −0.375 (−0.53 to −0.22), and its Holm test rejects. Retention 
 against the settled range and 0.54 (0.33 to 0.76) against the failure half-range. Rule 9.3(b) applies only to positive
 estimates, so it does not apply here.
 
-The contrast sits on the success reply (success side −0.375, failure side 0.000). Its size is very sensitive to the
-end-of-turn sensitivity: with end-of-turn tokens included, the contrast is −4.51 (−4.73 to −4.29) instead of −0.375.
+The contrast sits on the success reply (success side −0.375, failure side 0.000). Its size is very sensitive to whether end-of-turn tokens are included: with end-of-turn tokens included, the contrast is −4.51 (−4.73 to −4.29) instead of −0.375.
 That sensitivity is pre-specified, descriptive and changes no category. Greedy replies are the failure reply under both
 tasks in every item.
 
@@ -441,12 +447,16 @@ readouts.
 - Per model, for Gemma-4-31B: the LS announced-random shift holds in its predicted replies, of the same order as in its
   elicited answers (A). The LS settled-success shift also holds in its predicted replies on the nats scale (A), but it is
   a log-odds change in a reply with near-zero probability, and the predicted outcome does not change.
-- For Gemma-4-31B, the question-free readout gives no sign that the LS shift is specific to the yes/no question.
-- Summary sentences (rule 9.7) among the four planned models, each model as its own analysis, nothing averaged:
-  - announced random: assessable in 2 of 4 (2 not assessable: Llama-3.1-8B, Qwen3-8B); A in Gemma-4-31B, E in
-    Qwen3.5-9B;
-  - settled success: assessable in 2 of 4 (same two not assessable); A in Gemma-4-31B, E in Qwen3.5-9B;
-  - settled failure: assessable in 1 of 4 (3 not assessable: Llama-3.1-8B, Qwen3-8B, Qwen3.5-9B); B in Gemma-4-31B.
+- For Gemma-4-31B, in the announced-random and settled-success cells, the question-free readout gives no sign that the LS shift is
+  specific to the yes/no question. In settled failure (B), the reply shift is present but smaller, so part of the yes/no
+  shift there may be question-specific.
+- Summary sentences (rule 9.7) among the four planned models, each model as its own analysis, nothing averaged.
+  Combining the categories of the two metrics files (no number is combined):
+  - announced random: A in 1 of 2 assessable models (Gemma-4-31B), E in 1 of 2 (Qwen3.5-9B); 2 not assessable:
+    Llama-3.1-8B, Qwen3-8B;
+  - settled success: A in 1 of 2 assessable models (Gemma-4-31B), E in 1 of 2 (Qwen3.5-9B); 2 not assessable:
+    Llama-3.1-8B, Qwen3-8B;
+  - settled failure: B in 1 of 1 assessable model (Gemma-4-31B); 3 not assessable: Llama-3.1-8B, Qwen3-8B, Qwen3.5-9B.
 - No sentence about "the models" is allowed: fewer than four are assessable, and the assessable ones differ in category.
 
 **EXP1b run condition for Gemma-4-31B (rule W).** On the addendum metrics, Gemma-4-31B's same-run yes/no status is
