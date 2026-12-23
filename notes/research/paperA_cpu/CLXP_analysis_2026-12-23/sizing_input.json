@@ -1,0 +1,32 @@
+{
+  "joint_probability": {
+    "central": {
+      "P_G1": 0.5,
+      "P_G2_and_AUROC": 0.85,
+      "P_G3conf": 0.85,
+      "P_any_confirmatory_contrast": 0.31738373776873047,
+      "P_ha_G3": 0.8376506730978236,
+      "P_primary_transfer": 0.09105323929706773,
+      "P_qwen_G3": 0.2520504894036477
+    },
+    "high": {
+      "P_G1": 0.6,
+      "P_G2_and_AUROC": 0.95,
+      "P_G3conf": 0.95,
+      "P_any_confirmatory_contrast": 0.5318544409829811,
+      "P_ha_G3": 0.9725308332081081,
+      "P_primary_transfer": 0.19035869709502787,
+      "P_qwen_G3": 0.35153960682368957
+    },
+    "low": {
+      "P_G1": 0.4,
+      "P_G2_and_AUROC": 0.7,
+      "P_G3conf": 0.75,
+      "P_any_confirmatory_contrast": 0.15710441277723014,
+      "P_ha_G3": 0.7027705129875391,
+      "P_primary_transfer": 0.03203788811655722,
+      "P_qwen_G3": 0.15256137198360584
+    },
+    "note": "P_G1, P_G2_and_AUROC, P_G3conf are judgement inputs (reviewer: G1 ~0.5); G3 from G3_pass_prob at the floor (Qwen: equal weight of DS-PA and round-3 sources). The pilot replaces P_G1."
+  }
+}

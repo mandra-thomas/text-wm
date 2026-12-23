@@ -1,0 +1,40 @@
+{
+  "analysis_job": "7922680",
+  "analysis_module_sha256": "2a0c2ae361038f2e61eee11bb66fb5a38246b1c637c742eaccbae403f41330fc",
+  "analysis_source_sha256": "fef37f591af398f9c36e0f1cc746be9bf30c2f793393996596c70d10c8d59dc8",
+  "checks": "Run records match source SHA-256 manifests. Episode keys match all 215 goal-and-seed pairs in both arms per proposer. State links, action selection, feasibility labels, recorded replies, list length and parse summaries, success rates and mean paired interaction savings at each budget agree.",
+  "models": {
+    "gemma4-31b-it": {
+      "main_job": "7891737",
+      "n_distinct_states": 4993,
+      "n_episodes": 430,
+      "n_samples": 59916,
+      "n_source_files": 647,
+      "peak_allocated_mib": 77386,
+      "source_run_info_sha256": "b80cc129abd7a36c2817835524b4787c0263870005091443f6d34cd35c7e22c7",
+      "unparsed": 310
+    },
+    "qwen3-32b": {
+      "main_job": "7899680",
+      "n_distinct_states": 10922,
+      "n_episodes": 430,
+      "n_samples": 131064,
+      "n_source_files": 647,
+      "peak_allocated_mib": 74458,
+      "source_run_info_sha256": "fe0414f8b1da0f462f202939515d0b7c737c438fbeba713845e29ac796d2ce69",
+      "unparsed": 533
+    },
+    "qwen3.8-27b": {
+      "main_job": "7891741",
+      "n_distinct_states": 8679,
+      "n_episodes": 430,
+      "n_samples": 104148,
+      "n_source_files": 647,
+      "peak_allocated_mib": 60206,
+      "source_run_info_sha256": "d8507efe6a5557fedd9b2304c73d76692d0268ea8a3000e875f2c8d4e16d0c42",
+      "unparsed": 2
+    }
+  },
+  "original_sizing_sha256": "e29a7b4e1fa830cd8549a6c98035fcda4492d4becda6b0cac1530dfaf3b5216d",
+  "public_sizing_scope": "Only joint_probability is read. The public input contains this field unchanged."
+}
