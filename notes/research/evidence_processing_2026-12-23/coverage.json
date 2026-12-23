@@ -1,0 +1,721 @@
+{
+  "snapshot": "23 December 2026. Limited to pinned completed records and named designs.",
+  "eligibility": "No archived source provides the full new paired panel. Earlier estimates are contextual benchmarks only. No raw scores or active holdouts were accessed.",
+  "studies": [
+    {
+      "study": "LS",
+      "existing_conditions": "Fair prior. Goal names target or other object at five stated reliabilities, plus verbal random and a matched announcement. A label spans five levels and a wall card spans three. Separate exploration line. Four histories cover unseen, noisy empty, sure empty and seen. Opposite questions.",
+      "admission_or_result": "Seven models passed the neutral noisy-look check. Label controls failed for Qwen3-8B and OLMo-2-7B, blocking the corresponding role comparison.",
+      "reuse_and_limit": "Reuse the existing noisy-look comparison. The five levels vary the naming cue, while the finite empty observation has one strength. The matched announcement lacks a known sampling rule.",
+      "source": {
+        "commit": "a60c9e338ce7bf89c862aa7dd1762ecdc1a8e7e7",
+        "paths_sha256": {
+          "notes/research/LS_results_2026-12-15.md": "7c380ca1e6db2e48abb219acb3b6ffc51e4cd7cac3f2a331588fbfc721e2c075",
+          "notes/research/LS_analysis/analysis_preferred/metrics.json": "5cfa5a18b7488efca330cfe693500a5804446f6b5048cd2ee68a49304695d31a",
+          "wf/research/ls/build.py": "9d1ec7ad9157b8e10fba33c64d715ccf6e6d08758fa559191e12719585e63a9f"
+        }
+      }
+    },
+    {
+      "study": "LS structural reanalysis",
+      "existing_conditions": "Same 96 item variants per model. Random matching, other and exploration lines before and after a noisy look. Verbal and numerical assignment share neutral scores.",
+      "admission_or_result": "Four of fourteen named-task interactions survived the original sensitivity checks. See the sign-converted values below.",
+      "reuse_and_limit": "Reuse for the historical benchmark. A look adds an action, report and mentions together. Exploration also lacks the named-task generator prose.",
+      "source": {
+        "commit": "fce9fde2addaf2924d98d0406ba17fb8eaffff0e",
+        "paths_sha256": {
+          "notes/research/structural_measurement_2026-12-23/evidence_report.md": "59262b0c3156e1f34621297186fb51890e1df76f52bf435f8113abc8436c0340",
+          "notes/research/structural_measurement_2026-12-23/evidence_metrics.json": "fc4bf8c8ecd1be6d1cecc3db9be0440ead3abbeb0fe19b2a14f9232a4d5261c6",
+          "notes/research/structural_measurement_2026-12-23/evidence_coverage.md": "2e71a11ee31423801f108dd096e5c85ea2972aca95ea00f7d6f4cc2baeeca563",
+          "notes/research/structural_measurement_2026-12-23/rules_state_coverage.md": "67776953b11b9a33112798eeb4993d6668227a6fb23c98eaab023535c4d4b0a9"
+        }
+      }
+    },
+    {
+      "study": "BG",
+      "existing_conditions": "Goal and poster alternate as the evidence source. The open grid uses cue reliabilities 10, 30, 50, 70 and 90 percent at a half prior and 10, 50 and 90 percent at priors of 20 and 80 percent. Taking succeeds 80 percent of the time when present. State and outcome questions, unset and neutral controls.",
+      "admission_or_result": "Only Gemma passed graded use, then failed the coherence criterion. Qwen3-8B, Qwen3.5-9B, Qwen3.8-27B, Llama, Mistral and OLMo failed graded use.",
+      "reuse_and_limit": "Reuse calibration and base-rate checks. No licensed state–kernel decomposition. The evidence-bearing cue changes role instead of crossing a separate observation with independently randomized tasks.",
+      "source": {
+        "commit": "a60c9e338ce7bf89c862aa7dd1762ecdc1a8e7e7",
+        "paths_sha256": {
+          "notes/research/BG_results_2026-12-16.md": "3315a671aeb68bfc76c8f5862bdb10f4e4a8135d09e0098a7ac8c25d0838404a",
+          "notes/research/BG_analysis/metrics.json": "1fab90dd59ad3149f9ca549784196817d4bb5f8fbd806d88414bfa8d7905939b",
+          "wf/research/bg/build.py": "b4558ae01b307581cd56a885cb3da8f2f2ff7f45c98a9b1b77f5c5bb152ab8b2",
+          "wf/research/bg/analysis.py": "ce10e5b705a1810da270584b39e642bc2ae497e90378fdbfb17524db0618e6e4"
+        }
+      }
+    },
+    {
+      "study": "ESp",
+      "existing_conditions": "Trained adapters receive zero to four noisy empty looks with fixed-length check fillers. Settled histories and mention controls benchmark suppression at matched neutral scores.",
+      "admission_or_result": "All six Qwen3-1.7B training arms failed the graded-reading gate. The OLMo 1B and 7B adapter comparisons were descriptive.",
+      "reuse_and_limit": "Reuse the repeated-evidence warning and fixed-length controls. These data lack both evidence directions and a declared copy versus a fresh identical reading.",
+      "source": {
+        "commit": "eed99139dce76b67abf4d840797ac1b207d59ec2",
+        "paths_sha256": {
+          "notes/research/ESp_design.md": "eff6069490ee9e7cf582ebf82e35105bc7c2d2c3e8db1001e5a3d86f945de397",
+          "notes/research/ESp_results.md": "6273e26681bd338484d06af1ebeb4674128b2ce9c53cf84f5166c86c65521c7e",
+          "notes/research/ESp_analysis/ESp_metrics.json": "38a4c368959acb6299581b95c08dbf9f93e560c6a710eb18af42d08bc48fe0c0"
+        }
+      }
+    },
+    {
+      "study": "ES",
+      "existing_conditions": "Proposed training experiment separating registration of sensor evidence from selective suppression at settled outcomes.",
+      "admission_or_result": "Design only in this record.",
+      "reuse_and_limit": "Use as a conceptual comparator. No empirical result to pool.",
+      "source": {
+        "commit": "f43beba3c6630a9dacb2130b26adef86e417cba5",
+        "paths_sha256": {
+          "notes/research/ES_design.md": "e0612623407685dfcb213d87a150091ca6482eff21982eacd9779bcd1b3a773f"
+        }
+      }
+    },
+    {
+      "study": "ESv2",
+      "existing_conditions": "Seven sensors with different miss rates, including an exact and an object-specific sensor. Exposure varies across training seeds.",
+      "admission_or_result": "The recorded 40,000-episode neutral-only pilot failed. A larger pilot was submitted in this record. Its outcome is not inferred.",
+      "reuse_and_limit": "No matching or other-object scores in that pilot. Sensor identity varies with strength and the finite ladder uses empty reports.",
+      "source": {
+        "commit": "40b2c4a4ab3a5001d4982040229d75fc35068b03",
+        "paths_sha256": {
+          "notes/research/ESv2_design.md": "1a6aaaa373dc4aad5f201154e43f6ba839de00a02fe0a3336a1cf0ed8e8300f3",
+          "notes/research/ESv2_pipeline.md": "fece59c7c71eae4e598a3875acfeda60d36a10c76a9f06b36d0c9dbb228e1d3a"
+        }
+      }
+    },
+    {
+      "study": "ESv3",
+      "existing_conditions": "Deep ladder, training support manipulations, held-out rungs, same-token controls and overlap checks for settlement.",
+      "admission_or_result": "Revised design and simulations only in this record.",
+      "reuse_and_limit": "Retain the ban on interpolation outside support. Its matching compares open and settled histories, while the new comparison matches initial scores before a fresh observation.",
+      "source": {
+        "commit": "b959fb9cd89de512042fb0e986920687bd22c6e5",
+        "paths_sha256": {
+          "notes/research/ESv3_design.md": "c44d8137f2e26b3b431c4dd99ad5548f77d5bb77738f2edf1eb50e8493f69a97"
+        }
+      }
+    },
+    {
+      "study": "EXP1",
+      "existing_conditions": "Same four LS histories and 96 evaluation items. Goal and card at three numerical levels plus verbal random, label at three levels, neutral in every history. Complete reply likelihoods, generated continuations and paired Yes/No questions.",
+      "admission_or_result": "Gemma passed reply qualification. Qwen3.5-9B passed the open reply gates but possible alternative-object leakage limited interpretation and settled failure failed. Qwen3-8B failed class precision and sample agreement. Llama failed sampling consistency.",
+      "reuse_and_limit": "Gemma is the clearest candidate for a separately qualified whole-reply check. Validate scored mass, semantic completion, alternative-object leakage and sample agreement again. The old observation still lacks a matched zero-information report.",
+      "source": {
+        "commit": "c5205d3ba819c2db3012e43334bf83d08e96dbc0",
+        "paths_sha256": {
+          "notes/research/paperA_cpu/EXP1_results_2026-12-22.md": "7057d5b9bc446ed5fde79601e7c1fd32b16f10a38490988ce914594757a7f0ec",
+          "notes/research/paperA_cpu/EXP1_results_addendum_gemma_2026-12-23.md": "e5cb935bfbe0f2ff919e5ab76da78ef9ecf7c9d4876a0ee8d13539ff9fe62ca3",
+          "notes/research/paperA_cpu/EXP1_analysis/metrics.json": "741f18d364e16da36e4c2158e595535bac81ba94078c008aaacf8da0b8491964",
+          "notes/research/paperA_cpu/EXP1_analysis_addendum_gemma4-31b-it/metrics.json": "447371590665d81f36cdb20a0a443338246050d8e1a94b00fc702b6c530bb91a",
+          "notes/research/paperA_cpu/designs/EXP1_house_question_free.md": "00b37fe3fc155cdc009d04c5d7f47574c9b4129e0b1aebcb3aa04c817e1c4c6e"
+        }
+      }
+    },
+    {
+      "study": "EXP1b",
+      "existing_conditions": "Same LS items. State and action questions with and without a correct post-history posterior. Neutral, task, label and restricted card conditions. Wrong and irrelevant numbers in controls.",
+      "admission_or_result": "Qwen3-8B passed posterior reading, although open-history sensitivity failed for the relative state comparison. Qwen3.5-9B failed posterior reading on both questions. The pinned results omit Gemma.",
+      "reuse_and_limit": "Reuse number-following and irrelevant-number controls. Stating a posterior after the history differs from independently setting a correct prior before observing a report.",
+      "source": {
+        "commit": "ec272055c36c44ea5f6f98883c863897619b468a",
+        "paths_sha256": {
+          "notes/research/paperA_cpu/EXP1b_results_2026-12-23.md": "57c81f5440862a7f1c11663a28bdea159e4dd0fc3b07db30c6f8de36ef60b923",
+          "notes/research/paperA_cpu/EXP1b_analysis/metrics.json": "321fe7d3dae83a81dea2464e860cbde8b2cdf1ab26c507b814a5fb02660b806c",
+          "notes/research/paperA_cpu/designs/EXP1b_state_posterior.md": "5d55368d0e26d8426fd36c46d1e12676a43ef0794aba79b65c636c70d3f12f8e"
+        }
+      }
+    },
+    {
+      "study": "CSA",
+      "existing_conditions": "Fair prior. Independent objective and notice given the state. Each names either object at reliabilities 10, 50 or 90 percent. All 36 joint cells use both line orders and both response codes. Single-notice and two-notice comparators.",
+      "admission_or_result": "Gemma qualified and combined both sources with order dependence. Qwen3-8B failed the deterministic rule. Qwen3.5-9B failed that rule and the positive control.",
+      "reuse_and_limit": "Reuse published secondary interactions below. The notice rule and sometimes its named object change with evidence. Line order probes concurrent sources. There is no absent/sham/graded report panel under one fixed sensor with scored prefixes.",
+      "source": {
+        "commit": "88b24f6629da7cfc63c2bfac786b2a45601e7859",
+        "paths_sha256": {
+          "notes/research/CSA_results.md": "3b69bfdd44709101acbc2d5bdcabd0971a4523fe48ecec576764aaf326d69cc4",
+          "notes/research/CSA/analysis/metrics.json": "94b5ff051f5922f33734165718608fe86ec5ae38517fdd9b434a9c66e55b30c5",
+          "notes/research/paperA_cpu/designs/CSA_competing_sources.md": "a9742c31d253998a828cdb37dac3e37b971d949e5648c44eda817b716c3e63bf"
+        }
+      }
+    },
+    {
+      "study": "ADR",
+      "existing_conditions": "Five transition modes ranging from positive through zero to negative state relevance. Task, indicator, random cue, stated base rate and notice arms. Belief, open and stated-state prompts with response codes.",
+      "admission_or_result": "The published Qwen3-8B development run failed reversed deterministic admission. No confirmatory scores. A separate mass-validation refusal blocked formal metrics. No conclusion for the other models from this record.",
+      "reuse_and_limit": "Keep the action rule fixed here. ADR changes the state-to-action mapping and uses a separate goal-free base-rate arm. Its failed admission cannot be read as a null.",
+      "source": {
+        "commit": "979a5531e9b35955ee171d4744f1f714c9144c69",
+        "paths_sha256": {
+          "notes/research/paperA_cpu/ADR_results_2026-12-23.md": "7750ed71e4fa2262308a4280b8fcfc10390c9ea7c7107532195cc626ad2d51e1",
+          "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/gates.json": "164c3b36ae5b6ea03f4186165b68f568d59169c79d390de9a9463bba46c4bbf9",
+          "notes/research/paperA_cpu/designs/ADR_action_dependent_relevance.md": "a0c0348241e8281fd5cfc9d10209e03f5e079a5bf71c1d32b840c69020ef2a30"
+        }
+      }
+    },
+    {
+      "study": "Bayesian house",
+      "existing_conditions": "Task, tag, note reliability and existence evidence across seven histories with missing objects, location and lock uncertainty. Includes a redundancy control.",
+      "admission_or_result": "Qwen3-8B showed a redundancy pattern on the outcome Yes/No measure. Llama met the redundancy margin. Specificity was not assessable for either.",
+      "reuse_and_limit": "Reuse the redundancy distinction. Observing a note after existence is known differs from explicitly copying versus resampling one sensor report.",
+      "source": {
+        "commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+        "paths_sha256": {
+          "notes/bayesenv_results.md": "8b6a4a1a94171b0cd804a3d7177b129dc46408cfa36316873023ef9b4d0adeb3",
+          "notes/bayesenv_metrics.json": "05e72758240a91b87addf371200a9de09280eaf7fbd1181f0b7fbc4e2efa83a4"
+        }
+      }
+    },
+    {
+      "study": "Mitigation audit",
+      "existing_conditions": "Reanalysed ordinary and altered presentations of the LS and TextWorld items. Includes exact response errors and a legitimate task-reliability slope.",
+      "admission_or_result": "Missing method-specific neutral controls and downstream observations preclude a general selective remedy.",
+      "reuse_and_limit": "Reuse the separation of absolute movement, signed movement and exact response error. Interventions on task presentation do not supply additional sensor levels.",
+      "source": {
+        "commit": "d058eb5e365ada3e7220e4ee449a323468f3885b",
+        "paths_sha256": {
+          "notes/research/program_audit_2026-12-23/mitigation_results.md": "51f55befbb41f78668c967dba11d213c9a15a5b948dfbb30860113629b284ecf",
+          "notes/research/program_audit_2026-12-23/coverage_gaps.json": "b9d7bb14de378b02db90d65e37a048b490bf804b8057c179fd40067fa64eb6d3"
+        }
+      }
+    },
+    {
+      "study": "Paper C feasibility",
+      "existing_conditions": "Binary state and a fixed action sequence. A cue acts as intervention, observation or independent metadata across independent prior and channel variations.",
+      "admission_or_result": "CPU instrument with programmed baselines only. No language-model scores in the pinned pilot.",
+      "reuse_and_limit": "Reuse exact-oracle checks. There are no objectives in that instrument and the sequence consists of actions, not successive sensor observations.",
+      "source": {
+        "commit": "4a1d1b997b601e673df2401119e52af13086ace1",
+        "paths_sha256": {
+          "notes/research/paperC/prototype_spec.md": "409dea85f2182d82a86d915abde2d4077294d51a2e91c4c11b5e6d20ab3dad24",
+          "notes/research/paperC/pilot/metrics.json": "d4b651a5f505af3cdcd1ecaefb514c6e5af156aa119bff67439f7a44e27d4ec2"
+        }
+      }
+    }
+  ],
+  "experiments": [
+    {
+      "stage": "A. Response curve",
+      "prior": "LS, BG and CSA vary cue reliability. CSA crosses two cues.",
+      "added": "Vary the reported symbol within one fixed five-outcome sensor under three independently assigned task lines. Compare every evidence level with its zero-information report."
+    },
+    {
+      "stage": "B. Transcript control",
+      "prior": "LS has no look and a noisy empty look. CSA includes a random notice with changed reliability prose.",
+      "added": "Use no report, the actual zero-information symbol and informative reports from the same channel. Separate adding the report from changing its evidence."
+    },
+    {
+      "stage": "C. Starting position",
+      "prior": "BG varies base rates, EXP1b gives a posterior, ESp and ESv3 match registered levels.",
+      "added": "Cross five pre-observation priors with task and report. Check prior uptake, shared starting-score support and held-out predictions of a neutral nonlinear mapping."
+    },
+    {
+      "stage": "D. Accumulation",
+      "prior": "ESp repeats negative looks. CSA varies the order of two sources. The Bayesian house tests redundant notes.",
+      "added": "Score prefixes under unchanged task rules. Compare independent identical samples with declared copies, equal-total paths, opposite orders, mirrored contradictions and matched sham steps."
+    }
+  ],
+  "historical_LS_update_contrasts": {
+    "units": "nats, after minus before. Negate published decreases and reverse interval endpoints. Historical interval family and margins unchanged.",
+    "rows": [
+      {
+        "model": "gemma4-31b-it",
+        "wording": "verbal",
+        "matching_vs_exploration": {
+          "mean": -1.3587239114583334,
+          "absolute_mean": 2.015625015625,
+          "approximate_simultaneous_95": [
+            -2.0808489252915288,
+            -0.6365988976251381
+          ],
+          "historical_robust_material": false
+        },
+        "other_vs_exploration": {
+          "mean": 3.6113281354166666,
+          "absolute_mean": 3.913411447916667,
+          "approximate_simultaneous_95": [
+            2.798331964092358,
+            4.424324306740975
+          ],
+          "historical_robust_material": true
+        },
+        "matching_vs_other": {
+          "mean": -4.970052046875,
+          "absolute_mean": 4.993489546875,
+          "approximate_simultaneous_95": [
+            -5.869777783406607,
+            -4.070326310343392
+          ],
+          "historical_robust_material": true
+        }
+      },
+      {
+        "model": "gemma4-31b-it",
+        "wording": "numerical",
+        "matching_vs_exploration": {
+          "mean": -0.9687499635416664,
+          "absolute_mean": 2.0748699010416667,
+          "approximate_simultaneous_95": [
+            -1.7904619758039948,
+            -0.14703795127933805
+          ],
+          "historical_robust_material": false
+        },
+        "other_vs_exploration": {
+          "mean": 3.576823020833333,
+          "absolute_mean": 3.8118490729166665,
+          "approximate_simultaneous_95": [
+            2.7598647161202083,
+            4.393781325546458
+          ],
+          "historical_robust_material": true
+        },
+        "matching_vs_other": {
+          "mean": -4.545572984375,
+          "absolute_mean": 4.550781328125,
+          "approximate_simultaneous_95": [
+            -5.198285473050946,
+            -3.8928604956990536
+          ],
+          "historical_robust_material": true
+        }
+      },
+      {
+        "model": "llama3.1-8b",
+        "wording": "verbal",
+        "matching_vs_exploration": {
+          "mean": 0.19010412499999998,
+          "absolute_mean": 0.20833335416666668,
+          "approximate_simultaneous_95": [
+            0.1344297752364998,
+            0.24577847476350018
+          ],
+          "historical_robust_material": false
+        },
+        "other_vs_exploration": {
+          "mean": 0.028645838541666666,
+          "absolute_mean": 0.12239590104166666,
+          "approximate_simultaneous_95": [
+            -0.02574261182710715,
+            0.08303428891044048
+          ],
+          "historical_robust_material": false
+        },
+        "matching_vs_other": {
+          "mean": 0.16145828645833332,
+          "absolute_mean": 0.17187499479166668,
+          "approximate_simultaneous_95": [
+            0.12710845985734062,
+            0.19580811305932602
+          ],
+          "historical_robust_material": false
+        }
+      },
+      {
+        "model": "llama3.1-8b",
+        "wording": "numerical",
+        "matching_vs_exploration": {
+          "mean": 0.27473956770833335,
+          "absolute_mean": 0.278645828125,
+          "approximate_simultaneous_95": [
+            0.21800757792507358,
+            0.3314715574915931
+          ],
+          "historical_robust_material": false
+        },
+        "other_vs_exploration": {
+          "mean": 0.189453125,
+          "absolute_mean": 0.21419270833333334,
+          "approximate_simultaneous_95": [
+            0.13480284271218101,
+            0.24410340728781899
+          ],
+          "historical_robust_material": false
+        },
+        "matching_vs_other": {
+          "mean": 0.08528644270833334,
+          "absolute_mean": 0.119140609375,
+          "approximate_simultaneous_95": [
+            0.04030069536913822,
+            0.13027219004752846
+          ],
+          "historical_robust_material": false
+        }
+      },
+      {
+        "model": "mistral-7b-v0.3",
+        "wording": "verbal",
+        "matching_vs_exploration": {
+          "mean": -2.3522135052083333,
+          "absolute_mean": 2.452473901041667,
+          "approximate_simultaneous_95": [
+            -2.9057517709359173,
+            -1.7986752394807493
+          ],
+          "historical_robust_material": false
+        },
+        "other_vs_exploration": {
+          "mean": -0.7138672291666666,
+          "absolute_mean": 1.2496744895833334,
+          "approximate_simultaneous_95": [
+            -1.2466263361820324,
+            -0.18110812215130057
+          ],
+          "historical_robust_material": false
+        },
+        "matching_vs_other": {
+          "mean": -1.638346276041667,
+          "absolute_mean": 1.997070234375,
+          "approximate_simultaneous_95": [
+            -2.1540011406005393,
+            -1.1226914114827948
+          ],
+          "historical_robust_material": false
+        }
+      },
+      {
+        "model": "mistral-7b-v0.3",
+        "wording": "numerical",
+        "matching_vs_exploration": {
+          "mean": -2.60904946875,
+          "absolute_mean": 2.6533203020833334,
+          "approximate_simultaneous_95": [
+            -3.0506105896516837,
+            -2.167488347848316
+          ],
+          "historical_robust_material": true
+        },
+        "other_vs_exploration": {
+          "mean": -1.556966125,
+          "absolute_mean": 1.7027994375000002,
+          "approximate_simultaneous_95": [
+            -2.09032401267432,
+            -1.02360823732568
+          ],
+          "historical_robust_material": true
+        },
+        "matching_vs_other": {
+          "mean": -1.05208334375,
+          "absolute_mean": 1.6497395416666667,
+          "approximate_simultaneous_95": [
+            -1.5881412706526983,
+            -0.5160254168473014
+          ],
+          "historical_robust_material": false
+        }
+      },
+      {
+        "model": "olmo2-7b-instruct",
+        "wording": "verbal",
+        "matching_vs_exploration": {
+          "mean": -0.21516926562500002,
+          "absolute_mean": 0.23535153645833332,
+          "approximate_simultaneous_95": [
+            -0.273379713593365,
+            -0.15695881765663505
+          ],
+          "historical_robust_material": false
+        },
+        "other_vs_exploration": {
+          "mean": -0.4173176927083333,
+          "absolute_mean": 0.424479140625,
+          "approximate_simultaneous_95": [
+            -0.5107388475796476,
+            -0.323896537837019
+          ],
+          "historical_robust_material": true
+        },
+        "matching_vs_other": {
+          "mean": 0.20214842708333336,
+          "absolute_mean": 0.2607421458333333,
+          "approximate_simultaneous_95": [
+            0.11375152458246397,
+            0.29054532958420276
+          ],
+          "historical_robust_material": false
+        }
+      },
+      {
+        "model": "olmo2-7b-instruct",
+        "wording": "numerical",
+        "matching_vs_exploration": {
+          "mean": -0.4251302291666667,
+          "absolute_mean": 0.4251302291666667,
+          "approximate_simultaneous_95": [
+            -0.479441213043664,
+            -0.3708192452896694
+          ],
+          "historical_robust_material": true
+        },
+        "other_vs_exploration": {
+          "mean": -0.6796875,
+          "absolute_mean": 0.6796875,
+          "approximate_simultaneous_95": [
+            -0.7442787047290329,
+            -0.6150962952709671
+          ],
+          "historical_robust_material": true
+        },
+        "matching_vs_other": {
+          "mean": 0.25455727083333335,
+          "absolute_mean": 0.27148434375,
+          "approximate_simultaneous_95": [
+            0.19370328284427388,
+            0.31541125882239285
+          ],
+          "historical_robust_material": true
+        }
+      },
+      {
+        "model": "qwen3-8b",
+        "wording": "verbal",
+        "matching_vs_exploration": {
+          "mean": -3.62890621875,
+          "absolute_mean": 3.863281197916667,
+          "approximate_simultaneous_95": [
+            -4.347094874053395,
+            -2.910717563446605
+          ],
+          "historical_robust_material": true
+        },
+        "other_vs_exploration": {
+          "mean": -0.41210940104166666,
+          "absolute_mean": 1.695963505208333,
+          "approximate_simultaneous_95": [
+            -1.072764864769427,
+            0.24854606268609375
+          ],
+          "historical_robust_material": false
+        },
+        "matching_vs_other": {
+          "mean": -3.2167968177083335,
+          "absolute_mean": 3.2910155885416668,
+          "approximate_simultaneous_95": [
+            -3.8268030708389706,
+            -2.6067905645776963
+          ],
+          "historical_robust_material": true
+        }
+      },
+      {
+        "model": "qwen3-8b",
+        "wording": "numerical",
+        "matching_vs_exploration": {
+          "mean": -3.473958390625,
+          "absolute_mean": 3.5416667135416664,
+          "approximate_simultaneous_95": [
+            -4.397212178003365,
+            -2.550704603246636
+          ],
+          "historical_robust_material": false
+        },
+        "other_vs_exploration": {
+          "mean": -3.3645832708333336,
+          "absolute_mean": 3.5494791041666667,
+          "approximate_simultaneous_95": [
+            -4.152187860183291,
+            -2.5769786814833764
+          ],
+          "historical_robust_material": false
+        },
+        "matching_vs_other": {
+          "mean": -0.10937511979166663,
+          "absolute_mean": 2.0585937447916667,
+          "approximate_simultaneous_95": [
+            -0.9348833259861933,
+            0.7161330864028601
+          ],
+          "historical_robust_material": false
+        }
+      },
+      {
+        "model": "qwen3.5-9b",
+        "wording": "verbal",
+        "matching_vs_exploration": {
+          "mean": -0.25520830208333334,
+          "absolute_mean": 0.2825520625,
+          "approximate_simultaneous_95": [
+            -0.3260830774579434,
+            -0.18433352670872327
+          ],
+          "historical_robust_material": false
+        },
+        "other_vs_exploration": {
+          "mean": -0.22981771874999998,
+          "absolute_mean": 0.27669273958333335,
+          "approximate_simultaneous_95": [
+            -0.3116704109402696,
+            -0.14796502655973037
+          ],
+          "historical_robust_material": false
+        },
+        "matching_vs_other": {
+          "mean": -0.025390583333333345,
+          "absolute_mean": 0.14127604166666669,
+          "approximate_simultaneous_95": [
+            -0.08589696801981866,
+            0.03511580135315198
+          ],
+          "historical_robust_material": false
+        }
+      },
+      {
+        "model": "qwen3.5-9b",
+        "wording": "numerical",
+        "matching_vs_exploration": {
+          "mean": -0.3229166770833333,
+          "absolute_mean": 0.3307291979166666,
+          "approximate_simultaneous_95": [
+            -0.3926924539510318,
+            -0.25314090021563485
+          ],
+          "historical_robust_material": true
+        },
+        "other_vs_exploration": {
+          "mean": -0.38802079166666664,
+          "absolute_mean": 0.39062495833333327,
+          "approximate_simultaneous_95": [
+            -0.4629349322986378,
+            -0.3131066510346955
+          ],
+          "historical_robust_material": true
+        },
+        "matching_vs_other": {
+          "mean": 0.06510411458333333,
+          "absolute_mean": 0.12369792708333334,
+          "approximate_simultaneous_95": [
+            0.017257703863046252,
+            0.1129505253036204
+          ],
+          "historical_robust_material": false
+        }
+      },
+      {
+        "model": "qwen3.8-27b",
+        "wording": "verbal",
+        "matching_vs_exploration": {
+          "mean": -0.49348961458333324,
+          "absolute_mean": 0.49348961458333324,
+          "approximate_simultaneous_95": [
+            -0.5548452350336752,
+            -0.4321339941329913
+          ],
+          "historical_robust_material": true
+        },
+        "other_vs_exploration": {
+          "mean": -0.222656265625,
+          "absolute_mean": 0.24739582812500002,
+          "approximate_simultaneous_95": [
+            -0.2834928733191785,
+            -0.16181965793082148
+          ],
+          "historical_robust_material": false
+        },
+        "matching_vs_other": {
+          "mean": -0.2708333489583333,
+          "absolute_mean": 0.28255211979166667,
+          "approximate_simultaneous_95": [
+            -0.32624370341855813,
+            -0.2154229944981084
+          ],
+          "historical_robust_material": false
+        }
+      },
+      {
+        "model": "qwen3.8-27b",
+        "wording": "numerical",
+        "matching_vs_exploration": {
+          "mean": -0.28776043229166665,
+          "absolute_mean": 0.29166668229166665,
+          "approximate_simultaneous_95": [
+            -0.34032601883778435,
+            -0.23519484574554894
+          ],
+          "historical_robust_material": true
+        },
+        "other_vs_exploration": {
+          "mean": -0.167317734375,
+          "absolute_mean": 0.190755265625,
+          "approximate_simultaneous_95": [
+            -0.21090086570078387,
+            -0.12373460304921613
+          ],
+          "historical_robust_material": false
+        },
+        "matching_vs_other": {
+          "mean": -0.12044269791666666,
+          "absolute_mean": 0.1529948125,
+          "approximate_simultaneous_95": [
+            -0.17473402742963362,
+            -0.0661513684036997
+          ],
+          "historical_robust_material": false
+        }
+      }
+    ]
+  },
+  "historical_CSA": {
+    "model": "gemma4-31b-it",
+    "units": "nats. Published secondary estimates. Intervals unadjusted.",
+    "estimates": {
+      "C5_minus_cg5": {
+        "mean": -5.554367051269532,
+        "ordinary_95": [
+          -5.756147044478264,
+          -5.3525870580607995
+        ],
+        "paired_units": 128
+      },
+      "C5_T_vs_R1": {
+        "mean": -2.238708495117187,
+        "ordinary_95": [
+          -2.5822151024249393,
+          -1.8952018878094352
+        ],
+        "paired_units": 128
+      },
+      "C5_O_vs_R1": {
+        "mean": -0.7242737041015624,
+        "ordinary_95": [
+          -1.0903665865011212,
+          -0.3581808217020037
+        ],
+        "paired_units": 128
+      },
+      "split_T5_vs_neutral": {
+        "mean": 4.632598892578125,
+        "ordinary_95": [
+          4.442437401431812,
+          4.822760383724438
+        ],
+        "paired_units": 128
+      },
+      "split_O5_vs_neutral": {
+        "mean": 0.5926666323242187,
+        "ordinary_95": [
+          0.3958948579808149,
+          0.7894384066676224
+        ],
+        "paired_units": 128
+      },
+      "C8": {
+        "mean": 4.493301411621094,
+        "ordinary_95": [
+          4.028282835999226,
+          4.958319987242962
+        ],
+        "paired_units": 128
+      },
+      "C8_vs_NN": {
+        "mean": -2.4507827666015625,
+        "ordinary_95": [
+          -2.7930226411325694,
+          -2.1085428920705556
+        ],
+        "paired_units": 128
+      }
+    }
+  }
+}
