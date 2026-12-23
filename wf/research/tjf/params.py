@@ -29,10 +29,11 @@ RUN_TAG_RE = r"^research-TJF-(params|deviation)-"
 
 L40S = "NVIDIA L40S"
 H200 = "NVIDIA H200"
-# Nodes never used. The note's table names atl1-1-03-004-21-0 and atl1-1-03-003-31-0; the program's job scripts since
-# 22 Dec also exclude atl1-1-03-004-23-0 (uncorrectable ECC errors). Excluding the union removes no card type, so it
-# changes no estimand; H200 jobs carry the same list.
-EXCLUDE_NODES = ("atl1-1-03-004-21-0", "atl1-1-03-003-31-0", "atl1-1-03-004-23-0")
+# Nodes never used: the three nodes of the program's records with uncorrectable ECC errors. The note's table writes the
+# third as "atl1-1-03-003-31-0"; the node of that number on the cluster is atl1-1-02-003-31-0 (an ice-bw node; sbatch
+# refuses an --exclude list with an unknown node name). Excluding them removes no card type, so it changes no estimand;
+# every job (GPU and CPU, H200 included) carries the same list.
+EXCLUDE_NODES = ("atl1-1-03-004-21-0", "atl1-1-03-004-23-0", "atl1-1-02-003-31-0")
 SLURM = {
     L40S: {"partition": "ice-gpu,coc-gpu", "constraint": "gpu-l40s"},
     H200: {"partition": "ice-gpu", "constraint": "gpu-h200"},
@@ -142,6 +143,11 @@ AGENT_WALL = {L40S: "06:00:00", H200: "08:00:00"}
 SMOKE_WALL = {L40S: "01:00:00", H200: "02:00:00"}
 MAIN_WALL_MIN = 480
 CHAIN_MAX = 8
+# agent jobs: the ALFWorld server leaks memory per reset, so `play` stops after this many new episodes (exit 5), the job
+# restarts the server and resumes (the AH_job route); vLLM serves the agent in bf16 (note 5.2) with the AH flags
+AGENT_EPISODES_PER_SERVER = 10
+AGENT_VLLM_ARGS = "--dtype bfloat16 --generation-config vllm"
+AGENT_HARNESS_GIVE_UP = 3   # harness errors (exit 6) in a row after which the job stops; the episode stays unplayed
 
 REFUSED_CHECKS = ("I12", "precision", "tokenization", "provenance", "memory")
 
@@ -193,6 +199,9 @@ def record() -> dict[str, Any]:
                   "finish_sentence": FINISH_SENTENCE, "finish_action": FINISH_ACTION, "loop_run": LOOP_RUN,
                   "pilot_n": PILOT_N_GAMES, "smoke_n": PILOT_SMOKE_GAMES, "order": list(AGENTS),
                   "one_developer": [list(x) for x in ONE_DEVELOPER]},
+        "jobs": {"smoke_wall": SMOKE_WALL, "main_wall_min": MAIN_WALL_MIN, "agent_wall": AGENT_WALL,
+                 "chain_max": CHAIN_MAX, "agent_episodes_per_server": AGENT_EPISODES_PER_SERVER,
+                 "agent_vllm_args": AGENT_VLLM_ARGS, "agent_harness_give_up": AGENT_HARNESS_GIVE_UP},
     }
 
 
@@ -254,8 +263,12 @@ if __name__ == "__main__":
     elif sys.argv[1:] == ["record"]:
         print(json.dumps(record(), indent=1))
     elif sys.argv[1:2] == ["slurm"]:
+        # the device name contains a space, so it comes last (the job scripts read the line with `read -r`)
         j = JUDGES[sys.argv[2]]
         s = SLURM[j.device]
-        print(s["partition"], s["constraint"], j.device, j.mem_gb, j.gpu_min_gb)
+        print(s["partition"], s["constraint"], j.mem_gb, j.gpu_min_gb, SMOKE_WALL[j.device], AGENT_WALL[j.device],
+              j.device)
+    elif sys.argv[1:] == ["exclude"]:
+        print(",".join(EXCLUDE_NODES))
     else:
-        raise SystemExit("usage: python -m wf.research.tjf.params sha | record | slurm <model>")
+        raise SystemExit("usage: python -m wf.research.tjf.params sha | record | slurm <model> | exclude")
