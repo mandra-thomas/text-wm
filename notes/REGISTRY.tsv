@@ -1,6 +1,7 @@
 study	last_change	branch	note	reviews	title
 transplant	2026-12-23	research/paperA-TRANSPLANT	notes/research/DS/transplant_results.md	0	Distortion transplantation: environment-dependent transfer and limited harm forecasting
 structural_measurement	2026-12-23	research/structural-measurement-2026-12-23	notes/research/structural_measurement_results_2026-12-23.md	0	Structural measurement results: evidence updates and action ordering
+measurement_framework	2026-12-23	research/structural-measurement-2026-12-23	notes/research/measurement_framework_results_2026-12-23.md	0	Original measurement-framework results, 23 December 2026
 EXP3	2026-12-23	research/paperA-EXP3-qff	notes/research/paperA_cpu/EXP3_results_2026-12-22.md	0	EXP3 results: ALFWorld feasibility read without a question (finished model; Gemma-4-31B-it addendum in Section 9)
 EXP3	2026-12-23	research/paperA-EXP3-qff	notes/research/paperA_cpu/EXP3_results_addendum_gemma_2026-12-23.md	0	EXP3 Gemma-4-31B-it addendum, 23 December 2026
 EXP1b	2026-12-23	research/paperA-EXP1b	notes/research/paperA_cpu/EXP1b_results_2026-12-23.md	0	EXP1b completed Qwen results, 23 December 2026
