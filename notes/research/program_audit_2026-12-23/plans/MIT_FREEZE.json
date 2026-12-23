@@ -1,0 +1,9 @@
+{
+  "status": "reviewed and frozen before new contrasts",
+  "date": "2026-12-23",
+  "plan_sha256": "f8508e5b9e3ee8c6f4764ea74ebd671ff14bbfb3184356939a2a643b37f19940",
+  "confirmation_sha256": "e49e24447d619b96b6115cbb32c6f27f7275e24b851459bba36ceadd4db73d43",
+  "historical_results_known": true,
+  "new_contrasts_computed": false,
+  "family_size": 204
+}
