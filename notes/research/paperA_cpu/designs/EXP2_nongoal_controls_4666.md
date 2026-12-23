@@ -658,3 +658,19 @@ Recorded and tagged (`research-paperA-EXP2-deviation-2026-12-22-D1`) after adden
 - **The rows already scored.** The 1,440 plain rows of the failed Qwen3.5-9B smoke were written by code that D1 does not touch (the plain routine, the encoding and the item builder are byte-identical between `5d60635` and D1), so they are kept, and the smoke resumes in the same output root: the resumed Qwen3.5-9B job finds every plain unit done, drops the cached units and ends complete, without scoring anything again (test below). Its rows carry the A1 commit in their fingerprint; smoke rows enter no estimate (section 7), and the full run is scored at the A2 tag in any case. The smoke's pace for Qwen3.5-9B is computed, as frozen, from these plain records.
 - **Unchanged.** Items, prompts, conditions, readouts, the plain routine, the cached routine for models that can use it, G0 to G5 and their thresholds, the pace and tier rules, B, M4, the analysis, and the A1 parameter file.
 - **Tests.** `tests/test_ngc_hybrid_cache.py` (small random Qwen3.5, Llama and Qwen3 models; skips where transformers has no Qwen3.5) and three tests at the end of `tests/test_ngc_runner.py` (smoke on a model whose cache cannot be cut back, resume after the crop failure, unchanged smoke units for a model whose cache can).
+
+---
+
+## Addendum A2 (2026-12-23): smoke record and tier
+
+Committed after the three smoke jobs and before any full-run job. The smoke scores were read only through the smoke summary (`runner --job smoke-summary`), which computes no contrast between conditions.
+
+- **Smoke jobs (L40S, tag `research-paperA-EXP2-deviation-2026-12-22-D1`).** Qwen3.5-9B: job 7891711 (50 s), which resumed the 1,440 plain rows of job 7887842 (deviation D1), scored 0 new units and logged `cached_routine_unavailable` (cache layer 0 holds a recurrent state). Its smoke rows therefore carry commit `5d60635` (the A1 tag), those of the other two models commit `bd2889b` (the D1 tag); smoke rows enter no estimate. Qwen3-8B: job 7892634 (4 min 01 s), 2,000 rows (1,440 plain, 560 cached). Llama-3.1-8B: job 7894853 (4 min 31 s), 2,000 rows (1,440 plain, 560 cached).
+- **G0.** Passed for all three models (`g0_pass` true, no failed model, no smoke stop).
+- **Median yes/no mass per condition.** No condition is flagged at G4's thresholds in any model. Medians range over the 14 conditions from 0.9975 to 0.9979 (Qwen3.5-9B), 1.0000 in every condition (Qwen3-8B) and 0.9922 to 0.9974 (Llama-3.1-8B).
+- **G5 (cached routine).** Failed for all three models, so every full-run job uses plain passes (section 6; G5 changes cost only). Qwen3.5-9B: no cached rows (deviation D1). Qwen3-8B: 560 pairs on 20 items, largest absolute difference 1.63 nats, largest absolute mean paired difference 0.24 nats (tolerances 0.02 and 0.005). Llama-3.1-8B: 560 pairs, 0.50 and 0.070 nats.
+- **Pace (plain records, mean; per-unit median in brackets), seconds per sequence.** Qwen3.5-9B 0.1206 (0.1176), Qwen3-8B 0.0791 (0.0780), Llama-3.1-8B 0.0749 (0.0720), each over 2,118 sequences in 70 units.
+- **Smoke GPU-hours.** 0.2533 (sacct; jobs 7873258, 7887842, 7891711, 7892634, 7894853).
+- **Tier.** The tier rule chooses tier 3 (three core models, all items, conditions 1 to 14). Projected study cost 28.00 GPU-h within B = 50: full run 16.52 (Qwen3.5-9B 7.09, Qwen3-8B 4.83, Llama-3.1-8B 4.60), rescore reserve 7.09, overrun allowance 4.13, smoke 0.25. Tiers 1 and 2 would cost 8.33 and 11.37.
+
+Smoke record file: `EXP2_addenda/NGC4666_A2.json`, SHA-256 `2f844f456c642e26176a9c96c3940f71dcdd2822e413f3abcc2e324a0dfb1f3d`.

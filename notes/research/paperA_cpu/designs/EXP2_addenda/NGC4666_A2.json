@@ -1,0 +1,17 @@
+{
+ "g0_pass": true,
+ "g5_pass": {
+  "llama3.1-8b": false,
+  "qwen3-8b": false,
+  "qwen3.5-9b": false
+ },
+ "pace_s": {
+  "llama3.1-8b": 0.07492409279258663,
+  "qwen3-8b": 0.07914169989631804,
+  "qwen3.5-9b": 0.12060421654590467
+ },
+ "smoke_budget_mode": "sacct",
+ "smoke_gpu_hours": 0.2533333333333333,
+ "study": "NGC4666",
+ "tier": 3
+}
