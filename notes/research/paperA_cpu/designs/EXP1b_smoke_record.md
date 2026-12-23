@@ -27,4 +27,22 @@ smoke scores.jsonl 717abbda...dd6d.
 
 ## Qwen3.5-9B (job 7889421)
 
-Pending at the time of this record.
+| Field | Value |
+|---|---|
+| Job state | COMPLETED, exit 0:0, elapsed 00:05:23 (weights download 39 s, scoring 96 s) |
+| Device | NVIDIA L40S (46,068 MiB), node atl1-1-03-004-27-0 |
+| Model revision | c202236235762e1c871ad0ccb60c8ee5ba337b9a |
+| Smoke pass | true |
+| Tokenization gate | ok; 5,584 prompts checked, 0 problems; prompt tokens mean 459.8, max 524 |
+| Smoke prompts timed | 1,072 (2 smoke items) |
+| Seconds per prompt | 0.0893 |
+| Prompts per model | 55,968 (evaluation 96 items x 536, practice 12 items x 376) |
+| Projected scoring GPU-hours | 1.389 |
+| Host memory used | 22.3 GB of 96 GB requested |
+
+The transformers library reported that the linear-attention layers of this model use its reference PyTorch kernels
+(the optional `causal_conv1d` and `flash-linear-attention` packages are not installed in the pinned environment). This
+is correct but slower, and it is reflected in the measured pace above; the environment was not changed.
+
+File hashes (sha256): smoke.json 8daa83c4...eee3b; tokenization.json 89e87b78...b3b9; run_meta.json f5d320d9...2b55392;
+smoke scores.jsonl ff9376a6...6086753.
