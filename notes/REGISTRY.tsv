@@ -1,6 +1,9 @@
 study	last_change	branch	note	reviews	title
 transplant	2026-12-23	research/paperA-TRANSPLANT	notes/research/DS/transplant_results.md	0	Distortion transplantation: environment-dependent transfer and limited harm forecasting
+training	2026-12-23	research/program-audit-2026-12-23	notes/research/program_audit_2026-12-23/training_results.md	0	Which training effects does the episode theory predict?
 structural_measurement	2026-12-23	research/structural-measurement-2026-12-23	notes/research/structural_measurement_results_2026-12-23.md	0	Structural measurement results: evidence updates and action ordering
+program_audit	2026-12-23	research/program-audit-2026-12-23	notes/research/program_audit_results_2026-12-23.md	0	Project-wide scientific audit and measurement reevaluation
+mitigation	2026-12-23	research/program-audit-2026-12-23	notes/research/program_audit_2026-12-23/mitigation_results.md	0	When does a smaller average task effect mean less interference?
 measurement_framework	2026-12-23	research/structural-measurement-2026-12-23	notes/research/measurement_framework_results_2026-12-23.md	0	Original measurement-framework results, 23 December 2026
 EXP3	2026-12-23	research/paperA-EXP3-qff	notes/research/paperA_cpu/EXP3_results_2026-12-22.md	0	EXP3 results: ALFWorld feasibility read without a question (finished model; Gemma-4-31B-it addendum in Section 9)
 EXP3	2026-12-23	research/paperA-EXP3-qff	notes/research/paperA_cpu/EXP3_results_addendum_gemma_2026-12-23.md	0	EXP3 Gemma-4-31B-it addendum, 23 December 2026
