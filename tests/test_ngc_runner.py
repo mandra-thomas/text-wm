@@ -580,3 +580,79 @@ def test_heartbeat_reports_ownership_and_never_overwrites_another_lock(tmp_path,
     assert json.loads((out / R.LOCK).read_text()) == {"session": "B", "t_heartbeat": 350.0}
     (out / R.LOCK).unlink()
     assert R.heartbeat_lock(out, "A", 500.0) is False and not (out / R.LOCK).exists()
+
+
+# ---------------- deviation D1: a model whose cache cannot be cut back ----------------
+
+class HybridFakeScorer(FakeScorer):
+    """A FakeScorer whose model cannot run the cached routine (as Qwen3.5-9B's hybrid cache); scoring a cached unit
+    would be a test failure."""
+
+    def cached_routine_problem(self):
+        return "cache layer 0 (LinearAttentionLayer) holds a recurrent state, which crop cannot roll back"
+
+    def score_item(self, prompts, o_plus, o_minus, routine):
+        assert routine == "plain", "a cached unit was scored on a model whose cache cannot be cut back"
+        return super().score_item(prompts, o_plus, o_minus, routine)
+
+
+def test_d1_smoke_skips_cached_units_when_the_cache_cannot_be_cut_back(tmp_path, small_smoke):
+    from wf.research.ngc.gates import g5_cached
+
+    params = params_file(tmp_path)
+    fails, succ = fixture()
+    res = R.run_job("smoke", "qwen3.5-9b", params, tmp_path / "o", scorer_factory=lambda: HybridFakeScorer("qwen3.5-9b"),
+                    failures=fails, successes=succ)
+    assert res["status"] == "complete"
+    d = tmp_path / "o" / "smoke_qwen3.5-9b"
+    rows = R.read_rows(d / "scores.jsonl")
+    assert rows and all(r["routine"] == "plain" for r in rows)
+    assert len({r["id"] for r in rows if r["set"] == "failure"}) == 10
+    ev = [e for e in R.read_rows(d / "job_log.jsonl") if e.get("event") == "cached_routine_unavailable"]
+    assert len(ev) == 1 and "recurrent state" in ev[0]["reason"]
+    g = g5_cached(rows)
+    assert g["pass"] is False and g["reason"].startswith("no cached rows")
+    # the full run then uses plain passes: an A2 that records the G5 failure agrees with the rows on disk
+    assert R.verify_g5(tmp_path / "o", "qwen3.5-9b", params, a2_for(params, g5={"qwen3.5-9b": False})) == "plain"
+    with pytest.raises(SystemExit, match="G5 check refused"):
+        R.verify_g5(tmp_path / "o", "qwen3.5-9b", params, a2_for(params, g5={"qwen3.5-9b": True}))
+
+
+def test_d1_resume_after_the_crop_failure_scores_nothing_again(tmp_path, small_smoke):
+    """The failed smoke wrote every plain unit, then stopped at the first cached unit. Resumed under D1, the job
+    scores no unit twice and ends complete without cached rows."""
+    params = params_file(tmp_path)
+    fails, succ = fixture()
+
+    class CrashesOnCached(FakeScorer):
+        def score_item(self, prompts, o_plus, o_minus, routine):
+            if routine == "cached":
+                raise RuntimeError("`crop` was called, but the current layer does not track past states.")
+            return super().score_item(prompts, o_plus, o_minus, routine)
+
+    with pytest.raises(RuntimeError, match="crop"):
+        R.run_job("smoke", "qwen3.5-9b", params, tmp_path / "o", scorer_factory=lambda: CrashesOnCached("qwen3.5-9b"),
+                  failures=fails, successes=succ)
+    d = tmp_path / "o" / "smoke_qwen3.5-9b"
+    before = (d / "scores.jsonl").read_text()
+    sc = HybridFakeScorer("qwen3.5-9b")
+    res = R.run_job("smoke", "qwen3.5-9b", params, tmp_path / "o", scorer_factory=lambda: sc, failures=fails,
+                    successes=succ)
+    assert res["status"] == "complete" and res["new_units"] == 0 and sc.calls == 0
+    assert (d / "scores.jsonl").read_text() == before
+
+
+def test_d1_models_whose_cache_can_be_cut_back_keep_the_frozen_smoke_units(tmp_path, small_smoke):
+    params = params_file(tmp_path)
+    fails, succ = fixture()
+
+    class Croppable(FakeScorer):
+        def cached_routine_problem(self):
+            return None
+
+    for name, f in (("o_old", FakeScorer), ("o_new", Croppable)):
+        R.run_job("smoke", "qwen3-8b", params, tmp_path / name, scorer_factory=f, failures=fails, successes=succ)
+    keys = [[(r["unit"], r["cond"], r["readout"], r["L"]) for r in R.read_rows(tmp_path / n / "smoke_qwen3-8b" /
+                                                                                 "scores.jsonl")]
+            for n in ("o_old", "o_new")]
+    assert keys[0] == keys[1] and any("|cached" in k[0] for k in keys[0])

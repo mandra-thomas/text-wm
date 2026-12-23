@@ -105,6 +105,9 @@ export NGC_TAG=<A1 tag>
 1. Smoke every model of the largest tier of the ladder (the three core models; Ministral-3-8B is excluded since
    revision 4), one after another, through the chain (from the checkout, on a login node, with the variables above):
    `python -m wf.research.ngc.chain start --phase smoke`.
+   Deviation D1: a model whose key-value cache cannot be cut back (Qwen3.5-9B, hybrid linear attention) skips its
+   cached G5 units (job log event `cached_routine_unavailable`); its G5 is then a failure and its full run uses plain
+   passes. Its A2 `g5_pass` entry is false.
    The chain submits the first smoke; each job, at its end, calls the chain, which submits the next (see "How the
    chain proceeds" in section 4). `python -m wf.research.ngc.chain status --phase smoke` prints every step's status.
    Each scores 50 items × 14 conditions × 2 readouts plus 20 successes: 2,160 sequences, plus 840 if the cached routine

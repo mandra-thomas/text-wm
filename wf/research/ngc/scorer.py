@@ -161,6 +161,16 @@ class NGCScorer:
             self._model = loaded
         self._model.eval()
 
+    def cached_routine_problem(self) -> str | None:
+        """None if the cached routine can run on this model; otherwise why not (deviation D1: a hybrid
+        linear-attention model's cache cannot be cut back, so its G5 items are not scored with the cached routine and
+        the model uses plain passes, as after a G5 failure). Checked once per loaded model."""
+        if not hasattr(self, "_cache_problem"):
+            from wf.scoring.prefix import cache_rollback_problem
+
+            self._cache_problem = cache_rollback_problem(self._model)
+        return self._cache_problem
+
     # ---------------- encoding (wave B's) ----------------
 
     def template_settings(self) -> dict[str, Any]:

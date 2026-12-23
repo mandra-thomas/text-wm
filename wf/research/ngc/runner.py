@@ -562,6 +562,14 @@ def _run_locked(job, model, params, out_root, a2, scorer_factory, failures, succ
             u["routine"] = routine
     scorer = scorer_factory() if scorer_factory else _load_scorer(model)
     log_event(d, t=clock(), event="loaded", session=session)
+    if job == "smoke" and any(u["routine"] == "cached" for u in units):
+        # deviation D1: a model whose key-value cache cannot be cut back (hybrid linear-attention layers) cannot run
+        # the cached routine; its G5 items are not scored cached, so G5 has no cached rows, fails, and the model uses
+        # plain passes (section 6 G5). Models whose cache can be cut back keep exactly the frozen smoke units.
+        why = getattr(scorer, "cached_routine_problem", lambda: None)()
+        if why:
+            units = [u for u in units if u["routine"] != "cached"]
+            log_event(d, t=clock(), event="cached_routine_unavailable", session=session, reason=why)
     if not keeper.owns():
         return _lock_lost(d, clock, session)
     probs = g0_job_problems(units, scorer)

@@ -839,3 +839,11 @@ Recorded and tagged (`posttraining-deviation-dpt3-2026-11-27`) before any seven-
 - **Unchanged.** The gate, its 0.70 threshold, every decision rule and the analysis code.
 
 **D-PT3 outcome (2026-11-27).** With seven examples the Llama-3.1-8B base still fails the gate: AUC 0.59 on the full score and 0.62 on the first token, against the 0.70 threshold (job 7369775, gate read in CPU job 7372556). The Llama lineage is recorded as not interpretable in the shared plain format, and the study stops there. About 0.42 GPU-hours were used.
+
+## EXP2 (NGC4666 non-goal controls), deviation D1: no cached routine on a model whose cache cannot be cut back (2026-12-22)
+
+Recorded and tagged (`research-paperA-EXP2-deviation-2026-12-22-D1`) after addendum A1, before addendum A2 and before any contrast. The full text is in `notes/research/paperA_cpu/designs/EXP2_nongoal_controls_4666.md`, section "Deviation D1".
+
+- **What happened.** The Qwen3.5-9B smoke (job 7887842) scored its 1,440 plain rows, then stopped at the first cached-routine unit: the hybrid model's linear-attention cache holds a recurrent state, which transformers cannot cut back (with past recording on, `crop` runs but leaves the recurrent state unrolled, so scores would be wrong).
+- **Change.** A smoke job asks the loaded model whether its cache can be cut back; if not, its cached G5 units are dropped and the reason logged. G5 then fails by the unchanged rule and the model uses plain passes, the design's existing consequence of a G5 failure. Models whose cache can be cut back keep exactly the frozen smoke units.
+- **Unchanged.** Items, prompts, readouts, the plain routine, gates and thresholds, pace and tier rules, B, M4, the analysis and the A1 parameter file. The existing plain smoke rows are kept (code unchanged); the smoke resumes in the same output root.

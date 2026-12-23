@@ -188,6 +188,9 @@ def g5_cached(smoke_rows: list[dict]) -> dict:
              if r["routine"] == "plain" and r["set"] == "failure"}
     cached = {(r["id"], r["cond"], r["readout"]): r["L"] for r in smoke_rows if r["routine"] == "cached"}
     pairs = [(k, cached[k] - plain[k]) for k in cached if k in plain]
+    if not cached:  # deviation D1: e.g. a hybrid model whose cache cannot be cut back (runner logs the reason)
+        return {"pass": False, "reason": "no cached rows (the cached routine was not run for this model)",
+                "n_pairs": 0}
     if not pairs or len(pairs) != len(cached):
         return {"pass": False, "reason": "cached scores without plain partners", "n_pairs": len(pairs)}
     by: dict[tuple, list[float]] = defaultdict(list)
