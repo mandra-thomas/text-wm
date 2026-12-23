@@ -864,3 +864,9 @@ Recorded and tagged (`research-EXP3-deviation-2026-12-22-D1`) before any EXP3 an
 - **Change (model-list input only).** `runs/main/not_run_budget.json` lists Gemma-4-31B-it, meaning "pending, analysed later as a pre-declared addendum into `analysis/main_addendum_gemma/`", not a budget stop. Qwen3.5-9B is analysed now; Mistral-7B-v0.3 is not assessable (gates); Qwen3-8B is not assessable (G0) under the original protocol, confirmed final by the owner (status file written by `exp3_score --stage g0final`).
 - **Unchanged.** Analysis code, addendum, gates, thresholds, decision rules, bootstrap. The analysis runs once, on the checksum-verified archive copy of `runs/main/`.
 - **Planned separately.** An amended-protocol analysis (numerically justified consistency criterion applied to every model, affected checks rerun) is its own study; it cannot change this run's labels.
+
+### EXP3 D1 addendum (2026-12-23)
+
+Gemma-4-31B-it passed the gates and completed Stage 2. We removed its pending mark before running the
+predeclared addendum. Section 17 of `notes/research/paperA_cpu/designs/EXP3_alfworld_question_free_feasibility.md`
+records the input change and links to the revised budget file. The original results remain in place.

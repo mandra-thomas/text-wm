@@ -519,3 +519,12 @@ Recorded and tagged (`research-EXP3-deviation-2026-12-22-D1`) before any EXP3 an
 - **The only changed input.** `runs/main/not_run_budget.json` = `{"models": ["gemma4-31b-it"], "reason": ...}` (sha256 `b6e416c4...`). In this run's outputs the label "not run (budget)" for Gemma-4-31B-it means "not yet scored; analysed later as an addendum", not a budget stop. The analysis code, the addendum (sha256 `1af918c4...`), the gates, thresholds, margins, floors, decision rules and the bootstrap are unchanged.
 - **Where it runs.** Once, on the archive copy of `runs/main/` after `SHA256SUMS` is verified (runbook Section 7 asks for the copy-off first), with the code of the execution tag (`wf/` and `pace/` identical to `research-EXP3-params-2026-12-22`) and the archived stored yes/no run; the cluster job `EXP3_submit.sh analysis` is not also run. The output folder `analysis/main/` is copied to `notes/research/paperA_cpu/EXP3_analysis/` with its checksums.
 - **Addendum (Gemma-4-31B-it).** When Gemma-4-31B-it has passed or failed its gates and, if passed, completed Stage 2, the byte-identical frozen analysis is run again in the same environment with Gemma-4-31B-it removed from `not_run_budget.json` (logged in an addendum entry to this section), writing to `analysis/main_addendum_gemma/` instead of `analysis/main/` (the only other change). It is reported as an addendum beside this run; this run's numbers are not altered. Qwen3.5-9B must reproduce exactly (each model is its own Holm family and the bootstrap indices are fixed); any difference is reported. No pooling across models, and by Section 14 no sentence summarises the models.
+
+### D1 addendum entry (2026-12-23)
+
+Gemma-4-31B-it passed the development gates and completed Stage 2 (jobs 7884475, 7891620 and 7892309).
+Before computing its contrasts, we removed its pending mark from the analysis input `runs/main/not_run_budget.json`.
+The file now lists no models. The copy in [EXP3_D1_addendum/not_run_budget.json](EXP3_D1_addendum/not_run_budget.json)
+has SHA-256 `b9cc5660976e418ecc17ca8810fd3981cc11c05caadd749377532921551845c4`. The earlier file is preserved with the original analysis.
+The new output directory is `analysis/main_addendum_gemma/`. The frozen code, parameters, reference scores and
+analysis environment are unchanged. We compare the complete Qwen3.5-9B result with its original record.
