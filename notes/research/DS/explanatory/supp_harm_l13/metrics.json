@@ -1,0 +1,172 @@
+{
+  "study": "DepDAG crafting loop, paired closed-loop contrasts, post hoc recomputation",
+  "model": "qwen3.5-9b",
+  "reference": "each contrast is corr_suppression minus the named arm; negative = fewer",
+  "method": {
+    "unit": "game",
+    "pairing": "same game id across arms",
+    "seed": 20260924,
+    "rng": "numpy.random.default_rng(seed).integers(0, n, (2000, n)), one generator per contrast",
+    "n_boot": 2000,
+    "quantiles": "numpy.quantile linear, 0.025 and 0.975"
+  },
+  "n_rows": 2880,
+  "n_games": 180,
+  "n_rows_won": 2880,
+  "inputs_sha256": {
+    "dscl_depdag/qwen3.5-9b/episodes_shard00.jsonl": "29e0763b0d43f36c0c3dafd526295fca03a00aa0dc31f77d17ca0c660bf3af1d",
+    "dscl_depdag/qwen3.5-9b/episodes_shard01.jsonl": "762c53b9b60d0c59881e438f44d8b80307c72f6a0642726bbe7640a1d7fdf8aa",
+    "dscl_depdag/qwen3.5-9b/episodes_shard02.jsonl": "66fb38989e8561ef71b26f204ef3282924bde17a987b27a7c256db1621000aba",
+    "dscl_depdag/qwen3.5-9b/episodes_shard03.jsonl": "7c72ce1757beb00bb5acbed58ecfc5da02c472ca3a679116637ceba4d45dd7d6",
+    "dscl_depdag_sham/qwen3.5-9b/episodes_shard00.jsonl": "2b2ce9ce8bc39148cd5f6f7ad145a98aeb2c1fd7f4908def15c2cb25899aaa31",
+    "dscl_depdag_sham/qwen3.5-9b/episodes_shard01.jsonl": "266563d8a4b852afec54091fa4ae681a69b44822ecc1ce335caac796e587e219"
+  },
+  "results": {
+    "steps_used": {
+      "corr_suppression_minus_aware": {
+        "mean": -3.6166666666666667,
+        "ci95": [
+          -3.9668055555555557,
+          -3.2555555555555555
+        ],
+        "printed": [
+          -3.617,
+          -3.967,
+          -3.256
+        ],
+        "matches_printed_3dp": true,
+        "max_abs_diff_from_printed": 0.00044444444444424747
+      },
+      "corr_suppression_minus_corr_inflation": {
+        "mean": -3.6277777777777778,
+        "ci95": [
+          -3.9944444444444445,
+          -3.2444444444444445
+        ],
+        "printed": [
+          -3.628,
+          -3.994,
+          -3.244
+        ],
+        "matches_printed_3dp": true,
+        "max_abs_diff_from_printed": 0.00044444444444424747
+      },
+      "corr_suppression_minus_corr_sham_rand": {
+        "mean": -2.1,
+        "ci95": [
+          -2.439027777777778,
+          -1.7831944444444452
+        ],
+        "printed": [
+          -2.1,
+          -2.439,
+          -1.783
+        ],
+        "matches_printed_3dp": true,
+        "max_abs_diff_from_printed": 0.0001944444444452742
+      },
+      "corr_suppression_minus_corr_sham_signflip": {
+        "mean": -2.75,
+        "ci95": [
+          -3.0834722222222224,
+          -2.422222222222222
+        ],
+        "printed": [
+          -2.75,
+          -3.084,
+          -2.422
+        ],
+        "matches_printed_3dp": false,
+        "max_abs_diff_from_printed": 0.0005277777777776826
+      },
+      "corr_suppression_minus_blind": {
+        "mean": -0.9388888888888889,
+        "ci95": [
+          -1.2277777777777779,
+          -0.6776388888888897
+        ],
+        "printed": [
+          -0.939,
+          -1.228,
+          -0.678
+        ],
+        "matches_printed_3dp": true,
+        "max_abs_diff_from_printed": 0.0003611111111103682
+      }
+    },
+    "n_fails": {
+      "corr_suppression_minus_aware": {
+        "mean": -3.6166666666666667,
+        "ci95": [
+          -3.9668055555555557,
+          -3.2555555555555555
+        ],
+        "printed": [
+          -3.617,
+          -3.967,
+          -3.256
+        ],
+        "matches_printed_3dp": true,
+        "max_abs_diff_from_printed": 0.00044444444444424747
+      },
+      "corr_suppression_minus_corr_inflation": {
+        "mean": -3.6277777777777778,
+        "ci95": [
+          -3.9944444444444445,
+          -3.2444444444444445
+        ],
+        "printed": [
+          -3.628,
+          -3.994,
+          -3.244
+        ],
+        "matches_printed_3dp": true,
+        "max_abs_diff_from_printed": 0.00044444444444424747
+      },
+      "corr_suppression_minus_corr_sham_rand": {
+        "mean": -2.1,
+        "ci95": [
+          -2.439027777777778,
+          -1.7831944444444452
+        ],
+        "printed": [
+          -2.1,
+          -2.439,
+          -1.783
+        ],
+        "matches_printed_3dp": true,
+        "max_abs_diff_from_printed": 0.0001944444444452742
+      },
+      "corr_suppression_minus_corr_sham_signflip": {
+        "mean": -2.75,
+        "ci95": [
+          -3.0834722222222224,
+          -2.422222222222222
+        ],
+        "printed": [
+          -2.75,
+          -3.084,
+          -2.422
+        ],
+        "matches_printed_3dp": false,
+        "max_abs_diff_from_printed": 0.0005277777777776826
+      },
+      "corr_suppression_minus_blind": {
+        "mean": -0.9388888888888889,
+        "ci95": [
+          -1.2277777777777779,
+          -0.6776388888888897
+        ],
+        "printed": [
+          -0.939,
+          -1.228,
+          -0.678
+        ],
+        "matches_printed_3dp": true,
+        "max_abs_diff_from_printed": 0.0003611111111103682
+      }
+    }
+  },
+  "all_match_printed_3dp": false,
+  "rounding_note": "matches_printed_3dp means every value is within 0.0005 of the printed value. The sign-flip sham lower end is -3.08347; it rounds to -3.083 at three decimals, while the text prints -3.084 (rounded via -3.0835 at four decimals). All other values match at three decimals."
+}
