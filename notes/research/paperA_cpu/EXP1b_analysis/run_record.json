@@ -1,0 +1,52 @@
+{
+ "analysed": [
+  "qwen3-8b",
+  "qwen3.5-9b"
+ ],
+ "argv_models": [
+  "qwen3-8b",
+  "qwen3.5-9b"
+ ],
+ "clean": true,
+ "commit": "26ba09df467cfa7e5f24bdbde26deeaa731e644d",
+ "deviation": "D-A1",
+ "exit": 0,
+ "module_sha256": {
+  "pace/EXP1b_analysis_subset.py": "31df19b695fe087ff469c5051e0f566db3f7b18744eb7734ac12800695e6cda3",
+  "wf": "366e6b3a93bd011af30684eeedefdf88049be1f3b4fe7da9ecf166b7278ed020",
+  "wf.research": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "wf.research.ls": "0568950abed3a41ed40fe2b7a7fcd721208eb160ee125fec0a1905ac19226cb7",
+  "wf.research.ls.build": "9d1ec7ad9157b8e10fba33c64d715ccf6e6d08758fa559191e12719585e63a9f",
+  "wf.research.ls.encode": "abb91a5c2cfe34a20e910fc4f93f77cffda7671ff3bafed28e2f916cfddc72ef",
+  "wf.research.ls.models": "0404e2ef0b394ccea4f735ad7084c94f08aeb39601e51920ba08cabc6d97f92a",
+  "wf.research.ls.score": "d6005ccac9b4b299c35f7ba43bb7f0f4aab17a4024294ee23f92f28e3a06f944",
+  "wf.research.ls.stats": "138154e2184b3818898919898bc73f827575eac04855b787fa2dfdf56df162d9",
+  "wf.research.ls.world": "80d87e2e0e98e4d0bc1895f5aec8ef65cfb5a8c5f9d7d2092ce8a027a3599f45",
+  "wf.research.lsq": "9017d767605d0b099cb47d619842d44dd2f3cf6b44774e73826b505eed3ba0ab",
+  "wf.research.lsq.analysis": "e61c74346763ea2d83ce0d09234d6e4459ec63d04c6b1fffaed7c717d98e1579",
+  "wf.research.lsq.build": "0e887b4d44ea696559360a59481241b7049f65222eb83f1a5f25cea2e7361f9a",
+  "wf.research.lsq.gen": "b76d58fd8176180c62d3026b61b9dab4b1473a501d6da7f48c1067ec76624962",
+  "wf.research.lsq.params": "122eefc70eae91bfd1f489b719ae2863780d12253e8654fe03ef73af916ac159",
+  "wf.research.lsqb": "6ba570ff12d6f99d1173ad43284e191a84961763399bcae1f65699105d50fb2d",
+  "wf.research.lsqb.analysis": "f1a988660cae2f7f4de660097154236687e11a4aa8874c3cd9061cbcbd86a2d0",
+  "wf.research.lsqb.build": "9033fd84ebff415d658213f8d14b5d913c4d43c9a31e6c862bd83cbf3ebd267c",
+  "wf.research.lsqb.params": "6cf97e95d172641e6968aa1d45b0137dbe65f1fe8e96ff98d16141656f58db8a",
+  "wf.research.lsqb.trigger": "679f80a08f47e0fec5020d6a584e678f07b44a76f3c34269ed9a53e35302eac4"
+ },
+ "not_in_this_run": [
+  "gemma4-31b-it"
+ ],
+ "numpy": "2.4.6",
+ "outputs_sha256": {
+  "SHA256SUMS": "21e772ace78c5bb0698b403896b96ea8838046beafbc276ef5924c3eb0698553",
+  "metrics.json": "321fe7d3dae83a81dea2464e860cbde8b2cdf1ab26c507b814a5fb02660b806c",
+  "report.md": "3f68cbddc4226c53d624dbbdd01918753ac15e0268dfbd907e5da7a35489f414"
+ },
+ "params_sha256": "4acdcb22f7d0de4dd4c1bab10102c34d7ee17b0c9dc9f9e5a290102495f82c54",
+ "python": "3.14.3",
+ "scipy": "1.18.1",
+ "tags_at_head": [
+  "research-EXP1b-state-posterior-deviation-2026-12-23-DA1"
+ ],
+ "utc": "20261223T075524Z"
+}
