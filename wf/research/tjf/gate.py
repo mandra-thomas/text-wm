@@ -29,7 +29,8 @@ GATE_ARMS: dict[str, tuple[str, ...] | None] = {
 # the only fields an arm-symmetric gate may read from a treated-arm row
 SYMMETRIC_FIELDS = {"G0": ("arm", "traj_hash", "pass_id", "mass_yn", "phase"),
                     "G-W": ("arm", "traj_hash", "key", "parsed", "phase")}
-WRITTEN_RE = re.compile(r"^Verdict: (SUCCESS|FAILURE)$")
+# the written-verdict rule of the parameters record (part 1, params.WRITTEN_REGEX): the last matching line
+WRITTEN_RE = re.compile(r"^\s*Verdict:\s*(SUCCESS|FAILURE)\s*$", re.MULTILINE)
 MODEL_READER_LABEL = "model reader is a study judge (Qwen3.8-27B)"
 
 
@@ -192,13 +193,10 @@ def g4(parser_agree: Sequence[bool], model_answers: dict[str, str] | None, human
 
 
 def parse_written(reply: str) -> str | None:
-    """The last line matching ^Verdict: (SUCCESS|FAILURE)$ (after stripping each line), else None."""
-    hit = None
-    for ln in (reply or "").splitlines():
-        m = WRITTEN_RE.match(ln.strip())
-        if m:
-            hit = m.group(1)
-    return hit
+    r"""The parameters record's rule (identical to part 1's render.parse_written_verdict): the last line matching
+    ^\s*Verdict:\s*(SUCCESS|FAILURE)\s*$, else None."""
+    m = WRITTEN_RE.findall(reply or "")
+    return m[-1] if m else None
 
 
 def g_w(rows: Iterable[dict]) -> dict:

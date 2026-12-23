@@ -145,6 +145,28 @@ CHAIN_MAX = 8
 
 REFUSED_CHECKS = ("I12", "precision", "tokenization", "provenance", "memory")
 
+# ---------------------------------------------------------------- judge CLI (run.py)
+
+# the software stack every judge score is computed on (the serve2 stack of the LS roster's ICE verification); the job
+# refuses another (torch, transformers)
+STACK_PIN = ("2.14.1+cu126", "5.23.0")
+# note 8.5: written verdicts for these judges, arms A1 and A2, greedy, MAX_NEW["written"] tokens; presentation: the
+# event cut (part 1's `render.written_verdict_messages` default)
+WRITTEN_JUDGES = ("qwen3-8b", "llama3.1-8b", "qwen3.5-9b")
+WRITTEN_ARMS = ("A1", "A2")
+WRITTEN_PRES = "event"
+# I11's 20 development trajectories: the scored-population development trajectories of the population with the
+# smallest sha256(I11_PREFIX + traj_hash) (a choice of this record; the draw reads no score)
+I11_PREFIX = "TJF-I11|"
+# I6: trajectories timed at the smoke (development, smallest sha256(I6_PREFIX + traj_hash), not the I11 ones' prefix)
+I6_N = 3
+I6_PREFIX = "TJF-I6|"
+PRESENTATIONS = ("event", "full")
+# evaluation scoring of a population and presentation runs only when these gates passed on development games (and
+# G4 has not failed: a pending reader does not stop it). Compute routing only: every endpoint that needs a failed gate
+# is "not assessable" in any case (note 7). Written verdicts are scored on evaluation games when G-W passed.
+EVAL_NEEDS = ("G0", "G1", "G2")
+
 
 def record() -> dict[str, Any]:
     """Everything above that a score or gate depends on (the part-2 block of the parameters record)."""
@@ -164,6 +186,9 @@ def record() -> dict[str, Any]:
                             "treated": {k: list(v) for k, v in GNUM_TREATED.items()},
                             "tolerance_in_pass": GNUM_TOLERANCE_IN_PASS},
                   "I11": {"tol": I11_TOL, "n": I11_N}},
+        "run": {"stack": list(STACK_PIN), "written_judges": list(WRITTEN_JUDGES), "written_arms": list(WRITTEN_ARMS),
+                "written_pres": WRITTEN_PRES, "i11_prefix": I11_PREFIX, "i6": [I6_N, I6_PREFIX],
+                "eval_needs": list(EVAL_NEEDS)},
         "agent": {"step_cap": AGENT_STEP_CAP, "temperature": AGENT_TEMPERATURE, "variants": list(VARIANTS),
                   "finish_sentence": FINISH_SENTENCE, "finish_action": FINISH_ACTION, "loop_run": LOOP_RUN,
                   "pilot_n": PILOT_N_GAMES, "smoke_n": PILOT_SMOKE_GAMES, "order": list(AGENTS),

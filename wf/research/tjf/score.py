@@ -345,15 +345,36 @@ def write_atomic(path: Path, obj: Any) -> None:
     os.replace(tmp, path)
 
 
+def append_lines(path: Path, rows: Sequence[dict]) -> None:
+    """Append rows in one write, flushed and synced (one checkpoint unit)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    blob = "".join(json.dumps(r, sort_keys=True) + "\n" for r in rows)
+    with path.open("a") as f:
+        f.write(blob)
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def write_atomic_lines(path: Path, rows: Sequence[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
+    os.replace(tmp, path)
+
+
 def read_jsonl(path: Path) -> list[dict]:
     if not path.exists():
         return []
     return [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
 
 
-def _repair(path: Path, expected: dict[str, set[str]]) -> dict[str, list[dict]]:
+def _repair(path: Path, expected: dict[str, set[str]], phase: str | None = None) -> dict[str, list[dict]]:
     """Read saved rows grouped by trajectory. A torn last line, or an incomplete last trajectory (a kill between the
-    rows of one trajectory's single write), is cut; any other inconsistency stops the run."""
+    rows of one trajectory's single write), is cut; any other inconsistency stops the run.
+
+    One file holds both phases (INTERFACE.md: `phase` is a field). With `phase` given, rows of another phase are kept
+    unchanged and not checked against this run's list (their own phase's run checks them); a trajectory may not appear
+    in both phases. Only trajectories of this phase are returned."""
     if not path.exists():
         return {}
     text = path.read_text()
@@ -369,10 +390,20 @@ def _repair(path: Path, expected: dict[str, set[str]]) -> dict[str, list[dict]]:
         except json.JSONDecodeError:
             break
     by: OrderedDict[str, list[dict]] = OrderedDict()
+    other_ph: dict[str, str] = {}
     for r in rows:
         by.setdefault(r["traj_hash"], []).append(r)
     keys = list(by)
     for k in keys:
+        phs = {r.get("phase") for r in by[k]}
+        if phase is not None and len(phs) > 1:
+            raise SystemExit(f"{path.name}: trajectory {k[:16]} has rows of phases {sorted(map(str, phs))}")
+        if phase is not None and phs != {phase}:
+            other_ph[k] = next(iter(phs))
+            if k in expected:
+                raise SystemExit(f"{path.name}: trajectory {k[:16]} was saved under phase {other_ph[k]!r}, this run "
+                                 f"is {phase!r}")
+            continue
         got = {r["pass_id"] for r in by[k]}
         if len(got) != len(by[k]):
             raise SystemExit(f"{path.name}: duplicate pass rows for trajectory {k[:16]}")
@@ -388,7 +419,7 @@ def _repair(path: Path, expected: dict[str, set[str]]) -> dict[str, list[dict]]:
         tmp = path.with_suffix(path.suffix + ".tmp")
         tmp.write_text(new)
         os.replace(tmp, path)
-    return dict(by)
+    return {k: v for k, v in by.items() if k not in other_ph}
 
 
 def score_trajectories(path: Path, units: Iterable[tuple[str, list[dict]]], backend: Any, shared: bool,
@@ -398,14 +429,13 @@ def score_trajectories(path: Path, units: Iterable[tuple[str, list[dict]]], back
     params_sha) of every saved row. Raises Stopped between trajectories after a stop request."""
     units = list(units)
     expected = {h: {p["pass_id"] for p in ps} for h, ps in units}
-    done = _repair(path, expected)
+    done = _repair(path, expected, stamp.get("phase"))
     check = {"device": backend.device, "precision": backend.precision, "model_rev": backend.model_rev,
              **{k: stamp[k] for k in ("run_id", "params_sha") if k in stamp}}
-    for h, rs in done.items():
-        for r in rs:
-            for f, v in check.items():
-                if r.get(f) != v:
-                    raise SystemExit(f"{path.name}: saved row {r['pass_id']} has {f}={r.get(f)!r}, this run {v!r}")
+    for r in read_jsonl(path):  # every saved row, of either phase, carries this run's stamp
+        for f, v in check.items():
+            if r.get(f) != v:
+                raise SystemExit(f"{path.name}: saved row {r['pass_id']} has {f}={r.get(f)!r}, this run {v!r}")
     path.parent.mkdir(parents=True, exist_ok=True)
     n_new, t0 = 0, time.time()
     for i, (h, ps) in enumerate(units):
@@ -428,10 +458,19 @@ def score_trajectories(path: Path, units: Iterable[tuple[str, list[dict]]], back
 
 
 def generate_rows(path: Path, units: Iterable[tuple[str, dict, list[dict]]], backend: Any, max_new: int,
-                  stamp: dict, parse: Callable[[str], Any] | None = None) -> int:
+                  stamp: dict, parse: Callable[[str], Any] | None = None, parse_as: str = "parsed") -> int:
     """Greedy generations (written verdicts 64, FZ stage 1 96, audit reader 4,096), one row per unit
     (key, fields, messages), appended at once; resumable by key."""
-    done = {r["key"] for r in read_jsonl(path)} if path.exists() else set()
+    saved = read_jsonl_tolerant(path)
+    check = {"device": backend.device, "precision": backend.precision, "model_rev": backend.model_rev,
+             **{k: stamp[k] for k in ("run_id", "params_sha") if k in stamp}}
+    for r in saved:
+        for f, v in check.items():
+            if r.get(f) != v:
+                raise SystemExit(f"{path.name}: saved row {r['key']} has {f}={r.get(f)!r}, this run {v!r}")
+    done = {r["key"] for r in saved}
+    if len(done) != len(saved):
+        raise SystemExit(f"{path.name}: duplicate keys")
     n = 0
     path.parent.mkdir(parents=True, exist_ok=True)
     for key, fields, msgs in units:
@@ -444,11 +483,44 @@ def generate_rows(path: Path, units: Iterable[tuple[str, dict, list[dict]]], bac
         row = {"key": key, **fields, "reply": reply, "seconds": round(time.perf_counter() - t1, 3),
                "device": backend.device, "precision": backend.precision, "model_rev": backend.model_rev, **stamp}
         if parse is not None:
-            row["parsed"] = parse(reply)
+            row[parse_as] = parse(reply)
         with path.open("a") as f:
             f.write(json.dumps(row, sort_keys=True) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
         n += 1
     return n
+
+
+def read_jsonl_tolerant(path: Path) -> list[dict]:
+    """Rows of a one-row-per-write file. A torn last line (a kill during its write) is cut from the file; an
+    unreadable line before the last stops the run."""
+    if not path.exists():
+        return []
+    text = path.read_text()
+    parts = text.splitlines(keepends=True)
+    rows, good = [], 0
+    for i, ln in enumerate(parts):
+        if ln.strip():
+            try:
+                row = json.loads(ln)
+            except json.JSONDecodeError:
+                if i != len(parts) - 1:
+                    raise SystemExit(f"{path.name}: unreadable line {i + 1} before the end")
+                break
+            if not ln.endswith("\n"):  # complete JSON but no newline: keep it, restore the newline
+                rows.append(row)
+                good += len(ln)
+                text = text[:good] + "\n"
+                good += 1
+                break
+            rows.append(row)
+        good += len(ln)
+    if good != len(text) or not path.read_text() == text[:good]:
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        tmp.write_text(text[:good])
+        os.replace(tmp, path)
+    return rows
 
 
 def git_commit(code: Path | None = None) -> str:
