@@ -43,19 +43,21 @@ from wf.research.qfl.run import (
 )
 
 FAR_FUTURE = 4.0e9   # stop time handed to the frozen scorer when none is given; a signal moves it to "now"
+STOPPED_TIME = FAR_FUTURE + 1.0   # later than any stop epoch the scorer is given (a job's own, or FAR_FUTURE)
 STEPS = (("qual", "blind"), ("confirmatory", "blind"), ("all", "aware,neutral,swapped"))
 
 
 class _StopClock:
     """Stand-in for the frozen scorer's `time` module: after a signal, `time()` is past any stop time, so the frozen
-    loop stops cleanly between states (its exit 3)."""
+    loop stops cleanly between states (its exit 3). The value stays finite: the frozen scorer writes
+    `int(time.time())` into the done marker of the state it is finishing."""
 
     def __init__(self, real):
         self._real = real
         self.stopped = False
 
     def time(self):
-        return float("inf") if self.stopped else self._real.time()
+        return STOPPED_TIME if self.stopped else self._real.time()
 
     def __getattr__(self, name):
         return getattr(self._real, name)
@@ -99,6 +101,14 @@ def _score(model: str, items: str, out: Path, partition: str, conds: str, stop_e
         yn.expand_state_queries, DSRModel.g0_check = expand0, g0_0
 
 
+def _n_score_rows(out: Path) -> int:
+    n = 0
+    for f in out.glob("scores_*.jsonl"):
+        with open(f, "rb") as fh:
+            n += sum(1 for _ in fh)
+    return n
+
+
 def run(a) -> int:
     base, model = Path(a.base), a.model
     if model == QWEN_THRESHOLD_SOURCE:
@@ -138,7 +148,18 @@ def run(a) -> int:
                     return EXIT_DONE
             if clock.stopped or (a.stop_epoch and _time.time() >= a.stop_epoch):
                 return EXIT_STOP
-            rc = _score(model, a.items, qd, part, conds, a.stop_epoch, a.mock)
+            n0 = _n_score_rows(qd)
+            try:
+                rc = _score(model, a.items, qd, part, conds, a.stop_epoch, a.mock)
+            except SystemExit as exc:   # the frozen outcome G0 and template checks refuse with SystemExit(<message>)
+                if not isinstance(exc.code, str):
+                    raise
+                if _n_score_rows(qd) == n0:   # before this call's first score row: G0 or the prompt template
+                    write_status(base, model, "not assessable (G0 failed)",
+                                 {"phase": "qual", "step": part, "error": exc.code[:500]})
+                    print(f"[qfl.qual] {model}: G0 failed in step {part}: {exc.code}", flush=True)
+                    return EXIT_G0
+                raise Refused(EXIT_REFUSED, f"frozen scorer refused in step {part}/{conds}: {exc.code}")
             if rc == 3:
                 return EXIT_STOP
             if rc == 5:

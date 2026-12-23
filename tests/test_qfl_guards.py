@@ -97,3 +97,105 @@ def test_qual_restores_frozen_scorer(tmp_path, monkeypatch):
     monkeypatch.setenv("QFL_MOCK_DEVICE", "NVIDIA H100 80GB HBM3")
     qual.main(["--base", str(b), "--model", "mistral-7b-v0.3", "--mock"])
     assert (yn._append_jsonl, yn.expand_state_queries, yn.time, DSRModel.score_group, DSRModel.g0_check) == before
+
+
+# ------------------------------------------------------------------------------- round-1 review fixes
+def _qual_files(b: Path, model: str):
+    qd = b / "qfl_qual" / model
+    scores = [json.loads(x) for f in sorted(qd.glob("scores_*.jsonl")) for x in f.read_text().splitlines() if x.strip()]
+    done = [json.loads(x) for f in sorted(qd.glob("done_*.jsonl")) for x in f.read_text().splitlines() if x.strip()]
+    return scores, done
+
+
+def test_qual_signal_during_a_state_stops_cleanly_and_resumes(tmp_path, monkeypatch):
+    """H1: SIGUSR1 while a state is scored gives exit 3 (not OverflowError), a done marker for that state, and no
+    duplicated score rows after the resume."""
+    import signal as _signal
+
+    model = "mistral-7b-v0.3"
+    b = _base(tmp_path, model)
+    monkeypatch.setenv("QFL_MOCK_DEVICE", DEVICE)
+    old = {s: _signal.getsignal(s) for s in (_signal.SIGUSR1, _signal.SIGTERM)}
+    orig = DSRModel.score_group
+    n = {"calls": 0}
+
+    def score_group(self, messages_list, meta_list=None):
+        n["calls"] += 1
+        if n["calls"] == 3:
+            os.kill(os.getpid(), _signal.SIGUSR1)   # arrives while the third state is being scored
+        return orig(self, messages_list, meta_list)
+
+    monkeypatch.setattr(DSRModel, "score_group", score_group)
+    try:
+        rc = qual.main(["--base", str(b), "--model", model, "--mock"])
+        assert rc == run.EXIT_STOP
+        scores, done = _qual_files(b, model)
+        assert len(done) == 3 and all(isinstance(r["time"], int) for r in done)
+        assert {r["state_id"] for r in scores} == {r["state_id"] for r in done}     # no torn state
+        monkeypatch.setattr(DSRModel, "score_group", orig)
+        rc2 = qual.main(["--base", str(b), "--model", model, "--mock"])
+        assert rc2 == run.EXIT_DONE
+        scores, done = _qual_files(b, model)
+        keys = [r["key"] for r in scores]
+        assert len(keys) == len(set(keys)) and len(done) > 3
+    finally:
+        for s, h in old.items():
+            _signal.signal(s, h)
+
+
+def test_qual_g0_systemexit_gives_exit5_and_status(tmp_path, monkeypatch):
+    """H2: the frozen outcome G0 refuses with SystemExit(<message>); qual exits 5 and writes the status marker."""
+    from wf.research.ds_pa import score_outcome
+
+    model = "mistral-7b-v0.3"
+    b = _base(tmp_path, model)
+    monkeypatch.setenv("QFL_MOCK_DEVICE", DEVICE)
+
+    def bad_g0(self, groups):
+        raise SystemExit(f"{self.tag}: G0 failed — outcome first tokens differ across actions: [('a', 'b')]")
+
+    monkeypatch.setattr(score_outcome, "_g0", bad_g0)
+    rc = qual.main(["--base", str(b), "--model", model, "--mock"])
+    assert rc == run.EXIT_G0 and _rows_written(b) == 0
+    st = json.loads((b / "status" / f"{model}.json").read_text())
+    assert st["status"] == "not assessable (G0 failed)" and "first tokens differ" in st["detail"]["error"]
+
+
+def test_qwen35_thresholds_pinned_to_committed_file(tmp_path):
+    """H3: a Qwen3.5-9B threshold file other than the committed one is refused even with a matching .sha256."""
+    model = "qwen3.5-9b"
+    b = _base(tmp_path, model)
+    assert run.sha256_file(ROOT / run.QWEN35_COMMITTED) == run.QWEN35_OUTCOME_SHA256
+    _, sh = run.load_thresholds(b, model)
+    assert sh["outcome"]["sha256"] == run.QWEN35_OUTCOME_SHA256
+    p = run.threshold_file(b, model)
+    rec = json.loads(p.read_text())
+    rec["models"][model]["blind"]["tau_fpr10"] += 1 / 64
+    p.write_text(json.dumps(rec))
+    Path(str(p) + ".sha256").write_text(run.sha256_file(p) + "\n")
+    with pytest.raises(run.Refused):
+        run.load_thresholds(b, model)
+
+
+def test_done_lock_stale_takeover(tmp_path):
+    """M2: a fresh DONE.lock blocks; one older than LOCK_STALE_S is taken over."""
+    lock = tmp_path / "DONE.lock"
+    assert run.take_done_lock(lock, "m") is True and lock.read_text() == "77"
+    assert run.take_done_lock(lock, "m") is False
+    old = os.path.getmtime(lock) - run.LOCK_STALE_S - 10
+    os.utime(lock, (old, old))
+    assert run.take_done_lock(lock, "m") is True
+
+
+def test_dev_resume_refuses_other_commit(tmp_path, monkeypatch):
+    """M4: a development resume whose HEAD differs from the dev run_meta commit is refused before any row."""
+    model = "qwen3.5-9b"
+    b = _base(tmp_path, model)
+    monkeypatch.setenv("QFL_MOCK_DEVICE", DEVICE)
+    _, sh = run.load_thresholds(b, model)
+    meta = run.new_run_meta(model, "dev", DEVICE, sh)
+    meta["commit"] = "0" * 40
+    (b / "qfl_dev" / model).mkdir(parents=True)
+    (b / "qfl_dev" / model / "run_meta.json").write_text(json.dumps(meta))
+    rc = run.main(["dev", "--base", str(b), "--model", model, "--mock", "--conf-walltime-s", "3600"])
+    assert rc == run.EXIT_REFUSED and _rows_written(b) == 0 and not (b / "qfl_devsmoke").exists()
