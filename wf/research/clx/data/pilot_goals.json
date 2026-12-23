@@ -1,0 +1,1380 @@
+{
+ "episodes": [
+  [
+   "minecraft:green_wool",
+   0,
+   2596735830
+  ],
+  [
+   "minecraft:green_wool",
+   1,
+   1977422801
+  ],
+  [
+   "minecraft:green_wool",
+   2,
+   1628286383
+  ],
+  [
+   "minecraft:green_wool",
+   3,
+   57266340
+  ],
+  [
+   "minecraft:green_wool",
+   4,
+   1531983796
+  ],
+  [
+   "minecraft:spruce_door",
+   0,
+   2278788884
+  ],
+  [
+   "minecraft:spruce_door",
+   1,
+   2854554193
+  ],
+  [
+   "minecraft:spruce_door",
+   2,
+   3777145468
+  ],
+  [
+   "minecraft:spruce_door",
+   3,
+   1849213337
+  ],
+  [
+   "minecraft:spruce_door",
+   4,
+   358591792
+  ],
+  [
+   "minecraft:dark_prismarine",
+   0,
+   2044551062
+  ],
+  [
+   "minecraft:dark_prismarine",
+   1,
+   3454432680
+  ],
+  [
+   "minecraft:dark_prismarine",
+   2,
+   724558775
+  ],
+  [
+   "minecraft:dark_prismarine",
+   3,
+   3295714770
+  ],
+  [
+   "minecraft:dark_prismarine",
+   4,
+   1155128392
+  ],
+  [
+   "minecraft:birch_stairs",
+   0,
+   107062861
+  ],
+  [
+   "minecraft:birch_stairs",
+   1,
+   4217962531
+  ],
+  [
+   "minecraft:birch_stairs",
+   2,
+   4038107499
+  ],
+  [
+   "minecraft:birch_stairs",
+   3,
+   3451942662
+  ],
+  [
+   "minecraft:birch_stairs",
+   4,
+   605917844
+  ],
+  [
+   "minecraft:target",
+   0,
+   3557261433
+  ],
+  [
+   "minecraft:target",
+   1,
+   3201286509
+  ],
+  [
+   "minecraft:target",
+   2,
+   834008659
+  ],
+  [
+   "minecraft:target",
+   3,
+   1796656609
+  ],
+  [
+   "minecraft:target",
+   4,
+   2294673742
+  ],
+  [
+   "minecraft:magenta_stained_glass",
+   0,
+   2364880469
+  ],
+  [
+   "minecraft:magenta_stained_glass",
+   1,
+   2532584681
+  ],
+  [
+   "minecraft:magenta_stained_glass",
+   2,
+   521479499
+  ],
+  [
+   "minecraft:magenta_stained_glass",
+   3,
+   3828980727
+  ],
+  [
+   "minecraft:magenta_stained_glass",
+   4,
+   3848839065
+  ],
+  [
+   "minecraft:ender_eye",
+   0,
+   2077640926
+  ],
+  [
+   "minecraft:ender_eye",
+   1,
+   2634737888
+  ],
+  [
+   "minecraft:ender_eye",
+   2,
+   3894229317
+  ],
+  [
+   "minecraft:ender_eye",
+   3,
+   1364048410
+  ],
+  [
+   "minecraft:ender_eye",
+   4,
+   2693351294
+  ],
+  [
+   "minecraft:oak_door",
+   0,
+   1255235858
+  ],
+  [
+   "minecraft:oak_door",
+   1,
+   1928833636
+  ],
+  [
+   "minecraft:oak_door",
+   2,
+   1677168850
+  ],
+  [
+   "minecraft:oak_door",
+   3,
+   241266665
+  ],
+  [
+   "minecraft:oak_door",
+   4,
+   347192113
+  ],
+  [
+   "minecraft:andesite",
+   0,
+   121826902
+  ],
+  [
+   "minecraft:andesite",
+   1,
+   2774298846
+  ],
+  [
+   "minecraft:andesite",
+   2,
+   2346982842
+  ],
+  [
+   "minecraft:andesite",
+   3,
+   1355344661
+  ],
+  [
+   "minecraft:andesite",
+   4,
+   1303528770
+  ],
+  [
+   "minecraft:acacia_boat",
+   0,
+   1712171805
+  ],
+  [
+   "minecraft:acacia_boat",
+   1,
+   944448492
+  ],
+  [
+   "minecraft:acacia_boat",
+   2,
+   1778012506
+  ],
+  [
+   "minecraft:acacia_boat",
+   3,
+   3470899385
+  ],
+  [
+   "minecraft:acacia_boat",
+   4,
+   246645965
+  ],
+  [
+   "minecraft:warped_trapdoor",
+   0,
+   3857169640
+  ],
+  [
+   "minecraft:warped_trapdoor",
+   1,
+   3885801124
+  ],
+  [
+   "minecraft:warped_trapdoor",
+   2,
+   541852208
+  ],
+  [
+   "minecraft:warped_trapdoor",
+   3,
+   2460082122
+  ],
+  [
+   "minecraft:warped_trapdoor",
+   4,
+   2460662754
+  ],
+  [
+   "minecraft:chest",
+   0,
+   1004218733
+  ],
+  [
+   "minecraft:chest",
+   1,
+   4233778564
+  ],
+  [
+   "minecraft:chest",
+   2,
+   1709212154
+  ],
+  [
+   "minecraft:chest",
+   3,
+   3281038670
+  ],
+  [
+   "minecraft:chest",
+   4,
+   555757851
+  ],
+  [
+   "minecraft:polished_blackstone_stairs",
+   0,
+   1666629542
+  ],
+  [
+   "minecraft:polished_blackstone_stairs",
+   1,
+   1781445785
+  ],
+  [
+   "minecraft:polished_blackstone_stairs",
+   2,
+   2795087310
+  ],
+  [
+   "minecraft:polished_blackstone_stairs",
+   3,
+   2304902090
+  ],
+  [
+   "minecraft:polished_blackstone_stairs",
+   4,
+   2596730686
+  ],
+  [
+   "minecraft:green_stained_glass_pane",
+   0,
+   2281136234
+  ],
+  [
+   "minecraft:green_stained_glass_pane",
+   1,
+   2858573135
+  ],
+  [
+   "minecraft:green_stained_glass_pane",
+   2,
+   3880170627
+  ],
+  [
+   "minecraft:green_stained_glass_pane",
+   3,
+   3451177558
+  ],
+  [
+   "minecraft:green_stained_glass_pane",
+   4,
+   4056865228
+  ],
+  [
+   "minecraft:white_terracotta",
+   0,
+   2142738261
+  ],
+  [
+   "minecraft:white_terracotta",
+   1,
+   2858971619
+  ],
+  [
+   "minecraft:white_terracotta",
+   2,
+   474263330
+  ],
+  [
+   "minecraft:white_terracotta",
+   3,
+   23053549
+  ],
+  [
+   "minecraft:white_terracotta",
+   4,
+   155681445
+  ],
+  [
+   "minecraft:acacia_door",
+   0,
+   3730668218
+  ],
+  [
+   "minecraft:acacia_door",
+   1,
+   3691428299
+  ],
+  [
+   "minecraft:acacia_door",
+   2,
+   3465469929
+  ],
+  [
+   "minecraft:acacia_door",
+   3,
+   4248711710
+  ],
+  [
+   "minecraft:acacia_door",
+   4,
+   1916997452
+  ],
+  [
+   "minecraft:brown_terracotta",
+   0,
+   106934874
+  ],
+  [
+   "minecraft:brown_terracotta",
+   1,
+   2707346415
+  ],
+  [
+   "minecraft:brown_terracotta",
+   2,
+   1193202590
+  ],
+  [
+   "minecraft:brown_terracotta",
+   3,
+   2420372001
+  ],
+  [
+   "minecraft:brown_terracotta",
+   4,
+   2808816816
+  ],
+  [
+   "minecraft:yellow_stained_glass",
+   0,
+   1546385285
+  ],
+  [
+   "minecraft:yellow_stained_glass",
+   1,
+   1910022728
+  ],
+  [
+   "minecraft:yellow_stained_glass",
+   2,
+   2569033037
+  ],
+  [
+   "minecraft:yellow_stained_glass",
+   3,
+   2772891324
+  ],
+  [
+   "minecraft:yellow_stained_glass",
+   4,
+   2116539814
+  ],
+  [
+   "minecraft:smithing_table",
+   0,
+   3518893004
+  ],
+  [
+   "minecraft:smithing_table",
+   1,
+   778076696
+  ],
+  [
+   "minecraft:smithing_table",
+   2,
+   426399517
+  ],
+  [
+   "minecraft:smithing_table",
+   3,
+   3551973328
+  ],
+  [
+   "minecraft:smithing_table",
+   4,
+   1970506463
+  ],
+  [
+   "minecraft:iron_sword",
+   0,
+   1185730418
+  ],
+  [
+   "minecraft:iron_sword",
+   1,
+   2159199222
+  ],
+  [
+   "minecraft:iron_sword",
+   2,
+   1341024882
+  ],
+  [
+   "minecraft:iron_sword",
+   3,
+   3867796225
+  ],
+  [
+   "minecraft:iron_sword",
+   4,
+   1907191588
+  ],
+  [
+   "minecraft:jungle_trapdoor",
+   0,
+   1283224525
+  ],
+  [
+   "minecraft:jungle_trapdoor",
+   1,
+   3025590180
+  ],
+  [
+   "minecraft:jungle_trapdoor",
+   2,
+   3020461685
+  ],
+  [
+   "minecraft:jungle_trapdoor",
+   3,
+   1940142474
+  ],
+  [
+   "minecraft:jungle_trapdoor",
+   4,
+   1955947848
+  ],
+  [
+   "minecraft:mossy_stone_bricks",
+   0,
+   3285099022
+  ],
+  [
+   "minecraft:mossy_stone_bricks",
+   1,
+   1191277556
+  ],
+  [
+   "minecraft:mossy_stone_bricks",
+   2,
+   2775141602
+  ],
+  [
+   "minecraft:mossy_stone_bricks",
+   3,
+   3256590427
+  ],
+  [
+   "minecraft:mossy_stone_bricks",
+   4,
+   1884306442
+  ],
+  [
+   "minecraft:stone_sword",
+   0,
+   325713599
+  ],
+  [
+   "minecraft:stone_sword",
+   1,
+   1344557940
+  ],
+  [
+   "minecraft:stone_sword",
+   2,
+   1670097823
+  ],
+  [
+   "minecraft:stone_sword",
+   3,
+   676705703
+  ],
+  [
+   "minecraft:stone_sword",
+   4,
+   928489207
+  ],
+  [
+   "minecraft:light_weighted_pressure_plate",
+   0,
+   1510262347
+  ],
+  [
+   "minecraft:light_weighted_pressure_plate",
+   1,
+   4290211103
+  ],
+  [
+   "minecraft:light_weighted_pressure_plate",
+   2,
+   1059076209
+  ],
+  [
+   "minecraft:light_weighted_pressure_plate",
+   3,
+   1870248034
+  ],
+  [
+   "minecraft:light_weighted_pressure_plate",
+   4,
+   3163848982
+  ],
+  [
+   "minecraft:fletching_table",
+   0,
+   2348947236
+  ],
+  [
+   "minecraft:fletching_table",
+   1,
+   2574276374
+  ],
+  [
+   "minecraft:fletching_table",
+   2,
+   1783954562
+  ],
+  [
+   "minecraft:fletching_table",
+   3,
+   3647268710
+  ],
+  [
+   "minecraft:fletching_table",
+   4,
+   2206746059
+  ],
+  [
+   "minecraft:pink_terracotta",
+   0,
+   3389340630
+  ],
+  [
+   "minecraft:pink_terracotta",
+   1,
+   3899921447
+  ],
+  [
+   "minecraft:pink_terracotta",
+   2,
+   3389926274
+  ],
+  [
+   "minecraft:pink_terracotta",
+   3,
+   4268552849
+  ],
+  [
+   "minecraft:pink_terracotta",
+   4,
+   3822278214
+  ],
+  [
+   "minecraft:chiseled_polished_blackstone",
+   0,
+   797749776
+  ],
+  [
+   "minecraft:chiseled_polished_blackstone",
+   1,
+   1851839799
+  ],
+  [
+   "minecraft:chiseled_polished_blackstone",
+   2,
+   645474499
+  ],
+  [
+   "minecraft:chiseled_polished_blackstone",
+   3,
+   2730229110
+  ],
+  [
+   "minecraft:chiseled_polished_blackstone",
+   4,
+   895515979
+  ],
+  [
+   "minecraft:bookshelf",
+   0,
+   1604482602
+  ],
+  [
+   "minecraft:bookshelf",
+   1,
+   3075598604
+  ],
+  [
+   "minecraft:bookshelf",
+   2,
+   230830240
+  ],
+  [
+   "minecraft:bookshelf",
+   3,
+   4253531848
+  ],
+  [
+   "minecraft:dark_prismarine_stairs",
+   0,
+   1890137130
+  ],
+  [
+   "minecraft:dark_prismarine_stairs",
+   1,
+   3085974459
+  ],
+  [
+   "minecraft:dark_prismarine_stairs",
+   2,
+   750831210
+  ],
+  [
+   "minecraft:dark_prismarine_stairs",
+   3,
+   3344361825
+  ],
+  [
+   "minecraft:green_banner",
+   0,
+   4095922118
+  ],
+  [
+   "minecraft:green_banner",
+   1,
+   2208383100
+  ],
+  [
+   "minecraft:green_banner",
+   2,
+   3937058175
+  ],
+  [
+   "minecraft:green_banner",
+   3,
+   1283755005
+  ],
+  [
+   "minecraft:lectern",
+   0,
+   3459029716
+  ],
+  [
+   "minecraft:lectern",
+   1,
+   3516626956
+  ],
+  [
+   "minecraft:lectern",
+   2,
+   1256458574
+  ],
+  [
+   "minecraft:lectern",
+   3,
+   1340620798
+  ],
+  [
+   "minecraft:polished_granite_stairs",
+   0,
+   3190514047
+  ],
+  [
+   "minecraft:polished_granite_stairs",
+   1,
+   639004046
+  ],
+  [
+   "minecraft:polished_granite_stairs",
+   2,
+   3080962334
+  ],
+  [
+   "minecraft:polished_granite_stairs",
+   3,
+   2755747413
+  ],
+  [
+   "minecraft:magenta_banner",
+   0,
+   1522796771
+  ],
+  [
+   "minecraft:magenta_banner",
+   1,
+   804340264
+  ],
+  [
+   "minecraft:magenta_banner",
+   2,
+   371291350
+  ],
+  [
+   "minecraft:magenta_banner",
+   3,
+   2270416680
+  ],
+  [
+   "minecraft:pink_banner",
+   0,
+   3601150368
+  ],
+  [
+   "minecraft:pink_banner",
+   1,
+   1314342000
+  ],
+  [
+   "minecraft:pink_banner",
+   2,
+   3487089793
+  ],
+  [
+   "minecraft:pink_banner",
+   3,
+   3200113589
+  ],
+  [
+   "minecraft:red_banner",
+   0,
+   1980305936
+  ],
+  [
+   "minecraft:red_banner",
+   1,
+   200073795
+  ],
+  [
+   "minecraft:red_banner",
+   2,
+   2702824085
+  ],
+  [
+   "minecraft:red_banner",
+   3,
+   1191393565
+  ],
+  [
+   "minecraft:yellow_banner",
+   0,
+   1224664669
+  ],
+  [
+   "minecraft:yellow_banner",
+   1,
+   2726047443
+  ],
+  [
+   "minecraft:yellow_banner",
+   2,
+   4279744568
+  ],
+  [
+   "minecraft:yellow_banner",
+   3,
+   28317297
+  ],
+  [
+   "minecraft:black_banner",
+   0,
+   2748468771
+  ],
+  [
+   "minecraft:black_banner",
+   1,
+   482053266
+  ],
+  [
+   "minecraft:black_banner",
+   2,
+   83568271
+  ],
+  [
+   "minecraft:black_banner",
+   3,
+   3314191618
+  ],
+  [
+   "minecraft:blue_banner",
+   0,
+   920499939
+  ],
+  [
+   "minecraft:blue_banner",
+   1,
+   3474509792
+  ],
+  [
+   "minecraft:blue_banner",
+   2,
+   2282653418
+  ],
+  [
+   "minecraft:blue_banner",
+   3,
+   2245475051
+  ],
+  [
+   "minecraft:brown_banner",
+   0,
+   4239119931
+  ],
+  [
+   "minecraft:brown_banner",
+   1,
+   1489634260
+  ],
+  [
+   "minecraft:brown_banner",
+   2,
+   2847634635
+  ],
+  [
+   "minecraft:brown_banner",
+   3,
+   4138124675
+  ],
+  [
+   "minecraft:light_blue_banner",
+   0,
+   2479282058
+  ],
+  [
+   "minecraft:light_blue_banner",
+   1,
+   292782846
+  ],
+  [
+   "minecraft:light_blue_banner",
+   2,
+   3020406851
+  ],
+  [
+   "minecraft:light_blue_banner",
+   3,
+   344336760
+  ],
+  [
+   "minecraft:light_gray_banner",
+   0,
+   2317018563
+  ],
+  [
+   "minecraft:light_gray_banner",
+   1,
+   3035455147
+  ],
+  [
+   "minecraft:light_gray_banner",
+   2,
+   1067217116
+  ],
+  [
+   "minecraft:light_gray_banner",
+   3,
+   3767683332
+  ],
+  [
+   "minecraft:lodestone",
+   0,
+   3833367968
+  ],
+  [
+   "minecraft:lodestone",
+   1,
+   629077854
+  ],
+  [
+   "minecraft:lodestone",
+   2,
+   2259656277
+  ],
+  [
+   "minecraft:lodestone",
+   3,
+   429874186
+  ],
+  [
+   "minecraft:orange_banner",
+   0,
+   3788225437
+  ],
+  [
+   "minecraft:orange_banner",
+   1,
+   1464345546
+  ],
+  [
+   "minecraft:orange_banner",
+   2,
+   2212400242
+  ],
+  [
+   "minecraft:orange_banner",
+   3,
+   1393293028
+  ],
+  [
+   "minecraft:cyan_banner",
+   0,
+   1703687244
+  ],
+  [
+   "minecraft:cyan_banner",
+   1,
+   4210404640
+  ],
+  [
+   "minecraft:cyan_banner",
+   2,
+   4062839623
+  ],
+  [
+   "minecraft:cyan_banner",
+   3,
+   2014357434
+  ],
+  [
+   "minecraft:lime_banner",
+   0,
+   41795691
+  ],
+  [
+   "minecraft:lime_banner",
+   1,
+   3215247455
+  ],
+  [
+   "minecraft:lime_banner",
+   2,
+   167975975
+  ],
+  [
+   "minecraft:lime_banner",
+   3,
+   3602743926
+  ],
+  [
+   "minecraft:purple_banner",
+   0,
+   590746174
+  ],
+  [
+   "minecraft:purple_banner",
+   1,
+   3567720855
+  ],
+  [
+   "minecraft:purple_banner",
+   2,
+   2180598327
+  ],
+  [
+   "minecraft:purple_banner",
+   3,
+   732598915
+  ],
+  [
+   "minecraft:gray_banner",
+   0,
+   3872735446
+  ],
+  [
+   "minecraft:gray_banner",
+   1,
+   4241257322
+  ],
+  [
+   "minecraft:gray_banner",
+   2,
+   635192505
+  ],
+  [
+   "minecraft:gray_banner",
+   3,
+   990608811
+  ]
+ ],
+ "long": [
+  {
+   "depth": 3,
+   "iid": "minecraft:bookshelf",
+   "name": "bookshelf",
+   "plan": 15
+  },
+  {
+   "depth": 3,
+   "iid": "minecraft:dark_prismarine_stairs",
+   "name": "dark prismarine stairs",
+   "plan": 15
+  },
+  {
+   "depth": 3,
+   "iid": "minecraft:green_banner",
+   "name": "green banner",
+   "plan": 17
+  },
+  {
+   "depth": 4,
+   "iid": "minecraft:lectern",
+   "name": "lectern",
+   "plan": 17
+  },
+  {
+   "depth": 4,
+   "iid": "minecraft:polished_granite_stairs",
+   "name": "polished granite stairs",
+   "plan": 17
+  },
+  {
+   "depth": 3,
+   "iid": "minecraft:magenta_banner",
+   "name": "magenta banner",
+   "plan": 20
+  },
+  {
+   "depth": 3,
+   "iid": "minecraft:pink_banner",
+   "name": "pink banner",
+   "plan": 20
+  },
+  {
+   "depth": 3,
+   "iid": "minecraft:red_banner",
+   "name": "red banner",
+   "plan": 20
+  },
+  {
+   "depth": 3,
+   "iid": "minecraft:yellow_banner",
+   "name": "yellow banner",
+   "plan": 20
+  },
+  {
+   "depth": 3,
+   "iid": "minecraft:black_banner",
+   "name": "black banner",
+   "plan": 23
+  },
+  {
+   "depth": 3,
+   "iid": "minecraft:blue_banner",
+   "name": "blue banner",
+   "plan": 23
+  },
+  {
+   "depth": 3,
+   "iid": "minecraft:brown_banner",
+   "name": "brown banner",
+   "plan": 23
+  },
+  {
+   "depth": 3,
+   "iid": "minecraft:light_blue_banner",
+   "name": "light blue banner",
+   "plan": 23
+  },
+  {
+   "depth": 3,
+   "iid": "minecraft:light_gray_banner",
+   "name": "light gray banner",
+   "plan": 23
+  },
+  {
+   "depth": 4,
+   "iid": "minecraft:lodestone",
+   "name": "lodestone",
+   "plan": 23
+  },
+  {
+   "depth": 3,
+   "iid": "minecraft:orange_banner",
+   "name": "orange banner",
+   "plan": 23
+  },
+  {
+   "depth": 4,
+   "iid": "minecraft:cyan_banner",
+   "name": "cyan banner",
+   "plan": 24
+  },
+  {
+   "depth": 4,
+   "iid": "minecraft:lime_banner",
+   "name": "lime banner",
+   "plan": 24
+  },
+  {
+   "depth": 4,
+   "iid": "minecraft:purple_banner",
+   "name": "purple banner",
+   "plan": 26
+  },
+  {
+   "depth": 4,
+   "iid": "minecraft:gray_banner",
+   "name": "gray banner",
+   "plan": 27
+  }
+ ],
+ "long_excluded_by_cap": [
+  {
+   "depth": 3,
+   "iid": "minecraft:netherite_block",
+   "name": "netherite block",
+   "plan": 48
+  }
+ ],
+ "n_depth_ge2_outside_v4_pool": 147,
+ "n_episode_arms": 430,
+ "n_episodes": 215,
+ "n_plan4": 93,
+ "none_plan": [],
+ "plan4": [
+  {
+   "depth": 2,
+   "iid": "minecraft:green_wool",
+   "name": "green wool",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:spruce_door",
+   "name": "spruce door",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:dark_prismarine",
+   "name": "dark prismarine",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:birch_stairs",
+   "name": "birch stairs",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:target",
+   "name": "target",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:magenta_stained_glass",
+   "name": "magenta stained glass",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:ender_eye",
+   "name": "ender eye",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:oak_door",
+   "name": "oak door",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:andesite",
+   "name": "andesite",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:acacia_boat",
+   "name": "acacia boat",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:warped_trapdoor",
+   "name": "warped trapdoor",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:chest",
+   "name": "chest",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:polished_blackstone_stairs",
+   "name": "polished blackstone stairs",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:green_stained_glass_pane",
+   "name": "green stained glass pane",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:white_terracotta",
+   "name": "white terracotta",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:acacia_door",
+   "name": "acacia door",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:brown_terracotta",
+   "name": "brown terracotta",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:yellow_stained_glass",
+   "name": "yellow stained glass",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:smithing_table",
+   "name": "smithing table",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:iron_sword",
+   "name": "iron sword",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:jungle_trapdoor",
+   "name": "jungle trapdoor",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:mossy_stone_bricks",
+   "name": "mossy stone bricks",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:stone_sword",
+   "name": "stone sword",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:light_weighted_pressure_plate",
+   "name": "light weighted pressure plate",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:fletching_table",
+   "name": "fletching table",
+   "plan": 4
+  },
+  {
+   "depth": 2,
+   "iid": "minecraft:pink_terracotta",
+   "name": "pink terracotta",
+   "plan": 4
+  },
+  {
+   "depth": 3,
+   "iid": "minecraft:chiseled_polished_blackstone",
+   "name": "chiseled polished blackstone",
+   "plan": 4
+  }
+ ],
+ "t_max": 90,
+ "v4_pool_sha256": "2ea24b18010103912fb6fd9c2315f1768990917dfd77a11905525c85dac14115"
+}
