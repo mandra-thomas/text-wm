@@ -24,7 +24,9 @@
 # main:  dev gate pilot (G-TOK on every dev prompt), prompt audit, gates.json (written atomically from the dev files
 #        before any goal prompt), then the confirmatory families only if admitted -> conf/DONE.json.
 # Scorer exit codes: 0 done, 3 clean stop (SIGUSR1 two minutes before the limit, or SIGTERM, passed to the scorer, which
-# stops between families; `pace/ADR_submit.sh main <model>` resumes), 4 refused (G-TOK: the status marker
+# stops between families; the chain marker is written only after SIGUSR1 with no SIGTERM, i.e. at the time limit, so
+# a chained continuation resumes; after a cancel or preemption the chain stops and `pace/ADR_submit.sh main <model>`
+# resumes by hand; to stop a model, cancel all of its chain's job ids in one scancel call), 4 refused (G-TOK: the status marker
 # "not assessable (refused: tokenization)" is written), 1 any other refusal (for example a template or token-id
 # mismatch: the job stops and NO status marker is written).
 set -euo pipefail
@@ -79,8 +81,11 @@ awk -v g="${gpu_mib}" -v n="${GPU_MIN_GB}" 'BEGIN{exit !(g * 1048576 >= n * 1e9)
 
 LOCAL=""
 CHILD=""
+GOT_USR1=0; GOT_TERM=0   # signals received: a chain marker only for USR1 (time limit) without TERM (cancel)
 cleanup() { if [[ -n "${LOCAL}" && -d "${LOCAL}" ]]; then rm -rf "${LOCAL:?}"; fi; LOCAL=""; }
 forward() {  # $1 = signal: passed to the running scorer, which stops between families (exit 3)
+  [[ "$1" == USR1 ]] && GOT_USR1=1
+  [[ "$1" == TERM ]] && GOT_TERM=1
   echo "=== signal $1 $(date): passed to the scorer ==="
   [[ -n "${CHILD}" ]] && kill -s "$1" "${CHILD}" 2>/dev/null || true
 }
@@ -117,8 +122,12 @@ score() {  # $1 = scorer stage; returns 0 (stage done); exits on a clean stop (0
   run_bg python -m wf.research.adr.score --model "${MODEL}" --root "${ROOT}/scores" --params "${PARAMS}" \
     --expect-gpu "${EXPECT}" --stage "$1" || rc=$?
   if (( rc == 3 )); then
-    echo "=== CLEAN STOP in ${1} $(date): files consistent; a chained continuation (or pace/ADR_submit.sh main ${MODEL}) resumes ==="
-    [[ -n "${SLURM_JOB_ID:-}" ]] && date '+%F %T' > "${ROOT}/logs/chain/${SLURM_JOB_ID}.clean_stop"
+    if [[ -n "${SLURM_JOB_ID:-}" && "${GOT_USR1}" == 1 && "${GOT_TERM}" == 0 ]]; then
+      echo "=== CLEAN STOP in ${1} $(date) at the time limit: files consistent; a chained continuation (or pace/ADR_submit.sh main ${MODEL}) resumes ==="
+      date '+%F %T' > "${ROOT}/logs/chain/${SLURM_JOB_ID}.clean_stop"
+    else
+      echo "=== STOPPED in ${1} $(date) by a cancel or termination signal (SIGTERM): files consistent; the chain stops here; resume with pace/ADR_submit.sh main ${MODEL} ==="
+    fi
     exit 0
   fi
   if (( rc == 4 )); then

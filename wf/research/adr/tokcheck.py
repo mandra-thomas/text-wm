@@ -13,7 +13,7 @@ Cluster commands (CPU, the shared Hugging Face cache, offline; `pace/ADR_tokchec
   python -m wf.research.adr.tokcheck --model mistralai/Mistral-7B-Instruct-v0.3 --revision c170c708c41dac9275d15a8fff4eca08d52bab71 --kind mistral --out tokcheck_mistral.json
   python -m wf.research.adr.tokcheck --model Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --kind qwen3 --out tokcheck_qwen3-8b.json
 A third command, non-gating (a record, not read by `verify`), covers the exact Gemma prompt the scorer sends (its own
-template under the LS roster pins, which the design-time pinned string does not equal):
+template under the LS roster pins; `equals_design_pinned` records whether it equals the design-time pinned string):
   python -m wf.research.adr.tokcheck --model google/gemma-4-31B-it --revision 842da3794eaa0b77d5f08bae87a17459d91ff475 --kind gemma4 --out tokcheck_gemma4-31b-it.json
 Check in the outputs: G-TOK passes for all 14 letters, the alternative forms are as expected, the Mistral system
 text lands in the last user turn, and the mean prompt length.

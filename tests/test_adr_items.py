@@ -312,6 +312,7 @@ GOOD = "- `CARD_80GB`: `H100`\n- `QUEUE_ORDER`: `gemma4-31b-it, qwen3-8b, qwen3.
 
 
 def test_params_parse_and_refusals(tmp_path, monkeypatch):
+    monkeypatch.delenv(P.TEST_ENV, raising=False)
     p = P.parse_text(GOOD)
     assert p.card_80gb == "H100" and p.queue_order[0] == "gemma4-31b-it" and len(p.queue_order) == 5
     assert p.not_run_hardware() == () and p.record()["path"] == "<text>"

@@ -700,12 +700,23 @@ def test_gpu_continuation_guard(tmp_path):
 
 def test_gpu_clean_stop_writes_the_chain_marker(tmp_path):
     fn = _gpu_block('score() {', r'^}$')
-    for code, want_rc, marker in ((3, 0, True), (4, 4, False), (0, 0, False)):
-        t = tmp_path / str(code); t.mkdir()
-        body = f'run_bg() {{ return {code}; }}\nPARAMS=p; EXPECT=L40S\n{fn}\nscore main\necho AFTER'
+    fwd = _gpu_block('forward() {', r'^}$')
+    # (scorer exit code, signals the batch shell received while the scorer ran, job rc, chain marker written)
+    cases = ((3, 'USR1', 0, True),          # time-limit warning only: clean stop, the chain continues
+             (3, 'TERM', 0, False),         # a cancel (scancel sends SIGTERM): the chain stops
+             (3, 'USR1 TERM', 0, False),    # warning, then a cancel or the limit itself: the chain stops
+             (3, '', 0, False),             # exit 3 without any signal seen by the shell: no marker
+             (4, 'USR1', 4, False), (0, '', 0, False))
+    for i, (code, sigs, want_rc, marker) in enumerate(cases):
+        t = tmp_path / str(i); t.mkdir()
+        calls = ''.join(f'forward {s}; ' for s in sigs.split())
+        body = (f'CHILD=""; GOT_USR1=0; GOT_TERM=0\n{fwd}\n'
+                f'run_bg() {{ {calls}return {code}; }}\nPARAMS=p; EXPECT=L40S\n{fn}\nscore main\necho AFTER')
         rc, out = _run_block(t, body)
-        assert rc == want_rc, (code, out)
-        assert (t / 'root' / 'logs' / 'chain' / '9002.clean_stop').exists() is marker, code
+        assert rc == want_rc, (code, sigs, out)
+        assert (t / 'root' / 'logs' / 'chain' / '9002.clean_stop').exists() is marker, (code, sigs, out)
+        if code == 3 and not marker:
+            assert 'the chain stops here' in out, out
 
 
 def test_submit_refuses_untagged_or_dirty(submit_repo, tmp_path):
