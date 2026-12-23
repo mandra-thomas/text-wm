@@ -88,3 +88,32 @@ the run id, and `device`/`gpu` equal to `card_choice.json`; every job record wit
 `prefix_cache_enabled` false; the two phases on one device; the threshold files' SHA-256 equal to `run_meta.json`;
 every threshold an arm uses present in its trace and equal to the threshold file's value (A1, A3 and the edits at 10%, the 20% arms at 20%, the common-threshold arm the blind 10% value for the true line); the arm and game
 sets as above.
+
+## Loop, specs and calibration (owned by `loop.py`, `specs.py`, `calib.py`; used by `gates.py`, `run.py`, `qual.py`)
+
+Specs (`specs.py`): `phase_specs(phase, model=None)` gives the frozen list of a phase (`dev` 60, seed 31221001;
+`load` 12, seed 31221004, partition `load_smoke`; `conf` the first `CONF_N[model]/6` games per cell of
+`qfl_specs(200, 31221002, "conf")`). `qfl_specs(n_per_cell, seed, phase)`, `spec_hash`, `PHASE_SEED`, `PHASE_ROOT`,
+`SEED_ANALYSIS` (31221003).
+
+Scorers (`loop.py`): load one `DSRModel(tag)` (`wm.use_prefix_cache = False` before and after `load()`), then
+`wo = outcome_view(wm)` shares its weights. G0: `wm.g0_check(groups)` (frozen yes/no; then set
+`wm.use_prefix_cache = False`) and `wo.g0_check(groups_out)` (frozen `score_outcome._g0`; groups built with
+`build_messages(st, a, "out", "blind")`). `assert_prefix_cache_off(x)` raises `PrefixCacheEnabled` (exit non-zero,
+nothing written); `run_episode_qfl` also asserts it for every scorer at episode start and before every
+`score_group` call.
+
+Thresholds: `taus = calib.load_taus(model, outcome_threshold_file)` gives `taus[readout][line][tau_key]`, readout keys
+`"out"`, `"yn"`, frozen line names, `tau_key` in `tau_fpr10`, `tau_fpr20`; it checks the file against its `.sha256`
+(fail closed). Outcome threshold files: `python -m wf.research.qfl.calib --model M --score-dirs ... --root R --out
+calib/<M>/qfl_thresholds_outcome.json` (exit 4 if a threshold is not finite = G4; `n_nan` per line recorded).
+Qwen3.5-9B's file is committed at `data/qfl/qwen3.5-9b/qfl_thresholds_outcome.json` (copy it into the run folder).
+
+Episode: `rows = run_episode_qfl(spec, {"out": wo, "yn": wm}, taus, QFL_ARMS, cache, context={"model", "phase",
+"seed", "run_id", "device", "host", "slurm_job_id"})` returns one row per arm (fields of "Episode row" above; `readout`
+is `"outcome"`/`"yesno"`/`null`; trace line keys are report names). `cache = ScoreCache(model, phase, seed, gpu, host,
+slurm_job_id)` (`runtime_identity()` gives the last three); after each episode the runner appends the rows, then calls
+`cache.flush_to(scores_shard<K>.jsonl)`, then writes its done marker. Load smoke: pass `cache=None` and keep only
+`sum(r["n_q_new"])` per readout, wall time and peak memory. Self-replay: `ReplayModel.from_cache_rows(rows, model,
+phase, seed)` gives `{"out", "yn"}` scorers for `run_episode_qfl`; a miss raises `CacheMiss`; records must equal the
+originals exactly. `cross_score=False` exists only for the archive replay test.

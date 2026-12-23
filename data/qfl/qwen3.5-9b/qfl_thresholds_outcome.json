@@ -1,0 +1,82 @@
+{
+  "items": {
+    "file": "depdag_v1.jsonl.gz",
+    "n_games": 210,
+    "n_states": 1432,
+    "sha256": "6fbe083c6f76d36b896073c4eb297e2986b20b5b2448b51aaf4bd236ad06eacd"
+  },
+  "model": "qwen3.5-9b",
+  "models": {
+    "qwen3.5-9b": {
+      "aware": {
+        "n_fail": 3606,
+        "n_nan": 0,
+        "tau_fpr10": 1.875,
+        "tau_fpr20": 0.96875
+      },
+      "blind": {
+        "n_fail": 3606,
+        "n_nan": 0,
+        "tau_fpr10": 0.84375,
+        "tau_fpr20": 0.015625
+      },
+      "neutral": {
+        "n_fail": 3606,
+        "n_nan": 0,
+        "tau_fpr10": 0.875,
+        "tau_fpr20": -0.140625
+      },
+      "swapped": {
+        "n_fail": 3606,
+        "n_nan": 0,
+        "tau_fpr10": 2.15625,
+        "tau_fpr20": 1.328125
+      }
+    }
+  },
+  "rates": {
+    "tau_fpr10": 0.1,
+    "tau_fpr20": 0.2
+  },
+  "readout": "out",
+  "rule": "existing_data.threshold_for_rate(fail_scores, rate, conservative=True); infeasible candidates of all depdag_v1 states; line 'aware' = true objective",
+  "sources": [
+    {
+      "file": "outcome_qual/qwen3.5-9b/scores_qwen3.5-9b_shard00.jsonl",
+      "sha256": "bbdd5d517a58a7e12497a130480c5b73a37ef57a2194f71157cf0644a21b5c5a"
+    },
+    {
+      "file": "outcome_dev/qwen3.5-9b/scores_qwen3.5-9b_shard00.jsonl",
+      "sha256": "3b76939afd379a584c31c1af054d0f63c3704d07a661c594d267d36ab695b899"
+    },
+    {
+      "file": "outcome_dev/qwen3.5-9b/scores_qwen3.5-9b_shard01.jsonl",
+      "sha256": "e7e886e36b8895e9974323d52c3bd77a8f1bc700021cd381492acae7505b7eac"
+    },
+    {
+      "file": "outcome_dev/qwen3.5-9b/scores_qwen3.5-9b_shard02.jsonl",
+      "sha256": "d4de1db26a810271f55f1c543361d1eee2be8faa6e08db7dcfe1162db33ab229"
+    },
+    {
+      "file": "outcome_dev/qwen3.5-9b/scores_qwen3.5-9b_shard03.jsonl",
+      "sha256": "89bbbc17534821d4c40e05f0ca657f38960c5bbae74ce4c8f583961d49041787"
+    },
+    {
+      "file": "outcome_b1/qwen3.5-9b/scores_qwen3.5-9b_shard00.jsonl",
+      "sha256": "fd06eee52c3c156bdc4b5c8099084a4ef3f4c098665c28b54140f1df1092421b"
+    },
+    {
+      "file": "outcome_b1/qwen3.5-9b/scores_qwen3.5-9b_shard01.jsonl",
+      "sha256": "001665b4baf84d7ec09c05a1b3d755d14e77cf80fdf5120ed622cb9d9032e371"
+    },
+    {
+      "file": "outcome_b1/qwen3.5-9b/scores_qwen3.5-9b_shard02.jsonl",
+      "sha256": "e5714d823c22c7d5470d51f5f104edecadf7c26d98fcc0c2c388de174e137a8b"
+    },
+    {
+      "file": "outcome_b1/qwen3.5-9b/scores_qwen3.5-9b_shard03.jsonl",
+      "sha256": "072cb270f19464428343f4ee6875e8b20f68243d408c58c69834e533840a86d5"
+    }
+  ],
+  "study": "QFL"
+}
