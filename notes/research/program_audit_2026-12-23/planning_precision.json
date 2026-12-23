@@ -1,0 +1,114 @@
+{
+  "status": "prospective analytic sensitivity, not empirical power",
+  "assumptions": "Independent paired units; normal approximation; Bonferroni two-sided familywise alpha .05; variance known for planning; no attrition or cluster design effect included. Validate by simulation before freeze.",
+  "rows": [
+    {
+      "family_size": 1,
+      "power": 0.8,
+      "paired_standardized_effect": 0.15,
+      "independent_units_normal_approx": 349
+    },
+    {
+      "family_size": 1,
+      "power": 0.8,
+      "paired_standardized_effect": 0.25,
+      "independent_units_normal_approx": 126
+    },
+    {
+      "family_size": 1,
+      "power": 0.8,
+      "paired_standardized_effect": 0.4,
+      "independent_units_normal_approx": 50
+    },
+    {
+      "family_size": 1,
+      "power": 0.9,
+      "paired_standardized_effect": 0.15,
+      "independent_units_normal_approx": 467
+    },
+    {
+      "family_size": 1,
+      "power": 0.9,
+      "paired_standardized_effect": 0.25,
+      "independent_units_normal_approx": 169
+    },
+    {
+      "family_size": 1,
+      "power": 0.9,
+      "paired_standardized_effect": 0.4,
+      "independent_units_normal_approx": 66
+    },
+    {
+      "family_size": 4,
+      "power": 0.8,
+      "paired_standardized_effect": 0.15,
+      "independent_units_normal_approx": 496
+    },
+    {
+      "family_size": 4,
+      "power": 0.8,
+      "paired_standardized_effect": 0.25,
+      "independent_units_normal_approx": 179
+    },
+    {
+      "family_size": 4,
+      "power": 0.8,
+      "paired_standardized_effect": 0.4,
+      "independent_units_normal_approx": 70
+    },
+    {
+      "family_size": 4,
+      "power": 0.9,
+      "paired_standardized_effect": 0.15,
+      "independent_units_normal_approx": 635
+    },
+    {
+      "family_size": 4,
+      "power": 0.9,
+      "paired_standardized_effect": 0.25,
+      "independent_units_normal_approx": 229
+    },
+    {
+      "family_size": 4,
+      "power": 0.9,
+      "paired_standardized_effect": 0.4,
+      "independent_units_normal_approx": 90
+    },
+    {
+      "family_size": 8,
+      "power": 0.8,
+      "paired_standardized_effect": 0.15,
+      "independent_units_normal_approx": 569
+    },
+    {
+      "family_size": 8,
+      "power": 0.8,
+      "paired_standardized_effect": 0.25,
+      "independent_units_normal_approx": 205
+    },
+    {
+      "family_size": 8,
+      "power": 0.8,
+      "paired_standardized_effect": 0.4,
+      "independent_units_normal_approx": 80
+    },
+    {
+      "family_size": 8,
+      "power": 0.9,
+      "paired_standardized_effect": 0.15,
+      "independent_units_normal_approx": 717
+    },
+    {
+      "family_size": 8,
+      "power": 0.9,
+      "paired_standardized_effect": 0.25,
+      "independent_units_normal_approx": 259
+    },
+    {
+      "family_size": 8,
+      "power": 0.9,
+      "paired_standardized_effect": 0.4,
+      "independent_units_normal_approx": 101
+    }
+  ]
+}

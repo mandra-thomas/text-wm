@@ -1,0 +1,57 @@
+{
+  "status": "illustrative prospective scenarios; no empirical variance or new model scores",
+  "query_counts_per_model": {
+    "precision_300_histories_two_paths": 4800,
+    "cancellation_300_pairs": 4800,
+    "selectivity_300_nuisance_and300_evidence_pairs_three_presentations": 28800,
+    "selectivity_with_two_call_candidate": 33600,
+    "contingent_sham_prior_pilot": 9600,
+    "selectivity_300_full_four_presentations": 38400,
+    "selectivity_300_full_four_with_two_call_candidate": 43200,
+    "selectivity_400_full_four_presentations": 51200,
+    "selectivity_400_full_four_with_two_call_candidate": 57600
+  },
+  "stratified_zero_event": {
+    "strata": 4,
+    "per_stratum_n": 75,
+    "family_alpha": 0.05,
+    "simultaneous_upper_bound_each": 0.05675292563430956,
+    "n_each_for_upper_bound_at_most_01": 437
+  },
+  "gross_turnover_precision": {
+    "nominal_halfwidth": 0.02,
+    "normal_95_n_at_prevalence_05": 457,
+    "normal_95_n_at_prevalence_50": 2401
+  },
+  "selectivity_planning": {
+    "components": 3,
+    "one_sided_family_alpha": 0.05,
+    "joint_power_target": 0.9,
+    "union_bound_power_each": 0.9666666666666667,
+    "assumed_ni_sd": 0.05,
+    "illustrative_ni_margin": 0.01,
+    "assumed_nuisance_sd": 1.0,
+    "nuisance_target": 0.25,
+    "normal_n_ni": 393,
+    "normal_n_nuisance": 252,
+    "downstream_decision_endpoint_included": false,
+    "assumed_true_ni_degradation": 0.0,
+    "half_margin_degradation_sample_multiplier": 4.0
+  },
+  "paper_b_within_length": {
+    "worlds": 2,
+    "assumed_paired_seed_gain_sd_squared_nats": 0.1,
+    "target_gain_squared_nats": 0.05,
+    "two_sided_family_alpha": 0.05,
+    "power_each": 0.9,
+    "normal_paired_seeds": 50,
+    "simultaneous_halfwidth_at_assumed_sd": 0.03169822136118963,
+    "fixed_history_ids_per_world": 900,
+    "training_arms": 4,
+    "task_lines": 3,
+    "new_panel_queries_existing_12_seeds": 259200,
+    "new_panel_queries_50_seeds": 1080000,
+    "new_training_runs_50_seeds_if_retrained": 400,
+    "zero_true_ni_assumption_not_applicable": true
+  }
+}

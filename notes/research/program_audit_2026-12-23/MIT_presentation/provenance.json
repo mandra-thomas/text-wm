@@ -1,0 +1,72 @@
+{
+  "scope": "Presentation only: larger footer clearance and explicit preservation label. No metric changed.",
+  "code_sha256": "61107b32fdb875e00734aeda1bc06e68909414583ce621b0de32f67e26d823ee",
+  "sources": [
+    {
+      "input": "ls_gemma4-31b-it.json.gz",
+      "input_sha256": "4e0950b000fe1ef7eab5a655f84fb5d339a591dfb1bef87b1c8a996340b2af7e",
+      "output": "ls_gemma4-31b-it.png",
+      "output_sha256": "3a2fe28e46375e51de392da4a27e107ec241ea8fd3e6150a441e2abfe257d227"
+    },
+    {
+      "input": "ls_llama3.1-8b.json.gz",
+      "input_sha256": "c671076a82150f79bcd7d79b64968316230577ff41813782371736c40a89bf29",
+      "output": "ls_llama3.1-8b.png",
+      "output_sha256": "8f8d8aba8bd807bd3ccaa3fac79327ae54bf1ceade43d3e81211346d6797b454"
+    },
+    {
+      "input": "ls_mistral-7b-v0.3.json.gz",
+      "input_sha256": "f6d92b7623e6fe532e009d68940b12b910ae5ef25fd0cce92e99e1a26931d915",
+      "output": "ls_mistral-7b-v0.3.png",
+      "output_sha256": "d8fc1f4fe2dd93d839bc0da56730bff55a4122be14bb4296f226967cefb191f1"
+    },
+    {
+      "input": "ls_olmo2-7b-instruct.json.gz",
+      "input_sha256": "0e81fb013cb2323b7c8fb70d0504ab3432c5b01216937781e9666ca3bae88d8d",
+      "output": "ls_olmo2-7b-instruct.png",
+      "output_sha256": "42eda0265365bce3fb341102aea14c538f2c3cdc9f5b6190bbcccba65cdeb6d4"
+    },
+    {
+      "input": "ls_qwen3-8b.json.gz",
+      "input_sha256": "fb3fc4e51e384c314e23675d427da639d3b9758def0e71626f032ef064d84b17",
+      "output": "ls_qwen3-8b.png",
+      "output_sha256": "c858b741db069f8a0dd134f5ec96d094dd3444b6f8040044afdffa20f5a524e1"
+    },
+    {
+      "input": "ls_qwen3.5-9b.json.gz",
+      "input_sha256": "1c1e6d26f0c658e4710b0d4ec95819ae8fc632cec3f06021c1f82fa42fc45f21",
+      "output": "ls_qwen3.5-9b.png",
+      "output_sha256": "f0c5d3e08798c702f468bc555ef3267d73d190819cd163612e3148ea33f7b655"
+    },
+    {
+      "input": "ls_qwen3.8-27b.json.gz",
+      "input_sha256": "ef1501c64984624b1883f9e5a2e4830d2ac6094f12bd4df925ebf8b90db0653b",
+      "output": "ls_qwen3.8-27b.png",
+      "output_sha256": "e6ffe9c850b8d5256c58a3a1cadefb29034a3952aa08c1e876dfff9951bb3ce0"
+    },
+    {
+      "input": "sb_gemma4-31b-it.json.gz",
+      "input_sha256": "6c94a957fa32d494b2055876882f8f382c24ea3a1cc876c739cd22fa4bc4331c",
+      "output": "sb_gemma4-31b-it.png",
+      "output_sha256": "32674529f3fd0e5d58eda99a1739bb3c027ac4cad49136e7e93da68a8114834b"
+    },
+    {
+      "input": "sb_qwen3-8b.json.gz",
+      "input_sha256": "74fb0d752c39776769389486a85d6be9228aa1ee3042863fb2573f37866cabd8",
+      "output": "sb_qwen3-8b.png",
+      "output_sha256": "87216cb9b5fad39b1025c0b325d3975d38aeab499412941ec4b623d8f1b32855"
+    },
+    {
+      "input": "sb_qwen3.5-9b.json.gz",
+      "input_sha256": "ed997b1a9aba7f2f1f979a22ffaa0b1a05d6adc316af43751dbf6cb4c05aae92",
+      "output": "sb_qwen3.5-9b.png",
+      "output_sha256": "f7748ee1b5d555f86fad6eabd3988d5cbe63ffb7f43d87caf705b4f9bbd8ac52"
+    },
+    {
+      "input": "sb_qwen3.8-27b.json.gz",
+      "input_sha256": "5ea3d8fc265038db85088106729ddb96bc1e68504d622733b891625f8f8bda35",
+      "output": "sb_qwen3.8-27b.png",
+      "output_sha256": "2d9a77bd283b20b0136429b5198c8a924fb7197700359c58febb657ab0f1b953"
+    }
+  ]
+}

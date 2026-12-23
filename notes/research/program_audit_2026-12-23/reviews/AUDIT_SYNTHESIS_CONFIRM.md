@@ -1,0 +1,14 @@
+# Confirmation of inventory and synthesis revisions
+
+**Disposition. The nine original concerns are substantively addressed. Two small factual clarifications remain before publication.** I reviewed the regenerated 165 experiment and 208 claim records and the updated conceptual documents. No score files, protected games, live outputs or new CPU results were used.
+
+1. **Clarify snapshot coverage.** In duplication_and_availability.md line 42, “Previously committed EXP1, EXP1b, EXP3 and CLX notes represented in the inventory” implies CLX study coverage. The sole source_index.json entry on the CLX branch is E013, the DS-R blind-search gate report at c827b8949. No experiment row covers the CLX proposer pilot. Remove CLX from the included list and explicitly call its later results out of scope. The branch name alone supplies no CLX result.
+2. **State the noninferiority alternative.** The 393-cluster calculation in followup_portfolio.md line 101 assumes zero true degradation on each forecast endpoint. State that assumption. If the true increases were half the illustrative 0.01 margins, the required sample would roughly quadruple. As written the 400-cluster example covers three individual components, with downstream loss and additional model, candidate and question comparisons outside that calculation.
+
+## Verification
+
+All 114 indexed note paths and commits agree with the matrix, and all 167 original titles match exactly. IDs are unique, all related experiment links resolve, all historical-preservation flags are true, and status totals reconcile. All 286 distinct pinned commit/path references resolve to Git blobs. The remaining experiment rows without incoming claim links include deferred designs and exclusions. The specific HCX, no-list and semantic-control findings now have links.
+
+B1 correctly reports the two cutoffs, omission reference and neutral contribution. E004 and NEW-EXP3-1 correctly restrict three-endpoint survival to omission, with neutral intervals, wall-note control and separate gates. K-6 and NEW-HX-1 now have coherent polarity and scope. The PB-SC missing checks, file-read caveat and planted specificity result are explicit. NEW-MEAS-1, NEW-DSPA-1, K-9 and the PA67 reference definitions are corrected. NEW-HCX-1 matches the original report.
+
+I independently reproduced all five workload illustrations, the four-stratum zero-event simultaneous bound of 5.6753% at 75 units per stratum and minimum of 437 per stratum for 1%, the turnover counts of 457 and 2,401, and the 393 and 252 cluster examples under the assumptions above. Practical selectivity remains unresolved absent independently justified tolerances. Sham and Paper B follow-ups are appropriately contingent. As a final readability pass, restore spaces around numbers in newly inserted prose, especially “are0.05”, “is1nat”, “about393”, “75 sampled” and “Qwen3-8B0.607”. No further scientific review of these corrections is needed.

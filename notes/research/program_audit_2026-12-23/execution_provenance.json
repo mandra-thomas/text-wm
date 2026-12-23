@@ -1,0 +1,63 @@
+{
+  "mit_original": {
+    "status": "complete",
+    "code_commit": "9e79938cb9110382736f11ef229f1c03f4f4bd4e",
+    "gpu_hours": 0,
+    "stages": [
+      {
+        "name": "historical_reproduction",
+        "exit_code": 0,
+        "wall_seconds": 7.376977920532227
+      },
+      {
+        "name": "new_archival_analysis",
+        "exit_code": 0,
+        "wall_seconds": 17.504366874694824
+      }
+    ],
+    "wall_seconds": 24.927356004714966
+  },
+  "mit_corrected": {
+    "status": "complete",
+    "code_commit": "d5ccfc2cb27c5bc443f0f41189ac962ec44c27e1",
+    "gpu_hours": 0,
+    "stages": [
+      {
+        "name": "historical_reproduction",
+        "exit_code": 0,
+        "wall_seconds": 5.558666944503784
+      },
+      {
+        "name": "new_archival_analysis",
+        "exit_code": 0,
+        "wall_seconds": 14.997548818588257
+      }
+    ],
+    "wall_seconds": 20.55871891975403
+  },
+  "training": {
+    "status": "complete",
+    "code_commit": "2403d960bbb4d8b94fdd75a48cbaf3e45dd06bb1",
+    "gpu_hours": 0,
+    "stages": [
+      {
+        "name": "metadata_verification",
+        "exit_code": 0,
+        "wall_seconds": 2.9514951705932617
+      },
+      {
+        "name": "historical_reproduction_and_new_analysis",
+        "exit_code": 0,
+        "wall_seconds": 21.21133279800415
+      }
+    ],
+    "wall_seconds": 24.165552854537964
+  },
+  "environment": {
+    "python": "3.14",
+    "numpy": "2.4.6",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "scope": "CPU archival analysis only; no new model scoring. Corrected mitigation supersedes only original consistency signs."
+}

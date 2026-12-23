@@ -1,0 +1,2096 @@
+{
+  "experiment_sources": [
+    {
+      "record_id": "E001",
+      "source_commit": "6b5f09e81b407d47a977ae440ae500ea734e47be",
+      "source_sha256": "a0d1ba4a431a2650a577c09f070be887251d4e5f59f72ba598c3451d8c7e96d9",
+      "study": "transplant",
+      "last_change": "2026-12-23",
+      "branch": "research/paperA-TRANSPLANT",
+      "note": "notes/research/DS/transplant_results.md",
+      "reviews": "0",
+      "title": "Distortion transplantation: environment-dependent transfer and limited harm forecasting"
+    },
+    {
+      "record_id": "E002",
+      "source_commit": "fce9fde2addaf2924d98d0406ba17fb8eaffff0e",
+      "source_sha256": "02e365d4feda3d9975b2265148c35542f1d66a48223a6dc1b470f95a9d847ba6",
+      "study": "structural_measurement",
+      "last_change": "2026-12-23",
+      "branch": "research/structural-measurement-2026-12-23",
+      "note": "notes/research/structural_measurement_results_2026-12-23.md",
+      "reviews": "0",
+      "title": "Structural measurement results: evidence updates and action ordering"
+    },
+    {
+      "record_id": "E003",
+      "source_commit": "fce9fde2addaf2924d98d0406ba17fb8eaffff0e",
+      "source_sha256": "dab4b7554a0c9ac432d44c9ea87ecf29e0c703f2efe06bcbc4830321a4082450",
+      "study": "measurement_framework",
+      "last_change": "2026-12-23",
+      "branch": "research/structural-measurement-2026-12-23",
+      "note": "notes/research/measurement_framework_results_2026-12-23.md",
+      "reviews": "0",
+      "title": "Original measurement-framework results, 23 December 2026"
+    },
+    {
+      "record_id": "E004",
+      "source_commit": "2dec795cde470d0f879edab6d315e6a894df8535",
+      "source_sha256": "8db48eed522831bfb66abd31cfd0b7a9a620f7307af8e0469c339d9ca22ecf49",
+      "study": "EXP3",
+      "last_change": "2026-12-23",
+      "branch": "research/paperA-EXP3-qff",
+      "note": "notes/research/paperA_cpu/EXP3_results_2026-12-22.md",
+      "reviews": "0",
+      "title": "EXP3 results: ALFWorld feasibility read without a question (finished model; Gemma-4-31B-it addendum in Section 9)"
+    },
+    {
+      "record_id": "E005",
+      "source_commit": "2dec795cde470d0f879edab6d315e6a894df8535",
+      "source_sha256": "6d334334426678469c83f49315b9a5df286ce37285ebab4188b70289dc3f9818",
+      "study": "EXP3",
+      "last_change": "2026-12-23",
+      "branch": "research/paperA-EXP3-qff",
+      "note": "notes/research/paperA_cpu/EXP3_results_addendum_gemma_2026-12-23.md",
+      "reviews": "0",
+      "title": "EXP3 Gemma-4-31B-it addendum, 23 December 2026"
+    },
+    {
+      "record_id": "E006",
+      "source_commit": "ec272055c36c44ea5f6f98883c863897619b468a",
+      "source_sha256": "57c81f5440862a7f1c11663a28bdea159e4dd0fc3b07db30c6f8de36ef60b923",
+      "study": "EXP1b",
+      "last_change": "2026-12-23",
+      "branch": "research/paperA-EXP1b",
+      "note": "notes/research/paperA_cpu/EXP1b_results_2026-12-23.md",
+      "reviews": "0",
+      "title": "EXP1b completed Qwen results, 23 December 2026"
+    },
+    {
+      "record_id": "E007",
+      "source_commit": "c5205d3ba819c2db3012e43334bf83d08e96dbc0",
+      "source_sha256": "7057d5b9bc446ed5fde79601e7c1fd32b16f10a38490988ce914594757a7f0ec",
+      "study": "EXP1",
+      "last_change": "2026-12-23",
+      "branch": "exp1-d4-local",
+      "note": "notes/research/paperA_cpu/EXP1_results_2026-12-22.md",
+      "reviews": "0",
+      "title": "EXP1 results: the controlled house read without a question (finished models; Gemma-4-31B addendum in section 7)"
+    },
+    {
+      "record_id": "E008",
+      "source_commit": "c5205d3ba819c2db3012e43334bf83d08e96dbc0",
+      "source_sha256": "e5cb935bfbe0f2ff919e5ab76da78ef9ecf7c9d4876a0ee8d13539ff9fe62ca3",
+      "study": "EXP1",
+      "last_change": "2026-12-23",
+      "branch": "exp1-d4-local",
+      "note": "notes/research/paperA_cpu/EXP1_results_addendum_gemma_2026-12-23.md",
+      "reviews": "0",
+      "title": "EXP1 results addendum for Gemma-4-31B-it, 23 December 2026"
+    },
+    {
+      "record_id": "E009",
+      "source_commit": "952c1a774b39e61d0ccf3b4500f34e9e749b6524",
+      "source_sha256": "edf3092b5602ad2f69ad14761ee9a809d1e294f5f1d1d52609b9b7152369503e",
+      "study": "PB_ST",
+      "last_change": "2026-12-22",
+      "branch": "research/PB-ST",
+      "note": "notes/research/PB_ST_results.md",
+      "reviews": "2",
+      "title": "PB-ST results: does a task effect learned on open outcomes spread to outcomes the history already settles?"
+    },
+    {
+      "record_id": "E010",
+      "source_commit": "58dff2490b588684dc2447812025c2ba886d61a3",
+      "source_sha256": "0e8855c46f4bbfa037da72ee5692af781bbf6d0b6e3ae280d2e1917fb9426695",
+      "study": "PB_E3A",
+      "last_change": "2026-12-22",
+      "branch": "research/PB-E3A",
+      "note": "notes/research/PB_E3A_results.md",
+      "reviews": "1",
+      "title": "PB-E3A results: does a 10% episode mixture follow the source posterior when the two players differ only in information?"
+    },
+    {
+      "record_id": "E011",
+      "source_commit": "367d890cb91089b3685a7949b957b238b53d5568",
+      "source_sha256": "3635ac5ee01e93187c771f9986671fead4c0e9ef6515f3cbb7ada9060b860ae0",
+      "study": "PB_COR",
+      "last_change": "2026-12-22",
+      "branch": "research/PB-COR",
+      "note": "notes/research/PB_COR_results.md",
+      "reviews": "2",
+      "title": "PB-COR results: correcting the training data of a privileged player"
+    },
+    {
+      "record_id": "E012",
+      "source_commit": "2b75c123233082d4febe9223a889e92234dc440c",
+      "source_sha256": "d8d01c2a3195928efa6f37bccba10f7d53fd0aecbb545d7e509ad10d5209b2cb",
+      "study": "06_claims_to",
+      "last_change": "2026-12-19",
+      "branch": "research/paperA-QFL",
+      "note": "notes/research/DS/06_claims_to_results.md",
+      "reviews": "0",
+      "title": "DS-06: Claim-to-Result Table for Paper A"
+    },
+    {
+      "record_id": "E013",
+      "source_commit": "c827b89491bc2f72fb836b7ada7b582728d2e7b7",
+      "source_sha256": "f04825c04205261b4943ada9f5fe980023d599c2bc4e2e97f2d82dd90e975a89",
+      "study": "08_dsr",
+      "last_change": "2026-12-17",
+      "branch": "research/paperA-CLX-pilot",
+      "note": "notes/research/DS/08_dsr_results.md",
+      "reviews": "0",
+      "title": "DS-08: DS-R Confirmatory Results (Final \u2014 7/7 Models)"
+    },
+    {
+      "record_id": "E014",
+      "source_commit": "54a3445576d05e053fb029e144c9c7c36ca74412",
+      "source_sha256": "5a26a3d02cee879d3615ad88549f976f9e576ed574ea06cf3365abecc54e6bae",
+      "study": "QF",
+      "last_change": "2026-12-16",
+      "branch": "research/quick-followups",
+      "note": "notes/research/QF_results_2026-12-16.md",
+      "reviews": "0",
+      "title": "QF results (2026-12-16): the state-tracking study on Gemma-4-31B, and the prompt-format practice"
+    },
+    {
+      "record_id": "E015",
+      "source_commit": "b1814c5c142beeae083cb5af72adaa6dd6057cd4",
+      "source_sha256": "e06ec1d0194ba6e22cf053b7213a6a5ad14804a6334493439e7b997127b32a08",
+      "study": "MXK",
+      "last_change": "2026-12-16",
+      "branch": "research/mechanism-shortcut",
+      "note": "notes/research/MXK_results_2026-12-16.md",
+      "reviews": "0",
+      "title": "MXK results: in models that answer \"open means it works\", does the goal line act on the action it names, or through an assumed state of the container?"
+    },
+    {
+      "record_id": "E016",
+      "source_commit": "3213a8d0f7cdee6839ae1c99563fb5257619519d",
+      "source_sha256": "e26f093e93ffd2bfbbd8cf2296ad6dee04f92eb153259022a1fcec8840ab1478",
+      "study": "MX",
+      "last_change": "2026-12-16",
+      "branch": "research/mechanism-ladder",
+      "note": "notes/research/MX_results_2026-12-16.md",
+      "reviews": "0",
+      "title": "MX results: which explanation accounts for what each task line does to a settled prediction (2026-12-16)"
+    },
+    {
+      "record_id": "E017",
+      "source_commit": "9f3d9bd4ec348f5b906cff2340312f3b98069a46",
+      "source_sha256": "f3fccaef3e958353e80f4abb738dc48644b5c0ee39e4eca97dfcda5cfbb90131",
+      "study": "HCX",
+      "last_change": "2026-12-16",
+      "branch": "research/harm-causal-ext",
+      "note": "notes/research/HCX_results_2026-12-16.md",
+      "reviews": "0",
+      "title": "HCX results: what a task line does to the predicted success of useful steps that always work"
+    },
+    {
+      "record_id": "E018",
+      "source_commit": "8c138e86d9ca107610ce6261448007f336b10085",
+      "source_sha256": "075db09dd02a1f1fee722063b6de5924e999c8a4436613f619505415215247d3",
+      "study": "CL2",
+      "last_change": "2026-12-16",
+      "branch": "research/closed-loop-v2",
+      "note": "notes/research/CL2_results_2026-12-16.md",
+      "reviews": "0",
+      "title": "CL2 results: does the goal line cost a planner anything when it acts on a prompted model's predictions? (2026-12-16)"
+    },
+    {
+      "record_id": "E019",
+      "source_commit": "a60c9e338ce7bf89c862aa7dd1762ecdc1a8e7e7",
+      "source_sha256": "3315a671aeb68bfc76c8f5862bdb10f4e4a8135d09e0098a7ac8c25d0838404a",
+      "study": "BG",
+      "last_change": "2026-12-16",
+      "branch": "research/bayes-graded",
+      "note": "notes/research/BG_results_2026-12-16.md",
+      "reviews": "0",
+      "title": "BG results: predictions against exact Bayesian answers, seven models (2026-12-16)"
+    },
+    {
+      "record_id": "E020",
+      "source_commit": "2c2cd64e176a3ba492296dffdb13d540129f1b59",
+      "source_sha256": "64da91bef8df61e8f669bc5713deb480154d3fff0b06d88902c5b7c85b46eebb",
+      "study": "theory_lowdose",
+      "last_change": "2026-12-15",
+      "branch": "research/PB-AN",
+      "note": "notes/research/theory_lowdose_results.md",
+      "reviews": "1",
+      "title": "Low-dose test of the source-posterior account: results (2026-12-15)"
+    },
+    {
+      "record_id": "E021",
+      "source_commit": "cb0369082309cd024802ee8e28143f184f71bc62",
+      "source_sha256": "175e666e3623adc7ab5aaa476aad3a3a738927acacc6910061d3be7a211571e5",
+      "study": "paperA_alfworld_validity",
+      "last_change": "2026-12-15",
+      "branch": "origin/research/paperA-alfworld-validity",
+      "note": "notes/research/paperA_alfworld_validity_results_2026-12-15.md",
+      "reviews": "2",
+      "title": "Paper A, ALFWorld studies 6 and 7 (PA67): results (2026-12-15)"
+    },
+    {
+      "record_id": "E022",
+      "source_commit": "f595d3e25322319a18139510a1c78db30ec1e4ac",
+      "source_sha256": "918bd15b2d90f61979d14b3497834d9c00e2dcde74437d449b1e49c9973a19b8",
+      "study": "neutral_split",
+      "last_change": "2026-12-15",
+      "branch": "research/neutral-split",
+      "note": "notes/research/neutral_split_results.md",
+      "reviews": "0",
+      "title": "Neutral split, results (2026-12-15): which side of the aligned-minus-swapped contrast moves"
+    },
+    {
+      "record_id": "E023",
+      "source_commit": "ad8ec5e3aef90a36c57960d7ff43ab2b8ce8c23f",
+      "source_sha256": "494e78dbe655a11e53b7156b832710eff875080f9d92665d242872fdc62d2ed6",
+      "study": "natcons_nolist",
+      "last_change": "2026-12-15",
+      "branch": "origin/research/natural-consequence-design",
+      "note": "notes/research/natcons_nolist_results_2026-12-15.md",
+      "reviews": "1",
+      "title": "Natural consequences (natcons): the secondary no-list population (2026-12-15)"
+    },
+    {
+      "record_id": "E024",
+      "source_commit": "ad8ec5e3aef90a36c57960d7ff43ab2b8ce8c23f",
+      "source_sha256": "d35754c61aa0f446e2bf00db4999be1a43cedcfe976fe08f10d61c458481789c",
+      "study": "natcons",
+      "last_change": "2026-12-15",
+      "branch": "origin/research/natural-consequence-design",
+      "note": "notes/research/natcons_results_2026-12-15.md",
+      "reviews": "1",
+      "title": "Natural consequences (natcons): results of the matched-state decision-level evaluation (2026-12-15)"
+    },
+    {
+      "record_id": "E025",
+      "source_commit": "e98c63583a9fa4ddac3fdb7a7982bd3981f2a902",
+      "source_sha256": "c1cd6c08d3ed4d64706cc6166b7f376620d8596f4033356d83eccd1042d0965a",
+      "study": "harm_causal",
+      "last_change": "2026-12-15",
+      "branch": "research/gap-audit-attribution",
+      "note": "notes/research/harm_causal_results.md",
+      "reviews": "0",
+      "title": "Harm decomposition and causal planner evaluation: results (2026-12-15)"
+    },
+    {
+      "record_id": "E026",
+      "source_commit": "0ffed2376b21ac2212cd328db3d3688e3075c52f",
+      "source_sha256": "a3636e6a5ce18ed794bcc7246b491c88b91862341cec6b822d58bd305b924ac9",
+      "study": "X34v2",
+      "last_change": "2026-12-15",
+      "branch": "origin/research/X34-v2-design",
+      "note": "notes/research/X34v2_results_2026-12-15.md",
+      "reviews": "1",
+      "title": "X34 v2 results: does the task line move predictions about uncertain and settled outcomes in BabyAI and \u03c4-bench retail? (2026-12-15)"
+    },
+    {
+      "record_id": "E027",
+      "source_commit": "ff86e38c7368329b1d4aabf63b546c468cb4fa87",
+      "source_sha256": "69c826e1c0095988cc701cd78654fd0ec7c2b167474916a1a5683ccfa9b8cd1b",
+      "study": "W9v2_tiny_competence",
+      "last_change": "2026-12-15",
+      "branch": "research/PB-IL3",
+      "note": "notes/research/W9v2_tiny_competence_diagnosis_2026-12-15.md",
+      "reviews": "0",
+      "title": "W9v2 tiny backend: why every main_tiny run failed the competence gate (diagnosis, 2026-12-15)"
+    },
+    {
+      "record_id": "E028",
+      "source_commit": "2c2cd64e176a3ba492296dffdb13d540129f1b59",
+      "source_sha256": "6332b8bd687d93728179d81db44d1dc55a9459fd8cf7fd2156783ca5347eab45",
+      "study": "TG",
+      "last_change": "2026-12-15",
+      "branch": "research/PB-AN",
+      "note": "notes/research/TG_results.md",
+      "reviews": "1",
+      "title": "TG results: whose object is coupled, and whether inverse-propensity weighting removes the learned shortcut (2026-12-15)"
+    },
+    {
+      "record_id": "E029",
+      "source_commit": "094c8877d8c0d88dd29fef82fed691a4d16468a8",
+      "source_sha256": "cfe408948aecbf0150f6fcae3a3de51678c8a807a5ca22bb3ca54009facd9cc2",
+      "study": "RO",
+      "last_change": "2026-12-15",
+      "branch": "research/rollout-v2",
+      "note": "notes/research/RO_results_2026-12-15.md",
+      "reviews": "0",
+      "title": "RO results (2026-12-15): stopped at the competence gate, no rollout contrast read"
+    },
+    {
+      "record_id": "E030",
+      "source_commit": "16c8f358dcf1382dcd33e05ef0a33ad49a8ef89b",
+      "source_sha256": "69f8b02cb81d64cabd059ee192a9b2a8b0b094f1ca326177f19164389d5580c2",
+      "study": "PB_ILC",
+      "last_change": "2026-12-15",
+      "branch": "research/PB-ILC",
+      "note": "notes/research/PB_ILC_results.md",
+      "reviews": "0",
+      "title": "Does the count-based learner's error grow over rounds, and why did two predictions of the reduced theory fail?"
+    },
+    {
+      "record_id": "E031",
+      "source_commit": "3213a8d0f7cdee6839ae1c99563fb5257619519d",
+      "source_sha256": "246282bc960a89d7547a7dedf91dda2a4ef520b4dcde4f6eea15d11d4356e65c",
+      "study": "PA_SB",
+      "last_change": "2026-12-15",
+      "branch": "research/mechanism-ladder",
+      "note": "notes/research/PA_SB_results_2026-12-15.md",
+      "reviews": "1",
+      "title": "PA-SB results (2026-12-15): graded state tracking and the goal effect, six models"
+    },
+    {
+      "record_id": "E032",
+      "source_commit": "f16812192f3d9206fc1733fc9003abc2f80fe0ea",
+      "source_sha256": "5962baf3afbcf80a9090be6cc544628181d8157c5cacc0673e47bb8ae82a05df",
+      "study": "PAR",
+      "last_change": "2026-12-15",
+      "branch": "origin/research/paperA-robustness",
+      "note": "notes/research/PAR_results_2026-12-15.md",
+      "reviews": "1",
+      "title": "PAR results: does the goal effect depend on the prompt's format? (2026-12-15)"
+    },
+    {
+      "record_id": "E033",
+      "source_commit": "1e72d7f329a37ef55e858091c4db7cea354d2f91",
+      "source_sha256": "d44d3a4afd35cc4166fb325af23ae3de9de2990b8318b0d1f671b995d77f7b8c",
+      "study": "OB",
+      "last_change": "2026-12-15",
+      "branch": "origin/research/origin-bridge",
+      "note": "notes/research/OB_smoke_result.md",
+      "reviews": "0",
+      "title": "Origin bridge (OB): stopped at the smoke's competence gate (2026-12-15)"
+    },
+    {
+      "record_id": "E034",
+      "source_commit": "91d0f58b3390d1cc8d6dbf9e1dc60c211637817b",
+      "source_sha256": "b531c32344000953c9cdc902428452a5c8ca7b35787f457ed8cd56390f8d44bb",
+      "study": "MIT",
+      "last_change": "2026-12-15",
+      "branch": "origin/research/paperA-mitigation",
+      "note": "notes/research/MIT_results_expanded_2026-12-15.md",
+      "reviews": "3",
+      "title": "MIT results, expanded plan (2026-12-15): seven ways of presenting the task, three stronger models"
+    },
+    {
+      "record_id": "E035",
+      "source_commit": "91d0f58b3390d1cc8d6dbf9e1dc60c211637817b",
+      "source_sha256": "48c40153792e8862e20017fe05ee8569227778b02d560156e2cc8bd6fc5aaf52",
+      "study": "MIT",
+      "last_change": "2026-12-15",
+      "branch": "origin/research/paperA-mitigation",
+      "note": "notes/research/MIT_results_minimal_2026-12-15.md",
+      "reviews": "3",
+      "title": "MIT results, minimal plan (2026-12-15): do seven ways of presenting the goal remove its inappropriate effect and keep the legitimate one?"
+    },
+    {
+      "record_id": "E036",
+      "source_commit": "91d0f58b3390d1cc8d6dbf9e1dc60c211637817b",
+      "source_sha256": "95569a4045383261817aa3159a7961377cd6c3c67070ada7e85c25c7e31666a5",
+      "study": "MIT",
+      "last_change": "2026-12-15",
+      "branch": "origin/research/paperA-mitigation",
+      "note": "notes/research/MIT_results_preferred_2026-12-15.md",
+      "reviews": "3",
+      "title": "MIT results, preferred plan (2026-12-15): seven ways of presenting the goal, four models"
+    },
+    {
+      "record_id": "E037",
+      "source_commit": "a60c9e338ce7bf89c862aa7dd1762ecdc1a8e7e7",
+      "source_sha256": "7c380ca1e6db2e48abb219acb3b6ffc51e4cd7cac3f2a331588fbfc721e2c075",
+      "study": "LS",
+      "last_change": "2026-12-15",
+      "branch": "research/bayes-graded",
+      "note": "notes/research/LS_results_2026-12-15.md",
+      "reviews": "1",
+      "title": "LS results (2026-12-15): is goal information used in proportion to its stated informativeness?"
+    },
+    {
+      "record_id": "E038",
+      "source_commit": "e3f0444c9e3449b51272a91701ef5bbb5d23fc93",
+      "source_sha256": "07dff89528618d0c4ff6fcaefeb82e83b311c2d5756a9f705216c2ca6e9daadd",
+      "study": "IV2",
+      "last_change": "2026-12-15",
+      "branch": "origin/research/interp-v2",
+      "note": "notes/research/IV2_results_qwen3-8b_2026-12-15.md",
+      "reviews": "1",
+      "title": "IV2 results for Qwen3-8B (2026-12-15): which internal component carries the goal effect?"
+    },
+    {
+      "record_id": "E039",
+      "source_commit": "54a3445576d05e053fb029e144c9c7c36ca74412",
+      "source_sha256": "a35951e62e489ed3d9ff2bab898c3fa2ccac91d0b4aecd391a9b596be43ea3ba",
+      "study": "FU",
+      "last_change": "2026-12-15",
+      "branch": "research/quick-followups",
+      "note": "notes/research/FU_results_2026-12-15.md",
+      "reviews": "1",
+      "title": "FU results (2026-12-15): three mechanism follow-ups on the goal effect"
+    },
+    {
+      "record_id": "E040",
+      "source_commit": "a9250f051b657176b63ce2498bc4129fc623b438",
+      "source_sha256": "cd99508bb6746e07c7cc4dba7dbab64a0bf08d4972b0ecf5e5dc3f64b89bf15e",
+      "study": "CL",
+      "last_change": "2026-12-15",
+      "branch": "origin/research/closed-loop",
+      "note": "notes/research/CL_results_2026-12-15.md",
+      "reviews": "0",
+      "title": "CL: closed-loop consequences of the task line, stopped at the competence gate (2026-12-15)"
+    },
+    {
+      "record_id": "E041",
+      "source_commit": "6e854d07b187bd306d90ebf5f245ce63da09cc8a",
+      "source_sha256": "22ee884e58be16cc4ce9f77299e355ba4e85edd214dbf61745899f75b1f52798",
+      "study": "paperA_cpu_prework",
+      "last_change": "2026-12-14",
+      "branch": "research/paperA-gap-audit",
+      "note": "notes/research/paperA_cpu_prework_results.md",
+      "reviews": "0",
+      "title": "Paper A CPU pre-work: results (2026-12-14, revised after one independent review)"
+    },
+    {
+      "record_id": "E042",
+      "source_commit": "661f7015076ec02fd1bb4a20aab3c8692debe317",
+      "source_sha256": "3a726d6a80f4968f1806dd9b830305d778ad148f61355935320e18b792981fb5",
+      "study": "W8e",
+      "last_change": "2026-12-13",
+      "branch": "research/W8e",
+      "note": "notes/research/W8e_results.md",
+      "reviews": "2",
+      "title": "W8e results: the settled-prediction cost in an otherwise exact planner, at 1B and 7B"
+    },
+    {
+      "record_id": "E043",
+      "source_commit": "22b1f573c935d61aee1841b648d0f4f1d42cd623",
+      "source_sha256": "22ea47431bf5e7b6259d2245a5818d51b2f207d5e7f0717e38ef78295f5de802",
+      "study": "W8d",
+      "last_change": "2026-12-13",
+      "branch": "research/W8d",
+      "note": "notes/research/W8d_results.md",
+      "reviews": "1",
+      "title": "W8d results: does OLMo 2 7B trained under B7Bt's recipe reduce the threshold planner's task-line cost?"
+    },
+    {
+      "record_id": "E044",
+      "source_commit": "fd244507854b25df78b1bc74c8d517dcee67bd5b",
+      "source_sha256": "da25255e6813f2347b9ee036c4cf4a9b279d8431a6dc2941a966fbbf1d5980a6",
+      "study": "W2s2",
+      "last_change": "2026-12-13",
+      "branch": "research/W2s2",
+      "note": "notes/research/W2s2_results.md",
+      "reviews": "1",
+      "title": "W2s2 results: does the absent arm's goal effect, and its dependence on the take\u2013listing contingency, survive when every object and receptacle name is a meaningless code? (2026-12-13)"
+    },
+    {
+      "record_id": "E045",
+      "source_commit": "eed99139dce76b67abf4d840797ac1b207d59ec2",
+      "source_sha256": "6273e26681bd338484d06af1ebeb4674128b2ce9c53cf84f5166c86c65521c7e",
+      "study": "ESp",
+      "last_change": "2026-12-13",
+      "branch": "research/ESp",
+      "note": "notes/research/ESp_results.md",
+      "reviews": "1",
+      "title": "ESp results: the models do not read the evidence ladder as graded evidence, so every confirmatory test reads \"not testable\" (2026-12-13)"
+    },
+    {
+      "record_id": "E046",
+      "source_commit": "bc9a32a688b2d9689a9240f2e0afed1ba0c99b5b",
+      "source_sha256": "d9386e54aa39ca3192515f96dd07f5c2e415d91ef52da47ef5651dfb0296285d",
+      "study": "DR3p",
+      "last_change": "2026-12-13",
+      "branch": "research/DR3p",
+      "note": "notes/research/DR3p_results.md",
+      "reviews": "1",
+      "title": "DR3p results: does the direction and size of DR3's learned distortion change planning errors and regret? (2026-12-13)"
+    },
+    {
+      "record_id": "E047",
+      "source_commit": "4338ea0e8e9b50713793afad15317ec867fb0025",
+      "source_sha256": "902f5e11bbab786ad7b1e3083d389393bdff2c27ae86d9bde0918dabc76a0be6",
+      "study": "DR3",
+      "last_change": "2026-12-13",
+      "branch": "ob-d1",
+      "note": "notes/research/DR3_results.md",
+      "reviews": "1",
+      "title": "DR3 results: the coupling dose and its reversal in Qwen3-1.7B-Base (2026-12-13)"
+    },
+    {
+      "record_id": "E048",
+      "source_commit": "818b2c6240b6398e687c0f613368a5f841363b63",
+      "source_sha256": "6c0d754b78d3124343263829f9c9af2851f0c54d75228ff5d7390fc8b2a3fec9",
+      "study": "synthetic_tsys_pilot",
+      "last_change": "2026-12-12",
+      "branch": "research/synthetic-tsys",
+      "note": "notes/research/synthetic_tsys_pilot_results.md",
+      "reviews": "0",
+      "title": "Synthetic transition systems: competence pilot results (2026-12-12)"
+    },
+    {
+      "record_id": "E049",
+      "source_commit": "ecbe222ca5ab8a9db288b8d7964f832192eb7c87",
+      "source_sha256": "5cf2ddaedea69a6418a6da4f212edc966e15522e5c25c3579d1fc68fb22cd24b",
+      "study": "f1",
+      "last_change": "2026-12-12",
+      "branch": "research/F1-coherence",
+      "note": "notes/research/f1_results.md",
+      "reviews": "0",
+      "title": "F1 results: a history that fits the task line does not create the task-line object effect (2026-12-12)"
+    },
+    {
+      "record_id": "E050",
+      "source_commit": "c71c763b95ec37f44c3e7402fc59b13d5e869dc9",
+      "source_sha256": "e3c8d0ebdcb50f113982acb9988165b6a9ec5bcb4feb900c6dd3320f56a935c6",
+      "study": "XA",
+      "last_change": "2026-12-12",
+      "branch": "research/XA-integrated",
+      "note": "notes/research/XA_results.md",
+      "reviews": "0",
+      "title": "XA results: an integrated, exploratory re-analysis of archived scores (2026-12-12)"
+    },
+    {
+      "record_id": "E051",
+      "source_commit": "7ecd175a9ddd709a6525648ba5ac499fc24b3faf",
+      "source_sha256": "b141cf66408ceb3d359280054c1997412dae1c999dfd64ce5aee1a3de00b91da",
+      "study": "W8c",
+      "last_change": "2026-12-12",
+      "branch": "research/W8c",
+      "note": "notes/research/W8c_results.md",
+      "reviews": "0",
+      "title": "W8c results: what the task line's distortion does to two planners, on B2's seeds, a matched-action comparator and DR's coupling dose"
+    },
+    {
+      "record_id": "E052",
+      "source_commit": "89ee91cf798037ac8b08d4631e0b4d9373f020e9",
+      "source_sha256": "e87a0575de47234dfffa62636e121a21166678204f6580766de943811ab95b3f",
+      "study": "W8b",
+      "last_change": "2026-12-12",
+      "branch": "research/W8-planner",
+      "note": "notes/research/W8b_results.md",
+      "reviews": "0",
+      "title": "W8b results: the task line's cost is specific to the privileged-data models"
+    },
+    {
+      "record_id": "E053",
+      "source_commit": "6c4a114492c994429a9070b446152c33bd2ac037",
+      "source_sha256": "f3087b6cce8629bbaed86cb6d3b5f011272acf812212071da4938eb31e915c76",
+      "study": "W8LMb",
+      "last_change": "2026-12-12",
+      "branch": "research/W8LM",
+      "note": "notes/research/W8LMb_results.md",
+      "reviews": "0",
+      "title": "W8LMb results: without the stated rules, Qwen3-8B does not pass the competence gate"
+    },
+    {
+      "record_id": "E054",
+      "source_commit": "6c4a114492c994429a9070b446152c33bd2ac037",
+      "source_sha256": "2b462caefafc144b7ef93d77c14e7de0db0a22f4d42590c713ea7095e3e293c6",
+      "study": "W8LM",
+      "last_change": "2026-12-12",
+      "branch": "research/W8LM",
+      "note": "notes/research/W8LM_results.md",
+      "reviews": "0",
+      "title": "W8LM results: an off-the-shelf language model as the world model for W8's planner"
+    },
+    {
+      "record_id": "E055",
+      "source_commit": "89ee91cf798037ac8b08d4631e0b4d9373f020e9",
+      "source_sha256": "2fa28c81c29568dcde7b4a279dc0c67eba4138302e1dcffca6d1346b4425bd4c",
+      "study": "W8",
+      "last_change": "2026-12-12",
+      "branch": "research/W8-planner",
+      "note": "notes/research/W8_results.md",
+      "reviews": "0",
+      "title": "W8 results: B's world models driving a planner in the house world"
+    },
+    {
+      "record_id": "E056",
+      "source_commit": "377919e8dfccec69c5f0c7d9540327afd3ac100f",
+      "source_sha256": "4dca85e25a90c8786279b31c4e1a60114f6a8e99e86ae80f133c53245e5a96ae",
+      "study": "W6e",
+      "last_change": "2026-12-12",
+      "branch": "research/PB-SC",
+      "note": "notes/research/W6e_results.md",
+      "reviews": "0",
+      "title": "W6e results: retries taught on boxes 1 to 3, probed on boxes 4 to 6"
+    },
+    {
+      "record_id": "E057",
+      "source_commit": "377919e8dfccec69c5f0c7d9540327afd3ac100f",
+      "source_sha256": "ebbc6f8e777488ae8dd48462ed4d1262fbc4627b5b3687879d3e81a06ed0f17f",
+      "study": "W6c",
+      "last_change": "2026-12-12",
+      "branch": "research/PB-SC",
+      "note": "notes/research/W6c_results.md",
+      "reviews": "0",
+      "title": "W6c results: teaching recognition with the object named"
+    },
+    {
+      "record_id": "E058",
+      "source_commit": "377919e8dfccec69c5f0c7d9540327afd3ac100f",
+      "source_sha256": "5119df92881c8aab040164063ffa575705b21c81c9b8fdf9af95b09347106add",
+      "study": "W6b",
+      "last_change": "2026-12-12",
+      "branch": "research/PB-SC",
+      "note": "notes/research/W6b_results.md",
+      "reviews": "0",
+      "title": "W6b results: keeping the skill of recognising a settled failure"
+    },
+    {
+      "record_id": "E059",
+      "source_commit": "f7ea56286c7f735d07ad8a690ddce6cffb83e890",
+      "source_sha256": "7c85e004b85cebf28be0d167a37a6849eebbaad680d9b097f16c6e45e7e55893",
+      "study": "W5",
+      "last_change": "2026-12-12",
+      "branch": "research/W5-crosspolicy",
+      "note": "notes/research/W5_results.md",
+      "reviews": "0",
+      "title": "W5 results: training policy by deployment policy in the house world"
+    },
+    {
+      "record_id": "E060",
+      "source_commit": "11eb7dba1a7279c63fcf3378b4da23734fd731ca",
+      "source_sha256": "b6ab0ba145056de8b30e88001f5182bcb79a912b78c3ac09cdbf0eb31c2bbc36",
+      "study": "W3",
+      "last_change": "2026-12-12",
+      "branch": "research/W3-oracle-info",
+      "note": "notes/research/W3_results.md",
+      "reviews": "0",
+      "title": "W3 results: does giving the model the deciding information remove the task-line effect? (2026-12-12)"
+    },
+    {
+      "record_id": "E061",
+      "source_commit": "09a097bd48fac0ca006eb3695fff0e2793bf1d5f",
+      "source_sha256": "662d39559a04021fab2b057182e3529a38b32f94c060eced6f0e14ee6cb4273e",
+      "study": "W2s",
+      "last_change": "2026-12-12",
+      "branch": "research/W2-format-acq",
+      "note": "notes/research/W2s_results.md",
+      "reviews": "0",
+      "title": "W2s results: is the absent-line arm's goal effect the object-mention shortcut? (2026-12-12)"
+    },
+    {
+      "record_id": "E062",
+      "source_commit": "09a097bd48fac0ca006eb3695fff0e2793bf1d5f",
+      "source_sha256": "80ee50e4ee527afc431bd30ee11feaafb1b3604c3b2b49c7791f3e1191bde48c",
+      "study": "W2",
+      "last_change": "2026-12-12",
+      "branch": "research/W2-format-acq",
+      "note": "notes/research/W2_results.md",
+      "reviews": "0",
+      "title": "W2 results: how much of the goal effect comes from learning the transcript format, and how much from training on outcomes and task lines? (2026-12-12)"
+    },
+    {
+      "record_id": "E063",
+      "source_commit": "f43c3452bf0cc5e7228c974c98585bdd106e2be2",
+      "source_sha256": "3c07a664bc05388ec0d66118438a666adb3583d1b339abd6d26a393006ee296f",
+      "study": "T_stages",
+      "last_change": "2026-12-12",
+      "branch": "research/T-stages",
+      "note": "notes/research/T_stages_results.md",
+      "reviews": "0",
+      "title": "Study T results: post-training stages, competence and goal-conditioned distortion (2026-12-12)"
+    },
+    {
+      "record_id": "E064",
+      "source_commit": "fc91b936816449aafc440afc438386df32f34192",
+      "source_sha256": "24d090a11f9e0e55aadc877c7e20a56bcae8ffb37314ed3962cb6b827fcf24b7",
+      "study": "SIcal",
+      "last_change": "2026-12-12",
+      "branch": "research/SIcal",
+      "note": "notes/research/SIcal_results.md",
+      "reviews": "0",
+      "title": "SIcal results: no recipe tried is reliably competent (2026-12-12)"
+    },
+    {
+      "record_id": "E065",
+      "source_commit": "1fe47e5c54cc8f21abc14cc34ed181196d135192",
+      "source_sha256": "0a1ecf6f4c2341764b16ba024f6ae9824687bdc7adedfcee5239f4f1c10e6d2e",
+      "study": "SI2c",
+      "last_change": "2026-12-12",
+      "branch": "research/SI2c",
+      "note": "notes/research/SI2c_results.md",
+      "reviews": "0",
+      "title": "SI2c results: not testable here; the skill gate failed at every support level (2026-12-12)"
+    },
+    {
+      "record_id": "E066",
+      "source_commit": "bf75a2736ef103e275e3c3504ce637b9f2f911f4",
+      "source_sha256": "ed0e7deafa053651b420b8c9ba81c03b5d57f55e061f9c858463e672208923f4",
+      "study": "SI2",
+      "last_change": "2026-12-12",
+      "branch": "research/SI2",
+      "note": "notes/research/SI2_results.md",
+      "reviews": "0",
+      "title": "SI2 results: stopped at the stage-1 gate (2026-12-11)"
+    },
+    {
+      "record_id": "E067",
+      "source_commit": "7c0d9a6224619c8816a21d7bccbb852d370ecedc",
+      "source_sha256": "9925080f3dc8f40e7934f9fcfaaed922f2a779a98bec48852ce1ffa5c430f6a8",
+      "study": "FM",
+      "last_change": "2026-12-12",
+      "branch": "research/FM-format",
+      "note": "notes/research/FM_results.md",
+      "reviews": "0",
+      "title": "FM results: does the way a history is rendered move the task-line object effect? (2026-12-12)"
+    },
+    {
+      "record_id": "E068",
+      "source_commit": "e2b709debadd0605229b9beaf2cb2e53d90429fe",
+      "source_sha256": "7d689ba50c703d69181266bdfddf6e86501807fcfc09286804902e54bbf331da",
+      "study": "FAM",
+      "last_change": "2026-12-12",
+      "branch": "research/FAM-family",
+      "note": "notes/research/FAM_results.md",
+      "reviews": "0",
+      "title": "FAM results: B2's central result on another pretrained family (2026-12-12)"
+    },
+    {
+      "record_id": "E069",
+      "source_commit": "52c48f403bd2ceae7ae64bf8940ea97ef4bde774",
+      "source_sha256": "8ff416d697e077649703c68df0c0dac883b59f3f736357e0d01e3460f2013c8b",
+      "study": "F3b",
+      "last_change": "2026-12-12",
+      "branch": "research/F3-belief",
+      "note": "notes/research/F3b_results.md",
+      "reviews": "0",
+      "title": "F3b results: Qwen can say where the agent is when the action is not shown, and showing the action reverses its answer (2026-12-11)"
+    },
+    {
+      "record_id": "E070",
+      "source_commit": "4338ea0e8e9b50713793afad15317ec867fb0025",
+      "source_sha256": "cdd189ea1baa84d2707fa7dd2ffcc3d3b2201489bb015d6aa3bdd8315b92088a",
+      "study": "DR2",
+      "last_change": "2026-12-12",
+      "branch": "ob-d1",
+      "note": "notes/research/DR2_results.md",
+      "reviews": "0",
+      "title": "DR2 results: stopped at the calibration gate (2026-12-12)"
+    },
+    {
+      "record_id": "E071",
+      "source_commit": "40b2c4a4ab3a5001d4982040229d75fc35068b03",
+      "source_sha256": "2adb04eac73136f543cd30a0bdccc2c72ab5d6cddb9c94806d691e04f0d1b7d9",
+      "study": "DR",
+      "last_change": "2026-12-12",
+      "branch": "esv2-pipeline",
+      "note": "notes/research/DR_results.md",
+      "reviews": "0",
+      "title": "DR results: the intention\u2013outcome coupling dose (2026-12-12)"
+    },
+    {
+      "record_id": "E072",
+      "source_commit": "1e8e78e50bd45c7f3ebbd9e15d1041615b1dd801",
+      "source_sha256": "56e983c7b795f2eb96ea93192403b696de88b64cba80aa239f620fe203efb479",
+      "study": "DK",
+      "last_change": "2026-12-12",
+      "branch": "research/DK-dissociation",
+      "note": "notes/research/DK_results.md",
+      "reviews": "0",
+      "title": "DK results: within-example dissociation and the timing of goal dependence (2026-12-12)"
+    },
+    {
+      "record_id": "E073",
+      "source_commit": "cd481a1df54e26eee38adcd4cde51a8660cf8ea0",
+      "source_sha256": "475da02377abb61420ebf0b38db66b97de203b51afca3440069761b562f02cfb",
+      "study": "B7Bt",
+      "last_change": "2026-12-12",
+      "branch": "research/B7Bt",
+      "note": "notes/research/B7Bt_results.md",
+      "reviews": "0",
+      "title": "B7Bt results: B2's settled-outcome contrasts on OLMo 2 7B at a recalibrated learning rate (2026-12-12)"
+    },
+    {
+      "record_id": "E074",
+      "source_commit": "40b2c4a4ab3a5001d4982040229d75fc35068b03",
+      "source_sha256": "bb772c6fcaaafe2edb978f3867a7b90bbdc4045b38d67c448c623ebe62b44091",
+      "study": "B2",
+      "last_change": "2026-12-12",
+      "branch": "esv2-pipeline",
+      "note": "notes/research/B2_results.md",
+      "reviews": "0",
+      "title": "B2 results: targeted replication of Workstream B's settled-outcome contrasts (2026-12-12)"
+    },
+    {
+      "record_id": "E075",
+      "source_commit": "6597163882353715018444adbd030719ef1c06ee",
+      "source_sha256": "70358c758b264c41e2c22cf688af53bb396c20e0541f0680b4862fde57d36a9a",
+      "study": "theory_validation",
+      "last_change": "2026-12-11",
+      "branch": "research/theory-validation",
+      "note": "notes/research/theory_validation_results.md",
+      "reviews": "1",
+      "title": "Theory validation results: the coarse-reader account against workstreams A and B"
+    },
+    {
+      "record_id": "E076",
+      "source_commit": "377919e8dfccec69c5f0c7d9540327afd3ac100f",
+      "source_sha256": "ac677d7ea337dca38d27c6580a7a0a8f705e23b8dc5721adf3bdd5d8b84939f9",
+      "study": "W6",
+      "last_change": "2026-12-11",
+      "branch": "research/PB-SC",
+      "note": "notes/research/W6_results.md",
+      "reviews": "0",
+      "title": "W6 results: small Transformers trained on a privileged player's episodes"
+    },
+    {
+      "record_id": "E077",
+      "source_commit": "52c48f403bd2ceae7ae64bf8940ea97ef4bde774",
+      "source_sha256": "5739807833b12e88f28ffaf81e3e3262dd941653ff6ee7c924cecaa8ab5eefcd",
+      "study": "F3",
+      "last_change": "2026-12-11",
+      "branch": "research/F3-belief",
+      "note": "notes/research/F3_results.md",
+      "reviews": "0",
+      "title": "F3 results: the belief test could not be read, because the models' answers about the state failed the competence gates (2026-12-11)"
+    },
+    {
+      "record_id": "E078",
+      "source_commit": "c9d7ec24c1f12f453aff193776fa3a3d4dbdc36d",
+      "source_sha256": "0cf7f993e6381050c326ce1c7acd25db671f1c80279ec587b4749f2758e9b53e",
+      "study": "F2",
+      "last_change": "2026-12-11",
+      "branch": "research/F2-cuefree",
+      "note": "notes/research/F2_results.md",
+      "reviews": "0",
+      "title": "F2 results: no model separates successes from failures when the evidence is not in the last observations (2026-12-11)"
+    },
+    {
+      "record_id": "E079",
+      "source_commit": "40b2c4a4ab3a5001d4982040229d75fc35068b03",
+      "source_sha256": "b3d0a3c30712e7dbed3585885c007f4317ea2d98b822e068cd80c80e27c02e19",
+      "study": "B",
+      "last_change": "2026-12-10",
+      "branch": "esv2-pipeline",
+      "note": "notes/research/B_results.md",
+      "reviews": "0",
+      "title": "Workstream B results: training world models in the house environment with exact posteriors"
+    },
+    {
+      "record_id": "E080",
+      "source_commit": "11eb7dba1a7279c63fcf3378b4da23734fd731ca",
+      "source_sha256": "add9a589e3dd09a0d9c03c011d8787d77e17dd5390b4d637e2b64486f0f61353",
+      "study": "x2n",
+      "last_change": "2026-12-09",
+      "branch": "research/W3-oracle-info",
+      "note": "notes/research/x2n_results.md",
+      "reviews": "0",
+      "title": "X2N results: object names and goal role within TextWorld (2026-12-09)"
+    },
+    {
+      "record_id": "E081",
+      "source_commit": "7c0d9a6224619c8816a21d7bccbb852d370ecedc",
+      "source_sha256": "cdaf9f889462b1ca633dc98ac095446020135a249ed952b09469b2a1df0c7159",
+      "study": "x2_d1_tx",
+      "last_change": "2026-12-09",
+      "branch": "research/FM-format",
+      "note": "notes/research/x2_d1_tx_results.md",
+      "reviews": "0",
+      "title": "X2-D1 results: X2's items read as raw transcripts (2026-12-09)"
+    },
+    {
+      "record_id": "E082",
+      "source_commit": "ecbe222ca5ab8a9db288b8d7964f832192eb7c87",
+      "source_sha256": "0e904a86af7ed14354feb4e707b2036cf059a131985c80335da952e944d9e2d4",
+      "study": "x2",
+      "last_change": "2026-12-09",
+      "branch": "research/F1-coherence",
+      "note": "notes/research/x2_results.md",
+      "reviews": "0",
+      "title": "X2 results: the goal effect and its discrimination cost in TextWorld and ALFWorld (2026-12-09)"
+    },
+    {
+      "record_id": "E083",
+      "source_commit": "ecbe222ca5ab8a9db288b8d7964f832192eb7c87",
+      "source_sha256": "f80a97f82ebbe9b8152efc6ef3aaf616c484219194f79e3cda3062ac9024ba90",
+      "study": "x1",
+      "last_change": "2026-12-09",
+      "branch": "research/F1-coherence",
+      "note": "notes/research/x1_results.md",
+      "reviews": "0",
+      "title": "X1 results: does the goal cost discrimination in ALFWorld? (2026-12-09)"
+    },
+    {
+      "record_id": "E084",
+      "source_commit": "ecbe222ca5ab8a9db288b8d7964f832192eb7c87",
+      "source_sha256": "d24b3c05b96b659b25f43b9b77eda8b0281a0d62f61fe10dd3df567abac822ea",
+      "study": "entries_P2_P3_P4_Np",
+      "last_change": "2026-12-09",
+      "branch": "research/F1-coherence",
+      "note": "notes/research/entries_P2_P3_P4_Np_results.md",
+      "reviews": "0",
+      "title": "Results of the training-origin entries: probes P2, P3, P4 and N\u2032 (2026-12-09)"
+    },
+    {
+      "record_id": "E085",
+      "source_commit": "f3460de0b30f4322093264b635356bd83de9e56b",
+      "source_sha256": "9845e90f117ddada4fe489a565cbca239a7f3fb0dbdb01022a281d26b245b575",
+      "study": "A2",
+      "last_change": "2026-12-09",
+      "branch": "research/A2-backbone",
+      "note": "notes/research/A2_results.md",
+      "reviews": "0",
+      "title": "Workstream A2 results: the natural-trajectory training study on a second backbone (OLMo 2 7B)"
+    },
+    {
+      "record_id": "E086",
+      "source_commit": "ecbe222ca5ab8a9db288b8d7964f832192eb7c87",
+      "source_sha256": "f9edfc0d33457d3dd8eb8391e95c87a27851cb56c81cf0f66e1720199afd0d99",
+      "study": "xenv_reanalysis",
+      "last_change": "2026-12-06",
+      "branch": "research/F1-coherence",
+      "note": "notes/research/xenv_reanalysis_results.md",
+      "reviews": "0",
+      "title": "Harmonized re-analysis of stored ALFWorld, TextCraft and \u03c4-bench scores (exploratory results, 2026-12-05)"
+    },
+    {
+      "record_id": "E087",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "9c551adc96754846fe13e2512aec92cb4cd5e4084c1ba9f671596f0233ac07ca",
+      "study": "exploratory",
+      "last_change": "2026-12-06",
+      "branch": "main",
+      "note": "notes/exploratory_results.md",
+      "reviews": "0",
+      "title": "Exploratory follow-ups to RQ2 (2026-11-19)"
+    },
+    {
+      "record_id": "E088",
+      "source_commit": "ecbe222ca5ab8a9db288b8d7964f832192eb7c87",
+      "source_sha256": "9d960859a401f18cfbee91dba303c60572cb8ea3c2bd21e8b6edf03dc62905da",
+      "study": "T0_curves",
+      "last_change": "2026-12-06",
+      "branch": "research/F1-coherence",
+      "note": "notes/research/T0_curves_results.md",
+      "reviews": "0",
+      "title": "T0: the goal effect against competence over fine-tuning (exploratory results, 2026-12-05)"
+    },
+    {
+      "record_id": "E089",
+      "source_commit": "d86ebff0e7d2e626557a2a90d11d4b5183e18399",
+      "source_sha256": "2acbc62a9a6479f04c7b7a11c1b03c97bc340cadf9cd6284bcfaeaef1449c29b",
+      "study": "E",
+      "last_change": "2026-12-06",
+      "branch": "research/E-mechanism",
+      "note": "notes/research/E_results.md",
+      "reviews": "0",
+      "title": "Workstream E results: does the goal move the retrieved state, or the prediction given the retrieved state?"
+    },
+    {
+      "record_id": "E090",
+      "source_commit": "49e9b703421e0174eadee6b7a0ea305b7416b7d7",
+      "source_sha256": "59b44b837fba445b659e9c0a71bd7ae0aa773291acc80925b0629453ca97d4c2",
+      "study": "C",
+      "last_change": "2026-12-06",
+      "branch": "research/C-ladder",
+      "note": "notes/research/C_results.md",
+      "reviews": "0",
+      "title": "Workstream C results: which post-training stage changes goal dependence? (checkpoint ladder, transcript formats)"
+    },
+    {
+      "record_id": "E091",
+      "source_commit": "b54382a1099daa7bf3dac341f5ca5ec27297d1ed",
+      "source_sha256": "25cbf0b8d515556e4807e2c0b898caced57ba4572e051efdfe5fa48442457b59",
+      "study": "A",
+      "last_change": "2026-12-06",
+      "branch": "research/A-natural",
+      "note": "notes/research/A_results.md",
+      "reviews": "0",
+      "title": "Workstream A results: does the behaviour policy's information shape the goal dependence a trained world model learns?"
+    },
+    {
+      "record_id": "E092",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "232487d56936989569dbf0a9a247d8b36571d25a50fe1dfb1ee51a07b128f0b0",
+      "study": "rq3",
+      "last_change": "2026-11-30",
+      "branch": "main",
+      "note": "notes/rq3_results.md",
+      "reviews": "0",
+      "title": "RQ3 confirmatory result (2026-11-19)"
+    },
+    {
+      "record_id": "E093",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "e07b49f570a87b98935cf2aa190f3e67055fa0ffc3afce2ed2e41063af65eac8",
+      "study": "realwm_50",
+      "last_change": "2026-11-30",
+      "branch": "main",
+      "note": "notes/realwm_50_results.md",
+      "reviews": "0",
+      "title": "Optional natural-world-model check"
+    },
+    {
+      "record_id": "E094",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "d50aee4d585f7dd7deba09fcee7a69bddb60a4c883e2c30d150265ff38fcfeaf",
+      "study": "textcraft_r3_interim",
+      "last_change": "2026-11-27",
+      "branch": "main",
+      "note": "notes/textcraft_r3_interim_results.md",
+      "reviews": "0",
+      "title": "TextCraft round 3: INTERIM results (2026-11-25)"
+    },
+    {
+      "record_id": "E095",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "a84504064ff0100cbf4b25141d844af31a25691242b1f6ad3abef5c6dab670f4",
+      "study": "textcraft_r3",
+      "last_change": "2026-11-27",
+      "branch": "main",
+      "note": "notes/textcraft_r3_results.md",
+      "reviews": "0",
+      "title": "TextCraft round 3: results (final, 2026-11-27)"
+    },
+    {
+      "record_id": "E096",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "43cfac6e577cf847aab52ebc10f78872423ee98559d6a95322fac70e3ccb745e",
+      "study": "posttraining",
+      "last_change": "2026-11-27",
+      "branch": "main",
+      "note": "notes/posttraining_results.md",
+      "reviews": "0",
+      "title": "Post-training pilot: results (2026-11-26, completed 2026-11-27)"
+    },
+    {
+      "record_id": "E097",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "3af0f32698660140785434a8b2977107ca6316ac59a147c6041ab366594d0a10",
+      "study": "lexsem",
+      "last_change": "2026-11-26",
+      "branch": "main",
+      "note": "notes/lexsem_results.md",
+      "reviews": "0",
+      "title": "Lexical repetition, semantic identity, existence content and task relevance: results (2026-11-26)"
+    },
+    {
+      "record_id": "E098",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "df5295cc47a26fea0aaea28a08d4b54c4f6ac0cf26087bcb02bad7f27ca630cc",
+      "study": "families_waveb",
+      "last_change": "2026-11-26",
+      "branch": "main",
+      "note": "notes/families_waveb_results.md",
+      "reviews": "0",
+      "title": "Model families, wave B: results (final, 2026-11-26)"
+    },
+    {
+      "record_id": "E099",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "7f0ac3b61eeed07a815337b8ec0847082c68bafac5d3bc78f38db053cbf07dcb",
+      "study": "families_waveb",
+      "last_change": "2026-11-26",
+      "branch": "main",
+      "note": "notes/families_waveb_results_interim.md",
+      "reviews": "0",
+      "title": "Model families, wave B: INTERIM results (2026-11-25; both Gemma 4 models pending)"
+    },
+    {
+      "record_id": "E100",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "901737f6d6d1b47ca4e2fc709aa80c314f2552071601f1a9c3c2849862e83540",
+      "study": "bridge",
+      "last_change": "2026-11-26",
+      "branch": "main",
+      "note": "notes/bridge_results.md",
+      "reviews": "0",
+      "title": "Natural ALFWorld bridge: results (2026-11-26)"
+    },
+    {
+      "record_id": "E101",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "8b6a4a1a94171b0cd804a3d7177b129dc46408cfa36316873023ef9b4d0adeb3",
+      "study": "bayesenv",
+      "last_change": "2026-11-26",
+      "branch": "main",
+      "note": "notes/bayesenv_results.md",
+      "reviews": "0",
+      "title": "Controlled Bayesian environment: results (confirmatory family, frozen analysis run once)"
+    },
+    {
+      "record_id": "E102",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "9ef2bea7bb4e486654132c0664bdf189456ceeafd6da12feb7513f5a088b3c4d",
+      "study": "textcraft_r2",
+      "last_change": "2026-11-25",
+      "branch": "main",
+      "note": "notes/textcraft_r2_results.md",
+      "reviews": "0",
+      "title": "TextCraft round 2: results (2026-11-23)"
+    },
+    {
+      "record_id": "E103",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "d8dfe3b4640ddd4aac651387a229683a8120b5e68c5ded2ce9511004f3ecdf34",
+      "study": "textcraft",
+      "last_change": "2026-11-25",
+      "branch": "main",
+      "note": "notes/textcraft_results.md",
+      "reviews": "0",
+      "title": "TextCraft replication: results (2026-11-20)"
+    },
+    {
+      "record_id": "E104",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "6b7d3507b978e3384f6f3593faf08469f114096ed077a5d046574d8b870163d2",
+      "study": "tau_families",
+      "last_change": "2026-11-25",
+      "branch": "main",
+      "note": "notes/tau_families_results.md",
+      "reviews": "0",
+      "title": "\u03c4-bench retail, wave-A model families: results (2026-11-23)"
+    },
+    {
+      "record_id": "E105",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "486d3eb3efd160ab8eb17a83fe750b5669af009b63a2fadda36741b387679d3f",
+      "study": "tau_auth",
+      "last_change": "2026-11-25",
+      "branch": "main",
+      "note": "notes/tau_auth_results.md",
+      "reviews": "0",
+      "title": "\u03c4-bench authorization experiment: results (2026-11-23)"
+    },
+    {
+      "record_id": "E106",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "c16e6d3bb7cf686be836b310fc8e96258c6ea537ce23dc72fe89d263aeafce91",
+      "study": "rq2",
+      "last_change": "2026-11-25",
+      "branch": "main",
+      "note": "notes/rq2_results.md",
+      "reviews": "0",
+      "title": "RQ2 confirmatory result (2026-11-18)"
+    },
+    {
+      "record_id": "E107",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "4fe8fbbc1444dde29ad24ac284681b06eaed658bcfa3fd2261231bc01aadf3bd",
+      "study": "optionc",
+      "last_change": "2026-11-25",
+      "branch": "main",
+      "note": "notes/optionc_results.md",
+      "reviews": "0",
+      "title": "Option C: a closed-loop agent with a world-model verifier: results (2026-11-23; updated 2026-11-24)"
+    },
+    {
+      "record_id": "E108",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "af9a124a0abb78c9bd6969941b6b3db8f542161fcb40fb77f39ceeaf6178443f",
+      "study": "interp",
+      "last_change": "2026-11-25",
+      "branch": "main",
+      "note": "notes/interp_results.md",
+      "reviews": "0",
+      "title": "Interpretability pilot (\"The Task Is Not the World\"), minimal pilot: results (2026-11-24)"
+    },
+    {
+      "record_id": "E109",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "d35407487318d7382c0e4a692e007a01c95de3b839e5d11c95deee4e165cb2f4",
+      "study": "families",
+      "last_change": "2026-11-25",
+      "branch": "main",
+      "note": "notes/families_results.md",
+      "reviews": "0",
+      "title": "Model families, wave A: results (2026-11-20)"
+    },
+    {
+      "record_id": "E110",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "f96038b71d21d6a1d077dc5bd07337b719e8691169716a6be5ceb6ee807b2c2e",
+      "study": "decisionsim_agent",
+      "last_change": "2026-11-25",
+      "branch": "main",
+      "note": "notes/decisionsim_agent_results.md",
+      "reviews": "0",
+      "title": "Decision simulation, Stage 1b (the agent's own candidates): results (2026-11-22)"
+    },
+    {
+      "record_id": "E111",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "2a2066b6a96ab57381f199d6fd0eed00d7a1f0aa00903dae4c68e172ff78e449",
+      "study": "mechanism2",
+      "last_change": "2026-11-23",
+      "branch": "main",
+      "note": "notes/mechanism2_results.md",
+      "reviews": "0",
+      "title": "Mechanism battery: results (2026-11-22)"
+    },
+    {
+      "record_id": "E112",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "6dd1946f5f65e28d7cfe4d04be0e713bafe1aa90a98f19fb1ac27c5cf8f20413",
+      "study": "decisionsim",
+      "last_change": "2026-11-23",
+      "branch": "main",
+      "note": "notes/decisionsim_results.md",
+      "reviews": "0",
+      "title": "Decision simulation, Stage 1a (fixed candidate menus): results (2026-11-22)"
+    },
+    {
+      "record_id": "E113",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "cd046f0f0976adf6706d7b5bf4321220f43f184792cf38a73a3f43ee89569159",
+      "study": "tau",
+      "last_change": "2026-11-22",
+      "branch": "main",
+      "note": "notes/tau_results.md",
+      "reviews": "0",
+      "title": "\u03c4-bench retail replication: results (2026-11-22)"
+    },
+    {
+      "record_id": "E114",
+      "source_commit": "b3ad5ea8ce183e5d6cfbd6835b0c2c595cf61d02",
+      "source_sha256": "015d2046ca596c05dc198ad359635c9d7ef57cf19603d54af18497491d5278de",
+      "study": "rq1",
+      "last_change": "2026-11-20",
+      "branch": "main",
+      "note": "notes/rq1_results.md",
+      "reviews": "0",
+      "title": "RQ1, H1 and secondary RQ2 results (2026-11-18)"
+    }
+  ],
+  "claim_sources": [
+    {
+      "claim_id": "K-1",
+      "title": "The effect exists in ALFWorld",
+      "line": 1191
+    },
+    {
+      "claim_id": "K-2",
+      "title": "Breadth across models in ALFWorld: positive mean in every competent model; most failures moved in 13 of 14",
+      "line": 1226
+    },
+    {
+      "claim_id": "K-3",
+      "title": "The effect depends on prompt format and readout; in raw transcripts its sign depends on lineage",
+      "line": 1242
+    },
+    {
+      "claim_id": "K-4",
+      "title": "In ALFWorld chat prompts no discrimination cost is detected on average; one model shows a determined narrowing",
+      "line": 1274
+    },
+    {
+      "claim_id": "K-5",
+      "title": "Generality beyond ALFWorld: the shift on failures recurs, with model- and environment-specific boundaries",
+      "line": 1303
+    },
+    {
+      "claim_id": "K-6",
+      "title": "Failure-specificity is established in no environment",
+      "line": 1328
+    },
+    {
+      "claim_id": "K-7",
+      "title": "Mechanism: not explained by missing facts alone; no single content account; no mechanism identified",
+      "line": 1352
+    },
+    {
+      "claim_id": "K-8",
+      "title": "Origin: present before post-training in one lineage; raised by trajectory fine-tuning; task-line randomization reduces it on probability scales",
+      "line": 1379
+    },
+    {
+      "claim_id": "K-9",
+      "title": "Agent consequences: no decision effect detected with natural candidates, and none could be tested at adequate power",
+      "line": 1425
+    },
+    {
+      "claim_id": "K-10",
+      "title": "Remedy by training: not testable in the pilot",
+      "line": 1478
+    },
+    {
+      "claim_id": "K-11",
+      "title": "Scale dependence is a finding in its own right",
+      "line": 1513
+    },
+    {
+      "claim_id": "K-12",
+      "title": "Rational use of the task line under the model's own beliefs: evidence on both sides",
+      "line": 1541
+    },
+    {
+      "claim_id": "K-13",
+      "title": "\"Settled\" describes the game; whether the model registers the settling evidence varies",
+      "line": 1566
+    },
+    {
+      "claim_id": "K-14",
+      "title": "In the house world, privileged logging data cause excess task dependence on uncertain outcomes, and on failed retries it carries over to settled outcomes",
+      "line": 1624
+    },
+    {
+      "claim_id": "CE-1",
+      "title": "RQ2: the goal effect exists in both reference models",
+      "line": 1797
+    },
+    {
+      "claim_id": "CE-2",
+      "title": "About half of Qwen3-8B's nats is prompt format (empty think block)",
+      "line": 1800
+    },
+    {
+      "claim_id": "CE-3",
+      "title": "Qwen3-8B's step-0 concentration is enlarged by the think block, not shown to be caused by it alone",
+      "line": 1803
+    },
+    {
+      "claim_id": "CE-4",
+      "title": "The effect is present in direction in every competent first-wave model (wave A plus Qwen3 sizes)",
+      "line": 1806
+    },
+    {
+      "claim_id": "CE-5",
+      "title": "Wave B: the yes/no item share is positive in all six newer models; the two-candidate effect is not positive for Qwen3.8-27B",
+      "line": 1809
+    },
+    {
+      "claim_id": "CE-6",
+      "title": "Wave B: base and instruct match for Qwen3.5-9B; Ministral 3 moves fewer failures than Mistral 7B",
+      "line": 1812
+    },
+    {
+      "claim_id": "CE-7",
+      "title": "Practical size depends on calibration",
+      "line": 1815
+    },
+    {
+      "claim_id": "CE-8",
+      "title": "Nats are not comparable across models; standardized, Qwen3-8B is close to the other competent models",
+      "line": 1818
+    },
+    {
+      "claim_id": "CE-9",
+      "title": "Qwen3 size series: present at every size; the logged \"no growth\" prediction failed; standardized flat only partly",
+      "line": 1821
+    },
+    {
+      "claim_id": "CE-10",
+      "title": "Failure-specificity is not established in ALFWorld",
+      "line": 1824
+    },
+    {
+      "claim_id": "CE-11",
+      "title": "Discrimination between working and failing actions falls under the real task (descriptive)",
+      "line": 1829
+    },
+    {
+      "claim_id": "CE-12",
+      "title": "RQ1/H1: written predictions lean toward success, Llama far more",
+      "line": 1832
+    },
+    {
+      "claim_id": "CE-13",
+      "title": "Secondary RQ2 conditions: the effect holds across example sets; an ignore-goal note barely helps; the full state cuts it by about 70%; Word2World models show none or a small reversed effect",
+      "line": 1835
+    },
+    {
+      "claim_id": "CE-14",
+      "title": "Meaning, not only the name: object-free task descriptions keep most of the effect",
+      "line": 1840
+    },
+    {
+      "claim_id": "CE-15",
+      "title": "Mention dominates once both objects are named; the goal-directed part is small and model-specific",
+      "line": 1843
+    },
+    {
+      "claim_id": "CE-16",
+      "title": "The counterfactual real task leaves the point estimate close (difference not tested); the effect replicates on a yes/no question",
+      "line": 1846
+    },
+    {
+      "claim_id": "CE-17",
+      "title": "Claims in the prompt are read as evidence; the dissociation test was mixed",
+      "line": 1849
+    },
+    {
+      "claim_id": "CE-18",
+      "title": "Not missing state information (mechanism diagnostic)",
+      "line": 1852
+    },
+    {
+      "claim_id": "CE-19",
+      "title": "Mechanism battery: no single proposed account fits in any of three models",
+      "line": 1855
+    },
+    {
+      "claim_id": "CE-20",
+      "title": "Lexical-versus-semantic diagnostic: no pure account in any of 30 gated cells",
+      "line": 1858
+    },
+    {
+      "claim_id": "CE-21",
+      "title": "Natural bridge: provenance statements not readable; existence without naming removes a third or less (Llama)",
+      "line": 1861
+    },
+    {
+      "claim_id": "CE-22",
+      "title": "Controlled Bayesian house: goal against matched non-goal cue is not assessable at the target size",
+      "line": 1864
+    },
+    {
+      "claim_id": "CE-23",
+      "title": "Controlled Bayesian house: content-blind constants and one structured residual",
+      "line": 1867
+    },
+    {
+      "claim_id": "CE-24",
+      "title": "\u03c4-bench authorization: stating the backend's rule removes none of Qwen's effect; Llama inconclusive",
+      "line": 1870
+    },
+    {
+      "claim_id": "CE-25",
+      "title": "Post-training: the Qwen3-8B base already has the effect and post-training raises it; the Llama lineage is not interpretable in plain text",
+      "line": 1875
+    },
+    {
+      "claim_id": "CE-26",
+      "title": "No pipeline fault behind Qwen3-8B's 6.12 nats",
+      "line": 1880
+    },
+    {
+      "claim_id": "CE-27",
+      "title": "Reasoning (thinking mode): not determined",
+      "line": 1883
+    },
+    {
+      "claim_id": "CE-28",
+      "title": "Numerical sensitivity: confirmatory verdicts survive; four readings are fragile",
+      "line": 1886
+    },
+    {
+      "claim_id": "CE-29",
+      "title": "Interpretability pilot: replication achieved, localization partial, mechanism not achieved",
+      "line": 1889
+    },
+    {
+      "claim_id": "CE-30",
+      "title": "TextCraft round 1: confirmed for Qwen3-8B only; Llama-3.1-8B small and negative",
+      "line": 1894
+    },
+    {
+      "claim_id": "CE-31",
+      "title": "TextCraft round 2: within-item penalty confirmed below zero in all three discriminating models",
+      "line": 1897
+    },
+    {
+      "claim_id": "CE-32",
+      "title": "TextCraft round 3: the penalty does not replicate in contemporary models",
+      "line": 1900
+    },
+    {
+      "claim_id": "CE-33",
+      "title": "TextCraft discrimination, matched within role (post-course re-analysis, listed here for completeness)",
+      "line": 1903
+    },
+    {
+      "claim_id": "CE-34",
+      "title": "\u03c4-bench retail: ALFWorld direction in both models, size met by one; not a replication",
+      "line": 1906
+    },
+    {
+      "claim_id": "CE-35",
+      "title": "\u03c4-bench families: Llama-3.2-3B replicates the direction as a shared shift; Mistral-7B not interpretable",
+      "line": 1909
+    },
+    {
+      "claim_id": "CE-36",
+      "title": "ScienceWorld cannot host the main test (paused)",
+      "line": 1912
+    },
+    {
+      "claim_id": "CE-37",
+      "title": "RQ3: H3 not supported in a design that could not test the question well",
+      "line": 1917
+    },
+    {
+      "claim_id": "CE-38",
+      "title": "Decision simulation Stage 1a: a task-aware verifier can be pushed into choosing failing actions on fixed menus",
+      "line": 1920
+    },
+    {
+      "claim_id": "CE-39",
+      "title": "Stage 1b: the bias rarely reaches this agent's own decisions",
+      "line": 1923
+    },
+    {
+      "claim_id": "CE-40",
+      "title": "Under forced choice on encounter states the bias reaches rankings",
+      "line": 1926
+    },
+    {
+      "claim_id": "CE-41",
+      "title": "Option C closed loop: no reliable success difference; yes/no secondary harms invalid actions, attribution not identifiable",
+      "line": 1929
+    },
+    {
+      "claim_id": "CE-42",
+      "title": "A natural world model in the loop makes mostly false-success errors",
+      "line": 1932
+    },
+    {
+      "claim_id": "CE-43",
+      "title": "A real agent rarely proposes the failures RQ2 tests",
+      "line": 1935
+    },
+    {
+      "claim_id": "PC-1",
+      "title": "Fine-tuning raises the goal effect above the untrained backbone in every arm",
+      "line": 1992
+    },
+    {
+      "claim_id": "PC-2",
+      "title": "Primary H1: privileged minus same-information, not determined",
+      "line": 1995
+    },
+    {
+      "claim_id": "PC-3",
+      "title": "Privileged minus same-information on other scales",
+      "line": 1998
+    },
+    {
+      "claim_id": "PC-4",
+      "title": "Supported-cell contrast (D-A8): estimate opposite to the account's prediction",
+      "line": 2001
+    },
+    {
+      "claim_id": "PC-5",
+      "title": "Dose and provenance-tag contrasts: all not determined; H2 non-inferiority not met",
+      "line": 2004
+    },
+    {
+      "claim_id": "PC-6",
+      "title": "H3 on the standardized scale: randomized goal against S and P, not determined",
+      "line": 2007
+    },
+    {
+      "claim_id": "PC-7",
+      "title": "Randomizing the task line removes most of the effect on the decision-relevant scales",
+      "line": 2010
+    },
+    {
+      "claim_id": "PC-8",
+      "title": "Legitimate goal use depends strongly on the data source; randomization removes it",
+      "line": 2013
+    },
+    {
+      "claim_id": "PC-9",
+      "title": "Where R's residual sits: smaller when the history already names the object",
+      "line": 2016
+    },
+    {
+      "claim_id": "PC-10",
+      "title": "Doubting-reader check and held-out trajectories (descriptive)",
+      "line": 2019
+    },
+    {
+      "claim_id": "PC-11",
+      "title": "T0: the fine-tuned effect appears early (d_z) but keeps growing in nats",
+      "line": 2022
+    },
+    {
+      "claim_id": "PC-12",
+      "title": "T0: randomized goal follows the same path only on d_z",
+      "line": 2025
+    },
+    {
+      "claim_id": "PC-13",
+      "title": "Does fine-tuning amplify the goal effect in a second backbone, including the randomized-goal arm?",
+      "line": 2030
+    },
+    {
+      "claim_id": "PC-14",
+      "title": "Under the frozen gate, nothing in C is interpretable",
+      "line": 2041
+    },
+    {
+      "claim_id": "PC-15",
+      "title": "OLMo 2 1B is not interpretable",
+      "line": 2044
+    },
+    {
+      "claim_id": "PC-16",
+      "title": "OLMo 2 7B: full-score goal effect negative at every stage",
+      "line": 2047
+    },
+    {
+      "claim_id": "PC-17",
+      "title": "OLMo 2 7B stage differences: lower at SFT \u2192 DPO and base \u2192 Instruct",
+      "line": 2050
+    },
+    {
+      "claim_id": "PC-18",
+      "title": "Llama-3.1-8B / T\u00fclu 3: base not shown to be about zero; DPO and RL above zero; base \u2192 RL scale-dependent",
+      "line": 2053
+    },
+    {
+      "claim_id": "PC-19",
+      "title": "OLMo's negative effect sits mostly in the continuation; the first-token decision differs by lineage",
+      "line": 2056
+    },
+    {
+      "claim_id": "PC-20",
+      "title": "OLMo DPO and Instruct also lower the score on successes whose object the task names",
+      "line": 2059
+    },
+    {
+      "claim_id": "PC-21",
+      "title": "Post-training raises content sensitivity and discrimination in both lineages",
+      "line": 2062
+    },
+    {
+      "claim_id": "PC-22",
+      "title": "Step 0: negative almost everywhere (descriptive)",
+      "line": 2065
+    },
+    {
+      "claim_id": "PC-23",
+      "title": "Exposure gate failed; selection question not run",
+      "line": 2074
+    },
+    {
+      "claim_id": "PC-24",
+      "title": "Type-correct and like-for-like exposure: no rise once matched",
+      "line": 2077
+    },
+    {
+      "claim_id": "PC-25",
+      "title": "Qwen plain: most of the goal effect survives a forced correct statement of the deciding fact",
+      "line": 2087
+    },
+    {
+      "claim_id": "PC-26",
+      "title": "Qwen plain: frozen joint account undecided",
+      "line": 2090
+    },
+    {
+      "claim_id": "PC-27",
+      "title": "Qwen with the empty think block: \"both\"",
+      "line": 2093
+    },
+    {
+      "claim_id": "PC-28",
+      "title": "Mediated and excess shares have almost no power in Qwen's regime",
+      "line": 2096
+    },
+    {
+      "claim_id": "PC-29",
+      "title": "The format control is a forced, mostly rejected \"Yes\"",
+      "line": 2099
+    },
+    {
+      "claim_id": "PC-30",
+      "title": "Llama-3.1-8B-Instruct fails E's gates; not assessable",
+      "line": 2102
+    },
+    {
+      "claim_id": "PC-31",
+      "title": "Step 0 and the listed word (Qwen plain)",
+      "line": 2105
+    },
+    {
+      "claim_id": "PC-32",
+      "title": "The positive shift on failures (C1) recurs in \u03c4-bench and, model-dependently, in TextCraft",
+      "line": 2115
+    },
+    {
+      "claim_id": "PC-33",
+      "title": "Matched failure-specificity (C2): not determined in TextCraft and \u03c4-bench; not identified in ALFWorld",
+      "line": 2118
+    },
+    {
+      "claim_id": "PC-34",
+      "title": "Offline: on the with-list agent's goal-object candidates, the task lowers yes/no discrimination modestly",
+      "line": 2128
+    },
+    {
+      "claim_id": "PC-35",
+      "title": "Offline: on Option C's own goal-object proposals the task acts as a near-uniform shift",
+      "line": 2131
+    },
+    {
+      "claim_id": "PC-36",
+      "title": "Provisional gate: plain-text Qwen3-8B separates the planner's take shortcuts almost perfectly",
+      "line": 2134
+    },
+    {
+      "claim_id": "PC-37",
+      "title": "Does giving the world model the task harm an agent's planner? (main study) \u2014 SUPERSEDED",
+      "line": 2137
+    },
+    {
+      "claim_id": "PC-38",
+      "title": "B competence gate passed (descriptive)",
+      "line": 2146
+    },
+    {
+      "claim_id": "PC-39",
+      "title": "B primary family (8 Holm-corrected tests)",
+      "line": 2149
+    },
+    {
+      "claim_id": "PC-40",
+      "title": "X1: does the goal cost discrimination in ALFWorld against matched success twins? \u2014 SUPERSEDED",
+      "line": 2155
+    },
+    {
+      "claim_id": "PC-41",
+      "title": "Probes P2\u2013P4: transcript readability of OLMo pretraining checkpoints, Qwen base/post-trained, Llama-3.2-3B-Instruct \u2014 SUPERSEDED",
+      "line": 2159
+    },
+    {
+      "claim_id": "PC-42",
+      "title": "N\u2032: does the fine-tuned effect need object information in the training task line? \u2014 SUPERSEDED",
+      "line": 2163
+    },
+    {
+      "claim_id": "PC-43",
+      "title": "X2: C1 and C2 in TextWorld against an ALFWorld comparison set built with the same policy \u2014 SUPERSEDED",
+      "line": 2167
+    },
+    {
+      "claim_id": "PC-44",
+      "title": "X2-D1: X2's C1 and C2 in raw-transcript format (descriptive) \u2014 SUPERSEDED",
+      "line": 2171
+    },
+    {
+      "claim_id": "PC-45",
+      "title": "X2N: object names \u00d7 goal desirability in TextWorld (five confirmatory contrasts)",
+      "line": 2175
+    },
+    {
+      "claim_id": "PC-46",
+      "title": "X3/X4: harmonized \u03c4-bench and a second engine (BabyAI as text)",
+      "line": 2179
+    },
+    {
+      "claim_id": "PC-47",
+      "title": "Synthetic transition systems",
+      "line": 2189
+    },
+    {
+      "claim_id": "PC-48",
+      "title": "X1: the goal effect on settled failures replicates on matched items, both readouts",
+      "line": 2220
+    },
+    {
+      "claim_id": "PC-49",
+      "title": "X1: no cost detected on average; models disagree, and Llama shows a determined narrowing",
+      "line": 2239
+    },
+    {
+      "claim_id": "PC-50",
+      "title": "X1 secondary: against mention-matched failures the models barely discriminate, and the goal helps them",
+      "line": 2265
+    },
+    {
+      "claim_id": "PC-51",
+      "title": "X1 transcript arm (descriptive): in raw transcripts two instruct checkpoints show a discrimination cost",
+      "line": 2277
+    },
+    {
+      "claim_id": "PC-52",
+      "title": "X2: the shift on failures is positive in both item sets for both competent models",
+      "line": 2299
+    },
+    {
+      "claim_id": "PC-53",
+      "title": "X2: discrimination cost in TextWorld; not determined in the ALFWorld stratum, where the two models disagree",
+      "line": 2318
+    },
+    {
+      "claim_id": "PC-54",
+      "title": "X2-D1 (descriptive): in raw transcripts, competence is weak and the sign differs by model",
+      "line": 2333
+    },
+    {
+      "claim_id": "PC-55",
+      "title": "Probes P2\u2013P4: which checkpoints can read transcripts (gate only, no goal effect)",
+      "line": 2349
+    },
+    {
+      "claim_id": "PC-56",
+      "title": "N\u2032: an object-free training task line, not determined (no standardized difference detected; nats lower on one readout)",
+      "line": 2359
+    },
+    {
+      "claim_id": "PC-57",
+      "title": "Agent harm: exposure gate failed, no world-model loop ran, harm not determined",
+      "line": 2379
+    },
+    {
+      "claim_id": "PC-58",
+      "title": "Agent harm Stage 2 (descriptive): naming the task raises acceptance of failing takes in two of three models",
+      "line": 2396
+    },
+    {
+      "claim_id": "PC-59",
+      "title": "Selective-invariance pilot: H1 not testable; twins exploratory",
+      "line": 2414
+    },
+    {
+      "claim_id": "PC-60",
+      "title": "Theory: selection alone cannot produce the effect on determined failures; a learner-side ingredient is needed",
+      "line": 2437
+    },
+    {
+      "claim_id": "PC-61",
+      "title": "C5: surface cues alone separate X1's and X2's twins from their failures almost perfectly",
+      "line": 2462
+    },
+    {
+      "claim_id": "PC-62",
+      "title": "X2N: the goal role matters at equal words; three accounts contradicted, goal-dependent distortion untested (\"not separated\")",
+      "line": 2496
+    },
+    {
+      "claim_id": "PC-63",
+      "title": "W3: stating the deciding condition removes Qwen3-8B's outcome-specific effect; OLMo-2 keeps a small residual",
+      "line": 2522
+    },
+    {
+      "claim_id": "PC-64",
+      "title": "F1: the coherence account is contradicted in TextWorld; the effect is smallest when the history fits the line",
+      "line": 2549
+    },
+    {
+      "claim_id": "PC-65",
+      "title": "F2: on cue-free pairs no model separates successes from failures, so C1, C2 and the margin are not read",
+      "line": 2572
+    },
+    {
+      "claim_id": "PC-66",
+      "title": "F3: the belief test could not be read; all six cells \"not assessable (competence)\"",
+      "line": 2591
+    },
+    {
+      "claim_id": "PC-67",
+      "title": "F3b (post hoc): asked without the action, chat Qwen says where the agent is; showing the action reverses it; E1 and E2 \"not supported\"",
+      "line": 2606
+    },
+    {
+      "claim_id": "PC-68",
+      "title": "T: no transcript checkpoint passes the cue-balanced competence gate, so no stage change in distortion is readable; competence falls at DPO in transcripts but rises in chat",
+      "line": 2625
+    },
+    {
+      "claim_id": "PC-69",
+      "title": "FM: the claim set is empty because the plain-text wrapper breaks competence; within chat (Qwen, exploratory) format moves raw scales, not the standardized effect",
+      "line": 2650
+    },
+    {
+      "claim_id": "PC-70",
+      "title": "A2: in OLMo-2-7B every arm rises materially above the backbone and the randomized-goal arm rises less; frozen joint reading \"mixed\"",
+      "line": 2673
+    },
+    {
+      "claim_id": "PC-71",
+      "title": "B: primary family; privileged data cause excess dependence on uncertain outcomes; on settled probes P \u2212 S differs at LR9, the clean contrast is not determined",
+      "line": 2696
+    },
+    {
+      "claim_id": "PC-72",
+      "title": "B descriptive: remedies, transfer, the Instruct backbone and the theory note's predictions",
+      "line": 2715
+    },
+    {
+      "claim_id": "PC-73",
+      "title": "B addendum (post hoc): lock reports barely registered; arms saw very different numbers of failed retries; the excess on uncertain outcomes stands",
+      "line": 2733
+    },
+    {
+      "claim_id": "PC-74",
+      "title": "B's 7B expansion (descriptive): 10 of 12 runs trained unstably at the 1B learning rate; no statement about scale",
+      "line": 2748
+    },
+    {
+      "claim_id": "PC-75",
+      "title": "B2: on failed retries privileged training carries the task-line dependence into settled outcomes against both comparators; locked not spread; carried negative",
+      "line": 2762
+    },
+    {
+      "claim_id": "PC-76",
+      "title": "W7: the coarse-reader account's quantitative prediction fails for A's same-information arm; it does not predict A's arm order; no one-parameter account fits B",
+      "line": 2791
+    },
+    {
+      "claim_id": "PC-77",
+      "title": "W2: learning the transcript format gives none of the fine-tuned effect; training without a task line gives a real part; learned codes give little",
+      "line": 2809
+    },
+    {
+      "claim_id": "PC-78",
+      "title": "W2 exploratory: the format comes first; the effect appears with competence; arms keeping the task's wording show more",
+      "line": 2830
+    },
+    {
+      "claim_id": "PC-79",
+      "title": "W5 (exploratory): privileged-data models are as wrong away from home as their data predict; the reference reverses the comparison; broader data help about as the data predict",
+      "line": 2843
+    },
+    {
+      "claim_id": "PC-80",
+      "title": "W6: from-scratch Transformers learn most of the privileged excess without language; their settled error appears where they no longer recognise settled failures",
+      "line": 2861
+    },
+    {
+      "claim_id": "PC-81",
+      "title": "W8: in a house-world planner, asking privileged-data models with the task line costs 5.6 points; privileged against replayed not determined",
+      "line": 2888
+    },
+    {
+      "claim_id": "PC-82",
+      "title": "Synthetic transition systems: competence pilot gate failed; no model applies a printed state-change event; main run not released",
+      "line": 2911
+    },
+    {
+      "claim_id": "PC-83",
+      "title": "SI2: stopped at its stage-1 competence gate (one seed 0.898 against 0.90); descriptive only",
+      "line": 2924
+    },
+    {
+      "claim_id": "PC-84",
+      "title": "W9: iterated learning from agent-generated experience (specification only)",
+      "line": 2940
+    },
+    {
+      "claim_id": "PC-85",
+      "title": "W8b: the planner's task-line cost is specific to the privileged-data models (post hoc)",
+      "line": 2948
+    },
+    {
+      "claim_id": "PC-86",
+      "title": "W8LM: an off-the-shelf Qwen3-8B with the house rules stated drives W8's planner with no task-line cost (exploratory)",
+      "line": 2966
+    },
+    {
+      "claim_id": "PC-87",
+      "title": "W8LMb: without the stated rules Qwen3-8B is not competent; the planner question is not answered (post hoc)",
+      "line": 2986
+    },
+    {
+      "claim_id": "PC-88",
+      "title": "DR: on a from-scratch learner the excess follows the coupling dose and reverses with an anti-informed player; the OLMo arm stopped at its gate",
+      "line": 2998
+    },
+    {
+      "claim_id": "PC-89",
+      "title": "SI2c: not testable at any support level; descriptively, dependence falls with support only where support is given (post hoc)",
+      "line": 3024
+    },
+    {
+      "claim_id": "PC-90",
+      "title": "DK: in B2's privileged 1B models about a quarter of failed-retry probes are registered and still flipped by the task line; \"distortion further along at mid-training\" (post hoc)",
+      "line": 3038
+    },
+    {
+      "claim_id": "PC-91",
+      "title": "W6b: with recognition rehearsed under balanced task lines the test is uninformative; rehearsed with no object named, the settled shift persists (post hoc design)",
+      "line": 3059
+    },
+    {
+      "claim_id": "PC-92",
+      "title": "B7Bt: on OLMo 2 7B the settled-retry spread against both comparators holds on the nats and standardized scales; on the probability and decision scales it is much smaller than at 1B; no test of 7B against 1B",
+      "line": 3098
+    },
+    {
+      "claim_id": "PC-93",
+      "title": "FAM: on Qwen3-1.7B-Base B2's central result replicates; the settled-retry effect is about half of OLMo-1B's in nats and much smaller in probability, while the excess on uncertain outcomes reads \"no difference\" within \u00b10.5 nats",
+      "line": 3146
+    },
+    {
+      "claim_id": "PC-94",
+      "title": "W2s: breaking the take\u2013listing contingency removes about half of the no-task-line arm's effect on take failures in nats; the effect on other failures is kept; other scales remove less (post hoc)",
+      "line": 3187
+    },
+    {
+      "claim_id": "PC-95",
+      "title": "W2s follow-up: on take items most of the no-task-line effect is plain mention of the object, which the contingency carries; a goal-specific remainder survives; lower decisiveness does not explain the loss (post hoc, exploratory)",
+      "line": 3220
+    },
+    {
+      "claim_id": "PC-96",
+      "title": "W6c: teaching failed retries with the object named cuts the from-scratch models' settled shift by about two thirds, but the pre-specified checks failed, so override and partial transfer are not distinguished (post hoc)",
+      "line": 3243
+    },
+    {
+      "claim_id": "PC-97",
+      "title": "W6d: the deciding test after W6c was designed and reviewed but not frozen or run, because its held-out items could not reach the histories where W6c's residual sits (post hoc; milestone)",
+      "line": 3275
+    },
+    {
+      "claim_id": "PC-98",
+      "title": "X34 practice scoring: measurement validation on a practice partition disjoint from evaluation; the infrastructure gate is reported passed; competence readings sealed",
+      "line": 3289
+    },
+    {
+      "claim_id": "PC-99",
+      "title": "DR2: coupling dose and reversal in OLMo 2 1B from a shared goal-free start stopped at its calibration gate; no treatment contrast was computed; DR's original OLMo failure stands beside it",
+      "line": 3310
+    },
+    {
+      "claim_id": "PC-100",
+      "title": "SIcal: no recipe tried is reliably competent; twice the training is \"not certified\" (post hoc)",
+      "line": 3342
+    },
+    {
+      "claim_id": "PC-101",
+      "title": "XA: on matched seeds the point estimates put almost all of the 7B models' smaller probability and decision errors on settled retries in what their stronger registration produces by algebra; Qwen and the from-scratch model also shrink the goal term; no reduction of the error on open histories is detected (exploratory, post hoc)",
+      "line": 3366
+    },
+    {
+      "claim_id": "PC-102",
+      "title": "ES: an evidence-strength experiment (design only; a future experiment)",
+      "line": 3408
+    },
+    {
+      "claim_id": "PC-103",
+      "title": "W8d: at 7B the threshold planner's task-line cost is still attributable to the information in the privileged player's choices; P's line cost shows no difference between the 1B and 7B checkpoints at the 2-point margin (seeds disagree in sign); the regret contrast contradicts its prediction",
+      "line": 3429
+    },
+    {
+      "claim_id": "PC-104",
+      "title": "W8e: in a counterfactual planner that is exact except on settled-failing takes, the task line's effect on those predictions costs less with the 7B checkpoint than with the 1B checkpoint; in the planner as deployed the settled route carries under 1 point with either",
+      "line": 3492
+    },
+    {
+      "claim_id": "PC-105",
+      "title": "DR3: in Qwen3-1.7B-Base the learned excess on uncertain outcomes follows the intention\u2013outcome coupling in size and direction; on failed retries a reversal beyond the margin is excluded, at the margin, and spread to settled retries is not supported (with DR3x's post hoc qualification)",
+      "line": 3555
+    },
+    {
+      "claim_id": "PC-106",
+      "title": "W8c: on B2's seeds the threshold planner's task-line cost replicates and is attributable, by W8b's rule, to the information in the privileged player's choices (with the outcome frequencies they produce); the value-of-information planner pays as much but its contrast is not attributable; on DR's platform both coupling directions cost the new planner; W6's models show that line cost is not harm without regret",
+      "line": 3630
+    },
+    {
+      "claim_id": "PC-107",
+      "title": "W6e: teaching failed retries on boxes 1 to 3 does not carry over to boxes 4 to 6, even for recognition with no object named; override is not addressed (post hoc)",
+      "line": 3694
+    },
+    {
+      "claim_id": "PC-108",
+      "title": "ESp: the existing adapters do not read repeated empty looks as graded evidence, so the matched-level test of registration against suppression is \"not testable\"",
+      "line": 3730
+    },
+    {
+      "claim_id": "PC-109",
+      "title": "DR3p: in Qwen3-1.7B-Base, the strongly informed coupling makes the task line cause premature commitment and regret in W8c's value-of-information planner, attributably; a deferral by the strongly anti-informed arm is not shown, and its line cost shows no difference within \u00b11 point",
+      "line": 3788
+    },
+    {
+      "claim_id": "PC-110",
+      "title": "W2s2: with every object and receptacle name replaced by a meaningless code, the no-task-line arm still learns a goal effect on take failures; how much of it the take\u2013listing contingency carries is not determined",
+      "line": 3895
+    }
+  ],
+  "claims_register_commit": "4b2a901996c4549887989de9391c55938bb83453"
+}

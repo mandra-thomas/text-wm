@@ -1,0 +1,28 @@
+{
+  "registered_notes": 114,
+  "original_numbered_claims": 167,
+  "experiment_rows": 167,
+  "claim_rows": 213,
+  "experiment_statuses": {
+    "supported but requires narrower interpretation": 95,
+    "previously underestimated or overlooked": 2,
+    "not assessable": 29,
+    "unresolved": 24,
+    "strengthened by additional evidence": 2,
+    "supported and unchanged": 14,
+    "undermined by the new analysis": 1
+  },
+  "claim_statuses": {
+    "strengthened by additional evidence": 14,
+    "supported but requires narrower interpretation": 106,
+    "supported and unchanged": 25,
+    "undermined by the new analysis": 3,
+    "not assessable": 31,
+    "unresolved": 25,
+    "previously underestimated or overlooked": 9
+  },
+  "refs_at_snapshot": 438,
+  "unique_commits_at_snapshot": 242,
+  "protocol_related_paths": 148,
+  "coverage": "All indexed notes and numbered claims represented; extras include related completed studies, stopped studies and pending designs. Counts are records, not independent replications."
+}
