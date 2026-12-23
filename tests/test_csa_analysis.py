@@ -299,20 +299,32 @@ def ref():
         for name in ("csa_gen", "csa_analysis", "csa_sim"): sys.modules.pop(name, None)
 
 
-def _eq(a, b, path="", tol=0.0):
+RTOL = 1e-9   # floats: relative tolerance (linear-algebra results can differ in the last bits across machines and
+              # thread counts: review round 1, finding 2); strings, booleans, readings and integers stay exact
+
+
+def _eq(a, b, path="", tol=0.0, rtol=RTOL):
     if isinstance(a, dict):
         assert isinstance(b, dict) and set(a) == set(b), (path, set(a) ^ set(b))
-        for k in a: _eq(a[k], b[k], f"{path}.{k}", tol)
+        for k in a: _eq(a[k], b[k], f"{path}.{k}", tol, rtol)
     elif isinstance(a, (list, tuple)):
         assert len(a) == len(b), path
-        for i, (x, y) in enumerate(zip(a, b)): _eq(x, y, f"{path}[{i}]", tol)
+        for i, (x, y) in enumerate(zip(a, b)): _eq(x, y, f"{path}[{i}]", tol, rtol)
     elif isinstance(a, np.ndarray) or isinstance(b, np.ndarray):
         a, b = np.asarray(a, float), np.asarray(b, float)
-        assert a.shape == b.shape and np.allclose(a, b, rtol=0, atol=tol, equal_nan=True), path
-    elif isinstance(a, (float, np.floating)) and isinstance(b, (float, int, np.number)):
-        assert (math.isnan(a) and math.isnan(b)) or abs(a - b) <= tol, (path, a, b)
+        assert a.shape == b.shape and np.allclose(a, b, rtol=rtol, atol=tol, equal_nan=True), path
+    elif isinstance(a, (float, np.floating)) and isinstance(b, (float, int, np.number)) \
+            and not isinstance(b, (bool, np.bool_)):
+        assert (math.isnan(a) and math.isnan(b)) or abs(a - b) <= max(tol, rtol * max(abs(a), abs(b))), (path, a, b)
     else:
         assert a == b, (path, a, b)
+
+
+def test_eq_tolerance_is_relative_and_exact_elsewhere():
+    _eq({"T2": 129644.42165512679}, {"T2": 129644.42165512677})        # the round-1 failure: about 1e-16 relative
+    for a, b in ((1.0, 1.0 + 1e-6), (1e-12, 2e-12), ("counts", "reversed"), (True, False), (3, 4)):
+        with pytest.raises(AssertionError):
+            _eq(a, b)
 
 
 def test_ref_layout_weights_exact_and_draft(ref):

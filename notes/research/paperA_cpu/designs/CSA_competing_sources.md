@@ -469,6 +469,22 @@ inference. Confirmatory prompts are scored whatever the gates say; the analysis 
 requires GT and G3 to be explicitly passed. The descriptive goal-free combination reference of NN is computed in the
 analysis, not in the gates file.
 
+**Pre-freeze decisions and code-review fixes (23 Dec, before any score).** (1) Dropped secondaries: the yes/no subset
+(4,608 prompts), the explicit-probability subset (576 generations) and the no-think-block rendering are dropped by
+decision of 22 Dec, before any score; they are not run and the analysis lists them under `not_computed`. (2) The NL
+readout reported by `NL_cell_means` is the version without the end-of-turn token (the log-probability that the reply
+begins with the reply text, as in EXP1); the version with it is stored in every record (`lp_succ_eot`, `lp_fail_eot`)
+and is not part of the reported analysis. (3) Code log-probabilities are rounded to 6 decimals and NL
+log-probabilities are not (shared scorer convention; an error of a few millionths of a nat, far below every margin).
+(4) The frozen analysis runs only through `python -m wf.research.csa.run_analysis`, which binds each model's gates
+file, dev scores and confirmatory scores to one run (SHA-256s, run id, device, model, addendum SHA-256) and refuses on
+any mismatch, on an incomplete model and on a second run into the same output folder. (5) Jobs: the stop signal comes
+five minutes before the time limit; a clean stop exits 0 with a marker file and a Slurm comment, and the same submit
+command resumes it; the two nodes with ECC errors are always excluded. (6) Resume after a post-freeze fix: saved work
+may be resumed at a deviation tag only when no file that can change a score differs (everything under `wf/` except the
+analysis modules and documentation); otherwise the deviation run starts a new run folder and does not reuse the old
+dev or gates files.
+
 CSA's prompts are short (about 250 to 300 tokens).
 
 **Runbook (n5).** Dev and confirmatory run in one job per model: score dev, compute the gates, write the gates file

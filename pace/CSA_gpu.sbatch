@@ -5,7 +5,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=6
 #SBATCH --gres=gpu:1
-#SBATCH --signal=B:USR1@120
+#SBATCH --signal=B:USR1@300
 #SBATCH --output=logs/CSA_gpu_%j.out
 #SBATCH --error=logs/CSA_gpu_%j.err
 #
@@ -22,8 +22,12 @@
 # main:  GT again, the 64 dev families, gates.json (atomic) before any confirmatory prompt, then the 256
 #        confirmatory families -> scores/<model>/conf/DONE.json. Confirmatory prompts are scored whatever the gates
 #        say; the analysis reads the gates.
-# SIGUSR1 (two minutes before the limit) and SIGTERM are passed to the scorer, which stops between families with
-# exit 3; the files are then consistent and `pace/CSA_submit.sh main <model>` resumes from the saved families.
+# SIGUSR1 (five minutes before the limit: one Gemma family can take most of two) and SIGTERM are passed to the scorer,
+# which stops between families with exit 3; the files are then consistent and `pace/CSA_submit.sh <stage> <model>`
+# resumes from the saved families. A clean stop (EXP1b/ADR convention: the job exits 0, so Slurm shows COMPLETED)
+# leaves the marker ${CSA_ROOT}/logs/chain/<job id>.clean_stop and sets the job's Slurm comment to "CSA clean stop
+# (resumable)"; a finished stage has scores/<model>/conf/DONE.json (main) or smoke/smoke.json (smoke). Watchers read
+# those files, never the job state alone.
 set -euo pipefail
 ROOT="${CSA_ROOT:?}"; CODE="${CSA_CODE:?}"; MODEL="${CSA_MODEL:?}"; STAGE="${CSA_STAGE:?}"
 EXPECT="${CSA_EXPECT_GPU:?}"; SERVE="${CSA_SERVE_ENV:?}"; SHARED_CACHE="${CSA_HF_CACHE:?}"
@@ -52,7 +56,7 @@ unset WF_CSA_TEST
 activate_serve
 python -c 'import torch, transformers; v=(torch.__version__, transformers.__version__); print("stack", v); assert v == ("2.14.1+cu126", "5.23.0"), v'
 python -m wf.research.csa.params check "${PARAMS}" >/dev/null
-mkdir -p "${ROOT}/scores" "${ROOT}/weights" "${ROOT}/logs"
+mkdir -p "${ROOT}/scores" "${ROOT}/weights" "${ROOT}/logs/chain"
 
 # memory check, before any weight is loaded: host memory of the job >= roster mem_gb, GPU memory >= roster
 # gpu_min_gb (decimal GB, as the cards are sold: an H100 80GB reports 81559 MiB, which is 85.5 GB but below 80 GiB)
@@ -104,6 +108,10 @@ run_bg python -m wf.research.csa.score --model "${MODEL}" --root "${ROOT}/scores
   --expect-gpu "${EXPECT}" --stage "${STAGE}" || rc=$?
 if (( rc == 3 )); then
   echo "=== CLEAN STOP in ${STAGE} $(date): files consistent; pace/CSA_submit.sh ${STAGE} ${MODEL} resumes ==="
+  echo "$(date '+%F %T') stage=${STAGE} model=${MODEL}" > "${ROOT}/logs/chain/${SLURM_JOB_ID:-local}.clean_stop"
+  if [[ -n "${SLURM_JOB_ID:-}" ]]; then
+    scontrol update JobId="${SLURM_JOB_ID}" Comment="CSA clean stop (resumable)" 2>/dev/null || true
+  fi
   exit 0
 fi
 (( rc == 0 )) || exit "${rc}"

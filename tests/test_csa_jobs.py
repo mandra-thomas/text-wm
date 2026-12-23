@@ -32,10 +32,18 @@ def test_job_scripts_static():
         assert subprocess.run(["bash", "-n", str(f)]).returncode == 0
     # one sbatch call, and it carries the exclude list; both ECC-error nodes are in the default list
     assert sub.count("sbatch --parsable") == 1 and '"--exclude=${EXCL}"' in sub
-    m = re.search(r'^EXCL="\$\{EXCLUDE_NODES:-([^}]*)\}"$', sub, re.M)
+    m = re.search(r'^ECC_NODES="([^"]*)"', sub, re.M)
     assert m and set(m.group(1).split(",")) == NODES
+    assert re.search(r'^EXCL="\$\{ECC_NODES\}\$\{EXCLUDE_NODES:\+,\$\{EXCLUDE_NODES\}\}"$', sub, re.M)
     assert 'ExcNodeList="${EXCL}"' in sub and sub.count("EXCL=") == 1
     assert SC.EXIT_STOPPED == 3 and "(( rc == 3 ))" in job
+    # stop signal five minutes before the limit; a clean stop exits 0 (EXP1b/ADR convention) with a marker file and
+    # a Slurm comment, so it is distinguishable from a finished stage
+    assert "#SBATCH --signal=B:USR1@300" in job and "@120" not in job
+    stop = job[job.index("(( rc == 3 ))"):]
+    stop = stop[:stop.index("\nfi\n")]
+    assert 'logs/chain/${SLURM_JOB_ID:-local}.clean_stop' in stop and 'Comment="CSA clean stop (resumable)"' in stop
+    assert stop.rstrip().endswith("exit 0")
     for mode in ("smoke", "project", "main", "exclude-pending"):
         assert re.search(rf"^  {mode}\)", sub, re.M), mode
     assert "--dependency" not in sub                      # per-model submission, no chain
@@ -118,11 +126,14 @@ def test_smoke_every_sbatch_excludes_both_nodes_and_pins_cards(tmp_path):
         assert "-p coc-gpu,ice-gpu --gres=gpu:1 --constraint=gpu-l40s" in by[m] and "-t 1:00:00" in by[m]
     for m, j in by.items():
         assert f"--mem={ROSTER[m].mem_gb}G" in j and "stage=smoke" in j
-    # EXCLUDE_NODES overrides the default list
-    (tmp_path / "log.sbatch").unlink()
-    (root / "jobs.txt").unlink()
-    r = _run(code, {**env, "EXCLUDE_NODES": "n1,n2"}, "smoke", "qwen3-8b")
-    assert r.returncode == 0 and "--exclude=n1,n2" in _read(tmp_path / "log.sbatch")
+    # EXCLUDE_NODES adds to the two ECC-error nodes and never replaces them
+    for extra, want in (("n1,n2", NODES | {"n1", "n2"}), ("atl1-1-03-004-21-0", NODES)):
+        (tmp_path / "log.sbatch").unlink()
+        (root / "jobs.txt").unlink()
+        r = _run(code, {**env, "EXCLUDE_NODES": extra}, "smoke", "qwen3-8b")
+        assert r.returncode == 0, r.stdout + r.stderr
+        m = re.search(r"--exclude=(\S+)", _read(tmp_path / "log.sbatch"))
+        assert set(m.group(1).split(",")) == want
 
 
 def test_marked_models_skipped_or_refused(tmp_path):
@@ -168,6 +179,18 @@ def test_main_per_model_limits_and_smoke_required(tmp_path):
         assert EXCL_FLAG in j and "stage=main" in j and "--dependency" not in j
     r = _run(code, env, "main", "gemma4-31b-it")
     assert r.returncode != 0 and "smoke failed: refused" in r.stdout + r.stderr
+    # after a clean stop (marker, saved dev families, no DONE.json, job no longer queued) main resubmits the model
+    (root / "logs" / "chain").mkdir(parents=True, exist_ok=True)
+    (root / "logs" / "chain" / "1001.clean_stop").write_text("x")
+    (root / "scores" / "qwen3-8b" / "dev" / "fam").mkdir(parents=True)
+    n = len(_read(tmp_path / "log.sbatch").splitlines())
+    r = _run(code, env, "main", "qwen3-8b")
+    assert r.returncode == 0 and "main submitted" in r.stdout, r.stdout + r.stderr
+    assert len(_read(tmp_path / "log.sbatch").splitlines()) == n + 1
+    # ... but not while its job is still queued
+    jid = _read(root / "jobs.txt").splitlines()[-1].split()[4]
+    r = _run(code, {**env, "SIM_SQUEUE_OUT": jid}, "main", "qwen3-8b")
+    assert r.returncode != 0 and "still queued or running: refused" in r.stdout + r.stderr
     # a finished model is skipped
     d = root / "scores" / "qwen3-8b" / "conf"
     d.mkdir(parents=True)

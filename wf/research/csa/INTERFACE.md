@@ -129,9 +129,9 @@ Confirmatory prompts are scored whatever the gates say.
 
 ## Exit codes and jobs
 
-Scorer: 0 stage done; 3 clean stop between families (SIGUSR1 two minutes before the limit, or SIGTERM), resumable;
+Scorer: 0 stage done; 3 clean stop between families (SIGUSR1 five minutes before the limit, or SIGTERM), resumable;
 any other non-zero is an error. `pace/CSA_submit.sh smoke|main [model...]` submits one job per model with no
-dependency between models, on `--exclude=${EXCLUDE_NODES:-atl1-1-03-004-21-0,atl1-1-03-004-23-0}`; it skips (or, for a
+dependency between models, on `--exclude=atl1-1-03-004-21-0,atl1-1-03-004-23-0` always (`EXCLUDE_NODES` adds nodes, never replaces these two); it skips (or, for a
 named model, refuses) a model that is not run (hardware), has a status marker or has a CSA job still queued. Main
 limit 1.5 x (smoke projection + 0.35 h), rounded up to 15 min, at least 60 min. Tags: smoke at a
 `research-CSA-competing-sources-(smoke|params|deviation)-*` tag; main at a `(params|deviation)` tag with a
@@ -152,3 +152,40 @@ section 9, decisions of 22 Dec):
   mean of `l` over the two orders, the two per-order means, and the numbers of families and records
   (`analysis.nl_cell_means`). GNnl on the confirmatory families numbered below 32 among the expected ones, STnl on the
   dev families; every family must carry every cell at both orders exactly once. No contrast and no inference.
+
+# Review round 1 fixes (23 Dec, before any score)
+
+## The analysis runner (`wf.research.csa.run_analysis`)
+
+`python -m wf.research.csa.run_analysis --root RUN/scores --params CSA_parameters.md --out RUN/CSA_analysis
+[--models ...]` is the only entry point of the frozen analysis. Models: all CSA models unless named. A model with a
+status marker or "not run (hardware)" is reported as its status string; any other status but "complete" refuses the
+whole analysis. For a complete model, before any analysis: `dev/DONE.json` and `conf/DONE.json` verify
+(`score.check_done`); `gates.json` names the dev scores and G3 SHA-256s of `dev/DONE.json`; `conf/DONE.json` names the
+SHA-256 of `gates.json`; `run_meta.json`, `gates.json`, both DONE files and every dev, G3 and confirmatory record carry
+one model, one run id and one device; the gates and DONE files carry the SHA-256 of the addendum given. Output:
+`metrics.json` (results per model, provenance per model, addendum SHA-256, analysis commit, module SHA-256s, BLAS
+thread settings, pinned to 1), `report.md`, `SHA256SUMS` (last). Refused: an existing `metrics.json` in the output
+folder, a dirty checkout, any mismatch (exit 2, nothing written). numpy types are converted to plain JSON types
+(`run_analysis.to_jsonable`); NaN stays NaN.
+
+## Decisions recorded for the analysis
+
+- `NL_cell_means` reports the NL readout without the end-of-turn token (EXP1 convention); `lp_succ_eot` and
+  `lp_fail_eot` are stored, not reported.
+- The yes/no subset, the explicit-probability subset and the no-think-block rendering are dropped by decision of
+  22 Dec (before any score); `analysis.NOT_COMPUTED` lists them.
+
+## Jobs: clean stop and resume
+
+- `#SBATCH --signal=B:USR1@300`: five minutes before the limit.
+- A clean stop exits 0 (EXP1b/ADR convention), writes `RUN/logs/chain/<job id>.clean_stop` and sets the job's Slurm
+  comment to "CSA clean stop (resumable)" (`sacct -j <id> -o JobID,State,Comment`). A finished stage is shown only by
+  `scores/<model>/conf/DONE.json` (main) or `smoke/smoke.json` (smoke); watchers read those files.
+- `pace/CSA_submit.sh main <model>` (or `smoke <model>`) resubmits a stopped model once no CSA job of it is queued;
+  the scorer resumes from the saved families.
+- Resume at another commit (`score.commit_change_ok`): allowed only when HEAD is at a
+  `research-CSA-competing-sources-deviation-*` tag, the checkout is clean, the saved commit is an ancestor of HEAD
+  and nothing under `wf/` differs except `analysis.py`, `run_analysis.py` and `*.md` (`score.SCORE_PATHS`); every
+  accepted change is appended to `run_meta.json`'s `commit_history`. Otherwise the deviation run uses a new run
+  folder and does not reuse the old dev or gates files.

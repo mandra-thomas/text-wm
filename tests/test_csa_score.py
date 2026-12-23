@@ -195,3 +195,60 @@ def test_gate_equals_reference_gates_on_fixtures():
     rows, g3, _ = _gate_fixtures()[0][1:4]
     assert not GT.compute(rows, g3, {})["readout_ok"]
     assert A.gates(rows, pair_of=G.pair_of(), gt_ok=None, g3_ok=None)["readout_ok"]
+
+
+def test_resume_across_deviation_tag_only_when_scoring_code_unchanged(tmp_path, monkeypatch):
+    """Review round 1, finding 6: a deviation tag does not block a resume; a change to scoring code does."""
+    import shutil
+    import subprocess
+    if shutil.which("git") is None:
+        pytest.skip("git needed")
+    repo = tmp_path / "repo"
+    (repo / "wf/research/csa").mkdir(parents=True)
+    (repo / "pace").mkdir()
+
+    def git(*a):
+        return subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True,
+                              capture_output=True, text=True).stdout.strip()
+
+    def commit(msg, files, tag=None):
+        for n, t in files.items():
+            (repo / n).write_text(t)
+        git("add", "-A"); git("commit", "-qm", msg)
+        if tag:
+            git("tag", f"research-CSA-competing-sources-{tag}")
+        return {"commit": git("rev-parse", "HEAD"), "clean": True, "tag": tag or ""}
+
+    git("init", "-q")
+    c0 = commit("base", {"wf/research/csa/score.py": "a\n", "wf/research/csa/analysis.py": "a\n",
+                         "pace/CSA_gpu.sbatch": "a\n"}, "params-x")
+    monkeypatch.chdir(repo)
+    d = tmp_path / "run"
+    meta = {"study": "CSA", "model": "qwen3-8b", "run_id": "r1", "commit": c0}
+    SC.check_meta(d, meta)
+    # a job-script and analysis fix at a deviation tag: the resume is accepted and the history kept
+    c1 = commit("fix job", {"pace/CSA_gpu.sbatch": "b\n", "wf/research/csa/analysis.py": "b\n",
+                            "wf/research/csa/INTERFACE.md": "doc\n"}, "deviation-1")
+    assert SC.commit_change_ok(c0, c1) == (True, "deviation tag, scoring code unchanged")
+    assert SC.commit_change_ok(c0, {**c1, "clean": False}) == (False, "dirty checkout")
+    SC.check_meta(d, {**meta, "commit": c1})
+    rm = json.loads((d / "run_meta.json").read_text())
+    assert rm["commit"] == c1 and rm["commit_history"] == [c0, c1]
+    # the same change without a deviation tag: refused
+    c2 = commit("untagged", {"pace/CSA_gpu.sbatch": "c\n"})
+    ok, why = SC.commit_change_ok(c1, c2)
+    assert not ok and "deviation tag" in why
+    with pytest.raises(SystemExit, match="resume is refused"):
+        SC.check_meta(d, {**meta, "commit": c2})
+    # a scoring-code change at a deviation tag: refused (a new run folder is needed)
+    c3 = commit("fix scorer", {"wf/research/csa/score.py": "b\n"}, "deviation-2")
+    ok, why = SC.commit_change_ok(c1, c3)
+    assert not ok and "scoring code differs" in why and "wf/research/csa/score.py" in why
+    # a commit that does not descend from the saved one: refused
+    git("checkout", "-q", c0["commit"]); git("checkout", "-q", "-b", "side")
+    c4 = commit("side", {"pace/x": "y\n"}, "deviation-3")
+    ok, why = SC.commit_change_ok(c1, c4)
+    assert not ok and "ancestor" in why
+    # other meta keys still refuse
+    with pytest.raises(SystemExit, match="run_id changed"):
+        SC.check_meta(d, {**meta, "commit": c1, "run_id": "r2"})

@@ -43,7 +43,9 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import signal
+import subprocess
 import time
 import uuid
 from pathlib import Path
@@ -339,15 +341,62 @@ def stage_main(backend: Any, model: str, out: Path, params: PR.Params, stamp: di
                                     "gates_sha256": file_sha(gp), **stamp})
 
 
+# Resume across a commit change (review round 1, finding 6; main-session decision 23 Dec: a deviation tag must not
+# block a resume). The saved work may be resumed at another commit only when the new HEAD is at a CSA deviation tag,
+# the checkout is clean, the saved commit is an ancestor of HEAD, and nothing that can change a score differs between
+# the two commits: every file under wf/ except the analysis modules and documentation (SCORE_PATHS). A deviation that
+# changes scoring code therefore starts a new run folder (old dev and gates files are not reused). Every accepted change
+# is kept in run_meta.json's commit_history.
+DEVIATION_TAG = re.compile(r"^research-CSA-competing-sources-deviation-")
+SCORE_PATHS = ("wf", ":(exclude)wf/research/csa/analysis.py", ":(exclude)wf/research/csa/run_analysis.py",
+               ":(exclude)*.md")
+
+
+def _git(*a: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *a], capture_output=True, text=True)
+
+
+def commit_change_ok(old: Any, new: Any) -> tuple[bool, str]:
+    """(allowed, reason) for resuming saved work made at commit record `old` (LSS.git_state) at `new`."""
+    if not isinstance(old, dict) or not isinstance(new, dict) or not old.get("commit") or not new.get("commit"):
+        return False, "commit record missing"
+    tags = _git("tag", "--points-at", "HEAD").stdout.split()
+    if not any(DEVIATION_TAG.match(t) for t in tags):
+        return False, "HEAD is not at a CSA deviation tag"
+    if _git("rev-parse", "HEAD").stdout.strip() != new["commit"]:
+        return False, "the commit record is not HEAD"
+    if not new.get("clean"):
+        return False, "dirty checkout"
+    if _git("merge-base", "--is-ancestor", old["commit"], new["commit"]).returncode != 0:
+        return False, "the saved commit is not an ancestor of HEAD"
+    d = _git("diff", "--name-only", old["commit"], new["commit"], "--", *SCORE_PATHS)
+    if d.returncode != 0:
+        return False, f"git diff failed: {d.stderr.strip()}"
+    if d.stdout.strip():
+        return False, f"scoring code differs: {d.stdout.split()}"
+    return True, "deviation tag, scoring code unchanged"
+
+
 def check_meta(d: Path, meta: dict) -> None:
     d.mkdir(parents=True, exist_ok=True)
     mp = d / "run_meta.json"
+    hist = None
     if mp.exists():
         old = json.loads(mp.read_text())
+        hist = old.get("commit_history", [old.get("commit")])
         for k in META_KEYS + ("run_id",):
-            if old.get(k) != meta.get(k):
-                raise SystemExit(f"{d.name}: {k} changed since the saved work ({old.get(k)!r} -> {meta.get(k)!r})")
-    write_atomic(mp, {**meta, "resumed_at": time.time()} if mp.exists() else meta)
+            if old.get(k) == meta.get(k):
+                continue
+            if k == "commit":
+                ok, why = commit_change_ok(old.get(k), meta.get(k))
+                if ok:
+                    print(f"{d.name}: resuming at commit {meta[k]['commit'][:12]} ({why})", flush=True)
+                    hist = hist + [meta.get(k)]
+                    continue
+                raise SystemExit(f"{d.name}: commit changed since the saved work and the resume is refused: {why} "
+                                 f"(a deviation that changes scoring code starts a new run folder)")
+            raise SystemExit(f"{d.name}: {k} changed since the saved work ({old.get(k)!r} -> {meta.get(k)!r})")
+    write_atomic(mp, {**meta, "commit_history": hist, "resumed_at": time.time()} if mp.exists() else meta)
 
 
 def run(backend: Any, model: str, out: Path, params: PR.Params, stage: str, meta: dict) -> int:

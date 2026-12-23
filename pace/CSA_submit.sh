@@ -2,11 +2,14 @@
 # CSA job launch from a cluster login node, in the tagged checkout. One GPU job per model and stage, one GPU type per
 # model by explicit constraint: L40S for qwen3-8b and qwen3.5-9b, H100 80 GB for gemma4-31b-it (the scorer refuses
 # any other card). Each model is submitted on its own: no job waits for another model's job. Every sbatch call carries
-# --exclude=${EXCLUDE_NODES:-atl1-1-03-004-21-0,atl1-1-03-004-23-0} (both nodes with uncorrectable ECC errors) as an
-# argument (SBATCH_EXCLUDE does not reach sbatch); exclude-pending applies the same list to queued jobs.
+# --exclude=atl1-1-03-004-21-0,atl1-1-03-004-23-0 (both nodes with uncorrectable ECC errors; always, EXCLUDE_NODES only
+# adds nodes to them) as an argument (SBATCH_EXCLUDE does not reach sbatch); exclude-pending applies the same list to
+# queued jobs. (atl1-1-02-003-31-0, the third node with ECC errors in the project's records, is in ice-bw-gpu and
+# ice-bw-cpu only, not in ice-gpu or coc-gpu: checked with sinfo on 23 Dec.)
 #   pace/CSA_submit.sh smoke [model...]   # smoke jobs (GT, 2 dev families with G3, timing); default QUEUE_ORDER
 #   pace/CSA_submit.sh project            # raw projected scoring GPU-hours per model from the smoke records (no job)
 #   pace/CSA_submit.sh main [model...]    # main jobs (dev, gates.json, confirmatory); also resumes after a clean stop
+#                                         # (smoke likewise resumes a smoke that stopped before smoke.json)
 #   pace/CSA_submit.sh exclude-pending    # scontrol update ExcNodeList on every pending CSA job of jobs.txt
 # A model is skipped (no model named) or refused (named) when it is "not run (hardware)" under CARD_80GB = none, when
 # it has a status marker in scores/status/ ("not run (access)" or "not assessable (refused: ...)"), or when a CSA job
@@ -16,13 +19,14 @@
 # a job that reaches it stops cleanly between families and `main <model>` resumes it.
 # Required environment (no cluster path is written in this file):
 #   CSA_ROOT, CSA_CODE, CSA_SERVE_ENV, CSA_HF_CACHE   as in pace/CSA_gpu.sbatch
-# Optional: EXCLUDE_NODES, CSA_ACCOUNT, CSA_QOS, CSA_NICE (default 0), CSA_PART_L40S (default "coc-gpu,ice-gpu"),
+# Optional: EXCLUDE_NODES (extra nodes, added to the two above), CSA_ACCOUNT, CSA_QOS, CSA_NICE (default 0), CSA_PART_L40S (default "coc-gpu,ice-gpu"),
 #   CSA_PART_H100 (default "ice-gpu").
 set -euo pipefail
 ROOT="${CSA_ROOT:?}"; CODE="${CSA_CODE:?}"; SERVE="${CSA_SERVE_ENV:?}"; : "${CSA_HF_CACHE:?}"
 PY="${SERVE}/bin/python"
 PARAMS="${CODE}/notes/research/paperA_cpu/designs/CSA_parameters.md"
-EXCL="${EXCLUDE_NODES:-atl1-1-03-004-21-0,atl1-1-03-004-23-0}"
+ECC_NODES="atl1-1-03-004-21-0,atl1-1-03-004-23-0"   # always excluded; EXCLUDE_NODES adds to them, never replaces
+EXCL="${ECC_NODES}${EXCLUDE_NODES:+,${EXCLUDE_NODES}}"
 MODE="${1:?mode: smoke | project | main | exclude-pending}"
 shift
 NAMED=("$@")
