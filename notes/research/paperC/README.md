@@ -13,6 +13,7 @@ This directory contains the literature audit, mathematical definitions, infrastr
 | [Experimental design](experimental_design.md) | Hypotheses, controls, falsification criteria and independence from existing studies |
 | [Prototype specification](prototype_spec.md) | Reviewed finite-world design; version 2 amendments govern |
 | [Implementation instructions](../../../wf/research/paperc/README.md) | Generation, evaluation and subprocess collection contract |
+| [CPU results](paperC_cpu_results.md) | Exact references, eight programmed baselines, full outputs and limitations |
 | [Compute scenarios](compute.md) | Request counts and explicitly unmeasured inference estimates |
 
 The implemented grid has hidden and revealed states, positive/null/reversed observation channels, physical cues and independent tags. It does **not** match the nonzero effect magnitudes across roles. Its disjoint development/test priors and renderings share a graph family, and all released items are exploratory development material. A subsequent scientific comparison needs fresh common-support cases and new structures; larger model counts cannot repair this limitation.
