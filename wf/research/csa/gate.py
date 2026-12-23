@@ -23,7 +23,7 @@ Rules (the design-time reference `gates()`, unchanged; no threshold is new here)
 - readout_ok = G0 and G1 and G2 and GT and G3.
 
 The descriptive goal-free combination reference (`NN_reference` of the reference code) is not computed here; it is
-not an entry condition and the analysis can compute it from the dev scores.
+not an entry condition; `analysis.nn_reference` computes it from the dev NN scores.
 """
 from __future__ import annotations
 

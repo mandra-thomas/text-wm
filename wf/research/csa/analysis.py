@@ -1,6 +1,9 @@
 """CSA frozen analysis (part 3), ported unchanged in substance from the design-time reference of design v4
 (csa_analysis.py, CPU only). Changes in the port: imports come from the package (gen.pair_of, gen.make_families);
-the wrapper at the end (analyze_model, report_models, REFERENCES) adds input checks and per-model reporting only.
+the wrapper at the end (analyze_model, report_models, REFERENCES) adds input checks and per-model reporting, and
+two descriptive outputs of the design note's pre-freeze decisions (section 9): the goal-free combination reference
+of NN from the dev families (nn_reference, the same lines as the reference gates()' NN_reference) and the
+NL-continuation per-cell means (nl_cell_means; no inference).
 
 Reference docstring follows. Input: generator records with a per-prompt readout
 l = log P(success code) - log P(failure code) (field 'l') and the scored mass (field 'mass'). The unit is the
@@ -544,9 +547,18 @@ REFERENCES = {
 NOT_COMPUTED = {
     "yes/no subset": "dropped before freeze (no prompt wording fixed in the design-time code)",
     "explicit-probability subset": "dropped before freeze (no prompt wording fixed in the design-time code)",
-    "NL-continuation arm (GNnl, STnl)": "not in the design-time reference analysis",
-    "no-think-block rendering": "a scorer option; not in the design-time reference analysis",
+    "no-think-block rendering": "dropped before freeze (design note section 9: not run)",
 }
+
+# Descriptive outputs added by the wrapper (design note section 9, pre-freeze decisions of 22 Dec).
+REFERENCES.update({
+    "NN_reference": "dev families, NN (neutral objective line plus two notices): goal-free interactions against the "
+                    "random level and each notice's informative increment with the other notice random; descriptive, "
+                    "not an entry condition",
+    "NL_cell_means": "absolute per-cell means of the NL readout (log P(success reply) - log P(failure reply)), GNnl on "
+                     "the first 32 confirmatory families and STnl on the dev families; no contrast, no inference",
+})
+NN_REFERENCE_KEYS = ("Iagree_NN", "Iconf_NN", "C6_NN", "C7_NN", "Rplus_nn1", "Rplus_nn2")
 
 
 class AnalysisInputError(ValueError):
@@ -604,28 +616,106 @@ def status_of(gate):
     return "assessable"
 
 
-def analyze_model(rows, gate, expected_fids=None, sensitivities=True):
-    """The frozen analysis for one model: readings() on its confirmatory records, after the input checks. The
-    continuous estimates (primaries, replication, directional, secondaries, owner regression, probability error) are
-    reported whatever the gates say; the readings carry "not assessable" where a gate failed."""
-    check_gate(gate)
-    conf, model, n_pairs = check_conf_rows(rows, expected_fids)
-    out = readings(conf, gate, sensitivities=sensitivities)
-    out.update(model=model, status=status_of(gate), n_families=2 * n_pairs, n_pairs=n_pairs,
-               gate={k: gate[k] for k in GATE_KEYS}, references=REFERENCES, not_computed=NOT_COMPUTED)
+def _cell_order_key(r):
+    """layout_key plus the settled state (STnl cells differ only in it)."""
+    return G.layout_key(r) + ((r["settled"],) if r.get("settled") is not None else ())
+
+
+def _check_cells(rows, arm, expected_fids, mappings, what):
+    """Every expected family carries each cell-order key of `arm` (generator cells x both orders) with each of
+    `mappings` exactly once, and a finite readout."""
+    want = {(_cell_order_key(dict(arm=arm, order=o, **c)), mp) for c in G.cells(arm) for o in (0, 1) for mp in mappings}
+    seen = defaultdict(lambda: defaultdict(int))
+    for r in rows:
+        if not math.isfinite(r["l"]):
+            raise AnalysisInputError(f"non-finite readout in {what} {r['fid']} {r.get('cell')}")
+        seen[r["fid"]][(_cell_order_key(r), r["mapping"])] += 1
+    if set(seen) != set(expected_fids):
+        raise AnalysisInputError(f"{what}: {len(set(expected_fids) - set(seen))} families missing, "
+                                 f"{len(set(seen) - set(expected_fids))} unexpected")
+    for f, d in seen.items():
+        if set(d) != want or any(c != 1 for c in d.values()):
+            raise AnalysisInputError(f"{what} family {f}: cells incomplete or duplicated")
+
+
+def check_dev_rows(dev_rows, model, expected_dev_fids=None, pair_of=None):
+    """Dev score records of the same model: NN complete (72 cell-order keys x 2 mappings per family, every mirror
+    pair whole) and STnl complete (8 records per family). Returns (NN rows, STnl rows)."""
+    pair_of = pair_of or default_pairs()
+    models = {r.get("model") for r in dev_rows}
+    if models != {model}:
+        raise AnalysisInputError(f"dev records of {sorted(map(str, models))}, confirmatory of {model!r}: never pooled")
+    if any(r.get("partition") != "dev" for r in dev_rows if r["arm"] in ("NN", "STnl")):
+        raise AnalysisInputError("a non-dev record among the dev NN or STnl records")
+    if expected_dev_fids is None:
+        expected_dev_fids = [f.fid for f in G.families("dev")]
+    nn = [r for r in dev_rows if r["arm"] == "NN"]
+    stnl = [r for r in dev_rows if r["arm"] == "STnl"]
+    _check_cells(nn, "NN", expected_dev_fids, (0, 1), "dev NN")
+    _check_cells(stnl, "STnl", expected_dev_fids, (0,), "dev STnl")
+    pairs = defaultdict(set)
+    for f in expected_dev_fids: pairs[pair_of[f]].add(f)
+    if any(len(v) != 2 for v in pairs.values()):
+        raise AnalysisInputError("a dev mirror pair lacks one of its two families")
+    return nn, stnl
+
+
+def nn_reference(dev_nn_rows, pair_of=None):
+    """The goal-free combination reference of NN on the dev families: the reference gates()' NN_reference lines,
+    unchanged (cell means over mappings, family estimands, mirror-pair means, summarize). Descriptive."""
+    pair_of = pair_of or default_pairs()
+    cv = cell_vectors([r for r in dev_nn_rows if r["arm"] == "NN"])
+    est = {f: family_estimands(v) for f, v in cv.items()}
+    return {k: summarize(pair_means({f: e[k] for f, e in est.items()}, pair_of)) for k in NN_REFERENCE_KEYS}
+
+
+def nl_cell_means(nl_rows):
+    """Descriptive per-cell means of the NL readout l, one arm at a time (GNnl or STnl): for each cell (the record's
+    `cell` key: levels, named objects and, in STnl, the settled state) the mean over families of the family's mean over
+    the two orders, with the two per-order means beside it. NL arms have mapping 0 only. No inference."""
+    acc = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
+    for r in nl_rows:
+        acc[r["cell"]][r["order"]][r["fid"]].append(r["l"])
+    out = {}
+    for cell, by_o in sorted(acc.items()):
+        fids = sorted(set(by_o[0]) | set(by_o[1]))
+        per_o = {o: float(np.mean([np.mean(by_o[o][f]) for f in fids])) for o in (0, 1)}
+        fam = [np.mean(by_o[0][f] + by_o[1][f]) for f in fids]
+        out[cell] = dict(mean=float(np.mean(fam)), mean_order0=per_o[0], mean_order1=per_o[1],
+                         n_families=len(fids), n_records=sum(len(v) for o in (0, 1) for v in by_o[o].values()))
     return out
 
 
-def report_models(per_model, expected_fids=None, sensitivities=True):
-    """{model: (rows, gate)} or {model: status string} for a model without scores (for example "not run (access)",
-    "refused (tokenization)"). Returns {model: result}, one entry per model; nothing is pooled."""
+def analyze_model(rows, gate, dev_rows, expected_fids=None, sensitivities=True, expected_dev_fids=None):
+    """The frozen analysis for one model: readings() on its confirmatory records, after the input checks, plus the
+    descriptive NN_reference (dev NN) and NL_cell_means (GNnl among `rows`, STnl among `dev_rows`). The continuous
+    estimates (primaries, replication, directional, secondaries, owner regression, probability error) are reported
+    whatever the gates say; the readings carry "not assessable" where a gate failed."""
+    check_gate(gate)
+    conf, model, n_pairs = check_conf_rows(rows, expected_fids)
+    nn, stnl = check_dev_rows(dev_rows, model, expected_dev_fids)
+    gnnl_fids = [f for f in (expected_fids if expected_fids is not None else [f.fid for f in G.families("conf")])
+                 if int(f[-3:]) < G.N_NL_CONF]
+    gnnl = [r for r in rows if r["arm"] == "GNnl"]
+    _check_cells(gnnl, "GNnl", gnnl_fids, (0,), "confirmatory GNnl")
+    out = readings(conf, gate, sensitivities=sensitivities)
+    out.update(model=model, status=status_of(gate), n_families=2 * n_pairs, n_pairs=n_pairs,
+               gate={k: gate[k] for k in GATE_KEYS}, references=REFERENCES, not_computed=NOT_COMPUTED,
+               NN_reference=nn_reference(nn), n_dev_families=len({r["fid"] for r in nn}),
+               NL_cell_means={"GNnl": nl_cell_means(gnnl), "STnl": nl_cell_means(stnl)})
+    return out
+
+
+def report_models(per_model, expected_fids=None, sensitivities=True, expected_dev_fids=None):
+    """{model: (rows, gate, dev_rows)} or {model: status string} for a model without scores (for example "not run
+    (access)", "refused (tokenization)"). Returns {model: result}, one entry per model; nothing is pooled."""
     out = {}
     for model, v in per_model.items():
         if isinstance(v, str):
             out[model] = {"model": model, "status": v}
             continue
-        rows, gate = v
-        res = analyze_model(rows, gate, expected_fids, sensitivities)
+        rows, gate, dev_rows = v
+        res = analyze_model(rows, gate, dev_rows, expected_fids, sensitivities, expected_dev_fids)
         if res["model"] is not None and res["model"] != model:
             raise AnalysisInputError(f"records of {res['model']} filed under {model}")
         res["model"] = model

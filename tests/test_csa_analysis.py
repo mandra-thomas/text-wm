@@ -393,10 +393,32 @@ def _dev_rows(fn, rng, model="m"):
     for fid in dev_f:
         for mp in (0, 1):
             for s, m1 in (("seen_target", 1), ("seen_empty", 0)):
-                dev.append(dict(fid=fid, arm="ST", settled=s, mapping=mp, mass=0.9, l=(8 if m1 else -8) + rng.normal(0, .5)))
+                dev.append(dict(fid=fid, arm="ST", settled=s, mapping=mp, mass=0.9, model=model,
+                                l=(8 if m1 else -8) + rng.normal(0, .5)))
             for m1 in (1, 0):
-                dev.append(dict(fid=fid, arm="DT", m1=m1, mapping=mp, mass=0.9, l=(8 if m1 else -8) + rng.normal(0, .5)))
-    return dev
+                dev.append(dict(fid=fid, arm="DT", m1=m1, mapping=mp, mass=0.9, model=model,
+                                l=(8 if m1 else -8) + rng.normal(0, .5)))
+    return dev + _nl_rows("dev", dev_f, model)
+
+
+# NL fixtures: the generator's GNnl and STnl records with a planted readout. Known answer: the per-cell mean is
+# NL_BASE(record); the order effect is exactly 2 x 0.3; the family offsets (+-0.2, alternating) cancel.
+_NL_RECS = {}
+
+
+def NL_BASE(r):
+    if r["arm"] == "STnl":
+        return (6.0 if r["settled"] == "seen_target" else -6.0) + 0.1 * r["m1"]
+    return 0.7 * A.lam(r["q1"], r["m1"]) + 0.4 * A.lam(r["q2"], r["m2"])
+
+
+def _nl_rows(partition, fids, model):
+    if partition not in _NL_RECS:
+        _NL_RECS[partition] = [{k: v for k, v in r.items() if k not in ("system", "user")}
+                               for r in G.build(partition, arms=("GNnl", "STnl"))]
+    idx = {f: i for i, f in enumerate(sorted(fids))}
+    return [dict(r, model=model, l=NL_BASE(r) + (0.3 if r["order"] else -0.3) + (0.2 if idx[r["fid"]] % 2 else -0.2))
+            for r in _NL_RECS[partition] if r["fid"] in idx]
 
 
 ADD = lambda arm, q1, m1, q2, m2: (0.5 if arm == "GN" else 1.0) * A.lam(q1, m1) + (0 if arm == "R1" else A.lam(q2, m2))
@@ -427,14 +449,15 @@ def planted():
     rng = np.random.default_rng(2)
     out = {}
     for name, fn in (("add", ADD), ("prior", PRIOR)):
-        g = A.gates(_dev_rows(fn, rng), gt_ok=True, g3_ok=True)
-        out[name] = (_planted_rows(FIDS80, fn, rng, model=name), g)
+        dev = _dev_rows(fn, rng, model=name)
+        g = A.gates(dev, gt_ok=True, g3_ok=True)
+        out[name] = (_planted_rows(FIDS80, fn, rng, model=name) + _nl_rows("conf", FIDS80, name), g, dev)
     return out
 
 
 def test_wrapper_equals_readings_and_labels(planted):
-    rows, g = planted["add"]
-    res = A.analyze_model(rows, g, expected_fids=FIDS80, sensitivities=False)
+    rows, g, dev = planted["add"]
+    res = A.analyze_model(rows, g, dev, expected_fids=FIDS80, sensitivities=False)
     base = A.readings([r for r in rows if r["arm"] in ("GN", "NN", "R1")], g, sensitivities=False)
     _eq({k: res[k] for k in base}, base)
     assert res["status"] == "assessable" and res["n_pairs"] == 40 and res["model"] == "add"
@@ -446,19 +469,19 @@ def test_wrapper_equals_readings_and_labels(planted):
 
 
 def test_planted_prioritizer_reads_objective_prioritized(planted):
-    rows, g = planted["prior"]
-    res = A.analyze_model(rows, g, expected_fids=FIDS80, sensitivities=False)
+    rows, g, dev = planted["prior"]
+    res = A.analyze_model(rows, g, dev, expected_fids=FIDS80, sensitivities=False)
     assert res["primary"]["C1"] == "prioritized" and res["primary"]["C2"] == "counts"
     assert res["composite"] == "objective prioritized", res["composite"]
 
 
 def test_not_assessable_propagates_and_estimates_stay(planted):
-    rows, g = planted["add"]
-    res = A.analyze_model(rows, dict(g, GC=False), expected_fids=FIDS80, sensitivities=False)
+    rows, g, dev = planted["add"]
+    res = A.analyze_model(rows, dict(g, GC=False), dev, expected_fids=FIDS80, sensitivities=False)
     assert set(res["primary"].values()) == {"not assessable (GC)"} and res["composite"] == "not assessable (GC)"
     assert res["status"].startswith("primaries not assessable (GC)")
     assert res["replication"]["Q1"] == "differs (-)"          # rejections still read without GC
-    res = A.analyze_model(rows, dict(g, readout_ok=False), expected_fids=FIDS80, sensitivities=False)
+    res = A.analyze_model(rows, dict(g, readout_ok=False), dev, expected_fids=FIDS80, sensitivities=False)
     assert res["status"] == "not assessable (readout gates)"
     for fam in ("primary", "replication", "directional"):
         assert all(v.startswith("not assessable (readout") for v in res[fam].values())
@@ -470,22 +493,22 @@ def test_not_assessable_propagates_and_estimates_stay(planted):
 
 
 def test_wrapper_refuses_bad_input(planted):
-    rows, g = planted["add"]
+    rows, g, dev = planted["add"]
     for bad in ({k: v for k, v in g.items() if k != "readout_ok"}, dict(g, GC=True, margin_nats=None),
                 dict(g, GC="yes")):
-        with pytest.raises(A.AnalysisInputError): A.analyze_model(rows, bad, expected_fids=FIDS80)
+        with pytest.raises(A.AnalysisInputError): A.analyze_model(rows, bad, dev, expected_fids=FIDS80)
     with pytest.raises(A.AnalysisInputError):                 # one record missing
-        A.analyze_model(rows[1:], g, expected_fids=FIDS80, sensitivities=False)
+        A.analyze_model(rows[1:], g, dev, expected_fids=FIDS80, sensitivities=False)
     with pytest.raises(A.AnalysisInputError):                 # duplicated record
-        A.analyze_model(rows + rows[:1], g, expected_fids=FIDS80, sensitivities=False)
+        A.analyze_model(rows + rows[:1], g, dev, expected_fids=FIDS80, sensitivities=False)
     with pytest.raises(A.AnalysisInputError):                 # half a mirror pair
-        A.analyze_model([r for r in rows if r["fid"] != "conf-079"], g, expected_fids=FIDS80[:-1], sensitivities=False)
+        A.analyze_model([r for r in rows if r["fid"] != "conf-079"], g, dev, expected_fids=FIDS80[:-1], sensitivities=False)
     with pytest.raises(A.AnalysisInputError):                 # default expects all 256 confirmatory families
-        A.analyze_model(rows, g, sensitivities=False)
+        A.analyze_model(rows, g, dev, sensitivities=False)
     with pytest.raises(A.AnalysisInputError):                 # two models are never pooled
-        A.analyze_model(rows + planted["prior"][0], g, expected_fids=FIDS80, sensitivities=False)
+        A.analyze_model(rows + planted["prior"][0], g, dev, expected_fids=FIDS80, sensitivities=False)
     nan = [dict(r) for r in rows]; nan[5]["l"] = float("nan")
-    with pytest.raises(A.AnalysisInputError): A.analyze_model(nan, g, expected_fids=FIDS80, sensitivities=False)
+    with pytest.raises(A.AnalysisInputError): A.analyze_model(nan, g, dev, expected_fids=FIDS80, sensitivities=False)
 
 
 def test_report_models_one_result_per_model(planted):
@@ -496,3 +519,89 @@ def test_report_models_one_result_per_model(planted):
     assert out["add"]["holm_primary"] != out["prior"]["holm_primary"]     # Holm within each model
     with pytest.raises(A.AnalysisInputError):
         A.report_models({"prior": planted["add"]}, expected_fids=FIDS80, sensitivities=False)
+
+
+# ---------------------------------------------------------------- NN_reference and NL per-cell means (descriptive)
+def _nn_only_dev(fn, model="m"):
+    """Noise-free dev NN records (64 families, 72 cell-order keys x 2 mappings) under the planted readout fn."""
+    return [r for r in _planted_rows([f"dev-{i:03d}" for i in range(64)], fn, np.random.default_rng(0), sd=0.0,
+                                     model=model) if r["arm"] == "NN"]
+
+
+def test_nn_reference_known_answer_and_equals_gates():
+    # additive goal-free readout, notice 1 at weight 1, notice 2 at weight 0.5: interactions 0, increments a 2 ln 9
+    fn = lambda arm, q1, m1, q2, m2: 1.0 * A.lam(q1, m1) + (0.0 if arm == "R1" else 0.5 * A.lam(q2, m2))
+    ref_ = A.nn_reference(_nn_only_dev(fn))
+    assert set(ref_) == set(A.NN_REFERENCE_KEYS)
+    for k, want in (("Iagree_NN", 0.0), ("Iconf_NN", 0.0), ("C6_NN", 0.0), ("C7_NN", 0.0),
+                    ("Rplus_nn1", E2), ("Rplus_nn2", 0.5 * E2)):
+        assert abs(ref_[k]["est"] - want) < 1e-9 and ref_[k]["n"] == 32, (k, ref_[k]["est"])
+    # a planted conflict term in one conflict cell (notice 1 at 9 naming T, notice 2 at 9 naming O): Iconf_NN =
+    # I(T9, O9) - I(O9, T9) = 1.5 exactly; the other references stay at their additive values
+    fn2 = lambda arm, q1, m1, q2, m2: fn(arm, q1, m1, q2, m2) + (1.5 if (q1, m1, q2, m2) == (9, 1, 9, 0) else 0.0)
+    r2 = A.nn_reference(_nn_only_dev(fn2))
+    for k, want in (("Iagree_NN", 0.0), ("Iconf_NN", 1.5), ("C6_NN", 0.0), ("C7_NN", 0.0),
+                    ("Rplus_nn1", E2), ("Rplus_nn2", 0.5 * E2)):
+        assert abs(r2[k]["est"] - want) < 1e-9, (k, r2[k]["est"])
+    # same values as the analysis port's gates() (the design-time lines) on full noisy dev rows
+    for fn_, seed in ((ADD, 3), (PRIOR, 4)):
+        dev = _dev_rows(fn_, np.random.default_rng(seed))
+        _eq(A.nn_reference([r for r in dev if r["arm"] == "NN"]), A.gates(dev, gt_ok=True, g3_ok=True)["NN_reference"])
+
+
+def test_nn_reference_equals_design_time_reference(ref):
+    R = ref["csa_analysis"]
+    for fn_, seed in ((ADD, 5), (PRIOR, 6)):
+        dev = _dev_rows(fn_, np.random.default_rng(seed))
+        _eq(A.nn_reference([r for r in dev if r["arm"] == "NN"]), R.gates(dev, gt_ok=True, g3_ok=True)["NN_reference"])
+
+
+def test_nl_cell_means_known_answer():
+    conf = _nl_rows("conf", [f"conf-{i:03d}" for i in range(32)], "m")
+    dev = _nl_rows("dev", [f"dev-{i:03d}" for i in range(64)], "m")
+    gn = A.nl_cell_means([r for r in conf if r["arm"] == "GNnl"])
+    st = A.nl_cell_means([r for r in dev if r["arm"] == "STnl"])
+    assert len(gn) == 36 and len(st) == 4
+    base = {r["cell"]: NL_BASE(r) for r in conf + dev}
+    for cells_, nf in ((gn, 32), (st, 64)):
+        for cell, v in cells_.items():
+            assert abs(v["mean"] - base[cell]) < 1e-12, cell
+            assert abs(v["mean_order1"] - v["mean_order0"] - 0.6) < 1e-12
+            assert v["n_families"] == nf and v["n_records"] == 2 * nf
+    assert abs(gn["GNnl|91|91"]["mean"] - 1.1 * A.L9) < 1e-12 and abs(st["STnl|51|50|seen_target"]["mean"] - 6.1) < 1e-12
+
+
+def test_wrapper_reports_nn_reference_and_nl_means(planted):
+    rows, g, dev = planted["add"]
+    res = A.analyze_model(rows, g, dev, expected_fids=FIDS80, sensitivities=False)
+    _eq(res["NN_reference"], g["NN_reference"])           # gates() of the same dev rows carries the reference lines
+    assert res["n_dev_families"] == 64 and set(res["NL_cell_means"]) == {"GNnl", "STnl"}
+    gn, st = res["NL_cell_means"]["GNnl"], res["NL_cell_means"]["STnl"]
+    assert len(gn) == 36 and all(v["n_families"] == 32 for v in gn.values())     # conf-000..031 of FIDS80
+    assert len(st) == 4 and all(v["n_families"] == 64 for v in st.values())
+    base = {r["cell"]: NL_BASE(r) for r in rows + dev if r["arm"] in G.NL_ARMS}
+    assert all(abs(v["mean"] - base[c]) < 1e-12 for d in (gn, st) for c, v in d.items())
+    assert "NN_reference" in res["references"] and "NL_cell_means" in res["references"]
+    assert not any("NL" in k for k in res["not_computed"])
+    assert "design-time reference analysis" not in str(res["not_computed"])
+
+
+def test_wrapper_refuses_bad_dev_or_nl_input(planted):
+    rows, g, dev = planted["add"]
+    run = lambda r, d, **kw: A.analyze_model(r, g, d, expected_fids=FIDS80, sensitivities=False, **kw)
+    i_nn = next(i for i, r in enumerate(dev) if r["arm"] == "NN")
+    i_st = next(i for i, r in enumerate(dev) if r["arm"] == "STnl")
+    i_gn = next(i for i, r in enumerate(rows) if r["arm"] == "GNnl")
+    for bad_rows, bad_dev in ((rows, dev[:i_nn] + dev[i_nn + 1:]),                  # a dev NN record missing
+                              (rows, dev + [dev[i_nn]]),                            # duplicated
+                              (rows, dev[:i_st] + dev[i_st + 1:]),                  # a dev STnl record missing
+                              (rows[:i_gn] + rows[i_gn + 1:], dev),                 # a GNnl record missing
+                              (rows, planted["prior"][2]),                          # dev rows of another model
+                              (rows, [r for r in dev if r["fid"] != "dev-063"]),    # a dev family missing
+                              ([dict(r, l=float("nan")) if i == i_gn else r for i, r in enumerate(rows)], dev)):
+        with pytest.raises(A.AnalysisInputError):
+            run(bad_rows, bad_dev)
+    with pytest.raises(A.AnalysisInputError):                 # half a dev mirror pair
+        run(rows, [r for r in dev if r["fid"] != "dev-063"], expected_dev_fids=[f"dev-{i:03d}" for i in range(63)])
+    with pytest.raises(A.AnalysisInputError):                 # a confirmatory record among the dev NN records
+        run(rows, [dict(r, partition="conf") if i == i_nn else r for i, r in enumerate(dev)])

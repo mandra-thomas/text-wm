@@ -124,7 +124,7 @@ Score records: INTERFACE part 1, "Score records expected by part 3". G3 records:
 `G3_detail`, `GC`, `GC_detail`, `GC_Rplus_by_family`, `margin_nats`, `margin_weight`, `n_dev_families`, `readout_ok`,
 plus `params_sha256`, `model`, `run_id`, `device`, `dev_scores_sha256`, `dev_g3_sha256`. The values equal the
 design-time `gates()` on the same rows with GT and G3 given; `readout_ok` needs GT and G3 explicitly true (the
-reference passed a missing verdict). `NN_reference` (descriptive) is not in the gates file; the analysis computes it.
+reference passed a missing verdict). `NN_reference` (descriptive) is not in the gates file; `analysis.nn_reference` computes it from the dev NN records.
 Confirmatory prompts are scored whatever the gates say.
 
 ## Exit codes and jobs
@@ -136,3 +136,19 @@ named model, refuses) a model that is not run (hardware), has a status marker or
 limit 1.5 x (smoke projection + 0.35 h), rounded up to 15 min, at least 60 min. Tags: smoke at a
 `research-CSA-competing-sources-(smoke|params|deviation)-*` tag; main at a `(params|deviation)` tag with a
 `design-frozen` and a `params` tag among the ancestors. The addendum is `notes/research/paperA_cpu/designs/CSA_parameters.md`.
+
+# Part 3: analysis inputs and descriptive outputs
+
+`analysis.analyze_model(rows, gate, dev_rows, expected_fids=None, sensitivities=True, expected_dev_fids=None)`:
+`rows` are one model's confirmatory score records (`conf/scores.jsonl`: GN, NN, R1 and GNnl), `gate` the gates file,
+`dev_rows` the same model's dev score records (`dev/scores.jsonl`). `report_models` takes `{model: (rows, gate,
+dev_rows)}` or a status string. Besides the readings, every result carries two descriptive outputs (design note
+section 9, decisions of 22 Dec):
+
+- `NN_reference`: on the dev NN records (every dev family complete, every mirror pair whole), the summaries over
+  mirror pairs of `Iagree_NN`, `Iconf_NN`, `C6_NN`, `C7_NN`, `Rplus_nn1`, `Rplus_nn2`: the lines of the design-time
+  `gates()`' `NN_reference`, unchanged (`analysis.nn_reference`). Not an entry condition.
+- `NL_cell_means`: `{"GNnl": ..., "STnl": ...}`, keyed by the record's `cell`: the mean over families of each family's
+  mean of `l` over the two orders, the two per-order means, and the numbers of families and records
+  (`analysis.nl_cell_means`). GNnl on the confirmatory families numbered below 32 among the expected ones, STnl on the
+  dev families; every family must carry every cell at both orders exactly once. No contrast and no inference.
