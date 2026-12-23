@@ -47,7 +47,7 @@ n_decision_steps, n_mixed_steps, n_premature_goal_proposed, n_useful_prereq_prop
 - `arm`: one of the 22 ids below; `readout`: `"outcome"`, `"yesno"` or `null` (for `none`, `oracle`);
 - `model`, `phase`, `seed`, `run_id`, `device`, `host`, `slurm_job_id`;
 - `trace`: a list with one entry per executed step: `{"t", "cands", "feas", "useful", "kind", "chosen_idx", "ok",
-  "fb", "L": {<line>: [score per candidate]}, "tau": {<line>: threshold used}}`. `kind` is per candidate:
+  "fb", "L": {<line>: [score per candidate]}, "tau": {<line>: threshold}}`; `tau` holds at least every threshold the arm's rule uses (none for A2). `kind` is per candidate:
   `"goal"` (`craft <goal_item>`), `"chain"` (`craft X`, X an intermediate of the goal's chain, `spec.goal_chain`),
   `"other"`. `L` holds every line scored at the step (with cross-scoring, `blind` and `true` for every scored arm);
   it is `{}` on single-candidate steps and for `none`/`oracle`. Line keys in traces are `blind`, `true`, `neutral`,
@@ -86,5 +86,5 @@ DONE.json present and naming this model, phase, seed and the run id of `run_meta
 with its SHA-256; no unlisted shard file; every episode row and every score-cache row with this model, phase and seed,
 the run id, and `device`/`gpu` equal to `card_choice.json`; every job record with this run id, device and
 `prefix_cache_enabled` false; the two phases on one device; the threshold files' SHA-256 equal to `run_meta.json`;
-every trace threshold equal to the threshold file's value for that arm's line and operating point; the arm and game
+every threshold an arm uses present in its trace and equal to the threshold file's value (A1, A3 and the edits at 10%, the 20% arms at 20%, the common-threshold arm the blind 10% value for the true line); the arm and game
 sets as above.

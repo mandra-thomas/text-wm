@@ -1,0 +1,905 @@
+{
+ "source": "design-time planted-shift simulation (version 4 rerun of the version 3 simulation; seed 31221003, 200 datasets per scenario)",
+ "models": {
+  "qwen3.5-9b": {
+   "N": 900,
+   "primary": {
+    "blind|delta=0.0": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 1.0,
+     "not determined": 0.0
+    },
+    "neutral|delta=0.0": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.005,
+     "bounded below half an interaction": 0.995,
+     "not determined": 0.0
+    },
+    "blind|delta=0.25": {
+     "cost present": 0.04,
+     "small cost": 0.51,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.45,
+     "not determined": 0.0
+    },
+    "neutral|delta=0.25": {
+     "cost present": 0.125,
+     "small cost": 0.37,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.505,
+     "not determined": 0.0
+    },
+    "blind|delta=0.3": {
+     "cost present": 0.21,
+     "small cost": 0.56,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.23,
+     "not determined": 0.0
+    },
+    "neutral|delta=0.3": {
+     "cost present": 0.27,
+     "small cost": 0.46,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.27,
+     "not determined": 0.0
+    },
+    "blind|delta=0.4": {
+     "cost present": 0.685,
+     "small cost": 0.315,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.0,
+     "not determined": 0.0
+    },
+    "neutral|delta=0.4": {
+     "cost present": 0.77,
+     "small cost": 0.225,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.005,
+     "not determined": 0.0
+    },
+    "blind|delta=2.3": {
+     "cost present": 1.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.0,
+     "not determined": 0.0
+    },
+    "neutral|delta=2.3": {
+     "cost present": 1.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.0,
+     "not determined": 0.0
+    }
+   },
+   "interaction": {
+    "blind|I=0.0": {
+     "outcome-readout contrast smaller": 0.0,
+     "outcome-readout contrast larger": 0.005,
+     "readout-invariant": 0.995,
+     "not determined": 0.0
+    },
+    "neutral|I=0.0": {
+     "outcome-readout contrast smaller": 0.005,
+     "outcome-readout contrast larger": 0.03,
+     "readout-invariant": 0.965,
+     "not determined": 0.0
+    },
+    "blind|I=0.25": {
+     "outcome-readout contrast smaller": 0.0,
+     "outcome-readout contrast larger": 0.495,
+     "readout-invariant": 0.505,
+     "not determined": 0.0
+    },
+    "neutral|I=0.25": {
+     "outcome-readout contrast smaller": 0.0,
+     "outcome-readout contrast larger": 0.465,
+     "readout-invariant": 0.535,
+     "not determined": 0.0
+    },
+    "blind|I=-0.25": {
+     "outcome-readout contrast smaller": 0.51,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.49,
+     "not determined": 0.0
+    },
+    "neutral|I=-0.25": {
+     "outcome-readout contrast smaller": 0.48,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.52,
+     "not determined": 0.0
+    },
+    "blind|I=0.4": {
+     "outcome-readout contrast smaller": 0.0,
+     "outcome-readout contrast larger": 0.915,
+     "readout-invariant": 0.085,
+     "not determined": 0.0
+    },
+    "neutral|I=0.4": {
+     "outcome-readout contrast smaller": 0.0,
+     "outcome-readout contrast larger": 0.91,
+     "readout-invariant": 0.09,
+     "not determined": 0.0
+    },
+    "blind|I=-0.4": {
+     "outcome-readout contrast smaller": 0.925,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.075,
+     "not determined": 0.0
+    },
+    "neutral|I=-0.4": {
+     "outcome-readout contrast smaller": 0.915,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.085,
+     "not determined": 0.0
+    },
+    "blind|I=-2.68": {
+     "outcome-readout contrast smaller": 1.0,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.0,
+     "not determined": 0.0
+    },
+    "neutral|I=-2.68": {
+     "outcome-readout contrast smaller": 1.0,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.0,
+     "not determined": 0.0
+    }
+   },
+   "yesno": {
+    "blind|at DS-CL value": {
+     "cost present": 1.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.0,
+     "not determined": 0.0
+    },
+    "neutral|at DS-CL value": {
+     "cost present": 1.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.0,
+     "not determined": 0.0
+    },
+    "blind|at 0.5 x DS-CL value": {
+     "cost present": 1.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.0,
+     "not determined": 0.0
+    },
+    "neutral|at 0.5 x DS-CL value": {
+     "cost present": 1.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.0,
+     "not determined": 0.0
+    },
+    "blind|at 0.0 x DS-CL value": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 1.0,
+     "not determined": 0.0
+    },
+    "neutral|at 0.0 x DS-CL value": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.01,
+     "bounded below half an interaction": 0.99,
+     "not determined": 0.0
+    }
+   },
+   "replication": {
+    "blind|true = DS-CL value": {
+     "consistent with DS-CL": 1.0,
+     "smaller than DS-CL": 0.0,
+     "larger than DS-CL": 0.0
+    },
+    "neutral|true = DS-CL value": {
+     "consistent with DS-CL": 1.0,
+     "smaller than DS-CL": 0.0,
+     "larger than DS-CL": 0.0
+    },
+    "blind|true = 0.5 x DS-CL value": {
+     "consistent with DS-CL": 0.0,
+     "smaller than DS-CL": 1.0,
+     "larger than DS-CL": 0.0
+    },
+    "neutral|true = 0.5 x DS-CL value": {
+     "consistent with DS-CL": 0.0,
+     "smaller than DS-CL": 1.0,
+     "larger than DS-CL": 0.0
+    },
+    "blind|true = 0.0 x DS-CL value": {
+     "consistent with DS-CL": 0.0,
+     "smaller than DS-CL": 1.0,
+     "larger than DS-CL": 0.0
+    },
+    "neutral|true = 0.0 x DS-CL value": {
+     "consistent with DS-CL": 0.0,
+     "smaller than DS-CL": 1.0,
+     "larger than DS-CL": 0.0
+    }
+   }
+  },
+  "mistral-7b-v0.3": {
+   "N": 540,
+   "primary": {
+    "blind|delta=0.0": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 1.0,
+     "not determined": 0.0
+    },
+    "neutral|delta=0.0": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 1.0,
+     "not determined": 0.0
+    },
+    "blind|delta=0.25": {
+     "cost present": 0.085,
+     "small cost": 0.415,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.5,
+     "not determined": 0.0
+    },
+    "neutral|delta=0.25": {
+     "cost present": 0.08,
+     "small cost": 0.37,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.55,
+     "not determined": 0.0
+    },
+    "blind|delta=0.3": {
+     "cost present": 0.32,
+     "small cost": 0.425,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.255,
+     "not determined": 0.0
+    },
+    "neutral|delta=0.3": {
+     "cost present": 0.285,
+     "small cost": 0.465,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.25,
+     "not determined": 0.0
+    },
+    "blind|delta=0.4": {
+     "cost present": 0.73,
+     "small cost": 0.23,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.04,
+     "not determined": 0.0
+    },
+    "neutral|delta=0.4": {
+     "cost present": 0.745,
+     "small cost": 0.23,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.025,
+     "not determined": 0.0
+    },
+    "blind|delta=2.3": {
+     "cost present": 1.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.0,
+     "not determined": 0.0
+    },
+    "neutral|delta=2.3": {
+     "cost present": 1.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.0,
+     "not determined": 0.0
+    }
+   },
+   "interaction": {
+    "blind|I=0.0": {
+     "outcome-readout contrast smaller": 0.0,
+     "outcome-readout contrast larger": 0.01,
+     "readout-invariant": 0.99,
+     "not determined": 0.0
+    },
+    "neutral|I=0.0": {
+     "outcome-readout contrast smaller": 0.01,
+     "outcome-readout contrast larger": 0.01,
+     "readout-invariant": 0.98,
+     "not determined": 0.0
+    },
+    "blind|I=0.25": {
+     "outcome-readout contrast smaller": 0.0,
+     "outcome-readout contrast larger": 0.475,
+     "readout-invariant": 0.525,
+     "not determined": 0.0
+    },
+    "neutral|I=0.25": {
+     "outcome-readout contrast smaller": 0.0,
+     "outcome-readout contrast larger": 0.525,
+     "readout-invariant": 0.475,
+     "not determined": 0.0
+    },
+    "blind|I=-0.25": {
+     "outcome-readout contrast smaller": 0.485,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.515,
+     "not determined": 0.0
+    },
+    "neutral|I=-0.25": {
+     "outcome-readout contrast smaller": 0.5,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.5,
+     "not determined": 0.0
+    },
+    "blind|I=0.4": {
+     "outcome-readout contrast smaller": 0.0,
+     "outcome-readout contrast larger": 0.94,
+     "readout-invariant": 0.06,
+     "not determined": 0.0
+    },
+    "neutral|I=0.4": {
+     "outcome-readout contrast smaller": 0.0,
+     "outcome-readout contrast larger": 0.92,
+     "readout-invariant": 0.08,
+     "not determined": 0.0
+    },
+    "blind|I=-0.4": {
+     "outcome-readout contrast smaller": 0.92,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.08,
+     "not determined": 0.0
+    },
+    "neutral|I=-0.4": {
+     "outcome-readout contrast smaller": 0.915,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.085,
+     "not determined": 0.0
+    },
+    "blind|I=-2.68": {
+     "outcome-readout contrast smaller": 1.0,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.0,
+     "not determined": 0.0
+    },
+    "neutral|I=-2.68": {
+     "outcome-readout contrast smaller": 1.0,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.0,
+     "not determined": 0.0
+    }
+   },
+   "yesno": {
+    "blind|at DS-CL value": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.33,
+     "bounded below half an interaction": 0.67,
+     "not determined": 0.0
+    },
+    "neutral|at DS-CL value": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.115,
+     "bounded below half an interaction": 0.885,
+     "not determined": 0.0
+    },
+    "blind|at 0.5 x DS-CL value": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.04,
+     "bounded below half an interaction": 0.96,
+     "not determined": 0.0
+    },
+    "neutral|at 0.5 x DS-CL value": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.02,
+     "bounded below half an interaction": 0.98,
+     "not determined": 0.0
+    },
+    "blind|at 0.0 x DS-CL value": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 1.0,
+     "not determined": 0.0
+    },
+    "neutral|at 0.0 x DS-CL value": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 1.0,
+     "not determined": 0.0
+    }
+   },
+   "replication": {
+    "blind|true = DS-CL value": {
+     "consistent with DS-CL": 1.0,
+     "smaller than DS-CL": 0.0,
+     "larger than DS-CL": 0.0
+    },
+    "neutral|true = DS-CL value": {
+     "consistent with DS-CL": 1.0,
+     "smaller than DS-CL": 0.0,
+     "larger than DS-CL": 0.0
+    },
+    "blind|true = 0.5 x DS-CL value": {
+     "consistent with DS-CL": 0.995,
+     "smaller than DS-CL": 0.0,
+     "larger than DS-CL": 0.005
+    },
+    "neutral|true = 0.5 x DS-CL value": {
+     "consistent with DS-CL": 1.0,
+     "smaller than DS-CL": 0.0,
+     "larger than DS-CL": 0.0
+    },
+    "blind|true = 0.0 x DS-CL value": {
+     "consistent with DS-CL": 0.835,
+     "smaller than DS-CL": 0.0,
+     "larger than DS-CL": 0.165
+    },
+    "neutral|true = 0.0 x DS-CL value": {
+     "consistent with DS-CL": 0.995,
+     "smaller than DS-CL": 0.0,
+     "larger than DS-CL": 0.005
+    }
+   }
+  },
+  "qwen3-8b": {
+   "N": 1200,
+   "primary": {
+    "blind|delta=0.0": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 1.0,
+     "not determined": 0.0
+    },
+    "neutral|delta=0.0": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 1.0,
+     "not determined": 0.0
+    },
+    "blind|delta=0.25": {
+     "cost present": 0.105,
+     "small cost": 0.405,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.49,
+     "not determined": 0.0
+    },
+    "neutral|delta=0.25": {
+     "cost present": 0.085,
+     "small cost": 0.455,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.46,
+     "not determined": 0.0
+    },
+    "blind|delta=0.3": {
+     "cost present": 0.275,
+     "small cost": 0.45,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.275,
+     "not determined": 0.0
+    },
+    "neutral|delta=0.3": {
+     "cost present": 0.2,
+     "small cost": 0.545,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.255,
+     "not determined": 0.0
+    },
+    "blind|delta=0.4": {
+     "cost present": 0.775,
+     "small cost": 0.2,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.025,
+     "not determined": 0.0
+    },
+    "neutral|delta=0.4": {
+     "cost present": 0.715,
+     "small cost": 0.255,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.03,
+     "not determined": 0.0
+    },
+    "blind|delta=2.3": {
+     "cost present": 1.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.0,
+     "not determined": 0.0
+    },
+    "neutral|delta=2.3": {
+     "cost present": 1.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.0,
+     "not determined": 0.0
+    }
+   },
+   "interaction": {
+    "blind|I=0.0": {
+     "outcome-readout contrast smaller": 0.025,
+     "outcome-readout contrast larger": 0.015,
+     "readout-invariant": 0.96,
+     "not determined": 0.0
+    },
+    "neutral|I=0.0": {
+     "outcome-readout contrast smaller": 0.005,
+     "outcome-readout contrast larger": 0.005,
+     "readout-invariant": 0.99,
+     "not determined": 0.0
+    },
+    "blind|I=0.25": {
+     "outcome-readout contrast smaller": 0.0,
+     "outcome-readout contrast larger": 0.51,
+     "readout-invariant": 0.49,
+     "not determined": 0.0
+    },
+    "neutral|I=0.25": {
+     "outcome-readout contrast smaller": 0.0,
+     "outcome-readout contrast larger": 0.505,
+     "readout-invariant": 0.495,
+     "not determined": 0.0
+    },
+    "blind|I=-0.25": {
+     "outcome-readout contrast smaller": 0.495,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.505,
+     "not determined": 0.0
+    },
+    "neutral|I=-0.25": {
+     "outcome-readout contrast smaller": 0.535,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.465,
+     "not determined": 0.0
+    },
+    "blind|I=0.4": {
+     "outcome-readout contrast smaller": 0.0,
+     "outcome-readout contrast larger": 0.915,
+     "readout-invariant": 0.085,
+     "not determined": 0.0
+    },
+    "neutral|I=0.4": {
+     "outcome-readout contrast smaller": 0.0,
+     "outcome-readout contrast larger": 0.9,
+     "readout-invariant": 0.1,
+     "not determined": 0.0
+    },
+    "blind|I=-0.4": {
+     "outcome-readout contrast smaller": 0.88,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.12,
+     "not determined": 0.0
+    },
+    "neutral|I=-0.4": {
+     "outcome-readout contrast smaller": 0.935,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.065,
+     "not determined": 0.0
+    },
+    "blind|I=-2.68": {
+     "outcome-readout contrast smaller": 1.0,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.0,
+     "not determined": 0.0
+    },
+    "neutral|I=-2.68": {
+     "outcome-readout contrast smaller": 1.0,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.0,
+     "not determined": 0.0
+    }
+   },
+   "yesno": {
+    "blind|at DS-CL value": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 1.0,
+     "bounded below half an interaction": 0.0,
+     "not determined": 0.0
+    },
+    "neutral|at DS-CL value": {
+     "cost present": 1.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.0,
+     "not determined": 0.0
+    },
+    "blind|at 0.5 x DS-CL value": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 1.0,
+     "bounded below half an interaction": 0.0,
+     "not determined": 0.0
+    },
+    "neutral|at 0.5 x DS-CL value": {
+     "cost present": 0.965,
+     "small cost": 0.035,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.0,
+     "not determined": 0.0
+    },
+    "blind|at 0.0 x DS-CL value": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 1.0,
+     "not determined": 0.0
+    },
+    "neutral|at 0.0 x DS-CL value": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 1.0,
+     "not determined": 0.0
+    }
+   },
+   "replication": {
+    "blind|true = DS-CL value": {
+     "consistent with DS-CL": 1.0,
+     "smaller than DS-CL": 0.0,
+     "larger than DS-CL": 0.0
+    },
+    "neutral|true = DS-CL value": {
+     "consistent with DS-CL": 1.0,
+     "smaller than DS-CL": 0.0,
+     "larger than DS-CL": 0.0
+    },
+    "blind|true = 0.5 x DS-CL value": {
+     "consistent with DS-CL": 0.0,
+     "smaller than DS-CL": 0.0,
+     "larger than DS-CL": 1.0
+    },
+    "neutral|true = 0.5 x DS-CL value": {
+     "consistent with DS-CL": 0.05,
+     "smaller than DS-CL": 0.95,
+     "larger than DS-CL": 0.0
+    },
+    "blind|true = 0.0 x DS-CL value": {
+     "consistent with DS-CL": 0.0,
+     "smaller than DS-CL": 0.0,
+     "larger than DS-CL": 1.0
+    },
+    "neutral|true = 0.0 x DS-CL value": {
+     "consistent with DS-CL": 0.0,
+     "smaller than DS-CL": 1.0,
+     "larger than DS-CL": 0.0
+    }
+   }
+  },
+  "gemma4-31b-it": {
+   "N": 180,
+   "primary": {
+    "blind|delta=0.0": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 1.0,
+     "not determined": 0.0
+    },
+    "neutral|delta=0.0": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 1.0,
+     "not determined": 0.0
+    },
+    "blind|delta=0.25": {
+     "cost present": 0.11,
+     "small cost": 0.41,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.48,
+     "not determined": 0.0
+    },
+    "neutral|delta=0.25": {
+     "cost present": 0.055,
+     "small cost": 0.48,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.465,
+     "not determined": 0.0
+    },
+    "blind|delta=0.3": {
+     "cost present": 0.245,
+     "small cost": 0.495,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.26,
+     "not determined": 0.0
+    },
+    "neutral|delta=0.3": {
+     "cost present": 0.2,
+     "small cost": 0.565,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.235,
+     "not determined": 0.0
+    },
+    "blind|delta=0.4": {
+     "cost present": 0.73,
+     "small cost": 0.24,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.03,
+     "not determined": 0.0
+    },
+    "neutral|delta=0.4": {
+     "cost present": 0.645,
+     "small cost": 0.32,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.035,
+     "not determined": 0.0
+    },
+    "blind|delta=2.3": {
+     "cost present": 1.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.0,
+     "not determined": 0.0
+    },
+    "neutral|delta=2.3": {
+     "cost present": 1.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.0,
+     "not determined": 0.0
+    }
+   },
+   "interaction": {
+    "blind|I=0.0": {
+     "outcome-readout contrast smaller": 0.015,
+     "outcome-readout contrast larger": 0.015,
+     "readout-invariant": 0.97,
+     "not determined": 0.0
+    },
+    "neutral|I=0.0": {
+     "outcome-readout contrast smaller": 0.005,
+     "outcome-readout contrast larger": 0.015,
+     "readout-invariant": 0.98,
+     "not determined": 0.0
+    },
+    "blind|I=0.25": {
+     "outcome-readout contrast smaller": 0.0,
+     "outcome-readout contrast larger": 0.465,
+     "readout-invariant": 0.535,
+     "not determined": 0.0
+    },
+    "neutral|I=0.25": {
+     "outcome-readout contrast smaller": 0.0,
+     "outcome-readout contrast larger": 0.52,
+     "readout-invariant": 0.48,
+     "not determined": 0.0
+    },
+    "blind|I=-0.25": {
+     "outcome-readout contrast smaller": 0.5,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.5,
+     "not determined": 0.0
+    },
+    "neutral|I=-0.25": {
+     "outcome-readout contrast smaller": 0.495,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.505,
+     "not determined": 0.0
+    },
+    "blind|I=0.4": {
+     "outcome-readout contrast smaller": 0.0,
+     "outcome-readout contrast larger": 0.92,
+     "readout-invariant": 0.08,
+     "not determined": 0.0
+    },
+    "neutral|I=0.4": {
+     "outcome-readout contrast smaller": 0.0,
+     "outcome-readout contrast larger": 0.95,
+     "readout-invariant": 0.05,
+     "not determined": 0.0
+    },
+    "blind|I=-0.4": {
+     "outcome-readout contrast smaller": 0.9,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.1,
+     "not determined": 0.0
+    },
+    "neutral|I=-0.4": {
+     "outcome-readout contrast smaller": 0.935,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.065,
+     "not determined": 0.0
+    },
+    "blind|I=-2.68": {
+     "outcome-readout contrast smaller": 1.0,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.0,
+     "not determined": 0.0
+    },
+    "neutral|I=-2.68": {
+     "outcome-readout contrast smaller": 1.0,
+     "outcome-readout contrast larger": 0.0,
+     "readout-invariant": 0.0,
+     "not determined": 0.0
+    }
+   },
+   "yesno": {
+    "blind|at DS-CL value": {
+     "cost present": 0.0,
+     "small cost": 0.015,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.985,
+     "not determined": 0.0
+    },
+    "neutral|at DS-CL value": {
+     "cost present": 0.0,
+     "small cost": 0.015,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.985,
+     "not determined": 0.0
+    },
+    "blind|at 0.5 x DS-CL value": {
+     "cost present": 0.0,
+     "small cost": 0.005,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.995,
+     "not determined": 0.0
+    },
+    "neutral|at 0.5 x DS-CL value": {
+     "cost present": 0.0,
+     "small cost": 0.005,
+     "benefit": 0.0,
+     "bounded below half an interaction": 0.995,
+     "not determined": 0.0
+    },
+    "blind|at 0.0 x DS-CL value": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.005,
+     "bounded below half an interaction": 0.995,
+     "not determined": 0.0
+    },
+    "neutral|at 0.0 x DS-CL value": {
+     "cost present": 0.0,
+     "small cost": 0.0,
+     "benefit": 0.0,
+     "bounded below half an interaction": 1.0,
+     "not determined": 0.0
+    }
+   },
+   "replication": {
+    "blind|true = DS-CL value": {
+     "consistent with DS-CL": 0.995,
+     "smaller than DS-CL": 0.005,
+     "larger than DS-CL": 0.0
+    },
+    "neutral|true = DS-CL value": {
+     "consistent with DS-CL": 0.995,
+     "smaller than DS-CL": 0.005,
+     "larger than DS-CL": 0.0
+    },
+    "blind|true = 0.5 x DS-CL value": {
+     "consistent with DS-CL": 0.985,
+     "smaller than DS-CL": 0.01,
+     "larger than DS-CL": 0.005
+    },
+    "neutral|true = 0.5 x DS-CL value": {
+     "consistent with DS-CL": 0.975,
+     "smaller than DS-CL": 0.025,
+     "larger than DS-CL": 0.0
+    },
+    "blind|true = 0.0 x DS-CL value": {
+     "consistent with DS-CL": 0.95,
+     "smaller than DS-CL": 0.05,
+     "larger than DS-CL": 0.0
+    },
+    "neutral|true = 0.0 x DS-CL value": {
+     "consistent with DS-CL": 0.935,
+     "smaller than DS-CL": 0.065,
+     "larger than DS-CL": 0.0
+    }
+   }
+  }
+ }
+}
