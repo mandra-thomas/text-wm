@@ -1,0 +1,14 @@
+{
+  "status": "CPU validation passed; model qualification not run",
+  "source_revision": "0f208e3f2d1fa0f38b5b365188a8e225dc68aa85",
+  "source_file": "wf/research/ds_pa/dep_env.py",
+  "source_sha256": "d09c6fe6b4c48b291d670ae2cbee226d68117e06ced379df3fc62888e0c1177c",
+  "script_sha256": "ff471de895353fc2b3c03ec489cdc1eeadcf1fcef7099e03928beeefc812364a",
+  "worlds": 48,
+  "simulator_transitions_checked": 192,
+  "planted_scenarios": 8,
+  "constant_logit_shift_probability_interaction_change": -0.15592290100665318,
+  "model_calls": 0,
+  "gpu_hours": 0,
+  "limits": "Validates cloned-state oracle and contrast algebra, not prompts, model competence, numerical precision, power or runtime."
+}

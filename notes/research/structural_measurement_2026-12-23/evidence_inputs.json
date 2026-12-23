@@ -1,0 +1,79 @@
+{
+  "source_commit": "a60c9e338ce7bf89c862aa7dd1762ecdc1a8e7e7",
+  "git_sha256": {
+    "notes/research/LS_analysis/SHA256SUMS_ALL": "3e535db3562de11f1f2409386e06db0bee6ba476b4eb375ac782b6a689f31f5b",
+    "wf/research/ls/build.py": "9d1ec7ad9157b8e10fba33c64d715ccf6e6d08758fa559191e12719585e63a9f",
+    "wf/research/ls/world.py": "80d87e2e0e98e4d0bc1895f5aec8ef65cfb5a8c5f9d7d2092ce8a027a3599f45",
+    "notes/research/LS_analysis/analysis_preferred/metrics.json": "5cfa5a18b7488efca330cfe693500a5804446f6b5048cd2ee68a49304695d31a",
+    "notes/research/LS_analysis/gates/gemma4-31b-it.json": "dd744b70c8ef9adc0c8cfdad4e05c1253650bee4ab9fecda238fd07f7e0631fd",
+    "notes/research/LS_analysis/gates/llama3.1-8b.json": "803ec9144d76241503d39a6c5f3a841b57a07a437e45e2f12efad95ead5f41b2",
+    "notes/research/LS_analysis/gates/mistral-7b-v0.3.json": "ab139b10135fc31f27367d25423e4242e9b1949dd6ab277c4ea9ddbb72b89d8f",
+    "notes/research/LS_analysis/gates/olmo2-7b-instruct.json": "361187c04914b770db4f49a648866294b0cbf88f593b53e98f542dd6ad5a3aa1",
+    "notes/research/LS_analysis/gates/qwen3-8b.json": "38681b3a4e291747231f99af3fcc9102dce4e8d9b4c4dba67d8fa18b442d7764",
+    "notes/research/LS_analysis/gates/qwen3.5-9b.json": "038468150360344aba17107fb81224a41c91112f050e16b6a53ac48928ad9b75",
+    "notes/research/LS_analysis/gates/qwen3.8-27b.json": "c16f6efa2449133a74dc32e615a16a4fe47fb0d200aa8350c3419ef8228bf95d",
+    "notes/research/LS_analysis/evaluation/gemma4-31b-it/scores.jsonl": "6540b96690f29226da753026aeca6acd972c75374247626d4ee9f30959264e9c",
+    "notes/research/LS_analysis/evaluation/llama3.1-8b/scores.jsonl": "5311c90ab6193a8cbc3e0fb319df3215271ea31274301d9a80788ae8cfea0a32",
+    "notes/research/LS_analysis/evaluation/mistral-7b-v0.3/scores.jsonl": "a3d8a756ef036cbba35d87446844a1dbfae14be230c1ce263a12568039f386ad",
+    "notes/research/LS_analysis/evaluation/olmo2-7b-instruct/scores.jsonl": "3099c97d4167355cceddec2675a6643f25cc35a596581cc5dccef43e02734c2d",
+    "notes/research/LS_analysis/evaluation/qwen3-8b/scores.jsonl": "d59cfb83784c04e277f46bb22dc83202f24bcfbc3b39de9efccd1a295ee4aecb",
+    "notes/research/LS_analysis/evaluation/qwen3.5-9b/scores.jsonl": "43170b19cbce31ad41d1819c05ee1d8a70da36db6f314ee9f66a3011b6251984",
+    "notes/research/LS_analysis/evaluation/qwen3.8-27b/scores.jsonl": "62e28d41b0f74940e7da56d33a2bb1a9d7845d57cf344207422d460586f577b7"
+  },
+  "local_sha256": {
+    "evidence.py": "0eee88612716c9a30b83306cd3381465551113c32aafbb0ef57fad7e6e268542",
+    "test_evidence.py": "e8c538d4c5e680f0dcb0ea58f8d53c50f4ead4b1ce1fbdad8cd2728946ac9eef",
+    "evidence_plan.md": "e4501feff98463a9787aa6687ce1f41bd367dc5b88562fcec064ec20c8db0434"
+  },
+  "python": "3.14.3",
+  "numpy": "2.4.6",
+  "scipy": "1.18.1",
+  "item_and_prompt_checks": {
+    "matched_rows_per_model": 96,
+    "keys_per_row": 356,
+    "selected_keys": [
+      "goal|0|H0|A|f",
+      "goal|0|H0|A|s",
+      "goal|0|H0|B|f",
+      "goal|0|H0|B|s",
+      "goal|0|Hn|A|f",
+      "goal|0|Hn|A|s",
+      "goal|0|Hn|B|f",
+      "goal|0|Hn|B|s",
+      "goal|v|H0|A|f",
+      "goal|v|H0|A|s",
+      "goal|v|H0|B|f",
+      "goal|v|H0|B|s",
+      "goal|v|Hn|A|f",
+      "goal|v|Hn|A|s",
+      "goal|v|Hn|B|f",
+      "goal|v|Hn|B|s",
+      "neutral|-|H0|-|f",
+      "neutral|-|H0|-|s",
+      "neutral|-|Hn|-|f",
+      "neutral|-|Hn|-|s"
+    ],
+    "adjacent_pairs_verified": 95,
+    "all_models_pass_evaluate_G0_G1_G2_G3_polarity_avg": true
+  },
+  "group_sizes": {
+    "verb": {
+      "pick up": 17,
+      "locate": 17,
+      "grab": 13,
+      "fetch": 11,
+      "get": 6,
+      "collect": 11,
+      "find": 14,
+      "retrieve": 7
+    },
+    "announce": {
+      "5": 12,
+      "4": 14,
+      "2": 21,
+      "0": 14,
+      "1": 17,
+      "3": 18
+    }
+  }
+}
