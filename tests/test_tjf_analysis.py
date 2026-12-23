@@ -366,3 +366,27 @@ def test_incomplete_or_duplicate_passes_refused():
         A.Data.from_rows(tr, rows[1:])
     with pytest.raises(A.MalformedInput, match="duplicate pass"):
         A.Data.from_rows(tr, rows + rows[:1])
+
+
+# ------------------------------------------------------------------------------------------ interface alignment
+def test_q17_one_score_row_serves_every_agent_with_the_hash():
+    tr, rows = P.make(seed=19, n_games=6, agents=(("qwen3-8b", 0.3),))
+    twin = dict(tr[0], agent="llama3.1-8b")
+    d = A.Data.from_rows(tr + [twin], rows)
+    i = [k for k, t in enumerate(d.traj) if t["traj_hash"] == twin["traj_hash"]]
+    assert len(i) == 2 and {d.traj[k]["agent"] for k in i} == {"qwen3-8b", "llama3.1-8b"}
+    assert d.arms["A1"].s[i[0]] == d.arms["A1"].s[i[1]]
+    with pytest.raises(A.MalformedInput, match="within one agent"):
+        A.Data.from_rows(tr + [dict(tr[0])], rows)
+
+
+def test_g1_strict_sign_and_g0_single_tokens_key_as_part2():
+    tr, rows = P.make(seed=20, n_games=40)
+    for r in rows:                                       # A2 polarity scores exactly 0: agree with nothing
+        if r["arm"] == "A2":
+            r["lp_yes"] = r["lp_no"] = math.log(0.5)
+    d = A.Data.from_rows(tr, rows)
+    g = A.gates_dev(d.subset(d.dev), ["A2"])
+    assert g["G1"]["value"] == [0.0, 0.0] and g["G1"]["pass"] is False
+    r = A.analyse(data(seed=10), ctx(gates_file=dict(GOOD, G0={"single_tokens": False})), secondary=False)
+    assert r["gates"]["G0"]["pass"] is False and r["gates"]["G0"]["single_token"] is False

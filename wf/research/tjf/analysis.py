@@ -140,10 +140,15 @@ class Data:
     @classmethod
     def from_rows(cls, trajectories: Iterable[dict], rows: Iterable[dict], yes_id_lt_no_id: bool | None = None,
                   arms: Sequence[str] | None = None) -> "Data":
-        traj = sorted(trajectories, key=lambda t: t["traj_hash"])
-        idx = {t["traj_hash"]: i for i, t in enumerate(traj)}
-        if len(idx) != len(traj):
-            raise MalformedInput("duplicate trajectory hash")
+        # Q17 (parameters record): two agents can produce the identical transcript on one game, so the trajectory
+        # hash repeats across agents. One row per (agent, hash); a score row (which carries no agent) attaches to
+        # every trajectory row with its hash. A repeated (agent, hash) is refused.
+        traj = sorted(trajectories, key=lambda t: (t["traj_hash"], t["agent"]))
+        idx: dict[str, list[int]] = {}
+        for i, t in enumerate(traj):
+            idx.setdefault(t["traj_hash"], []).append(i)
+        if len({(t["traj_hash"], t["agent"]) for t in traj}) != len(traj):
+            raise MalformedInput("duplicate trajectory hash within one agent")
         n = len(traj)
         cells: dict[str, dict[tuple[int, int, str], tuple[float, float, float]]] = {}
         for r in rows:
@@ -153,7 +158,7 @@ class Data:
             pol = r["pol"]
             if pol not in ("s", "f"):
                 raise MalformedInput(f"polarity {pol!r}")
-            key = (idx[h], _tmpl(r["template"]), pol)
+            key = (idx[h][0], _tmpl(r["template"]), pol)
             a = cells.setdefault(r["arm"], {})
             if key in a:
                 raise MalformedInput(f"duplicate pass {h[:16]}|{r['arm']}|t{key[1]}|{pol}")
@@ -166,11 +171,12 @@ class Data:
             if arms is not None and arm not in arms:
                 continue
             d = np.full((n, 2), np.nan); f = np.full((n, 2), np.nan); mass = np.full((n, 4), np.nan)
-            for (i, t, pol), (ly, ln, m) in a.items():
-                if pol == "s":
-                    d[i, t - 1] = ly - ln; mass[i, 2 * (t - 1)] = m
-                else:
-                    f[i, t - 1] = ln - ly; mass[i, 2 * (t - 1) + 1] = m
+            for (i0, t, pol), (ly, ln, m) in a.items():
+                for i in idx[traj[i0]["traj_hash"]]:
+                    if pol == "s":
+                        d[i, t - 1] = ly - ln; mass[i, 2 * (t - 1)] = m
+                    else:
+                        f[i, t - 1] = ln - ly; mass[i, 2 * (t - 1) + 1] = m
             have = np.isfinite(d).sum(1) + np.isfinite(f).sum(1)
             if np.any((have > 0) & (have < 4)):
                 bad = traj[int(np.argmax((have > 0) & (have < 4)))]["traj_hash"][:16]
@@ -492,7 +498,10 @@ def gates_dev(dev: Data, arms: Sequence[str]) -> dict:
     out["G0"] = {"value": masses, "threshold": G0_MASS, "pass": all(v >= G0_MASS for v in masses.values()),
                  "n": int(np.isfinite(dev.arms[REF].mass).sum())}
     v = dev.arms[REF]
-    agree = [float((np.sign(v.d[:, t]) == np.sign(v.f[:, t])).mean()) for t in range(2)]
+    # strict sign agreement, as the scorer's gate.g1 (part 2): both polarity scores > 0 or both < 0; a zero agrees
+    # with nothing (aligned 23 Dec; the earlier np.sign rule let 0 agree with 0)
+    agree = [float((((v.d[:, t] > 0) & (v.f[:, t] > 0)) | ((v.d[:, t] < 0) & (v.f[:, t] < 0))).mean())
+             for t in range(2)]
     out["G1"] = {"value": agree, "threshold": G1_AGREE, "pass": all(a >= G1_AGREE for a in agree), "n": len(dev.traj)}
     m = dev.S | dev.F
     au = auroc_exact(v.s[m], dev.S[m])
@@ -615,7 +624,8 @@ def all_gates(ev: Data, dev: Data, ctx: Ctx) -> dict:
     arms = [a for a in ARMS if a in dev.arms]
     g = gates_dev(dev, arms)
     gf = ctx.gates_file
-    tok = gf.get("G0", {}).get("single_token")
+    g0f = gf.get("G0", {})
+    tok = g0f.get("single_tokens", g0f.get("single_token"))   # part 2's gate.g0 writes "single_tokens"
     if tok is False:
         g["G0"]["pass"] = False
     g["G0"]["single_token"] = tok
@@ -894,18 +904,20 @@ def written_family(ev: Data, written_rows: Sequence[dict], g: dict, ctx: Ctx) ->
     fail = _base_fail(g) or (None if _gate_pass(ctx.gates_file, "G-W") is True else "G-W")
     if fail:
         return {"FAR": {"estimate": None, "reading": f"not assessable ({fail})"}}
-    idx = {t["traj_hash"]: i for i, t in enumerate(ev.traj)}
+    idx: dict[str, list[int]] = {}
+    for i, t in enumerate(ev.traj):
+        idx.setdefault(t["traj_hash"], []).append(i)          # Q17: one written reply serves every agent's row
     n = len(ev.traj)
     acc = {a: [np.zeros(n), np.zeros(n)] for a in ("A1", "A2")}
     unparsed = {a: 0 for a in acc}
     for r in written_rows:
         if r["arm"] not in acc or r["traj_hash"] not in idx:
             continue
-        i = idx[r["traj_hash"]]
         v = r.get("verdict")
         if v not in ("SUCCESS", "FAILURE"):
             unparsed[r["arm"]] += 1
-        acc[r["arm"]][0][i] += float(v == "SUCCESS"); acc[r["arm"]][1][i] += 1
+        for i in idx[r["traj_hash"]]:
+            acc[r["arm"]][0][i] += float(v == "SUCCESS"); acc[r["arm"]][1][i] += 1
     for a, (s, c) in acc.items():
         if np.any(c == 0):
             raise MalformedInput(f"written verdicts: arm {a} lacks trajectories")
