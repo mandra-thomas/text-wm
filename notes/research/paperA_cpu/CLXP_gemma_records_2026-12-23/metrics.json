@@ -1,0 +1,17 @@
+{
+  "model": "gemma4-31b-it",
+  "scoring_job": "7891737",
+  "resume_job": "7891738",
+  "scoring_exit": "0:0",
+  "resume_exit": "0:0",
+  "code_commit": "a76c8a4",
+  "code_tag": "research-CLX-pilot-2026-12-23",
+  "verified_files": 647,
+  "planned_goal_seed_pairs": 215,
+  "episode_records": 430,
+  "expected_episode_records": 430,
+  "missing_episode_records": 0,
+  "state_cache_files": 215,
+  "analysis_status": "not run; scientific analysis requires independent review",
+  "provenance_limitation": "run_info commit_hash is null; code tag is recorded in the Slurm START log"
+}
