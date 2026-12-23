@@ -304,3 +304,17 @@ Implemented on CPU: items and parameters, the frozen-analysis candidate, the sco
 - the quoted residual clause will appear in real models whenever a residual of about 0.004 or more is resolved at 418 targets, including estimator bias;
 - split labels may be common if the goal and indicator belief shifts differ substantially in real models, which is the honest outcome when the two generic-failure models disagree;
 - CS-Q8 makes a negligible H3 unreachable in a model whose goal-cue belief shift has a 95% lower bound below about 0.25.
+
+## 13. Smoke record (23 Dec 2026, before any main job)
+
+Code at tag `research-ADR-action-dependent-relevance-params-2026-12-23` (commit 6339ae4; the design-frozen tag is its ancestor), run from a clean clone. One smoke job per model, nodes atl1-1-03-004-21-0 and atl1-1-03-004-23-0 excluded. The smoke reads only shapes, ranges, non-finite values, timing and the two-code mass of the goal-free cells. No goal-cell score of the smoke families was read.
+
+| Model | Job | Card | Elapsed | Smoke pass | Prompts (2 families x 214) | Non-finite | Two-code mass, minimum | Median over gate cells | Seconds per prompt | Raw projected scoring GPU-h |
+|---|---|---|---|---|---|---|---|---|---|---|
+| qwen3-8b | 7902956 | L40S | 3:20 | yes | 428 | 0 | 0.9997 | 0.9999 | 0.067 | 3.37 |
+| qwen3.5-9b | 7902959 | L40S | 4:26 | yes | 428 | 0 | 0.9322 | 0.9517 | 0.100 | 5.04 |
+| gemma4-31b-it | 7902960 | H100 | 4:55 | yes | 428 | 0 | 0.9985 | 1.0000 | 0.100 | 5.02 |
+| qwen3.8-27b | 7902961 | H100 | 3:17 | yes | 428 | 0 | 0.8296 | 0.9131 | 0.159 | 7.97 |
+| mistral-7b-v0.3 | 7902962 | L40S | 3:28 | yes | 428 | 0 | 0.2811 | 0.6785 | 0.061 | 3.04 |
+
+All five smoke jobs passed, so all five models go to the main stage. The token checks for Mistral-7B-v0.3 and Qwen3-8B had passed before the freeze. The two-code mass is a smoke reading only. G-MASS is a dev gate (section 5) and is applied there unchanged. The low Mistral mass is noted here, before any dev score exists. The projections are raw: no multiplier, and model load not included.
