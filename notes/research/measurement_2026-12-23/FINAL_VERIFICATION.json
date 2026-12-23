@@ -1,0 +1,9 @@
+{
+  "verified_utc": "2026-12-23T18:56:35.469760+00:00",
+  "scratch_to_archive_sha256_matches": 69,
+  "mismatches": 0,
+  "downstream_internal_manifest": "all entries match",
+  "scope": "all delivered research artifacts, excluding cache directories; top manifest also covers this verification record",
+  "scientific_checks": "RUN_RECORD.json and independent review files",
+  "gpu_hours": 0
+}

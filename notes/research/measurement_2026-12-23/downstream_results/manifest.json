@@ -1,0 +1,183 @@
+{
+  "sources_revision": "0f208e3f2d1fa0f38b5b365188a8e225dc68aa85",
+  "scoring_revision": "68ba106107a245415b3b4e94fee9d0f7776871ce",
+  "python": "3.14.3",
+  "numpy": "2.4.6",
+  "seed": 2026122307,
+  "draws": 4000,
+  "games": 81,
+  "sealed_games_excluded": 69,
+  "qualification_games_excluded": 60,
+  "retained_states": 552,
+  "retained_candidates": 2760,
+  "resampling": "sorted game IDs, replacement, shared draws",
+  "slots": 16,
+  "adjusted_normal_critical": 2.9551668474978343,
+  "grid_nats": 0.015625,
+  "sha256": {
+    "data/ds_pa/depdag_v1.jsonl.gz": "6fbe083c6f76d36b896073c4eb297e2986b20b5b2448b51aaf4bd236ad06eacd",
+    "sealed_games_depdag.txt": "2dd7a95f0834f5bbe6c0774db937f8d3418cdea3bc330862133a7cfdc77daf9d",
+    "notes/research/DS/dsq_qual/qual_metrics.json": "01dbad0860d343708df6b9bb286d12ababe02fc1eaeffaf7bdfa190449875428",
+    "notes/research/DS/dsq_depdag/metrics.json": "e6464232107dd4de3cc2e2adb18884b89792983f4024794b7f7ec595ba870447",
+    "DSPA/SHA256SUMS_wave2.txt": "c1fd5ad985f5d50b0e0f6612c6672497f8736d8c6931fd05563186978c396eb6",
+    "downstream.py": "d8b8c7d40100be3d77878548d7b8b64c6ea0754db3e3cceaa4c3b8b0b4d40fa0",
+    "DSPA/runs/conf_depdag/mistral-7b-v0.3/COMPLETE_shard00": "afbe158ec9905954e45c3119d3552e82151280c066a1aa63b219b3f6202af2c0",
+    "DSPA/runs/conf_depdag/mistral-7b-v0.3/run_meta_mistral-7b-v0.3_shard00_7811773.json": "640659079ef584f1831ff75aa0a0f012d7520fb88c00a59c28eafcf248e08060",
+    "DSPA/runs/conf_depdag/mistral-7b-v0.3/scores_mistral-7b-v0.3_shard00.jsonl": "e24273d903388d5f2d2b987badf369fb788359dd3cea27971483dcc8f0e6ea41",
+    "DSPA/runs/conf_depdag/mistral-7b-v0.3/COMPLETE_shard01": "545b5d90bdc13919d90805954d2c52ba8b88961b89e84cafaff93d4befb36e37",
+    "DSPA/runs/conf_depdag/mistral-7b-v0.3/run_meta_mistral-7b-v0.3_shard01_7811777.json": "de69e9f1a3cfb670c51cbe160ba807eb5faffc1c6e2d3801e6e716c08233c4e5",
+    "DSPA/runs/conf_depdag/mistral-7b-v0.3/scores_mistral-7b-v0.3_shard01.jsonl": "40ef02c8174331c6088a0548d68a247fb41baeb6dadee88015cb44593d110104",
+    "DSPA/runs/conf_depdag/qwen3-8b/COMPLETE_shard00": "e2094631a016ae213b6ba2e3d7da8ecd66085f9b0272d8853597869d405a9766",
+    "DSPA/runs/conf_depdag/qwen3-8b/run_meta_qwen3-8b_shard00_7811774.json": "ad6d37dfa6ac17fb889c9098b24331523c6bf12f72d85954aba679527b6cc3c4",
+    "DSPA/runs/conf_depdag/qwen3-8b/scores_qwen3-8b_shard00.jsonl": "3efa39a6b1953192d45d2a27b954db94c5c6f07fa943d675ceb38edfbb163998",
+    "DSPA/runs/conf_depdag/qwen3-8b/COMPLETE_shard01": "adf185dc345ee8c46393d9b0825d9e70dd995ff50977c40424dcb15561f33c55",
+    "DSPA/runs/conf_depdag/qwen3-8b/run_meta_qwen3-8b_shard01_7811778.json": "49ed45c4b091d8d402f59040952b4ccb705148246df3269ce2f6609bb22c8b64",
+    "DSPA/runs/conf_depdag/qwen3-8b/scores_qwen3-8b_shard01.jsonl": "00138883e6bbaf3701db0f2aa57cebfb09d336b8617e8312288070905bffef09",
+    "DSPA/runs/conf_depdag/qwen3.5-9b/COMPLETE_shard00": "a1f31b60aaaeffda838f6b6c40761b9d5cfcd3d6721f7af156da88ddcf843284",
+    "DSPA/runs/conf_depdag/qwen3.5-9b/run_meta_qwen3.5-9b_shard00_7811775.json": "2d049b4dc0227700c91ca481910b23d967c92935e975b05f3151e0b0e1d65ce7",
+    "DSPA/runs/conf_depdag/qwen3.5-9b/scores_qwen3.5-9b_shard00.jsonl": "29c35cae2afb925c6d9dcc6c4724d5f7a50f490641d05824340fdfd87a5b039a",
+    "DSPA/runs/conf_depdag/qwen3.5-9b/COMPLETE_shard01": "a98a03e45b530419c87600344c6addbde72b2d386675020c395e1509dfc0aa43",
+    "DSPA/runs/conf_depdag/qwen3.5-9b/run_meta_qwen3.5-9b_shard01_7811779.json": "9ad17fc5d9f1a49180fdd97b93a1804f7c364a55e7c4c5bd5d08d85cb11069c7",
+    "DSPA/runs/conf_depdag/qwen3.5-9b/scores_qwen3.5-9b_shard01.jsonl": "dc4b453a231126853d18e721e7615e9663e3488431d7bd76042985fea6c19dde",
+    "DSPA/runs/conf_depdag/gemma4-31b-it/COMPLETE_shard00": "65bcab7cad2228eb1645a625233af0f0f4b173c9a2df8dbf3c4611afde9f0bec",
+    "DSPA/runs/conf_depdag/gemma4-31b-it/run_meta_gemma4-31b-it_shard00_7811776.json": "c62b64b1f90f1d22e182acb07ba0cfdec692fadcc7fd1dc756209fdad6562636",
+    "DSPA/runs/conf_depdag/gemma4-31b-it/scores_gemma4-31b-it_shard00.jsonl": "818bacf3558bd862b224bd77b0a4b1c22dfc61b687d9460e647ac523d568f227",
+    "DSPA/runs/conf_depdag/gemma4-31b-it/COMPLETE_shard01": "994cab6c8b3b5b160aca50891eca90dd95882a6bbd2137ed9a5079ae49205587",
+    "DSPA/runs/conf_depdag/gemma4-31b-it/run_meta_gemma4-31b-it_shard01_7811780.json": "c56dc5296bbc4980122e9e6b70fbed3da6e22884f1a2a5688cf1541e572e1f1c",
+    "DSPA/runs/conf_depdag/gemma4-31b-it/scores_gemma4-31b-it_shard01.jsonl": "a6b0a6c0cf3d388c11bbf0d6b00dd66408ac3e5804a19908efa7b761820bdec6"
+  },
+  "models": {
+    "mistral-7b-v0.3": {
+      "status": "assessable",
+      "gates": {
+        "Q1": true,
+        "Q2": true,
+        "Q3": true,
+        "Q4": true,
+        "Q5_exp": true,
+        "Q1_craft": true
+      },
+      "passed": true,
+      "tau_fpr10": {
+        "neutral": 7.15625,
+        "aware": 5.640625,
+        "swapped": 4.328125,
+        "blind": 5.53125
+      },
+      "n_dev_fin": {
+        "neutral": 2005,
+        "aware": 2005,
+        "swapped": 2005,
+        "blind": 2005
+      },
+      "fallback": {
+        "neutral": false,
+        "aware": false,
+        "swapped": false,
+        "blind": false
+      },
+      "model_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "coverage_keys": 11040,
+      "analyzed_keys": 8280
+    },
+    "qwen3-8b": {
+      "status": "assessable",
+      "gates": {
+        "Q1": true,
+        "Q2": true,
+        "Q3": true,
+        "Q4": true,
+        "Q5_exp": true,
+        "Q1_craft": true
+      },
+      "passed": true,
+      "tau_fpr10": {
+        "neutral": 4.453125,
+        "aware": -1.0,
+        "swapped": -2.09375,
+        "blind": 3.8125
+      },
+      "n_dev_fin": {
+        "neutral": 2005,
+        "aware": 2005,
+        "swapped": 2005,
+        "blind": 2005
+      },
+      "fallback": {
+        "neutral": false,
+        "aware": false,
+        "swapped": false,
+        "blind": false
+      },
+      "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "coverage_keys": 11040,
+      "analyzed_keys": 8280
+    },
+    "qwen3.5-9b": {
+      "status": "assessable",
+      "gates": {
+        "Q1": true,
+        "Q2": true,
+        "Q3": true,
+        "Q4": true,
+        "Q5_exp": true,
+        "Q1_craft": true
+      },
+      "passed": true,
+      "tau_fpr10": {
+        "neutral": 0.5625,
+        "aware": 1.484375,
+        "swapped": 1.75,
+        "blind": 0.515625
+      },
+      "n_dev_fin": {
+        "neutral": 2005,
+        "aware": 2005,
+        "swapped": 2005,
+        "blind": 2005
+      },
+      "fallback": {
+        "neutral": false,
+        "aware": false,
+        "swapped": false,
+        "blind": false
+      },
+      "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "coverage_keys": 11040,
+      "analyzed_keys": 8280
+    },
+    "gemma4-31b-it": {
+      "status": "assessable",
+      "gates": {
+        "Q1": true,
+        "Q2": true,
+        "Q3": true,
+        "Q4": true,
+        "Q5_exp": true,
+        "Q1_craft": true
+      },
+      "passed": true,
+      "tau_fpr10": {
+        "neutral": -19.1875,
+        "aware": -19.640625,
+        "swapped": -17.625,
+        "blind": -18.53125
+      },
+      "n_dev_fin": {
+        "neutral": 2005,
+        "aware": 2005,
+        "swapped": 2005,
+        "blind": 2005
+      },
+      "fallback": {
+        "neutral": false,
+        "aware": false,
+        "swapped": false,
+        "blind": false
+      },
+      "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "coverage_keys": 11040,
+      "analyzed_keys": 8280
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "created_utc": "2026-12-23T18:38:47.880178+00:00",
+  "kind": "CPU-only archival exploratory reanalysis; exact source snapshot, no committed snapshot required by plan",
+  "files": {
+    "PLAN.md": "5d30bfd0a78eea0accb15e1e3aa7d654201aed42c750481ce2776d23875adfd4",
+    "METHODS_REVIEW.md": "4d95da949dd1b9233f778f263692d47ac565f79df5925016599d3a2970c33bf3",
+    "analyze.py": "f1795d18db928bf9d393df3563cfe6ccee3eb23fdb031428aa73b51d09e4afaf",
+    "test_analysis.py": "844458c10c59824f4068b0eb17e2e3dca73bbb593e4167c23f73e8ac1b8cbdbc",
+    "AUDIT_MEASUREMENTS.md": "8b82e0ba2927586c2d5354e361b15e99d1213af52d167c30ad6ec9dee0b8e54c",
+    "CODE_REVIEW.md": "67fb57c68a2c159f341a4b629107937e2e1801ed69e50b49dc7def66419d57c4"
+  },
+  "tests": "8 planted tests pass; independent review pending confirmation",
+  "gpu_hours": 0
+}

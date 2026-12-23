@@ -1,0 +1,54 @@
+{
+  "completed_utc": "2026-12-23T18:56:01.754726+00:00",
+  "status": "complete; all three CPU analyses independently reviewed",
+  "gpu_hours": 0,
+  "new_model_predictions": 0,
+  "core": {
+    "pairs": 289,
+    "games": 108,
+    "models": 4,
+    "readouts": 2,
+    "cells": 48,
+    "bootstrap": 2000,
+    "historical_endpoint_checks": 144,
+    "max_historical_residual": 1.7763568394002505e-15,
+    "repeat_scores_exact": 720,
+    "synthetic_tests_passed": 8,
+    "code_sha256": "f1795d18db928bf9d393df3563cfe6ccee3eb23fdb031428aa73b51d09e4afaf"
+  },
+  "downstream": {
+    "games": 81,
+    "states": 552,
+    "candidates": 2760,
+    "models": 4,
+    "cells": 16,
+    "bootstrap": 4000,
+    "rankings": 96,
+    "planned_ranking_differences": 16,
+    "reserved_games_excluded": 69,
+    "synthetic_tests_passed": 19,
+    "code_sha256": "d8b8c7d40100be3d77878548d7b8b64c6ea0754db3e3cceaa4c3b8b0b4d40fa0"
+  },
+  "x2": {
+    "textworld_pairs": 331,
+    "textworld_worlds": 163,
+    "alfworld_pairs": 143,
+    "alfworld_games": 51,
+    "models": 4,
+    "qualified_models": 2,
+    "cells": 16,
+    "bootstrap": 2000,
+    "historical_endpoint_checks": 72,
+    "repeat_scores_exact": 312,
+    "synthetic_tests_passed": 13,
+    "code_sha256": "e2855ad6421f09c5dd973fdcc8faa12bb54ca172961fead5374700100f4f0f88"
+  },
+  "disclosures": [
+    "All new results exploratory reuse; X2 extension selected after X1 results.",
+    "No new gate, threshold or estimand changed after its results.",
+    "X1 secondary history/mention wording corrected after independent metadata review.",
+    "Two qualification score snippets exposed during downstream schema inspection, not used in analyses; final reader filters before decoding.",
+    "Same-input low-precision repeats do not bound shared numerical error.",
+    "Existing frozen manuscripts and active holdouts untouched."
+  ]
+}

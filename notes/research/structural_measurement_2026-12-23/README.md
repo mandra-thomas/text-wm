@@ -2,6 +2,8 @@
 
 This investigation asks which measurements can distinguish how a predictor responds to evidence, state and action structure, beyond the size of its task-line effect. It audits completed work before adding analyses. All new score analyses reuse existing data and are exploratory; no frozen result or qualification gate is changed.
 
+The [session index](../measurement_session_2026-12-23.md) also links the complete [earlier measurement reanalysis](../measurement_2026-12-23/README.md), including its code, metrics, figures, plans and reviews.
+
 Start with the [results synthesis](../structural_measurement_results_2026-12-23.md). The [evidence report](evidence_report.md) gives all seven models, both wordings, neutral splits and question sensitivities. The [ranking report](ranking_report.md) gives all four models, both task lines, pair-transition tables, numerical sensitivity and fixed-objective one-step regret. [Validation and reproduction](validation.md) records checks and commands.
 
 ## Coverage and decisions

@@ -1,0 +1,53 @@
+def margin_target(bins_by_model,y,g,outcome,min_games=5):
+    mask=y==outcome
+    hist={mod:np.bincount(bb[mask],minlength=6)/mask.sum() for mod,bb in bins_by_model.items()}
+    ng={mod:[len(set(g[mask&(bb==b)])) for b in range(6)] for mod,bb in bins_by_model.items()}
+    support=np.all(np.array(list(ng.values()))>=min_games,axis=0)
+    target=np.mean(list(hist.values()),axis=0)*support
+    if target.sum()>0:target=target/target.sum()
+    return support,target,hist,ng
+
+def apply_target(h,bins,mask,target,w):
+    vals=[];iw=np.zeros(len(h))
+    for b in np.flatnonzero(target):
+        mb=mask&(bins==b)
+        vals.append(target[b]*wmean(h[mb],w[:,mb]));iw[mb]=target[b]/mb.sum()
+    return (np.sum(vals,axis=0) if vals else np.full(len(w),np.nan)),iw
+
+def weight_summary(iw,g):
+    if iw.sum()==0:return None
+    iw=iw/iw.sum();gw=np.bincount(g,weights=iw)
+    return {'item_effective_n':float(1/np.sum(iw*iw)),'game_effective_n':float(1/np.sum(gw*gw)),'max_normalized_item_weight':float(iw.max()),'max_normalized_game_weight':float(gw.max())}
+
+def paired_summary(vals):
+    models=list(vals);valid=np.logical_and.reduce([np.isfinite(v) for v in vals.values()])
+    return {'joint_valid_bootstrap':int(valid[1:].sum()),'models':{mod:estimate(np.where(valid,v,np.nan)) for mod,v in vals.items()},'model_differences':{a+'-minus-'+b:estimate(np.where(valid,vals[a]-vals[b],np.nan)) for j,a in enumerate(models) for b in models[j+1:]}}
+
+def margin_compare(cache,rd,arm,y,w,g,models):
+    blocks={};vals={};iw={};eligible={}
+    for outcome in [0,1]:
+        mask=y==outcome
+        support,target,hist,ng=margin_target({mod:cache[mod,rd,arm]['bins'] for mod in models},y,g,outcome)
+        eligible[outcome]=bool(np.any(support[3:]))
+        block={'assessable':eligible[outcome],'reason':None if eligible[outcome] else 'no common positive-margin bin; strict-corruption vulnerability not assessable','support_bins':np.flatnonzero(support).tolist(),'target_weights':target.tolist(),'games_per_bin':ng,'models':{}}
+        for mod in models:
+            c=cache[mod,rd,arm];bins=c['bins'];correct=(c['s0']>0)==y;h=correct&((c['s1']>0)!=y);q=~correct&((c['s1']>0)==y)
+            retained=mask&support[bins]
+            raw=wmean(h[mask],w[:,mask]);overlap=wmean(h[retained],w[:,retained]);standard,weights=apply_target(h,bins,mask,target,w)
+            iw[outcome,mod]=weights;vals[outcome,mod]={'raw':raw,'overlap':overlap,'standardized':standard}
+            details={}
+            for b in range(6):
+                mb=mask&(bins==b);n=int(mb.sum())
+                details[str(b)]={'n':n,'games':len(set(g[mb])),'baseline_correct_n':int(np.sum(mb&correct)),'baseline_correct_games':len(set(g[mb&correct])),'baseline_ties_n':int(np.sum(mb&(c['s0']==0))),'retained':bool(support[b]),'metrics':{name:estimate(wmean(v[mb],w[:,mb])) for name,v in [('B',c['d']),('I',abs(c['d'])),('H',h),('Q',q)]} if n else None}
+            block['models'][mod]={'H_raw':estimate(raw),'H_overlap':estimate(overlap),'H_standardized_descriptive':estimate(standard),'retained_fraction':float(np.sum(hist[mod]*support)),'weights':weight_summary(weights,g),'bins':details}
+        block['comparisons']={'raw':paired_summary({mod:vals[outcome,mod]['raw'] for mod in models})}
+        if eligible[outcome]:
+            for metric in ['overlap','standardized']:block['comparisons'][metric]=paired_summary({mod:vals[outcome,mod][metric] for mod in models})
+        blocks[str(outcome)]=block
+    blocks['pooled']={'assessable':all(eligible.values()),'comparisons':{'raw':paired_summary({mod:(vals[0,mod]['raw']+vals[1,mod]['raw'])/2 for mod in models})}}
+    if all(eligible.values()):
+        for metric in ['overlap','standardized']:blocks['pooled']['comparisons'][metric]=paired_summary({mod:(vals[0,mod][metric]+vals[1,mod][metric])/2 for mod in models})
+        blocks['pooled']['weights']={mod:weight_summary((iw[0,mod]+iw[1,mod])/2,g) for mod in models}
+    else:blocks['pooled']['reason']='one or both outcomes lack common positive-margin support; raw rates remain available'
+    return blocks
+
