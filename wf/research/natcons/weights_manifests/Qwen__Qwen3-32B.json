@@ -18,6 +18,8 @@
   "*.msgpack",
   "*.h5"
  ],
+ "n_files": 24,
+ "total_bytes": 65540268929,
  "files": [
   {
    "name": "config.json",
