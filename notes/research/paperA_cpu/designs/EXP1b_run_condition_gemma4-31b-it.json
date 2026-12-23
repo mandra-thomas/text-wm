@@ -1,0 +1,39 @@
+{
+ "design": "EXP1b",
+ "exp1_metrics_file": "metrics.json",
+ "exp1_metrics_sha256": "447371590665d81f36cdb20a0a443338246050d8e1a94b00fc702b6c530bb91a",
+ "models": {
+  "gemma4-31b-it": {
+   "decision": "run",
+   "exp1_categories": {
+    "announced_random": "A",
+    "settled_success": "A"
+   },
+   "exp1_status": "complete",
+   "exp1_yn_status": {
+    "announced_random": "shifts",
+    "settled_success": "shifts"
+   },
+   "trigger_families": [
+    "announced_random",
+    "settled_success"
+   ]
+  },
+  "qwen3-8b": {
+   "decision": "run (EXP1 yes/no status absent)",
+   "exp1_categories": {},
+   "exp1_status": "absent from EXP1 metrics",
+   "exp1_yn_status": {},
+   "trigger_families": []
+  },
+  "qwen3.5-9b": {
+   "decision": "run (EXP1 yes/no status absent)",
+   "exp1_categories": {},
+   "exp1_status": "absent from EXP1 metrics",
+   "exp1_yn_status": {},
+   "trigger_families": []
+  }
+ },
+ "record_version": 1,
+ "rule": "W"
+}

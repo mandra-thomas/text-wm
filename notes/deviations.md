@@ -870,3 +870,26 @@ section 15.
 - **Unchanged.** Scoring, prompts, gates, number controls, margins, estimands, decision rules, the analysis code, the
   addendum and the run-condition record. Per-model output equals the frozen analysis of all three models with the
   others marked (test). Summary sentences count the two analysed models; "the models" stays unavailable. No pooling.
+
+## EXP1b, D-G1: Gemma-4-31B-it scored under its own run-condition record, in a separate root (2026-12-23)
+
+Recorded and tagged (`research-EXP1b-state-posterior-deviation-2026-12-23-DG1`) before any Gemma-4-31B-it EXP1b job,
+smoke included. Settles the open point of D-R1.
+
+- **Trigger.** Gemma's EXP1 addendum (the identical frozen EXP1 analysis on Gemma alone) is complete. Rule W on its
+  metrics gives "run": the yes/no status is "shifts" for both announced random and settled success.
+- **Record.** `notes/research/paperA_cpu/designs/EXP1b_run_condition_gemma4-31b-it.json`, the trigger's output on the
+  addendum metrics, unedited (notes beside it). Only its Gemma entry is used; the Qwen entries read "status absent"
+  because the addendum file holds Gemma alone, and the Qwen models keep the decisions of `EXP1b_run_condition.json`.
+- **Separate root.** Gemma is scored in its own run root (own scores, logs and job list), with the addendum metrics as
+  `EXP1B_EXP1_METRICS`. The scorer binds Gemma's run metadata, practice and gates files to this record's SHA-256, as
+  frozen; the analysis requires every gates file to carry the SHA-256 of the record it is given. Gemma's analysis is
+  therefore a separate addendum run on this root with this record (D-A1 subset entry point, `--models gemma4-31b-it`),
+  reported separately. Nothing is pooled with the Qwen analysis, whose outputs are unchanged.
+- **Change (job plumbing only).** `pace/EXP1b_submit.sh`, `pace/EXP1b_gpu.sbatch` and `pace/EXP1b_analysis.sbatch` read
+  the record path from `EXP1B_RECORD_REL` (default: the original record; restricted to `EXP1b_run_condition*.json` in
+  the designs folder; still required to be committed and to carry the metrics file's SHA-256), and the submit script
+  scores only the models in `EXP1B_ONLY_MODELS` when it is set. Defaults reproduce the previous behaviour exactly
+  (test `test_dg1_own_record_and_model_list`).
+- **Unchanged.** Rule W, the scorer, prompts, items, gates, number controls, margins, readouts, the GPU card
+  (CARD_80GB H100), the analysis code, the parameters addendum, the original record and every Qwen file.

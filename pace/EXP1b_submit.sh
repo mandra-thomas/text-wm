@@ -17,6 +17,8 @@
 # Required environment (no cluster path is written in this file):
 #   EXP1B_ROOT, EXP1B_CODE, EXP1B_SERVE_ENV, EXP1B_HF_CACHE, EXP1B_EXP1_METRICS   as in pace/EXP1b_gpu.sbatch
 #   EXP1B_USED_GPUH   study GPU-hours used OUTSIDE the jobs in jobs.txt (0 if none), for smoke and main
+# Optional (deviation D-G1): EXP1B_RECORD_REL, the committed run-condition record of this root (default the record
+#   above); EXP1B_ONLY_MODELS, space-separated models scored in this root (default all the record marks "run").
 # Optional: EXCLUDE_NODES, EXP1B_ACCOUNT, EXP1B_QOS, EXP1B_NICE (default 0), EXP1B_PART_L40S (default
 #   "coc-gpu,ice-gpu"), EXP1B_PART_H100 (default "ice-gpu"), EXP1B_PART_CPU (default "ice-cpu").
 # `project` prints raw projections only.
@@ -25,7 +27,9 @@ ROOT="${EXP1B_ROOT:?}"; CODE="${EXP1B_CODE:?}"; SERVE="${EXP1B_SERVE_ENV:?}"; : 
 METRICS="${EXP1B_EXP1_METRICS:-}"
 PY="${SERVE}/bin/python"
 PARAMS="${CODE}/notes/research/paperA_cpu/designs/EXP1b_parameters.md"
-RECORD_REL="notes/research/paperA_cpu/designs/EXP1b_run_condition.json"
+RECORD_REL="${EXP1B_RECORD_REL:-notes/research/paperA_cpu/designs/EXP1b_run_condition.json}"   # D-G1: a committed record of this folder
+[[ "${RECORD_REL}" =~ ^notes/research/paperA_cpu/designs/EXP1b_run_condition[A-Za-z0-9._-]*\.json$ ]] \
+  || { echo "EXP1B_RECORD_REL ${RECORD_REL} is not an EXP1b run-condition record path: refused"; exit 2; }
 EXCL="${EXCLUDE_NODES:-atl1-1-03-004-21-0,atl1-1-03-004-23-0}"
 MODE="${1:?mode: trigger | smoke | project | main | analysis | exclude-pending}"
 cd "${CODE}"
@@ -51,12 +55,16 @@ COMMON=("--nice=${EXP1B_NICE:-0}" "--chdir=${ROOT}" "--exclude=${EXCL}")
 
 models() {  # QUEUE_ORDER without "not run (hardware)" and without models the record marks "not run"
   pyc - "${PARAMS}" "${CODE}/${RECORD_REL}" "${METRICS}" <<'PY'
-import sys
+import os, sys
 from wf.research.lsqb import params as PR, trigger as T
 p = PR.load(sys.argv[1])
 rec = T.load_record(sys.argv[2], sys.argv[3])
 hw = set(p.not_run_hardware())
-print(" ".join(m for m in p.queue_order if m not in hw and T.is_run(rec, m)))
+only = os.environ.get("EXP1B_ONLY_MODELS", "").split()     # D-G1: the models scored in this root (default: all)
+bad = [m for m in only if m not in PR.MODELS]
+if bad:
+    sys.exit(f"EXP1B_ONLY_MODELS: unknown model(s) {bad}: refused")
+print(" ".join(m for m in p.queue_order if m not in hw and T.is_run(rec, m) and (not only or m in only)))
 PY
 }
 
@@ -75,7 +83,8 @@ sub() {  # <model> <stage> <expect> sbatch-args... ; prints the job id; logs it 
   shift 3
   id=$(env -u WF_MOCK_SCORE -u WF_MOCK_ENV -u WF_MOCK_AGENT -u WF_LSQ_TEST -u WF_LSQB_TEST -u PYTHONPATH \
        -u HF_HUB_CACHE -u TRANSFORMERS_CACHE EXP1B_ROOT="${ROOT}" EXP1B_CODE="${CODE}" EXP1B_SERVE_ENV="${SERVE}" \
-       EXP1B_HF_CACHE="${EXP1B_HF_CACHE}" EXP1B_EXP1_METRICS="${METRICS}" EXP1B_MODEL="${model}" \
+       EXP1B_HF_CACHE="${EXP1B_HF_CACHE}" EXP1B_EXP1_METRICS="${METRICS}" EXP1B_RECORD_REL="${RECORD_REL}" \
+       EXP1B_MODEL="${model}" \
        EXP1B_STAGE="${stage}" EXP1B_EXPECT_GPU="${expect}" \
        sbatch --parsable --export=ALL "${COMMON[@]}" "$@") || return 1
   [[ "${id}" =~ ^[0-9]+$ ]] || return 1

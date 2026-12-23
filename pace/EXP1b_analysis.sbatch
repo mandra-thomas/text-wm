@@ -15,7 +15,9 @@
 set -euo pipefail
 ROOT="${EXP1B_ROOT:?}"; CODE="${EXP1B_CODE:?}"; SERVE="${EXP1B_SERVE_ENV:?}"; METRICS="${EXP1B_EXP1_METRICS:?}"
 PARAMS="${CODE}/notes/research/paperA_cpu/designs/EXP1b_parameters.md"
-RECORD_REL="notes/research/paperA_cpu/designs/EXP1b_run_condition.json"
+RECORD_REL="${EXP1B_RECORD_REL:-notes/research/paperA_cpu/designs/EXP1b_run_condition.json}"   # D-G1: a committed record of this folder
+[[ "${RECORD_REL}" =~ ^notes/research/paperA_cpu/designs/EXP1b_run_condition[A-Za-z0-9._-]*\.json$ ]] \
+  || { echo "EXP1B_RECORD_REL ${RECORD_REL} is not an EXP1b run-condition record path: refused"; exit 2; }
 cd "${CODE}"
 git tag --points-at HEAD | grep -qE '^research-EXP1b-state-posterior-(params|runcond|deviation)-' \
   || { echo "HEAD is not at an EXP1b params, run-condition or deviation tag: refused"; exit 2; }

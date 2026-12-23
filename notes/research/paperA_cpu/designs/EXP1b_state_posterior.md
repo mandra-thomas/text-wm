@@ -892,6 +892,14 @@ verified; schedule guard first):
 `PYTHONPATH=. python pace/EXP1b_analysis_subset.py --models qwen3-8b,qwen3.5-9b --record <out>/run_record.json --root <run>/scores --params notes/research/paperA_cpu/designs/EXP1b_parameters.md --run-condition notes/research/paperA_cpu/designs/EXP1b_run_condition.json --exp1-metrics <EXP1 metrics> --out <out>`.
 The cluster `analysis` stage is not used for these models.
 
+**Deviation D-G1 (2026-12-23): Gemma-4-31B-it under its own run-condition record.** Recorded and tagged
+(`research-EXP1b-state-posterior-deviation-2026-12-23-DG1`) before any Gemma EXP1b job. Rule W on the metrics of Gemma's
+EXP1 addendum gives "run" (both triggering families shift). The trigger's unedited output on those metrics is
+`EXP1b_run_condition_gemma4-31b-it.json`; only its Gemma entry is used. Gemma is scored in a separate run root under that
+record (`EXP1B_RECORD_REL`, `EXP1B_ONLY_MODELS=gemma4-31b-it`; job plumbing only, defaults unchanged), so its files bind
+to that record's SHA-256, and its analysis is a separate addendum on that root with that record. No Qwen file, record or
+result changes; nothing is pooled. Full text: `notes/deviations.md` (EXP1b, D-G1).
+
 ---
 
 ## 16. What would be "not assessable", and other limits

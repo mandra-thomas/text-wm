@@ -307,3 +307,53 @@ def test_job_scripts():
         assert re.search(rf"^  {mode}\)", sub, re.M), mode
     assert "lsqb.guard" in job and "SLURM_MEM_PER_NODE" in job and "gpu_min_gb" in job and "(( rc == 3 ))" in job
     assert "/Users/" not in sub + job
+
+
+def test_dg1_own_record_and_model_list(tmp_path):
+    """Deviation D-G1: a root scored under its own committed record (EXP1B_RECORD_REL) and restricted to named models
+    (EXP1B_ONLY_MODELS); the defaults leave the original record and model list unchanged."""
+    code = tmp_path / "code"
+    code.mkdir()
+    (code / "wf").symlink_to(REPO / "wf")
+    (code / "pace").mkdir()
+    for f in ("EXP1b_submit.sh", "EXP1b_gpu.sbatch", "EXP1b_analysis.sbatch", "_common.sh"):
+        (code / "pace" / f).write_text((REPO / "pace" / f).read_text())
+    pp = "notes/research/paperA_cpu/designs/EXP1b_parameters.md"
+    (code / pp).parent.mkdir(parents=True)
+    (code / pp).write_text((REPO / pp).read_text())
+    mp = tmp_path / "metrics.json"
+    mp.write_text(json.dumps(_metrics()))
+    alt = "notes/research/paperA_cpu/designs/EXP1b_run_condition_alt.json"
+    T.write_record(mp, code / GD.RECORD)
+    T.write_record(mp, code / alt)
+    _git(code, "init", "-q")
+    _git(code, "config", "user.email", "t@t")
+    _git(code, "config", "user.name", "t")
+    _git(code, "add", "-A")
+    _git(code, "commit", "-q", "-m", "r")
+    _git(code, "tag", "research-EXP1b-state-posterior-deviation-test")
+    root = tmp_path / "root"
+    root.mkdir()
+    env = {**os.environ, "EXP1B_ROOT": str(root), "EXP1B_CODE": str(code), "EXP1B_SERVE_ENV": str(
+        Path(os.sys.executable).parents[1]), "EXP1B_HF_CACHE": "x", "EXP1B_EXP1_METRICS": str(mp),
+        "PYTHONPATH": str(REPO)}
+    sh = str(code / "pace/EXP1b_submit.sh")
+
+    def project(**kw):
+        r = subprocess.run(["bash", sh, "project"], env={**env, **kw}, capture_output=True, text=True)
+        return r.returncode, [ln.split()[0] for ln in r.stdout.splitlines() if ln.split() and ln.split()[0] in PR.MODELS], r.stdout + r.stderr
+
+    rc, ms, _ = project()
+    assert rc == 0 and ms == ["qwen3-8b", "gemma4-31b-it"]       # qwen3.5-9b "not run" in this record; gemma absent = run
+    rc, ms, _ = project(EXP1B_RECORD_REL=alt, EXP1B_ONLY_MODELS="gemma4-31b-it")
+    assert rc == 0 and ms == ["gemma4-31b-it"]
+    rc, ms, out = project(EXP1B_ONLY_MODELS="gemma-x")
+    assert ms == [] and "unknown model" in out
+    rc, _, out = project(EXP1B_RECORD_REL="notes/other.json")
+    assert rc != 0 and "not an EXP1b run-condition record path" in out
+    rc, _, out = project(EXP1B_RECORD_REL="notes/research/paperA_cpu/designs/EXP1b_run_condition_missing.json")
+    assert rc != 0 and "schedule guard" in out
+    for f in ("EXP1b_submit.sh", "EXP1b_gpu.sbatch", "EXP1b_analysis.sbatch"):
+        t = (REPO / "pace" / f).read_text()
+        assert f'RECORD_REL="${{EXP1B_RECORD_REL:-{GD.RECORD}}}"' in t, f
+    assert 'EXP1B_RECORD_REL="${RECORD_REL}"' in (REPO / "pace/EXP1b_submit.sh").read_text()
