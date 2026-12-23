@@ -269,6 +269,8 @@ if passed, Stage 2 is complete, the byte-identical frozen analysis runs again in
 is reported as an addendum beside this note, using decision table 11.2 (negative control). Qwen3.5-9B must reproduce
 exactly in that run; any difference will be reported.
 
+Update (23 Dec 2026): the addendum has been run; see Section 9.
+
 ## 8. Interpretation and limits
 
 For Qwen3.5-9B, the composition shift of the yes/no verifier is not only a way of answering the question: when the
@@ -291,3 +293,36 @@ scores. It is expected to act as noise in within-run contrasts, because which pr
 only on prompt length modulo 64; this was not checked by condition. Qwen3.5-9B's generation-consistency check passed
 with no violation in 1,500 replies. The committed yes/no comparison numbers are reference values (those of P1 and P2
 were pre-specified secondaries of DS-PA, and P3's was computed after the DS-PA design), not confirmatory results.
+
+## 9. Gemma addendum (23 Dec 2026)
+
+Gemma-4-31B-it is the design's negative control: in the earlier yes/no study it showed neither composition change, so
+here the question is whether the next-observation readout, read without a question, shows a change the yes/no readout
+did not (decision table 11.2). Its Stage 1 (job 7884475), gates (7891620) and Stage 2 (7892309) completed with exit
+code zero, and every gate passed: generation consistency (0 violations in 1,500 replies), readout competence
+(within-state AUROC 0.948 on 2,857 candidates) and the per-condition reply checks for all five conditions. All
+Stage 1 and Stage 2 files were copied off the cluster and verified file by file by SHA-256. Following deviation D1,
+the pending mark was removed from the analysis input (commit 1a60b8d, D1 addendum entry in the design note) and the
+frozen analysis, byte-identical to the one behind Sections 1 to 8 (no change to `wf/`, `pace/` or `data/` since
+deviation D1, same analysis environment), was run once into `analysis/main_addendum_gemma/`.
+
+Gemma-4-31B-it falls in row G4: each of the three primaries meets the frozen "no material change" rule (the 90%
+envelope and every leave-one-game-out estimate inside the band of plus and minus the smallest effect of interest) on
+both readout scores. With the true task line, compared with the goal-blind prompt (no task line), within-state
+discrimination changes by -0.009 AUROC (95% envelope -0.027 to +0.007), acceptance of useful non-goal actions by
++1.3 points (-1.2 to +4.2) and acceptance of goal-related failing actions by -0.7 points (-2.1 to +0.9). First moves
+(S1 version a) do not change (0.0 points). The licensed statement is that neither readout shows a change for this
+model, which strengthens the existing yes/no statement about Gemma-4-31B-it. This is equivalence within the
+pre-specified margins for this population, not exact equality, and it says nothing about the other models.
+
+Because no primary shows an established shift, no role or object-identity statement is made, for or against. The
+contrasts beside the primaries are reported for completeness only and attribute nothing. One is worth stating
+plainly, because it separates the two task lines against the neutral line: for goal-related failing actions, the
+neutral task line raises acceptance over the goal-blind prompt by 1.7 points (0.2 to 3.9), and the true task line
+lowers it relative to the neutral task line by 2.4 points (-4.4 to -0.5), so the two roughly cancel in the primary.
+These are unadjusted descriptive contrasts outside the Holm family.
+
+In the addendum run, the Qwen3.5-9B, Qwen3-8B and Mistral-7B-v0.3 records reproduce Sections 1 to 8 exactly (their
+model objects in the metrics file are identical); Qwen3-8B and Mistral-7B-v0.3 remain not assessable. No result is
+pooled across models, and no sentence summarises them. The addendum note, generated report and metrics with
+checksums are in `EXP3_results_addendum_gemma_2026-12-23.md` and `EXP3_analysis_addendum_gemma/`.
