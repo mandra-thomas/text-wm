@@ -19,7 +19,7 @@ from wf.research.csa import score as SC
 from wf.research.ls.models import ROSTER
 
 REPO = Path(__file__).resolve().parents[1]
-SUB, JOB = REPO / "pace/CSA_submit.sh", REPO / "pace/CSA_gpu.sbatch"
+SUB, JOB, ANA = REPO / "pace/CSA_submit.sh", REPO / "pace/CSA_gpu.sbatch", REPO / "pace/CSA_analysis.sbatch"
 NODES = {"atl1-1-03-004-21-0", "atl1-1-03-004-23-0"}
 EXCL_FLAG = "--exclude=atl1-1-03-004-21-0,atl1-1-03-004-23-0"
 TAGP = "research-CSA-competing-sources"
@@ -28,7 +28,8 @@ ADDENDUM = "- `CARD_80GB`: `{card}`\n- `QUEUE_ORDER`: `gemma4-31b-it, qwen3-8b, 
 
 def test_job_scripts_static():
     sub, job = SUB.read_text(), JOB.read_text()
-    for f in (SUB, JOB):
+    ana = ANA.read_text()
+    for f in (SUB, JOB, ANA):
         assert subprocess.run(["bash", "-n", str(f)]).returncode == 0
     # one sbatch call, and it carries the exclude list; both ECC-error nodes are in the default list
     assert sub.count("sbatch --parsable") == 1 and '"--exclude=${EXCL}"' in sub
@@ -44,7 +45,7 @@ def test_job_scripts_static():
     stop = stop[:stop.index("\nfi\n")]
     assert 'logs/chain/${SLURM_JOB_ID:-local}.clean_stop' in stop and 'Comment="CSA clean stop (resumable)"' in stop
     assert stop.rstrip().endswith("exit 0")
-    for mode in ("smoke", "project", "main", "exclude-pending"):
+    for mode in ("smoke", "project", "main", "exclude-pending", "analysis"):
         assert re.search(rf"^  {mode}\)", sub, re.M), mode
     assert "--dependency" not in sub                      # per-model submission, no chain
     assert re.search(r'gemma4-31b-it\) echo "\$\{CSA_PART_H100:-ice-gpu\} gpu-h100 H100"', sub)
@@ -53,9 +54,16 @@ def test_job_scripts_static():
     # memory check from the roster, before the weights are fetched and before the scorer loads the model
     i_mem = job.index("SLURM_MEM_PER_NODE")
     assert "gpu_min_gb" in job and i_mem < job.index("wf.research.ls.weights") < job.index("wf.research.csa.score")
-    assert "/Users/" not in sub + job
+    assert "/Users/" not in sub + job + ana
     for word in ("budget", "BUDGET", "ledger"):
-        assert word not in sub + job
+        assert word not in sub + job + ana
+    # the analysis job (review round 1, R2): CPU, never requeued, one thread per BLAS, the tag checks, run once
+    for line in ("#SBATCH --no-requeue", "#SBATCH --cpus-per-task=2", "#SBATCH --mem=16G", "#SBATCH --time=2:00:00"):
+        assert line in ana, line
+    assert "--gres" not in ana and "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1" in ana
+    assert 'grep -qE "^${TAGP}-(params|deviation)-"' in ana and "for kind in design-frozen params" in ana
+    assert ana.index('metrics.json" ]]') < ana.index("python -m wf.research.csa.run_analysis")
+    assert "--finished" in ana and '--primary "${PRIMARY}"' in ana
 
 
 def _git(code, *a):
@@ -69,11 +77,13 @@ def _sim(tmp_path, card="H100", tags=("design-frozen-x", "params-x")):
     code, root, serve, fake = (tmp_path / n for n in ("code", "root", "serve", "fakebin"))
     for d in (code / "pace", code / "notes/research/paperA_cpu/designs", root, serve / "bin", fake):
         d.mkdir(parents=True)
-    for f in ("CSA_gpu.sbatch", "CSA_submit.sh"):
+    for f in ("CSA_gpu.sbatch", "CSA_submit.sh", "CSA_analysis.sbatch"):
         shutil.copy(REPO / "pace" / f, code / "pace" / f)
     (code / "notes/research/paperA_cpu/designs/CSA_parameters.md").write_text(ADDENDUM.format(card=card))
     (serve / "bin/python").write_text('#!/bin/bash\nPYTHONPATH="${SIM_WF_PATH}" exec "${SIM_REAL_PY}" "$@"\n')
     (fake / "sbatch").write_text('#!/bin/bash\necho "$*" >> "${SIM_LOG}.sbatch"\n'
+                                 'echo "OUT=${CSA_OUT:-} PRIMARY=${CSA_PRIMARY:-} MODELS=${CSA_MODELS:-}" '
+                                 '>> "${SIM_LOG}.sbatch_env"\n'
                                  'echo $((1000 + $(wc -l < "${SIM_LOG}.sbatch")))\n')
     (fake / "squeue").write_text('#!/bin/bash\n[[ -n "${SIM_SQUEUE_OUT:-}" ]] && tr " " "\\n" <<< "${SIM_SQUEUE_OUT}"\n'
                                  'exit "${SIM_SQUEUE_RC:-0}"\n')
@@ -239,3 +249,44 @@ def test_exclude_pending_both_nodes(tmp_path):
     assert len(sc) == 2 and {re.search(r"JobId=(\d+)", s).group(1) for s in sc} == set(ids[:2])
     for s in sc:
         assert set(re.search(r"ExcNodeList=(\S+)", s).group(1).split(",")) == NODES
+
+
+def test_analysis_mode_primary_and_addendum(tmp_path):
+    # review round 1, R2: `analysis` = the primary analysis into RUN/CSA_analysis (--finished in the job);
+    # `analysis model...` = an addendum into its own folder, only after the primary exists; both on ice-cpu
+    code, root, env = _sim(tmp_path)
+    r = _run(code, env, "analysis", "gemma4-31b-it")
+    assert r.returncode != 0 and "an addendum follows the primary: refused" in r.stdout + r.stderr
+    r = _run(code, env, "analysis")
+    assert r.returncode == 0 and "analysis submitted" in r.stdout, r.stdout + r.stderr
+    sb = _read(tmp_path / "log.sbatch").splitlines()
+    assert len(sb) == 1 and "-p ice-cpu" in sb[0] and EXCL_FLAG in sb[0] and "--gres" not in sb[0]
+    assert sb[0].endswith("pace/CSA_analysis.sbatch")
+    assert _read(tmp_path / "log.sbatch_env").splitlines()[-1] == f"OUT={root}/CSA_analysis PRIMARY= MODELS="
+    job = _read(root / "jobs.txt").splitlines()[-1]
+    assert "stage=analysis model=analysis/CSA_analysis" in job
+    jid = job.split()[4]
+    r = _run(code, {**env, "SIM_SQUEUE_OUT": jid}, "analysis")
+    assert r.returncode != 0 and "still queued or running: refused" in r.stdout + r.stderr
+    (root / "CSA_analysis").mkdir()
+    (root / "CSA_analysis" / "metrics.json").write_text("{}")
+    r = _run(code, env, "analysis")
+    assert r.returncode != 0 and "metrics.json exists: refused" in r.stdout + r.stderr
+    for bad in ("not-a-model",):
+        r = _run(code, env, "analysis", bad)
+        assert r.returncode != 0 and "not a CSA model: refused" in r.stdout + r.stderr
+    r = _run(code, env, "analysis", "gemma4-31b-it", "qwen3.5-9b")
+    assert r.returncode == 0, r.stdout + r.stderr
+    last = _read(tmp_path / "log.sbatch_env").splitlines()[-1]
+    assert last == (f"OUT={root}/CSA_analysis_addendum_gemma4-31b-it_qwen3.5-9b "
+                         f"PRIMARY={root}/CSA_analysis/metrics.json MODELS=gemma4-31b-it qwen3.5-9b")
+    assert len(_read(tmp_path / "log.sbatch").splitlines()) == 2
+    # tags: the analysis needs design-frozen and params ancestors, in the submit script and in the job script
+    code2, root2, env2 = _sim(tmp_path / "b", tags=("params-x",))
+    r = _run(code2, env2, "analysis")
+    assert r.returncode != 0 and "design-frozen tag is an ancestor" in r.stdout + r.stderr
+    r = _run(code2, {**env2, "CSA_OUT": str(root2 / "o")}, script="CSA_analysis.sbatch")
+    assert r.returncode == 2 and "design-frozen tag is an ancestor" in r.stdout + r.stderr
+    code3, root3, env3 = _sim(tmp_path / "c", tags=("smoke-x",))
+    r = _run(code3, {**env3, "CSA_OUT": str(root3 / "o")}, script="CSA_analysis.sbatch")
+    assert r.returncode == 2 and "not at a CSA params or deviation tag" in r.stdout + r.stderr

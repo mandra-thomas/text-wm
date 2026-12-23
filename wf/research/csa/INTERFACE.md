@@ -169,6 +169,29 @@ thread settings, pinned to 1), `report.md`, `SHA256SUMS` (last). Refused: an exi
 folder, a dirty checkout, any mismatch (exit 2, nothing written). numpy types are converted to plain JSON types
 (`run_analysis.to_jsonable`); NaN stays NaN.
 
+Checkout (review round 1, R1): unless `--allow-dirty` (tests only), the runner refuses unless HEAD of its own
+checkout is at a `research-CSA-competing-sources-(params|deviation)-*` tag with a `...-design-frozen-*` and a
+`...-params-*` tag among its ancestors; the tag is recorded in `metrics.json` under `analysis_git.analysis_tag`.
+`report.md` is built before any file is written (L2).
+
+### Running the analysis (procedure, fixed before any score)
+
+- Where: an ICE CPU job, `pace/CSA_analysis.sbatch` (2 cores, 16 GB, 2 h, no requeue, one BLAS thread), submitted
+  only by `pace/CSA_submit.sh analysis [model...]` from the exec checkout at the params (or a deviation) tag, the same
+  `CSA_ROOT` as the scoring jobs. Both the submit script and the job repeat the tag and clean-checkout checks.
+- Primary analysis: `pace/CSA_submit.sh analysis` (no model named) writes `RUN/CSA_analysis`. It runs once, as soon as
+  the operator submits it, on every model whose status is not "incomplete" when the job runs (`--finished`: complete,
+  a status marker, or not run (hardware)); it does not wait for the other models, which `metrics.json` lists under
+  `models_pending`. At least one model must be complete.
+- Addendum: a model that finishes later (for example after a deviation rerun) gets the identical analysis with
+  `pace/CSA_submit.sh analysis <model...>`, which writes `RUN/CSA_analysis_addendum_<models>` (refused before the
+  primary `metrics.json` exists). The runner (`--primary`) verifies the primary `metrics.json` against its
+  `SHA256SUMS` and requires the module SHA-256s recorded there to equal this checkout's (byte-identical analysis
+  code), the same addendum SHA-256, named models that are complete and that the primary did not analyse as complete;
+  it records the primary's SHA-256 and the equality under `addendum_to`. An addendum is reported as a pre-declared
+  addendum.
+- No pooling: every model is analysed and reported alone, in the primary and in every addendum.
+
 ## Decisions recorded for the analysis
 
 - `NL_cell_means` reports the NL readout without the end-of-turn token (EXP1 convention); `lp_succ_eot` and

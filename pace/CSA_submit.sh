@@ -11,6 +11,10 @@
 #   pace/CSA_submit.sh main [model...]    # main jobs (dev, gates.json, confirmatory); also resumes after a clean stop
 #                                         # (smoke likewise resumes a smoke that stopped before smoke.json)
 #   pace/CSA_submit.sh exclude-pending    # scontrol update ExcNodeList on every pending CSA job of jobs.txt
+#   pace/CSA_submit.sh analysis           # the primary frozen analysis (CPU job, pace/CSA_analysis.sbatch) into
+#                                         # RUN/CSA_analysis, on every model not incomplete when the job runs
+#   pace/CSA_submit.sh analysis model...  # an addendum for models finished later: RUN/CSA_analysis_addendum_<models>,
+#                                         # identical analysis code (checked against the primary metrics.json), no pooling
 # A model is skipped (no model named) or refused (named) when it is "not run (hardware)" under CARD_80GB = none, when
 # it has a status marker in scores/status/ ("not run (access)" or "not assessable (refused: ...)"), or when a CSA job
 # of the same model is still queued or running. smoke skips a model whose smoke record exists; main skips a model
@@ -20,14 +24,14 @@
 # Required environment (no cluster path is written in this file):
 #   CSA_ROOT, CSA_CODE, CSA_SERVE_ENV, CSA_HF_CACHE   as in pace/CSA_gpu.sbatch
 # Optional: EXCLUDE_NODES (extra nodes, added to the two above), CSA_ACCOUNT, CSA_QOS, CSA_NICE (default 0), CSA_PART_L40S (default "coc-gpu,ice-gpu"),
-#   CSA_PART_H100 (default "ice-gpu").
+#   CSA_PART_H100 (default "ice-gpu"), CSA_PART_CPU (default "ice-cpu").
 set -euo pipefail
 ROOT="${CSA_ROOT:?}"; CODE="${CSA_CODE:?}"; SERVE="${CSA_SERVE_ENV:?}"; : "${CSA_HF_CACHE:?}"
 PY="${SERVE}/bin/python"
 PARAMS="${CODE}/notes/research/paperA_cpu/designs/CSA_parameters.md"
 ECC_NODES="atl1-1-03-004-21-0,atl1-1-03-004-23-0"   # always excluded; EXCLUDE_NODES adds to them, never replaces
 EXCL="${ECC_NODES}${EXCLUDE_NODES:+,${EXCLUDE_NODES}}"
-MODE="${1:?mode: smoke | project | main | exclude-pending}"
+MODE="${1:?mode: smoke | project | main | exclude-pending | analysis}"
 shift
 NAMED=("$@")
 cd "${CODE}"
@@ -39,7 +43,7 @@ case "${MODE}" in
   *) TAGRE="^${TAGP}-(params|deviation)-" ;;
 esac
 git tag --points-at HEAD | grep -qE "${TAGRE}" || { echo "HEAD is not at a CSA tag for ${MODE} (${TAGRE})"; exit 1; }
-if [[ "${MODE}" == main ]]; then
+if [[ "${MODE}" == main || "${MODE}" == analysis ]]; then
   for kind in design-frozen params; do
     ok=0
     for t in $(git tag -l "${TAGP}-${kind}-*"); do git merge-base --is-ancestor "${t}" HEAD && ok=1; done
@@ -170,5 +174,25 @@ case "${MODE}" in
       scontrol update JobId="${id}" ExcNodeList="${EXCL}" && echo "${id}: ExcNodeList=${EXCL}"
     done
     [[ -n "${pend// /}" ]] || echo "no pending CSA job" ;;
+  analysis)
+    if [[ ${#NAMED[@]} -eq 0 ]]; then
+      OUTDIR="${ROOT}/CSA_analysis"; PRIM=""; MLIST=""
+    else
+      for m in "${NAMED[@]}"; do
+        pyc -c 'import sys; from wf.research.csa import params as PR; sys.exit(sys.argv[1] not in PR.MODELS)' "${m}" \
+          || { echo "${m}: not a CSA model: refused"; exit 1; }
+      done
+      OUTDIR="${ROOT}/CSA_analysis_addendum_$(IFS=_; echo "${NAMED[*]}")"; PRIM="${ROOT}/CSA_analysis/metrics.json"
+      MLIST="${NAMED[*]}"
+      [[ -f "${PRIM}" ]] || { echo "no primary analysis (${PRIM}): an addendum follows the primary: refused"; exit 1; }
+    fi
+    [[ ! -f "${OUTDIR}/metrics.json" ]] || { echo "${OUTDIR}/metrics.json exists: refused"; exit 1; }
+    tagm="analysis/$(basename "${OUTDIR}")"
+    a=$(active "${tagm}") || { echo "squeue failed: refused"; exit 1; }
+    [[ -z "${a// /}" ]] || { echo "${tagm}: CSA job(s) ${a}still queued or running: refused"; exit 1; }
+    id=$(CSA_OUT="${OUTDIR}" CSA_PRIMARY="${PRIM}" CSA_MODELS="${MLIST}" \
+         sub "${tagm}" analysis none -p "${CSA_PART_CPU:-ice-cpu}" "${CODE}/pace/CSA_analysis.sbatch") \
+      || { echo "analysis job launch failed"; exit 1; }
+    echo "${tagm}: analysis submitted ${id}" ;;
   *) echo "unknown mode ${MODE}"; exit 1 ;;
 esac

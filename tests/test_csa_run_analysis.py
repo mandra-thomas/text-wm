@@ -233,3 +233,110 @@ def test_dirty_flag_needs_test_env(monkeypatch, run_a, tmp_path):
     monkeypatch.delenv(PR.TEST_ENV, raising=False)
     with pytest.raises(SystemExit, match="tests only"):
         _cli(run_a["root"], run_a["params"], tmp_path / "o", MODEL)
+
+
+def _git(repo, *a):
+    import subprocess
+    subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True,
+                   capture_output=True)
+
+
+def test_analysis_tag_required(run_a, tmp_path):
+    # review round 1, R1: a clean but untagged checkout is refused; HEAD at a params tag with a design-frozen
+    # ancestor is accepted and the tag is recorded; a params tag without a design-frozen ancestor is refused
+    if shutil.which("git") is None:
+        pytest.skip("git needed")
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / "f.txt").write_text("a\n")
+    _git(repo, "init", "-q"); _git(repo, "add", "-A"); _git(repo, "commit", "-qm", "c1")
+    kw = dict(models=[MODEL], require_clean=True, sensitivities=False, git_dir=repo)
+    with pytest.raises(RA.ProvenanceError, match="not at a CSA params or deviation tag"):
+        RA.run(run_a["root"], run_a["params"], tmp_path / "o1", **kw)
+    _git(repo, "tag", f"{RA.TAG_PREFIX}-params-x")
+    with pytest.raises(RA.ProvenanceError, match="no CSA design-frozen tag is an ancestor"):
+        RA.run(run_a["root"], run_a["params"], tmp_path / "o1", **kw)
+    assert not (tmp_path / "o1").exists()
+    _git(repo, "tag", f"{RA.TAG_PREFIX}-design-frozen-x")
+    m = RA.run(run_a["root"], run_a["params"], tmp_path / "o2", **kw)
+    assert m["analysis_git"]["analysis_tag"] == f"{RA.TAG_PREFIX}-params-x" and m["analysis_git"]["clean"]
+    met = json.loads((tmp_path / "o2" / "metrics.json").read_text())
+    assert met["analysis_git"]["analysis_tag"] == f"{RA.TAG_PREFIX}-params-x"
+    assert met["analysis_git"]["commit"] == m["analysis_git"]["commit"] and len(met["analysis_git"]["commit"]) == 40
+    # a dirty checkout is refused before anything is written
+    (repo / "f.txt").write_text("b\n")
+    with pytest.raises(RA.ProvenanceError, match="dirty checkout"):
+        RA.run(run_a["root"], run_a["params"], tmp_path / "o3", **kw)
+    assert not (tmp_path / "o3").exists()
+
+
+def _resum(d: Path) -> None:
+    (d / "SHA256SUMS").write_text("".join(f"{_sha(d / n)}  {n}\n" for n in RA.OUT_FILES))
+
+
+def test_finished_selection_and_addendum(run_a, tmp_path, env, monkeypatch):
+    # primary: --finished takes every model that is not incomplete and lists the others as pending
+    root = _copy(run_a, tmp_path)
+    p = run_a["params"]
+    prim = tmp_path / "CSA_analysis"
+    assert RA.main(["--root", str(root), "--params", str(p), "--out", str(prim), "--finished", "--allow-dirty"]) == 0
+    pm = json.loads((prim / "metrics.json").read_text())
+    assert pm["models_requested"] == [MODEL] and pm["selection"] == "finished"
+    assert pm["models_pending"] == ["gemma4-31b-it", "qwen3.5-9b"] and pm["addendum_to"] is None
+    assert RA.main(["--root", str(root), "--params", str(p), "--out", str(tmp_path / "x"), "--finished",
+                    "--models", MODEL, "--allow-dirty"]) == RA.EXIT_REFUSED
+    # no complete model -> refused
+    empty = tmp_path / "E" / "scores"; empty.mkdir(parents=True)
+    with pytest.raises(RA.ProvenanceError, match="no complete model"):
+        RA.run(empty, p, tmp_path / "x", require_clean=False, finished=True, sensitivities=False)
+    kw = dict(require_clean=False, sensitivities=False)
+    # a model analysed in the primary is never analysed again as an addendum
+    with pytest.raises(RA.ProvenanceError, match="analysed in the primary"):
+        RA.run(root, p, tmp_path / "add", models=[MODEL], primary=prim / "metrics.json", **kw)
+    with pytest.raises(RA.ProvenanceError, match="names its models"):
+        RA.run(root, p, tmp_path / "add", models=None, primary=prim / "metrics.json", **kw)
+    # a planted primary in which MODEL was still pending (as a model that finished later would be): accepted, with the
+    # equality recorded; the primary is unchanged
+    pl = tmp_path / "P2"; pl.mkdir()
+    pm2 = {**pm, "provenance": {k: v for k, v in pm["provenance"].items() if k != MODEL},
+           "models": {k: v for k, v in pm["models"].items() if k != MODEL}, "models_requested": []}
+    (pl / "metrics.json").write_text(json.dumps(pm2)); (pl / "report.md").write_text("r\n"); _resum(pl)
+    before = _sha(pl / "metrics.json")
+    m = RA.run(root, p, tmp_path / "add", models=[MODEL], primary=pl / "metrics.json", **kw)
+    assert m["addendum_to"]["primary_metrics_sha256"] == before and m["addendum_to"]["module_sha256_equal"]
+    assert m["models"][MODEL]["status"] == "assessable" and m["module_sha256"] == pm["module_sha256"]
+    assert (tmp_path / "add" / "report.md").read_text().startswith("Addendum to the primary analysis")
+    assert _sha(pl / "metrics.json") == before
+    # refusals: into the primary folder, a primary that fails its SHA256SUMS, other analysis code, another addendum
+    # file, a primary that is itself an addendum, an addendum model that is not complete
+    with pytest.raises(RA.ProvenanceError, match="already run once"):
+        RA.run(root, p, pl, models=[MODEL], primary=pl / "metrics.json", **kw)
+    bad = tmp_path / "P3"; shutil.copytree(pl, bad)
+    (bad / "metrics.json").write_text(json.dumps({**pm2, "x": 1}))
+    with pytest.raises(RA.ProvenanceError, match="does not match its SHA256SUMS"):
+        RA.run(root, p, tmp_path / "a3", models=[MODEL], primary=bad / "metrics.json", **kw)
+    ms = dict(pm2["module_sha256"]); ms["analysis.py"] = "0" * 64
+    (bad / "metrics.json").write_text(json.dumps({**pm2, "module_sha256": ms})); _resum(bad)
+    with pytest.raises(RA.ProvenanceError, match=r"modules differ from the primary analysis: \['analysis.py'\]"):
+        RA.run(root, p, tmp_path / "a3", models=[MODEL], primary=bad / "metrics.json", **kw)
+    (bad / "metrics.json").write_text(json.dumps({**pm2, "params_sha256": "0" * 64})); _resum(bad)
+    with pytest.raises(RA.ProvenanceError, match="differs from the primary analysis"):
+        RA.run(root, p, tmp_path / "a3", models=[MODEL], primary=bad / "metrics.json", **kw)
+    (bad / "metrics.json").write_text(json.dumps({**pm2, "addendum_to": {"x": 1}})); _resum(bad)
+    with pytest.raises(RA.ProvenanceError, match="itself an addendum"):
+        RA.run(root, p, tmp_path / "a3", models=[MODEL], primary=bad / "metrics.json", **kw)
+    PR.mark_not_run(root, "gemma4-31b-it", "access", PR.load(p), {"text": "fixture"})
+    with pytest.raises(RA.ProvenanceError, match="complete models only"):
+        RA.run(root, p, tmp_path / "a4", models=["gemma4-31b-it"], primary=pl / "metrics.json", **kw)
+    assert not (tmp_path / "a3").exists() and not (tmp_path / "a4").exists()
+
+
+def test_report_built_before_any_file(run_a, tmp_path, env, monkeypatch):
+    # review round 1, L2: a report that fails to build leaves no metrics.json, so the folder can be rerun
+    def boom(*a, **k):
+        raise RuntimeError("report")
+    monkeypatch.setattr(RA, "report_text", boom)
+    with pytest.raises(RuntimeError):
+        RA.run(run_a["root"], run_a["params"], tmp_path / "o", models=[MODEL], require_clean=False,
+               sensitivities=False)
+    assert not (tmp_path / "o" / "metrics.json").exists()

@@ -478,7 +478,12 @@ and is not part of the reported analysis. (3) Code log-probabilities are rounded
 log-probabilities are not (shared scorer convention; an error of a few millionths of a nat, far below every margin).
 (4) The frozen analysis runs only through `python -m wf.research.csa.run_analysis`, which binds each model's gates
 file, dev scores and confirmatory scores to one run (SHA-256s, run id, device, model, addendum SHA-256) and refuses on
-any mismatch, on an incomplete model and on a second run into the same output folder. (5) Jobs: the stop signal comes
+any mismatch, on an incomplete model and on a second run into the same output folder. It runs only from a checkout at
+a params or deviation tag that has a design-frozen and a params tag among its ancestors, and records the tag. The
+primary analysis runs once, as a CPU job, on every model that has finished (complete, or with a status marker) when
+it runs; it does not wait for the others. A model that finishes later gets the identical analysis as a pre-declared
+addendum in its own output folder, from a checkout whose analysis modules are byte-identical to the primary's (the
+module SHA-256s recorded in the primary metrics, checked and recorded); models are never pooled. (5) Jobs: the stop signal comes
 five minutes before the time limit; a clean stop exits 0 with a marker file and a Slurm comment, and the same submit
 command resumes it; the two nodes with ECC errors are always excluded. (6) Resume after a post-freeze fix: saved work
 may be resumed at a deviation tag only when no file that can change a score differs (everything under `wf/` except the

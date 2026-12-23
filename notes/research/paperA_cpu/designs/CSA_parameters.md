@@ -7,6 +7,6 @@ and the models are submitted in the order below (each on its own; no job waits f
 - `CARD_80GB`: `H100`
 - `QUEUE_ORDER`: `gemma4-31b-it, qwen3-8b, qwen3.5-9b`
 
-GPU types as specified in the design: L40S for Qwen3-8B and Qwen3.5-9B; H100 80 GB for Gemma-4-31B (the scorer
+GPU types as fixed in the code (`score.GPU_OF`) and the implementation plan (the design does not name them): L40S for Qwen3-8B and Qwen3.5-9B; H100 80 GB for Gemma-4-31B (the scorer
 refuses any other card). The models, the families (64 dev, 256 confirmatory), the arms, the gates, the margins and the
 analysis are part of the design, not parameters.
