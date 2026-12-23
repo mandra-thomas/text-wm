@@ -87,7 +87,7 @@ def test_code_nl_and_greedy_by_value(backend):
     code = next(r for r in recs if r["arm"] == "ST" and r["mapping"] == 1)
     msgs = G.messages(code)
     ids = be.tok.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True, enable_thinking=False)
-    ids = list(ids["input_ids"] if isinstance(ids, dict) else ids)
+    ids = list(ids["input_ids"] if hasattr(ids, "keys") else ids)  # BatchEncoding (transformers 5) is not a dict
     assert ids == be._prompt(msgs)
     lp = _full_lp(be.model, ids)[-1]
     res = be.code_lp(msgs, code["succ_code"], code["fail_code"])
