@@ -9,11 +9,18 @@ seeded simulated acceptance at the stand-in operating points; projection to the 
 interpolation in plan length between the two strata (an interpolation across a gap the pilot never samples);
 P_G1 and P_G2 (exposure part) by parametric simulation of the development design; the updated joint probability.
 Unsuccessful episodes count the rung budget as their interactions (censoring at the rung).
+
+Pre-analysis fixes (deviation "CLX pilot D2", before any analysis output existed): bootstrap draws relabel each
+drawn goal as its own cluster (a goal drawn twice was merged into one group, biasing the ICC); the share of episodes
+with at least one consequential decision is the share within each acceptance draw (it was the share of episodes
+whose expected count was >= 1); the G2 projection and the joint probability are reported at both G2 floors and,
+for the lower value, with each proposer's own G2 projection; the cost-to-go cache can be filled in parallel.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing as mp
 import math
 import random
 import statistics as S
@@ -29,6 +36,7 @@ G2_SHARE = 0.60
 DEV_GOALS, DEV_EPISODES = 68, 240
 DEV_PLAN_DIST = {5: 87, 6: 47, 7: 32, 8: 35, 9: 20, 10: 17, 11: 9, 12: 4, 13: 2}   # CLX_v4_pool.json survivors (approx)
 N_SIM, N_BOOT, SEED = 200, 400, 20261223
+N_DRAWS = 20   # seeded acceptance draws per no-verifier episode
 
 
 def rung_budget(plan: int, b: float) -> int:
@@ -50,6 +58,21 @@ class Costs:
         if k not in self.c:
             self.c[k] = ctg.ilp_cost_to_go(goal, dict(k[1]))
         return self.c[k]
+
+    def prefill(self, items: list, workers: int) -> None:
+        """Solve the integer program for many (goal, inventory) pairs in parallel (same values as serial)."""
+        keys = sorted({(g, tuple(sorted((i, n) for i, n in inv.items() if n > 0))) for g, inv in items} - set(self.c))
+        if workers <= 1 or len(keys) < 50:
+            for g, kv in keys:
+                self(g, dict(kv))
+            return
+        with mp.get_context("spawn").Pool(workers) as pool:
+            for k, v in zip(keys, pool.map(_solve, keys, chunksize=16)):
+                self.c[k] = v
+
+
+def _solve(key):
+    return ctg.ilp_cost_to_go(key[0], dict(key[1]))
 
 
 def regrets(goal: str, st: dict, cost: Costs) -> dict:
@@ -154,9 +177,15 @@ def sim_g1(proj: dict, rng: random.Random) -> float:
     return ok / N_SIM
 
 
-def analyse_model(run: Path) -> dict:
+def analyse_model(run: Path, workers: int = 1) -> dict:
     eps, states = load(run)
     cost = Costs()
+    items = []
+    for (stem, _h), s in states.items():
+        g = "minecraft:" + stem.rsplit("__", 1)[0]
+        items.append((g, s["inv"]))
+        items += [(g, lab["inv_after"]) for lab in s["labels"].values() if lab["feasible"] and not lab["terminal"]]
+    cost.prefill(items, workers)
     rng = random.Random(SEED)
     pairs = defaultdict(dict)
     for e in eps:
@@ -178,17 +207,19 @@ def analyse_model(run: Path) -> dict:
     expo = {}
     for name, (t, f) in STANDINS.items():
         for lab, key, cap in (("8s_cap5", "list8", 5), ("8s_cap8", "list8", 8), ("12s_cap5", "list12", 5), ("12s_cap8", "list12", 8)):
-            per_ep = defaultdict(list)
+            per_ep, per_ep_share, per_ep_old = defaultdict(list), defaultdict(list), defaultdict(list)
             for p in prs:
                 stem = f"{p['goal'].split(':')[1]}__{p['k']}"
-                cnt = 0.0
-                for step in p["nv"]["steps"]:
-                    s = states[(stem, step["hkey"])]
+                ss = [states[(stem, step["hkey"])] for step in p["nv"]["steps"]]
+                for s in ss:
                     if "regret" not in s:
                         s["regret"] = regrets(p["goal"], s, cost)
-                    cnt += S.mean(pivots(s[key][:cap], s, s["regret"], t, f, rng) for _ in range(20))
-                per_ep[p["stratum"]].append(cnt)
-            expo[f"{name}_{lab}"] = {st: {"mean": S.mean(v), "share_ge1": S.mean(x >= 1 for x in v), "n": len(v)}
+                draws = [sum(pivots(s[key][:cap], s, s["regret"], t, f, rng) for s in ss) for _ in range(N_DRAWS)]
+                per_ep[p["stratum"]].append(S.mean(draws))
+                per_ep_share[p["stratum"]].append(S.mean(d >= 1 for d in draws))
+                per_ep_old[p["stratum"]].append(S.mean(draws) >= 1)
+            expo[f"{name}_{lab}"] = {st: {"mean": S.mean(v), "share_ge1": S.mean(per_ep_share[st]),
+                                          "share_meancount_ge1": S.mean(per_ep_old[st]), "n": len(v)}
                                      for st, v in per_ep.items()}
     res["consequential_pivots_per_episode"] = expo
     rr = [r for s in states.values() for r in s.get("regret", {}).values()]
@@ -206,7 +237,8 @@ def analyse_model(run: Path) -> dict:
         goals = {st: sorted({p["goal"] for p in v}) for st, v in by.items()}
         pg1, pg2 = [], {f: [] for f in G2_FLOORS}
         for _ in range(N_BOOT):
-            bs = {st: [p for g in rng.choices(goals[st], k=len(goals[st])) for p in by[st] if p["goal"] == g] for st in by}
+            bs = {st: [{**p, "goal": f"{g}#{j}"} for j, g in enumerate(rng.choices(goals[st], k=len(goals[st])))
+                       for p in by[st] if p["goal"] == g] for st in by}
             passed = 0.0
             for b in pilot.RUNGS:  # the rung is the smallest with simulated no-verifier success >= 0.60
                 try:
@@ -218,12 +250,19 @@ def analyse_model(run: Path) -> dict:
                     break
             pg1.append(passed)
         res["P_G1"] = S.mean(pg1)
-        e = expo["qwen3.5-9b_dspa_8s_cap5"]
-        if "plan4" in e and "long" in e:
-            m = S.mean(interp(e["plan4"]["mean"], e["long"]["mean"], 4, res["rungs"]["3.0"]["long"]["plan_mean"], p) * n
-                       for p, n in DEV_PLAN_DIST.items()) * len(DEV_PLAN_DIST) / sum(DEV_PLAN_DIST.values())
-            sh = S.mean(interp(e["plan4"]["share_ge1"], e["long"]["share_ge1"], 4, res["rungs"]["3.0"]["long"]["plan_mean"], p) * n
-                        for p, n in DEV_PLAN_DIST.items()) * len(DEV_PLAN_DIST) / sum(DEV_PLAN_DIST.values())
+        res["P_G1_boot_sd"] = S.stdev(pg1) if len(pg1) > 1 else float("nan")
+        res["rung_selected_point"] = next((b for b in pilot.RUNGS if res["rungs"][str(b)]["projection"]["succ_nv"] >= SUCC_NV),
+                                          pilot.RUNGS[-1])
+        pl = res["rungs"]["3.0"]["long"]["plan_mean"]
+        w = sum(DEV_PLAN_DIST.values())
+
+        def proj_expo(e, fld):
+            return sum(interp(e["plan4"][fld], e["long"][fld], 4, pl, p) * n for p, n in DEV_PLAN_DIST.items()) / w
+        res["exposure_projection_all"] = {lab: {"exposure_mean": proj_expo(e, "mean"), "share_ge1": proj_expo(e, "share_ge1")}
+                                          for lab, e in expo.items() if "plan4" in e and "long" in e}
+        if "qwen3.5-9b_dspa_8s_cap5" in res["exposure_projection_all"]:
+            g = res["exposure_projection_all"]["qwen3.5-9b_dspa_8s_cap5"]
+            m, sh = g["exposure_mean"], g["share_ge1"]
             res["G2_projection"] = {"exposure_mean": m, "share_ge1": sh,
                                     "P_G2_exposure": {str(round(f, 3)): float(m >= f and sh >= G2_SHARE) for f in G2_FLOORS},
                                     "note": "point projection; the bootstrap is over P_G1 only"}
@@ -235,22 +274,32 @@ def main(argv=None) -> int:
     ap.add_argument("--runs", nargs="+", required=True)
     ap.add_argument("--sizing", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--workers", type=int, default=1)
     a = ap.parse_args(argv)
-    out = {"models": {Path(r).name: analyse_model(Path(r)) for r in a.runs}}
+    out = {"models": {Path(r).name: analyse_model(Path(r), a.workers) for r in a.runs}}
     J = json.loads(Path(a.sizing).read_text())["joint_probability"]
     upd = {}
-    pg1s = [m.get("P_G1", 0.0) for m in out["models"].values()]
-    pg1_pool = 1 - math.prod(1 - x for x in pg1s)
-    g2 = [m.get("G2_projection", {}).get("P_G2_exposure", {}).get(str(round(G2_FLOORS[0], 3)), 0.0) for m in out["models"].values()]
-    pg2e = max(g2) if g2 else 0.0
-    for lab in ("low", "central", "high"):
-        j = J[lab]
-        any_ver = j["P_any_confirmatory_contrast"] / (j["P_G1"] * j["P_G2_and_AUROC"] * j["P_G3conf"])
-        for name, pg1 in (("first_passing_lower", max(pg1s or [0])), ("pool_independent_upper", pg1_pool)):
-            pg2 = pg2e * j["P_G2_and_AUROC"]  # the v4 judgement value now read as the AUROC part alone
-            upd[f"{lab}_{name}"] = {"P_G1": pg1, "P_G2_and_AUROC": pg2, "P_any_confirmatory_contrast": pg1 * pg2 * any_ver * j["P_G3conf"],
-                                    "P_primary_transfer": pg1 * pg2 * j["P_qwen_G3"] * j["P_G3conf"]}
+    ms = out["models"]
+    for fl in G2_FLOORS:
+        fk = str(round(fl, 3))
+        g2 = {k: m.get("G2_projection", {}).get("P_G2_exposure", {}).get(fk, 0.0) for k, m in ms.items()}
+        pg1 = {k: m.get("P_G1", 0.0) for k, m in ms.items()}
+        best = max(ms, key=lambda k: (pg1[k] * g2[k], pg1[k])) if ms else None
+        for lab in ("low", "central", "high"):
+            j = J[lab]
+            any_ver = j["P_any_confirmatory_contrast"] / (j["P_G1"] * j["P_G2_and_AUROC"] * j["P_G3conf"])
+            # lower: the best single proposer with its own G2 projection; upper: independence over proposers
+            # (1 - prod(1 - P_G1,k * P_G2,k)); spec_literal: pooled P_G1 times the best G2 (the pre-fix reading).
+            ways = {"best_single_lower": (pg1[best] * g2[best]) if best else 0.0,
+                    "pool_independent_upper": 1 - math.prod(1 - pg1[k] * g2[k] for k in ms),
+                    "spec_literal_pooledG1_x_maxG2": (1 - math.prod(1 - x for x in pg1.values())) * max(g2.values() or [0.0])}
+            for name, pg12 in ways.items():
+                pg12a = pg12 * j["P_G2_and_AUROC"]  # the v4 judgement value now read as the AUROC part alone
+                upd[f"floor{fk}_{lab}_{name}"] = {"P_G1xG2exp": pg12, "best_single": best, "P_G1_G2_AUROC": pg12a,
+                                                  "P_any_confirmatory_contrast": pg12a * any_ver * j["P_G3conf"],
+                                                  "P_primary_transfer": pg12a * j["P_qwen_G3"] * j["P_G3conf"]}
     out["joint_probability_updated"] = upd
+    out["prior_joint_probability"] = J
     Path(a.out).write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
     print(json.dumps({k: {kk: v.get(kk) for kk in ("n_pairs", "unparsed_share", "P_G1")} for k, v in out["models"].items()}))
     return 0
