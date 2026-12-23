@@ -854,3 +854,19 @@ job, smoke included.
 - **Open.** The scorer and the analysis bind each model's files to one record SHA-256. How Gemma's run (under a record
   made from the addendum metrics) and the single analysis relate to this record is fixed in a further logged deviation
   before any Gemma EXP1b job.
+
+## EXP1b, D-A1: analysis of the two finished Qwen models now, Gemma-4-31B-it later under its own record (2026-12-23)
+
+Recorded and tagged (`research-EXP1b-state-posterior-deviation-2026-12-23-DA1`) before any EXP1b analysis output
+existed and before any contrast was computed. Full text: `notes/research/paperA_cpu/designs/EXP1b_state_posterior.md`,
+section 15.
+
+- **Why.** The frozen entry point `wf.research.lsqb.analysis` refuses while any model the run-condition record marks
+  "run" is incomplete and unmarked. The record marks Gemma-4-31B-it "run (EXP1 yes/no status absent)", but its jobs are
+  held until its EXP1 addendum (D-R1) and it will run under its own record in a separate root. No frozen status marker
+  fits ("not run (budget)" and "not run (access)" would both be untrue), so the frozen analysis cannot run now.
+- **Change (model-list input only).** `pace/EXP1b_analysis_subset.py` calls the unchanged entry point on named members
+  of `MODELS`: now Qwen3-8B and Qwen3.5-9B (both complete). It follows the model-list convention of EXP1 deviation D4.
+- **Unchanged.** Scoring, prompts, gates, number controls, margins, estimands, decision rules, the analysis code, the
+  addendum and the run-condition record. Per-model output equals the frozen analysis of all three models with the
+  others marked (test). Summary sentences count the two analysed models; "the models" stays unavailable. No pooling.

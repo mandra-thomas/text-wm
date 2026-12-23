@@ -876,6 +876,22 @@ as in EXP1 §14:
 The models (three), the items (96) and the run condition are part of the design, not parameters. The analysis is the same
 for every allowed value.
 
+**Deviation D-A1 (2026-12-23): analysis of the finished models now, model-list input only.** Recorded and tagged
+(`research-EXP1b-state-posterior-deviation-2026-12-23-DA1`) before any analysis output existed and before any contrast
+was computed. The run-condition record marks Gemma-4-31B-it "run (EXP1 yes/no status absent)", but deviation D-R1 holds
+its jobs until its EXP1 addendum, after which it runs under its own run-condition record in a separate root. The frozen
+entry point refuses while a "run" model is incomplete and unmarked, and no frozen status marker fits a held model. The
+analysis therefore runs once now, on Qwen3-8B and Qwen3.5-9B, through `pace/EXP1b_analysis_subset.py`, which restricts
+the list of analysed models and calls the unchanged `wf.research.lsqb.analysis.main` (all frozen checks kept; a run
+record lists the SHA-256 of every analysis module). This is the pattern of EXP1 deviation D4. Per-model results do not
+depend on which other models are analysed; the summary sentences of 8.4 count the analysed models only, and "the models"
+cannot be written (it needs all three). Gemma's analysis, under its own record, is a later addendum that changes no
+number of this run. Command (from a clean checkout at the D-A1 tag, on the archived run root after its checksums are
+verified; schedule guard first):
+`python -m wf.research.lsqb.guard --code . --exp1-metrics <EXP1 metrics> --record notes/research/paperA_cpu/designs/EXP1b_run_condition.json`, then
+`PYTHONPATH=. python pace/EXP1b_analysis_subset.py --models qwen3-8b,qwen3.5-9b --record <out>/run_record.json --root <run>/scores --params notes/research/paperA_cpu/designs/EXP1b_parameters.md --run-condition notes/research/paperA_cpu/designs/EXP1b_run_condition.json --exp1-metrics <EXP1 metrics> --out <out>`.
+The cluster `analysis` stage is not used for these models.
+
 ---
 
 ## 16. What would be "not assessable", and other limits

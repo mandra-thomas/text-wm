@@ -137,3 +137,56 @@ def test_scorer_refuses_resume_onto_records_of_another_run(run):
     p = run["root"] / MODEL / "evaluation" / "scores.jsonl"
     with pytest.raises(SystemExit, match="run_id"):
         SC.score_items(p, B.items("evaluation"), "evaluation", M.MockBackend(device="MOCK-H100"), run_id="other")
+
+
+# ---------------------------------------------------------------------------- deviation D-A1 (model-list input only)
+
+
+def _da1_module():
+    import importlib.util
+    import sys
+    spec = importlib.util.spec_from_file_location("exp1b_analysis_subset", REPO / "pace" / "EXP1b_analysis_subset.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod      # dataclasses resolve the module of SubsetParams through sys.modules
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _canon(x):
+    return json.dumps(json.loads(json.dumps(x)), sort_keys=True)
+
+
+def test_da1_subset_runs_frozen_analysis_with_identical_per_model_output(run, tmp_path):
+    import hashlib
+    import shutil
+    DA = _da1_module()
+    root = tmp_path / "scores"
+    shutil.copytree(run["root"], root)
+    shutil.rmtree(root / "status")                         # the other models incomplete and unmarked, as on the cluster
+    a = dict(zip(run["argv"][::2], run["argv"][1::2]))
+    args = lambda out: ["--root", str(root), "--params", a["--params"], "--run-condition", a["--run-condition"],  # noqa: E731
+                        "--exp1-metrics", a["--exp1-metrics"], "--out", str(out)]
+    with pytest.raises(SystemExit, match="incomplete and not marked"):   # the frozen entry point refuses
+        A.main(args(tmp_path / "frozen_out"))
+    for bad, msg in (("qwen3-8b,mistral-7b", "not in MODELS"), ("qwen3-8b,qwen3-8b", "each once"),
+                     ("qwen3-8b,gemma4-31b-it", "incomplete and not marked")):
+        with pytest.raises(SystemExit, match=msg):
+            DA.main(["--models", bad, "--record", str(tmp_path / "r_bad.json")] + args(tmp_path / "bad_out"))
+        assert not (tmp_path / "bad_out" / "metrics.json").exists() and not (tmp_path / "r_bad.json").exists()
+        assert PR.load(a["--params"]).model_tags == PR.MODELS            # the frozen loader is restored
+    out, rec = tmp_path / "out", tmp_path / "rec.json"
+    assert DA.main(["--models", MODEL, "--record", str(rec)] + args(out)) == 0
+    assert {f.name for f in out.iterdir()} == {"metrics.json", "report.md", "SHA256SUMS"}
+    m = json.loads((out / "metrics.json").read_text())
+    assert set(m["status"]) == {MODEL} and m["params_sha256"] == run["params"].sha256
+    assert m["params"]["not_in_this_run"] == ["qwen3.5-9b", "gemma4-31b-it"]
+    r = json.loads(rec.read_text())
+    assert r["analysed"] == [MODEL] and "wf.research.lsqb.analysis" in r["module_sha256"]
+    assert r["outputs_sha256"]["metrics.json"] == hashlib.sha256((out / "metrics.json").read_bytes()).hexdigest()
+    # identical per-model output to the frozen analysis of the full set with the other models marked
+    assert _canon(m["models"][MODEL]) == _canon(run["metrics"]["models"][MODEL])
+    assert not any(v["the_models_allowed"] for k, v in m["summary"].items() if "|" in k)
+    with pytest.raises(SystemExit, match="runs once"):
+        DA.main(["--models", MODEL, "--record", str(tmp_path / "rec3.json")] + args(out))
+    with pytest.raises(SystemExit, match="exists"):
+        DA.main(["--models", MODEL, "--record", str(rec)] + args(tmp_path / "out3"))
