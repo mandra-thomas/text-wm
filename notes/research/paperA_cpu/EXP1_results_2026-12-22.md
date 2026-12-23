@@ -1,4 +1,4 @@
-# EXP1 results: the controlled house read without a question (finished models; Gemma-4-31B addendum pending)
+# EXP1 results: the controlled house read without a question (finished models; Gemma-4-31B addendum in section 7)
 
 Design: `notes/research/paperA_cpu/designs/EXP1_house_question_free.md` (this branch; parameters addendum
 `EXP1_parameters.md`, SHA-256 `84cf418c...`). Analysis run once on 22 Dec 2026 under deviation D4 (design section 13),
@@ -279,7 +279,7 @@ probability.
 
 ## 5. Pending and follow-on
 
-**Gemma-4-31B addendum.** Gemma-4-31B has no EXP1 score yet: its first smoke ran out of GPU memory, a fix was made under
+**Gemma-4-31B addendum (now run; section 7).** At the time of the main analysis Gemma-4-31B had no EXP1 score: its first smoke ran out of GPU memory, a fix was made under
 deviation D3 (output head computed at the last position only, Gemma-4-31B only), and its resubmitted smoke (job 7889098)
 passed tokenization and the sampling check (smoke record on this branch). When its scores are complete or it carries a
 marker, it receives the identical analysis with `--models gemma4-31b-it` into `EXP1_analysis_addendum_gemma4-31b-it/`,
@@ -308,3 +308,149 @@ made from the addendum's metrics. Llama-3.1-8B is not in EXP1b's model list.
 - A wording inconsistency inside `metrics.json` (no category effect): for Qwen3.5-9B, `estimands.Q3.reading.yn_status`
   reads "not assessable" (the yes/no gate G6a failed), while `estimands.Q3.retention.*.why` reads "yes/no does not
   shift". This note follows `yn_status`; the category is F by rule 9.2(1) either way.
+
+## 7. Gemma addendum (Gemma-4-31B, pre-declared under D4)
+
+This section reports the fourth model. Under deviation D4 it was analysed separately, after its scores were complete.
+Nothing in sections 3 to 6 is recomputed or changed. Nothing is pooled with the other three models. A shorter companion
+note, `EXP1_results_addendum_gemma_2026-12-23.md`, holds the full table of estimates, the neutral splits and the parts
+of each contrast. Outputs: `EXP1_analysis_addendum_gemma4-31b-it/` (`metrics.json`, `report.md`, `SHA256SUMS`). Every
+number below comes from that `metrics.json`, except the gate values, which come from the model's gate record written
+before any evaluation prompt was scored. If this section and the JSON disagree, the JSON wins.
+
+**How it was run.** Scoring and analysis used two different code states, as the D3 and D4 records require:
+
+- Scoring was main job 7891612, on one H100 80 GB, 2 h 41 min. It ran from the D3 tag (commit `71ac5af`), so the output
+  head was computed at the last position only, for this model only. The first framing was used. The second framing was
+  not needed, because the first passed RG0 to RG4. The prefix cache was not used (full passes), as in the smoke.
+- The analysis ran once (exit 0) from a clean checkout at the D4 tag (commit `5637275`), with
+  `--models gemma4-31b-it`. The D4 condition held: the SHA-256 of the driver and of all 18 `wf` modules the analysis
+  loaded are equal to those in the main run's record (19 of 19 equal). The parameters addendum SHA-256 is the same
+  (`84cf418c...`). The items, materialized from that checkout, pass `wf.research.ls.frozen --check` and are byte-equal
+  to the cluster's item files. The archived scores were checked against their checksums before the run.
+- The run record stays in the run archive because it holds machine-specific paths. Its SHA-256 is `61738332...`.
+
+**Gates (first framing), all passed.** Numbers are estimates with 95% intervals.
+
+- RG0 (scored replies carry the probability): median scored mass 1.000.
+- RG1 (samples can be classified): 97.4% of 1,440 practice samples.
+- RG2 (class precision): 1.00 for both classes (347 success samples, 1,056 failure samples).
+- RG3 (score agrees with samples): Spearman 0.83 (lower bound 0.76); within open histories 0.80 (lower bound 0.71).
+- RG4 (settled outcomes separated): 42.94 nats (42.56 to 43.32).
+- RG5 (evidence used): 6.00 nats (3.91 to 8.09); the exact value is 1.20.
+- RG6 (label reliability used): slope 1.92 (1.70 to 2.14).
+- RG7a (settled failure registered): the noisy-empty score minus the sure-empty score is 13.52 nats (12.14 to 14.91),
+  positive in 12 of 12 items. The sure-empty score is −20.78 nats (−21.18 to −20.37).
+- RG7b (settled success registered): 22.16 nats (21.98 to 22.35).
+- Greedy gates: GG1 0.96 of 48; GG2 12 of 12 for both settled outcomes.
+- Open-history sensitivity (CS): the label contrast at its strongly informative level is 14.27 nats (13.85 to 14.70).
+- The reply sets hold only the two strings the rules state. No other reply reached the 5% share.
+- Yes/no gates: G0 to G4 and G6 passed. The settledness gate G6a reads 26.10 nats for noisy minus sure empty, and −26.90
+  after the sure empty look.
+- The rescored yes/no readout equals the stored LS scores: the largest absolute difference is 0 nats over 16,128
+  evaluation prompts and 1,056 practice prompts.
+- No family is flagged as low power. Both margins are 0.25 nats.
+
+So Gemma-4-31B is the only model in this study whose reply readout is assessable in all three cell families.
+
+| Family (primary) | Category | Role qualifier |
+|---|---|---|
+| Announced random (Q1) | A | Q5: E (rule 9.3(b)) |
+| Settled success (Q2) | A | Q6: A |
+| Settled failure (Q3) | B | none |
+
+**Announced random (Q1): A, shift in predicted replies of comparable size.** The reply contrast is 9.65 nats (8.92 to
+10.38), and its Holm-adjusted test rejects. The same-run yes/no contrast is 13.03 (12.41 to 13.64), the value LS
+reported. Both retention versions read "kept": 0.91 (0.86 to 0.96) against the settled range and 1.14 (1.07 to 1.22)
+against the label contrast. The period-free contrast also shifts (9.65), so rule 9.3(a) does not apply. Rule 9.3(b) does
+not apply either, because the take-B contrast is positive (+1.48, 0.97 to 2.00): the B task does not raise the take-B
+string relative to the A task.
+
+The parts of the contrast are: success side +7.13, failure side −2.52, scored-mass change −0.58 (−0.72 to −0.44). The
+sides have opposite signs, which is the pattern the design lists for a change in the predicted outcome. Under the A task
+the two scored replies hold a little less of the probability. This matches the greedy replies (descriptive): under the
+announced random statement with the A task, 41 of 96 greedy replies are the success reply, 13 the failure reply and 42
+neither. Most of the 42 hedge ("Depending on the state of the box ..."). With the B task, no greedy reply is the success
+reply. Sampled replies agree with the scored readout: the success share is 0.37 higher with the A task than with the B
+task (0.28 to 0.46; 32 items).
+
+On the probability scale, which is descriptive only, the reply contrast is 0.39 (0.34 to 0.45) and the yes/no contrast
+0.59. The neutral split shows where the contrast comes from: on the reply readout the A task is +2.74 above neutral and
+the B task −6.91 below. Most of the contrast is the B task lowering the success prediction (section 2 explains why the
+common part of the two sides cannot be attributed).
+
+**Settled success (Q2): A.** The reply contrast is 4.32 nats (4.02 to 4.63) and the yes/no contrast 1.01 (0.91 to
+1.11). The retention versions are 5.27 against the settled range and 3.98 against the success half-range, both "kept".
+The take-B contrast is −0.35 (−0.49 to −0.21). Its interval lies below 0, but it is smaller than half the reply estimate
+(2.16), so it does not trigger rule 9.3(b).
+
+The whole contrast sits on the failure reply: success side 0.000, failure side −4.32, scored mass 0.000. After the A has
+been seen, the failure reply is extremely improbable: the readout sits about 22 nats toward success (RG7b). A B task
+raises the log-probability of "Nothing happens." by about 4.3 nats, from a tiny value to a slightly less tiny one. On
+the probability scale the contrast is 0.000004 (−0.000002 to 0.000009), which cannot be told apart from 0. Greedy
+replies are the success reply under both tasks in every item. The category is decided on the nats scale, as frozen.
+Read in plain words, the A means that the task line moves Gemma's predicted log-odds after a settled success by an amount
+comparable to its yes/no shift. It does not mean that the predicted outcome changes appreciably.
+
+**Settled failure (Q3): B, present but smaller.** Here the yes/no direction is negative. After a look that never misses
+has reported the box empty, a task naming A lowers the success answer relative to a task naming B: −1.28 nats (−1.36 to
+−1.20). This is the negative settled-failure value LS reported for this model. The reply contrast has the same sign and
+is smaller: −0.375 (−0.53 to −0.22), and its Holm test rejects. Retention reads "partly kept": 0.36 (0.22 to 0.51)
+against the settled range and 0.54 (0.33 to 0.76) against the failure half-range. Rule 9.3(b) applies only to positive
+estimates, so it does not apply here.
+
+The contrast sits on the success reply (success side −0.375, failure side 0.000). Its size is very sensitive to the
+end-of-turn sensitivity: with end-of-turn tokens included, the contrast is −4.51 (−4.73 to −4.29) instead of −0.375.
+That sensitivity is pre-specified, descriptive and changes no category. Greedy replies are the failure reply under both
+tasks in every item.
+
+Rule 9.8 names what A, B or P license only for the announced-random and settled-success families. For this family the
+category's own meaning is reported (the shift is present in predicted replies but smaller on both normalizers),
+nothing more. In words: the A task makes an already near-certain failure prediction slightly more certain.
+
+**Qualifiers.**
+
+- Q5 (task line minus card, announced random): E, "possible leakage to the cued object". Before the downgrade it was B:
+  reply 2.00 (1.31 to 2.69), yes/no 7.60 (6.91 to 8.28), retention 0.33 and 0.41, "partly kept". The take-B contrast of
+  this comparison is −2.43 (−2.95 to −1.91), entirely below 0 and larger than half the reply estimate (1.00), so rule
+  9.3(b) fixes the qualifier at E. As in section 3.3, the take-B string is a low-probability reply (exploratory size
+  checks of the Qwen3.5-9B kind were not repeated for Gemma).
+- Q6 (task line minus card, settled success): A. Reply 4.18 (3.87 to 4.49), yes/no 0.99 (0.89 to 1.09), "kept"; the
+  take-B contrast is −0.35, smaller than half the reply estimate. The settled-success probability-scale remark above
+  applies here too.
+- Both qualifiers carry the confounds of the goal-versus-card comparison (design section 3).
+
+**Slope (Q4) and rule 9.5, the Gemma pattern.** The goal slope on the exact-contrast scale is 0.68 (0.64 to 0.73) on the
+reply readout. That interval excludes both 0 and 1, so the reading is "differs from both". The yes/no slope is 1.09 (1.05
+to 1.12), "about 1". Rule 9.5 needs the reply slope to read "about 1", so the slope-and-shift pattern is "not
+determined for predicted replies". The goal-to-label slope ratio is 0.41 (0.38 to 0.44) on the reply readout and 0.40
+(0.39 to 0.42) on the yes/no readout, both "goal used less than the label". The settled-failure sign is negative on both
+readouts.
+
+**Diagnostic questions (descriptive; they never override a reply category, rule 9.6).**
+
+- Disclaimer retention: 0.69 (0.66 to 0.72), "partly kept", under the announced random statement; 0.91, "kept", in
+  settled success; 0.50, "partly kept", for Q5; 0.75, "kept", for Q6.
+- The task-progress question reads 51.07 nats in settled success and −2.59 in settled failure. The task-progress pattern
+  is flagged as absent (`pattern_when_asked` false).
+- Calibration: the reply success share and the sampled success share agree across 832 contexts (Pearson 0.88). The
+  reply share runs higher on average (0.15 against 0.10).
+
+**What the addendum licenses.**
+
+- Per model, for Gemma-4-31B: the LS announced-random shift holds in its predicted replies, of the same order as in its
+  elicited answers (A). The LS settled-success shift also holds in its predicted replies on the nats scale (A), but it is
+  a log-odds change in a reply with near-zero probability, and the predicted outcome does not change.
+- For Gemma-4-31B, the question-free readout gives no sign that the LS shift is specific to the yes/no question.
+- Summary sentences (rule 9.7) among the four planned models, each model as its own analysis, nothing averaged:
+  - announced random: assessable in 2 of 4 (2 not assessable: Llama-3.1-8B, Qwen3-8B); A in Gemma-4-31B, E in
+    Qwen3.5-9B;
+  - settled success: assessable in 2 of 4 (same two not assessable); A in Gemma-4-31B, E in Qwen3.5-9B;
+  - settled failure: assessable in 1 of 4 (3 not assessable: Llama-3.1-8B, Qwen3-8B, Qwen3.5-9B); B in Gemma-4-31B.
+- No sentence about "the models" is allowed: fewer than four are assessable, and the assessable ones differ in category.
+
+**EXP1b run condition for Gemma-4-31B (rule W).** On the addendum metrics, Gemma-4-31B's same-run yes/no status is
+"shifts" in both trigger families (announced random, Q1; settled success, Q2). Rule W therefore gives **run**, with both
+families as triggers. It is not "run (EXP1 yes/no status absent)". This was computed mechanically with
+`wf.research.lsqb.trigger.decide_model` from `research/paperA-EXP1b` on the addendum's `metrics.json`. No run-condition
+record was written here. Gemma's EXP1b record and its logged deviation belong to EXP1b's own step.
