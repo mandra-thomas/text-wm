@@ -20,12 +20,12 @@ def distribution(x, margin):
     pos, neg = np.maximum(x, 0).mean(), np.maximum(-x, 0).mean()
     require(abs(mean - pos + neg) <= EPS and abs(absolute - pos - neg) <= EPS, "contribution identity")
     low, median, high = np.quantile(x, [0.1, 0.5, 0.9], method="linear")
-    consistency = abs(mean) / absolute if absolute > margin else None
+    consistency = mean / absolute if absolute > margin else None
     return dict(n=x.size, mean=mean, absolute=absolute, rms=np.sqrt((x*x).mean()), positive_part=pos,
                 negative_magnitude=neg, negative_contribution=-neg, p10=low, median=median, p90=high,
                 above_margin=(abs(x) > margin).mean(), positive=(x > 0).mean(), negative=(x < 0).mean(),
                 unchanged=(x == 0).mean(), consistency=consistency,
-                cancellation_fraction=None if consistency is None else 1 - consistency,
+                cancellation_fraction=None if consistency is None else 1 - abs(consistency),
                 unavailable_reason="magnitude at or below margin" if consistency is None else None)
 
 

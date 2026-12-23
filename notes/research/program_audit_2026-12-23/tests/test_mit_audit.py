@@ -38,6 +38,25 @@ def planted(p="ls", failure=True, n=24):
     return c, raw, items
 
 
+def test_signed_consistency_and_cancellation_under_reversal():
+    x = np.array([-3., 1.])
+    negative, positive = distribution(x, .1), distribution(-x, .1)
+    assert negative["consistency"] == -.5
+    assert positive["consistency"] == .5
+    assert negative["cancellation_fraction"] == positive["cancellation_fraction"] == .5
+    one_direction = distribution(np.array([-2., -1.]), .1)
+    assert one_direction["consistency"] == -1.
+    assert one_direction["cancellation_fraction"] == 0.
+
+
+@pytest.mark.parametrize("value", [0., -.05, -.1, .1])
+def test_directional_consistency_floor(value):
+    summary = distribution(np.array([value]), .1)
+    assert summary["consistency"] is None and summary["cancellation_fraction"] is None
+    assert summary["unavailable_reason"] == "magnitude at or below margin"
+    assert summary["mean"] == value and summary["absolute"] == abs(value)
+
+
 def test_sign_flip_and_zero_uncertainty():
     c, raw, items = planted()
     d = inp.differences(raw["ordinary"])
