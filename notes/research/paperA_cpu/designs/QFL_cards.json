@@ -1,0 +1,22 @@
+{
+  "status": "frozen at tag research-QFL-design-frozen-2026-12-23",
+  "verified": "device strings from archived run records (gpu / expected fields); constraints and nodes from ICE sinfo, read-only, 22 Dec 2026 about 23:50 EST",
+  "exclude_nodes": ["atl1-1-03-004-21-0"],
+  "switch_rule": "Before a model's first QFL job, card_choice.json in the model's run folder names the preferred type. If that first job has not started within 48 h of submission it is cancelled (no rows), card_choice.json is rewritten once to the alternative before any other job of the model is submitted, and every job of the model runs on the alternative. Once any job of the model has started on a type, the type is fixed; later queue delay is not a switch reason. Every job asserts torch.cuda.get_device_name() == card_choice.json device string before writing any row. Qwen3.5-9B keeps B1's frozen thresholds under a switch (no refit).",
+  "switch_wait_hours": 48,
+  "types": {
+    "A40":  {"device": "NVIDIA A40",            "partition": "ice-gpu,coc-gpu", "constraint": "gpu-a40",  "nodes": ["atl1-1-01-005-9-0", "atl1-1-01-005-11-0"]},
+    "H200": {"device": "NVIDIA H200",           "partition": "ice-gpu",         "constraint": "gpu-h200"},
+    "H100": {"device": "NVIDIA H100 80GB HBM3", "partition": "ice-gpu",         "constraint": "gpu-h100"}
+  },
+  "models": {
+    "qwen3.5-9b":      {"preferred": "A40",  "alternative": "H200", "reason": "A40 = card of the threshold-source scores (B1, 17 Dec)"},
+    "mistral-7b-v0.3": {"preferred": "H200", "alternative": "H100", "reason": "thresholds scored in own qualification phase on own card; largest pool"},
+    "qwen3-8b":        {"preferred": "H200", "alternative": "H100", "reason": "as mistral-7b-v0.3"},
+    "gemma4-31b-it":   {"preferred": "H100", "alternative": "H200", "reason": "as v3 (80 GB needed)"}
+  },
+  "not_used": {
+    "A100": "gpu-a100 matches two SKUs: feature A100-80GB = 'NVIDIA A100 80GB PCIe' (atl1-1-01-005-13-0, -15-0); feature A100-40GB = 'NVIDIA A100-PCIE-40GB' (atl1-1-03-007-33-0, -35-0)",
+    "L40S": "'NVIDIA L40S', not used"
+  }
+}
