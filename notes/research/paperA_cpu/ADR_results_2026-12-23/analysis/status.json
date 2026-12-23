@@ -1,0 +1,15 @@
+{
+  "altered_inputs": false,
+  "analysis_code_changed": false,
+  "analysis_code_commit": "23da6056ebcb410cced308881611ffb435bcdca9",
+  "confirmatory_directory_present": false,
+  "exception_class": "MalformedInput",
+  "exception_message": "adr2-dev-000-0 O|base|neutral|2|p4|-#1: mass 1.000000007645938 is not a probability",
+  "frozen_analysis_status": "refused_before_metrics",
+  "functional_check": "test_cli_not_admitted_reads_no_conf passed",
+  "job_id": "7913977",
+  "model": "qwen3-8b",
+  "python": "3.14.3",
+  "scorer_admitted": false,
+  "scoring_commit": "6339ae42b9e8f0d7f143747e0a6b6128503e9b18"
+}

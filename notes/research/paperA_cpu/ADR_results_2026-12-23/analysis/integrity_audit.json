@@ -1,0 +1,14 @@
+{
+  "families": 32,
+  "frozen_upper_bound": 1.000000001,
+  "kind": "descriptive_input_integrity_audit_not_frozen_hypothesis_analysis",
+  "mass_gt_frozen_upper_bound": 847,
+  "mass_gt_one": 951,
+  "maximum_mass": 1.000000057910512,
+  "maximum_record": [
+    "adr2-dev-014-0.json",
+    "O|base|neutral|8|m8|-#0"
+  ],
+  "minimum_mass": 0.9966311507354898,
+  "prompt_records": 2112
+}

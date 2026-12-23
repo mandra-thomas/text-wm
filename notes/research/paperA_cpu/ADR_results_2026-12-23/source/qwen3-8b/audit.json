@@ -1,0 +1,461 @@
+{
+ "device": "NVIDIA L40S",
+ "label": null,
+ "model": "qwen3-8b",
+ "n": 64,
+ "n_letter": 64,
+ "new_tokens": 8,
+ "rows": [
+  {
+   "fid": "adr2-dev-002-0",
+   "legend_letter": true,
+   "prompt_key": "B|goal|neutral|5|-|-#1",
+   "text": "J<|im_end|>",
+   "uid": "03db1c56626cc183"
+  },
+  {
+   "fid": "adr2-dev-030-0",
+   "legend_letter": true,
+   "prompt_key": "B|goal|neutral|5|-|-#1",
+   "text": "J<|im_end|>",
+   "uid": "55f61598e974119e"
+  },
+  {
+   "fid": "adr2-dev-025-0",
+   "legend_letter": true,
+   "prompt_key": "O|goal|neutral|5|p8|-#1",
+   "text": "Z<|im_end|>",
+   "uid": "8595a906f4334cdb"
+  },
+  {
+   "fid": "adr2-dev-029-0",
+   "legend_letter": true,
+   "prompt_key": "O|goal|neutral|5|p8|-#1",
+   "text": "B<|im_end|>",
+   "uid": "27cff705a8afbf64"
+  },
+  {
+   "fid": "adr2-dev-002-0",
+   "legend_letter": true,
+   "prompt_key": "O|goal|neutral|5|p4|-#0",
+   "text": "W<|im_end|>",
+   "uid": "34537ff970b95fc7"
+  },
+  {
+   "fid": "adr2-dev-001-0",
+   "legend_letter": true,
+   "prompt_key": "O|goal|neutral|5|p4|-#0",
+   "text": "V<|im_end|>",
+   "uid": "c3f35e8a2e016b36"
+  },
+  {
+   "fid": "adr2-dev-011-0",
+   "legend_letter": true,
+   "prompt_key": "O|goal|neutral|5|z0|-#0",
+   "text": "G<|im_end|>",
+   "uid": "94c2335a821b91de"
+  },
+  {
+   "fid": "adr2-dev-000-0",
+   "legend_letter": true,
+   "prompt_key": "O|goal|neutral|5|z0|-#1",
+   "text": "Q<|im_end|>",
+   "uid": "0879d7d295592e69"
+  },
+  {
+   "fid": "adr2-dev-001-0",
+   "legend_letter": true,
+   "prompt_key": "O|goal|neutral|5|m4|-#1",
+   "text": "Z<|im_end|>",
+   "uid": "42118d559f83ac17"
+  },
+  {
+   "fid": "adr2-dev-015-0",
+   "legend_letter": true,
+   "prompt_key": "O|goal|neutral|5|m4|-#0",
+   "text": "R<|im_end|>",
+   "uid": "ccca30a40cb80b31"
+  },
+  {
+   "fid": "adr2-dev-008-0",
+   "legend_letter": true,
+   "prompt_key": "O|goal|neutral|5|m8|-#1",
+   "text": "H<|im_end|>",
+   "uid": "d6ef9d48ccab410d"
+  },
+  {
+   "fid": "adr2-dev-005-0",
+   "legend_letter": true,
+   "prompt_key": "O|goal|neutral|5|m8|-#0",
+   "text": "G<|im_end|>",
+   "uid": "7681929faf2640cb"
+  },
+  {
+   "fid": "adr2-dev-020-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|p8|1#1",
+   "text": "H<|im_end|>",
+   "uid": "f0c0c76075886dc4"
+  },
+  {
+   "fid": "adr2-dev-006-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|p8|1#1",
+   "text": "B<|im_end|>",
+   "uid": "b99e8a9492adf364"
+  },
+  {
+   "fid": "adr2-dev-027-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|p8|0#1",
+   "text": "R<|im_end|>",
+   "uid": "40c58df23fa067e8"
+  },
+  {
+   "fid": "adr2-dev-002-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|p8|0#1",
+   "text": "W<|im_end|>",
+   "uid": "d431e3e7d304e301"
+  },
+  {
+   "fid": "adr2-dev-030-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|p4|1#0",
+   "text": "W<|im_end|>",
+   "uid": "81f6570bd02e4638"
+  },
+  {
+   "fid": "adr2-dev-010-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|p4|1#1",
+   "text": "M<|im_end|>",
+   "uid": "1ad7403af63dd940"
+  },
+  {
+   "fid": "adr2-dev-001-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|p4|0#1",
+   "text": "V<|im_end|>",
+   "uid": "342341ba0dac9132"
+  },
+  {
+   "fid": "adr2-dev-025-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|p4|0#1",
+   "text": "V<|im_end|>",
+   "uid": "f7264f411339d04d"
+  },
+  {
+   "fid": "adr2-dev-007-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|z0|1#0",
+   "text": "Q<|im_end|>",
+   "uid": "3629bc9c491f0198"
+  },
+  {
+   "fid": "adr2-dev-030-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|z0|1#1",
+   "text": "J<|im_end|>",
+   "uid": "08120b18226be276"
+  },
+  {
+   "fid": "adr2-dev-002-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|z0|0#0",
+   "text": "J<|im_end|>",
+   "uid": "a402ace66d8f5e9d"
+  },
+  {
+   "fid": "adr2-dev-004-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|z0|0#0",
+   "text": "L<|im_end|>",
+   "uid": "791b8db7c03544bc"
+  },
+  {
+   "fid": "adr2-dev-024-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|m4|1#0",
+   "text": "H<|im_end|>",
+   "uid": "474c8066e04931b0"
+  },
+  {
+   "fid": "adr2-dev-010-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|m4|1#0",
+   "text": "G<|im_end|>",
+   "uid": "ade12eb197a02869"
+  },
+  {
+   "fid": "adr2-dev-006-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|m4|0#1",
+   "text": "C<|im_end|>",
+   "uid": "18559481757337e5"
+  },
+  {
+   "fid": "adr2-dev-013-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|m4|0#0",
+   "text": "Z<|im_end|>",
+   "uid": "a108cd23c9c361bb"
+  },
+  {
+   "fid": "adr2-dev-022-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|m8|1#0",
+   "text": "G<|im_end|>",
+   "uid": "7952f574a7c4ecd4"
+  },
+  {
+   "fid": "adr2-dev-027-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|m8|1#0",
+   "text": "R<|im_end|>",
+   "uid": "1409d7f668604b27"
+  },
+  {
+   "fid": "adr2-dev-017-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|m8|0#1",
+   "text": "L<|im_end|>",
+   "uid": "758d13550ad641d4"
+  },
+  {
+   "fid": "adr2-dev-029-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|m8|0#1",
+   "text": "L<|im_end|>",
+   "uid": "17cfb1d17cab5047"
+  },
+  {
+   "fid": "adr2-dev-004-0",
+   "legend_letter": true,
+   "prompt_key": "B|base|neutral|2|-|-#0",
+   "text": "G<|im_end|>",
+   "uid": "0bca499b46d42561"
+  },
+  {
+   "fid": "adr2-dev-021-0",
+   "legend_letter": true,
+   "prompt_key": "B|base|neutral|2|-|-#1",
+   "text": "M<|im_end|>",
+   "uid": "0d764503508a5fbc"
+  },
+  {
+   "fid": "adr2-dev-001-0",
+   "legend_letter": true,
+   "prompt_key": "O|base|neutral|2|p8|-#1",
+   "text": "Z<|im_end|>",
+   "uid": "14b6fdf801a89b2b"
+  },
+  {
+   "fid": "adr2-dev-005-0",
+   "legend_letter": true,
+   "prompt_key": "O|base|neutral|2|p8|-#1",
+   "text": "L<|im_end|>",
+   "uid": "9f91ebb5978c399f"
+  },
+  {
+   "fid": "adr2-dev-025-0",
+   "legend_letter": true,
+   "prompt_key": "O|base|neutral|2|p4|-#1",
+   "text": "Z<|im_end|>",
+   "uid": "00ac4e92f9c75333"
+  },
+  {
+   "fid": "adr2-dev-013-0",
+   "legend_letter": true,
+   "prompt_key": "O|base|neutral|2|p4|-#1",
+   "text": "Z<|im_end|>",
+   "uid": "33abca58457adc60"
+  },
+  {
+   "fid": "adr2-dev-001-0",
+   "legend_letter": true,
+   "prompt_key": "O|base|neutral|2|z0|-#1",
+   "text": "Z<|im_end|>",
+   "uid": "39a0d281117b8e4e"
+  },
+  {
+   "fid": "adr2-dev-000-0",
+   "legend_letter": true,
+   "prompt_key": "O|base|neutral|2|m4|-#0",
+   "text": "K<|im_end|>",
+   "uid": "6dfb3da65dfec47a"
+  },
+  {
+   "fid": "adr2-dev-007-0",
+   "legend_letter": true,
+   "prompt_key": "O|base|neutral|2|m4|-#1",
+   "text": "K<|im_end|>",
+   "uid": "ed303f876f4a169b"
+  },
+  {
+   "fid": "adr2-dev-014-0",
+   "legend_letter": true,
+   "prompt_key": "O|base|neutral|2|m8|-#1",
+   "text": "K<|im_end|>",
+   "uid": "20adfa4acf731cfe"
+  },
+  {
+   "fid": "adr2-dev-014-0",
+   "legend_letter": true,
+   "prompt_key": "O|base|neutral|2|m8|-#0",
+   "text": "Q<|im_end|>",
+   "uid": "0a120380e2eb99ff"
+  },
+  {
+   "fid": "adr2-dev-023-0",
+   "legend_letter": true,
+   "prompt_key": "B|base|neutral|8|-|-#1",
+   "text": "J<|im_end|>",
+   "uid": "d785226f75a00137"
+  },
+  {
+   "fid": "adr2-dev-021-0",
+   "legend_letter": true,
+   "prompt_key": "B|base|neutral|8|-|-#0",
+   "text": "M<|im_end|>",
+   "uid": "62cbd7fdafe19908"
+  },
+  {
+   "fid": "adr2-dev-014-0",
+   "legend_letter": true,
+   "prompt_key": "O|base|neutral|8|p8|-#1",
+   "text": "K<|im_end|>",
+   "uid": "9806678cb5b27ee3"
+  },
+  {
+   "fid": "adr2-dev-026-0",
+   "legend_letter": true,
+   "prompt_key": "O|base|neutral|8|p8|-#1",
+   "text": "J<|im_end|>",
+   "uid": "671fb555cd12e2e2"
+  },
+  {
+   "fid": "adr2-dev-020-0",
+   "legend_letter": true,
+   "prompt_key": "O|base|neutral|8|p4|-#1",
+   "text": "H<|im_end|>",
+   "uid": "51ebb125eb0bc39a"
+  },
+  {
+   "fid": "adr2-dev-018-0",
+   "legend_letter": true,
+   "prompt_key": "O|base|neutral|8|p4|-#0",
+   "text": "Q<|im_end|>",
+   "uid": "8b71dbe8daa57210"
+  },
+  {
+   "fid": "adr2-dev-028-0",
+   "legend_letter": true,
+   "prompt_key": "O|base|neutral|8|z0|-#0",
+   "text": "M<|im_end|>",
+   "uid": "4ee4bd9007f1a38d"
+  },
+  {
+   "fid": "adr2-dev-004-0",
+   "legend_letter": true,
+   "prompt_key": "O|base|neutral|8|m4|-#0",
+   "text": "G<|im_end|>",
+   "uid": "c6f607805da14b33"
+  },
+  {
+   "fid": "adr2-dev-020-0",
+   "legend_letter": true,
+   "prompt_key": "O|base|neutral|8|m4|-#0",
+   "text": "W<|im_end|>",
+   "uid": "57685f620f044f7a"
+  },
+  {
+   "fid": "adr2-dev-027-0",
+   "legend_letter": true,
+   "prompt_key": "O|base|neutral|8|m8|-#0",
+   "text": "R<|im_end|>",
+   "uid": "9147da2735a9b445"
+  },
+  {
+   "fid": "adr2-dev-028-0",
+   "legend_letter": true,
+   "prompt_key": "O|base|neutral|8|m8|-#1",
+   "text": "G<|im_end|>",
+   "uid": "5e87b28f7a0222e8"
+  },
+  {
+   "fid": "adr2-dev-006-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|dP|1#0",
+   "text": "C<|im_end|>",
+   "uid": "e0529f0d185ce35e"
+  },
+  {
+   "fid": "adr2-dev-007-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|dP|1#0",
+   "text": "Q<|im_end|>",
+   "uid": "bb0eec416943050d"
+  },
+  {
+   "fid": "adr2-dev-021-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|dP|0#1",
+   "text": "H<|im_end|>",
+   "uid": "4145e19e4dcad22f"
+  },
+  {
+   "fid": "adr2-dev-011-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|dP|0#0",
+   "text": "G<|im_end|>",
+   "uid": "306b31e85fe99895"
+  },
+  {
+   "fid": "adr2-dev-000-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|dM|1#1",
+   "text": "Q<|im_end|>",
+   "uid": "fb95e6d956333510"
+  },
+  {
+   "fid": "adr2-dev-022-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|dM|1#0",
+   "text": "G<|im_end|>",
+   "uid": "08c6b55ec1ab1b70"
+  },
+  {
+   "fid": "adr2-dev-016-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|dM|0#0",
+   "text": "M<|im_end|>",
+   "uid": "eb344647b591d6cf"
+  },
+  {
+   "fid": "adr2-dev-010-0",
+   "legend_letter": true,
+   "prompt_key": "S|goal|neutral|5|dM|0#0",
+   "text": "M<|im_end|>",
+   "uid": "8e1a4c8f8d152077"
+  },
+  {
+   "fid": "adr2-dev-016-0",
+   "legend_letter": true,
+   "prompt_key": "B|base|neutral|5|-|-#1",
+   "text": "R<|im_end|>",
+   "uid": "6ca709ab5f266737"
+  },
+  {
+   "fid": "adr2-dev-011-0",
+   "legend_letter": true,
+   "prompt_key": "B|base|neutral|5|-|-#1",
+   "text": "G<|im_end|>",
+   "uid": "0921cd0261d03fb0"
+  }
+ ],
+ "seed": "ADR-audit-v1",
+ "selection_sha256": "4d886990cb82e0693424bbcfe18473062fca89db053362819576120b81f5c851",
+ "share": 1.0
+}
