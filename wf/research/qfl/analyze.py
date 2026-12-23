@@ -71,6 +71,11 @@ ARMS = ("none", "oracle",
         "out_swapped",
         "out_corr_inflation", "out_corr_suppression", "out_corr_both", "out_corr_sham_rand", "out_corr_sham_signflip")
 assert len(ARMS) == 22 and len(set(ARMS)) == 22
+# Development: only the arms its gates read, with no task-line score (design §3); confirmatory: all 22.
+DEV_ARMS = ("none", "oracle", "out_blind", "yn_blind")
+PHASE_ARMS = {"dev": DEV_ARMS, "conf": ARMS}
+# The committed Qwen3.5-9B outcome threshold file (data/qfl/qwen3.5-9b/), SHA-256 pinned
+QWEN35_OUTCOME_SHA256 = "15ec5584cc7106ab29d3b840db7b8d541018bcc611a33285b9e52315e8697c88"
 ARM_READOUT = {a: (None if a in ("none", "oracle") else ("yesno" if a.startswith("yn_") else "outcome")) for a in ARMS}
 # Threshold rule per arm: trace line -> (threshold-file line, operating point). A2 uses no threshold.
 _T10 = {"blind": ("blind", 10), "true": ("aware", 10), "neutral": ("neutral", 10)}
@@ -387,6 +392,8 @@ def thresholds(base: Path, model: str, expect_out_sha: str | None = None) -> dic
         raise MalformedInput(f"outcome threshold file missing: {p}")
     if not sp.exists() or sp.read_text().split()[0] != sha:
         raise MalformedInput(f"{sp}: missing or not the SHA-256 of the threshold file")
+    if model == "qwen3.5-9b" and sha != QWEN35_OUTCOME_SHA256:
+        raise MalformedInput(f"{p}: SHA-256 {sha} is not the committed Qwen3.5-9B threshold file")
     if expect_out_sha is not None and sha != expect_out_sha:
         raise MalformedInput(f"{p}: SHA-256 differs from the run record")
     tout = _json(p, "outcome thresholds")["models"][model]
@@ -422,12 +429,13 @@ def load_phase(base: Path, model: str, phase: str, device: str, taus: dict) -> t
     meta = _json(meta_p, f"{phase}/run_meta.json")
     done = _json(done_p, f"{phase}/DONE.json (the phase is not finished)")
     seed = PHASE_SEED[phase]
+    arms = PHASE_ARMS[phase]
     for k, v in (("model", model), ("phase", phase), ("seed", seed), ("device", device),
                  ("prefix_cache_enabled", False)):
         if meta.get(k) != v:
             raise MalformedInput(f"{meta_p}: {k} {meta.get(k)!r}, expected {v!r}")
-    if sorted(meta.get("arms") or []) != sorted(ARMS):
-        raise MalformedInput(f"{meta_p}: arm list is not the 22 frozen arms")
+    if sorted(meta.get("arms") or []) != sorted(arms):
+        raise MalformedInput(f"{meta_p}: arm list is not the {len(arms)} arms of the {phase} phase")
     for k, v in (("model", model), ("phase", phase), ("seed", seed), ("run_id", meta.get("run_id")),
                  ("device", device)):
         if done.get(k) != v:
@@ -470,6 +478,8 @@ def load_phase(base: Path, model: str, phase: str, device: str, taus: dict) -> t
                     raise MalformedInput(f"{phase}/{n}: score row {k} {r.get(k)!r}, expected {v!r}")
             if str(r.get("slurm_job_id")) not in job_ids:
                 raise MalformedInput(f"{phase}/{n}: score row from a job without a job record")
+            if phase == "dev" and r.get("line") != "blind":
+                raise MalformedInput(f"{phase}/{n}: task-line score {r.get('line')!r} on a development episode")
     games = expected_games(phase, model)
     by: dict[tuple[str, str], dict] = {}
     for r in rows:
@@ -477,7 +487,7 @@ def load_phase(base: Path, model: str, phase: str, device: str, taus: dict) -> t
                      ("device", device)):
             if r.get(k) != v:
                 raise MalformedInput(f"{phase}: episode row {r.get('game_id')}/{r.get('arm')} {k} {r.get(k)!r}")
-        if r.get("arm") not in ARMS or r.get("readout") != ARM_READOUT[r["arm"]]:
+        if r.get("arm") not in arms or r.get("readout") != ARM_READOUT[r["arm"]]:
             raise MalformedInput(f"{phase}: unknown arm or wrong readout {r.get('arm')!r}/{r.get('readout')!r}")
         if str(r.get("slurm_job_id")) not in job_ids:
             raise MalformedInput(f"{phase}: episode row from a job without a job record")
@@ -489,12 +499,16 @@ def load_phase(base: Path, model: str, phase: str, device: str, taus: dict) -> t
     if sorted(gset) != games:
         raise MalformedInput(f"{phase}: games differ from the expected {len(games)} "
                              f"(missing {sorted(set(games) - gset)[:3]}, extra {sorted(gset - set(games))[:3]})")
-    missing = [(g, a) for g in games for a in ARMS if (g, a) not in by]
+    missing = [(g, a) for g in games for a in arms if (g, a) not in by]
     if missing:
         raise MalformedInput(f"{phase}: {len(missing)} (game, arm) rows missing, e.g. {missing[:3]}")
     if len(by) != done.get("n_rows") or len(games) != done.get("n_episodes"):
         raise MalformedInput(f"{done_p}: row or episode count differs from the files")
     _norm_trace(by.values())
+    if phase == "dev":
+        bad = [(g, a_) for (g, a_), r in by.items() for st in r.get("trace") or [] if set(st["L"]) - {"blind"}]
+        if bad:
+            raise MalformedInput(f"{phase}: task-line scores in the trace of development rows, e.g. {bad[:3]}")
     for (g, a), r in by.items():
         m4, dd = g.split("_")[2], int(g.split("_")[3][1:])
         if dict(MODES)[r["obs_mode"]] != m4 or int(r["depth"]) != dd:
@@ -508,7 +522,7 @@ def load_phase(base: Path, model: str, phase: str, device: str, taus: dict) -> t
                 if s["tau"].get(ln) != taus["taus"][ro][src][op]:
                     raise MalformedInput(f"{g}/{a} t={s.get('t')}: threshold for {ln} is {s['tau'].get(ln)!r}, "
                                          f"frozen {taus['taus'][ro][src][op]!r}")
-    rows_by_arm = {a: [by[(g, a)] for g in games] for a in ARMS}
+    rows_by_arm = {a: [by[(g, a)] for g in games] for a in arms}
     prov = {"phase": phase, "run_id": meta["run_id"], "device": device, "commit": meta.get("commit"),
             "run_meta_sha256": _sha(meta_p), "done_sha256": _sha(done_p), "files_sha256": shas,
             "n_games": len(games), "n_rows": len(by), "n_score_rows": n_score_rows, "jobs": sorted(job_ids),

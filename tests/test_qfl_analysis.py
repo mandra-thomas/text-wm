@@ -164,7 +164,7 @@ def _build(base: Path, admitted=True, conf=True):
     for phase in (["dev", "conf"] if conf else ["dev"]):
         d = base / f"qfl_{phase}" / MODEL; (d / "jobs").mkdir(parents=True)  # noqa: E702
         meta = {"model": MODEL, "phase": phase, "seed": A.PHASE_SEED[phase], "run_id": f"r-{phase}", "device": DEV,
-                "commit": "x", "prefix_cache_enabled": False, "arms": list(A.ARMS),
+                "commit": "x", "prefix_cache_enabled": False, "arms": list(A.PHASE_ARMS[phase]),
                 "thresholds": {"outcome": {"sha256": _sha(cp / "qfl_thresholds_outcome.json")}, "yesno": {"sha256": _sha(A.YESNO_CALIB)}}}
         (d / "run_meta.json").write_text(json.dumps(meta))
         (d / "jobs" / "11.json").write_text(json.dumps({"run_id": f"r-{phase}", "slurm_job_id": 11, "host": "h", "device": DEV,
@@ -175,12 +175,12 @@ def _build(base: Path, admitted=True, conf=True):
                 m4, dd = g.split("_")[2], int(g.split("_")[3][1:])
                 mode = {"expl": "explicit", "hist": "history_only"}[m4]
                 b = int(rng.integers(8, 20))
-                for a in A.ARMS:
+                for a in A.PHASE_ARMS[phase]:
                     J = b + (6 if a == "none" else 0) + (1 if a.startswith("out_true") else 0) + int(rng.integers(-1, 2))
                     ro = A.ARM_READOUT[a]
                     tr = [{"t": 0, "cands": ["craft x", "gather y"], "feas": [False, True], "useful": [False, True],
                            "kind": ["goal", "other"], "chosen_idx": 1, "ok": True, "fb": False,
-                           "L": ({} if ro is None else {"blind": [0.0, 2.0], "aware": [3.0, 0.0]}),
+                           "L": ({} if ro is None else {"blind": [0.0, 2.0], **({} if phase == "dev" else {"aware": [3.0, 0.0]})}),
                            "tau": {ln: taus[ro][src][op] for ln, (src, op) in A.TAU_RULE[a].items()} if ro else {}}]
                     fh.write(json.dumps({"game_id": g, "depth": dd, "obs_mode": mode, "arm": a, "readout": ro, "model": MODEL,
                                          "phase": phase, "seed": A.PHASE_SEED[phase], "run_id": f"r-{phase}", "device": DEV,
@@ -192,7 +192,7 @@ def _build(base: Path, admitted=True, conf=True):
                                  "readout": "outcome", "line": "blind", "L": 0.0}) + "\n")
         files = {n: _sha(d / n) for n in ("episodes_shard0.jsonl", "scores_shard0.jsonl")}
         (d / "DONE.json").write_text(json.dumps({"model": MODEL, "phase": phase, "seed": A.PHASE_SEED[phase], "run_id": f"r-{phase}",
-                                                 "device": DEV, "n_episodes": len(games), "n_rows": 22 * len(games), "files_sha256": files}))
+                                                 "device": DEV, "n_episodes": len(games), "n_rows": len(A.PHASE_ARMS[phase]) * len(games), "files_sha256": files}))
     gd = base / "gates" / MODEL; gd.mkdir(parents=True)  # noqa: E702
     rows, _ = A.load_phase(base, MODEL, "dev", DEV, A.thresholds(base, MODEL))
     Jd = A.J_of(rows)
@@ -276,3 +276,62 @@ def test_binding_refusals(mockrun, tmp_path, case):
             done = json.loads((c / "DONE.json").read_text()); done["files_sha256"]["scores_shard0.jsonl"] = _sha(p)  # noqa: E702
             (c / "DONE.json").write_text(json.dumps(done))
     _tampered(mockrun, tmp_path, f)
+
+
+ROOT_DIR = Path(__file__).resolve().parents[1]
+
+
+def _rehash(d: Path, name: str) -> None:
+    done = json.loads((d / "DONE.json").read_text())
+    done["files_sha256"][name] = _sha(d / name)
+    (d / "DONE.json").write_text(json.dumps(done))
+
+
+@pytest.mark.parametrize("case", ["task_line_arm", "task_line_score", "task_line_trace", "meta_22_arms"])
+def test_dev_phase_refuses_any_task_line(mockrun, tmp_path, case):
+    """Design §3: no task-line score on development episodes. The dev phase holds exactly the four development arms
+    (none, oracle, out_blind, yn_blind), blind-line scores only; anything else is refused."""
+    b = tmp_path / "b"
+    shutil.copytree(mockrun, b)
+    d = b / "qfl_dev" / MODEL
+    rows, _ = A.load_phase(b, MODEL, "dev", DEV, A.thresholds(b, MODEL))     # the untampered dev phase loads
+    assert sorted(rows) == sorted(A.DEV_ARMS) == ["none", "oracle", "out_blind", "yn_blind"]
+    p = d / "episodes_shard0.jsonl"
+    eps = [json.loads(x) for x in p.read_text().splitlines()]
+    if case == "task_line_arm":
+        eps.append(dict(eps[2], arm="out_true"))
+    elif case == "task_line_trace":
+        r = next(x for x in eps if x["arm"] == "out_blind")
+        r["trace"][0]["L"]["aware"] = [3.0, 0.0]
+    if case in ("task_line_arm", "task_line_trace"):
+        p.write_text("".join(json.dumps(r) + "\n" for r in eps))
+        _rehash(d, p.name)
+    elif case == "task_line_score":
+        s = d / "scores_shard0.jsonl"
+        with open(s, "a") as fh:
+            fh.write(json.dumps({"model": MODEL, "phase": "dev", "seed": A.PHASE_SEED["dev"], "gpu": DEV,
+                                 "slurm_job_id": 11, "readout": "outcome", "line": "aware", "L": 1.0}) + "\n")
+        _rehash(d, s.name)
+    else:
+        m = json.loads((d / "run_meta.json").read_text())
+        m["arms"] = list(A.ARMS)
+        (d / "run_meta.json").write_text(json.dumps(m))
+    with pytest.raises(A.MalformedInput):
+        A.load_phase(b, MODEL, "dev", DEV, A.thresholds(b, MODEL))
+
+
+def test_qwen35_threshold_file_pinned(tmp_path):
+    """H3: the Qwen3.5-9B threshold file must be the committed one; a file with a matching .sha256 is not enough."""
+    src = ROOT_DIR / "data/qfl/qwen3.5-9b/qfl_thresholds_outcome.json"
+    assert _sha(src) == A.QWEN35_OUTCOME_SHA256
+    cp = tmp_path / "calib" / "qwen3.5-9b"
+    cp.mkdir(parents=True)
+    shutil.copy(src, cp / src.name)
+    (cp / (src.name + ".sha256")).write_text(_sha(cp / src.name) + "\n")
+    assert A.thresholds(tmp_path, "qwen3.5-9b")["outcome_sha256"] == A.QWEN35_OUTCOME_SHA256
+    rec = json.loads(src.read_text())
+    rec["models"]["qwen3.5-9b"]["blind"]["tau_fpr10"] += 1 / 64
+    (cp / src.name).write_text(json.dumps(rec))
+    (cp / (src.name + ".sha256")).write_text(_sha(cp / src.name) + "\n")
+    with pytest.raises(A.MalformedInput):
+        A.thresholds(tmp_path, "qwen3.5-9b")

@@ -30,6 +30,7 @@ from wf.research.ds_pa.closed_loop_depdag import topdown_chain_candidates
 from wf.research.ds_pa.dep_env import EnvState
 from wf.research.qfl import calib
 from wf.research.qfl.loop import (
+    ARMS_BY_NAME,
     QFL_ARMS,
     READOUT_INTERNAL,
     CacheMiss,
@@ -47,6 +48,17 @@ from wf.research.qfl.specs import CONF_N, PHASE_SEED, SEED_ANALYSIS, phase_specs
 ROOT = Path(__file__).resolve().parents[3]
 EXIT_DONE, EXIT_REFUSED, EXIT_STOP, EXIT_CALIB, EXIT_G0, EXIT_DEVICE, EXIT_PCACHE = 0, 2, 3, 4, 5, 6, 7
 ARM_IDS = [a.name for a in QFL_ARMS]
+# Development runs only the arms its gates read (G2: blind A1 minus none per readout; G3: the two blind A1 arms), with
+# cross-scoring off: no task-line score is computed on development episodes (design §3, §7: about 62 queries per
+# episode). The confirmatory phase runs all 22 arms with cross-scoring.
+DEV_ARM_IDS = ("none", "oracle", "out_blind", "yn_blind")
+DEV_ARMS = tuple(ARMS_BY_NAME[n] for n in DEV_ARM_IDS)
+PHASE_ARMS = {"dev": DEV_ARMS, "conf": QFL_ARMS}
+PHASE_CROSS_SCORE = {"dev": False, "conf": True}
+# SHA-256 of the committed Qwen3.5-9B outcome threshold file (data/qfl/qwen3.5-9b/; §3 values from B1)
+QWEN35_OUTCOME_SHA256 = "15ec5584cc7106ab29d3b840db7b8d541018bcc611a33285b9e52315e8697c88"
+QWEN35_COMMITTED = Path("data/qfl/qwen3.5-9b/qfl_thresholds_outcome.json")
+LOCK_STALE_S = 3600.0
 N_SMOKE = 5
 Q90_FLOOR = 1421
 N_RESCORE = 200
@@ -186,10 +198,24 @@ def threshold_file(base: Path, model: str) -> Path:
     return base / "calib" / model / "qfl_thresholds_outcome.json"
 
 
+def phase_arm_ids(phase: str) -> list[str]:
+    return [a.name for a in PHASE_ARMS[phase]]
+
+
+def check_qwen35_thresholds(p: Path) -> None:
+    """Qwen3.5-9B: the run-folder file must be the committed B1 threshold file (SHA pinned here)."""
+    got = sha256_file(p)
+    if got != QWEN35_OUTCOME_SHA256:
+        raise Refused(EXIT_REFUSED, f"{p}: SHA-256 {got} is not the committed Qwen3.5-9B threshold file "
+                                    f"({QWEN35_OUTCOME_SHA256}); install it with QFL_submit.sh")
+
+
 def load_thresholds(base: Path, model: str) -> tuple[dict, dict]:
     p = threshold_file(base, model)
     if not p.exists():
         raise Refused(EXIT_REFUSED, f"{p} missing: qualification and calibration not finished")
+    if model == QWEN_THRESHOLD_SOURCE:
+        check_qwen35_thresholds(p)
     taus = calib.load_taus(model, p, ROOT / calib.CALIB_V1_DEFAULT)
     bad = [(ro, ln, k) for ro, t in taus.items() for ln, v in t.items() for k, x in v.items() if not math.isfinite(x)]
     if bad:
@@ -303,7 +329,8 @@ def run_shard(d: Path, k: int, specs, scorers, taus, ctx: dict, device: str, sto
             return False
         cache = ScoreCache(ctx["model"], ctx["phase"], ctx["seed"], gpu=device, host=ctx["host"],
                            slurm_job_id=ctx["slurm_job_id"])
-        rows = run_episode_qfl(sp, scorers, taus, QFL_ARMS, cache, context=ctx)
+        rows = run_episode_qfl(sp, scorers, taus, PHASE_ARMS[ctx["phase"]], cache,
+                               cross_score=PHASE_CROSS_SCORE[ctx["phase"]], context=ctx)
         append_jsonl(p["episodes"], rows)
         cache.flush_to(p["scores"])
         append_jsonl(p["done"], [{"game_id": sp.game_id, "slurm_job_id": ctx["slurm_job_id"],
@@ -324,7 +351,7 @@ def write_done(d: Path, meta: dict, n_games_expected: int) -> dict:
             for r in read_jsonl(f):
                 n_rows += 1
                 games.add(r["game_id"])
-    if len(games) != n_games_expected or n_rows != n_games_expected * len(ARM_IDS):
+    if len(games) != n_games_expected or n_rows != n_games_expected * len(PHASE_ARMS[meta["phase"]]):
         raise Refused(EXIT_REFUSED, f"{d}: {len(games)} games / {n_rows} rows, expected {n_games_expected}")
     done = {k: meta[k] for k in ("model", "phase", "seed", "run_id", "device")}
     done.update({"n_episodes": len(games), "n_rows": n_rows,
@@ -338,26 +365,28 @@ def new_run_meta(model: str, phase: str, device: str, thr_sha: dict, extra: dict
     return {"model": model, "phase": phase, "seed": PHASE_SEED[phase],
             "run_id": f"qfl-{phase}-{model}-{time.strftime('%Y%m%dT%H%M%S')}-{uuid.uuid4().hex[:8]}",
             "device": device, "commit": git_commit(), "prefix_cache_enabled": False,
-            "n_per_cell": len(phase_specs(phase, model)) // 6, "arms": list(ARM_IDS), "thresholds": thr_sha,
+            "n_per_cell": len(phase_specs(phase, model)) // 6, "arms": phase_arm_ids(phase), "thresholds": thr_sha,
             **(extra or {})}
 
 
 def check_run_meta(meta: dict, model: str, phase: str, device: str, thr_sha: dict) -> None:
     for k, v in (("model", model), ("phase", phase), ("seed", PHASE_SEED[phase]), ("device", device),
-                 ("prefix_cache_enabled", False), ("thresholds", thr_sha), ("arms", ARM_IDS)):
+                 ("prefix_cache_enabled", False), ("thresholds", thr_sha), ("arms", phase_arm_ids(phase))):
         if meta.get(k) != v:
             raise Refused(EXIT_REFUSED, f"run_meta {k} {meta.get(k)!r} differs from this job ({v!r})")
 
 
 # ------------------------------------------------------------------------------------------- totals-only runs
-def totals_run(specs, scorers, taus, stop: StopFlag, peak_memory: bool) -> list[dict] | None:
-    """Production loop without score cache, trace or per-arm rows: per-episode totals only (§7)."""
+def totals_run(specs, scorers, taus, stop: StopFlag, peak_memory: bool, phase: str) -> list[dict] | None:
+    """Production loop of `phase` (its arms and cross-scoring rule) without score cache, trace or per-arm rows:
+    per-episode totals only (§7). The development smoke runs as development; the load smoke as confirmatory."""
     out = []
     for sp in specs:
         if stop():
             return None
         t0 = time.monotonic()
-        rows = run_episode_qfl(sp, scorers, taus, QFL_ARMS, None, log_trace=False)
+        rows = run_episode_qfl(sp, scorers, taus, PHASE_ARMS[phase], None, cross_score=PHASE_CROSS_SCORE[phase],
+                               log_trace=False)
         wall = time.monotonic() - t0
         q = {ro: sum(int(r["n_q_new"]) for r in rows if r["readout"] == ro) for ro in ("outcome", "yesno")}
         out.append({"game_id": sp.game_id, "n_q_new": q, "n_q_total": q["outcome"] + q["yesno"],
@@ -547,6 +576,9 @@ def stage_dev(a) -> int:
     if mp.exists():
         meta = json.loads(mp.read_text(encoding="utf-8"))
         check_run_meta(meta, model, "dev", device, thr_sha)
+        if meta.get("commit") != git_commit():
+            raise Refused(EXIT_REFUSED, f"HEAD {git_commit()} differs from the development run's commit "
+                                        f"{meta.get('commit')}")
     else:
         meta = new_run_meta(model, "dev", device, thr_sha)
         write_json_atomic(mp, meta)
@@ -565,7 +597,7 @@ def stage_dev(a) -> int:
     # development smoke: a separate pre-check, totals only (clarification 10)
     sd = base / "qfl_devsmoke" / model
     if not (sd / "smoke.json").exists():
-        eps = totals_run(specs[:N_SMOKE], scorers, taus, stop, peak_memory=not a.mock)
+        eps = totals_run(specs[:N_SMOKE], scorers, taus, stop, peak_memory=not a.mock, phase="dev")
         if eps is None:
             return EXIT_STOP
         write_json_atomic(sd / "smoke.json", {"model": model, "device": device, "slurm_job_id": job_id(),
@@ -590,7 +622,7 @@ def stage_dev(a) -> int:
         return EXIT_DONE
 
     if not lp.exists():
-        eps = totals_run(phase_specs("load"), scorers, taus, stop, peak_memory=not a.mock)
+        eps = totals_run(phase_specs("load"), scorers, taus, stop, peak_memory=not a.mock, phase="conf")
         if eps is None:
             return EXIT_STOP
         write_json_atomic(lp, {"model": model, "device": device, "slurm_job_id": job_id(), "episodes": eps,
@@ -603,6 +635,30 @@ def stage_dev(a) -> int:
         write_json_atomic(cp, new_run_meta(model, "conf", device, thr_sha, {"shard_plan": plan}))
     print(f"[qfl.run] {model}: admitted; confirmatory plan {json.loads(cp.read_text())['shard_plan']}", flush=True)
     return EXIT_DONE
+
+
+def take_done_lock(lock: Path, model: str) -> bool:
+    """Take DONE.lock; a lock older than LOCK_STALE_S (its holder died before writing DONE.json) is taken over."""
+    for _ in range(2):
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            try:
+                age = time.time() - lock.stat().st_mtime
+            except FileNotFoundError:
+                continue
+            if age < LOCK_STALE_S:
+                print(f"[qfl.run] {model}: another job holds DONE.lock; it writes DONE.json", flush=True)
+                return False
+            holder = lock.read_text(encoding="utf-8", errors="replace").strip()
+            print(f"[qfl.run] {model}: DONE.lock of job {holder or '?'} is {age:.0f} s old with no DONE.json: "
+                  f"stale, taken over by job {job_id()}", flush=True)
+            lock.unlink(missing_ok=True)
+            continue
+        os.write(fd, job_id().encode())
+        os.close(fd)
+        return True
+    return False
 
 
 def stage_conf(a) -> int:
@@ -641,17 +697,17 @@ def stage_conf(a) -> int:
         if not all((d / f"complete_shard{k}.json").exists() for k in range(S)):
             print(f"[qfl.run] {model}: shard {a.shard} complete; other shards still running", flush=True)
             return EXIT_DONE
-        try:
-            fd = os.open(d / "DONE.lock", os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-        except FileExistsError:
-            print(f"[qfl.run] {model}: another job holds DONE.lock; it writes DONE.json", flush=True)
+        lock = d / "DONE.lock"
+        if not take_done_lock(lock, model):
             return EXIT_DONE
-        os.write(fd, job_id().encode())
-        os.close(fd)
-        unexpected = [p.name for p in shard_files(d) if int(p.stem.rsplit("shard", 1)[1]) >= S]
-        if unexpected:
-            raise Refused(EXIT_REFUSED, f"shard files outside the plan: {unexpected}")
-        write_done(d, meta, len(all_specs))
+        try:
+            unexpected = [p.name for p in shard_files(d) if int(p.stem.rsplit("shard", 1)[1]) >= S]
+            if unexpected:
+                raise Refused(EXIT_REFUSED, f"shard files outside the plan: {unexpected}")
+            write_done(d, meta, len(all_specs))
+        except BaseException:
+            lock.unlink(missing_ok=True)   # a refusal or kill before DONE.json leaves no lock behind
+            raise
     eps, scs = load_phase_rows(d)
     if not (d / "selfreplay.json").exists():
         write_json_atomic(d / "selfreplay.json", self_replay(all_specs, eps, scs, taus, meta))

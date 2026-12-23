@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 
+from wf.research.ds.models import DSRModel
 from wf.research.qfl import analyze as A
 from wf.research.qfl import gates, qual, run
 from wf.research.qfl.specs import CONF_N, phase_specs
@@ -30,6 +31,15 @@ def pipeline(tmp_path_factory):
     mp.setattr(os, "fsync", lambda fd: None)
     mp.setenv("QFL_MOCK_DEVICE", DEVICE)
     base = tmp_path_factory.mktemp("qflbase")
+    scored = []                  # (game_id, readout, line) of every query the scorers receive, in every stage
+    orig_sg = DSRModel.score_group
+
+    def recording_score_group(self, messages_list, meta_list=None):
+        for m in meta_list or []:
+            scored.append((str(m.get("game_id")), m.get("readout"), m.get("line")))
+        return orig_sg(self, messages_list, meta_list)
+
+    mp.setattr(DSRModel, "score_group", recording_score_group)
     (base / "card" / MODEL).mkdir(parents=True)
     (base / "card" / MODEL / "card_choice.json").write_text(json.dumps({"model": MODEL, "device": DEVICE}))
     rc = {}
@@ -76,7 +86,7 @@ def pipeline(tmp_path_factory):
     rc["conf1"] = run.main(["conf", "--base", str(base), "--model", MODEL, "--shard", "1", "--mock"])
     out = tmp_path_factory.mktemp("qflout")
     res = A.main(["--base", str(base), "--model", MODEL, "--out", str(out)])
-    yield {"base": base, "rc": rc, "res": res, "out": out, "plan_args": plan_args}
+    yield {"base": base, "rc": rc, "res": res, "out": out, "plan_args": plan_args, "scored": scored}
     mp.undo()
 
 
@@ -115,7 +125,29 @@ def test_smokes_write_totals_only(pipeline):
         assert e["n_q_total"] == e["n_q_new"]["outcome"] + e["n_q_new"]["yesno"] > 0
     # the smoke's games are scored again by the development run itself (clarification 10)
     dev = _jsonl(b / "qfl_dev" / MODEL / "episodes_shard0.jsonl")
-    assert len(dev) == 60 * 22 and {r["slurm_job_id"] for r in dev} == {"9002"}
+    assert len(dev) == 60 * 4 and {r["slurm_job_id"] for r in dev} == {"9002"}
+
+
+def test_development_scores_no_task_line(pipeline):
+    """C1 / design §3: no task-line score is computed on development episodes (development run and its smoke)."""
+    b = pipeline["base"]
+    d = b / "qfl_dev" / MODEL
+    dev = _jsonl(d / "episodes_shard0.jsonl")
+    assert sorted({r["arm"] for r in dev}) == sorted(run.DEV_ARM_IDS) == ["none", "oracle", "out_blind", "yn_blind"]
+    assert json.loads((d / "run_meta.json").read_text())["arms"] == list(run.DEV_ARM_IDS)
+    assert json.loads((d / "DONE.json").read_text())["n_rows"] == 60 * 4
+    assert all(set(s["L"]) <= {"blind"} for r in dev for s in r["trace"])
+    sc = _jsonl(d / "scores_shard0.jsonl")
+    assert sc and {r["line"] for r in sc} == {"blind"}
+    # every query the scorers received for a development game, including the smoke: blind line only
+    qdev = [x for x in pipeline["scored"] if x[0].startswith("qfl_dev_")]
+    assert qdev and {x[2] for x in qdev} == {"blind"}
+    assert {x[1] for x in qdev} == {"out", "yn"}
+    # the load smoke (partition load_smoke) keeps all arms and the task lines, as §7 requires; conf too
+    qload = {x[2] for x in pipeline["scored"] if x[0].startswith("qfl_load_")}
+    assert {"blind", "aware", "neutral", "swapped"} <= qload
+    conf = _jsonl(b / "qfl_conf" / MODEL / "episodes_shard0.jsonl")
+    assert len({r["arm"] for r in conf}) == 22
 
 
 def test_gates_and_plan(pipeline):

@@ -25,7 +25,8 @@ The yes/no thresholds are always `data/ds_pa/dscl_calib_v1.json` (frozen, in the
 ### Phase folder (`qfl_dev/<model>/`, `qfl_conf/<model>/`)
 
 - `run_meta.json`: `{"model", "phase" ("dev"|"conf"), "seed" (31221001|31221002), "run_id", "device", "commit",
-  "prefix_cache_enabled": false, "n_per_cell", "arms": [the 22 arm ids], "thresholds": {"outcome": {"sha256"},
+  "prefix_cache_enabled": false, "n_per_cell", "arms": [the phase's arm ids: dev the 4 development arms, conf the
+  22 arms], "thresholds": {"outcome": {"sha256"},
   "yesno": {"sha256"}}}`. `run_id` is fixed at the phase's first job and shared by its continuation jobs.
 - `jobs/<slurm_job_id>.json`, one per job that wrote into the folder: `{"run_id", "slurm_job_id", "host", "device",
   "prefix_cache_enabled": false, "g0": {"outcome": bool, "yesno": bool}}`.
@@ -44,7 +45,7 @@ Every row carries the fields of `closed_loop_depdag.run_episode_all_conditions` 
 steps_used, budget, won, censored, n_fails, n_premature_goal_craft, n_useful_rejected, n_all_rejected_fallback,
 n_decision_steps, n_mixed_steps, n_premature_goal_proposed, n_useful_prereq_proposed`, the counters may be more) plus:
 
-- `arm`: one of the 22 ids below; `readout`: `"outcome"`, `"yesno"` or `null` (for `none`, `oracle`);
+- `arm`: one of the phase's arm ids (conf: the 22 ids below; dev: `none`, `oracle`, `out_blind`, `yn_blind`); `readout`: `"outcome"`, `"yesno"` or `null` (for `none`, `oracle`);
 - `model`, `phase`, `seed`, `run_id`, `device`, `host`, `slurm_job_id`;
 - `trace`: a list with one entry per executed step: `{"t", "cands", "feas", "useful", "kind", "chosen_idx", "ok",
   "fb", "L": {<line>: [score per candidate]}, "tau": {<line>: threshold}}`; `tau` holds at least every threshold the arm's rule uses (none for A2). `kind` is per candidate:
@@ -53,7 +54,13 @@ n_decision_steps, n_mixed_steps, n_premature_goal_proposed, n_useful_prereq_prop
   it is `{}` on single-candidate steps and for `none`/`oracle`. Line keys in traces are `blind`, `true`, `neutral`,
   `swapped` (`aware` is accepted and read as `true`).
 
-Arm ids (22; the analysis refuses any other set):
+Development arms (dev phase and development smoke): `none`, `oracle`, `out_blind`, `yn_blind`, run with
+cross-scoring off, so no task-line score is computed on development episodes (design §3, §7). These are the arms the
+development gates read (G2: blind A1 minus none per readout; G3: the two blind A1 arms). In the dev phase every score
+row and every trace `L` holds the `blind` line only; the analysis refuses anything else. The load smoke runs the 22 arms
+with cross-scoring (totals only).
+
+Confirmatory arm ids (22; the analysis refuses any other set):
 
 | Arm id | Readout, line, policy, operating point |
 |---|---|
