@@ -170,7 +170,8 @@ PY
 
 hhmm() { printf '%02d:%02d:00' $(($1 / 60)) $(($1 % 60)); }
 
-pyc -m wf.research.adr.params check "${PARAMS}" >/dev/null
+# the parameters addendum is checked for every mode that reads it (tokcheck runs before the addendum exists)
+[[ "${MODE}" == tokcheck || "${MODE}" == exclude-pending ]] || pyc -m wf.research.adr.params check "${PARAMS}" >/dev/null
 case "${MODE}" in
   tokcheck)
     mkdir -p "${ROOT}/tokcheck"

@@ -559,6 +559,19 @@ def test_submit_tokcheck_mode(submit_repo, tmp_path):
     assert len(jl) >= 7 and jl[4] == '9001' and jl[5] == 'stage=tokcheck' and jl[6] == 'model=tokcheck'  # fixed fields
 
 
+def test_submit_tokcheck_without_parameters_addendum(submit_repo, tmp_path):
+    """The token checks run before the freeze, when no parameters addendum exists yet."""
+    code = tmp_path / 'code_noparams'
+    shutil.copytree(submit_repo, code)
+    git = lambda *a: subprocess.run(['git', '-C', str(code), *a], check=True, capture_output=True)  # noqa: E731
+    git('rm', '-q', 'notes/research/paperA_cpu/designs/ADR_parameters.md')
+    git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'no addendum')
+    rc, out, log, _ = run_submit(code, tmp_path, 'tokcheck')
+    assert rc == 0 and len(log) == 1 and log[0].endswith('pace/ADR_tokcheck.sbatch'), out
+    rc, out, log, _ = run_submit(code, tmp_path, 'smoke')
+    assert rc != 0 and len(log) == 1                                   # smoke still needs the addendum (and a tag)
+
+
 def test_submit_smoke_skips_only_models_without_token_check(submit_repo, tmp_path):
     rc, out, log, _ = run_submit(submit_repo, tmp_path, 'smoke')
     assert rc == 2, out
