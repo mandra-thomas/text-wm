@@ -1,0 +1,42 @@
+{
+ "commit": {
+  "clean": true,
+  "commit": "73b74f5349e080a5cbe375433795b48dc22645ce",
+  "tag": "research-CSA-competing-sources-design-frozen-2026-12-23"
+ },
+ "env": {
+  "attn": "sdpa",
+  "batch_size": 1,
+  "dtype": "bfloat16",
+  "padding": "none",
+  "python": "3.11.18",
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0"
+ },
+ "gpu": "NVIDIA L40S",
+ "load": {
+  "devices": [],
+  "n_unexpected_allowed": 0
+ },
+ "model": "qwen3-8b",
+ "params": {
+  "card_80gb": "H100",
+  "models": [
+   "gemma4-31b-it",
+   "qwen3-8b",
+   "qwen3.5-9b"
+  ],
+  "not_run_hardware": [],
+  "path": "CSA_parameters.md",
+  "queue_order": [
+   "gemma4-31b-it",
+   "qwen3-8b",
+   "qwen3.5-9b"
+  ],
+  "sha256": "193afc0b8574c444524ffc7e618fa6ca0cecb9a87359babbd04ca4c4e8993ba6"
+ },
+ "params_sha256": "193afc0b8574c444524ffc7e618fa6ca0cecb9a87359babbd04ca4c4e8993ba6",
+ "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+ "run_id": "CSA-main-qwen3-8b-a1b7004ba220",
+ "study": "CSA"
+}
