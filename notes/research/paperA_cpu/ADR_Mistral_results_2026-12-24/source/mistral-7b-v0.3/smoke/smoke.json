@@ -1,0 +1,31 @@
+{
+ "files_sha256": {
+  "adr2-smoke-000-0.json": "fa2636e8707168ffea04882fd03474023bce07ec48152f4e6c138e1e5f04765d",
+  "adr2-smoke-001-0.json": "e3df15a5100d83b22293c0bba7ec50c63debdb4ce76d9b119f7f947841906022"
+ },
+ "finished": "2026-12-23T06:44:26-0500",
+ "mass_median_gate_cells": {
+  "B": 0.8477584569763306,
+  "O": 0.8323098588500121,
+  "S": 0.6784679744236191
+ },
+ "mass_min": 0.2811146502419363,
+ "model": "mistral-7b-v0.3",
+ "n_families": 2,
+ "n_nonfinite": 0,
+ "n_prompts": 428,
+ "note": "raw projection (no multiplier, model load extra); smoke goal-cell scores are not read",
+ "pass": true,
+ "projected_conf_gpu_hours": 3.006981248060862,
+ "projected_dev_gpu_hours": 0.03549805703564225,
+ "projected_scoring_gpu_hours": 3.0424793050965047,
+ "prompt_tokens_max": 489,
+ "prompt_tokens_mean": 453.9299065420561,
+ "run_id": "31b47b9e7d194a39b0acd30e4dfce1c1",
+ "seconds_per_prompt": 0.06050805176529929,
+ "shape": {
+  "adr2-smoke-000-0": 214,
+  "adr2-smoke-001-0": 214
+ },
+ "stage": "smoke"
+}

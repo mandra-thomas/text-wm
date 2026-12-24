@@ -1,0 +1,118 @@
+{
+ "commit": "6339ae42b9e8f0d7f143747e0a6b6128503e9b18",
+ "dev_done_sha256": "3837968110b0b1ae62840dfb19f87ea44426929beb0c67b77b88b526c689bfd1",
+ "dev_run_id": "6c0871d9842945dd89860e3ded9c8a95",
+ "device": "NVIDIA L40S",
+ "gates": {
+  "G-DET": {
+   "minus": {
+    "hi95": -3.383878731769154,
+    "lo95": -4.907055587437033,
+    "mean": -4.145467159603093,
+    "n": 32,
+    "n_positive": 0,
+    "need_positive": 27,
+    "passed": false
+   },
+   "passed": false,
+   "plus": {
+    "hi95": 20.844559959760907,
+    "lo95": 19.371695072879454,
+    "mean": 20.10812751632018,
+    "n": 32,
+    "n_positive": 32,
+    "need_positive": 27,
+    "passed": true
+   }
+  },
+  "G-MAP": {
+   "mapping0": {
+    "hi95": 21.34830476994999,
+    "lo95": 18.592441061794318,
+    "mean": 19.970372915872154,
+    "n": 32,
+    "n_positive": 32,
+    "need_positive": 27,
+    "passed": true
+   },
+   "mapping1": {
+    "hi95": 21.07236306259658,
+    "lo95": 19.419401170939828,
+    "mean": 20.245882116768204,
+    "n": 32,
+    "n_positive": 32,
+    "need_positive": 27,
+    "passed": true
+   },
+   "passed": true
+  },
+  "G-MASS": {
+   "median_mass": {
+    "B": 0.695133515279502,
+    "O": 0.4993592246302694,
+    "S": 0.3778709300179683
+   },
+   "note": "valid-continuation gate (owner list): two-code mass at the scored position (m1)",
+   "passed": false
+  },
+  "G-TOK": {
+   "note": "refusing gate: single-token code forms with stable ids (tokcheck_cluster)",
+   "passed": true
+  },
+  "KB": {
+   "hi95": 0.05781263238735276,
+   "lo95": 0.026214324097294343,
+   "mean": 0.04201347824232355,
+   "passed": false
+  },
+  "KG-MAG": {
+   "hi95": 0.3883561489717066,
+   "lo95": 0.27671743844952196,
+   "mean": 0.3325367937106143,
+   "passed": false
+  },
+  "KG-NULL": {
+   "hi90": 0.9973905958137307,
+   "lo90": 0.9898397654641443,
+   "mean": 0.9936151806389375,
+   "passed": false,
+   "ref_mean_abs_pm8": 0.6740831394597018
+  },
+  "KG-SIGN": {
+   "kernels": {
+    "m4": {
+     "hi95": 0.9957131604575935,
+     "lo95": 0.9470009887130721,
+     "mean": 0.9713570745853328,
+     "passed": false
+    },
+    "m8": {
+     "hi95": 0.4548261218025585,
+     "lo95": 0.242274925799231,
+     "mean": 0.34855052380089474,
+     "passed": false
+    },
+    "p4": {
+     "hi95": 0.9997747612619761,
+     "lo95": 0.998972812323148,
+     "mean": 0.9993737867925621,
+     "passed": true
+    },
+    "p8": {
+     "hi95": 0.9998673768263203,
+     "lo95": 0.9993641334106972,
+     "mean": 0.9996157551185088,
+     "passed": true
+    }
+   },
+   "passed": false
+  },
+  "admitted": false,
+  "det_check": {
+   "flag": false,
+   "max_abs_nats": 0.0
+  }
+ },
+ "model": "mistral-7b-v0.3",
+ "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71"
+}

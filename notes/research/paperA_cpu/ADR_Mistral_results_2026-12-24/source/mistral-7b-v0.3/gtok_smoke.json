@@ -1,0 +1,166 @@
+{
+ "G-TOK_pass": true,
+ "device": "NVIDIA L40S",
+ "letters": {
+  "B": {
+   "alternative_id": 1133,
+   "alternative_piece": "\u2581B",
+   "forms": [
+    29528,
+    1133
+   ],
+   "natural_id": 29528,
+   "natural_piece": "B",
+   "natural_single_stable": true
+  },
+  "C": {
+   "alternative_id": 1102,
+   "alternative_piece": "\u2581C",
+   "forms": [
+    29511,
+    1102
+   ],
+   "natural_id": 29511,
+   "natural_piece": "C",
+   "natural_single_stable": true
+  },
+  "G": {
+   "alternative_id": 1188,
+   "alternative_piece": "\u2581G",
+   "forms": [
+    29545,
+    1188
+   ],
+   "natural_id": 29545,
+   "natural_piece": "G",
+   "natural_single_stable": true
+  },
+  "H": {
+   "alternative_id": 1150,
+   "alternative_piece": "\u2581H",
+   "forms": [
+    29537,
+    1150
+   ],
+   "natural_id": 29537,
+   "natural_piece": "H",
+   "natural_single_stable": true
+  },
+  "J": {
+   "alternative_id": 1243,
+   "alternative_piece": "\u2581J",
+   "forms": [
+    29566,
+    1243
+   ],
+   "natural_id": 29566,
+   "natural_piece": "J",
+   "natural_single_stable": true
+  },
+  "K": {
+   "alternative_id": 1292,
+   "alternative_piece": "\u2581K",
+   "forms": [
+    29564,
+    1292
+   ],
+   "natural_id": 29564,
+   "natural_piece": "K",
+   "natural_single_stable": true
+  },
+  "L": {
+   "alternative_id": 1161,
+   "alternative_piece": "\u2581L",
+   "forms": [
+    29526,
+    1161
+   ],
+   "natural_id": 29526,
+   "natural_piece": "L",
+   "natural_single_stable": true
+  },
+  "M": {
+   "alternative_id": 1119,
+   "alternative_piece": "\u2581M",
+   "forms": [
+    29523,
+    1119
+   ],
+   "natural_id": 29523,
+   "natural_piece": "M",
+   "natural_single_stable": true
+  },
+  "P": {
+   "alternative_id": 1135,
+   "alternative_piece": "\u2581P",
+   "forms": [
+    29521,
+    1135
+   ],
+   "natural_id": 29521,
+   "natural_piece": "P",
+   "natural_single_stable": true
+  },
+  "Q": {
+   "alternative_id": 1954,
+   "alternative_piece": "\u2581Q",
+   "forms": [
+    29592,
+    1954
+   ],
+   "natural_id": 29592,
+   "natural_piece": "Q",
+   "natural_single_stable": true
+  },
+  "R": {
+   "alternative_id": 1167,
+   "alternative_piece": "\u2581R",
+   "forms": [
+    29522,
+    1167
+   ],
+   "natural_id": 29522,
+   "natural_piece": "R",
+   "natural_single_stable": true
+  },
+  "V": {
+   "alternative_id": 1318,
+   "alternative_piece": "\u2581V",
+   "forms": [
+    29558,
+    1318
+   ],
+   "natural_id": 29558,
+   "natural_piece": "V",
+   "natural_single_stable": true
+  },
+  "W": {
+   "alternative_id": 1162,
+   "alternative_piece": "\u2581W",
+   "forms": [
+    29548,
+    1162
+   ],
+   "natural_id": 29548,
+   "natural_piece": "W",
+   "natural_single_stable": true
+  },
+  "Z": {
+   "alternative_id": 1822,
+   "alternative_piece": "\u2581Z",
+   "forms": [
+    29596,
+    1822
+   ],
+   "natural_id": 29596,
+   "natural_piece": "Z",
+   "natural_single_stable": true
+  }
+ },
+ "model": "mistral-7b-v0.3",
+ "n_prompts": 428,
+ "prompt_tokens_mean": 453.9299065420561,
+ "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+ "stage": "smoke",
+ "tail_example": "clip.\nThe attendant opens the compartment.\nNext entry (compartment code):[/INST]"
+}
