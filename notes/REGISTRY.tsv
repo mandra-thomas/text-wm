@@ -1,12 +1,15 @@
 study	last_change	branch	note	reviews	title
-selective_mitigation	2026-12-24	research/heterogeneous-evidence-2026-12-24	notes/research/selective_mitigation_results_2026-12-24.md	0	Selective mitigation: independently verified replay and falsification
-heterogeneous_evidence	2026-12-24	research/heterogeneous-evidence-2026-12-24	notes/research/heterogeneous_evidence_results_2026-12-24.md	0	Heterogeneous evidence: CPU results and technical instrument
+selective_mitigation	2026-12-24	research/explanatory-followup-2026-12-24	notes/research/selective_mitigation_results_2026-12-24.md	0	Selective mitigation: independently verified replay and falsification
+heterogeneous_evidence	2026-12-24	research/explanatory-followup-2026-12-24	notes/research/heterogeneous_evidence_results_2026-12-24.md	0	Heterogeneous evidence: CPU results and technical instrument
+explanatory_followup	2026-12-24	research/explanatory-followup-2026-12-24	notes/research/explanatory_followup_results_2026-12-24.md	0	Evidence processing and decision prediction: explanatory follow-up
 conditional_execution	2026-12-24	research/conditional-execution-2026-12-24	notes/research/conditional_execution_results_2026-12-24.md	0	Conditional-evidence campaign: archival correction results and native qualification launches
 conditional_campaign	2026-12-24	research/conditional-campaign-2026-12-23	notes/research/conditional_campaign_results_2026-12-24.md	0	Conditional-evidence campaign: CPU results and development readiness
 QFL_development	2026-12-24	origin/research/paperA-QFL	notes/research/paperA_cpu/QFL_development_results_2026-12-24.md	0	QFL development results for Qwen3.5-9B
+LM	2026-12-24	origin/research/LM-scale	notes/research/LM_results_2026-12-24.md	0	What larger world models learn from a player's choices
 EXP3	2026-12-24	research/paperA-EXP3-fp32	notes/research/paperA_cpu/EXP3_results_2026-12-22.md	0	EXP3 results: ALFWorld feasibility read without a question (finished model; Gemma-4-31B-it addendum in Section 9)
 EXP1b	2026-12-24	origin/research/paperA-EXP1b	notes/research/paperA_cpu/EXP1b_results_2026-12-23.md	0	EXP1b completed Qwen results, 23 December 2026
 EXP1	2026-12-24	origin/research/paperA-EXP1-lsq	notes/research/paperA_cpu/EXP1_results_2026-12-22.md	0	EXP1 results: the controlled house read without a question (finished models; Gemma-4-31B addendum in section 7)
+ADR_Qwen35	2026-12-24	origin/research/paperA-ADR	notes/research/paperA_cpu/ADR_Qwen35_results_2026-12-24.md	0	When the dispensing rule changes — Qwen3.5-9B
 ADR_Mistral	2026-12-24	origin/research/paperA-ADR	notes/research/paperA_cpu/ADR_Mistral_results_2026-12-24.md	0	ADR development results for Mistral-7B-Instruct-v0.3
 transplant	2026-12-23	research/conditional-campaign-2026-12-23	notes/research/DS/transplant_results.md	0	Distortion transplantation: environment-dependent transfer and limited harm forecasting
 training	2026-12-23	research/conditional-campaign-2026-12-23	notes/research/program_audit_2026-12-23/training_results.md	0	Which training effects does the episode theory predict?
