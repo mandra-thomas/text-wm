@@ -25,14 +25,22 @@ from wf.research.ls.models import ROSTER, Spec
 MODELS = ("qwen3-8b", "gemma4-31b-it")
 SPECS: dict[str, Spec] = {m: ROSTER[m] for m in MODELS}
 NEEDS_80GB = ("gemma4-31b-it",)
-SCRATCH_N = 128                                   # generated tokens of SCRATCH; `scratch_n_rule` confirms it
 SCRATCH_N_CHOICES = (128, 256, 384)
+SCRATCH_N = 256                                   # generated tokens of SCRATCH: `scratch_common_n` of both models
+BRIDGE_TOL = 0.02                                 # nats, on every `lp_yes` and `lp_no`: G-B, G-B2 and G-B-LS96
+BOOT_SEED = 20261224                              # default_rng(BOOT_SEED) per model: resamples of the frozen analysis
+# Development gates. A failed model gate ends the model (no dev item with a goal line, no confirmatory job). A failed
+# component gate removes only what is named beside it.
+MODEL_GATES = ("G-B", "G-S1a", "G-S2")
+COMPONENT_GATES = {"G-S1b": "the slope", "G-AI": "the action-irrelevant families", "G-SC": "the C tests"}
+CONF_GATES = ("G-B2", "G-B-LS96")                 # confirmatory job; a failure makes the model not assessable
+GATES = (*MODEL_GATES, *COMPONENT_GATES, *CONF_GATES)
 ALLOWED = {"CARD_80GB": ("H100", "none")}
 REQUIRED = ("CARD_80GB", "QUEUE_ORDER", "N_ITEMS")
 PENDING = "pending"
 LINE = re.compile(r"^\s*-\s*`([A-Za-z0-9_]+)`\s*:\s*`([^`]*)`\s*$")
 STATUS_REASONS = ("access",)
-REFUSED_CHECKS = ("tokenization", "prefix_cache")
+REFUSED_CHECKS = ("tokenization", "prefix_cache", *CONF_GATES)
 REFUSED_PREFIX = "not assessable (refused: "
 TEST_ENV = "WF_FACT_TEST"
 
@@ -102,22 +110,31 @@ def load(path: str | Path | None) -> Params:
     return parse_text(p.read_text(), str(p))
 
 
-def common_n(f4_items: dict[str, int]) -> int:
-    """N_ITEMS from the two models' `F4_items`: their maximum."""
+def common_n(f4_items: dict[str, int | None]) -> int:
+    """N_ITEMS from the two models' `F4_items`: the larger. None marks a model that has no `F4_items` because it was not
+    run or failed a model gate; it must be passed explicitly, so a forgotten report is refused."""
     if set(f4_items) != set(MODELS):
-        raise SystemExit(f"F4_items are needed for exactly {MODELS}")
-    return max(check_n(v) for v in f4_items.values())
+        raise SystemExit(f"F4_items are needed for exactly {MODELS} (None for a model without dev effects)")
+    have = [check_n(v) for v in f4_items.values() if v is not None]
+    if not have:
+        raise SystemExit("no model has F4_items: there is no confirmatory stage")
+    return max(have)
 
 
-def scratch_n_rule(fact_positions: float, scratch_positions: dict[int, float]) -> int:
-    """The smallest N of 128, 256, 384 at which SCRATCH's mean positions per decision reach FACT's. Refuses if none
-    does (the design states no fallback)."""
+def scratch_n_rule(fact_positions: float, scratch_positions: dict[int, float]) -> int | None:
+    """One model's N: the smallest of 128, 256, 384 at which SCRATCH's mean positions per decision reach FACT's. None if
+    no allowed N does: SCRATCH is then not run in that model and its C tests are not tested."""
     if set(scratch_positions) != set(SCRATCH_N_CHOICES):
         raise ValueError(f"positions are needed at {SCRATCH_N_CHOICES}")
     for n in SCRATCH_N_CHOICES:
         if scratch_positions[n] >= fact_positions:
             return n
-    raise SystemExit("no allowed N gives SCRATCH at least FACT's token positions")
+    return None
+
+
+def scratch_common_n(model_n: dict[str, int | None]) -> int | None:
+    """The N that every model with a qualifying N uses: the largest of them. None if no model has one."""
+    return max((n for n in model_n.values() if n is not None), default=None)
 
 
 # ----------------------------------------------------------------------------- model status

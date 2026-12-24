@@ -2,12 +2,13 @@
 
 This file fixes what the scorer (part 2) and the analysis (part 3) exchange. The design note
 `notes/research/paperA_cpu/designs/FACT_factorized_mitigation.md` fixes the science; where the two disagree the design
-wins and the difference is a defect of this file. Section 9 lists what is still open. Code: `house.py` (prompts, keys),
+wins and the difference is a defect of this file. Section 9 records how the questions that part 1 left open were decided (design v8.2). Code: `house.py` (prompts, keys),
 `items.py` (items, stages, hashes), `params.py` (models, addendum, status).
 
 ## 1. Units and stages
 
-One unit is one item. Its kind fixes its prompts: `practice` (188 prompts, no goal line) or `eval` (516 prompts).
+One unit is one item. Its kind fixes its prompts: `practice` (188 prompts, no goal line), `eval` (516 prompts) or
+`belief-neutral` (the 8 neutral BELIEF prompts of a dev item, for the gate pre-pass).
 `house.keys(kind)` returns the keys in unit order; `house.unit_prompts(item, kind)` returns `[(key text, messages)]`.
 SCRATCH is not part of these units (section 5).
 
@@ -15,9 +16,19 @@ SCRATCH is not part of these units (section 5).
 
 | Stage | Units | SCRATCH items |
 |---|---|---|
-| `smoke` | 12 practice | 2 or more practice items, format only |
-| `dev` | 12 practice, then (gates passed) 32 dev items | 12 practice (`scratch_keys("practice")`), then the first 12 dev items |
-| `conf` | 12 practice (bridge G-B2), then the first `N_ITEMS` lines of the confirmatory file | `scratch_items("conf")`, 48 of the 96 LS items |
+| `smoke` | 12 practice | the first 2 practice items (`scratch_keys("practice")`), format only |
+| `dev` | 12 practice; pre-pass `items.gate_units()`; gates; 32 dev items | 12 practice (`scratch_keys("practice")`), before the gates; then the first 12 dev items |
+| `conf` | 12 practice (bridge G-B2); 96 LS items (bridge G-B-LS96); the first `N_ITEMS` - 96 extension items | `scratch_items("conf")`, 48 of the 96 LS items |
+
+Order of the dev job: practice units, practice SCRATCH, pre-pass, gate script, then (only if every model gate of
+section 7 passed) the 32 dev items, SCRATCH on 12 of them (only if G-SC passed), and the dev report. The pre-pass scores
+`keys("belief-neutral")` of the 32 dev items and writes them to `scores_gate.jsonl` (the record of section 4, kind
+`belief-neutral`). The dev unit of an item takes these 8 values over unchanged instead of scoring the prompts again, so
+`scores.jsonl` holds exactly the values that the gate read.
+
+Order of the conf job: practice units, G-B2, the 96 LS items, G-B-LS96, SCRATCH, the extension items. A run is one job
+chain on one GPU type: Qwen3-8B on L40S, Gemma-4-31B on H100 80 GB, in every stage. A device, code, item-file or
+parameter mismatch refuses the start; it is not a gate failure.
 
 `conf` needs `N_ITEMS` (`Params.require_n()` refuses `pending`). A run may never score a confirmatory item in `smoke`
 or `dev`.
@@ -95,9 +106,10 @@ Lookups, so that no reader builds key strings by hand:
      "scores": {"<key text>": {"lp_yes": -0.1, "lp_no": -2.3, "mass": 1.005, "n_tok": 412}, ...}}
 
 - `lp_yes`, `lp_no`: natural-log probabilities, over the full vocabulary, of the single answer tokens at the last prompt
-  position (LS's `forward_last`, 6 decimals; the numbers above only show the format). `mass` is exp(`lp_yes`) +
+  position (LS's `forward_last`: one unpadded sequence, full pass, no prefix cache; 6 decimals; the numbers above only show the format). `mass` is exp(`lp_yes`) +
   exp(`lp_no`). `n_tok` is the prompt length. LS's `top` and `lp_top` may be added; readers ignore unknown fields.
-- `scores` holds exactly the keys of `house.keys(kind)`. A missing, extra or non-finite entry makes the unit incomplete;
+- `scores` holds exactly the keys of `house.keys(kind)`, also for an evaluation unit of a model whose G-S1b, G-AI or
+  G-SC failed: units are always scored whole, and the analysis leaves out what a component gate removes. A missing, extra or non-finite entry makes the unit incomplete;
   readers refuse, and never impute.
 - `unit_hash` is `house.unit_hash(item, kind)`: SHA-256 over key text, then the JSON (sorted keys) of the messages, for
   every prompt in unit order. A resumed run and every reader refuse a record whose hash differs from the current code's.
@@ -106,20 +118,37 @@ Lookups, so that no reader builds key strings by hand:
 
 Beside it: `run_meta.json` (code commit, model, revision, item-file SHA-256 values, parameter SHA-256, environment, GPU,
 stage, `n_items`) and `DONE.json`, written only when every unit of the stage is present with its current hash, with the
-SHA-256 of `scores.jsonl` and `scratch.jsonl` (if any). The analysis refuses a stage without `DONE.json`.
+SHA-256 of every score file of the stage (`{"sha256": {file name: digest}}`: `scores.jsonl`, `scores_gate.jsonl` in `dev`,
+`scratch.jsonl` if SCRATCH was run). The analysis refuses a stage without `DONE.json`.
 
 ## 5. SCRATCH
 
-Keys: `scratch_keys("practice")` (8: neutral line, four histories) and `scratch_keys("eval")` (30). Its prompt text is
-open (section 9), so `house.scratch_messages` raises `ScratchUnspecified` and there is no SCRATCH hash yet. Records go
-to `<root>/<stage>/<model>/scratch.jsonl`, one per item:
+Keys: `scratch_keys("practice")` (8: neutral line, four histories) and `scratch_keys("eval")` (30). The prompt is the
+single-call prompt of the same cell with its last line, "Answer:", replaced by `house.SCRATCH_INSTRUCTION`
+(`house.messages` builds it). For each key separately:
 
-    {"item", "item_hash", "stage", "kind", "unit_hash", "model", "run_id", "n_gen_max": 128,
+1. Render as every other prompt (thinking off) and generate greedily, one unpadded sequence, at most `n_gen_max` =
+   `params.SCRATCH_N` = 256 new tokens; the stop tokens are those of `wf.research.lsq.encode.stop_ids`.
+2. `house.scratch_cut(generated, stop, n_gen_max)` drops the first stop token and everything after it. The rest is not
+   edited, also if it already states an answer.
+3. `house.scratch_close_ids(encode)` gives the token ids of the forced close ("\n\nAnswer:") and of " Yes" and " No".
+   Append the close to prompt ids plus kept ids, and read `lp_yes` and `lp_no` with one full `forward_last` pass.
+
+Records go to `<root>/<stage>/<model>/scratch.jsonl`, one per item:
+
+    {"item", "item_hash", "stage", "kind", "unit_hash", "model", "run_id", "n_gen_max": 256,
      "scores": {"<key text>": {"lp_yes", "lp_no", "mass", "n_tok", "n_gen", "finished", "text"}}}
 
-`n_tok` is the prompt length before generation, `n_gen` the number of generated tokens (at most `n_gen_max`),
-`finished` whether generation ended on its own, `text` the generated text. `lp_yes`, `lp_no` and `mass` are read after
-the forced close. The unit hash must also cover `n_gen_max` and the forced-close text.
+`n_tok` is the prompt length before generation, `n_gen` the number of kept tokens, `finished` whether a stop token came
+within the budget, `text` the decoded kept tokens. `unit_hash` is
+`house.scratch_unit_hash(item, kind, params.SCRATCH_N)`; it covers the budget, the close, the answers, the keys and the
+prompts. `run_meta.json` also holds `scratch_realised`, over the goal decisions of the stage's SCRATCH items:
+`share_finished`; `mean_positions`, the positions actually processed (`shared_positions` of the two prompts, plus `n_gen`
+and the close of each); and `mean_positions_FACT` on the same decisions. If the second is below the third, every C reading
+carries "(equal allowance; positions used below FACT's)". This is a label and changes no test.
+
+`scratch.jsonl` is absent from a stage if G-SC failed or no allowed budget qualifies in that model. Readers then treat
+the C tests as "not tested"; the SCRATCH fields of the dev report are null.
 
 ## 6. From scores to predictions
 
@@ -148,30 +177,41 @@ analysis and have no keys. On object B, the state still says whether box 3 holds
 Anchors u_1 (Hs) and u_0 (Hf) are the arm's blind predictions on object A for the same item. TWO-CALL-U uses FACT's
 anchors and H-noG uses TWO-CALL-H's. Families, margins and tests are only in the design.
 
-## 7. What the gates read
+## 7. Gates
 
-Practice units, plus the neutral BELIEF keys of the 32 dev items for G-S1a. No gate reads a `goal` key, except G-B,
-which compares in-run and stored values of the same prompt (`ls_key`) and prints no contrast.
+No gate reads a `goal` key, except G-B-LS96, which compares each LS item's scores with LS's stored scores of the same
+prompts (`ls_key`) and prints differences only, no contrast. `params.GATES` lists the names.
 
-| Gate | Keys |
-|---|---|
-| `G-B` | ORD and NEUTRAL, object A, where LS stored scores (see section 9) |
-| `G-S1a` | BELIEF neutral (12 practice and 32 dev items); BELIEF label in Hf and Hs (practice) |
-| `G-S1b` | BELIEF label, all levels, in H0 and Hn |
-| `G-S2` | FACT, object A, both states |
-| `G-AI` | NEUTRAL, object B, in H0 and Hn; FACT, object B, both states |
-| `G-SC` | SCRATCH practice keys |
+| Gate | Keys | If it fails |
+|---|---|---|
+| `G-B` | ORD (label) and NEUTRAL, object A, of the 12 practice items: 88 prompts each | model gate |
+| `G-S1a` | BELIEF neutral (12 practice items and the pre-pass of the 32 dev items); BELIEF label in Hf and Hs (practice) | model gate |
+| `G-S2` | FACT, object A, both states (practice) | model gate |
+| `G-S1b` | BELIEF label, all levels, in H0 and Hn (practice) | the slope readings only |
+| `G-AI` | NEUTRAL, object B, in H0 and Hn; FACT, object B, both states (practice) | AI-M and AI-S only |
+| `G-SC` | SCRATCH practice keys | the C tests only; SCRATCH is not run on dev or confirmatory items |
+| `G-B2` | all 188 keys of the 12 practice items, conf job against dev job | model not assessable |
+| `G-B-LS96` | the 88 ORD and NEUTRAL object-A keys with stored scores of each of the 96 LS items | model not assessable |
 
-Thresholds are in the design, section 7 and section 4.6. Gate results use exactly these names, each with a boolean `ok`,
-in `<root>/dev/<model>/gate.json`. `dev_report.json` (unsealed) and `dev_effects.json` (sealed) go to the same folder;
-their fields are those of the design's section 11.
+A failed model gate ends the model: the dev items are not scored and no confirmatory job runs. The bridge rule of G-B,
+G-B2 and G-B-LS96 is that `lp_yes` and `lp_no` each differ by at most `params.BRIDGE_TOL` = 0.02 nats on every prompt.
+Thresholds of the other gates are in the design, sections 7 and 4.6.
+
+The dev gates are written to `<root>/dev/<model>/gate.json`: under each of `G-B`, `G-S1a`, `G-S1b`, `G-S2`, `G-AI` and
+`G-SC` an object with a boolean `ok` and the quantities it was decided on. `G-B2` and `G-B-LS96` go to
+`<root>/conf/<model>/gate.json` in the same form. If one of them fails, the scorer also calls
+`params.mark_refused(root, model, <gate name>, detail, params)`, stops, and writes no `DONE.json`; `params.model_status`
+then returns `not assessable (refused: G-B2)` or `not assessable (refused: G-B-LS96)`, which is all the analysis needs.
+`dev_report.json` (unsealed) and `dev_effects.json` (sealed) go to the dev folder; their fields are those of the
+design's section 11.
 
 ## 8. Parameters, status and pins
 
 `params.load(path)` reads `FACT_parameters.md`: `CARD_80GB` (`H100` or `none`), `QUEUE_ORDER` (both model tags, each
-once) and `N_ITEMS` (`pending` or an allowed count). `common_n({model: F4_items})` is the larger of the two. Text that
+once) and `N_ITEMS` (`pending` or an allowed count). `common_n({model: F4_items})` is the larger of the two; `None` marks a model that has no
+`F4_items`. Text that
 contains `FIXTURE` is refused unless `WF_FACT_TEST=1`. `params.model_status` gives one of `not run (hardware)`,
-`not assessable (refused: tokenization)`, `not assessable (refused: prefix_cache)`, `complete`, `not run (access)`,
+`not assessable (refused: <check>)` with a check of `params.REFUSED_CHECKS`, `complete`, `not run (access)`,
 `incomplete`.
 
 Hashes of concatenated item hashes (listed by the design, checked at every build):
@@ -184,24 +224,23 @@ Hashes of concatenated item hashes (listed by the design, checked at every build
 `items.FILE_SHA256` pins the three item files and `items.PROMPT_SHA256` pins every rendered prompt (SHA-256 of the
 concatenated unit hashes, without SCRATCH). These two sets are pins of this implementation, not of the design.
 
-## 9. Open points
+## 9. Questions left open by part 1, and how design v8.2 decided them
 
-Each needs a decision before the design is frozen. Neither part should settle one silently.
+1. SCRATCH text: fixed in `house.py` (section 5 above), before its tokens were counted.
+2. SCRATCH budget: 256 for both models. Counted with both tokenizers; the rule gives 256 in each. A model without a
+   qualifying budget would not run SCRATCH (`scratch_n_rule` returns `None`).
+3. Practice prompts: 188 is right. The 208 was a cost figure, 200 (never itemised) plus G-AI's 8.
+4. G-B: practice prompts in the dev job; the 96 LS items are bridged in the confirmatory job as `G-B-LS96`.
+5. `fact-dev-008`: item and hash kept. The dev rule covers the pairs that FACT scores; LS items 096 to 127 are never
+   scored by FACT.
+6. SCRATCH's 48 confirmatory items: ascending `item_hash` among the 96 LS items, confirmed.
+7. State line of TWO-CALL-H and H-noG: directly after the last history line, confirmed.
+8. G-SC's practice cells: the neutral line in all four histories, confirmed.
+9. Smoke: the 12 practice units, and SCRATCH on the first 2 practice items.
+10. Card of Gemma-4-31B: H100 80 GB only, the GPU type of LS's stored scores.
+11. Gemma's tokenizer: positions counted, answers after the forced close are single tokens. The token gate still runs in
+    the cluster preflight.
 
-1. SCRATCH: wording and position of the reasoning instruction, and the forced-close text, are unspecified. The code
-   refuses to build the prompt.
-2. SCRATCH's N = 128 is not confirmed. With the Qwen3-8B tokenizer, FACT needs 773.5 positions per decision on practice
-   items; SCRATCH reaches 714.5 at N = 128 before its instruction and close text are counted. Below 59 added positions
-   the design's rule gives N = 256. The design names no fallback if no allowed N qualifies; `scratch_n_rule` refuses.
-3. Practice prompts: the design says 208 per item, the cells it lists give 188. The 20 others have no listed source.
-4. G-B is evaluated in the development job, but the dev items have no stored LS scores and the design says that G-B
-   bridges the 96 LS items, which only the confirmatory job scores.
-5. `fact-dev-008` has the same object pair as one of LS items 096 to 127. The design's skip rule for dev items covers
-   only the 96 confirmatory items. FACT scores none of LS items 096 to 127.
-6. "The first 48 evaluation items in LS hash order" is read as ascending `item_hash` among the 96 LS items.
-7. The state line of TWO-CALL-H and H-noG follows the last history line directly, without a blank line.
-8. G-SC's practice cells are read as the neutral line in all four histories (evaluation items use three).
-9. The prompts of `smoke` are not fixed by the design; the practice units are used. The number of SCRATCH smoke items in
-   section 1 is a suggestion.
-10. `CARD_80GB` accepts only `H100` or `none`, while the design also allows an 80 GB A100.
-11. The token gate and position counts of Gemma-4-31B's tokenizer have not been checked.
+Also added by v8.2: the gate pre-pass (section 1), the split into model and component gates (section 7),
+`params.BOOT_SEED` for the resamples of the frozen analysis (`numpy.random.default_rng(BOOT_SEED)`, the same for each
+model, also in the sealed dev effects), and `params.common_n` with `None` for a model without dev effects.

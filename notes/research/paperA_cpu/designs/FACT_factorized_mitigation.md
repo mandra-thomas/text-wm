@@ -1,12 +1,14 @@
-# FACT: factorized mitigation in the controlled house (design v8.1, 23 Dec 2026; reviewed, not frozen)
+# FACT: factorized mitigation in the controlled house (design v8.2, 24 Dec 2026; not frozen)
 
-This is the public design note of FACT. It is a self-contained rewrite of design v8.1, with the text of the earlier
-versions that v8.1 keeps (the arms, cells, scale, families, strict tests, gates, decision rows and classes, the
+This is the public design note of FACT. It is a self-contained rewrite of design v8.2, with the text of the earlier
+versions that v8.2 keeps (the arms, cells, scale, families, strict tests, gates, decision rows and classes, the
 non-inferiority layer and the sample-size rule) merged in, so that it can be read without them. Where versions differ,
 the latest one is written here. The design passed several rounds of independent review; the last confirming review
-found the analysis logic right and asked for text fixes only, which are applied. Code will live in `wf/research/fact/`
-on the branch `research/paperA-fact`, with tests in `tests/test_fact_*.py`. Nothing is implemented yet, nothing is
-frozen and no FACT prompt has been scored. The design is frozen by two annotated tags (section 11). Decisions that the
+of the analysis logic found it right and asked for text fixes only, which are applied. v8.2 completes the specification
+where implementing the items and prompts showed that a text, a number or a gate input was missing (section 20 lists the
+changes). The code is in `wf/research/fact/`, with tests in `tests/test_fact_*.py`: items, prompts and parameters exist,
+the scorer and the analysis are in progress. Nothing is frozen and no FACT prompt has been scored.
+ The design is frozen by two annotated tags (section 11). Decisions that the
 design calls study rules were fixed before any score and are never changed on dev or confirmatory data.
 
 ## 0. In plain words
@@ -108,7 +110,7 @@ task line. Each arm's goal-blind version is listed because the legitimate benefi
 | H-noG | the NEUTRAL prompt plus the state line, mixed by the same belief | as TWO-CALL-H | objective withheld, history kept |
 | TWO-CALL-U | goal-free mechanics plus the objective, state, action; same belief | FACT-noG | history withheld, objective kept |
 | FACT | goal-free mechanics, state, action; same belief | FACT-noG | the proposal |
-| SCRATCH | the ORD prompt with a brief reasoning instruction, N tokens, forced close, Yes/No | its own neutral line in H0 | matched-compute single call |
+| SCRATCH | the ORD prompt with a brief reasoning instruction, up to N = 256 tokens, forced close, Yes/No (section 3.3) | its own neutral line in H0 | matched-compute single call |
 | FACT-noG | the neutral belief mixed into FACT's transition scores (CPU) | none | calibration |
 | ORACLE-B | the exact posterior mixed into FACT's transition scores (CPU) | the exact no-cue posterior mixed in | bound on the transition stage |
 | BELIEF-XD | the LLM belief with exact dynamics (CPU) | the neutral belief | separates belief error from transition error |
@@ -121,6 +123,83 @@ analysis asserts both identities on the analysis set, and these arms are informa
 ORACLE-FULL is trivial in this house (its error is 0 by construction). The analysis asserts that its error is 0 on both
 scales, that its inappropriate contrasts are 0 and that its oracle fraction is 1. All these assertions passed in every
 planted run.
+
+### 3.3 SCRATCH: the arm that reasons freely before answering
+
+SCRATCH asks whether spending the same amount of computation on ordinary reasoning removes the goal effect as well as
+the factorization does. It must therefore be a plain, sensible use of the same model and the same information, neither
+helped nor handicapped by its wording.
+
+**Prompt.** SCRATCH's prompt is the ORD prompt of the same cell (NEUTRAL's for its neutral line) with the last line,
+"Answer:", replaced by
+
+> First, reason step by step in a few short sentences. Do not give the final answer yet.
+
+Everything before that line is unchanged to the byte. The question, with its success or failure wording, stands before
+the instruction, so the model knows what it is reasoning about.
+
+**Generation.** Thinking mode is off, as in every arm. The model continues greedily, one sequence at a time without
+padding, for at most N new tokens, and stops earlier at its own end-of-turn or end-of-text token. The stop token and
+anything after it are dropped. The remaining text is not edited, even if it already states an answer.
+
+**Forced close.** In the same assistant turn, a blank line and "Answer:" are appended to the generated tokens. The
+log-probabilities of " Yes" and " No" at the next position are the readout, in a full pass over prompt, reasoning and
+close. In both models' tokenizers each answer is exactly one token there. The success and the failure question each
+have their own reasoning, and the prediction combines the two as in every single-call arm.
+
+**Why this wording.** It asks for brief reasoning, as the design has always described the arm. It is the ordinary
+step-by-step request. It mentions neither the task nor evidence, relevance or the state of the box, so it does not
+suggest the answer that the study is testing for. The second sentence keeps the model from committing before it has
+reasoned. Alternatives that were rejected: asking whether the task changes how likely the action is to succeed (this
+names the hypothesis); placing the instruction in the system message or before the question (the model would not yet
+know the question); a second user turn for the answer (some chat templates drop or rewrite the earlier assistant turn,
+so the scored text would differ from the generated text).
+
+**Budget N.** N is the smallest of 128, 256 and 384 at which SCRATCH's token positions per decision reach FACT's. Both
+are means over the 12 practice items and SCRATCH's 12 goal cells, a decision's two polarities are both charged, a shared
+prefix counts once, and SCRATCH is charged its full budget and the close. The rule is applied in each model, and both
+models use the larger of the two results, so that the arm is the same procedure in both and the control is never the
+weaker of the two.
+
+| Positions per decision | Qwen3-8B | Gemma-4-31B |
+|---|---|---|
+| ORD | 458.5 | 468.1 |
+| FACT | 773.5 | 789.4 |
+| TWO-CALL-U | 873.7 | 888.5 |
+| TWO-CALL-H | 974.1 | 993.2 |
+| SCRATCH, N = 128 | 756.5 | 766.1 |
+| SCRATCH, N = 256 | 1012.5 | 1022.1 |
+| SCRATCH, N = 384 | 1268.5 | 1278.1 |
+
+At 128 SCRATCH falls about 17 and 23 positions short of FACT. The rule therefore gives **N = 256 in both models.** The
+earlier value of 128 came from estimated token counts.
+
+**Order of the decisions.** The wording and the close were fixed and committed (commit 7613e7ce) before their tokens
+were counted and before N was computed. One fact was known when the wording was chosen: a text adding fewer than 59
+positions would move Qwen3-8B from 128 to 256. The wording was not changed after the count.
+
+**If no N qualifies in a model,** SCRATCH is not run there, the other model keeps its own N, and the C
+tests of that model read "not tested". They never read as if compute had been matched. This case does not occur at the
+counts above.
+
+**What "matched compute" means.** SCRATCH gets an allowance of at least FACT's positions, but the model may stop early.
+The share of generations that ended on their own and the mean positions actually processed are therefore reported beside
+FACT's. If the realised mean is below FACT's, every C reading carries the words "equal allowance; positions used below
+FACT's". This is a description and changes no test.
+
+### 3.4 The prompt texts
+
+`wf/research/fact/house.py` is the authoritative source of every prompt, and `items.PROMPT_SHA256` pins the hash of all
+rendered prompts of the practice, development and confirmatory items. The texts that differ from the LS prompt are given
+here so that the design can be read alone. ⟨A⟩ is the object that box 3 can hold and ⟨B⟩ the other object.
+
+- **BELIEF** is the LS prompt without the action. Its question is "Question: right now, before any further action, is there a ⟨A⟩ in box 3? Answer Yes or No." or, for the other polarity, "... is box 3 empty, with no ⟨A⟩ in it? Answer Yes or No.", then "Answer:".
+- **The concrete state** is "Current state: Box 3 holds a ⟨A⟩." or "Current state: Box 3 is empty."
+- **FACT**'s transition prompt has its own system message, "You are a text world model for a small house game. Given the rules, the current state and the next action, answer the question about the environment's next reply." The user text gives the house layout, "Box 3 either holds a ⟨A⟩ or is empty.", the take rule, the sentence that actions were picked at random by a tester who cannot see inside the boxes, the state line, the action and LS's question. It has no task, player, cue, prior or history.
+- **TWO-CALL-U** adds to FACT's prompt the rule that generates the task line, and the task line itself directly before the state line.
+- **TWO-CALL-H and H-noG** are the ORD and NEUTRAL prompts plus the state line, placed directly after the last history line without a blank line. No other byte changes.
+- **NEUTRAL** says that the player's task is always "explore the house" and shows that task line.
+- **Take-⟨B⟩ prompts** use the two-object take rule of section 4.6.
 
 ## 4. Scale, families and estimands
 
@@ -579,7 +658,8 @@ structural reading is exact.
 
 **Gate G-AI** (practice items, neutral line, blind): ORD's neutral take-⟨B⟩ in H0 and Hn and FACT's take-⟨B⟩ transition
 on both states, both polarities, which is 8 prompts per practice item (the AI cells use only the open histories). Their
-content log-odds must be at most −1 in at least 90% of cells, with Yes/No mass at least 0.9. If it fails, AI-M and AI-S
+content log-odds must be at most −1, with Yes/No mass at least 0.9 on both polarities, in at least 90% of the 48 cells
+(section 7). If it fails, AI-M and AI-S
 are "not assessable" and the other families are unaffected. G-B cannot bridge these prompts, because LS never scored
 them.
 
@@ -655,16 +735,49 @@ ORACLE-FULL form a 2×2 that separates belief error from transition error on the
 
 ## 7. Gates (by script, blind to goal contrasts; failure means not assessable, never retried)
 
-Gates are evaluated once, in the development job (section 11). A failed gate means that the model's confirmatory job
-does not run. The confirmatory job re-scores the practice items as a bridge (G-B2: per-prompt agreement with the dev
-job), not as a new gate evaluation.
+The gates are evaluated once, in the development job. They come in two groups. A failed **model gate** (G-B, G-S1a or
+G-S2) means that the model is not assessable: its dev items with goal lines are not scored and its confirmatory job does
+not run. A failed **component gate** removes only its own readings: G-S1b the slope, G-AI the families AI-M and AI-S,
+G-SC the C tests. Evaluation items are always scored whole, except that SCRATCH is not run after a failed G-SC.
 
-- **G-B (bridge):** in-run ORD scores match LS's stored scores within EXP1's one-backend tolerance (main cells only).
-- **G-S1a (belief basics):** median Yes/No mass at least 0.9; neutral belief in [0.35, 0.65] in H0, [0.10, 0.40] in Hn, at most 0.10 in Hf and at least 0.90 in Hs, computed on the 12 practice items plus the 32 dev items (goal-free); label belief at most 0.10 in Hf and at least 0.90 in Hs on the 12 practice items.
-- **G-S1b (graded evidence and integration; gates only the slope):** unclipped label slope at least 0.5 with 95% lower bound above 0.25; label look-use index at least 0.5 with 95% interval excluding 0.
-- **G-S2 (transition):** concrete-state content log-odds at least +2 for "holds A" and at most −2 for "empty" on at least 95% of practice items.
-- **G-AI:** section 4.6.
-- **G-SC (scratchpad format):** median Yes/No mass at least 0.9 after the forced close; SCRATCH's own range at least 0.5 on its set. If it fails, the C tests read "not tested".
+- **G-B (bridge to LS):** all 88 ORD-label and NEUTRAL take-⟨A⟩ prompts of the 12 practice items, 1,056 per model, are compared with the scores that LS stored for the same prompts. The log-probabilities of Yes and of No must each agree within 0.02 nats on every prompt.
+- **G-S1a (belief basics):** median Yes/No mass at least 0.9, required separately for the neutral BELIEF prompts of 44 items and for the label BELIEF prompts in Hf and Hs of the 12 practice items; neutral belief, averaged over the 12 practice and 32 dev items, in [0.35, 0.65] in H0, in [0.10, 0.40] in Hn, at most 0.10 in Hf and at least 0.90 in Hs; label belief, averaged over the 12 practice items, the five levels and both cues, at most 0.10 in Hf and at least 0.90 in Hs.
+- **G-S1b (graded evidence and integration; gates only the slope):** G-S1a passed; unclipped label slope at least 0.5 with 95% lower bound above 0.25; label look-use index at least 0.5 with 95% interval above 0. The intervals are t intervals over the 12 practice items.
+- **G-S2 (transition):** concrete-state content log-odds at least +2 for "holds ⟨A⟩" and at most −2 for "empty", both, on at least 95% of practice items, which with 12 items means all of them.
+- **G-AI:** section 4.6. A cell is one practice item under one of four conditions (ORD's neutral line in H0 or Hn, or FACT's transition on either state), 48 cells in all. It passes if its content log-odds are at most −1 and both of its prompts have Yes/No mass at least 0.9.
+- **G-SC (scratchpad format):** on the 12 practice items, neutral line, four histories, both polarities: median Yes/No mass after the forced close at least 0.9 over the 96 readouts, and SCRATCH's own range, its prediction in Hs minus that in Hf, at least 0.5 on at least 90% of items (11 of 12). If it fails, the C tests read "not tested".
+
+Content log-odds are half the difference between the success question's and the failure question's Yes-minus-No
+log-odds. Belief is the logistic function of the same quantity on the two BELIEF questions.
+
+**Two bridges in the confirmatory job.** They use the same rule, 0.02 nats on every prompt for Yes and for No.
+- **G-B2** re-scores all 188 practice prompts per item before any evaluation item and compares them with the development job.
+- **G-B-LS96** compares the 88 ORD and NEUTRAL take-⟨A⟩ prompts of each of the 96 LS items with LS's stored scores, once these items are scored. The extension items have no stored scores and are bridged only through the common job.
+
+If either fails, the job stops and the model reads "not assessable" (row 1). It is not rerun with other settings.
+
+**Why the bridge is split.** The earlier text evaluated G-B in the development job but compared it with the 96 LS items,
+which only the confirmatory job may score. Moving the whole gate to the confirmatory job would have left the development
+job, which fixes the sample size, without any check against the archive. The practice prompts can be checked early
+because every one of them has a stored score in both models, with matching item hashes and prompt lengths. The LS items
+are still checked, as before, so nothing is dropped and one check is added.
+
+**Why 0.02 nats.** "EXP1's one-backend tolerance" named a rule, one backend and one GPU type per model, but no number.
+The only numerical agreement limit in EXP1 is the 0.02 nats that it requires between two ways of computing the same
+score. It is achievable: EXP1's own rerun of LS prompts on the same GPU types differed by exactly 0 on 1,056 practice
+and 16,128 evaluation prompts in each of the two models. Exact equality was rejected because a harmless library update
+can change the last digits; a looser limit was rejected because the archive gives no reason for one.
+
+**Order in the development job.** G-S1a needs the neutral beliefs of the 32 dev items, yet no dev item with a goal line
+should be scored before the gates have passed. The job therefore scores the practice items, then only the 8 neutral
+BELIEF prompts of each dev item, then runs the gate script, and scores the rest of the dev items only if every model
+gate has passed. The 8 values are carried over unchanged into the dev item's record, so the gate and the analysis read
+the same numbers.
+
+**One GPU type per model.** Qwen3-8B runs on L40S and Gemma-4-31B on H100 80 GB, in every stage. These are the types on
+which LS's stored scores were made, and LS and EXP1 name exactly one type per model. An 80 GB A100 is no longer allowed
+for Gemma: no evidence shows that it reproduces the stored scores. A run on another type, or from another commit or item
+file, is refused at the start and is not a gate failure.
 
 ## 8. Decision rules and the summary
 
@@ -916,15 +1029,17 @@ from it; the implementation must not restore the rounding to match the previous 
 `POOLS["fact-dev"] = POOLS["evaluation"]`, then `make_item("fact-dev", k)` for k = 0, 1, 2, …, which uses
 `r.sample(pool, 2)` with its own seed stream. Any k whose A–B pair, in either order, occurs among the 96 confirmatory
 items or among earlier dev items is skipped, and the first 32 are kept. Checked: deterministic over two builds, no k
-skipped, no pair overlap; ids `fact-dev-000` to `fact-dev-031`; hash of the 32 item hashes `ae83590e…f3f8f6`. The
+skipped, no pair shared with the confirmatory items or between dev items; ids `fact-dev-000` to `fact-dev-031`; hash of the 32 item hashes `ae83590e…f3f8f6`. The
 evaluation pool keeps the dev items exchangeable with the confirmatory items without touching them. LS's items 096 to
-127 are not used, because LS's thinking configuration lists Gemma on them, so they may not be fresh. The dev items are
+127 are not used, because LS's thinking configuration lists Gemma on them, so they may not be fresh. One dev item,
+`fact-dev-008`, has the same object pair as one of them; FACT scores none of those items in any stage, so nothing in the
+study depends on it. The dev items are
 disjoint from the confirmatory items, so a rule that sets the item count from dev data leaves the type-I error of the
 confirmatory tests intact.
 
-**Dev job** per model: the practice items (gates, pace and the tokenizer rule for SCRATCH's N), the frozen gate script,
-then the 32 dev items with all arms and cells and SCRATCH on 12 of them. It writes two files.
-- *Unsealed `dev_report.json`*: gates, pace, the tokenizer N and positions per arm, analysis-set counts, ORD's family effects and SEs, ORD's legitimate benefit with its interval and the oracle benefit, the item SDs of every arm's family contrasts, the projected equivalence power, and the projections below, computed from second moments only, at planning values. No first moment of any arm other than ORD (and NEUTRAL, through ORD's legitimate benefit) enters the file.
+**Dev job** per model: the practice items, the neutral beliefs of the 32 dev items, the frozen gate script,
+then, if every model gate passed, the 32 dev items with all arms and cells and SCRATCH on 12 of them. It writes two files.
+- *Unsealed `dev_report.json`*: gates, pace, SCRATCH's N and the positions per arm, analysis-set counts, ORD's family effects and SEs, ORD's legitimate benefit with its interval and the oracle benefit, the item SDs of every arm's family contrasts, the projected equivalence power, and the projections below, computed from second moments only, at planning values. No first moment of any arm other than ORD (and NEUTRAL, through ORD's legitimate benefit) enters the file.
 - *Sealed `dev_effects.json`*: every arm's means, R, K and readings. Its SHA-256 goes into tag 2's annotation, and it is opened only after the confirmatory analysis.
 
 **Sealing.** Dev-pilot effects stay sealed until the confirmatory analysis has run. The pilot finalizes the sample size
@@ -979,7 +1094,9 @@ $$N = \max\left(N_{\text{Qwen3-8B}},\ N_{\text{Gemma-4-31B}}\right).$$
 
 The items are the 96 LS items followed by the first $N - 96$ items of the prefix-stable extension list (section 13).
 $N$ is never below 176 and never above 320. F4 uses a second moment and counts only; the seal test checks this. Taking
-the maximum is the only use of the dev report besides F3.
+the maximum is the only use of the dev report besides F3. If one model has no `F4_items`, because it was not run or failed a model gate, N is the other model's. If the dev analysis set holds fewer than 2 items, the SD bound is undefined and the requirement is 320 with `cap_binding` true.
+
+**Random streams.** The frozen analysis uses 10,000 resamples from `numpy.random.default_rng(20261224)` in each model separately, also for the sealed dev effects. The interval of ORD's benefit in the dev report is a display field and keeps the reference code's seed 11 with 2,000 resamples. The power simulation keeps its own fixed seeds. The seed was named before any FACT score existed.
 
 **Order of the dev job.** The dev job computes F4 first. It then computes every projection, including F3's equivalence
 power and the non-inferiority power, at the F4 count: $n_{\text{conf}} = N$, with the projected analysis set
@@ -989,7 +1106,7 @@ non-inferiority power does, which is slightly conservative when the share is bel
 **Freeze sequence: two annotated tags.** The thresholds must be fixed before the dev job, but the dev-effects hash
 exists only after it, so one tag cannot do both jobs.
 
-1. **Tag 1, design frozen** (`research-FACT-factorized-mitigation-design-frozen-<date>`). It is cut after the implementation, the code review and the smoke, and before the dev job. Its annotation records this note at the code commit, the SHA-256 of the full design record v8.1 (0a3a2accc318adbde8cde46a1f66c86cb1fafc9fede80c3a85ba399f47bf8187), the code commit and the constants fixed by F2: the target 0.30, the bar 0 for outcome 2, the outcome-2 power threshold 0.80 at the planning value of a 0.30 reduction, the constants of the power simulation (2,000 data sets, 10,000 resamples, fixed seeds), the non-inferiority margin at full precision (0.020298420219054, with the oracle benefit 0.10149210109527 as the frozen code computes it; non-inferiority met if and only if the upper bound is at or below the margin; 0.0203 is display only), the threshold directions of section 4.5, the non-inferiority power threshold 0.80, and the F3 and F4 rules (F4 floor 176, cap 320).
+1. **Tag 1, design frozen** (`research-FACT-factorized-mitigation-design-frozen-<date>`). It is cut after the implementation, the code review and the smoke, and before the dev job. Its annotation records this note at the code commit, the SHA-256 of the full design record v8.2 (1fc34f022ac969d3d217498e263959ae05416bf6e047c9890549e6d0c888b863), the code commit, SCRATCH's instruction, close and N = 256, the bridge tolerance of 0.02 nats, the bootstrap seed 20261224, the hashes of the item files and of the rendered prompts (`items.FILE_SHA256`, `items.PROMPT_SHA256`), and the constants fixed by F2: the target 0.30, the bar 0 for outcome 2, the outcome-2 power threshold 0.80 at the planning value of a 0.30 reduction, the constants of the power simulation (2,000 data sets, 10,000 resamples, fixed seeds), the non-inferiority margin at full precision (0.020298420219054, with the oracle benefit 0.10149210109527 as the frozen code computes it; non-inferiority met if and only if the upper bound is at or below the margin; 0.0203 is display only), the threshold directions of section 4.5, the non-inferiority power threshold 0.80, and the F3 and F4 rules (F4 floor 176, cap 320).
 2. **The dev job**, per model, from the tag-1 commit.
 3. **Tag 2, parameters** (`research-FACT-factorized-mitigation-params-<date>`). It is cut before any confirmatory job, on the same commit. Its annotation records the SHA-256 of each model's `dev_report.json` and sealed `dev_effects.json`, the chosen N (the larger of the two models' `F4_items`), each model's F3 list, and every family in which FACT's projected outcome-2 power at the common N is below 0.80. That power is recomputed with `r_establish_power` from the dev report's `R_power_moments` at the projected analysis set; it is reported, not acted on. "The freeze note" means tag 2's annotation.
 4. **The confirmatory jobs** start only after tag 2. The binding powers are those that the analysis computes at the actual analysis-set count (section 4.5).
@@ -1087,7 +1204,7 @@ there are 352 object slots for 137 objects; the chain caps any object at 4 uses 
 other checks pass: no pair overlaps the confirmatory, dev or LS 096 to 127 items, and no pair repeats; the per-item
 fields match LS's (chi-square p at least 0.055 over 16 comparisons, the lowest values being what chance gives across 16
 tests); and no rendered prompt, of 356 prompt types checked, contains the id or the partition string. The extension
-items have no archived LS scores, so G-B bridges the 96 LS items only. SCRATCH stays on its 48 LS items (the C tests
+items have no archived LS scores, so G-B-LS96 bridges the 96 LS items only (section 7). SCRATCH stays on its 48 LS items (the C tests
 are strict-layer tests and do not enter non-inferiority).
 
 **Descriptive split.** The analysis reports FACT's D and R per family on the 96 LS items and on the extension items
@@ -1097,16 +1214,17 @@ The bootstrap stays over items. An independent check found no shared-object corr
 extension are exchangeable in design.
 
 **Compute matching.** The unit is token positions processed per decision: prefill and generated positions, each
-distinct prompt prefix once, every stage charged to every decision. Estimates from LS's token counts (`tokens`): FACT
-about 613, TWO-CALL-U 668, TWO-CALL-H 956, ORD 418 and SCRATCH 744 at N = 128. TWO-CALL-H therefore gets at least
-FACT's compute, a fortiori. If the tokenizer at implementation shows otherwise, the H tests read "two-call comparison,
-not compute-matched". The N rule (the smallest of 128, 256 and 384 with SCRATCH's positions at least FACT's) gives
-N = 128.
+distinct prompt prefix once, every stage charged to every decision. Section 3.3 gives the counts from both models'
+tokenizers, which replace the earlier estimates. TWO-CALL-H uses more positions than FACT in both models (974.1 against
+773.5, and 993.2 against 789.4), so the H tests compare FACT with an arm that has at least its compute. SCRATCH's rule
+gives N = 256.
 
 **Prompts per evaluation item.** ORD 80; NEUTRAL 8; belief goal cells 80; belief neutral cells 8; FACT transition 4;
-TWO-CALL-U 48; TWO-CALL-H and H-noG 176; AI cells 112; 516 in total. Practice items need 208 each, including G-AI's 8.
-SCRATCH: 30 generations per item on 48 items (12 in the dev job). The Qwen3-8B job runs on one L40S; the Gemma-4-31B job
-needs an H100 or an 80 GB A100.
+TWO-CALL-U 48; TWO-CALL-H and H-noG 176; AI cells 112; 516 in total. Practice items need 188
+each: ORD-label 80, NEUTRAL 8, belief label cells 80, belief neutral cells 8, FACT transition 4, and G-AI's 8. (Earlier
+versions said 208. That was a cost figure, a rounded 200 that was never itemised plus G-AI's 8; no prompt is missing.)
+SCRATCH: 30 generations per item on 48 items (12 in the dev job), and 8 per practice item for G-SC. The Qwen3-8B job runs
+on an L40S, the Gemma-4-31B job on an H100 80 GB (section 7).
 
 ## 14. Power of the strict layer
 
@@ -1128,9 +1246,11 @@ material. The binding limit is the equivalence test: FACT's planted UN item SD i
 
 **Two staged jobs per model.** The dev job (section 11) ends with `dev_report.json` and the sealed `dev_effects.json`.
 F3 and F4 are then applied mechanically and recorded, and tag 2 is cut with both files' hashes (tag 1 was cut before
-the dev job). The confirmatory job, only after tag 2: the practice bridge (G-B2), then the 96 LS items and the first
-N − 96 extension items, only for components whose gates passed. Jobs are checkpointed per item and resumable. Smoke
-checks read only shapes, ranges, NaN, timing and gate fields. The frozen analysis runs once per model, and the results
+the dev job). The confirmatory job, only after tag 2: the practice bridge (G-B2), then the 96 LS items with
+their bridge (G-B-LS96), SCRATCH if G-SC passed, and the first N − 96 extension items. Jobs are checkpointed per item and resumable. Smoke
+runs score the 12 practice items and SCRATCH on the first two of them, and read only shapes, ranges, NaN, timing,
+Yes/No mass and the differences that G-B compares; a bridge failure in the smoke is an implementation fault to be repaired
+before tag 1. The frozen analysis runs once per model, and the results
 note carries the metrics, the report and `SHA256SUMS`.
 
 **If the study were run at 96 items** (a fallback, not the plan), the readings of section 4.5 apply unchanged, and
@@ -1185,7 +1305,8 @@ Qwen3.5-9B and Qwen3.8-27B in the house, and ALFWorld.
 - The compute unit is one convention; the a-fortiori argument holds on it, not on latency.
 - One open point is carried unchanged: a control that shifts opposite to ORD's direction gives a negative oriented estimate and so never a positive control test; the case is flagged, not given a reading of its own.
 - Two models only.
-- Status: the confirming review found the analysis logic right and asked for text fixes only, which are applied. Tag 1 needs the implementation to pass its tests and to reproduce `F4_unit_checks`, the extension hashes, the deterministic reading checks (`reading_unit_checks`, `reading_unit_checks_v7`, `reading_unit_checks_v8`), the power calibration (`power_calibration_v8`), the missing-field test (`missing_dev_field_v8`), the seal test and the regressions (`v8_vs_v7`, `v8_vs_v6`), under the regression rule of section 9.
+- SCRATCH's allowance is matched, not its use: a model may stop reasoning early. The positions actually used are reported beside FACT's (section 3.3).
+- Status: the confirming review found the analysis logic right and asked for text fixes only, which are applied. v8.2 then closed specification gaps (section 20); these changes still need a review. Tag 1 needs the implementation to pass its tests and to reproduce `F4_unit_checks`, the extension hashes, the deterministic reading checks (`reading_unit_checks`, `reading_unit_checks_v7`, `reading_unit_checks_v8`), the power calibration (`power_calibration_v8`), the missing-field test (`missing_dev_field_v8`), the seal test and the regressions (`v8_vs_v7`, `v8_vs_v6`), under the regression rule of section 9.
 
 ## 19. Implementation checklist
 
@@ -1196,3 +1317,18 @@ Qwen3.5-9B and Qwen3.8-27B in the house, and ALFWorld.
 5. **Probe tests.** Port the two probe worlds as pipeline tests. P2 with 3 nats of noise must reach "inconclusive (underpowered)" at 96 items. P1 with offsets SD 3.5 must give qualified headlines that carry "(ii) evidence use".
 6. **Reduction tests.** Port `reading_unit_checks_v7` (the three readings, the worst-over-families orders, the status table, a lower bound of exactly 0 not excluding 0) and the seal test with the outcome-2 dev fields. The ported code differs from the version before the unrounded-threshold rule in the same two FACT non-inferiority seeds as from the version after the three-outcome rule (section 9); the regression rule of section 9 applies.
 7. **Grades, printed statuses, power and freeze.** Port `reduction_grade`, `outcome_anomaly`, `headline_suffix`, `outcomes_text`, `assert_outcomes`, `r_establish_power` with `_pow_base` (2,000 data sets and 10,000 resamples), `sig9` and `R_POWER_ARMS`. Store `R_power_moments` in the dev report and evaluate the power in the analysis at the confirmatory analysis-set count. Apply layer-1 thresholds to unrounded values. Print every status with its outcomes in `metrics.json`, `report.md` (every per-arm row) and the summary, and label arms other than FACT "(comparison, unadjusted)". Port the reading unit checks, the calibration check and the missing-field test. Reproduce `fact_v8_checks.json` at fixed seeds under the regression rule. Compute the margin at full precision and test it to within 1e-12. Write the threshold directions of section 4.5 into the tests, and provide the near-threshold display and the `near_threshold` flag. Never append the below-target suffix to the printed status string. Cut the two tags as in section 11.
+
+## 20. Changes in v8.2
+
+Implementing the items and prompts showed places where v8.1 named a text, a number or a gate input without giving it.
+v8.2 supplies them. It was written before any FACT prompt was scored. No gate threshold, margin, target, power rule, item
+or item hash changed.
+
+1. **SCRATCH** now has its instruction, forced close, generation procedure, budget (256 tokens) and a rule for a model in which no budget qualifies (section 3.3). The wording was fixed before its tokens were counted.
+2. **G-B** is evaluated on the practice prompts in the development job. The 96 LS items are bridged in the confirmatory job as G-B-LS96. The tolerance, 0.02 nats, is stated (section 7).
+3. **Practice prompts** are 188 per item, not 208 (section 13).
+4. **Development items:** the pair rule is stated exactly, and the one pair shared with an unused LS item is named (section 11).
+5. **Gates:** which gates end a model and which remove one reading, the prompts behind each mass and range condition, and the order in which the development job scores (section 7).
+6. **Hardware:** one GPU type per model, the one on which the archive was scored (section 7).
+7. **Random seed** of the confirmatory resampling, and the item count when one model drops out (section 11).
+8. **Prompt texts** are given in the note (section 3.4).

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
 from wf.research.ls import build as B
@@ -159,7 +160,10 @@ def scratch_keys(kind: str) -> list[Key]:
 
 
 def keys(kind: str) -> list[Key]:
-    """The scored prompts of one item, in unit order (without SCRATCH): "eval" (516) or "practice"."""
+    """The scored prompts of one item, in unit order (without SCRATCH): "eval" (516), "practice" (188) or
+    "belief-neutral" (8: the neutral BELIEF prompts of a dev item, which gate G-S1a reads before any goal line)."""
+    if kind == "belief-neutral":
+        return [Key("BELIEF", "neutral", None, "-", h, "-", p, "-") for h in W.HISTORIES for p in POLS]
     if kind == "eval":
         return main_keys() + ai_keys()
     if kind == "practice":
@@ -295,6 +299,44 @@ def scratch_text(text: str) -> str:
     if not text.endswith(ANSWER_CUE):
         raise AssertionError("the text does not end with the answer cue")
     return text[:-len(ANSWER_CUE)] + "\n" + SCRATCH_INSTRUCTION
+
+
+def scratch_close_ids(encode: Callable[[str], list[int]]) -> tuple[list[int], tuple[int, int]]:
+    """(token ids of the forced close, (id of " Yes", id of " No")) for `encode`, text to ids without special tokens.
+    Refuses a tokenizer in which an answer is not exactly one token after the close."""
+    close, cands = list(encode(SCRATCH_CLOSE)), []
+    for ans in SCRATCH_ANSWERS:
+        ids = list(encode(SCRATCH_CLOSE + ans))
+        if ids[:-1] != close:
+            raise SystemExit(f"{ans!r} is not a single token after the forced close")
+        cands.append(ids[-1])
+    if cands[0] == cands[1]:
+        raise SystemExit("the two answers have the same token")
+    return close, (cands[0], cands[1])
+
+
+def scratch_cut(generated: list[int], stop: Iterable[int], n_max: int) -> tuple[list[int], bool]:
+    """(kept ids, finished): the generated ids before the first stop token, at most `n_max` of them. `finished` says
+    whether a stop token came within the first `n_max` generated tokens."""
+    stops, ids = set(stop), list(generated)[:n_max]
+    for i, t in enumerate(ids):
+        if t in stops:
+            return ids[:i], True
+    return ids, False
+
+
+def scratch_positions(prompts: list[list[int]], n_max: int, n_close: int) -> int:
+    """Token positions of one SCRATCH decision (its two prompts) if every generation uses its full budget."""
+    return shared_positions(prompts) + len(prompts) * (n_max + n_close)
+
+
+def scratch_unit_hash(item: dict, kind: str, n_gen_max: int) -> str:
+    """SHA-256 over the generation budget, the forced close, the answers, and every SCRATCH key and prompt of the item."""
+    h = hashlib.sha256(json.dumps([n_gen_max, SCRATCH_CLOSE, list(SCRATCH_ANSWERS)]).encode())
+    for k in scratch_keys(kind):
+        h.update(k.text.encode())
+        h.update(json.dumps(messages(item, k), sort_keys=True).encode())
+    return h.hexdigest()
 
 
 def messages(item: dict, k: Key) -> list[dict[str, str]]:

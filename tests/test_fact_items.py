@@ -1,7 +1,4 @@
-"""FACT part 1: items, prompts, keys and parameters. Expected values are the design's, or written out by hand.
-
-Two strict xfails record design statements that the implementation does not reproduce; the expected values are not edited.
-"""
+"""FACT part 1: items, prompts, keys and parameters. Expected values are the design's, or written out by hand."""
 import difflib
 import hashlib
 import json
@@ -93,15 +90,27 @@ def test_no_pair_overlap(dev, ext):
     assert not ls96 & d and not ls96 & e and not ls_rest & e and not d & e
 
 
-@pytest.mark.xfail(strict=True, reason="the design's dev rule skips only pairs of the 96 confirmatory items; with the "
-                                       "listed dev hash, fact-dev-008 shares its pair with one of LS items 096 to 127")
-def test_no_pair_overlap_dev_with_ls_096_to_127(dev):
-    assert not {I.pair(t) for t in dev} & {I.pair(t) for t in I.ls_items(128)[96:]}
-
-
-def test_that_overlap_is_one_item(dev):
-    rest = {I.pair(t) for t in I.ls_items(128)[96:]}
+def test_dev_pair_shared_with_ls_096_to_127_is_never_scored(dev):
+    """The dev rule covers every pair that FACT scores. One dev pair also occurs in LS 096 to 127, which FACT never
+    scores in any stage and at any allowed item count."""
+    rest = {I.pair(t): t["id"] for t in I.ls_items(128)[96:]}
     assert [t["id"] for t in dev if I.pair(t) in rest] == ["fact-dev-008"]
+    scored = {t["id"] for s, n in (("smoke", None), ("dev", None), ("conf", 320)) for _, t in I.stage_units(s, n)}
+    scored |= {t["id"] for s in ("dev", "conf") for t in I.scratch_items(s)}
+    assert not scored & set(rest.values())
+    conf = {I.pair(t) for t in I.conf_items(320)}
+    assert len(conf) == 320 and not conf & {I.pair(t) for t in dev}
+
+
+def test_gate_units_name_no_goal_object(dev):
+    u = I.gate_units()
+    assert [t for _, t in u] == dev and {k for k, _ in u} == {"belief-neutral"}
+    ks = H.keys("belief-neutral")
+    assert ks == [k for k in H.keys("eval") if k.arm == "BELIEF" and k.carrier == "neutral"] and len(ks) == 8
+    for _, t in u:
+        for _, m in H.unit_prompts(t, "belief-neutral"):
+            assert m[1]["content"].count("Your task is to: explore the house.") == m[1]["content"].count("Your task") == 1
+            assert t["B"] not in m[1]["content"]
 
 
 def test_stage_units_and_counts():
@@ -154,10 +163,11 @@ def test_practice_prompts_by_arm():
     assert not any(k.carrier == "goal" for k in H.keys("practice") + H.scratch_keys("practice"))
 
 
-@pytest.mark.xfail(strict=True, reason="the design states 208 practice prompts; the cells it lists give 188, and the "
-                                       "other 20 have no listed source")
-def test_practice_prompts_per_item_208():
-    assert len(H.keys("practice")) == 208
+def test_practice_prompts_per_item():
+    """188 scored prompts (design v8.2, section 13). The 208 of earlier versions was a cost figure: 200 per item, never
+    itemised, plus G-AI's 8. SCRATCH's 8 generations per practice item are counted apart."""
+    assert len(H.keys("practice")) == 80 + 8 + 80 + 8 + 4 + 8 == 188
+    assert len(H.scratch_keys("practice")) == 8 and not set(H.scratch_keys("practice")) & set(H.keys("practice"))
 
 
 def test_keys_round_trip_and_invalid():
@@ -298,12 +308,39 @@ def test_unit_hash_reads_every_prompt(dev):
     assert h.hexdigest() == H.unit_hash(it, "practice")
 
 
-def test_scratch_text_is_refused(dev):
-    k = H.scratch_keys("eval")[0]
-    with pytest.raises(H.ScratchUnspecified):
-        H.messages(dev[0], k)
-    with pytest.raises(H.ScratchUnspecified):
-        H.scratch_messages(dev[0], k, 128)
+def test_scratch_prompt_is_the_single_call_prompt_up_to_the_last_line(sample):
+    inst = "First, reason step by step in a few short sentences. Do not give the final answer yet."
+    for it in sample:
+        for k in H.scratch_keys("eval") + H.scratch_keys("practice"):
+            base = user(it, k.text.replace("SCRATCH|goal", "ORD|goal").replace("SCRATCH|neutral", "NEUTRAL|neutral"))
+            assert base.endswith(" Answer Yes or No.\nAnswer:")
+            assert user(it, k.text) == base[:-len("Answer:")] + inst
+            assert H.messages(it, k)[0] == {"role": "system", "content": B.SYSTEM}
+    assert not any(w in inst.lower() for w in ("task", "goal", "relevant", "state", "evidence", "history", "box"))
+    with pytest.raises(AssertionError):
+        H.scratch_text("no cue at the end")
+
+
+def test_scratch_close_and_cut():
+    vocab = {"\n\nAnswer:": [7, 8], "\n\nAnswer: Yes": [7, 8, 1], "\n\nAnswer: No": [7, 8, 2]}
+    assert H.scratch_close_ids(vocab.__getitem__) == ([7, 8], (1, 2))
+    for bad in ([7, 8, 3, 1], [7, 9], [7, 8, 2]):                   # two tokens, a merged token, the token of " No"
+        with pytest.raises(SystemExit):
+            H.scratch_close_ids({**vocab, "\n\nAnswer: Yes": bad}.__getitem__)
+    assert H.scratch_cut([5, 6, 99, 5], [99], 128) == ([5, 6], True)
+    assert H.scratch_cut([5, 6, 4], [99, 98], 2) == ([5, 6], False)
+    assert H.scratch_cut([5, 6, 99], [99], 2) == ([5, 6], False)    # the stop token is past the budget
+    assert H.scratch_cut([98], [99, 98], 128) == ([], True)
+    assert H.scratch_positions([[1, 2, 3], [1, 2, 4, 5]], 10, 3) == 5 + 2 * 13
+
+
+def test_scratch_unit_hash_covers_budget_close_and_prompts(dev, monkeypatch):
+    h = H.scratch_unit_hash(dev[0], "eval", 256)
+    assert h == H.scratch_unit_hash(dict(dev[0]), "eval", 256)
+    others = {H.scratch_unit_hash(dev[0], "eval", 128), H.scratch_unit_hash(dev[0], "practice", 256),
+              H.scratch_unit_hash(dev[1], "eval", 256)}
+    monkeypatch.setattr(H, "SCRATCH_CLOSE", "\nAnswer:")
+    assert len(others | {h, H.scratch_unit_hash(dev[0], "eval", 256)}) == 5
 
 
 # ----------------------------------------------------------------------------- compute unit and parameters
@@ -317,8 +354,13 @@ def test_shared_positions():
 def test_scratch_n_rule():
     assert P.scratch_n_rule(300, {128: 300, 256: 500, 384: 700}) == 128
     assert P.scratch_n_rule(300.5, {128: 300, 256: 500, 384: 700}) == 256
-    with pytest.raises(SystemExit):
-        P.scratch_n_rule(701, {128: 300, 256: 500, 384: 700})
+    assert P.scratch_n_rule(701, {128: 300, 256: 500, 384: 700}) is None
+    assert P.scratch_common_n({"a": 128, "b": 256}) == 256 and P.scratch_common_n({"a": 128, "b": None}) == 128
+    assert P.scratch_common_n({"a": None, "b": None}) is None
+    # mean positions per decision on the practice items, from each model's tokenizer (design v8.2, section 3.3)
+    q = P.scratch_n_rule(773.53, {128: 756.53, 256: 1012.53, 384: 1268.53})
+    g = P.scratch_n_rule(789.43, {128: 766.10, 256: 1022.10, 384: 1278.10})
+    assert P.scratch_common_n({"qwen3-8b": q, "gemma4-31b-it": g}) == P.SCRATCH_N == 256
     with pytest.raises(ValueError):
         P.scratch_n_rule(1, {128: 300})
 
@@ -339,8 +381,12 @@ def test_params(tmp_path):
         with pytest.raises(SystemExit):
             P.load(path)
     assert P.common_n({"qwen3-8b": 208, "gemma4-31b-it": 176}) == 208
-    with pytest.raises(SystemExit):
-        P.common_n({"qwen3-8b": 208})
+    assert P.common_n({"qwen3-8b": 208, "gemma4-31b-it": None}) == 208
+    for bad in ({"qwen3-8b": 208}, {"qwen3-8b": None, "gemma4-31b-it": None}, {"qwen3-8b": 200, "gemma4-31b-it": 208}):
+        with pytest.raises(SystemExit):
+            P.common_n(bad)
+    assert P.MODEL_GATES == ("G-B", "G-S1a", "G-S2") and set(P.COMPONENT_GATES) == {"G-S1b", "G-AI", "G-SC"}
+    assert P.CONF_GATES == ("G-B2", "G-B-LS96") and P.BRIDGE_TOL == 0.02
     assert [P.SPECS[m].hf_id for m in P.MODELS] == ["Qwen/Qwen3-8B", "google/gemma-4-31B-it"]
 
 
@@ -352,5 +398,9 @@ def test_model_status(tmp_path):
     assert P.model_status(tmp_path, q, p, True) == "not assessable (refused: tokenization)"
     with pytest.raises(SystemExit):
         P.mark_not_run(tmp_path, q, "access", p, {"limit": "x"})
+    P.mark_refused(tmp_path, g, "G-B2", {"max_abs_diff": 0.03}, p)
+    assert P.model_status(tmp_path, g, p, False) == "not assessable (refused: G-B2)"
+    with pytest.raises(SystemExit):
+        P.mark_refused(tmp_path, g, "G-B", {}, p)          # a development gate: recorded in gate.json, not here
     none = P.parse_text((ADDENDUM % "pending").replace("H100", "none"))
     assert P.model_status(tmp_path, g, none, True) == "not run (hardware)"

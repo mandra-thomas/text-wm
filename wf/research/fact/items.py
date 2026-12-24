@@ -131,8 +131,16 @@ def scratch_items(stage: str) -> list[dict]:
     raise ValueError(stage)
 
 
+def gate_units() -> list[tuple[str, dict]]:
+    """The dev job's pre-pass: the 8 neutral BELIEF prompts of each dev item, scored before the model gates. They
+    name no goal object. The full dev units, which do, are scored only after the model gates pass; they take these 8
+    values over."""
+    return [("belief-neutral", t) for t in dev_items()]
+
+
 def stage_units(stage: str, n_items: int | None = None) -> list[tuple[str, dict]]:
-    """[(kind, item)] in scoring order, SCRATCH excluded; kind is "practice" or "eval" (`house.keys`)."""
+    """[(kind, item)] in scoring order, SCRATCH excluded; kind is "practice" or "eval" (`house.keys`).
+    In `dev`, `gate_units()` and the model gates come between the practice units and the dev items."""
     prac = [("practice", t) for t in practice_items()]
     if stage == "smoke":
         return prac
