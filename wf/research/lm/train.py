@@ -369,7 +369,8 @@ def one_run(spec, data, model, tok, probe_jobs, args, device, meta0) -> dict:
     for f in out.glob("scores_*"):
         f.unlink()
     B2R.write_json(cfg, out / "config.json", indent=1, sort_keys=True)
-    B2R.write_json(data["meta"], out / "train_meta.json", indent=1)
+    if not spec.get("rescore"):  # A saved adapter has no training data in this worker.
+        B2R.write_json(data["meta"], out / "train_meta.json", indent=1)
     t0 = time.time()
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats()

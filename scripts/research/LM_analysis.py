@@ -7,7 +7,8 @@ Every per-run quantity comes from stored probe scores and exact references. Reus
 earlier studies' folders (DR3, TG, FAM, B7Bt) at the same arms and seeds. The unit of every interval is the training seed.
 
 Before any run is used its config.json is checked against the expected model, arm, seed, learning rate, probe SHA-256 and
-(for LM's own runs) the stated commit; any mismatch stops the analysis. A run is removed, and listed by arm, if it is
+(for LM's own runs) the stated commit, with an optional distinct commit for the block F rescores only. A mismatch stops
+the analysis. A run is removed, and listed by arm, if it is
 unreadable (a non-finite score, or median two-reply mass under 0.90) or its final score file is incomplete. Missing runs
 (expected seeds without a usable run) are listed by arm. --skip-lm-checks turns off the config check of LM's own runs and
 exists only for the dry run, in which stored 1.7B runs stand in for 8B ones; the output records that it was used.
@@ -200,7 +201,8 @@ def steps_of(size) -> tuple:
     return 20_000, 626
 
 
-def check_config(size, arm, seed, d: Path, expect_lr: dict, commit: str | None, skip_lm: bool) -> list:
+def check_config(size, arm, seed, d: Path, expect_lr: dict, commit: str | None, skip_lm: bool,
+                 rescore_commit: str | None = None) -> list:
     """Problems of one run's config.json against what the design expects (empty list: none)."""
     src = source_of(size, arm)
     if src == "LM" and skip_lm:
@@ -223,7 +225,7 @@ def check_config(size, arm, seed, d: Path, expect_lr: dict, commit: str | None, 
             bad.append(f"{d}: no expected learning rate for {BASE_OF[size]} (pass its gate file with --gates)")
         elif not math.isclose(float(cfg.get("lr", -1)), lr, rel_tol=1e-9):
             bad.append(f"{d}: lr {cfg.get('lr')!r}, expected {lr!r}")
-        want("commit", cfg.get("commit"), commit)
+        want("commit", cfg.get("commit"), rescore_commit if size == RS_SIZE and rescore_commit is not None else commit)
         if size != RS_SIZE:
             want("n_train/steps", (cfg.get("n_train"), cfg.get("steps")), steps_of(size))
     else:
@@ -394,7 +396,8 @@ def score_diff(a: Path, b: Path) -> dict:
 
 
 def analyse(lm: Path, arc: Path, refs_plan: Path, procs: int = 1, expect_lr: dict | None = None,
-            commit: str | None = None, skip_lm: bool = False, tier: str = "preferred") -> dict:
+            commit: str | None = None, skip_lm: bool = False, tier: str = "preferred",
+            rescore_commit: str | None = None) -> dict:
     expect_lr = dict(expect_lr or {})
     expect_lr.setdefault("qwen3-1.7b", 3e-4)                 # block F's runs use the 1.7B studies' rate
     pr = {"coupling": Probes(arc / "DR3/probes/probes.jsonl", "LR1"), "corr": Probes(arc / "DR3/probes/probes.jsonl", "LR9"),
@@ -412,7 +415,7 @@ def analyse(lm: Path, arc: Path, refs_plan: Path, procs: int = 1, expect_lr: dic
                 f = score_file(d)
                 if f is None:
                     continue
-                problems += check_config(size, arm, s, d, expect_lr, commit, skip_lm)
+                problems += check_config(size, arm, s, d, expect_lr, commit, skip_lm, rescore_commit)
                 m = run_metrics(f, pr[g], arm)
                 why = ("non-finite score" if m.get("n_nonfinite") else "incomplete final score file" if "readable" not in m
                        else "unreadable (median two-reply mass under 0.90)" if not m["readable"] else None)
@@ -475,6 +478,8 @@ def analyse(lm: Path, arc: Path, refs_plan: Path, procs: int = 1, expect_lr: dic
         return {s: plan[size, "rp1", s][key] - plan[size, "r0", s][key] for s in seeds["coupling"]
                 if (size, "rp1", s) in plan and (size, "r0", s) in plan}
     out = {"exact_excess": xs, "sizes": {}, "n_runs": len(X), "lm_config_checks_skipped": skip_lm, "tier": tier}
+    if rescore_commit is not None:
+        out["expected_commits"] = {"training": commit, "block_F_rescore": rescore_commit}
     for size in SIZES + (F_SIZE,):
         out["sizes"][size] = {n: seed_test(list(qty(size, n).values()), MARGIN[n]) for n in Q}
         out["sizes"][size].update({f"plan_{k}": seed_test(list(pl(size, k).values()), MARGIN[f"plan_{k}"])
@@ -610,17 +615,20 @@ def main(argv=None):
     ap.add_argument("--plan-refs", default=None); ap.add_argument("--out", required=True)
     ap.add_argument("--procs", type=int, default=4)
     ap.add_argument("--commit", help="the commit LM's runs must carry (required unless --skip-lm-checks)")
+    ap.add_argument("--rescore-commit", help="required commit for block F rescores only (defaults to --commit)")
     ap.add_argument("--gates", nargs="*", default=[], help="calibration gate files: each passed model's learning rate")
     ap.add_argument("--tier", choices=("preferred", "expanded"), default="preferred")
     ap.add_argument("--skip-lm-checks", action="store_true", help="dry run only: stand-in runs carry other configs")
     a = ap.parse_args(argv)
     if not a.skip_lm_checks and not a.commit:
         ap.error("--commit is required")
+    if a.rescore_commit is not None and (a.skip_lm_checks or not a.rescore_commit):
+        ap.error("--rescore-commit requires enabled config checks and a nonempty commit")
     lr = {g["model"]: float(g["lr"]) for g in map(json.loads, (Path(p).read_text() for p in a.gates))
           if g["verdict"] == "pass"}
     arc = Path(a.archive)
     out = analyse(Path(a.lm), arc, Path(a.plan_refs) if a.plan_refs else arc / "DR3p/run_full/refs", a.procs, lr,
-                  a.commit, a.skip_lm_checks, a.tier)
+                  a.commit, a.skip_lm_checks, a.tier, a.rescore_commit)
     Path(a.out).mkdir(parents=True, exist_ok=True)
     (Path(a.out) / "LM_metrics.json").write_text(json.dumps(out, indent=1, sort_keys=True))
     lines = []
