@@ -1,0 +1,8 @@
+{
+  "scope": "exploratory public-cost harm supplement on matched 81 games",
+  "absolute_gap_error_gain": -0.0001455347000232708,
+  "paired_95_percent_interval": [
+    -0.0003991312142472475,
+    0.0003306833902994803
+  ]
+}
