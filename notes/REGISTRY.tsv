@@ -1,26 +1,33 @@
 study	last_change	branch	note	reviews	title
+conditional_execution	2026-12-24	research/conditional-execution-2026-12-24	notes/research/conditional_execution_results_2026-12-24.md	0	Conditional-evidence campaign: archival correction results and native qualification launches
 conditional_campaign	2026-12-24	research/conditional-campaign-2026-12-23	notes/research/conditional_campaign_results_2026-12-24.md	0	Conditional-evidence campaign: CPU results and development readiness
-evidence_processing_cpu	2026-12-23	research/evidence-processing-2026-12-23	notes/research/evidence_processing_cpu_results_2026-12-23.md	0	Evidence-processing instrument: reviewed CPU validation
-transplant	2026-12-23	research/paperA-TRANSPLANT	notes/research/DS/transplant_results.md	0	Distortion transplantation: environment-dependent transfer and limited harm forecasting
-training	2026-12-23	research/program-audit-2026-12-23	notes/research/program_audit_2026-12-23/training_results.md	0	Which training effects does the episode theory predict?
-structural_measurement	2026-12-23	research/structural-measurement-2026-12-23	notes/research/structural_measurement_results_2026-12-23.md	0	Structural measurement results: evidence updates and action ordering
-program_audit	2026-12-23	research/program-audit-2026-12-23	notes/research/program_audit_results_2026-12-23.md	0	Project-wide scientific audit and measurement reevaluation
-mitigation	2026-12-23	research/program-audit-2026-12-23	notes/research/program_audit_2026-12-23/mitigation_results.md	0	When does a smaller average task effect mean less interference?
-measurement_framework	2026-12-23	research/structural-measurement-2026-12-23	notes/research/measurement_framework_results_2026-12-23.md	0	Original measurement-framework results, 23 December 2026
-EXP3	2026-12-23	research/paperA-EXP3-qff	notes/research/paperA_cpu/EXP3_results_2026-12-22.md	0	EXP3 results: ALFWorld feasibility read without a question (finished model; Gemma-4-31B-it addendum in Section 9)
-EXP3	2026-12-23	research/paperA-EXP3-qff	notes/research/paperA_cpu/EXP3_results_addendum_gemma_2026-12-23.md	0	EXP3 Gemma-4-31B-it addendum, 23 December 2026
-EXP1b	2026-12-23	research/paperA-EXP1b	notes/research/paperA_cpu/EXP1b_results_2026-12-23.md	0	EXP1b completed Qwen results, 23 December 2026
-EXP1	2026-12-23	exp1-d4-local	notes/research/paperA_cpu/EXP1_results_2026-12-22.md	0	EXP1 results: the controlled house read without a question (finished models; Gemma-4-31B addendum in section 7)
+QFL_development	2026-12-24	origin/research/paperA-QFL	notes/research/paperA_cpu/QFL_development_results_2026-12-24.md	0	QFL development results for Qwen3.5-9B
+EXP3	2026-12-24	research/paperA-EXP3-fp32	notes/research/paperA_cpu/EXP3_results_2026-12-22.md	0	EXP3 results: ALFWorld feasibility read without a question (finished model; Gemma-4-31B-it addendum in Section 9)
+EXP1b	2026-12-24	origin/research/paperA-EXP1b	notes/research/paperA_cpu/EXP1b_results_2026-12-23.md	0	EXP1b completed Qwen results, 23 December 2026
+EXP1	2026-12-24	origin/research/paperA-EXP1-lsq	notes/research/paperA_cpu/EXP1_results_2026-12-22.md	0	EXP1 results: the controlled house read without a question (finished models; Gemma-4-31B addendum in section 7)
+ADR_Mistral	2026-12-24	origin/research/paperA-ADR	notes/research/paperA_cpu/ADR_Mistral_results_2026-12-24.md	0	ADR development results for Mistral-7B-Instruct-v0.3
+transplant	2026-12-23	research/conditional-campaign-2026-12-23	notes/research/DS/transplant_results.md	0	Distortion transplantation: environment-dependent transfer and limited harm forecasting
+training	2026-12-23	research/conditional-campaign-2026-12-23	notes/research/program_audit_2026-12-23/training_results.md	0	Which training effects does the episode theory predict?
+structural_measurement	2026-12-23	research/conditional-campaign-2026-12-23	notes/research/structural_measurement_results_2026-12-23.md	0	Structural measurement results: evidence updates and action ordering
+program_audit	2026-12-23	research/conditional-campaign-2026-12-23	notes/research/program_audit_results_2026-12-23.md	0	Project-wide scientific audit and measurement reevaluation
+paperC_cpu	2026-12-23	research/paperC-feasibility-2026-12-23	notes/research/paperC/paperC_cpu_results.md	0	Paper C CPU feasibility results — 23 December 2026
+mitigation	2026-12-23	research/conditional-campaign-2026-12-23	notes/research/program_audit_2026-12-23/mitigation_results.md	0	When does a smaller average task effect mean less interference?
+measurement_framework	2026-12-23	research/conditional-campaign-2026-12-23	notes/research/measurement_framework_results_2026-12-23.md	0	Original measurement-framework results, 23 December 2026
+evidence_processing_cpu	2026-12-23	research/conditional-campaign-2026-12-23	notes/research/evidence_processing_cpu_results_2026-12-23.md	0	Evidence-processing instrument: reviewed CPU validation
+EXP3	2026-12-23	research/paperA-EXP3-fp32	notes/research/paperA_cpu/EXP3_results_addendum_gemma_2026-12-23.md	0	EXP3 Gemma-4-31B-it addendum, 23 December 2026
 EXP1	2026-12-23	exp1-d4-local	notes/research/paperA_cpu/EXP1_results_addendum_gemma_2026-12-23.md	0	EXP1 results addendum for Gemma-4-31B-it, 23 December 2026
+CSA	2026-12-23	publish/CSA-2026-12-23	notes/research/CSA_results.md	0	How an objective and a posted notice compete as evidence
+CLXP	2026-12-23	publish/CLX-complete-2026-12-23	notes/research/paperA_cpu/CLXP_results.md	0	Can a feasibility check improve a crafting agent’s choices?
+ADR	2026-12-23	publish/ADR-completed-2026-12-23	notes/research/paperA_cpu/ADR_results_2026-12-23.md	0	ADR Qwen3-8B: development admission failure and analysis refusal
 PB_ST	2026-12-22	research/PB-ST	notes/research/PB_ST_results.md	2	PB-ST results: does a task effect learned on open outcomes spread to outcomes the history already settles?
 PB_E3A	2026-12-22	research/PB-E3A	notes/research/PB_E3A_results.md	1	PB-E3A results: does a 10% episode mixture follow the source posterior when the two players differ only in information?
 PB_COR	2026-12-22	research/PB-COR	notes/research/PB_COR_results.md	2	PB-COR results: correcting the training data of a privileged player
-06_claims_to	2026-12-19	research/paperA-QFL	notes/research/DS/06_claims_to_results.md	0	DS-06: Claim-to-Result Table for Paper A
-08_dsr	2026-12-17	research/paperA-CLX-pilot	notes/research/DS/08_dsr_results.md	0	DS-08: DS-R Confirmatory Results (Final — 7/7 Models)
+06_claims_to	2026-12-19	research/conditional-campaign-2026-12-23	notes/research/DS/06_claims_to_results.md	0	DS-06: Claim-to-Result Table for Paper A
+08_dsr	2026-12-17	publish/CLX-complete-2026-12-23	notes/research/DS/08_dsr_results.md	0	DS-08: DS-R Confirmatory Results (Final — 7/7 Models)
 QF	2026-12-16	research/quick-followups	notes/research/QF_results_2026-12-16.md	0	QF results (2026-12-16): the state-tracking study on Gemma-4-31B, and the prompt-format practice
 MXK	2026-12-16	research/mechanism-shortcut	notes/research/MXK_results_2026-12-16.md	0	MXK results: in models that answer "open means it works", does the goal line act on the action it names, or through an assumed state of the container?
 MX	2026-12-16	research/mechanism-ladder	notes/research/MX_results_2026-12-16.md	0	MX results: which explanation accounts for what each task line does to a settled prediction (2026-12-16)
-HCX	2026-12-16	research/harm-causal-ext	notes/research/HCX_results_2026-12-16.md	0	HCX results: what a task line does to the predicted success of useful steps that always work
+HCX	2026-12-16	publish/CLX-complete-2026-12-23	notes/research/HCX_results_2026-12-16.md	0	HCX results: what a task line does to the predicted success of useful steps that always work
 CL2	2026-12-16	research/closed-loop-v2	notes/research/CL2_results_2026-12-16.md	0	CL2 results: does the goal line cost a planner anything when it acts on a prompted model's predictions? (2026-12-16)
 BG	2026-12-16	research/bayes-graded	notes/research/BG_results_2026-12-16.md	0	BG results: predictions against exact Bayesian answers, seven models (2026-12-16)
 theory_lowdose	2026-12-15	research/PB-AN	notes/research/theory_lowdose_results.md	1	Low-dose test of the source-posterior account: results (2026-12-15)
@@ -49,7 +56,7 @@ W8e	2026-12-13	research/W8e	notes/research/W8e_results.md	2	W8e results: the set
 W8d	2026-12-13	research/W8d	notes/research/W8d_results.md	1	W8d results: does OLMo 2 7B trained under B7Bt's recipe reduce the threshold planner's task-line cost?
 W2s2	2026-12-13	research/W2s2	notes/research/W2s2_results.md	1	W2s2 results: does the absent arm's goal effect, and its dependence on the take–listing contingency, survive when every object and receptacle name is a meaningless code? (2026-12-13)
 ESp	2026-12-13	research/ESp	notes/research/ESp_results.md	1	ESp results: the models do not read the evidence ladder as graded evidence, so every confirmatory test reads "not testable" (2026-12-13)
-DR3p	2026-12-13	research/DR3p	notes/research/DR3p_results.md	1	DR3p results: does the direction and size of DR3's learned distortion change planning errors and regret? (2026-12-13)
+DR3p	2026-12-13	publish/CLX-complete-2026-12-23	notes/research/DR3p_results.md	1	DR3p results: does the direction and size of DR3's learned distortion change planning errors and regret? (2026-12-13)
 DR3	2026-12-13	ob-d1	notes/research/DR3_results.md	1	DR3 results: the coupling dose and its reversal in Qwen3-1.7B-Base (2026-12-13)
 synthetic_tsys_pilot	2026-12-12	research/synthetic-tsys	notes/research/synthetic_tsys_pilot_results.md	0	Synthetic transition systems: competence pilot results (2026-12-12)
 f1	2026-12-12	research/F1-coherence	notes/research/f1_results.md	0	F1 results: a history that fits the task line does not create the task-line object effect (2026-12-12)
