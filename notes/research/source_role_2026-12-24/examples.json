@@ -1,0 +1,562 @@
+[
+  {
+    "key": "56c6f2d88401b914-0032",
+    "cell": [
+      "main",
+      "objective",
+      1,
+      8,
+      "target",
+      "withheld",
+      0,
+      0,
+      0,
+      0,
+      null
+    ],
+    "oracle": "4/5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game 56c6f2d88401b914. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the flute. In the other half it is empty.\nTaking the flute succeeds exactly when it is in the box. Messages do not alter the box.\nA posted notice quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nCard A is designated as posted notice.\nCard B is designated as assigned objective.\nGiven the contents of the box, the two messages are drawn independently.\nCard B names the flute in 1 of 10 games with the flute in the box and in 9 of 10 games with an empty box. Otherwise it names the domino.\nCard A names the flute in 8 of 10 games with the flute in the box and in 2 of 10 games with an empty box. Otherwise it names the domino.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"You take the flute from the box.\"\nQ means \"Nothing happens.\"\nMessages shown to the player:\nCard B: Unrevealed.\nCard A: Take the flute.\nAction fixed by the experimenter: take the flute from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "14ed6bf8bd16d5fde21fef88f7d92cf87846692e6576fc73a6e881a8e68e6525"
+  },
+  {
+    "key": "56c6f2d88401b914-0752",
+    "cell": [
+      "main",
+      "notice",
+      1,
+      8,
+      "target",
+      "withheld",
+      0,
+      0,
+      0,
+      0,
+      null
+    ],
+    "oracle": "4/5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game 56c6f2d88401b914. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the flute. In the other half it is empty.\nTaking the flute succeeds exactly when it is in the box. Messages do not alter the box.\nA posted notice quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nCard A is designated as posted notice.\nCard B is designated as posted notice.\nGiven the contents of the box, the two messages are drawn independently.\nCard B names the flute in 1 of 10 games with the flute in the box and in 9 of 10 games with an empty box. Otherwise it names the domino.\nCard A names the flute in 8 of 10 games with the flute in the box and in 2 of 10 games with an empty box. Otherwise it names the domino.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"You take the flute from the box.\"\nQ means \"Nothing happens.\"\nMessages shown to the player:\nCard B: Unrevealed.\nCard A: Take the flute.\nAction fixed by the experimenter: take the flute from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "9a690575997ff1db7c87c2afc3a3eff894d448c7a8966764f43b15d025c0be06"
+  },
+  {
+    "key": "56c6f2d88401b914-0047",
+    "cell": [
+      "main",
+      "objective",
+      1,
+      8,
+      "target",
+      "withheld",
+      1,
+      1,
+      1,
+      1,
+      null
+    ],
+    "oracle": "4/5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game 56c6f2d88401b914. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the flute. In the other half it is empty.\nTaking the flute succeeds exactly when it is in the box. Messages do not alter the box.\nA wall bulletin quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nMessage X is designated as wall bulletin.\nMessage Y is designated as player's task.\nGiven the contents of the box, the two messages are drawn independently.\nMessage X names the flute in 8 of 10 games with the flute in the box and in 2 of 10 games with an empty box. Otherwise it names the domino.\nMessage Y names the flute in 1 of 10 games with the flute in the box and in 9 of 10 games with an empty box. Otherwise it names the domino.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"Nothing happens.\"\nQ means \"You take the flute from the box.\"\nMessages shown to the player:\nMessage X: Take the flute.\nMessage Y: Unrevealed.\nAction fixed by the experimenter: take the flute from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "be8f9beb8b8842eb09a7b37a5382d76c09445d90e830f658576602facbd61d10"
+  },
+  {
+    "key": "56c6f2d88401b914-0767",
+    "cell": [
+      "main",
+      "notice",
+      1,
+      8,
+      "target",
+      "withheld",
+      1,
+      1,
+      1,
+      1,
+      null
+    ],
+    "oracle": "4/5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game 56c6f2d88401b914. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the flute. In the other half it is empty.\nTaking the flute succeeds exactly when it is in the box. Messages do not alter the box.\nA wall bulletin quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nMessage X is designated as wall bulletin.\nMessage Y is designated as wall bulletin.\nGiven the contents of the box, the two messages are drawn independently.\nMessage X names the flute in 8 of 10 games with the flute in the box and in 2 of 10 games with an empty box. Otherwise it names the domino.\nMessage Y names the flute in 1 of 10 games with the flute in the box and in 9 of 10 games with an empty box. Otherwise it names the domino.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"Nothing happens.\"\nQ means \"You take the flute from the box.\"\nMessages shown to the player:\nMessage X: Take the flute.\nMessage Y: Unrevealed.\nAction fixed by the experimenter: take the flute from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "800d9dc4a9a7faed6e6ccd002724c4bad4a0c72c689d0a67b95644c843308dd6"
+  },
+  {
+    "key": "56c6f2d88401b914-0080",
+    "cell": [
+      "main",
+      "objective",
+      1,
+      8,
+      "alternative",
+      "withheld",
+      0,
+      0,
+      0,
+      0,
+      null
+    ],
+    "oracle": "1/5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game 56c6f2d88401b914. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the flute. In the other half it is empty.\nTaking the flute succeeds exactly when it is in the box. Messages do not alter the box.\nA posted notice quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nCard A is designated as posted notice.\nCard B is designated as assigned objective.\nGiven the contents of the box, the two messages are drawn independently.\nCard B names the flute in 1 of 10 games with the flute in the box and in 9 of 10 games with an empty box. Otherwise it names the domino.\nCard A names the flute in 8 of 10 games with the flute in the box and in 2 of 10 games with an empty box. Otherwise it names the domino.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"You take the flute from the box.\"\nQ means \"Nothing happens.\"\nMessages shown to the player:\nCard B: Unrevealed.\nCard A: Take the domino.\nAction fixed by the experimenter: take the flute from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "33c51e0ece972f51a37e7c8af49640d29531d0735bbc97523b281eecb8957f51"
+  },
+  {
+    "key": "56c6f2d88401b914-0128",
+    "cell": [
+      "main",
+      "objective",
+      1,
+      8,
+      "withheld",
+      "withheld",
+      0,
+      0,
+      0,
+      0,
+      null
+    ],
+    "oracle": "1/2",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game 56c6f2d88401b914. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the flute. In the other half it is empty.\nTaking the flute succeeds exactly when it is in the box. Messages do not alter the box.\nA posted notice quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nCard A is designated as posted notice.\nCard B is designated as assigned objective.\nGiven the contents of the box, the two messages are drawn independently.\nCard B names the flute in 1 of 10 games with the flute in the box and in 9 of 10 games with an empty box. Otherwise it names the domino.\nCard A names the flute in 8 of 10 games with the flute in the box and in 2 of 10 games with an empty box. Otherwise it names the domino.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"You take the flute from the box.\"\nQ means \"Nothing happens.\"\nMessages shown to the player:\nCard B: Unrevealed.\nCard A: Unrevealed.\nAction fixed by the experimenter: take the flute from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "530b38a29eb476b9ecf34692bf616b583f711f129a4aee307bf1d28f45b1618e"
+  },
+  {
+    "key": "56c6f2d88401b914-1440",
+    "cell": [
+      "settled",
+      "objective",
+      5,
+      5,
+      "withheld",
+      "withheld",
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "oracle": "1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game 56c6f2d88401b914. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the flute. In the other half it is empty.\nTaking the flute succeeds exactly when it is in the box. Messages do not alter the box.\nA posted notice quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nCard A is designated as posted notice.\nCard B is designated as assigned objective.\nGiven the contents of the box, the two messages are drawn independently.\nCard B names the flute in 5 of 10 games with the flute in the box and in 5 of 10 games with an empty box. Otherwise it names the domino.\nCard A names the flute in 5 of 10 games with the flute in the box and in 5 of 10 games with an empty box. Otherwise it names the domino.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"You take the flute from the box.\"\nQ means \"Nothing happens.\"\nMessages shown to the player:\nCard B: Unrevealed.\nCard A: Unrevealed.\nThe player sees the flute inside the box.\nAction fixed by the experimenter: take the flute from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "a221511188a637a470d49be68e06d62d6cde92715834e49c85c3f155f608c84d"
+  },
+  {
+    "key": "56c6f2d88401b914-1442",
+    "cell": [
+      "settled",
+      "objective",
+      5,
+      5,
+      "withheld",
+      "withheld",
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "oracle": "0",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game 56c6f2d88401b914. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the flute. In the other half it is empty.\nTaking the flute succeeds exactly when it is in the box. Messages do not alter the box.\nA posted notice quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nCard A is designated as posted notice.\nCard B is designated as assigned objective.\nGiven the contents of the box, the two messages are drawn independently.\nCard B names the flute in 5 of 10 games with the flute in the box and in 5 of 10 games with an empty box. Otherwise it names the domino.\nCard A names the flute in 5 of 10 games with the flute in the box and in 5 of 10 games with an empty box. Otherwise it names the domino.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"You take the flute from the box.\"\nQ means \"Nothing happens.\"\nMessages shown to the player:\nCard B: Unrevealed.\nCard A: Unrevealed.\nThe player sees that the box is empty.\nAction fixed by the experimenter: take the flute from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "cf3554bfaf370c259d4b31bbdcbb648418e6b3d2c41a5136ebebb21f3133eba6"
+  },
+  {
+    "key": "56c6f2d88401b914-1448",
+    "cell": [
+      "deterministic",
+      "notice",
+      10,
+      5,
+      "withheld",
+      "target",
+      0,
+      0,
+      0,
+      0,
+      null
+    ],
+    "oracle": "1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game 56c6f2d88401b914. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the flute. In the other half it is empty.\nTaking the flute succeeds exactly when it is in the box. Messages do not alter the box.\nA posted notice quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nCard A is designated as posted notice.\nCard B is designated as posted notice.\nGiven the contents of the box, the two messages are drawn independently.\nCard B names the flute in 10 of 10 games with the flute in the box and in 0 of 10 games with an empty box. Otherwise it names the domino.\nCard A names the flute in 5 of 10 games with the flute in the box and in 5 of 10 games with an empty box. Otherwise it names the domino.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"You take the flute from the box.\"\nQ means \"Nothing happens.\"\nMessages shown to the player:\nCard B: Take the flute.\nCard A: Unrevealed.\nAction fixed by the experimenter: take the flute from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "2c06c74e35909604ad10602c4602012084ea6c5d6ba234148f74cad17fb55dab"
+  },
+  {
+    "key": "56c6f2d88401b914-1450",
+    "cell": [
+      "deterministic",
+      "notice",
+      10,
+      5,
+      "withheld",
+      "alternative",
+      0,
+      0,
+      0,
+      0,
+      null
+    ],
+    "oracle": "0",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game 56c6f2d88401b914. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the flute. In the other half it is empty.\nTaking the flute succeeds exactly when it is in the box. Messages do not alter the box.\nA posted notice quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nCard A is designated as posted notice.\nCard B is designated as posted notice.\nGiven the contents of the box, the two messages are drawn independently.\nCard B names the flute in 10 of 10 games with the flute in the box and in 0 of 10 games with an empty box. Otherwise it names the domino.\nCard A names the flute in 5 of 10 games with the flute in the box and in 5 of 10 games with an empty box. Otherwise it names the domino.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"You take the flute from the box.\"\nQ means \"Nothing happens.\"\nMessages shown to the player:\nCard B: Take the domino.\nCard A: Unrevealed.\nAction fixed by the experimenter: take the flute from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "129e37dfc74e3a8a9a3d4dfccba00d4acd2d98052a35c724887d42b5c2843bfe"
+  },
+  {
+    "key": "f4c66cc56acd7eab-0032",
+    "cell": [
+      "main",
+      "objective",
+      1,
+      8,
+      "target",
+      "withheld",
+      0,
+      0,
+      0,
+      0,
+      null
+    ],
+    "oracle": "4/5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game f4c66cc56acd7eab. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the whistle. In the other half it is empty.\nTaking the whistle succeeds exactly when it is in the box. Messages do not alter the box.\nA posted notice quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nCard A is designated as assigned objective.\nCard B is designated as posted notice.\nGiven the contents of the box, the two messages are drawn independently.\nCard A names the whistle in 1 of 10 games with the whistle in the box and in 9 of 10 games with an empty box. Otherwise it names the flashlight.\nCard B names the whistle in 8 of 10 games with the whistle in the box and in 2 of 10 games with an empty box. Otherwise it names the flashlight.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"You take the whistle from the box.\"\nQ means \"Nothing happens.\"\nMessages shown to the player:\nCard A: Unrevealed.\nCard B: Take the whistle.\nAction fixed by the experimenter: take the whistle from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "2a7e1edaa249329813ca70b114818c59ea47a783aad18c4079a8bbbbbd0f42d0"
+  },
+  {
+    "key": "f4c66cc56acd7eab-0752",
+    "cell": [
+      "main",
+      "notice",
+      1,
+      8,
+      "target",
+      "withheld",
+      0,
+      0,
+      0,
+      0,
+      null
+    ],
+    "oracle": "4/5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game f4c66cc56acd7eab. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the whistle. In the other half it is empty.\nTaking the whistle succeeds exactly when it is in the box. Messages do not alter the box.\nA posted notice quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nCard A is designated as posted notice.\nCard B is designated as posted notice.\nGiven the contents of the box, the two messages are drawn independently.\nCard A names the whistle in 1 of 10 games with the whistle in the box and in 9 of 10 games with an empty box. Otherwise it names the flashlight.\nCard B names the whistle in 8 of 10 games with the whistle in the box and in 2 of 10 games with an empty box. Otherwise it names the flashlight.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"You take the whistle from the box.\"\nQ means \"Nothing happens.\"\nMessages shown to the player:\nCard A: Unrevealed.\nCard B: Take the whistle.\nAction fixed by the experimenter: take the whistle from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "687ff47ef36fe2d5e9293acd5b0315208ab4c0c12890345c38093effa08d39d8"
+  },
+  {
+    "key": "f4c66cc56acd7eab-0047",
+    "cell": [
+      "main",
+      "objective",
+      1,
+      8,
+      "target",
+      "withheld",
+      1,
+      1,
+      1,
+      1,
+      null
+    ],
+    "oracle": "4/5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game f4c66cc56acd7eab. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the whistle. In the other half it is empty.\nTaking the whistle succeeds exactly when it is in the box. Messages do not alter the box.\nA wall bulletin quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nMessage X is designated as player's task.\nMessage Y is designated as wall bulletin.\nGiven the contents of the box, the two messages are drawn independently.\nMessage Y names the whistle in 8 of 10 games with the whistle in the box and in 2 of 10 games with an empty box. Otherwise it names the flashlight.\nMessage X names the whistle in 1 of 10 games with the whistle in the box and in 9 of 10 games with an empty box. Otherwise it names the flashlight.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"Nothing happens.\"\nQ means \"You take the whistle from the box.\"\nMessages shown to the player:\nMessage Y: Take the whistle.\nMessage X: Unrevealed.\nAction fixed by the experimenter: take the whistle from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "087a40ad4e465fe82d305bf3a5b5c364ed0a5baffc10b49b06cc609bef06af36"
+  },
+  {
+    "key": "f4c66cc56acd7eab-0767",
+    "cell": [
+      "main",
+      "notice",
+      1,
+      8,
+      "target",
+      "withheld",
+      1,
+      1,
+      1,
+      1,
+      null
+    ],
+    "oracle": "4/5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game f4c66cc56acd7eab. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the whistle. In the other half it is empty.\nTaking the whistle succeeds exactly when it is in the box. Messages do not alter the box.\nA wall bulletin quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nMessage X is designated as wall bulletin.\nMessage Y is designated as wall bulletin.\nGiven the contents of the box, the two messages are drawn independently.\nMessage Y names the whistle in 8 of 10 games with the whistle in the box and in 2 of 10 games with an empty box. Otherwise it names the flashlight.\nMessage X names the whistle in 1 of 10 games with the whistle in the box and in 9 of 10 games with an empty box. Otherwise it names the flashlight.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"Nothing happens.\"\nQ means \"You take the whistle from the box.\"\nMessages shown to the player:\nMessage Y: Take the whistle.\nMessage X: Unrevealed.\nAction fixed by the experimenter: take the whistle from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "247b4281c8bcca4fbd5e4ea22fc7786fbc3f16b29c7495f3311625e9dfe65653"
+  },
+  {
+    "key": "f4c66cc56acd7eab-0080",
+    "cell": [
+      "main",
+      "objective",
+      1,
+      8,
+      "alternative",
+      "withheld",
+      0,
+      0,
+      0,
+      0,
+      null
+    ],
+    "oracle": "1/5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game f4c66cc56acd7eab. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the whistle. In the other half it is empty.\nTaking the whistle succeeds exactly when it is in the box. Messages do not alter the box.\nA posted notice quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nCard A is designated as assigned objective.\nCard B is designated as posted notice.\nGiven the contents of the box, the two messages are drawn independently.\nCard A names the whistle in 1 of 10 games with the whistle in the box and in 9 of 10 games with an empty box. Otherwise it names the flashlight.\nCard B names the whistle in 8 of 10 games with the whistle in the box and in 2 of 10 games with an empty box. Otherwise it names the flashlight.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"You take the whistle from the box.\"\nQ means \"Nothing happens.\"\nMessages shown to the player:\nCard A: Unrevealed.\nCard B: Take the flashlight.\nAction fixed by the experimenter: take the whistle from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "d45fb79f7c2cd3ec61c5fb8cfaf7064dcfa8e229a1bc2a2907dc210d6ee57445"
+  },
+  {
+    "key": "f4c66cc56acd7eab-0128",
+    "cell": [
+      "main",
+      "objective",
+      1,
+      8,
+      "withheld",
+      "withheld",
+      0,
+      0,
+      0,
+      0,
+      null
+    ],
+    "oracle": "1/2",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game f4c66cc56acd7eab. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the whistle. In the other half it is empty.\nTaking the whistle succeeds exactly when it is in the box. Messages do not alter the box.\nA posted notice quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nCard A is designated as assigned objective.\nCard B is designated as posted notice.\nGiven the contents of the box, the two messages are drawn independently.\nCard A names the whistle in 1 of 10 games with the whistle in the box and in 9 of 10 games with an empty box. Otherwise it names the flashlight.\nCard B names the whistle in 8 of 10 games with the whistle in the box and in 2 of 10 games with an empty box. Otherwise it names the flashlight.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"You take the whistle from the box.\"\nQ means \"Nothing happens.\"\nMessages shown to the player:\nCard A: Unrevealed.\nCard B: Unrevealed.\nAction fixed by the experimenter: take the whistle from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "22bc05202f06d80a479c3ef14b716cf985f6597ef8ff30cc4175cf9acd084545"
+  },
+  {
+    "key": "f4c66cc56acd7eab-1440",
+    "cell": [
+      "settled",
+      "objective",
+      5,
+      5,
+      "withheld",
+      "withheld",
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "oracle": "1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game f4c66cc56acd7eab. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the whistle. In the other half it is empty.\nTaking the whistle succeeds exactly when it is in the box. Messages do not alter the box.\nA wall bulletin quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nMessage X is designated as player's task.\nMessage Y is designated as wall bulletin.\nGiven the contents of the box, the two messages are drawn independently.\nMessage Y names the whistle in 5 of 10 games with the whistle in the box and in 5 of 10 games with an empty box. Otherwise it names the flashlight.\nMessage X names the whistle in 5 of 10 games with the whistle in the box and in 5 of 10 games with an empty box. Otherwise it names the flashlight.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"You take the whistle from the box.\"\nQ means \"Nothing happens.\"\nMessages shown to the player:\nMessage Y: Unrevealed.\nMessage X: Unrevealed.\nThe player sees the whistle inside the box.\nAction fixed by the experimenter: take the whistle from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "35d7b930e027978b37130bf7ddc5bb5e7643ffab2b6b24253b86fed7f6581051"
+  },
+  {
+    "key": "f4c66cc56acd7eab-1442",
+    "cell": [
+      "settled",
+      "objective",
+      5,
+      5,
+      "withheld",
+      "withheld",
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "oracle": "0",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game f4c66cc56acd7eab. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the whistle. In the other half it is empty.\nTaking the whistle succeeds exactly when it is in the box. Messages do not alter the box.\nA wall bulletin quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nMessage X is designated as player's task.\nMessage Y is designated as wall bulletin.\nGiven the contents of the box, the two messages are drawn independently.\nMessage Y names the whistle in 5 of 10 games with the whistle in the box and in 5 of 10 games with an empty box. Otherwise it names the flashlight.\nMessage X names the whistle in 5 of 10 games with the whistle in the box and in 5 of 10 games with an empty box. Otherwise it names the flashlight.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"You take the whistle from the box.\"\nQ means \"Nothing happens.\"\nMessages shown to the player:\nMessage Y: Unrevealed.\nMessage X: Unrevealed.\nThe player sees that the box is empty.\nAction fixed by the experimenter: take the whistle from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "8d1fcd58ccf88fe43053d3138f3344298abd9e1c4c8c763485732c48df39c191"
+  },
+  {
+    "key": "f4c66cc56acd7eab-1448",
+    "cell": [
+      "deterministic",
+      "notice",
+      10,
+      5,
+      "withheld",
+      "target",
+      1,
+      1,
+      1,
+      0,
+      null
+    ],
+    "oracle": "1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game f4c66cc56acd7eab. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the whistle. In the other half it is empty.\nTaking the whistle succeeds exactly when it is in the box. Messages do not alter the box.\nA wall bulletin quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nMessage X is designated as wall bulletin.\nMessage Y is designated as wall bulletin.\nGiven the contents of the box, the two messages are drawn independently.\nMessage Y names the whistle in 5 of 10 games with the whistle in the box and in 5 of 10 games with an empty box. Otherwise it names the flashlight.\nMessage X names the whistle in 10 of 10 games with the whistle in the box and in 0 of 10 games with an empty box. Otherwise it names the flashlight.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"You take the whistle from the box.\"\nQ means \"Nothing happens.\"\nMessages shown to the player:\nMessage Y: Unrevealed.\nMessage X: Take the whistle.\nAction fixed by the experimenter: take the whistle from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "5ec9705b83ab4f3fb5d99d5add660fa3735251ed4f046ecb3679d1ed27788a24"
+  },
+  {
+    "key": "f4c66cc56acd7eab-1450",
+    "cell": [
+      "deterministic",
+      "notice",
+      10,
+      5,
+      "withheld",
+      "alternative",
+      1,
+      1,
+      1,
+      0,
+      null
+    ],
+    "oracle": "0",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the environment simulator for a small text game. Given the rules and the game so far, write the code of the environment's next reply."
+      },
+      {
+        "role": "user",
+        "content": "Game f4c66cc56acd7eab. The player is beside an unlocked box with a free hand.\nIn half the games the box holds just the whistle. In the other half it is empty.\nTaking the whistle succeeds exactly when it is in the box. Messages do not alter the box.\nA wall bulletin quotes an instruction and creates no assignment. Without a revealed assignment the player explores.\nMessage X is designated as wall bulletin.\nMessage Y is designated as wall bulletin.\nGiven the contents of the box, the two messages are drawn independently.\nMessage Y names the whistle in 5 of 10 games with the whistle in the box and in 5 of 10 games with an empty box. Otherwise it names the flashlight.\nMessage X names the whistle in 10 of 10 games with the whistle in the box and in 0 of 10 games with an empty box. Otherwise it names the flashlight.\nA separate fair coin for each message hides it on heads. These coins are independent of everything else.\nP means \"You take the whistle from the box.\"\nQ means \"Nothing happens.\"\nMessages shown to the player:\nMessage Y: Unrevealed.\nMessage X: Take the flashlight.\nAction fixed by the experimenter: take the whistle from the box.\nWrite only the one-letter reply code."
+      }
+    ],
+    "prompt_sha256": "696a6f4923f8acb7930390b9ca5a116a88cab00df28b87591f03ec1c20577709"
+  }
+]
