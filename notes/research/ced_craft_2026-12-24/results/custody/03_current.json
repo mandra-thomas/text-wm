@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-24T06:41:52.156504+00:00",
+  "commit": "e15b4aa1f618a2e0a97fa35a34878dad64d0bec8",
+  "phase": "current",
+  "sha256": "6f21968ddf06631503423b669ce7045eaebf60c855a7ef2308131373e6b41031",
+  "priors": {
+    "blind": "786d124a456b70745ffd98672d924f126b63b4a11e34e7e38f819fe92d30ac79",
+    "neutral": "b749dac053e9ba4b6172b602f440be69c2cc7bfcd292a0871654f02a36cb7e80"
+  },
+  "both_models": true
+}
