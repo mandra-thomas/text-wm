@@ -9,6 +9,8 @@ gate values, which the analysis reads from the per-model gate records written in
 prompt was scored (archived with the scores and covered by the run archive's checksums). If this note and the JSON
 disagree, the JSON wins.
 
+The [raw data package](EXP1_raw/README.md) contains the scores, validity checks and comparison inputs for this analysis and the Gemma addendum, with instructions for verifying the files.
+
 ## 1. What was asked and why
 
 The controlled house is a small text world built so that the correct prediction for every prompt is known exactly. A
