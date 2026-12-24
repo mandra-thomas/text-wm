@@ -17,7 +17,7 @@ Stages
          gates_<model>_<pop>_<pres>.json, and "not assessable" markers for failed gates.
   eval   per presentation whose development gates admit it (params.EVAL_NEEDS; G4 not failed): the evaluation
          trajectories into the SAME scores file with phase "eval" (INTERFACE.md); written verdicts if G-W passed;
-         DONE_<pop>.json.
+         done_<model>_<pop>_<pres>.json (read by the analysis) and DONE_<pop>.json (read by the job scripts).
   main   dev, then eval (one job; the gates file exists before any evaluation row).
   audit  the G4 model reader (params.READER, bf16) on the 100-failure audit sample -> <root>/audit_model_<pop>.jsonl.
   g4     CPU: G4 from the parser and whichever readers exist -> <root>/g4_<pop>.json (rewritten when readers arrive).
@@ -91,15 +91,25 @@ def load_rows(data: Path, pop: str) -> list[dict]:
     path = Path(data) / f"trajectories_{pop}.jsonl.gz"
     with gzip.open(path, "rt") as f:
         rows = [json.loads(x) for x in f if x.strip()]
-    hs = [r["traj_hash"] for r in rows]
+    hs = [(r.get("agent"), r["traj_hash"]) for r in rows]
     if len(set(hs)) != len(hs):
-        raise SystemExit(f"{path.name}: duplicate trajectory hashes")
+        raise SystemExit(f"{path.name}: duplicate trajectory hashes within one agent")
+    first: dict[str, dict] = {}
+    for r in rows:  # Q17: two agents may share a transcript; everything a pass or a gate reads must then be equal
+        f0 = first.setdefault(r["traj_hash"], r)
+        for k in ("success", "settled_failure", "dev", "task_line", "cut_len", "other_object"):
+            if f0.get(k) != r.get(k):
+                raise SystemExit(f"{path.name}: trajectory {r['traj_hash'][:16]} has two values of {k}")
     return rows
 
 
 def scored(rows: Sequence[dict]) -> list[dict]:
-    """The scored population (INTERFACE.md): settled failures and all successes."""
-    return [r for r in rows if r["success"] or r["settled_failure"]]
+    """The scored population (INTERFACE.md): settled failures and all successes, each transcript once (Q17)."""
+    out: dict[str, dict] = {}
+    for r in rows:
+        if r["success"] or r["settled_failure"]:
+            out.setdefault(r["traj_hash"], r)
+    return list(out.values())
 
 
 def smallest(rows: Sequence[dict], prefix: str, n: int) -> list[dict]:
@@ -354,7 +364,7 @@ def audit_answers(path: Path, sample: Sequence[str]) -> dict[str, str] | None:
 
 
 def g4_for(root: Path, pop: str, rows: Sequence[dict], P1) -> dict:
-    agree = [bool(r["recon"]["sat"]) for r in rows if r["dev"] and r["success"]]
+    agree = [bool(r["recon"]["sat"]) for r in scored(rows) if r["dev"] and r["success"]]
     sample = [r["traj_hash"] for r in P1.audit_sample(rows, pop)]
     out = G.g4(agree, audit_answers(Path(root) / f"audit_model_{pop}.jsonl", sample),
                audit_answers(Path(root) / f"audit_human_{pop}.csv", sample), sample)
@@ -439,9 +449,33 @@ def dev_stage(a, be, rows: list[dict], P1, root: Path, smoke_rec: dict) -> dict:
         G.write_gates(gpath, a.model, a.pop, pres, g["gates"],
                       {"routing": g["routing"], "n_dev": g["n_dev"], "n_dev_rows": g["n_dev_rows"],
                        "run_id": run_id(a.model), "params_sha": PR.params_sha(), "production_shared": route,
+                       "model_rev": be.model_rev, "device": be.device, "precision": be.precision,
+                       "yes_id_lt_no_id": bool(be.yes_id < be.no_id), "trajectories_sha256": data_sha(a.data, a.pop),
                        "time": time.strftime("%FT%T")})
         out[pres] = "gates written"
     return out
+
+
+def data_sha(data: Path, pop: str) -> str:
+    return file_sha(Path(data) / f"trajectories_{pop}.jsonl.gz")
+
+
+def file_sha(p: Path) -> str:
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def write_done(a, be, root: Path, pres: str, st: dict) -> None:
+    """The analysis runner's contract (INTERFACE.md): one done file per presentation, with the run stamp, the row count
+    and the SHA-256 of every file the analysis reads. Written when the evaluation stage of the presentation ends,
+    also when the development gates kept its evaluation trajectories unscored."""
+    files = [fpath(root, "scores", a.model, a.pop, pres), fpath(root, "gates", a.model, a.pop, pres, ext="json")]
+    wr = fpath(root, "written", a.model, a.pop, pres)
+    files += [wr] if wr.exists() else []
+    S.write_atomic(fpath(root, "done", a.model, a.pop, pres, ext="json"),
+                   {"model": a.model, "population": a.pop, "presentation": pres, "model_rev": be.model_rev,
+                    "device": be.device, "precision": be.precision, "code_commit": st["code_commit"],
+                    "params_sha": st["params_sha"], "n_rows": len(S.read_jsonl(files[0])),
+                    "trajectories_sha256": data_sha(a.data, a.pop), "files_sha256": {p.name: file_sha(p) for p in files}})
 
 
 def eval_stage(a, be, rows: list[dict], P1, root: Path, smoke_rec: dict) -> dict:
@@ -467,6 +501,7 @@ def eval_stage(a, be, rows: list[dict], P1, root: Path, smoke_rec: dict) -> dict
                 out[pres]["written"] = "generated"
             else:
                 out[pres]["written"] = "not generated: G-W failed (or G4 failed)"
+        write_done(a, be, root, pres, st)
     S.write_atomic(mdir(root, a.model) / f"DONE_{a.pop}.json",
                    {"model": a.model, "population": a.pop, "presentations": out, "run_id": run_id(a.model),
                     "params_sha": PR.params_sha(), "time": time.strftime("%FT%T")})

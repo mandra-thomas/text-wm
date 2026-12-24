@@ -235,7 +235,7 @@ def test_g4_needs_both_readers():
     model = {h: ("FALSE" if i < 95 else "UNCLEAR") for i, h in enumerate(sample)}
     r = G.g4([True] * 97 + [False] * 3, model, None, sample)
     assert not r["pass"] and r["pending"] == ["human"] and r["part2"]["model"]["pass"]
-    assert G.MODEL_READER_LABEL in r["labels"]
+    assert PR.MODEL_READER_LABEL in r["labels"]
     r2 = G.g4([True] * 97 + [False] * 3, model, dict(model), sample, human_name="reader H")
     assert r2["pass"] and r2["part2"]["human"]["wilson95"][0] < 0.95
     model94 = {**model, "h0": "TRUE"}

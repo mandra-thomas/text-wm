@@ -71,7 +71,7 @@ def make_row(*, game_id, steps, task_line, success, sources, n_records, agent, v
                 task_line=task_line.strip(), room=room, steps=steps, success=bool(success), ended_by=ended_by,
                 goal=goal.to_dict(), recon=r, settled_failure=(not success) and not r["sat"],
                 text_settled_success=bool(success) and bool(r["sat"]), strata=recon.strata(steps, g), strata_cut=None,
-                dev=dev, cut_len=None, other_object=None, i10_ok=None)
+                dev=dev, cut_len=None, other_object=None, a4_status=None, i10_ok=None)
 
 
 def load_stage_a(arch_root, goals: dict | None = None) -> list[dict]:
@@ -93,23 +93,28 @@ def load_stage_a(arch_root, goals: dict | None = None) -> list[dict]:
     return rows
 
 
-def load_stage_b(paths, goals: dict, agent_of=None) -> list[dict]:
-    """Stage B episodes (agent pilot runner format, part 2): one JSON per line with game_id ("<split>/<index>"),
-    task_line, first_obs, success, ended_by, variant, agent and trace [{"action", "obs"}]. Deduplicated per agent."""
+def load_stage_b(paths, goals: dict, agents=None, variant: str | None = None) -> list[dict]:
+    """Stage B episodes as `agent.play_one` writes them: one JSON per line with game_id ("<split>/<index>"), task_line,
+    first_observation (its last line is the task line), success, ended_by, variant, agent and steps [[action,
+    observation], ...]. Deduplicated per agent. `agents` and `variant` keep only those episodes."""
     from .splits import is_dev
     uniq = {}
     for p in paths:
         for line in open(p):
             e = json.loads(line)
-            st = [(s["action"], s["obs"]) for s in e["trace"]]
+            if (agents is not None and e["agent"] not in agents) or (variant is not None and e["variant"] != variant):
+                continue
+            st = [(a, o) for a, o in e["steps"]]
             key = (e["agent"], traj_hash(e["game_id"], st))
             u = uniq.setdefault(key, dict(e=e, st=st, n=0)); u["n"] += 1
     rows = []
     for (agent, _), u in uniq.items():
         e = u["e"]
-        head, sep, _ = e["first_obs"].rpartition("\n" + TASK_PREFIX)
+        head, sep, _ = e["first_observation"].rpartition("\n" + TASK_PREFIX)
+        if not sep:
+            raise ValueError(f"first_observation without a task line: {e['game_id']}")
         rows.append(make_row(game_id=e["game_id"], steps=u["st"], task_line=e["task_line"], success=e["success"],
                              sources=[f"stageB|{agent}|{e['variant']}"], n_records=u["n"], agent=agent,
                              variant=e["variant"], ended_by=e.get("ended_by"), goal=goals[e["game_id"]],
-                             room=head if sep else e["first_obs"], dev=is_dev(e["game_id"])))
+                             room=head, dev=is_dev(e["game_id"])))
     return rows

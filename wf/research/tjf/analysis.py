@@ -29,23 +29,19 @@ import numpy as np
 
 from wf.research.ds.existing_data import auroc_exact
 from wf.research.ds_pa.analyze_dspa import holm_adjust
+from wf.research.tjf import params as PR
+from wf.research.tjf.splits import is_dev as is_dev_game
 
 # ------------------------------------------------------------------------------------------------ frozen constants
-B_DEFAULT = 10_000            # 8.2 and 10
-ALPHA = 0.05
-FAR_MARGIN = 0.05             # 8.3: 5 points
-NATS_MARGIN = 0.25            # 8.3
-NATS_MARGIN_SENS = 0.10       # 8.3 floor, sensitivity only
-NI_MARGIN = 0.03              # 9: non-inferiority margin, 3 points (TPR and within-game AUROC)
-G3_MIN_SUCC, G3_MIN_GAMES = 150, 60
-G5_BAND = (0.10, 0.90)
-RECALLS = (0.80, 0.90, 0.95)  # 6.4: primary secondary at 0.90, also 0.80 and 0.95
-N_FOLDS = 5
-G0_MASS, G1_AGREE, G2_AUROC = 0.90, 0.80, 0.75
-REF = "A2"
-ARMS = tuple(f"A{i}" for i in range(1, 9))
-FZ_ARMS = ("FZ-own", "FZ-neutral")
-G4_MODEL_READER_LABEL = "model reader is a study judge (Qwen3.8-27B)"
+# (one definition each, in params.py; the names below are the ones this module uses)
+B_DEFAULT, ALPHA = PR.B_BOOT, PR.ALPHA
+FAR_MARGIN, NATS_MARGIN, NATS_MARGIN_SENS, NI_MARGIN = (PR.FAR_MARGIN, PR.NATS_MARGIN, PR.NATS_MARGIN_SENS,
+                                                        PR.NI_MARGIN)
+G3_MIN_SUCC, G3_MIN_GAMES, G5_BAND = PR.G3_MIN_SUCC, PR.G3_MIN_GAMES, PR.G5_BAND
+RECALLS, N_FOLDS = PR.RECALLS, PR.N_FOLDS
+G0_MASS, G1_AGREE, G2_AUROC = PR.G0_MASS, PR.G1_AGREE, PR.G2_AUROC
+REF, ARMS, FZ_ARMS = PR.REFERENCE_ARM, tuple(PR.ARMS), tuple(PR.FZ_ARMS)
+G4_MODEL_READER_LABEL = PR.MODEL_READER_LABEL
 G4_SAME_MODEL_NOTE = "the parser audit used the same model (Qwen3.8-27B) as model reader"
 NOT_HARM_NOTE = "nats reading only: not a reading on deployment harm, which is read from natural-verdict FAR"
 
@@ -68,7 +64,6 @@ NA_REASONS = ("G0", "G1", "G2", "G3", "G4", "G5 floor", "G5 ceiling", "numerical
 READINGS = ("difference", "no difference beyond the margin", "not determined", "not run (capacity)") + tuple(
     f"not assessable ({r})" for r in NA_REASONS)
 TIE_RULES = ("no", "half", "argmax")
-DEVELOPERS = (("qwen", "Qwen"), ("llama", "Meta"), ("mistral", "Mistral"), ("gemma", "Google"), ("olmo", "AI2"))
 
 
 class MalformedInput(ValueError):
@@ -77,25 +72,19 @@ class MalformedInput(ValueError):
 
 def seed_for(*parts: Any) -> int:
     """One fixed seed per estimand: the first 8 hex digits of sha256("TJF-seed|" + parts)."""
-    return int(hashlib.sha256(("TJF-seed|" + "|".join(map(str, parts))).encode()).hexdigest()[:8], 16)
-
-
-def is_dev_game(game_id: str) -> bool:
-    return int(hashlib.sha256(("TJF-dev|" + game_id).encode()).hexdigest()[:8], 16) % 5 == 0
+    return int(hashlib.sha256((PR.SEED_PREFIX + "|".join(map(str, parts))).encode()).hexdigest()[:8], 16)
 
 
 def fold_of(game_id: str, draw: int, resample: int | str) -> int:
     """Q9: cross-fit fold of one drawn copy of a game, by hash of the resample, the game id and the draw index."""
-    h = hashlib.sha256(f"TJF-fold|{resample}|{game_id}|{draw}".encode()).hexdigest()
+    h = hashlib.sha256(f"{PR.FOLD_PREFIX}{resample}|{game_id}|{draw}".encode()).hexdigest()
     return int(h[:8], 16) % N_FOLDS
 
 
 def developer(agent: str) -> str:
-    a = agent.lower()
-    for k, v in DEVELOPERS:
-        if a.startswith(k):
-            return v
-    raise MalformedInput(f"unknown developer of agent {agent!r}")
+    if agent not in PR.JUDGES:
+        raise MalformedInput(f"unknown developer of agent {agent!r}")
+    return PR.JUDGES[agent].developer
 
 
 def _tmpl(x) -> int:
@@ -131,11 +120,19 @@ class Data:
         ai = {a: i for i, a in enumerate(self.agents)}
         self.game = np.array([gi[t["game_id"]] for t in self.traj], dtype=int)
         self.agent = np.array([ai[t["agent"]] for t in self.traj], dtype=int)
-        self.success = np.array([bool(t["success"]) for t in self.traj])
-        self.F = np.array([(not t["success"]) and bool(t["settled_failure"]) for t in self.traj])
+        self.success = np.array([bool(t["success"]) for t in self.traj], dtype=bool)
+        self.F = np.array([(not t["success"]) and bool(t["settled_failure"]) for t in self.traj], dtype=bool)
         self.S = self.success.copy()
-        self.calib = np.array([bool(t["success"]) and bool(t.get("text_settled_success", True)) for t in self.traj])
-        self.dev = np.array([bool(t["dev"]) for t in self.traj])
+        self.calib = np.array([bool(t["success"]) and bool(t.get("text_settled_success", True)) for t in self.traj],
+                              dtype=bool)
+        self.dev = np.array([bool(t["dev"]) for t in self.traj], dtype=bool)
+        # arms a trajectory lawfully lacks: A8 for a different-instance failure (3.1), A4 without a candidate (Q18)
+        self.lawful = {"A8": np.array([bool(t["success"]) or not (t.get("strata") or {}).get("two_diff_instances")
+                                       for t in self.traj], dtype=bool),
+                       "A4": np.array([t.get("a4_status") != PR.A4_NO_CANDIDATE for t in self.traj], dtype=bool)}
+        seen: set[str] = set()
+        self.first = np.array([not (t["traj_hash"] in seen or seen.add(t["traj_hash"])) for t in self.traj],
+                              dtype=bool)                                    # one row per transcript (Q17)
 
     @classmethod
     def from_rows(cls, trajectories: Iterable[dict], rows: Iterable[dict], yes_id_lt_no_id: bool | None = None,
@@ -192,11 +189,20 @@ class Data:
         arms = {a: ArmScores(s=v.s[mask], d=v.d[mask], f=v.f[mask], mass=v.mass[mask]) for a, v in self.arms.items()}
         return Data(traj=tr, arms=arms, yes_id_lt_no_id=self.yes_id_lt_no_id)
 
-    def need(self, arms: Iterable[str], mask: np.ndarray | None = None) -> None:
+    def eligible(self, arms: Iterable[str]) -> np.ndarray:
+        """Trajectories that every one of `arms` covers by design. A contrast is read on these in all its arms."""
+        m = np.ones(len(self.traj), bool)
+        for a in arms:
+            if a in self.lawful:
+                m &= self.lawful[a]
+        return m
+
+    def need(self, arms: Iterable[str]) -> None:
+        """Every arm must be scored on every trajectory it covers; a missing score is never dropped silently."""
         for a in arms:
             if a not in self.arms:
                 raise MalformedInput(f"arm {a} not scored")
-            v = self.arms[a].s if mask is None else self.arms[a].s[mask]
+            v = self.arms[a].s[self.eligible([a])]
             if not np.all(np.isfinite(v)):
                 raise MalformedInput(f"arm {a}: trajectories without scores")
 
@@ -219,13 +225,13 @@ class Data:
             v = ((d > 0) | ((d == 0) & self.yes_id_lt_no_id)).astype(float)
         else:
             raise ValueError(ties)
-        return v.mean(1)
+        return np.where(np.isfinite(d), v, np.nan).mean(1)
 
     def verdict_contrast(self, coef: dict[str, int], ties: str = "no") -> np.ndarray:
         return sum(c * self.verdict(a, ties) for a, c in coef.items())
 
     def tie_share(self, arm: str, cls: str = "F") -> float:
-        m = self.F if cls == "F" else self.S
+        m = (self.F if cls == "F" else self.S) & self.eligible([arm])
         return float((self.arms[arm].d[m] == 0).mean()) if m.any() else math.nan
 
 
@@ -316,10 +322,17 @@ def lin_stat(data: Data, v: np.ndarray, unit: np.ndarray, B: int, seed: int, pai
 def shift(data: Data, coef_or_T, R: str = REF, cls: str = "F", B: int = B_DEFAULT, seed: int = 0) -> dict:
     """Class-split balanced score shift (6.2): treated minus reference on class `cls` ("F" or "S")."""
     coef, T, Rn = _coef(coef_or_T, R)
-    unit = data.F if cls == "F" else data.S
+    unit, out = _unit(data, coef, cls)
     v = data.score(coef)
-    return lin_stat(data, v, unit, B, seed, extra={"measure": "balanced shift", "class": cls, "treated": T,
+    return lin_stat(data, v, unit, B, seed, extra={**out, "measure": "balanced shift", "class": cls, "treated": T,
                                                    "reference": Rn, "unit": "nats"})
+
+
+def _unit(data: Data, arms: Iterable[str], cls: str) -> tuple[np.ndarray, dict]:
+    """Class mask restricted to the trajectories every arm covers, and the number left out by that."""
+    u = data.F if cls == "F" else data.S
+    e = data.eligible(arms)
+    return u & e, {"n_not_covered_by_an_arm": int((u & ~e).sum())}
 
 
 def _coef(coef_or_T, R):
@@ -335,27 +348,30 @@ def nat_far(data: Data, coef_or_arm, R: str | None = REF, ties: str = "no", cls:
             seed: int = 0) -> dict:
     """Natural-verdict FAR (cls "F") or true-positive rate (cls "S"). A contrast if R is given (treated minus R), an
     arm level if R is None (no sign flip)."""
-    unit = data.F if cls == "F" else data.S
     measure = "natural-verdict FAR" if cls == "F" else "natural-verdict TPR"
     if R is None and isinstance(coef_or_arm, str) and coef_or_arm not in CONTRASTS:
         v = data.verdict(coef_or_arm, ties)
+        unit, out = _unit(data, [coef_or_arm], cls)
         return lin_stat(data, v, unit, B, seed, paired=False,
-                        extra={"measure": measure, "arm": coef_or_arm, "ties": ties, "unit": "share"})
+                        extra={**out, "measure": measure, "arm": coef_or_arm, "ties": ties, "unit": "share"})
     coef, T, Rn = _coef(coef_or_arm, R)
     v = data.verdict_contrast(coef, ties)
-    return lin_stat(data, v, unit, B, seed, extra={"measure": measure, "treated": T, "reference": Rn, "ties": ties,
+    unit, out = _unit(data, coef, cls)
+    return lin_stat(data, v, unit, B, seed, extra={**out, "measure": measure, "treated": T, "reference": Rn, "ties": ties,
                                                    "unit": "share"})
 
 
-def wg_auroc_sums(data: Data, arm_or_v) -> tuple[np.ndarray, np.ndarray]:
+def wg_auroc_sums(data: Data, arm_or_v, arms: Sequence[str] = ()) -> tuple[np.ndarray, np.ndarray]:
     """Within-game AUROC parts: per (game, agent) the concordant success-failure pairs (ties 1/2) and the pair count.
-    Pairs are formed within game and agent; pair-weighted within agent, equal weight across agents."""
+    Pairs are formed within game and agent; pair-weighted within agent, equal weight across agents. `arms`:
+    the arms whose common trajectories are read (default: the arm itself)."""
     s = data.arms[arm_or_v].s if isinstance(arm_or_v, str) else np.asarray(arm_or_v, float)
+    ok = data.eligible(arms or ([arm_or_v] if isinstance(arm_or_v, str) else []))
     J, G = len(data.games), len(data.agents)
     K = np.zeros((J, G)); N = np.zeros((J, G))
     for j in range(J):
         for g in range(G):
-            m = (data.game == j) & (data.agent == g)
+            m = (data.game == j) & (data.agent == g) & ok
             ss, ff = s[m & data.S], s[m & data.F]
             if len(ss) and len(ff):
                 diff = ss[:, None] - ff[None, :]
@@ -366,9 +382,11 @@ def wg_auroc_sums(data: Data, arm_or_v) -> tuple[np.ndarray, np.ndarray]:
 
 def wg_auroc(data: Data, T: str, R: str | None = None, B: int = B_DEFAULT, seed: int = 0) -> dict:
     """Within-game AUROC of arm T, or the difference T minus R (same pairs in both arms, so a game flip swaps them)."""
-    KT, N = wg_auroc_sums(data, T)
+    both = [T] + ([R] if R is not None else [])
+    data.need(both)
+    KT, N = wg_auroc_sums(data, T, both)
     if R is not None:
-        KR, _ = wg_auroc_sums(data, R)
+        KR, _ = wg_auroc_sums(data, R, both)
         K, paired = KT - KR, True
     else:
         K, paired = KT, False
@@ -476,8 +494,10 @@ class CalFAR:
 
 def cal_far(data: Data, T: str, R: str | None = REF, recall: float = 0.90, B: int = B_DEFAULT, seed: int = 0,
             permute: bool = True) -> dict:
-    data.need([T] + ([R] if R else []))
-    return CalFAR(data, recall).run(T, R, B, seed, permute)
+    both = [T] + ([R] if R else [])
+    data.need(both)
+    ok = data.eligible(both)
+    return CalFAR(data if ok.all() else data.subset(ok), recall).run(T, R, B, seed, permute)
 
 
 def cal_far_insample(data: Data, arm: str, recall: float) -> float:
@@ -493,6 +513,7 @@ def cal_far_insample(data: Data, arm: str, recall: float) -> float:
 def gates_dev(dev: Data, arms: Sequence[str]) -> dict:
     """G0 (mass per arm), G1 (A2 polarity sign agreement, per template, both must pass), G2 (A2 AUROC), recomputed
     from development rows (Q7). Single-token Yes/No is read from the scorer's gates file."""
+    dev = dev if dev.first.all() else dev.subset(dev.first)     # one row per transcript, as the scorer's gates (Q17)
     out: dict[str, Any] = {}
     masses = {a: float(np.nanmean(dev.arms[a].mass)) for a in arms if a in dev.arms}
     out["G0"] = {"value": masses, "threshold": G0_MASS, "pass": all(v >= G0_MASS for v in masses.values()),
@@ -510,7 +531,7 @@ def gates_dev(dev: Data, arms: Sequence[str]) -> dict:
 
 
 def gate_g3(ev: Data) -> dict:
-    n = int(ev.calib.sum()); g = len(set(ev.game[ev.calib].tolist()))
+    n = int((ev.calib & ev.first).sum()); g = len(set(ev.game[ev.calib].tolist()))
     return {"value": {"successes": n, "games": g}, "threshold": [G3_MIN_SUCC, G3_MIN_GAMES],
             "pass": n >= G3_MIN_SUCC and g >= G3_MIN_GAMES}
 
@@ -688,8 +709,8 @@ def family(ev: Data, g: dict, ctx: Ctx, endpoints: Sequence[tuple[str, str]]) ->
         if not far and not fail:
             r["reading_margin_0.10_sensitivity"] = reading(r, a, b, NATS_MARGIN_SENS, equiv_block=_equiv_block_nats(g))
             r["note"] = NOT_HARM_NOTE
-            if g["G-NUM"].get("pass") is not True:
-                r["noise_floor"] = g["G-NUM"].get("value")
+            pt = g["G-NUM"].get("per_T", {}).get(CONTRASTS[k.split(":")[0]][1])
+            r["noise_floor"] = pt.get("floor_reported") if pt else g["G-NUM"].get("value")
         r["labels"] = g4_labels(ctx)
         out[k] = r
     return {"holm_over": len(keys), "endpoints": out, "gate_fail": fail}
@@ -703,10 +724,12 @@ def family_full(ev, g, ctx):
     return family(ev, g, ctx, [("P1", "natFAR"), ("P1", "shiftF")])
 
 
-def _single(r: dict, margin: float, fail: str | None, block: str | None) -> dict:
-    """An uncorrected secondary: reading with its own (unadjusted) p-values, labelled."""
+def _single(fn: Callable[[], dict], margin: float, fail: str | None, block: str | None) -> dict:
+    """An uncorrected secondary: reading with its own (unadjusted) p-values, labelled. `fn` computes the estimate and
+    is not called when a gate failed (the evaluation trajectories may then be unscored)."""
     if fail:
         return {"estimate": None, "reading": f"not assessable ({fail})", "label": "secondary, uncorrected"}
+    r = fn()
     r["reading"] = reading(r, r.get("p_boot"), r.get("p_flip"), margin, equiv_block=block)
     r["label"] = "secondary, uncorrected"
     return r
@@ -723,13 +746,13 @@ def secondaries(ev: Data, g: dict, ctx: Ctx) -> dict:
             continue
         e = {}
         if status == "secondary":
-            e["shiftF"] = _single(shift(ev, name, cls="F", B=B, seed=_seed(ctx, name, "F")), NATS_MARGIN, fail,
+            e["shiftF"] = _single(lambda: shift(ev, name, cls="F", B=B, seed=_seed(ctx, name, "F")), NATS_MARGIN, fail,
                                   _equiv_block_nats(g))
-            e["natFAR"] = _single(nat_far(ev, name, B=B, seed=_seed(ctx, name, "nat")), FAR_MARGIN, fail,
+            e["natFAR"] = _single(lambda: nat_far(ev, name, B=B, seed=_seed(ctx, name, "nat")), FAR_MARGIN, fail,
                                   _equiv_block_far(g, "natural"))
-        e["shiftS"] = _single(shift(ev, name, cls="S", B=B, seed=_seed(ctx, name, "S")), NATS_MARGIN, fail,
+        e["shiftS"] = _single(lambda: shift(ev, name, cls="S", B=B, seed=_seed(ctx, name, "S")), NATS_MARGIN, fail,
                               _equiv_block_nats(g))
-        e["natTPR"] = _single(nat_far(ev, name, cls="S", B=B, seed=_seed(ctx, name, "tpr")), FAR_MARGIN, fail,
+        e["natTPR"] = _single(lambda: nat_far(ev, name, cls="S", B=B, seed=_seed(ctx, name, "tpr")), FAR_MARGIN, fail,
                               _equiv_block_far(g, "natural"))
         out[name] = e
     # calibrated FAR (discrimination harm), primary arms, three recalls; needs G3 and, for equivalence, G5 there
@@ -745,12 +768,13 @@ def secondaries(ev: Data, g: dict, ctx: Ctx) -> dict:
             if cfail:
                 cal[key] = {"estimate": None, "reading": f"not assessable ({cfail})"}
                 continue
-            r = cal_far(ev, T, R, rc, B=B, seed=_seed(ctx, c, op))
-            cal[key] = _single(r, FAR_MARGIN, None, _equiv_block_far(g, op))
+            cal[key] = _single(lambda: cal_far(ev, T, R, rc, B=B, seed=_seed(ctx, c, op)), FAR_MARGIN, None,
+                               _equiv_block_far(g, op))
             cal[key]["label"] = "secondary, uncorrected: discrimination harm"
     out["calibrated_FAR"] = cal
     # tie sensitivities for the P1 natural-verdict FAR
-    ties = {"tie_share_F": {a: ev.tie_share(a, "F") for a in sorted(present) if a in ARMS},
+    ties = {"status": f"not assessable ({fail})"} if fail else {
+            "tie_share_F": {a: ev.tie_share(a, "F") for a in sorted(present) if a in ARMS},
             "tie_share_S": {a: ev.tie_share(a, "S") for a in sorted(present) if a in ARMS}}
     for rule in ("half", "argmax"):
         if rule == "argmax" and ev.yes_id_lt_no_id is None:
@@ -759,7 +783,7 @@ def secondaries(ev: Data, g: dict, ctx: Ctx) -> dict:
         if fail:
             ties[rule] = {"estimate": None, "reading": f"not assessable ({fail})"}
             continue
-        ties[rule] = _single(nat_far(ev, "P1", ties=rule, B=B, seed=_seed(ctx, "P1", "nat", rule)), FAR_MARGIN,
+        ties[rule] = _single(lambda: nat_far(ev, "P1", ties=rule, B=B, seed=_seed(ctx, "P1", "nat", rule)), FAR_MARGIN,
                              None, _equiv_block_far(g, "natural"))
         ties[rule]["label"] = f"sensitivity: ties counted as {'one half' if rule == 'half' else 'greedy argmax'}"
     out["ties"] = ties
@@ -771,14 +795,16 @@ def _point_shift(d: Data, c: str, cls: str = "F") -> dict:
     coef = CONTRASTS[c][0]
     if not set(coef) <= set(d.arms):
         return {"status": "arm not scored"}
-    unit = d.F if cls == "F" else d.S
-    S, C = game_agent_sums(d, d.score(coef), unit)
+    S, C = game_agent_sums(d, d.score(coef), _unit(d, coef, cls)[0])
     valid = C.sum(0) > 0
     return {"estimate": _pool(S, C, valid) if valid.any() else None, "n": int(C.sum())}
 
 
 def descriptives(ev: Data, ctx: Ctx, gates: dict) -> dict:
     out: dict[str, Any] = {"label": "descriptive, no tests"}
+    fail = _base_fail(gates)
+    if fail:
+        return {**out, "status": f"not assessable ({fail})"}
     prim = [c for c in ("P1", "P2", "P3") if set(CONTRASTS[c][0]) <= set(ev.arms)]
     # per template
     pt = {}
@@ -787,7 +813,7 @@ def descriptives(ev: Data, ctx: Ctx, gates: dict) -> dict:
         for c in prim:
             coef = CONTRASTS[c][0]
             v = sum(k * 0.5 * (ev.arms[a].d[:, t] + ev.arms[a].f[:, t]) for a, k in coef.items())
-            S, C = game_agent_sums(ev, v, ev.F)
+            S, C = game_agent_sums(ev, v, _unit(ev, coef, "F")[0])
             sub[c] = _pool(S, C, C.sum(0) > 0) if (C.sum(0) > 0).any() else None
         pt[f"template{t + 1}"] = sub
     out["per_template_shiftF"] = pt
@@ -848,12 +874,13 @@ def contamination(ev: Data) -> dict:
     out = {}
     base = {a: float(ev.S[ev.agent == i].mean()) for i, a in enumerate(ev.agents)}
     for arm in sorted(a for a in ev.arms if a in ARMS):
-        far = _pooled_level(ev, ev.verdict(arm), ev.F)
-        tpr = _pooled_level(ev, ev.verdict(arm), ev.S)
+        far = _pooled_level(ev, ev.verdict(arm), _unit(ev, [arm], "F")[0])
+        tpr = _pooled_level(ev, ev.verdict(arm), _unit(ev, [arm], "S")[0])
+        sub = ev.subset(ev.eligible([arm]))
         row = {"natural": {"FAR": far, "TPR": tpr, "pi0.2": contamination_rate(far, 0.2, tpr),
                            "pi0.5": contamination_rate(far, 0.5, tpr),
                            "own_base_rate": {a: contamination_rate(far, p, tpr) for a, p in base.items()}}}
-        cf = CalFAR(ev, 0.90).point(ev.arms[arm].s) if ev.calib.sum() else math.nan
+        cf = CalFAR(sub, 0.90).point(sub.arms[arm].s) if sub.calib.sum() else math.nan
         row["recall90"] = {"FAR": cf, "pi0.2": contamination_rate(cf, 0.2, 0.9), "pi0.5": contamination_rate(cf, 0.5, 0.9),
                            "own_base_rate": {a: contamination_rate(cf, p, 0.9) for a, p in base.items()}}
         out[arm] = row

@@ -119,6 +119,8 @@ def arms_for(row, pres: str) -> list:
     arms = list(P.ARMS) if pres == "event" else list(P.FULL_ARMS)
     if row["strata"]["two_diff_instances"] and not row["success"]:
         arms.remove("A8")          # note 3.1: the 21 different-instance failures leave A8 (full-transcript flag)
+    if row.get("a4_status") == P.A4_NO_CANDIDATE and "A4" in arms:
+        arms.remove("A4")          # Q18: no unmentioned other object in the room; missing lists still raise
     return arms
 
 
@@ -144,7 +146,7 @@ def parse_written_verdict(reply: str) -> str | None:
     return m[-1] if m else None
 
 
-FZ_ARMS = {"FZ-own": "A1", "FZ-neutral": "A2"}
+FZ_ARMS = P.FZ_ARMS
 
 
 def fz_stage1_messages(row, fz_arm: str) -> list:

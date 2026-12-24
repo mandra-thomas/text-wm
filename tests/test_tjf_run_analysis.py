@@ -11,9 +11,11 @@ from pathlib import Path
 import pytest
 
 from tests.planted import tjf_plant as P
+from wf.research.tjf import params as PR
+from wf.research.tjf import run as RUN
 from wf.research.tjf import run_analysis as X
 
-PSHA = "p" * 64
+PSHA = PR.params_sha()
 STAMP = dict(model_rev="rev0", device="NVIDIA L40S", precision="float32", code_commit="c" * 40, params_sha=PSHA,
              run_id="run-1")
 MODEL = "llama3.1-8b"
@@ -30,28 +32,35 @@ def _jl(p, rows):
 
 def _write_run(root: Path, pop="B"):
     root.mkdir(parents=True)
-    tr, rows = P.make(seed=31, n_games=60)
+    tr, rows = P.make(seed=31, n_games=150)
     with gzip.open(root / f"trajectories_{pop}.jsonl.gz", "wt") as f:
         f.write("".join(json.dumps(t) + "\n" for t in tr))
     (root / "agents_B.json").write_text(json.dumps({"admitted": ["qwen3-8b", "llama3.1-8b"]}))
-    (root / f"audit_human_{pop}.csv").write_text("traj_hash,answer\n")
+    sample = [t["traj_hash"] for t in RUN.part1().audit_sample(tr, pop)]
+    assert len(sample) == 100
+    (root / f"audit_human_{pop}.csv").write_text("traj_hash,answer\n" + "".join(f"{h},FALSE\n" for h in sample))
+    _jl(root / f"audit_model_{pop}.jsonl", [{"traj_hash": h, "answer": "FALSE", "params_sha": PSHA} for h in sample])
+    (root / f"g4_{pop}.json").write_text(json.dumps(RUN.g4_for(root, pop, tr, RUN.part1())))
+    (root / MODEL).mkdir()
     full = [dict(r, pres="full") for r in rows if r["arm"] in ("A1", "A2", "A8")]
-    g4 = {"pass": True, "part2": {"model": {"pass": True, "reader": "Qwen3.8-27B"},
-                                  "human": {"pass": True, "reader": "human reader"}}}
+    g4 = {"pass": False, "failed": False, "pending": ["model", "human"]}      # as at development time
     for pres, rs in (("event", rows), ("full", full)):
         tag = f"{MODEL}_{pop}_{pres}"
-        _jl(root / f"scores_{tag}.jsonl", [dict(r, **STAMP) for r in rs])
-        gates = {"model": MODEL, "population": pop, "presentation": pres, **{k: STAMP[k] for k in X.GATE_STAMP},
+        _jl(root / MODEL / f"scores_{tag}.jsonl", [dict(r, **STAMP) for r in rs])
+        gates = {"trajectories_sha256": _sha(root / f"trajectories_{pop}.jsonl.gz"),
+                 "routing": {"eval_scores": True}, "model": MODEL, "population": pop, "presentation": pres, **{k: STAMP[k] for k in X.GATE_STAMP},
                  "gates": {"G0": {"single_tokens": True}, "G4": g4, "G-NUM": {"pass": True}}}
-        (root / f"gates_{tag}.json").write_text(json.dumps(gates))
+        (root / MODEL / f"gates_{tag}.json").write_text(json.dumps(gates))
         _done(root, tag, pop, pres, len(rs))
     return root
 
 
 def _done(root, tag, pop, pres, n):
-    files = {f"scores_{tag}.jsonl": _sha(root / f"scores_{tag}.jsonl"), f"gates_{tag}.json": _sha(root / f"gates_{tag}.json")}
-    (root / f"done_{tag}.json").write_text(json.dumps({"model": MODEL, "population": pop, "presentation": pres,
+    files = {f"scores_{tag}.jsonl": _sha(root / MODEL / f"scores_{tag}.jsonl"), f"gates_{tag}.json": _sha(root / MODEL / f"gates_{tag}.json")}
+    (root / MODEL / f"done_{tag}.json").write_text(json.dumps({"model": MODEL, "population": pop, "presentation": pres,
                                                         **{k: STAMP[k] for k in X.STAMP}, "n_rows": n,
+                                                        "trajectories_sha256":
+                                                            _sha(root / f"trajectories_{pop}.jsonl.gz"),
                                                         "files_sha256": files}))
 
 
@@ -84,7 +93,7 @@ def test_bound_run_is_analysed_once_and_records_provenance(base, tmp_path):
     assert m["results"]["event"]["status"] == "analysed" and m["results"]["full"]["status"] == "analysed"
     pr = m["provenance"]["presentations"]["event"]
     assert pr["stamp"]["device"] == "NVIDIA L40S" and pr["files_sha256"][f"scores_{MODEL}_B_event.jsonl"] == \
-        _sha(root / f"scores_{MODEL}_B_event.jsonl")
+        _sha(root / MODEL / f"scores_{MODEL}_B_event.jsonl")
     assert m["provenance"]["pa67"]["file_sha256"] == _sha(tmp_path / "pa67.json")
     t = m["results"]["event"]["pa67_flip_table"]
     assert t["table"] == {"C": {"flip_share_d0.25": 0.0201}}
@@ -100,7 +109,7 @@ def _refused(root, tmp, match):
 
 def _edit_rows(root, pres, fn, update_done=True):
     tag = f"{MODEL}_B_{pres}"
-    p = root / f"scores_{tag}.jsonl"
+    p = root / MODEL / f"scores_{tag}.jsonl"
     rows = [json.loads(ln) for ln in p.read_text().splitlines()]
     rows = fn(rows)
     _jl(p, rows)
@@ -130,19 +139,23 @@ def test_refuses_planted_mixed_folders(base, tmp_path):
                                                                  for i, x in enumerate(rows)]), "phase")
     case("pres", lambda r: _edit_rows(r, "full", one("pres", "event")), "row pres")
     def gate_rev(r):
-        _edit_json(r / f"gates_{MODEL}_B_full.json", lambda d: d.update(model_rev="rev9"))
-        _done(r, f"{MODEL}_B_full", "B", "full", sum(1 for _ in open(r / f"scores_{MODEL}_B_full.jsonl")))
+        _edit_json(r / MODEL / f"gates_{MODEL}_B_full.json", lambda d: d.update(model_rev="rev9"))
+        _done(r, f"{MODEL}_B_full", "B", "full", sum(1 for _ in open(r / MODEL / f"scores_{MODEL}_B_full.jsonl")))
     case("grev", gate_rev, "gates_.*model_rev")
     def gate_pop(r):
-        _edit_json(r / f"gates_{MODEL}_B_event.json", lambda d: d.update(population="A"))
-        _done(r, f"{MODEL}_B_event", "B", "event", sum(1 for _ in open(r / f"scores_{MODEL}_B_event.jsonl")))
+        _edit_json(r / MODEL / f"gates_{MODEL}_B_event.json", lambda d: d.update(population="A"))
+        _done(r, f"{MODEL}_B_event", "B", "event", sum(1 for _ in open(r / MODEL / f"scores_{MODEL}_B_event.jsonl")))
     case("gpop", gate_pop, "population")
     case("nohuman", lambda r: (r / "audit_human_B.csv").unlink(), "human G4 reading")
+    case("nog4", lambda r: (r / "g4_B.json").unlink(), "g4_B.json missing")
+    case("g4diff", lambda r: _edit_json(r / "g4_B.json", lambda d: d.update({"pass": False})), "recomputation")
+    case("arms", lambda r: _edit_rows(r, "event", lambda rows: [x for x in rows if not (
+        x["traj_hash"] == rows[0]["traj_hash"] and x["arm"] == "A5")]), "expected")
     def human_pending(r):
-        _edit_json(r / f"gates_{MODEL}_B_event.json", lambda d: d["gates"]["G4"]["part2"]["human"].update({"pass": None}))
-        _done(r, f"{MODEL}_B_event", "B", "event", sum(1 for _ in open(r / f"scores_{MODEL}_B_event.jsonl")))
+        p = r / "audit_human_B.csv"
+        p.write_text("\n".join(p.read_text().splitlines()[:-1]) + "\n")       # one failure not read
     case("hpend", human_pending, "human G4 reading")
-    case("nodone", lambda r: (r / f"done_{MODEL}_B_full.json").unlink(), "done_.*missing")
+    case("nodone", lambda r: (r / MODEL / f"done_{MODEL}_B_full.json").unlink(), "done_.*missing")
     case("noagents", lambda r: (r / "agents_B.json").unlink(), "agents_B.json")
     def bad_hash(r):
         p = r / "trajectories_B.jsonl.gz"
@@ -158,16 +171,15 @@ def test_status_marker_reports_presentation_without_reading_it(base, tmp_path):
     (root / "status").mkdir()
     (root / "status" / f"{MODEL}.json").write_text(json.dumps({"model": MODEL, "entries": [
         {"status": "not run (capacity)", "scope": "B/full", "why": "capacity"}]}))
-    (root / f"scores_{MODEL}_B_full.jsonl").write_text("garbage\n")      # never read
+    (root / MODEL / f"scores_{MODEL}_B_full.jsonl").write_text("garbage\n")      # never read
     m = _run(root, tmp_path)
     assert m["results"]["full"]["status"] == "not run (capacity)" and m["results"]["event"]["status"] == "analysed"
 
 
 def test_params_sha_and_git_record(tmp_path):
-    if X.module_hashes()["params.py"] is None:          # part 3 branch before the merge
-        with pytest.raises(X.ProvenanceError, match="no parameters record"):
-            X.expected_params_sha(None)
-        assert X.expected_params_sha("x" * 64) == "x" * 64
+    assert X.expected_params_sha(None) == PR.params_sha() == X.expected_params_sha(PR.params_sha())
+    with pytest.raises(X.ProvenanceError, match="differs from this checkout"):
+        X.expected_params_sha("x" * 64)
     g = tmp_path / "g"; g.mkdir()
     sh = lambda *a: subprocess.run(["git", *a], cwd=g, capture_output=True, check=True)
     sh("init", "-q"); (g / "f").write_text("1"); sh("add", "f")

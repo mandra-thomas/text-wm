@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from wf.research.tjf import splits  # noqa: E402
 from wf.research.tjf.audit_prompt import AUDIT_PROMPT_SHA  # noqa: E402
 from wf.research.tjf.cut import shown_steps  # noqa: E402
+from wf.research.tjf.params import HUMAN_READER  # noqa: E402
 from wf.research.tjf.render import state_sentence, steps_text  # noqa: E402
 
 ORDER_PREFIX = "TJF-G4-human-order|"
@@ -127,7 +128,7 @@ def score(answer_paths, keys_path, out, partial=False):
                             r.get("note", ""), r.get("answered_at", ""), r.get("changed_at", "")])
     n = len(merged)
     c = Counter(r["answer"] for r in merged.values())
-    summ = dict(pop=pop, reader="human (owner)", items_sha256=meta["items_sha256"], preview=meta["preview"],
+    summ = dict(pop=pop, reader=HUMAN_READER, items_sha256=meta["items_sha256"], preview=meta["preview"],
                 n_items=len(keys), n_answered=n, missing=missing, counts={a: c.get(a, 0) for a in ANSWERS},
                 confirmed_false=c.get("FALSE", 0), confirmed_share=c.get("FALSE", 0) / n if n else None,
                 wilson_lower_95=wilson_lower(c.get("FALSE", 0), n) if n else None,

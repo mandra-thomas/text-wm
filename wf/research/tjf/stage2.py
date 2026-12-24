@@ -25,24 +25,19 @@ import numpy as np
 
 from wf.research.tjf.analysis import ALPHA, MalformedInput, holm, mde, p_percentile, reading, seed_for
 
-try:                                    # part 1's split rules (same prefixes); cross-checked in the tests
-    from wf.research.tjf import splits as _SPLITS   # noqa: F401
-except ImportError:                     # pragma: no cover - part 3 branch before the merge
-    _SPLITS = None
+from wf.research.tjf import params as PR
+from wf.research.tjf.splits import t1_slice  # noqa: F401  (one definition of the T1 rule)
 
-S2R_PREFIX = "TJF-S2R|"
-S2_PREFIX = "TJF-S2|"
-T1_PREFIX, T1_MOD = "TJF-T1|", 10
 ARMS = ("O", "R15", "R30", "J15", "J30", "Jref15", "Jref30")
 RANK_ARM = {"J": "A1", "Jref": "A2"}
 RANKING_JUDGE, RANKING_PRES = "qwen3-8b", "full"
 RANKING_GATES = ("G0", "G1", "G2", "G4", "G-NUM")
 AGENT = "qwen3-8b"
-N_SEEDS = 8
+N_SEEDS = PR.STAGE2_SEEDS
 EVAL_COUNTS = {"valid_seen": 140, "valid_unseen": 134}
-MARGIN = 0.05                    # SESOI and equivalence margin: 5 points of success rate
-T1_MIN = 0.05                    # T1: O exceeds the base agent by at least 5 points on the T1 slice
-B_DEFAULT = 10_000
+MARGIN = PR.STAGE2_MARGIN                    # SESOI and equivalence margin: 5 points of success rate
+T1_MIN = PR.STAGE2_T1_MIN                    # T1: O exceeds the base agent by at least 5 points on the T1 slice
+B_DEFAULT = PR.B_BOOT
 PRIMARIES = (("attribution", "J30", "Jref30"), ("dose", "R30", "O"))
 MATCHING_RULES = ("none",)       # Q16: only "no matching" is implemented
 MATCHING_DEFAULT = "none"
@@ -52,16 +47,12 @@ def _h(s: str) -> str:
     return hashlib.sha256(s.encode()).hexdigest()
 
 
-def t1_slice(game_id: str) -> bool:
-    return int(_h(T1_PREFIX + game_id)[:8], 16) % T1_MOD == 0
-
-
 def s2r_key(traj_hash: str) -> str:
-    return _h(S2R_PREFIX + traj_hash)
+    return _h(PR.S2R_PREFIX + traj_hash)
 
 
 def tie_key(traj_hash: str) -> str:
-    return _h(S2_PREFIX + traj_hash)
+    return _h(PR.S2_PREFIX + traj_hash)
 
 
 def contamination_n(c: float, n_s: int) -> int:

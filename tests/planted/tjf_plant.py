@@ -47,7 +47,9 @@ def make(n_games: int = 150, agents=(("qwen3-8b", 0.30), ("llama3.1-8b", 0.15)),
                 c = rng.normal(0, math.sqrt(rho))
                 t = {"traj_hash": h, "game_id": gid, "agent": ag, "success": succ, "settled_failure": not succ,
                      "text_settled_success": True, "dev": is_dev_game(gid), "steps": steps,
-                     "strata": {"goal_engaged": bool(rng.random() < 0.4)} if not succ else {},
+                     "strata": {"two_diff_instances": False, **({"goal_engaged": bool(rng.random() < 0.4)}
+                                                                if not succ else {})},
+                     "recon": {"sat": succ}, "a4_status": "ok", "other_object": "spatula",
                      "cut_len": int(rng.integers(5, 30)) if not succ else None,
                      "sources": ["rq3|oracle"] if k % 2 == 0 else ["agentharm|base"], "verifier_free": k % 2 == 1}
                 trajs.append(t)

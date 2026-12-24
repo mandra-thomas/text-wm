@@ -30,8 +30,7 @@ GATE_ARMS: dict[str, tuple[str, ...] | None] = {
 SYMMETRIC_FIELDS = {"G0": ("arm", "traj_hash", "pass_id", "mass_yn", "phase"),
                     "G-W": ("arm", "traj_hash", "key", "parsed", "phase")}
 # the written-verdict rule of the parameters record (part 1, params.WRITTEN_REGEX): the last matching line
-WRITTEN_RE = re.compile(r"^\s*Verdict:\s*(SUCCESS|FAILURE)\s*$", re.MULTILINE)
-MODEL_READER_LABEL = "model reader is a study judge (Qwen3.8-27B)"
+WRITTEN_RE = re.compile(PR.WRITTEN_REGEX, re.MULTILINE)
 
 
 class BlindError(RuntimeError):
@@ -166,7 +165,7 @@ def g2(rows: Iterable[dict], labels: dict[str, str]) -> dict:
 
 
 def g4(parser_agree: Sequence[bool], model_answers: dict[str, str] | None, human_answers: dict[str, str] | None,
-       sample: Sequence[str], human_name: str | None = None) -> dict:
+       sample: Sequence[str], human_name: str = PR.HUMAN_READER) -> dict:
     """Part 1: parser vs environment on development successes >= 97%. Part 2: each reader confirms (answer FALSE) at
     least 95 of the 100 audit failures, point estimate as recorded; Wilson 95% bounds reported. A reader not yet read
     leaves part 2 pending (pass None), and the gate is then not passed (no family is read on one reader, D2)."""
@@ -185,7 +184,7 @@ def g4(parser_agree: Sequence[bool], model_answers: dict[str, str] | None, human
                              wilson95=[lo, hi], n_missing=len(missing))
     readers["model"]["reader"] = PR.JUDGES[PR.READER].name
     readers["human"]["reader"] = human_name
-    labels = [MODEL_READER_LABEL] if model_answers is not None else []
+    labels = [PR.MODEL_READER_LABEL] if model_answers is not None else []
     p2 = [readers["model"]["pass"], readers["human"]["pass"]]
     ok = part1["pass"] and all(x is True for x in p2)
     return {"pass": bool(ok), "part1": part1, "part2": readers, "labels": labels,

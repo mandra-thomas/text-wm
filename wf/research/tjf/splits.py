@@ -16,8 +16,13 @@ def t1_slice(game_id: str) -> bool:
     return int(_h(P.T1_PREFIX + game_id)[:8], 16) % P.T1_MOD == 0
 
 
+def distinct(rows) -> list:
+    """One row per trajectory hash, first in file order (Q17: two agents can produce the same transcript on a game)."""
+    return list({r["traj_hash"]: r for r in reversed(list(rows))}.values())[::-1]
+
+
 def _smallest(rows, prefix, pop, n):
-    return sorted(rows, key=lambda r: _h(f"{prefix}{pop}|{r['traj_hash']}"))[:n]
+    return sorted(distinct(rows), key=lambda r: _h(f"{prefix}{pop}|{r['traj_hash']}"))[:n]
 
 
 def audit_sample(rows, pop: str, n: int = P.AUDIT_N):
@@ -31,7 +36,7 @@ def gnum_sample(rows, pop: str, n: int = P.GNUM_N):
     return _smallest([r for r in rows if r["dev"] and (r["settled_failure"] or r["success"])], P.GNUM_PREFIX, pop, n)
 
 
-def pilot_games(solvable_ids, excluded, n: int = P.PILOT_N):
+def pilot_games(solvable_ids, excluded, n: int = P.PILOT_N_GAMES):
     """App. A.1: solvable train games ordered by sha256("TJF-pilot|" + game_id); the first n not excluded."""
     ex = set(excluded)
     out = [g for g in sorted(solvable_ids, key=lambda g: _h(P.PILOT_PREFIX + g)) if g not in ex][:n]

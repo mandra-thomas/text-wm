@@ -1,9 +1,11 @@
-# TJF parameters record (draft, not tagged)
+# TJF parameters record (not frozen: awaiting independent review)
 
-Status: draft written with part 1 of the implementation, 23 Dec 2026. It becomes binding only when it has been reviewed
-and tagged `research-TJF-params-<date>`, before any score exists. Code side: `wf/research/tjf/params.py` (texts, prefixes,
-seeds), `render.py`, `cut.py`, `splits.py`, `sources.py`, `audit_prompt.py`. Parts 2 and 3 add their own entries (precision
-flags, cards, bootstrap seeds, permutation counts) to this file before the tag.
+Status: **not frozen: awaiting independent review.** Written 23 Dec 2026, completed 24 Dec 2026 when the three code parts
+(trajectory builder; scorer, gates and jobs; analysis) were merged. No model score exists. The record becomes binding only
+when it has been reviewed and tagged `research-TJF-params-<date>`, before any score. Code side: `wf/research/tjf/params.py`
+holds the single definition of every constant, and `python -m wf.research.tjf.params sha` prints the hash that every score
+row carries; it covers the texts, prefixes, thresholds, margins, cards, revisions and the hashes of the audit prompt and
+of the frozen parser.
 
 Frozen design: `TJF_trajectory_judge_filtering.md` (cited "note"), tag `research-TJF-design-frozen-2026-12-23`.
 
@@ -15,7 +17,7 @@ of each frame, the failure-polarity sentences, the prompt layout, the written-ve
 family M's statement format) and every hash or random draw that was defined only in the pre-freeze CPU check scripts
 (`alfworld_exposure.py`, `alfworld_unique.py`, `event_cut_v2.py`, `v3_cpu_checks.py`) is fixed here, reviewed, and tagged
 before any judge score exists. This follows the re-tag rule: a post-freeze fix is allowed with a logged deviation while no
-data exist. A `notes/deviations.md` entry pointing to this file is to be added when the part branches are merged.
+data exist. The deviation is logged in `notes/deviations.md` (24 Dec 2026).
 
 Where the note fixes a text, the record quotes it verbatim and says so. Where it does not, the record takes the simplest
 neutral wording that keeps the note's meaning, says "chosen", and gives the reason.
@@ -221,12 +223,15 @@ All sixteen are listed; the part that owns each is named. Routes are the conserv
 | Q15 | No I7 record exists | Built on the cluster (pending, section 11); committed before the pilot list is drawn | 1 |
 | Q16 | Stage 2 matching; agent failing Stage B dev confirmation | Drop the agent entirely, re-apply the two-developer count, report; matching rule written before T1 is read | 2, 3 |
 
-New points found while implementing (routes proposed, to be confirmed at review):
+New points found while implementing. The note does not settle them; the code follows the route given, and the review
+should confirm each:
 
 - Q17. Two Stage B agents can produce the identical transcript on one game; the trajectory hash (game and steps) then
-  coincides. Proposed route: keep one row per agent and hash, score the prompt once and attach the scores to both rows;
-  analysis joins on agent and hash.
-- Q18. A trajectory may have no admissible other object. Proposed route: it leaves A4 and P3 only; the count is reported.
+  coincides. Route: keep one row per agent and hash, score the prompt once and attach the scores to both rows;
+  analysis joins on agent and hash. Development gates, G3's count of successes and every hash-ordered sample count such a
+  transcript once.
+- Q18. A trajectory may have no admissible other object. Route: it leaves A4 only (row field `a4_status`), and P3 is
+  read in both arms on the trajectories that have A4; the count is reported. Missing object lists still stop the run.
 - Q19. Note 4.3 draws lengths from "development successes"; the check script uses text-settled successes. Route: the
   script's definition (it produced the adopted figures).
 - Q20. The A8 exclusion uses the full-transcript different-instance flag (21 failures); after the cut only 18 still show
@@ -254,3 +259,86 @@ games); 274 games, 63 development games; evaluation 384 text-settled successes i
 RQ3-corrupted-only 329 failures and 60 successes; loop failures 367; after the cut all 1,348 unsatisfied, goal-engaged
 453, refusals 136, near misses 127, 364 with at most 8 steps, median 14 steps (successes 17), 446 without an
 action-result step; AUROCs shortness 0.423, last observation an action result 0.569, goal put 0.847, goal mentions 0.860.
+
+## 13. Choices of the scorer, gates, agent pilot and jobs
+
+Each fills a gap of the note. The conservative side was taken where the choice could favour a reading.
+
+**Cards and stack.** The three excluded nodes are on every job. The note's table writes the third as
+"atl1-1-03-003-31-0"; the node with that number is atl1-1-02-003-31-0, and the scheduler refuses unknown names, so the
+real name is used. This removes no card type. Judge scores use torch 2.14.1+cu126 with transformers 5.23.0; another stack
+is refused. bf16 is used for a judge only if the float32 smoke recorded a memory failure and a logged deviation is named.
+
+**Gates.** G0: mean mass over development passes, each arm separately. G1: strict sign agreement (a zero agrees with
+nothing), each template separately, both must pass. G2: all environment successes against settled failures. G4: both
+readers must have read all 100 cases and confirm at least 95; until then no family is read. G-W: each of A1 and A2
+separately. G-NUM: the measured shifts are compared with the thresholds as written, and the 0.01-nat tolerance of check I11
+is added only to the reported floor, which is the note's literal wording; the stricter reading, adding it before the
+comparison, is open for the review (`GNUM_TOLERANCE_IN_PASS`).
+
+**Order of scoring.** The evaluation trajectories of a presentation are scored only if G0, G1 and G2 passed on
+development games and G4 has not failed. Otherwise the endpoints are "not assessable". A failed G-NUM limits only
+equivalence readings, a failed G-W only the written-verdict family. Written verdicts: Qwen3-8B, Llama-3.1-8B and
+Qwen3.5-9B, event cut, A1 and A2. Check I11 uses the 20 development trajectories with the smallest SHA-256 of "TJF-I11|"
+plus the trajectory hash, the timing check I6 three with "TJF-I6|". Refusals for device, precision or memory leave no
+status marker, because the job can be repeated on the right card; a tokenization refusal does.
+
+**Agent pilot.** The finish sentence is appended after one space to the archived agent system message. "finish" is matched
+after trimming and lowercasing, ends the episode, and counts as an admissible action. The blind rule compares exact
+fractions: condition (b) is a cost of at most 1/10 for every admitted agent, and an agent without a P run fails it;
+condition (c) counts agents, not developers, and an agent without failures does not count. Fewer than two developers under
+the chosen variant gives "not assessable (agents)". Qwen3-8B and Qwen3.5-9B are one developer. A loop is a run of at least
+10 identical consecutive actions, a final "finish" included. In the pilot the parser's goal comes from the task line.
+
+**Jobs.** After three harness errors in a row an agent job stops and the episode stays unplayed. The agent server's maximum
+length is 8,192 tokens, the serving script's default; the review should confirm it. Chains have at most eight links.
+
+## 14. Choices of the analysis
+
+**Inference.** 10,000 whole-game bootstrap resamples and 10,000 sign flips, one sign per game. The percentile p-value is
+twice the smaller tail share with a +1 correction, capped at 1. Resamples in which an agent has no unit are dropped and
+counted. Seeds are the first 8 hexadecimal digits of SHA-256 of "TJF-seed|" plus model, population, presentation and
+estimand. Holm is applied to the bootstrap and to the permutation p-values separately; a disagreement reads "not
+determined".
+
+**Calibrated false-admission rate.** With n calibration successes and recall r, the threshold is the (k+1)-th smallest
+score, where k is the whole part of (1 - r) times n; a score equal to the threshold is admitted. The five folds are hashes
+("TJF-fold|", resample, game, draw), so a game drawn twice can fall in two folds.
+
+**Within-game AUROC.** Pairs are formed within game and agent, weighted by pairs within an agent and equally across agents.
+
+**Readings.** If a gate needed only for equivalence fails, a would-be "no difference beyond the margin" becomes "not
+assessable" with that gate named ("G5 floor", "G5 ceiling" or "numerical"); a difference is still read. An unparsed written
+verdict counts as not admitted and its number is reported. The rows of the note's outcome table are operationalized in the
+docstring of `analysis.outcome_rows`; "similar" there means overlapping 95% intervals.
+
+**Stage 2.** Every arm holds the same set of successes. An arm with contamination c gets the nearest whole number of
+settled failures to c n / (1 - c), halves up, for n successes. The only implemented matching rule is none (Q16, open).
+
+## 15. Choices made when the parts were merged
+
+1. An arm a trajectory lacks by design (A8 for the different-instance failures, A4 without a candidate) removes the
+   trajectory from every contrast with that arm, in both arms of the contrast. The number removed is reported with the
+   contrast. Any other missing score stops the analysis.
+2. When a gate needed by all endpoints fails, primaries, secondaries, tie sensitivities and descriptives all read "not
+   assessable" with the gate named, and no evaluation score is needed.
+3. The gates file is written before the audit is read. The analysis therefore takes G4 from the later G4 file, recomputes
+   it from the two readers' files, and refuses to run while either reader is missing.
+4. Unsettled failures (Stage B only) are not scored, and the analysed population is successes plus settled failures. The
+   "own base rate" in the contamination formula of note 6.5 is the success share in that population. The note does not say
+   which denominator it means; the number of unsettled failures per agent is recorded beside it.
+5. An agent that fails the Stage B development confirmation is dropped with all its trajectories, before length pools and
+   samples are drawn; the two-developer count is then applied again.
+6. The development and pilot-list hashes, the trajectory hash and all thresholds are defined once; the analysis imports
+   them. The two parts agreed on every shared value. They differed only in the developer name of the OLMo judge, which is
+   no agent and enters no count.
+
+## 16. Not settled by the note, or not implemented
+
+- Q16: the token and step matching rule of Stage 2. It must be written before the first Stage 2 gate is read.
+- The G-NUM tolerance reading (section 13) and the denominator of the own base rate (section 15, item 4).
+- Whether the memory check I5 on Stage A also covers Stage B, whose transcripts may be longer. The judge smoke accepts
+  either population, but the production stages accept a smoke of any population. Until decided, run the smoke on both.
+- Family M has its prompts, parsers, G-FACT rule and analysis, but no scoring stage. It is needed only if its trigger
+  passes; until then it reads "not assessable".
+- Stage B play uses the pilot runner with an explicit game list; there is no separate job script for it.
