@@ -1,7 +1,8 @@
 study	last_change	branch	note	reviews	title
-selective_mitigation	2026-12-24	research/explanatory-followup-2026-12-24	notes/research/selective_mitigation_results_2026-12-24.md	0	Selective mitigation: independently verified replay and falsification
-heterogeneous_evidence	2026-12-24	research/explanatory-followup-2026-12-24	notes/research/heterogeneous_evidence_results_2026-12-24.md	0	Heterogeneous evidence: CPU results and technical instrument
-explanatory_followup	2026-12-24	research/explanatory-followup-2026-12-24	notes/research/explanatory_followup_results_2026-12-24.md	0	Evidence processing and decision prediction: explanatory follow-up
+selective_mitigation	2026-12-24	research/evidence-to-decisions-2026-12-24	notes/research/selective_mitigation_results_2026-12-24.md	0	Selective mitigation: independently verified replay and falsification
+heterogeneous_evidence	2026-12-24	research/evidence-to-decisions-2026-12-24	notes/research/heterogeneous_evidence_results_2026-12-24.md	0	Heterogeneous evidence: CPU results and technical instrument
+explanatory_followup	2026-12-24	research/evidence-to-decisions-2026-12-24	notes/research/explanatory_followup_results_2026-12-24.md	0	Evidence processing and decision prediction: explanatory follow-up
+evidence_to_decisions	2026-12-24	research/evidence-to-decisions-2026-12-24	notes/research/evidence_to_decisions_results_2026-12-24.md	0	Evidence-to-decisions transfer: instrument, controls and identification limits
 conditional_execution	2026-12-24	research/conditional-execution-2026-12-24	notes/research/conditional_execution_results_2026-12-24.md	0	Conditional-evidence campaign: archival correction results and native qualification launches
 conditional_campaign	2026-12-24	research/conditional-campaign-2026-12-23	notes/research/conditional_campaign_results_2026-12-24.md	0	Conditional-evidence campaign: CPU results and development readiness
 QFL_development	2026-12-24	origin/research/paperA-QFL	notes/research/paperA_cpu/QFL_development_results_2026-12-24.md	0	QFL development results for Qwen3.5-9B
