@@ -6,8 +6,9 @@ Stages
   prediction stage: FACT sees goal-free mechanics, one concrete state and the action. TWO-CALL-U adds the objective's
   generator rule and task line. TWO-CALL-H is the ORD prompt plus one state line. H-noG is the NEUTRAL prompt plus the
   same state line.
-Single-call arms: ORD and NEUTRAL (LS bytes). SCRATCH: cells and keys only; its prompt text is not specified by the
-design, so building one refuses (`ScratchUnspecified`).
+Single-call arms: ORD and NEUTRAL (LS bytes). SCRATCH: the ORD (or NEUTRAL) text whose final "Answer:" line is replaced
+by a brief reasoning instruction; after at most N generated tokens the scorer appends `SCRATCH_CLOSE` and reads the
+answer (design, section 3.3).
 
 Action-irrelevant (AI) cells ask about "take the B from box 3" and replace LS's take rule by the two-object rule.
 """
@@ -36,8 +37,10 @@ S2_SYSTEM = ("You are a text world model for a small house game. Given the rules
              "answer the question about the environment's next reply.")
 
 
-class ScratchUnspecified(RuntimeError):
-    """The design fixes neither the wording nor the position of SCRATCH's brief reasoning instruction."""
+ANSWER_CUE = "\nAnswer:"                           # the last line of every LS question
+SCRATCH_INSTRUCTION = "First, reason step by step in a few short sentences. Do not give the final answer yet."
+SCRATCH_CLOSE = "\n\nAnswer:"                      # appended to the generated tokens, in the same assistant turn
+SCRATCH_ANSWERS = (" Yes", " No")                 # read directly after the close, one token each
 
 
 # ----------------------------------------------------------------------------- keys
@@ -287,16 +290,16 @@ def transition_messages_obj(item: dict, state: str, pol: str, obj: str,
     return [{"role": "system", "content": S2_SYSTEM}, {"role": "user", "content": user}]
 
 
-def scratch_messages(item: dict, k: Key, n_tokens: int) -> list[dict[str, str]]:
-    raise ScratchUnspecified("the SCRATCH reasoning instruction (wording and position) and the text of the forced close "
-                             "are not specified by the design; no SCRATCH prompt can be built")
+def scratch_text(text: str) -> str:
+    """The single-call text with its final "Answer:" line replaced by the reasoning instruction."""
+    if not text.endswith(ANSWER_CUE):
+        raise AssertionError("the text does not end with the answer cue")
+    return text[:-len(ANSWER_CUE)] + "\n" + SCRATCH_INSTRUCTION
 
 
 def messages(item: dict, k: Key) -> list[dict[str, str]]:
     """The chat messages of one key (system, user)."""
     _check(k)
-    if k.arm == "SCRATCH":
-        raise ScratchUnspecified("use scratch_messages once the SCRATCH text is specified")
     if k.arm == "BELIEF":
         return SB.messages(item, _ptype(k), "ST0")
     if k.arm == "FACT":
@@ -307,6 +310,8 @@ def messages(item: dict, k: Key) -> list[dict[str, str]]:
     text = single_call_text(item, _ptype(k), k.obj)
     if k.arm in ("TWO-CALL-H", "H-noG"):
         text = with_state_line(item, text, k.state)
+    if k.arm == "SCRATCH":
+        text = scratch_text(text)
     return [{"role": "system", "content": B.SYSTEM}, {"role": "user", "content": text}]
 
 
