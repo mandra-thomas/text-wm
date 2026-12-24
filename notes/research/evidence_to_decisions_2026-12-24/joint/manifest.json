@@ -1,0 +1,327 @@
+{
+  "confirmation_authorized": false,
+  "devel_authorized": false,
+  "independent_technical_families": 1,
+  "model": "gemma4-31b-it",
+  "oracle": {
+    "exact_disagreements": 0,
+    "normalized_prior_pairs": 25,
+    "prior_report_pairs": 625,
+    "weighted_state_terms": 2500
+  },
+  "paths": [
+    "bfloat16",
+    "repeat_bfloat16",
+    "float32"
+  ],
+  "per_path_forwards_if_admitted": 1540,
+  "profiles": {
+    "close_high": {
+      "cells": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "gap": "9/140",
+      "lower": "9/10",
+      "prior_steps": 0,
+      "report_steps": 1,
+      "upper": "27/28"
+    },
+    "close_low": {
+      "cells": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "gap": "9/140",
+      "lower": "1/28",
+      "prior_steps": 0,
+      "report_steps": 1,
+      "upper": "1/10"
+    },
+    "equal": {
+      "cells": [
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "gap": "0",
+      "lower": "1/2",
+      "prior_steps": 2,
+      "report_steps": -2,
+      "upper": "1/2"
+    },
+    "high_prior": {
+      "cells": [
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "gap": "3/20",
+      "lower": "3/4",
+      "prior_steps": 1,
+      "report_steps": 0,
+      "upper": "9/10"
+    },
+    "high_report": {
+      "cells": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "gap": "3/20",
+      "lower": "3/4",
+      "prior_steps": 0,
+      "report_steps": 1,
+      "upper": "9/10"
+    },
+    "low_prior": {
+      "cells": [
+        [
+          -1,
+          0
+        ],
+        [
+          -2,
+          0
+        ]
+      ],
+      "gap": "3/20",
+      "lower": "1/10",
+      "prior_steps": 1,
+      "report_steps": 0,
+      "upper": "1/4"
+    },
+    "low_report": {
+      "cells": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          -2
+        ]
+      ],
+      "gap": "3/20",
+      "lower": "1/10",
+      "prior_steps": 0,
+      "report_steps": 1,
+      "upper": "1/4"
+    },
+    "wide": {
+      "cells": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          -2
+        ]
+      ],
+      "gap": "4/5",
+      "lower": "1/10",
+      "prior_steps": 0,
+      "report_steps": 4,
+      "upper": "9/10"
+    }
+  },
+  "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "splits": {
+    "development": {
+      "by_task": {
+        "A": 1280,
+        "B": 1280,
+        "N": 1280,
+        "omit": 1280
+      },
+      "family": "jd01",
+      "group_ids": [
+        "jd01",
+        "development-v1",
+        "thimble",
+        "whistle"
+      ],
+      "levels": [
+        2,
+        1,
+        -1,
+        -2,
+        0
+      ],
+      "objects": [
+        "thimble",
+        "whistle"
+      ],
+      "ordered_keys_sha256": "8b4b9140dd250ddc71d4449ec8cc1ad23c1d74b65607068ccf47525a60631a00",
+      "positions": [
+        1,
+        2,
+        4,
+        3,
+        0
+      ],
+      "query_count": 5120,
+      "scene": "You can reach either unlocked box and your hand is empty.",
+      "score_eligible_stage": false,
+      "symbols": [
+        "J",
+        "K",
+        "M",
+        "P",
+        "V"
+      ],
+      "template": "development-v1"
+    },
+    "practice": {
+      "by_task": {
+        "N": 260
+      },
+      "family": "jp01",
+      "group_ids": [
+        "jp01",
+        "practice-v1",
+        "shell",
+        "comb"
+      ],
+      "levels": [
+        1,
+        2,
+        -2,
+        0,
+        -1
+      ],
+      "objects": [
+        "shell",
+        "comb"
+      ],
+      "ordered_keys_sha256": "7a5510285e23efe72b90563e03bef42b775feb557ebe159cec3eabb32c552794",
+      "positions": [
+        3,
+        2,
+        0,
+        1,
+        4
+      ],
+      "query_count": 260,
+      "scene": "You stand beside two unlocked boxes with a free hand.",
+      "score_eligible_stage": true,
+      "symbols": [
+        "K",
+        "M",
+        "V",
+        "J",
+        "P"
+      ],
+      "template": "practice-v1"
+    },
+    "technical": {
+      "by_task": {
+        "A": 320,
+        "B": 320,
+        "N": 320,
+        "omit": 320
+      },
+      "family": "jt01",
+      "group_ids": [
+        "jt01",
+        "technical-v1",
+        "spool",
+        "cork"
+      ],
+      "levels": [
+        2,
+        -2,
+        -1,
+        1,
+        0
+      ],
+      "objects": [
+        "spool",
+        "cork"
+      ],
+      "ordered_keys_sha256": "8ac6aeef5f33d204f57f9f3274dbaa0adf98fb656a5ee5e0a3247421c3efc85d",
+      "positions": [
+        1,
+        0,
+        4,
+        3,
+        2
+      ],
+      "query_count": 1280,
+      "scene": "Two unlocked boxes are within reach. You have a hand free.",
+      "score_eligible_stage": true,
+      "symbols": [
+        "P",
+        "J",
+        "K",
+        "M",
+        "V"
+      ],
+      "template": "technical-v1"
+    }
+  },
+  "status": "CPU design only, no tokenizer or model results",
+  "technical_naming_order": {
+    "close_high": [
+      0,
+      1
+    ],
+    "close_low": [
+      0,
+      1
+    ],
+    "equal": [
+      1,
+      0
+    ],
+    "high_prior": [
+      1,
+      1
+    ],
+    "high_report": [
+      1,
+      1
+    ],
+    "low_prior": [
+      0,
+      0
+    ],
+    "low_report": [
+      0,
+      0
+    ],
+    "wide": [
+      1,
+      0
+    ]
+  },
+  "technical_only": true
+}
