@@ -1,5 +1,7 @@
 # EXP3 results: ALFWorld feasibility read without a question (finished model; Gemma-4-31B-it addendum in Section 9)
 
+The [raw output package](EXP3_raw/README.md) contains the recorded scores, generated replies, gate decisions and numerical checks for all four models, including the Gemma addendum. It also lists the separate historical yes/no inputs and provides verification instructions.
+
 Design: `notes/research/paperA_cpu/designs/EXP3_alfworld_question_free_feasibility.md` (this branch; parameters
 addendum `EXP3_parameters.md`, SHA-256 `1af918c4...`, tag `research-EXP3-params-2026-12-22`). The frozen analysis
 ran once on 22 Dec 2026 under deviation D1 (design Section 17, tag `research-EXP3-deviation-2026-12-22-D1`, commit

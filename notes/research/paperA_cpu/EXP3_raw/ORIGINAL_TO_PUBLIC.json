@@ -1,0 +1,754 @@
+[
+  {
+    "path": "analysis/main/inputs/not_run_budget.json",
+    "archive_sha256": "b6e416c4487e9f4e3ea3aa2554fab3ce715469f6a0586e1f792fa0125a92dfcd",
+    "public_sha256": "b6e416c4487e9f4e3ea3aa2554fab3ce715469f6a0586e1f792fa0125a92dfcd",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "gcdiag/exp3_gen_diag.json",
+    "archive_sha256": "6c4211e4227e2adfa85e736ea4675a33d5b2da3006ace15c3ad8f884134c8d10",
+    "public_sha256": "6c4211e4227e2adfa85e736ea4675a33d5b2da3006ace15c3ad8f884134c8d10",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "gcdiag_precision/precision_qwen3-8b.json",
+    "archive_sha256": "c9eee2519ce776e304927e1439a7dc37bae4d4004d70b0e0c15b372b93beee8d",
+    "public_sha256": "c9eee2519ce776e304927e1439a7dc37bae4d4004d70b0e0c15b372b93beee8d",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "gcdiag_precision/precision_qwen3.5-9b.json",
+    "archive_sha256": "e94b60b13d566cc267fa07681d642290f64d95d4648327a8e8f9c3e11462c792",
+    "public_sha256": "e94b60b13d566cc267fa07681d642290f64d95d4648327a8e8f9c3e11462c792",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "gcdiag_precision/precision_summary.json",
+    "archive_sha256": "5ab1d8fe8f107a4e5f6e3ecb038e7dc6a612e3128c1a57128c59aafe7c41ab45",
+    "public_sha256": "5ab1d8fe8f107a4e5f6e3ecb038e7dc6a612e3128c1a57128c59aafe7c41ab45",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "gcdiag_precision2/fp64/fp64_mistral-7b-v0.3.json",
+    "archive_sha256": "1bb2cf102d77147d402e376951173f06491ac1ce1bca78c13426a1023f8c0aad",
+    "public_sha256": "1bb2cf102d77147d402e376951173f06491ac1ce1bca78c13426a1023f8c0aad",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "gcdiag_precision2/fp64/fp64_qwen3-8b.json",
+    "archive_sha256": "bdb33cfd842600080c0d3d2d191966c5d7ae76e6cbd8f4030e204716293e0d90",
+    "public_sha256": "bdb33cfd842600080c0d3d2d191966c5d7ae76e6cbd8f4030e204716293e0d90",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "gcdiag_precision2/fp64/fp64_qwen3.5-9b.json",
+    "archive_sha256": "71aadd35a2006f858511085cd621ec7f9d91539a98512a414d4a6f423d9e2e99",
+    "public_sha256": "71aadd35a2006f858511085cd621ec7f9d91539a98512a414d4a6f423d9e2e99",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "gcdiag_precision2/fp64/fp64_summary.json",
+    "archive_sha256": "149803753516e03b7282524d72227d4db6a6ade802cdb84c2d0e42f84f5ba527",
+    "public_sha256": "149803753516e03b7282524d72227d4db6a6ade802cdb84c2d0e42f84f5ba527",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "gcdiag_precision2/mistral/memcheck_mistral-7b-v0.3.json",
+    "archive_sha256": "df094ef183a6505a9d88360e96a5abb90f504a301c0984a946e3104cb64990c0",
+    "public_sha256": "df094ef183a6505a9d88360e96a5abb90f504a301c0984a946e3104cb64990c0",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "gcdiag_precision2/mistral/precision_mistral-7b-v0.3.json",
+    "archive_sha256": "9ba4938033e44f2d60d3552027bcf282278a032a049c390bbf175b6f5eddcb2c",
+    "public_sha256": "9ba4938033e44f2d60d3552027bcf282278a032a049c390bbf175b6f5eddcb2c",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "gcdiag_precision2/mistral/precision_summary.json",
+    "archive_sha256": "d8f5f557c015d3127c07b7eb6c461f61a69c8de3f768207f49c4558de398d708",
+    "public_sha256": "d8f5f557c015d3127c07b7eb6c461f61a69c8de3f768207f49c4558de398d708",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/DONE_1_shard0of1",
+    "archive_sha256": "20987dcd1bb733c5c277bed70220c2ac44c6e8f41ffe86e6b192cb0dbb0ffac4",
+    "public_sha256": "20987dcd1bb733c5c277bed70220c2ac44c6e8f41ffe86e6b192cb0dbb0ffac4",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": null
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/DONE_2_shard0of1",
+    "archive_sha256": "250746010f00c97fa8fd5c297ad8cfa68a38c2ae5cbc87b5cddc8e3e7b89e3ec",
+    "public_sha256": "250746010f00c97fa8fd5c297ad8cfa68a38c2ae5cbc87b5cddc8e3e7b89e3ec",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": null
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/DONE_gates",
+    "archive_sha256": "386d02879854c2fdc58a852ff75330c291f735b0c1dddb583f738730cf70c7e5",
+    "public_sha256": "386d02879854c2fdc58a852ff75330c291f735b0c1dddb583f738730cf70c7e5",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": null
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/DONE_smoke_shard0of1",
+    "archive_sha256": "89a0313fd066abfacbfb6ebf3d35cd80d3e5174d39b789c8daf287a0f3a3f419",
+    "public_sha256": "89a0313fd066abfacbfb6ebf3d35cd80d3e5174d39b789c8daf287a0f3a3f419",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": null
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/bridge_gemma4-31b-it.json",
+    "archive_sha256": "87137a0fee5b0ba0e5412abb384a98c3d1f5f05809bf9e76805075a7b5ae1bd3",
+    "public_sha256": "87137a0fee5b0ba0e5412abb384a98c3d1f5f05809bf9e76805075a7b5ae1bd3",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/done_gemma4-31b-it_gen_shard00.jsonl",
+    "archive_sha256": "12c8e703861a7b4d5cb28504e3a6951ac623f192087410e4e52a0c191f385241",
+    "public_sha256": "12c8e703861a7b4d5cb28504e3a6951ac623f192087410e4e52a0c191f385241",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 300
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/done_gemma4-31b-it_s1dev_shard00.jsonl",
+    "archive_sha256": "181be48ab8bc984f587d63bac2a39f40542da0f38f0717f30d46787b427be70e",
+    "public_sha256": "181be48ab8bc984f587d63bac2a39f40542da0f38f0717f30d46787b427be70e",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1423
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/done_gemma4-31b-it_s2conf_shard00.jsonl",
+    "archive_sha256": "744ac754e98002c5b35cc87bd1021bbc5b5c9009a51bafbc48f5c707b1a220cf",
+    "public_sha256": "744ac754e98002c5b35cc87bd1021bbc5b5c9009a51bafbc48f5c707b1a220cf",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 3211
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/done_gemma4-31b-it_s2dev_shard00.jsonl",
+    "archive_sha256": "df06bd3636e3ab7ceb2b487505e1443f52151500b00d43721a4e05bcb6065db3",
+    "public_sha256": "df06bd3636e3ab7ceb2b487505e1443f52151500b00d43721a4e05bcb6065db3",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1423
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/done_gemma4-31b-it_smoke_shard00.jsonl",
+    "archive_sha256": "018b4205296b0a0f3892f30e4565a810556eb5b4d49181088ed16b6eb2ead78c",
+    "public_sha256": "018b4205296b0a0f3892f30e4565a810556eb5b4d49181088ed16b6eb2ead78c",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 20
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/done_gemma4-31b-it_smokegen_shard00.jsonl",
+    "archive_sha256": "8a5d1a499f4aa046f9e081d195d2305b601a69a66141f820c3ba1311d221e1b7",
+    "public_sha256": "8a5d1a499f4aa046f9e081d195d2305b601a69a66141f820c3ba1311d221e1b7",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 20
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/gates_gemma4-31b-it.json",
+    "archive_sha256": "d97972f50b95f24a5cbe7c8bad59dd02e833b68065d156ff4e5f7c8c17220ec7",
+    "public_sha256": "d97972f50b95f24a5cbe7c8bad59dd02e833b68065d156ff4e5f7c8c17220ec7",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/gen_gemma4-31b-it_shard00.jsonl",
+    "archive_sha256": "808f56ff6a51db4a39cf8d64d9d3cb4512d4ea2fa07bf26ee73ce58520d026af",
+    "public_sha256": "429bd8826ac85e5fa8b6c8a820fdd4915cbc99d355d7868ddc1fce24958e252d",
+    "host_redactions": 1500,
+    "params_path_replacements": 0,
+    "records": 1500
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/run_meta_gemma4-31b-it_1_shard00_7884475.json",
+    "archive_sha256": "ddac7f36cdc53fe42e828f3cd828384137a1c3846e4c0b373f20d3b529706ba9",
+    "public_sha256": "ed7d4202e19c0793af5afcd2c2ef5987f78a32884fb43f71a7f1854c59e4cd03",
+    "host_redactions": 1,
+    "params_path_replacements": 1,
+    "records": 1
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/run_meta_gemma4-31b-it_2_shard00_7892309.json",
+    "archive_sha256": "1bf0c8bfeaad2dca562b7cf5f8e48336a50039d5733b38a5e5bb9ff73d82014d",
+    "public_sha256": "41971854dd708aa417ee77b3cd8205e601812e87f57ee53817c4df231f23e532",
+    "host_redactions": 1,
+    "params_path_replacements": 1,
+    "records": 1
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/run_meta_gemma4-31b-it_smoke_shard00_7872491.json",
+    "archive_sha256": "2ed786a4e145f9ec3e2cb7ec805a14b2a55cc5f643fe407181a679f502b4ec35",
+    "public_sha256": "fc7b9488835264d4f881254cd952987353593580cfd67716dbd4dc17fb0e731b",
+    "host_redactions": 1,
+    "params_path_replacements": 1,
+    "records": 1
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/scores_gemma4-31b-it_s1dev_shard00.jsonl",
+    "archive_sha256": "c772d091e2cd2bd940b752796b1d568cb198874c96c7e050daedb4a8745925e4",
+    "public_sha256": "aea05b0108fa5d6113243b0c78a61232dc6451e60a926f62136a8b49ff15d29d",
+    "host_redactions": 2857,
+    "params_path_replacements": 0,
+    "records": 2857
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/scores_gemma4-31b-it_s2conf_shard00.jsonl",
+    "archive_sha256": "d2589c5bcc6b5c8fa72416cd2e8629fe2f90f6f540ded264655532edc202daea",
+    "public_sha256": "3149e3235b0bcd434a3e77ae6845e05eefcfe9cfa9ef470ec1cdb574837e1c30",
+    "host_redactions": 31625,
+    "params_path_replacements": 0,
+    "records": 31625
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/scores_gemma4-31b-it_s2dev_shard00.jsonl",
+    "archive_sha256": "83ac63b0eff63c76c7c1ad3203f3b979d0560b36ac447534487f255e9bc509fb",
+    "public_sha256": "df92777572bc3e6ecfce61b52c4584c3e66f21fb4897eded6cfa7a9351a6ade7",
+    "host_redactions": 11428,
+    "params_path_replacements": 0,
+    "records": 11428
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/sealed/gates_sealed_gemma4-31b-it.json",
+    "archive_sha256": "be392768d7eae172a3c040e7a2be900cc79b971b912a57b24e4fa61ebed8d813",
+    "public_sha256": "be392768d7eae172a3c040e7a2be900cc79b971b912a57b24e4fa61ebed8d813",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/smoke_gemma4-31b-it.json",
+    "archive_sha256": "9b70fc9e9dc9bb2cbd74e48c84c546033997a252aeb531cbc10f3a92ab4de9fd",
+    "public_sha256": "7fe74d2fda67849934ac02a9f21c0253be185718dbbe5a2833024fca432d2fe1",
+    "host_redactions": 1,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/smoke_gen_gemma4-31b-it.jsonl",
+    "archive_sha256": "99bd8d1246f7fe270347167f1b4167c4ad84ed8f53604342fdff345a0991bf97",
+    "public_sha256": "9deff78e1351fda3dff15ae145c1038ac6777fe5442d82b55964ddb2d2e14f71",
+    "host_redactions": 100,
+    "params_path_replacements": 0,
+    "records": 100
+  },
+  {
+    "path": "runs/main/gemma4-31b-it/smoke_scores_gemma4-31b-it.jsonl",
+    "archive_sha256": "3eac1705732118d5454423ed8dd3f347fc924351a01982cef6045632d8b1b1cd",
+    "public_sha256": "706a872e09f8944c52a52aff5b5fbbb0f78c949f025fff33457a2e8f2d673cec",
+    "host_redactions": 40,
+    "params_path_replacements": 0,
+    "records": 40
+  },
+  {
+    "path": "runs/main/mistral-7b-v0.3/DONE_1_shard0of1",
+    "archive_sha256": "149f5c53c95ab507b86394ddf104316d0d648546645ecb21e09de9ff1877574e",
+    "public_sha256": "149f5c53c95ab507b86394ddf104316d0d648546645ecb21e09de9ff1877574e",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": null
+  },
+  {
+    "path": "runs/main/mistral-7b-v0.3/DONE_gates",
+    "archive_sha256": "8dfb9da561e1b4a249e0cb737277f309dd6eb4496412ae5fa9f4aa3b3a4bcb92",
+    "public_sha256": "8dfb9da561e1b4a249e0cb737277f309dd6eb4496412ae5fa9f4aa3b3a4bcb92",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": null
+  },
+  {
+    "path": "runs/main/mistral-7b-v0.3/DONE_smoke_shard0of1",
+    "archive_sha256": "eb1ab2d0c53bbad025ba604e3e8ab3129bb4d21da19a185d1f59616b3316774f",
+    "public_sha256": "eb1ab2d0c53bbad025ba604e3e8ab3129bb4d21da19a185d1f59616b3316774f",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": null
+  },
+  {
+    "path": "runs/main/mistral-7b-v0.3/bridge_mistral-7b-v0.3.json",
+    "archive_sha256": "54c6d21bce03300fcabb8a75c313174088c6ea76713f2bbe62f5ec58ee9b7759",
+    "public_sha256": "54c6d21bce03300fcabb8a75c313174088c6ea76713f2bbe62f5ec58ee9b7759",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "runs/main/mistral-7b-v0.3/done_mistral-7b-v0.3_gen_shard00.jsonl",
+    "archive_sha256": "48db8edb62f4ccba6f35396341110825d2718998ae3500fb8e8ff42a49896e57",
+    "public_sha256": "48db8edb62f4ccba6f35396341110825d2718998ae3500fb8e8ff42a49896e57",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 300
+  },
+  {
+    "path": "runs/main/mistral-7b-v0.3/done_mistral-7b-v0.3_s1dev_shard00.jsonl",
+    "archive_sha256": "107638b2a8f4f27b9468291f5c6c823a5e35a8b25c9228fd7b90fdac388d0654",
+    "public_sha256": "107638b2a8f4f27b9468291f5c6c823a5e35a8b25c9228fd7b90fdac388d0654",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1423
+  },
+  {
+    "path": "runs/main/mistral-7b-v0.3/done_mistral-7b-v0.3_smoke_shard00.jsonl",
+    "archive_sha256": "5c8130ece3280466a8055193eb82eb46129abb093fba20480ae9ae90ec66f9ab",
+    "public_sha256": "5c8130ece3280466a8055193eb82eb46129abb093fba20480ae9ae90ec66f9ab",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 20
+  },
+  {
+    "path": "runs/main/mistral-7b-v0.3/done_mistral-7b-v0.3_smokegen_shard00.jsonl",
+    "archive_sha256": "31b4612d0859aff446bf699f58f9f042b34be4d17d2b4ac1498aca9710a4497b",
+    "public_sha256": "31b4612d0859aff446bf699f58f9f042b34be4d17d2b4ac1498aca9710a4497b",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 20
+  },
+  {
+    "path": "runs/main/mistral-7b-v0.3/gates_mistral-7b-v0.3.json",
+    "archive_sha256": "a9b50abf395e9310e0775582933f8565c8f72905acbb2ffee74f3687ca50130e",
+    "public_sha256": "a9b50abf395e9310e0775582933f8565c8f72905acbb2ffee74f3687ca50130e",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "runs/main/mistral-7b-v0.3/gen_mistral-7b-v0.3_shard00.jsonl",
+    "archive_sha256": "f3724a3cb6266bc1fd177d49f6a88722f18dfbcbfe897e0229e3e1211e88f66e",
+    "public_sha256": "ea666062ef8c3aa70f3a10757ddf1a4da1a45fe67975833c3b8e529019fa8877",
+    "host_redactions": 1500,
+    "params_path_replacements": 0,
+    "records": 1500
+  },
+  {
+    "path": "runs/main/mistral-7b-v0.3/run_meta_mistral-7b-v0.3_1_shard00_7878020.json",
+    "archive_sha256": "78d9c1d418dab9c598307c833e1d39f53abfceab10cfa1bff9db3059c5fabeff",
+    "public_sha256": "2766eaa6c87bc41f1c8a4ea804b166f5386d03ce67cf6c2b6a14d07d7950723b",
+    "host_redactions": 1,
+    "params_path_replacements": 1,
+    "records": 1
+  },
+  {
+    "path": "runs/main/mistral-7b-v0.3/run_meta_mistral-7b-v0.3_1_shard00_7878952.json",
+    "archive_sha256": "7d1c68c1de38880d851189adfdd6a6d36aee6cec32859d076b76a7f1019a2589",
+    "public_sha256": "39e4e5e2d98326991002ee3f4934cc2fab3253b9f5a27e36a724116e2af8cd59",
+    "host_redactions": 1,
+    "params_path_replacements": 1,
+    "records": 1
+  },
+  {
+    "path": "runs/main/mistral-7b-v0.3/run_meta_mistral-7b-v0.3_smoke_shard00_7872490.json",
+    "archive_sha256": "0fb7ceb6f7ca6707f16101a69717b7b50616149d416137aad71f1a4eea64cec7",
+    "public_sha256": "c2288b72ca351dac5091b9679933000b180433455ff84b1c429229250b6bc4e5",
+    "host_redactions": 1,
+    "params_path_replacements": 1,
+    "records": 1
+  },
+  {
+    "path": "runs/main/mistral-7b-v0.3/scores_mistral-7b-v0.3_s1dev_shard00.jsonl",
+    "archive_sha256": "293baff0cab952ea7ab60a8fd35c1558caf4f4c4272ca9cf98a1fb911a774b11",
+    "public_sha256": "d648dd5332870364a4fa4b983ff75e48c9b9ff201e237db2e697605971feef59",
+    "host_redactions": 2857,
+    "params_path_replacements": 0,
+    "records": 2857
+  },
+  {
+    "path": "runs/main/mistral-7b-v0.3/sealed/gates_sealed_mistral-7b-v0.3.json",
+    "archive_sha256": "4e62ad160e517ebd57e25742bd7dc46666d4c3763dc66fbb1baada8308519596",
+    "public_sha256": "4e62ad160e517ebd57e25742bd7dc46666d4c3763dc66fbb1baada8308519596",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "runs/main/mistral-7b-v0.3/smoke_gen_mistral-7b-v0.3.jsonl",
+    "archive_sha256": "91fb539494d38ab54d2d3bbaf11de03a60ef25544710f4789e61e44f12129d8c",
+    "public_sha256": "c6810b8971104a9e5af79dbb6d1f0e472e01c801c908c3ecf1e3b7c18c37b25e",
+    "host_redactions": 100,
+    "params_path_replacements": 0,
+    "records": 100
+  },
+  {
+    "path": "runs/main/mistral-7b-v0.3/smoke_mistral-7b-v0.3.json",
+    "archive_sha256": "de6f2200361d32eaa2fe78eaba18b278298685ae9a12f19bd35cf83851a04782",
+    "public_sha256": "b74c3c4b99658e54c40f71a81974497354755314025965ac906dddfb21fd03a9",
+    "host_redactions": 1,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "runs/main/mistral-7b-v0.3/smoke_scores_mistral-7b-v0.3.jsonl",
+    "archive_sha256": "e96b2dffab9bafb0b0264026590f33624af8ec42f5ff949161e1751026809c05",
+    "public_sha256": "18ff3c68085e943130f0fddfb57c0bb447731bd81bdb150d97ce3ee8dfbc9667",
+    "host_redactions": 40,
+    "params_path_replacements": 0,
+    "records": 40
+  },
+  {
+    "path": "runs/main/not_run_budget.json",
+    "archive_sha256": "b9cc5660976e418ecc17ca8810fd3981cc11c05caadd749377532921551845c4",
+    "public_sha256": "b9cc5660976e418ecc17ca8810fd3981cc11c05caadd749377532921551845c4",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "runs/main/qwen3-8b/DONE_smoke_shard0of1",
+    "archive_sha256": "eb1ab2d0c53bbad025ba604e3e8ab3129bb4d21da19a185d1f59616b3316774f",
+    "public_sha256": "eb1ab2d0c53bbad025ba604e3e8ab3129bb4d21da19a185d1f59616b3316774f",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": null
+  },
+  {
+    "path": "runs/main/qwen3-8b/bridge_qwen3-8b.json",
+    "archive_sha256": "ca3c4b48e011ec9a39294487653fbf65c497dc7a10c923e0f9bba0c1438f9a92",
+    "public_sha256": "ca3c4b48e011ec9a39294487653fbf65c497dc7a10c923e0f9bba0c1438f9a92",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "runs/main/qwen3-8b/done_qwen3-8b_gen_shard00.jsonl",
+    "archive_sha256": "51f03ced1f270532f7a72a61fd9356372de3712f2b65d9122d1d9efe23fb7ac3",
+    "public_sha256": "51f03ced1f270532f7a72a61fd9356372de3712f2b65d9122d1d9efe23fb7ac3",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 236
+  },
+  {
+    "path": "runs/main/qwen3-8b/done_qwen3-8b_s1dev_shard00.jsonl",
+    "archive_sha256": "487542971c7476262a3e9ba37fcc9d0842ccdaf81a6ff8b4c5d7235e4285d3f5",
+    "public_sha256": "487542971c7476262a3e9ba37fcc9d0842ccdaf81a6ff8b4c5d7235e4285d3f5",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1423
+  },
+  {
+    "path": "runs/main/qwen3-8b/done_qwen3-8b_smoke_shard00.jsonl",
+    "archive_sha256": "c4566a1864b824fdc029a95dd923c749202752221b49d221632f770c4c2707cc",
+    "public_sha256": "c4566a1864b824fdc029a95dd923c749202752221b49d221632f770c4c2707cc",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 20
+  },
+  {
+    "path": "runs/main/qwen3-8b/done_qwen3-8b_smokegen_shard00.jsonl",
+    "archive_sha256": "c4a3c2bc154a198a9e1b02fcbe5a701323a08951fb07ec07dfbe36f027cf12f2",
+    "public_sha256": "c4a3c2bc154a198a9e1b02fcbe5a701323a08951fb07ec07dfbe36f027cf12f2",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 20
+  },
+  {
+    "path": "runs/main/qwen3-8b/g0_not_assessable_qwen3-8b.json",
+    "archive_sha256": "cd90ea0649c5dc39fcd272ea75e1a07e2cd486c4bd139fbf1c2a404f6e3bcce4",
+    "public_sha256": "cd90ea0649c5dc39fcd272ea75e1a07e2cd486c4bd139fbf1c2a404f6e3bcce4",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "runs/main/qwen3-8b/gen_qwen3-8b_shard00.jsonl",
+    "archive_sha256": "eb1de49ab0b437ec9fc0d301cb6301871d1b56cc7525100a5c5739dfd8d795c4",
+    "public_sha256": "e43f966af8c7253d8e1b2afe73b0fcb478bbe46275b9bf7b61d1b236e6c6627a",
+    "host_redactions": 1180,
+    "params_path_replacements": 0,
+    "records": 1180
+  },
+  {
+    "path": "runs/main/qwen3-8b/run_meta_qwen3-8b_1_shard00_7878018.json",
+    "archive_sha256": "00ee5bcbd2c9640706fda99276dadc8d22fa4224948b1910c4c59c7afe2ba403",
+    "public_sha256": "6a41e6b68de3b863758a6e5d74ac419cd3badc0980fd5bb260eb9e28dbd1bd7a",
+    "host_redactions": 1,
+    "params_path_replacements": 1,
+    "records": 1
+  },
+  {
+    "path": "runs/main/qwen3-8b/run_meta_qwen3-8b_1_shard00_7878950.json",
+    "archive_sha256": "7c12e826563adba480aaaf505bd006e0fcb84bb9f530b12d27f0e9996fc0c748",
+    "public_sha256": "ce6990d1f8cb5c726bd12d5ee1f515d8a27bbe1e64a8edb10f76c0c64c21cb95",
+    "host_redactions": 1,
+    "params_path_replacements": 1,
+    "records": 1
+  },
+  {
+    "path": "runs/main/qwen3-8b/run_meta_qwen3-8b_smoke_shard00_7872487.json",
+    "archive_sha256": "c8cee71088bbed643d4222d60e9787757e51d8a8442050f1715e23339696977e",
+    "public_sha256": "db1bca3a0768986fec69eff165ce0a0e1545e7ca9013b0ef9627da58c279292c",
+    "host_redactions": 1,
+    "params_path_replacements": 1,
+    "records": 1
+  },
+  {
+    "path": "runs/main/qwen3-8b/scores_qwen3-8b_s1dev_shard00.jsonl",
+    "archive_sha256": "03e99f3e957ffe5180deba0ddb0b8e754d8f019e8d1a0e346cdd833e1684bfb4",
+    "public_sha256": "412091ac3ac694bf22d5c6761472707881574f40a0772dc58a001f4924315cb4",
+    "host_redactions": 2857,
+    "params_path_replacements": 0,
+    "records": 2857
+  },
+  {
+    "path": "runs/main/qwen3-8b/sealed/violations_qwen3-8b_1_shard00_7878950.json",
+    "archive_sha256": "886f651397570e35432e31fda107350a5bd9e8d9b829ae2c8c35e433443317d9",
+    "public_sha256": "886f651397570e35432e31fda107350a5bd9e8d9b829ae2c8c35e433443317d9",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "runs/main/qwen3-8b/smoke_gen_qwen3-8b.jsonl",
+    "archive_sha256": "40eeea440fc3011064b634e03b2a0f11cf07f6590ba3b0dde62634bd8ff9133c",
+    "public_sha256": "5859cd0eb6d3997d1179587186507c0333c3b266ba4fe7ac7e23a26c3c1c1708",
+    "host_redactions": 100,
+    "params_path_replacements": 0,
+    "records": 100
+  },
+  {
+    "path": "runs/main/qwen3-8b/smoke_qwen3-8b.json",
+    "archive_sha256": "4af01774ed233e505f520a8d3118c849c3236c01b3d39b23fc1c879087d3ea33",
+    "public_sha256": "b5ae34318b236e8b55a3e5fd9b3cdd78e4c683b51fcd38bdab7d4263eedc08ea",
+    "host_redactions": 1,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "runs/main/qwen3-8b/smoke_scores_qwen3-8b.jsonl",
+    "archive_sha256": "301cb214adfb82742579820ed1f5ae2f2f691cfe759117b3d8cfc1dddd6fcca9",
+    "public_sha256": "f33eaadec37de429c33b89b10fdedd84a89e56570d78b0176afa1690a5f05c4e",
+    "host_redactions": 40,
+    "params_path_replacements": 0,
+    "records": 40
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/DONE_1_shard0of1",
+    "archive_sha256": "4e54222d5c188c5c71dcfaac1fe31dc3dc5d5ecdd1c6a569d8115d1dfa4d653a",
+    "public_sha256": "4e54222d5c188c5c71dcfaac1fe31dc3dc5d5ecdd1c6a569d8115d1dfa4d653a",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": null
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/DONE_2_shard0of1",
+    "archive_sha256": "5ddc0554e8ab8770c239b410b5bc995bd963d3f5f5991b749ce07ce1cfc6656f",
+    "public_sha256": "5ddc0554e8ab8770c239b410b5bc995bd963d3f5f5991b749ce07ce1cfc6656f",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": null
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/DONE_gates",
+    "archive_sha256": "8dfb9da561e1b4a249e0cb737277f309dd6eb4496412ae5fa9f4aa3b3a4bcb92",
+    "public_sha256": "8dfb9da561e1b4a249e0cb737277f309dd6eb4496412ae5fa9f4aa3b3a4bcb92",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": null
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/DONE_smoke_shard0of1",
+    "archive_sha256": "4d255ee0ba744d696b9093a3740f18f9db768ccdb4fb44f76c56a03a03915c7f",
+    "public_sha256": "4d255ee0ba744d696b9093a3740f18f9db768ccdb4fb44f76c56a03a03915c7f",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": null
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/bridge_qwen3.5-9b.json",
+    "archive_sha256": "9c52ac98718b52903fccd47b5f16387d95dfdb8ccd5ade3bee4175e15d320303",
+    "public_sha256": "9c52ac98718b52903fccd47b5f16387d95dfdb8ccd5ade3bee4175e15d320303",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/done_qwen3.5-9b_gen_shard00.jsonl",
+    "archive_sha256": "27842e3fa8eabf8ebad5c6f436cc96e6b0d0725118662292cbf379ae43de0063",
+    "public_sha256": "27842e3fa8eabf8ebad5c6f436cc96e6b0d0725118662292cbf379ae43de0063",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 300
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/done_qwen3.5-9b_s1dev_shard00.jsonl",
+    "archive_sha256": "3ba76bed5ed9dd9bb9a4541ce7380e5f678f7258defa925627fde63f92c3be91",
+    "public_sha256": "3ba76bed5ed9dd9bb9a4541ce7380e5f678f7258defa925627fde63f92c3be91",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1423
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/done_qwen3.5-9b_s2conf_shard00.jsonl",
+    "archive_sha256": "971dcf2d8b11ad2fddfc8d1cd6ca42d5d10578324b38a493800e231336774cfa",
+    "public_sha256": "971dcf2d8b11ad2fddfc8d1cd6ca42d5d10578324b38a493800e231336774cfa",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 3211
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/done_qwen3.5-9b_s2dev_shard00.jsonl",
+    "archive_sha256": "42144220a4abed69e58ef7b94b3631b4656af71c0ebcd65b0bf12017bf3ce91d",
+    "public_sha256": "42144220a4abed69e58ef7b94b3631b4656af71c0ebcd65b0bf12017bf3ce91d",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1423
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/done_qwen3.5-9b_smoke_shard00.jsonl",
+    "archive_sha256": "0830bd6465cb6a3957419f700b11d56f26f713bd41ef7545be1aa48dbcad156f",
+    "public_sha256": "0830bd6465cb6a3957419f700b11d56f26f713bd41ef7545be1aa48dbcad156f",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 20
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/done_qwen3.5-9b_smokegen_shard00.jsonl",
+    "archive_sha256": "4e4f660b6bbda0634f92916783ce66ac02b374ab115615157ebe25df929ad1bb",
+    "public_sha256": "4e4f660b6bbda0634f92916783ce66ac02b374ab115615157ebe25df929ad1bb",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 20
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/gates_qwen3.5-9b.json",
+    "archive_sha256": "577fa28439afc71600797f50fcd99006abee35092cf6443bca904f148822c921",
+    "public_sha256": "577fa28439afc71600797f50fcd99006abee35092cf6443bca904f148822c921",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/gen_qwen3.5-9b_shard00.jsonl",
+    "archive_sha256": "3d6a942413f4720d32bb81b94e342c526947b74ebe133010d743270c2fc77779",
+    "public_sha256": "927d2ef0cab95786d1d9abf366a7619d1fb951f8c2f7a62ba937f730b5e9d824",
+    "host_redactions": 1500,
+    "params_path_replacements": 0,
+    "records": 1500
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/run_meta_qwen3.5-9b_1_shard00_7878019.json",
+    "archive_sha256": "880d9740553c6e680f354db5f634f8bfe5c68f29e46261393bddecc05eb753ff",
+    "public_sha256": "00bb82cba40854b357dd04ae3c54b4e8f42bb854c126b323c5b90d0700d34c6c",
+    "host_redactions": 1,
+    "params_path_replacements": 1,
+    "records": 1
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/run_meta_qwen3.5-9b_1_shard00_7878951.json",
+    "archive_sha256": "8d354bf998a571e9201a6789f5c1d0a22a6fdd88d0299503da3d329a71acb20a",
+    "public_sha256": "b2d37ee7669ef14d1d280c2c24c54a2d0bc83f99086ec79645a98a178ac9aad5",
+    "host_redactions": 1,
+    "params_path_replacements": 1,
+    "records": 1
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/run_meta_qwen3.5-9b_2_shard00_7884693.json",
+    "archive_sha256": "6630e1a8071205b818d7dc575f0077473edb7c503f732c5d5f6dffc66aa049ab",
+    "public_sha256": "5e3dfdf308ace729f5540139ea90b5b0a79f39ccd8eccc93757b931662dcb89a",
+    "host_redactions": 1,
+    "params_path_replacements": 1,
+    "records": 1
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/run_meta_qwen3.5-9b_smoke_shard00_7872486.json",
+    "archive_sha256": "fbb8fa56ec1b23a19d8e1a74383623cecf768e54a98c7f032cf498fbbfb9887b",
+    "public_sha256": "8b38964939d5c8d113d82bbdb3022c1ce201df4592253f1b66722d6395e4723c",
+    "host_redactions": 1,
+    "params_path_replacements": 1,
+    "records": 1
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/scores_qwen3.5-9b_s1dev_shard00.jsonl",
+    "archive_sha256": "7899869b477a0e72d4abf5d354f39d6b6056a5e510b2ff9c641495fd259715e8",
+    "public_sha256": "a5f0a49e357d62f0d4a62e10fd11a6ba299f9497487def6bfb3788f0f686a77f",
+    "host_redactions": 2857,
+    "params_path_replacements": 0,
+    "records": 2857
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/scores_qwen3.5-9b_s2conf_shard00.jsonl",
+    "archive_sha256": "fbb424bc7ad4c3369c2b8db3924431b9ab2d464235d1b4ccca97c3b03dfd89aa",
+    "public_sha256": "93a94b1db6971b0dbfa8583cc869da93562ab60cd55ed0edcee646fcc905de1d",
+    "host_redactions": 31625,
+    "params_path_replacements": 0,
+    "records": 31625
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/scores_qwen3.5-9b_s2dev_shard00.jsonl",
+    "archive_sha256": "0c3e11c8f2daf0f43e97879b3763a5d28cfd9718d1110a8579469368dc1c7968",
+    "public_sha256": "acf731519f5b54c4ed5cbbec6aee389b3ce5a07394bffb2fd347efdc83f6c941",
+    "host_redactions": 11428,
+    "params_path_replacements": 0,
+    "records": 11428
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/sealed/gates_sealed_qwen3.5-9b.json",
+    "archive_sha256": "ae88b3d0ba52595d343e7ec17b5780c3d072e6eafee79182d184b354e6617860",
+    "public_sha256": "ae88b3d0ba52595d343e7ec17b5780c3d072e6eafee79182d184b354e6617860",
+    "host_redactions": 0,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/smoke_gen_qwen3.5-9b.jsonl",
+    "archive_sha256": "7c1141bcc42b9306a943af6ba93a3ac91e98a8aa3e5365953317953ef1110154",
+    "public_sha256": "cf664eb901d226ea49b87dc8c2163694e714261acd9fd3f7e3e9fa2b0e914261",
+    "host_redactions": 100,
+    "params_path_replacements": 0,
+    "records": 100
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/smoke_qwen3.5-9b.json",
+    "archive_sha256": "7c8da063de10742aef1e1561e7ddea464770b162fb6dbb9d882a70fca6d165a7",
+    "public_sha256": "5392c2e0316bb812b4da6462271a9a3c97c4c6b50673b891f03234b992a2d2d7",
+    "host_redactions": 1,
+    "params_path_replacements": 0,
+    "records": 1
+  },
+  {
+    "path": "runs/main/qwen3.5-9b/smoke_scores_qwen3.5-9b.jsonl",
+    "archive_sha256": "c69e92386f23ecd4bc27a2edce3c938bdf7b7f14cb01d44b6c59d749b5a665a5",
+    "public_sha256": "4791267287059f3498dd770ad96536061492d931a5b1687fbea8050f49f11a98",
+    "host_redactions": 40,
+    "params_path_replacements": 0,
+    "records": 40
+  }
+]
