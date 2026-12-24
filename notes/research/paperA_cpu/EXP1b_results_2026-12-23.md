@@ -81,4 +81,6 @@ All results concern the house's stated-rule world and these two prompted open mo
 
 ## Outputs
 
+The [raw data and verification instructions](EXP1b_raw_2026-12-23/README.md) include the original score files, item definitions, qualification checks and completion records for Qwen3-8B and Qwen3.5-9B.
+
 See [metrics.json](EXP1b_analysis/metrics.json) for all values (the authority for numbers) and [report.md](EXP1b_analysis/report.md) for the generated decision tables, whose category wording is preserved verbatim; "reply" in some inherited category labels refers here to the state-question readout. [SHA256SUMS](EXP1b_analysis/SHA256SUMS) is the generated checksum file and verifies those two files. [run_record.json](EXP1b_analysis/run_record.json), the evidence for D-A1 (commit, clean checkout, tag at head, module hashes, library versions, output hashes), is committed beside them unchanged; it contains no local paths. It is not listed in SHA256SUMS, because the record itself stores that file's hash and the generated file is kept as written; its own SHA-256 is ec3c714e757e55638bd6c82e38e567fa82ea6dd1a6b3a44daa7b05f3b660b58b.
