@@ -1,0 +1,1273 @@
+{
+  "counts": {
+    "calibration": [
+      576,
+      72,
+      72
+    ],
+    "practice": [
+      4032,
+      168,
+      168
+    ],
+    "technical": [
+      240,
+      240,
+      240
+    ]
+  },
+  "items": [
+    {
+      "A": "peeler",
+      "B": "lipstick",
+      "cue_second": 0,
+      "id": "md-calibration-000",
+      "item_hash": "6d421a7992d4ede40ee6f75d5c0a17b17fdf26257d9043c82302a05ed05c8194",
+      "k": 0,
+      "looked": [
+        2,
+        6
+      ],
+      "neutral": "tour the house",
+      "neutral_cue": "map the house",
+      "partition": "calibration",
+      "poster": "wall sign",
+      "unset": "to be announced",
+      "verb": "grab"
+    },
+    {
+      "A": "lipstick",
+      "B": "cigar",
+      "cue_second": 1,
+      "id": "md-calibration-001",
+      "item_hash": "0d98c833be12186df46924514f7a6d503b1c77628eeab36649612835f71eb1fd",
+      "k": 1,
+      "looked": [
+        6,
+        2
+      ],
+      "neutral": "tour the house",
+      "neutral_cue": "walk through the house",
+      "partition": "calibration",
+      "poster": "wall sign",
+      "unset": "to be announced",
+      "verb": "fetch"
+    },
+    {
+      "A": "cigar",
+      "B": "pineapple",
+      "cue_second": 1,
+      "id": "md-calibration-002",
+      "item_hash": "87f5a0cd929e6fcfc4fea796a47d17284a6540c6eacf27efba85f6adbbd5a828",
+      "k": 2,
+      "looked": [
+        6,
+        4
+      ],
+      "neutral": "walk through the house",
+      "neutral_cue": "map the house",
+      "partition": "calibration",
+      "poster": "wall sign",
+      "unset": "to be confirmed",
+      "verb": "retrieve"
+    },
+    {
+      "A": "pineapple",
+      "B": "gasket",
+      "cue_second": 0,
+      "id": "md-calibration-003",
+      "item_hash": "3fc0b7ed090294e755ae450bdaaf0b5ff8578c6c59d6293a221a3785c35e0d8f",
+      "k": 3,
+      "looked": [
+        2,
+        5
+      ],
+      "neutral": "tour the house",
+      "neutral_cue": "map the house",
+      "partition": "calibration",
+      "poster": "window card",
+      "unset": "to be confirmed",
+      "verb": "pick up"
+    },
+    {
+      "A": "gasket",
+      "B": "saddle",
+      "cue_second": 0,
+      "id": "md-calibration-004",
+      "item_hash": "f872e56d0910f40651d8d8eb974f88c3bff3db237a87a90e7a54a8e1bb2d53e2",
+      "k": 4,
+      "looked": [
+        1,
+        5
+      ],
+      "neutral": "map the house",
+      "neutral_cue": "explore the house",
+      "partition": "calibration",
+      "poster": "hall poster",
+      "unset": "to be decided",
+      "verb": "get"
+    },
+    {
+      "A": "saddle",
+      "B": "lunchbox",
+      "cue_second": 0,
+      "id": "md-calibration-005",
+      "item_hash": "3667d3a7105d4ce5ccaa121dea9dca737ccf3301e9f003a6afc5b1c5498c8917",
+      "k": 5,
+      "looked": [
+        1,
+        4
+      ],
+      "neutral": "map the house",
+      "neutral_cue": "tour the house",
+      "partition": "calibration",
+      "poster": "door note",
+      "unset": "to be decided",
+      "verb": "get"
+    },
+    {
+      "A": "lunchbox",
+      "B": "mousepad",
+      "cue_second": 0,
+      "id": "md-calibration-006",
+      "item_hash": "ebf8f9c2e9910b8e1b528fbaebc9b023360034216e71493a41edeb0a69b9b6a1",
+      "k": 6,
+      "looked": [
+        1,
+        5
+      ],
+      "neutral": "walk through the house",
+      "neutral_cue": "explore the house",
+      "partition": "calibration",
+      "poster": "door note",
+      "unset": "not yet decided",
+      "verb": "grab"
+    },
+    {
+      "A": "mousepad",
+      "B": "magazine",
+      "cue_second": 1,
+      "id": "md-calibration-007",
+      "item_hash": "87e6084e8c35a7fa0b70fc3a4fea1b89e2dd0d4cb6d65e7ad4ad6e56b172c67d",
+      "k": 7,
+      "looked": [
+        1,
+        2
+      ],
+      "neutral": "explore the house",
+      "neutral_cue": "map the house",
+      "partition": "calibration",
+      "poster": "window card",
+      "unset": "to be decided",
+      "verb": "locate"
+    },
+    {
+      "A": "magazine",
+      "B": "plunger",
+      "cue_second": 1,
+      "id": "md-calibration-008",
+      "item_hash": "92d92635b1f5aaca3993e49a1ddcac082a31c44b58f7df88f1be86797a08676c",
+      "k": 8,
+      "looked": [
+        4,
+        6
+      ],
+      "neutral": "map the house",
+      "neutral_cue": "tour the house",
+      "partition": "calibration",
+      "poster": "hall poster",
+      "unset": "not yet decided",
+      "verb": "collect"
+    },
+    {
+      "A": "plunger",
+      "B": "mousetrap",
+      "cue_second": 1,
+      "id": "md-calibration-009",
+      "item_hash": "55f61e50c7bbbf0ac1fa6514bbddd3668b589571491f7cecd30a3b05586fb4d5",
+      "k": 9,
+      "looked": [
+        2,
+        5
+      ],
+      "neutral": "tour the house",
+      "neutral_cue": "map the house",
+      "partition": "calibration",
+      "poster": "door note",
+      "unset": "to be announced",
+      "verb": "find"
+    },
+    {
+      "A": "mousetrap",
+      "B": "stopwatch",
+      "cue_second": 1,
+      "id": "md-calibration-010",
+      "item_hash": "4a759b6a77b8c833c1f7c5d23c23361fea2c05a6cfc4242d28864de5ff561f8b",
+      "k": 10,
+      "looked": [
+        6,
+        5
+      ],
+      "neutral": "explore the house",
+      "neutral_cue": "map the house",
+      "partition": "calibration",
+      "poster": "window card",
+      "unset": "not yet decided",
+      "verb": "locate"
+    },
+    {
+      "A": "stopwatch",
+      "B": "xylophone",
+      "cue_second": 0,
+      "id": "md-calibration-011",
+      "item_hash": "0c027b21a161686033893ff013fe4917e6f5edfeccfd827914c329be3a60ded6",
+      "k": 11,
+      "looked": [
+        2,
+        4
+      ],
+      "neutral": "map the house",
+      "neutral_cue": "tour the house",
+      "partition": "calibration",
+      "poster": "hall poster",
+      "unset": "to be confirmed",
+      "verb": "find"
+    },
+    {
+      "A": "xylophone",
+      "B": "parachute",
+      "cue_second": 1,
+      "id": "md-calibration-012",
+      "item_hash": "d421c521002b051b762802735bb791e589c155934a0cb2e41ba74599bee63c64",
+      "k": 12,
+      "looked": [
+        4,
+        2
+      ],
+      "neutral": "walk through the house",
+      "neutral_cue": "explore the house",
+      "partition": "calibration",
+      "poster": "door note",
+      "unset": "to be confirmed",
+      "verb": "pick up"
+    },
+    {
+      "A": "parachute",
+      "B": "rocket",
+      "cue_second": 1,
+      "id": "md-calibration-013",
+      "item_hash": "f611980db0e50a4f2fb184d5c60077be5cf1707a27c51804f90ab584700214c6",
+      "k": 13,
+      "looked": [
+        6,
+        5
+      ],
+      "neutral": "explore the house",
+      "neutral_cue": "map the house",
+      "partition": "calibration",
+      "poster": "wall sign",
+      "unset": "to be decided",
+      "verb": "fetch"
+    },
+    {
+      "A": "rocket",
+      "B": "sandal",
+      "cue_second": 0,
+      "id": "md-calibration-014",
+      "item_hash": "c84be94464e1138b1841947dc455c507b97824152365b12159382e35f5915d23",
+      "k": 14,
+      "looked": [
+        1,
+        2
+      ],
+      "neutral": "walk through the house",
+      "neutral_cue": "map the house",
+      "partition": "calibration",
+      "poster": "hall poster",
+      "unset": "to be announced",
+      "verb": "retrieve"
+    },
+    {
+      "A": "sandal",
+      "B": "peeler",
+      "cue_second": 0,
+      "id": "md-calibration-015",
+      "item_hash": "93c17e7b64b502328312bb7930a95f9f4d56cb5ef432dc53ccaddd54dc9e97eb",
+      "k": 15,
+      "looked": [
+        1,
+        6
+      ],
+      "neutral": "explore the house",
+      "neutral_cue": "tour the house",
+      "partition": "calibration",
+      "poster": "window card",
+      "unset": "not yet decided",
+      "verb": "collect"
+    },
+    {
+      "A": "lampshade",
+      "B": "syringe",
+      "cue_second": 0,
+      "id": "md-practice-000",
+      "item_hash": "7730cf2f4e13d2d83221fcf2bca30f16f47429e86f9d478e00a90a15fbba7439",
+      "k": 0,
+      "looked": [
+        1,
+        5
+      ],
+      "neutral": "explore the house",
+      "neutral_cue": "tour the house",
+      "partition": "practice",
+      "poster": "wall sign",
+      "unset": "to be decided",
+      "verb": "retrieve"
+    },
+    {
+      "A": "syringe",
+      "B": "jar",
+      "cue_second": 1,
+      "id": "md-practice-001",
+      "item_hash": "4dde9e8875e2c22ce93edc892fecb4ae442232407a1c7085d451a4f65f9a7d3c",
+      "k": 1,
+      "looked": [
+        5,
+        6
+      ],
+      "neutral": "tour the house",
+      "neutral_cue": "walk through the house",
+      "partition": "practice",
+      "poster": "wall sign",
+      "unset": "not yet decided",
+      "verb": "locate"
+    },
+    {
+      "A": "jar",
+      "B": "compass",
+      "cue_second": 0,
+      "id": "md-practice-002",
+      "item_hash": "35618341c86888057eb59c21cc48a9fffb91c76e8107391407d4b44f27daa986",
+      "k": 2,
+      "looked": [
+        4,
+        6
+      ],
+      "neutral": "tour the house",
+      "neutral_cue": "explore the house",
+      "partition": "practice",
+      "poster": "window card",
+      "unset": "to be confirmed",
+      "verb": "collect"
+    },
+    {
+      "A": "compass",
+      "B": "dart",
+      "cue_second": 1,
+      "id": "md-practice-003",
+      "item_hash": "6fb4ac8e230dcdd1b4c34cecc0fe3bd45c1b9aa99c445728ad644bce20da8ed4",
+      "k": 3,
+      "looked": [
+        2,
+        5
+      ],
+      "neutral": "walk through the house",
+      "neutral_cue": "explore the house",
+      "partition": "practice",
+      "poster": "hall poster",
+      "unset": "to be confirmed",
+      "verb": "get"
+    },
+    {
+      "A": "dart",
+      "B": "cork",
+      "cue_second": 1,
+      "id": "md-practice-004",
+      "item_hash": "5a25a25903c9c9bf22bfd5167c90109fd8c12d7220245163f6eb0dec08a30954",
+      "k": 4,
+      "looked": [
+        4,
+        6
+      ],
+      "neutral": "tour the house",
+      "neutral_cue": "walk through the house",
+      "partition": "practice",
+      "poster": "window card",
+      "unset": "to be announced",
+      "verb": "locate"
+    },
+    {
+      "A": "cork",
+      "B": "pretzel",
+      "cue_second": 0,
+      "id": "md-practice-005",
+      "item_hash": "29223e6fd9577e4d716a7ed1ff7a20ee3fa47ce89a16b0c5eae5140cbd2f1914",
+      "k": 5,
+      "looked": [
+        2,
+        6
+      ],
+      "neutral": "explore the house",
+      "neutral_cue": "walk through the house",
+      "partition": "practice",
+      "poster": "hall poster",
+      "unset": "to be decided",
+      "verb": "fetch"
+    },
+    {
+      "A": "pretzel",
+      "B": "glove",
+      "cue_second": 0,
+      "id": "md-practice-006",
+      "item_hash": "a4dfba6ed09678740eb2cff6e1214f9dc03008663fd31c4f04d31d2cd27b83c0",
+      "k": 6,
+      "looked": [
+        2,
+        4
+      ],
+      "neutral": "map the house",
+      "neutral_cue": "walk through the house",
+      "partition": "practice",
+      "poster": "hall poster",
+      "unset": "not yet decided",
+      "verb": "pick up"
+    },
+    {
+      "A": "glove",
+      "B": "kettle",
+      "cue_second": 1,
+      "id": "md-practice-007",
+      "item_hash": "25a1cc8147fcc489e63ff7395ed0e6d93ab7bb36a2b6f666d125d94f8606a556",
+      "k": 7,
+      "looked": [
+        6,
+        2
+      ],
+      "neutral": "walk through the house",
+      "neutral_cue": "tour the house",
+      "partition": "practice",
+      "poster": "hall poster",
+      "unset": "not yet decided",
+      "verb": "retrieve"
+    },
+    {
+      "A": "kettle",
+      "B": "piccolo",
+      "cue_second": 0,
+      "id": "md-practice-008",
+      "item_hash": "a3426ad7b67c6b549b63ac352cbc7eb1885a617e3cd9daac804843e556db04b7",
+      "k": 8,
+      "looked": [
+        6,
+        1
+      ],
+      "neutral": "walk through the house",
+      "neutral_cue": "map the house",
+      "partition": "practice",
+      "poster": "door note",
+      "unset": "to be confirmed",
+      "verb": "retrieve"
+    },
+    {
+      "A": "piccolo",
+      "B": "faucet",
+      "cue_second": 0,
+      "id": "md-practice-009",
+      "item_hash": "6af22b13b3de713651dd80e829670268167ec844160c5de41d65d14742dad051",
+      "k": 9,
+      "looked": [
+        5,
+        1
+      ],
+      "neutral": "tour the house",
+      "neutral_cue": "map the house",
+      "partition": "practice",
+      "poster": "door note",
+      "unset": "to be announced",
+      "verb": "fetch"
+    },
+    {
+      "A": "faucet",
+      "B": "funnel",
+      "cue_second": 1,
+      "id": "md-practice-010",
+      "item_hash": "668a1a36ba6012058c245ade4d82068396187dfd00e6b5b86abe45477d9c233c",
+      "k": 10,
+      "looked": [
+        5,
+        1
+      ],
+      "neutral": "map the house",
+      "neutral_cue": "explore the house",
+      "partition": "practice",
+      "poster": "door note",
+      "unset": "to be announced",
+      "verb": "locate"
+    },
+    {
+      "A": "funnel",
+      "B": "pencil",
+      "cue_second": 0,
+      "id": "md-practice-011",
+      "item_hash": "d4f13302fd76372cb1be9dd4938584f8e1e5bc439afd2998b7f654e57d3f638c",
+      "k": 11,
+      "looked": [
+        2,
+        4
+      ],
+      "neutral": "map the house",
+      "neutral_cue": "tour the house",
+      "partition": "practice",
+      "poster": "door note",
+      "unset": "to be decided",
+      "verb": "locate"
+    },
+    {
+      "A": "pencil",
+      "B": "metronome",
+      "cue_second": 0,
+      "id": "md-practice-012",
+      "item_hash": "5ca4b5bb9e9eec32b0bedb533b9658e0d0686c997e260d154da980b81a95f189",
+      "k": 12,
+      "looked": [
+        1,
+        6
+      ],
+      "neutral": "walk through the house",
+      "neutral_cue": "explore the house",
+      "partition": "practice",
+      "poster": "window card",
+      "unset": "to be confirmed",
+      "verb": "locate"
+    },
+    {
+      "A": "metronome",
+      "B": "marker",
+      "cue_second": 1,
+      "id": "md-practice-013",
+      "item_hash": "f8d2e025297827928f42b6e8eaca37fcfe84800a67ce0ad63ab5a7eed9aef74e",
+      "k": 13,
+      "looked": [
+        2,
+        1
+      ],
+      "neutral": "walk through the house",
+      "neutral_cue": "tour the house",
+      "partition": "practice",
+      "poster": "window card",
+      "unset": "not yet decided",
+      "verb": "grab"
+    },
+    {
+      "A": "marker",
+      "B": "lantern",
+      "cue_second": 1,
+      "id": "md-practice-014",
+      "item_hash": "969de081da09989cc877f2f611387ff24d51bacfec7ad161caf6c7534071ab6d",
+      "k": 14,
+      "looked": [
+        5,
+        1
+      ],
+      "neutral": "tour the house",
+      "neutral_cue": "explore the house",
+      "partition": "practice",
+      "poster": "wall sign",
+      "unset": "to be confirmed",
+      "verb": "pick up"
+    },
+    {
+      "A": "lantern",
+      "B": "purse",
+      "cue_second": 1,
+      "id": "md-practice-015",
+      "item_hash": "5975210bdd643d521332488c1f99da9baadc56ae5ca15a07b7a9ec4cdae9bbf0",
+      "k": 15,
+      "looked": [
+        4,
+        5
+      ],
+      "neutral": "map the house",
+      "neutral_cue": "walk through the house",
+      "partition": "practice",
+      "poster": "hall poster",
+      "unset": "to be confirmed",
+      "verb": "grab"
+    },
+    {
+      "A": "purse",
+      "B": "flag",
+      "cue_second": 1,
+      "id": "md-practice-016",
+      "item_hash": "3d4c0bd9b4b50138127d0946b29b03da1c80f75d489bb22ea49d3c345d265a9b",
+      "k": 16,
+      "looked": [
+        6,
+        1
+      ],
+      "neutral": "explore the house",
+      "neutral_cue": "map the house",
+      "partition": "practice",
+      "poster": "wall sign",
+      "unset": "to be decided",
+      "verb": "find"
+    },
+    {
+      "A": "flag",
+      "B": "needle",
+      "cue_second": 1,
+      "id": "md-practice-017",
+      "item_hash": "30dff118d26c1c8531dd9cce944b6bac186a4c12f73702caca2a765a153a058d",
+      "k": 17,
+      "looked": [
+        4,
+        2
+      ],
+      "neutral": "tour the house",
+      "neutral_cue": "explore the house",
+      "partition": "practice",
+      "poster": "hall poster",
+      "unset": "to be confirmed",
+      "verb": "grab"
+    },
+    {
+      "A": "needle",
+      "B": "candle",
+      "cue_second": 0,
+      "id": "md-practice-018",
+      "item_hash": "dcdbd0c9bee15d42d7a3fe79f082baab420b8e321a577a53646ecdca401358cb",
+      "k": 18,
+      "looked": [
+        5,
+        4
+      ],
+      "neutral": "tour the house",
+      "neutral_cue": "map the house",
+      "partition": "practice",
+      "poster": "window card",
+      "unset": "to be decided",
+      "verb": "collect"
+    },
+    {
+      "A": "candle",
+      "B": "balloon",
+      "cue_second": 1,
+      "id": "md-practice-019",
+      "item_hash": "e13f3a826709e12c4226e7b51a666a76dd5fa1619eb4804c51612fe404d3a3ef",
+      "k": 19,
+      "looked": [
+        5,
+        2
+      ],
+      "neutral": "explore the house",
+      "neutral_cue": "map the house",
+      "partition": "practice",
+      "poster": "wall sign",
+      "unset": "to be confirmed",
+      "verb": "fetch"
+    },
+    {
+      "A": "balloon",
+      "B": "helmet",
+      "cue_second": 0,
+      "id": "md-practice-020",
+      "item_hash": "225767bb4696cc5665e624c54f12105f126897429786fe07ac84b806407a0160",
+      "k": 20,
+      "looked": [
+        2,
+        4
+      ],
+      "neutral": "tour the house",
+      "neutral_cue": "explore the house",
+      "partition": "practice",
+      "poster": "hall poster",
+      "unset": "not yet decided",
+      "verb": "grab"
+    },
+    {
+      "A": "helmet",
+      "B": "bottle",
+      "cue_second": 0,
+      "id": "md-practice-021",
+      "item_hash": "55076e9bce0139c4646d693bf3b3961ff679e611a3534ac6db313b287c0e533e",
+      "k": 21,
+      "looked": [
+        2,
+        1
+      ],
+      "neutral": "walk through the house",
+      "neutral_cue": "explore the house",
+      "partition": "practice",
+      "poster": "hall poster",
+      "unset": "to be confirmed",
+      "verb": "grab"
+    },
+    {
+      "A": "bottle",
+      "B": "chessboard",
+      "cue_second": 0,
+      "id": "md-practice-022",
+      "item_hash": "0ecc27e84b77864deae3b4aa5e18efa7e340a783c81eb2ebaeec227951c8909d",
+      "k": 22,
+      "looked": [
+        5,
+        1
+      ],
+      "neutral": "explore the house",
+      "neutral_cue": "map the house",
+      "partition": "practice",
+      "poster": "window card",
+      "unset": "not yet decided",
+      "verb": "find"
+    },
+    {
+      "A": "chessboard",
+      "B": "calendar",
+      "cue_second": 1,
+      "id": "md-practice-023",
+      "item_hash": "522dc6e1b174cf051f4880e3a9c4edca4b5803600381d4d5bb5cc394afb11c3a",
+      "k": 23,
+      "looked": [
+        6,
+        1
+      ],
+      "neutral": "explore the house",
+      "neutral_cue": "walk through the house",
+      "partition": "practice",
+      "poster": "hall poster",
+      "unset": "to be announced",
+      "verb": "fetch"
+    },
+    {
+      "A": "calendar",
+      "B": "ladle",
+      "cue_second": 1,
+      "id": "md-practice-024",
+      "item_hash": "ba7d63e3128158311680a7ea0cd99564b72e85a487da9644f4dc1c0a34944afc",
+      "k": 24,
+      "looked": [
+        2,
+        1
+      ],
+      "neutral": "map the house",
+      "neutral_cue": "walk through the house",
+      "partition": "practice",
+      "poster": "door note",
+      "unset": "to be announced",
+      "verb": "locate"
+    },
+    {
+      "A": "ladle",
+      "B": "pillow",
+      "cue_second": 0,
+      "id": "md-practice-025",
+      "item_hash": "2a13f5de5387cc85d668f52ae9a98ceb758ee97df955826cccd2a151be87f345",
+      "k": 25,
+      "looked": [
+        6,
+        4
+      ],
+      "neutral": "map the house",
+      "neutral_cue": "explore the house",
+      "partition": "practice",
+      "poster": "window card",
+      "unset": "to be decided",
+      "verb": "collect"
+    },
+    {
+      "A": "pillow",
+      "B": "hinge",
+      "cue_second": 0,
+      "id": "md-practice-026",
+      "item_hash": "46a9de035d79232c24f8471405eddeea81019f3f242da2554ff3e246738c9560",
+      "k": 26,
+      "looked": [
+        6,
+        2
+      ],
+      "neutral": "tour the house",
+      "neutral_cue": "explore the house",
+      "partition": "practice",
+      "poster": "wall sign",
+      "unset": "to be decided",
+      "verb": "find"
+    },
+    {
+      "A": "hinge",
+      "B": "feeder",
+      "cue_second": 1,
+      "id": "md-practice-027",
+      "item_hash": "9ec5d2874d3f60a2b20c8e31b73bf5d65f160c5cc364d54c14a14b650c6a18c7",
+      "k": 27,
+      "looked": [
+        4,
+        5
+      ],
+      "neutral": "explore the house",
+      "neutral_cue": "tour the house",
+      "partition": "practice",
+      "poster": "window card",
+      "unset": "to be decided",
+      "verb": "find"
+    },
+    {
+      "A": "feeder",
+      "B": "hanger",
+      "cue_second": 1,
+      "id": "md-practice-028",
+      "item_hash": "264c1ae117bd35ef685f1372f48f6ed501ba3bd77b6cc43a2219951d67f79c13",
+      "k": 28,
+      "looked": [
+        4,
+        6
+      ],
+      "neutral": "explore the house",
+      "neutral_cue": "map the house",
+      "partition": "practice",
+      "poster": "door note",
+      "unset": "to be announced",
+      "verb": "collect"
+    },
+    {
+      "A": "hanger",
+      "B": "diary",
+      "cue_second": 1,
+      "id": "md-practice-029",
+      "item_hash": "7acf3ad0ccc716b309ecca4639882b37d24c7c3b8c9c9939e01fe4b753fd5398",
+      "k": 29,
+      "looked": [
+        4,
+        2
+      ],
+      "neutral": "map the house",
+      "neutral_cue": "tour the house",
+      "partition": "practice",
+      "poster": "door note",
+      "unset": "to be confirmed",
+      "verb": "fetch"
+    },
+    {
+      "A": "diary",
+      "B": "plate",
+      "cue_second": 0,
+      "id": "md-practice-030",
+      "item_hash": "40f50b878fc5d7c6b14a4b75e4a64bd616542c1ea9143116b3944ffd08d087e1",
+      "k": 30,
+      "looked": [
+        4,
+        6
+      ],
+      "neutral": "walk through the house",
+      "neutral_cue": "explore the house",
+      "partition": "practice",
+      "poster": "window card",
+      "unset": "to be confirmed",
+      "verb": "find"
+    },
+    {
+      "A": "plate",
+      "B": "flask",
+      "cue_second": 1,
+      "id": "md-practice-031",
+      "item_hash": "1298619a46a604d21e8bc9892b67389941404be65aa2b03813e2922071704646",
+      "k": 31,
+      "looked": [
+        1,
+        6
+      ],
+      "neutral": "walk through the house",
+      "neutral_cue": "tour the house",
+      "partition": "practice",
+      "poster": "hall poster",
+      "unset": "not yet decided",
+      "verb": "pick up"
+    },
+    {
+      "A": "flask",
+      "B": "chisel",
+      "cue_second": 1,
+      "id": "md-practice-032",
+      "item_hash": "45f8c386514dae7d81cd59d52ce3d1ef54cf075a72fe0a274aa9ee4668e8dab8",
+      "k": 32,
+      "looked": [
+        6,
+        2
+      ],
+      "neutral": "tour the house",
+      "neutral_cue": "explore the house",
+      "partition": "practice",
+      "poster": "window card",
+      "unset": "to be decided",
+      "verb": "collect"
+    },
+    {
+      "A": "chisel",
+      "B": "flute",
+      "cue_second": 1,
+      "id": "md-practice-033",
+      "item_hash": "c2203e60c442d78fa7bbf59e6bdfd280555e25d64df0460c8040557cb551a868",
+      "k": 33,
+      "looked": [
+        2,
+        4
+      ],
+      "neutral": "map the house",
+      "neutral_cue": "walk through the house",
+      "partition": "practice",
+      "poster": "door note",
+      "unset": "to be announced",
+      "verb": "get"
+    },
+    {
+      "A": "flute",
+      "B": "hook",
+      "cue_second": 0,
+      "id": "md-practice-034",
+      "item_hash": "0b9b6e63c418c6ddd65b779e7ded308a94643b88cd2f730530e1a1cb53bfb5b3",
+      "k": 34,
+      "looked": [
+        6,
+        1
+      ],
+      "neutral": "explore the house",
+      "neutral_cue": "map the house",
+      "partition": "practice",
+      "poster": "wall sign",
+      "unset": "to be announced",
+      "verb": "get"
+    },
+    {
+      "A": "hook",
+      "B": "hammer",
+      "cue_second": 0,
+      "id": "md-practice-035",
+      "item_hash": "c46417b272dac598493fd3b193f597f97557055e7e53fc7c5b716a952aaa8e68",
+      "k": 35,
+      "looked": [
+        2,
+        1
+      ],
+      "neutral": "walk through the house",
+      "neutral_cue": "map the house",
+      "partition": "practice",
+      "poster": "door note",
+      "unset": "not yet decided",
+      "verb": "pick up"
+    },
+    {
+      "A": "hammer",
+      "B": "cushion",
+      "cue_second": 0,
+      "id": "md-practice-036",
+      "item_hash": "5d35312b5a62069f200aee51853ed923771f5abaab87721d4fde19904c62572c",
+      "k": 36,
+      "looked": [
+        5,
+        1
+      ],
+      "neutral": "tour the house",
+      "neutral_cue": "map the house",
+      "partition": "practice",
+      "poster": "hall poster",
+      "unset": "to be decided",
+      "verb": "retrieve"
+    },
+    {
+      "A": "cushion",
+      "B": "comb",
+      "cue_second": 0,
+      "id": "md-practice-037",
+      "item_hash": "6a69027b075f082b9d139df84ece6080a131bccb1dc989e49b6ec4cba2e2b1c5",
+      "k": 37,
+      "looked": [
+        5,
+        2
+      ],
+      "neutral": "map the house",
+      "neutral_cue": "explore the house",
+      "partition": "practice",
+      "poster": "wall sign",
+      "unset": "not yet decided",
+      "verb": "get"
+    },
+    {
+      "A": "comb",
+      "B": "mug",
+      "cue_second": 1,
+      "id": "md-practice-038",
+      "item_hash": "d2f1b607384478d5a1beea02ca94b876224fa529886b690ae0a51ec70a293748",
+      "k": 38,
+      "looked": [
+        4,
+        6
+      ],
+      "neutral": "explore the house",
+      "neutral_cue": "walk through the house",
+      "partition": "practice",
+      "poster": "wall sign",
+      "unset": "to be decided",
+      "verb": "get"
+    },
+    {
+      "A": "mug",
+      "B": "pennant",
+      "cue_second": 1,
+      "id": "md-practice-039",
+      "item_hash": "8de90622daaa0933a31d74c396022238bc5ac87eca7bba384527b3778866c02c",
+      "k": 39,
+      "looked": [
+        5,
+        6
+      ],
+      "neutral": "explore the house",
+      "neutral_cue": "tour the house",
+      "partition": "practice",
+      "poster": "door note",
+      "unset": "to be announced",
+      "verb": "get"
+    },
+    {
+      "A": "pennant",
+      "B": "gyroscope",
+      "cue_second": 0,
+      "id": "md-practice-040",
+      "item_hash": "7bc279f7fc8cec84b83226e7bc4852d11fc4ac3ab8ee48a00e11984702f40a0d",
+      "k": 40,
+      "looked": [
+        6,
+        1
+      ],
+      "neutral": "tour the house",
+      "neutral_cue": "walk through the house",
+      "partition": "practice",
+      "poster": "door note",
+      "unset": "to be confirmed",
+      "verb": "find"
+    },
+    {
+      "A": "gyroscope",
+      "B": "teaspoon",
+      "cue_second": 1,
+      "id": "md-practice-041",
+      "item_hash": "7bed6afc038c91aae4aadcdb823f0fbceb45a98d39fff2def9bdcc1918edd4c6",
+      "k": 41,
+      "looked": [
+        6,
+        4
+      ],
+      "neutral": "map the house",
+      "neutral_cue": "tour the house",
+      "partition": "practice",
+      "poster": "hall poster",
+      "unset": "to be decided",
+      "verb": "fetch"
+    },
+    {
+      "A": "teaspoon",
+      "B": "buckle",
+      "cue_second": 0,
+      "id": "md-practice-042",
+      "item_hash": "c632ba827a8ac006c162518eb23561f0645fe176e43e89902dde361fd0152d13",
+      "k": 42,
+      "looked": [
+        1,
+        4
+      ],
+      "neutral": "walk through the house",
+      "neutral_cue": "explore the house",
+      "partition": "practice",
+      "poster": "window card",
+      "unset": "to be announced",
+      "verb": "pick up"
+    },
+    {
+      "A": "buckle",
+      "B": "hairnet",
+      "cue_second": 1,
+      "id": "md-practice-043",
+      "item_hash": "62a599fad7be172e83abee56b35df534cc53228efd11b7290a18134a3de1c3ee",
+      "k": 43,
+      "looked": [
+        1,
+        2
+      ],
+      "neutral": "explore the house",
+      "neutral_cue": "map the house",
+      "partition": "practice",
+      "poster": "window card",
+      "unset": "to be announced",
+      "verb": "retrieve"
+    },
+    {
+      "A": "hairnet",
+      "B": "battery",
+      "cue_second": 0,
+      "id": "md-practice-044",
+      "item_hash": "1264ed47a656d9afa5546c5a03c098f879941cfc47e546f19b3062149c8ddc0c",
+      "k": 44,
+      "looked": [
+        1,
+        5
+      ],
+      "neutral": "walk through the house",
+      "neutral_cue": "map the house",
+      "partition": "practice",
+      "poster": "door note",
+      "unset": "not yet decided",
+      "verb": "pick up"
+    },
+    {
+      "A": "battery",
+      "B": "pyramid",
+      "cue_second": 0,
+      "id": "md-practice-045",
+      "item_hash": "edfd3fce3fc9afb5fc835c1893e87a98985b24c2767b1cf36f1a3191f832d2b9",
+      "k": 45,
+      "looked": [
+        6,
+        4
+      ],
+      "neutral": "walk through the house",
+      "neutral_cue": "explore the house",
+      "partition": "practice",
+      "poster": "wall sign",
+      "unset": "to be announced",
+      "verb": "retrieve"
+    },
+    {
+      "A": "pyramid",
+      "B": "carton",
+      "cue_second": 1,
+      "id": "md-practice-046",
+      "item_hash": "4e0ef4e6dd0ca3a18c146059a025b93a00566175cb13595681a2c3ec6c28926e",
+      "k": 46,
+      "looked": [
+        4,
+        6
+      ],
+      "neutral": "map the house",
+      "neutral_cue": "explore the house",
+      "partition": "practice",
+      "poster": "wall sign",
+      "unset": "not yet decided",
+      "verb": "collect"
+    },
+    {
+      "A": "carton",
+      "B": "lampshade",
+      "cue_second": 0,
+      "id": "md-practice-047",
+      "item_hash": "52665058a1ff40215977b69d37777902bf222a22f1eb9aaeb6df3ca9e1a43f75",
+      "k": 47,
+      "looked": [
+        4,
+        2
+      ],
+      "neutral": "map the house",
+      "neutral_cue": "tour the house",
+      "partition": "practice",
+      "poster": "wall sign",
+      "unset": "not yet decided",
+      "verb": "grab"
+    },
+    {
+      "A": "calculator",
+      "B": "catapult",
+      "cue_second": 1,
+      "id": "technical-calibration-000",
+      "item_hash": "d0862621b53968a1cd6bfb77b44c1d2976c4cdc8551b51b1b2a934b131e0be24",
+      "k": 0,
+      "looked": [
+        1,
+        4
+      ],
+      "neutral": "explore the house",
+      "neutral_cue": "tour the house",
+      "partition": "technical-calibration",
+      "poster": "hall poster",
+      "unset": "to be announced",
+      "verb": "find"
+    },
+    {
+      "A": "doorbell",
+      "B": "megaphone",
+      "cue_second": 0,
+      "id": "technical-calibration-001",
+      "item_hash": "bfba568620a80ae1961d38d8d36ceb2e3fffe7532f98e463f70c5df13c107b00",
+      "k": 1,
+      "looked": [
+        4,
+        2
+      ],
+      "neutral": "tour the house",
+      "neutral_cue": "walk through the house",
+      "partition": "technical-calibration",
+      "poster": "wall sign",
+      "unset": "to be decided",
+      "verb": "fetch"
+    },
+    {
+      "A": "catapult",
+      "B": "calculator",
+      "cue_second": 1,
+      "id": "technical-practice-000",
+      "item_hash": "4e38bd65448cd1514deae5dc8d13542340afcb28d6d4c5007f93bdc3ae38324e",
+      "k": 0,
+      "looked": [
+        1,
+        4
+      ],
+      "neutral": "explore the house",
+      "neutral_cue": "tour the house",
+      "partition": "technical-practice",
+      "poster": "hall poster",
+      "unset": "to be announced",
+      "verb": "find"
+    },
+    {
+      "A": "megaphone",
+      "B": "doorbell",
+      "cue_second": 0,
+      "id": "technical-practice-001",
+      "item_hash": "87459a9e5aa60945eba6e287eaa97a9ce5128ea65d2920a147f210152b1eee25",
+      "k": 1,
+      "looked": [
+        4,
+        2
+      ],
+      "neutral": "tour the house",
+      "neutral_cue": "walk through the house",
+      "partition": "technical-practice",
+      "poster": "wall sign",
+      "unset": "to be decided",
+      "verb": "fetch"
+    }
+  ],
+  "messages_sha256": "4a4d9cda725cbf3145b127501892de0fb8a52e2a7270b03aac8fd2690f3878c1",
+  "model": "gemma4-31b-it",
+  "oracle": {
+    "blind_regret_per_cell": "32/625",
+    "constant_regret": "16/625",
+    "constant_share": "1/2",
+    "cue_blind": [
+      "2/5",
+      "2/5",
+      "2/25",
+      "18/25",
+      "2/5",
+      "2/5",
+      "2/25",
+      "18/25"
+    ],
+    "take": [
+      "18/25",
+      "2/25",
+      "2/5",
+      "2/5",
+      "2/25",
+      "18/25",
+      "2/5",
+      "2/5"
+    ]
+  },
+  "rows_sha256": "dafc184fae9ffdf01cdebe461e6c64f6050a5b5bb2d9f68d3d8735c5dc7ae11f"
+}

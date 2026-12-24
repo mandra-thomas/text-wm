@@ -1,0 +1,22 @@
+{
+  "wf/research/bg/build.py": {
+    "commit": "7167f6e6c6e3d97c511268ea85db46cc9d59afbe",
+    "sha256": "b4558ae01b307581cd56a885cb3da8f2f2ff7f45c98a9b1b77f5c5bb152ab8b2"
+  },
+  "wf/research/bg/calib.py": {
+    "commit": "7167f6e6c6e3d97c511268ea85db46cc9d59afbe",
+    "sha256": "e2846829fc78663fb8579db7d0f47f6ee68e1102da5888c3ed3d6ce6fdb0fc85"
+  },
+  "wf/research/bg/world.py": {
+    "commit": "7167f6e6c6e3d97c511268ea85db46cc9d59afbe",
+    "sha256": "2e641c74b8fa7f8ff8a242d466e3feeb1cc9bc3a366db21afa121a29b650000f"
+  },
+  "wf/research/md/build.py": {
+    "commit": "e8825eecec53cfaabf5524aa8bd6f8d8af7bcd8a",
+    "sha256": "004cf0fafa818572033be55e87e8d8d20c21b3ffa4c2c3b7035765d31f5adac7"
+  },
+  "wf/research/md/gate.py": {
+    "commit": "e8825eecec53cfaabf5524aa8bd6f8d8af7bcd8a",
+    "sha256": "55366c6bc350bc2dd1dcf7882276ffd7406b0ef8bcd64e5d4d4bb38bef2cc3f0"
+  }
+}

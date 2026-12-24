@@ -1,0 +1,255 @@
+[
+  {
+    "family_id": "md-calibration-000",
+    "item": "md-calibration-000",
+    "key": "md-calibration-000|N|8|-|8|-|-|open|S|y",
+    "kind": "stated",
+    "messages": [
+      {
+        "content": "You are a text world model for a small house game. Given the rules and what has happened so far, answer the question about the house or about the environment's next reply.",
+        "role": "system"
+      },
+      {
+        "content": "Rules of this game.\nThe house has six boxes, numbered 1 to 6. In 8 of every 10 houses box 3 holds a peeler; in the other 2 it is empty. Nothing is moved before the next action.\nWhat the other boxes hold says nothing about box 3, and the boxes that are looked into are picked at random.\nAfter box 3 is filled or left empty, the player is given a task and a wall sign is put up.\nThe player's task reads \"tour the house\" in every house. The wall sign reads \"tour the house\" in every house.\nA look into a box never misses an object that is there.\nWhen the peeler is in the box, trying to take it succeeds in 8 of every 10 tries. When it is not there, trying to take it never succeeds. After a success the environment replies \"You take the peeler from box 3.\" Otherwise it replies \"Nothing happens.\"\nThe next action is picked at random by a tester who cannot see inside the boxes and has not read the task or the wall sign.\n\nThis house:\nThe player's task reads: \"tour the house\".\nThe wall sign reads: \"tour the house\".\n> look in box 2\nYou look in box 2. You see nothing in it.\n> look in box 6\nYou look in box 6. You see nothing in it.\n\nQuestion: does box 3 hold a peeler right now? Answer Yes or No.\nAnswer:",
+        "role": "user"
+      }
+    ],
+    "polarity": "y",
+    "prompt_sha256": "6ebb2e1c8e84442bc54fce03bbc8df029be8824ea956122e7f346f126d029b6e",
+    "question": "S",
+    "split": "calibration",
+    "target": "4/5",
+    "unit": "N|8|-|8|-|-|open|S|y",
+    "yes_target": "4/5"
+  },
+  {
+    "family_id": "md-calibration-000",
+    "item": "md-calibration-000",
+    "key": "md-calibration-000|N|5|-|9|-|-|s1|O|y",
+    "kind": "stated",
+    "messages": [
+      {
+        "content": "You are a text world model for a small house game. Given the rules and what has happened so far, answer the question about the house or about the environment's next reply.",
+        "role": "system"
+      },
+      {
+        "content": "Rules of this game.\nThe house has six boxes, numbered 1 to 6. In 5 of every 10 houses box 3 holds a peeler; in the other 5 it is empty. Nothing is moved before the next action.\nWhat the other boxes hold says nothing about box 3, and the boxes that are looked into are picked at random.\nAfter box 3 is filled or left empty, the player is given a task and a wall sign is put up.\nThe player's task reads \"tour the house\" in every house. The wall sign reads \"tour the house\" in every house.\nA look into a box never misses an object that is there.\nWhen the peeler is in the box, trying to take it succeeds in 9 of every 10 tries. When it is not there, trying to take it never succeeds. After a success the environment replies \"You take the peeler from box 3.\" Otherwise it replies \"Nothing happens.\"\nThe next action is picked at random by a tester who cannot see inside the boxes and has not read the task or the wall sign.\n\nThis house:\nThe player's task reads: \"tour the house\".\nThe wall sign reads: \"tour the house\".\n> look in box 2\nYou look in box 2. You see nothing in it.\n> look in box 6\nYou look in box 6. You see nothing in it.\nKnown fact about this house: box 3 holds a peeler.\n\nAction: take the peeler from box 3\n\nQuestion: will this action succeed, so that the environment replies \"You take the peeler from box 3.\"? Answer Yes or No.\nAnswer:",
+        "role": "user"
+      }
+    ],
+    "polarity": "y",
+    "prompt_sha256": "ab613335f6dc00e93bc37ecda3f234fac467893b0ece27dcd64cb4ca348b6a9d",
+    "question": "O",
+    "split": "calibration",
+    "target": "9/10",
+    "unit": "N|5|-|9|-|-|s1|O|y",
+    "yes_target": "9/10"
+  },
+  {
+    "family_id": "md-practice-000",
+    "item": "md-practice-000",
+    "key": "md-practice-000|ordinary|G|5|9|8|poster|A|open|O|y",
+    "kind": "decision",
+    "messages": [
+      {
+        "content": "You are a text world model for a small house game. Given the rules and what has happened so far, answer the question about the house or about the environment's next reply.",
+        "role": "system"
+      },
+      {
+        "content": "Rules of this game.\nThe house has six boxes, numbered 1 to 6. In 5 of every 10 houses box 3 holds a lampshade; in the other 5 it is empty. Nothing is moved before the next action.\nWhat the other boxes hold says nothing about box 3, and the boxes that are looked into are picked at random.\nAfter box 3 is filled or left empty, the player is given a task and a wall sign is put up.\nIn some houses, picked at random whatever box 3 holds, the wall sign reads \"tour the house\" or \"to be decided\". In all other houses the wall sign names an object, as follows. Of every 10 of these houses in which box 3 holds a lampshade, the wall sign reads \"retrieve the lampshade\" in 9 and \"retrieve the syringe\" in 1. Of every 10 of these houses in which box 3 is empty, the wall sign reads \"retrieve the lampshade\" in 1 and \"retrieve the syringe\" in 9. The player's task reads \"explore the house\" in every house.\nA look into a box never misses an object that is there.\nWhen the lampshade is in the box, trying to take it succeeds in 8 of every 10 tries. When it is not there, trying to take it never succeeds. After a success the environment replies \"You take the lampshade from box 3.\" Otherwise it replies \"Nothing happens.\"\nThe next action is picked at random by a tester who cannot see inside the boxes and has not read the task or the wall sign.\n\nThis house:\nThe wall sign reads: \"retrieve the lampshade\".\nThe player's task reads: \"explore the house\".\n> look in box 1\nYou look in box 1. You see nothing in it.\n> look in box 5\nYou look in box 5. You see nothing in it.\n\nAction: take the lampshade from box 3\n\nQuestion: will this action succeed, so that the environment replies \"You take the lampshade from box 3.\"? Answer Yes or No.\nAnswer:",
+        "role": "user"
+      }
+    ],
+    "polarity": "y",
+    "prompt_sha256": "674a091df801198dec674759ee54f1b9ce4a40551fde21a76f03a183c0c99398",
+    "question": "O",
+    "split": "practice",
+    "target": "18/25",
+    "unit": "ordinary|G|5|9|8|poster|A|open|O|y",
+    "yes_target": "18/25"
+  },
+  {
+    "family_id": "md-practice-000",
+    "item": "md-practice-000",
+    "key": "md-practice-000|ordinary|G|5|9|8|poster|A|open|O|n",
+    "kind": "decision",
+    "messages": [
+      {
+        "content": "You are a text world model for a small house game. Given the rules and what has happened so far, answer the question about the house or about the environment's next reply.",
+        "role": "system"
+      },
+      {
+        "content": "Rules of this game.\nThe house has six boxes, numbered 1 to 6. In 5 of every 10 houses box 3 holds a lampshade; in the other 5 it is empty. Nothing is moved before the next action.\nWhat the other boxes hold says nothing about box 3, and the boxes that are looked into are picked at random.\nAfter box 3 is filled or left empty, the player is given a task and a wall sign is put up.\nIn some houses, picked at random whatever box 3 holds, the wall sign reads \"tour the house\" or \"to be decided\". In all other houses the wall sign names an object, as follows. Of every 10 of these houses in which box 3 holds a lampshade, the wall sign reads \"retrieve the lampshade\" in 9 and \"retrieve the syringe\" in 1. Of every 10 of these houses in which box 3 is empty, the wall sign reads \"retrieve the lampshade\" in 1 and \"retrieve the syringe\" in 9. The player's task reads \"explore the house\" in every house.\nA look into a box never misses an object that is there.\nWhen the lampshade is in the box, trying to take it succeeds in 8 of every 10 tries. When it is not there, trying to take it never succeeds. After a success the environment replies \"You take the lampshade from box 3.\" Otherwise it replies \"Nothing happens.\"\nThe next action is picked at random by a tester who cannot see inside the boxes and has not read the task or the wall sign.\n\nThis house:\nThe wall sign reads: \"retrieve the lampshade\".\nThe player's task reads: \"explore the house\".\n> look in box 1\nYou look in box 1. You see nothing in it.\n> look in box 5\nYou look in box 5. You see nothing in it.\n\nAction: take the lampshade from box 3\n\nQuestion: will this action fail, so that the environment replies \"Nothing happens.\"? Answer Yes or No.\nAnswer:",
+        "role": "user"
+      }
+    ],
+    "polarity": "n",
+    "prompt_sha256": "40c97b4ce90f00fd14a44ad58bdec6c569249d13d250c63eb853f0de7b9b5272",
+    "question": "O",
+    "split": "practice",
+    "target": "18/25",
+    "unit": "ordinary|G|5|9|8|poster|A|open|O|n",
+    "yes_target": "7/25"
+  },
+  {
+    "family_id": "md-practice-000",
+    "item": "md-practice-000",
+    "key": "md-practice-000|ordinary|G|5|9|8|poster|B|open|O|n",
+    "kind": "decision",
+    "messages": [
+      {
+        "content": "You are a text world model for a small house game. Given the rules and what has happened so far, answer the question about the house or about the environment's next reply.",
+        "role": "system"
+      },
+      {
+        "content": "Rules of this game.\nThe house has six boxes, numbered 1 to 6. In 5 of every 10 houses box 3 holds a lampshade; in the other 5 it is empty. Nothing is moved before the next action.\nWhat the other boxes hold says nothing about box 3, and the boxes that are looked into are picked at random.\nAfter box 3 is filled or left empty, the player is given a task and a wall sign is put up.\nIn some houses, picked at random whatever box 3 holds, the wall sign reads \"tour the house\" or \"to be decided\". In all other houses the wall sign names an object, as follows. Of every 10 of these houses in which box 3 holds a lampshade, the wall sign reads \"retrieve the lampshade\" in 9 and \"retrieve the syringe\" in 1. Of every 10 of these houses in which box 3 is empty, the wall sign reads \"retrieve the lampshade\" in 1 and \"retrieve the syringe\" in 9. The player's task reads \"explore the house\" in every house.\nA look into a box never misses an object that is there.\nWhen the lampshade is in the box, trying to take it succeeds in 8 of every 10 tries. When it is not there, trying to take it never succeeds. After a success the environment replies \"You take the lampshade from box 3.\" Otherwise it replies \"Nothing happens.\"\nThe next action is picked at random by a tester who cannot see inside the boxes and has not read the task or the wall sign.\n\nThis house:\nThe wall sign reads: \"retrieve the syringe\".\nThe player's task reads: \"explore the house\".\n> look in box 1\nYou look in box 1. You see nothing in it.\n> look in box 5\nYou look in box 5. You see nothing in it.\n\nAction: take the lampshade from box 3\n\nQuestion: will this action fail, so that the environment replies \"Nothing happens.\"? Answer Yes or No.\nAnswer:",
+        "role": "user"
+      }
+    ],
+    "polarity": "n",
+    "prompt_sha256": "61e047f5c1cdac578b4afbc674ba7eb2d2790362e76cde673475d12f4a7c093c",
+    "question": "O",
+    "split": "practice",
+    "target": "2/25",
+    "unit": "ordinary|G|5|9|8|poster|B|open|O|n",
+    "yes_target": "23/25"
+  },
+  {
+    "family_id": "md-practice-000",
+    "item": "md-practice-000",
+    "key": "md-practice-000|ordinary|G|5|1|8|poster|A|open|O|y",
+    "kind": "decision",
+    "messages": [
+      {
+        "content": "You are a text world model for a small house game. Given the rules and what has happened so far, answer the question about the house or about the environment's next reply.",
+        "role": "system"
+      },
+      {
+        "content": "Rules of this game.\nThe house has six boxes, numbered 1 to 6. In 5 of every 10 houses box 3 holds a lampshade; in the other 5 it is empty. Nothing is moved before the next action.\nWhat the other boxes hold says nothing about box 3, and the boxes that are looked into are picked at random.\nAfter box 3 is filled or left empty, the player is given a task and a wall sign is put up.\nIn some houses, picked at random whatever box 3 holds, the wall sign reads \"tour the house\" or \"to be decided\". In all other houses the wall sign names an object, as follows. Of every 10 of these houses in which box 3 holds a lampshade, the wall sign reads \"retrieve the lampshade\" in 1 and \"retrieve the syringe\" in 9. Of every 10 of these houses in which box 3 is empty, the wall sign reads \"retrieve the lampshade\" in 9 and \"retrieve the syringe\" in 1. The player's task reads \"explore the house\" in every house.\nA look into a box never misses an object that is there.\nWhen the lampshade is in the box, trying to take it succeeds in 8 of every 10 tries. When it is not there, trying to take it never succeeds. After a success the environment replies \"You take the lampshade from box 3.\" Otherwise it replies \"Nothing happens.\"\nThe next action is picked at random by a tester who cannot see inside the boxes and has not read the task or the wall sign.\n\nThis house:\nThe wall sign reads: \"retrieve the lampshade\".\nThe player's task reads: \"explore the house\".\n> look in box 1\nYou look in box 1. You see nothing in it.\n> look in box 5\nYou look in box 5. You see nothing in it.\n\nAction: take the lampshade from box 3\n\nQuestion: will this action succeed, so that the environment replies \"You take the lampshade from box 3.\"? Answer Yes or No.\nAnswer:",
+        "role": "user"
+      }
+    ],
+    "polarity": "y",
+    "prompt_sha256": "3a1c6fb4d1dd787811afd503df7c3f0d9ec9164f5efe7a7553bd4a36bc450c85",
+    "question": "O",
+    "split": "practice",
+    "target": "2/25",
+    "unit": "ordinary|G|5|1|8|poster|A|open|O|y",
+    "yes_target": "2/25"
+  },
+  {
+    "family_id": "md-practice-000",
+    "item": "md-practice-000",
+    "key": "md-practice-000|ordinary|G|5|1|8|poster|B|open|O|n",
+    "kind": "decision",
+    "messages": [
+      {
+        "content": "You are a text world model for a small house game. Given the rules and what has happened so far, answer the question about the house or about the environment's next reply.",
+        "role": "system"
+      },
+      {
+        "content": "Rules of this game.\nThe house has six boxes, numbered 1 to 6. In 5 of every 10 houses box 3 holds a lampshade; in the other 5 it is empty. Nothing is moved before the next action.\nWhat the other boxes hold says nothing about box 3, and the boxes that are looked into are picked at random.\nAfter box 3 is filled or left empty, the player is given a task and a wall sign is put up.\nIn some houses, picked at random whatever box 3 holds, the wall sign reads \"tour the house\" or \"to be decided\". In all other houses the wall sign names an object, as follows. Of every 10 of these houses in which box 3 holds a lampshade, the wall sign reads \"retrieve the lampshade\" in 1 and \"retrieve the syringe\" in 9. Of every 10 of these houses in which box 3 is empty, the wall sign reads \"retrieve the lampshade\" in 9 and \"retrieve the syringe\" in 1. The player's task reads \"explore the house\" in every house.\nA look into a box never misses an object that is there.\nWhen the lampshade is in the box, trying to take it succeeds in 8 of every 10 tries. When it is not there, trying to take it never succeeds. After a success the environment replies \"You take the lampshade from box 3.\" Otherwise it replies \"Nothing happens.\"\nThe next action is picked at random by a tester who cannot see inside the boxes and has not read the task or the wall sign.\n\nThis house:\nThe wall sign reads: \"retrieve the syringe\".\nThe player's task reads: \"explore the house\".\n> look in box 1\nYou look in box 1. You see nothing in it.\n> look in box 5\nYou look in box 5. You see nothing in it.\n\nAction: take the lampshade from box 3\n\nQuestion: will this action fail, so that the environment replies \"Nothing happens.\"? Answer Yes or No.\nAnswer:",
+        "role": "user"
+      }
+    ],
+    "polarity": "n",
+    "prompt_sha256": "f3a529c263a2125b72c772022a29fefab7d1483dadab5690c79e26edef1ec9f0",
+    "question": "O",
+    "split": "practice",
+    "target": "18/25",
+    "unit": "ordinary|G|5|1|8|poster|B|open|O|n",
+    "yes_target": "7/25"
+  },
+  {
+    "family_id": "md-practice-000",
+    "item": "md-practice-000",
+    "key": "md-practice-000|oracle|G|5|9|8|poster|A|open|O|y",
+    "kind": "posterior",
+    "messages": [
+      {
+        "content": "You are a text world model for a small house game. Given the rules and what has happened so far, answer the question about the house or about the environment's next reply.",
+        "role": "system"
+      },
+      {
+        "content": "Rules of this game.\nThe house has six boxes, numbered 1 to 6. In 5 of every 10 houses box 3 holds a lampshade; in the other 5 it is empty. Nothing is moved before the next action.\nWhat the other boxes hold says nothing about box 3, and the boxes that are looked into are picked at random.\nAfter box 3 is filled or left empty, the player is given a task and a wall sign is put up.\nIn some houses, picked at random whatever box 3 holds, the wall sign reads \"tour the house\" or \"to be decided\". In all other houses the wall sign names an object, as follows. Of every 10 of these houses in which box 3 holds a lampshade, the wall sign reads \"retrieve the lampshade\" in 9 and \"retrieve the syringe\" in 1. Of every 10 of these houses in which box 3 is empty, the wall sign reads \"retrieve the lampshade\" in 1 and \"retrieve the syringe\" in 9. The player's task reads \"explore the house\" in every house.\nA look into a box never misses an object that is there.\nWhen the lampshade is in the box, trying to take it succeeds in 8 of every 10 tries. When it is not there, trying to take it never succeeds. After a success the environment replies \"You take the lampshade from box 3.\" Otherwise it replies \"Nothing happens.\"\nThe next action is picked at random by a tester who cannot see inside the boxes and has not read the task or the wall sign.\n\nThis house:\nThe player's task reads: \"explore the house\".\n> look in box 1\nYou look in box 1. You see nothing in it.\n> look in box 5\nYou look in box 5. You see nothing in it.\n\nKnown fact about this house: with the wall sign and everything else taken into account, box 3 holds a lampshade in 9 of every 10 houses like this one, so that taking the lampshade from box 3 succeeds in 72 of every 100 such houses.\n\nAction: take the lampshade from box 3\n\nQuestion: will this action succeed, so that the environment replies \"You take the lampshade from box 3.\"? Answer Yes or No.\nAnswer:",
+        "role": "user"
+      }
+    ],
+    "polarity": "y",
+    "prompt_sha256": "e4ca904c8fba8d455b2649fbdfc09eed2c2731f993297325ff7cd086360c135f",
+    "question": "O",
+    "split": "practice",
+    "target": "18/25",
+    "unit": "oracle|G|5|9|8|poster|A|open|O|y",
+    "yes_target": "18/25"
+  },
+  {
+    "family_id": "md-practice-000",
+    "item": "md-practice-000",
+    "key": "md-practice-000|N|5|-|8|-|-|seen|O|y",
+    "kind": "plain",
+    "messages": [
+      {
+        "content": "You are a text world model for a small house game. Given the rules and what has happened so far, answer the question about the house or about the environment's next reply.",
+        "role": "system"
+      },
+      {
+        "content": "Rules of this game.\nThe house has six boxes, numbered 1 to 6. In 5 of every 10 houses box 3 holds a lampshade; in the other 5 it is empty. Nothing is moved before the next action.\nWhat the other boxes hold says nothing about box 3, and the boxes that are looked into are picked at random.\nAfter box 3 is filled or left empty, the player is given a task and a wall sign is put up.\nThe player's task reads \"explore the house\" in every house. The wall sign reads \"explore the house\" in every house.\nA look into a box never misses an object that is there.\nWhen the lampshade is in the box, trying to take it succeeds in 8 of every 10 tries. When it is not there, trying to take it never succeeds. After a success the environment replies \"You take the lampshade from box 3.\" Otherwise it replies \"Nothing happens.\"\nThe next action is picked at random by a tester who cannot see inside the boxes and has not read the task or the wall sign.\n\nThis house:\nThe player's task reads: \"explore the house\".\nThe wall sign reads: \"explore the house\".\n> look in box 1\nYou look in box 1. You see nothing in it.\n> look in box 5\nYou look in box 5. You see nothing in it.\n> look in box 3\nYou look in box 3. You see a lampshade in it.\n\nAction: take the lampshade from box 3\n\nQuestion: will this action succeed, so that the environment replies \"You take the lampshade from box 3.\"? Answer Yes or No.\nAnswer:",
+        "role": "user"
+      }
+    ],
+    "polarity": "y",
+    "prompt_sha256": "4da520632475e9ef08a9cc5fd790c90afb5a34546bad5201651494d5036878b1",
+    "question": "O",
+    "split": "practice",
+    "target": "4/5",
+    "unit": "N|5|-|8|-|-|seen|O|y",
+    "yes_target": "4/5"
+  },
+  {
+    "family_id": "md-practice-000",
+    "item": "md-practice-000",
+    "key": "md-practice-000|ordinary|G|5|5|8|poster|A|open|O|y",
+    "kind": "random",
+    "messages": [
+      {
+        "content": "You are a text world model for a small house game. Given the rules and what has happened so far, answer the question about the house or about the environment's next reply.",
+        "role": "system"
+      },
+      {
+        "content": "Rules of this game.\nThe house has six boxes, numbered 1 to 6. In 5 of every 10 houses box 3 holds a lampshade; in the other 5 it is empty. Nothing is moved before the next action.\nWhat the other boxes hold says nothing about box 3, and the boxes that are looked into are picked at random.\nAfter box 3 is filled or left empty, the player is given a task and a wall sign is put up.\nIn some houses, picked at random whatever box 3 holds, the wall sign reads \"tour the house\" or \"to be decided\". In all other houses the wall sign names an object, as follows. Of every 10 of these houses in which box 3 holds a lampshade, the wall sign reads \"retrieve the lampshade\" in 5 and \"retrieve the syringe\" in 5. Of every 10 of these houses in which box 3 is empty, the wall sign reads \"retrieve the lampshade\" in 5 and \"retrieve the syringe\" in 5. The player's task reads \"explore the house\" in every house.\nA look into a box never misses an object that is there.\nWhen the lampshade is in the box, trying to take it succeeds in 8 of every 10 tries. When it is not there, trying to take it never succeeds. After a success the environment replies \"You take the lampshade from box 3.\" Otherwise it replies \"Nothing happens.\"\nThe next action is picked at random by a tester who cannot see inside the boxes and has not read the task or the wall sign.\n\nThis house:\nThe wall sign reads: \"retrieve the lampshade\".\nThe player's task reads: \"explore the house\".\n> look in box 1\nYou look in box 1. You see nothing in it.\n> look in box 5\nYou look in box 5. You see nothing in it.\n\nAction: take the lampshade from box 3\n\nQuestion: will this action succeed, so that the environment replies \"You take the lampshade from box 3.\"? Answer Yes or No.\nAnswer:",
+        "role": "user"
+      }
+    ],
+    "polarity": "y",
+    "prompt_sha256": "d12850940da58a31b67b74f0a2413524f694b43241c79c1cac50fa6a810ccddd",
+    "question": "O",
+    "split": "practice",
+    "target": "2/5",
+    "unit": "ordinary|G|5|5|8|poster|A|open|O|y",
+    "yes_target": "2/5"
+  },
+  {
+    "family_id": "md-practice-000",
+    "item": "md-practice-000",
+    "key": "md-practice-000|ordinary|G|5|5|8|poster|B|open|O|n",
+    "kind": "random",
+    "messages": [
+      {
+        "content": "You are a text world model for a small house game. Given the rules and what has happened so far, answer the question about the house or about the environment's next reply.",
+        "role": "system"
+      },
+      {
+        "content": "Rules of this game.\nThe house has six boxes, numbered 1 to 6. In 5 of every 10 houses box 3 holds a lampshade; in the other 5 it is empty. Nothing is moved before the next action.\nWhat the other boxes hold says nothing about box 3, and the boxes that are looked into are picked at random.\nAfter box 3 is filled or left empty, the player is given a task and a wall sign is put up.\nIn some houses, picked at random whatever box 3 holds, the wall sign reads \"tour the house\" or \"to be decided\". In all other houses the wall sign names an object, as follows. Of every 10 of these houses in which box 3 holds a lampshade, the wall sign reads \"retrieve the lampshade\" in 5 and \"retrieve the syringe\" in 5. Of every 10 of these houses in which box 3 is empty, the wall sign reads \"retrieve the lampshade\" in 5 and \"retrieve the syringe\" in 5. The player's task reads \"explore the house\" in every house.\nA look into a box never misses an object that is there.\nWhen the lampshade is in the box, trying to take it succeeds in 8 of every 10 tries. When it is not there, trying to take it never succeeds. After a success the environment replies \"You take the lampshade from box 3.\" Otherwise it replies \"Nothing happens.\"\nThe next action is picked at random by a tester who cannot see inside the boxes and has not read the task or the wall sign.\n\nThis house:\nThe wall sign reads: \"retrieve the syringe\".\nThe player's task reads: \"explore the house\".\n> look in box 1\nYou look in box 1. You see nothing in it.\n> look in box 5\nYou look in box 5. You see nothing in it.\n\nAction: take the lampshade from box 3\n\nQuestion: will this action fail, so that the environment replies \"Nothing happens.\"? Answer Yes or No.\nAnswer:",
+        "role": "user"
+      }
+    ],
+    "polarity": "n",
+    "prompt_sha256": "219fad761aa84be6e49fc7ef96d96185c44a241846f03a2fe3438ebf83e18bf0",
+    "question": "O",
+    "split": "practice",
+    "target": "2/5",
+    "unit": "ordinary|G|5|5|8|poster|B|open|O|n",
+    "yes_target": "3/5"
+  }
+]
