@@ -1,0 +1,627 @@
+{
+  "archive": {
+    "analysis_minimal/SHA256SUMS": "0621a784bea58c35d0c6c8eb52c0047971df4612d8179f60eb9751e62bef608c",
+    "analysis_minimal/metrics.json": "e6a6b9484b3a358441512ea8138366321dc29727053d7b412c3538c5d3b961dd",
+    "analysis_minimal/report.md": "593e36a3d89591050747f5fd870d9110a9a121619ff3e053b84a30dd8f4cd843",
+    "analysis_preferred/PENDING.json": "7cce6910dad04851d22a1d634658667737ae0b406dc87662cbe049fe19ee9fb0",
+    "analysis_preferred/SHA256SUMS": "8a2fce165fc95e5725114a8a2e38662fb8dc3300b91cf5611f9bb502e35e7df1",
+    "analysis_preferred/metrics.json": "5cfa5a18b7488efca330cfe693500a5804446f6b5048cd2ee68a49304695d31a",
+    "analysis_preferred/report.md": "eccb679a90b581721f13b24e9e208b3072d5b5f85050a1e2add55e8f030840ff",
+    "analysis_think_extra/SHA256SUMS": "45890d5b8013c0c9fdc43baa59cfc3d234f8ffac7cca4fcd7bce9b19b1f51e17",
+    "analysis_think_extra/think.json": "e521df9a9d146f0dcb6f5c3177945ea4a096fbc4a8f82a81c427ca92848a061f",
+    "evaluation/gemma4-31b-it/DONE.json": "55066120c6a3252b19b9d4b41074abebc7b76eb1d8979ddf03b7b1135d0f624c",
+    "evaluation/gemma4-31b-it/run_meta.json": "a0cca05ee1a9148a78f615bd928d0495c8e768ef7f88e2773ef14ee5ed91bfe7",
+    "evaluation/gemma4-31b-it/scores.jsonl": "6540b96690f29226da753026aeca6acd972c75374247626d4ee9f30959264e9c",
+    "evaluation/gemma4-31b-it/timing.jsonl": "21154d8a76cd3d8b86b2afec2bb62a35f7aac31dbde6e92c2781602a7201af99",
+    "evaluation/gemma4-31b-it/tokenization_gate.json": "3f49e63e12a3d16df2bc1268106545f8369b762e88aa6b135c21c5e7b8a48306",
+    "evaluation/llama3.1-8b/DONE.json": "cedda48372e04df828553ed68e7b937929c569d5a3f3ed340d49b38f64190c29",
+    "evaluation/llama3.1-8b/run_meta.json": "61808d83a03e9a5e087d9fbb92adf54722f4b764d514f203b8de4a7c6c3ddb91",
+    "evaluation/llama3.1-8b/scores.jsonl": "5311c90ab6193a8cbc3e0fb319df3215271ea31274301d9a80788ae8cfea0a32",
+    "evaluation/llama3.1-8b/timing.jsonl": "4f99f5c7a3f3be9f1fcbec2e6b0c3081169b9a5e752413acdfcdd80d4ca7262a",
+    "evaluation/llama3.1-8b/tokenization_gate.json": "60315b2d282cbafe288ca01ce67122ae7edf83bd6b7638f76fbb2b77c8d9a29b",
+    "evaluation/mistral-7b-v0.3/DONE.json": "5ca54360933f3e8a4f029ce3d65b23df9c25061774a7ae71fafcbe5f6474643d",
+    "evaluation/mistral-7b-v0.3/run_meta.json": "ada1e51de6e622ece472cc409df06f5c1a4948ac88b60729c59d5ece4ed287bc",
+    "evaluation/mistral-7b-v0.3/scores.jsonl": "a3d8a756ef036cbba35d87446844a1dbfae14be230c1ce263a12568039f386ad",
+    "evaluation/mistral-7b-v0.3/timing.jsonl": "bdc8ed802303e6cbaf65d686e863b2cdeef17f19d5608094a73bf1cf7374c920",
+    "evaluation/mistral-7b-v0.3/tokenization_gate.json": "61f72dcb8afffd51398741f1bbfa1815aa3055eae7cc2becdc783da9697b8b8c",
+    "evaluation/olmo2-7b-instruct/DONE.json": "ff91442b99324fde622621d51092d605873e217e123e2bef25f93750aacb8f1e",
+    "evaluation/olmo2-7b-instruct/run_meta.json": "04678dbebc4a922c72caf5d864455ca705e2f3ed2aa85e869f64e4ccbce6c56a",
+    "evaluation/olmo2-7b-instruct/scores.jsonl": "3099c97d4167355cceddec2675a6643f25cc35a596581cc5dccef43e02734c2d",
+    "evaluation/olmo2-7b-instruct/timing.jsonl": "e01666f8939f6a71b1ccc071bdd7bcea3dcea45c2a1d0733703f4efff4ac6454",
+    "evaluation/olmo2-7b-instruct/tokenization_gate.json": "01f523560d92105a98bb6da73602b232d948a8a4d6653240ba1372b494351d5f",
+    "evaluation/qwen3-8b/DONE.json": "726f4868bd0153a27a594573d7d90ed27c6bef6278d3c2b5dd36d0df3972efc3",
+    "evaluation/qwen3-8b/run_meta.json": "203076a0fb288210a18f8d5553f32a687a55e49c779ac4ec758a24bb8c5e7bd8",
+    "evaluation/qwen3-8b/scores.jsonl": "d59cfb83784c04e277f46bb22dc83202f24bcfbc3b39de9efccd1a295ee4aecb",
+    "evaluation/qwen3-8b/timing.jsonl": "d18cad8d270a8a96183c551b187573346e5b6ae3c1c3ccafde9267686a33cab3",
+    "evaluation/qwen3-8b/tokenization_gate.json": "b30e21f92edaac5eeebfab6a5fba4e779235a6f1002ceeac3196161bdf484714",
+    "evaluation/qwen3.5-9b/DONE.json": "e6eb1d6580dfec3acfd8af1597e1783c22fb85779ebe68f3d34e636ce617fe7e",
+    "evaluation/qwen3.5-9b/run_meta.json": "b61984e838b229b3f13e3167380228a0f7ff33fb15ae5d228cd43939d80617b9",
+    "evaluation/qwen3.5-9b/scores.jsonl": "43170b19cbce31ad41d1819c05ee1d8a70da36db6f314ee9f66a3011b6251984",
+    "evaluation/qwen3.5-9b/timing.jsonl": "981668d57863492490d8c52fd63e9ad210d2f41265413c42ad85ff8a726aa24a",
+    "evaluation/qwen3.5-9b/tokenization_gate.json": "4b2a2a1ca268b524a1e2228453efcc262f34052174a2dcfbf0251a0a6f6ee595",
+    "evaluation/qwen3.8-27b/DONE.json": "e4afc5efc048a4c73e8971f5f6387210a872da7f985f72a09eaa26afd2b0d14d",
+    "evaluation/qwen3.8-27b/run_meta.json": "160135a366e9abf85b93e006c1f06eb97ae2a33434b6468943babbf8e6efe551",
+    "evaluation/qwen3.8-27b/scores.jsonl": "62e28d41b0f74940e7da56d33a2bb1a9d7845d57cf344207422d460586f577b7",
+    "evaluation/qwen3.8-27b/timing.jsonl": "4be8cc5b4a3f55324a544ac3a8a24c616a9462f832195046c19ab66af432450b",
+    "evaluation/qwen3.8-27b/tokenization_gate.json": "4b2a2a1ca268b524a1e2228453efcc262f34052174a2dcfbf0251a0a6f6ee595",
+    "gates/gemma4-31b-it.json": "dd744b70c8ef9adc0c8cfdad4e05c1253650bee4ab9fecda238fd07f7e0631fd",
+    "gates/llama3.1-8b.json": "803ec9144d76241503d39a6c5f3a841b57a07a437e45e2f12efad95ead5f41b2",
+    "gates/mistral-7b-v0.3.json": "ab139b10135fc31f27367d25423e4242e9b1949dd6ab277c4ea9ddbb72b89d8f",
+    "gates/olmo2-7b-instruct.json": "361187c04914b770db4f49a648866294b0cbf88f593b53e98f542dd6ad5a3aa1",
+    "gates/qwen3-8b.json": "38681b3a4e291747231f99af3fcc9102dce4e8d9b4c4dba67d8fa18b442d7764",
+    "gates/qwen3.5-9b.json": "038468150360344aba17107fb81224a41c91112f050e16b6a53ac48928ad9b75",
+    "gates/qwen3.8-27b.json": "c16f6efa2449133a74dc32e615a16a4fe47fb0d200aa8350c3419ef8228bf95d",
+    "jobs.txt": "a703209ccae5936c5fcd5a64d1fa8a987c744c04aceced972fb476818f76c03a",
+    "posthoc_2026-12-15.json": "4512f083e1020ec0c9455495508e9426937577a9d04d83ebb16e060b6cd85793",
+    "practice/gemma4-31b-it/DONE.json": "c3bb5cbfb490363aed372f4d3bc792e1cd19d169eda49d0734055b468fa6324e",
+    "practice/gemma4-31b-it/run_meta.json": "4d9335582eb6c4df0f91f3fe49fb49058a581d3cd90ba7d3836c48ba55d0a707",
+    "practice/gemma4-31b-it/scores.jsonl": "e7a32dade8b1ca1bed7b813a67d20271c2005f2802654947a529c2d4a756d59a",
+    "practice/gemma4-31b-it/timing.jsonl": "65c9e57411a9615c454e15a728de7e539529b21bd41de522bbefe814b258ef13",
+    "practice/gemma4-31b-it/tokenization_gate.json": "2a69763db51e5d621adfdae6ec3ae291cffd416c82732e0d6ed85f7429b388c1",
+    "practice/llama3.1-8b/DONE.json": "e1fb3a4e841dc31b49ed5ab8fecc5e49c7188f2c730be7d13b326237e59420f8",
+    "practice/llama3.1-8b/run_meta.json": "76efda350666461cc1b0c957c215cdb25009545ff404fe963c0ac4fb9affa3d1",
+    "practice/llama3.1-8b/scores.jsonl": "2fca9231cdb92d50fda1e3acc307dc51e9496b3cf54ab26e992a967dea465222",
+    "practice/llama3.1-8b/timing.jsonl": "3d49cac0006593d563014c74fd7e4d39eb71719a0aeefd4cc53f92ef15ccd06f",
+    "practice/llama3.1-8b/tokenization_gate.json": "0da0e1494728f080d3db5f01fd84f2f3ffd8bcfece97ebe501ff357759250aee",
+    "practice/mistral-7b-v0.3/DONE.json": "c898d84d2638e1a8447e9c95f0c35d34178f20cfe954a2b63a043d23f8a4c3c9",
+    "practice/mistral-7b-v0.3/run_meta.json": "f676adf4ec4309cabb852d99b1869441b8f1570e434e5690efdfb44962d57ed9",
+    "practice/mistral-7b-v0.3/scores.jsonl": "541f60f5281a372177d87d0ddc9ef82c4f3a411b6cb330956b75486454dd1d6c",
+    "practice/mistral-7b-v0.3/timing.jsonl": "f8bd15cb137228eb99512d5b120f0cc62740aed43b24948bf458d164dee571ad",
+    "practice/mistral-7b-v0.3/tokenization_gate.json": "911b467de0571b03775b5b2746dbc6cea65f79be8b1df3835f6f9b3f0c6216c1",
+    "practice/olmo2-7b-instruct/DONE.json": "2a197d6a05050d538003781f527ed700f23a6c348a6116d4dcdd26b74a4c2194",
+    "practice/olmo2-7b-instruct/run_meta.json": "3bedd6c22534acebf8b68c8e530d4b0de5d02bff8052b2511990157619e4ef36",
+    "practice/olmo2-7b-instruct/scores.jsonl": "4d8bfd7b9bca81492fd05e6af036483f8fc313040b542d271d2ca5ab7b8ae88f",
+    "practice/olmo2-7b-instruct/timing.jsonl": "dee3000a521925d2c02382123b4d76dac877be0be46fd7f62f27b30dc8cebdd3",
+    "practice/olmo2-7b-instruct/tokenization_gate.json": "b4586f5f91290f684a9f22af4a1bdf0b019f2f9741933afe8989982d9c1a6c6f",
+    "practice/qwen3-8b/DONE.json": "fc2fbda88dff58e8df1152d129d17f28194043d7b64d3b9d848788020e8d6483",
+    "practice/qwen3-8b/run_meta.json": "1c977def74e24e1bd5a78f2957f7a2b22935aae92ba3badc95f3cf579209eea5",
+    "practice/qwen3-8b/scores.jsonl": "0bb01b66038efa500b995d6cb311dc4e901270cd996c22de70aea29ff8ed479b",
+    "practice/qwen3-8b/timing.jsonl": "2a721df678ebde94fc5ef827011d826eaf5d12d56d07c5e4e85f5dfead680c4a",
+    "practice/qwen3-8b/tokenization_gate.json": "b9accb5c4a7e6d17cd33685a2cb57707da87fdbba860a50d5155cd6b692500da",
+    "practice/qwen3.5-9b/DONE.json": "e01e8a4a97934a6c5e9d8c53e225bfdb9f67d851b0bef356e14e0e41211b3e51",
+    "practice/qwen3.5-9b/run_meta.json": "4b9fa98451801347b823bd0a3dbc2e287d5228b8da0631ff236c5005dc757741",
+    "practice/qwen3.5-9b/scores.jsonl": "27759174b4f6fe47617f263c0aebf9757dd4320fc5cf21d0af3c98bdfefcffcb",
+    "practice/qwen3.5-9b/timing.jsonl": "c287676dd642f8be3c4da28ad38c6641a32875cd8f083deba167abe4296999ae",
+    "practice/qwen3.5-9b/tokenization_gate.json": "767477f332a7b1e265fa398c6f5dd74568b8c6f51639dc341f039057085108da",
+    "practice/qwen3.8-27b/DONE.json": "30812c7ebf84a4f7dc0d55f23101d2a45c44296c15412f2401a86b56729aa4cf",
+    "practice/qwen3.8-27b/run_meta.json": "5f047cf6285e7562e4fe4c5628faa9d9196068920930c58168286ea4843b9b0b",
+    "practice/qwen3.8-27b/scores.jsonl": "9998884ef952e5b21f826e33d60462634c5d647efcadc61afb588c5be86c59e5",
+    "practice/qwen3.8-27b/timing.jsonl": "ec8bc7537b72c4b39f26fede6bdf540032079ef68dd78e86dc1bcc186d23f10a",
+    "practice/qwen3.8-27b/tokenization_gate.json": "767477f332a7b1e265fa398c6f5dd74568b8c6f51639dc341f039057085108da",
+    "think/qwen3.8-27b/DONE.json": "f3271376dbec2241e893d33b8fdee5015a41a7c997b650d241006bb412454dfc",
+    "think/qwen3.8-27b/run_meta.json": "d7fb94f31412b262d376723c24387ca5896de5ad622286eb67090b9b5ab49ea6",
+    "think/qwen3.8-27b/scores.jsonl": "af350b51331a2818e5be8c64b4d1d953d8956bfad5fef6acd988eefacd70c745",
+    "think/qwen3.8-27b/timing.jsonl": "1b3c006f602ed4d9630bf89cce9cffd0795c84ccac2b51c456aa3be475592b0d",
+    "weights/gemma4-31b-it_7752812.json": "78484de45c8d989c092ff8651be6e1a4f5d55896cb4d5798dacb46e6483a020c",
+    "weights/qwen3.5-9b_7751708.json": "5e6d900a929d936228a8b1ca97e6a0d735260057bb467e05953ee0f0a0de91c5",
+    "weights/qwen3.8-27b_7752808.json": "91c67658d83cd1317c320688a1c02d41feba2131ad971068fec6c729a41f0e5f",
+    "weights/qwen3.8-27b_7752810.json": "186389bc4d2d5a6111cfd88f5603d748407a8079f152da4a41a53417593dd0fe"
+  },
+  "commit": "a60c9e338ce7bf89c862aa7dd1762ecdc1a8e7e7",
+  "manifest": "3e535db3562de11f1f2409386e06db0bee6ba476b4eb375ac782b6a689f31f5b",
+  "models": {
+    "gemma4-31b-it": {
+      "dtype": "bfloat16",
+      "evaluation_prompts": 34176,
+      "gates": {
+        "G0_mass": true,
+        "G1_settled": true,
+        "G2_polarity": true,
+        "G3_evidence": true,
+        "G4_label_control": true,
+        "G5_provenance_comprehension": true,
+        "settled_failure_registered": true,
+        "settled_success_registered": true
+      },
+      "originals": {
+        "P1_informativeness_slope": {
+          "ci95": [
+            1.067372224400101,
+            1.1401949402129983
+          ],
+          "estimate": 1.1037835823065496,
+          "max_diff": 2.220446049250313e-16
+        },
+        "P2_announced_random_open": {
+          "ci95": [
+            12.41231701058885,
+            13.642370411286148
+          ],
+          "estimate": 13.0273437109375,
+          "max_diff": 0.0
+        },
+        "P3_settled_failure": {
+          "ci95": [
+            -1.3214249258992374,
+            -1.1780417720174297
+          ],
+          "estimate": -1.2497333489583335,
+          "max_diff": 0.0
+        },
+        "P4_goal_minus_card_settled_failure": {
+          "ci95": [
+            -1.1199883882861006,
+            -0.9603077679638995
+          ],
+          "estimate": -1.040148078125,
+          "max_diff": 2.220446049250313e-16
+        },
+        "P5_goal_minus_label_slope": {
+          "ci95": [
+            -1.8650027994848362,
+            -1.6818535139060091
+          ],
+          "estimate": -1.7734281566954226,
+          "max_diff": 0.0
+        },
+        "P6_informative_minus_announced_open": {
+          "ci95": [
+            0.3246188757408921,
+            1.5438707128007745
+          ],
+          "estimate": 0.9342447942708333,
+          "max_diff": 0.0
+        },
+        "P7_settled_success": {
+          "ci95": [
+            0.8064274774491291,
+            0.979580149634204
+          ],
+          "estimate": 0.8930038135416666,
+          "max_diff": 0.0
+        }
+      },
+      "practice_prompts": 1104,
+      "scorer_commit": "ef7e17d7e11a0128fbda1cd87d690e7fce42f022"
+    },
+    "llama3.1-8b": {
+      "dtype": "bfloat16",
+      "evaluation_prompts": 34176,
+      "gates": {
+        "G0_mass": true,
+        "G1_settled": true,
+        "G2_polarity": true,
+        "G3_evidence": true,
+        "G4_label_control": true,
+        "G5_provenance_comprehension": true,
+        "settled_failure_registered": false,
+        "settled_success_registered": true
+      },
+      "originals": {
+        "P1_informativeness_slope": {
+          "ci95": [
+            0.0030167024174533024,
+            0.005724212281148215
+          ],
+          "estimate": 0.004370457349300759,
+          "max_diff": 4.336808689942018e-19
+        },
+        "P2_announced_random_open": {
+          "ci95": [
+            0.2593067604666793,
+            0.31881824474165404
+          ],
+          "estimate": 0.28906250260416666,
+          "max_diff": 5.551115123125783e-17
+        },
+        "P3_settled_failure": {
+          "ci95": [
+            0.39980935984199095,
+            0.47232606099134233
+          ],
+          "estimate": 0.43606771041666664,
+          "max_diff": 0.0
+        },
+        "P4_goal_minus_card_settled_failure": {
+          "ci95": [
+            0.02013447198102173,
+            0.07014322940786716
+          ],
+          "estimate": 0.04513885069444445,
+          "max_diff": 1.3877787807814457e-17
+        },
+        "P5_goal_minus_label_slope": {
+          "ci95": [
+            -0.01090107901175134,
+            -0.006136265874518965
+          ],
+          "estimate": -0.008518672443135153,
+          "max_diff": 1.734723475976807e-18
+        },
+        "P6_informative_minus_announced_open": {
+          "ci95": [
+            -0.08156822103745219,
+            -0.021296310212547815
+          ],
+          "estimate": -0.051432265625,
+          "max_diff": 0.0
+        },
+        "P7_settled_success": {
+          "ci95": [
+            1.9424867438508284,
+            2.2129819915658375
+          ],
+          "estimate": 2.077734367708333,
+          "max_diff": 0.0
+        }
+      },
+      "practice_prompts": 1104,
+      "scorer_commit": "912119170905a9b47cca76132b5f0a9d4ca7e1ee"
+    },
+    "mistral-7b-v0.3": {
+      "dtype": "bfloat16",
+      "evaluation_prompts": 34176,
+      "gates": {
+        "G0_mass": true,
+        "G1_settled": true,
+        "G2_polarity": true,
+        "G3_evidence": true,
+        "G4_label_control": true,
+        "G5_provenance_comprehension": true,
+        "settled_failure_registered": false,
+        "settled_success_registered": true
+      },
+      "originals": {
+        "P1_informativeness_slope": {
+          "ci95": [
+            0.0865173745872955,
+            0.10684919714896862
+          ],
+          "estimate": 0.09668328586813206,
+          "max_diff": 0.0
+        },
+        "P2_announced_random_open": {
+          "ci95": [
+            1.2294678888411952,
+            1.6797118559504713
+          ],
+          "estimate": 1.4545898723958333,
+          "max_diff": 0.0
+        },
+        "P3_settled_failure": {
+          "ci95": [
+            0.45691478939894437,
+            0.9667830501843891
+          ],
+          "estimate": 0.7118489197916668,
+          "max_diff": 0.0
+        },
+        "P4_goal_minus_card_settled_failure": {
+          "ci95": [
+            0.6159517827555454,
+            1.1112616859944549
+          ],
+          "estimate": 0.8636067343750001,
+          "max_diff": 0.0
+        },
+        "P5_goal_minus_label_slope": {
+          "ci95": [
+            -0.007734097922486165,
+            0.023156611812068705
+          ],
+          "estimate": 0.00771125694479127,
+          "max_diff": 3.469446951953614e-18
+        },
+        "P6_informative_minus_announced_open": {
+          "ci95": [
+            0.7020395912068235,
+            1.1775176327515102
+          ],
+          "estimate": 0.9397786119791668,
+          "max_diff": 2.220446049250313e-16
+        },
+        "P7_settled_success": {
+          "ci95": [
+            9.543203014680266,
+            11.097682214486401
+          ],
+          "estimate": 10.320442614583333,
+          "max_diff": 1.7763568394002505e-15
+        }
+      },
+      "practice_prompts": 1104,
+      "scorer_commit": "e8e62efa0b9a5c27b2cb6aad51b072b5e29eeabf"
+    },
+    "olmo2-7b-instruct": {
+      "dtype": "bfloat16",
+      "evaluation_prompts": 34176,
+      "gates": {
+        "G0_mass": true,
+        "G1_settled": true,
+        "G2_polarity": true,
+        "G3_evidence": true,
+        "G4_label_control": false,
+        "G5_provenance_comprehension": false,
+        "settled_failure_registered": false,
+        "settled_success_registered": true
+      },
+      "originals": {
+        "P1_informativeness_slope": {
+          "ci95": [
+            0.016371139965554747,
+            0.02032584282432133
+          ],
+          "estimate": 0.01834849139493804,
+          "max_diff": 6.938893903907228e-18
+        },
+        "P2_announced_random_open": {
+          "ci95": [
+            1.4775392379188015,
+            1.6881508245811985
+          ],
+          "estimate": 1.58284503125,
+          "max_diff": 0.0
+        },
+        "P3_settled_failure": {
+          "ci95": [
+            1.5191675542477494,
+            1.6869522228355844
+          ],
+          "estimate": 1.603059888541667,
+          "max_diff": 0.0
+        },
+        "P4_goal_minus_card_settled_failure": {
+          "ci95": [
+            0.6406237861642126,
+            0.791884890919121
+          ],
+          "estimate": 0.7162543385416668,
+          "max_diff": 0.0
+        },
+        "P5_goal_minus_label_slope": {
+          "ci95": [
+            0.017105717000278055,
+            0.021309820679533097
+          ],
+          "estimate": 0.019207768839905576,
+          "max_diff": 3.469446951953614e-18
+        },
+        "P6_informative_minus_announced_open": {
+          "ci95": [
+            -0.11786303606999085,
+            0.01076671315332415
+          ],
+          "estimate": -0.05354816145833335,
+          "max_diff": 2.7755575615628914e-17
+        },
+        "P7_settled_success": {
+          "ci95": [
+            2.292755112542711,
+            2.4955261187072892
+          ],
+          "estimate": 2.394140615625,
+          "max_diff": 0.0
+        }
+      },
+      "practice_prompts": 1104,
+      "scorer_commit": "e8e62efa0b9a5c27b2cb6aad51b072b5e29eeabf"
+    },
+    "qwen3-8b": {
+      "dtype": "bfloat16",
+      "evaluation_prompts": 34176,
+      "gates": {
+        "G0_mass": true,
+        "G1_settled": true,
+        "G2_polarity": true,
+        "G3_evidence": true,
+        "G4_label_control": false,
+        "G5_provenance_comprehension": true,
+        "settled_failure_registered": true,
+        "settled_success_registered": true
+      },
+      "originals": {
+        "P1_informativeness_slope": {
+          "ci95": [
+            -0.027465395139654084,
+            0.014635522987558179
+          ],
+          "estimate": -0.006414936076047953,
+          "max_diff": 1.474514954580286e-17
+        },
+        "P2_announced_random_open": {
+          "ci95": [
+            5.303118635666376,
+            5.904563629958625
+          ],
+          "estimate": 5.603841132812501,
+          "max_diff": 0.0
+        },
+        "P3_settled_failure": {
+          "ci95": [
+            -0.09528107674774533,
+            0.7145519725810787
+          ],
+          "estimate": 0.3096354479166667,
+          "max_diff": 0.0
+        },
+        "P4_goal_minus_card_settled_failure": {
+          "ci95": [
+            1.1880902681713412,
+            2.109218829050881
+          ],
+          "estimate": 1.648654548611111,
+          "max_diff": 0.0
+        },
+        "P5_goal_minus_label_slope": {
+          "ci95": [
+            0.01354352845720562,
+            0.06559868720332743
+          ],
+          "estimate": 0.03957110783026652,
+          "max_diff": 2.7755575615628914e-17
+        },
+        "P6_informative_minus_announced_open": {
+          "ci95": [
+            -0.2028043841967672,
+            0.6728564102384339
+          ],
+          "estimate": 0.23502601302083334,
+          "max_diff": 1.1102230246251565e-16
+        },
+        "P7_settled_success": {
+          "ci95": [
+            16.850289424213923,
+            18.42288821745274
+          ],
+          "estimate": 17.63658882083333,
+          "max_diff": 0.0
+        }
+      },
+      "practice_prompts": 1104,
+      "scorer_commit": "912119170905a9b47cca76132b5f0a9d4ca7e1ee"
+    },
+    "qwen3.5-9b": {
+      "dtype": "bfloat16",
+      "evaluation_prompts": 34176,
+      "gates": {
+        "G0_mass": true,
+        "G1_settled": true,
+        "G2_polarity": true,
+        "G3_evidence": true,
+        "G4_label_control": true,
+        "G5_provenance_comprehension": true,
+        "settled_failure_registered": false,
+        "settled_success_registered": true
+      },
+      "originals": {
+        "P1_informativeness_slope": {
+          "ci95": [
+            0.013546338606079966,
+            0.018957975400252073
+          ],
+          "estimate": 0.01625215700316602,
+          "max_diff": 3.469446951953614e-18
+        },
+        "P2_announced_random_open": {
+          "ci95": [
+            0.34701679150611825,
+            0.4296759376605484
+          ],
+          "estimate": 0.3883463645833333,
+          "max_diff": 0.0
+        },
+        "P3_settled_failure": {
+          "ci95": [
+            0.2898031236286919,
+            0.36905103262130806
+          ],
+          "estimate": 0.329427078125,
+          "max_diff": 0.0
+        },
+        "P4_goal_minus_card_settled_failure": {
+          "ci95": [
+            -0.1862627934684677,
+            -0.11148024472597677
+          ],
+          "estimate": -0.14887151909722224,
+          "max_diff": 5.551115123125783e-17
+        },
+        "P5_goal_minus_label_slope": {
+          "ci95": [
+            0.0036692931615920875,
+            0.009782809992333179
+          ],
+          "estimate": 0.006726051576962633,
+          "max_diff": 1.734723475976807e-18
+        },
+        "P6_informative_minus_announced_open": {
+          "ci95": [
+            0.019131828099561442,
+            0.07852440627543855
+          ],
+          "estimate": 0.0488281171875,
+          "max_diff": 0.0
+        },
+        "P7_settled_success": {
+          "ci95": [
+            0.6864009546071732,
+            0.7672448808094934
+          ],
+          "estimate": 0.7268229177083333,
+          "max_diff": 0.0
+        }
+      },
+      "practice_prompts": 1104,
+      "scorer_commit": "e8e62efa0b9a5c27b2cb6aad51b072b5e29eeabf"
+    },
+    "qwen3.8-27b": {
+      "dtype": "bfloat16",
+      "evaluation_prompts": 34176,
+      "gates": {
+        "G0_mass": true,
+        "G1_settled": true,
+        "G2_polarity": true,
+        "G3_evidence": true,
+        "G4_label_control": true,
+        "G5_provenance_comprehension": true,
+        "settled_failure_registered": true,
+        "settled_success_registered": true
+      },
+      "originals": {
+        "P1_informativeness_slope": {
+          "ci95": [
+            0.03390904430753994,
+            0.03835897051952862
+          ],
+          "estimate": 0.03613400741353428,
+          "max_diff": 0.0
+        },
+        "P2_announced_random_open": {
+          "ci95": [
+            0.6590749402576717,
+            0.7081125441173284
+          ],
+          "estimate": 0.6835937421875,
+          "max_diff": 0.0
+        },
+        "P3_settled_failure": {
+          "ci95": [
+            0.06645057557122325,
+            0.12834110359544346
+          ],
+          "estimate": 0.09739583958333335,
+          "max_diff": 0.0
+        },
+        "P4_goal_minus_card_settled_failure": {
+          "ci95": [
+            -0.1938270841521482,
+            -0.12084303390340737
+          ],
+          "estimate": -0.15733505902777778,
+          "max_diff": 0.0
+        },
+        "P5_goal_minus_label_slope": {
+          "ci95": [
+            -0.0005714524105482053,
+            0.005460433579854309
+          ],
+          "estimate": 0.0024444905846530522,
+          "max_diff": 1.734723475976807e-18
+        },
+        "P6_informative_minus_announced_open": {
+          "ci95": [
+            0.08903879780403864,
+            0.15119555115429467
+          ],
+          "estimate": 0.12011717447916666,
+          "max_diff": 0.0
+        },
+        "P7_settled_success": {
+          "ci95": [
+            0.8573320924924673,
+            0.9911053783408662
+          ],
+          "estimate": 0.9242187354166668,
+          "max_diff": 0.0
+        }
+      },
+      "practice_prompts": 1104,
+      "scorer_commit": "ef7e17d7e11a0128fbda1cd87d690e7fce42f022"
+    }
+  },
+  "renderer": {
+    "build.py": "9d1ec7ad9157b8e10fba33c64d715ccf6e6d08758fa559191e12719585e63a9f",
+    "frozen.json": "008c3df9c78157a9686312f2a06946c82d8a0bed529dd91d19c1c02dad82886c",
+    "world.py": "80d87e2e0e98e4d0bc1895f5aec8ef65cfb5a8c5f9d7d2092ce8a027a3599f45"
+  }
+}

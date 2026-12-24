@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-24T07:28:22.422538+00:00",
+  "tests_passed": 20,
+  "replay_rows": 105,
+  "replay_scalar_checks": 1575,
+  "source_manifest_entries": 96,
+  "independent_manifest_entries": 13,
+  "independent_manifest_unchanged": true,
+  "models": 7,
+  "extension_methods_per_model": 19,
+  "paired_refit_bootstrap_per_model": 400,
+  "posthoc_verb_cluster_bootstrap_per_model": 200,
+  "gpu_jobs_launched": 0,
+  "original_studies_modified": false,
+  "reserved_outcomes_accessed": false,
+  "reviews": [
+    "DESIGN_REVIEW.md",
+    "reviews/IMPLEMENTATION_REVIEW.md",
+    "reviews/SUPPLEMENT_CONFIRMATION.md",
+    "reviews/RESULTS_REVIEW.md",
+    "reviews/ISOLATED_ASSESSMENT.md"
+  ]
+}

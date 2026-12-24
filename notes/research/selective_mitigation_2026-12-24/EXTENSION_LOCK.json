@@ -1,0 +1,9 @@
+{
+  "time": "2026-12-24T07:18:35.614215+00:00",
+  "sha256": {
+    "extensions.py": "0da6666ba435cca45656705a57edc4e3b74c021eacb310b3fb64e40935ba9c17",
+    "test_extensions.py": "b378779c8179ac20b3322c32ce785ce0ae25e495f7ac55ed97310c4dca0d1354",
+    "EXTENSION_PROTOCOL.md": "05b8305f8fb083e05d79bf11a9b7174afdd73b78684ac2b8624316d37e0ec46a",
+    "independent_replay.py": "d364ec24e23f30458c26472c03d64650fe4e2f23b1d4e31a876d82a3a982f84e"
+  }
+}
