@@ -38,6 +38,30 @@ def _cut(cache: Any, length: int) -> None:
         raise RuntimeError(f"cache crop left {cache.get_seq_length()} tokens, expected {length}")
 
 
+def cache_rollback_problem(model: Any) -> str | None:
+    """None if the model's key-value cache can be cut back exactly to a shorter prefix (what PrefixScorer needs);
+    otherwise the reason. Checked on a three-token probe whose cache is discarded. A cache layer that holds a
+    recurrent state (the linear-attention layers of hybrid models such as Qwen3.5) cannot be rolled back: transformers'
+    `crop` refuses it unless past recording is switched on, and even then it shortens only the convolution states and
+    leaves the recurrent state at the end of the longer sequence."""
+    import torch
+
+    dev = next(model.parameters()).device
+    with torch.no_grad():
+        cache = model(input_ids=torch.tensor([[1, 2, 3]], device=dev), use_cache=True).past_key_values
+    if cache is None:
+        return "the model returns no key-value cache"
+    for i, layer in enumerate(getattr(cache, "layers", None) or []):
+        if any((getattr(layer, "is_recurrent_states_initialized", None) or {}).values()):
+            return (f"cache layer {i} ({type(layer).__name__}) holds a recurrent state, which crop cannot roll back "
+                    "(hybrid linear-attention model)")
+    try:
+        _cut(cache, 2)
+    except (RuntimeError, ValueError, NotImplementedError, AttributeError) as e:
+        return f"the cache cannot be cut back: {type(e).__name__}: {str(e)[:200]}"
+    return None
+
+
 def common_prefix_len(seqs: Sequence[Sequence[int]]) -> int:
     if not seqs:
         return 0
