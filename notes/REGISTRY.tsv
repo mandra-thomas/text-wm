@@ -1,4 +1,5 @@
 study	last_change	branch	note	reviews	title
+conditional_campaign	2026-12-24	research/conditional-campaign-2026-12-23	notes/research/conditional_campaign_results_2026-12-24.md	0	Conditional-evidence campaign: CPU results and development readiness
 evidence_processing_cpu	2026-12-23	research/evidence-processing-2026-12-23	notes/research/evidence_processing_cpu_results_2026-12-23.md	0	Evidence-processing instrument: reviewed CPU validation
 transplant	2026-12-23	research/paperA-TRANSPLANT	notes/research/DS/transplant_results.md	0	Distortion transplantation: environment-dependent transfer and limited harm forecasting
 training	2026-12-23	research/program-audit-2026-12-23	notes/research/program_audit_2026-12-23/training_results.md	0	Which training effects does the episode theory predict?
