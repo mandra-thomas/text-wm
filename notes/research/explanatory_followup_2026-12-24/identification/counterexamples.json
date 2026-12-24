@@ -1,0 +1,83 @@
+{
+  "kind": "programmed counterexamples; no language model results",
+  "aggregation": {
+    "task_by_item_responses": [
+      [
+        0.2310585786300049,
+        -0.011293359037806703
+      ],
+      [
+        0.011293359037806816,
+        -0.2310585786300049
+      ]
+    ],
+    "task_means": [
+      0.1098826097960991,
+      -0.10988260979609904
+    ],
+    "within_item_opposite_sign": [
+      false,
+      false
+    ],
+    "explanation": "A common strictly increasing readout and task shift can reverse the average when shared item updates have mixed signs. It never reverses these individual updates."
+  },
+  "equivalent_posterior": {
+    "prior_evidence_pairs": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    "normative_sum": [
+      1.0,
+      1.0
+    ],
+    "common_internal_encoding": [
+      1.0,
+      2.0
+    ],
+    "task_contrasts": [
+      -0.20243342412005205,
+      -0.00427454605233657
+    ],
+    "objective_minus_neutral": 0.19815887806771548,
+    "explanation": "The prior is encoded differently from evidence, identically under both tasks. Nonlinear readout plus a task shift changes the equivalence contrast without task-specific evidence weighting."
+  },
+  "nonlinear_sensitivity": {
+    "evidence": [
+      -2.0,
+      -1.0,
+      0.0,
+      1.0,
+      2.0
+    ],
+    "task_responses": [
+      [
+        -0.9640275800758169,
+        -0.7615941559557649,
+        0.0,
+        0.7615941559557649,
+        0.9640275800758169
+      ],
+      [
+        -1.3672654109048763,
+        -0.44303109638485677,
+        0.0,
+        0.0814660445065638,
+        0.09302964396633218
+      ]
+    ],
+    "interaction": [
+      -0.4032378308290594,
+      0.3185630595709081,
+      0.0,
+      -0.680128111449201,
+      -0.8709979361094847
+    ],
+    "explanation": "Different response magnitudes alone do not reject a shifted common monotone readout."
+  }
+}

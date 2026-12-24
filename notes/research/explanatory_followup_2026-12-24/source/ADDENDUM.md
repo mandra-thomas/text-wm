@@ -1,0 +1,3 @@
+# 24 December 2026 · Post hoc diagnostic
+
+The initial forecasts missed both coded misleading-level means by about 14 nats in the same direction. After seeing those errors, add the objective-minus-notice gap itself as a separate forecast target. Compute its paired absolute error and the mean signed errors for each role and their difference using the original predictors, halves and bootstrap weights. Keep the planned role-level errors unchanged. This is a diagnostic of cancellation discovered by inspecting the released scores. It cannot validate a forecast of the individual response levels or serve as independent confirmation.

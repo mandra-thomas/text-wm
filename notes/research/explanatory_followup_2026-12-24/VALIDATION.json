@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-24",
+  "tests_passed": 30,
+  "tests_skipped": 0,
+  "native_inference_calls": 0,
+  "eproc_checkout": "2165a7a3e4bbc18591b03fb06cfee9a9448853be",
+  "qfl_checkout": "d3703a681cdc5ad2318e7688e35b54713ac9ee8f",
+  "working_directory": "package root",
+  "note": "Final review fixes included; combined run uses package cwd, EPROC PYTHONPATH and isolated QFL subprocess. Earlier invocation from the main checkout shadowed wf.",
+  "seconds": 4.19,
+  "independent_review": "Source, downstream and EPROC reviewed and corrections independently confirmed"
+}

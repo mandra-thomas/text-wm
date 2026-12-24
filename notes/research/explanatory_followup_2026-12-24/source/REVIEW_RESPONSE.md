@@ -1,0 +1,10 @@
+# Response to the independent competing-source review
+
+24 December 2026. All four findings were checked against the stored metrics and addressed within this report's scope.
+
+1. **Curvature and order.** The report now gives the paired differences in midpoint errors for both joint orders and their average. The opposite signs explain the near-zero pooled difference. The conflict comparison explicitly identifies the common quadratic's shared slope and shared curvature. The future model that allows different slopes and common curvature remains untested. No additional fit was made.
+2. **Scope and qualification.** The report identifies Gemma-4-31B-it as the only qualified coded model, gives the two Qwen failures separately and identifies the notice-first continuation interval that includes zero. It distinguishes descriptive continuation results from coded cancellation and states both signed coded errors alongside their difference. The parent assessment is maintained separately.
+3. **Transcription.** Rounding the original metrics directly to two decimals gives 4.01 and 3.83 for the two gain interval upper endpoints, 7.01 for the objective midpoint interval lower endpoint, 3.43 for the objective-first gap error upper endpoint and 1.19 for the other-name shift when both sources mislead. All five entries have been corrected.
+4. **Interpretation and matching.** The opening now describes target-versus-other score changes and the two positive shifts from exploration. The report identifies the coupled changes in rules, names in the independence statement and displayed messages. It adds paired continuation-minus-code endpoint gain differences on the same 16 object pairs and clarifies that both prompt and answer format changed.
+
+The original protocol, its digest, the post hoc addendum, prospective specification, input manifest, metrics, code and tests are unchanged. The review found no computational defect. Only report text, this response and the checksum manifest changed. No new scores were accessed.

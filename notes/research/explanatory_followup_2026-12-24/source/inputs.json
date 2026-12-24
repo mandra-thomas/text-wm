@@ -1,0 +1,17 @@
+{
+  "revision": "88b24f6629da7cfc63c2bfac786b2a45601e7859",
+  "sha256": {
+    "notes/research/CSA/analysis/SHA256SUMS": "da1144505bf7320409a0fa434d6783b742dd8483c270dccb34e81fc87c5efa78",
+    "notes/research/CSA/analysis/metrics.json": "94b5ff051f5922f33734165718608fe86ec5ae38517fdd9b434a9c66e55b30c5",
+    "notes/research/CSA/scores/SHA256SUMS": "93cecc53e2e7f759b23abc87dcaaad93d33fa1bbf2a0595267f0ba96a950fe04",
+    "notes/research/CSA/scores/gemma4-31b-it/conf/DONE.json": "375d0fa42ab4d17f8548976d95b2553fb00061dc7eed2cf4cc43d65c2f7d1423",
+    "notes/research/CSA/scores/gemma4-31b-it/conf/scores.jsonl.gz": "2faf32c6832d36adae7ca3d93bc17f0de5c0594deed80e931eef26c969b0a704",
+    "notes/research/CSA/scores/gemma4-31b-it/gates.json": "1cc9db61936d5fb7358500efb15b0d1984bda180ce05cb141dfafefa820091a6",
+    "notes/research/CSA/scores/qwen3-8b/conf/DONE.json": "685145a328e2b5804d9cfeca038a274959a70f127dbeaf78c11e1a6e5510a5b6",
+    "notes/research/CSA/scores/qwen3-8b/conf/scores.jsonl.gz": "a3016f7877f72c8337e731cffa30a807f65b889680e2702e6584ad524cc717b8",
+    "notes/research/CSA/scores/qwen3-8b/gates.json": "364e6a3397fcf9a3e922d6a5d27442f8aea3a5d7d39dbeedff9c39aff2ed78c0",
+    "notes/research/CSA/scores/qwen3.5-9b/conf/DONE.json": "d6eca432b89328d88e87dbf7ee31dd205706dd2e2747a0b85f169a2576fcec3f",
+    "notes/research/CSA/scores/qwen3.5-9b/conf/scores.jsonl.gz": "9456e00923b2b9a2fb81ce36fc6b1c294991e0a4a5f99a21e8a6e1878b46a1e2",
+    "notes/research/CSA/scores/qwen3.5-9b/gates.json": "1be80b2fdfc1c503634a5efc66e317c4577bb14d4ef38db1d2755c9fd6947046"
+  }
+}

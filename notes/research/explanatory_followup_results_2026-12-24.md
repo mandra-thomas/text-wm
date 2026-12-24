@@ -1,0 +1,7 @@
+# Evidence processing and decision prediction: explanatory follow-up
+
+Exploratory reanalysis of released CSA scores finds that random/reliable-source fits badly predict misleading-source levels, with errors hidden by averaging roles and presentation orders. Decomposing locked CED forecasts separates switch, tie and conditional-direction diagnostics without establishing a new predictive gain. Cached QFL development replay validates simulator forks but cannot supply an objective-aware rescue experiment.
+
+The package also implements supplementary evidence-processing tests of same-item reversals, equivalent posterior paths and coherent paired decisions, with mathematical counterexamples and programmed validation. There are no new native model outcomes. Frozen protocols, failed gates, confirmation boundaries and reserved games remain unchanged.
+
+Read the [scientific assessment](explanatory_followup_2026-12-24/ASSESSMENT.md), [source results](explanatory_followup_2026-12-24/source/report.md), [downstream results](explanatory_followup_2026-12-24/downstream/REPORT.md), and [EPROC supplement](explanatory_followup_2026-12-24/eproc/REPORT.md). The [README](explanatory_followup_2026-12-24/README.md) specifies reproduction dependencies and publication boundaries. Thirty tests pass without skips; independent reviews and fix confirmations accompany the results. The matched-source future analysis specification still requires implementation review before use.
