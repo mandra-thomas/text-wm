@@ -1,0 +1,11 @@
+# Targeted external novelty check
+
+This is a scoping check, not a systematic literature review. It establishes that the broad claim “LLMs learn whom to trust” would not be new. The internal Paper A/B audit addresses a narrower experimental gap.
+
+[Wu et al., Are Large Language Models Sensitive to the Motives Behind Communication?](https://arxiv.org/html/2510.19687v1) tests deliberate versus incidental social information, incentives and rational testimony models, including a steering intervention. The proposed campaign should not claim first evidence of source-sensitive Bayesian behavior. Its candidate distinction is matched source provenance learned from verified records, paired with objective-versus-non-goal roles and action-independent prediction targets.
+
+[Ashkinaze et al., Information Discernment in Large Language Models](https://arxiv.org/html/2607.19355) measures belief changes after attributing numeric claims to web sources of varying reliability and popularity. Source reliability effects and inference-time improvements are already studied. Fresh randomized source IDs and experimentally controlled prior records separate the proposed test from source reputation and pretraining familiarity; this difference needs evidence rather than a broad novelty assertion.
+
+[Arnold et al., Invisibilization as a Source of Probability Bias in Language Models](https://arxiv.org/html/2610.30785) uses a Bayesian two-urn trust task and reports a repeated-outcome scoring intervention. Consequently, verified feedback and repeated-source learning are also close prior work. A full methods comparison is required before any standalone paper novelty claim. The present recommendation is a small internal bridge experiment, not a new-paper claim.
+
+Retrieved 24 December 2026. No empirical numbers from these papers are pooled with project results. The candidate contribution is the joint identification of source-specific adaptation, selective correction versus sufficient-statistic controls, and propagation through independently selected actions, preserving source-only adaptation when action relevance is zero. Weight-fixed inference cannot establish how reliability was acquired during pretraining; that remains a separate training-origin question for Paper B.

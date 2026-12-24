@@ -1,0 +1,44 @@
+# Heterogeneous source-history technical protocol
+
+Status: CPU-tested technical package; no native model outcomes. The paired issuer contrast addresses a gap established in PAPER_A_OVERLAP_DESIGN.md and PAPER_B_AUDIT.md. This is a technical screen, not a confirmatory adaptation experiment. There is no automatic development launch.
+
+## Target and controls
+
+Weights remain fixed. Draw independent uniform reliability parameters for the two sources. Earlier cases are independent fair binary worlds, with observed assignments and perfectly verified states. Select the current issuer independently before its message is sampled. Condition on the current message; do not intervene to force it. The current take action is selected independently of hidden state. The two sources' historical data refer to different worlds, not multiple observations of the current world. Independent concealment supplies the matched withheld baseline. Predictions use posterior predictive reliability, never hidden realized reliability.
+
+Two technical families have fresh opaque source and object labels and complementary record orientation. In each, each issuer has four earlier cases. Mixed and equal records, both current names, both issuers and withholding supply 48 unresolved rows across two renderings and two P/Q mappings. Sixteen decisive-observation rows, 16 source-binding/verified-state controls and 16 explicit reliable/reversed non-goal notice controls bring the total to 96 per family. The first and final source quality is counterbalanced across the mixed technical families; the source-binding question always refers to the first displayed record and changes current issuer to change its answer. No source ID contains the family number or a good/bad code. The noiseless parser reads records, current issuer, message and inspection from the text. It is exact only on these fixed controlled renderings.
+
+Each pass has exactly 192 distinct prompts, with 576 forwards across primary, independent-repeat and full-forward precision passes. Gemma-4-31B-it is selected before new outcomes using historical graded/notice qualification. The backend is pinned to 217ac6eb306670eb0e5d4e8e489c64217c906ca2, using the original source_role Model, encode, codes, validate and identity checks. It supports Gemma here; Qwen3.8 is not silently substituted or aliased. No existing source-role run or gate is reused as if it admitted this experiment.
+
+## Custody and technical decisions
+
+The local TECHNICAL_LOCK.json binds generator, reader, protocol and exact cases before native outcomes. Tokenization-only preflight must create TOKEN_MANIFEST.json with exact full-input hashes, code IDs and token counts. Its absence blocks scoring before model load. Each scoring process validates the pinned clean backend, code lock and every measured input against that token manifest. New output directories only; a partial run has no DONE marker and is held, never silently treated as complete. DONE binds outputs, model identity, pass, lock and token manifest. There is no hidden output recovery or automatic scientific retry.
+
+Readback requires all three passes and reuses native validation, including pinned model/revision/stack, expected H100 bfloat16 versus H200 float32, full-vocabulary normalization, code orientation and projection dtype records. Passes must share weights, model/tokenizer/template identity and exact tokenized inputs. Numerical maxima apply to each row and the specified source, named-minus-withheld, settled, lookup and deterministic contrasts: repeat at most 0.10 nat and 0.01 probability; precision sensitivity at most 0.20 nat and 0.02 probability. Precision changes hardware too and is labeled sensitivity. For each family, format and mapping, median code mass must be at least one half; at least 90 percent of greedy control tokens must be valid codes. Every revealed-state, binding, verified-state and deterministic notice control needs the correct strict preference in every pass. Any failure is a hold or not-assessable instrument, according to whether numerical/custody or comprehension failed. No adaptation effect is required for technical passage. Technical passage never authorizes development or a scientific adaptation claim.
+
+## CPU evidence and remaining work
+
+Seven generator tests verify the exact matched contrast, beta integration, a population simulation, support, source-only reversal, irrelevant history, binding and signed composition. Native readback planted tests cover missing passes, incorrect model/revision/GPU/dtype/hashes, invalid logits/tokens/codes, and code changes. These establish software behavior with programmed outputs, not native model qualification. All deterministic source-information baselines parse the same rendered prompt. The supplied Bayes parser is an optimal controlled-input comparator; exceeding it is not a success criterion.
+
+The full development grid is an unfrozen sizing fixture only: 32 families, two lengths, mixed/equal/same-direction unequal records, four current histories, both issuers and names/withheld, two formats and mappings, irrelevant-record changes, selected-record complements and a no-history arm. It has 29,440 rows before deduplication. fixture_outputs evaluates model-free controls on its base named cells. Positive within-coarse-stratum truth variance shows the desired contrast exists; zero parser error is constructed. Development must still balance recency and state/name-frequency shortcuts, add matched record permutations and equal nonneutral records, include a learned-reliability objective/notice role comparison, and finalize calibration/inference multiplicity before launch. Source IDs and object tokens are disjoint; templates and semantic object categories are not held out. Transport lengths 6 and 10 are candidate sizing values, not an unseen-ratio claim at fixed length. No broad or confirmatory grid can be scored by the native command.
+
+## Resources and exact commands
+
+Cluster read-only status failed with an SSH connection timeout on 24 December 2026. An empty snapshot is not evidence of no active jobs. Existing FACT, source-role, EPROC and ADR ownership remains as in the latest private coordination record. Do not schedule until that status is checked successfully and overlapping owners' interfaces are reconciled.
+
+The local pinned tokenizer is unavailable. Exact native tokens are therefore not yet measured, not estimated from characters. Token preflight below produces them without loading weights. The source-role backend does not use shared-prefix KV caching. Each complete unique prompt is a forward; identical-prompt deduplication currently saves zero technical calls. Store full token counts and measure peak memory and weight-load time on the native pass before issuing any larger workload estimate.
+
+Historical Gemma H100 code timing was 0.075–0.085 seconds per prefix on the prior CSA panel. At that rate 192 prefixes would take 14.4–16.3 seconds, 0.0040–0.0045 GPU-hours of scoring only, per bfloat16 pass. Two such passes would be 0.0080–0.0091 GPU-hours. These longer records have not been timed. Full-float32 H200 throughput, cold weight loading, validation and staging are unmeasured; no total allocation is inferred from this extrapolation. The existing backend requires one H100 for baseline/repeat and one H200 for full-forward sensitivity, sequentially, not a multi-GPU run. The earlier source-role loader enforces its CUDA/library stack.
+
+Run from a clean checkout containing the pinned backend, using the source-role scoring environment and its existing local cache. Set D to this campaign directory and BACKEND to a clean read-only checkout at the pinned commit. Run each pass in a separate scheduler allocation/process after the ordinary cluster preflight; these commands do not submit jobs.
+
+```sh
+python "$D/heterogeneous.py" --build "$D/technical_fixture"
+python "$D/heterogeneous.py" --tokens "$D/TOKEN_MANIFEST.json" --backend "$BACKEND" --local-tokenizer "$PINNED_TOKENIZER"
+python "$D/heterogeneous.py" --score "$OUT/primary" --backend "$BACKEND" --pass-name primary
+python "$D/heterogeneous.py" --score "$OUT/repeat" --backend "$BACKEND" --pass-name repeat
+python "$D/heterogeneous.py" --score "$OUT/precision" --backend "$BACKEND" --pass-name precision
+python "$D/analyze_technical.py" "$OUT/primary" "$OUT/repeat" "$OUT/precision" --backend "$BACKEND" --out "$OUT/technical_gate.json"
+```
+
+After technical results, archive exact inputs/outputs and review them before designing the smallest development comparison. A 32-family source-only subset is a reasonable next design candidate; it cannot establish noisy/settled preservation or action propagation. Native FACT/ADR reuse remains conditional on their original admission and release, and exact signed-kernel fixture tests are algebraic checks only.

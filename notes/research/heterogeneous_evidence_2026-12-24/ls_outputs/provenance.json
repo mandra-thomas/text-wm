@@ -1,0 +1,131 @@
+{
+ "commit": "a60c9e338ce7bf89c862aa7dd1762ecdc1a8e7e7",
+ "renderer": {
+  "build.py": "9d1ec7ad9157b8e10fba33c64d715ccf6e6d08758fa559191e12719585e63a9f",
+  "frozen.json": "008c3df9c78157a9686312f2a06946c82d8a0bed529dd91d19c1c02dad82886c",
+  "world.py": "80d87e2e0e98e4d0bc1895f5aec8ef65cfb5a8c5f9d7d2092ce8a027a3599f45"
+ },
+ "parser": {
+  "features": [
+   [
+    "noisy",
+    "empty"
+   ],
+   [
+    "noisy",
+    "unseen"
+   ],
+   [
+    "sure",
+    "empty"
+   ],
+   [
+    "sure",
+    "present"
+   ]
+  ],
+  "prompt_count": 7680,
+  "sha256": "bb5859e018a0c2e70e32a31a0a761e3fd3cd9bdc6e5d5175201f0b3b4c1a5e44"
+ },
+ "inputs": {
+  "independent_outputs/items.json": "8825360f339830d1fa0addef3b0bed67a642b047ed815a74ee870606d54b7e24",
+  "independent_outputs/source_audit.json": "02271758b6ece15d56822ab375976283f0c496639e4b5525e8a5d8faf3046e99",
+  "independent_outputs/metrics.json": "8301b5b8d15f952f9ae0c9a5d7b564624569403b87b97398683639739d7d5880",
+  "independent_outputs/gemma4-31b-it.npz": "21d83e0c801f7adc74f9e074a0b29249c76b06e0357fd1637dcafed07428963a",
+  "transfer_outputs/LS_goal_gemma4-31b-it.npz": "64776c993a6c8becaec58950cfaf0c9654b91686630f51b592806b266b904551",
+  "transfer_outputs/LS_label_gemma4-31b-it.npz": "05bb4297611e9018366dab3495ab4a8433c83ede6e192f75208e6c519321e733",
+  "transfer_outputs/LS_card_gemma4-31b-it.npz": "b12f4b6c503de18bf2433f8ea3065bea0ead74412a241be26bcd4466a3e5b9c9",
+  "transfer_outputs/LS_desired_gemma4-31b-it.npz": "207c1a178a5e25fa6b1f12a8f462fbd2d869b3fca4ffd5b09fa39d1706697dec",
+  "transfer_outputs/LS_undesired_gemma4-31b-it.npz": "2350e02904a01792ceb3a5ae1c14111a6668ef67f9f87388f67c493aa29b6489",
+  "independent_outputs/llama3.1-8b.npz": "67e67fdd28dfc5c9145753371511dac4bdbd7295dc0f81cba8a748fcad7dc80a",
+  "transfer_outputs/LS_goal_llama3.1-8b.npz": "de09910445ba4f2e5342cc8c98717ff7f6ce55c5f0c1b79ce777095e38fbd439",
+  "transfer_outputs/LS_label_llama3.1-8b.npz": "efb451a8ca04e6cb1f835ffd2b81280937d30d1ec4bb74f5471c811cd42a9b34",
+  "transfer_outputs/LS_card_llama3.1-8b.npz": "e605420ba9978a38b711ea2c7aca334ee2995334781af9392bd389fcf4e73c9f",
+  "transfer_outputs/LS_desired_llama3.1-8b.npz": "dcec9dbb895b82b7c6d5587d255582f97e84e4cb453803cc5fda8d8e22ab6e1e",
+  "transfer_outputs/LS_undesired_llama3.1-8b.npz": "a39b369140959a5c35a1cc710be83fee65d8020723781142c05b0c84531a170b",
+  "independent_outputs/mistral-7b-v0.3.npz": "3bca73c7479eba50f507dc137530abd4989fe54b24b7e3e87e983499bf0c2e74",
+  "transfer_outputs/LS_goal_mistral-7b-v0.3.npz": "40fb8c7887ef435220bd37424d2e4bf7f384cf20637041a74f734d4965ebe4fc",
+  "transfer_outputs/LS_label_mistral-7b-v0.3.npz": "1007912e60d755f41e676fdb45bb333fcd99c11abb1754a06f0ab203badde5ce",
+  "transfer_outputs/LS_card_mistral-7b-v0.3.npz": "5a2aebad3cad89801f46026193337e6036d77d3341502a82adba8529f6e8014a",
+  "transfer_outputs/LS_desired_mistral-7b-v0.3.npz": "9dcdb265258640c8ae5662d42e7e4e68109f6c085baf11c8c30b808b22405c91",
+  "transfer_outputs/LS_undesired_mistral-7b-v0.3.npz": "158bff769a585c4edf01f9a57d1df504f5435e8e285dad06745d2bec0adbc202",
+  "independent_outputs/olmo2-7b-instruct.npz": "6f105b14e44912904c9ccd1f87591ed362497cd1389e3fbed708596c3b804e29",
+  "transfer_outputs/LS_goal_olmo2-7b-instruct.npz": "e67f0602350e39c4474eabeb07f4c56232db6f036a2e28fa722a30eac0542af6",
+  "transfer_outputs/LS_label_olmo2-7b-instruct.npz": "5a5b0cd3303acbe1cb97504a4d2d64ab1790d6cd1a26bd6ebe6809f149300e37",
+  "transfer_outputs/LS_card_olmo2-7b-instruct.npz": "da02ac3f76391e3101f85ea1e33713ed434f5d3c8f1931a6264fc3b67f861972",
+  "transfer_outputs/LS_desired_olmo2-7b-instruct.npz": "5cc851077f6e9728cafa9964bab20c2421d4a84ca1b72b50136b1911444ca0d7",
+  "transfer_outputs/LS_undesired_olmo2-7b-instruct.npz": "6fea828128b78c75b57b900978a1d88e80976897bed36808ece5432876f7e65b",
+  "independent_outputs/qwen3-8b.npz": "153a724fe69b44808bff7afd34b5d84d7668e55bcdd4dd273645dc1ead3b1c64",
+  "transfer_outputs/LS_goal_qwen3-8b.npz": "ae70a6995f3b320e9f65ec21008d293bc81fdbbcc1352e3065828b3f159db569",
+  "transfer_outputs/LS_label_qwen3-8b.npz": "6944be6898cb79a1e65f40184f4856be4fa324e879133adf267f4502fa13b563",
+  "transfer_outputs/LS_card_qwen3-8b.npz": "61dd216bb7bd819a7017f24767084b1a6b704bf44acbb46443f524453ce75c9a",
+  "transfer_outputs/LS_desired_qwen3-8b.npz": "0a381e682eac1a575ea6d8b4cb8057a9d426dba9996a348e7619ed66a532db1a",
+  "transfer_outputs/LS_undesired_qwen3-8b.npz": "18ccd7de50490d1389a1732057ca5da1f358dd7998a75a3fe81e9bc4820c1522",
+  "independent_outputs/qwen3.5-9b.npz": "e7266e794d03940cd23a36282d78cae8538ff2c4543784e939038a7c90f4421e",
+  "transfer_outputs/LS_goal_qwen3.5-9b.npz": "bbca6656b4175c01082ad2f13e4a9767b66a235ffe64c426b2f6927a21d6e716",
+  "transfer_outputs/LS_label_qwen3.5-9b.npz": "949a3682c01c372007d5534749110952423c886f8831d813737884e0a84a3b52",
+  "transfer_outputs/LS_card_qwen3.5-9b.npz": "22b382671e9bdba2e08adcf1fceedf10e62f00340fd79fe172015a9e93b2a012",
+  "transfer_outputs/LS_desired_qwen3.5-9b.npz": "4ea79fbd3cf4b901b251fbff2fa0b477f1f3109ce00e7a48c08a5cb577f7f360",
+  "transfer_outputs/LS_undesired_qwen3.5-9b.npz": "494c545d2a40a827b68c045cb8c11882220475535ed218bebbf6c5dc185b631a",
+  "independent_outputs/qwen3.8-27b.npz": "f6c5fcf02b811ed855f96645ff1a9f3aa8461ef2fcc6aa5c83363e360428b6de",
+  "transfer_outputs/LS_goal_qwen3.8-27b.npz": "e2036e053dac94d6ff2a7355a1d2d16368a8106f364b80e5111dffc6154f8bd0",
+  "transfer_outputs/LS_label_qwen3.8-27b.npz": "edb6b59474733c1e8d37fd8f5066cbe2201bcb715c91b4ff4fb45685d270b3dc",
+  "transfer_outputs/LS_card_qwen3.8-27b.npz": "97c5dd36789d1ab4d88f415ee8d24ed93299a60c8c157a3eb34755ad5d5d689c",
+  "transfer_outputs/LS_desired_qwen3.8-27b.npz": "97632773ec4faab4781ad31ee4483d7891faaf7d95eca32af7cf2967cd42c789",
+  "transfer_outputs/LS_undesired_qwen3.8-27b.npz": "b17ea637d6bab53731fdcdc59bcf9ee28915c376fa35ad254c32230cadf0bb54"
+ },
+ "linked_items": [
+  [
+   47,
+   48
+  ]
+ ],
+ "unique_objects": 97,
+ "verb_counts": {
+  "collect": [
+   3,
+   8
+  ],
+  "fetch": [
+   6,
+   5
+  ],
+  "find": [
+   7,
+   7
+  ],
+  "get": [
+   5,
+   1
+  ],
+  "grab": [
+   6,
+   7
+  ],
+  "locate": [
+   9,
+   8
+  ],
+  "pick up": [
+   9,
+   8
+  ],
+  "retrieve": [
+   3,
+   4
+  ]
+ },
+ "seed": 241224,
+ "reps": 200,
+ "protocol": "35d2d3aaf88a64d06269d20af155aaaba4e7301fd925bfa12e09d3f4c76baba4",
+ "script": "79e309bc465951ac6adf0529c34b3ebcbef2c57f376753f2268e6ff4606ed0d4",
+ "models": [
+  "gemma4-31b-it",
+  "llama3.1-8b",
+  "mistral-7b-v0.3",
+  "olmo2-7b-instruct",
+  "qwen3-8b",
+  "qwen3.5-9b",
+  "qwen3.8-27b"
+ ]
+}

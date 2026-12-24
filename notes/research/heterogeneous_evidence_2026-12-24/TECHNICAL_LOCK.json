@@ -1,0 +1,12 @@
+{
+  "status": "technical instrument only; no native outcomes; development not authorized",
+  "backend": "217ac6eb306670eb0e5d4e8e489c64217c906ca2",
+  "case_hash": "aa0fd7499a60f87753b65426ac1ceffdd787a71f4f139f6f92038d9435487c0e",
+  "files": {
+    "heterogeneous.py": "63efa147ea16c0ae156da281b6bdf2a5e8673790df6f0377914f413ad0c493d6",
+    "analyze_technical.py": "f119a6a4bd113b0d6e1777649987b6bcca30d1906da31d5597a0cc84e83e7d33",
+    "TECHNICAL_PROTOCOL.md": "00fa35669eb45ab29e9397643759b7a5bf1debd03151a58dd0fe811a13b166e0",
+    "test_heterogeneous.py": "9dfc8be33713cc948fae0829d942d87adb273b493c4cdd7f3fe5ff08c5a3ee04",
+    "test_technical_readback.py": "6d0d860cc6fa8e08a555acf2c98656ae5df2144ad0376e2742b45cd501d4bd1c"
+  }
+}

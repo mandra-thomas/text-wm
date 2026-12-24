@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-24",
+  "tests_passed": 32,
+  "tests_skipped": 0,
+  "runtime_seconds": 4.56,
+  "native_inference": false,
+  "technical_prompts_per_pass": 192,
+  "technical_forwards_three_passes": 576,
+  "token_counts_measured": false,
+  "scheduler_status": "SSH timeout; unknown"
+}

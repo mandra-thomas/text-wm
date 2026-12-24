@@ -1,0 +1,107 @@
+{
+  "type": "programmed controls only; no LLM results",
+  "rows": 29440,
+  "evaluated_base_named_rows": 16384,
+  "families": 32,
+  "models": {
+    "analytic": {
+      "open_mse": 0.0,
+      "all_mse": 0.0,
+      "contrast_mse": 0.0,
+      "direction_accuracy_nonzero": 1.0,
+      "signed_slope": 1.0,
+      "absolute_null_contrast": 0.0,
+      "regret_0.5": 0.0,
+      "regret_0.6": 0.0,
+      "regret_0.65": 0.0,
+      "regret_0.7": 0.0,
+      "regret_0.8": 0.0
+    },
+    "empirical": {
+      "open_mse": 0.012564878495734632,
+      "all_mse": 0.006282439247867316,
+      "contrast_mse": 0.005920519888479165,
+      "direction_accuracy_nonzero": 1.0,
+      "signed_slope": 1.4808997413380633,
+      "absolute_null_contrast": 0.0,
+      "regret_0.5": 0.0,
+      "regret_0.6": 0.0017045454545454516,
+      "regret_0.65": 0.004829545454545451,
+      "regret_0.7": 0.005208333333333325,
+      "regret_0.8": 0.008445945945945943
+    },
+    "pooled": {
+      "open_mse": 0.010312485571042631,
+      "all_mse": 0.005156242785521316,
+      "contrast_mse": 0.018332130717675726,
+      "direction_accuracy_nonzero": 0.0,
+      "signed_slope": 0.0,
+      "absolute_null_contrast": 0.0,
+      "regret_0.5": 0.01536458333333333,
+      "regret_0.6": 0.006912878787878789,
+      "regret_0.65": 0.005350378787878784,
+      "regret_0.7": 0.005871212121212116,
+      "regret_0.8": 0.0010416666666666664
+    },
+    "history_only": {
+      "open_mse": 0.05004581804407719,
+      "all_mse": 0.025022909022038593,
+      "contrast_mse": 0.018332130717675726,
+      "direction_accuracy_nonzero": 0.0,
+      "signed_slope": 0.0,
+      "absolute_null_contrast": 0.0,
+      "regret_0.5": 0.06068284193284194,
+      "regret_0.6": 0.034262387387387405,
+      "regret_0.65": 0.02332488738738739,
+      "regret_0.7": 0.014470720720720733,
+      "regret_0.8": 0.004166666666666666
+    },
+    "last_example": {
+      "open_mse": 0.17979908157792737,
+      "all_mse": 0.08989954078896369,
+      "contrast_mse": 0.14058458067177382,
+      "direction_accuracy_nonzero": 0.3072916666666667,
+      "signed_slope": 1.5132426748519343,
+      "absolute_null_contrast": 0.090625,
+      "regret_0.5": 0.043968404321390764,
+      "regret_0.6": 0.06754794977593623,
+      "regret_0.65": 0.08161044977593623,
+      "regret_0.7": 0.09775628310926954,
+      "regret_0.8": 0.1374522290552155
+    },
+    "coarse_train_mean": {
+      "open_mse": 0.009213269635002798,
+      "all_mse": 0.004606634817501399,
+      "contrast_mse": 0.018332130717675726,
+      "direction_accuracy_nonzero": 0.0,
+      "signed_slope": 0.0,
+      "absolute_null_contrast": 0.0,
+      "regret_0.5": 0.014583333333333335,
+      "regret_0.6": 0.006912878787878789,
+      "regret_0.65": 0.0045748873873873875,
+      "regret_0.7": 0.001970720720720723,
+      "regret_0.8": 0.0010416666666666664
+    }
+  },
+  "coarse_context": [
+    "length",
+    "history",
+    "current_assignment",
+    "pooled_agreements",
+    "format",
+    "code_mapping"
+  ],
+  "open_target_residual_mse": 0.009213269635002798,
+  "source_identity_switch_example": {
+    "counts": [
+      3,
+      1
+    ],
+    "per_source_length": 4,
+    "baseline": 0.5,
+    "target_assignment": 1,
+    "posterior_A": 0.6666666666666666,
+    "posterior_B": 0.3333333333333333
+  },
+  "limitation": "This is a balanced stress grid, not a Beta-population draw; labels/object IDs are held out, templates and semantic objects are not."
+}

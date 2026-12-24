@@ -1,0 +1,415 @@
+{
+  "B2_take": {
+    "aligned_length": {
+      "n": 900,
+      "histories": 673,
+      "strata": 6,
+      "non_singleton": 6,
+      "varying": 5,
+      "varying_n": 796,
+      "range": 1.1087133846546158,
+      "residual_variance": 0.11003256493366932,
+      "varying_ids": []
+    },
+    "aligned_coarse": {
+      "n": 900,
+      "histories": 673,
+      "strata": 16,
+      "non_singleton": 16,
+      "varying": 9,
+      "varying_n": 491,
+      "range": 0.4454191672443495,
+      "residual_variance": 0.0017029148196527973,
+      "varying_ids": []
+    },
+    "aligned_exact": {
+      "n": 900,
+      "histories": 673,
+      "strata": 180,
+      "non_singleton": 86,
+      "varying": 0,
+      "varying_n": 0,
+      "range": 4.884981308350689e-15,
+      "residual_variance": 2.010338279998304e-31,
+      "varying_ids": []
+    },
+    "other_length": {
+      "n": 900,
+      "histories": 673,
+      "strata": 6,
+      "non_singleton": 6,
+      "varying": 5,
+      "varying_n": 796,
+      "range": 0.04031016103435192,
+      "residual_variance": 3.495606259322101e-05,
+      "varying_ids": []
+    },
+    "other_coarse": {
+      "n": 900,
+      "histories": 673,
+      "strata": 16,
+      "non_singleton": 16,
+      "varying": 11,
+      "varying_n": 752,
+      "range": 0.04031016103435192,
+      "residual_variance": 3.34537466155653e-05,
+      "varying_ids": []
+    },
+    "other_exact": {
+      "n": 900,
+      "histories": 673,
+      "strata": 180,
+      "non_singleton": 86,
+      "varying": 0,
+      "varying_n": 0,
+      "range": 3.9968028886505635e-15,
+      "residual_variance": 1.9228454055076284e-31,
+      "varying_ids": []
+    }
+  },
+  "PB_ST_twin": {
+    "aligned_length": {
+      "n": 420,
+      "histories": 397,
+      "strata": 5,
+      "non_singleton": 5,
+      "varying": 5,
+      "varying_n": 420,
+      "range": 0.6538809989106407,
+      "residual_variance": 0.013116464812603569,
+      "varying_ids": []
+    },
+    "aligned_coarse": {
+      "n": 420,
+      "histories": 397,
+      "strata": 5,
+      "non_singleton": 5,
+      "varying": 5,
+      "varying_n": 420,
+      "range": 0.6538809989106407,
+      "residual_variance": 0.013116464812603569,
+      "varying_ids": []
+    },
+    "aligned_exact": {
+      "n": 420,
+      "histories": 397,
+      "strata": 139,
+      "non_singleton": 69,
+      "varying": 0,
+      "varying_n": 0,
+      "range": 2.4424906541753444e-15,
+      "residual_variance": 1.232595164407831e-31,
+      "varying_ids": []
+    },
+    "other_length": {
+      "n": 420,
+      "histories": 397,
+      "strata": 5,
+      "non_singleton": 5,
+      "varying": 4,
+      "varying_n": 384,
+      "range": 0.037567491130103825,
+      "residual_variance": 4.804883658286639e-05,
+      "varying_ids": []
+    },
+    "other_coarse": {
+      "n": 420,
+      "histories": 397,
+      "strata": 5,
+      "non_singleton": 5,
+      "varying": 4,
+      "varying_n": 384,
+      "range": 0.037567491130103825,
+      "residual_variance": 4.804883658286639e-05,
+      "varying_ids": []
+    },
+    "other_exact": {
+      "n": 420,
+      "histories": 397,
+      "strata": 139,
+      "non_singleton": 69,
+      "varying": 0,
+      "varying_n": 0,
+      "range": 1.7763568394002505e-15,
+      "residual_variance": 8.797217940771623e-32,
+      "varying_ids": []
+    }
+  },
+  "PB_ST_open": {
+    "aligned_length": {
+      "n": 300,
+      "histories": 262,
+      "strata": 6,
+      "non_singleton": 6,
+      "varying": 5,
+      "varying_n": 277,
+      "range": 1.9851822114088438,
+      "residual_variance": 0.5513274219488675,
+      "varying_ids": []
+    },
+    "aligned_coarse": {
+      "n": 300,
+      "histories": 262,
+      "strata": 11,
+      "non_singleton": 11,
+      "varying": 5,
+      "varying_n": 177,
+      "range": 0.5289881386209867,
+      "residual_variance": 0.00823563235710375,
+      "varying_ids": []
+    },
+    "aligned_exact": {
+      "n": 300,
+      "histories": 262,
+      "strata": 99,
+      "non_singleton": 44,
+      "varying": 0,
+      "varying_n": 0,
+      "range": 3.552713678800501e-15,
+      "residual_variance": 2.2366866730050334e-31,
+      "varying_ids": []
+    },
+    "other_length": {
+      "n": 300,
+      "histories": 262,
+      "strata": 6,
+      "non_singleton": 6,
+      "varying": 5,
+      "varying_n": 277,
+      "range": 0.061826051029211904,
+      "residual_variance": 9.244922957885825e-05,
+      "varying_ids": []
+    },
+    "other_coarse": {
+      "n": 300,
+      "histories": 262,
+      "strata": 11,
+      "non_singleton": 11,
+      "varying": 8,
+      "varying_n": 248,
+      "range": 0.061826051029211904,
+      "residual_variance": 8.558372180961801e-05,
+      "varying_ids": []
+    },
+    "other_exact": {
+      "n": 300,
+      "histories": 262,
+      "strata": 99,
+      "non_singleton": 44,
+      "varying": 0,
+      "varying_n": 0,
+      "range": 5.551115123125783e-15,
+      "residual_variance": 5.997004687604439e-31,
+      "varying_ids": []
+    }
+  },
+  "PB_COR_look": {
+    "aligned_length": {
+      "n": 400,
+      "histories": 278,
+      "strata": 6,
+      "non_singleton": 6,
+      "varying": 5,
+      "varying_n": 334,
+      "range": 1.0076405104623718,
+      "residual_variance": 0.00850623387779636,
+      "varying_ids": []
+    },
+    "aligned_coarse": {
+      "n": 400,
+      "histories": 278,
+      "strata": 8,
+      "non_singleton": 8,
+      "varying": 5,
+      "varying_n": 330,
+      "range": 0.36902620892267723,
+      "residual_variance": 0.0029041264514857003,
+      "varying_ids": []
+    },
+    "aligned_exact": {
+      "n": 400,
+      "histories": 278,
+      "strata": 102,
+      "non_singleton": 43,
+      "varying": 0,
+      "varying_n": 0,
+      "range": 7.771561172376096e-15,
+      "residual_variance": 1.3238072065740105e-30,
+      "varying_ids": []
+    },
+    "other_length": {
+      "n": 400,
+      "histories": 278,
+      "strata": 6,
+      "non_singleton": 6,
+      "varying": 3,
+      "varying_n": 177,
+      "range": 0.0928441559975437,
+      "residual_variance": 6.996368955467135e-05,
+      "varying_ids": []
+    },
+    "other_coarse": {
+      "n": 400,
+      "histories": 278,
+      "strata": 8,
+      "non_singleton": 8,
+      "varying": 3,
+      "varying_n": 173,
+      "range": 0.0928441559975437,
+      "residual_variance": 6.988027049717574e-05,
+      "varying_ids": []
+    },
+    "other_exact": {
+      "n": 400,
+      "histories": 278,
+      "strata": 102,
+      "non_singleton": 43,
+      "varying": 0,
+      "varying_n": 0,
+      "range": 7.993605777301127e-15,
+      "residual_variance": 1.8042281636888615e-30,
+      "varying_ids": []
+    }
+  },
+  "PB_COR_take": {
+    "aligned_length": {
+      "n": 600,
+      "histories": 475,
+      "strata": 6,
+      "non_singleton": 6,
+      "varying": 5,
+      "varying_n": 539,
+      "range": 1.0706076814402168,
+      "residual_variance": 0.11343622419538896,
+      "varying_ids": []
+    },
+    "aligned_coarse": {
+      "n": 600,
+      "histories": 475,
+      "strata": 16,
+      "non_singleton": 16,
+      "varying": 9,
+      "varying_n": 332,
+      "range": 0.40731346402995317,
+      "residual_variance": 0.0017237890540631002,
+      "varying_ids": []
+    },
+    "aligned_exact": {
+      "n": 600,
+      "histories": 475,
+      "strata": 149,
+      "non_singleton": 67,
+      "varying": 0,
+      "varying_n": 0,
+      "range": 9.769962616701378e-15,
+      "residual_variance": 8.648177278240322e-31,
+      "varying_ids": []
+    },
+    "other_length": {
+      "n": 600,
+      "histories": 475,
+      "strata": 6,
+      "non_singleton": 6,
+      "varying": 5,
+      "varying_n": 539,
+      "range": 0.04947422753232744,
+      "residual_variance": 3.605798020166095e-05,
+      "varying_ids": []
+    },
+    "other_coarse": {
+      "n": 600,
+      "histories": 475,
+      "strata": 16,
+      "non_singleton": 16,
+      "varying": 9,
+      "varying_n": 435,
+      "range": 0.049474227532325,
+      "residual_variance": 3.445760533805528e-05,
+      "varying_ids": []
+    },
+    "other_exact": {
+      "n": 600,
+      "histories": 475,
+      "strata": 149,
+      "non_singleton": 67,
+      "varying": 0,
+      "varying_n": 0,
+      "range": 7.993605777301127e-15,
+      "residual_variance": 8.332428010824827e-31,
+      "varying_ids": []
+    }
+  },
+  "TG_take": {
+    "aligned_length": {
+      "n": 900,
+      "histories": 682,
+      "strata": 6,
+      "non_singleton": 6,
+      "varying": 5,
+      "varying_n": 797,
+      "range": 1.0288165267325688,
+      "residual_variance": 0.11354341214339406,
+      "varying_ids": []
+    },
+    "aligned_coarse": {
+      "n": 900,
+      "histories": 682,
+      "strata": 16,
+      "non_singleton": 16,
+      "varying": 9,
+      "varying_n": 493,
+      "range": 0.3368137375209712,
+      "residual_variance": 0.0017673742820687908,
+      "varying_ids": []
+    },
+    "aligned_exact": {
+      "n": 900,
+      "histories": 682,
+      "strata": 184,
+      "non_singleton": 87,
+      "varying": 1,
+      "varying_n": 4,
+      "range": 0.268263986594679,
+      "residual_variance": 5.997130541972495e-05,
+      "varying_ids": [
+        "DR3-LR9-2032-2675",
+        "DR3-LR9-2032-2911",
+        "DR3-LR9-2032-2987",
+        "DR3-LR9-2032-3108"
+      ]
+    },
+    "other_length": {
+      "n": 900,
+      "histories": 682,
+      "strata": 6,
+      "non_singleton": 6,
+      "varying": 5,
+      "varying_n": 797,
+      "range": 0.04130212535327127,
+      "residual_variance": 3.3446086663054145e-05,
+      "varying_ids": []
+    },
+    "other_coarse": {
+      "n": 900,
+      "histories": 682,
+      "strata": 16,
+      "non_singleton": 16,
+      "varying": 10,
+      "varying_n": 742,
+      "range": 0.04130212535327127,
+      "residual_variance": 3.241496453230442e-05,
+      "varying_ids": []
+    },
+    "other_exact": {
+      "n": 900,
+      "histories": 682,
+      "strata": 184,
+      "non_singleton": 87,
+      "varying": 0,
+      "varying_n": 0,
+      "range": 4.440892098500626e-15,
+      "residual_variance": 2.2917914774702678e-31,
+      "varying_ids": []
+    }
+  }
+}

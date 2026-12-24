@@ -1,0 +1,12 @@
+{
+  "technical": {
+    "families": 2,
+    "rows": 192,
+    "unique_prefixes": 192,
+    "utf8_bytes": 383872,
+    "tokens": null,
+    "tokens_status": "requires pinned native tokenizer; no local tokenizer available",
+    "ordered_cases_sha256": "aa0fd7499a60f87753b65426ac1ceffdd787a71f4f139f6f92038d9435487c0e",
+    "ordered_prompts_sha256": "22d474f93f98caf471568d0560c0f5cd658e0b93c0d801768bbf2cd41491568c"
+  }
+}

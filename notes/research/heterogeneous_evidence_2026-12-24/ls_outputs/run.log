@@ -1,0 +1,14 @@
+gemma4-31b-it start 0.97
+gemma4-31b-it done 6.65
+llama3.1-8b start 6.65
+llama3.1-8b done 10.38
+mistral-7b-v0.3 start 10.38
+mistral-7b-v0.3 done 14.42
+olmo2-7b-instruct start 14.42
+olmo2-7b-instruct done 18.42
+qwen3-8b start 18.42
+qwen3-8b done 22.0
+qwen3.5-9b start 22.0
+qwen3.5-9b done 25.95
+qwen3.8-27b start 25.95
+qwen3.8-27b done 30.07
