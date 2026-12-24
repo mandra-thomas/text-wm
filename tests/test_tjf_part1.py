@@ -278,3 +278,33 @@ def test_fz_truth_agrees_with_frozen_parser(built):
             assert (max(locs.values(), default=0) >= 2) == r["recon"]["sat"]
         else:
             assert bool(good) == r["recon"]["sat"]
+
+
+# ---------------- build with the cluster goal files (parameters record 11.1); skips without them
+GOALS = ARCH / "research_2026-12/TJF/goals"
+needs_goals = pytest.mark.skipif(not (GOALS / "goals.json").exists(), reason="cluster goal files absent")
+
+
+@needs_arch
+@needs_goals
+def test_build_with_goal_files_keeps_known_answers(built):
+    import json
+    from wf.research.tjf.build import build_a, manifest
+    goals = json.loads((GOALS / "goals.json").read_text())
+    room = json.loads((GOALS / "room_objects.json").read_text())
+    rows, pools = build_a(str(ARCH), goals, room)
+    m, m0 = manifest(rows, pools), built[2]
+    changed = {k for k in m if m[k] != m0[k]}
+    # the merged builder also writes a4_no_candidate (trajectories without an A4 candidate), 5 with the goal files
+    assert changed - {"a4_no_candidate"} == {"goal_source", "other_object_missing"}, changed
+    assert m.get("a4_no_candidate", 5) == 5
+    assert m["goal_source"] == {"pddl": 1815} and m["i10_failed"] == 0 and m["other_object_missing"] == 5
+    assert all(r["i10_ok"] is True for r in rows)
+    by0 = {r["traj_hash"]: r for r in built[0]}
+    for r in rows:  # the PDDL goal equals the task-line goal on every row, so strata, cut and samples are unchanged
+        r0 = by0[r["traj_hash"]]
+        assert {k: r["goal"][k] for k in ("kind", "obj", "rec", "lamp")} == {k: r0["goal"][k] for k in ("kind", "obj", "rec", "lamp")}
+        assert (r["strata"], r["strata_cut"], r["cut_len"], r["settled_failure"]) == (r0["strata"], r0["strata_cut"], r0["cut_len"], r0["settled_failure"])
+        assert r["goal"]["pddl_goal"].startswith("(:goal") and r["goal"]["pddl_goal"].count("(") == r["goal"]["pddl_goal"].count(")")
+        if r["other_object"] is not None:
+            assert r["other_object"] in room[r["game_id"]] and r["other_object"] != r["goal"]["obj"]
