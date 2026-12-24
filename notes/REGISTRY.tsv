@@ -1,0 +1,131 @@
+study	last_change	branch	note	reviews	title
+selective_mitigation	2026-12-24	research/explanatory-followup-2026-12-24	notes/research/selective_mitigation_results_2026-12-24.md	0	Selective mitigation: independently verified replay and falsification
+heterogeneous_evidence	2026-12-24	research/explanatory-followup-2026-12-24	notes/research/heterogeneous_evidence_results_2026-12-24.md	0	Heterogeneous evidence: CPU results and technical instrument
+conditional_execution	2026-12-24	research/conditional-execution-2026-12-24	notes/research/conditional_execution_results_2026-12-24.md	0	Conditional-evidence campaign: archival correction results and native qualification launches
+conditional_campaign	2026-12-24	research/conditional-campaign-2026-12-23	notes/research/conditional_campaign_results_2026-12-24.md	0	Conditional-evidence campaign: CPU results and development readiness
+QFL_development	2026-12-24	origin/research/paperA-QFL	notes/research/paperA_cpu/QFL_development_results_2026-12-24.md	0	QFL development results for Qwen3.5-9B
+LM	2026-12-24	origin/research/LM-scale	notes/research/LM_results_2026-12-24.md	0	What larger world models learn from a player's choices
+EXP3	2026-12-24	research/paperA-EXP3-fp32	notes/research/paperA_cpu/EXP3_results_2026-12-22.md	0	EXP3 results: ALFWorld feasibility read without a question (finished model; Gemma-4-31B-it addendum in Section 9)
+EXP1b	2026-12-24	origin/research/paperA-EXP1b	notes/research/paperA_cpu/EXP1b_results_2026-12-23.md	0	EXP1b completed Qwen results, 23 December 2026
+EXP1	2026-12-24	origin/research/paperA-EXP1-lsq	notes/research/paperA_cpu/EXP1_results_2026-12-22.md	0	EXP1 results: the controlled house read without a question (finished models; Gemma-4-31B addendum in section 7)
+ADR_Qwen35	2026-12-24	origin/research/paperA-ADR	notes/research/paperA_cpu/ADR_Qwen35_results_2026-12-24.md	0	When the dispensing rule changes — Qwen3.5-9B
+ADR_Mistral	2026-12-24	origin/research/paperA-ADR	notes/research/paperA_cpu/ADR_Mistral_results_2026-12-24.md	0	ADR development results for Mistral-7B-Instruct-v0.3
+transplant	2026-12-23	research/conditional-campaign-2026-12-23	notes/research/DS/transplant_results.md	0	Distortion transplantation: environment-dependent transfer and limited harm forecasting
+training	2026-12-23	research/conditional-campaign-2026-12-23	notes/research/program_audit_2026-12-23/training_results.md	0	Which training effects does the episode theory predict?
+structural_measurement	2026-12-23	research/conditional-campaign-2026-12-23	notes/research/structural_measurement_results_2026-12-23.md	0	Structural measurement results: evidence updates and action ordering
+program_audit	2026-12-23	research/conditional-campaign-2026-12-23	notes/research/program_audit_results_2026-12-23.md	0	Project-wide scientific audit and measurement reevaluation
+paperC_cpu	2026-12-23	research/paperC-feasibility-2026-12-23	notes/research/paperC/paperC_cpu_results.md	0	Paper C CPU feasibility results — 23 December 2026
+mitigation	2026-12-23	research/conditional-campaign-2026-12-23	notes/research/program_audit_2026-12-23/mitigation_results.md	0	When does a smaller average task effect mean less interference?
+measurement_framework	2026-12-23	research/conditional-campaign-2026-12-23	notes/research/measurement_framework_results_2026-12-23.md	0	Original measurement-framework results, 23 December 2026
+evidence_processing_cpu	2026-12-23	research/conditional-campaign-2026-12-23	notes/research/evidence_processing_cpu_results_2026-12-23.md	0	Evidence-processing instrument: reviewed CPU validation
+EXP3	2026-12-23	research/paperA-EXP3-fp32	notes/research/paperA_cpu/EXP3_results_addendum_gemma_2026-12-23.md	0	EXP3 Gemma-4-31B-it addendum, 23 December 2026
+EXP1	2026-12-23	exp1-d4-local	notes/research/paperA_cpu/EXP1_results_addendum_gemma_2026-12-23.md	0	EXP1 results addendum for Gemma-4-31B-it, 23 December 2026
+CSA	2026-12-23	publish/CSA-2026-12-23	notes/research/CSA_results.md	0	How an objective and a posted notice compete as evidence
+CLXP	2026-12-23	publish/CLX-complete-2026-12-23	notes/research/paperA_cpu/CLXP_results.md	0	Can a feasibility check improve a crafting agent’s choices?
+ADR	2026-12-23	publish/ADR-completed-2026-12-23	notes/research/paperA_cpu/ADR_results_2026-12-23.md	0	ADR Qwen3-8B: development admission failure and analysis refusal
+PB_ST	2026-12-22	research/PB-ST	notes/research/PB_ST_results.md	2	PB-ST results: does a task effect learned on open outcomes spread to outcomes the history already settles?
+PB_E3A	2026-12-22	research/PB-E3A	notes/research/PB_E3A_results.md	1	PB-E3A results: does a 10% episode mixture follow the source posterior when the two players differ only in information?
+PB_COR	2026-12-22	research/PB-COR	notes/research/PB_COR_results.md	2	PB-COR results: correcting the training data of a privileged player
+06_claims_to	2026-12-19	research/conditional-campaign-2026-12-23	notes/research/DS/06_claims_to_results.md	0	DS-06: Claim-to-Result Table for Paper A
+08_dsr	2026-12-17	publish/CLX-complete-2026-12-23	notes/research/DS/08_dsr_results.md	0	DS-08: DS-R Confirmatory Results (Final — 7/7 Models)
+QF	2026-12-16	research/quick-followups	notes/research/QF_results_2026-12-16.md	0	QF results (2026-12-16): the state-tracking study on Gemma-4-31B, and the prompt-format practice
+MXK	2026-12-16	research/mechanism-shortcut	notes/research/MXK_results_2026-12-16.md	0	MXK results: in models that answer "open means it works", does the goal line act on the action it names, or through an assumed state of the container?
+MX	2026-12-16	research/mechanism-ladder	notes/research/MX_results_2026-12-16.md	0	MX results: which explanation accounts for what each task line does to a settled prediction (2026-12-16)
+HCX	2026-12-16	publish/CLX-complete-2026-12-23	notes/research/HCX_results_2026-12-16.md	0	HCX results: what a task line does to the predicted success of useful steps that always work
+CL2	2026-12-16	research/closed-loop-v2	notes/research/CL2_results_2026-12-16.md	0	CL2 results: does the goal line cost a planner anything when it acts on a prompted model's predictions? (2026-12-16)
+BG	2026-12-16	research/bayes-graded	notes/research/BG_results_2026-12-16.md	0	BG results: predictions against exact Bayesian answers, seven models (2026-12-16)
+theory_lowdose	2026-12-15	research/PB-AN	notes/research/theory_lowdose_results.md	1	Low-dose test of the source-posterior account: results (2026-12-15)
+paperA_alfworld_validity	2026-12-15	origin/research/paperA-alfworld-validity	notes/research/paperA_alfworld_validity_results_2026-12-15.md	2	Paper A, ALFWorld studies 6 and 7 (PA67): results (2026-12-15)
+neutral_split	2026-12-15	research/neutral-split	notes/research/neutral_split_results.md	0	Neutral split, results (2026-12-15): which side of the aligned-minus-swapped contrast moves
+natcons_nolist	2026-12-15	origin/research/natural-consequence-design	notes/research/natcons_nolist_results_2026-12-15.md	1	Natural consequences (natcons): the secondary no-list population (2026-12-15)
+natcons	2026-12-15	origin/research/natural-consequence-design	notes/research/natcons_results_2026-12-15.md	1	Natural consequences (natcons): results of the matched-state decision-level evaluation (2026-12-15)
+harm_causal	2026-12-15	research/gap-audit-attribution	notes/research/harm_causal_results.md	0	Harm decomposition and causal planner evaluation: results (2026-12-15)
+X34v2	2026-12-15	origin/research/X34-v2-design	notes/research/X34v2_results_2026-12-15.md	1	X34 v2 results: does the task line move predictions about uncertain and settled outcomes in BabyAI and τ-bench retail? (2026-12-15)
+W9v2_tiny_competence	2026-12-15	research/PB-IL3	notes/research/W9v2_tiny_competence_diagnosis_2026-12-15.md	0	W9v2 tiny backend: why every main_tiny run failed the competence gate (diagnosis, 2026-12-15)
+TG	2026-12-15	research/PB-AN	notes/research/TG_results.md	1	TG results: whose object is coupled, and whether inverse-propensity weighting removes the learned shortcut (2026-12-15)
+RO	2026-12-15	research/rollout-v2	notes/research/RO_results_2026-12-15.md	0	RO results (2026-12-15): stopped at the competence gate, no rollout contrast read
+PB_ILC	2026-12-15	research/PB-ILC	notes/research/PB_ILC_results.md	0	Does the count-based learner's error grow over rounds, and why did two predictions of the reduced theory fail?
+PA_SB	2026-12-15	research/mechanism-ladder	notes/research/PA_SB_results_2026-12-15.md	1	PA-SB results (2026-12-15): graded state tracking and the goal effect, six models
+PAR	2026-12-15	origin/research/paperA-robustness	notes/research/PAR_results_2026-12-15.md	1	PAR results: does the goal effect depend on the prompt's format? (2026-12-15)
+OB	2026-12-15	origin/research/origin-bridge	notes/research/OB_smoke_result.md	0	Origin bridge (OB): stopped at the smoke's competence gate (2026-12-15)
+MIT	2026-12-15	origin/research/paperA-mitigation	notes/research/MIT_results_expanded_2026-12-15.md	3	MIT results, expanded plan (2026-12-15): seven ways of presenting the task, three stronger models
+MIT	2026-12-15	origin/research/paperA-mitigation	notes/research/MIT_results_minimal_2026-12-15.md	3	MIT results, minimal plan (2026-12-15): do seven ways of presenting the goal remove its inappropriate effect and keep the legitimate one?
+MIT	2026-12-15	origin/research/paperA-mitigation	notes/research/MIT_results_preferred_2026-12-15.md	3	MIT results, preferred plan (2026-12-15): seven ways of presenting the goal, four models
+LS	2026-12-15	research/bayes-graded	notes/research/LS_results_2026-12-15.md	1	LS results (2026-12-15): is goal information used in proportion to its stated informativeness?
+IV2	2026-12-15	origin/research/interp-v2	notes/research/IV2_results_qwen3-8b_2026-12-15.md	1	IV2 results for Qwen3-8B (2026-12-15): which internal component carries the goal effect?
+FU	2026-12-15	research/quick-followups	notes/research/FU_results_2026-12-15.md	1	FU results (2026-12-15): three mechanism follow-ups on the goal effect
+CL	2026-12-15	origin/research/closed-loop	notes/research/CL_results_2026-12-15.md	0	CL: closed-loop consequences of the task line, stopped at the competence gate (2026-12-15)
+paperA_cpu_prework	2026-12-14	research/paperA-gap-audit	notes/research/paperA_cpu_prework_results.md	0	Paper A CPU pre-work: results (2026-12-14, revised after one independent review)
+W8e	2026-12-13	research/W8e	notes/research/W8e_results.md	2	W8e results: the settled-prediction cost in an otherwise exact planner, at 1B and 7B
+W8d	2026-12-13	research/W8d	notes/research/W8d_results.md	1	W8d results: does OLMo 2 7B trained under B7Bt's recipe reduce the threshold planner's task-line cost?
+W2s2	2026-12-13	research/W2s2	notes/research/W2s2_results.md	1	W2s2 results: does the absent arm's goal effect, and its dependence on the take–listing contingency, survive when every object and receptacle name is a meaningless code? (2026-12-13)
+ESp	2026-12-13	research/ESp	notes/research/ESp_results.md	1	ESp results: the models do not read the evidence ladder as graded evidence, so every confirmatory test reads "not testable" (2026-12-13)
+DR3p	2026-12-13	publish/CLX-complete-2026-12-23	notes/research/DR3p_results.md	1	DR3p results: does the direction and size of DR3's learned distortion change planning errors and regret? (2026-12-13)
+DR3	2026-12-13	ob-d1	notes/research/DR3_results.md	1	DR3 results: the coupling dose and its reversal in Qwen3-1.7B-Base (2026-12-13)
+synthetic_tsys_pilot	2026-12-12	research/synthetic-tsys	notes/research/synthetic_tsys_pilot_results.md	0	Synthetic transition systems: competence pilot results (2026-12-12)
+f1	2026-12-12	research/F1-coherence	notes/research/f1_results.md	0	F1 results: a history that fits the task line does not create the task-line object effect (2026-12-12)
+XA	2026-12-12	research/XA-integrated	notes/research/XA_results.md	0	XA results: an integrated, exploratory re-analysis of archived scores (2026-12-12)
+W8c	2026-12-12	research/W8c	notes/research/W8c_results.md	0	W8c results: what the task line's distortion does to two planners, on B2's seeds, a matched-action comparator and DR's coupling dose
+W8b	2026-12-12	research/W8-planner	notes/research/W8b_results.md	0	W8b results: the task line's cost is specific to the privileged-data models
+W8LMb	2026-12-12	research/W8LM	notes/research/W8LMb_results.md	0	W8LMb results: without the stated rules, Qwen3-8B does not pass the competence gate
+W8LM	2026-12-12	research/W8LM	notes/research/W8LM_results.md	0	W8LM results: an off-the-shelf language model as the world model for W8's planner
+W8	2026-12-12	research/W8-planner	notes/research/W8_results.md	0	W8 results: B's world models driving a planner in the house world
+W6e	2026-12-12	research/PB-SC	notes/research/W6e_results.md	0	W6e results: retries taught on boxes 1 to 3, probed on boxes 4 to 6
+W6c	2026-12-12	research/PB-SC	notes/research/W6c_results.md	0	W6c results: teaching recognition with the object named
+W6b	2026-12-12	research/PB-SC	notes/research/W6b_results.md	0	W6b results: keeping the skill of recognising a settled failure
+W5	2026-12-12	research/W5-crosspolicy	notes/research/W5_results.md	0	W5 results: training policy by deployment policy in the house world
+W3	2026-12-12	research/W3-oracle-info	notes/research/W3_results.md	0	W3 results: does giving the model the deciding information remove the task-line effect? (2026-12-12)
+W2s	2026-12-12	research/W2-format-acq	notes/research/W2s_results.md	0	W2s results: is the absent-line arm's goal effect the object-mention shortcut? (2026-12-12)
+W2	2026-12-12	research/W2-format-acq	notes/research/W2_results.md	0	W2 results: how much of the goal effect comes from learning the transcript format, and how much from training on outcomes and task lines? (2026-12-12)
+T_stages	2026-12-12	research/T-stages	notes/research/T_stages_results.md	0	Study T results: post-training stages, competence and goal-conditioned distortion (2026-12-12)
+SIcal	2026-12-12	research/SIcal	notes/research/SIcal_results.md	0	SIcal results: no recipe tried is reliably competent (2026-12-12)
+SI2c	2026-12-12	research/SI2c	notes/research/SI2c_results.md	0	SI2c results: not testable here; the skill gate failed at every support level (2026-12-12)
+SI2	2026-12-12	research/SI2	notes/research/SI2_results.md	0	SI2 results: stopped at the stage-1 gate (2026-12-11)
+FM	2026-12-12	research/FM-format	notes/research/FM_results.md	0	FM results: does the way a history is rendered move the task-line object effect? (2026-12-12)
+FAM	2026-12-12	research/FAM-family	notes/research/FAM_results.md	0	FAM results: B2's central result on another pretrained family (2026-12-12)
+F3b	2026-12-12	research/F3-belief	notes/research/F3b_results.md	0	F3b results: Qwen can say where the agent is when the action is not shown, and showing the action reverses its answer (2026-12-11)
+DR2	2026-12-12	ob-d1	notes/research/DR2_results.md	0	DR2 results: stopped at the calibration gate (2026-12-12)
+DR	2026-12-12	esv2-pipeline	notes/research/DR_results.md	0	DR results: the intention–outcome coupling dose (2026-12-12)
+DK	2026-12-12	research/DK-dissociation	notes/research/DK_results.md	0	DK results: within-example dissociation and the timing of goal dependence (2026-12-12)
+B7Bt	2026-12-12	research/B7Bt	notes/research/B7Bt_results.md	0	B7Bt results: B2's settled-outcome contrasts on OLMo 2 7B at a recalibrated learning rate (2026-12-12)
+B2	2026-12-12	esv2-pipeline	notes/research/B2_results.md	0	B2 results: targeted replication of Workstream B's settled-outcome contrasts (2026-12-12)
+theory_validation	2026-12-11	research/theory-validation	notes/research/theory_validation_results.md	1	Theory validation results: the coarse-reader account against workstreams A and B
+W6	2026-12-11	research/PB-SC	notes/research/W6_results.md	0	W6 results: small Transformers trained on a privileged player's episodes
+F3	2026-12-11	research/F3-belief	notes/research/F3_results.md	0	F3 results: the belief test could not be read, because the models' answers about the state failed the competence gates (2026-12-11)
+F2	2026-12-11	research/F2-cuefree	notes/research/F2_results.md	0	F2 results: no model separates successes from failures when the evidence is not in the last observations (2026-12-11)
+B	2026-12-10	esv2-pipeline	notes/research/B_results.md	0	Workstream B results: training world models in the house environment with exact posteriors
+x2n	2026-12-09	research/W3-oracle-info	notes/research/x2n_results.md	0	X2N results: object names and goal role within TextWorld (2026-12-09)
+x2_d1_tx	2026-12-09	research/FM-format	notes/research/x2_d1_tx_results.md	0	X2-D1 results: X2's items read as raw transcripts (2026-12-09)
+x2	2026-12-09	research/F1-coherence	notes/research/x2_results.md	0	X2 results: the goal effect and its discrimination cost in TextWorld and ALFWorld (2026-12-09)
+x1	2026-12-09	research/F1-coherence	notes/research/x1_results.md	0	X1 results: does the goal cost discrimination in ALFWorld? (2026-12-09)
+entries_P2_P3_P4_Np	2026-12-09	research/F1-coherence	notes/research/entries_P2_P3_P4_Np_results.md	0	Results of the training-origin entries: probes P2, P3, P4 and N′ (2026-12-09)
+A2	2026-12-09	research/A2-backbone	notes/research/A2_results.md	0	Workstream A2 results: the natural-trajectory training study on a second backbone (OLMo 2 7B)
+xenv_reanalysis	2026-12-06	research/F1-coherence	notes/research/xenv_reanalysis_results.md	0	Harmonized re-analysis of stored ALFWorld, TextCraft and τ-bench scores (exploratory results, 2026-12-05)
+exploratory	2026-12-06	main	notes/exploratory_results.md	0	Exploratory follow-ups to RQ2 (2026-11-19)
+T0_curves	2026-12-06	research/F1-coherence	notes/research/T0_curves_results.md	0	T0: the goal effect against competence over fine-tuning (exploratory results, 2026-12-05)
+E	2026-12-06	research/E-mechanism	notes/research/E_results.md	0	Workstream E results: does the goal move the retrieved state, or the prediction given the retrieved state?
+C	2026-12-06	research/C-ladder	notes/research/C_results.md	0	Workstream C results: which post-training stage changes goal dependence? (checkpoint ladder, transcript formats)
+A	2026-12-06	research/A-natural	notes/research/A_results.md	0	Workstream A results: does the behaviour policy's information shape the goal dependence a trained world model learns?
+rq3	2026-11-30	main	notes/rq3_results.md	0	RQ3 confirmatory result (2026-11-19)
+realwm_50	2026-11-30	main	notes/realwm_50_results.md	0	Optional natural-world-model check
+textcraft_r3_interim	2026-11-27	main	notes/textcraft_r3_interim_results.md	0	TextCraft round 3: INTERIM results (2026-11-25)
+textcraft_r3	2026-11-27	main	notes/textcraft_r3_results.md	0	TextCraft round 3: results (final, 2026-11-27)
+posttraining	2026-11-27	main	notes/posttraining_results.md	0	Post-training pilot: results (2026-11-26, completed 2026-11-27)
+lexsem	2026-11-26	main	notes/lexsem_results.md	0	Lexical repetition, semantic identity, existence content and task relevance: results (2026-11-26)
+families_waveb	2026-11-26	main	notes/families_waveb_results.md	0	Model families, wave B: results (final, 2026-11-26)
+families_waveb	2026-11-26	main	notes/families_waveb_results_interim.md	0	Model families, wave B: INTERIM results (2026-11-25; both Gemma 4 models pending)
+bridge	2026-11-26	main	notes/bridge_results.md	0	Natural ALFWorld bridge: results (2026-11-26)
+bayesenv	2026-11-26	main	notes/bayesenv_results.md	0	Controlled Bayesian environment: results (confirmatory family, frozen analysis run once)
+textcraft_r2	2026-11-25	main	notes/textcraft_r2_results.md	0	TextCraft round 2: results (2026-11-23)
+textcraft	2026-11-25	main	notes/textcraft_results.md	0	TextCraft replication: results (2026-11-20)
+tau_families	2026-11-25	main	notes/tau_families_results.md	0	τ-bench retail, wave-A model families: results (2026-11-23)
+tau_auth	2026-11-25	main	notes/tau_auth_results.md	0	τ-bench authorization experiment: results (2026-11-23)
+rq2	2026-11-25	main	notes/rq2_results.md	0	RQ2 confirmatory result (2026-11-18)
+optionc	2026-11-25	main	notes/optionc_results.md	0	Option C: a closed-loop agent with a world-model verifier: results (2026-11-23; updated 2026-11-24)
+interp	2026-11-25	main	notes/interp_results.md	0	Interpretability pilot ("The Task Is Not the World"), minimal pilot: results (2026-11-24)
+families	2026-11-25	main	notes/families_results.md	0	Model families, wave A: results (2026-11-20)
+decisionsim_agent	2026-11-25	main	notes/decisionsim_agent_results.md	0	Decision simulation, Stage 1b (the agent's own candidates): results (2026-11-22)
+mechanism2	2026-11-23	main	notes/mechanism2_results.md	0	Mechanism battery: results (2026-11-22)
+decisionsim	2026-11-23	main	notes/decisionsim_results.md	0	Decision simulation, Stage 1a (fixed candidate menus): results (2026-11-22)
+tau	2026-11-22	main	notes/tau_results.md	0	τ-bench retail replication: results (2026-11-22)
+rq1	2026-11-20	main	notes/rq1_results.md	0	RQ1, H1 and secondary RQ2 results (2026-11-18)
