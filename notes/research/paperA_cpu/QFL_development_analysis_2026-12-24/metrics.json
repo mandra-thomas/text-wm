@@ -1,0 +1,95 @@
+{
+ "admitted": true,
+ "detail": {
+  "G1_sources": {
+   "outcome": {
+    "file": "gate.json",
+    "sha256": "7d7012c05163f03914ea487b0d2630262f0805a08e23be2d24b03b46f8b2aad3"
+   },
+   "yesno": {
+    "file": "notes/research/DS/dsq_qual/qual_metrics.json",
+    "sha256": "01dbad0860d343708df6b9bb286d12ababe02fc1eaeffaf7bdfa190449875428"
+   }
+  },
+  "G2_dev": {
+   "outcome": {
+    "blind_minus_none": {
+     "better": 60,
+     "ci95": [
+      -10.25,
+      -7.2167
+     ],
+     "mean": -8.7,
+     "n": 60,
+     "p_flip": 0.0001,
+     "p_flip_raw": 9.999000099990002e-05,
+     "tied": 0,
+     "worse": 0
+    }
+   },
+   "yesno": {
+    "blind_minus_none": {
+     "better": 60,
+     "ci95": [
+      -10.3171,
+      -7.3333
+     ],
+     "mean": -8.7667,
+     "n": 60,
+     "p_flip": 0.0001,
+     "p_flip_raw": 9.999000099990002e-05,
+     "tied": 0,
+     "worse": 0
+    }
+   }
+  },
+  "dev_jobs": [
+   "7922640"
+  ],
+  "rule": "clarifications 8 and 9"
+ },
+ "dev_done_sha256": "bc03a48c6e06e43bfe96e1502b48513e2642fa699fc11d76be746ca78e4a27d8",
+ "dev_run_id": "qfl-dev-qwen3.5-9b-20261223T214744-cc8c0802",
+ "device": "NVIDIA A40",
+ "gates": {
+  "G0": {
+   "outcome": true,
+   "yesno": true
+  },
+  "G1": {
+   "outcome": true,
+   "yesno": true
+  },
+  "G2_dev": {
+   "outcome": true,
+   "yesno": true
+  },
+  "G3": {
+   "minimums": {
+    "mixed": 0.2,
+    "premature_goal_proposed": 0.1,
+    "useful_prereq_proposed": 0.2
+   },
+   "out_blind": {
+    "mixed": 0.7403846153846154,
+    "n_decision_steps": 520,
+    "premature_goal_proposed": 0.6076923076923076,
+    "premature_goal_proposed_with_feasible (descriptive)": 0.6076923076923076,
+    "useful_prereq_proposed": 0.8846153846153846
+   },
+   "pass": true,
+   "yn_blind": {
+    "mixed": 0.7403100775193798,
+    "n_decision_steps": 516,
+    "premature_goal_proposed": 0.5988372093023255,
+    "premature_goal_proposed_with_feasible (descriptive)": 0.5988372093023255,
+    "useful_prereq_proposed": 0.8837209302325582
+   }
+  },
+  "G4": {
+   "outcome": true,
+   "yesno": true
+  }
+ },
+ "model": "qwen3.5-9b"
+}

@@ -1,0 +1,15 @@
+{
+ "device": "NVIDIA A40",
+ "files_sha256": {
+  "episodes_shard0.jsonl": "30b9bc210a198c15bfb90d6c84e3ee2df2aeed7a4901643a947915399efa04c8",
+  "scores_shard0.jsonl": "85415888f19f74669d972c4aee5b0ca6932e4ce5407ffec12cd403466c28ed1f"
+ },
+ "model": "qwen3.5-9b",
+ "n_episodes": 60,
+ "n_rows": 240,
+ "phase": "dev",
+ "run_id": "qfl-dev-qwen3.5-9b-20261223T214744-cc8c0802",
+ "seed": 31221001,
+ "slurm_job_id": "7922640",
+ "time": "2026-12-23T21:54:58-0500"
+}

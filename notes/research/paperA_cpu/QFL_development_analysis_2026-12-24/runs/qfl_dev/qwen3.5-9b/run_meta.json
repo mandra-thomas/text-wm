@@ -1,0 +1,24 @@
+{
+ "arms": [
+  "none",
+  "oracle",
+  "out_blind",
+  "yn_blind"
+ ],
+ "commit": "2b75c123233082d4febe9223a889e92234dc440c",
+ "device": "NVIDIA A40",
+ "model": "qwen3.5-9b",
+ "n_per_cell": 10,
+ "phase": "dev",
+ "prefix_cache_enabled": false,
+ "run_id": "qfl-dev-qwen3.5-9b-20261223T214744-cc8c0802",
+ "seed": 31221001,
+ "thresholds": {
+  "outcome": {
+   "sha256": "15ec5584cc7106ab29d3b840db7b8d541018bcc611a33285b9e52315e8697c88"
+  },
+  "yesno": {
+   "sha256": "88aa641ad58b5ed780b86932b6de9fa01ad80202ffff063822c913e8be61a4b5"
+  }
+ }
+}

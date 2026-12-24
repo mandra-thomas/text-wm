@@ -1,0 +1,41 @@
+{
+ "device": "NVIDIA A40",
+ "g0": {
+  "outcome": true,
+  "yesno": true
+ },
+ "g0_detail": {
+  "outcome": {
+   "candidate_text": [
+    "You",
+    "Nothing"
+   ],
+   "format": "outcome",
+   "head_check": {
+    "max": 0.096241,
+    "median": 0.051821,
+    "n": 8,
+    "ok": true
+   },
+   "ok": true
+  },
+  "yesno": {
+   "candidate_text": [
+    "Yes",
+    "No"
+   ],
+   "head_check": {
+    "max": 0.063986,
+    "median": 0.036196,
+    "n": 3,
+    "ok": true
+   },
+   "ok": true
+  }
+ },
+ "host": "redacted",
+ "prefix_cache_enabled": false,
+ "run_id": "qfl-dev-qwen3.5-9b-20261223T214744-cc8c0802",
+ "slurm_job_id": "7922640",
+ "time": "2026-12-23T21:48:14-0500"
+}

@@ -1,0 +1,12 @@
+{
+ "device": "NVIDIA A40",
+ "model": "qwen3.5-9b",
+ "n": 200,
+ "n_prompt_mismatch": 0,
+ "n_selected": 200,
+ "n_within_1_64": 200,
+ "share": 1.0,
+ "source_files_sha256": {
+  "scores_qwen3.5-9b_shard00.jsonl": "bbdd5d517a58a7e12497a130480c5b73a37ef57a2194f71157cf0644a21b5c5a"
+ }
+}

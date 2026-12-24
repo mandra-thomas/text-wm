@@ -1,0 +1,139 @@
+{
+ "device": "NVIDIA A40",
+ "episodes": [
+  {
+   "game_id": "qfl_load_expl_d2_000",
+   "n_nonfinite": 0,
+   "n_q_new": {
+    "outcome": 151,
+    "yesno": 59
+   },
+   "n_q_total": 210,
+   "wall_s": 23.169
+  },
+  {
+   "game_id": "qfl_load_expl_d2_001",
+   "n_nonfinite": 0,
+   "n_q_new": {
+    "outcome": 112,
+    "yesno": 70
+   },
+   "n_q_total": 182,
+   "wall_s": 20.37
+  },
+  {
+   "game_id": "qfl_load_expl_d3_000",
+   "n_nonfinite": 0,
+   "n_q_new": {
+    "outcome": 437,
+    "yesno": 134
+   },
+   "n_q_total": 571,
+   "wall_s": 71.65
+  },
+  {
+   "game_id": "qfl_load_expl_d3_001",
+   "n_nonfinite": 0,
+   "n_q_new": {
+    "outcome": 391,
+    "yesno": 197
+   },
+   "n_q_total": 588,
+   "wall_s": 77.517
+  },
+  {
+   "game_id": "qfl_load_expl_d4_000",
+   "n_nonfinite": 0,
+   "n_q_new": {
+    "outcome": 314,
+    "yesno": 153
+   },
+   "n_q_total": 467,
+   "wall_s": 64.178
+  },
+  {
+   "game_id": "qfl_load_expl_d4_001",
+   "n_nonfinite": 0,
+   "n_q_new": {
+    "outcome": 950,
+    "yesno": 226
+   },
+   "n_q_total": 1176,
+   "wall_s": 161.777
+  },
+  {
+   "game_id": "qfl_load_hist_d2_000",
+   "n_nonfinite": 0,
+   "n_q_new": {
+    "outcome": 91,
+    "yesno": 57
+   },
+   "n_q_total": 148,
+   "wall_s": 15.702
+  },
+  {
+   "game_id": "qfl_load_hist_d2_001",
+   "n_nonfinite": 0,
+   "n_q_new": {
+    "outcome": 141,
+    "yesno": 61
+   },
+   "n_q_total": 202,
+   "wall_s": 21.65
+  },
+  {
+   "game_id": "qfl_load_hist_d3_000",
+   "n_nonfinite": 0,
+   "n_q_new": {
+    "outcome": 180,
+    "yesno": 84
+   },
+   "n_q_total": 264,
+   "wall_s": 31.956
+  },
+  {
+   "game_id": "qfl_load_hist_d3_001",
+   "n_nonfinite": 0,
+   "n_q_new": {
+    "outcome": 282,
+    "yesno": 125
+   },
+   "n_q_total": 407,
+   "wall_s": 48.751
+  },
+  {
+   "game_id": "qfl_load_hist_d4_000",
+   "n_nonfinite": 0,
+   "n_q_new": {
+    "outcome": 725,
+    "yesno": 258
+   },
+   "n_q_total": 983,
+   "wall_s": 131.349
+  },
+  {
+   "game_id": "qfl_load_hist_d4_001",
+   "n_nonfinite": 0,
+   "n_q_new": {
+    "outcome": 769,
+    "yesno": 347
+   },
+   "n_q_total": 1116,
+   "wall_s": 149.991
+  },
+  {
+   "peak_gpu_memory_bytes": 23090694144
+  }
+ ],
+ "model": "qwen3.5-9b",
+ "slurm_job_id": "7922640",
+ "summary": {
+  "max_episode_queries": 1176,
+  "n_episodes": 12,
+  "n_nonfinite": 0,
+  "n_queries": 6314,
+  "peak_gpu_memory_bytes": 23090694144,
+  "s_per_query": 0.129562876148242,
+  "wall_s": 818.06
+ }
+}
