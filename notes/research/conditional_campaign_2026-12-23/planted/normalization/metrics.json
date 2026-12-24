@@ -1,0 +1,9 @@
+{
+  "binary64_normalization_mass": 1.0,
+  "logits": [
+    0,
+    -17
+  ],
+  "rounded_normalizer_mass": 1.0000000413993773,
+  "synthetic": true
+}

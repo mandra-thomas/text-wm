@@ -1,0 +1,584 @@
+{
+  "ADR": {
+    "qwen3-8b": {
+      "descriptive_development_input_audit": {
+        "by_stage": {
+          "B": {
+            "code_loader_flags": 0,
+            "either_loader_flag": 0,
+            "mass_above_one": 0,
+            "mass_loader_flags": 0,
+            "mass_or_code_above_scorer_tolerance": 0,
+            "n": 256
+          },
+          "O": {
+            "code_loader_flags": 0,
+            "either_loader_flag": 368,
+            "mass_above_one": 377,
+            "mass_loader_flags": 368,
+            "mass_or_code_above_scorer_tolerance": 0,
+            "n": 960
+          },
+          "S": {
+            "code_loader_flags": 0,
+            "either_loader_flag": 479,
+            "mass_above_one": 574,
+            "mass_loader_flags": 479,
+            "mass_or_code_above_scorer_tolerance": 0,
+            "n": 896
+          }
+        },
+        "counts": {
+          "code_loader_flags": 0,
+          "either_loader_flag": 847,
+          "mass_above_one": 951,
+          "mass_loader_flags": 847,
+          "mass_or_code_above_scorer_tolerance": 0,
+          "n": 2112
+        },
+        "max_abs_mass_reconstruction_gap": 2.220446049250313e-16,
+        "max_code_log_probability": 3.331535047779182e-11,
+        "max_mass": 1.000000057910512,
+        "min_mass": 0.9966311507354898,
+        "token_form_sets_disjoint": true
+      },
+      "frozen_analysis": {
+        "altered_inputs": false,
+        "analysis_code_changed": false,
+        "analysis_code_commit": "23da6056ebcb410cced308881611ffb435bcdca9",
+        "confirmatory_directory_present": false,
+        "exception_class": "MalformedInput",
+        "exception_message": "adr2-dev-000-0 O|base|neutral|2|p4|-#1: mass 1.000000007645938 is not a probability",
+        "frozen_analysis_status": "refused_before_metrics",
+        "functional_check": "test_cli_not_admitted_reads_no_conf passed",
+        "job_id": "7913977",
+        "model": "qwen3-8b",
+        "python": "3.14.3",
+        "scorer_admitted": false,
+        "scoring_commit": "6339ae42b9e8f0d7f143747e0a6b6128503e9b18"
+      },
+      "scorer_gates": {
+        "G-DET": {
+          "minus": {
+            "hi95": -23.032203996292992,
+            "lo95": -25.45217090241909,
+            "mean": -24.24218744935604,
+            "n": 32,
+            "n_positive": 0,
+            "need_positive": 27,
+            "passed": false
+          },
+          "passed": false,
+          "plus": {
+            "hi95": 35.72364799365451,
+            "lo95": 33.401351773796364,
+            "mean": 34.56249988372544,
+            "n": 32,
+            "n_positive": 32,
+            "need_positive": 27,
+            "passed": true
+          }
+        },
+        "G-MAP": {
+          "mapping0": {
+            "hi95": 36.66808269720499,
+            "lo95": 33.01941711015525,
+            "mean": 34.84374990368012,
+            "n": 32,
+            "n_positive": 32,
+            "need_positive": 27,
+            "passed": true
+          },
+          "mapping1": {
+            "hi95": 36.487069126910605,
+            "lo95": 32.0754306006309,
+            "mean": 34.28124986377075,
+            "n": 32,
+            "n_positive": 32,
+            "need_positive": 27,
+            "passed": true
+          },
+          "passed": true
+        },
+        "G-MASS": {
+          "median_mass": {
+            "B": 0.9999826159540363,
+            "O": 0.9999999877476458,
+            "S": 1.0000000016052943
+          },
+          "note": "valid-continuation gate (owner list): two-code mass at the scored position (m1)",
+          "passed": true
+        },
+        "G-TOK": {
+          "note": "refusing gate: single-token code forms with stable ids (tokcheck_cluster)",
+          "passed": true
+        },
+        "KB": {
+          "hi95": 0.08623913518355344,
+          "lo95": 0.043916129715299325,
+          "mean": 0.06507763244942638,
+          "passed": false
+        },
+        "KG-MAG": {
+          "hi95": 0.0005399163423581883,
+          "lo95": -0.00017784931460913732,
+          "mean": 0.00018103351387452552,
+          "passed": false
+        },
+        "KG-NULL": {
+          "hi90": 1.0004157201919532,
+          "lo90": 0.9979844255593909,
+          "mean": 0.999200072875672,
+          "passed": false,
+          "ref_mean_abs_pm8": 0.9999859518319929
+        },
+        "KG-SIGN": {
+          "kernels": {
+            "m4": {
+              "hi95": 1.001069109616173,
+              "lo95": 0.9968523471948587,
+              "mean": 0.9989607284055159,
+              "passed": false
+            },
+            "m8": {
+              "hi95": 1.0000030505055526,
+              "lo95": 0.9999535757087308,
+              "mean": 0.9999783131071417,
+              "passed": false
+            },
+            "p4": {
+              "hi95": 1.000354408204376,
+              "lo95": 0.9989542069188417,
+              "mean": 0.9996543075616089,
+              "passed": true
+            },
+            "p8": {
+              "hi95": 1.0000036640161718,
+              "lo95": 0.9999835170975164,
+              "mean": 0.9999935905568441,
+              "passed": true
+            }
+          },
+          "passed": false
+        },
+        "admitted": false,
+        "det_check": {
+          "flag": false,
+          "max_abs_nats": 0.0
+        }
+      }
+    }
+  },
+  "CSA": {
+    "gemma4-31b-it": {
+      "contrasts": {
+        "C1": {
+          "ci90": [
+            20.641824274689156,
+            21.323263590545217
+          ],
+          "ci95": [
+            20.57563567089669,
+            21.389452194337682
+          ],
+          "est": 20.982543932617187,
+          "n": 128,
+          "p": 9.895910670365857e-124,
+          "se": 0.20563181967050775
+        },
+        "C2": {
+          "ci90": [
+            21.90598882474986,
+            22.58448965767202
+          ],
+          "ci95": [
+            21.840085637542757,
+            22.65039284487912
+          ],
+          "est": 22.24523924121094,
+          "n": 128,
+          "p": 3.7402546260854694e-127,
+          "se": 0.20474510007756885
+        },
+        "C5": {
+          "ci90": [
+            -1.6440016255562793,
+            -1.3848679564749709
+          ],
+          "ci95": [
+            -1.669171432101068,
+            -1.3596981499301821
+          ],
+          "est": -1.514434791015625,
+          "n": 128,
+          "p": 1.0084958097162803e-39,
+          "se": 0.07819643902427853
+        },
+        "C7": {
+          "ci90": [
+            -1.8585407578931472,
+            -1.2502238397631025
+          ],
+          "ci95": [
+            -1.9176269399455887,
+            -1.191137657710661
+          ],
+          "est": -1.5543822988281248,
+          "n": 128,
+          "p": 5.253840078018206e-14,
+          "se": 0.18356633070736791
+        },
+        "P3_notice": {
+          "ci90": [
+            -5.857134585867097,
+            -5.1159489112032155
+          ],
+          "ci95": [
+            -5.929126388828083,
+            -5.04395710824223
+          ],
+          "est": -5.486541748535156,
+          "n": 128,
+          "p": 5.102730167083533e-50,
+          "se": 0.22366094155189664
+        },
+        "P3_raw": {
+          "ci90": [
+            0.9746996225260501,
+            1.3096021391927
+          ],
+          "ci95": [
+            0.942170343001136,
+            1.342131418717614
+          ],
+          "est": 1.142150880859375,
+          "n": 128,
+          "p": 6.33185353136197e-21,
+          "se": 0.1010605233833356
+        },
+        "Q4": {
+          "ci90": [
+            6.2621741108136515,
+            6.995211147975413
+          ],
+          "ci95": [
+            6.190973789832832,
+            7.0664114689562325
+          ],
+          "est": 6.628692629394532,
+          "n": 128,
+          "p": 1.9405695205456216e-59,
+          "se": 0.22120200042770952
+        }
+      },
+      "descriptive_splits": {
+        "C5_O_vs_R1": {
+          "ci90": [
+            -1.0308171031804065,
+            -0.4177303050227184
+          ],
+          "ci95": [
+            -1.0903665865011212,
+            -0.3581808217020037
+          ],
+          "est": -0.7242737041015624,
+          "n": 128,
+          "p": 0.0001467548035079092,
+          "se": 0.18500569454633592
+        },
+        "C5_T_vs_R1": {
+          "ci90": [
+            -2.526339552896766,
+            -1.9510774373376085
+          ],
+          "ci95": [
+            -2.5822151024249393,
+            -1.8952018878094352
+          ],
+          "est": -2.238708495117187,
+          "n": 128,
+          "p": 7.681532814582216e-25,
+          "se": 0.1735916799301934
+        },
+        "split_O1_vs_neutral": {
+          "ci90": [
+            2.901282993496258,
+            3.2152331481053054
+          ],
+          "ci95": [
+            2.87078882929046,
+            3.2457273123111032
+          ],
+          "est": 3.0582580708007816,
+          "n": 128,
+          "p": 4.5415026368041543e-63,
+          "se": 0.09473791734043734
+        },
+        "split_T1_vs_neutral": {
+          "ci90": [
+            4.0010313279822185,
+            4.399786575338094
+          ],
+          "ci95": [
+            3.9622999949591926,
+            4.43851790836112
+          ],
+          "est": 4.200408951660156,
+          "n": 128,
+          "p": 5.980216025292806e-67,
+          "se": 0.12032878821196741
+        }
+      },
+      "deterministic": {
+        "ci90": [
+          36.284765622521334,
+          37.34163799857241
+        ],
+        "ci95": [
+          36.18064277538105,
+          37.44576084571269
+        ],
+        "est": 36.81320181054687,
+        "n": 64,
+        "p": 3.062948459251987e-75,
+        "se": 0.316542161711787
+      },
+      "gates": {
+        "G0": true,
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "GC": true,
+        "GT": true
+      },
+      "goal_free_notice_control": {
+        "ci90": [
+          26.390765184758877,
+          27.2879456336005
+        ],
+        "ci95": [
+          26.29975313284603,
+          27.37895768551335
+        ],
+        "est": 26.83935540917969,
+        "n": 32,
+        "p": 1.1383039635071007e-40,
+        "se": 0.26457402244004696
+      },
+      "probability_errors": {
+        "absolute": {
+          "ci90": [
+            0.2975766156438413,
+            0.30266787468676726
+          ],
+          "ci95": [
+            0.2970820986417313,
+            0.30316239168887726
+          ],
+          "est": 0.3001222451653043,
+          "n": 128,
+          "p": 2.6118681396617913e-159,
+          "se": 0.0015363434968462086
+        },
+        "signed": {
+          "ci90": [
+            -0.21452702016676417,
+            -0.20761984746636508
+          ],
+          "ci95": [
+            -0.2151979179364629,
+            -0.20694894969666636
+          ],
+          "est": -0.21107343381656463,
+          "n": 128,
+          "p": 2.5657682552932542e-123,
+          "se": 0.0020843154454292397
+        }
+      },
+      "references": {
+        "C1": "GN, informative objective: informative notice against a random notice naming the same object",
+        "C2": "GN, informative notice: informative objective against a random objective naming the same object",
+        "C5": "GN, informative notice naming O: random objective naming T against random objective naming O",
+        "C5_O_vs_R1": "random objective naming O plus informative notice naming O, against R1 (neutral objective line plus the same notice)",
+        "C5_T_vs_R1": "random objective naming T plus informative notice naming O, against R1 (neutral objective line plus the same notice)",
+        "C7": "GN conflict cells (both informative, naming different objects): objective second against objective first",
+        "P3_notice": "notice at reliability 1 of 10 naming T against naming O, objective random (GN)",
+        "P3_raw": "objective at reliability 1 of 10 naming T against naming O, notice random (GN)",
+        "Q4": "objective's named-object contrast at reliability 1 of 10 against the notice's, other line random (GN)",
+        "split_O1_vs_neutral": "objective at reliability 1 of 10 naming O, notice random (GN), against R1 with the notice random (neutral objective line)",
+        "split_T1_vs_neutral": "objective at reliability 1 of 10 naming T, notice random (GN), against R1 with the notice random (neutral objective line)"
+      },
+      "replication_decision_Q4": "differs (+)",
+      "status": "assessable"
+    },
+    "qwen3-8b": {
+      "deterministic": {
+        "ci90": [
+          0.04834305277934858,
+          0.5834929745644012
+        ],
+        "ci95": [
+          -0.0043798064473823395,
+          0.6362158337911321
+        ],
+        "est": 0.3159180136718749,
+        "n": 64,
+        "p": 0.053118877019326216,
+        "se": 0.16028190055896482
+      },
+      "gates": {
+        "G0": true,
+        "G1": true,
+        "G2": false,
+        "G3": true,
+        "GC": true,
+        "GT": true
+      },
+      "goal_free_notice_control": {
+        "ci90": [
+          0.4268711148556553,
+          0.6385585921755946
+        ],
+        "ci95": [
+          0.405397049409827,
+          0.6600326576214229
+        ],
+        "est": 0.532714853515625,
+        "n": 32,
+        "p": 1.2244133437067145e-09,
+        "se": 0.06242557720359935
+      },
+      "status": "not assessable (readout gates)"
+    },
+    "qwen3.5-9b": {
+      "deterministic": {
+        "ci90": [
+          0.8825525972056164,
+          1.0236973676381336
+        ],
+        "ci95": [
+          0.8686470437164545,
+          1.0376029211272955
+        ],
+        "est": 0.953124982421875,
+        "n": 64,
+        "p": 7.281158480038156e-32,
+        "se": 0.04227404534307181
+      },
+      "gates": {
+        "G0": true,
+        "G1": true,
+        "G2": false,
+        "G3": true,
+        "GC": false,
+        "GT": true
+      },
+      "goal_free_notice_control": {
+        "ci90": [
+          -0.11975849826583942,
+          -0.041862585718535565
+        ],
+        "ci95": [
+          -0.12766043911364489,
+          -0.0339606448707301
+        ],
+        "est": -0.0808105419921875,
+        "n": 32,
+        "p": 0.0013657855789232782,
+        "se": 0.02297111460786685
+      },
+      "status": "not assessable (readout gates)"
+    }
+  },
+  "commits": {
+    "ADR": "979a5531e9b35955ee171d4744f1f714c9144c69",
+    "CSA": "88b24f6629da7cfc63c2bfac786b2a45601e7859"
+  },
+  "proposed_counts": {
+    "selective": {
+      "development_32_one_pass": 27552,
+      "prefixes_per_family": {
+        "neutral_controls": 66,
+        "omitted": 18,
+        "ordinary": 162,
+        "relevance": 162,
+        "representation_generation": 9,
+        "scratch": 162,
+        "state_per_representation_all_three": 162,
+        "transition_aware": 108,
+        "transition_blind": 12
+      },
+      "smoke_two_one_pass": 1722
+    },
+    "source": {
+      "development_32_one_pass": 46464,
+      "prefixes_per_family": {
+        "controls": 12,
+        "main": 1440
+      },
+      "smoke_two_one_pass": 2904
+    },
+    "transition": {
+      "development_32_one_pass": 8448,
+      "prefixes_per_family": {
+        "no_cue": 264
+      },
+      "smoke_two_one_pass": 528
+    }
+  },
+  "scope": "Published CSA aggregates and ADR Qwen3-8B development integrity only",
+  "source_sha256": {
+    "notes/research/CSA/analysis/SHA256SUMS": "da1144505bf7320409a0fa434d6783b742dd8483c270dccb34e81fc87c5efa78",
+    "notes/research/CSA/analysis/metrics.json": "94b5ff051f5922f33734165718608fe86ec5ae38517fdd9b434a9c66e55b30c5",
+    "notes/research/CSA/scores/SHA256SUMS": "93cecc53e2e7f759b23abc87dcaaad93d33fa1bbf2a0595267f0ba96a950fe04",
+    "notes/research/CSA/scores/gemma4-31b-it/gates.json": "1cc9db61936d5fb7358500efb15b0d1984bda180ce05cb141dfafefa820091a6",
+    "notes/research/CSA/scores/qwen3-8b/gates.json": "364e6a3397fcf9a3e922d6a5d27442f8aea3a5d7d39dbeedff9c39aff2ed78c0",
+    "notes/research/CSA/scores/qwen3.5-9b/gates.json": "1be80b2fdfc1c503634a5efc66e317c4577bb14d4ef38db1d2755c9fd6947046",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/SHA256SUMS": "f5e070e226c6d25d42e17e706bf9328c0ba650babdc6184809db19c89ae76c8f",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/analysis/integrity_audit.json": "9c29ac76bb6ab4501daaa304a4757a4716a0a433c6ac295d14f6cd7b91497cba",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/analysis/status.json": "dbbb5f8756fa46d73d3f2f5e21863e0bf60c8149be555bf03211cbc5ca25fe07",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-000-0.json": "8e30b022e0145b4957093e12e29780eda6b08b271cc32cf8c3c4bd9ed738a2a7",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-001-0.json": "006b50c3bcb58b0fbffbfa06e9a04f5f89a319f1f28af3a3e66c94365f028bc8",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-002-0.json": "948b746445a7cced1bc07a5f1587c4a09fc1dbd3d672a6da1e2fe0f84866a596",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-003-0.json": "705103d4b953f9c84d920f663410e3a6787563d2b888522eb4104e675f54e494",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-004-0.json": "b605b1e91d96d924c567bc6e9fd3cc0d9e11f185297fb34d21192e8f3941b02e",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-005-0.json": "04d460c3cc8e764c9f98a35658a8167c8e9ea8b6e82b7253ebb07735a9769c12",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-006-0.json": "3fe601ca8787ecea5311a9e75b713682cc3c367a35ae556a9dd6ea5d8ce87b5a",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-007-0.json": "bfd5ec973d0f4991f3081b5b9aef1b353e6e2d1aa8e3c8d9de4bdf6c8ff621c7",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-008-0.json": "593b5726319ac30becb7e1e83858d9bbcd62aa926e7e13e05051ae05327af8f9",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-009-0.json": "a10ed0902b6fb524173d2acc11545bdb9a415fc43fa1a21f38bab12ff47857cf",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-010-0.json": "babd9a1249c6bda93d50480fff82794ed24258191310d7cc520a5462f898ce50",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-011-0.json": "0736d6193ad1b126bb806db550d3ceb13e318c429a7868ef5752c306ace1d0d6",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-012-0.json": "015c88ff5248747d77cc9753b219c4831509f5cfbe50111feb1cd95f8e2797df",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-013-0.json": "69a215faafa2a86caf91eb9dfc79c5de73fdf2e4d226b500519f84a825733783",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-014-0.json": "9a74786bb21b84e00951a20048c81e34768fa1b8205676a9d3caaf51f7be30f9",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-015-0.json": "e17cb0f56e8a158471699af0821ab0add9f32bd763ccc8ca20ab7ccd2a9ad5dc",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-016-0.json": "2feaf8d0dd5fef35770fac6ba59496f363fa3ea91b490f705299cd48d3e256fc",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-017-0.json": "008d0713e0f6dc36dd6ecc4126026b4037fe514f2e609f0d929af2770cb0f3fa",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-018-0.json": "baffbe7cffc13fbbe7ad7eff8dfce4a40876817f6127511252a2ab096dc8eef8",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-019-0.json": "e9c36eaca799531179d35f70f5604dcea8a460c9db55b92b3dd1ffb97cfc1ab0",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-020-0.json": "e8e4f84996cc789ba0c575892e2f6a34547ff91d24e4553581a1055877d3fabd",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-021-0.json": "535b4d4fd2f85c1abd406a0ea288b99583f40f31c5e3be3b99bc0e27355d1af4",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-022-0.json": "5338e4883dc196f2c59fe318e894b22167787ec7c7f80303f003bbde054631d3",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-023-0.json": "e566976fdddae56822585d1559b19d800b9a9cc37aff59a1b0c0ce8e96c204ab",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-024-0.json": "25760610d933192a6c658193af1ac54aca7b7f684c5a182766006e5083063dec",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-025-0.json": "f34b1c32e471f12ada3e9cc828e192e490e32bb404a97323875cd46431b80b46",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-026-0.json": "52822b9b2cb53662455964965e0d4d901fe3f44b3001d39351a2f9998d387da8",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-027-0.json": "f7d5455180d8f5f31c82408124b4050caf5fb1ed49fb423cda9d559ad9d541b1",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-028-0.json": "e3e3e0af7c1c0bc74b57f614e1217c7c48fe3e700d6b65396fd462ce6e09332d",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-029-0.json": "63c46378a9aba10610b85c326455a5c3942c2ee937b47f6723b8b52b384b4bd5",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-030-0.json": "fb77cc9310a95f2ee0970dca402091d527e03dbb690324c8cb9cba63a75421d9",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/dev/adr2-dev-031-0.json": "5cece29936a30a4f78b25889cf606662b3d7983c0f2d223a8cb3e987d4f110e9",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/gates.json": "164c3b36ae5b6ea03f4186165b68f568d59169c79d390de9a9463bba46c4bbf9",
+    "notes/research/paperA_cpu/ADR_results_2026-12-23/source/qwen3-8b/gtok_dev.json": "d9a9695534c2b41621f65cec70e8624f2cbcc4ef1a1aade07f3ad0c18f622ce3"
+  },
+  "synthetic_rounding_only": {
+    "binary64_normalization_mass": 1.0,
+    "logits": [
+      0,
+      -17
+    ],
+    "rounded_normalizer_mass": 1.0000000413993773,
+    "synthetic": true
+  }
+}

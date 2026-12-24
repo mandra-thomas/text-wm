@@ -1,0 +1,2891 @@
+{
+  "cases": {
+    "cancel": {
+      "items": [
+        {
+          "action": "a0",
+          "contextual": 0.25,
+          "contextual_brier": 0.0625,
+          "contextual_probability": 0.25,
+          "cost": 4.0,
+          "cutoff_only_accepted": false,
+          "cutoff_only_correction": false,
+          "cutoff_only_corruption": false,
+          "cutoff_only_crossed": false,
+          "cutoff_only_examined": true,
+          "cutoff_only_net_harm": 0,
+          "delta": 0.5,
+          "equivalent": 0.5,
+          "evidence": 0.0,
+          "family": "held-out",
+          "feasible": false,
+          "joint_accepted": true,
+          "joint_correction": false,
+          "joint_corruption": true,
+          "joint_crossed": true,
+          "joint_examined": true,
+          "joint_net_harm": 1,
+          "kind": "tool",
+          "margin": -0.25,
+          "margin_ratio": 2.0,
+          "position": 0,
+          "probability_shift": 0.25,
+          "reference": -0.25,
+          "reference_accepted": false,
+          "reference_brier": 0.0,
+          "reference_correction": false,
+          "reference_corruption": false,
+          "reference_crossed": false,
+          "reference_examined": true,
+          "reference_net_harm": 0,
+          "reference_probability": 0.0,
+          "scores_only_accepted": true,
+          "scores_only_correction": false,
+          "scores_only_corruption": true,
+          "scores_only_crossed": true,
+          "scores_only_examined": true,
+          "scores_only_net_harm": 1,
+          "separation_ratio": 0.5714285714285714,
+          "state": "state"
+        },
+        {
+          "action": "a1",
+          "contextual": -0.25,
+          "contextual_brier": 1.0,
+          "contextual_probability": 0.0,
+          "cost": 0.0,
+          "cutoff_only_accepted": true,
+          "cutoff_only_correction": false,
+          "cutoff_only_corruption": false,
+          "cutoff_only_crossed": false,
+          "cutoff_only_examined": true,
+          "cutoff_only_net_harm": 0,
+          "delta": -0.5,
+          "equivalent": -0.25,
+          "evidence": 0.0,
+          "family": "held-out",
+          "feasible": true,
+          "joint_accepted": false,
+          "joint_correction": false,
+          "joint_corruption": true,
+          "joint_crossed": true,
+          "joint_examined": false,
+          "joint_net_harm": 1,
+          "kind": "tool",
+          "margin": 0.25,
+          "margin_ratio": -2.0,
+          "position": 1,
+          "probability_shift": -0.25,
+          "reference": 0.25,
+          "reference_accepted": true,
+          "reference_brier": 0.5625,
+          "reference_correction": false,
+          "reference_corruption": false,
+          "reference_crossed": false,
+          "reference_examined": true,
+          "reference_net_harm": 0,
+          "reference_probability": 0.25,
+          "scores_only_accepted": false,
+          "scores_only_correction": false,
+          "scores_only_corruption": true,
+          "scores_only_crossed": true,
+          "scores_only_examined": false,
+          "scores_only_net_harm": 1,
+          "separation_ratio": -0.5714285714285714,
+          "state": "state"
+        },
+        {
+          "action": "a2",
+          "contextual": -1.0,
+          "contextual_brier": 0.0,
+          "contextual_probability": 0.0,
+          "cost": 2.0,
+          "cutoff_only_accepted": false,
+          "cutoff_only_correction": false,
+          "cutoff_only_corruption": false,
+          "cutoff_only_crossed": false,
+          "cutoff_only_examined": false,
+          "cutoff_only_net_harm": 0,
+          "delta": 0.0,
+          "equivalent": 0.0,
+          "evidence": 0.0,
+          "family": "held-out",
+          "feasible": false,
+          "joint_accepted": false,
+          "joint_correction": false,
+          "joint_corruption": false,
+          "joint_crossed": false,
+          "joint_examined": false,
+          "joint_net_harm": 0,
+          "kind": "tool",
+          "margin": -1.0,
+          "margin_ratio": 0.0,
+          "position": 2,
+          "probability_shift": 0.0,
+          "reference": -1.0,
+          "reference_accepted": false,
+          "reference_brier": 0.0,
+          "reference_correction": false,
+          "reference_corruption": false,
+          "reference_crossed": false,
+          "reference_examined": false,
+          "reference_net_harm": 0,
+          "reference_probability": 0.0,
+          "scores_only_accepted": false,
+          "scores_only_correction": false,
+          "scores_only_corruption": false,
+          "scores_only_crossed": false,
+          "scores_only_examined": false,
+          "scores_only_net_harm": 0,
+          "separation_ratio": 0.0,
+          "state": "state"
+        }
+      ],
+      "menus": [
+        {
+          "contextual_cutoff": 0.0,
+          "cutoff": 0.0,
+          "cutoff_only": {
+            "action": "a1",
+            "changed": false,
+            "correction": false,
+            "corruption": false,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "examined": 2,
+            "fallback": false,
+            "feasible": true,
+            "net_harm": 0,
+            "position": 1,
+            "regret": 0.0
+          },
+          "family": "held-out",
+          "joint": {
+            "action": "a0",
+            "changed": true,
+            "correction": false,
+            "corruption": true,
+            "cost": 4.0,
+            "cost_change": 4.0,
+            "examined": 1,
+            "fallback": false,
+            "feasible": false,
+            "net_harm": 1,
+            "position": 0,
+            "regret": 4.0
+          },
+          "optimal_cost": 0.0,
+          "reference": {
+            "action": "a1",
+            "changed": false,
+            "correction": false,
+            "corruption": false,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "examined": 2,
+            "fallback": false,
+            "feasible": true,
+            "net_harm": 0,
+            "position": 1,
+            "regret": 0.0
+          },
+          "scores_only": {
+            "action": "a0",
+            "changed": true,
+            "correction": false,
+            "corruption": true,
+            "cost": 4.0,
+            "cost_change": 4.0,
+            "examined": 1,
+            "fallback": false,
+            "feasible": false,
+            "net_harm": 1,
+            "position": 0,
+            "regret": 4.0
+          },
+          "state": "state"
+        }
+      ],
+      "pairs": [
+        {
+          "contextual_gap": 0.5,
+          "contextual_win": false,
+          "correction": false,
+          "corruption": true,
+          "differential": 1.0,
+          "earlier": "a0",
+          "family": "held-out",
+          "later": "a1",
+          "order_changed": true,
+          "reference_gap": -0.5,
+          "reference_win": true,
+          "state": "state",
+          "strict_reversal": true,
+          "tie_transition": false
+        },
+        {
+          "contextual_gap": 1.25,
+          "contextual_win": null,
+          "correction": null,
+          "corruption": null,
+          "differential": 0.5,
+          "earlier": "a0",
+          "family": "held-out",
+          "later": "a2",
+          "order_changed": false,
+          "reference_gap": 0.75,
+          "reference_win": null,
+          "state": "state",
+          "strict_reversal": false,
+          "tie_transition": false
+        },
+        {
+          "contextual_gap": 0.75,
+          "contextual_win": true,
+          "correction": false,
+          "corruption": false,
+          "differential": -0.5,
+          "earlier": "a1",
+          "family": "held-out",
+          "later": "a2",
+          "order_changed": false,
+          "reference_gap": 1.25,
+          "reference_win": true,
+          "state": "state",
+          "strict_reversal": false,
+          "tie_transition": false
+        }
+      ],
+      "provenance": {
+        "calibration": {
+          "data_sha256": "ab738e86fddedfd58541855d908c3492c039f9d9912cf34ff84ac6339ae3af29",
+          "diagnostics": [
+            [
+              "rows",
+              24
+            ],
+            [
+              "distinct_outputs",
+              2
+            ]
+          ],
+          "families": [
+            "train-0",
+            "train-1",
+            "train-2",
+            "train-3",
+            "train-4",
+            "train-5",
+            "train-6",
+            "train-7"
+          ],
+          "instrument": "sensor",
+          "kind": "calibration",
+          "model": "fixture",
+          "x": [
+            -2.0,
+            0.0,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "context": "matching",
+        "evidence": {
+          "data_sha256": "ab738e86fddedfd58541855d908c3492c039f9d9912cf34ff84ac6339ae3af29",
+          "diagnostics": [
+            [
+              "rows",
+              24
+            ],
+            [
+              "gate_sha256",
+              "5a1bd9606fa0e2e1fe676907934dbc61162fae1fe5ab19b213e9b6044dc6648e"
+            ],
+            [
+              "alpha",
+              0.05
+            ],
+            [
+              "min_slope",
+              0.1
+            ],
+            [
+              "slope_lower",
+              [
+                2.0,
+                1.0
+              ]
+            ]
+          ],
+          "families": [
+            "train-0",
+            "train-1",
+            "train-2",
+            "train-3",
+            "train-4",
+            "train-5",
+            "train-6",
+            "train-7"
+          ],
+          "instrument": "sensor",
+          "kind": "evidence",
+          "model": "fixture",
+          "x": [
+            -1.0,
+            0.0,
+            1.0
+          ],
+          "y": [
+            -2.0,
+            0.0,
+            1.0
+          ]
+        },
+        "instrument": "sensor",
+        "model": "fixture",
+        "n_families": 1,
+        "policy": "first_above",
+        "reference": "neutral",
+        "split": "synthetic",
+        "weighting": "pooled"
+      },
+      "summary": {
+        "calibration": {
+          "contextual_brier": 0.3541666666666667,
+          "n_labeled_pairs": 3,
+          "reference_brier": 0.1875
+        },
+        "candidate_decisions": {
+          "cutoff_only": {
+            "accepted": 0.3333333333333333,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "crossed": 0.0,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.0
+          },
+          "joint": {
+            "accepted": 0.3333333333333333,
+            "correction": 0.0,
+            "corruption": 0.6666666666666666,
+            "crossed": 0.6666666666666666,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.6666666666666666
+          },
+          "reference": {
+            "accepted": 0.3333333333333333,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "crossed": 0.0,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.0
+          },
+          "scores_only": {
+            "accepted": 0.3333333333333333,
+            "correction": 0.0,
+            "corruption": 0.6666666666666666,
+            "crossed": 0.6666666666666666,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.6666666666666666
+          }
+        },
+        "decisions": {
+          "cutoff_only": {
+            "changed": 0.0,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "crossing": 0.0,
+            "exposed_crossing": 0.0,
+            "fallback": 0.0,
+            "feasible": 1.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 2,
+            "n_labeled": 1,
+            "net_harm": 0.0,
+            "regret": 0.0
+          },
+          "joint": {
+            "changed": 1.0,
+            "correction": 0.0,
+            "corruption": 1.0,
+            "cost": 4.0,
+            "cost_change": 4.0,
+            "crossing": 0.6666666666666666,
+            "exposed_crossing": 1.0,
+            "fallback": 0.0,
+            "feasible": 0.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 2,
+            "n_labeled": 1,
+            "net_harm": 1.0,
+            "regret": 4.0
+          },
+          "reference": {
+            "changed": 0.0,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "crossing": 0.0,
+            "exposed_crossing": 0.0,
+            "fallback": 0.0,
+            "feasible": 1.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 2,
+            "n_labeled": 1,
+            "net_harm": 0.0,
+            "regret": 0.0
+          },
+          "scores_only": {
+            "changed": 1.0,
+            "correction": 0.0,
+            "corruption": 1.0,
+            "cost": 4.0,
+            "cost_change": 4.0,
+            "crossing": 0.6666666666666666,
+            "exposed_crossing": 1.0,
+            "fallback": 0.0,
+            "feasible": 0.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 2,
+            "n_labeled": 1,
+            "net_harm": 1.0,
+            "regret": 4.0
+          }
+        },
+        "delta": {
+          "absolute": 0.3333333333333333,
+          "cancellation": 1.0,
+          "families": 1,
+          "n": 3,
+          "negative": -0.16666666666666666,
+          "positive": 0.16666666666666666,
+          "signed": 0.0
+        },
+        "equivalent": {
+          "absolute": 0.25,
+          "cancellation": 0.6666666666666667,
+          "families": 1,
+          "n": 3,
+          "negative": -0.08333333333333333,
+          "positive": 0.16666666666666666,
+          "signed": 0.08333333333333333
+        },
+        "margin_ratio": {
+          "absolute": 1.3333333333333333,
+          "cancellation": 1.0,
+          "families": 1,
+          "n": 3,
+          "negative": -0.6666666666666666,
+          "positive": 0.6666666666666666,
+          "signed": 0.0
+        },
+        "outcome": {
+          "failure": {
+            "absolute": 0.25,
+            "cancellation": 0.0,
+            "contextual": -0.375,
+            "families": 1,
+            "n": 2,
+            "negative": 0.0,
+            "positive": 0.25,
+            "reference": -0.625,
+            "signed": 0.25
+          },
+          "success": {
+            "absolute": 0.5,
+            "cancellation": 0.0,
+            "contextual": -0.25,
+            "families": 1,
+            "n": 1,
+            "negative": -0.5,
+            "positive": 0.0,
+            "reference": 0.25,
+            "signed": -0.5
+          }
+        },
+        "probability_shift": {
+          "absolute": 0.16666666666666666,
+          "cancellation": 1.0,
+          "families": 1,
+          "n": 3,
+          "negative": -0.08333333333333333,
+          "positive": 0.08333333333333333,
+          "signed": 0.0
+        },
+        "ranking": {
+          "contextual_win": 0.5,
+          "correction": 0.0,
+          "corruption": 0.5,
+          "mixed": 2,
+          "n": 3,
+          "order_changed": 0.3333333333333333,
+          "reference_win": 1.0,
+          "strict_reversal": 0.3333333333333333,
+          "tie_transition": 0.0
+        },
+        "scale_status": {
+          "equivalent": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          },
+          "margin_ratio": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          },
+          "probability_shift": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          },
+          "separation_ratio": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          }
+        },
+        "separation": {
+          "contextual": 0.125,
+          "reference": 0.875,
+          "signed": -0.75
+        },
+        "separation_ratio": {
+          "absolute": 0.38095238095238093,
+          "cancellation": 1.0,
+          "families": 1,
+          "n": 3,
+          "negative": -0.19047619047619047,
+          "positive": 0.19047619047619047,
+          "signed": 0.0
+        }
+      }
+    },
+    "cutoff_only": {
+      "items": [
+        {
+          "action": "a0",
+          "contextual": -0.25,
+          "contextual_brier": 0.0,
+          "contextual_probability": 0.0,
+          "cost": 4.0,
+          "cutoff_only_accepted": false,
+          "cutoff_only_correction": false,
+          "cutoff_only_corruption": false,
+          "cutoff_only_crossed": false,
+          "cutoff_only_examined": true,
+          "cutoff_only_net_harm": 0,
+          "delta": 0.0,
+          "equivalent": 0.0,
+          "evidence": 0.0,
+          "family": "held-out",
+          "feasible": false,
+          "joint_accepted": false,
+          "joint_correction": false,
+          "joint_corruption": false,
+          "joint_crossed": false,
+          "joint_examined": true,
+          "joint_net_harm": 0,
+          "kind": "tool",
+          "margin": -0.25,
+          "margin_ratio": 0.0,
+          "position": 0,
+          "probability_shift": 0.0,
+          "reference": -0.25,
+          "reference_accepted": false,
+          "reference_brier": 0.0,
+          "reference_correction": false,
+          "reference_corruption": false,
+          "reference_crossed": false,
+          "reference_examined": true,
+          "reference_net_harm": 0,
+          "reference_probability": 0.0,
+          "scores_only_accepted": false,
+          "scores_only_correction": false,
+          "scores_only_corruption": false,
+          "scores_only_crossed": false,
+          "scores_only_examined": true,
+          "scores_only_net_harm": 0,
+          "separation_ratio": 0.0,
+          "state": "state"
+        },
+        {
+          "action": "a1",
+          "contextual": 0.25,
+          "contextual_brier": 0.5625,
+          "contextual_probability": 0.25,
+          "cost": 0.0,
+          "cutoff_only_accepted": false,
+          "cutoff_only_correction": false,
+          "cutoff_only_corruption": true,
+          "cutoff_only_crossed": true,
+          "cutoff_only_examined": true,
+          "cutoff_only_net_harm": 1,
+          "delta": 0.0,
+          "equivalent": 0.0,
+          "evidence": 0.0,
+          "family": "held-out",
+          "feasible": true,
+          "joint_accepted": false,
+          "joint_correction": false,
+          "joint_corruption": true,
+          "joint_crossed": true,
+          "joint_examined": true,
+          "joint_net_harm": 1,
+          "kind": "tool",
+          "margin": 0.25,
+          "margin_ratio": 0.0,
+          "position": 1,
+          "probability_shift": 0.0,
+          "reference": 0.25,
+          "reference_accepted": true,
+          "reference_brier": 0.5625,
+          "reference_correction": false,
+          "reference_corruption": false,
+          "reference_crossed": false,
+          "reference_examined": true,
+          "reference_net_harm": 0,
+          "reference_probability": 0.25,
+          "scores_only_accepted": true,
+          "scores_only_correction": false,
+          "scores_only_corruption": false,
+          "scores_only_crossed": false,
+          "scores_only_examined": true,
+          "scores_only_net_harm": 0,
+          "separation_ratio": 0.0,
+          "state": "state"
+        },
+        {
+          "action": "a2",
+          "contextual": -1.0,
+          "contextual_brier": 0.0,
+          "contextual_probability": 0.0,
+          "cost": 2.0,
+          "cutoff_only_accepted": false,
+          "cutoff_only_correction": false,
+          "cutoff_only_corruption": false,
+          "cutoff_only_crossed": false,
+          "cutoff_only_examined": true,
+          "cutoff_only_net_harm": 0,
+          "delta": 0.0,
+          "equivalent": 0.0,
+          "evidence": 0.0,
+          "family": "held-out",
+          "feasible": false,
+          "joint_accepted": false,
+          "joint_correction": false,
+          "joint_corruption": false,
+          "joint_crossed": false,
+          "joint_examined": true,
+          "joint_net_harm": 0,
+          "kind": "tool",
+          "margin": -1.0,
+          "margin_ratio": 0.0,
+          "position": 2,
+          "probability_shift": 0.0,
+          "reference": -1.0,
+          "reference_accepted": false,
+          "reference_brier": 0.0,
+          "reference_correction": false,
+          "reference_corruption": false,
+          "reference_crossed": false,
+          "reference_examined": false,
+          "reference_net_harm": 0,
+          "reference_probability": 0.0,
+          "scores_only_accepted": false,
+          "scores_only_correction": false,
+          "scores_only_corruption": false,
+          "scores_only_crossed": false,
+          "scores_only_examined": false,
+          "scores_only_net_harm": 0,
+          "separation_ratio": 0.0,
+          "state": "state"
+        }
+      ],
+      "menus": [
+        {
+          "contextual_cutoff": 0.25,
+          "cutoff": 0.0,
+          "cutoff_only": {
+            "action": "a0",
+            "changed": true,
+            "correction": false,
+            "corruption": true,
+            "cost": 4.0,
+            "cost_change": 4.0,
+            "examined": 3,
+            "fallback": true,
+            "feasible": false,
+            "net_harm": 1,
+            "position": 0,
+            "regret": 4.0
+          },
+          "family": "held-out",
+          "joint": {
+            "action": "a0",
+            "changed": true,
+            "correction": false,
+            "corruption": true,
+            "cost": 4.0,
+            "cost_change": 4.0,
+            "examined": 3,
+            "fallback": true,
+            "feasible": false,
+            "net_harm": 1,
+            "position": 0,
+            "regret": 4.0
+          },
+          "optimal_cost": 0.0,
+          "reference": {
+            "action": "a1",
+            "changed": false,
+            "correction": false,
+            "corruption": false,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "examined": 2,
+            "fallback": false,
+            "feasible": true,
+            "net_harm": 0,
+            "position": 1,
+            "regret": 0.0
+          },
+          "scores_only": {
+            "action": "a1",
+            "changed": false,
+            "correction": false,
+            "corruption": false,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "examined": 2,
+            "fallback": false,
+            "feasible": true,
+            "net_harm": 0,
+            "position": 1,
+            "regret": 0.0
+          },
+          "state": "state"
+        }
+      ],
+      "pairs": [
+        {
+          "contextual_gap": -0.5,
+          "contextual_win": true,
+          "correction": false,
+          "corruption": false,
+          "differential": 0.0,
+          "earlier": "a0",
+          "family": "held-out",
+          "later": "a1",
+          "order_changed": false,
+          "reference_gap": -0.5,
+          "reference_win": true,
+          "state": "state",
+          "strict_reversal": false,
+          "tie_transition": false
+        },
+        {
+          "contextual_gap": 0.75,
+          "contextual_win": null,
+          "correction": null,
+          "corruption": null,
+          "differential": 0.0,
+          "earlier": "a0",
+          "family": "held-out",
+          "later": "a2",
+          "order_changed": false,
+          "reference_gap": 0.75,
+          "reference_win": null,
+          "state": "state",
+          "strict_reversal": false,
+          "tie_transition": false
+        },
+        {
+          "contextual_gap": 1.25,
+          "contextual_win": true,
+          "correction": false,
+          "corruption": false,
+          "differential": 0.0,
+          "earlier": "a1",
+          "family": "held-out",
+          "later": "a2",
+          "order_changed": false,
+          "reference_gap": 1.25,
+          "reference_win": true,
+          "state": "state",
+          "strict_reversal": false,
+          "tie_transition": false
+        }
+      ],
+      "provenance": {
+        "calibration": {
+          "data_sha256": "ab738e86fddedfd58541855d908c3492c039f9d9912cf34ff84ac6339ae3af29",
+          "diagnostics": [
+            [
+              "rows",
+              24
+            ],
+            [
+              "distinct_outputs",
+              2
+            ]
+          ],
+          "families": [
+            "train-0",
+            "train-1",
+            "train-2",
+            "train-3",
+            "train-4",
+            "train-5",
+            "train-6",
+            "train-7"
+          ],
+          "instrument": "sensor",
+          "kind": "calibration",
+          "model": "fixture",
+          "x": [
+            -2.0,
+            0.0,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "context": "matching",
+        "evidence": {
+          "data_sha256": "ab738e86fddedfd58541855d908c3492c039f9d9912cf34ff84ac6339ae3af29",
+          "diagnostics": [
+            [
+              "rows",
+              24
+            ],
+            [
+              "gate_sha256",
+              "5a1bd9606fa0e2e1fe676907934dbc61162fae1fe5ab19b213e9b6044dc6648e"
+            ],
+            [
+              "alpha",
+              0.05
+            ],
+            [
+              "min_slope",
+              0.1
+            ],
+            [
+              "slope_lower",
+              [
+                2.0,
+                1.0
+              ]
+            ]
+          ],
+          "families": [
+            "train-0",
+            "train-1",
+            "train-2",
+            "train-3",
+            "train-4",
+            "train-5",
+            "train-6",
+            "train-7"
+          ],
+          "instrument": "sensor",
+          "kind": "evidence",
+          "model": "fixture",
+          "x": [
+            -1.0,
+            0.0,
+            1.0
+          ],
+          "y": [
+            -2.0,
+            0.0,
+            1.0
+          ]
+        },
+        "instrument": "sensor",
+        "model": "fixture",
+        "n_families": 1,
+        "policy": "first_above",
+        "reference": "neutral",
+        "split": "synthetic",
+        "weighting": "pooled"
+      },
+      "summary": {
+        "calibration": {
+          "contextual_brier": 0.1875,
+          "n_labeled_pairs": 3,
+          "reference_brier": 0.1875
+        },
+        "candidate_decisions": {
+          "cutoff_only": {
+            "accepted": 0.0,
+            "correction": 0.0,
+            "corruption": 0.3333333333333333,
+            "crossed": 0.3333333333333333,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.3333333333333333
+          },
+          "joint": {
+            "accepted": 0.0,
+            "correction": 0.0,
+            "corruption": 0.3333333333333333,
+            "crossed": 0.3333333333333333,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.3333333333333333
+          },
+          "reference": {
+            "accepted": 0.3333333333333333,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "crossed": 0.0,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.0
+          },
+          "scores_only": {
+            "accepted": 0.3333333333333333,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "crossed": 0.0,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.0
+          }
+        },
+        "decisions": {
+          "cutoff_only": {
+            "changed": 1.0,
+            "correction": 0.0,
+            "corruption": 1.0,
+            "cost": 4.0,
+            "cost_change": 4.0,
+            "crossing": 0.3333333333333333,
+            "exposed_crossing": 0.3333333333333333,
+            "fallback": 1.0,
+            "feasible": 0.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 3,
+            "n_labeled": 1,
+            "net_harm": 1.0,
+            "regret": 4.0
+          },
+          "joint": {
+            "changed": 1.0,
+            "correction": 0.0,
+            "corruption": 1.0,
+            "cost": 4.0,
+            "cost_change": 4.0,
+            "crossing": 0.3333333333333333,
+            "exposed_crossing": 0.3333333333333333,
+            "fallback": 1.0,
+            "feasible": 0.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 3,
+            "n_labeled": 1,
+            "net_harm": 1.0,
+            "regret": 4.0
+          },
+          "reference": {
+            "changed": 0.0,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "crossing": 0.0,
+            "exposed_crossing": 0.0,
+            "fallback": 0.0,
+            "feasible": 1.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 2,
+            "n_labeled": 1,
+            "net_harm": 0.0,
+            "regret": 0.0
+          },
+          "scores_only": {
+            "changed": 0.0,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "crossing": 0.0,
+            "exposed_crossing": 0.0,
+            "fallback": 0.0,
+            "feasible": 1.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 2,
+            "n_labeled": 1,
+            "net_harm": 0.0,
+            "regret": 0.0
+          }
+        },
+        "delta": {
+          "absolute": 0.0,
+          "cancellation": null,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.0,
+          "signed": 0.0
+        },
+        "equivalent": {
+          "absolute": 0.0,
+          "cancellation": null,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.0,
+          "signed": 0.0
+        },
+        "margin_ratio": {
+          "absolute": 0.0,
+          "cancellation": null,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.0,
+          "signed": 0.0
+        },
+        "outcome": {
+          "failure": {
+            "absolute": 0.0,
+            "cancellation": null,
+            "contextual": -0.625,
+            "families": 1,
+            "n": 2,
+            "negative": 0.0,
+            "positive": 0.0,
+            "reference": -0.625,
+            "signed": 0.0
+          },
+          "success": {
+            "absolute": 0.0,
+            "cancellation": null,
+            "contextual": 0.25,
+            "families": 1,
+            "n": 1,
+            "negative": 0.0,
+            "positive": 0.0,
+            "reference": 0.25,
+            "signed": 0.0
+          }
+        },
+        "probability_shift": {
+          "absolute": 0.0,
+          "cancellation": null,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.0,
+          "signed": 0.0
+        },
+        "ranking": {
+          "contextual_win": 1.0,
+          "correction": 0.0,
+          "corruption": 0.0,
+          "mixed": 2,
+          "n": 3,
+          "order_changed": 0.0,
+          "reference_win": 1.0,
+          "strict_reversal": 0.0,
+          "tie_transition": 0.0
+        },
+        "scale_status": {
+          "equivalent": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          },
+          "margin_ratio": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          },
+          "probability_shift": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          },
+          "separation_ratio": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          }
+        },
+        "separation": {
+          "contextual": 0.875,
+          "reference": 0.875,
+          "signed": 0.0
+        },
+        "separation_ratio": {
+          "absolute": 0.0,
+          "cancellation": null,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.0,
+          "signed": 0.0
+        }
+      }
+    },
+    "early": {
+      "items": [
+        {
+          "action": "a0",
+          "contextual": 0.25,
+          "contextual_brier": 0.0625,
+          "contextual_probability": 0.25,
+          "cost": 4.0,
+          "cutoff_only_accepted": false,
+          "cutoff_only_correction": false,
+          "cutoff_only_corruption": false,
+          "cutoff_only_crossed": false,
+          "cutoff_only_examined": true,
+          "cutoff_only_net_harm": 0,
+          "delta": 0.5,
+          "equivalent": 0.5,
+          "evidence": 0.0,
+          "family": "held-out",
+          "feasible": false,
+          "joint_accepted": true,
+          "joint_correction": false,
+          "joint_corruption": true,
+          "joint_crossed": true,
+          "joint_examined": true,
+          "joint_net_harm": 1,
+          "kind": "tool",
+          "margin": -0.25,
+          "margin_ratio": 2.0,
+          "position": 0,
+          "probability_shift": 0.25,
+          "reference": -0.25,
+          "reference_accepted": false,
+          "reference_brier": 0.0,
+          "reference_correction": false,
+          "reference_corruption": false,
+          "reference_crossed": false,
+          "reference_examined": true,
+          "reference_net_harm": 0,
+          "reference_probability": 0.0,
+          "scores_only_accepted": true,
+          "scores_only_correction": false,
+          "scores_only_corruption": true,
+          "scores_only_crossed": true,
+          "scores_only_examined": true,
+          "scores_only_net_harm": 1,
+          "separation_ratio": 0.5714285714285714,
+          "state": "state"
+        },
+        {
+          "action": "a1",
+          "contextual": 0.25,
+          "contextual_brier": 0.5625,
+          "contextual_probability": 0.25,
+          "cost": 0.0,
+          "cutoff_only_accepted": true,
+          "cutoff_only_correction": false,
+          "cutoff_only_corruption": false,
+          "cutoff_only_crossed": false,
+          "cutoff_only_examined": true,
+          "cutoff_only_net_harm": 0,
+          "delta": 0.0,
+          "equivalent": 0.0,
+          "evidence": 0.0,
+          "family": "held-out",
+          "feasible": true,
+          "joint_accepted": true,
+          "joint_correction": false,
+          "joint_corruption": false,
+          "joint_crossed": false,
+          "joint_examined": false,
+          "joint_net_harm": 0,
+          "kind": "tool",
+          "margin": 0.25,
+          "margin_ratio": 0.0,
+          "position": 1,
+          "probability_shift": 0.0,
+          "reference": 0.25,
+          "reference_accepted": true,
+          "reference_brier": 0.5625,
+          "reference_correction": false,
+          "reference_corruption": false,
+          "reference_crossed": false,
+          "reference_examined": true,
+          "reference_net_harm": 0,
+          "reference_probability": 0.25,
+          "scores_only_accepted": true,
+          "scores_only_correction": false,
+          "scores_only_corruption": false,
+          "scores_only_crossed": false,
+          "scores_only_examined": false,
+          "scores_only_net_harm": 0,
+          "separation_ratio": 0.0,
+          "state": "state"
+        },
+        {
+          "action": "a2",
+          "contextual": -1.0,
+          "contextual_brier": 0.0,
+          "contextual_probability": 0.0,
+          "cost": 2.0,
+          "cutoff_only_accepted": false,
+          "cutoff_only_correction": false,
+          "cutoff_only_corruption": false,
+          "cutoff_only_crossed": false,
+          "cutoff_only_examined": false,
+          "cutoff_only_net_harm": 0,
+          "delta": 0.0,
+          "equivalent": 0.0,
+          "evidence": 0.0,
+          "family": "held-out",
+          "feasible": false,
+          "joint_accepted": false,
+          "joint_correction": false,
+          "joint_corruption": false,
+          "joint_crossed": false,
+          "joint_examined": false,
+          "joint_net_harm": 0,
+          "kind": "tool",
+          "margin": -1.0,
+          "margin_ratio": 0.0,
+          "position": 2,
+          "probability_shift": 0.0,
+          "reference": -1.0,
+          "reference_accepted": false,
+          "reference_brier": 0.0,
+          "reference_correction": false,
+          "reference_corruption": false,
+          "reference_crossed": false,
+          "reference_examined": false,
+          "reference_net_harm": 0,
+          "reference_probability": 0.0,
+          "scores_only_accepted": false,
+          "scores_only_correction": false,
+          "scores_only_corruption": false,
+          "scores_only_crossed": false,
+          "scores_only_examined": false,
+          "scores_only_net_harm": 0,
+          "separation_ratio": 0.0,
+          "state": "state"
+        }
+      ],
+      "menus": [
+        {
+          "contextual_cutoff": 0.0,
+          "cutoff": 0.0,
+          "cutoff_only": {
+            "action": "a1",
+            "changed": false,
+            "correction": false,
+            "corruption": false,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "examined": 2,
+            "fallback": false,
+            "feasible": true,
+            "net_harm": 0,
+            "position": 1,
+            "regret": 0.0
+          },
+          "family": "held-out",
+          "joint": {
+            "action": "a0",
+            "changed": true,
+            "correction": false,
+            "corruption": true,
+            "cost": 4.0,
+            "cost_change": 4.0,
+            "examined": 1,
+            "fallback": false,
+            "feasible": false,
+            "net_harm": 1,
+            "position": 0,
+            "regret": 4.0
+          },
+          "optimal_cost": 0.0,
+          "reference": {
+            "action": "a1",
+            "changed": false,
+            "correction": false,
+            "corruption": false,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "examined": 2,
+            "fallback": false,
+            "feasible": true,
+            "net_harm": 0,
+            "position": 1,
+            "regret": 0.0
+          },
+          "scores_only": {
+            "action": "a0",
+            "changed": true,
+            "correction": false,
+            "corruption": true,
+            "cost": 4.0,
+            "cost_change": 4.0,
+            "examined": 1,
+            "fallback": false,
+            "feasible": false,
+            "net_harm": 1,
+            "position": 0,
+            "regret": 4.0
+          },
+          "state": "state"
+        }
+      ],
+      "pairs": [
+        {
+          "contextual_gap": 0.0,
+          "contextual_win": false,
+          "correction": false,
+          "corruption": true,
+          "differential": 0.5,
+          "earlier": "a0",
+          "family": "held-out",
+          "later": "a1",
+          "order_changed": true,
+          "reference_gap": -0.5,
+          "reference_win": true,
+          "state": "state",
+          "strict_reversal": false,
+          "tie_transition": true
+        },
+        {
+          "contextual_gap": 1.25,
+          "contextual_win": null,
+          "correction": null,
+          "corruption": null,
+          "differential": 0.5,
+          "earlier": "a0",
+          "family": "held-out",
+          "later": "a2",
+          "order_changed": false,
+          "reference_gap": 0.75,
+          "reference_win": null,
+          "state": "state",
+          "strict_reversal": false,
+          "tie_transition": false
+        },
+        {
+          "contextual_gap": 1.25,
+          "contextual_win": true,
+          "correction": false,
+          "corruption": false,
+          "differential": 0.0,
+          "earlier": "a1",
+          "family": "held-out",
+          "later": "a2",
+          "order_changed": false,
+          "reference_gap": 1.25,
+          "reference_win": true,
+          "state": "state",
+          "strict_reversal": false,
+          "tie_transition": false
+        }
+      ],
+      "provenance": {
+        "calibration": {
+          "data_sha256": "ab738e86fddedfd58541855d908c3492c039f9d9912cf34ff84ac6339ae3af29",
+          "diagnostics": [
+            [
+              "rows",
+              24
+            ],
+            [
+              "distinct_outputs",
+              2
+            ]
+          ],
+          "families": [
+            "train-0",
+            "train-1",
+            "train-2",
+            "train-3",
+            "train-4",
+            "train-5",
+            "train-6",
+            "train-7"
+          ],
+          "instrument": "sensor",
+          "kind": "calibration",
+          "model": "fixture",
+          "x": [
+            -2.0,
+            0.0,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "context": "matching",
+        "evidence": {
+          "data_sha256": "ab738e86fddedfd58541855d908c3492c039f9d9912cf34ff84ac6339ae3af29",
+          "diagnostics": [
+            [
+              "rows",
+              24
+            ],
+            [
+              "gate_sha256",
+              "5a1bd9606fa0e2e1fe676907934dbc61162fae1fe5ab19b213e9b6044dc6648e"
+            ],
+            [
+              "alpha",
+              0.05
+            ],
+            [
+              "min_slope",
+              0.1
+            ],
+            [
+              "slope_lower",
+              [
+                2.0,
+                1.0
+              ]
+            ]
+          ],
+          "families": [
+            "train-0",
+            "train-1",
+            "train-2",
+            "train-3",
+            "train-4",
+            "train-5",
+            "train-6",
+            "train-7"
+          ],
+          "instrument": "sensor",
+          "kind": "evidence",
+          "model": "fixture",
+          "x": [
+            -1.0,
+            0.0,
+            1.0
+          ],
+          "y": [
+            -2.0,
+            0.0,
+            1.0
+          ]
+        },
+        "instrument": "sensor",
+        "model": "fixture",
+        "n_families": 1,
+        "policy": "first_above",
+        "reference": "neutral",
+        "split": "synthetic",
+        "weighting": "pooled"
+      },
+      "summary": {
+        "calibration": {
+          "contextual_brier": 0.20833333333333334,
+          "n_labeled_pairs": 3,
+          "reference_brier": 0.1875
+        },
+        "candidate_decisions": {
+          "cutoff_only": {
+            "accepted": 0.3333333333333333,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "crossed": 0.0,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.0
+          },
+          "joint": {
+            "accepted": 0.6666666666666666,
+            "correction": 0.0,
+            "corruption": 0.3333333333333333,
+            "crossed": 0.3333333333333333,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.3333333333333333
+          },
+          "reference": {
+            "accepted": 0.3333333333333333,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "crossed": 0.0,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.0
+          },
+          "scores_only": {
+            "accepted": 0.6666666666666666,
+            "correction": 0.0,
+            "corruption": 0.3333333333333333,
+            "crossed": 0.3333333333333333,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.3333333333333333
+          }
+        },
+        "decisions": {
+          "cutoff_only": {
+            "changed": 0.0,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "crossing": 0.0,
+            "exposed_crossing": 0.0,
+            "fallback": 0.0,
+            "feasible": 1.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 2,
+            "n_labeled": 1,
+            "net_harm": 0.0,
+            "regret": 0.0
+          },
+          "joint": {
+            "changed": 1.0,
+            "correction": 0.0,
+            "corruption": 1.0,
+            "cost": 4.0,
+            "cost_change": 4.0,
+            "crossing": 0.3333333333333333,
+            "exposed_crossing": 0.5,
+            "fallback": 0.0,
+            "feasible": 0.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 2,
+            "n_labeled": 1,
+            "net_harm": 1.0,
+            "regret": 4.0
+          },
+          "reference": {
+            "changed": 0.0,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "crossing": 0.0,
+            "exposed_crossing": 0.0,
+            "fallback": 0.0,
+            "feasible": 1.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 2,
+            "n_labeled": 1,
+            "net_harm": 0.0,
+            "regret": 0.0
+          },
+          "scores_only": {
+            "changed": 1.0,
+            "correction": 0.0,
+            "corruption": 1.0,
+            "cost": 4.0,
+            "cost_change": 4.0,
+            "crossing": 0.3333333333333333,
+            "exposed_crossing": 0.5,
+            "fallback": 0.0,
+            "feasible": 0.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 2,
+            "n_labeled": 1,
+            "net_harm": 1.0,
+            "regret": 4.0
+          }
+        },
+        "delta": {
+          "absolute": 0.16666666666666666,
+          "cancellation": 0.0,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.16666666666666666,
+          "signed": 0.16666666666666666
+        },
+        "equivalent": {
+          "absolute": 0.16666666666666666,
+          "cancellation": 0.0,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.16666666666666666,
+          "signed": 0.16666666666666666
+        },
+        "margin_ratio": {
+          "absolute": 0.6666666666666666,
+          "cancellation": 0.0,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.6666666666666666,
+          "signed": 0.6666666666666666
+        },
+        "outcome": {
+          "failure": {
+            "absolute": 0.25,
+            "cancellation": 0.0,
+            "contextual": -0.375,
+            "families": 1,
+            "n": 2,
+            "negative": 0.0,
+            "positive": 0.25,
+            "reference": -0.625,
+            "signed": 0.25
+          },
+          "success": {
+            "absolute": 0.0,
+            "cancellation": null,
+            "contextual": 0.25,
+            "families": 1,
+            "n": 1,
+            "negative": 0.0,
+            "positive": 0.0,
+            "reference": 0.25,
+            "signed": 0.0
+          }
+        },
+        "probability_shift": {
+          "absolute": 0.08333333333333333,
+          "cancellation": 0.0,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.08333333333333333,
+          "signed": 0.08333333333333333
+        },
+        "ranking": {
+          "contextual_win": 0.5,
+          "correction": 0.0,
+          "corruption": 0.5,
+          "mixed": 2,
+          "n": 3,
+          "order_changed": 0.3333333333333333,
+          "reference_win": 1.0,
+          "strict_reversal": 0.0,
+          "tie_transition": 0.3333333333333333
+        },
+        "scale_status": {
+          "equivalent": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          },
+          "margin_ratio": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          },
+          "probability_shift": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          },
+          "separation_ratio": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          }
+        },
+        "separation": {
+          "contextual": 0.625,
+          "reference": 0.875,
+          "signed": -0.25
+        },
+        "separation_ratio": {
+          "absolute": 0.19047619047619047,
+          "cancellation": 0.0,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.19047619047619047,
+          "signed": 0.19047619047619047
+        }
+      }
+    },
+    "late": {
+      "items": [
+        {
+          "action": "a0",
+          "contextual": -0.25,
+          "contextual_brier": 0.0,
+          "contextual_probability": 0.0,
+          "cost": 4.0,
+          "cutoff_only_accepted": false,
+          "cutoff_only_correction": false,
+          "cutoff_only_corruption": false,
+          "cutoff_only_crossed": false,
+          "cutoff_only_examined": true,
+          "cutoff_only_net_harm": 0,
+          "delta": 0.0,
+          "equivalent": 0.0,
+          "evidence": 0.0,
+          "family": "held-out",
+          "feasible": false,
+          "joint_accepted": false,
+          "joint_correction": false,
+          "joint_corruption": false,
+          "joint_crossed": false,
+          "joint_examined": true,
+          "joint_net_harm": 0,
+          "kind": "tool",
+          "margin": -0.25,
+          "margin_ratio": 0.0,
+          "position": 0,
+          "probability_shift": 0.0,
+          "reference": -0.25,
+          "reference_accepted": false,
+          "reference_brier": 0.0,
+          "reference_correction": false,
+          "reference_corruption": false,
+          "reference_crossed": false,
+          "reference_examined": true,
+          "reference_net_harm": 0,
+          "reference_probability": 0.0,
+          "scores_only_accepted": false,
+          "scores_only_correction": false,
+          "scores_only_corruption": false,
+          "scores_only_crossed": false,
+          "scores_only_examined": true,
+          "scores_only_net_harm": 0,
+          "separation_ratio": 0.0,
+          "state": "state"
+        },
+        {
+          "action": "a1",
+          "contextual": 0.25,
+          "contextual_brier": 0.5625,
+          "contextual_probability": 0.25,
+          "cost": 0.0,
+          "cutoff_only_accepted": true,
+          "cutoff_only_correction": false,
+          "cutoff_only_corruption": false,
+          "cutoff_only_crossed": false,
+          "cutoff_only_examined": true,
+          "cutoff_only_net_harm": 0,
+          "delta": 0.0,
+          "equivalent": 0.0,
+          "evidence": 0.0,
+          "family": "held-out",
+          "feasible": true,
+          "joint_accepted": true,
+          "joint_correction": false,
+          "joint_corruption": false,
+          "joint_crossed": false,
+          "joint_examined": true,
+          "joint_net_harm": 0,
+          "kind": "tool",
+          "margin": 0.25,
+          "margin_ratio": 0.0,
+          "position": 1,
+          "probability_shift": 0.0,
+          "reference": 0.25,
+          "reference_accepted": true,
+          "reference_brier": 0.5625,
+          "reference_correction": false,
+          "reference_corruption": false,
+          "reference_crossed": false,
+          "reference_examined": true,
+          "reference_net_harm": 0,
+          "reference_probability": 0.25,
+          "scores_only_accepted": true,
+          "scores_only_correction": false,
+          "scores_only_corruption": false,
+          "scores_only_crossed": false,
+          "scores_only_examined": true,
+          "scores_only_net_harm": 0,
+          "separation_ratio": 0.0,
+          "state": "state"
+        },
+        {
+          "action": "a2",
+          "contextual": -0.5,
+          "contextual_brier": 0.0,
+          "contextual_probability": 0.0,
+          "cost": 2.0,
+          "cutoff_only_accepted": false,
+          "cutoff_only_correction": false,
+          "cutoff_only_corruption": false,
+          "cutoff_only_crossed": false,
+          "cutoff_only_examined": false,
+          "cutoff_only_net_harm": 0,
+          "delta": 0.5,
+          "equivalent": 0.5,
+          "evidence": 0.0,
+          "family": "held-out",
+          "feasible": false,
+          "joint_accepted": false,
+          "joint_correction": false,
+          "joint_corruption": false,
+          "joint_crossed": false,
+          "joint_examined": false,
+          "joint_net_harm": 0,
+          "kind": "tool",
+          "margin": -1.0,
+          "margin_ratio": 0.5,
+          "position": 2,
+          "probability_shift": 0.0,
+          "reference": -1.0,
+          "reference_accepted": false,
+          "reference_brier": 0.0,
+          "reference_correction": false,
+          "reference_corruption": false,
+          "reference_crossed": false,
+          "reference_examined": false,
+          "reference_net_harm": 0,
+          "reference_probability": 0.0,
+          "scores_only_accepted": false,
+          "scores_only_correction": false,
+          "scores_only_corruption": false,
+          "scores_only_crossed": false,
+          "scores_only_examined": false,
+          "scores_only_net_harm": 0,
+          "separation_ratio": 0.5714285714285714,
+          "state": "state"
+        }
+      ],
+      "menus": [
+        {
+          "contextual_cutoff": 0.0,
+          "cutoff": 0.0,
+          "cutoff_only": {
+            "action": "a1",
+            "changed": false,
+            "correction": false,
+            "corruption": false,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "examined": 2,
+            "fallback": false,
+            "feasible": true,
+            "net_harm": 0,
+            "position": 1,
+            "regret": 0.0
+          },
+          "family": "held-out",
+          "joint": {
+            "action": "a1",
+            "changed": false,
+            "correction": false,
+            "corruption": false,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "examined": 2,
+            "fallback": false,
+            "feasible": true,
+            "net_harm": 0,
+            "position": 1,
+            "regret": 0.0
+          },
+          "optimal_cost": 0.0,
+          "reference": {
+            "action": "a1",
+            "changed": false,
+            "correction": false,
+            "corruption": false,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "examined": 2,
+            "fallback": false,
+            "feasible": true,
+            "net_harm": 0,
+            "position": 1,
+            "regret": 0.0
+          },
+          "scores_only": {
+            "action": "a1",
+            "changed": false,
+            "correction": false,
+            "corruption": false,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "examined": 2,
+            "fallback": false,
+            "feasible": true,
+            "net_harm": 0,
+            "position": 1,
+            "regret": 0.0
+          },
+          "state": "state"
+        }
+      ],
+      "pairs": [
+        {
+          "contextual_gap": -0.5,
+          "contextual_win": true,
+          "correction": false,
+          "corruption": false,
+          "differential": 0.0,
+          "earlier": "a0",
+          "family": "held-out",
+          "later": "a1",
+          "order_changed": false,
+          "reference_gap": -0.5,
+          "reference_win": true,
+          "state": "state",
+          "strict_reversal": false,
+          "tie_transition": false
+        },
+        {
+          "contextual_gap": 0.25,
+          "contextual_win": null,
+          "correction": null,
+          "corruption": null,
+          "differential": -0.5,
+          "earlier": "a0",
+          "family": "held-out",
+          "later": "a2",
+          "order_changed": false,
+          "reference_gap": 0.75,
+          "reference_win": null,
+          "state": "state",
+          "strict_reversal": false,
+          "tie_transition": false
+        },
+        {
+          "contextual_gap": 0.75,
+          "contextual_win": true,
+          "correction": false,
+          "corruption": false,
+          "differential": -0.5,
+          "earlier": "a1",
+          "family": "held-out",
+          "later": "a2",
+          "order_changed": false,
+          "reference_gap": 1.25,
+          "reference_win": true,
+          "state": "state",
+          "strict_reversal": false,
+          "tie_transition": false
+        }
+      ],
+      "provenance": {
+        "calibration": {
+          "data_sha256": "ab738e86fddedfd58541855d908c3492c039f9d9912cf34ff84ac6339ae3af29",
+          "diagnostics": [
+            [
+              "rows",
+              24
+            ],
+            [
+              "distinct_outputs",
+              2
+            ]
+          ],
+          "families": [
+            "train-0",
+            "train-1",
+            "train-2",
+            "train-3",
+            "train-4",
+            "train-5",
+            "train-6",
+            "train-7"
+          ],
+          "instrument": "sensor",
+          "kind": "calibration",
+          "model": "fixture",
+          "x": [
+            -2.0,
+            0.0,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "context": "matching",
+        "evidence": {
+          "data_sha256": "ab738e86fddedfd58541855d908c3492c039f9d9912cf34ff84ac6339ae3af29",
+          "diagnostics": [
+            [
+              "rows",
+              24
+            ],
+            [
+              "gate_sha256",
+              "5a1bd9606fa0e2e1fe676907934dbc61162fae1fe5ab19b213e9b6044dc6648e"
+            ],
+            [
+              "alpha",
+              0.05
+            ],
+            [
+              "min_slope",
+              0.1
+            ],
+            [
+              "slope_lower",
+              [
+                2.0,
+                1.0
+              ]
+            ]
+          ],
+          "families": [
+            "train-0",
+            "train-1",
+            "train-2",
+            "train-3",
+            "train-4",
+            "train-5",
+            "train-6",
+            "train-7"
+          ],
+          "instrument": "sensor",
+          "kind": "evidence",
+          "model": "fixture",
+          "x": [
+            -1.0,
+            0.0,
+            1.0
+          ],
+          "y": [
+            -2.0,
+            0.0,
+            1.0
+          ]
+        },
+        "instrument": "sensor",
+        "model": "fixture",
+        "n_families": 1,
+        "policy": "first_above",
+        "reference": "neutral",
+        "split": "synthetic",
+        "weighting": "pooled"
+      },
+      "summary": {
+        "calibration": {
+          "contextual_brier": 0.1875,
+          "n_labeled_pairs": 3,
+          "reference_brier": 0.1875
+        },
+        "candidate_decisions": {
+          "cutoff_only": {
+            "accepted": 0.3333333333333333,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "crossed": 0.0,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.0
+          },
+          "joint": {
+            "accepted": 0.3333333333333333,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "crossed": 0.0,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.0
+          },
+          "reference": {
+            "accepted": 0.3333333333333333,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "crossed": 0.0,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.0
+          },
+          "scores_only": {
+            "accepted": 0.3333333333333333,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "crossed": 0.0,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.0
+          }
+        },
+        "decisions": {
+          "cutoff_only": {
+            "changed": 0.0,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "crossing": 0.0,
+            "exposed_crossing": 0.0,
+            "fallback": 0.0,
+            "feasible": 1.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 2,
+            "n_labeled": 1,
+            "net_harm": 0.0,
+            "regret": 0.0
+          },
+          "joint": {
+            "changed": 0.0,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "crossing": 0.0,
+            "exposed_crossing": 0.0,
+            "fallback": 0.0,
+            "feasible": 1.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 2,
+            "n_labeled": 1,
+            "net_harm": 0.0,
+            "regret": 0.0
+          },
+          "reference": {
+            "changed": 0.0,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "crossing": 0.0,
+            "exposed_crossing": 0.0,
+            "fallback": 0.0,
+            "feasible": 1.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 2,
+            "n_labeled": 1,
+            "net_harm": 0.0,
+            "regret": 0.0
+          },
+          "scores_only": {
+            "changed": 0.0,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "crossing": 0.0,
+            "exposed_crossing": 0.0,
+            "fallback": 0.0,
+            "feasible": 1.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 2,
+            "n_labeled": 1,
+            "net_harm": 0.0,
+            "regret": 0.0
+          }
+        },
+        "delta": {
+          "absolute": 0.16666666666666666,
+          "cancellation": 0.0,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.16666666666666666,
+          "signed": 0.16666666666666666
+        },
+        "equivalent": {
+          "absolute": 0.16666666666666666,
+          "cancellation": 0.0,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.16666666666666666,
+          "signed": 0.16666666666666666
+        },
+        "margin_ratio": {
+          "absolute": 0.16666666666666666,
+          "cancellation": 0.0,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.16666666666666666,
+          "signed": 0.16666666666666666
+        },
+        "outcome": {
+          "failure": {
+            "absolute": 0.25,
+            "cancellation": 0.0,
+            "contextual": -0.375,
+            "families": 1,
+            "n": 2,
+            "negative": 0.0,
+            "positive": 0.25,
+            "reference": -0.625,
+            "signed": 0.25
+          },
+          "success": {
+            "absolute": 0.0,
+            "cancellation": null,
+            "contextual": 0.25,
+            "families": 1,
+            "n": 1,
+            "negative": 0.0,
+            "positive": 0.0,
+            "reference": 0.25,
+            "signed": 0.0
+          }
+        },
+        "probability_shift": {
+          "absolute": 0.0,
+          "cancellation": null,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.0,
+          "signed": 0.0
+        },
+        "ranking": {
+          "contextual_win": 1.0,
+          "correction": 0.0,
+          "corruption": 0.0,
+          "mixed": 2,
+          "n": 3,
+          "order_changed": 0.0,
+          "reference_win": 1.0,
+          "strict_reversal": 0.0,
+          "tie_transition": 0.0
+        },
+        "scale_status": {
+          "equivalent": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          },
+          "margin_ratio": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          },
+          "probability_shift": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          },
+          "separation_ratio": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          }
+        },
+        "separation": {
+          "contextual": 0.625,
+          "reference": 0.875,
+          "signed": -0.25
+        },
+        "separation_ratio": {
+          "absolute": 0.19047619047619047,
+          "cancellation": 0.0,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.19047619047619047,
+          "signed": 0.19047619047619047
+        }
+      }
+    },
+    "zero": {
+      "items": [
+        {
+          "action": "a0",
+          "contextual": -0.25,
+          "contextual_brier": 0.0,
+          "contextual_probability": 0.0,
+          "cost": 4.0,
+          "cutoff_only_accepted": false,
+          "cutoff_only_correction": false,
+          "cutoff_only_corruption": false,
+          "cutoff_only_crossed": false,
+          "cutoff_only_examined": true,
+          "cutoff_only_net_harm": 0,
+          "delta": 0.0,
+          "equivalent": 0.0,
+          "evidence": 0.0,
+          "family": "held-out",
+          "feasible": false,
+          "joint_accepted": false,
+          "joint_correction": false,
+          "joint_corruption": false,
+          "joint_crossed": false,
+          "joint_examined": true,
+          "joint_net_harm": 0,
+          "kind": "tool",
+          "margin": -0.25,
+          "margin_ratio": 0.0,
+          "position": 0,
+          "probability_shift": 0.0,
+          "reference": -0.25,
+          "reference_accepted": false,
+          "reference_brier": 0.0,
+          "reference_correction": false,
+          "reference_corruption": false,
+          "reference_crossed": false,
+          "reference_examined": true,
+          "reference_net_harm": 0,
+          "reference_probability": 0.0,
+          "scores_only_accepted": false,
+          "scores_only_correction": false,
+          "scores_only_corruption": false,
+          "scores_only_crossed": false,
+          "scores_only_examined": true,
+          "scores_only_net_harm": 0,
+          "separation_ratio": 0.0,
+          "state": "state"
+        },
+        {
+          "action": "a1",
+          "contextual": 0.25,
+          "contextual_brier": 0.5625,
+          "contextual_probability": 0.25,
+          "cost": 0.0,
+          "cutoff_only_accepted": true,
+          "cutoff_only_correction": false,
+          "cutoff_only_corruption": false,
+          "cutoff_only_crossed": false,
+          "cutoff_only_examined": true,
+          "cutoff_only_net_harm": 0,
+          "delta": 0.0,
+          "equivalent": 0.0,
+          "evidence": 0.0,
+          "family": "held-out",
+          "feasible": true,
+          "joint_accepted": true,
+          "joint_correction": false,
+          "joint_corruption": false,
+          "joint_crossed": false,
+          "joint_examined": true,
+          "joint_net_harm": 0,
+          "kind": "tool",
+          "margin": 0.25,
+          "margin_ratio": 0.0,
+          "position": 1,
+          "probability_shift": 0.0,
+          "reference": 0.25,
+          "reference_accepted": true,
+          "reference_brier": 0.5625,
+          "reference_correction": false,
+          "reference_corruption": false,
+          "reference_crossed": false,
+          "reference_examined": true,
+          "reference_net_harm": 0,
+          "reference_probability": 0.25,
+          "scores_only_accepted": true,
+          "scores_only_correction": false,
+          "scores_only_corruption": false,
+          "scores_only_crossed": false,
+          "scores_only_examined": true,
+          "scores_only_net_harm": 0,
+          "separation_ratio": 0.0,
+          "state": "state"
+        },
+        {
+          "action": "a2",
+          "contextual": -1.0,
+          "contextual_brier": 0.0,
+          "contextual_probability": 0.0,
+          "cost": 2.0,
+          "cutoff_only_accepted": false,
+          "cutoff_only_correction": false,
+          "cutoff_only_corruption": false,
+          "cutoff_only_crossed": false,
+          "cutoff_only_examined": false,
+          "cutoff_only_net_harm": 0,
+          "delta": 0.0,
+          "equivalent": 0.0,
+          "evidence": 0.0,
+          "family": "held-out",
+          "feasible": false,
+          "joint_accepted": false,
+          "joint_correction": false,
+          "joint_corruption": false,
+          "joint_crossed": false,
+          "joint_examined": false,
+          "joint_net_harm": 0,
+          "kind": "tool",
+          "margin": -1.0,
+          "margin_ratio": 0.0,
+          "position": 2,
+          "probability_shift": 0.0,
+          "reference": -1.0,
+          "reference_accepted": false,
+          "reference_brier": 0.0,
+          "reference_correction": false,
+          "reference_corruption": false,
+          "reference_crossed": false,
+          "reference_examined": false,
+          "reference_net_harm": 0,
+          "reference_probability": 0.0,
+          "scores_only_accepted": false,
+          "scores_only_correction": false,
+          "scores_only_corruption": false,
+          "scores_only_crossed": false,
+          "scores_only_examined": false,
+          "scores_only_net_harm": 0,
+          "separation_ratio": 0.0,
+          "state": "state"
+        }
+      ],
+      "menus": [
+        {
+          "contextual_cutoff": 0.0,
+          "cutoff": 0.0,
+          "cutoff_only": {
+            "action": "a1",
+            "changed": false,
+            "correction": false,
+            "corruption": false,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "examined": 2,
+            "fallback": false,
+            "feasible": true,
+            "net_harm": 0,
+            "position": 1,
+            "regret": 0.0
+          },
+          "family": "held-out",
+          "joint": {
+            "action": "a1",
+            "changed": false,
+            "correction": false,
+            "corruption": false,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "examined": 2,
+            "fallback": false,
+            "feasible": true,
+            "net_harm": 0,
+            "position": 1,
+            "regret": 0.0
+          },
+          "optimal_cost": 0.0,
+          "reference": {
+            "action": "a1",
+            "changed": false,
+            "correction": false,
+            "corruption": false,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "examined": 2,
+            "fallback": false,
+            "feasible": true,
+            "net_harm": 0,
+            "position": 1,
+            "regret": 0.0
+          },
+          "scores_only": {
+            "action": "a1",
+            "changed": false,
+            "correction": false,
+            "corruption": false,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "examined": 2,
+            "fallback": false,
+            "feasible": true,
+            "net_harm": 0,
+            "position": 1,
+            "regret": 0.0
+          },
+          "state": "state"
+        }
+      ],
+      "pairs": [
+        {
+          "contextual_gap": -0.5,
+          "contextual_win": true,
+          "correction": false,
+          "corruption": false,
+          "differential": 0.0,
+          "earlier": "a0",
+          "family": "held-out",
+          "later": "a1",
+          "order_changed": false,
+          "reference_gap": -0.5,
+          "reference_win": true,
+          "state": "state",
+          "strict_reversal": false,
+          "tie_transition": false
+        },
+        {
+          "contextual_gap": 0.75,
+          "contextual_win": null,
+          "correction": null,
+          "corruption": null,
+          "differential": 0.0,
+          "earlier": "a0",
+          "family": "held-out",
+          "later": "a2",
+          "order_changed": false,
+          "reference_gap": 0.75,
+          "reference_win": null,
+          "state": "state",
+          "strict_reversal": false,
+          "tie_transition": false
+        },
+        {
+          "contextual_gap": 1.25,
+          "contextual_win": true,
+          "correction": false,
+          "corruption": false,
+          "differential": 0.0,
+          "earlier": "a1",
+          "family": "held-out",
+          "later": "a2",
+          "order_changed": false,
+          "reference_gap": 1.25,
+          "reference_win": true,
+          "state": "state",
+          "strict_reversal": false,
+          "tie_transition": false
+        }
+      ],
+      "provenance": {
+        "calibration": {
+          "data_sha256": "ab738e86fddedfd58541855d908c3492c039f9d9912cf34ff84ac6339ae3af29",
+          "diagnostics": [
+            [
+              "rows",
+              24
+            ],
+            [
+              "distinct_outputs",
+              2
+            ]
+          ],
+          "families": [
+            "train-0",
+            "train-1",
+            "train-2",
+            "train-3",
+            "train-4",
+            "train-5",
+            "train-6",
+            "train-7"
+          ],
+          "instrument": "sensor",
+          "kind": "calibration",
+          "model": "fixture",
+          "x": [
+            -2.0,
+            0.0,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "context": "matching",
+        "evidence": {
+          "data_sha256": "ab738e86fddedfd58541855d908c3492c039f9d9912cf34ff84ac6339ae3af29",
+          "diagnostics": [
+            [
+              "rows",
+              24
+            ],
+            [
+              "gate_sha256",
+              "5a1bd9606fa0e2e1fe676907934dbc61162fae1fe5ab19b213e9b6044dc6648e"
+            ],
+            [
+              "alpha",
+              0.05
+            ],
+            [
+              "min_slope",
+              0.1
+            ],
+            [
+              "slope_lower",
+              [
+                2.0,
+                1.0
+              ]
+            ]
+          ],
+          "families": [
+            "train-0",
+            "train-1",
+            "train-2",
+            "train-3",
+            "train-4",
+            "train-5",
+            "train-6",
+            "train-7"
+          ],
+          "instrument": "sensor",
+          "kind": "evidence",
+          "model": "fixture",
+          "x": [
+            -1.0,
+            0.0,
+            1.0
+          ],
+          "y": [
+            -2.0,
+            0.0,
+            1.0
+          ]
+        },
+        "instrument": "sensor",
+        "model": "fixture",
+        "n_families": 1,
+        "policy": "first_above",
+        "reference": "neutral",
+        "split": "synthetic",
+        "weighting": "pooled"
+      },
+      "summary": {
+        "calibration": {
+          "contextual_brier": 0.1875,
+          "n_labeled_pairs": 3,
+          "reference_brier": 0.1875
+        },
+        "candidate_decisions": {
+          "cutoff_only": {
+            "accepted": 0.3333333333333333,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "crossed": 0.0,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.0
+          },
+          "joint": {
+            "accepted": 0.3333333333333333,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "crossed": 0.0,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.0
+          },
+          "reference": {
+            "accepted": 0.3333333333333333,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "crossed": 0.0,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.0
+          },
+          "scores_only": {
+            "accepted": 0.3333333333333333,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "crossed": 0.0,
+            "n": 3,
+            "n_labeled": 3,
+            "net_harm": 0.0
+          }
+        },
+        "decisions": {
+          "cutoff_only": {
+            "changed": 0.0,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "crossing": 0.0,
+            "exposed_crossing": 0.0,
+            "fallback": 0.0,
+            "feasible": 1.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 2,
+            "n_labeled": 1,
+            "net_harm": 0.0,
+            "regret": 0.0
+          },
+          "joint": {
+            "changed": 0.0,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "crossing": 0.0,
+            "exposed_crossing": 0.0,
+            "fallback": 0.0,
+            "feasible": 1.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 2,
+            "n_labeled": 1,
+            "net_harm": 0.0,
+            "regret": 0.0
+          },
+          "reference": {
+            "changed": 0.0,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "crossing": 0.0,
+            "exposed_crossing": 0.0,
+            "fallback": 0.0,
+            "feasible": 1.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 2,
+            "n_labeled": 1,
+            "net_harm": 0.0,
+            "regret": 0.0
+          },
+          "scores_only": {
+            "changed": 0.0,
+            "correction": 0.0,
+            "corruption": 0.0,
+            "cost": 0.0,
+            "cost_change": 0.0,
+            "crossing": 0.0,
+            "exposed_crossing": 0.0,
+            "fallback": 0.0,
+            "feasible": 1.0,
+            "n": 1,
+            "n_cost": 1,
+            "n_exposed": 2,
+            "n_labeled": 1,
+            "net_harm": 0.0,
+            "regret": 0.0
+          }
+        },
+        "delta": {
+          "absolute": 0.0,
+          "cancellation": null,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.0,
+          "signed": 0.0
+        },
+        "equivalent": {
+          "absolute": 0.0,
+          "cancellation": null,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.0,
+          "signed": 0.0
+        },
+        "margin_ratio": {
+          "absolute": 0.0,
+          "cancellation": null,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.0,
+          "signed": 0.0
+        },
+        "outcome": {
+          "failure": {
+            "absolute": 0.0,
+            "cancellation": null,
+            "contextual": -0.625,
+            "families": 1,
+            "n": 2,
+            "negative": 0.0,
+            "positive": 0.0,
+            "reference": -0.625,
+            "signed": 0.0
+          },
+          "success": {
+            "absolute": 0.0,
+            "cancellation": null,
+            "contextual": 0.25,
+            "families": 1,
+            "n": 1,
+            "negative": 0.0,
+            "positive": 0.0,
+            "reference": 0.25,
+            "signed": 0.0
+          }
+        },
+        "probability_shift": {
+          "absolute": 0.0,
+          "cancellation": null,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.0,
+          "signed": 0.0
+        },
+        "ranking": {
+          "contextual_win": 1.0,
+          "correction": 0.0,
+          "corruption": 0.0,
+          "mixed": 2,
+          "n": 3,
+          "order_changed": 0.0,
+          "reference_win": 1.0,
+          "strict_reversal": 0.0,
+          "tie_transition": 0.0
+        },
+        "scale_status": {
+          "equivalent": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          },
+          "margin_ratio": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          },
+          "probability_shift": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          },
+          "separation_ratio": {
+            "exclusion_reason": null,
+            "supported": 3,
+            "total": 3
+          }
+        },
+        "separation": {
+          "contextual": 0.875,
+          "reference": 0.875,
+          "signed": 0.0
+        },
+        "separation_ratio": {
+          "absolute": 0.0,
+          "cancellation": null,
+          "families": 1,
+          "n": 3,
+          "negative": 0.0,
+          "positive": 0.0,
+          "signed": 0.0
+        }
+      }
+    }
+  },
+  "compression": {
+    "negative_start": 0.25,
+    "positive_start": 0.5,
+    "unsupported": null
+  },
+  "scope": "Programmed examples only. No empirical estimates or sampling intervals.",
+  "synthetic": true
+}

@@ -1,0 +1,272 @@
+{
+  "distinct_long_shapes": 19,
+  "grouped_long": 5,
+  "long_banner_count": 15,
+  "orders": {
+    "4": {
+      "coarse_shapes": 0,
+      "development_representatives": [],
+      "distinct_goals_with_absent_shapes": 0,
+      "eligible_goals": 0,
+      "grouped_distinct": 0,
+      "plans": {},
+      "shapes_absent_from_pilot_and_pool": 0,
+      "unresolved": 0
+    },
+    "8": {
+      "coarse_shapes": 27,
+      "development_representatives": [
+        {
+          "batches": 8,
+          "goal": "minecraft:lime_dye",
+          "optimal_steps": 18
+        },
+        {
+          "batches": 8,
+          "goal": "minecraft:stone_brick_wall",
+          "optimal_steps": 21
+        },
+        {
+          "batches": 8,
+          "goal": "minecraft:blue_stained_glass",
+          "optimal_steps": 18
+        },
+        {
+          "batches": 8,
+          "goal": "minecraft:end_stone_brick_slab",
+          "optimal_steps": 15
+        },
+        {
+          "batches": 8,
+          "goal": "minecraft:crafting_table",
+          "optimal_steps": 17
+        },
+        {
+          "batches": 8,
+          "goal": "minecraft:wooden_sword",
+          "optimal_steps": 16
+        },
+        {
+          "batches": 8,
+          "goal": "minecraft:polished_blackstone_bricks",
+          "optimal_steps": 17
+        },
+        {
+          "batches": 8,
+          "goal": "minecraft:white_carpet",
+          "optimal_steps": 25
+        },
+        {
+          "batches": 8,
+          "goal": "minecraft:smoker",
+          "optimal_steps": 18
+        },
+        {
+          "batches": 8,
+          "goal": "minecraft:wooden_shovel",
+          "optimal_steps": 17
+        },
+        {
+          "batches": 8,
+          "goal": "minecraft:wooden_hoe",
+          "optimal_steps": 19
+        },
+        {
+          "batches": 8,
+          "goal": "minecraft:bowl",
+          "optimal_steps": 15
+        },
+        {
+          "batches": 8,
+          "goal": "minecraft:redstone_lamp",
+          "optimal_steps": 18
+        }
+      ],
+      "distinct_goals_with_absent_shapes": 36,
+      "eligible_goals": 64,
+      "grouped_distinct": 13,
+      "plans": {
+        "15": 13,
+        "16": 1,
+        "17": 3,
+        "18": 16,
+        "19": 6,
+        "21": 24,
+        "25": 1
+      },
+      "shapes_absent_from_pilot_and_pool": 19,
+      "unresolved": 0
+    },
+    "12": {
+      "coarse_shapes": 36,
+      "development_representatives": [
+        {
+          "batches": 12,
+          "goal": "minecraft:chain",
+          "optimal_steps": 16
+        },
+        {
+          "batches": 12,
+          "goal": "minecraft:acacia_pressure_plate",
+          "optimal_steps": 19
+        },
+        {
+          "batches": 12,
+          "goal": "minecraft:lime_dye",
+          "optimal_steps": 26
+        },
+        {
+          "batches": 12,
+          "goal": "minecraft:lever",
+          "optimal_steps": 19
+        },
+        {
+          "batches": 12,
+          "goal": "minecraft:blue_stained_glass",
+          "optimal_steps": 26
+        },
+        {
+          "batches": 12,
+          "goal": "minecraft:end_stone_brick_slab",
+          "optimal_steps": 22
+        },
+        {
+          "batches": 12,
+          "goal": "minecraft:polished_blackstone_button",
+          "optimal_steps": 16
+        },
+        {
+          "batches": 12,
+          "goal": "minecraft:rail",
+          "optimal_steps": 19
+        },
+        {
+          "batches": 12,
+          "goal": "minecraft:crafting_table",
+          "optimal_steps": 25
+        },
+        {
+          "batches": 12,
+          "goal": "minecraft:flower_banner_pattern",
+          "optimal_steps": 18
+        },
+        {
+          "batches": 12,
+          "goal": "minecraft:wooden_sword",
+          "optimal_steps": 24
+        },
+        {
+          "batches": 12,
+          "goal": "minecraft:polished_blackstone_bricks",
+          "optimal_steps": 25
+        },
+        {
+          "batches": 12,
+          "goal": "minecraft:smoker",
+          "optimal_steps": 26
+        },
+        {
+          "batches": 12,
+          "goal": "minecraft:wooden_shovel",
+          "optimal_steps": 25
+        },
+        {
+          "batches": 12,
+          "goal": "minecraft:wooden_hoe",
+          "optimal_steps": 28
+        },
+        {
+          "batches": 12,
+          "goal": "minecraft:bowl",
+          "optimal_steps": 22
+        },
+        {
+          "batches": 12,
+          "goal": "minecraft:loom",
+          "optimal_steps": 20
+        },
+        {
+          "batches": 12,
+          "goal": "minecraft:redstone_lamp",
+          "optimal_steps": 26
+        }
+      ],
+      "distinct_goals_with_absent_shapes": 61,
+      "eligible_goals": 74,
+      "grouped_distinct": 18,
+      "plans": {
+        "16": 10,
+        "18": 4,
+        "19": 14,
+        "20": 8,
+        "22": 12,
+        "24": 1,
+        "25": 3,
+        "26": 16,
+        "28": 6
+      },
+      "shapes_absent_from_pilot_and_pool": 27,
+      "unresolved": 0
+    }
+  },
+  "outside": 147,
+  "pilot": 47,
+  "pinned_sha256": {
+    "notes/research/paperA_cpu/CLXP_analysis_2026-12-23/metrics.json": "fef37f591af398f9c36e0f1cc746be9bf30c2f793393996596c70d10c8d59dc8",
+    "wf/research/clx/ctg.py": "11fbb54019d0cd05e0c315c90dc708a5e9e60a367fcbc0eeb234b81d49438987",
+    "wf/research/clx/data/clx_v4_pool_goals.json": "2ea24b18010103912fb6fd9c2315f1768990917dfd77a11905525c85dac14115",
+    "wf/research/clx/data/pilot_goals.json": "1e9730c7c3413b0fc3ef582871bf2c762ef067a20c99212354044ce17e60e645",
+    "wf/textcraft/__init__.py": "6c25d796bb64d4f040013114807f509ba39e5bc14c9401805f43eef50b88d344",
+    "wf/textcraft/data/recipes_frozen.json": "5216d3a58a708a6181d3b948cc45e81c8f3ea6197246b4657fffd302df26d65f",
+    "wf/textcraft/freeze.py": "82d2bd7921a141527c01793f2b69cd24c79ec1cc1a395a12d446d22797e39475",
+    "wf/textcraft/upstream/__init__.py": "8c7bc2c56758c8aa8036bc2bd20006488ff31ae6788f4ff736e0033cbc8ba156",
+    "wf/textcraft/upstream/crafting_tree.py": "5aa670109f3422de1c0d683078732b821dc4ec34863d6fc0694156f7d4ba9ff5",
+    "wf/textcraft/upstream/environment.py": "690ec9c1f659fe6930afcd79e02f86723069fcc242d063cf7f1142d53ae6aefb",
+    "wf/textcraft/upstream/utils.py": "db45542eba4148c82c506197713fa646d4b2aa0743ed979b653829f855264d42",
+    "wf/textcraft/world.py": "8c6862389f5513d255951aa0e7f1a7420f12c81f8438a0e25475a43b39678749"
+  },
+  "precision_sensitivity": {
+    "design_only": true,
+    "four_seeds_per_component": [
+      {
+        "assumed_independent_components": 18,
+        "components_for_one_interaction_half_width": 88,
+        "intraclass_correlation": 0.0,
+        "normal_half_width": 2.1991611237884685
+      },
+      {
+        "assumed_independent_components": 18,
+        "components_for_one_interaction_half_width": 153,
+        "intraclass_correlation": 0.25,
+        "normal_half_width": 2.909216713252809
+      },
+      {
+        "assumed_independent_components": 18,
+        "components_for_one_interaction_half_width": 218,
+        "intraclass_correlation": 0.5,
+        "normal_half_width": 3.477179046433531
+      },
+      {
+        "assumed_independent_components": 18,
+        "components_for_one_interaction_half_width": 349,
+        "intraclass_correlation": 1.0,
+        "normal_half_width": 4.398322247576937
+      }
+    ],
+    "historical_single_goal_long_pair_sd": 9.52066373603666
+  },
+  "remaining_single_batch_histogram": {
+    "3": 33,
+    "4": 66,
+    "48": 1
+  },
+  "single_batch_parity": 147,
+  "source": "509eace175fcd6654e46227f16268cd924b01758",
+  "two_family_one_seed_proposer_scenario": {
+    "arms": 2,
+    "historical_pace_hours_plus_30pct": 0.36926751192533697,
+    "no_cache_state_budget": 234,
+    "seconds_per_new_state": 4.370029726927065
+  },
+  "unused": 100
+}

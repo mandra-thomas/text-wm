@@ -1,0 +1,55 @@
+{
+  "verified_date_utc": "2026-12-24",
+  "repository": "https://github.com/mandra-thomas/text-wm",
+  "meaning": "Remote branch snapshots checked during final publication preparation. Analyses bind their explicit source commits, not mutable branch names. Active local study checkouts were not advanced.",
+  "heads": [
+    {
+      "branch": "research/paperA-CSA",
+      "remote_commit": "88b24f6629da7cfc63c2bfac786b2a45601e7859"
+    },
+    {
+      "branch": "research/paperA-ADR",
+      "remote_commit": "979a5531e9b35955ee171d4744f1f714c9144c69"
+    },
+    {
+      "branch": "research/paperA-EXP1-lsq",
+      "remote_commit": "c5205d3ba819c2db3012e43334bf83d08e96dbc0"
+    },
+    {
+      "branch": "research/paperA-EXP1b",
+      "remote_commit": "ec272055c36c44ea5f6f98883c863897619b468a"
+    },
+    {
+      "branch": "research/paperA-EXP2-ngc",
+      "remote_commit": "51d8cee3c461e252a453676c4749a4015c0ba946"
+    },
+    {
+      "branch": "research/paperA-EXP3-qff",
+      "remote_commit": "2dec795cde470d0f879edab6d315e6a894df8535"
+    },
+    {
+      "branch": "research/paperA-QFL",
+      "remote_commit": "2b75c123233082d4febe9223a889e92234dc440c"
+    },
+    {
+      "branch": "research/paperA-CLX-pilot",
+      "remote_commit": "509eace175fcd6654e46227f16268cd924b01758"
+    },
+    {
+      "branch": "research/paperA-TJF",
+      "remote_commit": "db9e6878ff9dd3496bfb27766376fb85bb87d34c"
+    },
+    {
+      "branch": "research/paperA-TRANSPLANT",
+      "remote_commit": "6b5f09e81b407d47a977ae440ae500ea734e47be"
+    },
+    {
+      "branch": "research/post-course-2026-12",
+      "remote_commit": "4b2a901996c4549887989de9391c55938bb83453"
+    },
+    {
+      "branch": "research/evidence-processing-2026-12-23",
+      "remote_commit": "699661396fa07de8f20fdad78dc37e49e33f17de"
+    }
+  ]
+}
