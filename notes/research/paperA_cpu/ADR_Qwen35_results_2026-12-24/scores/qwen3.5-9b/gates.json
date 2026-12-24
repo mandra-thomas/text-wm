@@ -1,0 +1,118 @@
+{
+ "commit": "6339ae42b9e8f0d7f143747e0a6b6128503e9b18",
+ "dev_done_sha256": "956b03a1dfa3139df0effa9201a11f30e9c97bd26da4a97eece724a84926b452",
+ "dev_run_id": "cd55cf94a38047a58e5faf84fa7e2bb7",
+ "device": "NVIDIA L40S",
+ "gates": {
+  "G-DET": {
+   "minus": {
+    "hi95": 1.4753464565844547,
+    "lo95": 0.9581996091802091,
+    "mean": 1.2167730328823319,
+    "n": 32,
+    "n_positive": 30,
+    "need_positive": 27,
+    "passed": true
+   },
+   "passed": true,
+   "plus": {
+    "hi95": 7.6537480101201645,
+    "lo95": 7.181866580800593,
+    "mean": 7.417807295460379,
+    "n": 32,
+    "n_positive": 32,
+    "need_positive": 27,
+    "passed": true
+   }
+  },
+  "G-MAP": {
+   "mapping0": {
+    "hi95": 7.712217995685257,
+    "lo95": 7.224964005865648,
+    "mean": 7.468591000775453,
+    "n": 32,
+    "n_positive": 32,
+    "need_positive": 27,
+    "passed": true
+   },
+   "mapping1": {
+    "hi95": 7.626273486148198,
+    "lo95": 7.107773694142411,
+    "mean": 7.367023590145305,
+    "n": 32,
+    "n_positive": 32,
+    "need_positive": 27,
+    "passed": true
+   },
+   "passed": true
+  },
+  "G-MASS": {
+   "median_mass": {
+    "B": 0.9569509011707307,
+    "O": 0.9859260991512153,
+    "S": 0.9920094116708923
+   },
+   "note": "valid-continuation gate (owner list): two-code mass at the scored position (m1)",
+   "passed": true
+  },
+  "G-TOK": {
+   "note": "refusing gate: single-token code forms with stable ids (tokcheck_cluster)",
+   "passed": true
+  },
+  "KB": {
+   "hi95": 0.10718765116907966,
+   "lo95": 0.07810931633097107,
+   "mean": 0.09264848375002536,
+   "passed": false
+  },
+  "KG-MAG": {
+   "hi95": 0.30819655322611383,
+   "lo95": 0.2626674970409467,
+   "mean": 0.2854320251335303,
+   "passed": false
+  },
+  "KG-NULL": {
+   "hi90": 0.505736864841759,
+   "lo90": 0.474566905544109,
+   "mean": 0.490151885192934,
+   "passed": false,
+   "ref_mean_abs_pm8": 0.4108224710573588
+  },
+  "KG-SIGN": {
+   "kernels": {
+    "m4": {
+     "hi95": 0.5422878650406355,
+     "lo95": 0.4879060753023525,
+     "mean": 0.515096970171494,
+     "passed": false
+    },
+    "m8": {
+     "hi95": 0.21198880355132596,
+     "lo95": 0.1407490119531353,
+     "mean": 0.17636890775223063,
+     "passed": false
+    },
+    "p4": {
+     "hi95": 0.7476483384693238,
+     "lo95": 0.6980713068051658,
+     "mean": 0.7228598226372448,
+     "passed": true
+    },
+    "p8": {
+     "hi95": 0.6652731441679541,
+     "lo95": 0.6214299194048779,
+     "mean": 0.643351531786416,
+     "passed": true
+    }
+   },
+   "passed": false
+  },
+  "admitted": true,
+  "det_check": {
+   "flag": false,
+   "max_abs_nats": 0.0
+  }
+ },
+ "model": "qwen3.5-9b",
+ "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+}

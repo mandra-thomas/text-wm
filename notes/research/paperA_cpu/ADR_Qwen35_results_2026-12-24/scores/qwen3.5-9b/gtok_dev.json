@@ -1,0 +1,166 @@
+{
+ "G-TOK_pass": true,
+ "device": "NVIDIA L40S",
+ "letters": {
+  "B": {
+   "alternative_id": 417,
+   "alternative_piece": "\u0120B",
+   "forms": [
+    33,
+    417
+   ],
+   "natural_id": 33,
+   "natural_piece": "B",
+   "natural_single_stable": true
+  },
+  "C": {
+   "alternative_id": 351,
+   "alternative_piece": "\u0120C",
+   "forms": [
+    34,
+    351
+   ],
+   "natural_id": 34,
+   "natural_piece": "C",
+   "natural_single_stable": true
+  },
+  "G": {
+   "alternative_id": 469,
+   "alternative_piece": "\u0120G",
+   "forms": [
+    38,
+    469
+   ],
+   "natural_id": 38,
+   "natural_piece": "G",
+   "natural_single_stable": true
+  },
+  "H": {
+   "alternative_id": 462,
+   "alternative_piece": "\u0120H",
+   "forms": [
+    39,
+    462
+   ],
+   "natural_id": 39,
+   "natural_piece": "H",
+   "natural_single_stable": true
+  },
+  "J": {
+   "alternative_id": 604,
+   "alternative_piece": "\u0120J",
+   "forms": [
+    41,
+    604
+   ],
+   "natural_id": 41,
+   "natural_piece": "J",
+   "natural_single_stable": true
+  },
+  "K": {
+   "alternative_id": 710,
+   "alternative_piece": "\u0120K",
+   "forms": [
+    42,
+    710
+   ],
+   "natural_id": 42,
+   "natural_piece": "K",
+   "natural_single_stable": true
+  },
+  "L": {
+   "alternative_id": 436,
+   "alternative_piece": "\u0120L",
+   "forms": [
+    43,
+    436
+   ],
+   "natural_id": 43,
+   "natural_piece": "L",
+   "natural_single_stable": true
+  },
+  "M": {
+   "alternative_id": 380,
+   "alternative_piece": "\u0120M",
+   "forms": [
+    44,
+    380
+   ],
+   "natural_id": 44,
+   "natural_piece": "M",
+   "natural_single_stable": true
+  },
+  "P": {
+   "alternative_id": 387,
+   "alternative_piece": "\u0120P",
+   "forms": [
+    47,
+    387
+   ],
+   "natural_id": 47,
+   "natural_piece": "P",
+   "natural_single_stable": true
+  },
+  "Q": {
+   "alternative_id": 1167,
+   "alternative_piece": "\u0120Q",
+   "forms": [
+    48,
+    1167
+   ],
+   "natural_id": 48,
+   "natural_piece": "Q",
+   "natural_single_stable": true
+  },
+  "R": {
+   "alternative_id": 423,
+   "alternative_piece": "\u0120R",
+   "forms": [
+    49,
+    423
+   ],
+   "natural_id": 49,
+   "natural_piece": "R",
+   "natural_single_stable": true
+  },
+  "V": {
+   "alternative_id": 629,
+   "alternative_piece": "\u0120V",
+   "forms": [
+    53,
+    629
+   ],
+   "natural_id": 53,
+   "natural_piece": "V",
+   "natural_single_stable": true
+  },
+  "W": {
+   "alternative_id": 457,
+   "alternative_piece": "\u0120W",
+   "forms": [
+    54,
+    457
+   ],
+   "natural_id": 54,
+   "natural_piece": "W",
+   "natural_single_stable": true
+  },
+  "Z": {
+   "alternative_id": 1799,
+   "alternative_piece": "\u0120Z",
+   "forms": [
+    57,
+    1799
+   ],
+   "natural_id": 57,
+   "natural_piece": "Z",
+   "natural_single_stable": true
+  }
+ },
+ "model": "qwen3.5-9b",
+ "n_prompts": 2112,
+ "prompt_tokens_mean": 429.32710280373834,
+ "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+ "stage": "dev",
+ "tail_example": "xt entry (compartment code):<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+}
