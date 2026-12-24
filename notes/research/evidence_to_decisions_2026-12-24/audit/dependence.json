@@ -1,0 +1,14 @@
+{
+  "same": {
+    "harm_probability": 0.0,
+    "excess_expected_brier_under_independent_prediction": 0.0625
+  },
+  "independent": {
+    "harm_probability": 0.25,
+    "excess_expected_brier_under_independent_prediction": 0.0
+  },
+  "opposite": {
+    "harm_probability": 0.5,
+    "excess_expected_brier_under_independent_prediction": 0.0625
+  }
+}

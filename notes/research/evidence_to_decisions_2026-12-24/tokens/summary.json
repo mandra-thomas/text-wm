@@ -1,0 +1,56 @@
+{
+  "kind": "native tokenizer validation only; no weights or model outcomes",
+  "instrument_commit": "d36801aed1bbfff4fbda3875e9e4ff4d0b457205",
+  "native_commit": "2165a7a3e4bbc18591b03fb06cfee9a9448853be",
+  "attempts": [
+    {
+      "disposition": "offline cache miss",
+      "elapsed_seconds": 108,
+      "peak_rss_kib": 796028
+    },
+    {
+      "disposition": "passed using existing exact snapshot in shared cache",
+      "elapsed_seconds": 97,
+      "peak_rss_kib": 1486448
+    }
+  ],
+  "cpus_per_attempt": 2,
+  "gpu_count": 0,
+  "total_allocated_cpu_seconds": 410,
+  "stages": {
+    "practice": {
+      "chat_template_sha256": "cbb183968c17e17d9b4c509511b2c7e5d509c3f042a19d8b85069c43d22b5a38",
+      "max_tokens": 356,
+      "median_tokens": 356.0,
+      "model": "gemma4-31b-it",
+      "ordered_keys_sha256": "7a5510285e23efe72b90563e03bef42b775feb557ebe159cec3eabb32c552794",
+      "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "split": "practice",
+      "total_tokens": 88720,
+      "prompts": 260,
+      "tokens_by_task": {
+        "N": 88720
+      },
+      "sha256": "ffcb70fb677f407fe1adb0dca82c892e84e96d85335165fd31055b502603b43b"
+    },
+    "technical": {
+      "chat_template_sha256": "cbb183968c17e17d9b4c509511b2c7e5d509c3f042a19d8b85069c43d22b5a38",
+      "max_tokens": 356,
+      "median_tokens": 356.0,
+      "model": "gemma4-31b-it",
+      "ordered_keys_sha256": "8ac6aeef5f33d204f57f9f3274dbaa0adf98fb656a5ee5e0a3247421c3efc85d",
+      "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "split": "technical",
+      "total_tokens": 452800,
+      "prompts": 1280,
+      "tokens_by_task": {
+        "N": 113920,
+        "omit": 111040,
+        "A": 113920,
+        "B": 113920
+      },
+      "sha256": "f5c4ec8de85cdbffd6e1a2500661c244fd488ed141d437df6dfed2ecc6717c5f"
+    }
+  },
+  "three_path_total_input_tokens": 1624560
+}

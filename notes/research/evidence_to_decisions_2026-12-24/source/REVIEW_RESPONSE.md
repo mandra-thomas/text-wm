@@ -1,0 +1,12 @@
+# Response to independent review
+
+The review preceded all native outcome access. No native results are available.
+
+1. Evaluation exports now retain both isolated changes relative to withheld focal content as well as all three conflict reference components. Results show observed and forecast means, signed errors and absolute errors for every role, reliability and one of16variants. Paired order changes are signed residual at order1 minus order0 with the other order, style, code, role and reliability fixed. These detailed descriptive points accompany the existing paired refit-bootstrap intervals for the three balanced loss summaries and role-gap losses. No inferential claim is made from an unadjusted per-cell point estimate.
+2. Export writes a separate custody receipt binding training/evaluation hashes and ordered IDs. Evaluation requires the independently supplied evaluation hash, in addition to the externally committed forecast hash. Tests reject changed evaluation values and fabricated IDs even if the self-reported identity remains the same. The forecast process reads only the isolated training file. Authorization and chronology remain external duties, not consequences of hashing.
+3. Native gate decision identity is checked against canonical parsed decision contents. Original withheld-interpretation keys and dissociation status are retained only in the evaluation export, private custody receipt and final results; they are excluded from the training file and forecast process. Every source reading remains conditional on the original report; this path does not admit continuations.
+4. The posterior-class helper now accepts exactly A and B, finite posteriors and duplicate-key-safe JSON. Its input must be one externally verified original export with fixed model, question, presentation, family order and mapping order. It cannot infer those identities from positional arrays. Explicit negative tests cover the review mutations.
+
+All eleven focused tests passed after these corrections. Native-file end-to-end custody was not exercised because no admitted matched-source output exists. The exact native API, generator and oracle checks establish interface compatibility, not native model qualification.
+
+The confirmation review identified a possible leak of pooled native interpretation labels through shared identity. Those labels now remain solely with the evaluation export and custody receipt. Forecast inputs receive bindings only; a dedicated test checks this separation.

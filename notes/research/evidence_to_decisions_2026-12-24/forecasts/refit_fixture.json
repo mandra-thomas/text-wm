@@ -1,0 +1,28 @@
+{
+  "1": {
+    "fit_sha256": "69cc1c168b0eb50cf4c218bc326181c6416283905e1d14adcbb39711b4d911b3",
+    "prediction_sha256": "7f3b96ceb402c128961c6cf53353e124dce589a6ae2fe5079e35c606cb8dfea5",
+    "results": {
+      "comparator": "bias",
+      "draws": 3,
+      "fit_failures": 0,
+      "interval": null,
+      "seed": 24122027,
+      "support_failures": 3,
+      "valid": 0
+    }
+  },
+  "24": {
+    "fit_sha256": "69cc1c168b0eb50cf4c218bc326181c6416283905e1d14adcbb39711b4d911b3",
+    "prediction_sha256": "47abe2cce22deb4f102bebe6f86b8664b136ca30bc5529e8366a43baa5c15e9e",
+    "results": {
+      "comparator": "bias",
+      "draws": 3,
+      "fit_failures": 0,
+      "interval": null,
+      "seed": 24122027,
+      "support_failures": 0,
+      "valid": 3
+    }
+  }
+}

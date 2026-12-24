@@ -65,7 +65,7 @@ python -m pytest -q joint/test_joint.py
 python -m joint.adapter render --split technical --out technical.jsonl
 ```
 
-The rendered inventory binds message digests and fields to the ordered key digest in `manifest.json`. No score table is needed to regenerate it. On a machine with the local tokenizer snapshot and Transformers 5.23.0, the following offline preflight is available. It was tested with a stand-in tokenizer only. The actual model cache and Transformers were absent on this CPU host.
+The rendered inventory binds message digests and fields to the ordered key digest in `manifest.json`. No score table is needed to regenerate it. On a machine with the local tokenizer snapshot and Transformers 5.23.0, the following offline preflight is available. At the initial CPU review it was tested with a stand-in tokenizer only. The actual model cache and Transformers were absent on the local CPU host. See the subsequent [native tokenizer preflight record](../VALIDATION.md) for the remote attempt and its disposition.
 
 ```sh
 python -m joint.adapter tokenize --split practice --cache "$HF_HUB_CACHE" --out practice.tokens.json
