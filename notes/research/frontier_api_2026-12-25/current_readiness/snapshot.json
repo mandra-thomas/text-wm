@@ -699,9 +699,9 @@
     },
     "gpt-6.2-sol/low/role_primary": {
       "funded": true,
-      "guard_forecast_nd": 4573868000,
-      "new_calls": 1592,
-      "slice_reserve_nd": 2446580000
+      "guard_forecast_nd": 4389996000,
+      "new_calls": 1528,
+      "slice_reserve_nd": 2453030000
     },
     "gpt-6.2-sol/low/sgu_pilot": {
       "funded": true,
@@ -801,16 +801,16 @@
     }
   },
   "inputs_sha256": {
-    "accounting.json": "8b272b3aa1b48f1ad77127fa74a4bff93467220a553ce8db8c0887919e554d78",
+    "accounting.json": "ad7e295de129c289091e8b2c09a768eedc22e6cf467eea1a2c026e8b9c6ed64a",
     "alf_extension/alf_repair.jsonl": "ec6d9fbc7f1530747fdf5208888645d1e9e20ddb7030b1399529c759d919e521",
     "alf_wording/index.json": "b15a3ebd7c12429d852ce845796c171d79520220206f72d711da7aea08f98817",
     "diagnostic_verification/metrics.json": "e17ff294fbb6d94109b193cfc369de8838067b7eba0dcb41d9612afdd41b1215",
     "diagnostic_verification/observations.json": "58dfee85efb779d7b1b71e26bfd1bd0d7dc675261de5bd3b8acbadc8b18ee531",
     "estimates.json": "9eee84ef1f4f398440b8730dcfa314a762c3a839118a7ac5b9a35e9e813eedaa",
-    "extensions/milestones.json": "79353e51fa8534df89731be6cb0e3344b4e638ee12cd76f6e8e7975c1ae81727",
+    "extensions/milestones.json": "2f1fdcb3ed222e0af60aaed2fc5edd883534ddcf610ea5816410fb43455ea278",
     "first_extension/measurement_validation.jsonl": "f6abb2a6ca9afc887737ed6884c7c1b93249cf44d24eccb968a6d3dab710415f",
-    "matrix.json": "da7763a7c87e9980fee1c6a776b98f304396f057a28126a138e2788a9acecc88",
-    "observations.jsonl.gz": "d52f2f899ebb8da81d464c3b7e251ff24f809b96acd3a6e9b723eb60cbcf57a9",
+    "matrix.json": "d3925d7c14ab54d7c73f2f43c39b2130874cbba069f0a8a83e7a038f7258c617",
+    "observations.jsonl.gz": "73310e1ba0d1c327fd417ed8211c96175e0294395a4425c5375c22bfe1435712",
     "pace_extension/index.json": "a6b40afbaf412c43e1f6490c8f997945dc603eb5916c0f02da0137f5cfb9b219",
     "scientific_design.json.gz": "8a574965550901d7bea0f61739831f41fbac7981cfb63f53634d483b496ae8d4",
     "sgu_extension/index.json": "c75a469fc73adaaa56243c5b6a8395d6e39577e4fa3e7126dd6b19d9a7df9dfe"
@@ -929,5 +929,5 @@
       "guard_nd": 854760000
     }
   },
-  "source_commit": "d5a2df7142535af1a855154823f748d246712169"
+  "source_commit": "a090995551cdbaabbd8183c0a2e955d12fc01585"
 }
