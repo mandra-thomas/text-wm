@@ -19,6 +19,7 @@ The informative and evidence-response checks both passed.
 Explicit comparison practice passed with 24 of 24 valid, 16 of 16 settled correct and 0 truncated.
 The informative and evidence-response checks both passed.
 
-No completed independent comparison.
+Secondary estimate -0.0667 to 0.0333. Outer 95% interval -0.1667 to 0.1000. Exact probability range 0.5000 to 1.0000.
+The prespecified positive-difference criterion was not met.
 
 [Coded panels and estimates](gpt-6.3-astra.json)
