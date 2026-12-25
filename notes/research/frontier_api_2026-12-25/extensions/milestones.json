@@ -28751,7 +28751,64 @@
       ]
     }
   },
-  "rollouts": {},
+  "rollouts": {
+    "deepseek-v4-pro": {
+      "development": {
+        "competence": {
+          "better": 18,
+          "ci95": [
+            -11.4444,
+            -6.4444
+          ],
+          "mean": -8.7778,
+          "n": 18,
+          "p_flip": 9.999000099990002e-05,
+          "tied": 0,
+          "worse": 0
+        },
+        "competent": true,
+        "development": true,
+        "full": false,
+        "games": 18,
+        "original_calibrated": "not assessable",
+        "policies": {
+          "blind": {
+            "counts": {
+              "fallbacks": 3,
+              "feasible": 194,
+              "feasible_accepted": 186,
+              "gross_judgments": 437,
+              "harmful_fallbacks": 3,
+              "infeasible": 243,
+              "infeasible_accepted": 36,
+              "useful_rejections": 8,
+              "wrong_acceptances": 32
+            },
+            "failures_mean": 1.9444444444444444,
+            "incomplete": 0,
+            "scheduled": 18,
+            "steps_by_stratum": {
+              "explicit_2": 4.666666666666667,
+              "explicit_3": 8.333333333333334,
+              "explicit_4": 9.666666666666666,
+              "history_only_2": 5.0,
+              "history_only_3": 6.333333333333333,
+              "history_only_4": 11.333333333333334
+            },
+            "steps_mean": 7.555555555555555,
+            "won": 18
+          }
+        },
+        "references": {
+          "first": 16.333333333333332,
+          "last": 5.611111111111111,
+          "oracle": 5.611111111111111
+        }
+      },
+      "effort": "none",
+      "model": "deepseek-v4-pro"
+    }
+  },
   "studies": {
     "deepseek-flash/high/explicit_main": {
       "analyzed": true,
@@ -31671,11 +31728,11 @@
     },
     "gpt-6.2-sol/low/role_controls": {
       "analyzed": false,
-      "attempted": 72,
-      "completed": 72,
-      "estimated_usd": 0.048888,
+      "attempted": 136,
+      "completed": 136,
+      "estimated_usd": 0.092588,
       "includes_scores": false,
-      "liability_usd": 0.11505,
+      "liability_usd": 0.21821,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32

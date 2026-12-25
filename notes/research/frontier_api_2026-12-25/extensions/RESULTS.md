@@ -39,6 +39,7 @@ The [supplementary method](../worlds/BOUNDS.md) preserves the strict test and en
 
 The [six-policy study](../rollout_extension/PROTOCOL.md) uses generated feasibility answers. Its first check asks whether omitting the task line saves steps compared with taking the first proposal unconditionally. The original per-arm calibrated score endpoint remains unassessable.
 
+* deepseek-v4-pro development, 18 games. The independent competence check passed.
 
 | Model and effort | Panel | Completed | Attempted | Scheduled | Score gate | Behavior gate | Estimated USD |
 |---|---|---:|---:|---:|---|---|---:|
@@ -67,7 +68,7 @@ The [six-policy study](../rollout_extension/PROTOCOL.md) uses generated feasibil
 | gpt-6.1-terra, none | role pilot | 72 | 72 | 72 | pass | pass | 0.024078 |
 | gpt-6.1-terra, none | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.012703 |
 | gpt-6.2-sol, high | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.025306 |
-| gpt-6.2-sol, low | role controls | 72 | 72 | 896 | pending | pending | 0.048888 |
+| gpt-6.2-sol, low | role controls | 136 | 136 | 896 | pending | pending | 0.092588 |
 | gpt-6.2-sol, low | role pilot | 72 | 72 | 72 | ineligible | pass | 0.048546 |
 | gpt-6.2-sol, low | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.025276 |
 | gpt-6.3-astra, high | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.100544 |
