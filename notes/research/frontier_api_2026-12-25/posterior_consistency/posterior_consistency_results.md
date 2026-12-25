@@ -61,6 +61,13 @@ For each fixed physical probability, we pair the two ways of reaching it. The fo
 - deepseek-v4-pro/none/hetero_score_core8, both. Strict order in 7 to 7 of 8 families. Best increasing rule on reversed assignment 0.675.
 - deepseek-v4-pro/none/hetero_score_core8, repeat. Strict order in 0 to 0 of 8 families. Best increasing rule on reversed assignment 0.500.
 - deepseek-v4-pro/none/hetero_score_fixed8. 1056 exact first positions and 0 censored. Largest absolute numerical discrepancy 1.78e-15.
+- deepseek-v4-pro/none/hetero_score_to24. 768 exact first positions and 0 censored. Largest absolute numerical discrepancy 8.88e-16.
+- deepseek-v4-pro/none/hetero_score_to24, original. Strict order in 0 to 0 of 16 families. Best increasing rule on reversed assignment 0.500.
+- deepseek-v4-pro/none/hetero_score_to24, sham. Strict order in 3 to 3 of 16 families. Best increasing rule on reversed assignment 0.500.
+- deepseek-v4-pro/none/hetero_score_to24, table. Strict order in 0 to 0 of 16 families. Best increasing rule on reversed assignment 0.500.
+- deepseek-v4-pro/none/hetero_score_to24, posterior. Strict order in 14 to 14 of 16 families. Best increasing rule on reversed assignment 0.600.
+- deepseek-v4-pro/none/hetero_score_to24, both. Strict order in 16 to 16 of 16 families. Best increasing rule on reversed assignment 0.688.
+- deepseek-v4-pro/none/hetero_score_to24, repeat. Strict order in 2 to 2 of 16 families. Best increasing rule on reversed assignment 0.512.
 
 ## Matched routes to the same posterior
 
