@@ -72,3 +72,5 @@ The separate [public DeepSeek tokenizer experiment](tokenizer/README.md) measure
 [Direct choices when the guaranteed payoff changes](variable_thresholds/README.md)
 
 [Forecasting strong-law ordering, thresholds and regret from weaker observations](reliability_interventions/predictive/README.md)
+
+[Does changing the route matter more than asking again?](prediction_repeats/README.md)

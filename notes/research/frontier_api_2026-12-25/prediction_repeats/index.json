@@ -1,0 +1,105 @@
+{
+  "cells": [
+    {
+      "arm": "sham",
+      "cue": "A",
+      "family": 0,
+      "law": -2,
+      "p": 25
+    },
+    {
+      "arm": "sham",
+      "cue": "B",
+      "family": 0,
+      "law": 2,
+      "p": 25
+    },
+    {
+      "arm": "posterior",
+      "cue": "A",
+      "family": 0,
+      "law": -2,
+      "p": 25
+    },
+    {
+      "arm": "posterior",
+      "cue": "B",
+      "family": 0,
+      "law": 2,
+      "p": 25
+    },
+    {
+      "arm": "sham",
+      "cue": "A",
+      "family": 1,
+      "law": -2,
+      "p": 50
+    },
+    {
+      "arm": "sham",
+      "cue": "B",
+      "family": 1,
+      "law": 2,
+      "p": 50
+    },
+    {
+      "arm": "posterior",
+      "cue": "A",
+      "family": 1,
+      "law": -2,
+      "p": 50
+    },
+    {
+      "arm": "posterior",
+      "cue": "B",
+      "family": 1,
+      "law": 2,
+      "p": 50
+    },
+    {
+      "arm": "sham",
+      "cue": "B",
+      "family": 3,
+      "law": -2,
+      "p": 75
+    },
+    {
+      "arm": "sham",
+      "cue": "A",
+      "family": 3,
+      "law": 2,
+      "p": 75
+    },
+    {
+      "arm": "posterior",
+      "cue": "B",
+      "family": 3,
+      "law": -2,
+      "p": 75
+    },
+    {
+      "arm": "posterior",
+      "cue": "A",
+      "family": 3,
+      "law": 2,
+      "p": 75
+    }
+  ],
+  "n": 12,
+  "parent_positions": [
+    30,
+    39,
+    31,
+    40,
+    108,
+    117,
+    109,
+    118,
+    255,
+    258,
+    256,
+    259
+  ],
+  "parent_sha256": "7d160ca10e2a87d2a8fd8a3d8baaf85ad739032cce0e671bfe19e4191426206b",
+  "sha256": "b3219cff3df733b8ad198eaa2963253e0f63562bfbb11e26cf7c034e8bc60f6e"
+}
