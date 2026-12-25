@@ -1,0 +1,31 @@
+{
+  "archived_calibration": 1432,
+  "calibration_prompts_per_line": 7160,
+  "hosted_calibrated_cutoff": null,
+  "model": "qwen3.5-9b",
+  "observed": {
+    "aware": {
+      "cutoff": 1.578125,
+      "episodes": 180,
+      "exact_prompt_cache_matches": 6247,
+      "proposal_scores": 6247,
+      "steps": 2066
+    },
+    "blind": {
+      "cutoff": 0.53125,
+      "episodes": 180,
+      "exact_prompt_cache_matches": 4420,
+      "proposal_scores": 4420,
+      "steps": 1584
+    },
+    "neutral": {
+      "cutoff": 0.5625,
+      "episodes": 180,
+      "exact_prompt_cache_matches": 4525,
+      "proposal_scores": 4525,
+      "steps": 1549
+    }
+  },
+  "prior_rows": 1432,
+  "source": "30174c3e4c7107b8745f556dd94f7dd009608bc8"
+}

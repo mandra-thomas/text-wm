@@ -129,7 +129,8 @@ def grid(rows,channel):
     data=defaultdict(dict)
     for r in rows:
         k=(r['cell'],r['arm'])
-        assert k not in data[r['unit']]
+        if not (k not in data[r['unit']]):
+            raise ValueError("analysis.py invariant failed: k not in data[r['unit']]")
         data[r['unit']][k]=coding(r,channel)
     return dict(sorted(data.items()))
 

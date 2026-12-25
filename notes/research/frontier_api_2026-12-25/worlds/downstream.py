@@ -19,7 +19,8 @@ def replay(unit,rs,bits,policy):
     before=st.cost_to_go()
     ok,obs=st.step(rs[j]['action'])
     gain=before-st.cost_to_go()
-    assert int(ok)==rs[j]['truth'] and gain==int(ok)
+    if not (int(ok)==rs[j]['truth'] and gain==int(ok)):
+        raise ValueError("downstream.py invariant failed: int(ok)==rs[j]['truth'] and gain==int(ok)")
     return dict(all_rejected=int(hit is None),wrong_accept=int(not ok and hit is not None),
                 harmful_fallback=int(not ok and hit is None),executed_failure=int(not ok),cost_reduction=gain)
 
@@ -27,7 +28,8 @@ def replay(unit,rs,bits,policy):
 def estimate(train,truth):
     """A top-down menu comprises a nonempty infeasible prefix then feasible actions."""
     x=np.asarray(train,float)
-    assert x.ndim==2 and len(x) and list(truth)==sorted(truth) and min(truth)==0 and max(truth)==1
+    if not (x.ndim==2 and len(x) and list(truth)==sorted(truth) and min(truth)==0 and max(truth)==1):
+        raise ValueError('downstream.py invariant failed: x.ndim==2 and len(x) and list(truth)==sorted(truth) and min(truth)==0 and max(truth)==1')
     n=truth.index(1)
     p=x.mean(axis=0)
     rejected=float((x.sum(axis=1)==0).mean())
@@ -53,7 +55,8 @@ def predict(games,metric):
             train[key].append(bits)
         else:
             test.append((key,replay(unit,rs,bits,'original')['executed_failure']))
-    assert len(test)==32 and sum(map(len,train.values()))==32
+    if not (len(test)==32 and sum(map(len,train.values()))==32):
+        raise ValueError('downstream.py invariant failed: len(test)==32 and sum(map(len,train.values()))==32')
     predictions={k:estimate(v,k[1]) for k,v in train.items()}
     results={'fits':{str(k):v for k,v in predictions.items()},'test_failure':metric(y for k,y in test)}
     for forecast in ('joint','independent','rejection_adjusted'):
@@ -84,7 +87,8 @@ def analyze(rows,parse,metric):
                 continue
             rs=sorted(rs,key=lambda r:r['rank'])
             st=state(unit)
-            assert [r['action'] for r in rs]==topdown_chain_candidates(st.spec,[])
+            if not ([r['action'] for r in rs]==topdown_chain_candidates(st.spec,[])):
+                raise ValueError("downstream.py invariant failed: [r['action'] for r in rs]==topdown_chain_candidates(st.spec,[])")
             bits=[parse(r) for r in rs]
             games[unit]=(rs,bits)
         metrics={}
@@ -115,7 +119,11 @@ def next_round(known,parse):
             optimal=st.cost_to_go()
             trace=[]
             status='budget'
-            while not st.won and st.step_idx<optimal+2:
+            if not 1<=optimal<=2*st.spec.depth+1:
+                raise ValueError('invalid rollout horizon')
+            for _ in range(optimal+2):
+                if st.won or st.step_idx>=optimal+2:
+                    break
                 stage=f'game{st.step_idx}' if st.step_idx else 'opening'
                 requests=list(menu(unit,st,arm,stage))
                 if not requests:
@@ -144,7 +152,10 @@ def next_round(known,parse):
                     index=bits.index(1) if any(bits) else 0
                     mode='accept' if any(bits) else 'fallback'
                     action=requests[index]['action']
+                step=st.step_idx
                 ok,obs=st.step(action)
+                if st.step_idx!=step+1:
+                    raise ValueError('rollout failed to advance')
                 trace.append(dict(action=action,mode=mode,success=ok,observation=obs))
             if st.won:
                 status='won'

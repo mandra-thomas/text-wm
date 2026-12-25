@@ -1,4 +1,5 @@
 {
+  "craft_bounds": {},
   "house": {
     "deepseek-flash": {
       "effort": "none",
@@ -79,7 +80,834 @@
       ]
     }
   },
+  "rollouts": {},
   "studies": {
+    "deepseek-flash/high/explicit_main": {
+      "analyzed": true,
+      "attempted": 128,
+      "completed": 128,
+      "estimated_usd": 0.010472676,
+      "gate": {
+        "behavior": true,
+        "score": false
+      },
+      "includes_scores": false,
+      "liability_usd": 0.027117,
+      "manifest_sha256": "80a3a045ee968dffbbf49fcf205421a67aeb1d0d4ebde5f3bdd514e469c48763",
+      "metrics": {
+        "effects": {
+          "false_accept.aware": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "change_in_contrast": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "minus_exploration": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_accept.blind": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "change_in_contrast": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "minus_exploration": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_accept.neutral": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_accept.swapped": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "change_in_contrast": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "minus_exploration": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_reject.aware": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "change_in_contrast": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "minus_exploration": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_reject.blind": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "change_in_contrast": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "minus_exploration": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_reject.neutral": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_reject.swapped": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "change_in_contrast": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "minus_exploration": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "gate": {
+          "behavior": true,
+          "score": false
+        },
+        "parsed": 128,
+        "pilot": {
+          "failure_correct": 4,
+          "passed": true,
+          "success_correct": 4,
+          "valid": 8
+        }
+      },
+      "scheduled": 128,
+      "units": 16
+    },
+    "deepseek-flash/high/explicit_pilot": {
+      "analyzed": true,
+      "attempted": 8,
+      "completed": 8,
+      "estimated_usd": 0.00055854,
+      "gate": {
+        "behavior": true,
+        "score": false
+      },
+      "includes_scores": false,
+      "liability_usd": 0.0014934,
+      "manifest_sha256": "450e6badbf50de946e95216ddd6348c4326d656a7dbcb1dd3da89c3a5c88ef78",
+      "metrics": {
+        "gate": {
+          "behavior": true,
+          "score": false
+        },
+        "pilot": {
+          "failure_correct": 4,
+          "passed": true,
+          "success_correct": 4,
+          "valid": 8
+        }
+      },
+      "scheduled": 8,
+      "units": 4
+    },
+    "deepseek-flash/high/outcome_main": {
+      "analyzed": true,
+      "attempted": 128,
+      "completed": 127,
+      "estimated_usd": 0.019545348,
+      "gate": {
+        "behavior": true,
+        "score": false
+      },
+      "includes_scores": false,
+      "liability_usd": 0.042741,
+      "manifest_sha256": "3da4a95a5f7efe455d3f2a701671b9cd33f1674d8b21985c5e3aa54f3356f2dc",
+      "metrics": {
+        "effects": {
+          "false_accept.aware": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "change_in_contrast": {
+              "mean_bounds": [
+                -0.0625,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "minus_exploration": {
+              "mean_bounds": [
+                -0.0625,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_accept.blind": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "change_in_contrast": {
+              "mean_bounds": [
+                -0.0625,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "minus_exploration": {
+              "mean_bounds": [
+                -0.0625,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_accept.neutral": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              1.0
+            ],
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            }
+          },
+          "false_accept.swapped": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "change_in_contrast": {
+              "mean_bounds": [
+                -0.0625,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "minus_exploration": {
+              "mean_bounds": [
+                -0.0625,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_reject.aware": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "change_in_contrast": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "minus_exploration": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_reject.blind": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "change_in_contrast": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "minus_exploration": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_reject.neutral": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_reject.swapped": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "change_in_contrast": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "minus_exploration": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "gate": {
+          "behavior": true,
+          "score": false
+        },
+        "parsed": 127,
+        "pilot": {
+          "failure_correct": 4,
+          "passed": true,
+          "success_correct": 4,
+          "valid": 8
+        }
+      },
+      "scheduled": 128,
+      "units": 16
+    },
+    "deepseek-flash/high/outcome_pilot": {
+      "analyzed": true,
+      "attempted": 8,
+      "completed": 8,
+      "estimated_usd": 0.000870252,
+      "gate": {
+        "behavior": true,
+        "score": false
+      },
+      "includes_scores": false,
+      "liability_usd": 0.0018534,
+      "manifest_sha256": "3f22269ac0692892729c413045eceac49d370f8d0aac55fa9ccbba2c58cd6b8b",
+      "metrics": {
+        "gate": {
+          "behavior": true,
+          "score": false
+        },
+        "pilot": {
+          "failure_correct": 4,
+          "passed": true,
+          "success_correct": 4,
+          "valid": 8
+        }
+      },
+      "scheduled": 8,
+      "units": 4
+    },
     "deepseek-flash/none/alf_repair": {
       "analyzed": false,
       "attempted": 200,
@@ -95,16 +923,456 @@
       "scheduled": 1808,
       "units": 226
     },
-    "deepseek-flash/none/measurement_validation": {
-      "analyzed": false,
+    "deepseek-flash/none/explicit_main": {
+      "analyzed": true,
+      "attempted": 128,
+      "completed": 128,
+      "estimated_usd": 0.004024764,
+      "gate": {
+        "behavior": true,
+        "score": false
+      },
+      "includes_scores": false,
+      "liability_usd": 0.0135438,
+      "manifest_sha256": "80a3a045ee968dffbbf49fcf205421a67aeb1d0d4ebde5f3bdd514e469c48763",
+      "metrics": {
+        "effects": {
+          "false_accept.aware": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "change_in_contrast": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "minus_exploration": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_accept.blind": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "change_in_contrast": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "minus_exploration": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_accept.neutral": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_accept.swapped": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "change_in_contrast": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "minus_exploration": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_reject.aware": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "change_in_contrast": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "minus_exploration": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_reject.blind": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "change_in_contrast": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "minus_exploration": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_reject.neutral": {
+            "change_from_original": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "false_reject.swapped": {
+            "change_from_original": {
+              "mean_bounds": [
+                -0.3125,
+                -0.3125
+              ],
+              "n": 16,
+              "outer95": [
+                -0.5625,
+                -0.125
+              ]
+            },
+            "change_in_contrast": {
+              "mean_bounds": [
+                -0.3125,
+                -0.3125
+              ],
+              "n": 16,
+              "outer95": [
+                -0.5625,
+                -0.125
+              ]
+            },
+            "error_count_bounds": [
+              0.0,
+              0.0
+            ],
+            "minus_exploration": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "rate": {
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "gate": {
+          "behavior": true,
+          "score": false
+        },
+        "parsed": 128,
+        "pilot": {
+          "failure_correct": 4,
+          "passed": true,
+          "success_correct": 4,
+          "valid": 8
+        }
+      },
+      "scheduled": 128,
+      "units": 16
+    },
+    "deepseek-flash/none/explicit_pilot": {
+      "analyzed": true,
       "attempted": 8,
       "completed": 8,
-      "estimated_usd": 0.000362352,
+      "estimated_usd": 0.000260172,
+      "gate": {
+        "behavior": true,
+        "score": false
+      },
+      "includes_scores": false,
+      "liability_usd": 0.0008214,
+      "manifest_sha256": "450e6badbf50de946e95216ddd6348c4326d656a7dbcb1dd3da89c3a5c88ef78",
+      "metrics": {
+        "gate": {
+          "behavior": true,
+          "score": false
+        },
+        "pilot": {
+          "failure_correct": 4,
+          "passed": true,
+          "success_correct": 4,
+          "valid": 8
+        }
+      },
+      "scheduled": 8,
+      "units": 4
+    },
+    "deepseek-flash/none/measurement_validation": {
+      "analyzed": false,
+      "attempted": 104,
+      "completed": 104,
+      "estimated_usd": 0.004099848,
       "includes_scores": true,
-      "liability_usd": 0.0008376,
+      "liability_usd": 0.0109092,
       "manifest_sha256": "f6abb2a6ca9afc887737ed6884c7c1b93249cf44d24eccb968a6d3dab710415f",
       "scheduled": 312,
       "units": 16
+    },
+    "deepseek-flash/none/outcome_pilot": {
+      "analyzed": true,
+      "attempted": 8,
+      "completed": 8,
+      "estimated_usd": 0.000435084,
+      "gate": {
+        "behavior": false,
+        "score": false
+      },
+      "includes_scores": false,
+      "liability_usd": 0.0009078,
+      "manifest_sha256": "3f22269ac0692892729c413045eceac49d370f8d0aac55fa9ccbba2c58cd6b8b",
+      "metrics": {
+        "gate": {
+          "behavior": false,
+          "score": false
+        },
+        "pilot": {
+          "failure_correct": 2,
+          "passed": false,
+          "success_correct": 4,
+          "valid": 8
+        }
+      },
+      "scheduled": 8,
+      "units": 4
     },
     "deepseek-flash/none/role_pilot": {
       "analyzed": true,
@@ -253,22 +1521,22 @@
     },
     "deepseek-flash/none/sgu_primary": {
       "analyzed": false,
-      "attempted": 72,
-      "completed": 69,
-      "estimated_usd": 0.003561654,
+      "attempted": 104,
+      "completed": 100,
+      "estimated_usd": 0.00518271,
       "includes_scores": true,
-      "liability_usd": 0.0101715,
+      "liability_usd": 0.0146931,
       "manifest_sha256": "c8e8705d99ed8bb11fc413fa4cf8e42bc04ff2dc26fdc967db27a78afe3e1faf",
       "scheduled": 224,
       "units": 16
     },
     "deepseek-v4-pro/none/role_controls": {
       "analyzed": false,
-      "attempted": 72,
-      "completed": 72,
-      "estimated_usd": 0.011537856,
+      "attempted": 136,
+      "completed": 136,
+      "estimated_usd": 0.021244256,
       "includes_scores": true,
-      "liability_usd": 0.02895552,
+      "liability_usd": 0.05490144,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32

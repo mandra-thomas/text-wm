@@ -1,0 +1,47 @@
+{
+  "historical": {
+    "archive": "30174c3e4c7107b8745f556dd94f7dd009608bc8",
+    "artificial_omissions": {
+      "all": {
+        "all_rejected_identified": 0,
+        "executed_failure_identified": 0,
+        "harmful_fallback_identified": 0,
+        "menus": 540,
+        "missing_bits": 3057,
+        "regret_identified": 0,
+        "wrong_accept_identified": 0
+      },
+      "one": {
+        "all_rejected_identified": 397,
+        "executed_failure_identified": 304,
+        "harmful_fallback_identified": 397,
+        "menus": 540,
+        "missing_bits": 540,
+        "regret_identified": 304,
+        "wrong_accept_identified": 323
+      },
+      "targeted": {
+        "all_rejected_identified": 364,
+        "executed_failure_identified": 349,
+        "harmful_fallback_identified": 364,
+        "menus": 540,
+        "missing_bits": 382,
+        "regret_identified": 349,
+        "wrong_accept_identified": 349
+      }
+    },
+    "model": "qwen3.5-9b",
+    "prediction_checks": 75
+  },
+  "single": {
+    "case": "one terminal period",
+    "identified_execution": 256,
+    "identified_rejection": 256,
+    "incomplete_menus": 1,
+    "menus": 256,
+    "period_missing": 0,
+    "scheduled": 1472,
+    "strict_missing": 1,
+    "strict_status": "not assessable with incomplete menus"
+  }
+}

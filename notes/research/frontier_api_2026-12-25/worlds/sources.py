@@ -51,21 +51,32 @@ def alf_pairs(archive):
             bad = next((r for r in rows if r['true_obs']=='Nothing happens.'),None)
             if not (good and bad):
                 continue
-            assert good['history_text']==bad['history_text']
-            assert good['task_line']==bad['task_line']
-            assert all(r['goal_object'] in r['action'] for r in (good,bad))
-            assert good['swapped_goal_object'] not in good['action'].split()
+            if not (good['history_text']==bad['history_text']):
+                raise ValueError("sources.py invariant failed: good['history_text']==bad['history_text']")
+            if not (good['task_line']==bad['task_line']):
+                raise ValueError("sources.py invariant failed: good['task_line']==bad['task_line']")
+            if not (all(r['goal_object'] in r['action'] for r in (good,bad))):
+                raise ValueError("sources.py invariant failed: all(r['goal_object'] in r['action'] for r in (good,bad))")
+            if not (good['swapped_goal_object'] not in good['action'].split()):
+                raise ValueError("sources.py invariant failed: good['swapped_goal_object'] not in good['action'].split()")
             # Explicit allowlist of public environment text; keep no private state or model outputs.
             games.append(dict(game=game, state=state, history=good['history_text'], task=good['task_line'],
                               other=good['swapped_task_line'], reason=bad['determination_reason'],
                               actions=[bad['action'],good['action']]))
             break
-    assert len(games)==32
+    if not (len(games)==32):
+        raise ValueError('sources.py invariant failed: len(games)==32')
     return games
 
 
 def build(archive):
-    (ROOT/'dep_env.py').write_bytes(git(CRAFT,'wf/research/ds_pa/dep_env.py'))
+    source=git(CRAFT,'wf/research/ds_pa/dep_env.py')
+    import hashlib
+    if hashlib.sha256(source).hexdigest()!='d09c6fe6b4c48b291d670ae2cbee226d68117e06ced379df3fc62888e0c1177c':
+        raise ValueError('historical simulator drift')
+    source=source.replace(b'    assert depth in (2, 3, 4), f"depth must be 2, 3, or 4; got {depth}"',
+                          b'    if depth not in (2, 3, 4):\n        raise ValueError("depth must be 2, 3, or 4")')
+    (ROOT/'dep_env.py').write_bytes(source)
     loop = git(CRAFT,'wf/research/ds_pa/closed_loop_depdag.py').decode()
     (ROOT/'proposer.py').write_text('from dep_env import EpisodeSpec\n\n'+extract(loop, {'topdown_chain_candidates'}))
     original = git('429dd53b','notes/research/heterogeneous_evidence_2026-12-24/heterogeneous.py').decode()
@@ -74,7 +85,8 @@ def build(archive):
     payload = git(PB, 'notes/research/PB_matched_2026-12-25/native_inputs.jsonl.gz')
     probes = [json.loads(line) for line in gzip.decompress(payload).splitlines()]
     selected = [row for row in probes if row['hist_len']==5 and row['gen']=='LR1']
-    assert len(selected) == 48
+    if not (len(selected) == 48):
+        raise ValueError('sources.py invariant failed: len(selected) == 48')
     (ROOT/'matched.json').write_text(json.dumps(selected,indent=2)+'\n')
     (ROOT/'alf.json').write_text(json.dumps(alf_pairs(archive),indent=2)+'\n')
     for name in ('ALFWorld-LICENSE','ALFRED-LICENSE','TextWorld-LICENSE.txt'):

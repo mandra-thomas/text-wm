@@ -1,0 +1,59 @@
+{
+  "scopes": {
+    "development": {
+      "games": 18,
+      "gross_max_calls": 829,
+      "gross_min_calls": 336,
+      "guard_nd": {
+        "deepseek-flash": 937781100,
+        "deepseek-v4-pro": 4092314160,
+        "gpt-6-luna": 772987000,
+        "gpt-6.1-terra": 7736087500
+      },
+      "max_calls": 829,
+      "max_message_bytes": 1239133,
+      "no_verifier_steps": 294,
+      "opening": 101,
+      "optimal_steps": 101,
+      "roster_sha256": "7f4011334dcee247bcfacbade8e84246a026b06f0028429289024780aa1fe00d"
+    },
+    "full": {
+      "games": 180,
+      "gross_max_calls": 50550,
+      "gross_min_calls": 20448,
+      "guard_nd": {
+        "deepseek-flash": 54401677500,
+        "deepseek-v4-pro": 237423967440,
+        "gpt-6-luna": 44847928000,
+        "gpt-6.1-terra": 448835477500
+      },
+      "max_calls": 47493,
+      "max_message_bytes": 73244857,
+      "no_verifier_steps": 2988,
+      "opening": 3057,
+      "optimal_steps": 1019,
+      "roster_sha256": "1ba993515ed4a6509d0ada34ca77c9fbd297a8a33a7a22b536a3d75f0780a705"
+    },
+    "subset": {
+      "games": 36,
+      "gross_max_calls": 10008,
+      "gross_min_calls": 4080,
+      "guard_nd": {
+        "deepseek-flash": 10692673500,
+        "deepseek-v4-pro": 46663279080,
+        "gpt-6-luna": 8814252250,
+        "gpt-6.1-terra": 88212992500
+      },
+      "max_calls": 9396,
+      "max_message_bytes": 14256949,
+      "no_verifier_steps": 596,
+      "opening": 612,
+      "optimal_steps": 204,
+      "roster_sha256": "7d32cc5255eaa0ac1f1a3e939224b1f07906d4e3d0ec631ed12b6b2c2c5ca26d"
+    }
+  },
+  "source": {
+    "dep_env.py": "81051740bc1c5f2d25c71c2c1918815c57d03d7210ef8c58dc79f44f3f56561a",
+    "proposer.py": "dedc6b04a20abd1efe3072e5444cba4e381a7b51cb612cf50332cdb68d8ca964"
+  }
+}

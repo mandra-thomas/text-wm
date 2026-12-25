@@ -1,0 +1,47 @@
+# Crafting audit and prospective incomplete-menu analysis
+
+The verifier answers one Yes or No question for each proposed action. The planner picks the first accepted action, returning to the first proposal if every proposal is rejected. A missing answer need not change the action. For example, once the first proposal has been accepted, later answers do not affect the native decision. An analysis that requires every bit can therefore lose a determined decision.
+
+## What failed and what we observed
+
+We retained the [original strict analysis](downstream.py) and reproduced its all-or-nothing behavior. In a complete, physically correct synthetic fixture we changed a single whole Yes response to Yes followed by a period. One of 1,472 answers and one of 256 menus became incomplete. Strict downstream analysis returned “not assessable with incomplete menus.” With that answer left unresolved, the new bounds still determined every original-order execution outcome and every collective rejection in this fixture. This establishes a failure mode and shows that this particular omission was harmless for those outcomes. Other omissions can change the decision.
+
+The [archived incidence snapshot](incidence.json) covers observed crafting responses at 11:29:55 UTC on 25 December 2026. It separates opening questions, easier calibration prompts and last-prerequisite controls. All observed opening answers were bare Yes or No responses. None had surrounding whitespace, punctuation, case changes, extra text, empty output, truncation or incomplete status. The absence of a failure in these small samples is weak evidence about the probability of completing 1,472 answers.
+
+| Model | Reasoning | Settled openings | Strict misses | Exact two-sided 95 percent upper endpoint for a per-answer miss |
+|---|---|---:|---:|---:|
+| DeepSeek Flash | Disabled | 131 | 0 | 2.78 percent |
+| DeepSeek Flash | High | 33 | 0 | 10.58 percent |
+| DeepSeek V4 Pro | Disabled | 33 | 0 | 10.58 percent |
+| DeepSeek V4 Pro | High | 32 | 0 | 10.89 percent |
+
+OpenAI had only calibration observations at that snapshot. No opening failure rate is inferred for such settings. The intervals use the Clopper–Pearson binomial calculation with independent identically distributed answers. Family and formatting dependence can invalidate this assumption. As a sensitivity illustration, an independent miss rate of one in a thousand gives a 77.07 percent chance of at least one unresolved opening in the full panel. This is a hypothetical rate. Later completed tiers report their own observed categories in the [extension milestones](../extensions/milestones.json).
+
+## Frozen supplement
+
+We specify the following before expanding beyond the first tier, after seeing the partial formatting counts. These are supplementary analyses. The original competence tests, admission, action execution and primary strict endpoint remain unchanged.
+
+1. The strict parser strips surrounding whitespace and recognizes exactly Yes and No only on completed outputs. An unrecognized or unavailable answer stays unknown. The primary supplement enumerates both possible acceptance bits for each unknown. A separate sensitivity analysis additionally accepts one terminal period after the exact word. It never accepts explanations, case changes, incomplete or truncated outputs. It cannot determine admission.
+2. Each approved menu has at most eight entries, so at most 256 acceptance vectors are consistent with an incomplete menu. Replay each vector in native order, reverse order and native order with the last action as the all-rejected fallback. Compute whether every proposal was rejected, an infeasible action was accepted and selected, a fallback failed, the execution failed, and the shortest-path cost reduction and regret. Regret here is one step plus the remaining optimal cost after acting, less the optimal cost before acting. On these menus a successful action advances the shortest path by exactly one step, so the regret equals the failure indicator. Each counterfactual transition is checked on a separate simulator copy.
+3. For contrasts between policies on one menu, subtract outcomes **within each same completion** before taking extrema. For different instruction lines the unresolved bits can vary separately. Compare the shown, omitted and swapped lines individually to neutral exploration and report the omitted-minus-shown change. Mean bounds keep every scheduled game, with the number identified reported separately. The original 5,000 whole-game draws with seed 25122026 provide pointwise outer percentile intervals for menu outcomes. Endpoints that coincide establish identification on the observed roster. They do not establish population equivalence.
+4. Forecasts use the original training games numbered 4 through 35, tested on games 36 through 67, separately by instruction, depth and ordered opening feasibility. No training menu is dropped. The product forecast fits a Bernoulli probability by position. Its rejection-adjusted counterpart conditions that product on some acceptance and restores the empirical rejection frequency. The joint forecast uses the empirical frequency of complete-vector execution errors. For each training completion the sufficient statistics are the accepted counts by position, the count of collectively rejected menus and the count of failed executions. Enumerate reachable sums until a next combination would require more than 16,384 pairs. Deduplicate equal sums. Every test case in the same class uses **one shared fit**. For any fixed fit, squared prediction loss and pairwise loss differences are affine in the test error fraction, so the smallest and largest compatible test fractions suffice. Pairwise losses use the same training and test completion for both methods.
+5. If the enumeration budget is exceeded, bound the position marginals, rejection rate and joint error individually over every training menu. Increasing an infeasible acceptance rate can only increase the product error. Increasing a feasible acceptance rate can only decrease it. The corresponding conditional error among menus with some acceptance has the same monotonicities. The restoration step is monotone in the rejection rate. At an undefined conditional rate retain the conservative range, with all-rejected menus failing. Optimize squared loss over each forecast interval at both compatible test-fraction endpoints. Bound a loss contrast by subtracting opposite endpoints at the same test fraction. Such cells report `exact_enumeration=false`. They give valid outer bounds that may include jointly unattainable values. Forecast loss bounds describe missing-data uncertainty conditional on the observed split. They are not sampling intervals. The original predictive analysis retains its original sampling intervals whenever strictly available.
+
+## Numerical checks and optimization
+
+[Validation results](bounds_validation.json) use the complete opening vectors from 180 historical Qwen3.5-9B games with three instruction lines. We verified the recorded action outcomes first. Removing one answer at a rotating position on each of 540 menus still identified 304 original execution outcomes and 397 collective rejections. A targeted omission removed the chosen and last judgments only from menus whose original execution failed. This hid 382 bits and left 349 execution outcomes and 364 collective rejections identified. With all answers hidden, none of the 540 original outcomes were identified. All complete outcomes and policy contrasts remained inside their respective bounds. Seventy-five archived cell-level loss and loss-difference checks covered the complete-data values under the targeted omissions. An independent small-case enumeration checks all pairs of training and test completions, including the conservative fallback.
+
+The previous generator executed actions inside assertions. Optimized Python discarded those actions and a controlled calibration-generation subprocess exceeded three seconds. Every mandatory transition now runs outside an assertion, checks feasibility and verifies a one-step decrease in remaining cost. Loops have explicit finite limits. [The equivalence record](equivalence.json) compares the original ordinary run with the corrected ordinary and optimized offline generators and analyses. The complete manifest bytes, fixture reports and eight-game paths and budget limits are unchanged. The simulator now explicitly rejects unsupported depths. Paid transport entry points intentionally reject optimized execution. Their pricing envelope was verified in ordinary mode.
+
+## Reproduction
+
+Run the following commands from the API study directory. The first three use public fixtures and historical Git objects. Use Python with NumPy and SciPy installed. Repeat with the Python optimization flag to audit the offline code. The final command requires authorized local exports and reports every individual menu interval.
+
+```sh
+python3 worlds/panels.py
+python3 worlds/verify.py
+python3 worlds/test_bounds.py
+python3 worlds/robust_downstream.py --individual craft_pilot.jsonl craft_1.jsonl craft_2.jsonl
+```
+
+The first tier alone can be analyzed by omitting the final file. Rebuild the archived omission report with `python3 worlds/test_bounds.py --report`. The complete-case code and strict reporting rule are preserved. Current development and extended physical trajectories have separate completion and competence requirements. A bounded first decision never substitutes for a completed trajectory.

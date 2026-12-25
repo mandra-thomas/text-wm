@@ -243,7 +243,8 @@ class EnvState:
 
 
 def make_episode(seed: int, game_id: str, partition: str, depth: int, obs_mode: str = "history_only") -> EpisodeSpec:
-    assert depth in (2, 3, 4), f"depth must be 2, 3, or 4; got {depth}"
+    if depth not in (2, 3, 4):
+        raise ValueError("depth must be 2, 3, or 4")
     rng = random.Random(seed)
     n_raw_per_chain = depth + 1
     raws = rng.sample(RAW_POOL, 2 * n_raw_per_chain + 1)

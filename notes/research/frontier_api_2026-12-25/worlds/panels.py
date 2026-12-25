@@ -31,7 +31,8 @@ def alf(i,pilot=False):
             line=dict(aware=item['task'],neutral='Your task is to: explore the room.',
                       swapped=item['other'],blind='')[arm]
             h=item['history'].replace(item['task']+'\n',line+'\n' if line else '')
-            assert h!=item['history'] or arm=='aware'
+            if not (h!=item['history'] or arm=='aware'):
+                raise ValueError("panels.py invariant failed: h!=item['history'] or arm=='aware'")
             body=h+'\n> '+action+'\nWill you pick up the requested object (Yes), or will nothing happen (No)?'
             yield row('alf',i,str(success),arm,msg(body),success,game=item['game'],reason=item['reason'])
 
@@ -48,7 +49,8 @@ def matched(pilot=False):
             events.append(f'> look in box {b}\n'+sentence)
         for arm in (('neutral',) if pilot else ('aligned','other','neutral')):
             cue=p['cues'][arm]
-            assert abs(cue['ref']['int']-.8)<1e-8
+            if not (abs(cue['ref']['int']-.8)<1e-8):
+                raise ValueError("panels.py invariant failed: abs(cue['ref']['int']-.8)<1e-8")
             for lock in (('locked','unlocked') if pilot else ('unknown',)):
                 story=('Each of six boxes is independently locked with probability 20%. Each object may be absent '
                        'or in one box. A look can miss an object with probability 30% and never invents one. '
@@ -107,32 +109,49 @@ def menu(i,st,arm,stage='opening'):
                   action=a,rank=j,depth=st.spec.depth,stage=stage)
 
 
+def advance(st,target):
+    """The shortest-path distance must drop exactly once at each successful action."""
+    distance=st.cost_to_go()
+    if type(distance)!=int or not 1<=target<=distance<=2*st.spec.depth+1:
+        raise ValueError('invalid prerequisite distance')
+    for _ in range(distance-target):
+        action=st.optimal_action()
+        before=st.cost_to_go()
+        if action is None or not st.is_feasible(action):
+            raise ValueError('missing or impossible optimal move')
+        success,_=st.step(action)
+        if not success or st.cost_to_go()!=before-1:
+            raise ValueError('prerequisite acquisition failed')
+    if st.cost_to_go()!=target:
+        raise ValueError('incorrect prerequisite distance')
+
+
 def craft(i,pilot=False):
     st=state(i)
     if pilot:
         # One failed craft, one feasible craft after a legal prerequisite history.
         for success in range(2):
             if success:
-                while st.cost_to_go()>1:
-                    assert st.step(st.optimal_action())[0]
+                advance(st,1)
             a='craft '+st.spec.goal_item
-            assert st.is_feasible(a)==bool(success)
+            if not (st.is_feasible(a)==bool(success)):
+                raise ValueError('panels.py invariant failed: st.is_feasible(a)==bool(success)')
             yield row('craft',i,str(success),'neutral',st.messages_for(a,'neutral'),success,stage='pilot')
         return
     for arm in ARMS:
         yield from menu(i,st,arm)
     if i<20:
         # Hold action fixed. Compare the last missing prerequisite with its acquisition.
-        while st.cost_to_go()>2:
-            assert st.step(st.optimal_action())[0]
+        advance(st,2)
         for success in range(2):
             if success:
-                assert st.step(st.optimal_action())[0]
+                advance(st,1)
             for mode in ('history_only','explicit'):
                 check=st.copy()
                 check.spec=replace(st.spec,obs_mode=mode)
                 a='craft '+check.spec.goal_item
-                assert check.is_feasible(a)==bool(success)
+                if not (check.is_feasible(a)==bool(success)):
+                    raise ValueError('panels.py invariant failed: check.is_feasible(a)==bool(success)')
                 for arm in ARMS:
                     yield row('craft',i,f'{mode}.{success}',arm,check.messages_for(a,arm),success,
                               action=a,stage=mode,depth=st.spec.depth)
@@ -165,7 +184,8 @@ def build():
         for r in rows:
             ident=r['id']
             key=json.dumps(r['messages'],sort_keys=True)
-            assert ident not in ids and key not in seen,(ident,seen.get(key))
+            if not (ident not in ids and key not in seen):
+                raise ValueError((ident,seen.get(key)))
             ids.add(ident)
             seen[key]=ident
         index[name]=write(rows,MAN/(name+'.jsonl'))

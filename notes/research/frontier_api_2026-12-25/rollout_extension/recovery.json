@@ -1,0 +1,133 @@
+{
+  "alternatives": {
+    "AA_fallback": {
+      "complete": 145,
+      "mean_bounds": [
+        7.15,
+        8.5
+      ]
+    },
+    "AB": {
+      "complete": 30,
+      "mean_bounds": [
+        7.361111111111111,
+        14.333333333333334
+      ]
+    },
+    "BA": {
+      "complete": 58,
+      "mean_bounds": [
+        9.25,
+        14.922222222222222
+      ]
+    },
+    "BB_fallback": {
+      "complete": 120,
+      "mean_bounds": [
+        7.261111111111111,
+        8.322222222222223
+      ]
+    }
+  },
+  "competent": true,
+  "effect_bounds": {
+    "best_rejected_shown_minus_omitted": [
+      -1.1722222222222223,
+      1.238888888888889
+    ],
+    "common_omitted_cutoff": [
+      -1.4388888888888889,
+      5.533333333333333
+    ],
+    "common_shown_cutoff": [
+      -3.4444444444444446,
+      2.227777777777778
+    ],
+    "reduction_with_best_rejected": [
+      1.4388888888888889,
+      3.85
+    ]
+  },
+  "means": {
+    "first": 16.6,
+    "neutral": 8.605555555555556,
+    "omitted": 8.8,
+    "oracle": 5.661111111111111,
+    "shown": 11.477777777777778
+  },
+  "paired": {
+    "omitted_minus_first": {
+      "better": 180,
+      "ci95": [
+        -8.4946,
+        -7.1222
+      ],
+      "mean": -7.8,
+      "n": 180,
+      "p_flip": 9.999000099990002e-05,
+      "tied": 0,
+      "worse": 0
+    },
+    "omitted_minus_neutral": {
+      "better": 48,
+      "ci95": [
+        -0.0556,
+        0.4501
+      ],
+      "mean": 0.1944,
+      "n": 180,
+      "p_flip": 0.14708529147085292,
+      "tied": 73,
+      "worse": 59
+    },
+    "omitted_minus_oracle": {
+      "better": 0,
+      "ci95": [
+        2.8111,
+        3.4889
+      ],
+      "mean": 3.1389,
+      "n": 180,
+      "p_flip": 9.999000099990002e-05,
+      "tied": 15,
+      "worse": 165
+    },
+    "shown_minus_neutral": {
+      "better": 5,
+      "ci95": [
+        2.5387,
+        3.2278
+      ],
+      "mean": 2.8722,
+      "n": 180,
+      "p_flip": 9.999000099990002e-05,
+      "tied": 16,
+      "worse": 159
+    },
+    "shown_minus_omitted": {
+      "better": 6,
+      "ci95": [
+        2.3722,
+        2.9944
+      ],
+      "mean": 2.6778,
+      "n": 180,
+      "p_flip": 9.999000099990002e-05,
+      "tied": 12,
+      "worse": 162
+    },
+    "shown_minus_oracle": {
+      "better": 0,
+      "ci95": [
+        5.4278,
+        6.25
+      ],
+      "mean": 5.8167,
+      "n": 180,
+      "p_flip": 9.999000099990002e-05,
+      "tied": 0,
+      "worse": 180
+    }
+  },
+  "source_model": "qwen3.5-9b"
+}

@@ -1,0 +1,12 @@
+{
+  "archived_model": "qwen3.5-9b",
+  "archived_paths_replayed": 540,
+  "archived_cache_matches": 15192,
+  "historical_full_games": 180,
+  "hosted_calibrated_scores_qualified": false,
+  "offline_scientific_tests": 6,
+  "offline_ledger_dispatch_tests": 4,
+  "sealed_development_games": 18,
+  "alternative_evaluation_games": [36, 180],
+  "new_provider_requests_in_validation": 0
+}
