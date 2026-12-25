@@ -317,13 +317,13 @@
     "state": "registered"
   },
   {
-    "attempted": 0,
+    "attempted": 115,
     "channel": "decision",
     "effort": "low",
     "model": "gpt-6.3-astra",
     "scheduled": 384,
     "stage": "to24",
-    "state": "registered"
+    "state": "acquiring"
   },
   {
     "attempted": 0,
