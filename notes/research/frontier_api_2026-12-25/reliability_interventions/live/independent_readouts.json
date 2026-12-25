@@ -130,6 +130,137 @@
       "unresolved_forecasts": 1
     }
   },
+  "deepseek-v4-pro/none/to24": {
+    "both": {
+      "heldout_squared_error_margin_change": {
+        "mean": [
+          0.007877105776315898,
+          0.007877105776315898
+        ],
+        "outer95": [
+          0.0030882973293484555,
+          0.013388033323377485
+        ]
+      },
+      "heldout_squared_error_training_mean": {
+        "mean": [
+          0.007786757248571252,
+          0.007786757248571252
+        ],
+        "outer95": [
+          0.0026262411935060043,
+          0.013471045334723259
+        ]
+      },
+      "target_reversal_value_change": {
+        "mean": [
+          0.025000000000000005,
+          0.025000000000000005
+        ],
+        "outer95": [
+          -0.008333333333333333,
+          0.05833333333333333
+        ]
+      },
+      "target_value_minus_induced_source_value": {
+        "mean": [
+          -0.024999999999999994,
+          -0.024999999999999994
+        ],
+        "outer95": [
+          -0.049999999999999996,
+          0.0
+        ]
+      },
+      "unresolved_forecasts": 0
+    },
+    "posterior": {
+      "heldout_squared_error_margin_change": {
+        "mean": [
+          0.0075302668925942414,
+          0.0075302668925942414
+        ],
+        "outer95": [
+          0.0031815508957346275,
+          0.012753571411099167
+        ]
+      },
+      "heldout_squared_error_training_mean": {
+        "mean": [
+          0.008092831446215113,
+          0.008092831446215113
+        ],
+        "outer95": [
+          0.003020505490050959,
+          0.014067598934395095
+        ]
+      },
+      "target_reversal_value_change": {
+        "mean": [
+          0.025000000000000005,
+          0.025000000000000005
+        ],
+        "outer95": [
+          -0.008333333333333333,
+          0.05833333333333333
+        ]
+      },
+      "target_value_minus_induced_source_value": {
+        "mean": [
+          -0.008333333333333333,
+          -0.008333333333333333
+        ],
+        "outer95": [
+          -0.025000000000000005,
+          0.0
+        ]
+      },
+      "unresolved_forecasts": 0
+    },
+    "table": {
+      "heldout_squared_error_margin_change": {
+        "mean": [
+          0.0056711030986942475,
+          0.010257778453127276
+        ],
+        "outer95": [
+          0.002383718044270671,
+          0.01738391301476878
+        ]
+      },
+      "heldout_squared_error_training_mean": {
+        "mean": [
+          0.0064171238113524135,
+          0.010861568255796858
+        ],
+        "outer95": [
+          0.0027888088414378103,
+          0.017907326460131608
+        ]
+      },
+      "target_reversal_value_change": {
+        "mean": [
+          0.016666666666666666,
+          0.03333333333333333
+        ],
+        "outer95": [
+          -0.025000000000000005,
+          0.06666666666666667
+        ]
+      },
+      "target_value_minus_induced_source_value": {
+        "mean": [
+          -0.008333333333333333,
+          0.008333333333333333
+        ],
+        "outer95": [
+          -0.03333333333333333,
+          0.025000000000000005
+        ]
+      },
+      "unresolved_forecasts": 0
+    }
+  },
   "gpt-6.3-astra/low/core8": {
     "both": {
       "heldout_squared_error_margin_change": {

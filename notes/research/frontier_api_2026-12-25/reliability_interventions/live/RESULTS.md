@@ -16,7 +16,7 @@ Counts are attempted observations out of the registered roster. Previously recor
 | deepseek-v4-pro | none | score | fixed8 | 1056 / 1056 | [analyzed](deepseek-v4-pro/none/hetero_score_fixed8.summary.json) |
 | deepseek-flash | none | score | to24 | 0 / 768 | ineligible after qualification |
 | deepseek-v4-pro | none | prediction | to24 | 384 / 384 | [analyzed, passed](deepseek-v4-pro/none/hetero_prediction_to24.summary.json) |
-| deepseek-v4-pro | none | score | to24 | 762 / 768 | acquiring |
+| deepseek-v4-pro | none | score | to24 | 768 / 768 | [analyzed](deepseek-v4-pro/none/hetero_score_to24.summary.json) |
 | gpt-6.3-astra | low | prediction | pilot | 40 / 40 | [analyzed, passed](gpt-6.3-astra/low/hetero_prediction_pilot.summary.json) |
 | gpt-6.1-terra | none | decision | pilot | 40 / 40 | [analyzed, passed](gpt-6.1-terra/none/hetero_decision_pilot.summary.json) |
 | gpt-6.3-astra | low | decision | pilot | 40 / 40 | [analyzed, passed](gpt-6.3-astra/low/hetero_decision_pilot.summary.json) |
@@ -29,7 +29,7 @@ Counts are attempted observations out of the registered roster. Previously recor
 | gpt-6.1-terra | none | decision | fixed8 | 528 / 528 | [analyzed, passed](gpt-6.1-terra/none/hetero_decision_fixed8.summary.json) |
 | gpt-6.3-astra | low | decision | fixed8 | 528 / 528 | [analyzed, passed](gpt-6.3-astra/low/hetero_decision_fixed8.summary.json) |
 | gpt-6.2-sol | low | decision | fixed8 | 528 / 528 | [analyzed, passed](gpt-6.2-sol/low/hetero_decision_fixed8.summary.json) |
-| gpt-6.3-astra | low | prediction | to24 | 274 / 384 | acquiring |
+| gpt-6.3-astra | low | prediction | to24 | 384 / 384 | [analyzed, passed](gpt-6.3-astra/low/hetero_prediction_to24.summary.json) |
 | gpt-6.1-terra | none | decision | to24 | 0 / 384 | registered |
 | gpt-6.3-astra | low | decision | to24 | 0 / 384 | registered |
 | gpt-6.2-sol | low | decision | to24 | 0 / 384 | registered |
@@ -50,6 +50,9 @@ Counts are attempted observations out of the registered roster. Previously recor
 - deepseek-v4-pro, none effort, prediction, to24, table versus sham. The paired outer 95% interval for reversed payoff change was -0.025 to 0.067. The mean reversal-margin change was 0.083 to 0.167.
 - deepseek-v4-pro, none effort, prediction, to24, posterior versus sham. The paired outer 95% interval for reversed payoff change was -0.008 to 0.058. The mean reversal-margin change was 0.083 to 0.125.
 - deepseek-v4-pro, none effort, prediction, to24, both versus sham. The paired outer 95% interval for reversed payoff change was -0.008 to 0.058. The mean reversal-margin change was 0.125 to 0.125.
+- deepseek-v4-pro, none effort, score, to24, table versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.025. The mean reversal-margin change was -0.004 to -0.004.
+- deepseek-v4-pro, none effort, score, to24, posterior versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.042. The mean reversal-margin change was 1.663 to 1.663.
+- deepseek-v4-pro, none effort, score, to24, both versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.075. The mean reversal-margin change was 2.853 to 2.853.
 - gpt-6.3-astra, low effort, prediction. The readout passed with 24 of 24 valid practice answers and 0 truncated. Separately it answered 6 of eight law questions and 8 of eight posterior questions correctly.
 - gpt-6.1-terra, none effort, decision. The readout passed with 24 of 24 valid practice answers and 0 truncated. Separately it answered 0 of eight law questions and 1 of eight posterior questions correctly.
 - gpt-6.3-astra, low effort, decision. The readout passed with 24 of 24 valid practice answers and 0 truncated. Separately it answered 6 of eight law questions and 8 of eight posterior questions correctly.
@@ -70,6 +73,9 @@ Counts are attempted observations out of the registered roster. Previously recor
 - gpt-6.1-terra, none effort, decision. Formats meeting the full selective-recovery rule on eight families: none. This rule includes preservation of favorable and settled value.
 - gpt-6.3-astra, low effort, decision. Formats meeting the full selective-recovery rule on eight families: none. This rule includes preservation of favorable and settled value.
 - gpt-6.2-sol, low effort, decision. Formats meeting the full selective-recovery rule on eight families: none. This rule includes preservation of favorable and settled value.
+- gpt-6.3-astra, low effort, prediction, to24, table versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.000. The mean reversal-margin change was 0.000 to 0.000.
+- gpt-6.3-astra, low effort, prediction, to24, posterior versus sham. The paired outer 95% interval for reversed payoff change was -0.025 to 0.000. The mean reversal-margin change was -0.083 to 0.000.
+- gpt-6.3-astra, low effort, prediction, to24, both versus sham. The paired outer 95% interval for reversed payoff change was -0.025 to 0.000. The mean reversal-margin change was -0.125 to 0.000.
 
 Comprehension and readout qualification use disjoint questions. A successful response to an isolated diagnostic does not establish the posterior used on a later trial. Distinguish the paired effect of a rendering from the cause of that effect. The second sham changes a heading and does not measure within-prompt sampling variance.
 

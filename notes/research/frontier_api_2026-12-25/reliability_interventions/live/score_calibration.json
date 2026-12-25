@@ -1,4 +1,1687 @@
 {
+  "deepseek-v4-pro/none/additional_16": {
+    "cue_blind": 0.5,
+    "families": 16,
+    "family_order": [
+      "evaluation-008",
+      "evaluation-009",
+      "evaluation-010",
+      "evaluation-011",
+      "evaluation-012",
+      "evaluation-013",
+      "evaluation-014",
+      "evaluation-015",
+      "evaluation-016",
+      "evaluation-017",
+      "evaluation-018",
+      "evaluation-019",
+      "evaluation-020",
+      "evaluation-021",
+      "evaluation-022",
+      "evaluation-023"
+    ],
+    "instrument": "paired event first position scores",
+    "oracle": 0.7,
+    "readout": "induced policies",
+    "test_sizes": [
+      1,
+      4,
+      3,
+      1,
+      4,
+      2,
+      1
+    ],
+    "training_sizes": [
+      13,
+      8,
+      7,
+      13,
+      6,
+      10,
+      14
+    ],
+    "treatments": {
+      "both": {
+        "common": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "positive_test": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 6,
+            "reversed_test": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            }
+          },
+          "increasing": {
+            "ceiling": [
+              0.69375,
+              0.69375
+            ],
+            "ceiling_signed_cutoff": -1.7824631819999999,
+            "cutoffs_signed": [
+              -2.031553265,
+              -1.7824631819999999,
+              -1.7824631819999999,
+              -2.031553265,
+              -2.00785833,
+              -2.031553265,
+              -2.031553265,
+              -2.00785833,
+              -1.7824631819999999,
+              -1.7824631819999999,
+              -1.7824631819999999,
+              -2.031553265,
+              -2.031553265,
+              -1.7824631819999999,
+              -2.00785833,
+              -1.7824631819999999
+            ],
+            "heldout": {
+              "outer95": [
+                0.6375,
+                0.69375
+              ],
+              "value": 0.68125
+            },
+            "positive_test": {
+              "outer95": [
+                0.65,
+                0.7
+              ],
+              "value": 0.6875
+            },
+            "resampled_test_folds_without_training": 6,
+            "reversed_test": {
+              "outer95": [
+                0.6125,
+                0.7
+              ],
+              "value": 0.675
+            }
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 16,
+            "mean": [
+              0.5624999999999999,
+              0.5624999999999999
+            ],
+            "n": 16,
+            "outer95": [
+              0.53125,
+              0.5937499999999999
+            ]
+          }
+        },
+        "positive": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "increasing": {
+            "ceiling": [
+              0.7,
+              0.7
+            ],
+            "ceiling_signed_cutoff": -2.00785833,
+            "cutoffs_signed": [
+              -2.442949413,
+              -2.3720301719999997,
+              -2.00785833,
+              -2.442949413,
+              -2.00785833,
+              -2.442949413,
+              -2.3720301719999997,
+              -2.00785833,
+              -2.3720301719999997,
+              -2.3720301719999997,
+              -2.3720301719999997,
+              -2.442949413,
+              -2.3720301719999997,
+              -2.00785833,
+              -2.00785833,
+              -2.00785833
+            ],
+            "heldout": {
+              "outer95": [
+                0.6125,
+                0.6875
+              ],
+              "value": 0.675
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 16,
+            "mean": [
+              0.6124999999999999,
+              0.6124999999999999
+            ],
+            "n": 16,
+            "outer95": [
+              0.5625,
+              0.6624999999999999
+            ]
+          }
+        },
+        "reversed": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "increasing": {
+            "ceiling": [
+              0.6875,
+              0.6875
+            ],
+            "ceiling_signed_cutoff": -1.7824631819999999,
+            "cutoffs_signed": [
+              -2.031553265,
+              -1.7824631819999999,
+              -1.7824631819999999,
+              -2.031553265,
+              -2.038858367,
+              -2.031553265,
+              -2.031553265,
+              -2.038858367,
+              -1.7824631819999999,
+              -1.7824631819999999,
+              -1.7824631819999999,
+              -2.031553265,
+              -2.031553265,
+              -1.7824631819999999,
+              -2.038858367,
+              -1.7824631819999999
+            ],
+            "heldout": {
+              "outer95": [
+                0.6,
+                0.6875
+              ],
+              "value": 0.675
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 16,
+            "mean": [
+              0.5125,
+              0.5125
+            ],
+            "n": 16,
+            "outer95": [
+              0.5,
+              0.5375000000000001
+            ]
+          }
+        }
+      },
+      "original": {
+        "common": {
+          "decreasing": {
+            "ceiling": [
+              0.5125,
+              0.5125
+            ],
+            "ceiling_signed_cutoff": 1.0599022235,
+            "cutoffs_signed": [
+              null,
+              -0.3541088674999999,
+              -0.3541088674999999,
+              null,
+              0.7062226169999999,
+              null,
+              0.74823773,
+              0.7062226169999999,
+              -0.3541088674999999,
+              -0.3541088674999999,
+              -0.3541088674999999,
+              null,
+              0.74823773,
+              0.9800349184999999,
+              0.7062226169999999,
+              1.0599022235
+            ],
+            "heldout": {
+              "outer95": [
+                0.46249999999999997,
+                0.5125
+              ],
+              "value": 0.48125
+            },
+            "positive_test": {
+              "outer95": [
+                0.35,
+                0.475
+              ],
+              "value": 0.4375
+            },
+            "resampled_test_folds_without_training": 6,
+            "reversed_test": {
+              "outer95": [
+                0.5,
+                0.6375
+              ],
+              "value": 0.525
+            }
+          },
+          "increasing": {
+            "ceiling": [
+              0.54375,
+              0.54375
+            ],
+            "ceiling_signed_cutoff": -2.1895742817,
+            "cutoffs_signed": [
+              -2.464923839,
+              -2.3729535032499998,
+              -2.1895742817,
+              -2.464923839,
+              -3.040065629,
+              -2.464923839,
+              -2.300008808,
+              -3.040065629,
+              -2.3729535032499998,
+              -2.3729535032499998,
+              -2.3729535032499998,
+              -2.464923839,
+              -2.300008808,
+              -2.1895742817,
+              -3.040065629,
+              -2.1895742817
+            ],
+            "heldout": {
+              "outer95": [
+                0.4875,
+                0.55
+              ],
+              "value": 0.5125
+            },
+            "positive_test": {
+              "outer95": [
+                0.55,
+                0.6625
+              ],
+              "value": 0.625
+            },
+            "resampled_test_folds_without_training": 6,
+            "reversed_test": {
+              "outer95": [
+                0.3625,
+                0.4875
+              ],
+              "value": 0.4
+            }
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 16,
+            "mean": [
+              0.50625,
+              0.50625
+            ],
+            "n": 16,
+            "outer95": [
+              0.4875,
+              0.525
+            ]
+          }
+        },
+        "positive": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "increasing": {
+            "ceiling": [
+              0.7,
+              0.7
+            ],
+            "ceiling_signed_cutoff": -2.1895742817,
+            "cutoffs_signed": [
+              -2.464923839,
+              -2.3729535032499998,
+              -2.1895742817,
+              -2.464923839,
+              -2.1895742817,
+              -2.464923839,
+              -2.300008808,
+              -2.1895742817,
+              -2.3729535032499998,
+              -2.3729535032499998,
+              -2.3729535032499998,
+              -2.464923839,
+              -2.300008808,
+              -2.1895742817,
+              -2.1895742817,
+              -2.1895742817
+            ],
+            "heldout": {
+              "outer95": [
+                0.6,
+                0.6875
+              ],
+              "value": 0.65
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 16,
+            "mean": [
+              0.525,
+              0.525
+            ],
+            "n": 16,
+            "outer95": [
+              0.5,
+              0.5625
+            ]
+          }
+        },
+        "reversed": {
+          "decreasing": {
+            "ceiling": [
+              0.6875,
+              0.6875
+            ],
+            "ceiling_signed_cutoff": 1.4099958524999998,
+            "cutoffs_signed": [
+              1.6341609482,
+              1.0599022235,
+              1.4099958524999998,
+              1.6341609482,
+              1.4099958524999998,
+              1.6341609482,
+              1.6341609482,
+              1.4099958524999998,
+              1.0599022235,
+              1.0599022235,
+              1.0599022235,
+              1.6341609482,
+              1.6341609482,
+              1.4099958524999998,
+              1.4099958524999998,
+              1.4099958524999998
+            ],
+            "heldout": {
+              "outer95": [
+                0.6125,
+                0.6875
+              ],
+              "value": 0.675
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "increasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 16,
+            "mean": [
+              0.4875,
+              0.4875
+            ],
+            "n": 16,
+            "outer95": [
+              0.46249999999999997,
+              0.5
+            ]
+          }
+        }
+      },
+      "posterior": {
+        "common": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "positive_test": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 6,
+            "reversed_test": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            }
+          },
+          "increasing": {
+            "ceiling": [
+              0.65,
+              0.65
+            ],
+            "ceiling_signed_cutoff": -1.7688235275000004,
+            "cutoffs_signed": [
+              -1.6124455957,
+              -1.5437470335,
+              -1.7688235275000004,
+              -1.6124455957,
+              -1.1569213870000004,
+              -1.6124455957,
+              -1.7688235275000004,
+              -1.1569213870000004,
+              -1.5437470335,
+              -1.5437470335,
+              -1.5437470335,
+              -1.6124455957,
+              -1.7688235275000004,
+              -1.7688235275000004,
+              -1.1569213870000004,
+              -1.7688235275000004
+            ],
+            "heldout": {
+              "outer95": [
+                0.6,
+                0.66875
+              ],
+              "value": 0.6375
+            },
+            "positive_test": {
+              "outer95": [
+                0.6625,
+                0.7
+              ],
+              "value": 0.6875
+            },
+            "resampled_test_folds_without_training": 6,
+            "reversed_test": {
+              "outer95": [
+                0.5125,
+                0.6375
+              ],
+              "value": 0.5875
+            }
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 16,
+            "mean": [
+              0.5125,
+              0.5125
+            ],
+            "n": 16,
+            "outer95": [
+              0.5,
+              0.53125
+            ]
+          }
+        },
+        "positive": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "increasing": {
+            "ceiling": [
+              0.7,
+              0.7
+            ],
+            "ceiling_signed_cutoff": -1.8466138752499999,
+            "cutoffs_signed": [
+              -2.39171498765,
+              -2.5642338178,
+              -1.8466138752499999,
+              -2.39171498765,
+              -1.8466138752499999,
+              -2.39171498765,
+              -2.4337130893000003,
+              -1.8466138752499999,
+              -2.5642338178,
+              -2.5642338178,
+              -2.5642338178,
+              -2.39171498765,
+              -2.4337130893000003,
+              -1.8466138752499999,
+              -1.8466138752499999,
+              -1.8466138752499999
+            ],
+            "heldout": {
+              "outer95": [
+                0.6,
+                0.6875
+              ],
+              "value": 0.6625
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 16,
+            "mean": [
+              0.525,
+              0.525
+            ],
+            "n": 16,
+            "outer95": [
+              0.5,
+              0.5625
+            ]
+          }
+        },
+        "reversed": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              0.6775989360000001,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              0.6775989360000001,
+              0.6775989360000001,
+              0.6775989360000001,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.4375,
+                0.5
+              ],
+              "value": 0.4875
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "increasing": {
+            "ceiling": [
+              0.6,
+              0.6
+            ],
+            "ceiling_signed_cutoff": -1.5437470335,
+            "cutoffs_signed": [
+              -1.6124455957,
+              -1.5437470335,
+              -1.4822674660000001,
+              -1.6124455957,
+              -1.1569213870000004,
+              -1.6124455957,
+              -1.6124455957,
+              -1.1569213870000004,
+              -1.5437470335,
+              -1.5437470335,
+              -1.5437470335,
+              -1.6124455957,
+              -1.6124455957,
+              -1.7688235275000004,
+              -1.1569213870000004,
+              -1.7688235275000004
+            ],
+            "heldout": {
+              "outer95": [
+                0.5125,
+                0.65
+              ],
+              "value": 0.5875
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 16,
+            "mean": [
+              0.5,
+              0.5
+            ],
+            "n": 16,
+            "outer95": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      "repeat": {
+        "common": {
+          "decreasing": {
+            "ceiling": [
+              0.525,
+              0.525
+            ],
+            "ceiling_signed_cutoff": 0.786340687,
+            "cutoffs_signed": [
+              0.8811206725,
+              1.3097897740000002,
+              0.5388296240000003,
+              0.8811206725,
+              0.5388296240000003,
+              0.8811206725,
+              0.8811206725,
+              0.5388296240000003,
+              1.3097897740000002,
+              1.3097897740000002,
+              1.3097897740000002,
+              0.8811206725,
+              0.8811206725,
+              0.786340687,
+              0.5388296240000003,
+              0.786340687
+            ],
+            "heldout": {
+              "outer95": [
+                0.46875,
+                0.54375
+              ],
+              "value": 0.50625
+            },
+            "positive_test": {
+              "outer95": [
+                0.3375,
+                0.45
+              ],
+              "value": 0.3875
+            },
+            "resampled_test_folds_without_training": 6,
+            "reversed_test": {
+              "outer95": [
+                0.5625,
+                0.675
+              ],
+              "value": 0.625
+            }
+          },
+          "increasing": {
+            "ceiling": [
+              0.54375,
+              0.54375
+            ],
+            "ceiling_signed_cutoff": -0.1892462250000002,
+            "cutoffs_signed": [
+              -0.1892462250000002,
+              -0.1892462250000002,
+              -0.1892462250000002,
+              -0.1892462250000002,
+              -0.3313199360000003,
+              -0.1892462250000002,
+              -2.2694741400500003,
+              -0.3313199360000003,
+              -0.1892462250000002,
+              -0.1892462250000002,
+              -0.1892462250000002,
+              -0.1892462250000002,
+              -2.2694741400500003,
+              -0.1892462250000002,
+              -0.3313199360000003,
+              -0.3173188764999999
+            ],
+            "heldout": {
+              "outer95": [
+                0.46875,
+                0.5562499999999999
+              ],
+              "value": 0.525
+            },
+            "positive_test": {
+              "outer95": [
+                0.5125,
+                0.6125
+              ],
+              "value": 0.5625
+            },
+            "resampled_test_folds_without_training": 6,
+            "reversed_test": {
+              "outer95": [
+                0.3875,
+                0.5125
+              ],
+              "value": 0.4875
+            }
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 16,
+            "mean": [
+              0.53125,
+              0.53125
+            ],
+            "n": 16,
+            "outer95": [
+              0.5125,
+              0.5562499999999999
+            ]
+          }
+        },
+        "positive": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.4875,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "increasing": {
+            "ceiling": [
+              0.6625,
+              0.6625
+            ],
+            "ceiling_signed_cutoff": -1.3009300810000002,
+            "cutoffs_signed": [
+              -1.4947737880000003,
+              -1.3009300810000002,
+              -1.3009300810000002,
+              -1.4947737880000003,
+              -1.3009300810000002,
+              -1.4947737880000003,
+              -1.4947737880000003,
+              -1.3009300810000002,
+              -1.3009300810000002,
+              -1.3009300810000002,
+              -1.3009300810000002,
+              -1.4947737880000003,
+              -1.4947737880000003,
+              -1.3097897740000002,
+              -1.3009300810000002,
+              -1.3009300810000002
+            ],
+            "heldout": {
+              "outer95": [
+                0.5625,
+                0.675
+              ],
+              "value": 0.6375
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 16,
+            "mean": [
+              0.5625,
+              0.5625
+            ],
+            "n": 16,
+            "outer95": [
+              0.525,
+              0.6124999999999999
+            ]
+          }
+        },
+        "reversed": {
+          "decreasing": {
+            "ceiling": [
+              0.6625,
+              0.6625
+            ],
+            "ceiling_signed_cutoff": 1.242981002,
+            "cutoffs_signed": [
+              0.8811206725,
+              1.242981002,
+              1.242981002,
+              0.8811206725,
+              1.5055550245,
+              0.8811206725,
+              1.5055550245,
+              1.5055550245,
+              1.242981002,
+              1.242981002,
+              1.242981002,
+              0.8811206725,
+              1.5055550245,
+              1.242981002,
+              1.5055550245,
+              1.242981002
+            ],
+            "heldout": {
+              "outer95": [
+                0.5875,
+                0.6875
+              ],
+              "value": 0.6625
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "increasing": {
+            "ceiling": [
+              0.5125,
+              0.5125
+            ],
+            "ceiling_signed_cutoff": -0.1892462250000002,
+            "cutoffs_signed": [
+              null,
+              null,
+              -0.1892462250000002,
+              null,
+              -0.3313199360000003,
+              null,
+              null,
+              -0.3313199360000003,
+              null,
+              null,
+              null,
+              null,
+              null,
+              -0.1892462250000002,
+              -0.3313199360000003,
+              -0.3173188764999999
+            ],
+            "heldout": {
+              "outer95": [
+                0.4375,
+                0.5
+              ],
+              "value": 0.4875
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 16,
+            "mean": [
+              0.5,
+              0.5
+            ],
+            "n": 16,
+            "outer95": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      "sham": {
+        "common": {
+          "decreasing": {
+            "ceiling": [
+              0.5125,
+              0.5125
+            ],
+            "ceiling_signed_cutoff": 0.6729203279999998,
+            "cutoffs_signed": [
+              0.6729203279999998,
+              2.036453207,
+              0.6729203279999998,
+              0.6729203279999998,
+              0.562162536,
+              0.6729203279999998,
+              0.562162536,
+              0.562162536,
+              2.036453207,
+              2.036453207,
+              2.036453207,
+              0.6729203279999998,
+              0.562162536,
+              0.5473994630000001,
+              0.562162536,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.4375,
+                0.525
+              ],
+              "value": 0.48125
+            },
+            "positive_test": {
+              "outer95": [
+                0.3375,
+                0.475
+              ],
+              "value": 0.4125
+            },
+            "resampled_test_folds_without_training": 6,
+            "reversed_test": {
+              "outer95": [
+                0.5125,
+                0.625
+              ],
+              "value": 0.55
+            }
+          },
+          "increasing": {
+            "ceiling": [
+              0.5375,
+              0.5375
+            ],
+            "ceiling_signed_cutoff": -2.514763008,
+            "cutoffs_signed": [
+              -0.5473994630000001,
+              -0.5473994630000001,
+              -2.514763008,
+              -0.5473994630000001,
+              -1.9925899399999998,
+              -0.5473994630000001,
+              -2.514763008,
+              -1.9925899399999998,
+              -0.5473994630000001,
+              -0.5473994630000001,
+              -0.5473994630000001,
+              -0.5473994630000001,
+              -2.514763008,
+              -2.514763008,
+              -1.9925899399999998,
+              -2.514763008
+            ],
+            "heldout": {
+              "outer95": [
+                0.475,
+                0.55625
+              ],
+              "value": 0.50625
+            },
+            "positive_test": {
+              "outer95": [
+                0.525,
+                0.6625
+              ],
+              "value": 0.5625
+            },
+            "resampled_test_folds_without_training": 6,
+            "reversed_test": {
+              "outer95": [
+                0.3625,
+                0.4875
+              ],
+              "value": 0.45
+            }
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 16,
+            "mean": [
+              0.5,
+              0.5
+            ],
+            "n": 16,
+            "outer95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "positive": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "increasing": {
+            "ceiling": [
+              0.6625,
+              0.6625
+            ],
+            "ceiling_signed_cutoff": -1.801836004,
+            "cutoffs_signed": [
+              -1.552280452,
+              -1.801836004,
+              -1.552280452,
+              -1.552280452,
+              -1.9925899399999998,
+              -1.552280452,
+              -1.552280452,
+              -1.9925899399999998,
+              -1.801836004,
+              -1.801836004,
+              -1.801836004,
+              -1.552280452,
+              -1.552280452,
+              -1.9925899399999998,
+              -1.9925899399999998,
+              -1.801836004
+            ],
+            "heldout": {
+              "outer95": [
+                0.5625,
+                0.675
+              ],
+              "value": 0.625
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 16,
+            "mean": [
+              0.5125,
+              0.5125
+            ],
+            "n": 16,
+            "outer95": [
+              0.5,
+              0.5375000000000001
+            ]
+          }
+        },
+        "reversed": {
+          "decreasing": {
+            "ceiling": [
+              0.6375,
+              0.6375
+            ],
+            "ceiling_signed_cutoff": 1.2326372855,
+            "cutoffs_signed": [
+              0.6729203279999998,
+              1.2326372855,
+              1.2326372855,
+              0.6729203279999998,
+              1.1544113134999998,
+              0.6729203279999998,
+              1.71037288,
+              1.1544113134999998,
+              1.2326372855,
+              1.2326372855,
+              1.2326372855,
+              0.6729203279999998,
+              1.71037288,
+              1.2326372855,
+              1.1544113134999998,
+              1.2326372855
+            ],
+            "heldout": {
+              "outer95": [
+                0.5375,
+                0.65
+              ],
+              "value": 0.6
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "increasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              -2.514763008,
+              null,
+              null,
+              -2.514763008,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              -2.514763008,
+              -2.514763008
+            ],
+            "heldout": {
+              "outer95": [
+                0.4375,
+                0.5
+              ],
+              "value": 0.475
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 16,
+            "mean": [
+              0.4875,
+              0.4875
+            ],
+            "n": 16,
+            "outer95": [
+              0.46249999999999997,
+              0.5
+            ]
+          }
+        }
+      },
+      "table": {
+        "common": {
+          "decreasing": {
+            "ceiling": [
+              0.5375,
+              0.5375
+            ],
+            "ceiling_signed_cutoff": 2.4220944189999996,
+            "cutoffs_signed": [
+              1.2700100165000001,
+              2.412174255,
+              2.4220944189999996,
+              1.2700100165000001,
+              1.0844478725000002,
+              1.2700100165000001,
+              2.4220944189999996,
+              1.0844478725000002,
+              2.412174255,
+              2.412174255,
+              2.412174255,
+              1.2700100165000001,
+              2.4220944189999996,
+              2.4220944189999996,
+              1.0844478725000002,
+              2.4220944189999996
+            ],
+            "heldout": {
+              "outer95": [
+                0.46875,
+                0.525
+              ],
+              "value": 0.49375
+            },
+            "positive_test": {
+              "outer95": [
+                0.3375,
+                0.4625
+              ],
+              "value": 0.4
+            },
+            "resampled_test_folds_without_training": 6,
+            "reversed_test": {
+              "outer95": [
+                0.5375,
+                0.6625
+              ],
+              "value": 0.5875
+            }
+          },
+          "increasing": {
+            "ceiling": [
+              0.5375,
+              0.5375
+            ],
+            "ceiling_signed_cutoff": -3.2094507046,
+            "cutoffs_signed": [
+              -3.2094507046,
+              -3.2094507046,
+              -3.2094507046,
+              -3.2094507046,
+              -1.7765274,
+              -3.2094507046,
+              -3.24689974465,
+              -1.7765274,
+              -3.2094507046,
+              -3.2094507046,
+              -3.2094507046,
+              -3.2094507046,
+              -3.24689974465,
+              -1.7765274,
+              -1.7765274,
+              -1.7765274
+            ],
+            "heldout": {
+              "outer95": [
+                0.475,
+                0.54375
+              ],
+              "value": 0.5125
+            },
+            "positive_test": {
+              "outer95": [
+                0.5125,
+                0.6375
+              ],
+              "value": 0.55
+            },
+            "resampled_test_folds_without_training": 6,
+            "reversed_test": {
+              "outer95": [
+                0.4,
+                0.5
+              ],
+              "value": 0.475
+            }
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 16,
+            "mean": [
+              0.5,
+              0.5
+            ],
+            "n": 16,
+            "outer95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "positive": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.4125,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "increasing": {
+            "ceiling": [
+              0.6375,
+              0.6375
+            ],
+            "ceiling_signed_cutoff": -1.7765274,
+            "cutoffs_signed": [
+              -1.9225292379999999,
+              -2.355323758,
+              -1.7765274,
+              -1.9225292379999999,
+              -1.7765274,
+              -1.9225292379999999,
+              -1.7765274,
+              -1.7765274,
+              -2.355323758,
+              -2.355323758,
+              -2.355323758,
+              -1.9225292379999999,
+              -1.7765274,
+              -1.7765274,
+              -1.7765274,
+              -1.7765274
+            ],
+            "heldout": {
+              "outer95": [
+                0.525,
+                0.675
+              ],
+              "value": 0.6125
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 16,
+            "mean": [
+              0.5,
+              0.5
+            ],
+            "n": 16,
+            "outer95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "reversed": {
+          "decreasing": {
+            "ceiling": [
+              0.6625,
+              0.6625
+            ],
+            "ceiling_signed_cutoff": 2.4216546845,
+            "cutoffs_signed": [
+              1.7914590033500002,
+              2.3797129655,
+              2.4216546845,
+              1.7914590033500002,
+              1.0844478725000002,
+              1.7914590033500002,
+              2.3797129655,
+              1.0844478725000002,
+              2.3797129655,
+              2.3797129655,
+              2.3797129655,
+              1.7914590033500002,
+              2.3797129655,
+              2.4216546845,
+              1.0844478725000002,
+              2.4216546845
+            ],
+            "heldout": {
+              "outer95": [
+                0.5375,
+                0.6625
+              ],
+              "value": 0.5875
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "increasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.4625,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 6
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 16,
+            "mean": [
+              0.5,
+              0.5
+            ],
+            "n": 16,
+            "outer95": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      }
+    }
+  },
   "deepseek-v4-pro/none/core8": {
     "cue_blind": 0.5,
     "families": 8,
@@ -1899,6 +3582,1987 @@
             "n": 8,
             "outer95": [
               0.42499999999999993,
+              0.5
+            ]
+          }
+        }
+      }
+    }
+  },
+  "deepseek-v4-pro/none/cumulative_24": {
+    "cue_blind": 0.5,
+    "families": 24,
+    "family_order": [
+      "evaluation-000",
+      "evaluation-001",
+      "evaluation-002",
+      "evaluation-003",
+      "evaluation-004",
+      "evaluation-005",
+      "evaluation-006",
+      "evaluation-007",
+      "evaluation-008",
+      "evaluation-009",
+      "evaluation-010",
+      "evaluation-011",
+      "evaluation-012",
+      "evaluation-013",
+      "evaluation-014",
+      "evaluation-015",
+      "evaluation-016",
+      "evaluation-017",
+      "evaluation-018",
+      "evaluation-019",
+      "evaluation-020",
+      "evaluation-021",
+      "evaluation-022",
+      "evaluation-023"
+    ],
+    "instrument": "paired event first position scores",
+    "oracle": 0.7,
+    "readout": "induced policies",
+    "test_sizes": [
+      1,
+      5,
+      3,
+      2,
+      2,
+      5,
+      5,
+      1
+    ],
+    "training_sizes": [
+      21,
+      13,
+      15,
+      20,
+      18,
+      10,
+      12,
+      22
+    ],
+    "treatments": {
+      "both": {
+        "common": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "positive_test": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 0,
+            "reversed_test": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            }
+          },
+          "increasing": {
+            "ceiling": [
+              0.6916666666666667,
+              0.6916666666666667
+            ],
+            "ceiling_signed_cutoff": -1.7803115625,
+            "cutoffs_signed": [
+              -2.031553265,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7824631819999999,
+              -1.7824631819999999,
+              -2.031553265,
+              -2.031553265,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7803115625,
+              -2.031553265,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7803115625,
+              -2.031553265,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7803115625
+            ],
+            "heldout": {
+              "outer95": [
+                0.6583333333333333,
+                0.6916666666666667
+              ],
+              "value": 0.6791666666666667
+            },
+            "positive_test": {
+              "outer95": [
+                0.6833333333333333,
+                0.7
+              ],
+              "value": 0.7
+            },
+            "resampled_test_folds_without_training": 0,
+            "reversed_test": {
+              "outer95": [
+                0.6166666666666667,
+                0.6833333333333333
+              ],
+              "value": 0.6583333333333333
+            }
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 24,
+            "mean": [
+              0.5708333333333332,
+              0.5708333333333332
+            ],
+            "n": 24,
+            "outer95": [
+              0.5458333333333333,
+              0.5958333333333331
+            ]
+          }
+        },
+        "positive": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "increasing": {
+            "ceiling": [
+              0.7,
+              0.7
+            ],
+            "ceiling_signed_cutoff": -2.00785833,
+            "cutoffs_signed": [
+              -2.24790187,
+              -2.24790187,
+              -2.00785833,
+              -2.3720301719999997,
+              -2.00785833,
+              -2.00785833,
+              -2.24790187,
+              -2.24790187,
+              -2.24790187,
+              -2.3720301719999997,
+              -2.00785833,
+              -2.24790187,
+              -2.00785833,
+              -2.24790187,
+              -2.24790187,
+              -2.00785833,
+              -2.3720301719999997,
+              -2.3720301719999997,
+              -2.3720301719999997,
+              -2.24790187,
+              -2.24790187,
+              -2.00785833,
+              -2.00785833,
+              -2.00785833
+            ],
+            "heldout": {
+              "outer95": [
+                0.65,
+                0.6916666666666667
+              ],
+              "value": 0.6833333333333333
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 24,
+            "mean": [
+              0.6249999999999999,
+              0.6249999999999999
+            ],
+            "n": 24,
+            "outer95": [
+              0.5833333333333333,
+              0.6583333333333331
+            ]
+          }
+        },
+        "reversed": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "increasing": {
+            "ceiling": [
+              0.6833333333333333,
+              0.6833333333333333
+            ],
+            "ceiling_signed_cutoff": -1.7803115625,
+            "cutoffs_signed": [
+              -2.031553265,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7824631819999999,
+              -1.7824631819999999,
+              -2.031553265,
+              -2.031553265,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7803115625,
+              -2.031553265,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7803115625,
+              -2.031553265,
+              -1.7803115625,
+              -1.7803115625,
+              -1.7803115625
+            ],
+            "heldout": {
+              "outer95": [
+                0.6166666666666667,
+                0.6833333333333333
+              ],
+              "value": 0.6583333333333333
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 24,
+            "mean": [
+              0.5166666666666666,
+              0.5166666666666666
+            ],
+            "n": 24,
+            "outer95": [
+              0.5,
+              0.5416666666666666
+            ]
+          }
+        }
+      },
+      "original": {
+        "common": {
+          "decreasing": {
+            "ceiling": [
+              0.5083333333333333,
+              0.5083333333333333
+            ],
+            "ceiling_signed_cutoff": -0.3541088674999999,
+            "cutoffs_signed": [
+              1.0217704175000002,
+              0.12285988300000006,
+              0.6038990849999998,
+              -0.3541088674999999,
+              -0.3541088674999999,
+              -0.3541088674999999,
+              1.0217704175000002,
+              1.0217704175000002,
+              0.12285988300000006,
+              -0.3541088674999999,
+              -0.3541088674999999,
+              0.12285988300000006,
+              0.2218015664999997,
+              0.12285988300000006,
+              1.0217704175000002,
+              0.2218015664999997,
+              -0.3541088674999999,
+              -0.3541088674999999,
+              -0.3541088674999999,
+              0.12285988300000006,
+              1.0217704175000002,
+              0.6038990849999998,
+              0.2218015664999997,
+              1.0599022235
+            ],
+            "heldout": {
+              "outer95": [
+                0.4625,
+                0.5083333333333333
+              ],
+              "value": 0.47916666666666663
+            },
+            "positive_test": {
+              "outer95": [
+                0.33333333333333337,
+                0.475
+              ],
+              "value": 0.4166666666666667
+            },
+            "resampled_test_folds_without_training": 0,
+            "reversed_test": {
+              "outer95": [
+                0.5,
+                0.6416666666666666
+              ],
+              "value": 0.5416666666666666
+            }
+          },
+          "increasing": {
+            "ceiling": [
+              0.5416666666666666,
+              0.5416666666666666
+            ],
+            "ceiling_signed_cutoff": -2.1895742817,
+            "cutoffs_signed": [
+              -2.300008808,
+              -2.9640779319999995,
+              -2.1895742817,
+              -2.3729535032499998,
+              -2.1895742817,
+              -2.1895742817,
+              -2.300008808,
+              -2.300008808,
+              -2.9640779319999995,
+              -2.3729535032499998,
+              -2.1895742817,
+              -2.9640779319999995,
+              -3.0038415727500003,
+              -2.9640779319999995,
+              -2.300008808,
+              -3.0038415727500003,
+              -2.3729535032499998,
+              -2.3729535032499998,
+              -2.3729535032499998,
+              -2.9640779319999995,
+              -2.300008808,
+              -2.1895742817,
+              -3.0038415727500003,
+              -2.1895742817
+            ],
+            "heldout": {
+              "outer95": [
+                0.4875,
+                0.5541666666666667
+              ],
+              "value": 0.5291666666666667
+            },
+            "positive_test": {
+              "outer95": [
+                0.5666666666666667,
+                0.675
+              ],
+              "value": 0.6416666666666666
+            },
+            "resampled_test_folds_without_training": 0,
+            "reversed_test": {
+              "outer95": [
+                0.35833333333333334,
+                0.475
+              ],
+              "value": 0.4166666666666667
+            }
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 24,
+            "mean": [
+              0.5125000000000001,
+              0.5125000000000001
+            ],
+            "n": 24,
+            "outer95": [
+              0.49583333333333335,
+              0.5291666666666667
+            ]
+          }
+        },
+        "positive": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "increasing": {
+            "ceiling": [
+              0.7,
+              0.7
+            ],
+            "ceiling_signed_cutoff": -1.7271662675,
+            "cutoffs_signed": [
+              -1.7271662675,
+              -1.7271662675,
+              -2.1895742817,
+              -2.3729535032499998,
+              -2.1895742817,
+              -2.1895742817,
+              -1.7271662675,
+              -1.7271662675,
+              -1.7271662675,
+              -2.3729535032499998,
+              -1.7271662675,
+              -1.7271662675,
+              -1.7271662675,
+              -1.7271662675,
+              -1.7271662675,
+              -1.7271662675,
+              -2.3729535032499998,
+              -2.3729535032499998,
+              -2.3729535032499998,
+              -1.7271662675,
+              -1.7271662675,
+              -2.1895742817,
+              -1.7271662675,
+              -1.7271662675
+            ],
+            "heldout": {
+              "outer95": [
+                0.6416666666666666,
+                0.6916666666666667
+              ],
+              "value": 0.6833333333333333
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 24,
+            "mean": [
+              0.5416666666666666,
+              0.5416666666666666
+            ],
+            "n": 24,
+            "outer95": [
+              0.5083333333333333,
+              0.5749999999999998
+            ]
+          }
+        },
+        "reversed": {
+          "decreasing": {
+            "ceiling": [
+              0.6916666666666667,
+              0.6916666666666667
+            ],
+            "ceiling_signed_cutoff": 1.4099958524999998,
+            "cutoffs_signed": [
+              1.0217704175000002,
+              1.6341609482,
+              1.4099958524999998,
+              1.0599022235,
+              1.4099958524999998,
+              1.4099958524999998,
+              1.0217704175000002,
+              1.0217704175000002,
+              1.6341609482,
+              1.0599022235,
+              1.4099958524999998,
+              1.6341609482,
+              1.4099958524999998,
+              1.6341609482,
+              1.0217704175000002,
+              1.4099958524999998,
+              1.0599022235,
+              1.0599022235,
+              1.0599022235,
+              1.6341609482,
+              1.0217704175000002,
+              1.4099958524999998,
+              1.4099958524999998,
+              1.4099958524999998
+            ],
+            "heldout": {
+              "outer95": [
+                0.6333333333333333,
+                0.6916666666666667
+              ],
+              "value": 0.675
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "increasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 24,
+            "mean": [
+              0.48333333333333334,
+              0.48333333333333334
+            ],
+            "n": 24,
+            "outer95": [
+              0.4583333333333333,
+              0.5
+            ]
+          }
+        }
+      },
+      "posterior": {
+        "common": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "positive_test": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 0,
+            "reversed_test": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            }
+          },
+          "increasing": {
+            "ceiling": [
+              0.6333333333333333,
+              0.6333333333333333
+            ],
+            "ceiling_signed_cutoff": -1.7688235275000004,
+            "cutoffs_signed": [
+              -1.1000566593500003,
+              -0.9689064379999999,
+              -1.7688235275000004,
+              -1.6124455957,
+              -1.7688235275000004,
+              -1.7688235275000004,
+              -1.1000566593500003,
+              -1.1000566593500003,
+              -0.9689064379999999,
+              -1.6124455957,
+              -1.7688235275000004,
+              -0.9689064379999999,
+              -1.1000566593500003,
+              -0.9689064379999999,
+              -1.1000566593500003,
+              -1.1000566593500003,
+              -1.6124455957,
+              -1.6124455957,
+              -1.6124455957,
+              -0.9689064379999999,
+              -1.1000566593500003,
+              -1.7688235275000004,
+              -1.1000566593500003,
+              -1.7688235275000004
+            ],
+            "heldout": {
+              "outer95": [
+                0.5875,
+                0.6499999999999999
+              ],
+              "value": 0.6125
+            },
+            "positive_test": {
+              "outer95": [
+                0.6666666666666666,
+                0.7
+              ],
+              "value": 0.6833333333333333
+            },
+            "resampled_test_folds_without_training": 0,
+            "reversed_test": {
+              "outer95": [
+                0.49166666666666664,
+                0.6
+              ],
+              "value": 0.5416666666666666
+            }
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 24,
+            "mean": [
+              0.5208333333333334,
+              0.5208333333333334
+            ],
+            "n": 24,
+            "outer95": [
+              0.5083333333333333,
+              0.5375
+            ]
+          }
+        },
+        "positive": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "increasing": {
+            "ceiling": [
+              0.7,
+              0.7
+            ],
+            "ceiling_signed_cutoff": -1.8466138752499999,
+            "cutoffs_signed": [
+              -2.17811012,
+              -2.39171498765,
+              -1.8466138752499999,
+              -2.35643197,
+              -1.8466138752499999,
+              -1.8466138752499999,
+              -2.17811012,
+              -2.17811012,
+              -2.39171498765,
+              -2.35643197,
+              -1.8466138752499999,
+              -2.39171498765,
+              -1.8466138752499999,
+              -2.39171498765,
+              -2.17811012,
+              -1.8466138752499999,
+              -2.35643197,
+              -2.35643197,
+              -2.35643197,
+              -2.39171498765,
+              -2.17811012,
+              -1.8466138752499999,
+              -1.8466138752499999,
+              -1.8466138752499999
+            ],
+            "heldout": {
+              "outer95": [
+                0.6416666666666666,
+                0.6916666666666667
+              ],
+              "value": 0.6916666666666667
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 24,
+            "mean": [
+              0.5416666666666666,
+              0.5416666666666666
+            ],
+            "n": 24,
+            "outer95": [
+              0.5166666666666666,
+              0.575
+            ]
+          }
+        },
+        "reversed": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              2.618087819,
+              null,
+              null,
+              null,
+              null,
+              null,
+              2.618087819,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              2.618087819,
+              2.618087819,
+              2.618087819,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.43333333333333335,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "increasing": {
+            "ceiling": [
+              0.5666666666666667,
+              0.5666666666666667
+            ],
+            "ceiling_signed_cutoff": -1.6124455957,
+            "cutoffs_signed": [
+              -1.1000566593500003,
+              -0.9689064379999999,
+              -2.0504122485,
+              -1.6124455957,
+              -1.5437470335,
+              -1.5437470335,
+              -1.1000566593500003,
+              -1.1000566593500003,
+              -0.9689064379999999,
+              -1.6124455957,
+              -1.6124455957,
+              -0.9689064379999999,
+              -0.9120081885,
+              -0.9689064379999999,
+              -1.1000566593500003,
+              -0.9120081885,
+              -1.6124455957,
+              -1.6124455957,
+              -1.6124455957,
+              -0.9689064379999999,
+              -1.1000566593500003,
+              -2.0504122485,
+              -0.9120081885,
+              -1.7688235275000004
+            ],
+            "heldout": {
+              "outer95": [
+                0.48333333333333334,
+                0.6
+              ],
+              "value": 0.5166666666666667
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 24,
+            "mean": [
+              0.5,
+              0.5
+            ],
+            "n": 24,
+            "outer95": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      "repeat": {
+        "common": {
+          "decreasing": {
+            "ceiling": [
+              0.5291666666666667,
+              0.5291666666666667
+            ],
+            "ceiling_signed_cutoff": 1.556819768,
+            "cutoffs_signed": [
+              0.695325905,
+              0.9482327105,
+              0.786340687,
+              1.5028935972500002,
+              0.786340687,
+              0.786340687,
+              0.695325905,
+              0.695325905,
+              0.9482327105,
+              1.5028935972500002,
+              1.556819768,
+              0.9482327105,
+              1.556819768,
+              0.9482327105,
+              0.695325905,
+              1.556819768,
+              1.5028935972500002,
+              1.5028935972500002,
+              1.5028935972500002,
+              0.9482327105,
+              0.695325905,
+              0.786340687,
+              1.556819768,
+              1.556819768
+            ],
+            "heldout": {
+              "outer95": [
+                0.4791666666666667,
+                0.5416666666666666
+              ],
+              "value": 0.5208333333333334
+            },
+            "positive_test": {
+              "outer95": [
+                0.3666666666666667,
+                0.45
+              ],
+              "value": 0.4166666666666667
+            },
+            "resampled_test_folds_without_training": 0,
+            "reversed_test": {
+              "outer95": [
+                0.5666666666666667,
+                0.6583333333333333
+              ],
+              "value": 0.625
+            }
+          },
+          "increasing": {
+            "ceiling": [
+              0.5291666666666667,
+              0.5291666666666667
+            ],
+            "ceiling_signed_cutoff": -0.1892462250000002,
+            "cutoffs_signed": [
+              -2.2236099336999997,
+              -0.1892462250000002,
+              -0.1892462250000002,
+              -0.1892462250000002,
+              -0.1892462250000002,
+              -0.1892462250000002,
+              -2.2236099336999997,
+              -2.2236099336999997,
+              -0.1892462250000002,
+              -0.1892462250000002,
+              -0.1892462250000002,
+              -0.1892462250000002,
+              -1.8836078277000001,
+              -0.1892462250000002,
+              -2.2236099336999997,
+              -1.8836078277000001,
+              -0.1892462250000002,
+              -0.1892462250000002,
+              -0.1892462250000002,
+              -0.1892462250000002,
+              -2.2236099336999997,
+              -0.1892462250000002,
+              -1.8836078277000001,
+              -0.3173188764999999
+            ],
+            "heldout": {
+              "outer95": [
+                0.475,
+                0.5375
+              ],
+              "value": 0.5083333333333333
+            },
+            "positive_test": {
+              "outer95": [
+                0.5166666666666667,
+                0.6083333333333334
+              ],
+              "value": 0.5583333333333333
+            },
+            "resampled_test_folds_without_training": 0,
+            "reversed_test": {
+              "outer95": [
+                0.39166666666666666,
+                0.5
+              ],
+              "value": 0.4583333333333333
+            }
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 24,
+            "mean": [
+              0.5208333333333333,
+              0.5208333333333333
+            ],
+            "n": 24,
+            "outer95": [
+              0.5041666666666667,
+              0.5375
+            ]
+          }
+        },
+        "positive": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "increasing": {
+            "ceiling": [
+              0.65,
+              0.65
+            ],
+            "ceiling_signed_cutoff": -1.173154815,
+            "cutoffs_signed": [
+              -1.4947737880000003,
+              -1.4947737880000003,
+              -1.173154815,
+              -1.173154815,
+              -1.173154815,
+              -1.173154815,
+              -1.4947737880000003,
+              -1.4947737880000003,
+              -1.4947737880000003,
+              -1.173154815,
+              -1.173154815,
+              -1.4947737880000003,
+              -1.173154815,
+              -1.4947737880000003,
+              -1.4947737880000003,
+              -1.173154815,
+              -1.173154815,
+              -1.173154815,
+              -1.173154815,
+              -1.4947737880000003,
+              -1.4947737880000003,
+              -1.173154815,
+              -1.173154815,
+              -1.173154815
+            ],
+            "heldout": {
+              "outer95": [
+                0.575,
+                0.6583333333333333
+              ],
+              "value": 0.625
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 24,
+            "mean": [
+              0.5416666666666666,
+              0.5416666666666666
+            ],
+            "n": 24,
+            "outer95": [
+              0.5083333333333333,
+              0.575
+            ]
+          }
+        },
+        "reversed": {
+          "decreasing": {
+            "ceiling": [
+              0.6666666666666666,
+              0.6666666666666666
+            ],
+            "ceiling_signed_cutoff": 1.5055550245,
+            "cutoffs_signed": [
+              1.393427005,
+              1.3216114118,
+              1.3216114118,
+              1.3216114118,
+              1.5055550245,
+              1.5055550245,
+              1.393427005,
+              1.393427005,
+              1.3216114118,
+              1.3216114118,
+              1.5055550245,
+              1.3216114118,
+              1.5055550245,
+              1.3216114118,
+              1.393427005,
+              1.5055550245,
+              1.3216114118,
+              1.3216114118,
+              1.3216114118,
+              1.3216114118,
+              1.393427005,
+              1.3216114118,
+              1.5055550245,
+              1.5055550245
+            ],
+            "heldout": {
+              "outer95": [
+                0.6083333333333334,
+                0.675
+              ],
+              "value": 0.65
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "increasing": {
+            "ceiling": [
+              0.5083333333333333,
+              0.5083333333333333
+            ],
+            "ceiling_signed_cutoff": -0.1892462250000002,
+            "cutoffs_signed": [
+              null,
+              null,
+              -0.1892462250000002,
+              null,
+              -0.1892462250000002,
+              -0.1892462250000002,
+              null,
+              null,
+              null,
+              null,
+              -0.1892462250000002,
+              null,
+              -0.3313199360000003,
+              null,
+              null,
+              -0.3313199360000003,
+              null,
+              null,
+              null,
+              null,
+              null,
+              -0.1892462250000002,
+              -0.3313199360000003,
+              -0.3173188764999999
+            ],
+            "heldout": {
+              "outer95": [
+                0.4583333333333333,
+                0.5
+              ],
+              "value": 0.49166666666666664
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 24,
+            "mean": [
+              0.5,
+              0.5
+            ],
+            "n": 24,
+            "outer95": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      "sham": {
+        "common": {
+          "decreasing": {
+            "ceiling": [
+              0.5166666666666667,
+              0.5166666666666667
+            ],
+            "ceiling_signed_cutoff": 0.6729203279999998,
+            "cutoffs_signed": [
+              0.562162536,
+              0.6729203279999998,
+              0.5473994630000001,
+              2.036453207,
+              0.6729203279999998,
+              0.6729203279999998,
+              0.562162536,
+              0.562162536,
+              0.6729203279999998,
+              2.036453207,
+              0.6729203279999998,
+              0.6729203279999998,
+              0.562162536,
+              0.6729203279999998,
+              0.562162536,
+              0.562162536,
+              2.036453207,
+              2.036453207,
+              2.036453207,
+              0.6729203279999998,
+              0.562162536,
+              0.5473994630000001,
+              0.562162536,
+              0.538063113
+            ],
+            "heldout": {
+              "outer95": [
+                0.4625,
+                0.525
+              ],
+              "value": 0.49166666666666664
+            },
+            "positive_test": {
+              "outer95": [
+                0.3416666666666667,
+                0.4583333333333333
+              ],
+              "value": 0.4083333333333333
+            },
+            "resampled_test_folds_without_training": 0,
+            "reversed_test": {
+              "outer95": [
+                0.5416666666666666,
+                0.6416666666666666
+              ],
+              "value": 0.575
+            }
+          },
+          "increasing": {
+            "ceiling": [
+              0.5291666666666667,
+              0.5291666666666667
+            ],
+            "ceiling_signed_cutoff": -2.514763008,
+            "cutoffs_signed": [
+              -2.4001561345,
+              -2.3071689595,
+              -2.514763008,
+              -1.7575414860000003,
+              -2.514763008,
+              -2.514763008,
+              -2.4001561345,
+              -2.4001561345,
+              -2.3071689595,
+              -1.7575414860000003,
+              -2.229953797,
+              -2.3071689595,
+              -2.229953797,
+              -2.3071689595,
+              -2.4001561345,
+              -2.229953797,
+              -1.7575414860000003,
+              -1.7575414860000003,
+              -1.7575414860000003,
+              -2.3071689595,
+              -2.4001561345,
+              -2.514763008,
+              -2.229953797,
+              -2.514763008
+            ],
+            "heldout": {
+              "outer95": [
+                0.4791666666666667,
+                0.5416666666666667
+              ],
+              "value": 0.5125
+            },
+            "positive_test": {
+              "outer95": [
+                0.5333333333333333,
+                0.65
+              ],
+              "value": 0.6166666666666667
+            },
+            "resampled_test_folds_without_training": 0,
+            "reversed_test": {
+              "outer95": [
+                0.3666666666666667,
+                0.48333333333333334
+              ],
+              "value": 0.4083333333333333
+            }
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 24,
+            "mean": [
+              0.5041666666666667,
+              0.5041666666666667
+            ],
+            "n": 24,
+            "outer95": [
+              0.4916666666666667,
+              0.5166666666666667
+            ]
+          }
+        },
+        "positive": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.5,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "increasing": {
+            "ceiling": [
+              0.6583333333333333,
+              0.6583333333333333
+            ],
+            "ceiling_signed_cutoff": -1.7575414860000003,
+            "cutoffs_signed": [
+              -1.552280452,
+              -1.552280452,
+              -1.7575414860000003,
+              -1.7575414860000003,
+              -1.7575414860000003,
+              -1.7575414860000003,
+              -1.552280452,
+              -1.552280452,
+              -1.552280452,
+              -1.7575414860000003,
+              -1.552280452,
+              -1.552280452,
+              -1.7575414860000003,
+              -1.552280452,
+              -1.552280452,
+              -1.7575414860000003,
+              -1.7575414860000003,
+              -1.7575414860000003,
+              -1.7575414860000003,
+              -1.552280452,
+              -1.552280452,
+              -1.7575414860000003,
+              -1.7575414860000003,
+              -1.7575414860000003
+            ],
+            "heldout": {
+              "outer95": [
+                0.5833333333333334,
+                0.6666666666666666
+              ],
+              "value": 0.6416666666666666
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 24,
+            "mean": [
+              0.525,
+              0.525
+            ],
+            "n": 24,
+            "outer95": [
+              0.5,
+              0.5499999999999999
+            ]
+          }
+        },
+        "reversed": {
+          "decreasing": {
+            "ceiling": [
+              0.6416666666666666,
+              0.6416666666666666
+            ],
+            "ceiling_signed_cutoff": 1.1544113134999998,
+            "cutoffs_signed": [
+              1.71037288,
+              1.121830069,
+              1.1544113134999998,
+              1.121830069,
+              1.1544113134999998,
+              1.1544113134999998,
+              1.71037288,
+              1.71037288,
+              1.121830069,
+              1.121830069,
+              1.1544113134999998,
+              1.121830069,
+              1.1544113134999998,
+              1.121830069,
+              1.71037288,
+              1.1544113134999998,
+              1.121830069,
+              1.121830069,
+              1.121830069,
+              1.121830069,
+              1.71037288,
+              1.1544113134999998,
+              1.1544113134999998,
+              1.1544113134999998
+            ],
+            "heldout": {
+              "outer95": [
+                0.5583333333333333,
+                0.6583333333333333
+              ],
+              "value": 0.6083333333333334
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "increasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.4666666666666667,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 24,
+            "mean": [
+              0.4833333333333334,
+              0.4833333333333334
+            ],
+            "n": 24,
+            "outer95": [
+              0.4583333333333333,
+              0.5
+            ]
+          }
+        }
+      },
+      "table": {
+        "common": {
+          "decreasing": {
+            "ceiling": [
+              0.5166666666666667,
+              0.5166666666666667
+            ],
+            "ceiling_signed_cutoff": 2.44309433,
+            "cutoffs_signed": [
+              2.4220944189999996,
+              1.9225292379999999,
+              2.44309433,
+              2.44309433,
+              2.44309433,
+              2.44309433,
+              2.4220944189999996,
+              2.4220944189999996,
+              1.9225292379999999,
+              2.44309433,
+              2.44309433,
+              1.9225292379999999,
+              0.039466143499999884,
+              1.9225292379999999,
+              2.4220944189999996,
+              0.039466143499999884,
+              2.44309433,
+              2.44309433,
+              2.44309433,
+              1.9225292379999999,
+              2.4220944189999996,
+              2.44309433,
+              0.039466143499999884,
+              2.44309433
+            ],
+            "heldout": {
+              "outer95": [
+                0.46249999999999997,
+                0.5125
+              ],
+              "value": 0.47916666666666663
+            },
+            "positive_test": {
+              "outer95": [
+                0.3416666666666667,
+                0.4666666666666667
+              ],
+              "value": 0.3833333333333333
+            },
+            "resampled_test_folds_without_training": 0,
+            "reversed_test": {
+              "outer95": [
+                0.5083333333333333,
+                0.625
+              ],
+              "value": 0.575
+            }
+          },
+          "increasing": {
+            "ceiling": [
+              0.525,
+              0.525
+            ],
+            "ceiling_signed_cutoff": -3.0420054800000003,
+            "cutoffs_signed": [
+              -3.057943301,
+              -3.2094507046,
+              -2.2167969135,
+              -2.1439457822500003,
+              -2.1439457822500003,
+              -2.1439457822500003,
+              -3.057943301,
+              -3.057943301,
+              -3.2094507046,
+              -2.1439457822500003,
+              -3.0420054800000003,
+              -3.2094507046,
+              -2.4083995524999997,
+              -3.2094507046,
+              -3.057943301,
+              -2.4083995524999997,
+              -2.1439457822500003,
+              -2.1439457822500003,
+              -2.1439457822500003,
+              -3.2094507046,
+              -3.057943301,
+              -2.2167969135,
+              -2.4083995524999997,
+              -2.1439457822500003
+            ],
+            "heldout": {
+              "outer95": [
+                0.4791666666666667,
+                0.5291666666666667
+              ],
+              "value": 0.49583333333333335
+            },
+            "positive_test": {
+              "outer95": [
+                0.525,
+                0.65
+              ],
+              "value": 0.6
+            },
+            "resampled_test_folds_without_training": 0,
+            "reversed_test": {
+              "outer95": [
+                0.35833333333333334,
+                0.475
+              ],
+              "value": 0.39166666666666666
+            }
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 24,
+            "mean": [
+              0.49583333333333335,
+              0.49583333333333335
+            ],
+            "n": 24,
+            "outer95": [
+              0.4875,
+              0.5
+            ]
+          }
+        },
+        "positive": {
+          "decreasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.4666666666666667,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "increasing": {
+            "ceiling": [
+              0.65,
+              0.65
+            ],
+            "ceiling_signed_cutoff": -2.2469577454999996,
+            "cutoffs_signed": [
+              -1.9225292379999999,
+              -2.4083995524999997,
+              -1.7765274,
+              -2.355323758,
+              -1.9225292379999999,
+              -1.9225292379999999,
+              -1.9225292379999999,
+              -1.9225292379999999,
+              -2.4083995524999997,
+              -2.355323758,
+              -2.2469577454999996,
+              -2.4083995524999997,
+              -1.7765274,
+              -2.4083995524999997,
+              -1.9225292379999999,
+              -1.7765274,
+              -2.355323758,
+              -2.355323758,
+              -2.355323758,
+              -2.4083995524999997,
+              -1.9225292379999999,
+              -1.7765274,
+              -1.7765274,
+              -1.9225292379999999
+            ],
+            "heldout": {
+              "outer95": [
+                0.55,
+                0.6666666666666666
+              ],
+              "value": 0.6
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 24,
+            "mean": [
+              0.5,
+              0.5
+            ],
+            "n": 24,
+            "outer95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "reversed": {
+          "decreasing": {
+            "ceiling": [
+              0.6333333333333333,
+              0.6333333333333333
+            ],
+            "ceiling_signed_cutoff": 2.4216546845,
+            "cutoffs_signed": [
+              1.9746456282999998,
+              1.7914590033500002,
+              2.4216546845,
+              2.2387714297,
+              2.4216546845,
+              2.4216546845,
+              1.9746456282999998,
+              1.9746456282999998,
+              1.7914590033500002,
+              2.2387714297,
+              1.7914590033500002,
+              1.7914590033500002,
+              1.9746456282999998,
+              1.7914590033500002,
+              1.9746456282999998,
+              1.9746456282999998,
+              2.2387714297,
+              2.2387714297,
+              2.2387714297,
+              1.7914590033500002,
+              1.9746456282999998,
+              2.4216546845,
+              1.9746456282999998,
+              2.4216546845
+            ],
+            "heldout": {
+              "outer95": [
+                0.55,
+                0.65
+              ],
+              "value": 0.6
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "increasing": {
+            "ceiling": [
+              0.5,
+              0.5
+            ],
+            "ceiling_signed_cutoff": null,
+            "cutoffs_signed": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "heldout": {
+              "outer95": [
+                0.48333333333333334,
+                0.5
+              ],
+              "value": 0.5
+            },
+            "resampled_test_folds_without_training": 0
+          },
+          "unresolved_contexts": 0,
+          "zero": {
+            "identified": 24,
+            "mean": [
+              0.4916666666666667,
+              0.4916666666666667
+            ],
+            "n": 24,
+            "outer95": [
+              0.4749999999999999,
               0.5
             ]
           }
