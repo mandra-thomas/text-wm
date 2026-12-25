@@ -38,3 +38,5 @@ The advertised served versions have separately released weights. The public Flas
 For the measurement behind this design, see the [seven-checkpoint masking experiment](../frontier_measurement_results_2026-12-25.md) and [full-information house analysis](../linguistic_presentation_results_2026-12-25.md).
 
 The separate [public DeepSeek tokenizer experiment](tokenizer/README.md) measured all 11,658 distinct prompt lists at both pinned releases. For each checkpoint the exact Yes and No spellings are single tokens. A leading newline changes the first token to the same newline token for both answers. All 84 model-by-panel direct token totals passed an independent reconstruction.
+
+[First live OpenAI measurement and accounting checks](LIVE_PREFLIGHT.md)
