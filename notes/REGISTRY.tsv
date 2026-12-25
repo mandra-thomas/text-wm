@@ -1,4 +1,5 @@
 study	last_change	branch	note	reviews	title
+decision_verification	2026-12-25	research/decision-verification-2026-12-25	notes/research/decision_verification_results_2026-12-25.md	0	Independent checks of decision limits and crafting costs
 predictive_downstream	2026-12-25	research/predictive-downstream-2026-12-25	notes/research/predictive_downstream_results_2026-12-25.md	0	Predicting when verifier distortions affect planning
 calibration_decisions	2026-12-25	research/calibration-decisions-2026-12-25	notes/research/calibration_decisions_results_2026-12-25.md	0	How calibration, fallback and proposal order affect decisions in text world models
 conditional_execution	2026-12-24	research/conditional-execution-2026-12-24	notes/research/conditional_execution_results_2026-12-24.md	0	Conditional-evidence campaign: archival correction results and native qualification launches
