@@ -1,0 +1,13 @@
+{
+ "bootstrap_index_sha256": "71037378f124a6898cebf4f14e4c26edf9514c9d65b99d6be04140c00422e862",
+ "cell_count": 504,
+ "draws": 10000,
+ "families": 96,
+ "n_complete_template_folds": 8,
+ "n_score_float_changes": 28,
+ "numpy": "2.4.6",
+ "scipy": "1.18.1",
+ "seed": 20261225,
+ "source": "inputs.json.gz",
+ "unit": "all prompts and conditions within one evaluation family"
+}
