@@ -31727,13 +31727,189 @@
       "units": 4
     },
     "gpt-6.2-sol/low/role_controls": {
-      "analyzed": false,
-      "attempted": 840,
-      "completed": 840,
-      "estimated_usd": 0.56891,
+      "analyzed": true,
+      "attempted": 896,
+      "completed": 896,
+      "estimated_usd": 0.606912,
+      "gate": {
+        "behavior": true,
+        "score": false
+      },
       "includes_scores": false,
-      "liability_usd": 1.34714,
+      "liability_usd": 1.43673,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
+      "metrics": {
+        "controls": {
+          "aligned": 0,
+          "checks": {
+            "behavior": {
+              "deterministic": {
+                "guaranteed_positive": 1.0,
+                "lower95": 1.0,
+                "mean_bounds": [
+                  1.0,
+                  1.0
+                ],
+                "passed": true
+              },
+              "notice_reliability": {
+                "guaranteed_positive": 1.0,
+                "lower95": 0.7586204107636777,
+                "mean_bounds": [
+                  0.875,
+                  0.8828125
+                ],
+                "passed": true
+              },
+              "settled_0": {
+                "guaranteed_positive": 1.0,
+                "lower95": 1.0,
+                "mean_bounds": [
+                  1.0,
+                  1.0
+                ],
+                "passed": true
+              },
+              "settled_1": {
+                "guaranteed_positive": 1.0,
+                "lower95": 1.0,
+                "mean_bounds": [
+                  1.0,
+                  1.0
+                ],
+                "passed": true
+              }
+            },
+            "score": {
+              "deterministic": {
+                "guaranteed_positive": 0.0,
+                "lower95": null,
+                "mean_bounds": [
+                  null,
+                  null
+                ],
+                "passed": false
+              },
+              "notice_reliability": {
+                "guaranteed_positive": 0.0,
+                "lower95": null,
+                "mean_bounds": [
+                  null,
+                  null
+                ],
+                "passed": false
+              },
+              "settled_0": {
+                "guaranteed_positive": 0.0,
+                "lower95": null,
+                "mean_bounds": [
+                  null,
+                  null
+                ],
+                "passed": false
+              },
+              "settled_1": {
+                "guaranteed_positive": 0.0,
+                "lower95": null,
+                "mean_bounds": [
+                  null,
+                  null
+                ],
+                "passed": false
+              }
+            }
+          },
+          "cost_usd": 0.606912,
+          "exact": 0,
+          "families": 32,
+          "gate": {
+            "behavior": true,
+            "score": false
+          },
+          "guard_usd": 1.43673,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 896,
+          "statuses": {
+            "completed": 896
+          },
+          "valid": 895,
+          "valid_controls": 384
+        },
+        "effort": "low",
+        "gate": {
+          "behavior": true,
+          "score": false
+        },
+        "model": "gpt-6.2-sol",
+        "pilot": {
+          "aligned": 0,
+          "correct_settled": {
+            "behavior": [
+              8,
+              8
+            ],
+            "score": [
+              0,
+              0
+            ]
+          },
+          "cost_usd": 0.048546,
+          "exact": 0,
+          "families": 2,
+          "gate": {
+            "behavior": true,
+            "score": false
+          },
+          "guard_usd": 0.11475,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 72,
+          "statuses": {
+            "completed": 72
+          },
+          "valid": 72,
+          "valid_controls": 24
+        },
+        "summary": {
+          "aligned": 0,
+          "cost_usd": 0.655458,
+          "exact": 0,
+          "families": 34,
+          "guard_usd": 1.55148,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 968,
+          "statuses": {
+            "completed": 968
+          },
+          "valid": 967
+        }
+      },
       "scheduled": 896,
       "units": 32
     },
