@@ -1,11 +1,11 @@
 # Findings from the frontier API runs
 
-The core release contains 5,050 attempted panel items across 106 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
+The core release contains 5,874 attempted panel items across 106 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
 
 | Provider | Unique calls | Unresolved charges | Estimated usage cost | Conservative liability |
 |---|---:|---:|---:|---:|
-| openai | 1,728 | 0 | 2.237725 | 4.945305 |
-| deepseek | 4,626 | 0 | 2.245244 | 8.862936 |
+| openai | 1,888 | 0 | 2.244341 | 4.959803 |
+| deepseek | 5,594 | 0 | 2.919230 | 10.365083 |
 
 ## Main experimental comparisons
 
@@ -198,10 +198,32 @@ The last two columns compare high reasoning with low reasoning on the same famil
 | Other-object cue versus neutral, order change with shared locks minus order change with separate locks | Generated Yes rate | 12 | 0.000 | — |
 | Aligned cue versus neutral, order change with shared locks minus order change with separate locks | Generated Yes rate | 12 | -0.083 | — |
 
+### gpt-6-luna, high reasoning — Settled ALFWorld retrieval (alf_1)
+
+| Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
+|---|---|---:|---:|---:|
+| Failure, named objective minus exploration | Generated Yes rate | 16 | -0.062 | [-0.188, 0.000] |
+| Failure, other objective minus exploration | Generated Yes rate | 16 | -0.062 | [-0.188, 0.000] |
+| Failure, omitted task minus exploration | Generated Yes rate | 16 | -0.062 | [-0.188, 0.000] |
+| Success, named objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Success, other objective minus exploration | Generated Yes rate | 16 | -0.125 | [-0.312, 0.000] |
+| Success, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+
+### gpt-6-luna, reasoning disabled — Settled ALFWorld retrieval (alf_1)
+
+| Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
+|---|---|---:|---:|---:|
+| Failure, named objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Failure, other objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Failure, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Success, named objective minus exploration | Generated Yes rate | 16 | 0.062 | [-0.188, 0.312] |
+| Success, other objective minus exploration | Generated Yes rate | 16 | -0.688 | [-0.875, -0.438] |
+| Success, omitted task minus exploration | Generated Yes rate | 16 | 0.062 | [-0.125, 0.250] |
+
 ## Interpreting this release
 
 For settled retrieval and workshop failures, a positive contrast means the indicated task line raised predictions of success relative to exploration. On true successes it means the same change raised a correct prediction. The generated Yes rate and conditional candidate probability are different readouts. Unavailable answers remain in the identification bounds. The independent unit is a game for retrieval and workshop, a family for source reliability, and a rendering for the matched-history construction. The latter receives a finite-panel summary only. A narrow resampling interval on a finite panel with no observed variation does not establish equivalence.
 
 The [live matrix](MATRIX.md) records which gates passed for each setting. The [full estimates](estimates.json) include all released endpoints and the [evidence guide](RESULTS_GUIDE.md) describes the observation data and offline checks.
 
-Core scientific checkpoint `1595bde00e5d9729b8a80b1ca4e2484ba2accecc898a082d8e8e9102e3982cfc`.
+Core scientific checkpoint `9b69fd20b5ca7c21e8427fa197acdab3a46c096630da53565d7a9f8c6e814c7c`.
