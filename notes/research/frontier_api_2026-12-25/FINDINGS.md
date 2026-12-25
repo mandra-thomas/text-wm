@@ -1,11 +1,11 @@
 # Findings from the frontier API runs
 
-The core release contains 14,650 attempted panel items across 118 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
+The core release contains 14,666 attempted panel items across 118 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
 
 | Provider | Unique calls | Unresolved charges | Estimated usage cost | Conservative liability |
 |---|---:|---:|---:|---:|
-| openai | 10,682 | 1 | 19.737207 | 46.557815 |
-| deepseek | 18,045 | 1 | 8.427211 | 20.713246 |
+| openai | 10,896 | 1 | 20.354621 | 48.057235 |
+| deepseek | 18,133 | 1 | 8.441498 | 20.747701 |
 
 ## Main experimental comparisons
 
@@ -322,6 +322,10 @@ The complete estimates for this panel appear under the model, effort and panel i
 
 The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
 
+### gpt-6.2-sol, low reasoning — decision graded (decision_graded)
+
+The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
+
 ### gpt-6.3-astra, high reasoning — prediction controls (prediction_controls)
 
 The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
@@ -336,4 +340,4 @@ For settled retrieval and workshop failures, a positive contrast means the indic
 
 The [live matrix](MATRIX.md) records which gates passed for each setting. The [full estimates](estimates.json) include all released endpoints and the [evidence guide](RESULTS_GUIDE.md) describes the observation data and offline checks.
 
-Core scientific checkpoint `64745ce7ae3f3bda70bc6a8e54ec1b2a6f56c585306536e1f6ba1d96b6d11da3`.
+Core scientific checkpoint `8e31ef593de9999be8cfe1a5b366cec8c3a32acf58c88b17eef426309b650e04`.

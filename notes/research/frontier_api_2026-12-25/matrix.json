@@ -1,9 +1,9 @@
 {
   "deepseek": {
-    "attempts": 18045,
+    "attempts": 18133,
     "authorization_usd": 60,
-    "charges_usd": 8.427211036,
-    "liability_usd": 20.71324614,
+    "charges_usd": 8.441498452,
+    "liability_usd": 20.74770078,
     "main_admission": {
       "evidence_sha256": "79ce64bcf8d7c08d7e80bf071f61c3a8a80ca1a09e5fe69db4f2e3d8d072b730",
       "forecast_usd": 27.70409649,
@@ -1249,19 +1249,19 @@
           }
         },
         "returned_model": "deepseek-v4-pro",
-        "unique_requests": 10860
+        "unique_requests": 10948
       }
     },
-    "remaining_usd": 39.28675386,
+    "remaining_usd": 39.25229922,
     "rollout_hold_usd": 0.7501026,
     "state": "review",
     "unknown": 1
   },
   "openai": {
-    "attempts": 10682,
+    "attempts": 10896,
     "authorization_usd": 195,
-    "charges_usd": 19.7372067,
-    "liability_usd": 46.55781475,
+    "charges_usd": 20.3546207,
+    "liability_usd": 48.05723475,
     "main_admission": {
       "evidence_sha256": "da2a0a272cdfb0371a4ff750491591d8ed4099a3e6dca870cab5c1b50393aa2e",
       "forecast_usd": 3.6996843,
@@ -2691,10 +2691,10 @@
               },
               "decision_graded": {
                 "answer_tokens_observed": 0,
-                "attempted": 288,
-                "completed": 288,
+                "attempted": 304,
+                "completed": 304,
                 "exact_answer_scores": 0,
-                "finalized": false,
+                "finalized": true,
                 "manifest_sha256": "7d160eb8416165d1e8f3696e4409356f635899736a8fc4fd0407d0d8bafea5ce",
                 "scheduled": 304,
                 "stage": "main",
@@ -2845,7 +2845,7 @@
           }
         },
         "returned_model": "gpt-6.2-sol",
-        "unique_requests": 3012
+        "unique_requests": 3104
       },
       "gpt-6.3-astra": {
         "catalog_created": 1796595975,
@@ -3325,10 +3325,10 @@
           }
         },
         "returned_model": "gpt-6.3-astra",
-        "unique_requests": 3841
+        "unique_requests": 3963
       }
     },
-    "remaining_usd": 148.44218525,
+    "remaining_usd": 146.94276525,
     "rollout_hold_usd": 0.0,
     "state": "waiting",
     "unknown": 1
