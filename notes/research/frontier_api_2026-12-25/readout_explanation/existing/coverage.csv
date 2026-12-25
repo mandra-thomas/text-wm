@@ -21,7 +21,7 @@ gpt-6.1-terra,none,hetero_decision_core8,decision,core8,True,192,complete
 gpt-6.3-astra,low,hetero_decision_core8,decision,core8,True,192,complete
 gpt-6.2-sol,low,hetero_decision_core8,decision,core8,True,192,complete
 gpt-6.3-astra,low,hetero_prediction_fixed8,prediction,fixed8,True,528,complete
-gpt-6.1-terra,none,hetero_decision_fixed8,decision,fixed8,True,528,pending
+gpt-6.1-terra,none,hetero_decision_fixed8,decision,fixed8,True,528,complete
 gpt-6.3-astra,low,hetero_decision_fixed8,decision,fixed8,True,528,pending
 gpt-6.2-sol,low,hetero_decision_fixed8,decision,fixed8,True,528,pending
 gpt-6.3-astra,low,hetero_prediction_to24,prediction,to24,True,384,pending

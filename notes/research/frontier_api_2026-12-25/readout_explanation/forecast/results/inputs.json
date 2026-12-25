@@ -20,7 +20,11 @@
       "0": 98,
       "1": 94
     },
-    "gpt-6.1-terra/none/decision/fixed8": "no complete released pair",
+    "gpt-6.1-terra/none/decision/fixed8": {
+      "-1": 9,
+      "0": 305,
+      "1": 214
+    },
     "gpt-6.1-terra/none/decision/to24": "no complete released pair",
     "gpt-6.2-sol/low/decision/core8": {
       "0": 96,
@@ -62,6 +66,8 @@
     "reliability_interventions/live/deepseek-v4-pro/none/hetero_score_pilot.summary.json": "f04724712280e54ec564c4aea2b689620982ac5b0a67e1f4cf04283f768cf0d7",
     "reliability_interventions/live/gpt-6.1-terra/none/hetero_decision_core8.observations.json": "086603fc31137b494ef73cdc09317003f4c827fdd8ed7bf57165d39c4511676b",
     "reliability_interventions/live/gpt-6.1-terra/none/hetero_decision_core8.summary.json": "6a17375eb0691ae1d765763fc93f671e8abc7eb177b4d2cbe93a9059632b793a",
+    "reliability_interventions/live/gpt-6.1-terra/none/hetero_decision_fixed8.observations.json": "d2de9028fd5392543043a1858b32011159647b66d8fed6f4ac733fdf376705db",
+    "reliability_interventions/live/gpt-6.1-terra/none/hetero_decision_fixed8.summary.json": "9f2142270acd49e000a9c9e606f61aa844263bb7b2638b4277fd4fcd92ad0072",
     "reliability_interventions/live/gpt-6.2-sol/low/hetero_decision_core8.observations.json": "80485de097c528fd67fc828ec93dc9499a58e42a9e3d26816e2a7062a2f016a1",
     "reliability_interventions/live/gpt-6.2-sol/low/hetero_decision_core8.summary.json": "c7a153eacaef0283833e0b4e7b6003379fb7c5296c0b9dfe45bd43f7b5b6ca72",
     "reliability_interventions/live/gpt-6.3-astra/low/hetero_decision_core8.observations.json": "e7d8fee104f0c989bf1a9ab35e0b448243c32e8a7ebc813675ed9fcd1a522d4e",
