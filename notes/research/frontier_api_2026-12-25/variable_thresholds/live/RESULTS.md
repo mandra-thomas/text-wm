@@ -6,6 +6,18 @@ This four-family pilot is descriptive. Each low-effort model must pass its own p
 
 Passed with 16 of 16 explicit payoff decisions correct. [Coded responses](gpt-6.3-astra.observations.json) and [replayed metrics](gpt-6.3-astra.summary.json).
 
+The grid contains 88 decisions away from the middle payoff. The receipt join covers 28 of 28 middle-payoff decisions. The controls include random assignment and both settled states.
+
+| Condition | Mean grid regret | Fraction of curves with an increase in attempts as the sure payoff rises | Fraction disagreeing across routes |
+|---|---:|---:|---:|
+| Original law with format control | 0.0000 | 0.0000 | 0.0000 |
+| Supplied posterior | 0.0000 | 0.0000 | 0.0000 |
+| Random assignment | 0.0000 | 0.0000 | No paired route |
+| Settled success | 0.0000 | 0.0000 | No paired route |
+| Settled failure | 0.0000 | 0.0000 | No paired route |
+
+Supplying the posterior changed mean regret by 0.0000 and observed disagreement by 0.0000. Away from the middle payoff, disagreement changed by 0.0000.
+
 ## gpt-6.2-sol at low effort
 
 Passed with 16 of 16 explicit payoff decisions correct. [Coded responses](gpt-6.2-sol.observations.json) and [replayed metrics](gpt-6.2-sol.summary.json).
