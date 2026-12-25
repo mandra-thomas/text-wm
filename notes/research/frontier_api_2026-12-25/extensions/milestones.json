@@ -31058,11 +31058,11 @@
     },
     "gpt-6-luna/none/role_controls": {
       "analyzed": false,
-      "attempted": 776,
-      "completed": 776,
-      "estimated_usd": 0.0259156,
+      "attempted": 840,
+      "completed": 840,
+      "estimated_usd": 0.02805,
       "includes_scores": true,
-      "liability_usd": 0.0618655,
+      "liability_usd": 0.0669615,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32

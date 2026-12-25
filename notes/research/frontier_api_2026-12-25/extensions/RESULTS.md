@@ -59,7 +59,7 @@ The [six-policy study](../rollout_extension/PROTOCOL.md) uses generated feasibil
 | deepseek-v4-pro, none | role controls | 838 | 840 | 896 | pending | pending | 0.121045 |
 | deepseek-v4-pro, none | role pilot | 72 | 72 | 72 | ineligible | pass | 0.012003 |
 | gpt-6-luna, high | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.001886 |
-| gpt-6-luna, none | role controls | 776 | 776 | 896 | pending | pending | 0.025916 |
+| gpt-6-luna, none | role controls | 840 | 840 | 896 | pending | pending | 0.028050 |
 | gpt-6-luna, none | role pilot | 72 | 72 | 72 | ineligible | pass | 0.002390 |
 | gpt-6-luna, none | sgu pilot | 31 | 32 | 32 | ineligible | ineligible | 0.001280 |
 | gpt-6.1-terra, high | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.012708 |
