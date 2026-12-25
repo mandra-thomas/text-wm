@@ -1,0 +1,243 @@
+{
+  "behavior_controls": {
+    "count": 896,
+    "families": 8,
+    "max_bytes": 1834,
+    "mean_bytes": 1641.1205357142858,
+    "sha256": "be57c8095582fa130659c105c9f7821777f5494dffb6b517ce0ce5566b993dba"
+  },
+  "behavior_core8": {
+    "count": 192,
+    "families": 8,
+    "max_bytes": 1819,
+    "mean_bytes": 1669.8333333333333,
+    "sha256": "80c299f51a71b0329e0a9df8e59c73fc2fa773e391885150657424a2a4483cf3"
+  },
+  "behavior_graded": {
+    "count": 608,
+    "families": 8,
+    "max_bytes": 1879,
+    "mean_bytes": 1693.5394736842106,
+    "sha256": "82428dde67f8ecc03d89ee72293ed186214168749a895dd951c5f6ead26f11e1"
+  },
+  "behavior_mitigation": {
+    "count": 576,
+    "families": 8,
+    "max_bytes": 1906,
+    "mean_bytes": 1806,
+    "sha256": "f7cf549424cc9113bfee11bd6917880c4d285be69010c8573538ed9c0b59e345"
+  },
+  "behavior_sealed": {
+    "count": 384,
+    "families": 16,
+    "sealed": true,
+    "sha256": "9cf39247e0b960e507b5a2e9e8ce70f4d30366d60789412854c1b304efbad3e4"
+  },
+  "behavior_to24": {
+    "count": 384,
+    "families": 16,
+    "max_bytes": 1814,
+    "mean_bytes": 1670.3333333333333,
+    "sha256": "015cf743b9123f05b0eda1d239f92f9f1a9e441397b25be31a32e85b5e9af8b2"
+  },
+  "behavior_to96": {
+    "count": 1728,
+    "families": 72,
+    "max_bytes": 1827,
+    "mean_bytes": 1669.5046296296296,
+    "sha256": "ae94262815657ded8f0bc2f2d75dd5144a9714b876ce2f1ca2f7551a1ddf617e"
+  },
+  "decision_controls": {
+    "count": 448,
+    "families": 8,
+    "max_bytes": 1834,
+    "mean_bytes": 1708.4330357142858,
+    "sha256": "8c17142814d1c50a4770b2e396957b22709c7aa7dc5d3f345e5bd0ea3255a4bc"
+  },
+  "decision_core8": {
+    "count": 96,
+    "families": 8,
+    "max_bytes": 1819,
+    "mean_bytes": 1737.1458333333333,
+    "sha256": "ffc9049a80695e55b0e0ef1f8fd7ab1ed7624a5c16346ec168aace8c81d5a9ca"
+  },
+  "decision_graded": {
+    "count": 304,
+    "families": 8,
+    "max_bytes": 1879,
+    "mean_bytes": 1760.8519736842106,
+    "sha256": "7d160eb8416165d1e8f3696e4409356f635899736a8fc4fd0407d0d8bafea5ce"
+  },
+  "decision_mitigation": {
+    "count": 288,
+    "families": 8,
+    "max_bytes": 1906,
+    "mean_bytes": 1873.3125,
+    "sha256": "89372199fbc1d8fe30a45a6b5c90d15d2f90c0ba694f3be8b71d4caef0cebc2c"
+  },
+  "decision_sealed": {
+    "count": 192,
+    "families": 16,
+    "sealed": true,
+    "sha256": "7d9d06c2ea9cb18ef1ac061e35046e2f745c25ca91914bb75e34353e78a9aa49"
+  },
+  "decision_to24": {
+    "count": 192,
+    "families": 16,
+    "max_bytes": 1814,
+    "mean_bytes": 1737.4895833333333,
+    "sha256": "95c181e2b78ae5c2d3c3e723839c3079920f1823392f796403755bc828f7ab44"
+  },
+  "decision_to96": {
+    "count": 864,
+    "families": 72,
+    "max_bytes": 1827,
+    "mean_bytes": 1736.8726851851852,
+    "sha256": "291c722e7d7ebb1192980e0dbac5665ab4e1b8a36c1ecb5db140beb1ba28e724"
+  },
+  "pilot_behavior": {
+    "count": 48,
+    "families": 4,
+    "max_bytes": 1809,
+    "mean_bytes": 1682.6666666666667,
+    "sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142"
+  },
+  "pilot_decision": {
+    "count": 24,
+    "families": 4,
+    "max_bytes": 1809,
+    "mean_bytes": 1749.4166666666667,
+    "sha256": "fe69e00966fdef83d803b4c0835c68e969f8755297cfa9c5de0f46abc97180a5"
+  },
+  "pilot_prediction": {
+    "count": 24,
+    "families": 4,
+    "max_bytes": 1675,
+    "mean_bytes": 1615.9166666666667,
+    "sha256": "062b1de483fe4a029e0e56982a83f75b318dafbef782cd2bfd32e1de7f8788fa"
+  },
+  "pilot_remaining": {
+    "count": 1008,
+    "families": 12,
+    "max_bytes": 1664,
+    "mean_bytes": 1597.8690476190477,
+    "sha256": "c013f123cd587608ce47786cd8a6a7c0efb98bc00e75379931bad15be2e2c8b6"
+  },
+  "pilot_score": {
+    "count": 96,
+    "families": 12,
+    "max_bytes": 1371,
+    "mean_bytes": 1317.7083333333333,
+    "sha256": "01c644f30261c1f3707209034b4588f8ec47efd5b8548ce48798e26547efded3"
+  },
+  "prediction_controls": {
+    "count": 448,
+    "families": 8,
+    "max_bytes": 1701,
+    "mean_bytes": 1573.8080357142858,
+    "sha256": "a4c7218e158e8096df5fd40ac7fca1450e789694638106dc46bd88fb74fc825c"
+  },
+  "prediction_core8": {
+    "count": 96,
+    "families": 8,
+    "max_bytes": 1686,
+    "mean_bytes": 1602.5208333333333,
+    "sha256": "31e4bdfbfeda3ab8a3abebba8623dd4830d6c6b0821de1e24ae1856513614550"
+  },
+  "prediction_graded": {
+    "count": 304,
+    "families": 8,
+    "max_bytes": 1746,
+    "mean_bytes": 1626.2269736842106,
+    "sha256": "05d70867f922bb046c0fb163a1a954cbdc9560d8750e8cfa207ff70dbac56a21"
+  },
+  "prediction_mitigation": {
+    "count": 288,
+    "families": 8,
+    "max_bytes": 1773,
+    "mean_bytes": 1738.6875,
+    "sha256": "61412229f60913afd4188551b656141a6b4e807c05ac616a75a509913eb12797"
+  },
+  "prediction_sealed": {
+    "count": 192,
+    "families": 16,
+    "sealed": true,
+    "sha256": "7bc14c1b52e73567a8fac6495008b1385149b81244d39d4a4a703f405aa6b9e4"
+  },
+  "prediction_to24": {
+    "count": 192,
+    "families": 16,
+    "max_bytes": 1681,
+    "mean_bytes": 1603.1770833333333,
+    "sha256": "76ec90efe1fe24f17be72350b0f47430d9be6dbfd0230ffca280e54bb363728c"
+  },
+  "prediction_to96": {
+    "count": 864,
+    "families": 72,
+    "max_bytes": 1695,
+    "mean_bytes": 1602.1365740740741,
+    "sha256": "706880e16255b4d5aeb78ed3029eb9d2e2c76db1a9a0532f7474615cd015fc58"
+  },
+  "score_controls": {
+    "count": 896,
+    "families": 8,
+    "max_bytes": 1701,
+    "mean_bytes": 1565.1205357142858,
+    "sha256": "526b3621cd6a7e58465233bf7d8edc7172ac19da359e392f0a0754f178757be1"
+  },
+  "score_core8": {
+    "count": 192,
+    "families": 8,
+    "max_bytes": 1686,
+    "mean_bytes": 1593.8333333333333,
+    "sha256": "458d3cab931de60c832b0cd358d87fd350da7421699598b0419959c1fb577eed"
+  },
+  "score_graded": {
+    "count": 608,
+    "families": 8,
+    "max_bytes": 1746,
+    "mean_bytes": 1617.5394736842106,
+    "sha256": "e65eaabca0e790bd4efdf150b27e12c618f6c2ccaab7e678b35ce285fbe05f8d"
+  },
+  "score_sealed": {
+    "count": 384,
+    "families": 16,
+    "sealed": true,
+    "sha256": "42d39b2e6f09cf32e5a25527a3530f432137d9d53905d2a3e0a6c5cbdafc9f2d"
+  },
+  "score_to24": {
+    "count": 384,
+    "families": 16,
+    "max_bytes": 1681,
+    "mean_bytes": 1594.3333333333333,
+    "sha256": "ae78b70a5b8e877b34c359e97a6aeb3caf585a77b596300771636ed1c9881923"
+  },
+  "score_to96": {
+    "count": 1728,
+    "families": 72,
+    "max_bytes": 1695,
+    "mean_bytes": 1593.5046296296296,
+    "sha256": "26f70cff94cb01227f92a4534bdeb26e9d29f89a03cf5c5ebe3886bd68047388"
+  },
+  "smoke_behavior": {
+    "count": 12,
+    "families": 2,
+    "max_bytes": 1681,
+    "mean_bytes": 1465.1666666666667,
+    "sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd"
+  },
+  "smoke_score": {
+    "count": 12,
+    "families": 2,
+    "max_bytes": 1545,
+    "mean_bytes": 1389.1666666666667,
+    "sha256": "d125e2b73ed7a55a5adb459bf5f36121a7ab439e8998237a9058351405b7df68"
+  },
+  "temperature": {
+    "count": 6,
+    "families": 1,
+    "max_bytes": 1315,
+    "mean_bytes": 1303,
+    "sha256": "b99d58b9c24a78c02d4b14063df89bf81c9eddad49896fd956984c8aaeea9b1b"
+  }
+}

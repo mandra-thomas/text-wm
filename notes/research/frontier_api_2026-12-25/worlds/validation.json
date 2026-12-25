@@ -1,0 +1,12 @@
+{
+  "distinct_messages": 4208,
+  "verified_opening_menus": 256,
+  "matched_pairs": 24,
+  "alf_selected": 32,
+  "source_posterior_checks": 2112,
+  "independent_risk_vectors": 400,
+  "fixture_additional_actions_scored": 120,
+  "censor_checks": "passed",
+  "synthetic_end_to_end": "passed",
+  "api_requests": 0
+}

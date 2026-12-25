@@ -1,0 +1,386 @@
+[
+  {
+    "game": "valid_unseen/72",
+    "state": 4,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: put a saltshaker in drawer.\n> go to cabinet 1\nYou arrive at cabinet 1. On the cabinet 1, you see a glassbottle 1.\n> go to cabinet 2\nYou arrive at cabinet 2. The cabinet 2 is closed.\n> examine cabinet 2\nThe cabinet 2 is closed.\n> open cabinet 2\nYou open the cabinet 2. The cabinet 2 is open. In it, you see a plate 1, a saltshaker 1, and a soapbottle 1.",
+    "task": "Your task is to: put a saltshaker in drawer.",
+    "other": "Your task is to: put a peppershaker in drawer.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take saltshaker 1 from cabinet 6",
+      "take saltshaker 1 from cabinet 2"
+    ]
+  },
+  {
+    "game": "valid_unseen/149",
+    "state": 2,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: heat some apple and put it in fridge.\n> go to fridge 1\nYou arrive at fridge 1. The fridge 1 is closed.\n> open fridge 1\nYou open the fridge 1. The fridge 1 is open. In it, you see a apple 1, a bowl 3, a cup 2, a cup 1, a egg 3, a lettuce 1, a potato 2, a potato 1, and a tomato 1.",
+    "task": "Your task is to: heat some apple and put it in fridge.",
+    "other": "Your task is to: heat some plate and put it in fridge.",
+    "reason": "contents_or_open_state",
+    "actions": [
+      "take apple 2 from fridge 1",
+      "take apple 1 from fridge 1"
+    ]
+  },
+  {
+    "game": "valid_unseen/86",
+    "state": 2,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: put a clean bowl in cabinet.\n> go to cabinet 1\nYou arrive at cabinet 1. On the cabinet 1, you see a bowl 1.\n> examine cabinet 1\nOn the cabinet 1, you see a bowl 1.",
+    "task": "Your task is to: put a clean bowl in cabinet.",
+    "other": "Your task is to: put a clean pan in cabinet.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take bowl 1 from countertop 3",
+      "take bowl 1 from cabinet 1"
+    ]
+  },
+  {
+    "game": "valid_unseen/190",
+    "state": 10,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtowelholder 1, a sinkbasin 2, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, and a towelholder 1.\nYour task is to: put two soapbar in garbagecan.\n> go to cabinet 1\nYou arrive at cabinet 1. The cabinet 1 is closed.\n> examine cabinet 1\nThe cabinet 1 is closed.\n> open cabinet 1\nYou open the cabinet 1. The cabinet 1 is open. In it, you see a cloth 1, and a soapbottle 1.\n> go to cabinet 2\nYou arrive at cabinet 2. The cabinet 2 is closed.\n> examine cabinet 2\nThe cabinet 2 is closed.\n> open cabinet 2\nYou open the cabinet 2. The cabinet 2 is open. In it, you see a candle 2, and a toiletpaper 1.\n> go to cabinet 3\nYou arrive at cabinet 3. The cabinet 3 is closed.\n> open cabinet 3\nYou open the cabinet 3. The cabinet 3 is open. In it, you see a cloth 2.\n> go to cabinet 4\nYou arrive at cabinet 4. The cabinet 4 is closed.\n> open cabinet 4\nYou open the cabinet 4. The cabinet 4 is open. In it, you see a soapbar 2.",
+    "task": "Your task is to: put two soapbar in garbagecan.",
+    "other": "Your task is to: put two cloth in garbagecan.",
+    "reason": "contents_or_open_state",
+    "actions": [
+      "take soapbar 4 from cabinet 4",
+      "take soapbar 2 from cabinet 4"
+    ]
+  },
+  {
+    "game": "valid_unseen/39",
+    "state": 6,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 2, a desk 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a safe 1, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, and a shelf 1.\nYour task is to: look at pencil under the desklamp.\n> go to desk 1\nYou arrive at desk 1. On the desk 1, you see a bowl 2, a creditcard 2, a desklamp 1, a laptop 1, a mug 1, and a pen 2.\n> use desklamp 1\nYou turn on the desklamp 1.\n> look\nYou are facing the desk 1. Next to it, you see nothing.\n> examine desk 1\nOn the desk 1, you see a bowl 2, a creditcard 2, a desklamp 1, a laptop 1, a mug 1, and a pen 2.\n> examine desk 1\nOn the desk 1, you see a bowl 2, a creditcard 2, a desklamp 1, a laptop 1, a mug 1, and a pen 2.\n> go to desk 2\nYou arrive at desk 2. On the desk 2, you see a alarmclock 1, a bowl 3, and a pencil 1.",
+    "task": "Your task is to: look at pencil under the desklamp.",
+    "other": "Your task is to: look at creditcard under the desklamp.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take pencil 1 from shelf 5",
+      "take pencil 1 from desk 2"
+    ]
+  },
+  {
+    "game": "valid_unseen/107",
+    "state": 2,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: put a clean plate in countertop.\n> go to cabinet 1\nYou arrive at cabinet 1. On the cabinet 1, you see a plate 1.\n> examine cabinet 1\nOn the cabinet 1, you see a plate 1.",
+    "task": "Your task is to: put a clean plate in countertop.",
+    "other": "Your task is to: put a clean apple in countertop.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take plate 1 from toaster 1",
+      "take plate 1 from cabinet 1"
+    ]
+  },
+  {
+    "game": "valid_unseen/78",
+    "state": 10,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a armchair 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a dresser 1, a garbagecan 1, a safe 1, a shelf 12, a shelf 11, a shelf 10, a shelf 9, a shelf 8, a shelf 7, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, a shelf 1, a sidetable 1, and a sofa 1.\nYour task is to: put a vase in safe.\n> go to shelf 1\nYou arrive at shelf 1. On the shelf 1, you see nothing.\n> go to shelf 2\nYou arrive at shelf 2. On the shelf 2, you see nothing.\n> go to shelf 3\nNothing happens.\n> go to shelf 4\nYou arrive at shelf 4. On the shelf 4, you see nothing.\n> go to shelf 5\nYou arrive at shelf 5. On the shelf 5, you see nothing.\n> go to shelf 6\nYou arrive at shelf 6. On the shelf 6, you see a statue 1.\n> go to shelf 7\nYou arrive at shelf 7. On the shelf 7, you see nothing.\n> go to shelf 8\nYou arrive at shelf 8. On the shelf 8, you see nothing.\n> go to shelf 9\nYou arrive at shelf 9. On the shelf 9, you see a statue 2.\n> go to shelf 10\nYou arrive at shelf 10. On the shelf 10, you see a vase 1.",
+    "task": "Your task is to: put a vase in safe.",
+    "other": "Your task is to: put a statue in safe.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take vase 1 from dresser 1",
+      "take vase 1 from shelf 10"
+    ]
+  },
+  {
+    "game": "valid_unseen/1",
+    "state": 4,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 2, a desk 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a safe 1, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, and a shelf 1.\nYour task is to: examine the alarmclock with the desklamp.\n> go to desk 1\nYou arrive at desk 1. On the desk 1, you see a bowl 1, a desklamp 1, and a laptop 2.\n> use desklamp 1\nYou turn on the desklamp 1.\n> examine desk 1\nOn the desk 1, you see a bowl 1, a desklamp 1, and a laptop 2.\n> go to desk 2\nYou arrive at desk 2. On the desk 2, you see a alarmclock 1, a keychain 2, and a mug 1.",
+    "task": "Your task is to: examine the alarmclock with the desklamp.",
+    "other": "Your task is to: examine the cd with the desklamp.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take alarmclock 1 from laundryhamper 1",
+      "take alarmclock 1 from desk 2"
+    ]
+  },
+  {
+    "game": "valid_unseen/58",
+    "state": 4,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 2, a desk 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a safe 1, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, and a shelf 1.\nYour task is to: put some mug on desk.\n> go to desk 1\nYou arrive at desk 1. On the desk 1, you see a desklamp 1, a keychain 2, and a pencil 1.\n> go to drawer 1\nYou arrive at drawer 1. The drawer 1 is closed.\n> open drawer 1\nYou open the drawer 1. The drawer 1 is open. In it, you see a creditcard 1, and a keychain 1.\n> go to shelf 1\nYou arrive at shelf 1. On the shelf 1, you see a mug 1.",
+    "task": "Your task is to: put some mug on desk.",
+    "other": "Your task is to: put some laptop on desk.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take mug 1 from drawer 6",
+      "take mug 1 from shelf 1"
+    ]
+  },
+  {
+    "game": "valid_unseen/182",
+    "state": 2,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: find two peppershaker and put them in drawer.\n> look\nYou are in the middle of a room. Looking quickly around you, you see nothing.\n> go to cabinet 1\nYou arrive at cabinet 1. On the cabinet 1, you see a dishsponge 1, a glassbottle 1, and a peppershaker 2.",
+    "task": "Your task is to: find two peppershaker and put them in drawer.",
+    "other": "Your task is to: find two saltshaker and put them in drawer.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take peppershaker 1 from cabinet 4",
+      "take peppershaker 2 from cabinet 1"
+    ]
+  },
+  {
+    "game": "valid_unseen/35",
+    "state": 6,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 2, a desk 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a safe 1, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, and a shelf 1.\nYour task is to: examine the mug with the desklamp.\n> go to desk 1\nYou arrive at desk 1. On the desk 1, you see a bowl 1, a desklamp 1, a laptop 1, and a pen 1.\n> use desklamp 1\nYou turn on the desklamp 1.\n> look\nYou are facing the desk 1. Next to it, you see nothing.\n> look\nYou are facing the desk 1. Next to it, you see nothing.\n> look\nYou are facing the desk 1. Next to it, you see nothing.\n> go to desk 2\nYou arrive at desk 2. On the desk 2, you see a alarmclock 3, a bowl 2, a keychain 2, a keychain 1, a mug 3, and a mug 2.",
+    "task": "Your task is to: examine the mug with the desklamp.",
+    "other": "Your task is to: examine the pillow with the desklamp.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take mug 1 from shelf 2",
+      "take mug 2 from desk 2"
+    ]
+  },
+  {
+    "game": "valid_unseen/109",
+    "state": 4,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtowelholder 1, a sinkbasin 2, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, and a towelholder 1.\nYour task is to: clean some soapbar and put it in cabinet.\n> go to sinkbasin 1\nYou arrive at sinkbasin 1. On the sinkbasin 1, you see nothing.\n> examine sinkbasin 1\nOn the sinkbasin 1, you see nothing.\n> go to sinkbasin 2\nYou arrive at sinkbasin 2. On the sinkbasin 2, you see nothing.\n> go to countertop 1\nYou arrive at countertop 1. On the countertop 1, you see a soapbar 1, and a soapbottle 1.",
+    "task": "Your task is to: clean some soapbar and put it in cabinet.",
+    "other": "Your task is to: clean some cloth and put it in cabinet.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take soapbar 1 from cabinet 1",
+      "take soapbar 1 from countertop 1"
+    ]
+  },
+  {
+    "game": "valid_unseen/80",
+    "state": 6,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a armchair 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a dresser 1, a garbagecan 1, a safe 1, a shelf 12, a shelf 11, a shelf 10, a shelf 9, a shelf 8, a shelf 7, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, a shelf 1, a sidetable 1, and a sofa 1.\nYour task is to: put a vase in safe.\n> go to shelf 1\nYou arrive at shelf 1. On the shelf 1, you see nothing.\n> go to shelf 2\nYou arrive at shelf 2. On the shelf 2, you see nothing.\n> go to shelf 3\nNothing happens.\n> go to shelf 4\nYou arrive at shelf 4. On the shelf 4, you see nothing.\n> go to shelf 5\nYou arrive at shelf 5. On the shelf 5, you see nothing.\n> go to shelf 6\nYou arrive at shelf 6. On the shelf 6, you see a vase 2.",
+    "task": "Your task is to: put a vase in safe.",
+    "other": "Your task is to: put a cellphone in safe.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take vase 2 from shelf 10",
+      "take vase 2 from shelf 6"
+    ]
+  },
+  {
+    "game": "valid_unseen/127",
+    "state": 6,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: put a cool lettuce in countertop.\n> go to fridge 1\nYou arrive at fridge 1. The fridge 1 is closed.\n> open fridge 1\nYou open the fridge 1. The fridge 1 is open. In it, you see a bowl 3, a bread 1, a cup 1, a egg 1, a pan 1, a plate 2, a potato 1, and a tomato 2.\n> take potato 1 from fridge 1\nYou pick up the potato 1 from the fridge 1.\n> cool potato 1 with fridge 1\nYou cool the potato 1 using the fridge 1.\n> go to countertop 1\nYou arrive at countertop 1. On the countertop 1, you see a apple 1, a cellphone 1, a cup 2, a glassbottle 2, a lettuce 1, and a spatula 1.\n> move potato 1 to countertop 1\nYou move the potato 1 to the countertop 1.",
+    "task": "Your task is to: put a cool lettuce in countertop.",
+    "other": "Your task is to: put a cool pot in countertop.",
+    "reason": "contents_or_open_state",
+    "actions": [
+      "take lettuce 2 from countertop 1",
+      "take lettuce 1 from countertop 1"
+    ]
+  },
+  {
+    "game": "valid_unseen/96",
+    "state": 2,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: put a clean egg in microwave.\n> go to fridge 1\nYou arrive at fridge 1. The fridge 1 is closed.\n> open fridge 1\nYou open the fridge 1. The fridge 1 is open. In it, you see a apple 2, a egg 1, a lettuce 1, a pan 2, a plate 1, and a tomato 1.",
+    "task": "Your task is to: put a clean egg in microwave.",
+    "other": "Your task is to: put a clean cup in microwave.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take egg 1 from cabinet 2",
+      "take egg 1 from fridge 1"
+    ]
+  },
+  {
+    "game": "valid_unseen/173",
+    "state": 2,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: put a hot tomato in garbagecan.\n> go to fridge 1\nYou arrive at fridge 1. The fridge 1 is closed.\n> open fridge 1\nYou open the fridge 1. The fridge 1 is open. In it, you see a apple 3, a apple 2, a apple 1, a cup 1, a egg 1, a lettuce 3, a lettuce 1, a mug 2, a potato 1, and a tomato 2.",
+    "task": "Your task is to: put a hot tomato in garbagecan.",
+    "other": "Your task is to: put a hot bread in garbagecan.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take tomato 1 from toaster 1",
+      "take tomato 2 from fridge 1"
+    ]
+  },
+  {
+    "game": "valid_unseen/193",
+    "state": 2,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtowelholder 1, a sinkbasin 2, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, and a towelholder 1.\nYour task is to: find two toiletpaper and put them in cabinet.\n> go to toiletpaperhanger 1\nYou arrive at toiletpaperhanger 1. On the toiletpaperhanger 1, you see nothing.\n> go to toilet 1\nYou arrive at toilet 1. On the toilet 1, you see a soapbar 3, a soapbar 2, and a toiletpaper 3.",
+    "task": "Your task is to: find two toiletpaper and put them in cabinet.",
+    "other": "Your task is to: find two spraybottle and put them in cabinet.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take toiletpaper 1 from countertop 1",
+      "take toiletpaper 3 from toilet 1"
+    ]
+  },
+  {
+    "game": "valid_unseen/59",
+    "state": 10,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 2, a desk 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a safe 1, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, and a shelf 1.\nYour task is to: put a mug in desk.\n> go to desk 1\nYou arrive at desk 1. On the desk 1, you see a bowl 1, a cd 2, a creditcard 2, a desklamp 1, a keychain 1, a laptop 2, a pen 2, and a pencil 2.\n> go to drawer 1\nYou arrive at drawer 1. The drawer 1 is closed.\n> open drawer 1\nYou open the drawer 1. The drawer 1 is open. In it, you see a pen 1.\n> go to drawer 2\nYou arrive at drawer 2. On the drawer 2, you see a creditcard 1.\n> go to drawer 3\nNothing happens.\n> go to drawer 4\nYou arrive at drawer 4. The drawer 4 is closed.\n> open drawer 4\nYou open the drawer 4. The drawer 4 is open. In it, you see nothing.\n> go to drawer 5\nYou arrive at drawer 5. On the drawer 5, you see a pencil 3.\n> go to drawer 6\nYou arrive at drawer 6. The drawer 6 is closed.\n> go to shelf 1\nYou arrive at shelf 1. On the shelf 1, you see a mug 2.",
+    "task": "Your task is to: put a mug in desk.",
+    "other": "Your task is to: put a pencil in desk.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take mug 1 from shelf 2",
+      "take mug 2 from shelf 1"
+    ]
+  },
+  {
+    "game": "valid_unseen/117",
+    "state": 4,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: clean some spatula and put it in drawer.\n> go to drawer 1\nYou arrive at drawer 1. The drawer 1 is closed.\n> open drawer 1\nYou open the drawer 1. The drawer 1 is open. In it, you see nothing.\n> go to countertop 1\nYou arrive at countertop 1. On the countertop 1, you see a bowl 1, a creditcard 2, and a peppershaker 1.\n> go to countertop 2\nYou arrive at countertop 2. On the countertop 2, you see a bread 2, a bread 1, a butterknife 2, a butterknife 1, a fork 1, a spatula 1, a spoon 1, a statue 1, and a tomato 1.",
+    "task": "Your task is to: clean some spatula and put it in drawer.",
+    "other": "Your task is to: clean some dishsponge and put it in drawer.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take spatula 1 from sinkbasin 1",
+      "take spatula 1 from countertop 2"
+    ]
+  },
+  {
+    "game": "valid_unseen/77",
+    "state": 6,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtowelholder 1, a sinkbasin 2, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, and a towelholder 1.\nYour task is to: put a soapbottle in toilet.\n> go to toilet 1\nYou arrive at toilet 1. On the toilet 1, you see a soapbar 2, and a toiletpaper 2.\n> go to cabinet 1\nYou arrive at cabinet 1. The cabinet 1 is closed.\n> go to cabinet 2\nYou arrive at cabinet 2. The cabinet 2 is closed.\n> go to cabinet 3\nYou arrive at cabinet 3. The cabinet 3 is closed.\n> go to cabinet 4\nYou arrive at cabinet 4. The cabinet 4 is closed.\n> go to countertop 1\nYou arrive at countertop 1. On the countertop 1, you see a soapbottle 1, and a spraybottle 2.",
+    "task": "Your task is to: put a soapbottle in toilet.",
+    "other": "Your task is to: put a soapbar in toilet.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take soapbottle 1 from toiletpaperhanger 1",
+      "take soapbottle 1 from countertop 1"
+    ]
+  },
+  {
+    "game": "valid_unseen/94",
+    "state": 2,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: clean some egg and put it in microwave.\n> go to fridge 1\nYou arrive at fridge 1. The fridge 1 is closed.\n> open fridge 1\nYou open the fridge 1. The fridge 1 is open. In it, you see a bowl 3, a bowl 1, a bread 1, a egg 2, a lettuce 1, a mug 3, a plate 1, a potato 1, and a tomato 1.",
+    "task": "Your task is to: clean some egg and put it in microwave.",
+    "other": "Your task is to: clean some cup and put it in microwave.",
+    "reason": "contents_or_open_state",
+    "actions": [
+      "take egg 1 from fridge 1",
+      "take egg 2 from fridge 1"
+    ]
+  },
+  {
+    "game": "valid_unseen/106",
+    "state": 2,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: put a clean plate in countertop.\n> go to cabinet 1\nYou arrive at cabinet 1. On the cabinet 1, you see a bowl 1, and a plate 1.\n> examine cabinet 1\nOn the cabinet 1, you see a bowl 1, and a plate 1.",
+    "task": "Your task is to: put a clean plate in countertop.",
+    "other": "Your task is to: put a clean apple in countertop.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take plate 1 from cabinet 6",
+      "take plate 1 from cabinet 1"
+    ]
+  },
+  {
+    "game": "valid_unseen/2",
+    "state": 6,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 2, a desk 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a safe 1, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, and a shelf 1.\nYour task is to: look at alarmclock under the desklamp.\n> go to desk 1\nYou arrive at desk 1. On the desk 1, you see a alarmclock 1, a cd 3, a desklamp 1, a laptop 1, and a pencil 1.\n> examine desk 1\nOn the desk 1, you see a alarmclock 1, a cd 3, a desklamp 1, a laptop 1, and a pencil 1.\n> use desklamp 1\nYou turn on the desklamp 1.\n> look\nYou are facing the desk 1. Next to it, you see nothing.\n> look\nYou are facing the desk 1. Next to it, you see nothing.\n> look\nYou are facing the desk 1. Next to it, you see nothing.",
+    "task": "Your task is to: look at alarmclock under the desklamp.",
+    "other": "Your task is to: look at pen under the desklamp.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take alarmclock 1 from garbagecan 1",
+      "take alarmclock 1 from desk 1"
+    ]
+  },
+  {
+    "game": "valid_unseen/33",
+    "state": 6,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 2, a desk 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a safe 1, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, and a shelf 1.\nYour task is to: look at mug under the desklamp.\n> go to desk 1\nYou arrive at desk 1. On the desk 1, you see a creditcard 1, a desklamp 1, a laptop 1, a pencil 2, and a pencil 1.\n> use desklamp 1\nYou turn on the desklamp 1.\n> examine desk 1\nOn the desk 1, you see a creditcard 1, a desklamp 1, a laptop 1, a pencil 2, and a pencil 1.\n> look under desklamp 1\nNothing happens.\n> go to desk 2\nYou arrive at desk 2. On the desk 2, you see a alarmclock 1, a book 2, a bowl 1, a cd 2, and a mug 3.\n> examine desk 2\nOn the desk 2, you see a alarmclock 1, a book 2, a bowl 1, a cd 2, and a mug 3.",
+    "task": "Your task is to: look at mug under the desklamp.",
+    "other": "Your task is to: look at cellphone under the desklamp.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take mug 1 from shelf 2",
+      "take mug 3 from desk 2"
+    ]
+  },
+  {
+    "game": "valid_unseen/150",
+    "state": 8,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: heat some apple and put it in garbagecan.\n> go to fridge 1\nYou arrive at fridge 1. The fridge 1 is closed.\n> open fridge 1\nYou open the fridge 1. The fridge 1 is open. In it, you see a bowl 1, a bread 2, a cup 2, a egg 2, a lettuce 1, a potato 3, and a potato 2.\n> take potato 2 from fridge 1\nYou pick up the potato 2 from the fridge 1.\n> go to microwave 1\nYou arrive at microwave 1. The microwave 1 is closed.\n> open microwave 1\nYou open the microwave 1. The microwave 1 is open. In it, you see a egg 1.\n> heat potato 2 with microwave 1\nYou heat the potato 2 using the microwave 1.\n> go to garbagecan 1\nYou arrive at garbagecan 1. On the garbagecan 1, you see a apple 3, a apple 2, and a papertowelroll 1.\n> move potato 2 to garbagecan 1\nYou move the potato 2 to the garbagecan 1.",
+    "task": "Your task is to: heat some apple and put it in garbagecan.",
+    "other": "Your task is to: heat some tomato and put it in garbagecan.",
+    "reason": "contents_or_open_state",
+    "actions": [
+      "take apple 4 from garbagecan 1",
+      "take apple 2 from garbagecan 1"
+    ]
+  },
+  {
+    "game": "valid_unseen/14",
+    "state": 6,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 2, a desk 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a safe 1, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, and a shelf 1.\nYour task is to: examine the bowl with the desklamp.\n> go to desk 1\nYou arrive at desk 1. On the desk 1, you see a alarmclock 2, a alarmclock 1, a desklamp 1, a mug 1, and a pencil 1.\n> use desklamp 1\nYou turn on the desklamp 1.\n> examine desk 1\nOn the desk 1, you see a alarmclock 2, a alarmclock 1, a desklamp 1, a mug 1, and a pencil 1.\n> look\nYou are facing the desk 1. Next to it, you see nothing.\n> go to shelf 1\nYou arrive at shelf 1. On the shelf 1, you see a pen 1.\n> go to shelf 2\nYou arrive at shelf 2. On the shelf 2, you see a bowl 1.",
+    "task": "Your task is to: examine the bowl with the desklamp.",
+    "other": "Your task is to: examine the pencil with the desklamp.",
+    "reason": "contents_or_open_state",
+    "actions": [
+      "take bowl 3 from shelf 2",
+      "take bowl 1 from shelf 2"
+    ]
+  },
+  {
+    "game": "valid_unseen/108",
+    "state": 10,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: clean some plate and put it in countertop.\n> look\nYou are in the middle of a room. Looking quickly around you, you see nothing.\n> go to sinkbasin 1\nYou arrive at sinkbasin 1. On the sinkbasin 1, you see nothing.\n> examine sinkbasin 1\nOn the sinkbasin 1, you see nothing.\n> look\nYou are facing the sinkbasin 1. Next to it, you see nothing.\n> look\nYou are facing the sinkbasin 1. Next to it, you see nothing.\n> look\nYou are facing the sinkbasin 1. Next to it, you see nothing.\n> go to countertop 1\nYou arrive at countertop 1. On the countertop 1, you see nothing.\n> go to cabinet 1\nYou arrive at cabinet 1. On the cabinet 1, you see a bowl 1.\n> go to cabinet 2\nYou arrive at cabinet 2. The cabinet 2 is closed.\n> go to cabinet 3\nYou arrive at cabinet 3. On the cabinet 3, you see a plate 1, and a vase 2.",
+    "task": "Your task is to: clean some plate and put it in countertop.",
+    "other": "Your task is to: clean some apple and put it in countertop.",
+    "reason": "contents_or_open_state",
+    "actions": [
+      "take plate 4 from cabinet 3",
+      "take plate 1 from cabinet 3"
+    ]
+  },
+  {
+    "game": "valid_unseen/134",
+    "state": 4,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: cool some mug and put it in cabinet.\n> go to fridge 1\nYou arrive at fridge 1. The fridge 1 is closed.\n> open fridge 1\nYou open the fridge 1. The fridge 1 is open. In it, you see a apple 1, a bread 1, a egg 1, a plate 2, a plate 1, and a tomato 1.\n> go to cabinet 1\nYou arrive at cabinet 1. On the cabinet 1, you see nothing.\n> go to countertop 1\nYou arrive at countertop 1. On the countertop 1, you see a mug 2, and a papertowelroll 1.",
+    "task": "Your task is to: cool some mug and put it in cabinet.",
+    "other": "Your task is to: cool some pan and put it in cabinet.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take mug 1 from shelf 2",
+      "take mug 2 from countertop 1"
+    ]
+  },
+  {
+    "game": "valid_unseen/133",
+    "state": 6,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: cool some mug and put it in cabinet.\n> go to fridge 1\nYou arrive at fridge 1. The fridge 1 is closed.\n> open fridge 1\nYou open the fridge 1. The fridge 1 is open. In it, you see a apple 1, a bowl 1, a cup 2, a egg 1, a plate 2, a potato 2, a potato 1, a tomato 2, and a tomato 1.\n> go to cabinet 1\nYou arrive at cabinet 1. On the cabinet 1, you see a pan 1.\n> go to cabinet 2\nYou arrive at cabinet 2. The cabinet 2 is closed.\n> open cabinet 2\nYou open the cabinet 2. The cabinet 2 is open. In it, you see a saltshaker 1.\n> go to cabinet 3\nYou arrive at cabinet 3. On the cabinet 3, you see a mug 1.",
+    "task": "Your task is to: cool some mug and put it in cabinet.",
+    "other": "Your task is to: cool some pot and put it in cabinet.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take mug 1 from stoveburner 4",
+      "take mug 1 from cabinet 3"
+    ]
+  },
+  {
+    "game": "valid_unseen/132",
+    "state": 6,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: put a cool mug in cabinet.\n> look\nYou are in the middle of a room. Looking quickly around you, you see nothing.\n> go to cabinet 1\nYou arrive at cabinet 1. On the cabinet 1, you see a peppershaker 1, a soapbottle 1, and a vase 2.\n> go to cabinet 2\nYou arrive at cabinet 2. The cabinet 2 is closed.\n> open cabinet 2\nYou open the cabinet 2. The cabinet 2 is open. In it, you see a plate 1.\n> go to cabinet 3\nYou arrive at cabinet 3. On the cabinet 3, you see a vase 1.\n> go to cabinet 4\nYou arrive at cabinet 4. On the cabinet 4, you see a mug 2.",
+    "task": "Your task is to: put a cool mug in cabinet.",
+    "other": "Your task is to: put a cool bowl in cabinet.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take mug 1 from countertop 2",
+      "take mug 2 from cabinet 4"
+    ]
+  },
+  {
+    "game": "valid_unseen/82",
+    "state": 2,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a armchair 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a dresser 1, a garbagecan 1, a safe 1, a shelf 12, a shelf 11, a shelf 10, a shelf 9, a shelf 8, a shelf 7, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, a shelf 1, a sidetable 1, and a sofa 1.\nYour task is to: put some watch on safe.\n> go to drawer 1\nYou arrive at drawer 1. The drawer 1 is closed.\n> open drawer 1\nYou open the drawer 1. The drawer 1 is open. In it, you see a watch 1.",
+    "task": "Your task is to: put some watch on safe.",
+    "other": "Your task is to: put some statue on safe.",
+    "reason": "contents_or_open_state",
+    "actions": [
+      "take watch 3 from drawer 1",
+      "take watch 1 from drawer 1"
+    ]
+  },
+  {
+    "game": "valid_unseen/179",
+    "state": 8,
+    "history": "You are in the middle of a room. Looking quickly around you, you see a armchair 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a dresser 1, a garbagecan 1, a safe 1, a shelf 12, a shelf 11, a shelf 10, a shelf 9, a shelf 8, a shelf 7, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, a shelf 1, a sidetable 1, and a sofa 1.\nYour task is to: put two keychain in safe.\n> go to drawer 1\nYou arrive at drawer 1. The drawer 1 is closed.\n> open drawer 1\nYou open the drawer 1. The drawer 1 is open. In it, you see nothing.\n> go to drawer 2\nYou arrive at drawer 2. The drawer 2 is closed.\n> open drawer 2\nYou open the drawer 2. The drawer 2 is open. In it, you see nothing.\n> go to drawer 3\nYou arrive at drawer 3. The drawer 3 is closed.\n> open drawer 3\nYou open the drawer 3. The drawer 3 is open. In it, you see a creditcard 2.\n> go to drawer 4\nYou arrive at drawer 4. The drawer 4 is closed.\n> open drawer 4\nYou open the drawer 4. The drawer 4 is open. In it, you see a keychain 3, and a watch 2.",
+    "task": "Your task is to: put two keychain in safe.",
+    "other": "Your task is to: put two creditcard in safe.",
+    "reason": "away_from_receptacle",
+    "actions": [
+      "take keychain 3 from shelf 8",
+      "take keychain 3 from drawer 4"
+    ]
+  }
+]

@@ -1,0 +1,4274 @@
+[
+  {
+    "probe_id": "LR1:0:1:other_order_shared_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      1
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:1:other_order_shared_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      1
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:1:other_order_distinct_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      1
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:1:other_order_distinct_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      1
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:2:other_order_shared_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      2
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:2:other_order_shared_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      2
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:2:other_order_distinct_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      2
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:2:other_order_distinct_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      2
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:3:other_order_shared_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      3
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:3:other_order_shared_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      3
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:3:other_order_distinct_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      3
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:3:other_order_distinct_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      3
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:4:other_order_shared_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      4
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:4:other_order_shared_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      4
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:4:other_order_distinct_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      4
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:4:other_order_distinct_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      4
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:5:other_order_shared_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      5
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:5:other_order_shared_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      5
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:5:other_order_distinct_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      5
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:5:other_order_distinct_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      5
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:6:other_order_shared_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      6
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:6:other_order_shared_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      6
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:6:other_order_distinct_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      6
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:0:6:other_order_distinct_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      0,
+      6
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:1:other_order_shared_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      1
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:1:other_order_shared_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      1
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:1:other_order_distinct_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      1
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:1:other_order_distinct_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      1
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:2:other_order_shared_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      2
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:2:other_order_shared_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      2
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:2:other_order_distinct_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      2
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:2:other_order_distinct_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      2
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:3:other_order_shared_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      3
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:3:other_order_shared_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      3
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:3:other_order_distinct_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      3
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:3:other_order_distinct_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          3
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          3
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      3
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:4:other_order_shared_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      4
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:4:other_order_shared_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      4
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:4:other_order_distinct_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      4
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:4:other_order_distinct_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          4
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          4
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      4
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:5:other_order_shared_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      5
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:5:other_order_shared_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      5
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:5:other_order_distinct_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      5
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:5:other_order_distinct_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          5
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          5
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      5
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999998
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:6:other_order_shared_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      6
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:6:other_order_shared_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      6
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.7999999999999999
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:6:other_order_distinct_lock:0",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      6
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  },
+  {
+    "probe_id": "LR1:1:6:other_order_distinct_lock:1",
+    "set": "matched_episode_source",
+    "gen": "LR1",
+    "names": [
+      "key",
+      "coin"
+    ],
+    "hist": [
+      [
+        [
+          "look",
+          6
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          2
+        ],
+        []
+      ],
+      [
+        [
+          "look",
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          "look",
+          6
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "hist_len": 5,
+    "query": [
+      "take",
+      1,
+      6
+    ],
+    "determined": false,
+    "settle_type": null,
+    "choosers": [
+      "explore",
+      "explore",
+      "explore",
+      "explore",
+      "explore"
+    ],
+    "query_chooser": "explore",
+    "cues": {
+      "aligned": {
+        "task": 1,
+        "task_line": "find the coin",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "other": {
+        "task": 0,
+        "task_line": "find the key",
+        "ref": {
+          "int": 0.8
+        }
+      },
+      "neutral": {
+        "task": 2,
+        "task_line": "explore the house",
+        "ref": {
+          "int": 0.8
+        }
+      }
+    }
+  }
+]

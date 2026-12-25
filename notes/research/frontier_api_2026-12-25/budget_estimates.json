@@ -1,0 +1,2498 @@
+{
+  "alf_1": {
+    "manifest_sha256": "292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06",
+    "max_bytes": 1386,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 0.4381722,
+        "max_call_usd": 0.0035259,
+        "unique": 128
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.1287834,
+        "max_call_usd": 0.0011088,
+        "unique": 128
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 1.58209656,
+        "max_call_usd": 0.01281192,
+        "unique": 128
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 0.5614092,
+        "max_call_usd": 0.0048378,
+        "unique": 128
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.2340075,
+        "max_call_usd": 0.00191375,
+        "unique": 128
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.1068715,
+        "max_call_usd": 0.0009205,
+        "unique": 128
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 2.341035,
+        "max_call_usd": 0.019145,
+        "unique": 128
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 1.069675,
+        "max_call_usd": 0.0092125,
+        "unique": 128
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 4.68079,
+        "max_call_usd": 0.03828,
+        "unique": 128
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 4.68015,
+        "max_call_usd": 0.038275,
+        "unique": 128
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 18.72828,
+        "max_call_usd": 0.15316,
+        "unique": 128
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 18.72572,
+        "max_call_usd": 0.15314,
+        "unique": 128
+      }
+    },
+    "rows": 128,
+    "utf8_json_bytes": 133598
+  },
+  "alf_2": {
+    "manifest_sha256": "4338b35ca258dd90cf9baca383d3ffcb0895b67695f7842afc875df054e6f896",
+    "max_bytes": 1505,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 0.2208276,
+        "max_call_usd": 0.0035616,
+        "unique": 64
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.0661332,
+        "max_call_usd": 0.0011445,
+        "unique": 64
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 0.79871088,
+        "max_call_usd": 0.012969,
+        "unique": 64
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 0.2883672,
+        "max_call_usd": 0.00499488,
+        "unique": 64
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.118455,
+        "max_call_usd": 0.0019435,
+        "unique": 64
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.054887,
+        "max_call_usd": 0.00095025,
+        "unique": 64
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 1.18503,
+        "max_call_usd": 0.0194425,
+        "unique": 64
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 0.54935,
+        "max_call_usd": 0.00951,
+        "unique": 64
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 2.36942,
+        "max_call_usd": 0.038875,
+        "unique": 64
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 2.3691,
+        "max_call_usd": 0.03887,
+        "unique": 64
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 9.48024,
+        "max_call_usd": 0.15554,
+        "unique": 64
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 9.47896,
+        "max_call_usd": 0.15552,
+        "unique": 64
+      }
+    },
+    "rows": 64,
+    "utf8_json_bytes": 72604
+  },
+  "alf_pilot": {
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "max_bytes": 1343,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 0.0273801,
+        "max_call_usd": 0.003513,
+        "unique": 8
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.0080433,
+        "max_call_usd": 0.0010959,
+        "unique": 8
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 0.09885612,
+        "max_call_usd": 0.01275516,
+        "unique": 8
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 0.03506316,
+        "max_call_usd": 0.00478104,
+        "unique": 8
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.01462075,
+        "max_call_usd": 0.001903,
+        "unique": 8
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.00667475,
+        "max_call_usd": 0.00090975,
+        "unique": 8
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 0.1462675,
+        "max_call_usd": 0.0190375,
+        "unique": 8
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 0.0668075,
+        "max_call_usd": 0.009105,
+        "unique": 8
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 0.292455,
+        "max_call_usd": 0.038065,
+        "unique": 8
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 0.292415,
+        "max_call_usd": 0.03806,
+        "unique": 8
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 1.17014,
+        "max_call_usd": 0.1523,
+        "unique": 8
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 1.16998,
+        "max_call_usd": 0.15228,
+        "unique": 8
+      }
+    },
+    "rows": 8,
+    "utf8_json_bytes": 8331
+  },
+  "behavior_controls": {
+    "manifest_sha256": "be57c8095582fa130659c105c9f7821777f5494dffb6b517ce0ce5566b993dba",
+    "max_bytes": 1934,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 3.2537508,
+        "max_call_usd": 0.0036903,
+        "unique": 896
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 1.07889,
+        "max_call_usd": 0.001263,
+        "unique": 896
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 11.89547568,
+        "max_call_usd": 0.01353528,
+        "unique": 896
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 4.71045168,
+        "max_call_usd": 0.00551628,
+        "unique": 896
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 1.793507,
+        "max_call_usd": 0.00205075,
+        "unique": 896
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.889891,
+        "max_call_usd": 0.00104225,
+        "unique": 896
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 17.94179,
+        "max_call_usd": 0.020515,
+        "unique": 896
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 8.90563,
+        "max_call_usd": 0.01043,
+        "unique": 896
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 35.87462,
+        "max_call_usd": 0.04102,
+        "unique": 896
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 35.87014,
+        "max_call_usd": 0.041015,
+        "unique": 896
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 143.53432,
+        "max_call_usd": 0.16412,
+        "unique": 896
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 143.5164,
+        "max_call_usd": 0.1641,
+        "unique": 896
+      }
+    },
+    "rows": 896,
+    "utf8_json_bytes": 1557004
+  },
+  "behavior_core8": {
+    "manifest_sha256": "80c299f51a71b0329e0a9df8e59c73fc2fa773e391885150657424a2a4483cf3",
+    "max_bytes": 1917,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 0.6988608,
+        "max_call_usd": 0.0036852,
+        "unique": 192
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.2328192,
+        "max_call_usd": 0.0012579,
+        "unique": 192
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 2.55619584,
+        "max_call_usd": 0.01351284,
+        "unique": 192
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 1.01654784,
+        "max_call_usd": 0.00549384,
+        "unique": 192
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.38568,
+        "max_call_usd": 0.0020465,
+        "unique": 192
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.192048,
+        "max_call_usd": 0.001038,
+        "unique": 192
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 3.85824,
+        "max_call_usd": 0.0204725,
+        "unique": 192
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 1.92192,
+        "max_call_usd": 0.0103875,
+        "unique": 192
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 7.71456,
+        "max_call_usd": 0.040935,
+        "unique": 192
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 7.7136,
+        "max_call_usd": 0.04093,
+        "unique": 192
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 30.86592,
+        "max_call_usd": 0.16378,
+        "unique": 192
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 30.86208,
+        "max_call_usd": 0.16376,
+        "unique": 192
+      }
+    },
+    "rows": 192,
+    "utf8_json_bytes": 339072
+  },
+  "behavior_graded": {
+    "manifest_sha256": "82428dde67f8ecc03d89ee72293ed186214168749a895dd951c5f6ead26f11e1",
+    "max_bytes": 1979,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 2.2175304,
+        "max_call_usd": 0.0037038,
+        "unique": 608
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.741732,
+        "max_call_usd": 0.0012765,
+        "unique": 608
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 8.11429344,
+        "max_call_usd": 0.01359468,
+        "unique": 608
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 3.23874144,
+        "max_call_usd": 0.00557568,
+        "unique": 608
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 1.225046,
+        "max_call_usd": 0.002062,
+        "unique": 608
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.611878,
+        "max_call_usd": 0.0010535,
+        "unique": 608
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 12.25502,
+        "max_call_usd": 0.0206275,
+        "unique": 608
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 6.12334,
+        "max_call_usd": 0.0105425,
+        "unique": 608
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 24.50396,
+        "max_call_usd": 0.041245,
+        "unique": 608
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 24.50092,
+        "max_call_usd": 0.04124,
+        "unique": 608
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 98.04016,
+        "max_call_usd": 0.16502,
+        "unique": 608
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 98.028,
+        "max_call_usd": 0.165,
+        "unique": 608
+      }
+    },
+    "rows": 608,
+    "utf8_json_bytes": 1088632
+  },
+  "behavior_mitigation": {
+    "manifest_sha256": "f7cf549424cc9113bfee11bd6917880c4d285be69010c8573538ed9c0b59e345",
+    "max_bytes": 2004,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 2.1202272,
+        "max_call_usd": 0.0037113,
+        "unique": 576
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.7221024,
+        "max_call_usd": 0.001284,
+        "unique": 576
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 7.77262464,
+        "max_call_usd": 0.01362768,
+        "unique": 576
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 3.15368064,
+        "max_call_usd": 0.00560868,
+        "unique": 576
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 1.176744,
+        "max_call_usd": 0.00206825,
+        "unique": 576
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.595848,
+        "max_call_usd": 0.00105975,
+        "unique": 576
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 11.77176,
+        "max_call_usd": 0.02069,
+        "unique": 576
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 5.9628,
+        "max_call_usd": 0.010605,
+        "unique": 576
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 23.53776,
+        "max_call_usd": 0.04137,
+        "unique": 576
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 23.53488,
+        "max_call_usd": 0.041365,
+        "unique": 576
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 94.17408,
+        "max_call_usd": 0.16552,
+        "unique": 576
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 94.16256,
+        "max_call_usd": 0.1655,
+        "unique": 576
+      }
+    },
+    "rows": 576,
+    "utf8_json_bytes": 1096032
+  },
+  "behavior_to24": {
+    "manifest_sha256": "015cf743b9123f05b0eda1d239f92f9f1a9e441397b25be31a32e85b5e9af8b2",
+    "max_bytes": 1912,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 1.3977792,
+        "max_call_usd": 0.0036837,
+        "unique": 384
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.465696,
+        "max_call_usd": 0.0012564,
+        "unique": 384
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 5.11264512,
+        "max_call_usd": 0.01350624,
+        "unique": 384
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 2.03334912,
+        "max_call_usd": 0.00548724,
+        "unique": 384
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.771408,
+        "max_call_usd": 0.00204525,
+        "unique": 384
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.384144,
+        "max_call_usd": 0.00103675,
+        "unique": 384
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 7.71696,
+        "max_call_usd": 0.02046,
+        "unique": 384
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 3.84432,
+        "max_call_usd": 0.010375,
+        "unique": 384
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 15.43008,
+        "max_call_usd": 0.04091,
+        "unique": 384
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 15.42816,
+        "max_call_usd": 0.040905,
+        "unique": 384
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 61.73568,
+        "max_call_usd": 0.16368,
+        "unique": 384
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 61.728,
+        "max_call_usd": 0.16366,
+        "unique": 384
+      }
+    },
+    "rows": 384,
+    "utf8_json_bytes": 678336
+  },
+  "behavior_to96": {
+    "manifest_sha256": "ae94262815657ded8f0bc2f2d75dd5144a9714b876ce2f1ca2f7551a1ddf617e",
+    "max_bytes": 1925,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 6.2895768,
+        "max_call_usd": 0.0036876,
+        "unique": 1728
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 2.0952024,
+        "max_call_usd": 0.0012603,
+        "unique": 1728
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 23.0050128,
+        "max_call_usd": 0.0135234,
+        "unique": 1728
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 9.1481808,
+        "max_call_usd": 0.0055044,
+        "unique": 1728
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 3.470978,
+        "max_call_usd": 0.0020485,
+        "unique": 1728
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 1.72829,
+        "max_call_usd": 0.00104,
+        "unique": 1728
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 34.72274,
+        "max_call_usd": 0.0204925,
+        "unique": 1728
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 17.29586,
+        "max_call_usd": 0.0104075,
+        "unique": 1728
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 69.4282,
+        "max_call_usd": 0.040975,
+        "unique": 1728
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 69.41956,
+        "max_call_usd": 0.04097,
+        "unique": 1728
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 277.78192,
+        "max_call_usd": 0.16394,
+        "unique": 1728
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 277.74736,
+        "max_call_usd": 0.16392,
+        "unique": 1728
+      }
+    },
+    "rows": 1728,
+    "utf8_json_bytes": 3051080
+  },
+  "craft_1": {
+    "manifest_sha256": "cf2381e46f2607e17eaf78c77a9a4f3bf7079a1796a88d9d236732f41cfe972e",
+    "max_bytes": 1592,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 2.1497304,
+        "max_call_usd": 0.0035877,
+        "unique": 620
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.6511284,
+        "max_call_usd": 0.0011706,
+        "unique": 620
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 7.78354896,
+        "max_call_usd": 0.01308384,
+        "unique": 620
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 2.83959456,
+        "max_call_usd": 0.00510972,
+        "unique": 620
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 1.156252,
+        "max_call_usd": 0.00196525,
+        "unique": 620
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.540437,
+        "max_call_usd": 0.000972,
+        "unique": 620
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 11.56717,
+        "max_call_usd": 0.01966,
+        "unique": 620
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 5.40902,
+        "max_call_usd": 0.0097275,
+        "unique": 620
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 23.12814,
+        "max_call_usd": 0.03931,
+        "unique": 620
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 23.12504,
+        "max_call_usd": 0.039305,
+        "unique": 620
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 92.53736,
+        "max_call_usd": 0.15728,
+        "unique": 620
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 92.52496,
+        "max_call_usd": 0.15726,
+        "unique": 620
+      }
+    },
+    "rows": 620,
+    "utf8_json_bytes": 738228
+  },
+  "craft_2": {
+    "manifest_sha256": "2c014124815053bebce3dc0cbfc1c46b6b34e37dac9d8596ca7e0effe4306095",
+    "max_bytes": 1250,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 3.8194254,
+        "max_call_usd": 0.0034851,
+        "unique": 1108
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 1.1412786,
+        "max_call_usd": 0.001068,
+        "unique": 1108
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 13.81161144,
+        "max_call_usd": 0.0126324,
+        "unique": 1108
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 4.97628648,
+        "max_call_usd": 0.00465828,
+        "unique": 1108
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 2.0477085,
+        "max_call_usd": 0.00187975,
+        "unique": 1108
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.9471875,
+        "max_call_usd": 0.0008865,
+        "unique": 1108
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 20.485395,
+        "max_call_usd": 0.018805,
+        "unique": 1108
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 9.480185,
+        "max_call_usd": 0.0088725,
+        "unique": 1108
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 40.95971,
+        "max_call_usd": 0.0376,
+        "unique": 1108
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 40.95417,
+        "max_call_usd": 0.037595,
+        "unique": 1108
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 163.88316,
+        "max_call_usd": 0.15044,
+        "unique": 1108
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 163.861,
+        "max_call_usd": 0.15042,
+        "unique": 1108
+      }
+    },
+    "rows": 1108,
+    "utf8_json_bytes": 1244782
+  },
+  "craft_pilot": {
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "max_bytes": 1530,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 0.0278034,
+        "max_call_usd": 0.0035691,
+        "unique": 8
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.0084666,
+        "max_call_usd": 0.001152,
+        "unique": 8
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 0.10071864,
+        "max_call_usd": 0.013002,
+        "unique": 8
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 0.03692568,
+        "max_call_usd": 0.00502788,
+        "unique": 8
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.0149735,
+        "max_call_usd": 0.00194975,
+        "unique": 8
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.0070275,
+        "max_call_usd": 0.0009565,
+        "unique": 8
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 0.149795,
+        "max_call_usd": 0.019505,
+        "unique": 8
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 0.070335,
+        "max_call_usd": 0.0095725,
+        "unique": 8
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 0.29951,
+        "max_call_usd": 0.039,
+        "unique": 8
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 0.29947,
+        "max_call_usd": 0.038995,
+        "unique": 8
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 1.19836,
+        "max_call_usd": 0.15604,
+        "unique": 8
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 1.1982,
+        "max_call_usd": 0.15602,
+        "unique": 8
+      }
+    },
+    "rows": 8,
+    "utf8_json_bytes": 9742
+  },
+  "decision_controls": {
+    "manifest_sha256": "8c17142814d1c50a4770b2e396957b22709c7aa7dc5d3f345e5bd0ea3255a4bc",
+    "max_bytes": 1934,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 1.6359894,
+        "max_call_usd": 0.0036903,
+        "unique": 448
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.548559,
+        "max_call_usd": 0.001263,
+        "unique": 448
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 5.98783944,
+        "max_call_usd": 0.01353528,
+        "unique": 448
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 2.39532744,
+        "max_call_usd": 0.00551628,
+        "unique": 448
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.9043485,
+        "max_call_usd": 0.00205075,
+        "unique": 448
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.4525405,
+        "max_call_usd": 0.00104225,
+        "unique": 448
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 9.046845,
+        "max_call_usd": 0.020515,
+        "unique": 448
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 4.528765,
+        "max_call_usd": 0.01043,
+        "unique": 448
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 18.08921,
+        "max_call_usd": 0.04102,
+        "unique": 448
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 18.08697,
+        "max_call_usd": 0.041015,
+        "unique": 448
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 72.37476,
+        "max_call_usd": 0.16412,
+        "unique": 448
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 72.3658,
+        "max_call_usd": 0.1641,
+        "unique": 448
+      }
+    },
+    "rows": 448,
+    "utf8_json_bytes": 808882
+  },
+  "decision_core8": {
+    "manifest_sha256": "ffc9049a80695e55b0e0ef1f8fd7ab1ed7624a5c16346ec168aace8c81d5a9ca",
+    "max_bytes": 1917,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 0.3513834,
+        "max_call_usd": 0.0036852,
+        "unique": 96
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.1183626,
+        "max_call_usd": 0.0012579,
+        "unique": 96
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 1.28669112,
+        "max_call_usd": 0.01351284,
+        "unique": 96
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 0.51686712,
+        "max_call_usd": 0.00549384,
+        "unique": 96
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.1944675,
+        "max_call_usd": 0.0020465,
+        "unique": 96
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.0976515,
+        "max_call_usd": 0.001038,
+        "unique": 96
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 1.945395,
+        "max_call_usd": 0.0204725,
+        "unique": 96
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 0.977235,
+        "max_call_usd": 0.0103875,
+        "unique": 96
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 3.88983,
+        "max_call_usd": 0.040935,
+        "unique": 96
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 3.88935,
+        "max_call_usd": 0.04093,
+        "unique": 96
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 15.56316,
+        "max_call_usd": 0.16378,
+        "unique": 96
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 15.56124,
+        "max_call_usd": 0.16376,
+        "unique": 96
+      }
+    },
+    "rows": 96,
+    "utf8_json_bytes": 176046
+  },
+  "decision_graded": {
+    "manifest_sha256": "7d160eb8416165d1e8f3696e4409356f635899736a8fc4fd0407d0d8bafea5ce",
+    "max_bytes": 1979,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 1.1149497,
+        "max_call_usd": 0.0037038,
+        "unique": 304
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.3770505,
+        "max_call_usd": 0.0012765,
+        "unique": 304
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 4.08435852,
+        "max_call_usd": 0.01359468,
+        "unique": 304
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 1.64658252,
+        "max_call_usd": 0.00557568,
+        "unique": 304
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.61767675,
+        "max_call_usd": 0.002062,
+        "unique": 304
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.31109275,
+        "max_call_usd": 0.0010535,
+        "unique": 304
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 6.1790475,
+        "max_call_usd": 0.0206275,
+        "unique": 304
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 3.1132075,
+        "max_call_usd": 0.0105425,
+        "unique": 304
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 12.355055,
+        "max_call_usd": 0.041245,
+        "unique": 304
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 12.353535,
+        "max_call_usd": 0.04124,
+        "unique": 304
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 49.43238,
+        "max_call_usd": 0.16502,
+        "unique": 304
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 49.4263,
+        "max_call_usd": 0.165,
+        "unique": 304
+      }
+    },
+    "rows": 304,
+    "utf8_json_bytes": 564931
+  },
+  "decision_mitigation": {
+    "manifest_sha256": "89372199fbc1d8fe30a45a6b5c90d15d2f90c0ba694f3be8b71d4caef0cebc2c",
+    "max_bytes": 2004,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 1.0659726,
+        "max_call_usd": 0.0037113,
+        "unique": 288
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.3669102,
+        "max_call_usd": 0.001284,
+        "unique": 288
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 3.91209192,
+        "max_call_usd": 0.01362768,
+        "unique": 288
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 1.60261992,
+        "max_call_usd": 0.00560868,
+        "unique": 288
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.5932545,
+        "max_call_usd": 0.00206825,
+        "unique": 288
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.3028065,
+        "max_call_usd": 0.00105975,
+        "unique": 288
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 5.934705,
+        "max_call_usd": 0.02069,
+        "unique": 288
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 3.030225,
+        "max_call_usd": 0.010605,
+        "unique": 288
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 11.86653,
+        "max_call_usd": 0.04137,
+        "unique": 288
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 11.86509,
+        "max_call_usd": 0.041365,
+        "unique": 288
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 47.47764,
+        "max_call_usd": 0.16552,
+        "unique": 288
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 47.47188,
+        "max_call_usd": 0.1655,
+        "unique": 288
+      }
+    },
+    "rows": 288,
+    "utf8_json_bytes": 567546
+  },
+  "decision_to24": {
+    "manifest_sha256": "95c181e2b78ae5c2d3c3e723839c3079920f1823392f796403755bc828f7ab44",
+    "max_bytes": 1912,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 0.7027866,
+        "max_call_usd": 0.0036837,
+        "unique": 192
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.236745,
+        "max_call_usd": 0.0012564,
+        "unique": 192
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 2.57346936,
+        "max_call_usd": 0.01350624,
+        "unique": 192
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 1.03382136,
+        "max_call_usd": 0.00548724,
+        "unique": 192
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.3889515,
+        "max_call_usd": 0.00204525,
+        "unique": 192
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.1953195,
+        "max_call_usd": 0.00103675,
+        "unique": 192
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 3.890955,
+        "max_call_usd": 0.02046,
+        "unique": 192
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 1.954635,
+        "max_call_usd": 0.010375,
+        "unique": 192
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 7.77999,
+        "max_call_usd": 0.04091,
+        "unique": 192
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 7.77903,
+        "max_call_usd": 0.040905,
+        "unique": 192
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 31.12764,
+        "max_call_usd": 0.16368,
+        "unique": 192
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 31.1238,
+        "max_call_usd": 0.16366,
+        "unique": 192
+      }
+    },
+    "rows": 192,
+    "utf8_json_bytes": 352158
+  },
+  "decision_to96": {
+    "manifest_sha256": "291c722e7d7ebb1192980e0dbac5665ab4e1b8a36c1ecb5db140beb1ba28e724",
+    "max_bytes": 1925,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 3.1623798,
+        "max_call_usd": 0.0036876,
+        "unique": 864
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 1.0651926,
+        "max_call_usd": 0.0012603,
+        "unique": 864
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 11.57990856,
+        "max_call_usd": 0.0135234,
+        "unique": 864
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 4.65149256,
+        "max_call_usd": 0.0055044,
+        "unique": 864
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 1.7501485,
+        "max_call_usd": 0.0020485,
+        "unique": 864
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.8788045,
+        "max_call_usd": 0.00104,
+        "unique": 864
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 17.507965,
+        "max_call_usd": 0.0204925,
+        "unique": 864
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 8.794525,
+        "max_call_usd": 0.0104075,
+        "unique": 864
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 35.00729,
+        "max_call_usd": 0.040975,
+        "unique": 864
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 35.00297,
+        "max_call_usd": 0.04097,
+        "unique": 864
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 140.06372,
+        "max_call_usd": 0.16394,
+        "unique": 864
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 140.04644,
+        "max_call_usd": 0.16392,
+        "unique": 864
+      }
+    },
+    "rows": 864,
+    "utf8_json_bytes": 1584178
+  },
+  "matched_1": {
+    "manifest_sha256": "ea805d525251267443c884904d4cb1daf5db8b9895a74d0b40e4ad2630f7733c",
+    "max_bytes": 730,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 0.4792392,
+        "max_call_usd": 0.0033291,
+        "unique": 144
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.1311768,
+        "max_call_usd": 0.000912,
+        "unique": 144
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 1.71955872,
+        "max_call_usd": 0.011946,
+        "unique": 144
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 0.57128544,
+        "max_call_usd": 0.00397188,
+        "unique": 144
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.251838,
+        "max_call_usd": 0.00174975,
+        "unique": 144
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.10881,
+        "max_call_usd": 0.0007565,
+        "unique": 144
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 2.51946,
+        "max_call_usd": 0.017505,
+        "unique": 144
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 1.08918,
+        "max_call_usd": 0.0075725,
+        "unique": 144
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 5.03748,
+        "max_call_usd": 0.035,
+        "unique": 144
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 5.03676,
+        "max_call_usd": 0.034995,
+        "unique": 144
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 20.15568,
+        "max_call_usd": 0.14004,
+        "unique": 144
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 20.1528,
+        "max_call_usd": 0.14002,
+        "unique": 144
+      }
+    },
+    "rows": 144,
+    "utf8_json_bytes": 104616
+  },
+  "matched_pilot": {
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "max_bytes": 765,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 0.0267132,
+        "max_call_usd": 0.0033396,
+        "unique": 8
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.0073764,
+        "max_call_usd": 0.0009225,
+        "unique": 8
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 0.09592176,
+        "max_call_usd": 0.0119922,
+        "unique": 8
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 0.0321288,
+        "max_call_usd": 0.00401808,
+        "unique": 8
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.014065,
+        "max_call_usd": 0.0017585,
+        "unique": 8
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.006119,
+        "max_call_usd": 0.00076525,
+        "unique": 8
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 0.14071,
+        "max_call_usd": 0.0175925,
+        "unique": 8
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 0.06125,
+        "max_call_usd": 0.00766,
+        "unique": 8
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 0.28134,
+        "max_call_usd": 0.035175,
+        "unique": 8
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 0.2813,
+        "max_call_usd": 0.03517,
+        "unique": 8
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 1.12568,
+        "max_call_usd": 0.14074,
+        "unique": 8
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 1.12552,
+        "max_call_usd": 0.14072,
+        "unique": 8
+      }
+    },
+    "rows": 8,
+    "utf8_json_bytes": 6108
+  },
+  "pilot_behavior": {
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "max_bytes": 1908,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 0.1749192,
+        "max_call_usd": 0.0036825,
+        "unique": 48
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.0584088,
+        "max_call_usd": 0.0012552,
+        "unique": 48
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 0.63994656,
+        "max_call_usd": 0.01350096,
+        "unique": 48
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 0.25503456,
+        "max_call_usd": 0.00548196,
+        "unique": 48
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.09659,
+        "max_call_usd": 0.00204425,
+        "unique": 48
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.048182,
+        "max_call_usd": 0.00103575,
+        "unique": 48
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 0.96626,
+        "max_call_usd": 0.02045,
+        "unique": 48
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 0.48218,
+        "max_call_usd": 0.010365,
+        "unique": 48
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 1.93204,
+        "max_call_usd": 0.04089,
+        "unique": 48
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 1.9318,
+        "max_call_usd": 0.040885,
+        "unique": 48
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 7.73008,
+        "max_call_usd": 0.1636,
+        "unique": 48
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 7.72912,
+        "max_call_usd": 0.16358,
+        "unique": 48
+      }
+    },
+    "rows": 48,
+    "utf8_json_bytes": 85448
+  },
+  "pilot_decision": {
+    "manifest_sha256": "fe69e00966fdef83d803b4c0835c68e969f8755297cfa9c5de0f46abc97180a5",
+    "max_bytes": 1908,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 0.0879438,
+        "max_call_usd": 0.0036825,
+        "unique": 24
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.0296886,
+        "max_call_usd": 0.0012552,
+        "unique": 24
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 0.32210376,
+        "max_call_usd": 0.01350096,
+        "unique": 24
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 0.12964776,
+        "max_call_usd": 0.00548196,
+        "unique": 24
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.0486985,
+        "max_call_usd": 0.00204425,
+        "unique": 24
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.0244945,
+        "max_call_usd": 0.00103575,
+        "unique": 24
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 0.487165,
+        "max_call_usd": 0.02045,
+        "unique": 24
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 0.245125,
+        "max_call_usd": 0.010365,
+        "unique": 24
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 0.97409,
+        "max_call_usd": 0.04089,
+        "unique": 24
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 0.97397,
+        "max_call_usd": 0.040885,
+        "unique": 24
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 3.89732,
+        "max_call_usd": 0.1636,
+        "unique": 24
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 3.89684,
+        "max_call_usd": 0.16358,
+        "unique": 24
+      }
+    },
+    "rows": 24,
+    "utf8_json_bytes": 44338
+  },
+  "pilot_prediction": {
+    "manifest_sha256": "062b1de483fe4a029e0e56982a83f75b318dafbef782cd2bfd32e1de7f8788fa",
+    "max_bytes": 1774,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 0.0869754,
+        "max_call_usd": 0.0036423,
+        "unique": 24
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.0287202,
+        "max_call_usd": 0.001215,
+        "unique": 24
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 0.3178428,
+        "max_call_usd": 0.01332408,
+        "unique": 24
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 0.1253868,
+        "max_call_usd": 0.00530508,
+        "unique": 24
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.0478915,
+        "max_call_usd": 0.00201075,
+        "unique": 24
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.0236875,
+        "max_call_usd": 0.00100225,
+        "unique": 24
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 0.479095,
+        "max_call_usd": 0.020115,
+        "unique": 24
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 0.237055,
+        "max_call_usd": 0.01003,
+        "unique": 24
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 0.95795,
+        "max_call_usd": 0.04022,
+        "unique": 24
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 0.95783,
+        "max_call_usd": 0.040215,
+        "unique": 24
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 3.83276,
+        "max_call_usd": 0.16092,
+        "unique": 24
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 3.83228,
+        "max_call_usd": 0.1609,
+        "unique": 24
+      }
+    },
+    "rows": 24,
+    "utf8_json_bytes": 41110
+  },
+  "pilot_remaining": {
+    "manifest_sha256": "c013f123cd587608ce47786cd8a6a7c0efb98bc00e75379931bad15be2e2c8b6",
+    "max_bytes": 1759,
+    "reservations": {
+      "deepseek-flash/none": {
+        "all_at_max_usd": 1.211418,
+        "max_call_usd": 0.0012207,
+        "unique": 1008
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 5.28899184,
+        "max_call_usd": 0.00533016,
+        "unique": 1008
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 1.005987,
+        "max_call_usd": 0.00101375,
+        "unique": 1008
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 10.06743,
+        "max_call_usd": 0.010145,
+        "unique": 1008
+      }
+    },
+    "rows": 1008,
+    "utf8_json_bytes": 1709580
+  },
+  "pilot_score": {
+    "manifest_sha256": "01c644f30261c1f3707209034b4588f8ec47efd5b8548ce48798e26547efded3",
+    "max_bytes": 1460,
+    "reservations": {
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.1070268,
+        "max_call_usd": 0.001131,
+        "unique": 96
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 0.4669896,
+        "max_call_usd": 0.00493548,
+        "unique": 96
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.088853,
+        "max_call_usd": 0.000939,
+        "unique": 96
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 0.88925,
+        "max_call_usd": 0.0093975,
+        "unique": 96
+      }
+    },
+    "rows": 96,
+    "utf8_json_bytes": 134996
+  },
+  "prediction_controls": {
+    "manifest_sha256": "a4c7218e158e8096df5fd40ac7fca1450e789694638106dc46bd88fb74fc825c",
+    "max_bytes": 1800,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 1.6177614,
+        "max_call_usd": 0.0036501,
+        "unique": 448
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.530331,
+        "max_call_usd": 0.0012228,
+        "unique": 448
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 5.90763624,
+        "max_call_usd": 0.0133584,
+        "unique": 448
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 2.31512424,
+        "max_call_usd": 0.0053394,
+        "unique": 448
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.8891585,
+        "max_call_usd": 0.00201725,
+        "unique": 448
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.4373505,
+        "max_call_usd": 0.00100875,
+        "unique": 448
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 8.894945,
+        "max_call_usd": 0.02018,
+        "unique": 448
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 4.376865,
+        "max_call_usd": 0.010095,
+        "unique": 448
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 17.78541,
+        "max_call_usd": 0.04035,
+        "unique": 448
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 17.78317,
+        "max_call_usd": 0.040345,
+        "unique": 448
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 71.15956,
+        "max_call_usd": 0.16144,
+        "unique": 448
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 71.1506,
+        "max_call_usd": 0.16142,
+        "unique": 448
+      }
+    },
+    "rows": 448,
+    "utf8_json_bytes": 748122
+  },
+  "prediction_core8": {
+    "manifest_sha256": "31e4bdfbfeda3ab8a3abebba8623dd4830d6c6b0821de1e24ae1856513614550",
+    "max_bytes": 1783,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 0.3474774,
+        "max_call_usd": 0.003645,
+        "unique": 96
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.1144566,
+        "max_call_usd": 0.0012177,
+        "unique": 96
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 1.26950472,
+        "max_call_usd": 0.01333596,
+        "unique": 96
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 0.49968072,
+        "max_call_usd": 0.00531696,
+        "unique": 96
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.1912125,
+        "max_call_usd": 0.002013,
+        "unique": 96
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.0943965,
+        "max_call_usd": 0.0010045,
+        "unique": 96
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 1.912845,
+        "max_call_usd": 0.0201375,
+        "unique": 96
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 0.944685,
+        "max_call_usd": 0.0100525,
+        "unique": 96
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 3.82473,
+        "max_call_usd": 0.040265,
+        "unique": 96
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 3.82425,
+        "max_call_usd": 0.04026,
+        "unique": 96
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 15.30276,
+        "max_call_usd": 0.1611,
+        "unique": 96
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 15.30084,
+        "max_call_usd": 0.16108,
+        "unique": 96
+      }
+    },
+    "rows": 96,
+    "utf8_json_bytes": 163026
+  },
+  "prediction_graded": {
+    "manifest_sha256": "05d70867f922bb046c0fb163a1a954cbdc9560d8750e8cfa207ff70dbac56a21",
+    "max_bytes": 1845,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 1.1025807,
+        "max_call_usd": 0.0036636,
+        "unique": 304
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.3646815,
+        "max_call_usd": 0.0012363,
+        "unique": 304
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 4.02993492,
+        "max_call_usd": 0.0134178,
+        "unique": 304
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 1.59215892,
+        "max_call_usd": 0.0053988,
+        "unique": 304
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.60736925,
+        "max_call_usd": 0.0020285,
+        "unique": 304
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.30078525,
+        "max_call_usd": 0.00102,
+        "unique": 304
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 6.0759725,
+        "max_call_usd": 0.0202925,
+        "unique": 304
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 3.0101325,
+        "max_call_usd": 0.0102075,
+        "unique": 304
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 12.148905,
+        "max_call_usd": 0.040575,
+        "unique": 304
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 12.147385,
+        "max_call_usd": 0.04057,
+        "unique": 304
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 48.60778,
+        "max_call_usd": 0.16234,
+        "unique": 304
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 48.6017,
+        "max_call_usd": 0.16232,
+        "unique": 304
+      }
+    },
+    "rows": 304,
+    "utf8_json_bytes": 523701
+  },
+  "prediction_mitigation": {
+    "manifest_sha256": "61412229f60913afd4188551b656141a6b4e807c05ac616a75a509913eb12797",
+    "max_bytes": 1870,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 1.0542546,
+        "max_call_usd": 0.0036711,
+        "unique": 288
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.3551922,
+        "max_call_usd": 0.0012438,
+        "unique": 288
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 3.86053272,
+        "max_call_usd": 0.0134508,
+        "unique": 288
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 1.55106072,
+        "max_call_usd": 0.0054318,
+        "unique": 288
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.5834895,
+        "max_call_usd": 0.00203475,
+        "unique": 288
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.2930415,
+        "max_call_usd": 0.00102625,
+        "unique": 288
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 5.837055,
+        "max_call_usd": 0.020355,
+        "unique": 288
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 2.932575,
+        "max_call_usd": 0.01027,
+        "unique": 288
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 11.67123,
+        "max_call_usd": 0.0407,
+        "unique": 288
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 11.66979,
+        "max_call_usd": 0.040695,
+        "unique": 288
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 46.69644,
+        "max_call_usd": 0.16284,
+        "unique": 288
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 46.69068,
+        "max_call_usd": 0.16282,
+        "unique": 288
+      }
+    },
+    "rows": 288,
+    "utf8_json_bytes": 528486
+  },
+  "prediction_to24": {
+    "manifest_sha256": "76ec90efe1fe24f17be72350b0f47430d9be6dbfd0230ffca280e54bb363728c",
+    "max_bytes": 1778,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 0.6949926,
+        "max_call_usd": 0.0036435,
+        "unique": 192
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.228951,
+        "max_call_usd": 0.0012162,
+        "unique": 192
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 2.53917576,
+        "max_call_usd": 0.01332936,
+        "unique": 192
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 0.99952776,
+        "max_call_usd": 0.00531036,
+        "unique": 192
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.3824565,
+        "max_call_usd": 0.00201175,
+        "unique": 192
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.1888245,
+        "max_call_usd": 0.00100325,
+        "unique": 192
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 3.826005,
+        "max_call_usd": 0.020125,
+        "unique": 192
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 1.889685,
+        "max_call_usd": 0.01004,
+        "unique": 192
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 7.65009,
+        "max_call_usd": 0.04024,
+        "unique": 192
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 7.64913,
+        "max_call_usd": 0.040235,
+        "unique": 192
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 30.60804,
+        "max_call_usd": 0.161,
+        "unique": 192
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 30.6042,
+        "max_call_usd": 0.16098,
+        "unique": 192
+      }
+    },
+    "rows": 192,
+    "utf8_json_bytes": 326178
+  },
+  "prediction_to96": {
+    "manifest_sha256": "706880e16255b4d5aeb78ed3029eb9d2e2c76db1a9a0532f7474615cd015fc58",
+    "max_bytes": 1792,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 3.127197,
+        "max_call_usd": 0.0036477,
+        "unique": 864
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 1.0300098,
+        "max_call_usd": 0.0012204,
+        "unique": 864
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 11.42510424,
+        "max_call_usd": 0.01334784,
+        "unique": 864
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 4.49668824,
+        "max_call_usd": 0.00532884,
+        "unique": 864
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 1.7208295,
+        "max_call_usd": 0.00201525,
+        "unique": 864
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.8494855,
+        "max_call_usd": 0.00100675,
+        "unique": 864
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 17.214775,
+        "max_call_usd": 0.02016,
+        "unique": 864
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 8.501335,
+        "max_call_usd": 0.010075,
+        "unique": 864
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 34.42091,
+        "max_call_usd": 0.04031,
+        "unique": 864
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 34.41659,
+        "max_call_usd": 0.040305,
+        "unique": 864
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 137.7182,
+        "max_call_usd": 0.16128,
+        "unique": 864
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 137.70092,
+        "max_call_usd": 0.16126,
+        "unique": 864
+      }
+    },
+    "rows": 864,
+    "utf8_json_bytes": 1466902
+  },
+  "score_controls": {
+    "manifest_sha256": "526b3621cd6a7e58465233bf7d8edc7172ac19da359e392f0a0754f178757be1",
+    "max_bytes": 1800,
+    "reservations": {
+      "deepseek-flash/none": {
+        "all_at_max_usd": 1.067466,
+        "max_call_usd": 0.001233,
+        "unique": 896
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 4.66018608,
+        "max_call_usd": 0.00538428,
+        "unique": 896
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.886419,
+        "max_call_usd": 0.001024,
+        "unique": 896
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 8.87091,
+        "max_call_usd": 0.0102475,
+        "unique": 896
+      }
+    },
+    "rows": 896,
+    "utf8_json_bytes": 1488460
+  },
+  "score_core8": {
+    "manifest_sha256": "458d3cab931de60c832b0cd358d87fd350da7421699598b0419959c1fb577eed",
+    "max_bytes": 1783,
+    "reservations": {
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.2303712,
+        "max_call_usd": 0.0012279,
+        "unique": 192
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 1.00577664,
+        "max_call_usd": 0.00536184,
+        "unique": 192
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.191304,
+        "max_call_usd": 0.00101975,
+        "unique": 192
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 1.91448,
+        "max_call_usd": 0.010205,
+        "unique": 192
+      }
+    },
+    "rows": 192,
+    "utf8_json_bytes": 324384
+  },
+  "score_graded": {
+    "manifest_sha256": "e65eaabca0e790bd4efdf150b27e12c618f6c2ccaab7e678b35ce285fbe05f8d",
+    "max_bytes": 1845,
+    "reservations": {
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.73398,
+        "max_call_usd": 0.0012465,
+        "unique": 608
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 3.20463264,
+        "max_call_usd": 0.00544368,
+        "unique": 608
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.609522,
+        "max_call_usd": 0.00103525,
+        "unique": 608
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 6.09978,
+        "max_call_usd": 0.01036,
+        "unique": 608
+      }
+    },
+    "rows": 608,
+    "utf8_json_bytes": 1042120
+  },
+  "score_to24": {
+    "manifest_sha256": "ae78b70a5b8e877b34c359e97a6aeb3caf585a77b596300771636ed1c9881923",
+    "max_bytes": 1778,
+    "reservations": {
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.4608,
+        "max_call_usd": 0.0012264,
+        "unique": 384
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 2.01180672,
+        "max_call_usd": 0.00535524,
+        "unique": 384
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.382656,
+        "max_call_usd": 0.0010185,
+        "unique": 384
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 3.82944,
+        "max_call_usd": 0.0101925,
+        "unique": 384
+      }
+    },
+    "rows": 384,
+    "utf8_json_bytes": 648960
+  },
+  "score_to96": {
+    "manifest_sha256": "26f70cff94cb01227f92a4534bdeb26e9d29f89a03cf5c5ebe3886bd68047388",
+    "max_bytes": 1792,
+    "reservations": {
+      "deepseek-flash/none": {
+        "all_at_max_usd": 2.0731704,
+        "max_call_usd": 0.0012306,
+        "unique": 1728
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 9.05124,
+        "max_call_usd": 0.00537372,
+        "unique": 1728
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 1.721594,
+        "max_call_usd": 0.001022,
+        "unique": 1728
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 17.2289,
+        "max_call_usd": 0.0102275,
+        "unique": 1728
+      }
+    },
+    "rows": 1728,
+    "utf8_json_bytes": 2918888
+  },
+  "smoke_behavior": {
+    "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
+    "max_bytes": 1775,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 0.0429216,
+        "max_call_usd": 0.0036426,
+        "unique": 12
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.013794,
+        "max_call_usd": 0.0012153,
+        "unique": 12
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 0.15643056,
+        "max_call_usd": 0.0133254,
+        "unique": 12
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 0.06020256,
+        "max_call_usd": 0.0053064,
+        "unique": 12
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.023474,
+        "max_call_usd": 0.002011,
+        "unique": 12
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.011372,
+        "max_call_usd": 0.0010025,
+        "unique": 12
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 0.23483,
+        "max_call_usd": 0.0201175,
+        "unique": 12
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 0.11381,
+        "max_call_usd": 0.0100325,
+        "unique": 12
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 0.46954,
+        "max_call_usd": 0.040225,
+        "unique": 12
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 0.46948,
+        "max_call_usd": 0.04022,
+        "unique": 12
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 1.87864,
+        "max_call_usd": 0.16094,
+        "unique": 12
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 1.8784,
+        "max_call_usd": 0.16092,
+        "unique": 12
+      }
+    },
+    "rows": 12,
+    "utf8_json_bytes": 18668
+  },
+  "smoke_score": {
+    "manifest_sha256": "d125e2b73ed7a55a5adb459bf5f36121a7ab439e8998237a9058351405b7df68",
+    "max_bytes": 1638,
+    "reservations": {
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.013641,
+        "max_call_usd": 0.0011844,
+        "unique": 12
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 0.05952936,
+        "max_call_usd": 0.00517044,
+        "unique": 12
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.0113255,
+        "max_call_usd": 0.0009835,
+        "unique": 12
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 0.113345,
+        "max_call_usd": 0.0098425,
+        "unique": 12
+      }
+    },
+    "rows": 12,
+    "utf8_json_bytes": 17750
+  },
+  "source_1": {
+    "manifest_sha256": "53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864",
+    "max_bytes": 1407,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 3.7239168,
+        "max_call_usd": 0.0035322,
+        "unique": 1056
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 1.1714592,
+        "max_call_usd": 0.0011151,
+        "unique": 1056
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 13.53187968,
+        "max_call_usd": 0.01283964,
+        "unique": 1056
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 5.11120896,
+        "max_call_usd": 0.00486552,
+        "unique": 1056
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 2.021392,
+        "max_call_usd": 0.001919,
+        "unique": 1056
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.97252,
+        "max_call_usd": 0.00092575,
+        "unique": 1056
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 20.22184,
+        "max_call_usd": 0.0191975,
+        "unique": 1056
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 9.73312,
+        "max_call_usd": 0.009265,
+        "unique": 1056
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 40.43312,
+        "max_call_usd": 0.038385,
+        "unique": 1056
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 40.42784,
+        "max_call_usd": 0.03838,
+        "unique": 1056
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 161.77472,
+        "max_call_usd": 0.15358,
+        "unique": 1056
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 161.7536,
+        "max_call_usd": 0.15356,
+        "unique": 1056
+      }
+    },
+    "rows": 1056,
+    "utf8_json_bytes": 1465504
+  },
+  "source_2": {
+    "manifest_sha256": "ce08a1bb46f75fe85b61a1a406b52138d3ad39dcc875c245ce9def1b90236f14",
+    "max_bytes": 1407,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 3.7239168,
+        "max_call_usd": 0.0035322,
+        "unique": 1056
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 1.1714592,
+        "max_call_usd": 0.0011151,
+        "unique": 1056
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 13.53187968,
+        "max_call_usd": 0.01283964,
+        "unique": 1056
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 5.11120896,
+        "max_call_usd": 0.00486552,
+        "unique": 1056
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 2.021392,
+        "max_call_usd": 0.001919,
+        "unique": 1056
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.97252,
+        "max_call_usd": 0.00092575,
+        "unique": 1056
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 20.22184,
+        "max_call_usd": 0.0191975,
+        "unique": 1056
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 9.73312,
+        "max_call_usd": 0.009265,
+        "unique": 1056
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 40.43312,
+        "max_call_usd": 0.038385,
+        "unique": 1056
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 40.42784,
+        "max_call_usd": 0.03838,
+        "unique": 1056
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 161.77472,
+        "max_call_usd": 0.15358,
+        "unique": 1056
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 161.7536,
+        "max_call_usd": 0.15356,
+        "unique": 1056
+      }
+    },
+    "rows": 1056,
+    "utf8_json_bytes": 1465504
+  },
+  "source_pilot": {
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "max_bytes": 1417,
+    "reservations": {
+      "deepseek-flash/high": {
+        "all_at_max_usd": 0.0282816,
+        "max_call_usd": 0.0035352,
+        "unique": 8
+      },
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.0089448,
+        "max_call_usd": 0.0011181,
+        "unique": 8
+      },
+      "deepseek-v4-pro/high": {
+        "all_at_max_usd": 0.10282272,
+        "max_call_usd": 0.01285284,
+        "unique": 8
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 0.03902976,
+        "max_call_usd": 0.00487872,
+        "unique": 8
+      },
+      "gpt-6-luna/high": {
+        "all_at_max_usd": 0.015372,
+        "max_call_usd": 0.0019215,
+        "unique": 8
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.007426,
+        "max_call_usd": 0.00092825,
+        "unique": 8
+      },
+      "gpt-6.1-terra/high": {
+        "all_at_max_usd": 0.15378,
+        "max_call_usd": 0.0192225,
+        "unique": 8
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 0.07432,
+        "max_call_usd": 0.00929,
+        "unique": 8
+      },
+      "gpt-6.2-sol/high": {
+        "all_at_max_usd": 0.30748,
+        "max_call_usd": 0.038435,
+        "unique": 8
+      },
+      "gpt-6.2-sol/low": {
+        "all_at_max_usd": 0.30744,
+        "max_call_usd": 0.03843,
+        "unique": 8
+      },
+      "gpt-6.3-astra/high": {
+        "all_at_max_usd": 1.23024,
+        "max_call_usd": 0.15378,
+        "unique": 8
+      },
+      "gpt-6.3-astra/low": {
+        "all_at_max_usd": 1.23008,
+        "max_call_usd": 0.15376,
+        "unique": 8
+      }
+    },
+    "rows": 8,
+    "utf8_json_bytes": 11336
+  },
+  "temperature": {
+    "manifest_sha256": "b99d58b9c24a78c02d4b14063df89bf81c9eddad49896fd956984c8aaeea9b1b",
+    "max_bytes": 1404,
+    "reservations": {
+      "deepseek-flash/none": {
+        "all_at_max_usd": 0.0066948,
+        "max_call_usd": 0.0011196,
+        "unique": 6
+      },
+      "deepseek-v4-pro/none": {
+        "all_at_max_usd": 0.0292116,
+        "max_call_usd": 0.00488532,
+        "unique": 6
+      },
+      "gpt-6-luna/none": {
+        "all_at_max_usd": 0.005558,
+        "max_call_usd": 0.0009295,
+        "unique": 6
+      },
+      "gpt-6.1-terra/none": {
+        "all_at_max_usd": 0.055625,
+        "max_call_usd": 0.0093025,
+        "unique": 6
+      }
+    },
+    "rows": 6,
+    "utf8_json_bytes": 8348
+  }
+}

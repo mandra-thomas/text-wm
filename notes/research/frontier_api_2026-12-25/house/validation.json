@@ -1,0 +1,104 @@
+{
+  "fixture": "Two recorded alternatives, then remove the less likely. No API calls.",
+  "models": {
+    "gemma4-31b-it": {
+      "evaluation": 192,
+      "max_abs_error": {
+        "binary_probability": 1.1102230246251565e-16,
+        "joint_mass": 1.1102230246251565e-16,
+        "log_odds": 3.552713678800501e-15
+      },
+      "original_gate_match": true,
+      "paired": 96,
+      "paired_bounds_contain_all": true,
+      "practice": 1104,
+      "single_candidate_bounds_contain_all": true,
+      "synthetic_one_candidate_cutoff_action_identified": 62
+    },
+    "llama3.1-8b": {
+      "evaluation": 192,
+      "max_abs_error": {
+        "binary_probability": 5.551115123125783e-17,
+        "joint_mass": 1.1102230246251565e-16,
+        "log_odds": 4.440892098500626e-16
+      },
+      "original_gate_match": true,
+      "paired": 96,
+      "paired_bounds_contain_all": true,
+      "practice": 1104,
+      "single_candidate_bounds_contain_all": true,
+      "synthetic_one_candidate_cutoff_action_identified": 8
+    },
+    "mistral-7b-v0.3": {
+      "evaluation": 192,
+      "max_abs_error": {
+        "binary_probability": 1.1102230246251565e-16,
+        "joint_mass": 1.1102230246251565e-16,
+        "log_odds": 8.881784197001252e-16
+      },
+      "original_gate_match": true,
+      "paired": 96,
+      "paired_bounds_contain_all": true,
+      "practice": 1104,
+      "single_candidate_bounds_contain_all": true,
+      "synthetic_one_candidate_cutoff_action_identified": 57
+    },
+    "olmo2-7b-instruct": {
+      "evaluation": 192,
+      "max_abs_error": {
+        "binary_probability": 5.551115123125783e-17,
+        "joint_mass": 1.1102230246251565e-16,
+        "log_odds": 4.440892098500626e-16
+      },
+      "original_gate_match": true,
+      "paired": 96,
+      "paired_bounds_contain_all": true,
+      "practice": 1104,
+      "single_candidate_bounds_contain_all": true,
+      "synthetic_one_candidate_cutoff_action_identified": 0
+    },
+    "qwen3-8b": {
+      "evaluation": 192,
+      "max_abs_error": {
+        "binary_probability": 1.1102230246251565e-16,
+        "joint_mass": 1.1102230246251565e-16,
+        "log_odds": 1.7763568394002505e-15
+      },
+      "original_gate_match": true,
+      "paired": 96,
+      "paired_bounds_contain_all": true,
+      "practice": 1104,
+      "single_candidate_bounds_contain_all": true,
+      "synthetic_one_candidate_cutoff_action_identified": 45
+    },
+    "qwen3.5-9b": {
+      "evaluation": 192,
+      "max_abs_error": {
+        "binary_probability": 5.551115123125783e-17,
+        "joint_mass": 1.1102230246251565e-16,
+        "log_odds": 2.220446049250313e-16
+      },
+      "original_gate_match": true,
+      "paired": 96,
+      "paired_bounds_contain_all": true,
+      "practice": 1104,
+      "single_candidate_bounds_contain_all": true,
+      "synthetic_one_candidate_cutoff_action_identified": 0
+    },
+    "qwen3.8-27b": {
+      "evaluation": 192,
+      "max_abs_error": {
+        "binary_probability": 5.551115123125783e-17,
+        "joint_mass": 1.1102230246251565e-16,
+        "log_odds": 2.220446049250313e-16
+      },
+      "original_gate_match": true,
+      "paired": 96,
+      "paired_bounds_contain_all": true,
+      "practice": 1104,
+      "single_candidate_bounds_contain_all": true,
+      "synthetic_one_candidate_cutoff_action_identified": 2
+    }
+  },
+  "source": "53ed9387"
+}
