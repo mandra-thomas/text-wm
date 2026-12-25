@@ -52,14 +52,14 @@ The [six-policy study](../rollout_extension/PROTOCOL.md) uses generated feasibil
 | deepseek-flash, none | measurement validation | 282 | 312 | 312 | pass | ineligible | 0.015551 |
 | deepseek-flash, none | outcome pilot | 8 | 8 | 8 | ineligible | ineligible | 0.000435 |
 | deepseek-flash, none | role pilot | 71 | 72 | 72 | ineligible | ineligible | 0.002628 |
-| deepseek-flash, none | sgu expansion | 147 | 168 | 420 | pending | pending | 0.008378 |
+| deepseek-flash, none | sgu expansion | 174 | 200 | 420 | pending | pending | 0.009992 |
 | deepseek-flash, none | sgu pilot | 32 | 32 | 32 | pass | ineligible | 0.001775 |
 | deepseek-flash, none | sgu primary | 207 | 224 | 224 | pass | ineligible | 0.011010 |
 | deepseek-v4-pro, none | measurement validation | 279 | 312 | 312 | pass | ineligible | 0.062933 |
-| deepseek-v4-pro, none | role controls | 775 | 776 | 896 | pending | pending | 0.111504 |
+| deepseek-v4-pro, none | role controls | 838 | 840 | 896 | pending | pending | 0.121045 |
 | deepseek-v4-pro, none | role pilot | 72 | 72 | 72 | ineligible | pass | 0.012003 |
 | gpt-6-luna, high | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.001886 |
-| gpt-6-luna, none | role controls | 456 | 456 | 896 | pending | pending | 0.015225 |
+| gpt-6-luna, none | role controls | 520 | 520 | 896 | pending | pending | 0.017389 |
 | gpt-6-luna, none | role pilot | 72 | 72 | 72 | ineligible | pass | 0.002390 |
 | gpt-6-luna, none | sgu pilot | 31 | 32 | 32 | ineligible | ineligible | 0.001280 |
 | gpt-6.1-terra, high | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.012708 |
