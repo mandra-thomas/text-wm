@@ -72,7 +72,7 @@ openai,gpt-6.2-sol,high,decision_core8,sealed core forecast,analysis released,96
 openai,gpt-6.2-sol,high,role_pilot,last check unfunded,no published attempts,72,2,0,0,,,,,,,,72,0.207194000,0.305460000,19a60ab5e9fadb75d9ce2e2067bd66af82f565f85209904a1e1a746318d12c40
 openai,gpt-6.2-sol,high,sgu_pilot,last check funded,analyzed,32,4,32,32,0.025306,0.06055,,,,,,32,0.100217000,0.312090000,830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8
 openai,gpt-6.2-sol,low,decision_core8,sealed core forecast,analysis released,96,8,96,96,0.094856000,0.229940000,0.306891000,3.889350000,pilot_behavior,48,96,,,,ffc9049a80695e55b0e0ef1f8fd7ab1ed7624a5c16346ec168aace8c81d5a9ca
-openai,gpt-6.2-sol,low,role_controls,last check funded,partial,896,32,712,712,0.482204,1.14176,,,,,,248,0.712582000,2.447790000,dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb
+openai,gpt-6.2-sol,low,role_controls,last check funded,partial,896,32,840,840,0.56891,1.34714,,,,,,120,0.344812000,2.447530000,dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb
 openai,gpt-6.2-sol,low,role_pilot,last check funded,analyzed,72,2,72,72,0.048546,0.11475,,,,,,72,0.207194000,0.305420000,19a60ab5e9fadb75d9ce2e2067bd66af82f565f85209904a1e1a746318d12c40
 openai,gpt-6.2-sol,low,sgu_pilot,last check funded,analyzed,32,4,32,32,0.025276,0.06052,,,,,,32,0.100217000,0.312050000,830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8
 openai,gpt-6.3-astra,high,prediction_core8,sealed core forecast,analysis released,96,8,96,96,0.388608000,0.889920000,1.267968000,15.302760000,pilot_behavior,48,96,,,,31e4bdfbfeda3ab8a3abebba8623dd4830d6c6b0821de1e24ae1856513614550
