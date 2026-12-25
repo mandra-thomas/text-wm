@@ -9,7 +9,7 @@ deepseek,deepseek-flash,high,explicit_pilot,last check funded,analyzed,8,4,8,8,0
 deepseek,deepseek-flash,high,matched_1,sealed core forecast,analysis released,144,12,144,139,0.073753200,0.147506400,0.086654880,0.479239200,matched_pilot,8,144,,,,ea805d525251267443c884904d4cb1daf5db8b9895a74d0b40e4ad2630f7733c
 deepseek,deepseek-flash,high,outcome_main,last check funded,analyzed,128,16,128,127,0.019545348,0.042741,,,,,,128,0.440575800,0.027519900,3da4a95a5f7efe455d3f2a701671b9cd33f1674d8b21985c5e3aa54f3356f2dc
 deepseek,deepseek-flash,high,outcome_pilot,last check funded,analyzed,8,4,8,8,0.000870252,0.0018534,,,,,,8,0.027530400,0.027530400,3f22269ac0692892729c413045eceac49d370f8d0aac55fa9ccbba2c58cd6b8b
-deepseek,deepseek-flash,high,source_1,sealed core forecast,partial,1056,16,980,543,1.052772486,2.162143500,0.461260800,3.723916800,source_pilot,8,1056,,,,53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864
+deepseek,deepseek-flash,high,source_1,sealed core forecast,analysis released,1056,16,1056,587,1.153219338,2.327594400,0.461260800,3.723916800,source_pilot,8,1056,,,,53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864
 deepseek,deepseek-flash,high,source_2,sealed core forecast,no published attempts,1056,16,0,0,,,0.461260800,3.723916800,source_pilot,8,1056,,,,ce08a1bb46f75fe85b61a1a406b52138d3ad39dcc875c245ce9def1b90236f14
 deepseek,deepseek-flash,none,alf_1,sealed core forecast,analysis released,128,16,128,128,0.004922556,0.013006200,0.018225480,0.128783400,alf_pilot,8,128,,,,292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06
 deepseek,deepseek-flash,none,alf_2,sealed core forecast,no published attempts,64,8,0,0,,,0.009508200,0.066133200,alf_pilot,8,64,,,,4338b35ca258dd90cf9baca383d3ffcb0895b67695f7842afc875df054e6f896
@@ -22,10 +22,10 @@ deepseek,deepseek-flash,none,explicit_pilot,last check funded,analyzed,8,4,8,8,0
 deepseek,deepseek-flash,none,measurement_validation,last check funded,analyzed,312,16,312,282,0.015550914,0.0422409,,,,,,16,0.021776100,0.021776100,f6abb2a6ca9afc887737ed6884c7c1b93249cf44d24eccb968a6d3dab710415f
 deepseek,deepseek-flash,none,outcome_pilot,last check funded,analyzed,8,4,8,8,0.000435084,0.0009078,,,,,,8,0.008112000,0.008112000,3f22269ac0692892729c413045eceac49d370f8d0aac55fa9ccbba2c58cd6b8b
 deepseek,deepseek-flash,none,role_pilot,last check funded,analyzed,72,2,72,71,0.002627808,0.006648,,,,,,72,0.012459720,0.008823600,19a60ab5e9fadb75d9ce2e2067bd66af82f565f85209904a1e1a746318d12c40
-deepseek,deepseek-flash,none,sgu_expansion,last check funded,partial,420,30,72,61,0.003694854,0.0104379,,,,,,380,0.087517170,0.040659300,0106299bdd3c09049e2b6ded2c5dc23be64324852cf54e918a2db0c7b7c9d1d6
+deepseek,deepseek-flash,none,sgu_expansion,last check funded,partial,420,30,104,91,0.0051606,0.0150252,,,,,,348,0.080074800,0.040719900,0106299bdd3c09049e2b6ded2c5dc23be64324852cf54e918a2db0c7b7c9d1d6
 deepseek,deepseek-flash,none,sgu_pilot,last check funded,analyzed,32,4,32,32,0.0017754,0.0035508,,,,,,32,0.006019650,0.009221400,830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8
 deepseek,deepseek-flash,none,sgu_primary,last check funded,analyzed,224,16,224,207,0.01100976,0.031992,,,,,,24,0.005436210,0.030123900,c8e8705d99ed8bb11fc413fa4cf8e42bc04ff2dc26fdc967db27a78afe3e1faf
-deepseek,deepseek-flash,none,source_1,sealed core forecast,partial,1056,16,982,952,0.038071500,0.121301400,0.182445120,1.171459200,source_pilot,8,1056,,,,53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864
+deepseek,deepseek-flash,none,source_1,sealed core forecast,analysis released,1056,16,1056,1024,0.040651128,0.130518000,0.182445120,1.171459200,source_pilot,8,1056,,,,53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864
 deepseek,deepseek-flash,none,source_2,sealed core forecast,no published attempts,1056,16,0,0,,,0.182445120,1.171459200,source_pilot,8,1056,,,,ce08a1bb46f75fe85b61a1a406b52138d3ad39dcc875c245ce9def1b90236f14
 deepseek,deepseek-v4-pro,high,alf_1,sealed core forecast,analysis released,128,16,128,120,0.121211024,0.272474400,0.226868928,1.582096560,alf_pilot,8,128,,,,292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06
 deepseek,deepseek-v4-pro,high,alf_2,sealed core forecast,no published attempts,64,8,0,0,,,0.115591476,0.798710880,alf_pilot,8,64,,,,4338b35ca258dd90cf9baca383d3ffcb0895b67695f7842afc875df054e6f896
@@ -33,7 +33,7 @@ deepseek,deepseek-v4-pro,high,craft_1,sealed core forecast,analysis released,620
 deepseek,deepseek-v4-pro,high,craft_2,sealed core forecast,no published attempts,1108,48,0,0,,,3.939376584,13.811611440,craft_pilot,8,1108,,,,2c014124815053bebce3dc0cbfc1c46b6b34e37dac9d8596ca7e0effe4306095
 deepseek,deepseek-v4-pro,high,craft_games,sealed core forecast,awaiting menu prerequisite,192,8,,,,,2.378991120,2.378991120,,,192,,,,
 deepseek,deepseek-v4-pro,high,matched_1,sealed core forecast,analysis released,144,12,144,0,0.596659712,1.216512000,1.559226240,1.719558720,matched_pilot,8,144,,,,ea805d525251267443c884904d4cb1daf5db8b9895a74d0b40e4ad2630f7733c
-deepseek,deepseek-v4-pro,high,source_1,sealed core forecast,partial,1056,16,966,0,4.013720040,8.448826320,4.252989312,13.531879680,source_pilot,8,1056,,,,53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864
+deepseek,deepseek-v4-pro,high,source_1,sealed core forecast,analysis released,1056,16,1056,0,4.492528832,9.236436000,4.252989312,13.531879680,source_pilot,8,1056,,,,53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864
 deepseek,deepseek-v4-pro,high,source_2,sealed core forecast,no published attempts,1056,16,0,0,,,4.252989312,13.531879680,source_pilot,8,1056,,,,ce08a1bb46f75fe85b61a1a406b52138d3ad39dcc875c245ce9def1b90236f14
 deepseek,deepseek-v4-pro,none,alf_1,sealed core forecast,analysis released,128,16,128,128,0.017991688,0.056889360,0.079073280,0.555664560,alf_pilot,8,128,,,,292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06
 deepseek,deepseek-v4-pro,none,alf_2,sealed core forecast,no published attempts,64,8,0,0,,,0.041271516,0.285494880,alf_pilot,8,64,,,,4338b35ca258dd90cf9baca383d3ffcb0895b67695f7842afc875df054e6f896
@@ -42,15 +42,15 @@ deepseek,deepseek-v4-pro,none,craft_2,sealed core forecast,no published attempts
 deepseek,deepseek-v4-pro,none,craft_games,sealed core forecast,awaiting menu prerequisite,192,8,,,,,0.839343120,0.839343120,,,192,,,,
 deepseek,deepseek-v4-pro,none,matched_1,sealed core forecast,analysis released,144,12,144,144,0.009594112,0.034214400,0.049667904,0.564822720,matched_pilot,8,144,,,,ea805d525251267443c884904d4cb1daf5db8b9895a74d0b40e4ad2630f7733c
 deepseek,deepseek-v4-pro,none,measurement_validation,last check funded,analyzed,312,16,312,279,0.062932628,0.18188676,,,,,,16,0.093090360,0.093090360,f6abb2a6ca9afc887737ed6884c7c1b93249cf44d24eccb968a6d3dab710415f
-deepseek,deepseek-v4-pro,none,prediction_controls,sealed core forecast,no published attempts,448,8,0,0,,,0.428354784,2.315124240,pilot_behavior,48,448,,,,a4c7218e158e8096df5fd40ac7fca1450e789694638106dc46bd88fb74fc825c
+deepseek,deepseek-v4-pro,none,prediction_controls,sealed core forecast,analysis released,448,8,448,448,0.116831968,0.252120000,0.428354784,2.315124240,pilot_behavior,48,448,,,,a4c7218e158e8096df5fd40ac7fca1450e789694638106dc46bd88fb74fc825c
 deepseek,deepseek-v4-pro,none,prediction_core8,sealed core forecast,analysis released,96,8,96,96,0.027473820,0.054947640,0.091757952,0.499680720,pilot_behavior,48,96,,,,31e4bdfbfeda3ab8a3abebba8623dd4830d6c6b0821de1e24ae1856513614550
 deepseek,deepseek-v4-pro,none,prediction_graded,sealed core forecast,no published attempts,304,8,0,0,,,0.291339048,1.592158920,pilot_behavior,48,304,,,,05d70867f922bb046c0fb163a1a954cbdc9560d8750e8cfa207ff70dbac56a21
 deepseek,deepseek-v4-pro,none,prediction_mitigation,sealed core forecast,no published attempts,288,8,0,0,,,0.282120696,1.551060720,pilot_behavior,48,288,,,,61412229f60913afd4188551b656141a6b4e807c05ac616a75a509913eb12797
 deepseek,deepseek-v4-pro,none,prediction_to24,sealed core forecast,no published attempts,192,16,0,0,,,0.183515904,0.999527760,pilot_behavior,48,192,,,,76ec90efe1fe24f17be72350b0f47430d9be6dbfd0230ffca280e54bb363728c
 deepseek,deepseek-v4-pro,none,prediction_to96,sealed core forecast,no published attempts,864,72,0,0,,,0.825855888,4.496688240,pilot_behavior,48,864,,,,706880e16255b4d5aeb78ed3029eb9d2e2c76db1a9a0532f7474615cd015fc58
-deepseek,deepseek-v4-pro,none,role_controls,last check funded,partial,896,32,584,584,0.085049448,0.23673672,,,,,,376,0.282645792,0.309561120,dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb
+deepseek,deepseek-v4-pro,none,role_controls,last check funded,partial,896,32,648,648,0.0936386,0.26240808,,,,,,312,0.234522288,0.308829840,dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb
 deepseek,deepseek-v4-pro,none,role_pilot,last check funded,analyzed,72,2,72,72,0.01200276,0.02890536,,,,,,72,0.054205008,0.038496480,19a60ab5e9fadb75d9ce2e2067bd66af82f565f85209904a1e1a746318d12c40
-deepseek,deepseek-v4-pro,none,source_1,sealed core forecast,partial,1056,16,976,976,0.106997396,0.522848040,0.793698048,5.063815680,source_pilot,8,1056,,,,53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864
+deepseek,deepseek-v4-pro,none,source_1,sealed core forecast,analysis released,1056,16,1056,1056,0.112680084,0.566257560,0.793698048,5.063815680,source_pilot,8,1056,,,,53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864
 deepseek,deepseek-v4-pro,none,source_2,sealed core forecast,no published attempts,1056,16,0,0,,,0.793698048,5.063815680,source_pilot,8,1056,,,,ce08a1bb46f75fe85b61a1a406b52138d3ad39dcc875c245ce9def1b90236f14
 openai,gpt-6-luna,high,alf_1,sealed core forecast,analysis released,128,16,128,128,0.008453800,0.014893000,0.018944250,0.234007500,alf_pilot,8,128,,,,292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06
 openai,gpt-6-luna,high,alf_2,sealed core forecast,no published attempts,64,8,0,0,,,0.009804600,0.118455000,alf_pilot,8,64,,,,4338b35ca258dd90cf9baca383d3ffcb0895b67695f7842afc875df054e6f896
@@ -58,7 +58,7 @@ openai,gpt-6-luna,high,role_pilot,last check unfunded,no published attempts,72,2
 openai,gpt-6-luna,high,sgu_pilot,last check funded,analyzed,32,4,32,32,0.0018863,0.0036485,,,,,,32,0.005842850,0.015602500,830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8
 openai,gpt-6-luna,none,alf_1,sealed core forecast,analysis released,128,16,128,128,0.004612800,0.011052000,0.014950650,0.104919500,alf_pilot,8,128,,,,292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06
 openai,gpt-6-luna,none,alf_2,sealed core forecast,no published attempts,64,8,0,0,,,0.007807800,0.053911000,alf_pilot,8,64,,,,4338b35ca258dd90cf9baca383d3ffcb0895b67695f7842afc875df054e6f896
-openai,gpt-6-luna,none,role_controls,last check funded,partial,896,32,264,264,0.0088128,0.0210375,,,,,,696,0.100013550,0.058808000,dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb
+openai,gpt-6-luna,none,role_controls,last check funded,partial,896,32,328,328,0.010946,0.0261305,,,,,,632,0.090818650,0.058913000,dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb
 openai,gpt-6-luna,none,role_pilot,last check funded,analyzed,72,2,72,72,0.0023898,0.0057,,,,,,72,0.010359700,0.007325000,19a60ab5e9fadb75d9ce2e2067bd66af82f565f85209904a1e1a746318d12c40
 openai,gpt-6-luna,none,sgu_pilot,last check funded,analyzed,32,4,32,31,0.0012798,0.003042,,,,,,32,0.005010850,0.007656500,830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8
 openai,gpt-6.1-terra,high,decision_core8,sealed core forecast,analysis released,96,8,96,96,0.246523000,0.314065000,0.384949500,1.945395000,pilot_behavior,48,96,,,,ffc9049a80695e55b0e0ef1f8fd7ab1ed7624a5c16346ec168aace8c81d5a9ca
@@ -69,7 +69,7 @@ openai,gpt-6.1-terra,none,role_pilot,last check unfunded,no published attempts,7
 openai,gpt-6.1-terra,none,sgu_pilot,last check funded,analyzed,32,4,32,32,0.012703,0.030325,,,,,,32,0.050108500,0.076625000,830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8
 openai,gpt-6.2-sol,high,decision_core8,sealed core forecast,analysis released,96,8,96,96,0.096446000,0.231530000,0.346827000,3.889830000,pilot_behavior,48,96,,,,ffc9049a80695e55b0e0ef1f8fd7ab1ed7624a5c16346ec168aace8c81d5a9ca
 openai,gpt-6.2-sol,high,role_pilot,last check unfunded,no published attempts,72,2,0,0,,,,,,,,72,0.207194000,0.305460000,19a60ab5e9fadb75d9ce2e2067bd66af82f565f85209904a1e1a746318d12c40
-openai,gpt-6.2-sol,high,sgu_pilot,last check unfunded,no published attempts,32,4,0,0,,,,,,,,32,0.100217000,0.312090000,830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8
+openai,gpt-6.2-sol,high,sgu_pilot,last check funded,analyzed,32,4,32,32,0.025306,0.06055,,,,,,32,0.100217000,0.312090000,830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8
 openai,gpt-6.2-sol,low,decision_core8,sealed core forecast,analysis released,96,8,96,96,0.094856000,0.229940000,0.306891000,3.889350000,pilot_behavior,48,96,,,,ffc9049a80695e55b0e0ef1f8fd7ab1ed7624a5c16346ec168aace8c81d5a9ca
 openai,gpt-6.2-sol,low,role_pilot,last check unfunded,no published attempts,72,2,0,0,,,,,,,,72,0.207194000,0.305420000,19a60ab5e9fadb75d9ce2e2067bd66af82f565f85209904a1e1a746318d12c40
 openai,gpt-6.2-sol,low,sgu_pilot,last check funded,analyzed,32,4,32,32,0.025276,0.06052,,,,,,32,0.100217000,0.312050000,830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8
