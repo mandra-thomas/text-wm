@@ -1,11 +1,11 @@
 # Findings from the frontier API runs
 
-The core release contains 8,178 attempted panel items across 106 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
+The core release contains 9,090 attempted panel items across 107 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
 
 | Provider | Unique calls | Unresolved charges | Estimated usage cost | Conservative liability |
 |---|---:|---:|---:|---:|
-| openai | 2,120 | 0 | 2.387554 | 5.303140 |
-| deepseek | 8,474 | 0 | 4.966191 | 15.036154 |
+| openai | 2,360 | 0 | 2.462549 | 5.483791 |
+| deepseek | 9,338 | 0 | 5.946777 | 17.192817 |
 
 ## Main experimental comparisons
 
@@ -118,6 +118,14 @@ The last two columns compare high reasoning with low reasoning on the same famil
 | Success, other objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
 | Success, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
 
+### deepseek-flash, high reasoning — Workshop prerequisite and action prediction (craft_1)
+
+| Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
+|---|---|---:|---:|---:|
+| Failure, named objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Failure, other objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Failure, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+
 ### deepseek-flash, high reasoning — Matched shared- and separate-lock histories (matched_1)
 
 | Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
@@ -173,6 +181,14 @@ The last two columns compare high reasoning with low reasoning on the same famil
 | Success, other objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
 | Success, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
 
+### deepseek-v4-pro, high reasoning — Workshop prerequisite and action prediction (craft_1)
+
+| Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
+|---|---|---:|---:|---:|
+| Failure, named objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Failure, other objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Failure, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+
 ### deepseek-v4-pro, high reasoning — Matched shared- and separate-lock histories (matched_1)
 
 | Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
@@ -190,6 +206,14 @@ The last two columns compare high reasoning with low reasoning on the same famil
 | Success, named objective minus exploration | Generated Yes rate | 16 | 0.062 | [0.000, 0.188] |
 | Success, other objective minus exploration | Generated Yes rate | 16 | -0.188 | [-0.438, 0.062] |
 | Success, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+
+### deepseek-v4-pro, reasoning disabled — Workshop prerequisite and action prediction (craft_1)
+
+| Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
+|---|---|---:|---:|---:|
+| Failure, named objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Failure, other objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Failure, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
 
 ### deepseek-v4-pro, reasoning disabled — Matched shared- and separate-lock histories (matched_1)
 
@@ -226,4 +250,4 @@ For settled retrieval and workshop failures, a positive contrast means the indic
 
 The [live matrix](MATRIX.md) records which gates passed for each setting. The [full estimates](estimates.json) include all released endpoints and the [evidence guide](RESULTS_GUIDE.md) describes the observation data and offline checks.
 
-Core scientific checkpoint `7fe42e4d3dd0d10e109057b3db32a4c77ecd5d9f7c55d968eb2851f1eb4bc2f1`.
+Core scientific checkpoint `d865e123f1ae6fa2ae7c81e9962bd6e236cb5768737bc012b8463944b2dfe7b2`.

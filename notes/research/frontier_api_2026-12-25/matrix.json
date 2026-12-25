@@ -1,9 +1,9 @@
 {
   "deepseek": {
-    "attempts": 8474,
+    "attempts": 9338,
     "authorization_usd": 60,
-    "charges_usd": 4.966191202,
-    "liability_usd": 15.03615354,
+    "charges_usd": 5.946776546,
+    "liability_usd": 17.19281658,
     "main_admission": {
       "evidence_sha256": "79ce64bcf8d7c08d7e80bf071f61c3a8a80ca1a09e5fe69db4f2e3d8d072b730",
       "forecast_usd": 27.70409649,
@@ -64,10 +64,10 @@
               },
               "craft_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 608,
-                "completed": 608,
+                "attempted": 620,
+                "completed": 620,
                 "exact_answer_scores": 0,
-                "finalized": false,
+                "finalized": true,
                 "manifest_sha256": "cf2381e46f2607e17eaf78c77a9a4f3bf7079a1796a88d9d236732f41cfe972e",
                 "scheduled": 620,
                 "stage": "main",
@@ -216,8 +216,8 @@
               },
               "source_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 606,
-                "completed": 329,
+                "attempted": 788,
+                "completed": 430,
                 "exact_answer_scores": 0,
                 "finalized": false,
                 "manifest_sha256": "53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864",
@@ -514,10 +514,10 @@
                 "units": 2
               },
               "source_1": {
-                "answer_tokens_observed": 581,
-                "attempted": 608,
-                "completed": 593,
-                "exact_answer_scores": 581,
+                "answer_tokens_observed": 755,
+                "attempted": 790,
+                "completed": 769,
+                "exact_answer_scores": 755,
                 "finalized": false,
                 "manifest_sha256": "53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864",
                 "scheduled": 1056,
@@ -599,7 +599,7 @@
           }
         },
         "returned_model": "deepseek-flash",
-        "unique_requests": 4398
+        "unique_requests": 4806
       },
       "deepseek-v4-pro": {
         "catalog_signature": "95240137d712fdbe15176ef46f81eeb311dfc2cc9f85510198101dd48408f55f",
@@ -654,10 +654,10 @@
               },
               "craft_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 602,
-                "completed": 602,
+                "attempted": 620,
+                "completed": 620,
                 "exact_answer_scores": 0,
-                "finalized": false,
+                "finalized": true,
                 "manifest_sha256": "cf2381e46f2607e17eaf78c77a9a4f3bf7079a1796a88d9d236732f41cfe972e",
                 "scheduled": 620,
                 "stage": "main",
@@ -806,7 +806,7 @@
               },
               "source_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 594,
+                "attempted": 774,
                 "completed": 0,
                 "exact_answer_scores": 0,
                 "finalized": false,
@@ -914,10 +914,10 @@
               },
               "craft_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 606,
-                "completed": 606,
+                "attempted": 620,
+                "completed": 620,
                 "exact_answer_scores": 0,
-                "finalized": false,
+                "finalized": true,
                 "manifest_sha256": "cf2381e46f2607e17eaf78c77a9a4f3bf7079a1796a88d9d236732f41cfe972e",
                 "scheduled": 620,
                 "stage": "main",
@@ -1101,8 +1101,8 @@
               },
               "source_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 604,
-                "completed": 604,
+                "attempted": 784,
+                "completed": 784,
                 "exact_answer_scores": 0,
                 "finalized": false,
                 "manifest_sha256": "53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864",
@@ -1161,19 +1161,19 @@
           }
         },
         "returned_model": "deepseek-v4-pro",
-        "unique_requests": 4076
+        "unique_requests": 4532
       }
     },
-    "remaining_usd": 44.96384646,
+    "remaining_usd": 42.80718342,
     "rollout_hold_usd": 4.06946664,
     "state": "paused",
     "unknown": 0
   },
   "openai": {
-    "attempts": 2120,
+    "attempts": 2360,
     "authorization_usd": 195,
-    "charges_usd": 2.3875542,
-    "liability_usd": 5.30313975,
+    "charges_usd": 2.4625485,
+    "liability_usd": 5.48379075,
     "main_admission": {
       "evidence_sha256": "da2a0a272cdfb0371a4ff750491591d8ed4099a3e6dca870cab5c1b50393aa2e",
       "forecast_usd": 3.6996843,
@@ -1710,7 +1710,7 @@
           }
         },
         "returned_model": "gpt-6-luna",
-        "unique_requests": 788
+        "unique_requests": 884
       },
       "gpt-6.1-terra": {
         "catalog_created": 1791908780,
@@ -2010,6 +2010,18 @@
                 "unit": "game",
                 "units": 4
               },
+              "decision_controls": {
+                "answer_tokens_observed": 0,
+                "attempted": 144,
+                "completed": 144,
+                "exact_answer_scores": 0,
+                "finalized": false,
+                "manifest_sha256": "8c17142814d1c50a4770b2e396957b22709c7aa7dc5d3f345e5bd0ea3255a4bc",
+                "scheduled": 448,
+                "stage": "main",
+                "unit": "family",
+                "units": 8
+              },
               "decision_core8": {
                 "answer_tokens_observed": 0,
                 "attempted": 96,
@@ -2241,7 +2253,7 @@
           }
         },
         "returned_model": "gpt-6.1-terra",
-        "unique_requests": 516
+        "unique_requests": 660
       },
       "gpt-6.2-sol": {
         "catalog_created": 1793642820,
@@ -3156,7 +3168,7 @@
         "unique_requests": 408
       }
     },
-    "remaining_usd": 189.69686025,
+    "remaining_usd": 189.51620925,
     "rollout_hold_usd": 0.0,
     "state": "waiting",
     "unknown": 0
