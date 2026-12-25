@@ -1,0 +1,28 @@
+{
+  "conditional_draws": 2000,
+  "loss_rows": 1008,
+  "models": {
+    "gemma4-31b-it": true,
+    "llama3.1-8b": false,
+    "mistral-7b-v0.3": false,
+    "olmo2-7b-instruct": false,
+    "qwen3-8b": false,
+    "qwen3.5-9b": false,
+    "qwen3.8-27b": true
+  },
+  "predictions": 96768,
+  "prior_max_abs": 9.681144774731365e-14,
+  "prior_rows": 6048,
+  "prior_values": 24192,
+  "refit_draws": 500,
+  "rotation_max_abs": 1.0658141036401503e-14,
+  "seed": 25122026,
+  "source": "7af705d7ba7f600f716dca8fb54eeb5e73b318be",
+  "source_hashes": {
+    "reliability_interventions/history/predictions.csv.gz": "b23f58e22edb3c1a11948adece0a629b12cbe41c1ded91ec851b59bed2b03a5b",
+    "selective_reasoning/history/data/bg_state.csv.gz": "60aed48a575e1a93432766b5520665f5ec4fb47b06b5a467588a0ee21cbe437f",
+    "selective_reasoning/history/data/eligibility.csv": "00bf197b4ae451aad8e34edc94a50960b5c48faa5e518bc23653f40bd5027443",
+    "selective_reasoning/history/data/neutral.csv.gz": "9a492cc5ce3bf882890debdf59cc19e81166c3d89386b8211ef22246cdb069f5",
+    "selective_reasoning/history/data/scores.csv.gz": "e85b42fc5629ab9a6f4b2a86107fe61b8c45df37310609cb1a932938992d9394"
+  }
+}

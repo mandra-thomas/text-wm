@@ -70,3 +70,5 @@ The separate [public DeepSeek tokenizer experiment](tokenizer/README.md) measure
 [What scores, generated replies and decisions establish about objective use](measurement_scope/measurement_scope_results.md)
 
 [Direct choices when the guaranteed payoff changes](variable_thresholds/README.md)
+
+[Forecasting strong-law ordering, thresholds and regret from weaker observations](reliability_interventions/predictive/README.md)
