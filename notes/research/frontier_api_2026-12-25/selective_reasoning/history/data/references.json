@@ -1,0 +1,2954 @@
+{
+  "absolute": [
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "zero",
+      "value": "0.49583333333333335"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "ceiling_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "ceiling_down",
+      "value": "0.66875"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_down",
+      "value": "0.6604166666666667"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "zero",
+      "value": "0.6999999999999997"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "ceiling_up",
+      "value": "0.7"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_up",
+      "value": "0.6979166666666666"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "zero",
+      "value": "0.41458333333333336"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "ceiling_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "ceiling_down",
+      "value": "0.6270833333333333"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_down",
+      "value": "0.6229166666666667"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "zero",
+      "value": "0.6999999999999997"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "ceiling_up",
+      "value": "0.7"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_up",
+      "value": "0.6958333333333333"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "zero",
+      "value": "0.54375"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "ceiling_up",
+      "value": "0.5833333333333334"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_up",
+      "value": "0.5708333333333333"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "zero",
+      "value": "0.6999999999999997"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "ceiling_up",
+      "value": "0.7"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_up",
+      "value": "0.6958333333333333"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "zero",
+      "value": "0.32083333333333325"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "ceiling_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "ceiling_down",
+      "value": "0.6979166666666666"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_down",
+      "value": "0.6979166666666666"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "zero",
+      "value": "0.6999999999999997"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "ceiling_up",
+      "value": "0.7"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_up",
+      "value": "0.6979166666666666"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "zero",
+      "value": "0.3374999999999999"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "ceiling_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "ceiling_down",
+      "value": "0.675"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_down",
+      "value": "0.675"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "zero",
+      "value": "0.6958333333333332"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "ceiling_up",
+      "value": "0.6958333333333333"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_up",
+      "value": "0.6895833333333333"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "zero",
+      "value": "0.32916666666666655"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "ceiling_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "ceiling_down",
+      "value": "0.6854166666666667"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_down",
+      "value": "0.6833333333333333"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "zero",
+      "value": "0.6999999999999997"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "ceiling_up",
+      "value": "0.7"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_up",
+      "value": "0.7"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "zero",
+      "value": "0.3770833333333334"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "ceiling_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "ceiling_down",
+      "value": "0.6333333333333333"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_down",
+      "value": "0.625"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "zero",
+      "value": "0.6104166666666665"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "ceiling_up",
+      "value": "0.64375"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_up",
+      "value": "0.6375"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "zero",
+      "value": "0.41041666666666665"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "ceiling_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "ceiling_down",
+      "value": "0.61875"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_down",
+      "value": "0.625"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "zero",
+      "value": "0.5999999999999999"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "ceiling_up",
+      "value": "0.6333333333333333"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_up",
+      "value": "0.6291666666666667"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "zero",
+      "value": "0.4520833333333334"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "ceiling_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "ceiling_down",
+      "value": "0.6833333333333333"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_down",
+      "value": "0.6833333333333333"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "zero",
+      "value": "0.5541666666666666"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "ceiling_up",
+      "value": "0.6916666666666667"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_up",
+      "value": "0.6875"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "zero",
+      "value": "0.3416666666666666"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "ceiling_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "ceiling_down",
+      "value": "0.6854166666666667"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "fit_down",
+      "value": "0.6791666666666667"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "zero",
+      "value": "0.6520833333333331"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "ceiling_up",
+      "value": "0.6770833333333334"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "fit_up",
+      "value": "0.6458333333333334"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "zero",
+      "value": "0.40625000000000006"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "ceiling_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "ceiling_down",
+      "value": "0.6354166666666666"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "fit_down",
+      "value": "0.6270833333333333"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "zero",
+      "value": "0.6354166666666665"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "ceiling_up",
+      "value": "0.6520833333333333"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "fit_up",
+      "value": "0.64375"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "zero",
+      "value": "0.33333333333333326"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "ceiling_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "ceiling_down",
+      "value": "0.6958333333333333"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "fit_down",
+      "value": "0.69375"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "zero",
+      "value": "0.6291666666666665"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "ceiling_up",
+      "value": "0.6958333333333333"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "fit_up",
+      "value": "0.69375"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "zero",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "ceiling_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "ceiling_down",
+      "value": "0.5625"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "fit_down",
+      "value": "0.55625"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "zero",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "ceiling_up",
+      "value": "0.5625"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "fit_up",
+      "value": "0.5291666666666667"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "zero",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "ceiling_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "ceiling_down",
+      "value": "0.5958333333333333"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "fit_down",
+      "value": "0.5729166666666666"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "zero",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "ceiling_up",
+      "value": "0.6"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "fit_up",
+      "value": "0.575"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "zero",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "ceiling_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "ceiling_down",
+      "value": "0.6958333333333333"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "fit_down",
+      "value": "0.69375"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "zero",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "ceiling_up",
+      "value": "0.6979166666666666"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "fit_up",
+      "value": "0.6875"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "zero",
+      "value": "0.4416666666666667"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "ceiling_up",
+      "value": "0.5020833333333333"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "ceiling_down",
+      "value": "0.6208333333333333"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_up",
+      "value": "0.49583333333333335"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_down",
+      "value": "0.60625"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "zero",
+      "value": "0.6062499999999998"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "ceiling_up",
+      "value": "0.6375"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_up",
+      "value": "0.6375"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "zero",
+      "value": "0.48541666666666666"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "ceiling_up",
+      "value": "0.5020833333333333"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "ceiling_down",
+      "value": "0.5354166666666667"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_up",
+      "value": "0.49166666666666664"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_down",
+      "value": "0.5166666666666667"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "zero",
+      "value": "0.525"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "ceiling_up",
+      "value": "0.5479166666666667"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "ceiling_down",
+      "value": "0.5020833333333333"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_up",
+      "value": "0.5354166666666667"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "zero",
+      "value": "0.35624999999999996"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "ceiling_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "ceiling_down",
+      "value": "0.6479166666666667"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_down",
+      "value": "0.64375"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "zero",
+      "value": "0.6541666666666665"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "ceiling_up",
+      "value": "0.65625"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_up",
+      "value": "0.6479166666666667"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "zero",
+      "value": "0.31249999999999983"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "ceiling_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "ceiling_down",
+      "value": "0.69375"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_down",
+      "value": "0.6895833333333333"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "zero",
+      "value": "0.6979166666666664"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "ceiling_up",
+      "value": "0.6979166666666666"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_up",
+      "value": "0.69375"
+    },
+    {
+      "arm": "goal",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "zero",
+      "value": "0.38958333333333334"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "ceiling_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "ceiling_down",
+      "value": "0.65625"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_down",
+      "value": "0.6395833333333334"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "zero",
+      "value": "0.6187499999999998"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "ceiling_up",
+      "value": "0.6604166666666667"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_up",
+      "value": "0.6458333333333334"
+    },
+    {
+      "arm": "card",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "zero",
+      "value": "0.3083333333333332"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "ceiling_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "ceiling_down",
+      "value": "0.6916666666666667"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_down",
+      "value": "0.6854166666666667"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "zero",
+      "value": "0.6874999999999997"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "ceiling_up",
+      "value": "0.6895833333333333"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "ceiling_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_up",
+      "value": "0.6854166666666667"
+    },
+    {
+      "arm": "label",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_down",
+      "value": "0.5"
+    }
+  ],
+  "archived_refit_intervals": {
+    "gemma4-31b-it": {
+      "contrasts": [
+        "projected-ordinary",
+        "projected-rule",
+        "projected-mean_update"
+      ],
+      "percentile_95": [
+        [
+          -0.07097772911838023,
+          -0.06639035550129674
+        ],
+        [
+          0.0025400519063921295,
+          0.004672204273207378
+        ],
+        [
+          0.0021461397900387207,
+          0.0033366042661261072
+        ]
+      ],
+      "replicates": 400
+    },
+    "llama3.1-8b": {
+      "contrasts": [
+        "projected-ordinary",
+        "projected-rule",
+        "projected-mean_update"
+      ],
+      "percentile_95": [
+        [
+          -0.00830042180355958,
+          -0.0018373783004623752
+        ],
+        [
+          0.11736412523215559,
+          0.12436453246753852
+        ],
+        [
+          0.014399321325043386,
+          0.04899007563714049
+        ]
+      ],
+      "replicates": 400
+    },
+    "mistral-7b-v0.3": {
+      "contrasts": [
+        "projected-ordinary",
+        "projected-rule",
+        "projected-mean_update"
+      ],
+      "percentile_95": [
+        [
+          -0.06095290075901575,
+          -0.03639811223965425
+        ],
+        [
+          0.04502843071358791,
+          0.05873125480167487
+        ],
+        [
+          0.025513781081565528,
+          0.03393494206320128
+        ]
+      ],
+      "replicates": 400
+    },
+    "olmo2-7b-instruct": {
+      "contrasts": [
+        "projected-ordinary",
+        "projected-rule",
+        "projected-mean_update"
+      ],
+      "percentile_95": [
+        [
+          -0.019059246245503002,
+          -0.009086089728512018
+        ],
+        [
+          0.06976603706586475,
+          0.07951108038480302
+        ],
+        [
+          0.008356229980035016,
+          0.012066383491849384
+        ]
+      ],
+      "replicates": 400
+    },
+    "qwen3-8b": {
+      "contrasts": [
+        "projected-ordinary",
+        "projected-rule",
+        "projected-mean_update"
+      ],
+      "percentile_95": [
+        [
+          -0.006638524149651823,
+          -0.0012976593652244263
+        ],
+        [
+          0.10331173897751311,
+          0.10905634580908714
+        ],
+        [
+          0.0,
+          0.019130632444901836
+        ]
+      ],
+      "replicates": 400
+    },
+    "qwen3.5-9b": {
+      "contrasts": [
+        "projected-ordinary",
+        "projected-rule",
+        "projected-mean_update"
+      ],
+      "percentile_95": [
+        [
+          -0.01610558567325932,
+          -0.0031605842800783612
+        ],
+        [
+          0.06256581011817389,
+          0.07755724630608765
+        ],
+        [
+          0.025768010829807918,
+          0.03675254387126589
+        ]
+      ],
+      "replicates": 400
+    },
+    "qwen3.8-27b": {
+      "contrasts": [
+        "projected-ordinary",
+        "projected-rule",
+        "projected-mean_update"
+      ],
+      "percentile_95": [
+        [
+          -0.08148775493536173,
+          -0.07660550251813188
+        ],
+        [
+          0.014686093291117624,
+          0.019823345403316435
+        ],
+        [
+          0.011671559863851436,
+          0.016662600325690675
+        ]
+      ],
+      "replicates": 400
+    }
+  },
+  "bg_sources": {
+    "gemma4-31b-it": {
+      "commit": "7167f6e6c6e3d97c511268ea85db46cc9d59afbe",
+      "prompt_sha256": "18328760c7d0c152963eae7bfdd518c8cb40d6848107be7dc5f623bafbe4dee1",
+      "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "scores_sha256": "8be9c5d3ebe7b3ecfc2a0cfe79cf28576cd53ade6905c7f70b099eaa5a704367"
+    },
+    "llama3.1-8b": {
+      "commit": "7167f6e6c6e3d97c511268ea85db46cc9d59afbe",
+      "prompt_sha256": "18328760c7d0c152963eae7bfdd518c8cb40d6848107be7dc5f623bafbe4dee1",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "scores_sha256": "c073136f2cf0e3239b911d61b2d137cee60f0e2413a35585b5c568586a0ea8eb"
+    },
+    "mistral-7b-v0.3": {
+      "commit": "7167f6e6c6e3d97c511268ea85db46cc9d59afbe",
+      "prompt_sha256": "18328760c7d0c152963eae7bfdd518c8cb40d6848107be7dc5f623bafbe4dee1",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "scores_sha256": "bd0c5f5baefddda6300989ad57a4184b8ca52ffe335196ad8a0b92edccd799b5"
+    },
+    "olmo2-7b-instruct": {
+      "commit": "7167f6e6c6e3d97c511268ea85db46cc9d59afbe",
+      "prompt_sha256": "18328760c7d0c152963eae7bfdd518c8cb40d6848107be7dc5f623bafbe4dee1",
+      "revision": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
+      "scores_sha256": "6fe64e22e44b5c9f8034529be2a264ed3bc42d1bf6e999099d49cc92da927c30"
+    },
+    "qwen3-8b": {
+      "commit": "7167f6e6c6e3d97c511268ea85db46cc9d59afbe",
+      "prompt_sha256": "18328760c7d0c152963eae7bfdd518c8cb40d6848107be7dc5f623bafbe4dee1",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "scores_sha256": "19ea3faab839c3f87a34477bab7f389aa5ed38b841c154a9df5c13401527677a"
+    },
+    "qwen3.5-9b": {
+      "commit": "7167f6e6c6e3d97c511268ea85db46cc9d59afbe",
+      "prompt_sha256": "18328760c7d0c152963eae7bfdd518c8cb40d6848107be7dc5f623bafbe4dee1",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "scores_sha256": "55a220bd9fa5aa1ccffa324d61c85dd4f789f8a9df6471ded62065def60fdfda"
+    },
+    "qwen3.8-27b": {
+      "commit": "7167f6e6c6e3d97c511268ea85db46cc9d59afbe",
+      "prompt_sha256": "18328760c7d0c152963eae7bfdd518c8cb40d6848107be7dc5f623bafbe4dee1",
+      "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "scores_sha256": "6381c38d69737bfe08f3bbbd8f9b7901382a00b09a47617d5c3f20455409f500"
+    }
+  },
+  "mitigation": {
+    "gemma4-31b-it": {
+      "blind": {
+        "negative": 0.1129575753271913,
+        "open_nonzero": 0.1129575753271913,
+        "positive": 0.1129575753271913,
+        "settled": 8.485861415696563e-06
+      },
+      "mean_update": {
+        "negative": 0.016311384132036495,
+        "open_nonzero": 0.016311384132036495,
+        "positive": 0.016311384132036495,
+        "settled": 8.600298778926524e-06
+      },
+      "ordinary": {
+        "negative": 0.1321729301257498,
+        "open_nonzero": 0.08770372769219136,
+        "positive": 0.043234525258632917,
+        "settled": 1.0535769659812374e-05
+      },
+      "projected": {
+        "negative": 0.018994325105648132,
+        "open_nonzero": 0.018994325105648132,
+        "positive": 0.018994325105648132,
+        "settled": 8.675888737413214e-06
+      },
+      "rule": {
+        "negative": 0.015540393337920651,
+        "open_nonzero": 0.015540393337920651,
+        "positive": 0.015540393337920651,
+        "settled": 0.00014792591033005207
+      }
+    },
+    "llama3.1-8b": {
+      "blind": {
+        "negative": 0.14985139283388538,
+        "open_nonzero": 0.14985139283388538,
+        "positive": 0.14985139283388538,
+        "settled": 0.0295770615655568
+      },
+      "mean_update": {
+        "negative": 0.1102871742410075,
+        "open_nonzero": 0.1102871742410075,
+        "positive": 0.1102871742410075,
+        "settled": 0.05052470740507083
+      },
+      "ordinary": {
+        "negative": 0.14985139283388538,
+        "open_nonzero": 0.14985139283388538,
+        "positive": 0.14985139283388538,
+        "settled": 0.0295770615655568
+      },
+      "projected": {
+        "negative": 0.14512808849015169,
+        "open_nonzero": 0.14512808849015169,
+        "positive": 0.14512808849015169,
+        "settled": 0.03206213340653242
+      },
+      "rule": {
+        "negative": 0.02394115525500547,
+        "open_nonzero": 0.02394115525500547,
+        "positive": 0.02394115525500547,
+        "settled": 0.11066079276400027
+      }
+    },
+    "mistral-7b-v0.3": {
+      "blind": {
+        "negative": 0.13318763120183563,
+        "open_nonzero": 0.13318763120183563,
+        "positive": 0.13318763120183563,
+        "settled": 0.03492718358756077
+      },
+      "mean_update": {
+        "negative": 0.0407266990382233,
+        "open_nonzero": 0.0407266990382233,
+        "positive": 0.0407266990382233,
+        "settled": 0.05025001022483533
+      },
+      "ordinary": {
+        "negative": 0.1422008598879361,
+        "open_nonzero": 0.11974784541215615,
+        "positive": 0.09729483093637621,
+        "settled": 0.015246388817091443
+      },
+      "projected": {
+        "negative": 0.07133664052786376,
+        "open_nonzero": 0.07133664052786377,
+        "positive": 0.07133664052786376,
+        "settled": 0.0459680535942436
+      },
+      "rule": {
+        "negative": 0.019815200663582177,
+        "open_nonzero": 0.019815200663582177,
+        "positive": 0.019815200663582177,
+        "settled": 0.0789625203141213
+      }
+    },
+    "olmo2-7b-instruct": {
+      "blind": {
+        "negative": 0.14090896672976017,
+        "open_nonzero": 0.14090896672976017,
+        "positive": 0.14090896672976017,
+        "settled": 0.12723777151408455
+      },
+      "mean_update": {
+        "negative": 0.0951888850559602,
+        "open_nonzero": 0.0951888850559602,
+        "positive": 0.0951888850559602,
+        "settled": 0.14218121646832416
+      },
+      "ordinary": {
+        "negative": 0.1966444912220715,
+        "open_nonzero": 0.11946722797976066,
+        "positive": 0.04228996473744978,
+        "settled": 0.08485362047705805
+      },
+      "projected": {
+        "negative": 0.10541387313962963,
+        "open_nonzero": 0.10541387313962965,
+        "positive": 0.10541387313962963,
+        "settled": 0.13823165916161562
+      },
+      "rule": {
+        "negative": 0.030937009369438693,
+        "open_nonzero": 0.030937009369438693,
+        "positive": 0.030937009369438693,
+        "settled": 0.20650897573018076
+      }
+    },
+    "qwen3-8b": {
+      "blind": {
+        "negative": 0.12016530841108543,
+        "open_nonzero": 0.12016530841108543,
+        "positive": 0.12016530841108543,
+        "settled": 0.036006532909241655
+      },
+      "mean_update": {
+        "negative": 0.11836404475904787,
+        "open_nonzero": 0.11836404475904787,
+        "positive": 0.11836404475904787,
+        "settled": 0.036254941367688455
+      },
+      "ordinary": {
+        "negative": 0.166870744160628,
+        "open_nonzero": 0.12490808070966479,
+        "positive": 0.08294541725870157,
+        "settled": 0.011002398982328344
+      },
+      "projected": {
+        "negative": 0.12033938738072668,
+        "open_nonzero": 0.12033938738072668,
+        "positive": 0.12033938738072668,
+        "settled": 0.0360274647903626
+      },
+      "rule": {
+        "negative": 0.01431235886480355,
+        "open_nonzero": 0.01431235886480355,
+        "positive": 0.01431235886480355,
+        "settled": 0.06610315227610902
+      }
+    },
+    "qwen3.5-9b": {
+      "blind": {
+        "negative": 0.13707605026493955,
+        "open_nonzero": 0.13707605026493955,
+        "positive": 0.13707605026493955,
+        "settled": 0.07533322883963348
+      },
+      "mean_update": {
+        "negative": 0.06830349937684195,
+        "open_nonzero": 0.06830349937684195,
+        "positive": 0.06830349937684195,
+        "settled": 0.08450071374557638
+      },
+      "ordinary": {
+        "negative": 0.16703844172284069,
+        "open_nonzero": 0.11036759725453815,
+        "positive": 0.05369675278623562,
+        "settled": 0.022958148757319365
+      },
+      "projected": {
+        "negative": 0.10003964484739698,
+        "open_nonzero": 0.10003964484739702,
+        "positive": 0.10003964484739698,
+        "settled": 0.08290611216248035
+      },
+      "rule": {
+        "negative": 0.029779234742838268,
+        "open_nonzero": 0.029779234742838268,
+        "positive": 0.029779234742838268,
+        "settled": 0.13243798587975336
+      }
+    },
+    "qwen3.8-27b": {
+      "blind": {
+        "negative": 0.10599388526857363,
+        "open_nonzero": 0.10599388526857363,
+        "positive": 0.10599388526857363,
+        "settled": 1.1170369838824033e-05
+      },
+      "mean_update": {
+        "negative": 0.006323003856306451,
+        "open_nonzero": 0.006323003856306451,
+        "positive": 0.006323003856306451,
+        "settled": 1.6247650291451176e-05
+      },
+      "ordinary": {
+        "negative": 0.13126414861027688,
+        "open_nonzero": 0.0995269301013697,
+        "positive": 0.0677897115924625,
+        "settled": 2.836132229521825e-05
+      },
+      "projected": {
+        "negative": 0.020458881226913198,
+        "open_nonzero": 0.0204588812269132,
+        "positive": 0.020458881226913198,
+        "settled": 7.323227843142819e-05
+      },
+      "rule": {
+        "negative": 0.003362712866434263,
+        "open_nonzero": 0.003362712866434263,
+        "positive": 0.003362712866434263,
+        "settled": 0.0001880856171827546
+      }
+    }
+  },
+  "orientation": [
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "H0",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "policy": "up",
+      "value": "0.500000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "H0",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "policy": "down",
+      "value": "0.660416667"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "Hn",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "policy": "up",
+      "value": "0.500000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "Hn",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "policy": "down",
+      "value": "0.407171474"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "2",
+      "history": "H0",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "policy": "up",
+      "value": "0.697916667"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "2",
+      "history": "H0",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "policy": "down",
+      "value": "0.500000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "H0",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "policy": "up",
+      "value": "0.500000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "H0",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "policy": "down",
+      "value": "0.556250000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "Hn",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "policy": "up",
+      "value": "0.500000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "Hn",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "policy": "down",
+      "value": "0.283052885"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "2",
+      "history": "H0",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "policy": "up",
+      "value": "0.529166667"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "2",
+      "history": "H0",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "policy": "down",
+      "value": "0.500000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "H0",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "policy": "up",
+      "value": "0.495833333"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "H0",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "policy": "down",
+      "value": "0.606250000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "Hn",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "policy": "up",
+      "value": "0.496514423"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "Hn",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "policy": "down",
+      "value": "0.237740385"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "2",
+      "history": "H0",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "policy": "up",
+      "value": "0.637500000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "2",
+      "history": "H0",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "policy": "down",
+      "value": "0.500000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "H0",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "policy": "up",
+      "value": "0.500000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "H0",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "policy": "down",
+      "value": "0.689583333"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "Hn",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "policy": "up",
+      "value": "0.500000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "Hn",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "policy": "down",
+      "value": "0.283052885"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "2",
+      "history": "H0",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "policy": "up",
+      "value": "0.693750000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "2",
+      "history": "H0",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "policy": "down",
+      "value": "0.500000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "H0",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "policy": "up",
+      "value": "0.500000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "H0",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "policy": "down",
+      "value": "0.679166667"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "Hn",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "policy": "up",
+      "value": "0.500000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "Hn",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "policy": "down",
+      "value": "0.359735577"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "2",
+      "history": "H0",
+      "level": "2",
+      "model": "qwen3-8b",
+      "policy": "up",
+      "value": "0.645833333"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "2",
+      "history": "H0",
+      "level": "2",
+      "model": "qwen3-8b",
+      "policy": "down",
+      "value": "0.500000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "H0",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "policy": "up",
+      "value": "0.500000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "H0",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "policy": "down",
+      "value": "0.625000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "Hn",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "policy": "up",
+      "value": "0.500000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "Hn",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "policy": "down",
+      "value": "0.255168269"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "2",
+      "history": "H0",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "policy": "up",
+      "value": "0.637500000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "2",
+      "history": "H0",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "policy": "down",
+      "value": "0.500000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "H0",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "policy": "up",
+      "value": "0.500000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "H0",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "policy": "down",
+      "value": "0.697916667"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "Hn",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "policy": "up",
+      "value": "0.500000000"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "-2",
+      "history": "Hn",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "policy": "down",
+      "value": "0.230769231"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "2",
+      "history": "H0",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "policy": "up",
+      "value": "0.697916667"
+    },
+    {
+      "fit_history": "H0",
+      "fit_level": "2",
+      "history": "H0",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "policy": "down",
+      "value": "0.500000000"
+    }
+  ],
+  "wording": [
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_down",
+      "value": "0.6604166666666667"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_up",
+      "value": "0.6979166666666666"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_down",
+      "value": "0.6104166666666666"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_up",
+      "value": "0.6979166666666666"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_up",
+      "value": "0.5583333333333333"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "-2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_down",
+      "value": "0.49375"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_up",
+      "value": "0.6979166666666666"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "2",
+      "model": "gemma4-31b-it",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_down",
+      "value": "0.6979166666666666"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_up",
+      "value": "0.6979166666666666"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_down",
+      "value": "0.6625"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_up",
+      "value": "0.6958333333333333"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "-2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_down",
+      "value": "0.6854166666666667"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_up",
+      "value": "0.7"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "2",
+      "model": "qwen3.8-27b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_down",
+      "value": "0.625"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_up",
+      "value": "0.6375"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_down",
+      "value": "0.6208333333333333"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_up",
+      "value": "0.6291666666666667"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "-2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_down",
+      "value": "0.6833333333333333"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_up",
+      "value": "0.6875"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "2",
+      "model": "qwen3.5-9b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "fit_down",
+      "value": "0.6791666666666667"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "fit_up",
+      "value": "0.6458333333333334"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "fit_down",
+      "value": "0.6145833333333334"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "fit_up",
+      "value": "0.6375"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "-2",
+      "model": "qwen3-8b",
+      "rule": "fit_down",
+      "value": "0.6895833333333333"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "fit_up",
+      "value": "0.6916666666666667"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "2",
+      "model": "qwen3-8b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "fit_down",
+      "value": "0.55625"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "fit_up",
+      "value": "0.5291666666666667"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "fit_down",
+      "value": "0.5916666666666667"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "fit_up",
+      "value": "0.5979166666666667"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "-2",
+      "model": "llama3.1-8b",
+      "rule": "fit_down",
+      "value": "0.6958333333333333"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "fit_up",
+      "value": "0.6958333333333333"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "2",
+      "model": "llama3.1-8b",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_up",
+      "value": "0.49583333333333335"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_down",
+      "value": "0.60625"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_up",
+      "value": "0.6375"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_up",
+      "value": "0.48125"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_down",
+      "value": "0.5125"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_up",
+      "value": "0.5395833333333333"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_down",
+      "value": "0.4875"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "-2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_down",
+      "value": "0.6416666666666667"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_up",
+      "value": "0.6458333333333334"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "2",
+      "model": "mistral-7b-v0.3",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_down",
+      "value": "0.6895833333333333"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_up",
+      "value": "0.69375"
+    },
+    {
+      "arm": "goal",
+      "group": "verb",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_down",
+      "value": "0.65625"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_up",
+      "value": "0.6604166666666667"
+    },
+    {
+      "arm": "card",
+      "group": "card",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_down",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_up",
+      "value": "0.5"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "-2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_down",
+      "value": "0.6916666666666667"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_up",
+      "value": "0.68125"
+    },
+    {
+      "arm": "label",
+      "group": "label_noun",
+      "level": "2",
+      "model": "olmo2-7b-instruct",
+      "rule": "fit_down",
+      "value": "0.5"
+    }
+  ]
+}

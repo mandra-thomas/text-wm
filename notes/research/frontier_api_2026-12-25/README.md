@@ -62,3 +62,5 @@ The separate [public DeepSeek tokenizer experiment](tokenizer/README.md) measure
 [Current readiness, unit coverage and sealed job forecasts](current_readiness/README.md)
 
 [Updated crafting answer-format incidence](worlds/INCIDENCE_FOLLOWUP.md)
+
+[Does inference-time reasoning restore selective use of objectives?](selective_reasoning/selective_reasoning_results.md)
