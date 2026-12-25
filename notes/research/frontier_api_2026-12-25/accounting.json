@@ -24,6 +24,28 @@
         "unknown_nd": 0
       },
       {
+        "attempts": 32,
+        "catalog_signature": "4f0e99dd1c98ba8c63ad5c74d797b53263fd1a588657734d207657617e7800a9",
+        "completed": 32,
+        "effort": "high",
+        "estimate_nd": 3225240,
+        "fingerprint_sha256": "c4b3d27e5d4d693d36248cdc334aa31b9ebc9ef3b647d82dfcbcc70c51ec4da8",
+        "guard_nd": 6826800,
+        "model": "deepseek-flash",
+        "offpeak_cached": 1280,
+        "offpeak_input": 11328,
+        "offpeak_output": 2857,
+        "peak_cached": 0,
+        "peak_input": 0,
+        "peak_output": 0,
+        "reservations_nd": 109360200,
+        "returned": "deepseek-flash",
+        "stage": "main",
+        "truncated": 0,
+        "unknown": 0,
+        "unknown_nd": 0
+      },
+      {
         "attempts": 80,
         "catalog_signature": "4f0e99dd1c98ba8c63ad5c74d797b53263fd1a588657734d207657617e7800a9",
         "completed": 77,
@@ -64,6 +86,28 @@
         "returned": "deepseek-flash",
         "stage": "capability",
         "truncated": 4,
+        "unknown": 0,
+        "unknown_nd": 0
+      },
+      {
+        "attempts": 128,
+        "catalog_signature": "4f0e99dd1c98ba8c63ad5c74d797b53263fd1a588657734d207657617e7800a9",
+        "completed": 128,
+        "effort": "none",
+        "estimate_nd": 4922556,
+        "fingerprint_sha256": "c4b3d27e5d4d693d36248cdc334aa31b9ebc9ef3b647d82dfcbcc70c51ec4da8",
+        "guard_nd": 13006200,
+        "model": "deepseek-flash",
+        "offpeak_cached": 10752,
+        "offpeak_input": 42842,
+        "offpeak_output": 128,
+        "peak_cached": 0,
+        "peak_input": 0,
+        "peak_output": 0,
+        "reservations_nd": 128783400,
+        "returned": "deepseek-flash",
+        "stage": "main",
+        "truncated": 0,
         "unknown": 0,
         "unknown_nd": 0
       },
@@ -156,6 +200,28 @@
         "unknown_nd": 0
       },
       {
+        "attempts": 96,
+        "catalog_signature": "95240137d712fdbe15176ef46f81eeb311dfc2cc9f85510198101dd48408f55f",
+        "completed": 96,
+        "effort": "none",
+        "estimate_nd": 27473820,
+        "fingerprint_sha256": "4b5a21ce611806be77eb93bd87a5ba8ebc13e0126bb6622cd2722d8d9d19b9c5",
+        "guard_nd": 54947640,
+        "model": "deepseek-v4-pro",
+        "offpeak_cached": 0,
+        "offpeak_input": 41330,
+        "offpeak_output": 99,
+        "peak_cached": 0,
+        "peak_input": 0,
+        "peak_output": 0,
+        "reservations_nd": 499680720,
+        "returned": "deepseek-v4-pro",
+        "stage": "main",
+        "truncated": 0,
+        "unknown": 0,
+        "unknown_nd": 0
+      },
+      {
         "attempts": 80,
         "catalog_signature": "95240137d712fdbe15176ef46f81eeb311dfc2cc9f85510198101dd48408f55f",
         "completed": 60,
@@ -179,7 +245,7 @@
       }
     ],
     "legacy_nd": 0,
-    "rollout_hold_nd": 0
+    "rollout_hold_nd": 4069466640
   },
   "openai": {
     "groups": [

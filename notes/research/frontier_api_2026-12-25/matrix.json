@@ -1,12 +1,14 @@
 {
   "deepseek": {
-    "attempts": 482,
+    "attempts": 738,
     "authorization_usd": 60,
-    "charges_usd": 0.221592022,
-    "liability_usd": 0.4520895,
+    "charges_usd": 0.257213638,
+    "liability_usd": 4.59633678,
     "main_admission": {
-      "phase": "waiting for successful readiness review",
-      "state": "held"
+      "evidence_sha256": "79ce64bcf8d7c08d7e80bf071f61c3a8a80ca1a09e5fe69db4f2e3d8d072b730",
+      "forecast_usd": 27.70409649,
+      "priced_jobs": 37,
+      "state": "admitted"
     },
     "models": {
       "deepseek-flash": {
@@ -14,6 +16,18 @@
         "efforts": {
           "high": {
             "panels": {
+              "alf_1": {
+                "answer_tokens_observed": 0,
+                "attempted": 32,
+                "completed": 32,
+                "exact_answer_scores": 0,
+                "finalized": false,
+                "manifest_sha256": "292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06",
+                "scheduled": 128,
+                "stage": "main",
+                "unit": "game",
+                "units": 16
+              },
               "alf_pilot": {
                 "answer_tokens_observed": 0,
                 "attempted": 8,
@@ -226,6 +240,18 @@
           },
           "none": {
             "panels": {
+              "alf_1": {
+                "answer_tokens_observed": 128,
+                "attempted": 128,
+                "completed": 128,
+                "exact_answer_scores": 128,
+                "finalized": true,
+                "manifest_sha256": "292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06",
+                "scheduled": 128,
+                "stage": "main",
+                "unit": "game",
+                "units": 16
+              },
               "alf_pilot": {
                 "answer_tokens_observed": 8,
                 "attempted": 8,
@@ -513,7 +539,7 @@
           }
         },
         "returned_model": "deepseek-flash",
-        "unique_requests": 292
+        "unique_requests": 452
       },
       "deepseek-v4-pro": {
         "catalog_signature": "95240137d712fdbe15176ef46f81eeb311dfc2cc9f85510198101dd48408f55f",
@@ -865,6 +891,18 @@
                 "unit": "family",
                 "units": 4
               },
+              "prediction_core8": {
+                "answer_tokens_observed": 0,
+                "attempted": 96,
+                "completed": 96,
+                "exact_answer_scores": 0,
+                "finalized": true,
+                "manifest_sha256": "31e4bdfbfeda3ab8a3abebba8623dd4830d6c6b0821de1e24ae1856513614550",
+                "scheduled": 96,
+                "stage": "main",
+                "unit": "family",
+                "units": 8
+              },
               "smoke_behavior": {
                 "answer_tokens_observed": 2,
                 "attempted": 12,
@@ -967,12 +1005,12 @@
           }
         },
         "returned_model": "deepseek-v4-pro",
-        "unique_requests": 190
+        "unique_requests": 286
       }
     },
-    "remaining_usd": 59.5479105,
-    "rollout_hold_usd": 0.0,
-    "state": "waiting",
+    "remaining_usd": 55.40366322,
+    "rollout_hold_usd": 4.06946664,
+    "state": "paused",
     "unknown": 0
   },
   "openai": {
