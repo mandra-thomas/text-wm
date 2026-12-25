@@ -50,13 +50,14 @@ The [six-policy study](../rollout_extension/PROTOCOL.md) uses generated feasibil
 | deepseek-flash, none | outcome pilot | 8 | 8 | 8 | ineligible | ineligible | 0.000435 |
 | deepseek-flash, none | role pilot | 71 | 72 | 72 | ineligible | ineligible | 0.002628 |
 | deepseek-flash, none | sgu pilot | 32 | 32 | 32 | pass | ineligible | 0.001775 |
-| deepseek-flash, none | sgu primary | 189 | 200 | 224 | pending | pending | 0.009764 |
+| deepseek-flash, none | sgu primary | 207 | 224 | 224 | pass | ineligible | 0.011010 |
 | deepseek-v4-pro, none | measurement validation | 279 | 312 | 312 | pass | ineligible | 0.062933 |
-| deepseek-v4-pro, none | role controls | 328 | 328 | 896 | pending | pending | 0.049306 |
+| deepseek-v4-pro, none | role controls | 392 | 392 | 896 | pending | pending | 0.057819 |
 | deepseek-v4-pro, none | role pilot | 72 | 72 | 72 | ineligible | pass | 0.012003 |
-| gpt-6-luna, none | role controls | 8 | 8 | 896 | pending | pending | 0.000263 |
+| gpt-6-luna, none | role controls | 72 | 72 | 896 | pending | pending | 0.002388 |
 | gpt-6-luna, none | role pilot | 72 | 72 | 72 | ineligible | pass | 0.002390 |
 | gpt-6-luna, none | sgu pilot | 31 | 32 | 32 | ineligible | ineligible | 0.001280 |
 | gpt-6.1-terra, none | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.012703 |
+| gpt-6.2-sol, low | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.025276 |
 
 The [numeric report](milestones.json) gives each panel’s manifest hash, denominators, channel-specific eligibility, cost and available estimates. Cumulative analyses reuse earlier waves. Table costs are incremental. Liability includes unresolved commitments. No partial panel supplies an effect estimate.

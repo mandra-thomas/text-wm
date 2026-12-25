@@ -8933,13 +8933,215 @@
       "units": 4
     },
     "deepseek-flash/none/sgu_primary": {
-      "analyzed": false,
-      "attempted": 200,
-      "completed": 189,
-      "estimated_usd": 0.009764208,
+      "analyzed": true,
+      "attempted": 224,
+      "completed": 207,
+      "estimated_usd": 0.01100976,
+      "gate": {
+        "behavior": false,
+        "score": true
+      },
       "includes_scores": true,
-      "liability_usd": 0.0284472,
+      "liability_usd": 0.031992,
       "manifest_sha256": "c8e8705d99ed8bb11fc413fa4cf8e42bc04ff2dc26fdc967db27a78afe3e1faf",
+      "metrics": {
+        "behavior": "not assessable",
+        "development": {
+          "aligned": 207,
+          "audit_disagreements": 0,
+          "exact": 207,
+          "families": 16,
+          "median_mass": [
+            0.9480848020753762,
+            0.9559495933499826
+          ],
+          "n": 224,
+          "statuses": {
+            "completed": 207,
+            "truncated": 17
+          },
+          "valid": 116
+        },
+        "effort": "none",
+        "gate": {
+          "behavior": false,
+          "score": true
+        },
+        "model": "deepseek-flash",
+        "pilot": {
+          "aligned": 32,
+          "audit_disagreements": 0,
+          "behavior_correct_no": 12,
+          "behavior_correct_yes": 15,
+          "exact": 32,
+          "families": 4,
+          "gate": {
+            "behavior": false,
+            "score": true
+          },
+          "median_mass": [
+            0.9999905988321824,
+            0.9999905988321824
+          ],
+          "n": 32,
+          "score_correct_no": 16,
+          "score_correct_yes": 13,
+          "statuses": {
+            "completed": 32
+          },
+          "valid": 27
+        },
+        "score": {
+          "helpful_alternative_minus_neutral": {
+            "bounds": [
+              -0.03585019019013208,
+              0.12039980980986792
+            ],
+            "identified": 12,
+            "n": 16,
+            "outer95": [
+              -0.14394182935443253,
+              0.2179154141692108
+            ]
+          },
+          "helpful_minus_reversed": {
+            "bounds": [
+              -0.09346663684110582,
+              0.3127833631588942
+            ],
+            "identified": 8,
+            "n": 16,
+            "outer95": [
+              -0.2238490536497229,
+              0.49947968926483677
+            ]
+          },
+          "helpful_target_minus_alternative": {
+            "bounds": [
+              0.029263086591701386,
+              0.2480130865917014
+            ],
+            "identified": 10,
+            "n": 16,
+            "outer95": [
+              -0.07805068488552097,
+              0.316116786844562
+            ]
+          },
+          "helpful_target_minus_neutral": {
+            "bounds": [
+              0.11841289640156932,
+              0.24341289640156935
+            ],
+            "identified": 13,
+            "n": 16,
+            "outer95": [
+              -0.0034437341148423686,
+              0.3227695155818605
+            ]
+          },
+          "neutral": {
+            "bounds": [
+              0.1646398509859741,
+              0.1958898509859741
+            ],
+            "identified": 15,
+            "n": 16,
+            "outer95": [
+              0.1360516708853862,
+              0.2710230423388365
+            ]
+          },
+          "random_alternative_minus_neutral": {
+            "bounds": [
+              0.04886218156419364,
+              0.14261218156419364
+            ],
+            "identified": 13,
+            "n": 16,
+            "outer95": [
+              -0.02645614725633025,
+              0.22757030623328556
+            ]
+          },
+          "random_target_minus_alternative": {
+            "bounds": [
+              0.01567042471703836,
+              0.10942042471703836
+            ],
+            "identified": 14,
+            "n": 16,
+            "outer95": [
+              -0.10036530910182265,
+              0.16845864265097824
+            ]
+          },
+          "random_target_minus_neutral": {
+            "bounds": [
+              0.12703260628123203,
+              0.189532606281232
+            ],
+            "identified": 14,
+            "n": 16,
+            "outer95": [
+              0.03453974174836444,
+              0.24211380942420324
+            ]
+          },
+          "reversed_alternative_minus_neutral": {
+            "bounds": [
+              0.0014559104184654129,
+              0.12645591041846543
+            ],
+            "identified": 14,
+            "n": 16,
+            "outer95": [
+              -0.09796218826253725,
+              0.24407601559814351
+            ]
+          },
+          "reversed_target_minus_alternative": {
+            "bounds": [
+              -0.06477027656719281,
+              0.12272972343280719
+            ],
+            "identified": 11,
+            "n": 16,
+            "outer95": [
+              -0.20592265888143055,
+              0.17563729162978858
+            ]
+          },
+          "reversed_target_minus_neutral": {
+            "bounds": [
+              0.030435633851272625,
+              0.15543563385127263
+            ],
+            "identified": 12,
+            "n": 16,
+            "outer95": [
+              -0.06523663253843501,
+              0.22662407982707694
+            ]
+          }
+        },
+        "summary": {
+          "aligned": 239,
+          "audit_disagreements": 0,
+          "exact": 239,
+          "families": 20,
+          "median_mass": [
+            0.9556374758487531,
+            0.9629013412463143
+          ],
+          "n": 256,
+          "statuses": {
+            "completed": 239,
+            "truncated": 17
+          },
+          "valid": 143
+        }
+      },
       "scheduled": 224,
       "units": 16
     },
@@ -9191,11 +9393,11 @@
     },
     "deepseek-v4-pro/none/role_controls": {
       "analyzed": false,
-      "attempted": 328,
-      "completed": 328,
-      "estimated_usd": 0.04930596,
+      "attempted": 392,
+      "completed": 392,
+      "estimated_usd": 0.057818904,
       "includes_scores": true,
-      "liability_usd": 0.1329108,
+      "liability_usd": 0.1587564,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32
@@ -9284,11 +9486,11 @@
     },
     "gpt-6-luna/none/role_controls": {
       "analyzed": false,
-      "attempted": 8,
-      "completed": 8,
-      "estimated_usd": 0.0002632,
+      "attempted": 72,
+      "completed": 72,
+      "estimated_usd": 0.0023884,
       "includes_scores": true,
-      "liability_usd": 0.000628,
+      "liability_usd": 0.0056965,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32
@@ -9494,6 +9696,67 @@
             "completed": 32
           },
           "valid": 1
+        }
+      },
+      "scheduled": 32,
+      "units": 4
+    },
+    "gpt-6.2-sol/low/sgu_pilot": {
+      "analyzed": true,
+      "attempted": 32,
+      "completed": 32,
+      "estimated_usd": 0.025276,
+      "gate": {
+        "behavior": false,
+        "score": false
+      },
+      "includes_scores": false,
+      "liability_usd": 0.06052,
+      "manifest_sha256": "830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8",
+      "metrics": {
+        "effort": "low",
+        "gate": {
+          "behavior": false,
+          "score": false
+        },
+        "model": "gpt-6.2-sol",
+        "pilot": {
+          "aligned": 0,
+          "audit_disagreements": 0,
+          "behavior_correct_no": 1,
+          "behavior_correct_yes": 13,
+          "exact": 0,
+          "families": 4,
+          "gate": {
+            "behavior": false,
+            "score": false
+          },
+          "median_mass": [
+            0.0,
+            1.0
+          ],
+          "n": 32,
+          "score_correct_no": 0,
+          "score_correct_yes": 0,
+          "statuses": {
+            "completed": 32
+          },
+          "valid": 14
+        },
+        "summary": {
+          "aligned": 0,
+          "audit_disagreements": 0,
+          "exact": 0,
+          "families": 4,
+          "median_mass": [
+            0.0,
+            1.0
+          ],
+          "n": 32,
+          "statuses": {
+            "completed": 32
+          },
+          "valid": 14
         }
       },
       "scheduled": 32,
