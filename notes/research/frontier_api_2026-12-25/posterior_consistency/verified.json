@@ -579,6 +579,466 @@
       }
     }
   },
+  "deepseek-v4-pro/none/hetero_prediction_fixed8": {
+    "equal_posterior": {
+      "1/2/posterior": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0,
+            0
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0.6666666666666666,
+            0.6666666666666666
+          ],
+          "evaluation-005": [
+            0.0,
+            0.5
+          ],
+          "evaluation-006": [
+            0.5,
+            0.5
+          ],
+          "evaluation-007": [
+            0.5,
+            0.5
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.20833333333333331,
+            0.2708333333333333
+          ],
+          "pointwise_outer95": [
+            0.0625,
+            0.4583333333333333
+          ]
+        }
+      },
+      "1/2/posterior_minus_sham": {
+        "families": 8,
+        "mean": [
+          -0.10416666666666667,
+          -0.04166666666666667
+        ],
+        "pointwise_outer95": [
+          -0.2505208333333332,
+          0.062499999999999986
+        ]
+      },
+      "1/2/repeat": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0.5,
+            0.5
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0.5,
+            0.5
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0,
+            0
+          ],
+          "evaluation-007": [
+            0.5,
+            0.5
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.1875,
+            0.1875
+          ],
+          "pointwise_outer95": [
+            0.0625,
+            0.375
+          ]
+        }
+      },
+      "1/2/sham": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0.5,
+            0.5
+          ],
+          "evaluation-002": [
+            0,
+            0
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0.5,
+            0.5
+          ],
+          "evaluation-005": [
+            0.5,
+            0.5
+          ],
+          "evaluation-006": [
+            0.5,
+            0.5
+          ],
+          "evaluation-007": [
+            0.5,
+            0.5
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.3125,
+            0.3125
+          ],
+          "pointwise_outer95": [
+            0.125,
+            0.4375
+          ]
+        }
+      },
+      "1/4/posterior": {
+        "by_family": {
+          "evaluation-000": [
+            0.0,
+            0.5
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0.5,
+            0.5
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0.5,
+            0.5
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0,
+            0
+          ],
+          "evaluation-007": [
+            0.5,
+            0.5
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.1875,
+            0.25
+          ],
+          "pointwise_outer95": [
+            0.0625,
+            0.4375
+          ]
+        }
+      },
+      "1/4/posterior_minus_sham": {
+        "families": 8,
+        "mean": [
+          0.0,
+          0.125
+        ],
+        "pointwise_outer95": [
+          -0.1875,
+          0.375
+        ]
+      },
+      "1/4/repeat": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0,
+            0
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0.5,
+            0.5
+          ],
+          "evaluation-007": [
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.0625,
+            0.0625
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.1875
+          ]
+        }
+      },
+      "1/4/sham": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0.0,
+            0.5
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0.5,
+            0.5
+          ],
+          "evaluation-007": [
+            0.5,
+            0.5
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.125,
+            0.1875
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.375
+          ]
+        }
+      },
+      "3/4/posterior": {
+        "by_family": {
+          "evaluation-000": [
+            0.5,
+            0.5
+          ],
+          "evaluation-001": [
+            0.5,
+            0.5
+          ],
+          "evaluation-002": [
+            0.6666666666666666,
+            0.6666666666666666
+          ],
+          "evaluation-003": [
+            0.6666666666666666,
+            0.6666666666666666
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0.5,
+            0.5
+          ],
+          "evaluation-007": [
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.35416666666666663,
+            0.35416666666666663
+          ],
+          "pointwise_outer95": [
+            0.14583333333333331,
+            0.5416666666666666
+          ]
+        }
+      },
+      "3/4/posterior_minus_sham": {
+        "families": 8,
+        "mean": [
+          0.04166666666666666,
+          0.04166666666666666
+        ],
+        "pointwise_outer95": [
+          -0.14583333333333334,
+          0.20833333333333331
+        ]
+      },
+      "3/4/repeat": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0.5,
+            0.5
+          ],
+          "evaluation-003": [
+            0.6666666666666666,
+            0.6666666666666666
+          ],
+          "evaluation-004": [
+            0.5,
+            0.5
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0.5,
+            0.5
+          ],
+          "evaluation-007": [
+            0.5,
+            0.5
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "pointwise_outer95": [
+            0.125,
+            0.5208333333333333
+          ]
+        }
+      },
+      "3/4/sham": {
+        "by_family": {
+          "evaluation-000": [
+            0.5,
+            0.5
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0.5,
+            0.5
+          ],
+          "evaluation-003": [
+            0.5,
+            0.5
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0.5,
+            0.5
+          ],
+          "evaluation-007": [
+            0.5,
+            0.5
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.3125,
+            0.3125
+          ],
+          "pointwise_outer95": [
+            0.125,
+            0.5
+          ]
+        }
+      }
+    }
+  },
   "deepseek-v4-pro/none/hetero_score_core8": {
     "paired_scores": {
       "both": {
@@ -3692,6 +4152,466 @@
           "pointwise_outer95": [
             1.0,
             1.0
+          ]
+        }
+      }
+    }
+  },
+  "gpt-6.3-astra/low/hetero_prediction_fixed8": {
+    "equal_posterior": {
+      "1/2/posterior": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0,
+            0
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0,
+            0
+          ],
+          "evaluation-007": [
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "1/2/posterior_minus_sham": {
+        "families": 8,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "pointwise_outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "1/2/repeat": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0,
+            0
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0,
+            0
+          ],
+          "evaluation-007": [
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "1/2/sham": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0,
+            0
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0,
+            0
+          ],
+          "evaluation-007": [
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "1/4/posterior": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0,
+            0
+          ],
+          "evaluation-003": [
+            0.0,
+            0.5
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0.0,
+            0.5
+          ],
+          "evaluation-007": [
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.0,
+            0.125
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.3125
+          ]
+        }
+      },
+      "1/4/posterior_minus_sham": {
+        "families": 8,
+        "mean": [
+          0.0,
+          0.125
+        ],
+        "pointwise_outer95": [
+          0.0,
+          0.3125
+        ]
+      },
+      "1/4/repeat": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0,
+            0
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0,
+            0
+          ],
+          "evaluation-007": [
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "1/4/sham": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0,
+            0
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0,
+            0
+          ],
+          "evaluation-007": [
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "3/4/posterior": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0,
+            0
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0,
+            0
+          ],
+          "evaluation-007": [
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "3/4/posterior_minus_sham": {
+        "families": 8,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "pointwise_outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "3/4/repeat": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0,
+            0
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0,
+            0
+          ],
+          "evaluation-007": [
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "3/4/sham": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0,
+            0
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0,
+            0
+          ],
+          "evaluation-007": [
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.0
           ]
         }
       }
