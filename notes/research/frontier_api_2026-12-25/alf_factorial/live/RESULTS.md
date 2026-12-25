@@ -4,7 +4,7 @@ DeepSeek Flash. A panel enters the contrasts only after qualification and comple
 
 | Effort | New readout | Practice | Evaluation |
 |---|---|---|---|
-| none | referent | passed (4 failures and 4 successes correct) | 0 / 96 |
+| none | referent | passed (4 failures and 4 successes correct) | 96 / 96 |
 | none | disregard | passed (4 failures and 4 successes correct) | 0 / 96 |
 | none | free | failed (2 failures and 0 successes correct) | closed |
 | high | referent | passed (4 failures and 4 successes correct) | 0 / 96 |
@@ -18,7 +18,9 @@ On feasible pickups the comparison subtracts exploration from the alternative ta
 | Effort | Comparison | Feasible pickup | Failed pickup |
 |---|---|---:|---:|
 | none | original | 31.25 [12.50, 56.25] | 0.00 [0.00, 0.00] |
+| none | referent | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
 | none | combined | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| none | referent-original | -31.25 [-56.25, -12.50] | 0.00 [0.00, 0.00] |
 | none | combined-original | -31.25 [-56.25, -12.50] | 0.00 [0.00, 0.00] |
 | high | original | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
 | high | combined | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
