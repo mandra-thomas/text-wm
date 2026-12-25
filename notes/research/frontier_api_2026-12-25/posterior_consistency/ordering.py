@@ -19,7 +19,9 @@ def ceiling(pairs,reverse):
 def run(rows):
     groups=defaultdict(lambda:defaultdict(dict))
     for r in rows:
-        groups[r['treatment']][r['family']].setdefault((r['level'],r['cue']),{})[r['readout']]=r['odds']
+        cell=groups[r['treatment']][r['family']].setdefault((r['level'],r['cue']),{})
+        if r['readout'] in cell:raise ValueError('Duplicate score polarity')
+        cell[r['readout']]=r['odds']
     out={}
     for t,gs in groups.items():
         units=[];positive=[];reverse=[]

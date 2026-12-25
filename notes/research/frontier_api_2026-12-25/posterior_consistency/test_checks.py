@@ -24,3 +24,15 @@ class AuditTests(unittest.TestCase):
             # affine expected utility difference exactly on that interval.
             a,b=sorted([p,c]);v=(b-a)*(abs(a-p)+abs(b-p))/2
             self.assertEqual(v,(p-c)**2/2)
+
+    def test_fit_and_purge(self):
+        import readout_link
+        labels=['a','b','c','d','e','f','g','h']
+        names={f:{f,'X'+f} for f in labels};names['b']={'a','b'}
+        observed={f:(i/10,i/10) for i,f in enumerate(labels)}
+        rows={'c':{'decision':observed,'prediction':observed}}
+        obj=readout_link.study(rows,names)['c']
+        self.assertEqual(obj['folds'][0]['training'],6)
+        self.assertLess(obj['mse'],obj['training_mean_mse'])
+        other=observed.copy();other['a']=(0,1)
+        self.assertIn('unidentified',readout_link.study({'c':{'decision':other,'prediction':observed}},names)['c']['status'])

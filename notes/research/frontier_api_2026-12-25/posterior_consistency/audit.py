@@ -63,6 +63,8 @@ def validate_score(root,rows,obs,model,name):
     for rec,r,ref in zip(data,rows,obs,strict=True):
         require({k:v for k,v in rec.items() if k not in ('result','request_key')}==r and ref['id']==r['id'],'input identity')
         a=rec['result'];status=a['status'];stats[status]+=1
+        for k in ['family','hist','cue','level','readout']:
+            require(r[k]==ref[k],'projection metadata')
         require(ref['status']==status and rec['request_key']==digest([model,'none',0,r['messages'],32,None]),'request identity')
         if status in ('completed','truncated'):
             settings=dict(logprobs=True,max_tokens=32,model=model,stream=False,thinking={'type':'disabled'},top_logprobs=20)
@@ -150,6 +152,8 @@ def binary_core(rows,bits,summary):
 
 def run(root):
     base=root/'hetero_extension';roster=json.loads((base/'roster.json').read_bytes())
+    from readout_link import nouns,study
+    links=defaultdict(dict);names={}
     out={}
     for j in roster['jobs']:
         m,e,name,stage,ch=(j[k] for k in ['model','effort','name','stage','channel'])
@@ -162,13 +166,30 @@ def run(root):
         rows=read_lines(source);obs=json.loads((prefix/(name+'.observations.json')).read_bytes())
         x={};summary=json.loads(report.read_bytes())
         if ch=='score':x['raw_score_check']=validate_score(root,rows,obs,m,name)
-        else:obs=obs['panels'][name]
+        else:
+            require(obs['model']==m and obs['effort']==e and obs['readout']==ch,'projection identity')
+            require(summary['model']==m and summary['effort']==e,'summary identity')
+            obs=obs['panels'][name]
+            require(len(obs)==len(rows) and all(type(x) is int and x in (-3,-2,-1,0,1) for x in obs),'binary roster')
+        if stage!='pilot':
+            pilot=json.loads((prefix/(f'hetero_{ch}_pilot.summary.json')).read_bytes())
+            require(pilot['gate']['score' if ch=='score' else 'behavior'],'ineligible series')
         if ch=='score' and stage in ('core8','to24'):
             import ordering
             x['paired_scores']=ordering.run(obs)
         if stage=='fixed8':x['equal_posterior']=invariance(rows,obs,ch=='score')
+        if stage=='fixed8' and ch in ('decision','prediction'):
+            for row in rows:
+                pair=nouns(row)
+                if pair is not None:
+                    if row['family'] in names and names[row['family']]!=pair:raise ValueError('family nouns')
+                    names[row['family']]=pair
+            for cell,group in x['equal_posterior'].items():
+                if 'by_family' in group:links[m+'/'+e+'/'+cell][ch]=group['by_family']
         if ch!='score' and stage=='core8':x['paired_core']=binary_core(rows,obs,summary)
         if x:out['/'.join([m,e,name])]=x
+    independent=study(links,names)
+    if independent:out['matched_readouts']={'prediction_to_choice':independent}
     return out
 if __name__=='__main__':
     if len(sys.argv)!=3:raise SystemExit('audit.py CAMPAIGN_ROOT OUTPUT_JSON')
