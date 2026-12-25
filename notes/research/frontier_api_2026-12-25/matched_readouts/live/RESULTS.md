@@ -38,9 +38,17 @@ Posterior supplied has observed probability-comparison disagreement across route
 
 ## gpt-6.2-sol at low effort
 
-Probability comparison practice recorded 24 of 28 responses. Current status is acquiring.
+Probability comparison practice recorded 28 of 28 responses. Current status is analyzed.
 
-No completed readout panel.
+Probability comparisons and informative controls recorded 24 of 132 responses. Current status is acquiring.
+
+[Coded observations](gpt-6.2-sol.observations.json) and [replayed estimates](gpt-6.2-sol.summary.json).
+
+The probability-comparison instrument passed practice with 16 of 16 explicit cases and 8 of 8 settled cases correct.
+
+On inspected boxes, 8 of 8 replies delivered a parseable answer. Among delivered replies, 8 were correct and 0 were wrong. There were 0 length stops, 0 malformed replies and 0 invalid responses.
+
+Strict comparisons at equality were correct on 4 of 4 cases.
 
 ## deepseek-v4-pro at none effort
 
