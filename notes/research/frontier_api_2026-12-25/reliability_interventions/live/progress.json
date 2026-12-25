@@ -34,13 +34,16 @@
     "state": "analyzed"
   },
   {
-    "attempted": 0,
+    "attempted": 96,
     "channel": "score",
     "effort": "none",
     "model": "deepseek-v4-pro",
+    "qualification": {
+      "score": true
+    },
     "scheduled": 96,
     "stage": "pilot",
-    "state": "registered"
+    "state": "analyzed"
   },
   {
     "attempted": 0,
@@ -163,13 +166,17 @@
     "state": "analyzed"
   },
   {
-    "attempted": 0,
+    "attempted": 40,
     "channel": "decision",
     "effort": "low",
     "model": "gpt-6.2-sol",
+    "qualification": {
+      "behavior": true,
+      "score": false
+    },
     "scheduled": 40,
     "stage": "pilot",
-    "state": "registered"
+    "state": "analyzed"
   },
   {
     "attempted": 0,
