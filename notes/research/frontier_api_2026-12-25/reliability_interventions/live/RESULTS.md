@@ -10,7 +10,7 @@ Counts are attempted observations out of the registered roster. Previously recor
 | deepseek-v4-pro | none | score | pilot | 96 / 96 | [analyzed, passed](deepseek-v4-pro/none/hetero_score_pilot.summary.json) |
 | deepseek-flash | none | score | core8 | 0 / 384 | ineligible after qualification |
 | deepseek-v4-pro | none | prediction | core8 | 192 / 192 | [analyzed, passed](deepseek-v4-pro/none/hetero_prediction_core8.summary.json) |
-| deepseek-v4-pro | none | score | core8 | 0 / 384 | registered |
+| deepseek-v4-pro | none | score | core8 | 192 / 384 | acquiring |
 | deepseek-flash | none | score | fixed8 | 0 / 1056 | ineligible after qualification |
 | deepseek-v4-pro | none | prediction | fixed8 | 0 / 528 | registered |
 | deepseek-v4-pro | none | score | fixed8 | 0 / 1056 | registered |
@@ -23,7 +23,7 @@ Counts are attempted observations out of the registered roster. Previously recor
 | gpt-6.2-sol | low | decision | pilot | 40 / 40 | [analyzed, passed](gpt-6.2-sol/low/hetero_decision_pilot.summary.json) |
 | gpt-6.3-astra | low | prediction | core8 | 192 / 192 | [analyzed, passed](gpt-6.3-astra/low/hetero_prediction_core8.summary.json) |
 | gpt-6.1-terra | none | decision | core8 | 192 / 192 | [analyzed, passed](gpt-6.1-terra/none/hetero_decision_core8.summary.json) |
-| gpt-6.3-astra | low | decision | core8 | 0 / 192 | registered |
+| gpt-6.3-astra | low | decision | core8 | 192 / 192 | [analyzed, passed](gpt-6.3-astra/low/hetero_decision_core8.summary.json) |
 | gpt-6.2-sol | low | decision | core8 | 0 / 192 | registered |
 | gpt-6.3-astra | low | prediction | fixed8 | 0 / 528 | registered |
 | gpt-6.1-terra | none | decision | fixed8 | 0 / 528 | registered |
@@ -53,5 +53,10 @@ Counts are attempted observations out of the registered roster. Previously recor
 - gpt-6.1-terra, none effort, decision, core8, table versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.075. The mean reversal-margin change was 0.125 to 0.125.
 - gpt-6.1-terra, none effort, decision, core8, posterior versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.000. The mean reversal-margin change was 0.000 to 0.000.
 - gpt-6.1-terra, none effort, decision, core8, both versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.075. The mean reversal-margin change was 0.125 to 0.125.
+- gpt-6.3-astra, low effort, decision, core8, table versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.000. The mean reversal-margin change was 0.000 to 0.000.
+- gpt-6.3-astra, low effort, decision, core8, posterior versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.000. The mean reversal-margin change was 0.000 to 0.000.
+- gpt-6.3-astra, low effort, decision, core8, both versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.000. The mean reversal-margin change was 0.000 to 0.000.
 
 Comprehension and readout qualification use disjoint questions. A successful response to an isolated diagnostic does not establish the posterior used on a later trial. Distinguish the paired effect of a rendering from the cause of that effect. The second sham changes a heading and does not measure within-prompt sampling variance.
+
+[Matched independent readouts and held-out forecasts](independent_readouts.json)

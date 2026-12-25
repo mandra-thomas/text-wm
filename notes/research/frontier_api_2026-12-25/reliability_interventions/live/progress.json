@@ -68,13 +68,13 @@
     "state": "analyzed"
   },
   {
-    "attempted": 0,
+    "attempted": 192,
     "channel": "score",
     "effort": "none",
     "model": "deepseek-v4-pro",
     "scheduled": 384,
     "stage": "core8",
-    "state": "registered"
+    "state": "acquiring"
   },
   {
     "attempted": 0,
@@ -209,13 +209,17 @@
     "state": "analyzed"
   },
   {
-    "attempted": 0,
+    "attempted": 192,
     "channel": "decision",
     "effort": "low",
     "model": "gpt-6.3-astra",
+    "qualification": {
+      "behavior": true,
+      "score": false
+    },
     "scheduled": 192,
     "stage": "core8",
-    "state": "registered"
+    "state": "analyzed"
   },
   {
     "attempted": 0,
