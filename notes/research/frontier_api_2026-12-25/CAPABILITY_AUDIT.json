@@ -1,0 +1,1001 @@
+{
+  "attempts": 120,
+  "distinct_ids": 120,
+  "groups": {
+    "gpt-6-luna/high/smoke_behavior": {
+      "caps": {
+        "2048": 12
+      },
+      "counts": {
+        "completed": 12,
+        "reasoning_nonzero": 12,
+        "requests": 12
+      },
+      "formats": {
+        "decision": {
+          "exact": 3,
+          "longer": 2,
+          "other": 1
+        },
+        "prediction": {
+          "punctuated": 6
+        }
+      },
+      "max_exact_error_nats": null,
+      "max_output": 1145,
+      "median_aligned_mass": [],
+      "median_output": 135.5,
+      "top_sizes": {},
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 2144700,
+        "guard_nd": 2847000,
+        "input_tokens": 4682,
+        "output_tokens": 3353,
+        "reasoning_tokens": 3102
+      },
+      "verification_errors": {}
+    },
+    "gpt-6-luna/none/smoke_behavior": {
+      "caps": {
+        "32": 6
+      },
+      "counts": {
+        "completed": 6,
+        "reasoning_nonzero": 0,
+        "requests": 6
+      },
+      "formats": {
+        "decision": {
+          "exact": 6
+        }
+      },
+      "max_exact_error_nats": null,
+      "max_output": 5,
+      "median_aligned_mass": [],
+      "median_output": 5.0,
+      "top_sizes": {},
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 259300,
+        "guard_nd": 625750,
+        "input_tokens": 2443,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "verification_errors": {}
+    },
+    "gpt-6-luna/none/smoke_score": {
+      "caps": {
+        "32": 12
+      },
+      "counts": {
+        "aligned": 11,
+        "all_bytes": 11,
+        "completed": 11,
+        "exact": 5,
+        "first_exact": 11,
+        "reasoning_nonzero": 0,
+        "requests": 12,
+        "score_requests": 12,
+        "truncated": 1,
+        "variants": 0
+      },
+      "formats": {
+        "f": {
+          "exact": 5
+        },
+        "s": {
+          "exact": 6
+        }
+      },
+      "max_exact_error_nats": 1.1102230246251565e-16,
+      "max_output": 32,
+      "median_aligned_mass": [
+        0.9998920913810345,
+        1.0
+      ],
+      "median_output": 5.0,
+      "top_sizes": {
+        "1": 6,
+        "2": 5
+      },
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 487700,
+        "guard_nd": 1154000,
+        "input_tokens": 4442,
+        "output_tokens": 87,
+        "reasoning_tokens": 0
+      },
+      "verification_errors": {}
+    },
+    "gpt-6-luna/none/temperature": {
+      "caps": {
+        "32": 6
+      },
+      "counts": {
+        "aligned": 5,
+        "all_bytes": 5,
+        "completed": 5,
+        "exact": 1,
+        "first_exact": 5,
+        "reasoning_nonzero": 0,
+        "requests": 6,
+        "score_requests": 6,
+        "truncated": 1,
+        "variants": 0
+      },
+      "formats": {
+        "f": {
+          "exact": 2
+        },
+        "s": {
+          "exact": 2,
+          "punctuated": 1
+        }
+      },
+      "max_exact_error_nats": 0.0,
+      "max_output": 32,
+      "median_aligned_mass": [
+        0.999996000008,
+        1.0
+      ],
+      "median_output": 5.0,
+      "top_sizes": {
+        "1": 4,
+        "2": 1
+      },
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 234400,
+        "guard_nd": 542500,
+        "input_tokens": 2054,
+        "output_tokens": 58,
+        "reasoning_tokens": 0
+      },
+      "verification_errors": {}
+    },
+    "gpt-6.1-terra/high/smoke_behavior": {
+      "caps": {
+        "2048": 12
+      },
+      "counts": {
+        "completed": 12,
+        "reasoning_nonzero": 9,
+        "requests": 12
+      },
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "prediction": {
+          "longer": 1,
+          "punctuated": 5
+        }
+      },
+      "max_exact_error_nats": null,
+      "max_output": 694,
+      "median_aligned_mass": [],
+      "median_output": 122.5,
+      "top_sizes": {},
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 16162000,
+        "guard_nd": 23185000,
+        "input_tokens": 4682,
+        "output_tokens": 2296,
+        "reasoning_tokens": 2208
+      },
+      "verification_errors": {}
+    },
+    "gpt-6.1-terra/none/smoke_behavior": {
+      "caps": {
+        "32": 6
+      },
+      "counts": {
+        "completed": 6,
+        "reasoning_nonzero": 0,
+        "requests": 6
+      },
+      "formats": {
+        "decision": {
+          "exact": 6
+        }
+      },
+      "max_exact_error_nats": null,
+      "max_output": 5,
+      "median_aligned_mass": [],
+      "median_output": 5.0,
+      "top_sizes": {},
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 2593000,
+        "guard_nd": 6257500,
+        "input_tokens": 2443,
+        "output_tokens": 30,
+        "reasoning_tokens": 0
+      },
+      "verification_errors": {}
+    },
+    "gpt-6.1-terra/none/smoke_score": {
+      "caps": {
+        "32": 12
+      },
+      "counts": {
+        "aligned": 12,
+        "all_bytes": 12,
+        "completed": 12,
+        "exact": 2,
+        "first_exact": 12,
+        "reasoning_nonzero": 0,
+        "requests": 12,
+        "score_requests": 12,
+        "variants": 0
+      },
+      "formats": {
+        "f": {
+          "exact": 1,
+          "punctuated": 5
+        },
+        "s": {
+          "punctuated": 6
+        }
+      },
+      "max_exact_error_nats": 1.1102230246251565e-16,
+      "max_output": 12,
+      "median_aligned_mass": [
+        0.9999850001124995,
+        1.0
+      ],
+      "median_output": 6.0,
+      "top_sizes": {
+        "1": 10,
+        "2": 2
+      },
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 4827000,
+        "guard_nd": 11490000,
+        "input_tokens": 4442,
+        "output_tokens": 77,
+        "reasoning_tokens": 0
+      },
+      "verification_errors": {}
+    },
+    "gpt-6.1-terra/none/temperature": {
+      "caps": {
+        "32": 6
+      },
+      "counts": {
+        "aligned": 6,
+        "all_bytes": 6,
+        "completed": 6,
+        "exact": 2,
+        "first_exact": 6,
+        "reasoning_nonzero": 0,
+        "requests": 6,
+        "score_requests": 6,
+        "variants": 0
+      },
+      "formats": {
+        "f": {
+          "punctuated": 3
+        },
+        "s": {
+          "punctuated": 3
+        }
+      },
+      "max_exact_error_nats": 2.220446049250313e-16,
+      "max_output": 6,
+      "median_aligned_mass": [
+        0.999996000008,
+        1.0
+      ],
+      "median_output": 6.0,
+      "top_sizes": {
+        "1": 4,
+        "2": 2
+      },
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 2234000,
+        "guard_nd": 5315000,
+        "input_tokens": 2054,
+        "output_tokens": 36,
+        "reasoning_tokens": 0
+      },
+      "verification_errors": {}
+    },
+    "gpt-6.2-sol/high/smoke_behavior": {
+      "caps": {
+        "2048": 12
+      },
+      "counts": {
+        "completed": 12,
+        "reasoning_nonzero": 4,
+        "requests": 12
+      },
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "prediction": {
+          "exact": 2,
+          "other": 1,
+          "punctuated": 3
+        }
+      },
+      "max_exact_error_nats": null,
+      "max_output": 137,
+      "median_aligned_mass": [],
+      "median_output": 5.5,
+      "top_sizes": {},
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 12324000,
+        "guard_nd": 26370000,
+        "input_tokens": 4682,
+        "output_tokens": 296,
+        "reasoning_tokens": 213
+      },
+      "verification_errors": {}
+    },
+    "gpt-6.2-sol/low/smoke_behavior": {
+      "caps": {
+        "2048": 12
+      },
+      "counts": {
+        "completed": 12,
+        "reasoning_nonzero": 0,
+        "requests": 12
+      },
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "prediction": {
+          "exact": 3,
+          "other": 1,
+          "punctuated": 2
+        }
+      },
+      "max_exact_error_nats": null,
+      "max_output": 19,
+      "median_aligned_mass": [],
+      "median_output": 5.0,
+      "top_sizes": {},
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 10124000,
+        "guard_nd": 24170000,
+        "input_tokens": 4682,
+        "output_tokens": 76,
+        "reasoning_tokens": 0
+      },
+      "verification_errors": {}
+    },
+    "gpt-6.3-astra/high/smoke_behavior": {
+      "caps": {
+        "2048": 12
+      },
+      "counts": {
+        "completed": 12,
+        "reasoning_nonzero": 8,
+        "requests": 12
+      },
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "prediction": {
+          "exact": 6
+        }
+      },
+      "max_exact_error_nats": null,
+      "max_output": 30,
+      "median_aligned_mass": [],
+      "median_output": 17.5,
+      "top_sizes": {},
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 44936000,
+        "guard_nd": 101120000,
+        "input_tokens": 4682,
+        "output_tokens": 187,
+        "reasoning_tokens": 111
+      },
+      "verification_errors": {}
+    },
+    "gpt-6.3-astra/low/smoke_behavior": {
+      "caps": {
+        "2048": 12
+      },
+      "counts": {
+        "completed": 12,
+        "reasoning_nonzero": 0,
+        "requests": 12
+      },
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "prediction": {
+          "exact": 6
+        }
+      },
+      "max_exact_error_nats": null,
+      "max_output": 5,
+      "median_aligned_mass": [],
+      "median_output": 5.0,
+      "top_sizes": {},
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 39856000,
+        "guard_nd": 96040000,
+        "input_tokens": 4682,
+        "output_tokens": 60,
+        "reasoning_tokens": 0
+      },
+      "verification_errors": {}
+    }
+  },
+  "ledger_scope": "capability",
+  "model_effort": {
+    "gpt-6-luna/high": {
+      "caps": {
+        "2048": 12
+      },
+      "counts": {
+        "completed": 12,
+        "reasoning_nonzero": 12,
+        "requests": 12
+      },
+      "formats": {
+        "decision": {
+          "exact": 3,
+          "longer": 2,
+          "other": 1
+        },
+        "prediction": {
+          "punctuated": 6
+        }
+      },
+      "max_exact_error_nats": null,
+      "max_output": 1145,
+      "median_aligned_mass": [],
+      "median_output": 135.5,
+      "top_sizes": {},
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 2144700,
+        "guard_nd": 2847000,
+        "input_tokens": 4682,
+        "output_tokens": 3353,
+        "reasoning_tokens": 3102
+      },
+      "verification_errors": {}
+    },
+    "gpt-6-luna/none": {
+      "caps": {
+        "32": 24
+      },
+      "counts": {
+        "aligned": 16,
+        "all_bytes": 16,
+        "completed": 22,
+        "exact": 6,
+        "first_exact": 16,
+        "reasoning_nonzero": 0,
+        "requests": 24,
+        "score_requests": 18,
+        "truncated": 2,
+        "variants": 0
+      },
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "f": {
+          "exact": 7
+        },
+        "s": {
+          "exact": 8,
+          "punctuated": 1
+        }
+      },
+      "max_exact_error_nats": 1.1102230246251565e-16,
+      "max_output": 32,
+      "median_aligned_mass": [
+        0.9999740003384971,
+        1.0
+      ],
+      "median_output": 5.0,
+      "top_sizes": {
+        "1": 10,
+        "2": 6
+      },
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 981400,
+        "guard_nd": 2322250,
+        "input_tokens": 8939,
+        "output_tokens": 175,
+        "reasoning_tokens": 0
+      },
+      "verification_errors": {}
+    },
+    "gpt-6.1-terra/high": {
+      "caps": {
+        "2048": 12
+      },
+      "counts": {
+        "completed": 12,
+        "reasoning_nonzero": 9,
+        "requests": 12
+      },
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "prediction": {
+          "longer": 1,
+          "punctuated": 5
+        }
+      },
+      "max_exact_error_nats": null,
+      "max_output": 694,
+      "median_aligned_mass": [],
+      "median_output": 122.5,
+      "top_sizes": {},
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 16162000,
+        "guard_nd": 23185000,
+        "input_tokens": 4682,
+        "output_tokens": 2296,
+        "reasoning_tokens": 2208
+      },
+      "verification_errors": {}
+    },
+    "gpt-6.1-terra/none": {
+      "caps": {
+        "32": 24
+      },
+      "counts": {
+        "aligned": 18,
+        "all_bytes": 18,
+        "completed": 24,
+        "exact": 4,
+        "first_exact": 18,
+        "reasoning_nonzero": 0,
+        "requests": 24,
+        "score_requests": 18,
+        "variants": 0
+      },
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "f": {
+          "exact": 1,
+          "punctuated": 8
+        },
+        "s": {
+          "punctuated": 9
+        }
+      },
+      "max_exact_error_nats": 2.220446049250313e-16,
+      "max_output": 12,
+      "median_aligned_mass": [
+        0.9999885000722497,
+        1.0
+      ],
+      "median_output": 6.0,
+      "top_sizes": {
+        "1": 14,
+        "2": 4
+      },
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 9654000,
+        "guard_nd": 23062500,
+        "input_tokens": 8939,
+        "output_tokens": 143,
+        "reasoning_tokens": 0
+      },
+      "verification_errors": {}
+    },
+    "gpt-6.2-sol/high": {
+      "caps": {
+        "2048": 12
+      },
+      "counts": {
+        "completed": 12,
+        "reasoning_nonzero": 4,
+        "requests": 12
+      },
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "prediction": {
+          "exact": 2,
+          "other": 1,
+          "punctuated": 3
+        }
+      },
+      "max_exact_error_nats": null,
+      "max_output": 137,
+      "median_aligned_mass": [],
+      "median_output": 5.5,
+      "top_sizes": {},
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 12324000,
+        "guard_nd": 26370000,
+        "input_tokens": 4682,
+        "output_tokens": 296,
+        "reasoning_tokens": 213
+      },
+      "verification_errors": {}
+    },
+    "gpt-6.2-sol/low": {
+      "caps": {
+        "2048": 12
+      },
+      "counts": {
+        "completed": 12,
+        "reasoning_nonzero": 0,
+        "requests": 12
+      },
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "prediction": {
+          "exact": 3,
+          "other": 1,
+          "punctuated": 2
+        }
+      },
+      "max_exact_error_nats": null,
+      "max_output": 19,
+      "median_aligned_mass": [],
+      "median_output": 5.0,
+      "top_sizes": {},
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 10124000,
+        "guard_nd": 24170000,
+        "input_tokens": 4682,
+        "output_tokens": 76,
+        "reasoning_tokens": 0
+      },
+      "verification_errors": {}
+    },
+    "gpt-6.3-astra/high": {
+      "caps": {
+        "2048": 12
+      },
+      "counts": {
+        "completed": 12,
+        "reasoning_nonzero": 8,
+        "requests": 12
+      },
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "prediction": {
+          "exact": 6
+        }
+      },
+      "max_exact_error_nats": null,
+      "max_output": 30,
+      "median_aligned_mass": [],
+      "median_output": 17.5,
+      "top_sizes": {},
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 44936000,
+        "guard_nd": 101120000,
+        "input_tokens": 4682,
+        "output_tokens": 187,
+        "reasoning_tokens": 111
+      },
+      "verification_errors": {}
+    },
+    "gpt-6.3-astra/low": {
+      "caps": {
+        "2048": 12
+      },
+      "counts": {
+        "completed": 12,
+        "reasoning_nonzero": 0,
+        "requests": 12
+      },
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "prediction": {
+          "exact": 6
+        }
+      },
+      "max_exact_error_nats": null,
+      "max_output": 5,
+      "median_aligned_mass": [],
+      "median_output": 5.0,
+      "top_sizes": {},
+      "totals": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "estimate_nd": 39856000,
+        "guard_nd": 96040000,
+        "input_tokens": 4682,
+        "output_tokens": 60,
+        "reasoning_tokens": 0
+      },
+      "verification_errors": {}
+    }
+  },
+  "model_metadata": {
+    "gpt-6-luna": {
+      "catalog_created": 1789406102,
+      "has_fingerprint": false,
+      "returned": "gpt-6-luna"
+    },
+    "gpt-6.1-terra": {
+      "catalog_created": 1791908780,
+      "has_fingerprint": false,
+      "returned": "gpt-6.1-terra"
+    },
+    "gpt-6.2-sol": {
+      "catalog_created": 1793642820,
+      "has_fingerprint": false,
+      "returned": "gpt-6.2-sol"
+    },
+    "gpt-6.3-astra": {
+      "catalog_created": 1796595975,
+      "has_fingerprint": false,
+      "returned": "gpt-6.3-astra"
+    }
+  },
+  "paired_coverage": {
+    "gpt-6-luna/none/smoke_score": {
+      "both_aligned": 5,
+      "both_exact": 2,
+      "scheduled_in_ledger": 6,
+      "strict_action_known": 2
+    },
+    "gpt-6-luna/none/temperature": {
+      "both_aligned": 2,
+      "both_exact": 0,
+      "scheduled_in_ledger": 3,
+      "strict_action_known": 0
+    },
+    "gpt-6.1-terra/none/smoke_score": {
+      "both_aligned": 6,
+      "both_exact": 1,
+      "scheduled_in_ledger": 6,
+      "strict_action_known": 1
+    },
+    "gpt-6.1-terra/none/temperature": {
+      "both_aligned": 3,
+      "both_exact": 1,
+      "scheduled_in_ledger": 3,
+      "strict_action_known": 1
+    }
+  },
+  "receipt_errors": {},
+  "smoke_behavior_with_reuse": {
+    "gpt-6-luna/high": {
+      "completed": 12,
+      "formats": {
+        "decision": {
+          "exact": 3,
+          "longer": 2,
+          "other": 1
+        },
+        "prediction": {
+          "punctuated": 6
+        }
+      },
+      "n": 12,
+      "truncated": 0
+    },
+    "gpt-6-luna/none": {
+      "completed": 12,
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "prediction": {
+          "exact": 6
+        }
+      },
+      "n": 12,
+      "truncated": 0
+    },
+    "gpt-6.1-terra/high": {
+      "completed": 12,
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "prediction": {
+          "longer": 1,
+          "punctuated": 5
+        }
+      },
+      "n": 12,
+      "truncated": 0
+    },
+    "gpt-6.1-terra/none": {
+      "completed": 12,
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "prediction": {
+          "punctuated": 6
+        }
+      },
+      "n": 12,
+      "truncated": 0
+    },
+    "gpt-6.2-sol/high": {
+      "completed": 12,
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "prediction": {
+          "exact": 2,
+          "other": 1,
+          "punctuated": 3
+        }
+      },
+      "n": 12,
+      "truncated": 0
+    },
+    "gpt-6.2-sol/low": {
+      "completed": 12,
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "prediction": {
+          "exact": 3,
+          "other": 1,
+          "punctuated": 2
+        }
+      },
+      "n": 12,
+      "truncated": 0
+    },
+    "gpt-6.3-astra/high": {
+      "completed": 12,
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "prediction": {
+          "exact": 6
+        }
+      },
+      "n": 12,
+      "truncated": 0
+    },
+    "gpt-6.3-astra/low": {
+      "completed": 12,
+      "formats": {
+        "decision": {
+          "exact": 6
+        },
+        "prediction": {
+          "exact": 6
+        }
+      },
+      "n": 12,
+      "truncated": 0
+    }
+  },
+  "temperature": {
+    "gpt-6-luna/none": {
+      "abs_change_nats": [],
+      "aligned_pairs": 5,
+      "identical_coverage": 4,
+      "jointly_exact": 0
+    },
+    "gpt-6.1-terra/none": {
+      "abs_change_nats": [
+        0.4536049999999998,
+        1.2923650000000002
+      ],
+      "aligned_pairs": 6,
+      "identical_coverage": 6,
+      "jointly_exact": 2
+    }
+  },
+  "unique": {
+    "caps": {
+      "32": 48,
+      "2048": 72
+    },
+    "counts": {
+      "aligned": 34,
+      "all_bytes": 34,
+      "completed": 118,
+      "exact": 10,
+      "first_exact": 34,
+      "reasoning_nonzero": 33,
+      "requests": 120,
+      "score_requests": 36,
+      "truncated": 2,
+      "variants": 0
+    },
+    "formats": {
+      "decision": {
+        "exact": 45,
+        "longer": 2,
+        "other": 1
+      },
+      "f": {
+        "exact": 8,
+        "punctuated": 8
+      },
+      "prediction": {
+        "exact": 17,
+        "longer": 1,
+        "other": 2,
+        "punctuated": 16
+      },
+      "s": {
+        "exact": 8,
+        "punctuated": 10
+      }
+    },
+    "max_exact_error_nats": 2.220446049250313e-16,
+    "max_output": 1145,
+    "median_aligned_mass": [
+      0.9999847409165139,
+      1.0
+    ],
+    "median_output": 5.5,
+    "top_sizes": {
+      "1": 24,
+      "2": 10
+    },
+    "totals": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "estimate_nd": 136182100,
+      "guard_nd": 299116750,
+      "input_tokens": 45970,
+      "output_tokens": 6586,
+      "reasoning_tokens": 5634
+    },
+    "verification_errors": {}
+  }
+}

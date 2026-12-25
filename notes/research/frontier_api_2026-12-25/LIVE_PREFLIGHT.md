@@ -14,3 +14,7 @@ The live publisher reconciles model identities, unique request counts, reported 
 The database separately controls admission to main-panel spending. The provider must complete its practice wave, pass the technical checks for the endpoints to be used, and reproduce the pilot bookkeeping and score extraction from the public and private records. The paired downstream analysis also requires the approved cost of its possible continuations to fit inside that provider’s remaining allocation. The live matrix records the current status for each model and effort.
 
 [Live matrix](MATRIX.md) · [Coded provider observations](observations.jsonl.gz) · [Reproducible accounting snapshot](accounting.json) · [Numerical checker](check_public.py)
+
+## First house practice result
+
+Luna with reasoning disabled passed the 12-question technical screen and then **failed the 96-question house scoring gate**. Ninety practice responses aligned to the first token, six truncated, and 27 of 96 exposed both candidate probabilities. The frozen gate requires all 96 to align as well as settled-state and evidence discrimination. This prevents scaling the Luna house log-odds experiment. Its behavior and cross-environment tests have separate eligibility criteria. The exploratory residual-mass analysis on the earlier 12 questions leaves the practice decision unchanged. [Recorded pilot snapshot](https://github.com/mandra-thomas/text-wm/blob/76642903/notes/research/frontier_api_2026-12-25/matrix.json)
