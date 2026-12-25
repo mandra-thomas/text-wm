@@ -14,6 +14,8 @@ The campaign asks whether the same model uses a genuinely informative cue, ignor
 
 Each model, effort and measurement channel must qualify on its own practice set. The original competence gate and the shorter API feasibility gate are separately reported. Invalid answers and missing alternatives stay in denominators. A missing alternative yields an interval whenever the provider supplies enough information to bound it. The financial feasibility rule admits whole panels before viewing their outcomes. A capability failure, insufficient coverage, an inconclusive interval and a measured null have distinct meanings. [House protocol](house/PROTOCOL.md) · [Measurement and scoring](house/MEASUREMENT.md) · [Cross-setting and downstream protocol](worlds/PROTOCOL.md)
 
+[How to find, reproduce and cite each API result](RESULTS_GUIDE.md)
+
 ## Reproduction
 
 The files below generate approved scientific inputs and analyze local experimental exports. All scripts can be run offline. The two validation JSON files describe historical-score checks and artificial offline test fixtures. The main-panel results file acquires entries only after actual provider responses are collected and analyzed. The synthetic validators can produce nonzero effects by construction.

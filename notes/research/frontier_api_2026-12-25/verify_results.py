@@ -1,0 +1,72 @@
+"""Check the item-level evidence and accounting in one published core API release."""
+import argparse
+from collections import Counter
+from decimal import Decimal
+import gzip
+from hashlib import sha256
+import json
+from pathlib import Path
+
+from check_public import check
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def verify(folder):
+    expected = {'matrix.json', 'accounting.json', 'observations.jsonl.gz', 'MATRIX.md', 'estimates.json'}
+    hashes = {}
+    for line in (folder/'SHA256SUMS').read_text().splitlines():
+        digest, name = line.split('  ', 1)
+        require(name in expected and name not in hashes, 'Unexpected checksum entry')
+        require(sha256((folder/name).read_bytes()).hexdigest() == digest, 'Checksum mismatch in '+name)
+        hashes[name] = digest
+    require(set(hashes) == expected, 'Incomplete checksum inventory')
+    def read(name):
+        return json.loads((folder/name).read_text(), parse_float=Decimal)
+    matrix, accounting = read('matrix.json'), read('accounting.json')
+    totals = check(matrix, accounting)
+    panels = {(m,e,s):p for v in matrix.values() for m,model in v['models'].items()
+              for e,effort in model['efforts'].items() for s,p in effort['panels'].items()}
+    seen = set()
+    counts = Counter()
+    with gzip.open(folder/'observations.jsonl.gz','rt',encoding='utf-8') as stream:
+        for line in stream:
+            row = json.loads(line)
+            panel = (row['model'], row['effort'], row['panel'])
+            key = (*panel, row['id'])
+            require(panel in panels and key not in seen,'Unknown panel or duplicate observation')
+            seen.add(key)
+            lp = row['exact_candidate_logprobs']
+            require(set(lp) <= {'Yes','No'} and all(-9999 < x <= 0 for x in lp.values()), 'Invalid candidate log probability')
+            low, high = row['answer_mass_bounds']
+            require(0 <= low <= high <= 1.00000001, 'Invalid answer mass')
+            low, high = row['log_odds_bounds']
+            require(low is None or high is None or low <= high,'Reversed log-odds bounds')
+            counts[panel,'attempted'] += 1
+            if row['status'] == 'completed':
+                counts[panel,'completed'] += 1
+                counts[panel,'answer_tokens_observed'] += int(row['aligned'] and bool(lp))
+                counts[panel,'exact_answer_scores'] += int(row['aligned'] and len(lp)==2)
+    for panel, record in panels.items():
+        for field in ('attempted','completed','answer_tokens_observed','exact_answer_scores'):
+            require(record.get(field, 0) == counts[panel,field], 'Item/summary mismatch '+str((panel,field)))
+    estimates = read('estimates.json')
+    for key in estimates:
+        m,e,s = key.split('/')
+        if s == 'closed_loop':
+            require(any(a['models'].get(m, {}).get('efforts',{}).get(e,{}).get('closed_loop',{}).get('state')=='complete'
+                        for a in matrix.values()),'Trajectory estimate lacks a completed execution')
+        else:
+            require((m,e,s) in panels and panels[m,e,s]['finalized'] and panels[m,e,s]['stage']=='main',
+                    'Estimate lacks a finalized main panel')
+    return dict(verified_files=len(hashes), core_panel_memberships=len(seen), panels=len(panels),
+                main_analysis_entries=len(estimates), **totals)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('folder',type=Path,nargs='?',default=Path(__file__).resolve().parent)
+    print(json.dumps(verify(parser.parse_args().folder),sort_keys=True,indent=2))

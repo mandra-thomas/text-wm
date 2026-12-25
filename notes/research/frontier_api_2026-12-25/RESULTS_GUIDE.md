@@ -1,0 +1,23 @@
+# Finding and checking an API result
+
+Start with the [live matrix](MATRIX.md). Select a model, a reasoning setting, and the measurement used for the claim. A successful call establishes access. A practice panel asks whether its answers or probabilities support a particular measurement. Only a qualified main panel can answer the corresponding scientific question. An empty estimates object means that the selected release contains no completed core main-panel estimates.
+
+| Question | Evidence in this directory |
+|---|---|
+| Which comparisons were allowed and which failed? | [Panel matrix](matrix.json), including stage, scheduled and attempted items, alignment, exact candidate coverage, and per-channel gates. The house and cross-setting protocols define the criteria. |
+| What was observed on each attempted item? | [Compressed core observations](observations.jsonl.gz), with the manifest item ID, model, effort, panel, completion status, coded answer, reported candidate likelihoods, probability bounds and token counts where available. |
+| What effect was estimated? | [Core main-panel estimates](estimates.json). Each key gives the model, effort and panel. Use the stated reference condition and the independent unit in the corresponding protocol. |
+| How many unique calls and what cost? | [Usage and accounting](accounting.json). Estimates use recorded usage and the listed rates. The conservative liability also covers uncertain requests and reserved rollout capacity. The provider invoice is a separate record. |
+| Which inputs, code and scientific gates produced it? | The [house protocol](house/PROTOCOL.md) and [cross-setting protocol](worlds/PROTOCOL.md) link the controlled stimuli and analysis. The [OpenAI capability](CAPABILITY_AUDIT.md), [censoring](live-censor/README.md) and [DeepSeek byte-level](deepseek_measurement/README.md) audits document the technical evidence. |
+
+The observation key is the combination of model, effort, panel and item ID. A request reused by two panels produces two panel memberships and one ledger charge. A missing coded answer can be a truncated or malformed response or text outside the accepted vocabulary. A missing candidate probability can leave only an interval. An open endpoint in a log-odds interval is represented by a JSON null. Keep these observations in the scheduled denominator. A high-effort behavioral result cannot by itself establish the direct first-token probability effect.
+
+Each core release is a Git commit. Its [checksum inventory](SHA256SUMS) binds the matrix, estimates, observations, accounting and human-readable summary. From this directory run the following offline check with Python 3. It decompresses every observation, checks that item keys are unique within panels, reconstructs the completed and exact-score counts for each panel, checks that published estimates have a main-panel record, and reproduces the provider accounting.
+
+```sh
+python3 -B verify_results.py
+```
+
+The private archive also retains generated answer text, returned token alternatives, usage metadata, request identities, timestamps and the tested settings alongside frozen input manifests and analyses. Reasoning-token counts are retained where supplied. The transport preserves the response fields used in the experiment. It does not archive complete HTTP envelopes or hidden reasoning text. A request reserved without a verified response remains identifiable in the ledger. Scheduled and unattempted items remain identifiable from their manifest. Public releases contain coded observations and scientific estimates. Raw response text, provider request IDs and account information stay private.
+
+To cite a result, link to the release commit, the panel and the corresponding estimate. Include the model identifier and effort, named comparison and reference, number of independent families or games, missing observations and the identification or uncertainty interval where available. A change in the branch tip does not change the cited commit.
