@@ -4,12 +4,12 @@ DeepSeek Flash. A panel enters the contrasts only after qualification and comple
 
 | Effort | New readout | Practice | Evaluation |
 |---|---|---|---|
-| none | referent | 0 / 8 | closed |
-| none | disregard | 0 / 8 | closed |
-| none | free | 0 / 8 | closed |
-| high | referent | 0 / 8 | closed |
-| high | disregard | 0 / 8 | closed |
-| high | free | 0 / 8 | closed |
+| none | referent | passed (4 failures and 4 successes correct) | 0 / 96 |
+| none | disregard | passed (4 failures and 4 successes correct) | 0 / 96 |
+| none | free | failed (2 failures and 0 successes correct) | closed |
+| high | referent | passed (4 failures and 4 successes correct) | 0 / 96 |
+| high | disregard | passed (4 failures and 4 successes correct) | 0 / 96 |
+| high | free | failed (4 failures and 1 successes correct) | closed |
 
 ## Error differences in percentage points
 
