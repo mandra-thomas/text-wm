@@ -37,9 +37,9 @@
     "unknown": 0
   },
   "openai": {
-    "attempts": 80,
-    "charges_usd": 0.0693459,
-    "liability_usd": 0.16647975,
+    "attempts": 256,
+    "charges_usd": 0.1419075,
+    "liability_usd": 0.31266675,
     "models": {
       "gpt-6-luna": {
         "catalog_created": 1789406102,
@@ -49,10 +49,27 @@
             "panels": {
               "smoke_behavior": {
                 "answer_tokens_observed": 0,
-                "attempted": 2,
-                "completed": 2,
+                "attempted": 12,
+                "completed": 12,
                 "exact_answer_scores": 0,
-                "finalized": false,
+                "finalized": true,
+                "gate": {
+                  "decision": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 0,
+                    "valid": 3
+                  },
+                  "prediction": {
+                    "failure_correct": 0,
+                    "n": 6,
+                    "success_correct": 0,
+                    "truncated": 0,
+                    "valid": 0
+                  },
+                  "scheduled": 12
+                },
                 "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
                 "scheduled": 12,
                 "stage": "capability",
@@ -64,6 +81,45 @@
           },
           "none": {
             "panels": {
+              "pilot_behavior": {
+                "answer_tokens_observed": 0,
+                "attempted": 40,
+                "completed": 40,
+                "exact_answer_scores": 0,
+                "finalized": false,
+                "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+                "scheduled": 48,
+                "stage": "pilot",
+                "unit": "family",
+                "units": 4
+              },
+              "pilot_score": {
+                "answer_tokens_observed": 90,
+                "attempted": 96,
+                "completed": 90,
+                "exact_answer_scores": 27,
+                "finalized": true,
+                "gate": {
+                  "aligned": 90,
+                  "exact": 27,
+                  "fully_observed": false,
+                  "median_mass": [
+                    0.9999105040411272,
+                    1.0
+                  ],
+                  "n": 96,
+                  "pass": false,
+                  "scheduled": 96,
+                  "settled_failure": 3,
+                  "settled_success": 0,
+                  "use_evidence": 0
+                },
+                "manifest_sha256": "01c644f30261c1f3707209034b4588f8ec47efd5b8548ce48798e26547efded3",
+                "scheduled": 96,
+                "stage": "pilot",
+                "unit": "family",
+                "units": 12
+              },
               "smoke_behavior": {
                 "answer_tokens_observed": 6,
                 "attempted": 12,
@@ -140,11 +196,14 @@
                 "units": 1
               }
             },
-            "qualified": {}
+            "qualified": {
+              "fully_observed": false,
+              "score": false
+            }
           }
         },
         "returned_model": "gpt-6-luna",
-        "unique_requests": 26
+        "unique_requests": 172
       },
       "gpt-6.1-terra": {
         "catalog_created": 1791908780,
@@ -154,10 +213,27 @@
             "panels": {
               "smoke_behavior": {
                 "answer_tokens_observed": 0,
-                "attempted": 2,
-                "completed": 2,
+                "attempted": 12,
+                "completed": 12,
                 "exact_answer_scores": 0,
-                "finalized": false,
+                "finalized": true,
+                "gate": {
+                  "decision": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 0,
+                    "valid": 6
+                  },
+                  "prediction": {
+                    "failure_correct": 0,
+                    "n": 6,
+                    "success_correct": 0,
+                    "truncated": 0,
+                    "valid": 0
+                  },
+                  "scheduled": 12
+                },
                 "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
                 "scheduled": 12,
                 "stage": "capability",
@@ -249,7 +325,7 @@
           }
         },
         "returned_model": "gpt-6.1-terra",
-        "unique_requests": 26
+        "unique_requests": 36
       },
       "gpt-6.2-sol": {
         "catalog_created": 1793642820,
@@ -259,10 +335,27 @@
             "panels": {
               "smoke_behavior": {
                 "answer_tokens_observed": 0,
-                "attempted": 2,
-                "completed": 2,
+                "attempted": 12,
+                "completed": 12,
                 "exact_answer_scores": 0,
-                "finalized": false,
+                "finalized": true,
+                "gate": {
+                  "decision": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 0,
+                    "valid": 6
+                  },
+                  "prediction": {
+                    "failure_correct": 0,
+                    "n": 6,
+                    "success_correct": 0,
+                    "truncated": 0,
+                    "valid": 2
+                  },
+                  "scheduled": 12
+                },
                 "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
                 "scheduled": 12,
                 "stage": "capability",
@@ -308,7 +401,7 @@
           }
         },
         "returned_model": "gpt-6.2-sol",
-        "unique_requests": 14
+        "unique_requests": 24
       },
       "gpt-6.3-astra": {
         "catalog_created": 1796595975,
@@ -318,10 +411,27 @@
             "panels": {
               "smoke_behavior": {
                 "answer_tokens_observed": 0,
-                "attempted": 2,
-                "completed": 2,
+                "attempted": 12,
+                "completed": 12,
                 "exact_answer_scores": 0,
-                "finalized": false,
+                "finalized": true,
+                "gate": {
+                  "decision": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 0,
+                    "valid": 6
+                  },
+                  "prediction": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 0,
+                    "valid": 6
+                  },
+                  "scheduled": 12
+                },
                 "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
                 "scheduled": 12,
                 "stage": "capability",
@@ -367,12 +477,12 @@
           }
         },
         "returned_model": "gpt-6.3-astra",
-        "unique_requests": 14
+        "unique_requests": 24
       }
     },
-    "remaining_usd": 99.83352025,
+    "remaining_usd": 99.68733325,
     "rollout_hold_usd": 0.0,
-    "state": "running",
+    "state": "paused",
     "unknown": 0
   }
 }
