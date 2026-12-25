@@ -20,9 +20,9 @@ Each row compares experiments on the same eight families. An interval in the est
 | gpt-6.2-sol | decision | Reversed payoff difference versus label, effort change | 0.000 | 0.000 |
 | gpt-6.3-astra | prediction | Reversed payoff, high minus lower | [-0.050, 0.000] | [-0.125, 0.000] |
 | gpt-6.3-astra | prediction | Positive payoff, high minus lower | 0.000 | 0.000 |
-| gpt-6.3-astra | prediction | Random absolute naming gap, high minus lower | Awaiting matched controls | — |
-| gpt-6.3-astra | prediction | Reversed A response versus omission, effort change | Awaiting matched controls | — |
-| gpt-6.3-astra | prediction | Reversed B response versus omission, effort change | Awaiting matched controls | — |
+| gpt-6.3-astra | prediction | Random absolute naming gap, high minus lower | 0.000 | 0.000 |
+| gpt-6.3-astra | prediction | Reversed A response versus omission, effort change | [0.000, 0.250] | [0.000, 0.625] |
+| gpt-6.3-astra | prediction | Reversed B response versus omission, effort change | 0.000 | 0.000 |
 | gpt-6.3-astra | prediction | Reversed payoff difference versus card, effort change | [-0.050, 0.050] | [-0.125, 0.125] |
 | gpt-6.3-astra | prediction | Reversed payoff difference versus label, effort change | [-0.050, 0.050] | [-0.125, 0.125] |
 
@@ -32,6 +32,6 @@ The supplemental rule requires all four pieces of evidence in the preregistratio
 
 - gpt-6.1-terra, decision. The full selective-correction criteria were not established.
 - gpt-6.2-sol, decision. The full selective-correction criteria were not established.
-- gpt-6.3-astra, prediction. Awaiting complete matched controls.
+- gpt-6.3-astra, prediction. The full selective-correction criteria were not established.
 
-Input revisions: matrix.json `e3d7b706`, observations.jsonl.gz `e3d7b706`, scientific_design.json.gz `4cc9332a`, extensions/milestones.json `84b0b3b9`, current_readiness/snapshot.json `7fceacd4`, selective_reasoning/roster.json `3e83f12c`.
+Input revisions: matrix.json `1547630b`, observations.jsonl.gz `1547630b`, scientific_design.json.gz `4cc9332a`, extensions/milestones.json `60c28dd1`, current_readiness/snapshot.json `a4f1df9e`, selective_reasoning/roster.json `3e83f12c`.
