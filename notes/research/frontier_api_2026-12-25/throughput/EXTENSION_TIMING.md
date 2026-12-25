@@ -1,35 +1,37 @@
 # How much of the API campaign is left?
 
-This snapshot at **11:49:16 UTC on 25 December 2026** updates the [earlier timing study](README.md). Both providers now have sealed core plans. Counts are unique requests still to dispatch, after checking each planned draw against every existing reservation. A truncated answer consumes its draw. It can fail a scientific screen even though its service time is counted. No estimates below require repeat calls.
+This snapshot at **12:13:32 UTC on 25 December 2026** updates the [earlier timing study](README.md). Both providers now have sealed core plans. Counts are unique requests still to dispatch, after checking each planned draw against every existing reservation. A truncated answer consumes its draw. It can fail a scientific screen even though its service time is counted. No estimates below require repeat calls.
 
 ## Work that can advance at the snapshot
 
-**DeepSeek** has 15,680 released static core draws and 1,448 extension draws at the next eligible stages. The 17,128 combined draws take 1.17 h at the measured active service rate or 2.59 h at the observed elapsed rate. Both projections assume continued eligibility and funding.
+**DeepSeek** — 14,144 released static core requests remain, alongside 768 requests in individually eligible extension panels. At the measured rates, 14,912 requests need 57.5 min of active service or 2.42 h at the observed elapsed rate. The current extension stages fit together at their admission estimates.
 
-**OpenAI** has 109 released static core draws and 0 extension draws at the next eligible stages. The 109 combined draws take 1.3 min at the measured active service rate or 1.7 min at the observed elapsed rate. Both projections assume continued eligibility and funding.
+**OpenAI** — All 832 released static core requests have finished. There are 1,376 requests in individually eligible extension panels. At the measured rates, 1,376 requests need 15.9 min of active service or 49.9 min at the observed elapsed rate. Their combined admission estimates exceed current capacity. This timing is conditional on later financial checks.
 
-A released core panel has passed the prerequisite review for dispatch. An eligible extension is a pilot or the first unfinished stage after its preceding gate passed. It also fits the current financial screen. Calls for later stages remain conditional. The final column counts remaining calls in the household retrieval repair experiment under wording review. The held core column is the separate second retrieval tier. The two columns do not overlap.
+Each eligible extension is the first unfinished stage after its preceding gates have passed. Its admission estimate fits the current financial margin when assessed alone. These stages compete for that margin. Funding-deferred stages fail even that individual check. Later stages require additional scientific decisions. Held core and repair columns refer to separate household retrieval experiments under wording review.
 
 | Model and reasoning | Released core | Held core | Eligible extension | Funding deferred | Later stages | Repair review |
 |---|---:|---:|---:|---:|---:|---:|
-| DeepSeek Flash, disabled | 3,052 | 64 | 200 | 0 | 420 | 1,608 |
-| DeepSeek Flash, high | 3,506 | 64 | 104 | 0 | 4,868 | 1,808 |
-| DeepSeek V4 Pro, disabled | 5,606 | 64 | 1,040 | 0 | 3,972 | 1,808 |
-| DeepSeek V4 Pro, high | 3,516 | 64 | 104 | 0 | 4,868 | 1,808 |
-| GPT-6 Luna, disabled | 36 | 64 | 0 | 104 | 4,868 | 1,808 |
-| GPT-6 Luna, high | 38 | 64 | 0 | 104 | 4,868 | 1,808 |
-| GPT-6.1 Terra, disabled | 4 | 0 | 0 | 104 | 4,868 | 1,808 |
-| GPT-6.1 Terra, high | 7 | 0 | 0 | 104 | 4,868 | 1,808 |
-| GPT-6.2 Sol, low | 4 | 0 | 0 | 104 | 4,868 | 1,808 |
-| GPT-6.2 Sol, high | 8 | 0 | 0 | 104 | 4,868 | 1,808 |
-| GPT-6.3 Astra, low | 4 | 0 | 0 | 104 | 4,868 | 1,808 |
-| GPT-6.3 Astra, high | 8 | 0 | 0 | 104 | 4,868 | 1,808 |
-| **DeepSeek total** | 15,680 | 256 | 1,448 | 0 | 14,128 | 7,032 |
-| **OpenAI total** | 109 | 128 | 0 | 832 | 38,944 | 14,464 |
+| DeepSeek Flash, disabled | 2,832 | 64 | 24 | 0 | 420 | 1,608 |
+| DeepSeek Flash, high | 3,066 | 64 | 104 | 0 | 4,868 | 1,808 |
+| DeepSeek V4 Pro, disabled | 5,166 | 64 | 536 | 0 | 3,972 | 1,808 |
+| DeepSeek V4 Pro, high | 3,080 | 64 | 104 | 0 | 4,868 | 1,808 |
+| GPT-6 Luna, disabled | 0 | 64 | 888 | 0 | 3,328 | 1,808 |
+| GPT-6 Luna, high | 0 | 64 | 104 | 0 | 4,868 | 1,808 |
+| GPT-6.1 Terra, disabled | 0 | 0 | 72 | 0 | 4,224 | 1,808 |
+| GPT-6.1 Terra, high | 0 | 0 | 104 | 0 | 4,868 | 1,808 |
+| GPT-6.2 Sol, low | 0 | 0 | 104 | 0 | 4,868 | 1,808 |
+| GPT-6.2 Sol, high | 0 | 0 | 104 | 0 | 4,868 | 1,808 |
+| GPT-6.3 Astra, low | 0 | 0 | 0 | 104 | 4,868 | 1,808 |
+| GPT-6.3 Astra, high | 0 | 0 | 0 | 104 | 4,868 | 1,808 |
+| **DeepSeek total** | 14,144 | 256 | 768 | 0 | 14,128 | 7,032 |
+| **OpenAI total** | 0 | 128 | 1,376 | 208 | 36,760 | 14,464 |
 
-The released DeepSeek core contains 5,796 crafting, 7,788 source and 2,096 prediction draws. The released OpenAI core contains 74 retrieval, 23 decision and 12 prediction draws. All registered calls already committed to the main ledger reconcile to these panels or the extension panels, including completed stages.
+The released DeepSeek core contains 5,136 crafting, 6,912 source and 2,096 prediction draws. OpenAI completed its first retrieval tier and its admitted decision and prediction panels. All main-study reservations reconcile to the registered core and extension panels, including completed stages.
 
-The four original house score routes failed their technical or pilot checks. The separate DeepSeek measurement checks below supply no automatic promotion. Flash with reasoning disabled also failed its assignment-role screen and one wording screen. Their 4,224 and 128 later draws are excluded throughout. No time or funding is assigned to reopening failed routes.
+Both DeepSeek models completed all 312 fresh measurement diagnostics with reasoning disabled. Both passed the prospective first-position score screen. Behavior remains diagnostic. The revised scheduler allows up to five independently checked slices **per setting per visit**, starting at eight requests and continuing in groups of up to 96. Both checks have zero outstanding requests. The original house score gates remain closed for all four candidates.
+
+Flash with reasoning disabled failed the assignment-role screen and one wording screen, excluding 4,352 future draws. Luna and Terra with reasoning disabled failed the poster screen. Across all OpenAI settings, 1,288 future draws are excluded by failed gates. None of these exclusions is a temporary scheduling delay.
 
 ## Service time and scheduling
 
@@ -37,51 +39,69 @@ Only main-study requests enter the rates. Active seconds are the union of record
 
 | Provider | Timed calls | Truncated | Outstanding | Active seconds | Elapsed seconds | Active calls/s | Elapsed calls/s |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| DeepSeek | 4,144 | 411 | 0 | 1017.40 | 2252.90 | 4.07 | 1.84 |
-| OpenAI | 719 | 0 | 4 | 526.07 | 668.56 | 1.37 | 1.08 |
+| DeepSeek | 6,359 | 799 | 1 | 1471.11 | 3708.69 | 4.32 | 1.71 |
+| OpenAI | 976 | 1 | 0 | 678.00 | 2124.34 | 1.44 | 0.46 |
 
-Each time pair gives the active estimate first and the elapsed-rate estimate second. Review and deferred rows are scenarios only. A time pair applies after release and does not include the wait for approval or a new scientific decision.
+The OpenAI eight-worker benchmark comprised 1 cohort with 24 calls in 18.29 seconds, or 1.31 calls per second. At four workers, 75 benchmark cohorts averaged 1.33 calls per second in aggregate. These mixes differ. The small eight-worker sample does not establish a speedup. At 64 workers, 10 DeepSeek cohorts averaged 4.77 calls per second. The projections below use all timed main-study requests.
+
+Each time pair gives the active estimate first and the elapsed-rate estimate second. Review and deferred rows are scenarios only. A time pair applies after release and excludes waiting for scientific or funding decisions. Services for different studies share capacity.
 
 | Study and status | DeepSeek calls | DeepSeek time | OpenAI calls | OpenAI time |
 |---|---:|---:|---:|---:|
-| Released core | 15,680 | 1.07 h / 2.37 h | 109 | 1.3 min / 1.7 min |
-| Direct measurement validation | 424 | 1.7 min / 3.8 min | 0 | — |
-| Assignment-role screens and controls | 840 | 3.4 min / 7.6 min | 0 | — |
-| Poster screens and primary judgments | 184 | 0.8 min / 1.7 min | 0 | — |
-| Second retrieval tier under review | 256 | 1.0 min / 2.3 min | 128 | 1.6 min / 2.0 min |
-| Retrieval repair under review | 7,032 | 28.8 min / 1.06 h | 14,464 | 2.94 h / 3.74 h |
-| Funding-deferred screens | 0 | — | 832 | 10.1 min / 12.9 min |
-| Conditional assignment-role stages | 11,776 | 48.2 min / 1.78 h | 33,792 | 6.87 h / 8.73 h |
-| Conditional poster stages | 2,352 | 9.6 min / 21.3 min | 5,152 | 1.05 h / 1.33 h |
+| Core crafting | 5,136 | 19.8 min / 49.9 min | 0 | — |
+| Core source | 6,912 | 26.7 min / 1.12 h | 0 | — |
+| Core prediction | 2,096 | 8.1 min / 20.4 min | 0 | — |
+| Direct measurement validation | 0 | — | 0 | — |
+| Assignment-role screens and controls | 648 | 2.5 min / 6.3 min | 1,248 | 14.4 min / 45.3 min |
+| Poster screens and primary judgments | 120 | 0.5 min / 1.2 min | 128 | 1.5 min / 4.6 min |
+| Second retrieval tier under review | 256 | 1.0 min / 2.5 min | 128 | 1.5 min / 4.6 min |
+| Retrieval repair under review | 7,032 | 27.1 min / 1.14 h | 14,464 | 2.79 h / 8.75 h |
+| Funding-deferred screens | 0 | — | 208 | 2.4 min / 7.5 min |
+| Conditional assignment-role stages | 11,776 | 45.4 min / 1.91 h | 32,896 | 6.35 h / 19.89 h |
+| Conditional poster stages | 2,352 | 9.1 min / 22.9 min | 3,864 | 44.7 min / 2.34 h |
 
-The 3 consecutive intervals between the most recent completed archive checkpoints lasted 8.12, 2.44, 6.91 minutes. The median was 6.91 minutes. The small sample includes operational interruptions, so use this cadence only to test scheduling sensitivity.
+The 6 latest completed checkpoint intervals were 8.12, 2.44, 6.91, 14.36, 7.94, 11.34 minutes. The median was 8.03 minutes. To illustrate sensitivity, the range below uses the second shortest and second longest measured intervals. This small sample includes interruptions. It cannot establish a confidence interval or a reliable completion deadline.
 
-The core controller allows 768 new calls per provider per cycle. The released DeepSeek core therefore needs at least 21 cycles, or about 2.42 h at the median cadence. The remaining eligible role and poster panels take 13 and 6 visits respectively at the current slice limits. These visits can share a cycle with the core. The two direct measurement checks can also advance separately each cycle. Adding the estimates for these lanes would double-count shared cycles.
+## Calendar time under the current scheduler
 
-If every subsequent stage passed, the assignment-role study would be the slowest static extension. It advances one panel slice per provider per cycle. A fresh panel begins with eight calls. Pilots can then use the regular slice immediately, while larger panels wait until the next visit. Regular limits are 64 calls for assignment roles and 32 for posters.
+The controller caps a core cycle at 768 requests per provider and can shorten the slower side when both have active core work. The assignment-role and poster studies each advance one panel slice per provider in a cycle. A new panel starts with eight calls. Pilots can continue immediately, while larger panels wait until the next cycle. Subsequent slices contain at most 64 role calls or 32 poster calls. Multiple studies can share a cycle. The largest visit count controls the scheduling estimate.
 
-- DeepSeek would need 205 role visits and 86 poster visits. The longer sequence alone would take 23.59 h at the observed median cadence.
-- OpenAI would need 560 role visits and 184 poster visits. The longer sequence alone would take 64.45 h at the observed median cadence.
+| Provider | Core cycles | Role visits | Poster visits | Median-cadence time | Cadence sensitivity |
+|---|---:|---:|---:|---:|---:|
+| DeepSeek | 19 | 10 | 4 | 2.54 h | 2.19–3.59 h |
+| OpenAI | 0 | 19 | 4 | 2.54 h | 2.19–3.59 h |
 
-Shorter cycles become possible as core work finishes. Slower model mixes, host downtime and off-peak scheduling can extend the calendar. A provider queue for future asynchronous jobs would add a separate delay. No unsubmitted Batch jobs are assumed here.
+These are cycle counts for the currently eligible stages if they retain funding and are served without intervening work. New stages can take priority as earlier panels qualify. Core completions may shorten later cycles. OpenAI can continue independent extensions while its core waits for retrieval validation. Its remaining extensions can therefore progress even though an unrelated core endpoint is on hold.
+
+If all remaining screens passed and all funding checks cleared, including currently deferred screens, the assignment-role study would dominate the static extensions.
+
+- DeepSeek would need 202 role visits and 84 poster visits. The longer sequence would take 27.05 h at the median checkpoint interval.
+- OpenAI would need 558 role visits and 138 poster visits. The longer sequence would take 74.71 h at the median checkpoint interval.
+
+Slower model mixes, host downtime and off-peak scheduling can extend the calendar. No unsubmitted asynchronous jobs are assumed here.
 
 ## Funding and adaptive games
 
-The extension screen preserves each unfinished static core panel’s full forecast and any committed game envelopes before testing new work. The active DeepSeek stages collectively fit at the snapshot. Their summed admission estimates are USD 2.90. All conditional DeepSeek static stages together add USD 25.21, before any retrieval repair or new games. Adding the repair scenario still under review would exceed current uncommitted capacity. These admission estimates use the larger of the panel forecast and the next slice reservation. They are neither invoices nor a joint guarantee of future funding.
+The financial check protects future core draws, including the held retrieval tier. It now releases the forecast for each verified paid or fully reserved request instead of counting that draw again until the entire panel closes. It also counts the remaining game commitments once. A panel enters the next slice only if the larger of its remaining cost forecast and next slice reservation fits at that time.
 
-OpenAI has no free extension allocation under that screen. Its sixteen pilot panels alone have a combined admission estimate of USD 6.71. Their later stages depend on both scientific qualification and fresh financial checks. A completed core panel can release forecast protection. The controller still checks each real reservation separately. The deferred and conditional workloads have no funded completion date.
+| Provider | Eligible stages USD | Funding-deferred stages USD | Later stages USD | Repair review USD | Eligible estimates fit together |
+|---|---:|---:|---:|---:|---:|
+| DeepSeek | 0.93 | 0.00 | 25.21 | 5.47 | Yes |
+| OpenAI | 1.81 | 4.94 | 167.54 | 55.44 | No |
 
-The sealed eight-game crafting study on DeepSeek has four settings. Each can require up to 192 new continuation calls. The opening checks cover DeepSeek Flash (disabled) 364 of 364, DeepSeek Flash (high) 108 of 364, DeepSeek V4 Pro (disabled) 106 of 364, DeepSeek V4 Pro (high) 103 of 364. No observed first-tier opening had an invalid answer at this snapshot. Strict opening completeness and sequential history still control the continuation. At most 768 additional draws remain, equivalent to 3.1 min / 7.0 min before sequential waits. The OpenAI plan contains no eight-game study.
+These estimates describe the admission screen. Actual charges depend on the responses. They are recalculated as calls settle. A panel can pause even after passing its first screen. No expected finish date is assigned to an unfunded or scientifically held panel.
+
+The eight-game DeepSeek crafting study has four settings with up to 192 new continuation calls each. Opening draws already dispatched are DeepSeek Flash (disabled) 364 of 364, DeepSeek Flash (high) 229 of 364, DeepSeek V4 Pro (disabled) 228 of 364, DeepSeek V4 Pro (high) 225 of 364. The observed openings include 0 invalid answers. Strict opening completeness and sequential history control continuation. Up to 768 additional draws correspond to 3.0 min / 7.5 min before sequential waits. OpenAI has no sealed eight-game study.
 
 Only after successful eight-game completion can a disabled-reasoning DeepSeek setting enter [the six-policy experiment](../rollout_extension/PROTOCOL.md). The 18-game development check uses a separate competence rule. The 36-game subset is mutually exclusive with the 180-game evaluation. Each phase must reserve its complete worst case before starting. The following maxima account for identical opening prompts. Service times use the provider mixture solely as a reference.
 
 | Phase | Maximum distinct requests | DeepSeek time at maximum | Flash reserve USD | Pro reserve USD | Minimum cycles at maximum |
 |---|---:|---:|---:|---:|---:|
-| Development | 829 | 3.4 min / 7.5 min | 0.94 | 4.09 | 4 |
-| 36 games | 9,396 | 38.4 min / 1.42 h | 10.69 | 46.66 | 37 |
-| 180 games | 47,493 | 3.24 h / 7.17 h | 54.40 | 237.42 | 186 |
+| Development | 829 | 3.2 min / 8.1 min | 0.94 | 4.09 | 4 |
+| 36 games | 9,396 | 36.2 min / 1.52 h | 10.69 | 46.66 | 37 |
+| 180 games | 47,493 | 3.05 h / 7.69 h | 54.40 | 237.42 | 186 |
 
-The 256-call slice can advance only one set of ready menus for a setting at a time. A new decision may require another cycle even if the preceding slice was small. At this snapshot both development envelopes and the Flash subset individually fit the protected margin. Neither full roster nor the Pro subset fits that margin. Recheck at admission because both charges and reserved amounts change. The original calibrated score experiment remains unassessable for these hosted models.
+Each 256-call slice advances one set of ready menus for a setting. The cycle estimates are lower bounds at the maximum call count because choices depend on prior actions. At the snapshot, DeepSeek Flash can individually cover development and 36 games, while DeepSeek V4 Pro can individually cover development. Recheck at admission because commitments change. The original calibrated score experiment remains unassessable for these hosted models.
 
 ## Planning beyond inference
 
@@ -89,4 +109,4 @@ The registered panels already have executable implementations. No additional imp
 
 The released static workload is compatible with same-day results under the measured conditions. A complete all-model campaign within three to five days cannot be promised. That scenario requires additional scientific passes, funding clearance and enough sequential visits. See the [current milestones](../extensions/RESULTS.md) for later changes.
 
-Table checksum (SHA-256 over all lines beginning with a vertical bar, in order, each with a single line feed) is `143af1cf8c51ae5989d10948a44d05ca6f7ae8436ef88067ff186aae84997272`.
+Table checksum (SHA-256 over all lines beginning with a vertical bar, in order, each with a single line feed) is `81df16288baa41741a6a9a7511923be68d59f45c2cb44bb85d7e3e2ec99d332e`.
