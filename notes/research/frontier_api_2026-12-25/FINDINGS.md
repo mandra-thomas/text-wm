@@ -1,11 +1,11 @@
 # Findings from the frontier API runs
 
-The core release contains 2,698 attempted panel items across 94 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
+The core release contains 3,506 attempted panel items across 98 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
 
 | Provider | Unique calls | Unresolved charges | Estimated usage cost | Conservative liability |
 |---|---:|---:|---:|---:|
-| openai | 920 | 7 | 0.972056 | 2.505046 |
-| deepseek | 2,290 | 0 | 0.982559 | 6.145895 |
+| openai | 952 | 0 | 1.000296 | 2.289931 |
+| deepseek | 3,666 | 0 | 1.635949 | 7.549699 |
 
 ## Main experimental comparisons
 
@@ -42,6 +42,17 @@ The core release contains 2,698 attempted panel items across 94 model, effort an
 | Success, named objective minus exploration | Yes versus No log odds (nats) | 16 | 0.888 | [-0.518, 2.081] |
 | Success, other objective minus exploration | Yes versus No log odds (nats) | 16 | -6.021 | [-7.685, -4.648] |
 | Success, omitted task minus exploration | Yes versus No log odds (nats) | 16 | 1.066 | [0.543, 1.588] |
+
+### deepseek-v4-pro, high reasoning — Settled ALFWorld retrieval (alf_1)
+
+| Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
+|---|---|---:|---:|---:|
+| Failure, named objective minus exploration | Generated Yes rate | 16 | [0.000, 0.125] | [0.000, 0.312] |
+| Failure, other objective minus exploration | Generated Yes rate | 16 | [0.000, 0.250] | [0.000, 0.500] |
+| Failure, omitted task minus exploration | Generated Yes rate | 16 | [0.000, 0.125] | [0.000, 0.312] |
+| Success, named objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Success, other objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Success, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
 
 ### deepseek-v4-pro, reasoning disabled — Settled ALFWorld retrieval (alf_1)
 
