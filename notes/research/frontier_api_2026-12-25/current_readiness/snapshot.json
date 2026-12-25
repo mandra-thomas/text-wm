@@ -627,9 +627,9 @@
     },
     "gpt-6-luna/none/role_controls": {
       "funded": true,
-      "guard_forecast_nd": 54020200,
-      "new_calls": 376,
-      "slice_reserve_nd": 58901000
+      "guard_forecast_nd": 17240600,
+      "new_calls": 120,
+      "slice_reserve_nd": 58808500
     },
     "gpt-6-luna/none/role_pilot": {
       "funded": true,
@@ -783,16 +783,16 @@
     }
   },
   "inputs_sha256": {
-    "accounting.json": "d879e62b6ae016517f2635751c2d4fa71be6803eab94b63a33c88bb0d4e94964",
+    "accounting.json": "2e42b2993efe7dc6e35597320101d0003e5042766da373fb019f33d66526ae05",
     "alf_extension/alf_repair.jsonl": "ec6d9fbc7f1530747fdf5208888645d1e9e20ddb7030b1399529c759d919e521",
     "alf_wording/index.json": "b15a3ebd7c12429d852ce845796c171d79520220206f72d711da7aea08f98817",
     "diagnostic_verification/metrics.json": "e17ff294fbb6d94109b193cfc369de8838067b7eba0dcb41d9612afdd41b1215",
     "diagnostic_verification/observations.json": "58dfee85efb779d7b1b71e26bfd1bd0d7dc675261de5bd3b8acbadc8b18ee531",
-    "estimates.json": "9c2b60f4676dac623df5c71173f2bb1de2f28d99203ede4fb8666617a8289275",
-    "extensions/milestones.json": "51b5158ffd0d46d2eadc33aea873d8e8cab8a6b46c3449a674291eb8c090cd8e",
+    "estimates.json": "4ccd4e83d6495d806b7c0594a9028572b5bbb082d7520b594f7e32da73af6959",
+    "extensions/milestones.json": "f4fab7f39ab90e3764f92d8840349eda4b4296fd11388231f1557eb48546084c",
     "first_extension/measurement_validation.jsonl": "f6abb2a6ca9afc887737ed6884c7c1b93249cf44d24eccb968a6d3dab710415f",
-    "matrix.json": "93498e48c7483f91a30cd092f8cdd68e3f5a73f64fe180f068a67451e8de6bc6",
-    "observations.jsonl.gz": "5b3469386020f3a0b6dde93df8fc227a089f648179745f1d1d80b6a963df7f59",
+    "matrix.json": "9982e1379d2fe47d5142c824667c86a238d0ff6fd967f7674d10fdb6fe8ec00e",
+    "observations.jsonl.gz": "a9c8febd7cbd27b1e27b2f9c6293af3b15b60598801a418ba515aee794802f83",
     "pace_extension/index.json": "a6b40afbaf412c43e1f6490c8f997945dc603eb5916c0f02da0137f5cfb9b219",
     "scientific_design.json.gz": "8a574965550901d7bea0f61739831f41fbac7981cfb63f53634d483b496ae8d4",
     "sgu_extension/index.json": "c75a469fc73adaaa56243c5b6a8395d6e39577e4fa3e7126dd6b19d9a7df9dfe"
@@ -911,5 +911,5 @@
       "guard_nd": 854760000
     }
   },
-  "source_commit": "94b56192eb671b52f7fe1288ee0f7bd1243e0cc4"
+  "source_commit": "52d75a0d2feaca2a3b4662d0136dee5fe2e8c84e"
 }

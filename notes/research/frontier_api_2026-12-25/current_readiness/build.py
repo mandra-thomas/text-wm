@@ -372,7 +372,7 @@ def compile_tables(raw, snap):
                 )
             if stem == "craft_games" and progress == "incomplete":
                 channel_state = "incomplete trajectories"
-            if funding == "review hold":
+            if passed and funding == "review hold":
                 channel_state = "held for review"
             if override:
                 channel_state = override

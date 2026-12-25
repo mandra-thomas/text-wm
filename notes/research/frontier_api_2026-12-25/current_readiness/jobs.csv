@@ -17,14 +17,14 @@ deepseek,deepseek-flash,none,alf_repair,review hold,partial,1808,80,200,200,0.00
 deepseek,deepseek-flash,none,craft_1,sealed core forecast,analysis released,620,16,620,620,0.022125210,0.051400500,0.073944780,0.651128400,craft_pilot,8,620,,,,cf2381e46f2607e17eaf78c77a9a4f3bf7079a1796a88d9d236732f41cfe972e
 deepseek,deepseek-flash,none,craft_2,sealed core forecast,partial,1108,48,408,408,,,0.126919650,1.141278600,craft_pilot,8,1108,,,,2c014124815053bebce3dc0cbfc1c46b6b34e37dac9d8596ca7e0effe4306095
 deepseek,deepseek-flash,none,craft_games,sealed core forecast,complete,192,8,,,,,0.192545400,0.192545400,,,192,,,,
-deepseek,deepseek-flash,none,explicit_main,last check funded,analyzed,128,16,128,128,0.004024764,0.0135438,,,,,,128,0.129574200,0.008082300,80a3a045ee968dffbbf49fcf205421a67aeb1d0d4ebde5f3bdd514e469c48763
-deepseek,deepseek-flash,none,explicit_pilot,last check funded,analyzed,8,4,8,8,0.000260172,0.0008214,,,,,,8,0.008092800,0.008092800,450e6badbf50de946e95216ddd6348c4326d656a7dbcb1dd3da89c3a5c88ef78
-deepseek,deepseek-flash,none,measurement_validation,last check funded,analyzed,312,16,312,282,0.015550914,0.0422409,,,,,,16,0.021776100,0.021776100,f6abb2a6ca9afc887737ed6884c7c1b93249cf44d24eccb968a6d3dab710415f
-deepseek,deepseek-flash,none,outcome_pilot,last check funded,analyzed,8,4,8,8,0.000435084,0.0009078,,,,,,8,0.008112000,0.008112000,3f22269ac0692892729c413045eceac49d370f8d0aac55fa9ccbba2c58cd6b8b
-deepseek,deepseek-flash,none,role_pilot,last check funded,analyzed,72,2,72,71,0.002627808,0.006648,,,,,,72,0.012459720,0.008823600,19a60ab5e9fadb75d9ce2e2067bd66af82f565f85209904a1e1a746318d12c40
-deepseek,deepseek-flash,none,sgu_expansion,last check funded,partial,420,30,200,174,0.009992274,0.0288657,,,,,,252,0.058005090,0.040617000,0106299bdd3c09049e2b6ded2c5dc23be64324852cf54e918a2db0c7b7c9d1d6
-deepseek,deepseek-flash,none,sgu_pilot,last check funded,analyzed,32,4,32,32,0.0017754,0.0035508,,,,,,32,0.006019650,0.009221400,830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8
-deepseek,deepseek-flash,none,sgu_primary,last check funded,analyzed,224,16,224,207,0.01100976,0.031992,,,,,,24,0.005436210,0.030123900,c8e8705d99ed8bb11fc413fa4cf8e42bc04ff2dc26fdc967db27a78afe3e1faf
+deepseek,deepseek-flash,none,explicit_main,review hold,analyzed,128,16,128,128,0.004024764,0.0135438,,,,,,128,0.129574200,0.008082300,80a3a045ee968dffbbf49fcf205421a67aeb1d0d4ebde5f3bdd514e469c48763
+deepseek,deepseek-flash,none,explicit_pilot,review hold,analyzed,8,4,8,8,0.000260172,0.0008214,,,,,,8,0.008092800,0.008092800,450e6badbf50de946e95216ddd6348c4326d656a7dbcb1dd3da89c3a5c88ef78
+deepseek,deepseek-flash,none,measurement_validation,review hold,analyzed,312,16,312,282,0.015550914,0.0422409,,,,,,16,0.021776100,0.021776100,f6abb2a6ca9afc887737ed6884c7c1b93249cf44d24eccb968a6d3dab710415f
+deepseek,deepseek-flash,none,outcome_pilot,review hold,analyzed,8,4,8,8,0.000435084,0.0009078,,,,,,8,0.008112000,0.008112000,3f22269ac0692892729c413045eceac49d370f8d0aac55fa9ccbba2c58cd6b8b
+deepseek,deepseek-flash,none,role_pilot,review hold,analyzed,72,2,72,71,0.002627808,0.006648,,,,,,72,0.012459720,0.008823600,19a60ab5e9fadb75d9ce2e2067bd66af82f565f85209904a1e1a746318d12c40
+deepseek,deepseek-flash,none,sgu_expansion,review hold,partial,420,30,200,174,0.009992274,0.0288657,,,,,,252,0.058005090,0.040617000,0106299bdd3c09049e2b6ded2c5dc23be64324852cf54e918a2db0c7b7c9d1d6
+deepseek,deepseek-flash,none,sgu_pilot,review hold,analyzed,32,4,32,32,0.0017754,0.0035508,,,,,,32,0.006019650,0.009221400,830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8
+deepseek,deepseek-flash,none,sgu_primary,review hold,analyzed,224,16,224,207,0.01100976,0.031992,,,,,,24,0.005436210,0.030123900,c8e8705d99ed8bb11fc413fa4cf8e42bc04ff2dc26fdc967db27a78afe3e1faf
 deepseek,deepseek-flash,none,source_1,sealed core forecast,analysis released,1056,16,1056,1024,0.040651128,0.130518000,0.182445120,1.171459200,source_pilot,8,1056,,,,53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864
 deepseek,deepseek-flash,none,source_2,sealed core forecast,no published attempts,1056,16,0,0,,,0.182445120,1.171459200,source_pilot,8,1056,,,,ce08a1bb46f75fe85b61a1a406b52138d3ad39dcc875c245ce9def1b90236f14
 deepseek,deepseek-v4-pro,high,alf_1,sealed core forecast,analysis released,128,16,128,120,0.121211024,0.272474400,0.226868928,1.582096560,alf_pilot,8,128,,,,292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06
@@ -58,7 +58,7 @@ openai,gpt-6-luna,high,role_pilot,last check unfunded,no published attempts,72,2
 openai,gpt-6-luna,high,sgu_pilot,last check funded,analyzed,32,4,32,32,0.0018863,0.0036485,,,,,,32,0.005842850,0.015602500,830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8
 openai,gpt-6-luna,none,alf_1,sealed core forecast,analysis released,128,16,128,128,0.004612800,0.011052000,0.014950650,0.104919500,alf_pilot,8,128,,,,292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06
 openai,gpt-6-luna,none,alf_2,sealed core forecast,no published attempts,64,8,0,0,,,0.007807800,0.053911000,alf_pilot,8,64,,,,4338b35ca258dd90cf9baca383d3ffcb0895b67695f7842afc875df054e6f896
-openai,gpt-6-luna,none,role_controls,last check funded,partial,896,32,584,584,0.0195248,0.0466085,,,,,,376,0.054020200,0.058901000,dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb
+openai,gpt-6-luna,none,role_controls,last check funded,partial,896,32,840,840,0.02805,0.0669615,,,,,,120,0.017240600,0.058808500,dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb
 openai,gpt-6-luna,none,role_pilot,last check funded,analyzed,72,2,72,72,0.0023898,0.0057,,,,,,72,0.010359700,0.007325000,19a60ab5e9fadb75d9ce2e2067bd66af82f565f85209904a1e1a746318d12c40
 openai,gpt-6-luna,none,sgu_pilot,last check funded,analyzed,32,4,32,31,0.0012798,0.003042,,,,,,32,0.005010850,0.007656500,830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8
 openai,gpt-6.1-terra,high,decision_core8,sealed core forecast,analysis released,96,8,96,96,0.246523000,0.314065000,0.384949500,1.945395000,pilot_behavior,48,96,,,,ffc9049a80695e55b0e0ef1f8fd7ab1ed7624a5c16346ec168aace8c81d5a9ca
