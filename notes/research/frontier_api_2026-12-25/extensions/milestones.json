@@ -28718,7 +28718,7 @@
   "providers": {
     "deepseek": {
       "base_admitted": true,
-      "extension_state": "partial_review",
+      "extension_state": "waiting_for_controller",
       "held_settings": [
         "deepseek-flash/high/alf",
         "deepseek-flash/none/alf",
@@ -31053,11 +31053,11 @@
     },
     "gpt-6-luna/none/role_controls": {
       "analyzed": false,
-      "attempted": 520,
-      "completed": 520,
-      "estimated_usd": 0.0173892,
+      "attempted": 584,
+      "completed": 584,
+      "estimated_usd": 0.0195248,
       "includes_scores": true,
-      "liability_usd": 0.041514,
+      "liability_usd": 0.0466085,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32
