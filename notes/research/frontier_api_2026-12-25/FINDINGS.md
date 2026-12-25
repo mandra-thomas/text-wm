@@ -1,11 +1,11 @@
 # Findings from the frontier API runs
 
-The core release contains 1,530 attempted panel items across 58 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
+The core release contains 2,698 attempted panel items across 94 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
 
 | Provider | Unique calls | Unresolved charges | Estimated usage cost | Conservative liability |
 |---|---:|---:|---:|---:|
-| openai | 512 | 0 | 0.253655 | 0.580802 |
-| deepseek | 1,282 | 0 | 0.331661 | 4.785406 |
+| openai | 920 | 7 | 0.972056 | 2.505046 |
+| deepseek | 2,186 | 0 | 0.970743 | 6.114727 |
 
 ## Main experimental comparisons
 
