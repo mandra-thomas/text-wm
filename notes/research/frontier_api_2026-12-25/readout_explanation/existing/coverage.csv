@@ -10,7 +10,7 @@ deepseek-flash,none,hetero_score_fixed8,score,fixed8,False,1056,closed
 deepseek-v4-pro,none,hetero_prediction_fixed8,prediction,fixed8,True,528,complete
 deepseek-v4-pro,none,hetero_score_fixed8,score,fixed8,True,1056,complete
 deepseek-flash,none,hetero_score_to24,score,to24,False,768,closed
-deepseek-v4-pro,none,hetero_prediction_to24,prediction,to24,True,384,pending
+deepseek-v4-pro,none,hetero_prediction_to24,prediction,to24,True,384,complete
 deepseek-v4-pro,none,hetero_score_to24,score,to24,True,768,pending
 gpt-6.3-astra,low,hetero_prediction_pilot,prediction,pilot,True,40,complete
 gpt-6.1-terra,none,hetero_decision_pilot,decision,pilot,True,40,complete

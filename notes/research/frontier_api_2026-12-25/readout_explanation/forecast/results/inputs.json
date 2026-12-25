@@ -10,7 +10,11 @@
       "0": 394,
       "1": 127
     },
-    "deepseek-v4-pro/none/prediction/to24": "no complete released pair",
+    "deepseek-v4-pro/none/prediction/to24": {
+      "-1": 2,
+      "0": 361,
+      "1": 21
+    },
     "deepseek-v4-pro/none/score/core8": {
       "exact": 384,
       "scheduled": 384
@@ -19,6 +23,7 @@
       "exact": 1056,
       "scheduled": 1056
     },
+    "deepseek-v4-pro/none/score/to24": "no complete released pair",
     "gpt-6.1-terra/none/decision/core8": {
       "0": 98,
       "1": 94
@@ -67,6 +72,8 @@
     "reliability_interventions/live/deepseek-v4-pro/none/hetero_prediction_core8.summary.json": "0abecc1812e01c8612ec4e5f93921e059ae5bfbde230c4ef40499206b0bd8d6d",
     "reliability_interventions/live/deepseek-v4-pro/none/hetero_prediction_fixed8.observations.json": "c95d81ce92a0ba9c14778b888d73817873331f8fc4bc496e35925fb354b83fd5",
     "reliability_interventions/live/deepseek-v4-pro/none/hetero_prediction_fixed8.summary.json": "0a38e40c7d0ac9caa43b59801e9620e1bb07510c47c77736363c35ce8d737ed3",
+    "reliability_interventions/live/deepseek-v4-pro/none/hetero_prediction_to24.observations.json": "a2aedbeb3308c4e8ed16c1ebe5f1d4321e2831df7ff8951748b5a4e8f50ee1f8",
+    "reliability_interventions/live/deepseek-v4-pro/none/hetero_prediction_to24.summary.json": "596a9683e3530256fb771337110145dacd448f1b0ef8fe1edd666635bceb1d19",
     "reliability_interventions/live/deepseek-v4-pro/none/hetero_score_core8.observations.json": "a7af91c3ed94e2de0db7bc6558ffd0dad0125e28f854d05683837b4bb100606d",
     "reliability_interventions/live/deepseek-v4-pro/none/hetero_score_core8.summary.json": "016da360f418cf9b78e396637e763e73ec022263d6c2cfc8938cf9c6d3beafe5",
     "reliability_interventions/live/deepseek-v4-pro/none/hetero_score_fixed8.observations.json": "199a1dc6e70ca7683a70efea79a279763c479f526197d5a3d8ebfedede26bbe2",
