@@ -57,12 +57,26 @@
     "deepseek": {
       "base_admitted": true,
       "extension_state": "checked",
-      "held_settings": []
+      "held_settings": [
+        "deepseek-flash/high/alf",
+        "deepseek-flash/none/alf",
+        "deepseek-v4-pro/high/alf",
+        "deepseek-v4-pro/none/alf"
+      ]
     },
     "openai": {
       "base_admitted": false,
       "extension_state": "waiting_for_controller",
-      "held_settings": []
+      "held_settings": [
+        "gpt-6-luna/high/alf",
+        "gpt-6-luna/none/alf",
+        "gpt-6.1-terra/high/alf",
+        "gpt-6.1-terra/none/alf",
+        "gpt-6.2-sol/high/alf",
+        "gpt-6.2-sol/low/alf",
+        "gpt-6.3-astra/high/alf",
+        "gpt-6.3-astra/low/alf"
+      ]
     }
   },
   "studies": {

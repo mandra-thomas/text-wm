@@ -8,7 +8,7 @@ d4dd33c518b5d8a72e283b284a30037bbc2fdc16cfdadc75b9dc0c0c43495910  ../alf_extensi
 9424c6eb2ed825cc332c9c324ad2770ec0903ebfc97c7d7ac81e7fea6f60da25  ../alf_extension/reference.json
 feb9f91ed2a25c96df48f8430c675942d7ddabfa7b8781906abc979828505719  ../alf_extension/test_alf.py
 ab97e7c9348fe6baf8595cf0370fa7cff13627f1af5e4083baa52e9171581602  ../extensions/RESULTS.md
-b8faf70fd4c3cdc0ba4003f4cb32edab864841fa6c2d80440a1de390910542b0  ../extensions/milestones.json
+f6bc2edba7ef1234e1ce6385b27ddd9ef432955a25eab7e765793f8a7e7cfff9  ../extensions/milestones.json
 472923112e728886ee520957aae39297b4fb1accc2ec3a870a86eb57edecc49b  ../extensions/protocol_hashes.json
 d218bb34050c3d34720d72f4258f295947b95bfdf40805f343ca53d64152cec9  ../first_extension/PROTOCOL.md
 c714025f5888a715357a2703859158ca74c076ee9d9b5005c2f2584a35663e66  ../first_extension/audit_flash.py
