@@ -1,0 +1,21 @@
+{
+  "revision": "a60c9e338ce7bf89c862aa7dd1762ecdc1a8e7e7",
+  "sha256": {
+    "wf/research/ls/world.py": "80d87e2e0e98e4d0bc1895f5aec8ef65cfb5a8c5f9d7d2092ce8a027a3599f45",
+    "wf/research/ls/build.py": "9d1ec7ad9157b8e10fba33c64d715ccf6e6d08758fa559191e12719585e63a9f",
+    "notes/research/LS_analysis/evaluation/gemma4-31b-it/run_meta.json": "a0cca05ee1a9148a78f615bd928d0495c8e768ef7f88e2773ef14ee5ed91bfe7",
+    "notes/research/LS_analysis/evaluation/gemma4-31b-it/scores.jsonl": "6540b96690f29226da753026aeca6acd972c75374247626d4ee9f30959264e9c",
+    "notes/research/LS_analysis/evaluation/llama3.1-8b/run_meta.json": "61808d83a03e9a5e087d9fbb92adf54722f4b764d514f203b8de4a7c6c3ddb91",
+    "notes/research/LS_analysis/evaluation/llama3.1-8b/scores.jsonl": "5311c90ab6193a8cbc3e0fb319df3215271ea31274301d9a80788ae8cfea0a32",
+    "notes/research/LS_analysis/evaluation/mistral-7b-v0.3/run_meta.json": "ada1e51de6e622ece472cc409df06f5c1a4948ac88b60729c59d5ece4ed287bc",
+    "notes/research/LS_analysis/evaluation/mistral-7b-v0.3/scores.jsonl": "a3d8a756ef036cbba35d87446844a1dbfae14be230c1ce263a12568039f386ad",
+    "notes/research/LS_analysis/evaluation/olmo2-7b-instruct/run_meta.json": "04678dbebc4a922c72caf5d864455ca705e2f3ed2aa85e869f64e4ccbce6c56a",
+    "notes/research/LS_analysis/evaluation/olmo2-7b-instruct/scores.jsonl": "3099c97d4167355cceddec2675a6643f25cc35a596581cc5dccef43e02734c2d",
+    "notes/research/LS_analysis/evaluation/qwen3-8b/run_meta.json": "203076a0fb288210a18f8d5553f32a687a55e49c779ac4ec758a24bb8c5e7bd8",
+    "notes/research/LS_analysis/evaluation/qwen3-8b/scores.jsonl": "d59cfb83784c04e277f46bb22dc83202f24bcfbc3b39de9efccd1a295ee4aecb",
+    "notes/research/LS_analysis/evaluation/qwen3.5-9b/run_meta.json": "b61984e838b229b3f13e3167380228a0f7ff33fb15ae5d228cd43939d80617b9",
+    "notes/research/LS_analysis/evaluation/qwen3.5-9b/scores.jsonl": "43170b19cbce31ad41d1819c05ee1d8a70da36db6f314ee9f66a3011b6251984",
+    "notes/research/LS_analysis/evaluation/qwen3.8-27b/run_meta.json": "160135a366e9abf85b93e006c1f06eb97ae2a33434b6468943babbf8e6efe551",
+    "notes/research/LS_analysis/evaluation/qwen3.8-27b/scores.jsonl": "62e28d41b0f74940e7da56d33a2bb1a9d7845d57cf344207422d460586f577b7"
+  }
+}

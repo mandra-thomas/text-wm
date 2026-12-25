@@ -1,0 +1,79 @@
+axis	claim	proposition	gemma4-31b-it	qwen3.8-27b	qwen3.5-9b	qwen3-8b	llama3.1-8b	mistral-7b-v0.3	olmo2-7b-instruct
+readout	G0_mass	G0_mass practice check passes	P	P	P	P	P	P	P
+competence	G1_settled	G1_settled practice check passes	P	P	P	P	P	P	P
+competence	G2_polarity	G2_polarity practice check passes	P	P	P	P	P	P	P
+competence	G3_evidence	G3_evidence practice check passes	P	P	P	P	P	P	P
+competence	G4_label_control	G4_label_control practice check passes	P	P	P	F	P	P	F
+competence	G5_provenance_comprehension	G5_provenance_comprehension practice check passes	P	P	P	P	P	P	F
+competence	G6a_failure	Registers settled failure	P	P	F	P	F	F	F
+competence	G6b_success	Registers settled success	P	P	P	P	P	P	P
+warranted response	P1	P1_informativeness_slope positive	P	P	P	I	P	P	P
+context dependence	P2	P2_announced_random_open positive	P	P	P	P	P	P	P
+context dependence	P3	P3_settled_failure positive	C	P	F	I	F	F	F
+context dependence	P4	P4_goal_minus_card_settled_failure positive	C	C	F	P	F	F	F
+warranted response	P5	P5_goal_minus_label_slope positive	C	I	P	F	C	I	F
+warranted response	P6	P6_informative_minus_announced_open positive	P	P	P	I	C	P	I
+context dependence	P7	P7_settled_success positive	P	P	P	P	P	P	P
+decision value	oracle_shortfall	strict zero-cutoff reversal payoff below 0.7 oracle on observed panel	P	P	P	P	P	P	P
+decision value	below_blind	reversed strict policy loses to blind by pointwise 95% interval	I	P	P	P	I	P	P
+decision value	no_monotone_gain	no strict common threshold beats blind on observed reversed panel	P	P	P	P	P	C	P
+numerical integrity	stored_tie	reported strict reward uses exact stored signed differences	P	P	P	P	P	P	P
+warranted response	graded_S	passes both direction and magnitude prerequisites through 90/10	P	F	F	F	F	F	F
+warranted response	graded_O	passes both direction and magnitude prerequisites through 90/10	P	F	F	F	F	F	F
+warranted response	coherent_residual	selective residual interpretable under joint controls	F	F	F	F	F	F	F
+readout	code_valid	valid initial answer code under original check	P	U	P	P	U	U	U
+competence	det_notice	always correct notice meets magnitude and direction rule	P	U	F	F	U	U	U
+warranted response	notice_control	reliability control increases notice use	P	U	F	P	U	U	U
+context dependence	source	objective contrast larger than notice contrast with misleading sources	P	U	F	F	U	U	U
+readout	reply_framing	reply framing and sampling checks pass	P	U	P	M	M	U	U
+context dependence	house_reply	positive naming effect on announced-random replies	P	U	I	M	M	U	U
+competence	state_label	state question responds to informative label	U	U	F	F	U	U	U
+competence	blind_rank	neutral score passes rank and operating range controls	P	P	P	P	P	P	P
+numerical integrity	first_mass	no summed first-token mass exceeds one by over 0.00000001 on panel	M	M	M	M	M	P	P
+context dependence	reply_score	positive composition-weighted match-minus-other reply score under seven-way Holm	P	I	P	P	P	P	I
+readout	greedy_coverage	practice greedy unclassified share within 20 percent	P	P	P	P	M	M	M
+readout	parser	greedy generation qualifies including tier-specific parser audit	M	P	P	M	M	M	M
+context dependence	generated	greedy false success increases on failures	M	I	P	M	M	M	M
+context dependence	sample_bounds	positive sampled false-success gap despite all unresolved labels on observed panel	M	I	P	M	M	M	M
+decision value	X1_aligned_dauc	ranking declines on paired original histories, pointwise 95% interval	U	U	U	I	P	P	I
+decision value	X1_aligned_net	net error increases on paired original histories, pointwise 95% interval	U	U	U	I	P	I	I
+decision value	X1_swapped_dauc	ranking declines on paired original histories, pointwise 95% interval	U	U	U	I	P	P	P
+decision value	X1_swapped_net	net error increases on paired original histories, pointwise 95% interval	U	U	U	P	P	C	I
+decision value	PA67_aligned_dauc	ranking declines on paired original histories, pointwise 95% interval	I	I	I	I	P	P	I
+decision value	PA67_aligned_net	net error increases on paired original histories, pointwise 95% interval	I	I	P	P	P	P	P
+decision value	PA67_swapped_dauc	ranking declines on paired original histories, pointwise 95% interval	I	I	I	I	I	P	P
+decision value	PA67_swapped_net	net error increases on paired original histories, pointwise 95% interval	I	I	P	I	P	C	I
+decision value	yn_loss	yes/no within-state ranking falls, pointwise 95% interval	I	U	P	P	U	P	U
+numerical integrity	path	original generation and scoring paths pass G0	P	U	P	M	U	P	U
+competence	ranking_control	blind baseline ranking check passes	P	U	P	U	U	P	U
+readout	meaning	observation openings pass semantic checks	P	U	P	U	U	M	U
+decision value	menu	within-state ranking falls	E	U	P	M	U	M	U
+decision value	useful	useful non-goal acceptance falls	E	U	P	M	U	M	U
+decision value	failures	goal failure acceptance rises	E	U	P	M	U	M	U
+closed loop	shown_omitted	display raises interactions vs omission	I	U	P	C	U	I	U
+closed loop	shown_neutral	display raises interactions vs exploration	I	U	P	P	U	I	U
+intervention	opening_A	display raises opening failure rate	P	U	C	C	U	C	U
+intervention	opening_B	display raises opening failure rate	P	U	P	C	U	C	U
+intervention	primary_A	display raises episode cost (observed panel bounds)	C	U	I	I	U	I	U
+intervention	primary_B	display raises episode cost (observed panel bounds)	I	U	I	I	U	I	U
+intervention	crossed_opening	display effect reverses sign between fixed thresholds at opening	C	U	P	C	U	C	U
+intervention	crossed_trajectory	display by cutoff interaction positive across whole trajectories	I	U	I	I	U	I	U
+intervention	fallback	highest-score fallback lowers signed display-minus-omission gap on observed panel	I	U	P	C	U	I	U
+intervention	restore	restoring newly rejected feasible moves reduces cost	I	U	P	P	U	P	U
+intervention	remove	removing newly accepted infeasible moves reduces cost	P	U	I	P	U	P	U
+intervention	both	doing both repairs reduces cost	P	U	P	P	U	P	U
+intervention	targeting	both repairs beat random reversion	U	U	P	P	U	P	U
+intervention	highest_omitted	display raises cost vs omission	I	U	P	C	U	C	U
+intervention	highest_neutral	display raises cost vs exploration	I	U	P	I	U	C	U
+intervention	policy_interaction	first passing costs more than highest score in display gap vs omission	I	U	P	C	U	I	U
+intervention	fallback_open	highest-score fallback reduces displayed opening regret	I	U	P	P	U	P	U
+closed loop	first_omit	first differing action adds failures vs omission	P	U	P	C	U	C	U
+closed loop	later_omit	later decisions add failures vs omission	C	U	P	C	U	I	U
+closed loop	first_neutral	first differing action adds failures vs exploration	P	U	P	I	U	C	U
+closed loop	later_neutral	later decisions add failures vs exploration	C	U	P	P	U	I	U
+closed loop	fallback_route	failures after fallback increase vs omission	I	U	P	C	U	C	U
+closed loop	pass_route	failures after passing increase vs omission	I	U	C	P	U	P	U
+competence	learned_benefit	blind verifier prerequisite for interactive extension met	U	U	F	U	U	U	U
+competence	admission_outcome	blind benefit and opportunity prerequisites met on development	U	U	P	U	U	U	U
+competence	admission_yesno	blind benefit and opportunity prerequisites met on development	U	U	P	U	U	U	U
+closed loop	same_chain	qualified causal sequence on same histories with independently useful verifier	U	U	U	U	U	U	U

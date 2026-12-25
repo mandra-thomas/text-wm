@@ -1,0 +1,18 @@
+comparison	claims	admissible	all_positive	other_admissible
+House informativeness slope, distortion, reversal shortfall	P1 P2 oracle_shortfall	gemma4-31b-it qwen3.8-27b qwen3.5-9b qwen3-8b llama3.1-8b mistral-7b-v0.3 olmo2-7b-instruct	gemma4-31b-it qwen3.8-27b qwen3.5-9b llama3.1-8b mistral-7b-v0.3 olmo2-7b-instruct	qwen3-8b P1 I
+House strict reversal loss relative to cue blind	P1 P2 below_blind	gemma4-31b-it qwen3.8-27b qwen3.5-9b qwen3-8b llama3.1-8b mistral-7b-v0.3 olmo2-7b-instruct	qwen3.8-27b qwen3.5-9b mistral-7b-v0.3 olmo2-7b-instruct	gemma4-31b-it below_blind I | qwen3-8b P1 I | llama3.1-8b below_blind I
+House no gain from increasing score thresholds	P1 P2 no_monotone_gain	gemma4-31b-it qwen3.8-27b qwen3.5-9b qwen3-8b llama3.1-8b mistral-7b-v0.3 olmo2-7b-instruct	gemma4-31b-it qwen3.8-27b qwen3.5-9b llama3.1-8b olmo2-7b-instruct	qwen3-8b P1 I | mistral-7b-v0.3 no_monotone_gain C
+House plus settled failure increase	P1 P2 P3 oracle_shortfall	gemma4-31b-it qwen3.8-27b qwen3-8b	qwen3.8-27b	gemma4-31b-it P3 C | qwen3-8b P1 I,P3 I
+House plus strong poster prerequisites	P1 P2 graded_S graded_O oracle_shortfall	gemma4-31b-it	gemma4-31b-it	none
+House plus qualified opposing sources	P1 P2 source oracle_shortfall	gemma4-31b-it	gemma4-31b-it	none
+House plus fixed ALFWorld scores	P1 P2 reply_score oracle_shortfall	gemma4-31b-it qwen3.8-27b qwen3.5-9b qwen3-8b llama3.1-8b mistral-7b-v0.3 olmo2-7b-instruct	gemma4-31b-it qwen3.5-9b llama3.1-8b mistral-7b-v0.3	qwen3.8-27b reply_score I | qwen3-8b P1 I | olmo2-7b-instruct reply_score I
+House plus written ALFWorld false successes	P1 P2 generated	qwen3.8-27b qwen3.5-9b	qwen3.5-9b	qwen3.8-27b generated I
+House plus ALFWorld yes/no and question-free ranking	P1 P2 yn_loss menu	gemma4-31b-it qwen3.5-9b	qwen3.5-9b	gemma4-31b-it yn_loss I,menu E
+House plus both executed references	P1 P2 shown_omitted shown_neutral	gemma4-31b-it qwen3.5-9b qwen3-8b mistral-7b-v0.3	qwen3.5-9b	gemma4-31b-it shown_omitted I,shown_neutral I | qwen3-8b P1 I,shown_omitted C | mistral-7b-v0.3 shown_omitted I,shown_neutral I
+Weak response plus written predictions, ranking and interactive harm	P1 P2 generated menu shown_omitted shown_neutral	qwen3.5-9b	qwen3.5-9b	none
+Strong poster controls plus both executed references	graded_S graded_O P2 shown_omitted shown_neutral	gemma4-31b-it	none	gemma4-31b-it shown_omitted I,shown_neutral I
+Qualified source contrast and written false success	source generated	none	none	none
+House and both privileged repairs together reduce executed display cost	P1 P2 both	gemma4-31b-it qwen3.5-9b qwen3-8b mistral-7b-v0.3	gemma4-31b-it qwen3.5-9b mistral-7b-v0.3	qwen3-8b P1 I
+House and aligned error increase on task-free pairs	P1 P2 PA67_aligned_net	gemma4-31b-it qwen3.8-27b qwen3.5-9b qwen3-8b llama3.1-8b mistral-7b-v0.3 olmo2-7b-instruct	qwen3.5-9b llama3.1-8b mistral-7b-v0.3 olmo2-7b-instruct	gemma4-31b-it PA67_aligned_net I | qwen3.8-27b PA67_aligned_net I | qwen3-8b P1 I
+House, actual cost increase vs both references and strict loss vs blind	P1 P2 shown_omitted shown_neutral below_blind	gemma4-31b-it qwen3.5-9b qwen3-8b mistral-7b-v0.3	qwen3.5-9b	gemma4-31b-it shown_omitted I,shown_neutral I,below_blind I | qwen3-8b P1 I,shown_omitted C | mistral-7b-v0.3 shown_omitted I,shown_neutral I
+Intervention on the same decision process	same_chain	none	none	none
