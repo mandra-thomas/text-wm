@@ -579,9 +579,9 @@
     },
     "deepseek-flash/none/sgu_expansion": {
       "funded": true,
-      "guard_forecast_nd": 65358540,
-      "new_calls": 284,
-      "slice_reserve_nd": 40433400
+      "guard_forecast_nd": 58005090,
+      "new_calls": 252,
+      "slice_reserve_nd": 40617000
     },
     "deepseek-flash/none/sgu_pilot": {
       "funded": true,
@@ -603,9 +603,9 @@
     },
     "deepseek-v4-pro/none/role_controls": {
       "funded": true,
-      "guard_forecast_nd": 138309600,
-      "new_calls": 184,
-      "slice_reserve_nd": 308684640
+      "guard_forecast_nd": 90206688,
+      "new_calls": 120,
+      "slice_reserve_nd": 309072720
     },
     "deepseek-v4-pro/none/role_pilot": {
       "funded": true,
@@ -627,9 +627,9 @@
     },
     "gpt-6-luna/none/role_controls": {
       "funded": true,
-      "guard_forecast_nd": 72413250,
-      "new_calls": 504,
-      "slice_reserve_nd": 58950500
+      "guard_forecast_nd": 63215100,
+      "new_calls": 440,
+      "slice_reserve_nd": 58858000
     },
     "gpt-6-luna/none/role_pilot": {
       "funded": true,
@@ -783,16 +783,16 @@
     }
   },
   "inputs_sha256": {
-    "accounting.json": "576572645e6d9711e7b62ec981c65ce4f99d9be94eb70c1ba4eef6eb36dad6f5",
+    "accounting.json": "4f322c426ba9e251fe0d8c7e1c4b6744c9d0ff55474ff646645b1e5e468e8198",
     "alf_extension/alf_repair.jsonl": "ec6d9fbc7f1530747fdf5208888645d1e9e20ddb7030b1399529c759d919e521",
     "alf_wording/index.json": "b15a3ebd7c12429d852ce845796c171d79520220206f72d711da7aea08f98817",
     "diagnostic_verification/metrics.json": "e17ff294fbb6d94109b193cfc369de8838067b7eba0dcb41d9612afdd41b1215",
     "diagnostic_verification/observations.json": "58dfee85efb779d7b1b71e26bfd1bd0d7dc675261de5bd3b8acbadc8b18ee531",
     "estimates.json": "9c2b60f4676dac623df5c71173f2bb1de2f28d99203ede4fb8666617a8289275",
-    "extensions/milestones.json": "a57101641750dc492eded6465d2747bcdc26dc375868b1c753ccadf32d432611",
+    "extensions/milestones.json": "4a85f3a44f28dea921a45b97f1bc2168025732b49eaa9671c76d0656057acf5a",
     "first_extension/measurement_validation.jsonl": "f6abb2a6ca9afc887737ed6884c7c1b93249cf44d24eccb968a6d3dab710415f",
-    "matrix.json": "437bc17946a58306ee1ae9f5ed026f63d8dba196aa16141340c9859a7cb75f14",
-    "observations.jsonl.gz": "85c9d8c2efaa258e060919a7a68cca6a4c5a7dc42c27a4f12bf46ea4288989ea",
+    "matrix.json": "d7b7e9a98eb6f032f3631a3b93c2d061338318d83c5c68c7c7c0dedeee05ef10",
+    "observations.jsonl.gz": "29f9ca1c0d615978de4b7a22d819e649b5ce958aa81ffcb97a1f6d4349c17351",
     "pace_extension/index.json": "a6b40afbaf412c43e1f6490c8f997945dc603eb5916c0f02da0137f5cfb9b219",
     "scientific_design.json.gz": "8a574965550901d7bea0f61739831f41fbac7981cfb63f53634d483b496ae8d4",
     "sgu_extension/index.json": "c75a469fc73adaaa56243c5b6a8395d6e39577e4fa3e7126dd6b19d9a7df9dfe"
@@ -821,10 +821,6 @@
     "deepseek-flash/none/craft_1": {
       "estimate_nd": 22125210,
       "guard_nd": 51400500
-    },
-    "deepseek-flash/none/craft_2": {
-      "estimate_nd": 14105082,
-      "guard_nd": 31898100
     },
     "deepseek-flash/none/source_1": {
       "estimate_nd": 40651128,
@@ -915,5 +911,5 @@
       "guard_nd": 854760000
     }
   },
-  "source_commit": "b8ea6bc3986bc3beeee54baf41754621f3b0a305"
+  "source_commit": "7af705d7ba7f600f716dca8fb54eeb5e73b318be"
 }
