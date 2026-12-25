@@ -58,7 +58,7 @@ openai,gpt-6-luna,high,role_pilot,last check unfunded,no published attempts,72,2
 openai,gpt-6-luna,high,sgu_pilot,last check funded,analyzed,32,4,32,32,0.0018863,0.0036485,,,,,,32,0.005842850,0.015602500,830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8
 openai,gpt-6-luna,none,alf_1,sealed core forecast,analysis released,128,16,128,128,0.004612800,0.011052000,0.014950650,0.104919500,alf_pilot,8,128,,,,292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06
 openai,gpt-6-luna,none,alf_2,sealed core forecast,no published attempts,64,8,0,0,,,0.007807800,0.053911000,alf_pilot,8,64,,,,4338b35ca258dd90cf9baca383d3ffcb0895b67695f7842afc875df054e6f896
-openai,gpt-6-luna,none,role_controls,last check funded,partial,896,32,520,520,0.0173892,0.041514,,,,,,440,0.063215100,0.058858000,dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb
+openai,gpt-6-luna,none,role_controls,last check funded,partial,896,32,584,584,0.0195248,0.0466085,,,,,,376,0.054020200,0.058901000,dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb
 openai,gpt-6-luna,none,role_pilot,last check funded,analyzed,72,2,72,72,0.0023898,0.0057,,,,,,72,0.010359700,0.007325000,19a60ab5e9fadb75d9ce2e2067bd66af82f565f85209904a1e1a746318d12c40
 openai,gpt-6-luna,none,sgu_pilot,last check funded,analyzed,32,4,32,31,0.0012798,0.003042,,,,,,32,0.005010850,0.007656500,830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8
 openai,gpt-6.1-terra,high,decision_core8,sealed core forecast,analysis released,96,8,96,96,0.246523000,0.314065000,0.384949500,1.945395000,pilot_behavior,48,96,,,,ffc9049a80695e55b0e0ef1f8fd7ab1ed7624a5c16346ec168aace8c81d5a9ca
