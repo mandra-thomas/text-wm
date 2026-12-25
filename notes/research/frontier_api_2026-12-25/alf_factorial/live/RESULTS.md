@@ -7,7 +7,7 @@ DeepSeek Flash. A panel enters the contrasts only after qualification and comple
 | none | referent | passed (4 failures and 4 successes correct) | 96 / 96 |
 | none | disregard | passed (4 failures and 4 successes correct) | 0 / 96 |
 | none | free | failed (2 failures and 0 successes correct) | closed |
-| high | referent | passed (4 failures and 4 successes correct) | 0 / 96 |
+| high | referent | passed (4 failures and 4 successes correct) | 96 / 96 |
 | high | disregard | passed (4 failures and 4 successes correct) | 0 / 96 |
 | high | free | failed (4 failures and 1 successes correct) | closed |
 
@@ -23,11 +23,15 @@ On feasible pickups the comparison subtracts exploration from the alternative ta
 | none | referent-original | -31.25 [-56.25, -12.50] | 0.00 [0.00, 0.00] |
 | none | combined-original | -31.25 [-56.25, -12.50] | 0.00 [0.00, 0.00] |
 | high | original | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| high | referent | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
 | high | combined | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| high | referent-original | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
 | high | combined-original | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
 | high | menu | 0.00 [0.00, 0.00] | -6.25 to 0.00 [-18.75, 0.00] |
 | high-none | original | -31.25 [-56.25, -12.50] | 0.00 [0.00, 0.00] |
+| high-none | referent | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
 | high-none | combined | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| high-none | referent-original | 31.25 [12.50, 56.25] | 0.00 [0.00, 0.00] |
 | high-none | combined-original | 31.25 [12.50, 56.25] | 0.00 [0.00, 0.00] |
 
 These are recomparisons of the same 16 games. The referent intervention changes physical framing as well as the noun phrase. Failure of a practice check precludes its evaluation. Exact observations generated without options and selection between offered observations are distinct. See the [registered protocol](../PROTOCOL.md) and [scope audit](../AUDIT.md).
