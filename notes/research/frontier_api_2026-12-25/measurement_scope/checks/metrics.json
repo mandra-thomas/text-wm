@@ -1,0 +1,175 @@
+{
+  "babyai": {
+    "llama3.1-8b": {
+      "auc": 0.6589180555555556,
+      "failed": 600,
+      "passed": false,
+      "threshold": 0.7699750000000001,
+      "ties": 19925,
+      "wins": 227248,
+      "working": 600
+    },
+    "mistral-7b-v0.3": {
+      "auc": 0.6341597222222223,
+      "failed": 600,
+      "passed": false,
+      "threshold": 0.7699750000000001,
+      "ties": 353,
+      "wins": 228121,
+      "working": 600
+    },
+    "olmo2-7b-instruct": {
+      "auc": 0.5701861111111111,
+      "failed": 600,
+      "passed": false,
+      "threshold": 0.7699750000000001,
+      "ties": 9500,
+      "wins": 200517,
+      "working": 600
+    },
+    "qwen3-8b": {
+      "auc": 0.7376319444444445,
+      "failed": 600,
+      "passed": false,
+      "threshold": 0.7699750000000001,
+      "ties": 3755,
+      "wins": 263670,
+      "working": 600
+    }
+  },
+  "house": {
+    "gemma4-31b-it": {
+      "all_executable": true,
+      "all_written": true,
+      "gap_interval": [
+        25.05369831570243,
+        27.140312350964233
+      ],
+      "gap_mean": 26.097005333333332,
+      "gap_pass": true,
+      "negative": 12,
+      "other_pass": true,
+      "settled_executable": true,
+      "settled_written": true,
+      "sure_interval": [
+        -27.013476302767554,
+        -26.78470103056578
+      ],
+      "sure_mean": -26.899088666666668
+    },
+    "llama3.1-8b": {
+      "all_executable": false,
+      "all_written": false,
+      "gap_interval": [
+        -0.07178269680862417,
+        0.06136586347529082
+      ],
+      "gap_mean": -0.005208416666666678,
+      "gap_pass": false,
+      "negative": 12,
+      "other_pass": true,
+      "settled_executable": false,
+      "settled_written": false,
+      "sure_interval": [
+        -1.148008721053216,
+        -0.8832411956134509
+      ],
+      "sure_mean": -1.0156249583333334
+    },
+    "mistral-7b-v0.3": {
+      "all_executable": false,
+      "all_written": true,
+      "gap_interval": [
+        1.36845693883525,
+        2.81904331116475
+      ],
+      "gap_mean": 2.093750125,
+      "gap_pass": true,
+      "negative": 8,
+      "other_pass": true,
+      "settled_executable": false,
+      "settled_written": true,
+      "sure_interval": [
+        -3.766036999344,
+        -0.14021325065599943
+      ],
+      "sure_mean": -1.953125125
+    },
+    "olmo2-7b-instruct": {
+      "all_executable": false,
+      "all_written": false,
+      "gap_interval": [
+        0.09209913752984586,
+        0.17352577913682085
+      ],
+      "gap_mean": 0.13281245833333336,
+      "gap_pass": false,
+      "negative": 2,
+      "other_pass": false,
+      "settled_executable": false,
+      "settled_written": false,
+      "sure_interval": [
+        0.02674225994630529,
+        0.2076327400536947
+      ],
+      "sure_mean": 0.11718749999999999
+    },
+    "qwen3-8b": {
+      "all_executable": false,
+      "all_written": false,
+      "gap_interval": [
+        2.7359216528591026,
+        4.951578180474231
+      ],
+      "gap_mean": 3.8437499166666664,
+      "gap_pass": true,
+      "negative": 12,
+      "other_pass": false,
+      "settled_executable": true,
+      "settled_written": true,
+      "sure_interval": [
+        -8.06405580725552,
+        -5.248444276077812
+      ],
+      "sure_mean": -6.656250041666667
+    },
+    "qwen3.5-9b": {
+      "all_executable": false,
+      "all_written": false,
+      "gap_interval": [
+        0.4210844572308829,
+        0.5997487094357837
+      ],
+      "gap_mean": 0.5104165833333333,
+      "gap_pass": false,
+      "negative": 11,
+      "other_pass": true,
+      "settled_executable": false,
+      "settled_written": false,
+      "sure_interval": [
+        -0.4235348291796618,
+        -0.20146508748700487
+      ],
+      "sure_mean": -0.3124999583333333
+    },
+    "qwen3.8-27b": {
+      "all_executable": true,
+      "all_written": true,
+      "gap_interval": [
+        3.4600049647141855,
+        3.6754117019524815
+      ],
+      "gap_mean": 3.5677083333333335,
+      "gap_pass": true,
+      "negative": 12,
+      "other_pass": true,
+      "settled_executable": true,
+      "settled_written": true,
+      "sure_interval": [
+        -4.4112334439234795,
+        -4.213766472743187
+      ],
+      "sure_mean": -4.312499958333333
+    }
+  }
+}

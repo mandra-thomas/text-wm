@@ -1,6 +1,12 @@
 # What scores, generated replies and decisions establish about objective use
 
-Changing the stated objective can move a model's score even when the physical outcome is settled. How often does that shift change an answer or a choice? Three replays examine different stages of that question. They share neither a common outcome scale nor a single model panel. Each preserves the original eligibility decisions.
+Changing the stated objective can move a model's score even when the physical outcome is settled. How often does that shift change an answer or a choice? Three comparisons examine different stages of that question. They share neither a common outcome scale nor a single model panel. Each preserves the original eligibility decisions.
+
+## A failed competence check and a discrepancy in the rules
+
+Two [archived practice and validation checks](checks/README.md) clarify which measurements support interpretation. In BabyAI the relevant cell was visible. None of four checkpoints distinguished working pickups from failures under the neutral line well enough to clear the 0.770 minimum. Qwen3-8B came closest at 0.738. The original task effects remain descriptive.
+
+In the earlier seven-checkpoint house study, Gemma 4 31B and Qwen3.8-27B met every practice check under both the written and executable rules. Mistral-7B met the written rule. Its upper 95% endpoint for the sure-empty score was −0.140 nats, but only eight of twelve scores were negative. The executable rule required ten. The additional checkpoint is a sensitivity analysis and the original qualification remains unchanged.
 
 ## Scores on known failures
 
@@ -35,11 +41,11 @@ Practice can further limit the question. Flash obtained all 96 exact first-posit
 
 The size replay uses the [archived size metrics and score provenance](https://github.com/mandra-thomas/text-wm/blob/d01e8cde0babbc89dc75e530ee17cd5efc2ae18f/notes/size_v2_metrics.json). The reply analysis preserves the [December 14 specification](https://github.com/mandra-thomas/text-wm/commit/f038455822ee341a73bfe927e5884b0d6a3b2bce). The exploratory December 16 classification is supplied only as coded counts. The hosted replay fixes the [campaign snapshot](https://github.com/mandra-thomas/text-wm/tree/00a500fedce9535b5742934c65400e0277a215db/notes/research/frontier_api_2026-12-25), including the matched wording follow-up. Later releases may cover more items. New comparisons and uncertainty calculations are retrospective. No qualification is transferred across instruments.
 
-Run these commands here with Python 3.10 or later and NumPy. The three scripts reconstruct estimates from coded inputs without additional inference. They cannot independently verify upstream prompts, raw scores or semantic labels. Intervals are pointwise and small samples limit precision.
+Run these commands here with Python 3.10 or later and NumPy. The four scripts reconstruct estimates from coded inputs without additional inference. They cannot independently verify upstream prompts, raw scores or semantic labels. Intervals are pointwise and small samples limit precision.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-for study in size replies frontier
+for study in size replies frontier checks
 do
     python "$study/replay.py" || exit 1
     (cd "$study" && shasum -a 256 -c SHA256SUMS) || exit 1
