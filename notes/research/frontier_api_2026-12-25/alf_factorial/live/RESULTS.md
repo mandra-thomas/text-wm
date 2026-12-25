@@ -11,6 +11,8 @@ DeepSeek Flash. A panel enters the contrasts only after qualification and comple
 | high | disregard | passed (4 failures and 4 successes correct) | 96 / 96 |
 | high | free | failed (4 failures and 1 successes correct) | closed |
 
+The free continuation asks for the exact sentence the simulator prints. In a retrospective audit of these eight neutral practice replies from four games, the physical pickup outcome agreed on eight of eight at each effort if reporting that the target could not be seen counts as a failed pickup. Treating that reply as unresolved leaves seven definite matches at disabled effort. At high effort all three verbatim misses omitted the article before the receptacle. These practice readings cannot supply the uncollected task contrast. [Practice audit](../../practice_gate_forensics/README.md).
+
 ## Error differences in percentage points
 
 On feasible pickups the comparison subtracts exploration from the alternative task. On failed pickups it subtracts exploration from the assigned task. High minus disabled compares those differences across efforts. Brackets show pointwise outer 95 percent intervals. A missing row indicates an unavailable comparison.
