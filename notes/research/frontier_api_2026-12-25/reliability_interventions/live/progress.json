@@ -21,13 +21,17 @@
     "state": "analyzed"
   },
   {
-    "attempted": 0,
+    "attempted": 40,
     "channel": "prediction",
     "effort": "none",
     "model": "deepseek-v4-pro",
+    "qualification": {
+      "behavior": true,
+      "score": false
+    },
     "scheduled": 40,
     "stage": "pilot",
-    "state": "registered"
+    "state": "analyzed"
   },
   {
     "attempted": 0,
@@ -146,13 +150,17 @@
     "state": "analyzed"
   },
   {
-    "attempted": 0,
+    "attempted": 40,
     "channel": "decision",
     "effort": "low",
     "model": "gpt-6.3-astra",
+    "qualification": {
+      "behavior": true,
+      "score": false
+    },
     "scheduled": 40,
     "stage": "pilot",
-    "state": "registered"
+    "state": "analyzed"
   },
   {
     "attempted": 0,
