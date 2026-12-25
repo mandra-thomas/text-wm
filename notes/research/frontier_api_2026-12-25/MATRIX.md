@@ -9,7 +9,7 @@ Each row is a separate model and reasoning setting. A provider authentication bl
 | openai | gpt-6.1-terra | none | waiting | 11 | score fail, fully_observed fail, prediction fail, decision pass, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
 | openai | gpt-6.1-terra | high | waiting | 8 | prediction fail, decision pass, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
 | openai | gpt-6.2-sol | low | waiting | 8 | prediction fail, decision pass, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
-| openai | gpt-6.2-sol | high | waiting | 7 | prediction fail, decision pass, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
+| openai | gpt-6.2-sol | high | waiting | 8 | prediction fail, decision pass, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
 | openai | gpt-6.3-astra | low | waiting | 7 | prediction pass, decision pass, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
 | openai | gpt-6.3-astra | high | waiting | 7 | prediction pass, decision pass, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
 | deepseek | deepseek-flash | none | review | 12 | score fail, fully_observed fail, prediction fail, decision fail, craft_behavior pass, craft_score pass, alf_behavior pass, alf_score pass, matched_behavior fail, matched_score fail, source_behavior fail, source_score pass |
@@ -19,14 +19,14 @@ Each row is a separate model and reasoning setting. A provider authentication bl
 
 Provider accounting uses reported token usage. The conservative liability includes unresolved requests and can exceed the estimated charge.
 
-- OpenAI has 7162 unique requests, an estimated charge of $9.983619 and a reserved or charged liability of $23.196920.
-- DeepSeek has 16423 unique requests, an estimated charge of $8.281962 and a reserved or charged liability of $21.796895.
+- OpenAI has 7489 unique requests, an estimated charge of $11.201499 and a reserved or charged liability of $26.114495.
+- DeepSeek has 16645 unique requests, an estimated charge of $8.300357 and a reserved or charged liability of $21.903773.
 
 | Provider | Main-panel admission |
 |---|---|
 | OpenAI | Admitted after verified practice, 10 priced jobs |
 | DeepSeek | Admitted after verified practice, 37 priced jobs |
 
-Completed main-panel analysis releases: 35.
+Completed main-panel analysis releases: 36.
 
 [Panel denominators, coverage and gates](matrix.json) · [Numerical estimates](estimates.json) · [Per-item score bounds and coded answers](observations.jsonl.gz) · [Study guide](README.md)
