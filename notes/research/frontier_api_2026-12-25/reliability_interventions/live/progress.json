@@ -86,7 +86,7 @@
     "state": "ineligible after qualification"
   },
   {
-    "attempted": 240,
+    "attempted": 432,
     "channel": "prediction",
     "effort": "none",
     "model": "deepseek-v4-pro",
@@ -235,7 +235,7 @@
     "state": "analyzed"
   },
   {
-    "attempted": 192,
+    "attempted": 384,
     "channel": "prediction",
     "effort": "low",
     "model": "gpt-6.3-astra",
