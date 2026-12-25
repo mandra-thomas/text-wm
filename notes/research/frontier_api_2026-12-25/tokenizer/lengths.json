@@ -1,0 +1,1178 @@
+{
+  "alf_1": {
+    "n": 128,
+    "sha256": "292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06",
+    "flash_chat": {
+      "total": 42842,
+      "median": 317.0,
+      "maximum": 450,
+      "minimum": 220
+    },
+    "flash_thinking": {
+      "total": 46042,
+      "median": 342.0,
+      "maximum": 475,
+      "minimum": 245
+    },
+    "pro_chat": {
+      "total": 42714,
+      "median": 316.0,
+      "maximum": 449,
+      "minimum": 219
+    },
+    "pro_thinking": {
+      "total": 42714,
+      "median": 316.0,
+      "maximum": 449,
+      "minimum": 219
+    }
+  },
+  "alf_2": {
+    "n": 64,
+    "sha256": "4338b35ca258dd90cf9baca383d3ffcb0895b67695f7842afc875df054e6f896",
+    "flash_chat": {
+      "total": 23456,
+      "median": 357.5,
+      "maximum": 469,
+      "minimum": 265
+    },
+    "flash_thinking": {
+      "total": 25056,
+      "median": 382.5,
+      "maximum": 494,
+      "minimum": 290
+    },
+    "pro_chat": {
+      "total": 23392,
+      "median": 356.5,
+      "maximum": 468,
+      "minimum": 264
+    },
+    "pro_thinking": {
+      "total": 23392,
+      "median": 356.5,
+      "maximum": 468,
+      "minimum": 264
+    }
+  },
+  "alf_pilot": {
+    "n": 8,
+    "sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "flash_chat": {
+      "total": 2595,
+      "median": 317.0,
+      "maximum": 401,
+      "minimum": 262
+    },
+    "flash_thinking": {
+      "total": 2795,
+      "median": 342.0,
+      "maximum": 426,
+      "minimum": 287
+    },
+    "pro_chat": {
+      "total": 2587,
+      "median": 316.0,
+      "maximum": 400,
+      "minimum": 261
+    },
+    "pro_thinking": {
+      "total": 2587,
+      "median": 316.0,
+      "maximum": 400,
+      "minimum": 261
+    }
+  },
+  "behavior_controls": {
+    "n": 896,
+    "sha256": "be57c8095582fa130659c105c9f7821777f5494dffb6b517ce0ce5566b993dba",
+    "flash_chat": {
+      "total": 394852,
+      "median": 447.5,
+      "maximum": 495,
+      "minimum": 337
+    },
+    "flash_thinking": {
+      "total": 417252,
+      "median": 472.5,
+      "maximum": 520,
+      "minimum": 362
+    },
+    "pro_chat": {
+      "total": 393956,
+      "median": 446.5,
+      "maximum": 494,
+      "minimum": 336
+    },
+    "pro_thinking": {
+      "total": 393956,
+      "median": 446.5,
+      "maximum": 494,
+      "minimum": 336
+    }
+  },
+  "behavior_core8": {
+    "n": 192,
+    "sha256": "80c299f51a71b0329e0a9df8e59c73fc2fa773e391885150657424a2a4483cf3",
+    "flash_chat": {
+      "total": 86008,
+      "median": 449.0,
+      "maximum": 487,
+      "minimum": 416
+    },
+    "flash_thinking": {
+      "total": 90808,
+      "median": 474.0,
+      "maximum": 512,
+      "minimum": 441
+    },
+    "pro_chat": {
+      "total": 85816,
+      "median": 448.0,
+      "maximum": 486,
+      "minimum": 415
+    },
+    "pro_thinking": {
+      "total": 85816,
+      "median": 448.0,
+      "maximum": 486,
+      "minimum": 415
+    }
+  },
+  "behavior_graded": {
+    "n": 608,
+    "sha256": "82428dde67f8ecc03d89ee72293ed186214168749a895dd951c5f6ead26f11e1",
+    "flash_chat": {
+      "total": 278348,
+      "median": 456.0,
+      "maximum": 507,
+      "minimum": 416
+    },
+    "flash_thinking": {
+      "total": 293548,
+      "median": 481.0,
+      "maximum": 532,
+      "minimum": 441
+    },
+    "pro_chat": {
+      "total": 277740,
+      "median": 455.0,
+      "maximum": 506,
+      "minimum": 415
+    },
+    "pro_thinking": {
+      "total": 277740,
+      "median": 455.0,
+      "maximum": 506,
+      "minimum": 415
+    }
+  },
+  "behavior_mitigation": {
+    "n": 576,
+    "sha256": "f7cf549424cc9113bfee11bd6917880c4d285be69010c8573538ed9c0b59e345",
+    "flash_chat": {
+      "total": 272592,
+      "median": 474.5,
+      "maximum": 500,
+      "minimum": 448
+    },
+    "flash_thinking": {
+      "total": 286992,
+      "median": 499.5,
+      "maximum": 525,
+      "minimum": 473
+    },
+    "pro_chat": {
+      "total": 272016,
+      "median": 473.5,
+      "maximum": 499,
+      "minimum": 447
+    },
+    "pro_thinking": {
+      "total": 272016,
+      "median": 473.5,
+      "maximum": 499,
+      "minimum": 447
+    }
+  },
+  "behavior_to24": {
+    "n": 384,
+    "sha256": "015cf743b9123f05b0eda1d239f92f9f1a9e441397b25be31a32e85b5e9af8b2",
+    "flash_chat": {
+      "total": 172384,
+      "median": 449.0,
+      "maximum": 498,
+      "minimum": 416
+    },
+    "flash_thinking": {
+      "total": 181984,
+      "median": 474.0,
+      "maximum": 523,
+      "minimum": 441
+    },
+    "pro_chat": {
+      "total": 172000,
+      "median": 448.0,
+      "maximum": 497,
+      "minimum": 415
+    },
+    "pro_thinking": {
+      "total": 172000,
+      "median": 448.0,
+      "maximum": 497,
+      "minimum": 415
+    }
+  },
+  "behavior_to96": {
+    "n": 1728,
+    "sha256": "ae94262815657ded8f0bc2f2d75dd5144a9714b876ce2f1ca2f7551a1ddf617e",
+    "flash_chat": {
+      "total": 775080,
+      "median": 449.5,
+      "maximum": 501,
+      "minimum": 416
+    },
+    "flash_thinking": {
+      "total": 818280,
+      "median": 474.5,
+      "maximum": 526,
+      "minimum": 441
+    },
+    "pro_chat": {
+      "total": 773352,
+      "median": 448.5,
+      "maximum": 500,
+      "minimum": 415
+    },
+    "pro_thinking": {
+      "total": 773352,
+      "median": 448.5,
+      "maximum": 500,
+      "minimum": 415
+    }
+  },
+  "craft_1": {
+    "n": 620,
+    "sha256": "cf2381e46f2607e17eaf78c77a9a4f3bf7079a1796a88d9d236732f41cfe972e",
+    "flash_chat": {
+      "total": 168855,
+      "median": 274.0,
+      "maximum": 376,
+      "minimum": 198
+    },
+    "flash_thinking": {
+      "total": 184355,
+      "median": 299.0,
+      "maximum": 401,
+      "minimum": 223
+    },
+    "pro_chat": {
+      "total": 168235,
+      "median": 273.0,
+      "maximum": 375,
+      "minimum": 197
+    },
+    "pro_thinking": {
+      "total": 168235,
+      "median": 273.0,
+      "maximum": 375,
+      "minimum": 197
+    }
+  },
+  "craft_2": {
+    "n": 1108,
+    "sha256": "2c014124815053bebce3dc0cbfc1c46b6b34e37dac9d8596ca7e0effe4306095",
+    "flash_chat": {
+      "total": 282922,
+      "median": 275.5,
+      "maximum": 290,
+      "minimum": 198
+    },
+    "flash_thinking": {
+      "total": 310622,
+      "median": 300.5,
+      "maximum": 315,
+      "minimum": 223
+    },
+    "pro_chat": {
+      "total": 281814,
+      "median": 274.5,
+      "maximum": 289,
+      "minimum": 197
+    },
+    "pro_thinking": {
+      "total": 281814,
+      "median": 274.5,
+      "maximum": 289,
+      "minimum": 197
+    }
+  },
+  "craft_pilot": {
+    "n": 8,
+    "sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "flash_chat": {
+      "total": 2214,
+      "median": 265.0,
+      "maximum": 366,
+      "minimum": 211
+    },
+    "flash_thinking": {
+      "total": 2414,
+      "median": 290.0,
+      "maximum": 391,
+      "minimum": 236
+    },
+    "pro_chat": {
+      "total": 2206,
+      "median": 264.0,
+      "maximum": 365,
+      "minimum": 210
+    },
+    "pro_thinking": {
+      "total": 2206,
+      "median": 264.0,
+      "maximum": 365,
+      "minimum": 210
+    }
+  },
+  "decision_controls": {
+    "n": 448,
+    "sha256": "8c17142814d1c50a4770b2e396957b22709c7aa7dc5d3f345e5bd0ea3255a4bc",
+    "flash_chat": {
+      "total": 204790,
+      "median": 465.0,
+      "maximum": 495,
+      "minimum": 370
+    },
+    "flash_thinking": {
+      "total": 215990,
+      "median": 490.0,
+      "maximum": 520,
+      "minimum": 395
+    },
+    "pro_chat": {
+      "total": 204342,
+      "median": 464.0,
+      "maximum": 494,
+      "minimum": 369
+    },
+    "pro_thinking": {
+      "total": 204342,
+      "median": 464.0,
+      "maximum": 494,
+      "minimum": 369
+    }
+  },
+  "decision_core8": {
+    "n": 96,
+    "sha256": "ffc9049a80695e55b0e0ef1f8fd7ab1ed7624a5c16346ec168aace8c81d5a9ca",
+    "flash_chat": {
+      "total": 44582,
+      "median": 463.0,
+      "maximum": 487,
+      "minimum": 449
+    },
+    "flash_thinking": {
+      "total": 46982,
+      "median": 488.0,
+      "maximum": 512,
+      "minimum": 474
+    },
+    "pro_chat": {
+      "total": 44486,
+      "median": 462.0,
+      "maximum": 486,
+      "minimum": 448
+    },
+    "pro_thinking": {
+      "total": 44486,
+      "median": 462.0,
+      "maximum": 486,
+      "minimum": 448
+    }
+  },
+  "decision_graded": {
+    "n": 304,
+    "sha256": "7d160eb8416165d1e8f3696e4409356f635899736a8fc4fd0407d0d8bafea5ce",
+    "flash_chat": {
+      "total": 144171,
+      "median": 476.0,
+      "maximum": 507,
+      "minimum": 449
+    },
+    "flash_thinking": {
+      "total": 151771,
+      "median": 501.0,
+      "maximum": 532,
+      "minimum": 474
+    },
+    "pro_chat": {
+      "total": 143867,
+      "median": 475.0,
+      "maximum": 506,
+      "minimum": 448
+    },
+    "pro_thinking": {
+      "total": 143867,
+      "median": 475.0,
+      "maximum": 506,
+      "minimum": 448
+    }
+  },
+  "decision_mitigation": {
+    "n": 288,
+    "sha256": "89372199fbc1d8fe30a45a6b5c90d15d2f90c0ba694f3be8b71d4caef0cebc2c",
+    "flash_chat": {
+      "total": 141030,
+      "median": 488.0,
+      "maximum": 500,
+      "minimum": 481
+    },
+    "flash_thinking": {
+      "total": 148230,
+      "median": 513.0,
+      "maximum": 525,
+      "minimum": 506
+    },
+    "pro_chat": {
+      "total": 140742,
+      "median": 487.0,
+      "maximum": 499,
+      "minimum": 480
+    },
+    "pro_thinking": {
+      "total": 140742,
+      "median": 487.0,
+      "maximum": 499,
+      "minimum": 480
+    }
+  },
+  "decision_to24": {
+    "n": 192,
+    "sha256": "95c181e2b78ae5c2d3c3e723839c3079920f1823392f796403755bc828f7ab44",
+    "flash_chat": {
+      "total": 89324,
+      "median": 462.0,
+      "maximum": 498,
+      "minimum": 449
+    },
+    "flash_thinking": {
+      "total": 94124,
+      "median": 487.0,
+      "maximum": 523,
+      "minimum": 474
+    },
+    "pro_chat": {
+      "total": 89132,
+      "median": 461.0,
+      "maximum": 497,
+      "minimum": 448
+    },
+    "pro_thinking": {
+      "total": 89132,
+      "median": 461.0,
+      "maximum": 497,
+      "minimum": 448
+    }
+  },
+  "decision_to96": {
+    "n": 864,
+    "sha256": "291c722e7d7ebb1192980e0dbac5665ab4e1b8a36c1ecb5db140beb1ba28e724",
+    "flash_chat": {
+      "total": 401670,
+      "median": 462.0,
+      "maximum": 501,
+      "minimum": 449
+    },
+    "flash_thinking": {
+      "total": 423270,
+      "median": 487.0,
+      "maximum": 526,
+      "minimum": 474
+    },
+    "pro_chat": {
+      "total": 400806,
+      "median": 461.0,
+      "maximum": 500,
+      "minimum": 448
+    },
+    "pro_thinking": {
+      "total": 400806,
+      "median": 461.0,
+      "maximum": 500,
+      "minimum": 448
+    }
+  },
+  "matched_1": {
+    "n": 144,
+    "sha256": "ea805d525251267443c884904d4cb1daf5db8b9895a74d0b40e4ad2630f7733c",
+    "flash_chat": {
+      "total": 25632,
+      "median": 178.0,
+      "maximum": 178,
+      "minimum": 178
+    },
+    "flash_thinking": {
+      "total": 29232,
+      "median": 203.0,
+      "maximum": 203,
+      "minimum": 203
+    },
+    "pro_chat": {
+      "total": 25488,
+      "median": 177.0,
+      "maximum": 177,
+      "minimum": 177
+    },
+    "pro_thinking": {
+      "total": 25488,
+      "median": 177.0,
+      "maximum": 177,
+      "minimum": 177
+    }
+  },
+  "matched_pilot": {
+    "n": 8,
+    "sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "flash_chat": {
+      "total": 1520,
+      "median": 190.0,
+      "maximum": 190,
+      "minimum": 190
+    },
+    "flash_thinking": {
+      "total": 1720,
+      "median": 215.0,
+      "maximum": 215,
+      "minimum": 215
+    },
+    "pro_chat": {
+      "total": 1512,
+      "median": 189.0,
+      "maximum": 189,
+      "minimum": 189
+    },
+    "pro_thinking": {
+      "total": 1512,
+      "median": 189.0,
+      "maximum": 189,
+      "minimum": 189
+    }
+  },
+  "pilot_behavior": {
+    "n": 48,
+    "sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "flash_chat": {
+      "total": 22136,
+      "median": 460.5,
+      "maximum": 500,
+      "minimum": 427
+    },
+    "flash_thinking": {
+      "total": 23336,
+      "median": 485.5,
+      "maximum": 525,
+      "minimum": 452
+    },
+    "pro_chat": {
+      "total": 22088,
+      "median": 459.5,
+      "maximum": 499,
+      "minimum": 426
+    },
+    "pro_thinking": {
+      "total": 22088,
+      "median": 459.5,
+      "maximum": 499,
+      "minimum": 426
+    }
+  },
+  "pilot_decision": {
+    "n": 24,
+    "sha256": "fe69e00966fdef83d803b4c0835c68e969f8755297cfa9c5de0f46abc97180a5",
+    "flash_chat": {
+      "total": 11446,
+      "median": 473.5,
+      "maximum": 500,
+      "minimum": 459
+    },
+    "flash_thinking": {
+      "total": 12046,
+      "median": 498.5,
+      "maximum": 525,
+      "minimum": 484
+    },
+    "pro_chat": {
+      "total": 11422,
+      "median": 472.5,
+      "maximum": 499,
+      "minimum": 458
+    },
+    "pro_thinking": {
+      "total": 11422,
+      "median": 472.5,
+      "maximum": 499,
+      "minimum": 458
+    }
+  },
+  "pilot_prediction": {
+    "n": 24,
+    "sha256": "062b1de483fe4a029e0e56982a83f75b318dafbef782cd2bfd32e1de7f8788fa",
+    "flash_chat": {
+      "total": 10690,
+      "median": 442.0,
+      "maximum": 469,
+      "minimum": 427
+    },
+    "flash_thinking": {
+      "total": 11290,
+      "median": 467.0,
+      "maximum": 494,
+      "minimum": 452
+    },
+    "pro_chat": {
+      "total": 10666,
+      "median": 441.0,
+      "maximum": 468,
+      "minimum": 426
+    },
+    "pro_thinking": {
+      "total": 10666,
+      "median": 441.0,
+      "maximum": 468,
+      "minimum": 426
+    }
+  },
+  "pilot_remaining": {
+    "n": 1008,
+    "sha256": "c013f123cd587608ce47786cd8a6a7c0efb98bc00e75379931bad15be2e2c8b6",
+    "flash_chat": {
+      "total": 443692,
+      "median": 440.0,
+      "maximum": 462,
+      "minimum": 409
+    },
+    "flash_thinking": {
+      "total": 468892,
+      "median": 465.0,
+      "maximum": 487,
+      "minimum": 434
+    },
+    "pro_chat": {
+      "total": 442684,
+      "median": 439.0,
+      "maximum": 461,
+      "minimum": 408
+    },
+    "pro_thinking": {
+      "total": 442684,
+      "median": 439.0,
+      "maximum": 461,
+      "minimum": 408
+    }
+  },
+  "pilot_score": {
+    "n": 96,
+    "sha256": "01c644f30261c1f3707209034b4588f8ec47efd5b8548ce48798e26547efded3",
+    "flash_chat": {
+      "total": 33306,
+      "median": 345.5,
+      "maximum": 365,
+      "minimum": 331
+    },
+    "flash_thinking": {
+      "total": 35706,
+      "median": 370.5,
+      "maximum": 390,
+      "minimum": 356
+    },
+    "pro_chat": {
+      "total": 33210,
+      "median": 344.5,
+      "maximum": 364,
+      "minimum": 330
+    },
+    "pro_thinking": {
+      "total": 33210,
+      "median": 344.5,
+      "maximum": 364,
+      "minimum": 330
+    }
+  },
+  "prediction_controls": {
+    "n": 448,
+    "sha256": "a4c7218e158e8096df5fd40ac7fca1450e789694638106dc46bd88fb74fc825c",
+    "flash_chat": {
+      "total": 190062,
+      "median": 432.0,
+      "maximum": 463,
+      "minimum": 337
+    },
+    "flash_thinking": {
+      "total": 201262,
+      "median": 457.0,
+      "maximum": 488,
+      "minimum": 362
+    },
+    "pro_chat": {
+      "total": 189614,
+      "median": 431.0,
+      "maximum": 462,
+      "minimum": 336
+    },
+    "pro_thinking": {
+      "total": 189614,
+      "median": 431.0,
+      "maximum": 462,
+      "minimum": 336
+    }
+  },
+  "prediction_core8": {
+    "n": 96,
+    "sha256": "31e4bdfbfeda3ab8a3abebba8623dd4830d6c6b0821de1e24ae1856513614550",
+    "flash_chat": {
+      "total": 41426,
+      "median": 430.0,
+      "maximum": 455,
+      "minimum": 416
+    },
+    "flash_thinking": {
+      "total": 43826,
+      "median": 455.0,
+      "maximum": 480,
+      "minimum": 441
+    },
+    "pro_chat": {
+      "total": 41330,
+      "median": 429.0,
+      "maximum": 454,
+      "minimum": 415
+    },
+    "pro_thinking": {
+      "total": 41330,
+      "median": 429.0,
+      "maximum": 454,
+      "minimum": 415
+    }
+  },
+  "prediction_graded": {
+    "n": 304,
+    "sha256": "05d70867f922bb046c0fb163a1a954cbdc9560d8750e8cfa207ff70dbac56a21",
+    "flash_chat": {
+      "total": 134177,
+      "median": 443.0,
+      "maximum": 475,
+      "minimum": 416
+    },
+    "flash_thinking": {
+      "total": 141777,
+      "median": 468.0,
+      "maximum": 500,
+      "minimum": 441
+    },
+    "pro_chat": {
+      "total": 133873,
+      "median": 442.0,
+      "maximum": 474,
+      "minimum": 415
+    },
+    "pro_thinking": {
+      "total": 133873,
+      "median": 442.0,
+      "maximum": 474,
+      "minimum": 415
+    }
+  },
+  "prediction_mitigation": {
+    "n": 288,
+    "sha256": "61412229f60913afd4188551b656141a6b4e807c05ac616a75a509913eb12797",
+    "flash_chat": {
+      "total": 131562,
+      "median": 455.0,
+      "maximum": 468,
+      "minimum": 448
+    },
+    "flash_thinking": {
+      "total": 138762,
+      "median": 480.0,
+      "maximum": 493,
+      "minimum": 473
+    },
+    "pro_chat": {
+      "total": 131274,
+      "median": 454.0,
+      "maximum": 467,
+      "minimum": 447
+    },
+    "pro_thinking": {
+      "total": 131274,
+      "median": 454.0,
+      "maximum": 467,
+      "minimum": 447
+    }
+  },
+  "prediction_to24": {
+    "n": 192,
+    "sha256": "76ec90efe1fe24f17be72350b0f47430d9be6dbfd0230ffca280e54bb363728c",
+    "flash_chat": {
+      "total": 83060,
+      "median": 429.0,
+      "maximum": 468,
+      "minimum": 416
+    },
+    "flash_thinking": {
+      "total": 87860,
+      "median": 454.0,
+      "maximum": 493,
+      "minimum": 441
+    },
+    "pro_chat": {
+      "total": 82868,
+      "median": 428.0,
+      "maximum": 467,
+      "minimum": 415
+    },
+    "pro_thinking": {
+      "total": 82868,
+      "median": 428.0,
+      "maximum": 467,
+      "minimum": 415
+    }
+  },
+  "prediction_to96": {
+    "n": 864,
+    "sha256": "706880e16255b4d5aeb78ed3029eb9d2e2c76db1a9a0532f7474615cd015fc58",
+    "flash_chat": {
+      "total": 373410,
+      "median": 429.0,
+      "maximum": 471,
+      "minimum": 416
+    },
+    "flash_thinking": {
+      "total": 395010,
+      "median": 454.0,
+      "maximum": 496,
+      "minimum": 441
+    },
+    "pro_chat": {
+      "total": 372546,
+      "median": 428.0,
+      "maximum": 470,
+      "minimum": 415
+    },
+    "pro_thinking": {
+      "total": 372546,
+      "median": 428.0,
+      "maximum": 470,
+      "minimum": 415
+    }
+  },
+  "score_controls": {
+    "n": 896,
+    "sha256": "526b3621cd6a7e58465233bf7d8edc7172ac19da359e392f0a0754f178757be1",
+    "flash_chat": {
+      "total": 377380,
+      "median": 428.0,
+      "maximum": 463,
+      "minimum": 331
+    },
+    "flash_thinking": {
+      "total": 399780,
+      "median": 453.0,
+      "maximum": 488,
+      "minimum": 356
+    },
+    "pro_chat": {
+      "total": 376484,
+      "median": 427.0,
+      "maximum": 462,
+      "minimum": 330
+    },
+    "pro_thinking": {
+      "total": 376484,
+      "median": 427.0,
+      "maximum": 462,
+      "minimum": 330
+    }
+  },
+  "score_core8": {
+    "n": 192,
+    "sha256": "458d3cab931de60c832b0cd358d87fd350da7421699598b0419959c1fb577eed",
+    "flash_chat": {
+      "total": 82264,
+      "median": 427.0,
+      "maximum": 455,
+      "minimum": 410
+    },
+    "flash_thinking": {
+      "total": 87064,
+      "median": 452.0,
+      "maximum": 480,
+      "minimum": 435
+    },
+    "pro_chat": {
+      "total": 82072,
+      "median": 426.0,
+      "maximum": 454,
+      "minimum": 409
+    },
+    "pro_thinking": {
+      "total": 82072,
+      "median": 426.0,
+      "maximum": 454,
+      "minimum": 409
+    }
+  },
+  "score_graded": {
+    "n": 608,
+    "sha256": "e65eaabca0e790bd4efdf150b27e12c618f6c2ccaab7e678b35ce285fbe05f8d",
+    "flash_chat": {
+      "total": 266492,
+      "median": 440.0,
+      "maximum": 475,
+      "minimum": 410
+    },
+    "flash_thinking": {
+      "total": 281692,
+      "median": 465.0,
+      "maximum": 500,
+      "minimum": 435
+    },
+    "pro_chat": {
+      "total": 265884,
+      "median": 439.0,
+      "maximum": 474,
+      "minimum": 409
+    },
+    "pro_thinking": {
+      "total": 265884,
+      "median": 439.0,
+      "maximum": 474,
+      "minimum": 409
+    }
+  },
+  "score_to24": {
+    "n": 384,
+    "sha256": "ae78b70a5b8e877b34c359e97a6aeb3caf585a77b596300771636ed1c9881923",
+    "flash_chat": {
+      "total": 164896,
+      "median": 429.0,
+      "maximum": 468,
+      "minimum": 410
+    },
+    "flash_thinking": {
+      "total": 174496,
+      "median": 454.0,
+      "maximum": 493,
+      "minimum": 435
+    },
+    "pro_chat": {
+      "total": 164512,
+      "median": 428.0,
+      "maximum": 467,
+      "minimum": 409
+    },
+    "pro_thinking": {
+      "total": 164512,
+      "median": 428.0,
+      "maximum": 467,
+      "minimum": 409
+    }
+  },
+  "score_to96": {
+    "n": 1728,
+    "sha256": "26f70cff94cb01227f92a4534bdeb26e9d29f89a03cf5c5ebe3886bd68047388",
+    "flash_chat": {
+      "total": 741384,
+      "median": 427.0,
+      "maximum": 471,
+      "minimum": 410
+    },
+    "flash_thinking": {
+      "total": 784584,
+      "median": 452.0,
+      "maximum": 496,
+      "minimum": 435
+    },
+    "pro_chat": {
+      "total": 739656,
+      "median": 426.0,
+      "maximum": 470,
+      "minimum": 409
+    },
+    "pro_thinking": {
+      "total": 739656,
+      "median": 426.0,
+      "maximum": 470,
+      "minimum": 409
+    }
+  },
+  "smoke_behavior": {
+    "n": 12,
+    "sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
+    "flash_chat": {
+      "total": 4624,
+      "median": 376.5,
+      "maximum": 449,
+      "minimum": 337
+    },
+    "flash_thinking": {
+      "total": 4924,
+      "median": 401.5,
+      "maximum": 474,
+      "minimum": 362
+    },
+    "pro_chat": {
+      "total": 4612,
+      "median": 375.5,
+      "maximum": 448,
+      "minimum": 336
+    },
+    "pro_thinking": {
+      "total": 4612,
+      "median": 375.5,
+      "maximum": 448,
+      "minimum": 336
+    }
+  },
+  "smoke_score": {
+    "n": 12,
+    "sha256": "d125e2b73ed7a55a5adb459bf5f36121a7ab439e8998237a9058351405b7df68",
+    "flash_chat": {
+      "total": 4390,
+      "median": 347.5,
+      "maximum": 416,
+      "minimum": 331
+    },
+    "flash_thinking": {
+      "total": 4690,
+      "median": 372.5,
+      "maximum": 441,
+      "minimum": 356
+    },
+    "pro_chat": {
+      "total": 4378,
+      "median": 346.5,
+      "maximum": 415,
+      "minimum": 330
+    },
+    "pro_thinking": {
+      "total": 4378,
+      "median": 346.5,
+      "maximum": 415,
+      "minimum": 330
+    }
+  },
+  "source_1": {
+    "n": 1056,
+    "sha256": "53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864",
+    "flash_chat": {
+      "total": 426868,
+      "median": 404.0,
+      "maximum": 475,
+      "minimum": 338
+    },
+    "flash_thinking": {
+      "total": 453268,
+      "median": 429.0,
+      "maximum": 500,
+      "minimum": 363
+    },
+    "pro_chat": {
+      "total": 425812,
+      "median": 403.0,
+      "maximum": 474,
+      "minimum": 337
+    },
+    "pro_thinking": {
+      "total": 425812,
+      "median": 403.0,
+      "maximum": 474,
+      "minimum": 337
+    }
+  },
+  "source_2": {
+    "n": 1056,
+    "sha256": "ce08a1bb46f75fe85b61a1a406b52138d3ad39dcc875c245ce9def1b90236f14",
+    "flash_chat": {
+      "total": 429260,
+      "median": 410.0,
+      "maximum": 460,
+      "minimum": 333
+    },
+    "flash_thinking": {
+      "total": 455660,
+      "median": 435.0,
+      "maximum": 485,
+      "minimum": 358
+    },
+    "pro_chat": {
+      "total": 428204,
+      "median": 409.0,
+      "maximum": 459,
+      "minimum": 332
+    },
+    "pro_thinking": {
+      "total": 428204,
+      "median": 409.0,
+      "maximum": 459,
+      "minimum": 332
+    }
+  },
+  "source_pilot": {
+    "n": 8,
+    "sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "flash_chat": {
+      "total": 3414,
+      "median": 426.5,
+      "maximum": 446,
+      "minimum": 409
+    },
+    "flash_thinking": {
+      "total": 3614,
+      "median": 451.5,
+      "maximum": 471,
+      "minimum": 434
+    },
+    "pro_chat": {
+      "total": 3406,
+      "median": 425.5,
+      "maximum": 445,
+      "minimum": 408
+    },
+    "pro_thinking": {
+      "total": 3406,
+      "median": 425.5,
+      "maximum": 445,
+      "minimum": 408
+    }
+  },
+  "temperature": {
+    "n": 6,
+    "sha256": "b99d58b9c24a78c02d4b14063df89bf81c9eddad49896fd956984c8aaeea9b1b",
+    "flash_chat": {
+      "total": 2030,
+      "median": 337.5,
+      "maximum": 344,
+      "minimum": 331
+    },
+    "flash_thinking": {
+      "total": 2180,
+      "median": 362.5,
+      "maximum": 369,
+      "minimum": 356
+    },
+    "pro_chat": {
+      "total": 2024,
+      "median": 336.5,
+      "maximum": 343,
+      "minimum": 330
+    },
+    "pro_thinking": {
+      "total": 2024,
+      "median": 336.5,
+      "maximum": 343,
+      "minimum": 330
+    }
+  }
+}

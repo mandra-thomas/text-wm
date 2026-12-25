@@ -1,0 +1,22 @@
+{
+  "flash": {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "commit": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+    "files": {
+      "encoding/README.md": "f1d7b98f9968bccf38f8c97237eec4c10a3a8f9ad2592063b8db14cd6e26e4ed",
+      "encoding/encoding.py": "bd194ea0bb5f65f0ceb16d9c7264edcc78e7abfee39b3722d943813626c5487f",
+      "tokenizer.json": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b",
+      "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547"
+    }
+  },
+  "pro": {
+    "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "commit": "72e1d3230f6c080a530b0a1d46f8eb4602340597",
+    "files": {
+      "encoding/README.md": "294ed6493ebfe5a487f172154d60c494899997fed8806fdd3352dd8e3c33f9de",
+      "encoding/encoding_dsv4.py": "abc0d26120250dda0ae077dc64aa28836026e61e970854aaeb792445e6a0dde6",
+      "tokenizer.json": "8f9f37ca37fdc4f5fd36d5cf4d3b0e8392edb4e894fd10cc0d70b4957c8633cf",
+      "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547"
+    }
+  }
+}
