@@ -1,0 +1,7 @@
+{
+  "checkpoints": 7,
+  "panels": 63,
+  "families_per_panel": 96,
+  "individual_first_token_records": 24192,
+  "independent_checks": "passed"
+}

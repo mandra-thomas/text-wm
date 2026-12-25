@@ -1,0 +1,84 @@
+{
+  "scope": "artificial top-1 truncation of archived first tokens",
+  "design_sha256": "103346d0f140e9698c0a33f30a18c6b93c2a8c08ef06b81cfd6168511f80d396",
+  "source_commit": "53ed938770a03bed451658777fa12f51c3a43f18",
+  "verification": {
+    "checkpoints": 7,
+    "panels": 63,
+    "families_per_panel": 96,
+    "individual_first_token_records": 24192,
+    "independent_checks": "passed"
+  },
+  "reversed_label": [
+    {
+      "model": "gemma4-31b-it",
+      "identified_decisions": "43",
+      "correct_pairs": "71",
+      "certified_correct": "0",
+      "possibly_correct": "96",
+      "reference_value": "0.54375",
+      "lower_value": "0.3562500000000002",
+      "upper_value": "0.6666666666666664"
+    },
+    {
+      "model": "qwen3.8-27b",
+      "identified_decisions": "0",
+      "correct_pairs": "0",
+      "certified_correct": "0",
+      "possibly_correct": "96",
+      "reference_value": "0.32916666666666694",
+      "lower_value": "0.3000000000000004",
+      "upper_value": "0.6999999999999996"
+    },
+    {
+      "model": "qwen3.5-9b",
+      "identified_decisions": "0",
+      "correct_pairs": "0",
+      "certified_correct": "0",
+      "possibly_correct": "96",
+      "reference_value": "0.45208333333333334",
+      "lower_value": "0.3000000000000004",
+      "upper_value": "0.6999999999999996"
+    },
+    {
+      "model": "qwen3-8b",
+      "identified_decisions": "158",
+      "correct_pairs": "0",
+      "certified_correct": "0",
+      "possibly_correct": "38",
+      "reference_value": "0.3333333333333336",
+      "lower_value": "0.3083333333333337",
+      "upper_value": "0.37916666666666676"
+    },
+    {
+      "model": "llama3.1-8b",
+      "identified_decisions": "18",
+      "correct_pairs": "0",
+      "certified_correct": "0",
+      "possibly_correct": "96",
+      "reference_value": "0.5",
+      "lower_value": "0.3000000000000004",
+      "upper_value": "0.6624999999999998"
+    },
+    {
+      "model": "mistral-7b-v0.3",
+      "identified_decisions": "143",
+      "correct_pairs": "0",
+      "certified_correct": "0",
+      "possibly_correct": "69",
+      "reference_value": "0.3562500000000002",
+      "lower_value": "0.3416666666666669",
+      "upper_value": "0.44375"
+    },
+    {
+      "model": "olmo2-7b-instruct",
+      "identified_decisions": "0",
+      "correct_pairs": "0",
+      "certified_correct": "0",
+      "possibly_correct": "96",
+      "reference_value": "0.3083333333333337",
+      "lower_value": "0.3000000000000004",
+      "upper_value": "0.6999999999999996"
+    }
+  ]
+}
