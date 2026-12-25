@@ -32,7 +32,7 @@ Counts are attempted observations out of the registered roster. Previously recor
 | gpt-6.3-astra | low | prediction | to24 | 384 / 384 | [analyzed, passed](gpt-6.3-astra/low/hetero_prediction_to24.summary.json) |
 | gpt-6.1-terra | none | decision | to24 | 0 / 384 | registered |
 | gpt-6.3-astra | low | decision | to24 | 384 / 384 | [analyzed, passed](gpt-6.3-astra/low/hetero_decision_to24.summary.json) |
-| gpt-6.2-sol | low | decision | to24 | 0 / 384 | registered |
+| gpt-6.2-sol | low | decision | to24 | 192 / 384 | acquiring |
 
 ## What the completed panels identify
 
