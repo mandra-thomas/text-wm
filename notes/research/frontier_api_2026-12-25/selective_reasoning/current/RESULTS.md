@@ -34,4 +34,4 @@ The supplemental rule requires all four pieces of evidence in the preregistratio
 - gpt-6.2-sol, decision. The full selective-correction criteria were not established.
 - gpt-6.3-astra, prediction. Awaiting complete matched controls.
 
-Input revisions: matrix.json `ea89c5d6`, observations.jsonl.gz `ea89c5d6`, scientific_design.json.gz `4cc9332a`, extensions/milestones.json `386b4acf`, current_readiness/snapshot.json `e1efbdbc`, selective_reasoning/roster.json `3e83f12c`.
+Input revisions: matrix.json `93252eb6`, observations.jsonl.gz `93252eb6`, scientific_design.json.gz `4cc9332a`, extensions/milestones.json `b8b249ed`, current_readiness/snapshot.json `80bab9ef`, selective_reasoning/roster.json `3e83f12c`.
