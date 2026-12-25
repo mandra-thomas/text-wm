@@ -1,9 +1,9 @@
 {
   "deepseek": {
-    "attempts": 19205,
+    "attempts": 19301,
     "authorization_usd": 60,
-    "charges_usd": 8.646570484,
-    "liability_usd": 21.30435006,
+    "charges_usd": 8.650288132,
+    "liability_usd": 21.35882382,
     "main_admission": {
       "evidence_sha256": "79ce64bcf8d7c08d7e80bf071f61c3a8a80ca1a09e5fe69db4f2e3d8d072b730",
       "forecast_usd": 27.70409649,
@@ -1249,19 +1249,19 @@
           }
         },
         "returned_model": "deepseek-v4-pro",
-        "unique_requests": 12020
+        "unique_requests": 12116
       }
     },
-    "remaining_usd": 38.69564994,
+    "remaining_usd": 38.64117618,
     "rollout_hold_usd": 0.7501026,
     "state": "review",
     "unknown": 1
   },
   "openai": {
-    "attempts": 14250,
+    "attempts": 14477,
     "authorization_usd": 195,
-    "charges_usd": 26.3841187,
-    "liability_usd": 62.28305975,
+    "charges_usd": 27.0081767,
+    "liability_usd": 63.78840975,
     "main_admission": {
       "evidence_sha256": "da2a0a272cdfb0371a4ff750491591d8ed4099a3e6dca870cab5c1b50393aa2e",
       "forecast_usd": 3.6996843,
@@ -2881,7 +2881,7 @@
           }
         },
         "returned_model": "gpt-6.2-sol",
-        "unique_requests": 5581
+        "unique_requests": 5664
       },
       "gpt-6.3-astra": {
         "catalog_created": 1796595975,
@@ -3306,6 +3306,18 @@
                 "unit": "family",
                 "units": 8
               },
+              "prediction_mitigation": {
+                "answer_tokens_observed": 0,
+                "attempted": 144,
+                "completed": 144,
+                "exact_answer_scores": 0,
+                "finalized": false,
+                "manifest_sha256": "61412229f60913afd4188551b656141a6b4e807c05ac616a75a509913eb12797",
+                "scheduled": 288,
+                "stage": "main",
+                "unit": "family",
+                "units": 8
+              },
               "smoke_behavior": {
                 "answer_tokens_observed": 0,
                 "attempted": 12,
@@ -3385,10 +3397,10 @@
           }
         },
         "returned_model": "gpt-6.3-astra",
-        "unique_requests": 4840
+        "unique_requests": 4984
       }
     },
-    "remaining_usd": 132.71694025,
+    "remaining_usd": 131.21159025,
     "rollout_hold_usd": 0.0,
     "state": "waiting",
     "unknown": 1
