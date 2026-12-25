@@ -1,0 +1,266 @@
+[
+  {
+    "attempted": 96,
+    "channel": "score",
+    "effort": "none",
+    "model": "deepseek-flash",
+    "qualification": {
+      "score": false
+    },
+    "scheduled": 96,
+    "stage": "pilot",
+    "state": "analyzed"
+  },
+  {
+    "attempted": 0,
+    "channel": "diagnostic",
+    "effort": "none",
+    "model": "deepseek-flash",
+    "scheduled": 16,
+    "stage": "pilot",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "prediction",
+    "effort": "none",
+    "model": "deepseek-v4-pro",
+    "scheduled": 40,
+    "stage": "pilot",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "score",
+    "effort": "none",
+    "model": "deepseek-v4-pro",
+    "scheduled": 96,
+    "stage": "pilot",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "score",
+    "effort": "none",
+    "model": "deepseek-flash",
+    "scheduled": 384,
+    "stage": "core8",
+    "state": "ineligible after qualification"
+  },
+  {
+    "attempted": 0,
+    "channel": "prediction",
+    "effort": "none",
+    "model": "deepseek-v4-pro",
+    "scheduled": 192,
+    "stage": "core8",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "score",
+    "effort": "none",
+    "model": "deepseek-v4-pro",
+    "scheduled": 384,
+    "stage": "core8",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "score",
+    "effort": "none",
+    "model": "deepseek-flash",
+    "scheduled": 1056,
+    "stage": "fixed8",
+    "state": "ineligible after qualification"
+  },
+  {
+    "attempted": 0,
+    "channel": "prediction",
+    "effort": "none",
+    "model": "deepseek-v4-pro",
+    "scheduled": 528,
+    "stage": "fixed8",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "score",
+    "effort": "none",
+    "model": "deepseek-v4-pro",
+    "scheduled": 1056,
+    "stage": "fixed8",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "score",
+    "effort": "none",
+    "model": "deepseek-flash",
+    "scheduled": 768,
+    "stage": "to24",
+    "state": "ineligible after qualification"
+  },
+  {
+    "attempted": 0,
+    "channel": "prediction",
+    "effort": "none",
+    "model": "deepseek-v4-pro",
+    "scheduled": 384,
+    "stage": "to24",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "score",
+    "effort": "none",
+    "model": "deepseek-v4-pro",
+    "scheduled": 768,
+    "stage": "to24",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "prediction",
+    "effort": "low",
+    "model": "gpt-6.3-astra",
+    "scheduled": 40,
+    "stage": "pilot",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "decision",
+    "effort": "none",
+    "model": "gpt-6.1-terra",
+    "scheduled": 40,
+    "stage": "pilot",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "decision",
+    "effort": "low",
+    "model": "gpt-6.3-astra",
+    "scheduled": 40,
+    "stage": "pilot",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "decision",
+    "effort": "low",
+    "model": "gpt-6.2-sol",
+    "scheduled": 40,
+    "stage": "pilot",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "prediction",
+    "effort": "low",
+    "model": "gpt-6.3-astra",
+    "scheduled": 192,
+    "stage": "core8",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "decision",
+    "effort": "none",
+    "model": "gpt-6.1-terra",
+    "scheduled": 192,
+    "stage": "core8",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "decision",
+    "effort": "low",
+    "model": "gpt-6.3-astra",
+    "scheduled": 192,
+    "stage": "core8",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "decision",
+    "effort": "low",
+    "model": "gpt-6.2-sol",
+    "scheduled": 192,
+    "stage": "core8",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "prediction",
+    "effort": "low",
+    "model": "gpt-6.3-astra",
+    "scheduled": 528,
+    "stage": "fixed8",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "decision",
+    "effort": "none",
+    "model": "gpt-6.1-terra",
+    "scheduled": 528,
+    "stage": "fixed8",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "decision",
+    "effort": "low",
+    "model": "gpt-6.3-astra",
+    "scheduled": 528,
+    "stage": "fixed8",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "decision",
+    "effort": "low",
+    "model": "gpt-6.2-sol",
+    "scheduled": 528,
+    "stage": "fixed8",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "prediction",
+    "effort": "low",
+    "model": "gpt-6.3-astra",
+    "scheduled": 384,
+    "stage": "to24",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "decision",
+    "effort": "none",
+    "model": "gpt-6.1-terra",
+    "scheduled": 384,
+    "stage": "to24",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "decision",
+    "effort": "low",
+    "model": "gpt-6.3-astra",
+    "scheduled": 384,
+    "stage": "to24",
+    "state": "registered"
+  },
+  {
+    "attempted": 0,
+    "channel": "decision",
+    "effort": "low",
+    "model": "gpt-6.2-sol",
+    "scheduled": 384,
+    "stage": "to24",
+    "state": "registered"
+  }
+]

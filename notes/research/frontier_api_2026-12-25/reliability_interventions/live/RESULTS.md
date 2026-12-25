@@ -1,0 +1,41 @@
+# Assignment-law and supplied-posterior experiment
+
+Counts are attempted observations out of the registered roster. Previously recorded identical requests can contribute to more than one panel. Linked summaries and coded observations reproduce each completed analysis.
+
+| Model | Effort | Instrument | Stage | Observations | Status |
+|---|---|---|---|---:|---|
+| deepseek-flash | none | score | pilot | 96 / 96 | [analyzed, failed](deepseek-flash/none/hetero_score_pilot.summary.json) |
+| deepseek-flash | none | diagnostic | pilot | 0 / 16 | registered |
+| deepseek-v4-pro | none | prediction | pilot | 0 / 40 | registered |
+| deepseek-v4-pro | none | score | pilot | 0 / 96 | registered |
+| deepseek-flash | none | score | core8 | 0 / 384 | ineligible after qualification |
+| deepseek-v4-pro | none | prediction | core8 | 0 / 192 | registered |
+| deepseek-v4-pro | none | score | core8 | 0 / 384 | registered |
+| deepseek-flash | none | score | fixed8 | 0 / 1056 | ineligible after qualification |
+| deepseek-v4-pro | none | prediction | fixed8 | 0 / 528 | registered |
+| deepseek-v4-pro | none | score | fixed8 | 0 / 1056 | registered |
+| deepseek-flash | none | score | to24 | 0 / 768 | ineligible after qualification |
+| deepseek-v4-pro | none | prediction | to24 | 0 / 384 | registered |
+| deepseek-v4-pro | none | score | to24 | 0 / 768 | registered |
+| gpt-6.3-astra | low | prediction | pilot | 0 / 40 | registered |
+| gpt-6.1-terra | none | decision | pilot | 0 / 40 | registered |
+| gpt-6.3-astra | low | decision | pilot | 0 / 40 | registered |
+| gpt-6.2-sol | low | decision | pilot | 0 / 40 | registered |
+| gpt-6.3-astra | low | prediction | core8 | 0 / 192 | registered |
+| gpt-6.1-terra | none | decision | core8 | 0 / 192 | registered |
+| gpt-6.3-astra | low | decision | core8 | 0 / 192 | registered |
+| gpt-6.2-sol | low | decision | core8 | 0 / 192 | registered |
+| gpt-6.3-astra | low | prediction | fixed8 | 0 / 528 | registered |
+| gpt-6.1-terra | none | decision | fixed8 | 0 / 528 | registered |
+| gpt-6.3-astra | low | decision | fixed8 | 0 / 528 | registered |
+| gpt-6.2-sol | low | decision | fixed8 | 0 / 528 | registered |
+| gpt-6.3-astra | low | prediction | to24 | 0 / 384 | registered |
+| gpt-6.1-terra | none | decision | to24 | 0 / 384 | registered |
+| gpt-6.3-astra | low | decision | to24 | 0 / 384 | registered |
+| gpt-6.2-sol | low | decision | to24 | 0 / 384 | registered |
+
+## What the completed panels identify
+
+- deepseek-flash, none effort, score. The first-position instrument failed its new screen with 96 of 96 exact pairs. The settled success, settled failure and evidence-use checks passed in 12, 12 and 7 of twelve families.
+
+Comprehension and readout qualification use disjoint questions. A successful response to an isolated diagnostic does not establish the posterior used on a later trial. Distinguish the paired effect of a rendering from the cause of that effect. The second sham changes a heading and does not measure within-prompt sampling variance.
