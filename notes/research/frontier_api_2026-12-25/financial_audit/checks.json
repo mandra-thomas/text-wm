@@ -1,0 +1,45 @@
+{
+  "after": {
+    "batch": 11,
+    "earlier_regressions": 22,
+    "errors": 0,
+    "failures": 0,
+    "financial": 18
+  },
+  "before": {
+    "errors": 1,
+    "failures": 5,
+    "tests": 18
+  },
+  "installed_utc": "2026-12-25T11:32:04.241562+00:00",
+  "modules": {
+    "batch_api.py": {
+      "after": "7d83fd4cd7b3652462f639051fbfdba24f4dca0b47a347b2879afedce741245e",
+      "before": "91289aba9cfd51ca7c8d903a86b1e9403e02a78521842a1a7f93c49ca79a7088"
+    },
+    "controller.py": {
+      "after": "076f033e9cec5e4c0b8276fa60e5bd922d11cf2e4917632ef752b04de2e7e899",
+      "before": "0576ea718c71a60185917da05fb2d53819d8d67cf4cb42e6f94c4a3bc98e63dc"
+    },
+    "official.py": {
+      "after": "0c3dea3972057cf5715e69b7bfbdf528bb2bfb6ffe55740945e63430bcc87bd4",
+      "before": "1965f17b584e6f98a4d0343f13e7f793475a2cef06bf00bddfc3a52f8d024e68"
+    },
+    "promotion.py": {
+      "after": "2e6dd8ec1a3cf2966adfec15cfb0be5413e3116ce653e20914bf56fbdd230d6b",
+      "before": "531cd608778f6bc42a763e2f5b4a49533b0bd8ec62a74287922460da8de01116"
+    },
+    "run.py": {
+      "after": "98760947f7a09319d27affb58b76e3f0896da09e5e44e500caa45d3a2561ac43",
+      "before": "8139cc956684c7214f5cd9c38a246416f1f1e450ed78f85ec89243ea1f51bcc7"
+    },
+    "test_controller.py": {
+      "after": "0884b38a344a73ee2a8cd51bdec12439601a8c6ad2ec5b6dc73114dfc6840588",
+      "before": "16072dbde0c7a7acf486f76e3056bee7d388a3df2064ff9e30e99bcde29f393c"
+    },
+    "test_transport.py": {
+      "after": "d5db6d57001d91b4531e7f093d0e440f356521ee6ad3ac9e3b972d4377e7f78e",
+      "before": "091833f2c0839da1a2d0e5a0a7b3021c4ba447cd099f1ba83f0e8be4b39be9e4"
+    }
+  }
+}
