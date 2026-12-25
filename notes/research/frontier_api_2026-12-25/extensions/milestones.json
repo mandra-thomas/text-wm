@@ -30368,11 +30368,11 @@
     },
     "deepseek-flash/none/sgu_expansion": {
       "analyzed": false,
-      "attempted": 40,
-      "completed": 35,
-      "estimated_usd": 0.002091744,
+      "attempted": 72,
+      "completed": 61,
+      "estimated_usd": 0.003694854,
       "includes_scores": true,
-      "liability_usd": 0.0057264,
+      "liability_usd": 0.0104379,
       "manifest_sha256": "0106299bdd3c09049e2b6ded2c5dc23be64324852cf54e918a2db0c7b7c9d1d6",
       "scheduled": 420,
       "units": 30
@@ -30899,11 +30899,11 @@
     },
     "deepseek-v4-pro/none/role_controls": {
       "analyzed": false,
-      "attempted": 520,
-      "completed": 520,
-      "estimated_usd": 0.076379776,
+      "attempted": 584,
+      "completed": 584,
+      "estimated_usd": 0.085049448,
       "includes_scores": true,
-      "liability_usd": 0.21090432,
+      "liability_usd": 0.23673672,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32
@@ -31053,11 +31053,11 @@
     },
     "gpt-6-luna/none/role_controls": {
       "analyzed": false,
-      "attempted": 200,
-      "completed": 200,
-      "estimated_usd": 0.0066904,
+      "attempted": 264,
+      "completed": 264,
+      "estimated_usd": 0.0088128,
       "includes_scores": true,
-      "liability_usd": 0.0159715,
+      "liability_usd": 0.0210375,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32
@@ -31202,6 +31202,67 @@
             "truncated": 1
           },
           "valid": 21
+        }
+      },
+      "scheduled": 32,
+      "units": 4
+    },
+    "gpt-6.1-terra/high/sgu_pilot": {
+      "analyzed": true,
+      "attempted": 32,
+      "completed": 32,
+      "estimated_usd": 0.012708,
+      "gate": {
+        "behavior": false,
+        "score": false
+      },
+      "includes_scores": false,
+      "liability_usd": 0.03033,
+      "manifest_sha256": "830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8",
+      "metrics": {
+        "effort": "high",
+        "gate": {
+          "behavior": false,
+          "score": false
+        },
+        "model": "gpt-6.1-terra",
+        "pilot": {
+          "aligned": 0,
+          "audit_disagreements": 0,
+          "behavior_correct_no": 0,
+          "behavior_correct_yes": 0,
+          "exact": 0,
+          "families": 4,
+          "gate": {
+            "behavior": false,
+            "score": false
+          },
+          "median_mass": [
+            0.0,
+            1.0
+          ],
+          "n": 32,
+          "score_correct_no": 0,
+          "score_correct_yes": 0,
+          "statuses": {
+            "completed": 32
+          },
+          "valid": 0
+        },
+        "summary": {
+          "aligned": 0,
+          "audit_disagreements": 0,
+          "exact": 0,
+          "families": 4,
+          "median_mass": [
+            0.0,
+            1.0
+          ],
+          "n": 32,
+          "statuses": {
+            "completed": 32
+          },
+          "valid": 0
         }
       },
       "scheduled": 32,
