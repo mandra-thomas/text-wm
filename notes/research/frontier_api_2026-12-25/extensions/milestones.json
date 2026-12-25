@@ -28718,10 +28718,15 @@
   "providers": {
     "deepseek": {
       "base_admitted": true,
-      "extension_state": "waiting_for_controller",
+      "extension_state": "independent_lanes_under_review",
       "held_settings": [
         "deepseek-flash/high/alf",
         "deepseek-flash/none/alf",
+        "deepseek-flash/none/explicit",
+        "deepseek-flash/none/first",
+        "deepseek-flash/none/outcome",
+        "deepseek-flash/none/role",
+        "deepseek-flash/none/sgu",
         "deepseek-v4-pro/high/alf",
         "deepseek-v4-pro/none/alf"
       ]
@@ -31053,11 +31058,11 @@
     },
     "gpt-6-luna/none/role_controls": {
       "analyzed": false,
-      "attempted": 584,
-      "completed": 584,
-      "estimated_usd": 0.0195248,
+      "attempted": 648,
+      "completed": 648,
+      "estimated_usd": 0.0216474,
       "includes_scores": true,
-      "liability_usd": 0.0466085,
+      "liability_usd": 0.051675,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32
