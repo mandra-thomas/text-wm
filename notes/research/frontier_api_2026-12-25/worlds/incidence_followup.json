@@ -1,0 +1,311 @@
+{
+  "observed": [
+    {
+      "categories": {
+        "plain": 229
+      },
+      "effort": "high",
+      "iid_any_unparsed_1472": 0.0,
+      "interval": [
+        0,
+        0.01597959357135755
+      ],
+      "model": "deepseek-flash",
+      "settled": 229,
+      "stratum": "opening",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 8
+      },
+      "effort": "high",
+      "interval": [
+        0,
+        0.3694166475528192
+      ],
+      "model": "deepseek-flash",
+      "settled": 8,
+      "stratum": "pilot",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 159
+      },
+      "effort": "high",
+      "interval": [
+        0,
+        0.022933437430960928
+      ],
+      "model": "deepseek-flash",
+      "settled": 159,
+      "stratum": "prerequisite",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 364
+      },
+      "effort": "none",
+      "iid_any_unparsed_1472": 0.0,
+      "interval": [
+        0,
+        0.010083105389156894
+      ],
+      "model": "deepseek-flash",
+      "settled": 364,
+      "stratum": "opening",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 8
+      },
+      "effort": "none",
+      "interval": [
+        0,
+        0.3694166475528192
+      ],
+      "model": "deepseek-flash",
+      "settled": 8,
+      "stratum": "pilot",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 256
+      },
+      "effort": "none",
+      "interval": [
+        0,
+        0.014306362729039375
+      ],
+      "model": "deepseek-flash",
+      "settled": 256,
+      "stratum": "prerequisite",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 225
+      },
+      "effort": "high",
+      "iid_any_unparsed_1472": 0.0,
+      "interval": [
+        0,
+        0.016261352946163155
+      ],
+      "model": "deepseek-v4-pro",
+      "settled": 225,
+      "stratum": "opening",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 8
+      },
+      "effort": "high",
+      "interval": [
+        0,
+        0.3694166475528192
+      ],
+      "model": "deepseek-v4-pro",
+      "settled": 8,
+      "stratum": "pilot",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 157
+      },
+      "effort": "high",
+      "interval": [
+        0,
+        0.023222164603325136
+      ],
+      "model": "deepseek-v4-pro",
+      "settled": 157,
+      "stratum": "prerequisite",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 228
+      },
+      "effort": "none",
+      "iid_any_unparsed_1472": 0.0,
+      "interval": [
+        0,
+        0.0160491140730012
+      ],
+      "model": "deepseek-v4-pro",
+      "settled": 228,
+      "stratum": "opening",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 8
+      },
+      "effort": "none",
+      "interval": [
+        0,
+        0.3694166475528192
+      ],
+      "model": "deepseek-v4-pro",
+      "settled": 8,
+      "stratum": "pilot",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 158
+      },
+      "effort": "none",
+      "interval": [
+        0,
+        0.023076897989719514
+      ],
+      "model": "deepseek-v4-pro",
+      "settled": 158,
+      "stratum": "prerequisite",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 8
+      },
+      "effort": "high",
+      "interval": [
+        0,
+        0.3694166475528192
+      ],
+      "model": "gpt-6-luna",
+      "settled": 8,
+      "stratum": "pilot",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 8
+      },
+      "effort": "none",
+      "interval": [
+        0,
+        0.3694166475528192
+      ],
+      "model": "gpt-6-luna",
+      "settled": 8,
+      "stratum": "pilot",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 8
+      },
+      "effort": "high",
+      "interval": [
+        0,
+        0.3694166475528192
+      ],
+      "model": "gpt-6.1-terra",
+      "settled": 8,
+      "stratum": "pilot",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 8
+      },
+      "effort": "none",
+      "interval": [
+        0,
+        0.3694166475528192
+      ],
+      "model": "gpt-6.1-terra",
+      "settled": 8,
+      "stratum": "pilot",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 8
+      },
+      "effort": "high",
+      "interval": [
+        0,
+        0.3694166475528192
+      ],
+      "model": "gpt-6.2-sol",
+      "settled": 8,
+      "stratum": "pilot",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 8
+      },
+      "effort": "low",
+      "interval": [
+        0,
+        0.3694166475528192
+      ],
+      "model": "gpt-6.2-sol",
+      "settled": 8,
+      "stratum": "pilot",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 8
+      },
+      "effort": "high",
+      "interval": [
+        0,
+        0.3694166475528192
+      ],
+      "model": "gpt-6.3-astra",
+      "settled": 8,
+      "stratum": "pilot",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    },
+    {
+      "categories": {
+        "plain": 8
+      },
+      "effort": "low",
+      "interval": [
+        0,
+        0.3694166475528192
+      ],
+      "model": "gpt-6.3-astra",
+      "settled": 8,
+      "stratum": "pilot",
+      "unparsed": 0,
+      "unparsed_fraction": 0.0
+    }
+  ],
+  "scheduled_openings": 1472,
+  "sensitivity_at_one_per_thousand": 0.7707028437418617,
+  "snapshot_utc": "2026-12-25T12:11:25Z"
+}

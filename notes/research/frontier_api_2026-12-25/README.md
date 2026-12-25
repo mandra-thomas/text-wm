@@ -60,3 +60,5 @@ The separate [public DeepSeek tokenizer experiment](tokenizer/README.md) measure
 [House payoffs and matched pickup wording figures](figures/README.md)
 
 [Current readiness, unit coverage and sealed job forecasts](current_readiness/README.md)
+
+[Updated crafting answer-format incidence](worlds/INCIDENCE_FOLLOWUP.md)
