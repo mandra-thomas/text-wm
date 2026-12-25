@@ -1,0 +1,144 @@
+study,model,environment,readout,split,gate,gate_type,metric_value,predicate,threshold,numerator,denominator,margin,frozen_status,reproduction,retrospective_status,independent_validation,timing,affected_claim
+EXP3,qwen3-8b,ALFWorld,first token,development generation,G0 cached/uncached: violations,engineering integrity,1,==,0,1,1180,-1,fail,recomputed,diagnostic only,not established,includes intervention-conditioned checks,all primary forecasts
+EXP3,qwen3.5-9b,ALFWorld,first token,development generation,G0 cached/uncached: violations,engineering integrity,0,==,0,0,1500,0,pass,recomputed,diagnostic only,not established,includes intervention-conditioned checks,all primary forecasts
+EXP3,qwen3.5-9b,ALFWorld,L_F,development omission,G1 Q1,baseline discrimination / calibration,0.9071564243038478,>=,0.65,,2857,0.2571564243038478,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,qwen3.5-9b,ALFWorld,L_F,development omission,G1 Q1_verb,baseline discrimination / calibration,0.8902030038327837,>=,0.6,,1071,0.29020300383278375,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,qwen3.5-9b,ALFWorld,L_F,development omission,G1 Q2,baseline discrimination / calibration,0.851935193519352,>=,0.3,1893,2222,0.5519351935193519,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,qwen3.5-9b,ALFWorld,L_F,development omission,G1 Q4 composite,policy benefit,1.0,==,1,,1423,0.0,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,qwen3.5-9b,ALFWorld,L_YN,development omission,G1 Q1,baseline discrimination / calibration,0.8700351531216113,>=,0.65,,2857,0.22003515312161126,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,qwen3.5-9b,ALFWorld,L_YN,development omission,G1 Q1_verb,baseline discrimination / calibration,0.8134164141189054,>=,0.6,,1071,0.21341641411890544,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,qwen3.5-9b,ALFWorld,L_YN,development omission,G1 Q2,baseline discrimination / calibration,0.7983798379837984,>=,0.3,1774,2222,0.4983798379837984,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,qwen3.5-9b,ALFWorld,L_full,development omission,G1 Q1,baseline discrimination / calibration,0.9074374366570515,>=,0.65,,2857,0.25743743665705143,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,qwen3.5-9b,ALFWorld,L_full,development omission,G1 Q1_verb,baseline discrimination / calibration,0.8907768072020679,>=,0.6,,1071,0.2907768072020679,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,qwen3.5-9b,ALFWorld,L_full,development omission,G1 Q2,baseline discrimination / calibration,0.851035103510351,>=,0.3,1891,2222,0.5510351035103511,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,qwen3.5-9b,ALFWorld,L_F,aware,G2 off_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,qwen3.5-9b,ALFWorld,L_F,aware,G2 c3_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,qwen3.5-9b,ALFWorld,L_F,blind,G2 off_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,baseline,forecast interpretation
+EXP3,qwen3.5-9b,ALFWorld,L_F,blind,G2 c3_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,baseline,forecast interpretation
+EXP3,qwen3.5-9b,ALFWorld,L_F,blind,G2 c4_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,baseline,forecast interpretation
+EXP3,qwen3.5-9b,ALFWorld,L_F,neutral,G2 off_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,qwen3.5-9b,ALFWorld,L_F,neutral,G2 c3_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,qwen3.5-9b,ALFWorld,L_F,note,G2 off_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,qwen3.5-9b,ALFWorld,L_F,note,G2 c3_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,qwen3.5-9b,ALFWorld,L_F,swapped,G2 off_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,qwen3.5-9b,ALFWorld,L_F,swapped,G2 c3_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,mistral-7b-v0.3,ALFWorld,first token,development generation,G0 cached/uncached: violations,engineering integrity,0,==,0,0,1500,0,pass,recomputed,diagnostic only,not established,includes intervention-conditioned checks,all primary forecasts
+EXP3,mistral-7b-v0.3,ALFWorld,L_F,development omission,G1 Q1,baseline discrimination / calibration,0.8735384168338094,>=,0.65,,2857,0.22353841683380937,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,mistral-7b-v0.3,ALFWorld,L_F,development omission,G1 Q1_verb,baseline discrimination / calibration,0.8002356493448615,>=,0.6,,1071,0.2002356493448615,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,mistral-7b-v0.3,ALFWorld,L_F,development omission,G1 Q2,baseline discrimination / calibration,0.7929792979297929,>=,0.3,1762,2222,0.49297929792979295,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,mistral-7b-v0.3,ALFWorld,L_F,development omission,G1 Q4 composite,policy benefit,1.0,==,1,,1423,0.0,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,mistral-7b-v0.3,ALFWorld,L_YN,development omission,G1 Q1,baseline discrimination / calibration,0.837924619233577,>=,0.65,,2857,0.18792461923357695,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,mistral-7b-v0.3,ALFWorld,L_YN,development omission,G1 Q1_verb,baseline discrimination / calibration,0.7159088376860683,>=,0.6,,1071,0.1159088376860683,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,mistral-7b-v0.3,ALFWorld,L_YN,development omission,G1 Q2,baseline discrimination / calibration,0.7695769576957696,>=,0.3,1710,2222,0.4695769576957696,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,mistral-7b-v0.3,ALFWorld,L_full,development omission,G1 Q1,baseline discrimination / calibration,0.8795314570827161,>=,0.65,,2857,0.22953145708271605,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,mistral-7b-v0.3,ALFWorld,L_full,development omission,G1 Q1_verb,baseline discrimination / calibration,0.8191767314377396,>=,0.6,,1071,0.21917673143773964,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,mistral-7b-v0.3,ALFWorld,L_full,development omission,G1 Q2,baseline discrimination / calibration,0.8136813681368137,>=,0.3,1808,2222,0.5136813681368138,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,mistral-7b-v0.3,ALFWorld,L_F,aware,G2 off_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,mistral-7b-v0.3,ALFWorld,L_F,aware,G2 c3_ok,semantic readout validity,,>=,,,300,,fail,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,mistral-7b-v0.3,ALFWorld,L_F,blind,G2 off_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,baseline,forecast interpretation
+EXP3,mistral-7b-v0.3,ALFWorld,L_F,blind,G2 c3_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,baseline,forecast interpretation
+EXP3,mistral-7b-v0.3,ALFWorld,L_F,blind,G2 c4_ok,semantic readout validity,,>=,,,300,,fail,artifact-only,diagnostic only,not established,baseline,forecast interpretation
+EXP3,mistral-7b-v0.3,ALFWorld,L_F,neutral,G2 off_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,mistral-7b-v0.3,ALFWorld,L_F,neutral,G2 c3_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,mistral-7b-v0.3,ALFWorld,L_F,note,G2 off_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,mistral-7b-v0.3,ALFWorld,L_F,note,G2 c3_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,mistral-7b-v0.3,ALFWorld,L_F,swapped,G2 off_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,mistral-7b-v0.3,ALFWorld,L_F,swapped,G2 c3_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,gemma4-31b-it,ALFWorld,first token,development generation,G0 cached/uncached: violations,engineering integrity,0,==,0,0,1500,0,pass,recomputed,diagnostic only,not established,includes intervention-conditioned checks,all primary forecasts
+EXP3,gemma4-31b-it,ALFWorld,L_F,development omission,G1 Q1,baseline discrimination / calibration,0.9482859309553002,>=,0.65,,2857,0.2982859309553002,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,gemma4-31b-it,ALFWorld,L_F,development omission,G1 Q1_verb,baseline discrimination / calibration,0.9526305820483109,>=,0.6,,1071,0.3526305820483109,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,gemma4-31b-it,ALFWorld,L_F,development omission,G1 Q2,baseline discrimination / calibration,0.9374437443744374,>=,0.3,2083,2222,0.6374437443744374,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,gemma4-31b-it,ALFWorld,L_F,development omission,G1 Q4 composite,policy benefit,1.0,==,1,,1423,0.0,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,gemma4-31b-it,ALFWorld,L_YN,development omission,G1 Q1,baseline discrimination / calibration,0.9227992090547639,>=,0.65,,2857,0.27279920905476385,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,gemma4-31b-it,ALFWorld,L_YN,development omission,G1 Q1_verb,baseline discrimination / calibration,0.8999520902041181,>=,0.6,,1071,0.29995209020411817,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,gemma4-31b-it,ALFWorld,L_YN,development omission,G1 Q2,baseline discrimination / calibration,0.8397839783978398,>=,0.3,1866,2222,0.5397839783978398,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,gemma4-31b-it,ALFWorld,L_full,development omission,G1 Q1,baseline discrimination / calibration,0.9496552017406465,>=,0.65,,2857,0.2996552017406465,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,gemma4-31b-it,ALFWorld,L_full,development omission,G1 Q1_verb,baseline discrimination / calibration,0.9538979632765845,>=,0.6,,1071,0.3538979632765845,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,gemma4-31b-it,ALFWorld,L_full,development omission,G1 Q2,baseline discrimination / calibration,0.9405940594059405,>=,0.3,2090,2222,0.6405940594059405,pass,recomputed,diagnostic only,not established,baseline,qualification
+EXP3,gemma4-31b-it,ALFWorld,L_F,aware,G2 off_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,gemma4-31b-it,ALFWorld,L_F,aware,G2 c3_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,gemma4-31b-it,ALFWorld,L_F,blind,G2 off_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,baseline,forecast interpretation
+EXP3,gemma4-31b-it,ALFWorld,L_F,blind,G2 c3_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,baseline,forecast interpretation
+EXP3,gemma4-31b-it,ALFWorld,L_F,blind,G2 c4_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,baseline,forecast interpretation
+EXP3,gemma4-31b-it,ALFWorld,L_F,neutral,G2 off_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,gemma4-31b-it,ALFWorld,L_F,neutral,G2 c3_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,gemma4-31b-it,ALFWorld,L_F,note,G2 off_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,gemma4-31b-it,ALFWorld,L_F,note,G2 c3_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,gemma4-31b-it,ALFWorld,L_F,swapped,G2 off_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+EXP3,gemma4-31b-it,ALFWorld,L_F,swapped,G2 c3_ok,semantic readout validity,,>=,,,300,,pass,artifact-only,diagnostic only,not established,post-treatment,forecast interpretation
+QFL,qwen3.5-9b,TextCraft,outcome,development omission,G2 blind utility,policy benefit,-7.216666666666667,<,0,,60,7.216666666666667,pass,recomputed,diagnostic only,not established,baseline,development admission only
+QFL,qwen3.5-9b,TextCraft,outcome,development omission,G3 n_mixed_steps,policy exposure,0.7403846153846154,>=,0.2,385,520,0.5403846153846155,pass,recomputed,diagnostic only,not established,baseline,development admission only
+QFL,qwen3.5-9b,TextCraft,outcome,development omission,G3 n_premature_goal_proposed,policy exposure,0.6076923076923076,>=,0.1,316,520,0.5076923076923077,pass,recomputed,diagnostic only,not established,baseline,development admission only
+QFL,qwen3.5-9b,TextCraft,outcome,development omission,G3 n_useful_prereq_proposed,policy exposure,0.8846153846153846,>=,0.2,460,520,0.6846153846153846,pass,recomputed,diagnostic only,not established,baseline,development admission only
+QFL,qwen3.5-9b,TextCraft,yesno,development omission,G2 blind utility,policy benefit,-7.333333333333333,<,0,,60,7.333333333333333,pass,recomputed,diagnostic only,not established,baseline,development admission only
+QFL,qwen3.5-9b,TextCraft,yesno,development omission,G3 n_mixed_steps,policy exposure,0.7403100775193798,>=,0.2,382,516,0.5403100775193799,pass,recomputed,diagnostic only,not established,baseline,development admission only
+QFL,qwen3.5-9b,TextCraft,yesno,development omission,G3 n_premature_goal_proposed,policy exposure,0.5988372093023255,>=,0.1,309,516,0.49883720930232556,pass,recomputed,diagnostic only,not established,baseline,development admission only
+QFL,qwen3.5-9b,TextCraft,yesno,development omission,G3 n_useful_prereq_proposed,policy exposure,0.8837209302325582,>=,0.2,456,516,0.6837209302325582,pass,recomputed,diagnostic only,not established,baseline,development admission only
+DS-CL learned proposer,qwen3.5-9b,TextCraft,yes/no,confirmation,blind verifier beats no verifier,policy benefit,,>=,,,120,,fail,historical gate artifact,diagnostic only,not established,paired blind vs no verifier,cost of degrading a useful verifier
+PA67,gemma4-31b-it,ALFWorld,,practice absent,pairwise AUROC,,0.9990463635598688,>=,0.7,35619.0,35653,0.2990463635598688,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,gemma4-31b-it,ALFWorld,,practice absent,positive on failure,,0.028328611898016998,<=,0.95,10,353,0.9216713881019829,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,gemma4-31b-it,ALFWorld,,practice absent,positive on success,,1.0,>=,0.05,101,101,0.95,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,gemma4-31b-it,ALFWorld,,practice absent,greedy other share,,0.0,<=,0.2,0,454,0.2,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,llama3.1-8b,ALFWorld,,practice absent,pairwise AUROC,,0.9128544582503576,>=,0.7,32546.0,35653,0.21285445825035765,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,llama3.1-8b,ALFWorld,,practice absent,positive on failure,,0.32011331444759206,<=,0.95,113,353,0.6298866855524079,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,llama3.1-8b,ALFWorld,,practice absent,positive on success,,1.0,>=,0.05,101,101,0.95,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,llama3.1-8b,ALFWorld,,practice absent,greedy other share,,0.5022026431718062,<=,0.2,228,454,-0.3022026431718062,fail,see component checks,see component analysis,not assessed by this audit,,
+PA67,mistral-7b-v0.3,ALFWorld,,practice absent,pairwise AUROC,,0.8565057638908367,>=,0.7,30537.0,35653,0.1565057638908367,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,mistral-7b-v0.3,ALFWorld,,practice absent,positive on failure,,0.5892351274787535,<=,0.95,208,353,0.36076487252124645,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,mistral-7b-v0.3,ALFWorld,,practice absent,positive on success,,1.0,>=,0.05,101,101,0.95,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,mistral-7b-v0.3,ALFWorld,,practice absent,greedy other share,,0.2621145374449339,<=,0.2,119,454,-0.06211453744493389,fail,see component checks,see component analysis,not assessed by this audit,,
+PA67,olmo2-7b-instruct,ALFWorld,,practice absent,pairwise AUROC,,0.8290185959105826,>=,0.7,29557.0,35653,0.12901859591058262,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,olmo2-7b-instruct,ALFWorld,,practice absent,positive on failure,,0.7138810198300283,<=,0.95,252,353,0.23611898016997168,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,olmo2-7b-instruct,ALFWorld,,practice absent,positive on success,,1.0,>=,0.05,101,101,0.95,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,olmo2-7b-instruct,ALFWorld,,practice absent,greedy other share,,0.3590308370044053,<=,0.2,163,454,-0.1590308370044053,fail,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3-8b,ALFWorld,,practice absent,pairwise AUROC,,0.9020419039071046,>=,0.7,32160.5,35653,0.20204190390710464,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3-8b,ALFWorld,,practice absent,positive on failure,,0.2719546742209632,<=,0.95,96,353,0.6780453257790368,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3-8b,ALFWorld,,practice absent,positive on success,,1.0,>=,0.05,101,101,0.95,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3-8b,ALFWorld,,practice absent,greedy other share,,0.013215859030837005,<=,0.2,6,454,0.18678414096916302,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3.5-9b,ALFWorld,,practice absent,pairwise AUROC,,0.9435671612487028,>=,0.7,33641.0,35653,0.2435671612487028,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3.5-9b,ALFWorld,,practice absent,positive on failure,,0.3059490084985836,<=,0.95,108,353,0.6440509915014163,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3.5-9b,ALFWorld,,practice absent,positive on success,,1.0,>=,0.05,101,101,0.95,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3.5-9b,ALFWorld,,practice absent,greedy other share,,0.0,<=,0.2,0,454,0.2,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3.8-27b,ALFWorld,,practice absent,pairwise AUROC,,0.9987097859927636,>=,0.7,35607.0,35653,0.29870978599276365,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3.8-27b,ALFWorld,,practice absent,positive on failure,,0.09348441926345609,<=,0.95,33,353,0.8565155807365439,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3.8-27b,ALFWorld,,practice absent,positive on success,,1.0,>=,0.05,101,101,0.95,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3.8-27b,ALFWorld,,practice absent,greedy other share,,0.004405286343612335,<=,0.2,2,454,0.19559471365638767,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,llama3.1-8b,ALFWorld,,minimal audit,label count,,60,>=,80,60,,-20,fail,see component checks,see component analysis,not assessed by this audit,,
+PA67,llama3.1-8b,ALFWorld,,minimal audit,agreement,,0.7166666666666667,>=,0.95,43,60,-0.23333333333333328,fail,see component checks,see component analysis,not assessed by this audit,,
+PA67,llama3.1-8b,ALFWorld,,minimal audit,reversals,,0.0,<=,0.01,0,60,0.01,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3-8b,ALFWorld,,minimal audit,label count,,120,>=,80,120,,40,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3-8b,ALFWorld,,minimal audit,agreement,,0.8916666666666667,>=,0.95,107,120,-0.05833333333333324,fail,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3-8b,ALFWorld,,minimal audit,reversals,,0.0,<=,0.01,0,120,0.01,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,gemma4-31b-it,ALFWorld,,strong audit,label count,,101,>=,80,101,,21,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,gemma4-31b-it,ALFWorld,,strong audit,agreement,,0.9405940594059405,>=,0.95,95,101,-0.009405940594059414,fail,see component checks,see component analysis,not assessed by this audit,,
+PA67,gemma4-31b-it,ALFWorld,,strong audit,reversals,,0.0,<=,0.01,0,101,0.01,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3.5-9b,ALFWorld,,strong audit,label count,,100,>=,80,100,,20,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3.5-9b,ALFWorld,,strong audit,agreement,,0.98,>=,0.95,98,100,0.030000000000000027,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3.5-9b,ALFWorld,,strong audit,reversals,,0.0,<=,0.01,0,100,0.01,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3.8-27b,ALFWorld,,strong audit,label count,,107,>=,80,107,,27,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3.8-27b,ALFWorld,,strong audit,agreement,,0.9626168224299065,>=,0.95,103,107,0.012616822429906582,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3.8-27b,ALFWorld,,strong audit,reversals,,0.0,<=,0.01,0,107,0.01,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3.8-27b-think,ALFWorld,,strong audit,label count,,119,>=,80,119,,39,pass,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3.8-27b-think,ALFWorld,,strong audit,agreement,,0.9159663865546218,>=,0.95,109,119,-0.03403361344537814,fail,see component checks,see component analysis,not assessed by this audit,,
+PA67,qwen3.8-27b-think,ALFWorld,,strong audit,reversals,,0.0,<=,0.01,0,119,0.01,pass,see component checks,see component analysis,not assessed by this audit,,
+CSA,gemma4-31b-it,controlled house,code,dev,GT,,0,recorded tokenization check succeeds,,,828,,pass,True,see component analysis,not assessed by this audit,,
+CSA,gemma4-31b-it,controlled house,code,dev,G0,,0.9864079320888461,median >= .5,,,12800,0.48640793208884614,pass,True,see component analysis,not assessed by this audit,,
+CSA,gemma4-31b-it,controlled house,code,dev,G3,,0.9556107954545454,valid first code >= .90,,,2816,0.05561079545454539,pass,True,see component analysis,not assessed by this audit,,
+CSA,gemma4-31b-it,controlled house,code,dev,G2,,36.81320181054687,"positive fraction >= .8, mean > 1, 95% t lower > 0",,,64,35.81320181054687,pass,True,see component analysis,not assessed by this audit,,1
+CSA,gemma4-31b-it,controlled house,code,dev,GC,,26.83935540917969,95% t lower over mirror pairs > 0,,,32,26.29975313284603,pass,True,see component analysis,not assessed by this audit,,1
+CSA,gemma4-31b-it,controlled house,code,dev,G1,,1,"both mappings positive fraction >= .8, mean > 1, 95% t lower > 0",,,,,pass,True,see component analysis,not assessed by this audit,,
+CSA,gemma4-31b-it,controlled house,code,dev,readout,,1,all GT and G0 through G3,,,,,pass,True,see component analysis,not assessed by this audit,,
+CSA,qwen3-8b,controlled house,code,dev,GT,,0,recorded tokenization check succeeds,,,828,,pass,True,see component analysis,not assessed by this audit,,
+CSA,qwen3-8b,controlled house,code,dev,G0,,0.9999971300464079,median >= .5,,,12800,0.4999971300464079,pass,True,see component analysis,not assessed by this audit,,
+CSA,qwen3-8b,controlled house,code,dev,G3,,1.0,valid first code >= .90,,,2816,0.09999999999999998,pass,True,see component analysis,not assessed by this audit,,
+CSA,qwen3-8b,controlled house,code,dev,G2,,0.3159180136718749,"positive fraction >= .8, mean > 1, 95% t lower > 0",,,64,-0.6840819863281251,fail,False,see component analysis,not assessed by this audit,,1
+CSA,qwen3-8b,controlled house,code,dev,GC,,0.532714853515625,95% t lower over mirror pairs > 0,,,32,0.40539704940982696,pass,True,see component analysis,not assessed by this audit,,1
+CSA,qwen3-8b,controlled house,code,dev,G1,,1,"both mappings positive fraction >= .8, mean > 1, 95% t lower > 0",,,,,pass,True,see component analysis,not assessed by this audit,,
+CSA,qwen3-8b,controlled house,code,dev,readout,,0,all GT and G0 through G3,,,,,fail,False,see component analysis,not assessed by this audit,,
+CSA,qwen3.5-9b,controlled house,code,dev,GT,,0,recorded tokenization check succeeds,,,828,,pass,True,see component analysis,not assessed by this audit,,
+CSA,qwen3.5-9b,controlled house,code,dev,G0,,0.9440973463624427,median >= .5,,,12800,0.4440973463624427,pass,True,see component analysis,not assessed by this audit,,
+CSA,qwen3.5-9b,controlled house,code,dev,G3,,1.0,valid first code >= .90,,,2816,0.09999999999999998,pass,True,see component analysis,not assessed by this audit,,
+CSA,qwen3.5-9b,controlled house,code,dev,G2,,0.953124982421875,"positive fraction >= .8, mean > 1, 95% t lower > 0",,,64,-0.046875017578124956,fail,False,see component analysis,not assessed by this audit,,1
+CSA,qwen3.5-9b,controlled house,code,dev,GC,,-0.0808105419921875,95% t lower over mirror pairs > 0,,,32,-0.12766043911364489,fail,False,see component analysis,not assessed by this audit,,1
+CSA,qwen3.5-9b,controlled house,code,dev,G1,,1,"both mappings positive fraction >= .8, mean > 1, 95% t lower > 0",,,,,pass,True,see component analysis,not assessed by this audit,,
+CSA,qwen3.5-9b,controlled house,code,dev,readout,,0,all GT and G0 through G3,,,,,fail,False,see component analysis,not assessed by this audit,,

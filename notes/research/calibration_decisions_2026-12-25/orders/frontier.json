@@ -1,0 +1,22 @@
+{
+  "escalate,mixture,native,prerequisite,uniform": {
+    "raw_frontier": 3620,
+    "unique_frontier": 3001,
+    "upper_visits_after_frontier_reuse": 20000
+  },
+  "mixture,escalate": {
+    "raw_frontier": 1230,
+    "unique_frontier": 1202,
+    "upper_visits_after_frontier_reuse": 5956
+  },
+  "prerequisite": {
+    "raw_frontier": 1186,
+    "unique_frontier": 1186,
+    "upper_visits_after_frontier_reuse": 6540
+  },
+  "uniform": {
+    "raw_frontier": 1204,
+    "unique_frontier": 1204,
+    "upper_visits_after_frontier_reuse": 8095
+  }
+}

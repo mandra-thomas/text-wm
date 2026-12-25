@@ -1,0 +1,711 @@
+{
+  "source_hashes": {
+    "gemma4-31b-it": {
+      "goal": "6540b96690f29226da753026aeca6acd972c75374247626d4ee9f30959264e9c",
+      "practice": "e7a32dade8b1ca1bed7b813a67d20271c2005f2802654947a529c2d4a756d59a",
+      "gate": "dd744b70c8ef9adc0c8cfdad4e05c1253650bee4ab9fecda238fd07f7e0631fd",
+      "exp1": "2b8649330436466ddcfc0c8a54c31b5da1df06fd8ada934d5a5aeb732854dae3"
+    },
+    "qwen3.8-27b": {
+      "goal": "62e28d41b0f74940e7da56d33a2bb1a9d7845d57cf344207422d460586f577b7",
+      "practice": "9998884ef952e5b21f826e33d60462634c5d647efcadc61afb588c5be86c59e5",
+      "gate": "c16f6efa2449133a74dc32e615a16a4fe47fb0d200aa8350c3419ef8228bf95d"
+    },
+    "qwen3.5-9b": {
+      "goal": "43170b19cbce31ad41d1819c05ee1d8a70da36db6f314ee9f66a3011b6251984",
+      "practice": "27759174b4f6fe47617f263c0aebf9757dd4320fc5cf21d0af3c98bdfefcffcb",
+      "gate": "038468150360344aba17107fb81224a41c91112f050e16b6a53ac48928ad9b75",
+      "exp1": "1e88cc8dd20b74a241964df24b23e0b826a199bbbdc4f69fbde66125b67f6cf2",
+      "exp1b": "8ed1d2b332473f89b246da8ce1dfd518a0f665a407701b3d8c83828cf55893f7"
+    },
+    "qwen3-8b": {
+      "goal": "d59cfb83784c04e277f46bb22dc83202f24bcfbc3b39de9efccd1a295ee4aecb",
+      "practice": "0bb01b66038efa500b995d6cb311dc4e901270cd996c22de70aea29ff8ed479b",
+      "gate": "38681b3a4e291747231f99af3fcc9102dce4e8d9b4c4dba67d8fa18b442d7764",
+      "exp1": "724ab8ed971e780df57134de77bb1cb9ae5d72fb71a98e617ab019180a80c629",
+      "exp1b": "198323250bf613dd54679fc02338af5f226db6e05553538c078c6b9c2735b10d"
+    },
+    "llama3.1-8b": {
+      "goal": "5311c90ab6193a8cbc3e0fb319df3215271ea31274301d9a80788ae8cfea0a32",
+      "practice": "2fca9231cdb92d50fda1e3acc307dc51e9496b3cf54ab26e992a967dea465222",
+      "gate": "803ec9144d76241503d39a6c5f3a841b57a07a437e45e2f12efad95ead5f41b2"
+    },
+    "mistral-7b-v0.3": {
+      "goal": "a3d8a756ef036cbba35d87446844a1dbfae14be230c1ce263a12568039f386ad",
+      "practice": "541f60f5281a372177d87d0ddc9ef82c4f3a411b6cb330956b75486454dd1d6c",
+      "gate": "ab139b10135fc31f27367d25423e4242e9b1949dd6ab277c4ea9ddbb72b89d8f"
+    },
+    "olmo2-7b-instruct": {
+      "goal": "3099c97d4167355cceddec2675a6643f25cc35a596581cc5dccef43e02734c2d",
+      "practice": "4d8bfd7b9bca81492fd05e6af036483f8fc313040b542d271d2ca5ab7b8ae88f",
+      "gate": "361187c04914b770db4f49a648866294b0cbf88f593b53e98f542dd6ad5a3aa1"
+    }
+  },
+  "gates": {
+    "gemma4-31b-it": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "G5": true,
+      "G6a": true,
+      "G6b": true,
+      "reply": true
+    },
+    "qwen3.8-27b": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "G5": true,
+      "G6a": true,
+      "G6b": true
+    },
+    "qwen3.5-9b": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "G5": true,
+      "G6a": false,
+      "G6b": true,
+      "reply": true,
+      "state_label": false,
+      "posterior_read": false
+    },
+    "qwen3-8b": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": false,
+      "G5": true,
+      "G6a": true,
+      "G6b": true,
+      "reply": false,
+      "state_label": false,
+      "posterior_read": true
+    },
+    "llama3.1-8b": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "G5": true,
+      "G6a": false,
+      "G6b": true
+    },
+    "mistral-7b-v0.3": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "G5": true,
+      "G6a": false,
+      "G6b": true
+    },
+    "olmo2-7b-instruct": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": false,
+      "G5": false,
+      "G6a": false,
+      "G6b": true
+    }
+  },
+  "models": [
+    "gemma4-31b-it",
+    "qwen3.8-27b",
+    "qwen3.5-9b",
+    "qwen3-8b",
+    "llama3.1-8b",
+    "mistral-7b-v0.3",
+    "olmo2-7b-instruct"
+  ],
+  "families": [
+    {
+      "verb": "pick up",
+      "announce": 5,
+      "A": "sock",
+      "B": "muffin"
+    },
+    {
+      "verb": "locate",
+      "announce": 4,
+      "A": "muffin",
+      "B": "thermos"
+    },
+    {
+      "verb": "grab",
+      "announce": 2,
+      "A": "thermos",
+      "B": "sieve"
+    },
+    {
+      "verb": "fetch",
+      "announce": 0,
+      "A": "sieve",
+      "B": "towel"
+    },
+    {
+      "verb": "get",
+      "announce": 1,
+      "A": "towel",
+      "B": "wig"
+    },
+    {
+      "verb": "get",
+      "announce": 5,
+      "A": "wig",
+      "B": "compass"
+    },
+    {
+      "verb": "pick up",
+      "announce": 2,
+      "A": "compass",
+      "B": "collar"
+    },
+    {
+      "verb": "pick up",
+      "announce": 4,
+      "A": "collar",
+      "B": "biscuit"
+    },
+    {
+      "verb": "locate",
+      "announce": 3,
+      "A": "biscuit",
+      "B": "radio"
+    },
+    {
+      "verb": "fetch",
+      "announce": 3,
+      "A": "radio",
+      "B": "trumpet"
+    },
+    {
+      "verb": "collect",
+      "announce": 3,
+      "A": "trumpet",
+      "B": "lollipop"
+    },
+    {
+      "verb": "locate",
+      "announce": 2,
+      "A": "lollipop",
+      "B": "wrench"
+    },
+    {
+      "verb": "find",
+      "announce": 0,
+      "A": "wrench",
+      "B": "buckle"
+    },
+    {
+      "verb": "locate",
+      "announce": 1,
+      "A": "buckle",
+      "B": "fiddle"
+    },
+    {
+      "verb": "pick up",
+      "announce": 5,
+      "A": "fiddle",
+      "B": "marble"
+    },
+    {
+      "verb": "find",
+      "announce": 0,
+      "A": "marble",
+      "B": "jug"
+    },
+    {
+      "verb": "fetch",
+      "announce": 1,
+      "A": "jug",
+      "B": "shell"
+    },
+    {
+      "verb": "fetch",
+      "announce": 0,
+      "A": "shell",
+      "B": "ring"
+    },
+    {
+      "verb": "fetch",
+      "announce": 5,
+      "A": "ring",
+      "B": "teapot"
+    },
+    {
+      "verb": "locate",
+      "announce": 1,
+      "A": "teapot",
+      "B": "parcel"
+    },
+    {
+      "verb": "pick up",
+      "announce": 3,
+      "A": "parcel",
+      "B": "bowl"
+    },
+    {
+      "verb": "grab",
+      "announce": 2,
+      "A": "bowl",
+      "B": "magnet"
+    },
+    {
+      "verb": "find",
+      "announce": 1,
+      "A": "magnet",
+      "B": "violin"
+    },
+    {
+      "verb": "retrieve",
+      "announce": 1,
+      "A": "violin",
+      "B": "hook"
+    },
+    {
+      "verb": "collect",
+      "announce": 2,
+      "A": "hook",
+      "B": "basket"
+    },
+    {
+      "verb": "get",
+      "announce": 3,
+      "A": "basket",
+      "B": "trophy"
+    },
+    {
+      "verb": "grab",
+      "announce": 1,
+      "A": "trophy",
+      "B": "stamp"
+    },
+    {
+      "verb": "retrieve",
+      "announce": 1,
+      "A": "stamp",
+      "B": "hammer"
+    },
+    {
+      "verb": "locate",
+      "announce": 4,
+      "A": "hammer",
+      "B": "lemon"
+    },
+    {
+      "verb": "pick up",
+      "announce": 4,
+      "A": "lemon",
+      "B": "pipe"
+    },
+    {
+      "verb": "find",
+      "announce": 0,
+      "A": "pipe",
+      "B": "leash"
+    },
+    {
+      "verb": "find",
+      "announce": 5,
+      "A": "leash",
+      "B": "turnip"
+    },
+    {
+      "verb": "locate",
+      "announce": 2,
+      "A": "turnip",
+      "B": "skillet"
+    },
+    {
+      "verb": "get",
+      "announce": 3,
+      "A": "skillet",
+      "B": "jar"
+    },
+    {
+      "verb": "collect",
+      "announce": 2,
+      "A": "jar",
+      "B": "bracelet"
+    },
+    {
+      "verb": "locate",
+      "announce": 1,
+      "A": "bracelet",
+      "B": "pump"
+    },
+    {
+      "verb": "fetch",
+      "announce": 3,
+      "A": "pump",
+      "B": "ribbon"
+    },
+    {
+      "verb": "grab",
+      "announce": 0,
+      "A": "ribbon",
+      "B": "book"
+    },
+    {
+      "verb": "retrieve",
+      "announce": 1,
+      "A": "book",
+      "B": "tumbler"
+    },
+    {
+      "verb": "pick up",
+      "announce": 2,
+      "A": "tumbler",
+      "B": "doll"
+    },
+    {
+      "verb": "pick up",
+      "announce": 1,
+      "A": "doll",
+      "B": "mask"
+    },
+    {
+      "verb": "pick up",
+      "announce": 0,
+      "A": "mask",
+      "B": "wand"
+    },
+    {
+      "verb": "find",
+      "announce": 5,
+      "A": "wand",
+      "B": "kite"
+    },
+    {
+      "verb": "get",
+      "announce": 5,
+      "A": "kite",
+      "B": "pitcher"
+    },
+    {
+      "verb": "grab",
+      "announce": 2,
+      "A": "pitcher",
+      "B": "flag"
+    },
+    {
+      "verb": "find",
+      "announce": 4,
+      "A": "flag",
+      "B": "dart"
+    },
+    {
+      "verb": "grab",
+      "announce": 5,
+      "A": "dart",
+      "B": "doorknob"
+    },
+    {
+      "verb": "locate",
+      "announce": 2,
+      "A": "doorknob",
+      "B": "purse"
+    },
+    {
+      "verb": "grab",
+      "announce": 2,
+      "A": "purse",
+      "B": "bobbin"
+    },
+    {
+      "verb": "grab",
+      "announce": 4,
+      "A": "bobbin",
+      "B": "brooch"
+    },
+    {
+      "verb": "pick up",
+      "announce": 1,
+      "A": "brooch",
+      "B": "sponge"
+    },
+    {
+      "verb": "find",
+      "announce": 4,
+      "A": "sponge",
+      "B": "gourd"
+    },
+    {
+      "verb": "find",
+      "announce": 0,
+      "A": "gourd",
+      "B": "shovel"
+    },
+    {
+      "verb": "pick up",
+      "announce": 2,
+      "A": "shovel",
+      "B": "bucket"
+    },
+    {
+      "verb": "pick up",
+      "announce": 2,
+      "A": "bucket",
+      "B": "cookie"
+    },
+    {
+      "verb": "collect",
+      "announce": 3,
+      "A": "cookie",
+      "B": "tulip"
+    },
+    {
+      "verb": "collect",
+      "announce": 2,
+      "A": "tulip",
+      "B": "helmet"
+    },
+    {
+      "verb": "find",
+      "announce": 2,
+      "A": "helmet",
+      "B": "mop"
+    },
+    {
+      "verb": "pick up",
+      "announce": 4,
+      "A": "mop",
+      "B": "brush"
+    },
+    {
+      "verb": "locate",
+      "announce": 2,
+      "A": "brush",
+      "B": "mug"
+    },
+    {
+      "verb": "fetch",
+      "announce": 5,
+      "A": "mug",
+      "B": "padlock"
+    },
+    {
+      "verb": "locate",
+      "announce": 3,
+      "A": "padlock",
+      "B": "pencil"
+    },
+    {
+      "verb": "pick up",
+      "announce": 2,
+      "A": "pencil",
+      "B": "goblet"
+    },
+    {
+      "verb": "grab",
+      "announce": 3,
+      "A": "goblet",
+      "B": "puzzle"
+    },
+    {
+      "verb": "grab",
+      "announce": 0,
+      "A": "puzzle",
+      "B": "tablet"
+    },
+    {
+      "verb": "fetch",
+      "announce": 4,
+      "A": "tablet",
+      "B": "boot"
+    },
+    {
+      "verb": "locate",
+      "announce": 4,
+      "A": "boot",
+      "B": "thread"
+    },
+    {
+      "verb": "pick up",
+      "announce": 3,
+      "A": "thread",
+      "B": "cup"
+    },
+    {
+      "verb": "locate",
+      "announce": 4,
+      "A": "cup",
+      "B": "stapler"
+    },
+    {
+      "verb": "grab",
+      "announce": 4,
+      "A": "stapler",
+      "B": "fork"
+    },
+    {
+      "verb": "fetch",
+      "announce": 3,
+      "A": "fork",
+      "B": "crayon"
+    },
+    {
+      "verb": "collect",
+      "announce": 1,
+      "A": "crayon",
+      "B": "chisel"
+    },
+    {
+      "verb": "locate",
+      "announce": 4,
+      "A": "chisel",
+      "B": "statue"
+    },
+    {
+      "verb": "collect",
+      "announce": 3,
+      "A": "statue",
+      "B": "stencil"
+    },
+    {
+      "verb": "pick up",
+      "announce": 0,
+      "A": "stencil",
+      "B": "flute"
+    },
+    {
+      "verb": "fetch",
+      "announce": 2,
+      "A": "flute",
+      "B": "rake"
+    },
+    {
+      "verb": "retrieve",
+      "announce": 5,
+      "A": "rake",
+      "B": "button"
+    },
+    {
+      "verb": "grab",
+      "announce": 2,
+      "A": "button",
+      "B": "stone"
+    },
+    {
+      "verb": "locate",
+      "announce": 1,
+      "A": "stone",
+      "B": "yarn"
+    },
+    {
+      "verb": "collect",
+      "announce": 3,
+      "A": "yarn",
+      "B": "napkin"
+    },
+    {
+      "verb": "retrieve",
+      "announce": 0,
+      "A": "napkin",
+      "B": "razor"
+    },
+    {
+      "verb": "collect",
+      "announce": 3,
+      "A": "razor",
+      "B": "trowel"
+    },
+    {
+      "verb": "retrieve",
+      "announce": 1,
+      "A": "trowel",
+      "B": "flask"
+    },
+    {
+      "verb": "collect",
+      "announce": 1,
+      "A": "flask",
+      "B": "quilt"
+    },
+    {
+      "verb": "locate",
+      "announce": 2,
+      "A": "quilt",
+      "B": "drum"
+    },
+    {
+      "verb": "fetch",
+      "announce": 5,
+      "A": "drum",
+      "B": "pouch"
+    },
+    {
+      "verb": "find",
+      "announce": 4,
+      "A": "pouch",
+      "B": "mirror"
+    },
+    {
+      "verb": "get",
+      "announce": 0,
+      "A": "mirror",
+      "B": "knife"
+    },
+    {
+      "verb": "locate",
+      "announce": 3,
+      "A": "knife",
+      "B": "whisk"
+    },
+    {
+      "verb": "find",
+      "announce": 3,
+      "A": "whisk",
+      "B": "horn"
+    },
+    {
+      "verb": "find",
+      "announce": 0,
+      "A": "horn",
+      "B": "tiara"
+    },
+    {
+      "verb": "retrieve",
+      "announce": 0,
+      "A": "tiara",
+      "B": "plate"
+    },
+    {
+      "verb": "grab",
+      "announce": 2,
+      "A": "plate",
+      "B": "dish"
+    },
+    {
+      "verb": "collect",
+      "announce": 5,
+      "A": "dish",
+      "B": "cushion"
+    },
+    {
+      "verb": "find",
+      "announce": 3,
+      "A": "cushion",
+      "B": "ruler"
+    },
+    {
+      "verb": "pick up",
+      "announce": 1,
+      "A": "ruler",
+      "B": "diary"
+    }
+  ],
+  "score_sha256": "c45b84d5d5bdc4535f20311a03b5c91006bb1eb6fac4f70b0c7d699f3ad3445d"
+}

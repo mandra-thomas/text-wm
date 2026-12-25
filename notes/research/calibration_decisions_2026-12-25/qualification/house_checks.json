@@ -1,0 +1,156 @@
+{
+  "gemma4-31b-it": {
+    "gates": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "G5": true,
+      "G6a": true,
+      "G6b": true,
+      "margin": 0.25
+    },
+    "eligible": {
+      "P1_informativeness_slope": true,
+      "P2_announced_random_open": true,
+      "P3_settled_failure": true,
+      "P4_goal_minus_card_settled_failure": true,
+      "P5_goal_minus_label_slope": true,
+      "P6_informative_minus_announced_open": true,
+      "P7_settled_success": true
+    }
+  },
+  "llama3.1-8b": {
+    "gates": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "G5": true,
+      "G6a": false,
+      "G6b": true,
+      "margin": 0.1
+    },
+    "eligible": {
+      "P1_informativeness_slope": true,
+      "P2_announced_random_open": true,
+      "P3_settled_failure": false,
+      "P4_goal_minus_card_settled_failure": false,
+      "P5_goal_minus_label_slope": true,
+      "P6_informative_minus_announced_open": true,
+      "P7_settled_success": true
+    }
+  },
+  "mistral-7b-v0.3": {
+    "gates": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "G5": true,
+      "G6a": false,
+      "G6b": true,
+      "margin": 0.1
+    },
+    "eligible": {
+      "P1_informativeness_slope": true,
+      "P2_announced_random_open": true,
+      "P3_settled_failure": false,
+      "P4_goal_minus_card_settled_failure": false,
+      "P5_goal_minus_label_slope": true,
+      "P6_informative_minus_announced_open": true,
+      "P7_settled_success": true
+    }
+  },
+  "olmo2-7b-instruct": {
+    "gates": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": false,
+      "G5": false,
+      "G6a": false,
+      "G6b": true,
+      "margin": 0.1
+    },
+    "eligible": {
+      "P1_informativeness_slope": true,
+      "P2_announced_random_open": true,
+      "P3_settled_failure": false,
+      "P4_goal_minus_card_settled_failure": false,
+      "P5_goal_minus_label_slope": false,
+      "P6_informative_minus_announced_open": true,
+      "P7_settled_success": true
+    }
+  },
+  "qwen3-8b": {
+    "gates": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": false,
+      "G5": true,
+      "G6a": true,
+      "G6b": true,
+      "margin": 0.1
+    },
+    "eligible": {
+      "P1_informativeness_slope": true,
+      "P2_announced_random_open": true,
+      "P3_settled_failure": true,
+      "P4_goal_minus_card_settled_failure": true,
+      "P5_goal_minus_label_slope": false,
+      "P6_informative_minus_announced_open": true,
+      "P7_settled_success": true
+    }
+  },
+  "qwen3.5-9b": {
+    "gates": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "G5": true,
+      "G6a": false,
+      "G6b": true,
+      "margin": 0.1
+    },
+    "eligible": {
+      "P1_informativeness_slope": true,
+      "P2_announced_random_open": true,
+      "P3_settled_failure": false,
+      "P4_goal_minus_card_settled_failure": false,
+      "P5_goal_minus_label_slope": true,
+      "P6_informative_minus_announced_open": true,
+      "P7_settled_success": true
+    }
+  },
+  "qwen3.8-27b": {
+    "gates": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "G5": true,
+      "G6a": true,
+      "G6b": true,
+      "margin": 0.1
+    },
+    "eligible": {
+      "P1_informativeness_slope": true,
+      "P2_announced_random_open": true,
+      "P3_settled_failure": true,
+      "P4_goal_minus_card_settled_failure": true,
+      "P5_goal_minus_label_slope": true,
+      "P6_informative_minus_announced_open": true,
+      "P7_settled_success": true
+    }
+  }
+}

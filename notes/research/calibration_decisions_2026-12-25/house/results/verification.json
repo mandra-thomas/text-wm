@@ -1,0 +1,11 @@
+{
+  "uninspected_scores": 5376,
+  "seed": 202612253,
+  "paired_draws": 10000,
+  "simultaneous_cells": 15,
+  "bootstrap_radius": 0.17708333333333337,
+  "dkw_radius": 0.3843305011037617,
+  "lp_verified": 180,
+  "sweep_verified": 180,
+  "grid_points_exported": 3261
+}

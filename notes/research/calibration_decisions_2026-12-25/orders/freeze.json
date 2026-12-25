@@ -1,0 +1,29 @@
+{
+  "bootstrap_seed": 2026122526,
+  "controls": {
+    "PLAN.md": "60dc59f2c0d8dd61e2fe620286c420a95b9a8762fd2c62da133b4cb40a3e19d8",
+    "choose_order.py": "c25f293b59d034b95af6ecdd6842cf9ee86726d115b6dddea01bd75730e7cc52",
+    "upstream.sha256": "7049ad02e5a66c5e0c22f5662b37f3481841a37562dc24044bfd4d4b21198611"
+  },
+  "cutoffs": {
+    "aware": 1.578125,
+    "blind": 0.53125
+  },
+  "draws": 20000,
+  "evaluation_seed": 20261218,
+  "model": "qwen3.5-9b",
+  "n_per_cell": 30,
+  "order_seed": 2026122525,
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "rules": {
+    "escalate": {
+      "2": 2,
+      "3": 5,
+      "4": 9
+    },
+    "mixture": 7,
+    "native": null,
+    "prerequisite": null,
+    "uniform": null
+  }
+}

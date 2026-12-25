@@ -1,0 +1,177 @@
+{
+  "source_items": "data/ds_pa/depdag_v1.jsonl.gz",
+  "source_seed": 20261217,
+  "dscl_seed": 20261218,
+  "n_calib_states": 1432,
+  "note": "Strictly disjoint prior-wave DepDAG (qual+conf, 210 eps) used only to fit per-arm conservative FPR10/FPR20 thresholds.",
+  "models": {
+    "qwen3.5-9b": {
+      "blind": {
+        "tau_fpr10": 0.53125,
+        "tau_fpr20": -0.21875,
+        "calib_fpr10": 0.0984,
+        "calib_tpr10": 0.7079,
+        "calib_fpr20": 0.1999,
+        "calib_tpr20": 0.9063,
+        "n_fail": 3606,
+        "n_work": 3554
+      },
+      "aware": {
+        "tau_fpr10": 1.578125,
+        "tau_fpr20": 0.75,
+        "calib_fpr10": 0.0998,
+        "calib_tpr10": 0.4162,
+        "calib_fpr20": 0.1991,
+        "calib_tpr20": 0.7414,
+        "n_fail": 3606,
+        "n_work": 3554
+      },
+      "swapped": {
+        "tau_fpr10": 1.75,
+        "tau_fpr20": 1.109375,
+        "calib_fpr10": 0.0984,
+        "calib_tpr10": 0.3323,
+        "calib_fpr20": 0.1983,
+        "calib_tpr20": 0.6095,
+        "n_fail": 3606,
+        "n_work": 3554
+      },
+      "neutral": {
+        "tau_fpr10": 0.5625,
+        "tau_fpr20": -0.28125,
+        "calib_fpr10": 0.0976,
+        "calib_tpr10": 0.7178,
+        "calib_fpr20": 0.1997,
+        "calib_tpr20": 0.9201,
+        "n_fail": 3606,
+        "n_work": 3554
+      }
+    },
+    "qwen3-8b": {
+      "blind": {
+        "tau_fpr10": 4.953125,
+        "tau_fpr20": -3.84375,
+        "calib_fpr10": 0.0998,
+        "calib_tpr10": 0.4142,
+        "calib_fpr20": 0.1997,
+        "calib_tpr20": 0.6269,
+        "n_fail": 3606,
+        "n_work": 3554
+      },
+      "aware": {
+        "tau_fpr10": -0.078125,
+        "tau_fpr20": -6.546875,
+        "calib_fpr10": 0.0998,
+        "calib_tpr10": 0.4513,
+        "calib_fpr20": 0.1997,
+        "calib_tpr20": 0.6308,
+        "n_fail": 3606,
+        "n_work": 3554
+      },
+      "swapped": {
+        "tau_fpr10": -0.109375,
+        "tau_fpr20": -6.1875,
+        "calib_fpr10": 0.0993,
+        "calib_tpr10": 0.3911,
+        "calib_fpr20": 0.1999,
+        "calib_tpr20": 0.5506,
+        "n_fail": 3606,
+        "n_work": 3554
+      },
+      "neutral": {
+        "tau_fpr10": 5.59375,
+        "tau_fpr20": -3.90625,
+        "calib_fpr10": 0.0998,
+        "calib_tpr10": 0.529,
+        "calib_fpr20": 0.1997,
+        "calib_tpr20": 0.6916,
+        "n_fail": 3606,
+        "n_work": 3554
+      }
+    },
+    "mistral-7b-v0.3": {
+      "blind": {
+        "tau_fpr10": 5.78125,
+        "tau_fpr20": 3.8125,
+        "calib_fpr10": 0.0996,
+        "calib_tpr10": 0.3362,
+        "calib_fpr20": 0.1999,
+        "calib_tpr20": 0.4918,
+        "n_fail": 3606,
+        "n_work": 3554
+      },
+      "aware": {
+        "tau_fpr10": 4.8125,
+        "tau_fpr20": 2.453125,
+        "calib_fpr10": 0.0998,
+        "calib_tpr10": 0.332,
+        "calib_fpr20": 0.1991,
+        "calib_tpr20": 0.5003,
+        "n_fail": 3606,
+        "n_work": 3554
+      },
+      "swapped": {
+        "tau_fpr10": 4.359375,
+        "tau_fpr20": 2.3125,
+        "calib_fpr10": 0.0996,
+        "calib_tpr10": 0.2881,
+        "calib_fpr20": 0.1997,
+        "calib_tpr20": 0.4364,
+        "n_fail": 3606,
+        "n_work": 3554
+      },
+      "neutral": {
+        "tau_fpr10": 7.4375,
+        "tau_fpr20": 5.0,
+        "calib_fpr10": 0.0993,
+        "calib_tpr10": 0.3129,
+        "calib_fpr20": 0.1999,
+        "calib_tpr20": 0.4851,
+        "n_fail": 3606,
+        "n_work": 3554
+      }
+    },
+    "gemma4-31b-it": {
+      "blind": {
+        "tau_fpr10": -17.46875,
+        "tau_fpr20": -21.046875,
+        "calib_fpr10": 0.0998,
+        "calib_tpr10": 1.0,
+        "calib_fpr20": 0.1999,
+        "calib_tpr20": 1.0,
+        "n_fail": 3606,
+        "n_work": 3554
+      },
+      "aware": {
+        "tau_fpr10": -18.828125,
+        "tau_fpr20": -22.53125,
+        "calib_fpr10": 0.0998,
+        "calib_tpr10": 1.0,
+        "calib_fpr20": 0.1988,
+        "calib_tpr20": 1.0,
+        "n_fail": 3606,
+        "n_work": 3554
+      },
+      "swapped": {
+        "tau_fpr10": -16.796875,
+        "tau_fpr20": -20.984375,
+        "calib_fpr10": 0.0998,
+        "calib_tpr10": 1.0,
+        "calib_fpr20": 0.1997,
+        "calib_tpr20": 1.0,
+        "n_fail": 3606,
+        "n_work": 3554
+      },
+      "neutral": {
+        "tau_fpr10": -18.296875,
+        "tau_fpr20": -21.578125,
+        "calib_fpr10": 0.0987,
+        "calib_tpr10": 1.0,
+        "calib_fpr20": 0.1999,
+        "calib_tpr20": 1.0,
+        "n_fail": 3606,
+        "n_work": 3554
+      }
+    }
+  }
+}
