@@ -1,11 +1,11 @@
 # Findings from the frontier API runs
 
-The core release contains 11,354 attempted panel items across 110 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
+The core release contains 12,266 attempted panel items across 113 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
 
 | Provider | Unique calls | Unresolved charges | Estimated usage cost | Conservative liability |
 |---|---:|---:|---:|---:|
-| openai | 3,056 | 0 | 3.066628 | 6.946386 |
-| deepseek | 12,082 | 0 | 7.832491 | 17.115909 |
+| openai | 3,304 | 0 | 3.258680 | 7.307664 |
+| deepseek | 13,244 | 0 | 7.947192 | 21.957750 |
 
 ## Main experimental comparisons
 
@@ -265,6 +265,14 @@ The complete estimates for this panel appear under the model, effort and panel i
 
 The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
 
+### deepseek-v4-pro, reasoning disabled — prediction graded (prediction_graded)
+
+The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
+
+### deepseek-v4-pro, reasoning disabled — prediction mitigation (prediction_mitigation)
+
+The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
+
 ### deepseek-v4-pro, reasoning disabled — prediction to24 (prediction_to24)
 
 The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
@@ -308,4 +316,4 @@ For settled retrieval and workshop failures, a positive contrast means the indic
 
 The [live matrix](MATRIX.md) records which gates passed for each setting. The [full estimates](estimates.json) include all released endpoints and the [evidence guide](RESULTS_GUIDE.md) describes the observation data and offline checks.
 
-Core scientific checkpoint `c611b303d097b3bbdb8d524d784357b13f5670f65202e51ad6592fd952d0b6d7`.
+Core scientific checkpoint `cee0622561d357c36f492be4e48a746910c43f485d5fb5eed05ba7851065a7d0`.

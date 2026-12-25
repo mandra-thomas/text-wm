@@ -1,9 +1,9 @@
 {
   "deepseek": {
-    "attempts": 12082,
+    "attempts": 13244,
     "authorization_usd": 60,
-    "charges_usd": 7.83249121,
-    "liability_usd": 17.11590864,
+    "charges_usd": 7.947192244,
+    "liability_usd": 21.95775,
     "main_admission": {
       "evidence_sha256": "79ce64bcf8d7c08d7e80bf071f61c3a8a80ca1a09e5fe69db4f2e3d8d072b730",
       "forecast_usd": 27.70409649,
@@ -348,6 +348,18 @@
                 "unit": "game",
                 "units": 16
               },
+              "craft_2": {
+                "answer_tokens_observed": 408,
+                "attempted": 408,
+                "completed": 408,
+                "exact_answer_scores": 380,
+                "finalized": false,
+                "manifest_sha256": "2c014124815053bebce3dc0cbfc1c46b6b34e37dac9d8596ca7e0effe4306095",
+                "scheduled": 1108,
+                "stage": "main",
+                "unit": "game",
+                "units": 48
+              },
               "craft_pilot": {
                 "answer_tokens_observed": 8,
                 "attempted": 8,
@@ -613,7 +625,7 @@
           }
         },
         "returned_model": "deepseek-flash",
-        "unique_requests": 5699
+        "unique_requests": 6240
       },
       "deepseek-v4-pro": {
         "catalog_signature": "95240137d712fdbe15176ef46f81eeb311dfc2cc9f85510198101dd48408f55f",
@@ -1087,12 +1099,24 @@
                 "unit": "family",
                 "units": 8
               },
+              "prediction_graded": {
+                "answer_tokens_observed": 0,
+                "attempted": 304,
+                "completed": 304,
+                "exact_answer_scores": 0,
+                "finalized": true,
+                "manifest_sha256": "05d70867f922bb046c0fb163a1a954cbdc9560d8750e8cfa207ff70dbac56a21",
+                "scheduled": 304,
+                "stage": "main",
+                "unit": "family",
+                "units": 8
+              },
               "prediction_mitigation": {
                 "answer_tokens_observed": 0,
-                "attempted": 232,
-                "completed": 216,
+                "attempted": 288,
+                "completed": 267,
                 "exact_answer_scores": 0,
-                "finalized": false,
+                "finalized": true,
                 "manifest_sha256": "61412229f60913afd4188551b656141a6b4e807c05ac616a75a509913eb12797",
                 "scheduled": 288,
                 "stage": "main",
@@ -1225,19 +1249,19 @@
           }
         },
         "returned_model": "deepseek-v4-pro",
-        "unique_requests": 6383
+        "unique_requests": 7004
       }
     },
-    "remaining_usd": 42.88409136,
-    "rollout_hold_usd": 0.0,
+    "remaining_usd": 38.04225,
+    "rollout_hold_usd": 4.48218726,
     "state": "paused",
     "unknown": 0
   },
   "openai": {
-    "attempts": 3056,
+    "attempts": 3304,
     "authorization_usd": 195,
-    "charges_usd": 3.0666277,
-    "liability_usd": 6.94638625,
+    "charges_usd": 3.2586799,
+    "liability_usd": 7.30766425,
     "main_admission": {
       "evidence_sha256": "da2a0a272cdfb0371a4ff750491591d8ed4099a3e6dca870cab5c1b50393aa2e",
       "forecast_usd": 3.6996843,
@@ -1774,7 +1798,7 @@
           }
         },
         "returned_model": "gpt-6-luna",
-        "unique_requests": 1076
+        "unique_requests": 1140
       },
       "gpt-6.1-terra": {
         "catalog_created": 1791908780,
@@ -1849,6 +1873,18 @@
                 "stage": "pilot",
                 "unit": "game",
                 "units": 4
+              },
+              "decision_controls": {
+                "answer_tokens_observed": 0,
+                "attempted": 144,
+                "completed": 144,
+                "exact_answer_scores": 0,
+                "finalized": false,
+                "manifest_sha256": "8c17142814d1c50a4770b2e396957b22709c7aa7dc5d3f345e5bd0ea3255a4bc",
+                "scheduled": 448,
+                "stage": "main",
+                "unit": "family",
+                "units": 8
               },
               "decision_core8": {
                 "answer_tokens_observed": 0,
@@ -2317,7 +2353,7 @@
           }
         },
         "returned_model": "gpt-6.1-terra",
-        "unique_requests": 1036
+        "unique_requests": 1180
       },
       "gpt-6.2-sol": {
         "catalog_created": 1793642820,
@@ -2773,7 +2809,7 @@
           }
         },
         "returned_model": "gpt-6.2-sol",
-        "unique_requests": 440
+        "unique_requests": 480
       },
       "gpt-6.3-astra": {
         "catalog_created": 1796595975,
@@ -3232,7 +3268,7 @@
         "unique_requests": 504
       }
     },
-    "remaining_usd": 188.05361375,
+    "remaining_usd": 187.69233575,
     "rollout_hold_usd": 0.0,
     "state": "waiting",
     "unknown": 0
