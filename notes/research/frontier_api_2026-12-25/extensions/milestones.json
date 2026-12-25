@@ -31728,11 +31728,11 @@
     },
     "gpt-6.2-sol/low/role_controls": {
       "analyzed": false,
-      "attempted": 712,
-      "completed": 712,
-      "estimated_usd": 0.482204,
+      "attempted": 776,
+      "completed": 776,
+      "estimated_usd": 0.525752,
       "includes_scores": false,
-      "liability_usd": 1.14176,
+      "liability_usd": 1.24475,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32
