@@ -18,3 +18,5 @@ The database separately controls admission to main-panel spending. The provider 
 ## First house practice result
 
 Luna with reasoning disabled passed the 12-question technical screen and then **failed the 96-question house scoring gate**. Ninety practice responses aligned to the first token, six truncated, and 27 of 96 exposed both candidate probabilities. The frozen gate requires all 96 to align as well as settled-state and evidence discrimination. This prevents scaling the Luna house log-odds experiment. Its behavior and cross-environment tests have separate eligibility criteria. The exploratory residual-mass analysis on the earlier 12 questions leaves the practice decision unchanged. [Recorded pilot snapshot](https://github.com/mandra-thomas/text-wm/blob/76642903/notes/research/frontier_api_2026-12-25/matrix.json)
+
+[Full independent Luna practice reconstruction and cost](LUNA_SCORE_PILOT.md)

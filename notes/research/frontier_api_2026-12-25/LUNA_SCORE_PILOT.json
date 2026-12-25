@@ -1,0 +1,71 @@
+{
+  "effort": "none",
+  "metering": {
+    "caps": {
+      "32": 96
+    },
+    "counts": {
+      "aligned": 90,
+      "all_bytes": 90,
+      "completed": 90,
+      "exact": 27,
+      "first_exact": 90,
+      "reasoning_nonzero": 0,
+      "requests": 96,
+      "score_requests": 96,
+      "truncated": 6,
+      "variants": 0
+    },
+    "formats": {
+      "f": {
+        "exact": 24,
+        "longer": 6,
+        "punctuated": 13
+      },
+      "s": {
+        "exact": 41,
+        "punctuated": 6
+      }
+    },
+    "max_exact_error_nats": 4.440892098500626e-16,
+    "max_output": 32,
+    "median_aligned_mass": [
+      0.9999261413456508,
+      1.0
+    ],
+    "median_output": 5.0,
+    "top_sizes": {
+      "1": 63,
+      "2": 26,
+      "4": 1
+    },
+    "totals": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "estimate_nd": 3746500,
+      "guard_nd": 8786500,
+      "input_tokens": 33600,
+      "output_tokens": 773,
+      "reasoning_tokens": 0
+    },
+    "verification_errors": {}
+  },
+  "model": "gpt-6-luna",
+  "pairs": {
+    "both_aligned": 42,
+    "both_exact": 6,
+    "scheduled_in_ledger": 48,
+    "strict_action_known": 15
+  },
+  "pilot": {
+    "aligned": 90,
+    "exact": 27,
+    "fully_observed": false,
+    "median_lower_mass": 0.9999105040411272,
+    "pass": false,
+    "settled_failure": 3,
+    "settled_success": 0,
+    "use_evidence": 0
+  },
+  "stage": "neutral probability pilot"
+}
