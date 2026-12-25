@@ -5,7 +5,7 @@ The core release contains 1,530 attempted panel items across 58 model, effort an
 | Provider | Unique calls | Unresolved charges | Estimated usage cost | Conservative liability |
 |---|---:|---:|---:|---:|
 | openai | 512 | 0 | 0.253655 | 0.580802 |
-| deepseek | 1,106 | 0 | 0.315787 | 4.743415 |
+| deepseek | 1,282 | 0 | 0.331661 | 4.785406 |
 
 ## Main experimental comparisons
 
