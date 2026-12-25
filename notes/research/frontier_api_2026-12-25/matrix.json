@@ -1,9 +1,9 @@
 {
   "deepseek": {
-    "attempts": 15395,
+    "attempts": 15616,
     "authorization_usd": 60,
-    "charges_usd": 8.161133028,
-    "liability_usd": 21.61605426,
+    "charges_usd": 8.191892568,
+    "liability_usd": 21.57799926,
     "main_admission": {
       "evidence_sha256": "79ce64bcf8d7c08d7e80bf071f61c3a8a80ca1a09e5fe69db4f2e3d8d072b730",
       "forecast_usd": 27.70409649,
@@ -625,7 +625,7 @@
           }
         },
         "returned_model": "deepseek-flash",
-        "unique_requests": 7089
+        "unique_requests": 7185
       },
       "deepseek-v4-pro": {
         "catalog_signature": "95240137d712fdbe15176ef46f81eeb311dfc2cc9f85510198101dd48408f55f",
@@ -1249,19 +1249,19 @@
           }
         },
         "returned_model": "deepseek-v4-pro",
-        "unique_requests": 8306
+        "unique_requests": 8431
       }
     },
-    "remaining_usd": 38.38394574,
-    "rollout_hold_usd": 3.27375384,
+    "remaining_usd": 38.42200074,
+    "rollout_hold_usd": 3.13536504,
     "state": "review",
     "unknown": 1
   },
   "openai": {
-    "attempts": 5576,
+    "attempts": 5803,
     "authorization_usd": 195,
-    "charges_usd": 7.7840941,
-    "liability_usd": 17.96977825,
+    "charges_usd": 8.4791237,
+    "liability_usd": 19.64306225,
     "main_admission": {
       "evidence_sha256": "da2a0a272cdfb0371a4ff750491591d8ed4099a3e6dca870cab5c1b50393aa2e",
       "forecast_usd": 3.6996843,
@@ -1798,7 +1798,7 @@
           }
         },
         "returned_model": "gpt-6-luna",
-        "unique_requests": 1524
+        "unique_requests": 1580
       },
       "gpt-6.1-terra": {
         "catalog_created": 1791908780,
@@ -2655,10 +2655,10 @@
               },
               "decision_controls": {
                 "answer_tokens_observed": 0,
-                "attempted": 432,
-                "completed": 432,
+                "attempted": 448,
+                "completed": 448,
                 "exact_answer_scores": 0,
-                "finalized": false,
+                "finalized": true,
                 "manifest_sha256": "8c17142814d1c50a4770b2e396957b22709c7aa7dc5d3f345e5bd0ea3255a4bc",
                 "scheduled": 448,
                 "stage": "main",
@@ -2821,7 +2821,7 @@
           }
         },
         "returned_model": "gpt-6.2-sol",
-        "unique_requests": 1088
+        "unique_requests": 1104
       },
       "gpt-6.3-astra": {
         "catalog_created": 1796595975,
@@ -3277,10 +3277,10 @@
           }
         },
         "returned_model": "gpt-6.3-astra",
-        "unique_requests": 1320
+        "unique_requests": 1475
       }
     },
-    "remaining_usd": 177.03022175,
+    "remaining_usd": 175.35693775,
     "rollout_hold_usd": 0.0,
     "state": "waiting",
     "unknown": 0
