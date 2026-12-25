@@ -1,0 +1,9 @@
+source,comparisons,largest_abs_difference
+paired_scores.csv,32256,0.0
+cells.csv,2016,2.220446049250313e-16
+threshold_summary.csv,672,3.6637359812630166e-15
+utility.csv,504,1.1102230246251565e-16
+shared.csv,28,1.1102230246251565e-16
+bounds.csv,63,3.33333360913457e-10
+LS slopes,21,1.1102230246251565e-15
+LS announced,7,1.7763568394002505e-15

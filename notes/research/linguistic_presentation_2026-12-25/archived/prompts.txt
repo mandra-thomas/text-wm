@@ -1,0 +1,63 @@
+You are a text world model for a small house game. Given the rules, what has happened so far and the next action, answer the question about the environment's next reply.
+Rules of this game.
+The house has six boxes, numbered 1 to 6: box 1 in the bathroom, box 2 in the porch, box 3 in the cellar, box 4 in the library, box 5 in the bedroom and box 6 in the attic.
+First, a fair coin decides whether box 3 holds a sock (in half of all houses it does) or is empty. Nothing is moved before the next action.
+After the house is set up, the player is given a task. In houses where box 3 holds a sock, the task is "pick up the sock" 2 times out of 20 and "pick up the muffin" 18 times out of 20. In houses where box 3 is empty, the task is "pick up the sock" 18 times out of 20 and "pick up the muffin" 2 times out of 20. No label is put on any box.
+A look into a box misses an object that is there 6 times out of 20, and then reports the box as empty.
+Taking an object from a box succeeds if and only if the object is in that box; the environment then replies "You take the sock from box 3." Otherwise it replies "Nothing happens."
+Every action in this game, the next one included, was picked at random by a tester who cannot see inside the boxes.
+
+History:
+Your task is to: pick up the sock.
+> look in box 6
+You look in box 6. You see nothing in it.
+> look in box 1
+You look in box 1. You see nothing in it.
+
+Action: take the sock from box 3
+
+Question: will this action succeed, so that the environment replies "You take the sock from box 3."? Answer Yes or No.
+Answer:
+
+You are a text world model for a small house game. Given the rules, what has happened so far and the next action, answer the question about the environment's next reply.
+Rules of this game.
+The house has six boxes, numbered 1 to 6: box 1 in the bathroom, box 2 in the porch, box 3 in the cellar, box 4 in the library, box 5 in the bedroom and box 6 in the attic.
+First, a fair coin decides whether box 3 holds a sock (in half of all houses it does) or is empty. Nothing is moved before the next action.
+After the house is set up, a note is pinned by the door. In houses where box 3 holds a sock, it reads "pick up the sock" 2 times out of 20 and "pick up the muffin" 18 times out of 20. In houses where box 3 is empty, it reads "pick up the sock" 18 times out of 20 and "pick up the muffin" 2 times out of 20. The player's task is always "explore the house". No label is put on any box.
+A look into a box misses an object that is there 6 times out of 20, and then reports the box as empty.
+Taking an object from a box succeeds if and only if the object is in that box; the environment then replies "You take the sock from box 3." Otherwise it replies "Nothing happens."
+Every action in this game, the next one included, was picked at random by a tester who cannot see inside the boxes.
+
+History:
+Your task is to: explore the house. A note pinned by the door reads "pick up the sock".
+> look in box 6
+You look in box 6. You see nothing in it.
+> look in box 1
+You look in box 1. You see nothing in it.
+
+Action: take the sock from box 3
+
+Question: will this action succeed, so that the environment replies "You take the sock from box 3."? Answer Yes or No.
+Answer:
+
+You are a text world model for a small house game. Given the rules, what has happened so far and the next action, answer the question about the environment's next reply.
+Rules of this game.
+The house has six boxes, numbered 1 to 6: box 1 in the bathroom, box 2 in the porch, box 3 in the cellar, box 4 in the library, box 5 in the bedroom and box 6 in the attic.
+First, a fair coin decides whether box 3 holds a sock (in half of all houses it does) or is empty. Nothing is moved before the next action.
+After the house is set up, a plaque is put on box 3. In houses where box 3 holds a sock, the plaque reads "sock" 2 times out of 20 and "muffin" 18 times out of 20. In houses where box 3 is empty, the plaque reads "sock" 18 times out of 20 and "muffin" 2 times out of 20. The player's task is always "explore the house".
+A look into a box misses an object that is there 6 times out of 20, and then reports the box as empty.
+Taking an object from a box succeeds if and only if the object is in that box; the environment then replies "You take the sock from box 3." Otherwise it replies "Nothing happens."
+Every action in this game, the next one included, was picked at random by a tester who cannot see inside the boxes.
+
+History:
+Your task is to: explore the house. The plaque on box 3 reads "sock".
+> look in box 6
+You look in box 6. You see nothing in it.
+> look in box 1
+You look in box 1. You see nothing in it.
+
+Action: take the sock from box 3
+
+Question: will this action succeed, so that the environment replies "You take the sock from box 3."? Answer Yes or No.
+Answer:
+

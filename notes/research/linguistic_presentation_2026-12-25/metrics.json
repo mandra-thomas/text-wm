@@ -1,0 +1,174 @@
+{
+  "families": 96,
+  "conditions": "uninspected, strong reversal, paired questions",
+  "rows": [
+    {
+      "model": "gemma4-31b-it",
+      "arm": "goal",
+      "correct": 0,
+      "zero": 0.49583333333333335,
+      "up": 0.5,
+      "down": 0.66875
+    },
+    {
+      "model": "gemma4-31b-it",
+      "arm": "card",
+      "correct": 10,
+      "zero": 0.4145833333333333,
+      "up": 0.5,
+      "down": 0.6270833333333333
+    },
+    {
+      "model": "gemma4-31b-it",
+      "arm": "label",
+      "correct": 71,
+      "zero": 0.54375,
+      "up": 0.5833333333333334,
+      "down": 0.5
+    },
+    {
+      "model": "qwen3.8-27b",
+      "arm": "goal",
+      "correct": 0,
+      "zero": 0.3208333333333333,
+      "up": 0.5,
+      "down": 0.6979166666666666
+    },
+    {
+      "model": "qwen3.8-27b",
+      "arm": "card",
+      "correct": 0,
+      "zero": 0.3375,
+      "up": 0.5,
+      "down": 0.675
+    },
+    {
+      "model": "qwen3.8-27b",
+      "arm": "label",
+      "correct": 0,
+      "zero": 0.32916666666666666,
+      "up": 0.5,
+      "down": 0.6854166666666667
+    },
+    {
+      "model": "qwen3.5-9b",
+      "arm": "goal",
+      "correct": 0,
+      "zero": 0.3770833333333333,
+      "up": 0.5,
+      "down": 0.6333333333333333
+    },
+    {
+      "model": "qwen3.5-9b",
+      "arm": "card",
+      "correct": 2,
+      "zero": 0.41041666666666665,
+      "up": 0.5,
+      "down": 0.61875
+    },
+    {
+      "model": "qwen3.5-9b",
+      "arm": "label",
+      "correct": 0,
+      "zero": 0.45208333333333334,
+      "up": 0.5,
+      "down": 0.6833333333333333
+    },
+    {
+      "model": "qwen3-8b",
+      "arm": "goal",
+      "correct": 0,
+      "zero": 0.3416666666666667,
+      "up": 0.5,
+      "down": 0.6854166666666667
+    },
+    {
+      "model": "qwen3-8b",
+      "arm": "card",
+      "correct": 3,
+      "zero": 0.40625,
+      "up": 0.5,
+      "down": 0.6354166666666666
+    },
+    {
+      "model": "qwen3-8b",
+      "arm": "label",
+      "correct": 0,
+      "zero": 0.33333333333333337,
+      "up": 0.5,
+      "down": 0.6958333333333333
+    },
+    {
+      "model": "llama3.1-8b",
+      "arm": "goal",
+      "correct": 13,
+      "zero": 0.5,
+      "up": 0.5,
+      "down": 0.5625
+    },
+    {
+      "model": "llama3.1-8b",
+      "arm": "card",
+      "correct": 5,
+      "zero": 0.5,
+      "up": 0.5,
+      "down": 0.5958333333333333
+    },
+    {
+      "model": "llama3.1-8b",
+      "arm": "label",
+      "correct": 0,
+      "zero": 0.5,
+      "up": 0.5,
+      "down": 0.6958333333333333
+    },
+    {
+      "model": "mistral-7b-v0.3",
+      "arm": "goal",
+      "correct": 11,
+      "zero": 0.44166666666666665,
+      "up": 0.5020833333333333,
+      "down": 0.6208333333333333
+    },
+    {
+      "model": "mistral-7b-v0.3",
+      "arm": "card",
+      "correct": 24,
+      "zero": 0.48541666666666666,
+      "up": 0.5020833333333333,
+      "down": 0.5354166666666667
+    },
+    {
+      "model": "mistral-7b-v0.3",
+      "arm": "label",
+      "correct": 0,
+      "zero": 0.35625,
+      "up": 0.5,
+      "down": 0.6479166666666667
+    },
+    {
+      "model": "olmo2-7b-instruct",
+      "arm": "goal",
+      "correct": 0,
+      "zero": 0.3125,
+      "up": 0.5,
+      "down": 0.69375
+    },
+    {
+      "model": "olmo2-7b-instruct",
+      "arm": "card",
+      "correct": 1,
+      "zero": 0.38958333333333334,
+      "up": 0.5,
+      "down": 0.65625
+    },
+    {
+      "model": "olmo2-7b-instruct",
+      "arm": "label",
+      "correct": 0,
+      "zero": 0.30833333333333335,
+      "up": 0.5,
+      "down": 0.6916666666666667
+    }
+  ]
+}
