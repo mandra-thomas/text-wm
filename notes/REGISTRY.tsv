@@ -1,4 +1,5 @@
 study	last_change	branch	note	reviews	title
+reliability_interventions	2026-12-25	research/frontier-api-campaign-2026-12-25	notes/research/frontier_api_2026-12-25/reliability_interventions/reliability_interventions_results.md	0	Why correct cue ordering can coexist with poor decisions
 selective_reasoning	2026-12-25	research/frontier-api-campaign-2026-12-25	notes/research/frontier_api_2026-12-25/selective_reasoning/selective_reasoning_results.md	0	Does inference-time reasoning restore selective use of objectives?
 frontier_api	2026-12-25	research/frontier-api-campaign-2026-12-25	notes/research/frontier_api_2026-12-25/README.md	0	Frontier API studies of objective-dependent world predictions
 frontier_measurement	2026-12-25	research/frontier-measurement-2026-12-25	notes/research/frontier_measurement_results_2026-12-25.md	0	How much of a house decision survives first-token censoring?
