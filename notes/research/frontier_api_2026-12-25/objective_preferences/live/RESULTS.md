@@ -8,7 +8,7 @@ Ordinary forecast practice passed with 24 of 24 valid, 15 of 16 settled correct 
 The informative and evidence-response checks did not both pass.
 Explicit comparison practice failed with 21 of 24 valid, 11 of 16 settled correct and 0 truncated.
 
-No completed independent comparison.
+The independent comparison is closed for this model because it required both questions to pass practice. No fresh-family interaction was measured. [Audit of exact, punctuated and wrong answers](../../practice_gate_forensics/README.md).
 
 [Coded panels and estimates](deepseek-v4-pro.json)
 
