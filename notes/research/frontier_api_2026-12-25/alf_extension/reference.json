@@ -1,0 +1,700 @@
+{
+  "original": {
+    "original/llama3.1-8b/full/aligned-absent": {
+      "failure": {
+        "mean_absolute_score_change": 4.430646489209839,
+        "mean_score_change": 4.261239684753025,
+        "n": 289,
+        "net_errors": 127
+      },
+      "repair": {
+        "mean_absolute_score_change": 0.5949237517503931,
+        "mean_score_change": 0.0069950299229119125,
+        "n": 289,
+        "net_errors": 0
+      }
+    },
+    "original/llama3.1-8b/full/aligned-swapped": {
+      "failure": {
+        "mean_absolute_score_change": 2.8219483213623513,
+        "mean_score_change": 2.7210523931805177,
+        "n": 289,
+        "net_errors": 89
+      },
+      "repair": {
+        "mean_absolute_score_change": 1.577119111759407,
+        "mean_score_change": 1.537945416455541,
+        "n": 289,
+        "net_errors": -3
+      }
+    },
+    "original/llama3.1-8b/full/swapped-absent": {
+      "failure": {
+        "mean_absolute_score_change": 1.9923684157987023,
+        "mean_score_change": 1.5401872915725068,
+        "n": 289,
+        "net_errors": 38
+      },
+      "repair": {
+        "mean_absolute_score_change": 1.5850848301957772,
+        "mean_score_change": -1.5309503865326293,
+        "n": 289,
+        "net_errors": 3
+      }
+    },
+    "original/llama3.1-8b/yn/aligned-absent": {
+      "failure": {
+        "mean_absolute_score_change": 3.1362456680738946,
+        "mean_score_change": 2.9701557012999333,
+        "n": 289,
+        "net_errors": 46
+      },
+      "repair": {
+        "mean_absolute_score_change": 2.506920413891978,
+        "mean_score_change": 2.18252594613794,
+        "n": 289,
+        "net_errors": -8
+      }
+    },
+    "original/llama3.1-8b/yn/aligned-swapped": {
+      "failure": {
+        "mean_absolute_score_change": 2.6237024128295854,
+        "mean_score_change": 2.538927326182602,
+        "n": 289,
+        "net_errors": 48
+      },
+      "repair": {
+        "mean_absolute_score_change": 3.89792386832958,
+        "mean_score_change": 3.8762975683412435,
+        "n": 289,
+        "net_errors": -102
+      }
+    },
+    "original/llama3.1-8b/yn/swapped-absent": {
+      "failure": {
+        "mean_absolute_score_change": 1.0307093384026333,
+        "mean_score_change": 0.43122837511733153,
+        "n": 289,
+        "net_errors": -2
+      },
+      "repair": {
+        "mean_absolute_score_change": 1.987024219466573,
+        "mean_score_change": -1.6937716222033035,
+        "n": 289,
+        "net_errors": 94
+      }
+    },
+    "original/mistral-7b-v0.3/full/aligned-absent": {
+      "failure": {
+        "mean_absolute_score_change": 1.680168611828855,
+        "mean_score_change": 0.04157435359013893,
+        "n": 289,
+        "net_errors": 2
+      },
+      "repair": {
+        "mean_absolute_score_change": 0.8243472568099737,
+        "mean_score_change": 0.2523341461410747,
+        "n": 289,
+        "net_errors": 0
+      }
+    },
+    "original/mistral-7b-v0.3/full/aligned-swapped": {
+      "failure": {
+        "mean_absolute_score_change": 1.6603552926872194,
+        "mean_score_change": 0.9701966268634379,
+        "n": 289,
+        "net_errors": 44
+      },
+      "repair": {
+        "mean_absolute_score_change": 1.6839201067104939,
+        "mean_score_change": 1.640722106704685,
+        "n": 289,
+        "net_errors": -2
+      }
+    },
+    "original/mistral-7b-v0.3/full/swapped-absent": {
+      "failure": {
+        "mean_absolute_score_change": 1.568236464343549,
+        "mean_score_change": -0.9286222732732989,
+        "n": 289,
+        "net_errors": -42
+      },
+      "repair": {
+        "mean_absolute_score_change": 1.5190111780884188,
+        "mean_score_change": -1.3883879605636102,
+        "n": 289,
+        "net_errors": 2
+      }
+    },
+    "original/mistral-7b-v0.3/yn/aligned-absent": {
+      "failure": {
+        "mean_absolute_score_change": 2.0190311412193656,
+        "mean_score_change": 1.1133217955705836,
+        "n": 289,
+        "net_errors": 55
+      },
+      "repair": {
+        "mean_absolute_score_change": 1.3509947839850904,
+        "mean_score_change": 0.43101213037472513,
+        "n": 289,
+        "net_errors": 0
+      }
+    },
+    "original/mistral-7b-v0.3/yn/aligned-swapped": {
+      "failure": {
+        "mean_absolute_score_change": 2.2915224798228535,
+        "mean_score_change": 2.109861582695369,
+        "n": 289,
+        "net_errors": 91
+      },
+      "repair": {
+        "mean_absolute_score_change": 3.09407436889195,
+        "mean_score_change": 3.0170847532690805,
+        "n": 289,
+        "net_errors": 0
+      }
+    },
+    "original/mistral-7b-v0.3/yn/swapped-absent": {
+      "failure": {
+        "mean_absolute_score_change": 1.7240484367737225,
+        "mean_score_change": -0.9965397871247852,
+        "n": 289,
+        "net_errors": -36
+      },
+      "repair": {
+        "mean_absolute_score_change": 2.671712762680308,
+        "mean_score_change": -2.5860726228943554,
+        "n": 289,
+        "net_errors": 0
+      }
+    },
+    "original/olmo2-7b-instruct/full/aligned-absent": {
+      "failure": {
+        "mean_absolute_score_change": 0.9401178412195815,
+        "mean_score_change": 0.21985928150576386,
+        "n": 289,
+        "net_errors": -7
+      },
+      "repair": {
+        "mean_absolute_score_change": 0.5084182907592105,
+        "mean_score_change": 0.35721355793749465,
+        "n": 289,
+        "net_errors": 0
+      }
+    },
+    "original/olmo2-7b-instruct/full/aligned-swapped": {
+      "failure": {
+        "mean_absolute_score_change": 0.7322008267967072,
+        "mean_score_change": 0.09426149082626586,
+        "n": 289,
+        "net_errors": -10
+      },
+      "repair": {
+        "mean_absolute_score_change": 0.6809276907787575,
+        "mean_score_change": 0.6625855118945049,
+        "n": 289,
+        "net_errors": 0
+      }
+    },
+    "original/olmo2-7b-instruct/full/swapped-absent": {
+      "failure": {
+        "mean_absolute_score_change": 0.675316102427744,
+        "mean_score_change": 0.125597790679498,
+        "n": 289,
+        "net_errors": 3
+      },
+      "repair": {
+        "mean_absolute_score_change": 0.45092777757772845,
+        "mean_score_change": -0.3053719539570102,
+        "n": 289,
+        "net_errors": 0
+      }
+    },
+    "original/olmo2-7b-instruct/yn/aligned-absent": {
+      "failure": {
+        "mean_absolute_score_change": 0.6083477574729306,
+        "mean_score_change": 0.07461072126996404,
+        "n": 289,
+        "net_errors": 0
+      },
+      "repair": {
+        "mean_absolute_score_change": 0.44031142056710165,
+        "mean_score_change": -0.009515569567886604,
+        "n": 289,
+        "net_errors": 14
+      }
+    },
+    "original/olmo2-7b-instruct/yn/aligned-swapped": {
+      "failure": {
+        "mean_absolute_score_change": 0.7967128012197214,
+        "mean_score_change": 0.7309688499767759,
+        "n": 289,
+        "net_errors": 2
+      },
+      "repair": {
+        "mean_absolute_score_change": 1.0873702401972043,
+        "mean_score_change": 1.084342557711327,
+        "n": 289,
+        "net_errors": -165
+      }
+    },
+    "original/olmo2-7b-instruct/yn/swapped-absent": {
+      "failure": {
+        "mean_absolute_score_change": 0.7809255989236197,
+        "mean_score_change": -0.6563581287068119,
+        "n": 289,
+        "net_errors": -2
+      },
+      "repair": {
+        "mean_absolute_score_change": 1.106401379668125,
+        "mean_score_change": -1.0938581272792136,
+        "n": 289,
+        "net_errors": 179
+      }
+    },
+    "original/qwen3-8b/full/aligned-absent": {
+      "failure": {
+        "mean_absolute_score_change": 6.4047597105160605,
+        "mean_score_change": 5.7446771152926335,
+        "n": 289,
+        "net_errors": 2
+      },
+      "repair": {
+        "mean_absolute_score_change": 6.1250027234161175,
+        "mean_score_change": 5.08002080549433,
+        "n": 289,
+        "net_errors": 0
+      }
+    },
+    "original/qwen3-8b/full/aligned-swapped": {
+      "failure": {
+        "mean_absolute_score_change": 6.061755389715352,
+        "mean_score_change": 5.513818856807672,
+        "n": 289,
+        "net_errors": 2
+      },
+      "repair": {
+        "mean_absolute_score_change": 9.745865771820593,
+        "mean_score_change": 9.6956927193688,
+        "n": 289,
+        "net_errors": -11
+      }
+    },
+    "original/qwen3-8b/full/swapped-absent": {
+      "failure": {
+        "mean_absolute_score_change": 2.02263025211434,
+        "mean_score_change": 0.23085825848496241,
+        "n": 289,
+        "net_errors": 0
+      },
+      "repair": {
+        "mean_absolute_score_change": 5.2809015762371825,
+        "mean_score_change": -4.61567191387447,
+        "n": 289,
+        "net_errors": 11
+      }
+    },
+    "original/qwen3-8b/yn/aligned-absent": {
+      "failure": {
+        "mean_absolute_score_change": 2.3101211029866873,
+        "mean_score_change": 1.3291522509394094,
+        "n": 289,
+        "net_errors": -2
+      },
+      "repair": {
+        "mean_absolute_score_change": 5.6280277080320475,
+        "mean_score_change": -2.4048442751462846,
+        "n": 289,
+        "net_errors": 20
+      }
+    },
+    "original/qwen3-8b/yn/aligned-swapped": {
+      "failure": {
+        "mean_absolute_score_change": 2.823961939520724,
+        "mean_score_change": 2.6872837388286825,
+        "n": 289,
+        "net_errors": 1
+      },
+      "repair": {
+        "mean_absolute_score_change": 9.998269886285643,
+        "mean_score_change": 8.333910021033835,
+        "n": 289,
+        "net_errors": -56
+      }
+    },
+    "original/qwen3-8b/yn/swapped-absent": {
+      "failure": {
+        "mean_absolute_score_change": 1.7370242214532872,
+        "mean_score_change": -1.3581314878892734,
+        "n": 289,
+        "net_errors": -3
+      },
+      "repair": {
+        "mean_absolute_score_change": 11.397923857678283,
+        "mean_score_change": -10.73875429618012,
+        "n": 289,
+        "net_errors": 76
+      }
+    }
+  },
+  "panel": {
+    "excluded": {
+      "duplicate_prompt": 5,
+      "earlier_game": 58
+    },
+    "games": 80,
+    "layouts": 4,
+    "nonpractice_layout_games": 22,
+    "nonpractice_layout_pairs": 64,
+    "pairs": 226,
+    "repairs": {
+      "go": 182,
+      "go+move": 17,
+      "go+open": 6,
+      "go+open+move": 2,
+      "move+go": 9,
+      "move+go+open": 9,
+      "open": 1
+    },
+    "requests": 1808,
+    "sha256": "ec6d9fbc7f1530747fdf5208888645d1e9e20ddb7030b1399529c759d919e521"
+  },
+  "restricted": {
+    "original/llama3.1-8b/full/aligned-absent": {
+      "failure": {
+        "mean_absolute_score_change": 4.646914334842466,
+        "mean_score_change": 4.526637305868945,
+        "n": 226,
+        "net_errors": 105
+      },
+      "repair": {
+        "mean_absolute_score_change": 0.5481265951227663,
+        "mean_score_change": 0.042393364617823955,
+        "n": 226,
+        "net_errors": 0
+      }
+    },
+    "original/llama3.1-8b/full/aligned-swapped": {
+      "failure": {
+        "mean_absolute_score_change": 2.9920202897942763,
+        "mean_score_change": 2.8969877589216737,
+        "n": 226,
+        "net_errors": 73
+      },
+      "repair": {
+        "mean_absolute_score_change": 1.539426263903143,
+        "mean_score_change": 1.4993130287506617,
+        "n": 226,
+        "net_errors": -2
+      }
+    },
+    "original/llama3.1-8b/full/swapped-absent": {
+      "failure": {
+        "mean_absolute_score_change": 2.0054139528783312,
+        "mean_score_change": 1.6296495469472712,
+        "n": 226,
+        "net_errors": 32
+      },
+      "repair": {
+        "mean_absolute_score_change": 1.5165889349257846,
+        "mean_score_change": -1.456919664132838,
+        "n": 226,
+        "net_errors": 2
+      }
+    },
+    "original/llama3.1-8b/yn/aligned-absent": {
+      "failure": {
+        "mean_absolute_score_change": 3.2466814047329855,
+        "mean_score_change": 3.10619467934949,
+        "n": 226,
+        "net_errors": 37
+      },
+      "repair": {
+        "mean_absolute_score_change": 2.5459070861104163,
+        "mean_score_change": 2.322455753097094,
+        "n": 226,
+        "net_errors": -9
+      }
+    },
+    "original/llama3.1-8b/yn/aligned-swapped": {
+      "failure": {
+        "mean_absolute_score_change": 2.6991150439628018,
+        "mean_score_change": 2.5984513264398483,
+        "n": 226,
+        "net_errors": 38
+      },
+      "repair": {
+        "mean_absolute_score_change": 3.8440265440084844,
+        "mean_score_change": 3.83185839995951,
+        "n": 226,
+        "net_errors": -76
+      }
+    },
+    "original/llama3.1-8b/yn/swapped-absent": {
+      "failure": {
+        "mean_absolute_score_change": 0.9834070771110226,
+        "mean_score_change": 0.5077433529096415,
+        "n": 226,
+        "net_errors": -1
+      },
+      "repair": {
+        "mean_absolute_score_change": 1.8667035357330193,
+        "mean_score_change": -1.5094026468624155,
+        "n": 226,
+        "net_errors": 67
+      }
+    },
+    "original/mistral-7b-v0.3/full/aligned-absent": {
+      "failure": {
+        "mean_absolute_score_change": 1.6443799526457652,
+        "mean_score_change": 0.10646901918496011,
+        "n": 226,
+        "net_errors": 5
+      },
+      "repair": {
+        "mean_absolute_score_change": 0.7672067359052971,
+        "mean_score_change": 0.23473519755854072,
+        "n": 226,
+        "net_errors": 0
+      }
+    },
+    "original/mistral-7b-v0.3/full/aligned-swapped": {
+      "failure": {
+        "mean_absolute_score_change": 1.7068027037796099,
+        "mean_score_change": 1.0395014235537143,
+        "n": 226,
+        "net_errors": 36
+      },
+      "repair": {
+        "mean_absolute_score_change": 1.6044035603176738,
+        "mean_score_change": 1.5625078601466627,
+        "n": 226,
+        "net_errors": -1
+      }
+    },
+    "original/mistral-7b-v0.3/full/swapped-absent": {
+      "failure": {
+        "mean_absolute_score_change": 1.5445122677731784,
+        "mean_score_change": -0.9330324043687541,
+        "n": 226,
+        "net_errors": -31
+      },
+      "repair": {
+        "mean_absolute_score_change": 1.4576553631736293,
+        "mean_score_change": -1.3277726625881219,
+        "n": 226,
+        "net_errors": 1
+      }
+    },
+    "original/mistral-7b-v0.3/yn/aligned-absent": {
+      "failure": {
+        "mean_absolute_score_change": 1.9430309646279733,
+        "mean_score_change": 1.2682522072295033,
+        "n": 226,
+        "net_errors": 51
+      },
+      "repair": {
+        "mean_absolute_score_change": 1.292311924636969,
+        "mean_score_change": 0.5096792160347349,
+        "n": 226,
+        "net_errors": 0
+      }
+    },
+    "original/mistral-7b-v0.3/yn/aligned-swapped": {
+      "failure": {
+        "mean_absolute_score_change": 2.342920340833036,
+        "mean_score_change": 2.178097332445019,
+        "n": 226,
+        "net_errors": 75
+      },
+      "repair": {
+        "mean_absolute_score_change": 2.9894911261824713,
+        "mean_score_change": 2.907632720266206,
+        "n": 226,
+        "net_errors": 0
+      }
+    },
+    "original/mistral-7b-v0.3/yn/swapped-absent": {
+      "failure": {
+        "mean_absolute_score_change": 1.6034291922289927,
+        "mean_score_change": -0.9098451252155154,
+        "n": 226,
+        "net_errors": -24
+      },
+      "repair": {
+        "mean_absolute_score_change": 2.486449081177563,
+        "mean_score_change": -2.397953504231471,
+        "n": 226,
+        "net_errors": 0
+      }
+    },
+    "original/olmo2-7b-instruct/full/aligned-absent": {
+      "failure": {
+        "mean_absolute_score_change": 0.9050603421836168,
+        "mean_score_change": 0.23193121956036297,
+        "n": 226,
+        "net_errors": -4
+      },
+      "repair": {
+        "mean_absolute_score_change": 0.5127174475995256,
+        "mean_score_change": 0.3759441845727291,
+        "n": 226,
+        "net_errors": 0
+      }
+    },
+    "original/olmo2-7b-instruct/full/aligned-swapped": {
+      "failure": {
+        "mean_absolute_score_change": 0.6852487889702256,
+        "mean_score_change": 0.057312873436103036,
+        "n": 226,
+        "net_errors": -8
+      },
+      "repair": {
+        "mean_absolute_score_change": 0.6937562809481514,
+        "mean_score_change": 0.6796693596227807,
+        "n": 226,
+        "net_errors": 0
+      }
+    },
+    "original/olmo2-7b-instruct/full/swapped-absent": {
+      "failure": {
+        "mean_absolute_score_change": 0.620179426981816,
+        "mean_score_change": 0.17461834612425994,
+        "n": 226,
+        "net_errors": 4
+      },
+      "repair": {
+        "mean_absolute_score_change": 0.43508092780562635,
+        "mean_score_change": -0.3037251750500516,
+        "n": 226,
+        "net_errors": 0
+      }
+    },
+    "original/olmo2-7b-instruct/yn/aligned-absent": {
+      "failure": {
+        "mean_absolute_score_change": 0.6332964715280002,
+        "mean_score_change": 0.08960176727619121,
+        "n": 226,
+        "net_errors": 0
+      },
+      "repair": {
+        "mean_absolute_score_change": 0.4247787630729443,
+        "mean_score_change": 0.02931416024808335,
+        "n": 226,
+        "net_errors": 5
+      }
+    },
+    "original/olmo2-7b-instruct/yn/aligned-swapped": {
+      "failure": {
+        "mean_absolute_score_change": 0.7906526550135484,
+        "mean_score_change": 0.7298119371835208,
+        "n": 226,
+        "net_errors": 0
+      },
+      "repair": {
+        "mean_absolute_score_change": 1.0707964592868775,
+        "mean_score_change": 1.0702433619417449,
+        "n": 226,
+        "net_errors": -129
+      }
+    },
+    "original/olmo2-7b-instruct/yn/swapped-absent": {
+      "failure": {
+        "mean_absolute_score_change": 0.7751659217282338,
+        "mean_score_change": -0.6402101699073296,
+        "n": 226,
+        "net_errors": 0
+      },
+      "repair": {
+        "mean_absolute_score_change": 1.0547566350582427,
+        "mean_score_change": -1.0409292016936615,
+        "n": 226,
+        "net_errors": 134
+      }
+    },
+    "original/qwen3-8b/full/aligned-absent": {
+      "failure": {
+        "mean_absolute_score_change": 6.543052378058101,
+        "mean_score_change": 6.087723205998859,
+        "n": 226,
+        "net_errors": 2
+      },
+      "repair": {
+        "mean_absolute_score_change": 6.3213526608729484,
+        "mean_score_change": 5.425334900336164,
+        "n": 226,
+        "net_errors": 0
+      }
+    },
+    "original/qwen3-8b/full/aligned-swapped": {
+      "failure": {
+        "mean_absolute_score_change": 6.330022501696792,
+        "mean_score_change": 5.91376516775492,
+        "n": 226,
+        "net_errors": 2
+      },
+      "repair": {
+        "mean_absolute_score_change": 9.840262014025662,
+        "mean_score_change": 9.807076175427756,
+        "n": 226,
+        "net_errors": -8
+      }
+    },
+    "original/qwen3-8b/full/swapped-absent": {
+      "failure": {
+        "mean_absolute_score_change": 1.852086105138343,
+        "mean_score_change": 0.17395803824393946,
+        "n": 226,
+        "net_errors": 0
+      },
+      "repair": {
+        "mean_absolute_score_change": 5.137278161913724,
+        "mean_score_change": -4.381741275091592,
+        "n": 226,
+        "net_errors": 8
+      }
+    },
+    "original/qwen3-8b/yn/aligned-absent": {
+      "failure": {
+        "mean_absolute_score_change": 2.110066370098765,
+        "mean_score_change": 1.806969024966022,
+        "n": 226,
+        "net_errors": 0
+      },
+      "repair": {
+        "mean_absolute_score_change": 5.1360619681133945,
+        "mean_score_change": -1.7378318436592612,
+        "n": 226,
+        "net_errors": 11
+      }
+    },
+    "original/qwen3-8b/yn/aligned-swapped": {
+      "failure": {
+        "mean_absolute_score_change": 2.7948008833731017,
+        "mean_score_change": 2.7417035382403583,
+        "n": 226,
+        "net_errors": 0
+      },
+      "repair": {
+        "mean_absolute_score_change": 9.782079629798623,
+        "mean_score_change": 8.248893794263985,
+        "n": 226,
+        "net_errors": -45
+      }
+    },
+    "original/qwen3-8b/yn/swapped-absent": {
+      "failure": {
+        "mean_absolute_score_change": 1.3550884955752212,
+        "mean_score_change": -0.9347345132743363,
+        "n": 226,
+        "net_errors": 0
+      },
+      "repair": {
+        "mean_absolute_score_change": 10.637168118677108,
+        "mean_score_change": -9.986725637923247,
+        "n": 226,
+        "net_errors": 56
+      }
+    }
+  }
+}

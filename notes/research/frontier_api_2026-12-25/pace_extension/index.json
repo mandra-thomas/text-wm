@@ -1,0 +1,26 @@
+{
+  "role_controls": {
+    "message_bytes": 1244214,
+    "n": 896,
+    "sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
+    "units": 32
+  },
+  "role_interaction": {
+    "message_bytes": 2122392,
+    "n": 1536,
+    "sha256": "07796f89a26c7960067638e8dd23ec52e21ee08dd929a0b767740b3c89f6c5c3",
+    "units": 32
+  },
+  "role_pilot": {
+    "message_bytes": 100372,
+    "n": 72,
+    "sha256": "19a60ab5e9fadb75d9ce2e2067bd66af82f565f85209904a1e1a746318d12c40",
+    "units": 2
+  },
+  "role_primary": {
+    "message_bytes": 2467840,
+    "n": 1792,
+    "sha256": "24f554b442eb90d6dc65394791d7fce7649173d16eccab007b3057c1767a7643",
+    "units": 32
+  }
+}

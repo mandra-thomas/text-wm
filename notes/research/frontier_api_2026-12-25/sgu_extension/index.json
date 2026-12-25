@@ -1,0 +1,17 @@
+{
+  "sgu_expansion": {
+    "n": 420,
+    "sha256": "0106299bdd3c09049e2b6ded2c5dc23be64324852cf54e918a2db0c7b7c9d1d6",
+    "units": 30
+  },
+  "sgu_pilot": {
+    "n": 32,
+    "sha256": "830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8",
+    "units": 4
+  },
+  "sgu_primary": {
+    "n": 224,
+    "sha256": "c8e8705d99ed8bb11fc413fa4cf8e42bc04ff2dc26fdc967db27a78afe3e1faf",
+    "units": 16
+  }
+}

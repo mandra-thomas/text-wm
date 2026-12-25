@@ -1,0 +1,78 @@
+{
+  "calibration_questions": 32,
+  "development_questions": 644,
+  "distinct_messages": 676,
+  "manifest_index_sha256": "c75a469fc73adaaa56243c5b6a8395d6e39577e4fa3e7126dd6b19d9a7df9dfe",
+  "model_settings": {
+    "deepseek-flash/high": {
+      "max_payload_bytes": 2184,
+      "n": 676,
+      "prior_intersection": 0
+    },
+    "deepseek-flash/none": {
+      "max_payload_bytes": 2157,
+      "n": 676,
+      "prior_intersection": 0
+    },
+    "deepseek-v4-pro/high": {
+      "max_payload_bytes": 2185,
+      "n": 676,
+      "prior_intersection": 0
+    },
+    "deepseek-v4-pro/none": {
+      "max_payload_bytes": 2158,
+      "n": 676,
+      "prior_intersection": 0
+    },
+    "gpt-6-luna/high": {
+      "max_payload_bytes": 2209,
+      "n": 676,
+      "prior_intersection": 0
+    },
+    "gpt-6-luna/none": {
+      "max_payload_bytes": 2207,
+      "n": 676,
+      "prior_intersection": 0
+    },
+    "gpt-6.1-terra/high": {
+      "max_payload_bytes": 2212,
+      "n": 676,
+      "prior_intersection": 0
+    },
+    "gpt-6.1-terra/none": {
+      "max_payload_bytes": 2210,
+      "n": 676,
+      "prior_intersection": 0
+    },
+    "gpt-6.2-sol/high": {
+      "max_payload_bytes": 2210,
+      "n": 676,
+      "prior_intersection": 0
+    },
+    "gpt-6.2-sol/low": {
+      "max_payload_bytes": 2209,
+      "n": 676,
+      "prior_intersection": 0
+    },
+    "gpt-6.3-astra/high": {
+      "max_payload_bytes": 2212,
+      "n": 676,
+      "prior_intersection": 0
+    },
+    "gpt-6.3-astra/low": {
+      "max_payload_bytes": 2211,
+      "n": 676,
+      "prior_intersection": 0
+    }
+  },
+  "specification_sha256": "cc6543fa8e1a6a60dd662fb15c479e052099292895678216403e1ab4d4981781",
+  "synthetic_checks": {
+    "exact_poster_interaction": 1.28,
+    "thresholded_generation_interaction": 2.0,
+    "unavailable_interaction": [
+      -2.0,
+      2.0
+    ]
+  },
+  "tests_passed": 7
+}

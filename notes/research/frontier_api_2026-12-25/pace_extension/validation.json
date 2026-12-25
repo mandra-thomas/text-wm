@@ -1,0 +1,12 @@
+{
+  "unique_prompts": 4296,
+  "independent_posteriors": 4296,
+  "exact_role_only_pairs": 1920,
+  "original_prompt_count": 11658,
+  "overlaps": 0,
+  "metrics_per_channel": 90,
+  "identity_control": "pass",
+  "injected_reversal": "pass",
+  "censoring": "pass",
+  "api_calls": 0
+}

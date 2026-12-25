@@ -1,0 +1,59 @@
+{
+  "archived_full_roster": 34176,
+  "observed_gate_replay": [
+    {
+      "effort": "none",
+      "families": 0,
+      "model": "deepseek-flash",
+      "neutral_aligned": 95,
+      "neutral_exact": 95,
+      "neutral_scheduled": 96,
+      "neutral_truncated": 1,
+      "original_evaluate": null,
+      "practice_exact": 0,
+      "roster_sha256": "ce0467ac48d116d32c623b184aa43253b582d1c37f381dd700ceac386d8666fb",
+      "state": "score_pilot_failed"
+    },
+    {
+      "effort": "none",
+      "families": 0,
+      "model": "deepseek-v4-pro",
+      "neutral_aligned": 0,
+      "neutral_exact": 0,
+      "neutral_scheduled": 0,
+      "neutral_truncated": 0,
+      "original_evaluate": null,
+      "practice_exact": 0,
+      "roster_sha256": "ce0467ac48d116d32c623b184aa43253b582d1c37f381dd700ceac386d8666fb",
+      "state": "technical_screen_failed"
+    },
+    {
+      "effort": "none",
+      "families": 0,
+      "model": "gpt-6-luna",
+      "neutral_aligned": 90,
+      "neutral_exact": 27,
+      "neutral_scheduled": 96,
+      "neutral_truncated": 6,
+      "original_evaluate": null,
+      "practice_exact": 0,
+      "roster_sha256": "ce0467ac48d116d32c623b184aa43253b582d1c37f381dd700ceac386d8666fb",
+      "state": "score_pilot_failed"
+    },
+    {
+      "effort": "none",
+      "families": 0,
+      "model": "gpt-6.1-terra",
+      "neutral_aligned": 96,
+      "neutral_exact": 25,
+      "neutral_scheduled": 96,
+      "neutral_truncated": 0,
+      "original_evaluate": null,
+      "practice_exact": 0,
+      "roster_sha256": "ce0467ac48d116d32c623b184aa43253b582d1c37f381dd700ceac386d8666fb",
+      "state": "score_pilot_failed"
+    }
+  ],
+  "offline_integration_tests": 4,
+  "offline_regression_tests": 4
+}

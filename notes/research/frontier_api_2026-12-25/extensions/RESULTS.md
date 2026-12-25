@@ -1,0 +1,25 @@
+# Replication and prerequisite studies
+
+These studies use the same first responses, model checks and cumulative spending ledger as the [core campaign](../MATRIX.md). Expenditure in this table is already included there. A technical pass licenses the next check. Scientific estimates use completed waves only. A failed screen leaves its endpoint unassessable.
+
+## Original house evaluation
+
+The historical study needs exact scores for all 1,104 practice questions before the 96 evaluation families can open. A missing candidate or partial response can therefore stop this route even when the other answers are strong. The [eligibility review](../house_extension/README.md) explains each decision.
+
+| Model | Neutral aligned | Both candidates | State |
+|---|---:|---:|---|
+| deepseek-flash | 95 of 96 | 95 | score pilot failed |
+| deepseek-v4-pro | 0 of 0 | 0 | technical screen failed |
+| gpt-6-luna | 90 of 96 | 27 | score pilot failed |
+| gpt-6.1-terra | 96 of 96 | 25 | score pilot failed |
+
+## New panels
+
+The [ALFWorld replication](../alf_extension/PROTOCOL.md) tests whether changing the task line alters predictions on a failed action and a matched successful repair. The [source-role study](../pace_extension/PROTOCOL.md) changes who issued the same instruction. The [poster study](../sgu_extension/PROTOCOL.md) tests whether a model can use a source whose reliability reverses. Both source studies adapt released development materials. Neither authorizes a native evaluation.
+
+Each study begins with the lower effort on Flash and follows a fixed order within its provider. The first eight responses in a new wave are a transport check and remain part of that wave. All later requests use the same settings. Planning protects unfinished core forecasts and funded game commitments. Extra waves require both remaining funds and their own gates, regardless of observed effect direction.
+
+* Openai has yet to pass the core readiness review. Extension status is pending.
+* Deepseek has passed the core readiness review. Extension status is pending.
+
+The [numeric report](milestones.json) gives each panel’s manifest hash, denominators, channel-specific eligibility, cost and available estimates. Cumulative analyses reuse earlier waves. Table costs are incremental. Liability includes unresolved commitments. No partial panel supplies an effect estimate.
