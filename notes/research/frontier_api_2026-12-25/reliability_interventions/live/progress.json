@@ -317,7 +317,7 @@
     "state": "registered"
   },
   {
-    "attempted": 115,
+    "attempted": 223,
     "channel": "decision",
     "effort": "low",
     "model": "gpt-6.3-astra",
