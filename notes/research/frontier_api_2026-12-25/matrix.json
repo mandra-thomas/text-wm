@@ -1,9 +1,9 @@
 {
   "deepseek": {
-    "attempts": 17461,
+    "attempts": 17653,
     "authorization_usd": 60,
-    "charges_usd": 8.381777428,
-    "liability_usd": 20.34014814,
+    "charges_usd": 8.396508364,
+    "liability_usd": 20.46368694,
     "main_admission": {
       "evidence_sha256": "79ce64bcf8d7c08d7e80bf071f61c3a8a80ca1a09e5fe69db4f2e3d8d072b730",
       "forecast_usd": 27.70409649,
@@ -1249,19 +1249,19 @@
           }
         },
         "returned_model": "deepseek-v4-pro",
-        "unique_requests": 10276
+        "unique_requests": 10468
       }
     },
-    "remaining_usd": 39.65985186,
+    "remaining_usd": 39.53631306,
     "rollout_hold_usd": 0.7501026,
     "state": "review",
     "unknown": 1
   },
   "openai": {
-    "attempts": 9419,
+    "attempts": 9737,
     "authorization_usd": 195,
-    "charges_usd": 16.7065987,
-    "liability_usd": 39.27178475,
+    "charges_usd": 17.4764347,
+    "liability_usd": 41.09023475,
     "main_admission": {
       "evidence_sha256": "da2a0a272cdfb0371a4ff750491591d8ed4099a3e6dca870cab5c1b50393aa2e",
       "forecast_usd": 3.6996843,
@@ -2833,7 +2833,7 @@
           }
         },
         "returned_model": "gpt-6.2-sol",
-        "unique_requests": 2336
+        "unique_requests": 2496
       },
       "gpt-6.3-astra": {
         "catalog_created": 1796595975,
@@ -2976,8 +2976,8 @@
               },
               "prediction_controls": {
                 "answer_tokens_observed": 0,
-                "attempted": 288,
-                "completed": 288,
+                "attempted": 432,
+                "completed": 432,
                 "exact_answer_scores": 0,
                 "finalized": false,
                 "manifest_sha256": "a4c7218e158e8096df5fd40ac7fca1450e789694638106dc46bd88fb74fc825c",
@@ -3313,10 +3313,10 @@
           }
         },
         "returned_model": "gpt-6.3-astra",
-        "unique_requests": 3254
+        "unique_requests": 3412
       }
     },
-    "remaining_usd": 155.72821525,
+    "remaining_usd": 153.90976525,
     "rollout_hold_usd": 0.0,
     "state": "waiting",
     "unknown": 1
