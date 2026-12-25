@@ -76,3 +76,5 @@ The separate [public DeepSeek tokenizer experiment](tokenizer/README.md) measure
 [Does changing the route matter more than asking again?](prediction_repeats/README.md)
 
 [Preregistered independent paired prediction comparison](first_confirmation/README.md)
+
+[Probability reports and direct choices at matched prices](matched_readouts/README.md)

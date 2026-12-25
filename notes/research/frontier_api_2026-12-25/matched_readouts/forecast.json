@@ -1,0 +1,50 @@
+{
+  "deepseek-v4-pro/p1_compare_grid": {
+    "full_reservation_usd": 0.7508886,
+    "guard_forecast_usd": 0.133398144,
+    "maximum_single_usd": 0.005841,
+    "scheduled": 132
+  },
+  "deepseek-v4-pro/p1_compare_practice": {
+    "full_reservation_usd": 0.1233276,
+    "guard_forecast_usd": 0.017050176,
+    "maximum_single_usd": 0.00586344,
+    "scheduled": 28
+  },
+  "deepseek-v4-pro/p1_number_main": {
+    "full_reservation_usd": 0.26812368,
+    "guard_forecast_usd": 0.048508416,
+    "maximum_single_usd": 0.00561,
+    "scheduled": 48
+  },
+  "deepseek-v4-pro/p1_number_practice": {
+    "full_reservation_usd": 0.10245048,
+    "guard_forecast_usd": 0.015257088,
+    "maximum_single_usd": 0.00563244,
+    "scheduled": 24
+  },
+  "gpt-6.2-sol/p1_compare_grid": {
+    "full_reservation_usd": 5.500115,
+    "guard_forecast_usd": 0.492624,
+    "maximum_single_usd": 0.042245,
+    "scheduled": 132
+  },
+  "gpt-6.2-sol/p1_compare_practice": {
+    "full_reservation_usd": 1.03051,
+    "guard_forecast_usd": 0.061896,
+    "maximum_single_usd": 0.04233,
+    "scheduled": 28
+  },
+  "gpt-6.3-astra/p1_compare_grid": {
+    "full_reservation_usd": 22.00574,
+    "guard_forecast_usd": 1.970496,
+    "maximum_single_usd": 0.16902,
+    "scheduled": 132
+  },
+  "gpt-6.3-astra/p1_compare_practice": {
+    "full_reservation_usd": 4.12316,
+    "guard_forecast_usd": 0.247584,
+    "maximum_single_usd": 0.16936,
+    "scheduled": 28
+  }
+}

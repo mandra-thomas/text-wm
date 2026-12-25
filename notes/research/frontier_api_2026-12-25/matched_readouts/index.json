@@ -1,0 +1,37 @@
+{
+  "binary_core": {
+    "dispatch": false,
+    "n": 32,
+    "sha256": "dcc8c73dd14e20fad39c834109e707873f28c77af0dc4e70174256606089f712"
+  },
+  "binary_fixed": {
+    "dispatch": false,
+    "n": 16,
+    "sha256": "3a64fa2fe364c84d6a20d0b33db3d86a46a5b3912a980b924b5eeaf7f68b1c4a"
+  },
+  "choice": {
+    "dispatch": false,
+    "n": 116,
+    "sha256": "f9ce8bebcd048a1bbb7b6cda952ef59311c6a4062deba5dafb4824a81a153f25"
+  },
+  "p1_compare_grid": {
+    "dispatch": true,
+    "n": 132,
+    "sha256": "bda51bb77802802bc39a82bde3620c5c6cb0f2f1ec13ff98a6cd90d8fd1b810b"
+  },
+  "p1_compare_practice": {
+    "dispatch": true,
+    "n": 28,
+    "sha256": "b06d3e172b1bf4a82186ad8289d4cd2dd29a3b753ff6d8840ce6f4ad05eae844"
+  },
+  "p1_number_main": {
+    "dispatch": true,
+    "n": 48,
+    "sha256": "0cf6f01716c7a07d58c916560e3622e52900a53930846d74f9de5e32320f21e6"
+  },
+  "p1_number_practice": {
+    "dispatch": true,
+    "n": 24,
+    "sha256": "bbd39e6f5142e44c3faddad5e5a17d2bc303df6ea0d02fb6cf1ea40e925c3127"
+  }
+}
