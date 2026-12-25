@@ -80,5 +80,8 @@ The four routes vary the named object, assignment law and prior while keeping th
 - gpt-6.3-astra/low/hetero_decision_fixed8, 1. Change 0.000; outer 95% interval 0.000 across 8 families.
 - gpt-6.3-astra/low/hetero_decision_fixed8, 1. Change 0.062; outer 95% interval -0.146 to 0.292 across 8 families.
 - gpt-6.3-astra/low/hetero_decision_fixed8, 3. Change 0.000; outer 95% interval 0.000 across 8 families.
+- gpt-6.2-sol/low/hetero_decision_fixed8, 1. Change 0.000; outer 95% interval 0.000 across 8 families.
+- gpt-6.2-sol/low/hetero_decision_fixed8, 1. Change 0.000 to 0.229; outer 95% interval 0.000 to 0.458 across 8 families.
+- gpt-6.2-sol/low/hetero_decision_fixed8, 3. Change 0.000; outer 95% interval 0.000 across 8 families.
 
 [Coded results and uncertainty](verified.json) · [Methods and reproducibility](README.md)
