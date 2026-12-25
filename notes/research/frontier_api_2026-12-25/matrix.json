@@ -1,5 +1,6 @@
 {
   "deepseek": {
+    "attempts": 0,
     "charges_usd": 0.0,
     "liability_usd": 0.0,
     "models": {
@@ -31,66 +32,250 @@
       }
     },
     "remaining_usd": 10.0,
-    "state": "blocked"
+    "rollout_hold_usd": 0.0,
+    "state": "blocked",
+    "unknown": 0
   },
   "openai": {
-    "charges_usd": 0.0,
-    "liability_usd": 0.0,
+    "attempts": 38,
+    "charges_usd": 0.0182619,
+    "liability_usd": 0.04374225,
     "models": {
       "gpt-6-luna": {
+        "catalog_created": 1789406102,
+        "catalog_signature": "9135ef9885025f312d10f4a3fd7cd9c6068415a169b97e6f40ead4a36430af2d",
         "efforts": {
           "high": {
-            "panels": {},
+            "panels": {
+              "smoke_behavior": {
+                "answer_tokens_observed": 0,
+                "attempted": 2,
+                "completed": 2,
+                "exact_answer_scores": 0,
+                "finalized": false,
+                "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
+                "scheduled": 12,
+                "stage": "capability",
+                "unit": "family",
+                "units": 2
+              }
+            },
             "qualified": {}
           },
           "none": {
-            "panels": {},
+            "panels": {
+              "smoke_behavior": {
+                "answer_tokens_observed": 6,
+                "attempted": 12,
+                "completed": 12,
+                "exact_answer_scores": 2,
+                "finalized": true,
+                "gate": {
+                  "decision": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 0,
+                    "valid": 6
+                  },
+                  "prediction": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 0,
+                    "valid": 6
+                  },
+                  "scheduled": 12
+                },
+                "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
+                "scheduled": 12,
+                "stage": "capability",
+                "unit": "family",
+                "units": 2
+              },
+              "smoke_score": {
+                "answer_tokens_observed": 11,
+                "attempted": 12,
+                "completed": 11,
+                "exact_answer_scores": 5,
+                "finalized": true,
+                "gate": {
+                  "aligned": 11,
+                  "exact": 5,
+                  "median_mass": [
+                    0.9998579462077943,
+                    1.0
+                  ],
+                  "n": 12,
+                  "pass": true,
+                  "scheduled": 12
+                },
+                "held_out_exact_scores_verified": true,
+                "manifest_sha256": "d125e2b73ed7a55a5adb459bf5f36121a7ab439e8998237a9058351405b7df68",
+                "scheduled": 12,
+                "stage": "capability",
+                "unit": "family",
+                "units": 2
+              },
+              "temperature": {
+                "answer_tokens_observed": 5,
+                "attempted": 6,
+                "completed": 5,
+                "exact_answer_scores": 1,
+                "finalized": true,
+                "gate": {
+                  "aligned": 5,
+                  "exact": 1,
+                  "median_mass": [
+                    0.9999859706772578,
+                    1.0
+                  ],
+                  "n": 6,
+                  "scheduled": 6
+                },
+                "manifest_sha256": "b99d58b9c24a78c02d4b14063df89bf81c9eddad49896fd956984c8aaeea9b1b",
+                "scheduled": 6,
+                "stage": "capability",
+                "unit": "family",
+                "units": 1
+              }
+            },
             "qualified": {}
           }
         },
-        "unique_requests": 0
+        "returned_model": "gpt-6-luna",
+        "unique_requests": 26
       },
       "gpt-6.1-terra": {
+        "catalog_created": 1791908780,
+        "catalog_signature": "912d1af653967cffbda846112b184d841e7f5350870311dcd684a1b2b7996956",
         "efforts": {
           "high": {
-            "panels": {},
+            "panels": {
+              "smoke_behavior": {
+                "answer_tokens_observed": 0,
+                "attempted": 2,
+                "completed": 2,
+                "exact_answer_scores": 0,
+                "finalized": false,
+                "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
+                "scheduled": 12,
+                "stage": "capability",
+                "unit": "family",
+                "units": 2
+              }
+            },
             "qualified": {}
           },
           "none": {
-            "panels": {},
+            "panels": {
+              "smoke_score": {
+                "answer_tokens_observed": 2,
+                "attempted": 2,
+                "completed": 2,
+                "exact_answer_scores": 0,
+                "finalized": false,
+                "manifest_sha256": "d125e2b73ed7a55a5adb459bf5f36121a7ab439e8998237a9058351405b7df68",
+                "scheduled": 12,
+                "stage": "capability",
+                "unit": "family",
+                "units": 2
+              }
+            },
             "qualified": {}
           }
         },
-        "unique_requests": 0
+        "returned_model": "gpt-6.1-terra",
+        "unique_requests": 5
       },
       "gpt-6.2-sol": {
+        "catalog_created": 1793642820,
+        "catalog_signature": "358b3a0bf1dff99df54e2fbe6dc4c6eeaa86ffe37bb7f3edfc8d0a69fb8f208c",
         "efforts": {
           "high": {
-            "panels": {},
+            "panels": {
+              "smoke_behavior": {
+                "answer_tokens_observed": 0,
+                "attempted": 2,
+                "completed": 2,
+                "exact_answer_scores": 0,
+                "finalized": false,
+                "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
+                "scheduled": 12,
+                "stage": "capability",
+                "unit": "family",
+                "units": 2
+              }
+            },
             "qualified": {}
           },
           "low": {
-            "panels": {},
+            "panels": {
+              "smoke_behavior": {
+                "answer_tokens_observed": 0,
+                "attempted": 2,
+                "completed": 2,
+                "exact_answer_scores": 0,
+                "finalized": false,
+                "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
+                "scheduled": 12,
+                "stage": "capability",
+                "unit": "family",
+                "units": 2
+              }
+            },
             "qualified": {}
           }
         },
-        "unique_requests": 0
+        "returned_model": "gpt-6.2-sol",
+        "unique_requests": 4
       },
       "gpt-6.3-astra": {
+        "catalog_created": 1796595975,
+        "catalog_signature": "8fd56266dc556cc9bed3c185eaddd2cb67ec11e846bcb623c487e9054ad6f974",
         "efforts": {
           "high": {
-            "panels": {},
+            "panels": {
+              "smoke_behavior": {
+                "answer_tokens_observed": 0,
+                "attempted": 2,
+                "completed": 2,
+                "exact_answer_scores": 0,
+                "finalized": false,
+                "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
+                "scheduled": 12,
+                "stage": "capability",
+                "unit": "family",
+                "units": 2
+              }
+            },
             "qualified": {}
           },
           "low": {
-            "panels": {},
+            "panels": {
+              "smoke_behavior": {
+                "answer_tokens_observed": 0,
+                "attempted": 2,
+                "completed": 2,
+                "exact_answer_scores": 0,
+                "finalized": false,
+                "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
+                "scheduled": 12,
+                "stage": "capability",
+                "unit": "family",
+                "units": 2
+              }
+            },
             "qualified": {}
           }
         },
-        "unique_requests": 0
+        "returned_model": "gpt-6.3-astra",
+        "unique_requests": 4
       }
     },
-    "remaining_usd": 100.0,
-    "state": "blocked"
+    "remaining_usd": 99.95625775,
+    "rollout_hold_usd": 0.0,
+    "state": "running",
+    "unknown": 0
   }
 }
