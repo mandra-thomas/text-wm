@@ -12,7 +12,7 @@ Counts are attempted observations out of the registered roster. Previously recor
 | deepseek-v4-pro | none | prediction | core8 | 192 / 192 | [analyzed, passed](deepseek-v4-pro/none/hetero_prediction_core8.summary.json) |
 | deepseek-v4-pro | none | score | core8 | 384 / 384 | [analyzed](deepseek-v4-pro/none/hetero_score_core8.summary.json) |
 | deepseek-flash | none | score | fixed8 | 0 / 1056 | ineligible after qualification |
-| deepseek-v4-pro | none | prediction | fixed8 | 432 / 528 | acquiring |
+| deepseek-v4-pro | none | prediction | fixed8 | 528 / 528 | [analyzed, passed](deepseek-v4-pro/none/hetero_prediction_fixed8.summary.json) |
 | deepseek-v4-pro | none | score | fixed8 | 0 / 1056 | registered |
 | deepseek-flash | none | score | to24 | 0 / 768 | ineligible after qualification |
 | deepseek-v4-pro | none | prediction | to24 | 0 / 384 | registered |
@@ -25,7 +25,7 @@ Counts are attempted observations out of the registered roster. Previously recor
 | gpt-6.1-terra | none | decision | core8 | 192 / 192 | [analyzed, passed](gpt-6.1-terra/none/hetero_decision_core8.summary.json) |
 | gpt-6.3-astra | low | decision | core8 | 192 / 192 | [analyzed, passed](gpt-6.3-astra/low/hetero_decision_core8.summary.json) |
 | gpt-6.2-sol | low | decision | core8 | 192 / 192 | [analyzed, passed](gpt-6.2-sol/low/hetero_decision_core8.summary.json) |
-| gpt-6.3-astra | low | prediction | fixed8 | 384 / 528 | acquiring |
+| gpt-6.3-astra | low | prediction | fixed8 | 528 / 528 | [analyzed, passed](gpt-6.3-astra/low/hetero_prediction_fixed8.summary.json) |
 | gpt-6.1-terra | none | decision | fixed8 | 0 / 528 | registered |
 | gpt-6.3-astra | low | decision | fixed8 | 0 / 528 | registered |
 | gpt-6.2-sol | low | decision | fixed8 | 0 / 528 | registered |
@@ -46,6 +46,7 @@ Counts are attempted observations out of the registered roster. Previously recor
 - deepseek-v4-pro, none effort, score, core8, table versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.000. The mean reversal-margin change was 0.055 to 0.055.
 - deepseek-v4-pro, none effort, score, core8, posterior versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.075. The mean reversal-margin change was 1.647 to 1.647.
 - deepseek-v4-pro, none effort, score, core8, both versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.125. The mean reversal-margin change was 3.208 to 3.208.
+- deepseek-v4-pro, none effort, prediction. Formats meeting the full selective-recovery rule on eight families: none. This rule includes preservation of favorable and settled value.
 - gpt-6.3-astra, low effort, prediction. The readout passed with 24 of 24 valid practice answers and 0 truncated. Separately it answered 6 of eight law questions and 8 of eight posterior questions correctly.
 - gpt-6.1-terra, none effort, decision. The readout passed with 24 of 24 valid practice answers and 0 truncated. Separately it answered 0 of eight law questions and 1 of eight posterior questions correctly.
 - gpt-6.3-astra, low effort, decision. The readout passed with 24 of 24 valid practice answers and 0 truncated. Separately it answered 6 of eight law questions and 8 of eight posterior questions correctly.
@@ -62,6 +63,7 @@ Counts are attempted observations out of the registered roster. Previously recor
 - gpt-6.2-sol, low effort, decision, core8, table versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.000. The mean reversal-margin change was 0.000 to 0.000.
 - gpt-6.2-sol, low effort, decision, core8, posterior versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.000. The mean reversal-margin change was 0.000 to 0.000.
 - gpt-6.2-sol, low effort, decision, core8, both versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.000. The mean reversal-margin change was 0.000 to 0.000.
+- gpt-6.3-astra, low effort, prediction. Formats meeting the full selective-recovery rule on eight families: none. This rule includes preservation of favorable and settled value.
 
 Comprehension and readout qualification use disjoint questions. A successful response to an isolated diagnostic does not establish the posterior used on a later trial. Distinguish the paired effect of a rendering from the cause of that effect. The second sham changes a heading and does not measure within-prompt sampling variance.
 
