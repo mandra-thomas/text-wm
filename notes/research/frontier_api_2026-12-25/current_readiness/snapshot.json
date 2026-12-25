@@ -697,6 +697,12 @@
       "new_calls": 72,
       "slice_reserve_nd": 305420000
     },
+    "gpt-6.2-sol/low/role_primary": {
+      "funded": true,
+      "guard_forecast_nd": 5148468000,
+      "new_calls": 1792,
+      "slice_reserve_nd": 305560000
+    },
     "gpt-6.2-sol/low/sgu_pilot": {
       "funded": true,
       "guard_forecast_nd": 100217000,
@@ -795,16 +801,16 @@
     }
   },
   "inputs_sha256": {
-    "accounting.json": "85b5fc2b71cb7188b27d5456de4fe4437c93f2e2b13678a1ab393b0e6cd13914",
+    "accounting.json": "8a8c9b36784f3cdfa8ecc5d75b0ef9c8b9896a013f71397f5006cf3c766192d7",
     "alf_extension/alf_repair.jsonl": "ec6d9fbc7f1530747fdf5208888645d1e9e20ddb7030b1399529c759d919e521",
     "alf_wording/index.json": "b15a3ebd7c12429d852ce845796c171d79520220206f72d711da7aea08f98817",
     "diagnostic_verification/metrics.json": "e17ff294fbb6d94109b193cfc369de8838067b7eba0dcb41d9612afdd41b1215",
     "diagnostic_verification/observations.json": "58dfee85efb779d7b1b71e26bfd1bd0d7dc675261de5bd3b8acbadc8b18ee531",
     "estimates.json": "f0add215a37bdbb91e285d97cdd8d53de26e0370819d4031290f2f97c6fd3019",
-    "extensions/milestones.json": "c90ab8e71c27baaef2b82182cb72471d840bb1c18905685485a5fcc9328e559f",
+    "extensions/milestones.json": "720402329b73404251e1f4cc0e086a575d333160715787248ec9b839d4b76656",
     "first_extension/measurement_validation.jsonl": "f6abb2a6ca9afc887737ed6884c7c1b93249cf44d24eccb968a6d3dab710415f",
-    "matrix.json": "e56c954039412c345990136f92741ec46d196944ab394720198b807290ab9e87",
-    "observations.jsonl.gz": "9cc9bfca2676a1e000e390b85a670b6072f07f1370df7d78329dd023eef7566e",
+    "matrix.json": "a1107726822af73bc48c8031d704a49409b109ec8e7ffd5f3053958f0610c387",
+    "observations.jsonl.gz": "27d5476569afa87f270b2a8bce0539c8ba9afc12ed847d2127b0443122badd66",
     "pace_extension/index.json": "a6b40afbaf412c43e1f6490c8f997945dc603eb5916c0f02da0137f5cfb9b219",
     "scientific_design.json.gz": "8a574965550901d7bea0f61739831f41fbac7981cfb63f53634d483b496ae8d4",
     "sgu_extension/index.json": "c75a469fc73adaaa56243c5b6a8395d6e39577e4fa3e7126dd6b19d9a7df9dfe"
@@ -923,5 +929,5 @@
       "guard_nd": 854760000
     }
   },
-  "source_commit": "1baf6035708455152ddd44bf4937cd37cf976d55"
+  "source_commit": "75eb92c8a5a39fe6c9487635950c6911189f8bfa"
 }
