@@ -28739,6 +28739,7 @@
         "gpt-6-luna/none/alf",
         "gpt-6.1-terra/high/alf",
         "gpt-6.1-terra/none/alf",
+        "gpt-6.1-terra/none/role",
         "gpt-6.2-sol/high/alf",
         "gpt-6.2-sol/low/alf",
         "gpt-6.3-astra/high/alf",
@@ -31451,11 +31452,11 @@
     },
     "gpt-6.1-terra/none/role_controls": {
       "analyzed": false,
-      "attempted": 8,
-      "completed": 8,
-      "estimated_usd": 0.002722,
+      "attempted": 53,
+      "completed": 52,
+      "estimated_usd": 0.017455,
       "includes_scores": true,
-      "liability_usd": 0.00637,
+      "liability_usd": 0.0506075,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32
@@ -31663,6 +31664,88 @@
       },
       "scheduled": 32,
       "units": 4
+    },
+    "gpt-6.2-sol/low/role_pilot": {
+      "analyzed": true,
+      "attempted": 72,
+      "completed": 72,
+      "estimated_usd": 0.048546,
+      "gate": {
+        "behavior": true,
+        "score": false
+      },
+      "includes_scores": false,
+      "liability_usd": 0.11475,
+      "manifest_sha256": "19a60ab5e9fadb75d9ce2e2067bd66af82f565f85209904a1e1a746318d12c40",
+      "metrics": {
+        "effort": "low",
+        "gate": {
+          "behavior": true,
+          "score": false
+        },
+        "model": "gpt-6.2-sol",
+        "pilot": {
+          "aligned": 0,
+          "correct_settled": {
+            "behavior": [
+              8,
+              8
+            ],
+            "score": [
+              0,
+              0
+            ]
+          },
+          "cost_usd": 0.048546,
+          "exact": 0,
+          "families": 2,
+          "gate": {
+            "behavior": true,
+            "score": false
+          },
+          "guard_usd": 0.11475,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 72,
+          "statuses": {
+            "completed": 72
+          },
+          "valid": 72,
+          "valid_controls": 24
+        },
+        "summary": {
+          "aligned": 0,
+          "cost_usd": 0.048546,
+          "exact": 0,
+          "families": 2,
+          "guard_usd": 0.11475,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 72,
+          "statuses": {
+            "completed": 72
+          },
+          "valid": 72
+        }
+      },
+      "scheduled": 72,
+      "units": 2
     },
     "gpt-6.2-sol/low/sgu_pilot": {
       "analyzed": true,
