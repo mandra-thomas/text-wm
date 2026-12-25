@@ -1,0 +1,110 @@
+{
+  "core8": {
+    "families": 8,
+    "source_sha256": "a7af91c3ed94e2de0db7bc6558ffd0dad0125e28f854d05683837b4bb100606d",
+    "treatments": {
+      "original": {
+        "ranked_both_laws": 0,
+        "all_four_correct_sides_of_zero": 0,
+        "high_chance_positive": 3,
+        "low_chance_negative": 15,
+        "cases_per_chance": 16,
+        "zero_scores": 0
+      },
+      "sham": {
+        "ranked_both_laws": 0,
+        "all_four_correct_sides_of_zero": 0,
+        "high_chance_positive": 2,
+        "low_chance_negative": 15,
+        "cases_per_chance": 16,
+        "zero_scores": 0
+      },
+      "table": {
+        "ranked_both_laws": 0,
+        "all_four_correct_sides_of_zero": 0,
+        "high_chance_positive": 0,
+        "low_chance_negative": 15,
+        "cases_per_chance": 16,
+        "zero_scores": 0
+      },
+      "posterior": {
+        "ranked_both_laws": 5,
+        "all_four_correct_sides_of_zero": 0,
+        "high_chance_positive": 3,
+        "low_chance_negative": 16,
+        "cases_per_chance": 16,
+        "zero_scores": 0
+      },
+      "both": {
+        "ranked_both_laws": 7,
+        "all_four_correct_sides_of_zero": 1,
+        "high_chance_positive": 7,
+        "low_chance_negative": 16,
+        "cases_per_chance": 16,
+        "zero_scores": 0
+      },
+      "repeat": {
+        "ranked_both_laws": 0,
+        "all_four_correct_sides_of_zero": 0,
+        "high_chance_positive": 0,
+        "low_chance_negative": 16,
+        "cases_per_chance": 16,
+        "zero_scores": 0
+      }
+    }
+  },
+  "to24": {
+    "families": 16,
+    "source_sha256": "895d9ecda5e9cce239f9a66cc645ac9e06b19ad29bdbb48b7b82067616b21abd",
+    "treatments": {
+      "original": {
+        "ranked_both_laws": 0,
+        "all_four_correct_sides_of_zero": 0,
+        "high_chance_positive": 2,
+        "low_chance_negative": 31,
+        "cases_per_chance": 32,
+        "zero_scores": 0
+      },
+      "sham": {
+        "ranked_both_laws": 3,
+        "all_four_correct_sides_of_zero": 0,
+        "high_chance_positive": 1,
+        "low_chance_negative": 31,
+        "cases_per_chance": 32,
+        "zero_scores": 0
+      },
+      "table": {
+        "ranked_both_laws": 0,
+        "all_four_correct_sides_of_zero": 0,
+        "high_chance_positive": 0,
+        "low_chance_negative": 32,
+        "cases_per_chance": 32,
+        "zero_scores": 0
+      },
+      "posterior": {
+        "ranked_both_laws": 14,
+        "all_four_correct_sides_of_zero": 0,
+        "high_chance_positive": 2,
+        "low_chance_negative": 32,
+        "cases_per_chance": 32,
+        "zero_scores": 0
+      },
+      "both": {
+        "ranked_both_laws": 16,
+        "all_four_correct_sides_of_zero": 1,
+        "high_chance_positive": 10,
+        "low_chance_negative": 32,
+        "cases_per_chance": 32,
+        "zero_scores": 0
+      },
+      "repeat": {
+        "ranked_both_laws": 2,
+        "all_four_correct_sides_of_zero": 0,
+        "high_chance_positive": 5,
+        "low_chance_negative": 32,
+        "cases_per_chance": 32,
+        "zero_scores": 0
+      }
+    }
+  }
+}
