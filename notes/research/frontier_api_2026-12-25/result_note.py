@@ -24,6 +24,7 @@ def span(x):
     a,b=x
     def show(n):return f'{n:.3f}' if n is not None else 'open'
     return show(a) if a==b and a is not None else f'[{show(a)}, {show(b)}]'
+import hashlib
 def render(path,verified):
     matrix=json.loads((path/'matrix.json').read_bytes())
     estimates=json.loads((path/'estimates.json').read_bytes())
@@ -53,4 +54,5 @@ def render(path,verified):
     s+=['## Interpreting this release','',
         'For settled retrieval and workshop failures, a positive contrast means the indicated task line raised predictions of success relative to exploration. On true successes it means the same change raised a correct prediction. The generated Yes rate and conditional candidate probability are different readouts. Unavailable answers remain in the identification bounds. The independent unit is a game for retrieval and workshop, a family for source reliability, and a rendering for the matched-history construction. The latter receives a finite-panel summary only. A narrow resampling interval on a finite panel with no observed variation does not establish equivalence.',
         '', 'The [live matrix](MATRIX.md) records which gates passed for each setting. The [full estimates](estimates.json) include all released endpoints and the [evidence guide](RESULTS_GUIDE.md) describes the observation data and offline checks.']
+    s+=['', 'Core scientific checkpoint `'+hashlib.sha256((path/'SHA256SUMS').read_bytes()).hexdigest()+'`.']
     return '\n'.join(s)+'\n'

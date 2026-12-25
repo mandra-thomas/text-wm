@@ -83,6 +83,19 @@ def verify(folder):
         else:
             require((m,e,s) in panels and panels[m,e,s]['finalized'] and panels[m,e,s]['stage']=='main',
                     'Estimate lacks a finalized main panel')
+    from render_matrix import render
+    def normalized(text):
+        lines=[]
+        for line in text.splitlines():
+            if line.startswith(('| deepseek |','| openai |')):
+                parts=line.split('|')
+                parts[-2]=','.join(sorted(t.strip() for t in parts[-2].split(',')))
+                line='|'.join(parts)
+            lines.append(line)
+        return sorted(lines)
+    matrix_plain=json.loads((folder/'matrix.json').read_bytes())
+    estimates_plain=json.loads((folder/'estimates.json').read_bytes())
+    require(normalized(render(matrix_plain,estimates_plain))==normalized((folder/'MATRIX.md').read_text()),'Stale matrix narrative')
     from verify_science import verify as replay_science
     design=folder/'scientific_design.json.gz'
     require(sha256(design.read_bytes()).hexdigest()=='8a574965550901d7bea0f61739831f41fbac7981cfb63f53634d483b496ae8d4','Scientific labels changed')
