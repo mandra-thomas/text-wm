@@ -31449,6 +31449,17 @@
       "scheduled": 32,
       "units": 4
     },
+    "gpt-6.1-terra/none/role_controls": {
+      "analyzed": false,
+      "attempted": 8,
+      "completed": 8,
+      "estimated_usd": 0.002722,
+      "includes_scores": true,
+      "liability_usd": 0.00637,
+      "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
+      "scheduled": 896,
+      "units": 32
+    },
     "gpt-6.1-terra/none/role_pilot": {
       "analyzed": true,
       "attempted": 72,
