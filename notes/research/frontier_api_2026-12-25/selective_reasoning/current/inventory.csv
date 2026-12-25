@@ -262,7 +262,7 @@ openai,gpt-6.2-sol,low,matched_1,"qualified, unscheduled",0,,True,
 openai,gpt-6.2-sol,low,matched_2,"qualified, unscheduled",0,,True,
 openai,gpt-6.2-sol,low,role_pilot,completed,72,72,True,
 openai,gpt-6.2-sol,low,role_controls,completed,896,896,True,
-openai,gpt-6.2-sol,low,role_primary,in progress,136,1792,True,
+openai,gpt-6.2-sol,low,role_primary,in progress,200,1792,True,
 openai,gpt-6.2-sol,low,role_interaction,"qualified, unscheduled",0,,True,
 openai,gpt-6.2-sol,low,sgu_pilot,completed,32,32,False,
 openai,gpt-6.2-sol,low,sgu_primary,unqualified or unregistered,0,,False,
@@ -273,7 +273,7 @@ openai,gpt-6.3-astra,high,decision_graded,"qualified, unscheduled",0,,True,
 openai,gpt-6.3-astra,high,decision_mitigation,"qualified, unscheduled",0,,True,
 openai,gpt-6.3-astra,high,prediction_core8,completed,96,96,True,0
 openai,gpt-6.3-astra,high,prediction_controls,completed,448,448,True,0
-openai,gpt-6.3-astra,high,prediction_graded,in progress,144,304,True,0
+openai,gpt-6.3-astra,high,prediction_graded,in progress,288,304,True,0
 openai,gpt-6.3-astra,high,prediction_mitigation,scheduled,0,,True,
 openai,gpt-6.3-astra,high,score_core8,unqualified or unregistered,0,,False,
 openai,gpt-6.3-astra,high,score_controls,unqualified or unregistered,0,,False,
