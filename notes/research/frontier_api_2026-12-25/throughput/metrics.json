@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-25T11:37:57.615355+00:00",
+ "as_of": "2026-12-25T11:48:51.380390+00:00",
  "cohort_summary": [
   {
    "cohorts": 1,
@@ -38,21 +38,21 @@
    "width": 32
   },
   {
-   "cohorts": 4,
+   "cohorts": 6,
    "errors": 0,
-   "n": 1536,
+   "n": 2304,
    "provider": "deepseek",
-   "rps": 4.81,
-   "seconds": 319.33,
+   "rps": 4.893,
+   "seconds": 470.87,
    "width": 64
   },
   {
-   "cohorts": 34,
+   "cohorts": 56,
    "errors": 0,
-   "n": 432,
+   "n": 1112,
    "provider": "openai",
-   "rps": 1.295,
-   "seconds": 333.59,
+   "rps": 1.321,
+   "seconds": 841.6,
    "width": 4
   }
  ],
@@ -112,9 +112,9 @@
    "model": "deepseek-flash",
    "panel": "craft_1",
    "provider": "deepseek",
-   "reference_serving_minutes": 0.92,
-   "remaining": 204,
-   "reused_or_dispatched": 416,
+   "reference_serving_minutes": 0.0,
+   "remaining": 0,
+   "reused_or_dispatched": 620,
    "scheduled": 620
   },
   {
@@ -122,9 +122,9 @@
    "model": "deepseek-flash",
    "panel": "craft_1",
    "provider": "deepseek",
-   "reference_serving_minutes": 4.77,
-   "remaining": 516,
-   "reused_or_dispatched": 104,
+   "reference_serving_minutes": 4.27,
+   "remaining": 452,
+   "reused_or_dispatched": 168,
    "scheduled": 620
   },
   {
@@ -132,9 +132,9 @@
    "model": "deepseek-v4-pro",
    "panel": "craft_1",
    "provider": "deepseek",
-   "reference_serving_minutes": 4.4,
-   "remaining": 516,
-   "reused_or_dispatched": 104,
+   "reference_serving_minutes": 3.66,
+   "remaining": 454,
+   "reused_or_dispatched": 166,
    "scheduled": 620
   },
   {
@@ -142,9 +142,9 @@
    "model": "deepseek-v4-pro",
    "panel": "craft_1",
    "provider": "deepseek",
-   "reference_serving_minutes": 16.51,
-   "remaining": 520,
-   "reused_or_dispatched": 100,
+   "reference_serving_minutes": 12.64,
+   "remaining": 458,
+   "reused_or_dispatched": 162,
    "scheduled": 620
   },
   {
@@ -152,7 +152,7 @@
    "model": "deepseek-v4-pro",
    "panel": "prediction_controls",
    "provider": "deepseek",
-   "reference_serving_minutes": 3.82,
+   "reference_serving_minutes": 3.61,
    "remaining": 448,
    "reused_or_dispatched": 0,
    "scheduled": 448
@@ -162,9 +162,9 @@
    "model": "deepseek-flash",
    "panel": "matched_1",
    "provider": "deepseek",
-   "reference_serving_minutes": 0.37,
-   "remaining": 40,
-   "reused_or_dispatched": 104,
+   "reference_serving_minutes": 0.0,
+   "remaining": 0,
+   "reused_or_dispatched": 144,
    "scheduled": 144
   },
   {
@@ -172,9 +172,9 @@
    "model": "deepseek-v4-pro",
    "panel": "matched_1",
    "provider": "deepseek",
-   "reference_serving_minutes": 0.36,
-   "remaining": 42,
-   "reused_or_dispatched": 102,
+   "reference_serving_minutes": 0.0,
+   "remaining": 0,
+   "reused_or_dispatched": 144,
    "scheduled": 144
   },
   {
@@ -182,9 +182,9 @@
    "model": "deepseek-v4-pro",
    "panel": "matched_1",
    "provider": "deepseek",
-   "reference_serving_minutes": 1.4,
-   "remaining": 44,
-   "reused_or_dispatched": 100,
+   "reference_serving_minutes": 0.0,
+   "remaining": 0,
+   "reused_or_dispatched": 144,
    "scheduled": 144
   },
   {
@@ -192,7 +192,7 @@
    "model": "deepseek-v4-pro",
    "panel": "prediction_to24",
    "provider": "deepseek",
-   "reference_serving_minutes": 1.64,
+   "reference_serving_minutes": 1.55,
    "remaining": 192,
    "reused_or_dispatched": 0,
    "scheduled": 192
@@ -202,9 +202,9 @@
    "model": "deepseek-flash",
    "panel": "source_1",
    "provider": "deepseek",
-   "reference_serving_minutes": 4.28,
-   "remaining": 952,
-   "reused_or_dispatched": 104,
+   "reference_serving_minutes": 3.88,
+   "remaining": 888,
+   "reused_or_dispatched": 168,
    "scheduled": 1056
   },
   {
@@ -212,9 +212,9 @@
    "model": "deepseek-flash",
    "panel": "source_1",
    "provider": "deepseek",
-   "reference_serving_minutes": 8.79,
-   "remaining": 952,
-   "reused_or_dispatched": 104,
+   "reference_serving_minutes": 8.41,
+   "remaining": 890,
+   "reused_or_dispatched": 166,
    "scheduled": 1056
   },
   {
@@ -222,9 +222,9 @@
    "model": "deepseek-v4-pro",
    "panel": "source_1",
    "provider": "deepseek",
-   "reference_serving_minutes": 8.13,
-   "remaining": 954,
-   "reused_or_dispatched": 102,
+   "reference_serving_minutes": 7.2,
+   "remaining": 892,
+   "reused_or_dispatched": 164,
    "scheduled": 1056
   },
   {
@@ -232,9 +232,9 @@
    "model": "deepseek-v4-pro",
    "panel": "source_1",
    "provider": "deepseek",
-   "reference_serving_minutes": 30.36,
-   "remaining": 956,
-   "reused_or_dispatched": 100,
+   "reference_serving_minutes": 24.68,
+   "remaining": 894,
+   "reused_or_dispatched": 162,
    "scheduled": 1056
   },
   {
@@ -274,7 +274,7 @@
    "model": "deepseek-v4-pro",
    "panel": "prediction_mitigation",
    "provider": "deepseek",
-   "reference_serving_minutes": 2.45,
+   "reference_serving_minutes": 2.32,
    "remaining": 288,
    "reused_or_dispatched": 0,
    "scheduled": 288
@@ -284,7 +284,7 @@
    "model": "deepseek-v4-pro",
    "panel": "prediction_graded",
    "provider": "deepseek",
-   "reference_serving_minutes": 2.59,
+   "reference_serving_minutes": 2.45,
    "remaining": 304,
    "reused_or_dispatched": 0,
    "scheduled": 304
@@ -294,7 +294,7 @@
    "model": "deepseek-flash",
    "panel": "alf_2",
    "provider": "deepseek",
-   "reference_serving_minutes": 0.29,
+   "reference_serving_minutes": 0.28,
    "remaining": 64,
    "reused_or_dispatched": 0,
    "scheduled": 64
@@ -304,7 +304,7 @@
    "model": "deepseek-flash",
    "panel": "alf_2",
    "provider": "deepseek",
-   "reference_serving_minutes": 0.59,
+   "reference_serving_minutes": 0.6,
    "remaining": 64,
    "reused_or_dispatched": 0,
    "scheduled": 64
@@ -314,7 +314,7 @@
    "model": "deepseek-v4-pro",
    "panel": "alf_2",
    "provider": "deepseek",
-   "reference_serving_minutes": 0.55,
+   "reference_serving_minutes": 0.52,
    "remaining": 64,
    "reused_or_dispatched": 0,
    "scheduled": 64
@@ -324,7 +324,7 @@
    "model": "deepseek-v4-pro",
    "panel": "alf_2",
    "provider": "deepseek",
-   "reference_serving_minutes": 2.03,
+   "reference_serving_minutes": 1.77,
    "remaining": 64,
    "reused_or_dispatched": 0,
    "scheduled": 64
@@ -334,7 +334,7 @@
    "model": "deepseek-flash",
    "panel": "craft_2",
    "provider": "deepseek",
-   "reference_serving_minutes": 4.98,
+   "reference_serving_minutes": 4.84,
    "remaining": 1108,
    "reused_or_dispatched": 0,
    "scheduled": 1108
@@ -344,7 +344,7 @@
    "model": "deepseek-flash",
    "panel": "craft_2",
    "provider": "deepseek",
-   "reference_serving_minutes": 10.23,
+   "reference_serving_minutes": 10.47,
    "remaining": 1108,
    "reused_or_dispatched": 0,
    "scheduled": 1108
@@ -354,7 +354,7 @@
    "model": "deepseek-v4-pro",
    "panel": "craft_2",
    "provider": "deepseek",
-   "reference_serving_minutes": 9.44,
+   "reference_serving_minutes": 8.94,
    "remaining": 1108,
    "reused_or_dispatched": 0,
    "scheduled": 1108
@@ -364,7 +364,7 @@
    "model": "deepseek-v4-pro",
    "panel": "craft_2",
    "provider": "deepseek",
-   "reference_serving_minutes": 35.19,
+   "reference_serving_minutes": 30.59,
    "remaining": 1108,
    "reused_or_dispatched": 0,
    "scheduled": 1108
@@ -374,7 +374,7 @@
    "model": "deepseek-v4-pro",
    "panel": "prediction_to96",
    "provider": "deepseek",
-   "reference_serving_minutes": 7.36,
+   "reference_serving_minutes": 6.97,
    "remaining": 864,
    "reused_or_dispatched": 0,
    "scheduled": 864
@@ -384,7 +384,7 @@
    "model": "deepseek-flash",
    "panel": "source_2",
    "provider": "deepseek",
-   "reference_serving_minutes": 4.74,
+   "reference_serving_minutes": 4.61,
    "remaining": 1056,
    "reused_or_dispatched": 0,
    "scheduled": 1056
@@ -394,7 +394,7 @@
    "model": "deepseek-flash",
    "panel": "source_2",
    "provider": "deepseek",
-   "reference_serving_minutes": 9.75,
+   "reference_serving_minutes": 9.97,
    "remaining": 1056,
    "reused_or_dispatched": 0,
    "scheduled": 1056
@@ -404,7 +404,7 @@
    "model": "deepseek-v4-pro",
    "panel": "source_2",
    "provider": "deepseek",
-   "reference_serving_minutes": 9.0,
+   "reference_serving_minutes": 8.52,
    "remaining": 1056,
    "reused_or_dispatched": 0,
    "scheduled": 1056
@@ -414,49 +414,234 @@
    "model": "deepseek-v4-pro",
    "panel": "source_2",
    "provider": "deepseek",
-   "reference_serving_minutes": 33.54,
+   "reference_serving_minutes": 29.15,
    "remaining": 1056,
    "reused_or_dispatched": 0,
    "scheduled": 1056
-  }
- ],
- "measured_worker_overhead": [],
- "phase_summary": [
-  {
-   "max_s": 20.89,
-   "median_s": 20.0,
-   "phase": "ops/archive_results.py",
-   "waves": 3
   },
   {
-   "max_s": 10.16,
-   "median_s": 10.0,
+   "effort": "none",
+   "model": "gpt-6.1-terra",
+   "panel": "decision_core8",
+   "provider": "openai",
+   "reference_serving_minutes": 0.07,
+   "remaining": 6,
+   "reused_or_dispatched": 90,
+   "scheduled": 96
+  },
+  {
+   "effort": "high",
+   "model": "gpt-6.1-terra",
+   "panel": "decision_core8",
+   "provider": "openai",
+   "reference_serving_minutes": 0.42,
+   "remaining": 10,
+   "reused_or_dispatched": 86,
+   "scheduled": 96
+  },
+  {
+   "effort": "low",
+   "model": "gpt-6.2-sol",
+   "panel": "decision_core8",
+   "provider": "openai",
+   "reference_serving_minutes": 0.45,
+   "remaining": 6,
+   "reused_or_dispatched": 90,
+   "scheduled": 96
+  },
+  {
+   "effort": "high",
+   "model": "gpt-6.2-sol",
+   "panel": "decision_core8",
+   "provider": "openai",
+   "reference_serving_minutes": 0.13,
+   "remaining": 10,
+   "reused_or_dispatched": 86,
+   "scheduled": 96
+  },
+  {
+   "effort": "low",
+   "model": "gpt-6.3-astra",
+   "panel": "prediction_core8",
+   "provider": "openai",
+   "reference_serving_minutes": 0.12,
+   "remaining": 6,
+   "reused_or_dispatched": 90,
+   "scheduled": 96
+  },
+  {
+   "effort": "high",
+   "model": "gpt-6.3-astra",
+   "panel": "prediction_core8",
+   "provider": "openai",
+   "reference_serving_minutes": 0.17,
+   "remaining": 10,
+   "reused_or_dispatched": 86,
+   "scheduled": 96
+  },
+  {
+   "effort": "none",
+   "model": "gpt-6-luna",
+   "panel": "alf_1",
+   "provider": "openai",
+   "reference_serving_minutes": 0.4,
+   "remaining": 38,
+   "reused_or_dispatched": 90,
+   "scheduled": 128
+  },
+  {
+   "effort": "high",
+   "model": "gpt-6-luna",
+   "panel": "alf_1",
+   "provider": "openai",
+   "reference_serving_minutes": 0.72,
+   "remaining": 40,
+   "reused_or_dispatched": 88,
+   "scheduled": 128
+  },
+  {
+   "effort": "none",
+   "model": "gpt-6-luna",
+   "panel": "alf_2",
+   "provider": "openai",
+   "reference_serving_minutes": 0.67,
+   "remaining": 64,
+   "reused_or_dispatched": 0,
+   "scheduled": 64
+  },
+  {
+   "effort": "high",
+   "model": "gpt-6-luna",
+   "panel": "alf_2",
+   "provider": "openai",
+   "reference_serving_minutes": 1.15,
+   "remaining": 64,
+   "reused_or_dispatched": 0,
+   "scheduled": 64
+  }
+ ],
+ "measured_worker_overhead": [
+  {
+   "effort": "high",
+   "mean_s": 2.5728,
+   "model": "deepseek-flash",
+   "n": 166,
+   "provider": "deepseek"
+  },
+  {
+   "effort": "none",
+   "mean_s": 3.2895,
+   "model": "deepseek-flash",
+   "n": 396,
+   "provider": "deepseek"
+  },
+  {
+   "effort": "high",
+   "mean_s": 1.5706,
+   "model": "deepseek-v4-pro",
+   "n": 168,
+   "provider": "deepseek"
+  },
+  {
+   "effort": "none",
+   "mean_s": 2.6212,
+   "model": "deepseek-v4-pro",
+   "n": 230,
+   "provider": "deepseek"
+  },
+  {
+   "effort": "high",
+   "mean_s": 0.4835,
+   "model": "gpt-6-luna",
+   "n": 84,
+   "provider": "openai"
+  },
+  {
+   "effort": "none",
+   "mean_s": 0.4467,
+   "model": "gpt-6-luna",
+   "n": 86,
+   "provider": "openai"
+  },
+  {
+   "effort": "high",
+   "mean_s": 0.3666,
+   "model": "gpt-6.1-terra",
+   "n": 84,
+   "provider": "openai"
+  },
+  {
+   "effort": "none",
+   "mean_s": 0.6451,
+   "model": "gpt-6.1-terra",
+   "n": 86,
+   "provider": "openai"
+  },
+  {
+   "effort": "high",
+   "mean_s": 0.1939,
+   "model": "gpt-6.2-sol",
+   "n": 84,
+   "provider": "openai"
+  },
+  {
+   "effort": "low",
+   "mean_s": 0.4298,
+   "model": "gpt-6.2-sol",
+   "n": 86,
+   "provider": "openai"
+  },
+  {
+   "effort": "high",
+   "mean_s": 0.2905,
+   "model": "gpt-6.3-astra",
+   "n": 84,
+   "provider": "openai"
+  },
+  {
+   "effort": "low",
+   "mean_s": 0.3563,
+   "model": "gpt-6.3-astra",
+   "n": 86,
+   "provider": "openai"
+  }
+ ],
+ "phase_summary": [
+  {
+   "max_s": 28.56,
+   "median_s": 20.44,
+   "phase": "ops/archive_results.py",
+   "waves": 4
+  },
+  {
+   "max_s": 33.64,
+   "median_s": 10.08,
    "phase": "ops/document_results.py",
-   "waves": 3
+   "waves": 4
   },
   {
    "max_s": 12.15,
-   "median_s": 10.91,
+   "median_s": 9.66,
    "phase": "ops/extension_release.py",
-   "waves": 3
+   "waves": 4
   },
   {
    "max_s": 121.59,
-   "median_s": 24.68,
+   "median_s": 24.18,
    "phase": "ops/extensions.py",
-   "waves": 8
+   "waves": 10
   },
   {
    "max_s": 50.55,
-   "median_s": 25.45,
+   "median_s": 34.8,
    "phase": "ops/publish.py",
-   "waves": 3
+   "waves": 4
   },
   {
    "max_s": 7.19,
-   "median_s": 4.06,
+   "median_s": 3.88,
    "phase": "transport/batch_api.py",
-   "waves": 3
+   "waves": 4
   },
   {
    "max_s": 365.47,
@@ -467,285 +652,288 @@
  ],
  "providers": {
   "deepseek": {
-   "busy_mean_http": 8.643,
-   "busy_s": 1735.949,
-   "elapsed_rps": 1.3988,
-   "group_idle_s": 884.89,
-   "group_span_s": 2620.838,
-   "mean_s": 4.0928,
-   "output_tokens_per_serving_s": 519.46,
-   "p50_s": 1.5023,
-   "p95_s": 29.0052,
+   "busy_mean_http": 10.572,
+   "busy_s": 1911.213,
+   "elapsed_rps": 1.5601,
+   "group_idle_s": 1054.004,
+   "group_span_s": 2965.216,
+   "mean_s": 4.368,
+   "output_tokens_per_serving_s": 668.52,
+   "p50_s": 1.503,
+   "p95_s": 29.7027,
    "peak_http": 64,
-   "reasoning_tokens": 894157,
-   "responses": 3666,
-   "rps_when_serving": 2.1118,
-   "tokens_per_elapsed_s": 831.97,
-   "tokens_per_serving_s": 1256.06
+   "reasoning_tokens": 1268196,
+   "responses": 4626,
+   "rps_when_serving": 2.4205,
+   "tokens_per_elapsed_s": 968.44,
+   "tokens_per_serving_s": 1502.52
   },
   "openai": {
-   "busy_mean_http": 5.799,
-   "busy_s": 1115.184,
-   "elapsed_rps": 0.2708,
-   "group_idle_s": 2400.416,
-   "group_span_s": 3515.6,
-   "mean_s": 6.7925,
-   "output_tokens_per_serving_s": 26.56,
-   "p50_s": 1.5029,
-   "p95_s": 3.2967,
+   "busy_mean_http": 4.955,
+   "busy_s": 1614.565,
+   "elapsed_rps": 0.3819,
+   "group_idle_s": 2716.285,
+   "group_span_s": 4330.85,
+   "mean_s": 4.8366,
+   "output_tokens_per_serving_s": 44.88,
+   "p50_s": 1.5006,
+   "p95_s": 4.1481,
    "peak_http": 11,
-   "reasoning_tokens": 22998,
-   "responses": 952,
-   "rps_when_serving": 0.8537,
-   "tokens_per_elapsed_s": 113.82,
-   "tokens_per_serving_s": 358.82
+   "reasoning_tokens": 61515,
+   "responses": 1654,
+   "rps_when_serving": 1.0244,
+   "tokens_per_elapsed_s": 171.32,
+   "tokens_per_serving_s": 459.55
   }
  },
  "settings": {
   "deepseek/deepseek-flash/high": {
-   "busy_mean_http": 5.745,
-   "busy_s": 445.514,
-   "elapsed_rps": 0.3104,
-   "group_idle_s": 2144.911,
-   "group_span_s": 2590.425,
-   "mean_s": 3.1833,
+   "busy_mean_http": 6.171,
+   "busy_s": 549.709,
+   "elapsed_rps": 0.3305,
+   "group_idle_s": 2385.096,
+   "group_span_s": 2934.805,
+   "mean_s": 3.497,
    "outcomes": {
-    "completed": 753,
-    "truncated": 51
+    "completed": 887,
+    "truncated": 83
    },
-   "output_tokens_per_serving_s": 776.77,
-   "p50_s": 1.6011,
-   "p95_s": 9.9509,
+   "output_tokens_per_serving_s": 893.5,
+   "p50_s": 1.6939,
+   "p95_s": 9.9927,
    "peak_http": 28,
-   "reasoning_tokens": 343551,
-   "responses": 804,
-   "rps_when_serving": 1.8047,
-   "tokens_per_elapsed_s": 242.66,
-   "tokens_per_serving_s": 1410.93
+   "reasoning_tokens": 488387,
+   "responses": 970,
+   "rps_when_serving": 1.7646,
+   "tokens_per_elapsed_s": 281.84,
+   "tokens_per_serving_s": 1504.72
   },
   "deepseek/deepseek-flash/none": {
-   "busy_mean_http": 4.336,
-   "busy_s": 405.381,
-   "elapsed_rps": 0.5805,
-   "group_idle_s": 2185.45,
-   "group_span_s": 2590.83,
-   "mean_s": 1.1688,
+   "busy_mean_http": 4.43,
+   "busy_s": 497.597,
+   "elapsed_rps": 0.6471,
+   "group_idle_s": 2438.671,
+   "group_span_s": 2936.268,
+   "mean_s": 1.1603,
    "outcomes": {
-    "completed": 1473,
-    "truncated": 31
+    "completed": 1859,
+    "truncated": 41
    },
-   "output_tokens_per_serving_s": 6.63,
-   "p50_s": 1.1017,
-   "p95_s": 1.5452,
+   "output_tokens_per_serving_s": 7.96,
+   "p50_s": 1.1,
+   "p95_s": 1.4994,
    "peak_http": 23,
    "reasoning_tokens": 0,
-   "responses": 1504,
-   "rps_when_serving": 3.7101,
-   "tokens_per_elapsed_s": 200.79,
-   "tokens_per_serving_s": 1283.3
+   "responses": 1900,
+   "rps_when_serving": 3.8184,
+   "tokens_per_elapsed_s": 222.03,
+   "tokens_per_serving_s": 1310.18
   },
   "deepseek/deepseek-v4-pro/high": {
-   "busy_mean_http": 9.09,
-   "busy_s": 990.909,
-   "elapsed_rps": 0.1993,
-   "group_idle_s": 1617.982,
-   "group_span_s": 2608.891,
-   "mean_s": 17.3225,
+   "busy_mean_http": 10.988,
+   "busy_s": 1139.617,
+   "elapsed_rps": 0.233,
+   "group_idle_s": 1813.652,
+   "group_span_s": 2953.269,
+   "mean_s": 18.2013,
    "outcomes": {
-    "completed": 289,
-    "truncated": 231
+    "completed": 351,
+    "truncated": 337
    },
-   "output_tokens_per_serving_s": 556.48,
-   "p50_s": 9.3026,
-   "p95_s": 34.6456,
+   "output_tokens_per_serving_s": 685.1,
+   "p50_s": 17.3528,
+   "p95_s": 34.5959,
    "peak_http": 52,
-   "reasoning_tokens": 550606,
-   "responses": 520,
-   "rps_when_serving": 0.5248,
-   "tokens_per_elapsed_s": 290.15,
-   "tokens_per_serving_s": 763.93
+   "reasoning_tokens": 779809,
+   "responses": 688,
+   "rps_when_serving": 0.6037,
+   "tokens_per_elapsed_s": 355.22,
+   "tokens_per_serving_s": 920.53
   },
   "deepseek/deepseek-v4-pro/none": {
-   "busy_mean_http": 3.92,
-   "busy_s": 428.413,
-   "elapsed_rps": 0.3238,
-   "group_idle_s": 2159.223,
-   "group_span_s": 2587.636,
-   "mean_s": 2.004,
+   "busy_mean_http": 4.038,
+   "busy_s": 516.907,
+   "elapsed_rps": 0.3643,
+   "group_idle_s": 2414.453,
+   "group_span_s": 2931.359,
+   "mean_s": 1.9543,
    "outcomes": {
-    "completed": 814,
+    "completed": 1044,
     "truncated": 24
    },
-   "output_tokens_per_serving_s": 3.71,
-   "p50_s": 1.8534,
-   "p95_s": 2.9492,
+   "output_tokens_per_serving_s": 3.52,
+   "p50_s": 1.8436,
+   "p95_s": 2.8437,
    "peak_http": 32,
    "reasoning_tokens": 0,
-   "responses": 838,
-   "rps_when_serving": 1.9561,
-   "tokens_per_elapsed_s": 106.14,
-   "tokens_per_serving_s": 641.1
+   "responses": 1068,
+   "rps_when_serving": 2.0661,
+   "tokens_per_elapsed_s": 117.18,
+   "tokens_per_serving_s": 664.51
   },
   "openai/gpt-6-luna/high": {
-   "busy_mean_http": 2.237,
-   "busy_s": 95.475,
-   "elapsed_rps": 0.0312,
-   "group_idle_s": 2853.155,
-   "group_span_s": 2948.63,
-   "mean_s": 2.3211,
+   "busy_mean_http": 1.819,
+   "busy_s": 191.787,
+   "elapsed_rps": 0.0413,
+   "group_idle_s": 4113.455,
+   "group_span_s": 4305.242,
+   "mean_s": 1.9596,
    "outcomes": {
-    "completed": 92
+    "completed": 178,
+    "reserved_without_response": 2
    },
-   "output_tokens_per_serving_s": 155.19,
-   "p50_s": 1.7461,
-   "p95_s": 6.043,
+   "output_tokens_per_serving_s": 107.43,
+   "p50_s": 1.4457,
+   "p95_s": 4.9963,
    "peak_http": 4,
-   "reasoning_tokens": 13503,
-   "responses": 92,
-   "rps_when_serving": 0.9636,
-   "tokens_per_elapsed_s": 17.52,
-   "tokens_per_serving_s": 541.18
+   "reasoning_tokens": 18688,
+   "responses": 178,
+   "rps_when_serving": 0.9281,
+   "tokens_per_elapsed_s": 19.94,
+   "tokens_per_serving_s": 447.63
   },
   "openai/gpt-6-luna/none": {
-   "busy_mean_http": 2.562,
-   "busy_s": 103.274,
-   "elapsed_rps": 0.3488,
-   "group_idle_s": 470.042,
-   "group_span_s": 573.316,
-   "mean_s": 1.3229,
+   "busy_mean_http": 2.047,
+   "busy_s": 183.272,
+   "elapsed_rps": 0.067,
+   "group_idle_s": 4143.72,
+   "group_span_s": 4326.992,
+   "mean_s": 1.2934,
    "outcomes": {
-    "completed": 191,
+    "completed": 281,
     "truncated": 9
    },
-   "output_tokens_per_serving_s": 13.75,
-   "p50_s": 1.2982,
-   "p95_s": 1.7502,
+   "output_tokens_per_serving_s": 10.2,
+   "p50_s": 1.2485,
+   "p95_s": 1.7511,
    "peak_http": 4,
    "reasoning_tokens": 0,
-   "responses": 200,
-   "rps_when_serving": 1.9366,
-   "tokens_per_elapsed_s": 132.79,
-   "tokens_per_serving_s": 737.16
+   "responses": 290,
+   "rps_when_serving": 1.5824,
+   "tokens_per_elapsed_s": 24.62,
+   "tokens_per_serving_s": 581.39
   },
   "openai/gpt-6.1-terra/high": {
-   "busy_mean_http": 2.284,
-   "busy_s": 107.05,
-   "elapsed_rps": 0.0305,
-   "group_idle_s": 2906.669,
-   "group_span_s": 3013.719,
-   "mean_s": 2.6575,
+   "busy_mean_http": 1.809,
+   "busy_s": 443.938,
+   "elapsed_rps": 0.0411,
+   "group_idle_s": 3866.501,
+   "group_span_s": 4310.439,
+   "mean_s": 4.5368,
    "outcomes": {
-    "completed": 92
+    "completed": 177,
+    "reserved_without_response": 1
    },
-   "output_tokens_per_serving_s": 83.16,
-   "p50_s": 1.5981,
-   "p95_s": 7.6001,
+   "output_tokens_per_serving_s": 95.41,
+   "p50_s": 2.8463,
+   "p95_s": 16.9986,
    "peak_http": 4,
-   "reasoning_tokens": 8235,
-   "responses": 92,
-   "rps_when_serving": 0.8594,
-   "tokens_per_elapsed_s": 15.18,
-   "tokens_per_serving_s": 427.41
+   "reasoning_tokens": 40765,
+   "responses": 177,
+   "rps_when_serving": 0.3987,
+   "tokens_per_elapsed_s": 27.62,
+   "tokens_per_serving_s": 268.18
   },
   "openai/gpt-6.1-terra/none": {
-   "busy_mean_http": 2.656,
-   "busy_s": 119.674,
-   "elapsed_rps": 0.3014,
-   "group_idle_s": 543.888,
-   "group_span_s": 663.562,
-   "mean_s": 1.589,
+   "busy_mean_http": 2.173,
+   "busy_s": 204.628,
+   "elapsed_rps": 0.0671,
+   "group_idle_s": 4119.667,
+   "group_span_s": 4324.295,
+   "mean_s": 1.533,
    "outcomes": {
-    "completed": 200
+    "completed": 290
    },
-   "output_tokens_per_serving_s": 9.66,
-   "p50_s": 1.5962,
+   "output_tokens_per_serving_s": 7.85,
+   "p50_s": 1.4997,
    "p95_s": 2.0004,
    "peak_http": 4,
    "reasoning_tokens": 0,
-   "responses": 200,
-   "rps_when_serving": 1.6712,
-   "tokens_per_elapsed_s": 114.33,
-   "tokens_per_serving_s": 633.93
+   "responses": 290,
+   "rps_when_serving": 1.4172,
+   "tokens_per_elapsed_s": 27.4,
+   "tokens_per_serving_s": 579.12
   },
   "openai/gpt-6.2-sol/high": {
-   "busy_mean_http": 2.577,
-   "busy_s": 47.706,
-   "elapsed_rps": 0.0302,
-   "group_idle_s": 2999.922,
-   "group_span_s": 3047.628,
-   "mean_s": 1.3362,
+   "busy_mean_http": 1.799,
+   "busy_s": 136.939,
+   "elapsed_rps": 0.0414,
+   "group_idle_s": 4165.203,
+   "group_span_s": 4302.143,
+   "mean_s": 1.384,
    "outcomes": {
-    "completed": 92
+    "completed": 178
    },
-   "output_tokens_per_serving_s": 24.92,
-   "p50_s": 1.2446,
-   "p95_s": 2.0997,
+   "output_tokens_per_serving_s": 12.79,
+   "p50_s": 1.3437,
+   "p95_s": 1.7906,
    "peak_http": 4,
-   "reasoning_tokens": 644,
-   "responses": 92,
-   "rps_when_serving": 1.9285,
-   "tokens_per_elapsed_s": 12.48,
-   "tokens_per_serving_s": 797.41
+   "reasoning_tokens": 770,
+   "responses": 178,
+   "rps_when_serving": 1.2998,
+   "tokens_per_elapsed_s": 18.34,
+   "tokens_per_serving_s": 576.23
   },
   "openai/gpt-6.2-sol/low": {
-   "busy_mean_http": 6.711,
-   "busy_s": 735.418,
-   "elapsed_rps": 0.0262,
-   "group_idle_s": 2772.38,
-   "group_span_s": 3507.798,
-   "mean_s": 53.6426,
+   "busy_mean_http": 6.17,
+   "busy_s": 821.328,
+   "elapsed_rps": 0.0421,
+   "group_idle_s": 3500.711,
+   "group_span_s": 4322.039,
+   "mean_s": 27.8434,
    "outcomes": {
-    "completed": 92
+    "completed": 182
    },
-   "output_tokens_per_serving_s": 0.69,
-   "p50_s": 1.25,
-   "p95_s": 682.974,
+   "output_tokens_per_serving_s": 1.17,
+   "p50_s": 1.3513,
+   "p95_s": 2.3454,
    "peak_http": 8,
    "reasoning_tokens": 0,
-   "responses": 92,
-   "rps_when_serving": 0.1251,
-   "tokens_per_elapsed_s": 10.65,
-   "tokens_per_serving_s": 50.8
+   "responses": 182,
+   "rps_when_serving": 0.2216,
+   "tokens_per_elapsed_s": 18.51,
+   "tokens_per_serving_s": 97.4
   },
   "openai/gpt-6.3-astra/high": {
-   "busy_mean_http": 2.601,
-   "busy_s": 68.06,
-   "elapsed_rps": 0.0297,
-   "group_idle_s": 3028.959,
-   "group_span_s": 3097.02,
-   "mean_s": 1.9243,
+   "busy_mean_http": 1.946,
+   "busy_s": 183.064,
+   "elapsed_rps": 0.0414,
+   "group_idle_s": 4118.477,
+   "group_span_s": 4301.541,
+   "mean_s": 2.0012,
    "outcomes": {
-    "completed": 92
+    "completed": 178
    },
-   "output_tokens_per_serving_s": 16.79,
-   "p50_s": 1.8933,
-   "p95_s": 2.304,
+   "output_tokens_per_serving_s": 12.98,
+   "p50_s": 1.9491,
+   "p95_s": 2.3947,
    "peak_http": 4,
-   "reasoning_tokens": 597,
-   "responses": 92,
-   "rps_when_serving": 1.3517,
-   "tokens_per_elapsed_s": 12.27,
-   "tokens_per_serving_s": 558.25
+   "reasoning_tokens": 1273,
+   "responses": 178,
+   "rps_when_serving": 0.9723,
+   "tokens_per_elapsed_s": 17.81,
+   "tokens_per_serving_s": 418.56
   },
   "openai/gpt-6.3-astra/low": {
-   "busy_mean_http": 1.839,
-   "busy_s": 103.864,
-   "elapsed_rps": 0.0319,
-   "group_idle_s": 2775.754,
-   "group_span_s": 2879.618,
-   "mean_s": 2.0759,
+   "busy_mean_http": 1.692,
+   "busy_s": 211.644,
+   "elapsed_rps": 0.0419,
+   "group_idle_s": 4108.256,
+   "group_span_s": 4319.9,
+   "mean_s": 1.9789,
    "outcomes": {
-    "completed": 92
+    "completed": 181,
+    "reserved_without_response": 1
    },
-   "output_tokens_per_serving_s": 4.68,
-   "p50_s": 1.799,
-   "p95_s": 3.5774,
+   "output_tokens_per_serving_s": 4.4,
+   "p50_s": 1.8001,
+   "p95_s": 3.3469,
    "peak_http": 4,
    "reasoning_tokens": 19,
-   "responses": 92,
-   "rps_when_serving": 0.8858,
-   "tokens_per_elapsed_s": 12.97,
-   "tokens_per_serving_s": 359.49
+   "responses": 181,
+   "rps_when_serving": 0.8552,
+   "tokens_per_elapsed_s": 17.7,
+   "tokens_per_serving_s": 361.35
   }
  }
 }
