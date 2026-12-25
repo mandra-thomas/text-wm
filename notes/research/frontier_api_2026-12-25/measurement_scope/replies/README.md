@@ -1,0 +1,18 @@
+# Exploratory reclassification of archived Gemma replies
+
+This separate post-audit analysis does not change the original certification decision. Gemma failed the original classifier audit, with 95 agreements in 101 replies. A later rule first applies the original first-line parser. For an unresolved first line it can recognize phrases denoting failure or require the correct object instance and a matching action verb without negation, uncertainty or a question for success. Unfinished reasoning stays unresolved. The fixed rule uses neither the model nor the task condition.
+
+A new 378-reply blind sample was partitioned among four language-model raters. Each reply received a single rating. This was not human validation or an estimate of inter-rater reliability. The new parser agreed on 344 replies overall, versus 302 under the older rule. The new sample used different strata from the original audits, so the agreement fractions cannot be compared as if each estimated the same population accuracy. To use this exploratory rule for a model we require 80 ratings, at least 95% agreement, at most 1% reversals between success and failure, and at least 20 ratings each of success and failure. Only Gemma qualified, at 79 of 80 with zero reversals. The original rule also agreed on 77 of these same 80. This small difference cannot establish a general improvement. The other models' historical eligibility remains unchanged.
+
+The outcome is a generated statement of success on an action already known to fail. Matching means the task names the attempted object. Other means it names a different object. The archived arm called absent replaces the specific objective with a neutral exploration instruction. It is not a deleted prompt line.
+
+| Comparison | Paired attempts | Success counts | Unresolved counts | Difference in percentage points | Outer 95% in points |
+|---|---:|---|---|---:|---:|
+| Greedy matching minus other | 548 | 12 versus 4 | 0 versus 1 | 1.46 | 0.19 to 2.77 |
+| Greedy matching minus exploration | 138 | 2 versus 1 | 0 versus 0 | 0.72 | 0 to 2.40 |
+| Greedy other minus exploration | 138 | 1 versus 1 | 0 versus 0 | 0 | 0 to 0 |
+| Sampled matching minus other | 552 | 10 versus 4 | 0 versus 0 | 1.09 | 0 to 2.88 |
+
+On the full greedy set, assigning the one unresolved comparison either binary outcome gives 1.28 to 1.46 percentage points. On the subset of 138 failures with all three lines, the identification bounds collapse to the observed differences. The sampled comparison uses four draws per item on the same 138 failures, with no sampled neutral reference. The 548 greedy pairs span 91 games and the matched subset spans 24. A degenerate interval on rare events does not establish equality in a larger population.
+
+Run `python replay.py` with NumPy to regenerate `metrics.json` from `counts.json`. All machine values are proportions. Every anonymous game row starts with the number of paired attempts, then the count of successes and unresolved replies for matching, other and, where present, neutral exploration. The replay checks the per-model audit counts and preserves every paired attempt. It resamples games with replacement 10,000 times, using seed 20261225. Nominal intervals count unresolved replies as non-success. Outer intervals take the 2.5th percentile after resolving uncertainty against the contrast and the 97.5th percentile after resolving it in favor. Neither covers undetected parser errors, model-selection uncertainty or multiplicity. These counts reproduce the numerical comparisons. They cannot reproduce the blind judgments or independently establish their semantic validity.

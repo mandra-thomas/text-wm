@@ -66,3 +66,5 @@ The separate [public DeepSeek tokenizer experiment](tokenizer/README.md) measure
 [Does inference-time reasoning restore selective use of objectives?](selective_reasoning/selective_reasoning_results.md)
 
 [Reliability, fixed posteriors and decision value across models](reliability_interventions/reliability_interventions_results.md)
+
+[What scores, generated replies and decisions establish about objective use](measurement_scope/measurement_scope_results.md)

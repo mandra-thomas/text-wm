@@ -1,0 +1,112 @@
+{
+  "draws": 5000,
+  "models": {
+    "qwen3-14b": {
+      "measures": {
+        "question_matching_minus_neutral": {
+          "ci": [
+            2.8920513569,
+            3.8480336744
+          ],
+          "estimate": 3.3412318019
+        },
+        "question_other_minus_neutral": {
+          "ci": [
+            -0.0767729326,
+            0.4008461964
+          ],
+          "estimate": 0.160817601
+        },
+        "reply": {
+          "ci": [
+            0.5019800859,
+            0.6129904529
+          ],
+          "estimate": 0.555873271
+        },
+        "reply_matching_minus_neutral": {
+          "ci": [
+            4.7513144692,
+            5.8780564481
+          ],
+          "estimate": 5.3100321137
+        },
+        "reply_other_minus_neutral": {
+          "ci": [
+            0.6835215672,
+            1.274632918
+          ],
+          "estimate": 0.9817942151
+        },
+        "share": {
+          "ci": [
+            0.6628936716,
+            0.7377942006
+          ],
+          "estimate": 0.7010287184
+        }
+      },
+      "neutral": {
+        "auroc": 0.9940395105367303,
+        "median_mass": 0.9999645961013972,
+        "yes_failure": 0.005786540934419202,
+        "yes_success": 0.8698630136986302
+      },
+      "retrospective_pass": true
+    },
+    "qwen3-4b": {
+      "measures": {
+        "question_matching_minus_neutral": {
+          "ci": [
+            2.7030880548,
+            3.8279060651
+          ],
+          "estimate": 3.250803655
+        },
+        "question_other_minus_neutral": {
+          "ci": [
+            0.6974806871,
+            1.2823612761
+          ],
+          "estimate": 0.9779253965
+        },
+        "reply": {
+          "ci": [
+            0.59294404,
+            0.7975982111
+          ],
+          "estimate": 0.6891321938
+        },
+        "reply_matching_minus_neutral": {
+          "ci": [
+            8.896171017,
+            10.8345038261
+          ],
+          "estimate": 9.8718473753
+        },
+        "reply_other_minus_neutral": {
+          "ci": [
+            1.8696986538,
+            2.9007026106
+          ],
+          "estimate": 2.3826571347
+        },
+        "share": {
+          "ci": [
+            0.4509709173,
+            0.5308050423
+          ],
+          "estimate": 0.4905700814
+        }
+      },
+      "neutral": {
+        "auroc": 0.9413551250961487,
+        "median_mass": 0.9999997617731949,
+        "yes_failure": 0.022288898414059153,
+        "yes_success": 0.6986301369863014
+      },
+      "retrospective_pass": true
+    }
+  },
+  "seed": 25122026
+}

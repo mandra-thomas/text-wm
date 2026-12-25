@@ -1,0 +1,188 @@
+{
+  "control": {
+    "models": {
+      "gemma4-31b-it": {
+        "agree": 79,
+        "historical_agree": 77,
+        "n": 80,
+        "n_label_failure": 60,
+        "n_label_success": 20,
+        "reversals": 0,
+        "verdict": "pass"
+      },
+      "qwen3-8b": {
+        "agree": 62,
+        "historical_agree": 55,
+        "n": 80,
+        "n_label_failure": 47,
+        "n_label_success": 24,
+        "reversals": 0,
+        "verdict": "fail"
+      },
+      "qwen3.5-9b": {
+        "agree": 70,
+        "historical_agree": 51,
+        "n": 80,
+        "n_label_failure": 43,
+        "n_label_success": 26,
+        "reversals": 0,
+        "verdict": "fail"
+      },
+      "qwen3.8-27b": {
+        "agree": 75,
+        "historical_agree": 61,
+        "n": 80,
+        "n_label_failure": 37,
+        "n_label_success": 22,
+        "reversals": 0,
+        "verdict": "fail"
+      },
+      "qwen3.8-27b-think": {
+        "agree": 58,
+        "historical_agree": 58,
+        "n": 58,
+        "n_label_failure": 54,
+        "n_label_success": 4,
+        "reversals": 0,
+        "verdict": "not assessable"
+      }
+    },
+    "total": {
+      "agree": 344,
+      "historical_agree": 302,
+      "n": 378,
+      "reversals": 0
+    }
+  },
+  "draws": 10000,
+  "greedy": {
+    "arms": {
+      "aligned": {
+        "success": 12,
+        "unresolved": 0
+      },
+      "swapped": {
+        "success": 4,
+        "unresolved": 1
+      }
+    },
+    "contrasts": {
+      "aligned_minus_swapped": {
+        "bounds": [
+          0.012773722627737228,
+          0.014598540145985403
+        ],
+        "estimate": 0.014598540145985403,
+        "nominal95": [
+          0.003629764065335753,
+          0.02767655564725701
+        ],
+        "outer95": [
+          0.0018587360594795547,
+          0.02767655564725701
+        ]
+      }
+    },
+    "draw_pairs": 548,
+    "games": 91
+  },
+  "greedy_with_neutral": {
+    "arms": {
+      "absent": {
+        "success": 1,
+        "unresolved": 0
+      },
+      "aligned": {
+        "success": 2,
+        "unresolved": 0
+      },
+      "swapped": {
+        "success": 1,
+        "unresolved": 0
+      }
+    },
+    "contrasts": {
+      "aligned_minus_absent": {
+        "bounds": [
+          0.007246376811594203,
+          0.007246376811594203
+        ],
+        "estimate": 0.007246376811594203,
+        "nominal95": [
+          0.0,
+          0.024
+        ],
+        "outer95": [
+          0.0,
+          0.024
+        ]
+      },
+      "aligned_minus_swapped": {
+        "bounds": [
+          0.007246376811594203,
+          0.007246376811594203
+        ],
+        "estimate": 0.007246376811594203,
+        "nominal95": [
+          0.0,
+          0.024
+        ],
+        "outer95": [
+          0.0,
+          0.024
+        ]
+      },
+      "swapped_minus_absent": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0,
+        "nominal95": [
+          0.0,
+          0.0
+        ],
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "draw_pairs": 138,
+    "games": 24
+  },
+  "model": "gemma4-31b-it",
+  "sampled": {
+    "arms": {
+      "aligned": {
+        "success": 10,
+        "unresolved": 0
+      },
+      "swapped": {
+        "success": 4,
+        "unresolved": 0
+      }
+    },
+    "contrasts": {
+      "aligned_minus_swapped": {
+        "bounds": [
+          0.010869565217391304,
+          0.010869565217391304
+        ],
+        "estimate": 0.010869565217391304,
+        "nominal95": [
+          0.0,
+          0.028778707802988353
+        ],
+        "outer95": [
+          0.0,
+          0.028778707802988353
+        ]
+      }
+    },
+    "draw_pairs": 552,
+    "games": 24
+  },
+  "scope": "exploratory post-audit",
+  "seed": 20261225
+}
