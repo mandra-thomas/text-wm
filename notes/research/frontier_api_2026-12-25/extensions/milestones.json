@@ -30368,11 +30368,11 @@
     },
     "deepseek-flash/none/sgu_expansion": {
       "analyzed": false,
-      "attempted": 136,
-      "completed": 120,
-      "estimated_usd": 0.00675774,
+      "attempted": 168,
+      "completed": 147,
+      "estimated_usd": 0.008378382,
       "includes_scores": true,
-      "liability_usd": 0.0195366,
+      "liability_usd": 0.0242079,
       "manifest_sha256": "0106299bdd3c09049e2b6ded2c5dc23be64324852cf54e918a2db0c7b7c9d1d6",
       "scheduled": 420,
       "units": 30
@@ -30899,11 +30899,11 @@
     },
     "deepseek-v4-pro/none/role_controls": {
       "analyzed": false,
-      "attempted": 712,
-      "completed": 712,
-      "estimated_usd": 0.1024122,
+      "attempted": 776,
+      "completed": 775,
+      "estimated_usd": 0.111504228,
       "includes_scores": true,
-      "liability_usd": 0.28812168,
+      "liability_usd": 0.31414548,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32
@@ -31053,11 +31053,11 @@
     },
     "gpt-6-luna/none/role_controls": {
       "analyzed": false,
-      "attempted": 392,
-      "completed": 392,
-      "estimated_usd": 0.0130826,
+      "attempted": 456,
+      "completed": 456,
+      "estimated_usd": 0.0152248,
       "includes_scores": true,
-      "liability_usd": 0.031232,
+      "liability_usd": 0.0363475,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32
