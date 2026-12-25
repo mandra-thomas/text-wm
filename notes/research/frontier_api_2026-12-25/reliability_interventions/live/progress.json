@@ -130,7 +130,7 @@
     "state": "analyzed"
   },
   {
-    "attempted": 384,
+    "attempted": 762,
     "channel": "score",
     "effort": "none",
     "model": "deepseek-v4-pro",
@@ -295,7 +295,7 @@
     "state": "analyzed"
   },
   {
-    "attempted": 141,
+    "attempted": 274,
     "channel": "prediction",
     "effort": "low",
     "model": "gpt-6.3-astra",
