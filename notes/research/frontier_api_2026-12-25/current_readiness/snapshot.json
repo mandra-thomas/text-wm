@@ -687,9 +687,9 @@
     },
     "gpt-6.2-sol/low/role_controls": {
       "funded": true,
-      "guard_forecast_nd": 2575885000,
-      "new_calls": 896,
-      "slice_reserve_nd": 305460000
+      "guard_forecast_nd": 2552901000,
+      "new_calls": 888,
+      "slice_reserve_nd": 2443560000
     },
     "gpt-6.2-sol/low/role_pilot": {
       "funded": true,
@@ -795,16 +795,16 @@
     }
   },
   "inputs_sha256": {
-    "accounting.json": "0a846bee928af39de0d7686ba6eae33182e36ec44e24a358252da5cde832a6cd",
+    "accounting.json": "6fab84ba0da3bf0c8e33d260f2ed5d4add0cf675f925b75f1b8c2743bf80756f",
     "alf_extension/alf_repair.jsonl": "ec6d9fbc7f1530747fdf5208888645d1e9e20ddb7030b1399529c759d919e521",
     "alf_wording/index.json": "b15a3ebd7c12429d852ce845796c171d79520220206f72d711da7aea08f98817",
     "diagnostic_verification/metrics.json": "e17ff294fbb6d94109b193cfc369de8838067b7eba0dcb41d9612afdd41b1215",
     "diagnostic_verification/observations.json": "58dfee85efb779d7b1b71e26bfd1bd0d7dc675261de5bd3b8acbadc8b18ee531",
     "estimates.json": "e624a29e59610c2b24a98ce7c2367ec5570f6dcc6d1fe6b72179c8cda4810868",
-    "extensions/milestones.json": "5ed3bd4fd997443930afbf421a16af87f819ec457b04d458834339a1a597927e",
+    "extensions/milestones.json": "583a79c5d4d617ab27a14aa282dbe75e717d50d7142ac290fcbd224b78b6f719",
     "first_extension/measurement_validation.jsonl": "f6abb2a6ca9afc887737ed6884c7c1b93249cf44d24eccb968a6d3dab710415f",
-    "matrix.json": "8e47beb651c683781cf4501b8f53c050b6e8f74eba15dfdabd4a867c02eb8437",
-    "observations.jsonl.gz": "7de4d340d344d6467679dc26266ca90e77209f2b566aa2804265fdafe7aa1e5b",
+    "matrix.json": "2e3ba2733ea613c2cecd251713168c415ab201ff35ed82f58f7ee188aafc1b54",
+    "observations.jsonl.gz": "c41bc8487af3a2c7746dcb62ddf5ffb454dffabdf49882f2079e164f985c5254",
     "pace_extension/index.json": "a6b40afbaf412c43e1f6490c8f997945dc603eb5916c0f02da0137f5cfb9b219",
     "scientific_design.json.gz": "8a574965550901d7bea0f61739831f41fbac7981cfb63f53634d483b496ae8d4",
     "sgu_extension/index.json": "c75a469fc73adaaa56243c5b6a8395d6e39577e4fa3e7126dd6b19d9a7df9dfe"
@@ -923,5 +923,5 @@
       "guard_nd": 854760000
     }
   },
-  "source_commit": "386b4acfa2447a865554f911b1ce60e66e7d14aa"
+  "source_commit": "b8b249edf985560ade62cee806bae47de9ff3998"
 }
