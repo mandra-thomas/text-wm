@@ -1,0 +1,126 @@
+{
+  "deepseek-flash": {
+    "decision": {
+      "recoverable": {
+        "failure_correct": 0,
+        "meets_screen": false,
+        "settled_accuracy_bounds": [
+          0.3125,
+          1.0
+        ],
+        "success_correct": 5,
+        "valid": 5
+      },
+      "scheduled": 24,
+      "stopped_at_cap": 19,
+      "strict": {
+        "failure_correct": 0,
+        "meets_screen": false,
+        "settled_accuracy_bounds": [
+          0.3125,
+          1.0
+        ],
+        "success_correct": 5,
+        "valid": 5
+      },
+      "truncated": 19,
+      "zero_reasoning": 24
+    },
+    "escape_aware_smoke": 12,
+    "prediction": {
+      "recoverable": {
+        "failure_correct": 8,
+        "meets_screen": true,
+        "settled_accuracy_bounds": [
+          1.0,
+          1.0
+        ],
+        "success_correct": 8,
+        "valid": 24
+      },
+      "scheduled": 24,
+      "stopped_at_cap": 0,
+      "strict": {
+        "failure_correct": 8,
+        "meets_screen": false,
+        "settled_accuracy_bounds": [
+          1.0,
+          1.0
+        ],
+        "success_correct": 8,
+        "valid": 22
+      },
+      "truncated": 0,
+      "zero_reasoning": 24
+    },
+    "retrospective": {
+      "completed": 95,
+      "exact": 96,
+      "max_decimal_disagreement": 1.7763568394002505e-15,
+      "median_mass_lower": 0.9973785022465885,
+      "meets_criteria": true,
+      "scheduled": 96,
+      "settled_failure": 12,
+      "settled_success": 12,
+      "truncated": 1,
+      "use_evidence": 12
+    },
+    "strict_smoke": 12
+  },
+  "deepseek-v4-pro": {
+    "decision": {
+      "recoverable": {
+        "failure_correct": 0,
+        "meets_screen": false,
+        "settled_accuracy_bounds": [
+          0.25,
+          1.0
+        ],
+        "success_correct": 4,
+        "valid": 4
+      },
+      "scheduled": 24,
+      "stopped_at_cap": 20,
+      "strict": {
+        "failure_correct": 0,
+        "meets_screen": false,
+        "settled_accuracy_bounds": [
+          0.25,
+          1.0
+        ],
+        "success_correct": 4,
+        "valid": 4
+      },
+      "truncated": 20,
+      "zero_reasoning": 24
+    },
+    "escape_aware_smoke": 12,
+    "prediction": {
+      "recoverable": {
+        "failure_correct": 8,
+        "meets_screen": true,
+        "settled_accuracy_bounds": [
+          1.0,
+          1.0
+        ],
+        "success_correct": 8,
+        "valid": 24
+      },
+      "scheduled": 24,
+      "stopped_at_cap": 0,
+      "strict": {
+        "failure_correct": 8,
+        "meets_screen": true,
+        "settled_accuracy_bounds": [
+          0.9375,
+          1.0
+        ],
+        "success_correct": 7,
+        "valid": 23
+      },
+      "truncated": 0,
+      "zero_reasoning": 24
+    },
+    "strict_smoke": 2
+  }
+}

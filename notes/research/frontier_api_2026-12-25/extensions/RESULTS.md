@@ -17,6 +17,8 @@ The historical study needs exact scores for all 1,104 practice questions before 
 
 The [ALFWorld replication](../alf_extension/PROTOCOL.md) tests whether changing the task line alters predictions on a failed action and a matched successful repair. The [source-role study](../pace_extension/PROTOCOL.md) changes who issued the same instruction. The [poster study](../sgu_extension/PROTOCOL.md) tests whether a model can use a source whose reliability reverses. Both source studies adapt released development materials. Neither authorizes a native evaluation.
 
+The [DeepSeek diagnostic](../first_extension/PROTOCOL.md) tests first-position scoring at two output caps and decision elicitation on separate examples. The score gate refers only to measurement readiness. Behavior is diagnostic only. Original gates stay frozen. The 312 requests include 192 score checks per model.
+
 Each study begins with the lower effort on Flash and follows a fixed order within its provider. The first eight responses in a new wave are a transport check and remain part of that wave. All later requests use the same settings. Planning protects unfinished core forecasts and funded game commitments. Extra waves require both remaining funds and their own gates, regardless of observed effect direction.
 
 * Openai has yet to pass the core readiness review. Extension status is waiting for controller.
@@ -24,10 +26,11 @@ Each study begins with the lower effort on Flash and follows a fixed order withi
 
 | Model and effort | Panel | Completed | Attempted | Scheduled | Score gate | Behavior gate | Estimated USD |
 |---|---|---:|---:|---:|---|---|---:|
-| deepseek-flash, none | alf repair | 104 | 104 | 1808 | pass | pass | 0.003631 |
+| deepseek-flash, none | alf repair | 200 | 200 | 1808 | pass | pass | 0.007133 |
 | deepseek-flash, none | role pilot | 71 | 72 | 72 | ineligible | ineligible | 0.002628 |
 | deepseek-flash, none | sgu pilot | 32 | 32 | 32 | pass | ineligible | 0.001775 |
-| deepseek-flash, none | sgu primary | 7 | 8 | 224 | pending | pending | 0.000456 |
+| deepseek-flash, none | sgu primary | 38 | 40 | 224 | pending | pending | 0.002057 |
+| deepseek-v4-pro, none | role controls | 8 | 8 | 896 | pending | pending | 0.001589 |
 | deepseek-v4-pro, none | role pilot | 72 | 72 | 72 | ineligible | pass | 0.012003 |
 
 The [numeric report](milestones.json) gives each panel’s manifest hash, denominators, channel-specific eligibility, cost and available estimates. Cumulative analyses reuse earlier waves. Table costs are incremental. Liability includes unresolved commitments. No partial panel supplies an effect estimate.
