@@ -22,6 +22,12 @@ Each row below comes from a complete, qualified intervention panel. Strict order
 | gpt-6.1-terra/none/hetero_decision_core8 | repeat | 1.000 | 0.700 |
 | gpt-6.1-terra/none/hetero_decision_core8 | sham | 0.875 | 0.675 |
 | gpt-6.1-terra/none/hetero_decision_core8 | table | 1.000 | 0.700 |
+| gpt-6.3-astra/low/hetero_decision_core8 | both | 1.000 | 0.700 |
+| gpt-6.3-astra/low/hetero_decision_core8 | original | 1.000 | 0.700 |
+| gpt-6.3-astra/low/hetero_decision_core8 | posterior | 1.000 | 0.700 |
+| gpt-6.3-astra/low/hetero_decision_core8 | repeat | 1.000 | 0.700 |
+| gpt-6.3-astra/low/hetero_decision_core8 | sham | 1.000 | 0.700 |
+| gpt-6.3-astra/low/hetero_decision_core8 | table | 1.000 | 0.700 |
 
 ## Does consistency come with accuracy?
 
@@ -32,6 +38,8 @@ For each fixed physical probability, we pair the two ways of reaching it. The fo
 - gpt-6.3-astra/low/hetero_prediction_core8, posterior 9/10. Disagreement 0.000, correct fraction 1.000.
 - gpt-6.1-terra/none/hetero_decision_core8, posterior 1/10. Disagreement 0.000, correct fraction 1.000.
 - gpt-6.1-terra/none/hetero_decision_core8, posterior 9/10. Disagreement 0.125, correct fraction 0.938.
+- gpt-6.3-astra/low/hetero_decision_core8, posterior 1/10. Disagreement 0.000, correct fraction 1.000.
+- gpt-6.3-astra/low/hetero_decision_core8, posterior 9/10. Disagreement 0.000, correct fraction 1.000.
 
 ## Checks of continuous scores
 
