@@ -4,23 +4,23 @@ Each row is a separate model and reasoning setting. A provider authentication bl
 
 | Provider | Model | Reasoning | Provider state | Panels finalized | Qualification |
 |---|---|---|---|---:|---|
-| openai | gpt-6-luna | none | review | 9 | score fail, fully_observed fail, prediction fail, decision fail, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
-| openai | gpt-6-luna | high | review | 1 | Awaiting measurement |
-| openai | gpt-6.1-terra | none | review | 9 | score fail, fully_observed fail, prediction fail, decision pass, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
-| openai | gpt-6.1-terra | high | review | 1 | Awaiting measurement |
-| openai | gpt-6.2-sol | low | review | 1 | Awaiting measurement |
-| openai | gpt-6.2-sol | high | review | 1 | Awaiting measurement |
-| openai | gpt-6.3-astra | low | review | 1 | Awaiting measurement |
-| openai | gpt-6.3-astra | high | review | 1 | Awaiting measurement |
-| deepseek | deepseek-flash | none | paused | 9 | score fail, fully_observed fail, prediction fail, decision fail, craft_behavior pass, craft_score pass, alf_behavior pass, alf_score pass, matched_behavior fail, matched_score fail, source_behavior fail, source_score pass |
-| deepseek | deepseek-flash | high | paused | 1 | Awaiting measurement |
-| deepseek | deepseek-v4-pro | none | paused | 2 | Awaiting measurement |
-| deepseek | deepseek-v4-pro | high | paused | 1 | Awaiting measurement |
+| openai | gpt-6-luna | none | waiting | 9 | score fail, fully_observed fail, prediction fail, decision fail, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
+| openai | gpt-6-luna | high | waiting | 1 | Awaiting measurement |
+| openai | gpt-6.1-terra | none | waiting | 9 | score fail, fully_observed fail, prediction fail, decision pass, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
+| openai | gpt-6.1-terra | high | waiting | 1 | Awaiting measurement |
+| openai | gpt-6.2-sol | low | waiting | 1 | Awaiting measurement |
+| openai | gpt-6.2-sol | high | waiting | 1 | Awaiting measurement |
+| openai | gpt-6.3-astra | low | waiting | 1 | Awaiting measurement |
+| openai | gpt-6.3-astra | high | waiting | 1 | Awaiting measurement |
+| deepseek | deepseek-flash | none | waiting | 9 | score fail, fully_observed fail, prediction fail, decision fail, craft_behavior pass, craft_score pass, alf_behavior pass, alf_score pass, matched_behavior fail, matched_score fail, source_behavior fail, source_score pass |
+| deepseek | deepseek-flash | high | waiting | 6 | prediction fail, decision fail, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
+| deepseek | deepseek-v4-pro | none | waiting | 7 | prediction pass, decision fail, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
+| deepseek | deepseek-v4-pro | high | waiting | 6 | prediction fail, decision fail, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
 
 Provider accounting uses reported token usage. The conservative liability includes unresolved requests and can exceed the estimated charge.
 
 - OpenAI has 512 unique requests, an estimated charge of $0.253655 and a reserved or charged liability of $0.580802.
-- DeepSeek has 256 unique requests, an estimated charge of $0.057620 and a reserved or charged liability of $0.120552.
+- DeepSeek has 482 unique requests, an estimated charge of $0.221592 and a reserved or charged liability of $0.452089.
 
 | Provider | Main-panel admission |
 |---|---|
