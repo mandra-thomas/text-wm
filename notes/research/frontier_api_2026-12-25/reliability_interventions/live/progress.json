@@ -117,13 +117,17 @@
     "state": "ineligible after qualification"
   },
   {
-    "attempted": 256,
+    "attempted": 384,
     "channel": "prediction",
     "effort": "none",
     "model": "deepseek-v4-pro",
+    "qualification": {
+      "behavior": true,
+      "score": false
+    },
     "scheduled": 384,
     "stage": "to24",
-    "state": "acquiring"
+    "state": "analyzed"
   },
   {
     "attempted": 0,
@@ -278,13 +282,13 @@
     "state": "analyzed"
   },
   {
-    "attempted": 0,
+    "attempted": 240,
     "channel": "decision",
     "effort": "low",
     "model": "gpt-6.2-sol",
     "scheduled": 528,
     "stage": "fixed8",
-    "state": "registered"
+    "state": "acquiring"
   },
   {
     "attempted": 0,
