@@ -40,7 +40,7 @@ Posterior supplied has observed probability-comparison disagreement across route
 
 Probability comparison practice recorded 28 of 28 responses. Current status is analyzed.
 
-Probability comparisons and informative controls recorded 48 of 132 responses. Current status is acquiring.
+Probability comparisons and informative controls recorded 72 of 132 responses. Current status is acquiring.
 
 [Coded observations](gpt-6.2-sol.observations.json) and [replayed estimates](gpt-6.2-sol.summary.json).
 
