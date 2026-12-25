@@ -1,5 +1,5 @@
 {
- "core_release_sha256": "7fe42e4d3dd0d10e109057b3db32a4c77ecd5d9f7c55d968eb2851f1eb4bc2f1",
+ "core_release_sha256": "d865e123f1ae6fa2ae7c81e9962bd6e236cb5768737bc012b8463944b2dfe7b2",
  "metrics": {
   "deepseek-v4-pro/none/prediction/card/H0/-2/standard/absolute_gap": {
    "bounds": [
