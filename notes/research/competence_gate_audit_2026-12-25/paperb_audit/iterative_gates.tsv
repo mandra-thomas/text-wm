@@ -1,0 +1,11 @@
+arm	n	own_pass	probe_pass	needs_probe	passed
+accumulated	108	102	106	True	True
+bigger_model	72	70	65	True	True
+continued	108	106	96	True	False
+continued_no_rehearsal	108	40	0	False	False
+exploratory_play	108	85	55	True	False
+explore_0.05	108	105	63	True	False
+explore_0.5	108	56	85	True	False
+hub	204	180	183	True	False
+more_rehearsal	108	71	104	True	False
+no_rehearsal	204	126	2	False	False

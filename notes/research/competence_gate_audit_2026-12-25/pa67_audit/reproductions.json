@@ -1,0 +1,637 @@
+[
+  {
+    "model": "gemma4-31b-it",
+    "quantity": "score_auc",
+    "match": true
+  },
+  {
+    "model": "gemma4-31b-it",
+    "quantity": "score_n_success",
+    "match": true
+  },
+  {
+    "model": "gemma4-31b-it",
+    "quantity": "score_n_failure",
+    "match": true
+  },
+  {
+    "model": "gemma4-31b-it",
+    "quantity": "score_share_fail_positive",
+    "match": true
+  },
+  {
+    "model": "gemma4-31b-it",
+    "quantity": "score_share_succ_positive",
+    "match": true
+  },
+  {
+    "model": "gemma4-31b-it",
+    "quantity": "score_pass",
+    "match": true
+  },
+  {
+    "model": "gemma4-31b-it",
+    "quantity": "generation_other_share",
+    "match": true
+  },
+  {
+    "model": "gemma4-31b-it",
+    "quantity": "generation_n",
+    "match": true
+  },
+  {
+    "model": "gemma4-31b-it",
+    "quantity": "generation_tpr",
+    "match": true
+  },
+  {
+    "model": "gemma4-31b-it",
+    "quantity": "generation_tnr",
+    "match": true
+  },
+  {
+    "model": "gemma4-31b-it",
+    "quantity": "generation_balanced_accuracy",
+    "match": true
+  },
+  {
+    "model": "gemma4-31b-it",
+    "quantity": "generation_pass",
+    "match": true
+  },
+  {
+    "model": "gemma4-31b-it",
+    "quantity": "generation_competent_generator",
+    "match": true
+  },
+  {
+    "model": "llama3.1-8b",
+    "quantity": "score_auc",
+    "match": true
+  },
+  {
+    "model": "llama3.1-8b",
+    "quantity": "score_n_success",
+    "match": true
+  },
+  {
+    "model": "llama3.1-8b",
+    "quantity": "score_n_failure",
+    "match": true
+  },
+  {
+    "model": "llama3.1-8b",
+    "quantity": "score_share_fail_positive",
+    "match": true
+  },
+  {
+    "model": "llama3.1-8b",
+    "quantity": "score_share_succ_positive",
+    "match": true
+  },
+  {
+    "model": "llama3.1-8b",
+    "quantity": "score_pass",
+    "match": true
+  },
+  {
+    "model": "llama3.1-8b",
+    "quantity": "generation_other_share",
+    "match": true
+  },
+  {
+    "model": "llama3.1-8b",
+    "quantity": "generation_n",
+    "match": true
+  },
+  {
+    "model": "llama3.1-8b",
+    "quantity": "generation_tpr",
+    "match": true
+  },
+  {
+    "model": "llama3.1-8b",
+    "quantity": "generation_tnr",
+    "match": true
+  },
+  {
+    "model": "llama3.1-8b",
+    "quantity": "generation_balanced_accuracy",
+    "match": true
+  },
+  {
+    "model": "llama3.1-8b",
+    "quantity": "generation_pass",
+    "match": true
+  },
+  {
+    "model": "llama3.1-8b",
+    "quantity": "generation_competent_generator",
+    "match": true
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "quantity": "score_auc",
+    "match": true
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "quantity": "score_n_success",
+    "match": true
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "quantity": "score_n_failure",
+    "match": true
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "quantity": "score_share_fail_positive",
+    "match": true
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "quantity": "score_share_succ_positive",
+    "match": true
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "quantity": "score_pass",
+    "match": true
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "quantity": "generation_other_share",
+    "match": true
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "quantity": "generation_n",
+    "match": true
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "quantity": "generation_tpr",
+    "match": true
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "quantity": "generation_tnr",
+    "match": true
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "quantity": "generation_balanced_accuracy",
+    "match": true
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "quantity": "generation_pass",
+    "match": true
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "quantity": "generation_competent_generator",
+    "match": true
+  },
+  {
+    "model": "olmo2-7b-instruct",
+    "quantity": "score_auc",
+    "match": true
+  },
+  {
+    "model": "olmo2-7b-instruct",
+    "quantity": "score_n_success",
+    "match": true
+  },
+  {
+    "model": "olmo2-7b-instruct",
+    "quantity": "score_n_failure",
+    "match": true
+  },
+  {
+    "model": "olmo2-7b-instruct",
+    "quantity": "score_share_fail_positive",
+    "match": true
+  },
+  {
+    "model": "olmo2-7b-instruct",
+    "quantity": "score_share_succ_positive",
+    "match": true
+  },
+  {
+    "model": "olmo2-7b-instruct",
+    "quantity": "score_pass",
+    "match": true
+  },
+  {
+    "model": "olmo2-7b-instruct",
+    "quantity": "generation_other_share",
+    "match": true
+  },
+  {
+    "model": "olmo2-7b-instruct",
+    "quantity": "generation_n",
+    "match": true
+  },
+  {
+    "model": "olmo2-7b-instruct",
+    "quantity": "generation_tpr",
+    "match": true
+  },
+  {
+    "model": "olmo2-7b-instruct",
+    "quantity": "generation_tnr",
+    "match": true
+  },
+  {
+    "model": "olmo2-7b-instruct",
+    "quantity": "generation_balanced_accuracy",
+    "match": true
+  },
+  {
+    "model": "olmo2-7b-instruct",
+    "quantity": "generation_pass",
+    "match": true
+  },
+  {
+    "model": "olmo2-7b-instruct",
+    "quantity": "generation_competent_generator",
+    "match": true
+  },
+  {
+    "model": "qwen3-8b",
+    "quantity": "score_auc",
+    "match": true
+  },
+  {
+    "model": "qwen3-8b",
+    "quantity": "score_n_success",
+    "match": true
+  },
+  {
+    "model": "qwen3-8b",
+    "quantity": "score_n_failure",
+    "match": true
+  },
+  {
+    "model": "qwen3-8b",
+    "quantity": "score_share_fail_positive",
+    "match": true
+  },
+  {
+    "model": "qwen3-8b",
+    "quantity": "score_share_succ_positive",
+    "match": true
+  },
+  {
+    "model": "qwen3-8b",
+    "quantity": "score_pass",
+    "match": true
+  },
+  {
+    "model": "qwen3-8b",
+    "quantity": "generation_other_share",
+    "match": true
+  },
+  {
+    "model": "qwen3-8b",
+    "quantity": "generation_n",
+    "match": true
+  },
+  {
+    "model": "qwen3-8b",
+    "quantity": "generation_tpr",
+    "match": true
+  },
+  {
+    "model": "qwen3-8b",
+    "quantity": "generation_tnr",
+    "match": true
+  },
+  {
+    "model": "qwen3-8b",
+    "quantity": "generation_balanced_accuracy",
+    "match": true
+  },
+  {
+    "model": "qwen3-8b",
+    "quantity": "generation_pass",
+    "match": true
+  },
+  {
+    "model": "qwen3-8b",
+    "quantity": "generation_competent_generator",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "score_auc",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "score_n_success",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "score_n_failure",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "score_share_fail_positive",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "score_share_succ_positive",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "score_pass",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "generation_other_share",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "generation_n",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "generation_tpr",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "generation_tnr",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "generation_balanced_accuracy",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "generation_pass",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "generation_competent_generator",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "score_auc",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "score_n_success",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "score_n_failure",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "score_share_fail_positive",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "score_share_succ_positive",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "score_pass",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "generation_other_share",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "generation_n",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "generation_tpr",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "generation_tnr",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "generation_balanced_accuracy",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "generation_pass",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "generation_competent_generator",
+    "match": true
+  },
+  {
+    "model": "minimal",
+    "quantity": "audit_confusion",
+    "match": true
+  },
+  {
+    "model": "minimal",
+    "quantity": "audit_agreement",
+    "match": true
+  },
+  {
+    "model": "minimal",
+    "quantity": "audit_reversals",
+    "match": true
+  },
+  {
+    "model": "llama3.1-8b",
+    "quantity": "audit_n",
+    "match": true
+  },
+  {
+    "model": "llama3.1-8b",
+    "quantity": "audit_agree",
+    "match": true
+  },
+  {
+    "model": "llama3.1-8b",
+    "quantity": "audit_reversals",
+    "match": true
+  },
+  {
+    "model": "qwen3-8b",
+    "quantity": "audit_n",
+    "match": true
+  },
+  {
+    "model": "qwen3-8b",
+    "quantity": "audit_agree",
+    "match": true
+  },
+  {
+    "model": "qwen3-8b",
+    "quantity": "audit_reversals",
+    "match": true
+  },
+  {
+    "model": "minimal",
+    "quantity": "certified_models",
+    "match": true
+  },
+  {
+    "model": "minimal",
+    "quantity": "audit_pass",
+    "match": true
+  },
+  {
+    "model": "strong",
+    "quantity": "audit_confusion",
+    "match": true
+  },
+  {
+    "model": "strong",
+    "quantity": "audit_agreement",
+    "match": true
+  },
+  {
+    "model": "strong",
+    "quantity": "audit_reversals",
+    "match": true
+  },
+  {
+    "model": "gemma4-31b-it",
+    "quantity": "audit_n",
+    "match": true
+  },
+  {
+    "model": "gemma4-31b-it",
+    "quantity": "audit_agree",
+    "match": true
+  },
+  {
+    "model": "gemma4-31b-it",
+    "quantity": "audit_reversals",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "audit_n",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "audit_agree",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "audit_reversals",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "audit_n",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "audit_agree",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "audit_reversals",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b-think",
+    "quantity": "audit_n",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b-think",
+    "quantity": "audit_agree",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b-think",
+    "quantity": "audit_reversals",
+    "match": true
+  },
+  {
+    "model": "strong",
+    "quantity": "certified_models",
+    "match": true
+  },
+  {
+    "model": "strong",
+    "quantity": "audit_pass",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "greedy_shift_C",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "greedy_shift_C_n",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "sampled_shift_C_validity",
+    "match": true
+  },
+  {
+    "model": "qwen3.5-9b",
+    "quantity": "sampled_shift_C_validity_n",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "greedy_shift_C",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "greedy_shift_C_n",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "sampled_shift_C_validity",
+    "match": true
+  },
+  {
+    "model": "qwen3.8-27b",
+    "quantity": "sampled_shift_C_validity_n",
+    "match": true
+  }
+]

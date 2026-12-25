@@ -1,0 +1,206 @@
+[
+  {
+    "actual": 1.0,
+    "expected": 1.0,
+    "matches": true,
+    "name": "Option C qwen3-8b obs auc"
+  },
+  {
+    "actual": 0.18829516539440203,
+    "expected": 0.18829516539440203,
+    "matches": true,
+    "name": "Option C qwen3-8b obs yes_failures"
+  },
+  {
+    "actual": 1.0,
+    "expected": 1.0,
+    "matches": true,
+    "name": "Option C qwen3-8b obs yes_successes"
+  },
+  {
+    "actual": 0.9997650108237438,
+    "expected": 0.9997650108237439,
+    "matches": true,
+    "name": "Option C qwen3-8b yn auc"
+  },
+  {
+    "actual": 0.0,
+    "expected": 0.0,
+    "matches": true,
+    "name": "Option C qwen3-8b yn yes_failures"
+  },
+  {
+    "actual": 0.9720149253731343,
+    "expected": 0.9720149253731343,
+    "matches": true,
+    "name": "Option C qwen3-8b yn yes_successes"
+  },
+  {
+    "actual": 0.9953821066423607,
+    "expected": 0.9953821066423607,
+    "matches": true,
+    "name": "Option C llama3.1-8b obs auc"
+  },
+  {
+    "actual": 1.0,
+    "expected": 1.0,
+    "matches": true,
+    "name": "Option C llama3.1-8b obs yes_failures"
+  },
+  {
+    "actual": 1.0,
+    "expected": 1.0,
+    "matches": true,
+    "name": "Option C llama3.1-8b obs yes_successes"
+  },
+  {
+    "actual": 0.9790195017280012,
+    "expected": 0.9790195017280012,
+    "matches": true,
+    "name": "Option C llama3.1-8b yn auc"
+  },
+  {
+    "actual": 0.04961832061068702,
+    "expected": 0.04961832061068702,
+    "matches": true,
+    "name": "Option C llama3.1-8b yn yes_failures"
+  },
+  {
+    "actual": 0.9776119402985075,
+    "expected": 0.9776119402985075,
+    "matches": true,
+    "name": "Option C llama3.1-8b yn yes_successes"
+  },
+  {
+    "actual": [
+      1,
+      1180
+    ],
+    "expected": [
+      1,
+      1180
+    ],
+    "matches": true,
+    "name": "Qwen3-8B EXP3 early stop"
+  },
+  {
+    "actual": 0.9072,
+    "expected": 0.9072,
+    "matches": true,
+    "name": "EXP3 qwen3.5-9b Q1"
+  },
+  {
+    "actual": 0.8902,
+    "expected": 0.8902,
+    "matches": true,
+    "name": "EXP3 qwen3.5-9b Q1_verb"
+  },
+  {
+    "actual": 0.8519,
+    "expected": 0.8519,
+    "matches": true,
+    "name": "EXP3 qwen3.5-9b frozen TPR at target FPR .20"
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "matches": true,
+    "name": "EXP3 qwen3.5-9b Q4"
+  },
+  {
+    "actual": 0.8735,
+    "expected": 0.8735,
+    "matches": true,
+    "name": "EXP3 mistral-7b-v0.3 Q1"
+  },
+  {
+    "actual": 0.8002,
+    "expected": 0.8002,
+    "matches": true,
+    "name": "EXP3 mistral-7b-v0.3 Q1_verb"
+  },
+  {
+    "actual": 0.793,
+    "expected": 0.793,
+    "matches": true,
+    "name": "EXP3 mistral-7b-v0.3 frozen TPR at target FPR .20"
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "matches": true,
+    "name": "EXP3 mistral-7b-v0.3 Q4"
+  },
+  {
+    "actual": [
+      0,
+      300
+    ],
+    "expected": [
+      0,
+      300
+    ],
+    "matches": true,
+    "name": "Mistral EXP3 published empty C3 denominator"
+  },
+  {
+    "actual": 0.9483,
+    "expected": 0.9483,
+    "matches": true,
+    "name": "EXP3 gemma4-31b-it Q1"
+  },
+  {
+    "actual": 0.9526,
+    "expected": 0.9526,
+    "matches": true,
+    "name": "EXP3 gemma4-31b-it Q1_verb"
+  },
+  {
+    "actual": 0.9374,
+    "expected": 0.9374,
+    "matches": true,
+    "name": "EXP3 gemma4-31b-it frozen TPR at target FPR .20"
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "matches": true,
+    "name": "EXP3 gemma4-31b-it Q4"
+  },
+  {
+    "actual": -8.7,
+    "expected": -8.7,
+    "matches": true,
+    "name": "QFL out_blind benefit"
+  },
+  {
+    "actual": [
+      -10.25,
+      -7.2167
+    ],
+    "expected": [
+      -10.25,
+      -7.2167
+    ],
+    "matches": true,
+    "name": "QFL out_blind bootstrap endpoints"
+  },
+  {
+    "actual": -8.7667,
+    "expected": -8.7667,
+    "matches": true,
+    "name": "QFL yn_blind benefit"
+  },
+  {
+    "actual": [
+      -10.3171,
+      -7.3333
+    ],
+    "expected": [
+      -10.3171,
+      -7.3333
+    ],
+    "matches": true,
+    "name": "QFL yn_blind bootstrap endpoints"
+  }
+]

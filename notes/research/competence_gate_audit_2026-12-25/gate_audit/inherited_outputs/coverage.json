@@ -1,0 +1,38 @@
+{
+  "babyai_cross_env": {
+    "PARTIAL": "ALFWorld and TextWorld rules-arm entries are not scored by this pipeline; x34_crossenv_rules.md \u00a75 reads four entries. This is not v1's cross-environment outcome.",
+    "c1": "not determined (no model competent in every readable environment)",
+    "c2": "C2 not determined",
+    "claim_set": [],
+    "not_readable": [
+      "babyai",
+      "tau"
+    ],
+    "readable": [],
+    "result_is_matrix": true
+  },
+  "x2": {
+    "full": {
+      "cross_environment": "not determined",
+      "role": "descriptive (R1 decides at token 2 in TextWorld, token 1 in ALFWorld)"
+    },
+    "yn": {
+      "cross_environment": "shift in both; C2 not determined",
+      "role": "claim"
+    }
+  },
+  "x2_c2": {
+    "full": [],
+    "yn": [
+      "olmo2-7b-instruct",
+      "qwen3-8b"
+    ]
+  },
+  "x2_primary": {
+    "full": [],
+    "yn": [
+      "olmo2-7b-instruct",
+      "qwen3-8b"
+    ]
+  }
+}

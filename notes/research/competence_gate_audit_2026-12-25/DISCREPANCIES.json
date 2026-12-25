@@ -1,0 +1,15 @@
+{
+  "checks_passed": 38,
+  "numeric_discrepancies": [],
+  "specialist_check_files": [
+    "pa67_audit/reproductions.json",
+    "evidence_audit/verification.json",
+    "paperb_audit/checks.tsv",
+    "paperb_audit/synthesis_checks.tsv"
+  ],
+  "interpretive_discrepancies": [
+    "Option C opening action type separates all replay labels; within-menu AUROC does not control for action type.",
+    "PA67 separate forwards produce some impossible first-token mass sums.",
+    "PB-SC forecast adequacy is sensitive to joint eligibility."
+  ]
+}

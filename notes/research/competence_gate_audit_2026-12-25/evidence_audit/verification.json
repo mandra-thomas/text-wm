@@ -1,0 +1,65 @@
+{
+  "inputs": {
+    "BG/runs_0d18a1acad46/calibration/gemma4-31b-it/scores.jsonl": "fca74d2b4e8ff7b7668b1a42d341b5baf6ae7a44967568f57e5607ceed7bf80c",
+    "BG/runs_0d18a1acad46/calibration/llama3.1-8b/scores.jsonl": "4c048bf750f8e810e3dd1368c35f107891f8592a394348ae818294e08d0d49d2",
+    "BG/runs_0d18a1acad46/calibration/mistral-7b-v0.3/scores.jsonl": "1f6d91a4c9e0c262168600aa891799cb52590a8ddd8c41329f3c064986b66843",
+    "BG/runs_0d18a1acad46/calibration/olmo2-7b-instruct/scores.jsonl": "b0952a661adef8fb880ecb442f1c26437b4edd268c3b15b968f73bdc0d9ac622",
+    "BG/runs_0d18a1acad46/calibration/qwen3-8b/scores.jsonl": "b178fd0e3d7b37c8413fee9c5e3332237674d4d482c1e5d2e8b01a7cf64e215f",
+    "BG/runs_0d18a1acad46/calibration/qwen3.5-9b/scores.jsonl": "58f1c058cfefba45471e216ac066bf1737b1f7bae42419fea6e4750a53ccbde2",
+    "BG/runs_0d18a1acad46/calibration/qwen3.8-27b/scores.jsonl": "46e089d6bc7615b473b1ded179fc99de54494113ac833e9db7d80f65d8283214",
+    "BG/runs_0d18a1acad46/evaluation/gemma4-31b-it/scores.jsonl": "8be9c5d3ebe7b3ecfc2a0cfe79cf28576cd53ade6905c7f70b099eaa5a704367",
+    "BG/runs_0d18a1acad46/evaluation/llama3.1-8b/scores.jsonl": "c073136f2cf0e3239b911d61b2d137cee60f0e2413a35585b5c568586a0ea8eb",
+    "BG/runs_0d18a1acad46/evaluation/mistral-7b-v0.3/scores.jsonl": "bd0c5f5baefddda6300989ad57a4184b8ca52ffe335196ad8a0b92edccd799b5",
+    "BG/runs_0d18a1acad46/evaluation/olmo2-7b-instruct/scores.jsonl": "6fe64e22e44b5c9f8034529be2a264ed3bc42d1bf6e999099d49cc92da927c30",
+    "BG/runs_0d18a1acad46/evaluation/qwen3-8b/scores.jsonl": "19ea3faab839c3f87a34477bab7f389aa5ed38b841c154a9df5c13401527677a",
+    "BG/runs_0d18a1acad46/evaluation/qwen3.5-9b/scores.jsonl": "55a220bd9fa5aa1ccffa324d61c85dd4f789f8a9df6471ded62065def60fdfda",
+    "BG/runs_0d18a1acad46/evaluation/qwen3.8-27b/scores.jsonl": "6381c38d69737bfe08f3bbbd8f9b7901382a00b09a47617d5c3f20455409f500",
+    "BG/runs_0d18a1acad46/items/items_calibration.jsonl": "ac6a9b20e11abba299c42c6151e9ff763ce53bbd6c251b3095c01ab4f429ecc1",
+    "BG/runs_0d18a1acad46/items/items_evaluation.jsonl": "ccf98fedee518eda95f7c9486fd4181f12d6ab3f0a7628b1194c340a4006aa34",
+    "BG/runs_0d18a1acad46/items/items_practice.jsonl": "c68c6756adfd5c59fc7d338a8c61d7930bfb1198cd3a1d54f986340460a14b16",
+    "BG/runs_0d18a1acad46/practice/gemma4-31b-it/scores.jsonl": "d0b8bc35a8fdfcc707d109cf0c8d9055a6ddd1172cebb7da7846df21c4ed7b22",
+    "BG/runs_0d18a1acad46/practice/llama3.1-8b/scores.jsonl": "c5776dbc89acd6922dd2b2b016807ebeed4594e31606b8de4ab50ac80032b63b",
+    "BG/runs_0d18a1acad46/practice/mistral-7b-v0.3/scores.jsonl": "2ce0294d4dfd2cb69d2388c1acd58eb18ad76954306a6a967401b45d5c0d1b08",
+    "BG/runs_0d18a1acad46/practice/olmo2-7b-instruct/scores.jsonl": "f5ffacf1bebd45193a26d34e2f925c3f71ef3005411585eb35368af62c55a9e7",
+    "BG/runs_0d18a1acad46/practice/qwen3-8b/scores.jsonl": "edbeefd3c9ec460754b0af57ca236d870c978d60ddfc18fa582cde559b81a1dd",
+    "BG/runs_0d18a1acad46/practice/qwen3.5-9b/scores.jsonl": "b8288740c865971fad4742451f89ffbcc781b01149e1cc9ace1d730d10ab2dab",
+    "BG/runs_0d18a1acad46/practice/qwen3.8-27b/scores.jsonl": "8352c4ca154cfb4a626def498dc9c83c5971a9572a8b6d7ca7830e743b9bcbde",
+    "CSA/scores/gemma4-31b-it/conf/DONE.json": "375d0fa42ab4d17f8548976d95b2553fb00061dc7eed2cf4cc43d65c2f7d1423",
+    "CSA/scores/gemma4-31b-it/dev/DONE.json": "bf9ab046627d0e1eb77894255508ebabfba416650da2fe7744f7f672c33bc6b9",
+    "CSA/scores/qwen3-8b/conf/DONE.json": "685145a328e2b5804d9cfeca038a274959a70f127dbeaf78c11e1a6e5510a5b6",
+    "CSA/scores/qwen3-8b/dev/DONE.json": "e1ac3c68a855890274c5236ce9cfba6cdf93af7bfeac4a2fc1a89bed28fcdb44",
+    "CSA/scores/qwen3.5-9b/conf/DONE.json": "d6eca432b89328d88e87dbf7ee31dd205706dd2e2747a0b85f169a2576fcec3f",
+    "CSA/scores/qwen3.5-9b/dev/DONE.json": "6bd884b0e64d5f3b95f2494706a186ad0d1369f824aa7dbbfcc39a0b158d2c40",
+    "research-BG-design-frozen-2026-12-15:wf/research/bg/build.py": "b4558ae01b307581cd56a885cb3da8f2f2ff7f45c98a9b1b77f5c5bb152ab8b2",
+    "research-BG-design-frozen-2026-12-15:wf/research/bg/frozen.json": "02e3c03937afeb8810749758a83c7b20cf0384d78bc94050e05595fa96e51e27",
+    "research-BG-design-frozen-2026-12-15:wf/research/bg/world.py": "2e641c74b8fa7f8ff8a242d466e3feeb1cc9bc3a366db21afa121a29b650000f",
+    "research-CSA-competing-sources-design-frozen-2026-12-23:wf/research/csa/gen.py": "a64891cf3ae05ab0d27f6747bc5126009ef284276a8998dec02b7f3f2cbfc257",
+    "research-CSA-competing-sources-design-frozen-2026-12-23:wf/research/csa/objects.txt": "944ba9639399fe696b9e72af308b9cb800b0c0c2fbf8e6ead0f038de3614fee3"
+  },
+  "planted_pass": true,
+  "prompts": {
+    "BG/calibration": {
+      "families": 16,
+      "prompt_sha256": "12a2a861a81809bdce6a41d045f0f9ead092ac405702e8d7f7447c9576aca1d5",
+      "types": 36
+    },
+    "BG/evaluation": {
+      "families": 64,
+      "prompt_sha256": "18328760c7d0c152963eae7bfdd518c8cb40d6848107be7dc5f623bafbe4dee1",
+      "types": 476
+    },
+    "BG/practice": {
+      "families": 16,
+      "prompt_sha256": "08a36748c2e76599f323f8873d891d7f84f7d60500c1c33326e87973ffb0f5fd",
+      "types": 152
+    },
+    "CSA/conf": {
+      "families": 256,
+      "frozen_units_verified": true
+    },
+    "CSA/dev": {
+      "families": 64,
+      "frozen_units_verified": true
+    }
+  }
+}

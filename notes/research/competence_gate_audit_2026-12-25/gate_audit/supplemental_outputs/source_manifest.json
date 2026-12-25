@@ -1,0 +1,10 @@
+{
+  "text-wm-fix24/runs/textcraft_score/shard_00_of_04/scoring.jsonl": "6c7ed51755c63f0f1aaa29647b806bd71afcbc2046897db8553c170bf534cc87",
+  "text-wm-fix24/runs/textcraft_score/shard_01_of_04/scoring.jsonl": "4dcb13ce538fdc3c637e32999cc349405f62ba923c81828869f0a4343ae92fb0",
+  "text-wm-fix24/runs/textcraft_score/shard_02_of_04/scoring.jsonl": "d87bdcf8c3b9dc079026f6523a052d9af94f41b0a9e955027616d3c89f6e2071",
+  "text-wm-fix24/runs/textcraft_score/shard_03_of_04/scoring.jsonl": "7ca01a70865151030c27f36e578c03fc6f1d563ef1ba960ae537f3ddbb63945d",
+  "git:65227845c42ddea9a732232fc2b4d961b61dc392:notes/textcraft_llama_competence_metrics.json": "87cdd583450e25b7d3977559b8099d0508958d3b87cde27d61a8f8da3b4f4c0d",
+  "git:65227845c42ddea9a732232fc2b4d961b61dc392:wf/textcraft/data/items.jsonl": "3b81ac3ff41f0dae2b0aead538db197d6510c2ae8ce1a4f50b87d49aa5e421a6",
+  "git:d01e8cde0babbc89dc75e530ee17cd5efc2ae18f:notes/families_metrics.json": "6bc05b4d0775060a01e5d11f1d724ba3c096921c9987bd108b7fdda645596750",
+  "git:d01e8cde0babbc89dc75e530ee17cd5efc2ae18f:notes/families_waveb_metrics_2026-11-26.json": "cd015ba48ef2822ece701b4937c9162501f06be47b9435d27fa6b165999e609d"
+}

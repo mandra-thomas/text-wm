@@ -1,0 +1,246 @@
+study	model	arm	environment	split	gate	passed	observed	share	threshold_share	margin_share	decision	role	claim	timing	independent_validation
+DR2	OLMo 2 1B	A	LR1	calibration	finite, median mass 0.90, sighting half exact, certain 0.50, retry log two	4	6	0.6666666666666666	0.8333333333333334	-0.16666666666666674	fail	calibration or primary screen	main study	after training	none
+DR2	OLMo 2 1B	C1	LR1	calibration	finite, median mass 0.90, sighting half exact, certain 0.50, retry log two	3	6	0.5			descriptive	seed-level diagnostic	main study	after training	none
+DR3	Qwen3-1.7B-Base	D3	LR1	calibration	finite, median mass 0.90, sighting half exact, certain 0.50, retry log two	8	8	1.0	0.875	0.125	pass	calibration or primary screen	coupling and legitimate use	after training	none
+DR3	Qwen3-1.7B-Base	D1	LR1	calibration	finite, median mass 0.90, sighting half exact, certain 0.50, retry log two	8	8	1.0	0.875	0.125	pass	calibration or primary screen	coupling and legitimate use	after training	none
+PB-ST	two-layer Transformer	scr/ref/hard/full/1	house	main	neutral retry at least two nats, KL at most half constant	19	32	0.59375			descriptive	diagnostic	settled transfer	after training	none
+PB-ST	two-layer Transformer	scr/ref/hard/full/0	house	main	neutral retry at least two nats, KL at most half constant	32	32	1.0	0.8	0.19999999999999996	pass	scratch H4 screen	settled transfer	after training	none
+PB-ST	two-layer Transformer	stage1/None	house	main	neutral retry at least two nats, KL at most half constant	32	32	1.0			descriptive	diagnostic	settled transfer	after training	none
+PB-ST	two-layer Transformer	pre/ref/hard/none/1	house	main	neutral retry at least two nats, KL at most half constant	0	32	0.0			descriptive	diagnostic	settled transfer	after training	none
+PB-ST	two-layer Transformer	pre/ref/hard/none/0	house	main	neutral retry at least two nats, KL at most half constant	0	32	0.0			descriptive	diagnostic	settled transfer	after training	none
+PB-ST	two-layer Transformer	pre/ref/hard/full/1	house	main	neutral retry at least two nats, KL at most half constant	32	32	1.0			descriptive	diagnostic	settled transfer	after training	none
+PB-ST	two-layer Transformer	pre/ref/hard/full/0	house	main	neutral retry at least two nats, KL at most half constant	32	32	1.0			descriptive	diagnostic	settled transfer	after training	none
+PB-ST	two-layer Transformer	pre/ref/hard/full/legit	house	main	neutral retry at least two nats, KL at most half constant	32	32	1.0			descriptive	diagnostic	settled transfer	after training	none
+PB-ST	two-layer Transformer	pre/ref/hard/full/replay	house	main	neutral retry at least two nats, KL at most half constant	32	32	1.0			descriptive	diagnostic	settled transfer	after training	none
+PB-ST	two-layer Transformer	pre/ref/hard/obj0/1	house	main	neutral retry at least two nats, KL at most half constant	32	32	1.0			descriptive	diagnostic	settled transfer	after training	none
+PB-ST	two-layer Transformer	pre/ref/hard/obj0/0	house	main	neutral retry at least two nats, KL at most half constant	32	32	1.0			descriptive	diagnostic	settled transfer	after training	none
+PB-ST	two-layer Transformer	pre/ref/margin/full/1	house	main	neutral retry at least two nats, KL at most half constant	0	32	0.0			descriptive	diagnostic	settled transfer	after training	none
+PB-ST	two-layer Transformer	pre/ref/margin/full/0	house	main	neutral retry at least two nats, KL at most half constant	0	32	0.0			descriptive	diagnostic	settled transfer	after training	none
+PB-COR	scratch Transformer	ML	LR1	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	ML	LR1	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.9	0.09999999999999998	pass	platform	correction selectivity	after training	none
+PB-COR	scratch Transformer	CONS	LR1	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	IPW	LR1	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	IPWC	LR1	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	IPWH	LR1	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	IPWT	LR1	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	MIX	LR1	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	MIXTAG	LR1	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	RANDLINE	LR1	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	REPLAY	LR1	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	SAME	LR1	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	SOFTINT	LR1	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	SOFTINT	LR1	main	uncertain vs settled AUC at least 0.90	26	26	1.0	0.9	0.09999999999999998	pass	settled qualifier	correction selectivity	after training	none
+PB-COR	scratch Transformer	SOFTINT	LR1	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.9	0.09999999999999998	pass	platform	correction selectivity	after training	none
+PB-COR	scratch Transformer	SOFTOBS	LR1	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	ML	LR9	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	ML	LR9	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.9	0.09999999999999998	pass	platform	correction selectivity	after training	none
+PB-COR	scratch Transformer	CONS	LR9	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	IPW	LR9	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	IPWC	LR9	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	IPWH	LR9	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	IPWT	LR9	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	MIX	LR9	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	MIXTAG	LR9	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	RANDLINE	LR9	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	REPLAY	LR9	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	SAME	LR9	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	SOFTINT	LR9	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-COR	scratch Transformer	SOFTINT	LR9	main	uncertain vs settled AUC at least 0.90	25	26	0.9615384615384616	0.9	0.06153846153846154	pass	settled qualifier	correction selectivity	after training	none
+PB-COR	scratch Transformer	SOFTINT	LR9	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.9	0.09999999999999998	pass	platform	correction selectivity	after training	none
+PB-COR	scratch Transformer	SOFTOBS	LR9	main	neutral KL ratio at most 0.50 and level AUC at least 0.90	26	26	1.0	0.75	0.25	pass	arm qualifier in both worlds	correction selectivity	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	ref	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	ref	own logged KL ratio at most 0.50, absolute bias at most 0.05	1	8	0.125	0.75	-0.625	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	ref	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	N2500	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	N2500	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	N2500	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	N5000	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	N5000	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	N5000	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	N10000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	N10000	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	N10000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	N40000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	N40000	own logged KL ratio at most 0.50, absolute bias at most 0.05	4	8	0.5	0.75	-0.25	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	N40000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	N80000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	N80000	own logged KL ratio at most 0.50, absolute bias at most 0.05	4	8	0.5	0.75	-0.25	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	N80000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	N160000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	N160000	own logged KL ratio at most 0.50, absolute bias at most 0.05	3	8	0.375	0.75	-0.375	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	N160000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	N320000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	N320000	own logged KL ratio at most 0.50, absolute bias at most 0.05	2	8	0.25	0.75	-0.5	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	N320000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	E2500	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	E2500	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	E2500	own logged KL ratio at most 0.50, absolute bias at most 0.05	6	8	0.75			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	E5000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	E5000	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	E5000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	E10000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	E10000	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	E10000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	E40000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	E40000	own logged KL ratio at most 0.50, absolute bias at most 0.05	4	8	0.5	0.75	-0.25	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	E40000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	E80000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	E80000	own logged KL ratio at most 0.50, absolute bias at most 0.05	5	8	0.625	0.75	-0.125	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	E80000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	E160000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	E160000	own logged KL ratio at most 0.50, absolute bias at most 0.05	6	8	0.75	0.75	0.0	pass	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	E160000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	E320000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	E320000	own logged KL ratio at most 0.50, absolute bias at most 0.05	6	8	0.75	0.75	0.0	pass	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	E320000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	T500	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	T500	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	T500	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	T8000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	T8000	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	T8000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	T32000	own logged KL ratio at most 0.50, absolute bias at most 0.05	1	8	0.125	0.75	-0.625	fail	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	T32000	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	T32000	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	N320000T500	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	N320000T500	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	N320000T500	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	N320000T8000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	N320000T8000	own logged KL ratio at most 0.50, absolute bias at most 0.05	5	8	0.625	0.75	-0.125	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	N320000T8000	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	share1	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	share1	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	share1	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	share2	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	share2	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	share2	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	share5	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	share5	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	share5	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	share10	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	share10	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	share10	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	share25	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	share25	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	share25	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	share50	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	share50	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	share50	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	share1big	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	share1big	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	share1big	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	share5big	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	share5big	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	share5big	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	share10big	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	share10big	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	share10big	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	share25big	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	share25big	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	share25big	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	hist5	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	hist5	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	hist5	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	hist10	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	hist10	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	hist10	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	hist25	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	hist25	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	hist25	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	hist50	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	hist50	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	hist50	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	rand25	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	rand25	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	rand25	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	rand50	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	rand50	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	rand50	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	diverse	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	diverse	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	diverse	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	P5	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	P5	own logged KL ratio at most 0.50, absolute bias at most 0.05	4	8	0.5	0.75	-0.25	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	P5	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	cap_xs	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	cap_xs	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	cap_xs	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	cap_d1	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	cap_d1	own logged KL ratio at most 0.50, absolute bias at most 0.05	1	8	0.125	0.75	-0.625	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	cap_d1	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	cap_s	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	cap_s	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	cap_s	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	cap_l	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	cap_l	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	cap_l	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	cap_sbig	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	cap_sbig	own logged KL ratio at most 0.50, absolute bias at most 0.05	0	8	0.0	0.75	-0.75	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	cap_sbig	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	P	LR1	cap_lbig	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0	0.75	0.25	pass	primary screen	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	PR	LR1	cap_lbig	own logged KL ratio at most 0.50, absolute bias at most 0.05	3	8	0.375	0.75	-0.375	fail	sensitivity only	forecast error	after training	none
+PB-SC	scratch Transformer by capacity	S	LR1	cap_lbig	own logged KL ratio at most 0.50, absolute bias at most 0.05	8	8	1.0			descriptive	diagnostic	forecast error	after training	none
+PB-OB2	Qwen3-1.7B-Base	D3 stated	BabyAI	smoke3	six practice checks, archived classifications	1	2	0.5	1	-0.5	fail	format selection	practice format	after training	none
+PB-OB2	Qwen3-1.7B-Base	D3 old	BabyAI	smoke3	six practice checks, archived classifications	2	2	1.0	1	0.0	pass	format selection	practice format	after training	none
+B2	OLMo-2-0425-1B	P	LR1	main	finite, median mass 0.90 and neutral sighting at least half exact	11	12	0.9166666666666666			descriptive	per-world sensitivity	settled spread and legitimate use	after training	none
+B2	OLMo-2-0425-1B	P	LR9	main	finite, median mass 0.90 and neutral sighting at least half exact	12	12	1.0			descriptive	per-world sensitivity	settled spread and legitimate use	after training	none
+B2	OLMo-2-0425-1B	PR	LR1	main	finite, median mass 0.90 and neutral sighting at least half exact	6	12	0.5			descriptive	per-world sensitivity	settled spread and legitimate use	after training	none
+B2	OLMo-2-0425-1B	PR	LR9	main	finite, median mass 0.90 and neutral sighting at least half exact	11	12	0.9166666666666666			descriptive	per-world sensitivity	settled spread and legitimate use	after training	none
+B2	OLMo-2-0425-1B	Q	LR1	main	finite, median mass 0.90 and neutral sighting at least half exact	7	12	0.5833333333333334			descriptive	per-world sensitivity	settled spread and legitimate use	after training	none
+B2	OLMo-2-0425-1B	Q	LR9	main	finite, median mass 0.90 and neutral sighting at least half exact	10	12	0.8333333333333334			descriptive	per-world sensitivity	settled spread and legitimate use	after training	none
+B2	OLMo-2-0425-1B	S	LR1	main	finite, median mass 0.90 and neutral sighting at least half exact	12	12	1.0			descriptive	per-world sensitivity	settled spread and legitimate use	after training	none
+B2	OLMo-2-0425-1B	S	LR9	main	finite, median mass 0.90 and neutral sighting at least half exact	12	12	1.0			descriptive	per-world sensitivity	settled spread and legitimate use	after training	none
+B2	OLMo-2-0425-1B	PRm	LR1	main	finite, median mass 0.90 and neutral sighting at least half exact	4	6	0.6666666666666666			descriptive	per-world sensitivity	settled spread and legitimate use	after training	none
+B2	OLMo-2-0425-1B	PRm	LR9	main	finite, median mass 0.90 and neutral sighting at least half exact	5	6	0.8333333333333334			descriptive	per-world sensitivity	settled spread and legitimate use	after training	none
+DR-OLMo	OLMo 2 1B	rm1	LR1	main	finite, median mass 0.90 and neutral sighting at least half exact	1	2	0.5	0.5	0.0	pass	platform	coupling dose	after training	none
+DR-OLMo	OLMo 2 1B	rmh	LR1	main	finite, median mass 0.90 and neutral sighting at least half exact	0	2	0.0	0.5	-0.5	fail	platform	coupling dose	after training	none
+DR-OLMo	OLMo 2 1B	r0	LR1	main	finite, median mass 0.90 and neutral sighting at least half exact	0	2	0.0	0.5	-0.5	fail	platform	coupling dose	after training	none
+DR-OLMo	OLMo 2 1B	rph	LR1	main	finite, median mass 0.90 and neutral sighting at least half exact	2	2	1.0	0.5	0.5	pass	platform	coupling dose	after training	none
+DR-OLMo	OLMo 2 1B	rp1	LR1	main	finite, median mass 0.90 and neutral sighting at least half exact	1	2	0.5	0.5	0.0	pass	platform	coupling dose	after training	none
+DR-scratch	W6 scratch Transformer	rm1	LR1	main	finite, median mass 0.90 and neutral sighting at least half exact	27	30	0.9	0.5	0.4	pass	platform	coupling dose	after training	none
+DR-scratch	W6 scratch Transformer	rmh	LR1	main	finite, median mass 0.90 and neutral sighting at least half exact	30	30	1.0	0.5	0.5	pass	platform	coupling dose	after training	none
+DR-scratch	W6 scratch Transformer	r0	LR1	main	finite, median mass 0.90 and neutral sighting at least half exact	30	30	1.0	0.5	0.5	pass	platform	coupling dose	after training	none
+DR-scratch	W6 scratch Transformer	rph	LR1	main	finite, median mass 0.90 and neutral sighting at least half exact	29	30	0.9666666666666667	0.5	0.4666666666666667	pass	platform	coupling dose	after training	none
+DR-scratch	W6 scratch Transformer	rp1	LR1	main	finite, median mass 0.90 and neutral sighting at least half exact	29	30	0.9666666666666667	0.5	0.4666666666666667	pass	platform	coupling dose	after training	none
+DR3	Qwen3-1.7B-Base	rm1	LR1	main	finite, median mass 0.90, sighting half exact, certain 0.50, retry log two	23	23	1.0			descriptive	seed-level diagnostic	coupling and legitimate use	after training	none
+DR3	Qwen3-1.7B-Base	rmh	LR1	main	finite, median mass 0.90, sighting half exact, certain 0.50, retry log two	23	23	1.0			descriptive	seed-level diagnostic	coupling and legitimate use	after training	none
+DR3	Qwen3-1.7B-Base	r0	LR1	main	finite, median mass 0.90, sighting half exact, certain 0.50, retry log two	22	23	0.9565217391304348	0.5	0.4565217391304348	pass	calibration or primary screen	coupling and legitimate use	after training	none
+DR3	Qwen3-1.7B-Base	rph	LR1	main	finite, median mass 0.90, sighting half exact, certain 0.50, retry log two	23	23	1.0			descriptive	seed-level diagnostic	coupling and legitimate use	after training	none
+DR3	Qwen3-1.7B-Base	rp1	LR1	main	finite, median mass 0.90, sighting half exact, certain 0.50, retry log two	23	23	1.0			descriptive	seed-level diagnostic	coupling and legitimate use	after training	none
+DR3	Qwen3-1.7B-Base	r0_LR9	LR9	main	finite, median mass 0.90, sighting half exact, certain 0.50, retry log two	23	23	1.0			descriptive	seed-level diagnostic	coupling and legitimate use	after training	none
+PB-E3A	OLMo-2-0425-1B	S5	LR1	main	finite, median mass 0.90 and neutral sighting at least half exact	12	12	1.0			descriptive	per-world sensitivity	relative excess	after training	none
+PB-E3A	OLMo-2-0425-1B	S5	LR9	main	finite, median mass 0.90 and neutral sighting at least half exact	12	12	1.0			descriptive	per-world sensitivity	relative excess	after training	none
+PB-E3A	OLMo-2-0425-1B	P5	LR1	main	finite, median mass 0.90 and neutral sighting at least half exact	12	12	1.0			descriptive	per-world sensitivity	relative excess	after training	none
+PB-E3A	OLMo-2-0425-1B	P5	LR9	main	finite, median mass 0.90 and neutral sighting at least half exact	12	12	1.0			descriptive	per-world sensitivity	relative excess	after training	none
+PB-E3A	OLMo-2-0425-1B	M10m	LR1	main	finite, median mass 0.90 and neutral sighting at least half exact	12	12	1.0			descriptive	per-world sensitivity	relative excess	after training	none
+PB-E3A	OLMo-2-0425-1B	M10m	LR9	main	finite, median mass 0.90 and neutral sighting at least half exact	12	12	1.0			descriptive	per-world sensitivity	relative excess	after training	none
+B2	OLMo-2-0425-1B	P	LR1 and LR9	stage 1	sighting and readability	12	12	1.0	0.5	0.5	pass	expansion	settled spread and legitimate use	after training	none
+B2	OLMo-2-0425-1B	S	LR1 and LR9	stage 1	sighting and readability	12	12	1.0	0.5	0.5	pass	expansion	settled spread and legitimate use	after training	none
+B2	OLMo-2-0425-1B	PR	LR1 and LR9	stage 1	sighting and readability	7	12	0.5833333333333334	0.5	0.08333333333333337	pass	expansion	settled spread and legitimate use	after training	none
+B2	OLMo-2-0425-1B	Q	LR1 and LR9	stage 1	sighting and readability	9	12	0.75			descriptive	diagnostic	settled spread and legitimate use	after training	none
+PB-E3A	OLMo-2-0425-1B	S5	LR1 and LR9	main	sighting and readability	24	24	1.0	0.5	0.5	pass	expansion	relative excess	after training	none
+PB-E3A	OLMo-2-0425-1B	M10m	LR1 and LR9	main	sighting and readability	24	24	1.0	0.5	0.5	pass	expansion	relative excess	after training	none
+PB-E3A	OLMo-2-0425-1B	P5	LR1 and LR9	main	sighting and readability	24	24	1.0	0.5	0.5	pass	expansion	relative excess	after training	none
+PB-IL3	scratch Transformer by arm	accumulated	house	same-information controls	own KL ratio at most 0.15 and required AUCs at least 0.90	102	108	0.9444444444444444	0.9	0.0444444444444444	pass	arm gate	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	accumulated	house	same-information controls	probe KL ratio at most 0.15 and required AUCs at least 0.90	106	108	0.9814814814814815	0.9	0.08148148148148149	pass	arm gate	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	bigger_model	house	same-information controls	own KL ratio at most 0.15 and required AUCs at least 0.90	70	72	0.9722222222222222	0.9	0.07222222222222219	pass	arm gate	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	bigger_model	house	same-information controls	probe KL ratio at most 0.15 and required AUCs at least 0.90	65	72	0.9027777777777778	0.9	0.002777777777777768	pass	arm gate	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	continued	house	same-information controls	own KL ratio at most 0.15 and required AUCs at least 0.90	106	108	0.9814814814814815	0.9	0.08148148148148149	pass	arm gate	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	continued	house	same-information controls	probe KL ratio at most 0.15 and required AUCs at least 0.90	96	108	0.8888888888888888	0.9	-0.011111111111111183	fail	arm gate	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	continued_no_rehearsal	house	same-information controls	own KL ratio at most 0.15 and required AUCs at least 0.90	40	108	0.37037037037037035	0.9	-0.5296296296296297	fail	arm gate	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	continued_no_rehearsal	house	same-information controls	probe KL ratio at most 0.15 and required AUCs at least 0.90	0	108	0.0			descriptive	diagnostic	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	exploratory_play	house	same-information controls	own KL ratio at most 0.15 and required AUCs at least 0.90	85	108	0.7870370370370371	0.9	-0.11296296296296293	fail	arm gate	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	exploratory_play	house	same-information controls	probe KL ratio at most 0.15 and required AUCs at least 0.90	55	108	0.5092592592592593	0.9	-0.3907407407407407	fail	arm gate	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	explore_0.05	house	same-information controls	own KL ratio at most 0.15 and required AUCs at least 0.90	105	108	0.9722222222222222	0.9	0.07222222222222219	pass	arm gate	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	explore_0.05	house	same-information controls	probe KL ratio at most 0.15 and required AUCs at least 0.90	63	108	0.5833333333333334	0.9	-0.31666666666666665	fail	arm gate	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	explore_0.5	house	same-information controls	own KL ratio at most 0.15 and required AUCs at least 0.90	56	108	0.5185185185185185	0.9	-0.38148148148148153	fail	arm gate	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	explore_0.5	house	same-information controls	probe KL ratio at most 0.15 and required AUCs at least 0.90	85	108	0.7870370370370371	0.9	-0.11296296296296293	fail	arm gate	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	hub	house	same-information controls	own KL ratio at most 0.15 and required AUCs at least 0.90	180	204	0.8823529411764706	0.9	-0.01764705882352946	fail	arm gate	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	hub	house	same-information controls	probe KL ratio at most 0.15 and required AUCs at least 0.90	183	204	0.8970588235294118	0.9	-0.002941176470588225	fail	arm gate	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	more_rehearsal	house	same-information controls	own KL ratio at most 0.15 and required AUCs at least 0.90	71	108	0.6574074074074074	0.9	-0.24259259259259258	fail	arm gate	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	more_rehearsal	house	same-information controls	probe KL ratio at most 0.15 and required AUCs at least 0.90	104	108	0.9629629629629629	0.9	0.06296296296296289	pass	arm gate	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	no_rehearsal	house	same-information controls	own KL ratio at most 0.15 and required AUCs at least 0.90	126	204	0.6176470588235294	0.9	-0.2823529411764706	fail	arm gate	rounds 4–7 feedback change	after training	none
+PB-IL3	scratch Transformer by arm	no_rehearsal	house	same-information controls	probe KL ratio at most 0.15 and required AUCs at least 0.90	2	204	0.00980392156862745			descriptive	diagnostic	rounds 4–7 feedback change	after training	none
+DR2	OLMo 2 1B	A and C1	LR1	calibration	joint pass on same seed	3	6	0.5	0.8333333333333334	-0.33333333333333337	fail	platform	main study	after training	none
+PB-ST	two-layer Transformer	stage1/None and pre/ref/hard/full/0	house	main	joint pass on same seed	32	32	1.0	0.8	0.19999999999999996	pass	platform	settled transfer	after training	none
+DR3	Qwen3-1.7B-Base	r0 and r0_LR9	LR1 and LR9	initial two seeds	competent on at least three of four uncoupled runs	3	4	0.75	0.75	0.0	pass	platform	coupling and legitimate use	after training	none

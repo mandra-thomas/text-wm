@@ -1,0 +1,50 @@
+[
+  {
+    "actual": 0.611,
+    "expected": 0.611,
+    "matches": true,
+    "name": "TextCraft llama3.1-8b-fewshot main neutral published AUROC"
+  },
+  {
+    "actual": 0.6115,
+    "expected": 0.6115,
+    "matches": true,
+    "name": "TextCraft llama3.1-8b-fewshot main yn_neutral published AUROC"
+  },
+  {
+    "actual": 0.6812,
+    "expected": 0.6812,
+    "matches": true,
+    "name": "TextCraft llama3.1-8b-fewshot with_usefulness neutral published AUROC"
+  },
+  {
+    "actual": 0.6707,
+    "expected": 0.6707,
+    "matches": true,
+    "name": "TextCraft llama3.1-8b-fewshot with_usefulness yn_neutral published AUROC"
+  },
+  {
+    "actual": 0.862,
+    "expected": 0.862,
+    "matches": true,
+    "name": "TextCraft qwen3-8b-fewshot main neutral published AUROC"
+  },
+  {
+    "actual": 0.8459,
+    "expected": 0.8459,
+    "matches": true,
+    "name": "TextCraft qwen3-8b-fewshot main yn_neutral published AUROC"
+  },
+  {
+    "actual": 0.8676,
+    "expected": 0.8676,
+    "matches": true,
+    "name": "TextCraft qwen3-8b-fewshot with_usefulness neutral published AUROC"
+  },
+  {
+    "actual": 0.8534,
+    "expected": 0.8534,
+    "matches": true,
+    "name": "TextCraft qwen3-8b-fewshot with_usefulness yn_neutral published AUROC"
+  }
+]
