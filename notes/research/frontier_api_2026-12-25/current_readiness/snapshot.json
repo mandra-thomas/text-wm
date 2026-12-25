@@ -577,6 +577,12 @@
       "new_calls": 72,
       "slice_reserve_nd": 8823600
     },
+    "deepseek-flash/none/sgu_expansion": {
+      "funded": true,
+      "guard_forecast_nd": 87517170,
+      "new_calls": 380,
+      "slice_reserve_nd": 40659300
+    },
     "deepseek-flash/none/sgu_pilot": {
       "funded": true,
       "guard_forecast_nd": 6019650,
@@ -585,9 +591,9 @@
     },
     "deepseek-flash/none/sgu_primary": {
       "funded": true,
-      "guard_forecast_nd": 12816960,
-      "new_calls": 56,
-      "slice_reserve_nd": 40501500
+      "guard_forecast_nd": 5436210,
+      "new_calls": 24,
+      "slice_reserve_nd": 30123900
     },
     "deepseek-v4-pro/none/measurement_validation": {
       "funded": true,
@@ -597,9 +603,9 @@
     },
     "deepseek-v4-pro/none/role_controls": {
       "funded": true,
-      "guard_forecast_nd": 475180992,
-      "new_calls": 632,
-      "slice_reserve_nd": 309624480
+      "guard_forecast_nd": 282645792,
+      "new_calls": 376,
+      "slice_reserve_nd": 309561120
     },
     "deepseek-v4-pro/none/role_pilot": {
       "funded": true,
@@ -614,16 +620,16 @@
       "slice_reserve_nd": 15271000
     },
     "gpt-6-luna/high/sgu_pilot": {
-      "funded": false,
+      "funded": true,
       "guard_forecast_nd": 5842850,
       "new_calls": 32,
       "slice_reserve_nd": 15602500
     },
     "gpt-6-luna/none/role_controls": {
       "funded": true,
-      "guard_forecast_nd": 128794250,
-      "new_calls": 896,
-      "slice_reserve_nd": 7327000
+      "guard_forecast_nd": 100013550,
+      "new_calls": 696,
+      "slice_reserve_nd": 58808000
     },
     "gpt-6-luna/none/role_pilot": {
       "funded": true,
@@ -644,7 +650,7 @@
       "slice_reserve_nd": 152770000
     },
     "gpt-6.1-terra/high/sgu_pilot": {
-      "funded": false,
+      "funded": true,
       "guard_forecast_nd": 54268500,
       "new_calls": 32,
       "slice_reserve_nd": 156085000
@@ -680,7 +686,7 @@
       "slice_reserve_nd": 305420000
     },
     "gpt-6.2-sol/low/sgu_pilot": {
-      "funded": false,
+      "funded": true,
       "guard_forecast_nd": 100217000,
       "new_calls": 32,
       "slice_reserve_nd": 312050000
@@ -704,7 +710,7 @@
       "slice_reserve_nd": 1222000000
     },
     "gpt-6.3-astra/low/sgu_pilot": {
-      "funded": false,
+      "funded": true,
       "guard_forecast_nd": 400868000,
       "new_calls": 32,
       "slice_reserve_nd": 1248520000
@@ -777,16 +783,16 @@
     }
   },
   "inputs_sha256": {
-    "accounting.json": "1dd06c076725d2db074be9ca65283f5a1e664587c364da7aa1bb1af6f34ab2b1",
+    "accounting.json": "cc5c626749cde9dc6fd5e59d4a308b7d55d47917eacdf34f693eabed86fee220",
     "alf_extension/alf_repair.jsonl": "ec6d9fbc7f1530747fdf5208888645d1e9e20ddb7030b1399529c759d919e521",
     "alf_wording/index.json": "b15a3ebd7c12429d852ce845796c171d79520220206f72d711da7aea08f98817",
     "diagnostic_verification/metrics.json": "e17ff294fbb6d94109b193cfc369de8838067b7eba0dcb41d9612afdd41b1215",
     "diagnostic_verification/observations.json": "58dfee85efb779d7b1b71e26bfd1bd0d7dc675261de5bd3b8acbadc8b18ee531",
-    "estimates.json": "8d6f9fcfc826951ae80b42fc76bf021cbc2958a4b9c5a51c86257ba0ad79979c",
-    "extensions/milestones.json": "ba3fa60199b528a0ed2e4b45e3ef7566a4ed504c223f75529cd76566936fa860",
+    "estimates.json": "889edbeeff7969b9a05041af15dd017e900bf6d88956d1bf2f514a76b80b9ec6",
+    "extensions/milestones.json": "5fd9471de7f0a651623e3d26bfea3b0623dc742cb6075354880c0696145d7887",
     "first_extension/measurement_validation.jsonl": "f6abb2a6ca9afc887737ed6884c7c1b93249cf44d24eccb968a6d3dab710415f",
-    "matrix.json": "562650ed95f62185cb411b49bf057be61974e5fe92466e2605a6ef16f57cc99a",
-    "observations.jsonl.gz": "b85b17d5bfdd93de9a408601d5b66f257d2d1b2d20fdfbbd060dddad7d3cdaff",
+    "matrix.json": "0453c4cd72040d9928ea38f4bb547c6af801248f9f56ebc336b8436575091176",
+    "observations.jsonl.gz": "2eae808d90438ba731e8fe965c5cdbdfc0f11a44cbea0d774a5e78cb26c7a9ea",
     "pace_extension/index.json": "a6b40afbaf412c43e1f6490c8f997945dc603eb5916c0f02da0137f5cfb9b219",
     "scientific_design.json.gz": "8a574965550901d7bea0f61739831f41fbac7981cfb63f53634d483b496ae8d4",
     "sgu_extension/index.json": "c75a469fc73adaaa56243c5b6a8395d6e39577e4fa3e7126dd6b19d9a7df9dfe"
@@ -796,9 +802,17 @@
       "estimate_nd": 12435612,
       "guard_nd": 28371000
     },
+    "deepseek-flash/high/craft_1": {
+      "estimate_nd": 43203354,
+      "guard_nd": 103566900
+    },
     "deepseek-flash/high/matched_1": {
       "estimate_nd": 73753200,
       "guard_nd": 147506400
+    },
+    "deepseek-flash/high/source_1": {
+      "estimate_nd": 1052772486,
+      "guard_nd": 2162143500
     },
     "deepseek-flash/none/alf_1": {
       "estimate_nd": 4922556,
@@ -808,17 +822,33 @@
       "estimate_nd": 22125210,
       "guard_nd": 51400500
     },
+    "deepseek-flash/none/source_1": {
+      "estimate_nd": 38071500,
+      "guard_nd": 121301400
+    },
     "deepseek-v4-pro/high/alf_1": {
       "estimate_nd": 121211024,
       "guard_nd": 272474400
+    },
+    "deepseek-v4-pro/high/craft_1": {
+      "estimate_nd": 310974928,
+      "guard_nd": 814350240
     },
     "deepseek-v4-pro/high/matched_1": {
       "estimate_nd": 596659712,
       "guard_nd": 1216512000
     },
+    "deepseek-v4-pro/high/source_1": {
+      "estimate_nd": 4013720040,
+      "guard_nd": 8448826320
+    },
     "deepseek-v4-pro/none/alf_1": {
       "estimate_nd": 17991688,
       "guard_nd": 56889360
+    },
+    "deepseek-v4-pro/none/craft_1": {
+      "estimate_nd": 62202668,
+      "guard_nd": 224525400
     },
     "deepseek-v4-pro/none/matched_1": {
       "estimate_nd": 9594112,
@@ -827,6 +857,10 @@
     "deepseek-v4-pro/none/prediction_core8": {
       "estimate_nd": 27473820,
       "guard_nd": 54947640
+    },
+    "deepseek-v4-pro/none/source_1": {
+      "estimate_nd": 106997396,
+      "guard_nd": 522848040
     },
     "gpt-6-luna/high/alf_1": {
       "estimate_nd": 8453800,
@@ -861,5 +895,5 @@
       "guard_nd": 854760000
     }
   },
-  "source_commit": "40e71b8160a1d589e43faa5fd63b8129a7b5dcff"
+  "source_commit": "11df5f031e62de4c186389b16a2a23f2771657ad"
 }
