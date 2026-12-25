@@ -30368,11 +30368,11 @@
     },
     "deepseek-flash/none/sgu_expansion": {
       "analyzed": false,
-      "attempted": 104,
-      "completed": 91,
-      "estimated_usd": 0.0051606,
+      "attempted": 136,
+      "completed": 120,
+      "estimated_usd": 0.00675774,
       "includes_scores": true,
-      "liability_usd": 0.0150252,
+      "liability_usd": 0.0195366,
       "manifest_sha256": "0106299bdd3c09049e2b6ded2c5dc23be64324852cf54e918a2db0c7b7c9d1d6",
       "scheduled": 420,
       "units": 30
@@ -30899,11 +30899,11 @@
     },
     "deepseek-v4-pro/none/role_controls": {
       "analyzed": false,
-      "attempted": 648,
-      "completed": 648,
-      "estimated_usd": 0.0936386,
+      "attempted": 712,
+      "completed": 712,
+      "estimated_usd": 0.1024122,
       "includes_scores": true,
-      "liability_usd": 0.26240808,
+      "liability_usd": 0.28812168,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32
@@ -31053,11 +31053,11 @@
     },
     "gpt-6-luna/none/role_controls": {
       "analyzed": false,
-      "attempted": 328,
-      "completed": 328,
-      "estimated_usd": 0.010946,
+      "attempted": 392,
+      "completed": 392,
+      "estimated_usd": 0.0130826,
       "includes_scores": true,
-      "liability_usd": 0.0261305,
+      "liability_usd": 0.031232,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32
@@ -31446,6 +31446,67 @@
             "completed": 32
           },
           "valid": 14
+        }
+      },
+      "scheduled": 32,
+      "units": 4
+    },
+    "gpt-6.3-astra/high/sgu_pilot": {
+      "analyzed": true,
+      "attempted": 32,
+      "completed": 32,
+      "estimated_usd": 0.100544,
+      "gate": {
+        "behavior": false,
+        "score": false
+      },
+      "includes_scores": false,
+      "liability_usd": 0.24152,
+      "manifest_sha256": "830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8",
+      "metrics": {
+        "effort": "high",
+        "gate": {
+          "behavior": false,
+          "score": false
+        },
+        "model": "gpt-6.3-astra",
+        "pilot": {
+          "aligned": 0,
+          "audit_disagreements": 0,
+          "behavior_correct_no": 12,
+          "behavior_correct_yes": 16,
+          "exact": 0,
+          "families": 4,
+          "gate": {
+            "behavior": false,
+            "score": false
+          },
+          "median_mass": [
+            0.0,
+            1.0
+          ],
+          "n": 32,
+          "score_correct_no": 0,
+          "score_correct_yes": 0,
+          "statuses": {
+            "completed": 32
+          },
+          "valid": 28
+        },
+        "summary": {
+          "aligned": 0,
+          "audit_disagreements": 0,
+          "exact": 0,
+          "families": 4,
+          "median_mass": [
+            0.0,
+            1.0
+          ],
+          "n": 32,
+          "statuses": {
+            "completed": 32
+          },
+          "valid": 28
         }
       },
       "scheduled": 32,

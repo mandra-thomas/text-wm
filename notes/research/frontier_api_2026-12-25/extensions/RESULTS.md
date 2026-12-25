@@ -52,20 +52,21 @@ The [six-policy study](../rollout_extension/PROTOCOL.md) uses generated feasibil
 | deepseek-flash, none | measurement validation | 282 | 312 | 312 | pass | ineligible | 0.015551 |
 | deepseek-flash, none | outcome pilot | 8 | 8 | 8 | ineligible | ineligible | 0.000435 |
 | deepseek-flash, none | role pilot | 71 | 72 | 72 | ineligible | ineligible | 0.002628 |
-| deepseek-flash, none | sgu expansion | 91 | 104 | 420 | pending | pending | 0.005161 |
+| deepseek-flash, none | sgu expansion | 120 | 136 | 420 | pending | pending | 0.006758 |
 | deepseek-flash, none | sgu pilot | 32 | 32 | 32 | pass | ineligible | 0.001775 |
 | deepseek-flash, none | sgu primary | 207 | 224 | 224 | pass | ineligible | 0.011010 |
 | deepseek-v4-pro, none | measurement validation | 279 | 312 | 312 | pass | ineligible | 0.062933 |
-| deepseek-v4-pro, none | role controls | 648 | 648 | 896 | pending | pending | 0.093639 |
+| deepseek-v4-pro, none | role controls | 712 | 712 | 896 | pending | pending | 0.102412 |
 | deepseek-v4-pro, none | role pilot | 72 | 72 | 72 | ineligible | pass | 0.012003 |
 | gpt-6-luna, high | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.001886 |
-| gpt-6-luna, none | role controls | 328 | 328 | 896 | pending | pending | 0.010946 |
+| gpt-6-luna, none | role controls | 392 | 392 | 896 | pending | pending | 0.013083 |
 | gpt-6-luna, none | role pilot | 72 | 72 | 72 | ineligible | pass | 0.002390 |
 | gpt-6-luna, none | sgu pilot | 31 | 32 | 32 | ineligible | ineligible | 0.001280 |
 | gpt-6.1-terra, high | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.012708 |
 | gpt-6.1-terra, none | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.012703 |
 | gpt-6.2-sol, high | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.025306 |
 | gpt-6.2-sol, low | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.025276 |
+| gpt-6.3-astra, high | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.100544 |
 | gpt-6.3-astra, low | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.100704 |
 
 The [numeric report](milestones.json) gives each panel’s manifest hash, denominators, channel-specific eligibility, cost and available estimates. Cumulative analyses reuse earlier waves. Table costs are incremental. Liability includes unresolved commitments. No partial panel supplies an effect estimate.
