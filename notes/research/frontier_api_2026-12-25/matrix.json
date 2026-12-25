@@ -37,9 +37,9 @@
     "unknown": 0
   },
   "openai": {
-    "attempts": 38,
-    "charges_usd": 0.0182619,
-    "liability_usd": 0.04374225,
+    "attempts": 80,
+    "charges_usd": 0.0693459,
+    "liability_usd": 0.16647975,
     "models": {
       "gpt-6-luna": {
         "catalog_created": 1789406102,
@@ -169,24 +169,87 @@
           },
           "none": {
             "panels": {
+              "smoke_behavior": {
+                "answer_tokens_observed": 6,
+                "attempted": 12,
+                "completed": 12,
+                "exact_answer_scores": 1,
+                "finalized": true,
+                "gate": {
+                  "decision": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 0,
+                    "valid": 6
+                  },
+                  "prediction": {
+                    "failure_correct": 0,
+                    "n": 6,
+                    "success_correct": 0,
+                    "truncated": 0,
+                    "valid": 0
+                  },
+                  "scheduled": 12
+                },
+                "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
+                "scheduled": 12,
+                "stage": "capability",
+                "unit": "family",
+                "units": 2
+              },
               "smoke_score": {
-                "answer_tokens_observed": 2,
-                "attempted": 2,
-                "completed": 2,
-                "exact_answer_scores": 0,
-                "finalized": false,
+                "answer_tokens_observed": 12,
+                "attempted": 12,
+                "completed": 12,
+                "exact_answer_scores": 2,
+                "finalized": true,
+                "gate": {
+                  "aligned": 12,
+                  "exact": 2,
+                  "median_mass": [
+                    0.9999850001124995,
+                    1.0
+                  ],
+                  "n": 12,
+                  "pass": true,
+                  "scheduled": 12
+                },
+                "held_out_exact_scores_verified": false,
                 "manifest_sha256": "d125e2b73ed7a55a5adb459bf5f36121a7ab439e8998237a9058351405b7df68",
                 "scheduled": 12,
                 "stage": "capability",
                 "unit": "family",
                 "units": 2
+              },
+              "temperature": {
+                "answer_tokens_observed": 6,
+                "attempted": 6,
+                "completed": 6,
+                "exact_answer_scores": 2,
+                "finalized": true,
+                "gate": {
+                  "aligned": 6,
+                  "exact": 2,
+                  "median_mass": [
+                    0.999996000008,
+                    1.0
+                  ],
+                  "n": 6,
+                  "scheduled": 6
+                },
+                "manifest_sha256": "b99d58b9c24a78c02d4b14063df89bf81c9eddad49896fd956984c8aaeea9b1b",
+                "scheduled": 6,
+                "stage": "capability",
+                "unit": "family",
+                "units": 1
               }
             },
             "qualified": {}
           }
         },
         "returned_model": "gpt-6.1-terra",
-        "unique_requests": 5
+        "unique_requests": 26
       },
       "gpt-6.2-sol": {
         "catalog_created": 1793642820,
@@ -213,10 +276,27 @@
             "panels": {
               "smoke_behavior": {
                 "answer_tokens_observed": 0,
-                "attempted": 2,
-                "completed": 2,
+                "attempted": 12,
+                "completed": 12,
                 "exact_answer_scores": 0,
-                "finalized": false,
+                "finalized": true,
+                "gate": {
+                  "decision": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 0,
+                    "valid": 6
+                  },
+                  "prediction": {
+                    "failure_correct": 0,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 0,
+                    "valid": 3
+                  },
+                  "scheduled": 12
+                },
                 "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
                 "scheduled": 12,
                 "stage": "capability",
@@ -228,7 +308,7 @@
           }
         },
         "returned_model": "gpt-6.2-sol",
-        "unique_requests": 4
+        "unique_requests": 14
       },
       "gpt-6.3-astra": {
         "catalog_created": 1796595975,
@@ -255,10 +335,27 @@
             "panels": {
               "smoke_behavior": {
                 "answer_tokens_observed": 0,
-                "attempted": 2,
-                "completed": 2,
+                "attempted": 12,
+                "completed": 12,
                 "exact_answer_scores": 0,
-                "finalized": false,
+                "finalized": true,
+                "gate": {
+                  "decision": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 0,
+                    "valid": 6
+                  },
+                  "prediction": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 0,
+                    "valid": 6
+                  },
+                  "scheduled": 12
+                },
                 "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
                 "scheduled": 12,
                 "stage": "capability",
@@ -270,10 +367,10 @@
           }
         },
         "returned_model": "gpt-6.3-astra",
-        "unique_requests": 4
+        "unique_requests": 14
       }
     },
-    "remaining_usd": 99.95625775,
+    "remaining_usd": 99.83352025,
     "rollout_hold_usd": 0.0,
     "state": "running",
     "unknown": 0

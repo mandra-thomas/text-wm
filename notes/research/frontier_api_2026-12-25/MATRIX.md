@@ -6,11 +6,11 @@ Each row is a separate model and reasoning setting. A provider authentication bl
 |---|---|---|---|---:|---|
 | openai | gpt-6-luna | none | running | 3 | Awaiting measurement |
 | openai | gpt-6-luna | high | running | 0 | Awaiting measurement |
-| openai | gpt-6.1-terra | none | running | 0 | Awaiting measurement |
+| openai | gpt-6.1-terra | none | running | 3 | Awaiting measurement |
 | openai | gpt-6.1-terra | high | running | 0 | Awaiting measurement |
-| openai | gpt-6.2-sol | low | running | 0 | Awaiting measurement |
+| openai | gpt-6.2-sol | low | running | 1 | Awaiting measurement |
 | openai | gpt-6.2-sol | high | running | 0 | Awaiting measurement |
-| openai | gpt-6.3-astra | low | running | 0 | Awaiting measurement |
+| openai | gpt-6.3-astra | low | running | 1 | Awaiting measurement |
 | openai | gpt-6.3-astra | high | running | 0 | Awaiting measurement |
 | deepseek | deepseek-flash | none | blocked | 0 | Awaiting measurement |
 | deepseek | deepseek-flash | high | blocked | 0 | Awaiting measurement |
@@ -19,7 +19,7 @@ Each row is a separate model and reasoning setting. A provider authentication bl
 
 Provider accounting uses reported token usage. The conservative liability includes unresolved requests and can exceed the estimated charge.
 
-- OpenAI has 39 unique requests, an estimated charge of $0.018262 and a reserved or charged liability of $0.043742.
+- OpenAI has 80 unique requests, an estimated charge of $0.069346 and a reserved or charged liability of $0.166480.
 - DeepSeek has 0 unique requests, an estimated charge of $0.000000 and a reserved or charged liability of $0.000000.
 
 Completed main-panel analysis releases: 0.
