@@ -24,7 +24,7 @@ The [DeepSeek diagnostic](../first_extension/PROTOCOL.md) tests first-position s
 Work advances in checked slices under each provider’s budget. The fresh first-position diagnostic gives each eligible DeepSeek model a separate slice. The first eight responses in a new wave are a transport check and remain part of that wave. All later requests use the same settings. Planning protects unfinished core forecasts and funded game commitments. Extra waves require both remaining funds and their own gates, regardless of observed effect direction.
 
 * Openai has passed the core readiness review. Extension status is partial review.
-* Deepseek has passed the core readiness review. Extension status is independent lanes under review.
+* Deepseek has passed the core readiness review. Extension status is review.
 
 ## Bounds for incomplete crafting menus
 
@@ -68,7 +68,7 @@ The [six-policy study](../rollout_extension/PROTOCOL.md) uses generated feasibil
 | gpt-6.1-terra, none | role pilot | 72 | 72 | 72 | pass | pass | 0.024078 |
 | gpt-6.1-terra, none | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.012703 |
 | gpt-6.2-sol, high | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.025306 |
-| gpt-6.2-sol, low | role controls | 392 | 392 | 896 | pending | pending | 0.265982 |
+| gpt-6.2-sol, low | role controls | 456 | 456 | 896 | pending | pending | 0.309586 |
 | gpt-6.2-sol, low | role pilot | 72 | 72 | 72 | ineligible | pass | 0.048546 |
 | gpt-6.2-sol, low | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.025276 |
 | gpt-6.3-astra, high | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.100544 |

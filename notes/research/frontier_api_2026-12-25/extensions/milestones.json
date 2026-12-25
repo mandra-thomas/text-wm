@@ -28718,7 +28718,7 @@
   "providers": {
     "deepseek": {
       "base_admitted": true,
-      "extension_state": "independent_lanes_under_review",
+      "extension_state": "review",
       "held_settings": [
         "deepseek-flash/high/alf",
         "deepseek-flash/none/alf",
@@ -31728,11 +31728,11 @@
     },
     "gpt-6.2-sol/low/role_controls": {
       "analyzed": false,
-      "attempted": 392,
-      "completed": 392,
-      "estimated_usd": 0.265982,
+      "attempted": 456,
+      "completed": 456,
+      "estimated_usd": 0.309586,
       "includes_scores": false,
-      "liability_usd": 0.62897,
+      "liability_usd": 0.73204,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32
