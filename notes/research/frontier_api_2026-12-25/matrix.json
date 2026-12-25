@@ -1,9 +1,9 @@
 {
   "deepseek": {
-    "attempts": 19021,
+    "attempts": 19117,
     "authorization_usd": 60,
-    "charges_usd": 8.609876552,
-    "liability_usd": 21.20041986,
+    "charges_usd": 8.628671504,
+    "liability_usd": 21.25466922,
     "main_admission": {
       "evidence_sha256": "79ce64bcf8d7c08d7e80bf071f61c3a8a80ca1a09e5fe69db4f2e3d8d072b730",
       "forecast_usd": 27.70409649,
@@ -1249,19 +1249,19 @@
           }
         },
         "returned_model": "deepseek-v4-pro",
-        "unique_requests": 11836
+        "unique_requests": 11932
       }
     },
-    "remaining_usd": 38.79958014,
+    "remaining_usd": 38.74533078,
     "rollout_hold_usd": 0.7501026,
     "state": "review",
     "unknown": 1
   },
   "openai": {
-    "attempts": 13789,
+    "attempts": 14021,
     "authorization_usd": 195,
-    "charges_usd": 25.9372947,
-    "liability_usd": 61.23403975,
+    "charges_usd": 26.1629247,
+    "liability_usd": 61.76334475,
     "main_admission": {
       "evidence_sha256": "da2a0a272cdfb0371a4ff750491591d8ed4099a3e6dca870cab5c1b50393aa2e",
       "forecast_usd": 3.6996843,
@@ -2465,6 +2465,18 @@
                 "unit": "family",
                 "units": 8
               },
+              "decision_mitigation": {
+                "answer_tokens_observed": 0,
+                "attempted": 144,
+                "completed": 144,
+                "exact_answer_scores": 0,
+                "finalized": false,
+                "manifest_sha256": "89372199fbc1d8fe30a45a6b5c90d15d2f90c0ba694f3be8b71d4caef0cebc2c",
+                "scheduled": 288,
+                "stage": "main",
+                "unit": "family",
+                "units": 8
+              },
               "matched_pilot": {
                 "answer_tokens_observed": 0,
                 "attempted": 8,
@@ -2869,7 +2881,7 @@
           }
         },
         "returned_model": "gpt-6.2-sol",
-        "unique_requests": 5120
+        "unique_requests": 5352
       },
       "gpt-6.3-astra": {
         "catalog_created": 1796595975,
@@ -3376,7 +3388,7 @@
         "unique_requests": 4840
       }
     },
-    "remaining_usd": 133.76596025,
+    "remaining_usd": 133.23665525,
     "rollout_hold_usd": 0.0,
     "state": "waiting",
     "unknown": 1
