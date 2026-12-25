@@ -61,7 +61,7 @@ def verify(folder):
             require(low is None or high is None or low <= high,'Reversed log-odds bounds')
             if row['aligned'] and set(lp)=={'Yes','No'}:
                 reference=lp['Yes']-lp['No']
-                require(all(math.isclose(x,reference,abs_tol=1e-10) for x in row['log_odds_bounds']),
+                require(all(isinstance(x,(int,float)) and math.isfinite(x) and math.isclose(x,reference,abs_tol=1e-10) for x in row['log_odds_bounds']),
                         'Candidate log odds do not reproduce')
                 mass=min(1.,math.exp(lp['Yes'])+math.exp(lp['No']))
                 require(all(math.isclose(x,mass,abs_tol=1e-10) for x in row['answer_mass_bounds']),

@@ -54,3 +54,5 @@ The separate [public DeepSeek tokenizer experiment](tokenizer/README.md) measure
 [Measured throughput and workload timing](throughput/README.md)
 
 [Recovery of qualification, selective corrections and downstream forecasts under missing scores](measurement_recovery/README.md)
+
+[Independent audit register with evidence, corrections and remaining risks](AUDIT.md)
