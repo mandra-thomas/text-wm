@@ -50,3 +50,5 @@ The separate [public DeepSeek tokenizer experiment](tokenizer/README.md) measure
 [Flash-first workload matrix and cost forecasts](planning/README.md)
 
 [Measurement audit, conditional censoring and readiness by endpoint](measurement_audit/README.md)
+
+[Measured throughput and workload timing](throughput/README.md)
