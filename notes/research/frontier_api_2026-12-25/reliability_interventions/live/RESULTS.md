@@ -17,7 +17,7 @@ Counts are attempted observations out of the registered roster. Previously recor
 | deepseek-flash | none | score | to24 | 0 / 768 | ineligible after qualification |
 | deepseek-v4-pro | none | prediction | to24 | 0 / 384 | registered |
 | deepseek-v4-pro | none | score | to24 | 0 / 768 | registered |
-| gpt-6.3-astra | low | prediction | pilot | 0 / 40 | registered |
+| gpt-6.3-astra | low | prediction | pilot | 40 / 40 | [analyzed, passed](gpt-6.3-astra/low/hetero_prediction_pilot.summary.json) |
 | gpt-6.1-terra | none | decision | pilot | 0 / 40 | registered |
 | gpt-6.3-astra | low | decision | pilot | 0 / 40 | registered |
 | gpt-6.2-sol | low | decision | pilot | 0 / 40 | registered |
@@ -37,5 +37,6 @@ Counts are attempted observations out of the registered roster. Previously recor
 ## What the completed panels identify
 
 - deepseek-flash, none effort, score. The first-position instrument failed its new screen with 96 of 96 exact pairs. The settled success, settled failure and evidence-use checks passed in 12, 12 and 7 of twelve families.
+- gpt-6.3-astra, low effort, prediction. The readout passed with 24 of 24 valid practice answers and 0 truncated. Separately it answered 6 of eight law questions and 8 of eight posterior questions correctly.
 
 Comprehension and readout qualification use disjoint questions. A successful response to an isolated diagnostic does not establish the posterior used on a later trial. Distinguish the paired effect of a rendering from the cause of that effect. The second sham changes a heading and does not measure within-prompt sampling variance.

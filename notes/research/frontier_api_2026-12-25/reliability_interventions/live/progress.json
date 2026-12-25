@@ -120,13 +120,17 @@
     "state": "registered"
   },
   {
-    "attempted": 0,
+    "attempted": 40,
     "channel": "prediction",
     "effort": "low",
     "model": "gpt-6.3-astra",
+    "qualification": {
+      "behavior": true,
+      "score": false
+    },
     "scheduled": 40,
     "stage": "pilot",
-    "state": "registered"
+    "state": "analyzed"
   },
   {
     "attempted": 0,
