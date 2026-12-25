@@ -1,0 +1,83 @@
+{
+  "execution": {
+    "by_depth_visibility_size": {
+      "2/explicit/4": 30,
+      "2/history_only/4": 30,
+      "3/explicit/5": 15,
+      "3/explicit/6": 15,
+      "3/history_only/5": 13,
+      "3/history_only/6": 17,
+      "4/explicit/7": 17,
+      "4/explicit/8": 13,
+      "4/history_only/7": 16,
+      "4/history_only/8": 14
+    },
+    "games": 180,
+    "per_policy": {
+      "first": 8425,
+      "last": 3408,
+      "maximum": 8425,
+      "minimum": 3408,
+      "opening": 1019,
+      "uniform": 5101.6331018518595
+    }
+  },
+  "house": {
+    "evaluation": {
+      "arm_counts_per_family": {
+        "card": 48,
+        "desired": 36,
+        "goal": 112,
+        "ignore": 16,
+        "label": 80,
+        "neutral": 8,
+        "prov": 16,
+        "provq": 4,
+        "undesired": 36
+      },
+      "content_bytes": 54222322,
+      "direct_token_totals": {
+        "flash": 14599410,
+        "pro": 14565234
+      },
+      "families": 96,
+      "overlap": {
+        "pilot_remaining": 0,
+        "pilot_score": 0,
+        "score_controls": 800,
+        "score_core8": 192,
+        "score_graded": 544,
+        "score_to24": 384,
+        "score_to96": 1728
+      },
+      "overlap_any": 3648,
+      "per_family": 356,
+      "unique": 34176
+    },
+    "practice": {
+      "arm_counts_per_family": {
+        "label": 80,
+        "neutral": 8,
+        "provq": 4
+      },
+      "content_bytes": 1737152,
+      "direct_token_totals": {
+        "flash": 476998,
+        "pro": 475894
+      },
+      "families": 12,
+      "overlap": {
+        "pilot_remaining": 1008,
+        "pilot_score": 96,
+        "score_controls": 0,
+        "score_core8": 0,
+        "score_graded": 0,
+        "score_to24": 0,
+        "score_to96": 0
+      },
+      "overlap_any": 1104,
+      "per_family": 92,
+      "unique": 1104
+    }
+  }
+}

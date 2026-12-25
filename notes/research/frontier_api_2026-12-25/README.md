@@ -44,3 +44,5 @@ The separate [public DeepSeek tokenizer experiment](tokenizer/README.md) measure
 [Complete 120-request OpenAI capability audit](CAPABILITY_AUDIT.md) · [Independent live censoring audit and reproduction](live-censor/README.md)
 
 [First DeepSeek scoring screens and independent byte-level audit](deepseek_measurement/README.md)
+
+[Flash-first workload matrix and cost forecasts](planning/README.md)

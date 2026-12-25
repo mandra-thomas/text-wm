@@ -1,0 +1,119 @@
+model,effort,study,channel,units,purpose,eligibility,request_floor,requests_reference,request_max,calibration,observed_n,input_forecast,output_mean,reasoning_mean,observed_cache_share,online_no_cache_usd,discount_no_cache_usd,discount_pilot_cache_usd,stress_usd,output_cap_sensitivity_usd,peak_planning_usd
+gpt-6-luna,none,practice,score,12,Original gate,failed,1104,1104,1104,pilot_score,96,435.877,8.052,0.0,0.0,0.05256561,0.0262828,0.0262828,0.07538221,0.07781507,0.07762672
+gpt-6-luna,none,full_house,score,96,Original nine arms and graded controls,failed,34176,34176,34176,pilot_score,96,430.954,8.052,0.0,0.0,1.61042225,0.80521112,0.80521112,2.30989035,2.38785131,2.38117913
+gpt-6-luna,none,alf,behavior,24,Settled object retrieval,practice pass,192,192,192,alf_pilot,8,345.967,5.0,0.0,0.0,0.00712257,0.00356129,0.00356129,0.00954368,0.01137522,0.00925934
+gpt-6-luna,none,alf,score,24,Settled object retrieval,failed,192,192,192,alf_pilot,8,345.967,5.0,0.0,0.0,0.00712257,0.00356129,0.00356129,0.00954368,0.01137522,0.00925934
+gpt-6-luna,none,craft,behavior,64,Proposal covariance and execution replay,practice pass,1728,1728,1728,craft_pilot,8,263.807,5.0,0.0,0.0,0.04990581,0.0249529,0.0249529,0.06711116,0.08463026,0.06834672
+gpt-6-luna,none,craft,score,64,Proposal covariance and execution replay,failed,1728,1728,1728,craft_pilot,8,263.807,5.0,0.0,0.0,0.04990581,0.0249529,0.0249529,0.06711116,0.08463026,0.06834672
+gpt-6-luna,none,source,behavior,32,Source reliability by sensor strength,practice pass,2112,2112,2112,source_pilot,8,410.113,5.0,0.0,0.0,0.09189588,0.04594794,0.04594794,0.12257585,0.14206185,0.12540528
+gpt-6-luna,none,source,score,32,Source reliability by sensor strength,failed,2112,2112,2112,source_pilot,8,410.113,5.0,0.0,0.0,0.09189588,0.04594794,0.04594794,0.12257585,0.14206185,0.12540528
+gpt-6-luna,none,matched,behavior,12,Shared vs distinct and order,practice pass,144,144,144,matched_pilot,8,182.684,5.0,0.0,0.0,0.00299065,0.00149533,0.00149533,0.004079,0.00559232,0.0041184
+gpt-6-luna,none,matched,score,12,Shared vs distinct and order,failed,144,144,144,matched_pilot,8,182.684,5.0,0.0,0.0,0.00299065,0.00149533,0.00149533,0.004079,0.00559232,0.0041184
+gpt-6-luna,none,prediction,behavior,96,House value and mitigation,failed,2192,2192,2192,pilot_behavior,48,438.737,6.5,0.0,0.0,0.10329505,0.05164753,0.05164753,0.13775644,0.15528582,0.14106707
+gpt-6-luna,none,decision,behavior,96,House value and mitigation,failed,2192,2192,2192,pilot_behavior,48,471.799,6.5,0.0,0.0,0.11054244,0.05527122,0.05527122,0.1472703,0.16434505,0.14299277
+gpt-6-luna,none,closed,behavior,180,Six policies on the historical roster,practice pass,20448,30610,50550,craft_pilot,8,395.71,5.0,0.0,0.0,1.28779377,1.28779377,1.28779377,4.41301267,4.80942962,2.76469675
+gpt-6-luna,none,extra_60k,score,,Sizing envelope only,hypothetical,60000,60000,60000,pilot_score,96,338.169,8.052,0.0,0.0,2.27057353,1.13528677,1.13528677,3.32457698,3.49626379,3.549
+gpt-6-luna,high,alf,behavior,24,Settled object retrieval,pending,192,192,192,smoke_behavior,12,352.103,279.417,258.5,0.0,0.03358437,0.01679219,0.01679219,0.0645416,0.20505847,0.07850336
+gpt-6-luna,high,craft,behavior,64,Proposal covariance and execution replay,pending,1728,1728,1728,smoke_behavior,12,272.367,279.417,258.5,0.0,0.28848103,0.14424052,0.14424052,0.56182579,1.82830329,0.70653024
+gpt-6-luna,high,source,behavior,32,Source reliability by sensor strength,pending,2112,2112,2112,smoke_behavior,12,409.213,279.417,258.5,0.0,0.38148969,0.19074484,0.19074484,0.72451318,2.27072011,0.8687662
+gpt-6-luna,high,matched,behavior,12,Shared vs distinct and order,pending,144,144,144,smoke_behavior,12,193.023,279.417,258.5,0.0,0.02289753,0.01144877,0.01144877,0.04554344,0.15093042,0.05887752
+gpt-6-luna,high,prediction,behavior,96,House value and mitigation,pending,2192,2192,2192,smoke_behavior,12,437.469,279.417,258.5,0.0,0.4021339,0.20106695,0.20106695,0.76008275,2.36447455,0.90972601
+gpt-6-luna,high,decision,behavior,96,House value and mitigation,pending,2192,2192,2192,smoke_behavior,12,468.645,279.417,258.5,0.0,0.40896768,0.20448384,0.20448384,0.76905364,2.37301677,0.91860993
+gpt-6-luna,high,closed,behavior,180,Six policies on the historical roster,pending,20448,30610,50550,smoke_behavior,12,408.551,279.417,258.5,0.0,5.52704562,5.52704562,5.52704562,18.95999927,55.89364707,20.78927309
+gpt-6-luna,high,high_10k,behavior,,Sizing envelope only,hypothetical,10000,10000,10000,smoke_behavior,12,399.125,279.417,258.5,0.0,1.7962082,0.8981041,0.8981041,3.41660138,10.73890608,4.10036232
+gpt-6.1-terra,none,practice,score,12,Original gate,failed,1104,1104,1104,pilot_score,96,435.877,6.146,0.0,0.0,0.51513358,0.25756679,0.25756679,0.69002213,0.77815072,0.66862715
+gpt-6.1-terra,none,full_house,score,96,Original nine arms and graded controls,failed,34176,34176,34176,pilot_score,96,430.954,6.146,0.0,0.0,15.77848247,7.88924124,7.88924124,21.12522848,23.87851309,20.47963121
+gpt-6.1-terra,none,alf,behavior,24,Settled object retrieval,practice pass,192,192,192,alf_pilot,8,345.967,5.0,0.0,0.0,0.07122574,0.03561287,0.03561287,0.09543677,0.11375218,0.09259346
+gpt-6.1-terra,none,alf,score,24,Settled object retrieval,failed,192,192,192,alf_pilot,8,345.967,5.0,0.0,0.0,0.07122574,0.03561287,0.03561287,0.09543677,0.11375218,0.09259346
+gpt-6.1-terra,none,craft,behavior,64,Proposal covariance and execution replay,practice pass,1728,1728,1728,craft_pilot,8,263.807,5.0,0.0,0.0,0.49905809,0.24952905,0.24952905,0.6711116,0.84630262,0.6834672
+gpt-6.1-terra,none,craft,score,64,Proposal covariance and execution replay,failed,1728,1728,1728,craft_pilot,8,263.807,5.0,0.0,0.0,0.49905809,0.24952905,0.24952905,0.6711116,0.84630262,0.6834672
+gpt-6.1-terra,none,source,behavior,32,Source reliability by sensor strength,practice pass,2112,2112,2112,source_pilot,8,410.113,5.0,0.0,0.0,0.91895879,0.4594794,0.4594794,1.22575847,1.42061849,1.2540528
+gpt-6.1-terra,none,source,score,32,Source reliability by sensor strength,failed,2112,2112,2112,source_pilot,8,410.113,5.0,0.0,0.0,0.91895879,0.4594794,0.4594794,1.22575847,1.42061849,1.2540528
+gpt-6.1-terra,none,matched,behavior,12,Shared vs distinct and order,practice pass,144,144,144,matched_pilot,8,182.684,5.0,0.0,0.0,0.02990653,0.01495326,0.01495326,0.04079,0.05592316,0.041184
+gpt-6.1-terra,none,matched,score,12,Shared vs distinct and order,failed,144,144,144,matched_pilot,8,182.684,5.0,0.0,0.0,0.02990653,0.01495326,0.01495326,0.04079,0.05592316,0.041184
+gpt-6.1-terra,none,prediction,behavior,96,House value and mitigation,failed,2192,2192,2192,pilot_behavior,48,438.737,5.479,0.0,0.0,1.0217622,0.5108811,0.5108811,1.36605445,1.55285817,1.41067073
+gpt-6.1-terra,none,decision,behavior,96,House value and mitigation,practice pass,2192,2192,2192,pilot_behavior,48,471.799,5.479,0.0,0.0,1.0942361,0.54711805,0.54711805,1.46119297,1.64345054,1.42992776
+gpt-6.1-terra,none,closed,behavior,180,Six policies on the historical roster,practice pass,20448,30610,50550,craft_pilot,8,395.71,5.0,0.0,0.0,12.8779377,12.8779377,12.8779377,44.13012671,48.09429619,27.64696752
+gpt-6.1-terra,none,extra_60k,score,,Sizing envelope only,hypothetical,60000,60000,60000,pilot_score,96,338.169,6.146,0.0,0.0,22.1338603,11.06693015,11.06693015,29.78076977,34.96263788,29.64
+gpt-6.1-terra,high,alf,behavior,24,Settled object retrieval,pending,192,192,192,smoke_behavior,12,352.103,191.333,184.0,0.0,0.25128374,0.12564187,0.12564187,0.42119597,2.05058468,0.5079776
+gpt-6.1-terra,high,craft,behavior,64,Proposal covariance and execution replay,pending,1728,1728,1728,smoke_behavior,12,272.367,191.333,184.0,0.0,2.12377035,1.06188517,1.06188517,3.60360786,18.28303294,4.5717984
+gpt-6.1-terra,high,source,behavior,32,Source reliability by sensor strength,pending,2112,2112,2112,smoke_behavior,12,409.213,191.333,184.0,0.0,2.88473688,1.44236844,1.44236844,4.78315177,22.7072011,5.64004594
+gpt-6.1-terra,high,matched,behavior,12,Shared vs distinct and order,pending,144,144,144,smoke_behavior,12,193.023,191.333,184.0,0.0,0.16555533,0.08277767,0.08277767,0.2867144,1.50930417,0.3809832
+gpt-6.1-terra,high,prediction,behavior,96,House value and mitigation,pending,2192,2192,2192,smoke_behavior,12,437.469,191.333,184.0,0.0,3.0559457,1.52797285,1.52797285,5.04560746,23.64474545,5.93420407
+gpt-6.1-terra,high,decision,behavior,96,House value and mitigation,pending,2192,2192,2192,smoke_behavior,12,468.645,191.333,184.0,0.0,3.1242835,1.56214175,1.56214175,5.13531641,23.73016771,6.02304322
+gpt-6.1-terra,high,closed,behavior,180,Six policies on the historical roster,pending,20448,30610,50550,smoke_behavior,12,408.551,191.333,184.0,0.0,41.78930204,41.78930204,41.78930204,130.68341274,558.93647065,134.94908093
+gpt-6.1-terra,high,high_10k,behavior,,Sizing envelope only,hypothetical,10000,10000,10000,smoke_behavior,12,399.125,191.333,184.0,0.0,13.55791531,6.77895765,6.77895765,22.51101384,107.3890608,26.57362323
+gpt-6.2-sol,low,alf,behavior,24,Settled object retrieval,pending,192,192,192,smoke_behavior,12,352.103,6.333,0.0,0.0,0.14736749,0.07368374,0.07368374,0.19801193,4.10116936,0.2097472
+gpt-6.2-sol,low,craft,behavior,64,Proposal covariance and execution replay,pending,1728,1728,1728,smoke_behavior,12,272.367,6.333,0.0,0.0,1.0507407,0.52537035,0.52537035,1.41736571,36.56606587,1.8877248
+gpt-6.2-sol,low,source,behavior,32,Source reliability by sensor strength,pending,2112,2112,2112,smoke_behavior,12,409.213,6.333,0.0,0.0,1.86227377,0.93113688,0.93113688,2.49088353,45.41440221,2.4118039
+gpt-6.2-sol,low,matched,behavior,12,Shared vs distinct and order,pending,144,144,144,smoke_behavior,12,193.023,6.333,0.0,0.0,0.06471067,0.03235533,0.03235533,0.0885488,3.01860833,0.1573104
+gpt-6.2-sol,low,prediction,behavior,96,House value and mitigation,pending,2192,2192,2192,pilot_behavior,40,437.469,5.775,0.0,0.0,2.04445273,1.02222636,1.02222636,2.72481492,47.28949091,2.81597472
+gpt-6.2-sol,low,decision,behavior,96,House value and mitigation,pending,2192,2192,2192,pilot_behavior,40,468.645,5.775,0.0,0.0,2.18112833,1.09056417,1.09056417,2.90423283,47.46033541,2.84187843
+gpt-6.2-sol,low,closed,behavior,180,Six policies on the historical roster,pending,20448,30610,50550,smoke_behavior,12,408.551,6.333,0.0,0.0,26.95010409,26.95010409,26.95010409,92.04800547,1117.87294131,57.63871185
+gpt-6.2-sol,high,alf,behavior,24,Settled object retrieval,pending,192,192,192,smoke_behavior,12,352.103,24.667,17.75,0.0,0.18256749,0.09128374,0.09128374,0.28083193,4.10116936,0.3220672
+gpt-6.2-sol,high,craft,behavior,64,Proposal covariance and execution replay,pending,1728,1728,1728,smoke_behavior,12,272.367,24.667,17.75,0.0,1.3675407,0.68377035,0.68377035,2.16151571,36.56606587,2.8986048
+gpt-6.2-sol,high,source,behavior,32,Source reliability by sensor strength,pending,2112,2112,2112,smoke_behavior,12,409.213,24.667,17.75,0.0,2.24947377,1.12473688,1.12473688,3.40026353,45.41440221,3.6473239
+gpt-6.2-sol,high,matched,behavior,12,Shared vs distinct and order,pending,144,144,144,smoke_behavior,12,193.023,24.667,17.75,0.0,0.09111067,0.04555533,0.04555533,0.1508688,3.01860833,0.2415504
+gpt-6.2-sol,high,prediction,behavior,96,House value and mitigation,pending,2192,2192,2192,smoke_behavior,12,437.469,24.667,17.75,0.0,2.45855806,1.22927903,1.22927903,3.69165492,47.28949091,3.94652015
+gpt-6.2-sol,high,decision,behavior,96,House value and mitigation,pending,2192,2192,2192,smoke_behavior,12,468.645,24.667,17.75,0.0,2.59523366,1.29761683,1.29761683,3.87107283,47.46033541,4.12419843
+gpt-6.2-sol,high,closed,behavior,180,Six policies on the historical roster,pending,20448,30610,50550,smoke_behavior,12,408.551,24.667,17.75,0.0,32.56193742,32.56193742,32.56193742,113.80998547,1117.87294131,87.21046185
+gpt-6.2-sol,high,high_10k,behavior,,Sizing envelope only,hypothetical,10000,10000,10000,smoke_behavior,12,399.125,24.667,17.75,0.0,10.44916395,5.22458198,5.22458198,15.83202769,214.77812161,17.00724646
+gpt-6.3-astra,low,alf,behavior,24,Settled object retrieval,pending,192,192,192,smoke_behavior,12,352.103,5.0,0.0,0.0,0.57922995,0.28961498,0.28961498,0.77588772,16.40467744,0.8290048
+gpt-6.3-astra,low,craft,behavior,64,Proposal covariance and execution replay,pending,1728,1728,1728,smoke_behavior,12,272.367,5.0,0.0,0.0,4.11080278,2.05540139,2.05540139,5.52426286,146.26426348,7.4610432
+gpt-6.3-astra,low,source,behavior,32,Source reliability by sensor strength,pending,2112,2112,2112,smoke_behavior,12,409.213,5.0,0.0,0.0,7.33645507,3.66822754,3.66822754,9.78609413,181.65760884,9.53739159
+gpt-6.3-astra,low,matched,behavior,12,Shared vs distinct and order,pending,144,144,144,smoke_behavior,12,193.023,5.0,0.0,0.0,0.25116267,0.12558134,0.12558134,0.34203519,12.07443334,0.6217536
+gpt-6.3-astra,low,prediction,behavior,96,House value and mitigation,pending,2192,2192,2192,smoke_behavior,12,437.469,5.0,0.0,0.0,8.1098589,4.05492945,4.05492945,10.80717969,189.15796363,10.54281657
+gpt-6.3-astra,low,decision,behavior,96,House value and mitigation,pending,2192,2192,2192,smoke_behavior,12,468.645,5.0,0.0,0.0,8.65656132,4.32828066,4.32828066,11.52485132,189.84134165,11.25352972
+gpt-6.3-astra,low,closed,behavior,180,Six policies on the historical roster,pending,20448,30610,50550,smoke_behavior,12,408.551,5.0,0.0,0.0,106.16788302,106.16788302,106.16788302,363.94578189,4471.49176522,227.92624739
+gpt-6.3-astra,high,alf,behavior,24,Settled object retrieval,pending,192,192,192,smoke_behavior,12,352.103,15.583,9.25,0.0,0.66050995,0.33025498,0.33025498,0.91324772,16.40467744,1.0286848
+gpt-6.3-astra,high,craft,behavior,64,Proposal covariance and execution replay,pending,1728,1728,1728,smoke_behavior,12,272.367,15.583,9.25,0.0,4.84232278,2.42116139,2.42116139,6.75846286,146.26426348,9.2581632
+gpt-6.3-astra,high,source,behavior,32,Source reliability by sensor strength,pending,2112,2112,2112,smoke_behavior,12,409.213,15.583,9.25,0.0,8.23053507,4.11526754,4.11526754,11.29433413,181.65760884,11.73387159
+gpt-6.3-astra,high,matched,behavior,12,Shared vs distinct and order,pending,144,144,144,smoke_behavior,12,193.023,15.583,9.25,0.0,0.31212267,0.15606134,0.15606134,0.44539519,12.07443334,0.7715136
+gpt-6.3-astra,high,prediction,behavior,96,House value and mitigation,pending,2192,2192,2192,smoke_behavior,12,437.469,15.583,9.25,0.0,9.03780557,4.51890278,4.51890278,12.37253969,189.15796363,12.82249657
+gpt-6.3-astra,high,decision,behavior,96,House value and mitigation,pending,2192,2192,2192,smoke_behavior,12,468.645,15.583,9.25,0.0,9.58450799,4.79225399,4.79225399,13.09021132,189.84134165,13.53320972
+gpt-6.3-astra,high,closed,behavior,180,Six policies on the historical roster,pending,20448,30610,50550,smoke_behavior,12,408.551,15.583,9.25,0.0,119.12611635,119.12611635,119.12611635,400.03882189,4471.49176522,280.49824739
+gpt-6.3-astra,high,high_10k,behavior,,Sizing envelope only,hypothetical,10000,10000,10000,smoke_behavior,12,399.125,15.583,9.25,0.0,38.16332247,19.08166124,19.08166124,52.40811075,859.11248642,54.50898588
+deepseek-flash,none,practice,score,12,Original gate,pending,1104,1104,1104,smoke_score,12,432.063,1.083,0.0,0.32073,0.1445346,0.0722673,0.0497782,0.19073158,0.22126785,0.19291818
+deepseek-flash,none,full_house,score,96,Original nine arms and graded controls,pending,34176,34176,34176,smoke_score,12,427.183,1.083,0.0,0.32073,4.4242518,2.2121259,1.52380529,5.83467373,6.78713715,5.90702814
+deepseek-flash,none,alf,behavior,24,Settled object retrieval,pending,192,192,192,smoke_score,12,345.302,1.083,0.0,0.32073,0.020139,0.0100695,0.00694374,0.02664143,0.03223455,0.02859168
+deepseek-flash,none,alf,score,24,Settled object retrieval,pending,192,192,192,smoke_score,12,345.302,1.083,0.0,0.32073,0.020139,0.0100695,0.00694374,0.02664143,0.03223455,0.02859168
+deepseek-flash,none,craft,behavior,64,Proposal covariance and execution replay,pending,1728,1728,1728,smoke_score,12,261.445,1.083,0.0,0.32073,0.1377795,0.06888975,0.04758975,0.18230202,0.23577157,0.25732512
+deepseek-flash,none,craft,score,64,Proposal covariance and execution replay,pending,1728,1728,1728,smoke_score,12,261.445,1.083,0.0,0.32073,0.1377795,0.06888975,0.04758975,0.18230202,0.23577157,0.25732512
+deepseek-flash,none,source,behavior,32,Source reliability by sensor strength,pending,2112,2112,2112,smoke_score,12,405.364,1.083,0.0,0.32073,0.259584,0.129792,0.089428,0.3424844,0.4021488,0.3470688
+deepseek-flash,none,source,score,32,Source reliability by sensor strength,pending,2112,2112,2112,smoke_score,12,405.364,1.083,0.0,0.32073,0.259584,0.129792,0.089428,0.3424844,0.4021488,0.3470688
+deepseek-flash,none,matched,behavior,12,Shared vs distinct and order,pending,144,144,144,smoke_score,12,178.0,1.083,0.0,0.32073,0.0078768,0.0039384,0.00272992,0.0105108,0.0151416,0.02144376
+deepseek-flash,none,matched,score,12,Shared vs distinct and order,pending,144,144,144,smoke_score,12,178.0,1.083,0.0,0.32073,0.0078768,0.0039384,0.00272992,0.0105108,0.0151416,0.02144376
+deepseek-flash,none,prediction,behavior,96,House value and mitigation,pending,2192,2192,2192,smoke_score,12,435.081,1.083,0.0,0.32073,0.2889587,0.14447935,0.09951525,0.38110826,0.44180917,0.38561991
+deepseek-flash,none,decision,behavior,96,House value and mitigation,pending,2192,2192,2192,smoke_score,12,467.868,1.083,0.0,0.32073,0.3105197,0.15525985,0.10690729,0.40941199,0.46876042,0.41364921
+deepseek-flash,none,closed,behavior,180,Six policies on the historical roster,pending,20448,30610,50550,smoke_score,12,392.168,1.083,0.0,0.32073,3.64106747,1.82053374,1.25456761,12.61666824,13.83556133,8.04681886
+deepseek-flash,none,extra_60k,score,,Sizing envelope only,hypothetical,60000,60000,60000,smoke_score,12,335.21,1.083,0.0,0.32073,6.11177155,3.05588578,2.10763528,8.07052516,9.84621444,8.9349
+deepseek-flash,high,alf,behavior,24,Settled object retrieval,pending,192,192,192,smoke_behavior,12,370.302,558.083,556.083,0.15597,0.1499118,0.0749559,0.07332579,0.33347438,0.49852095,0.40812096
+deepseek-flash,high,craft,behavior,64,Proposal covariance and execution replay,pending,1728,1728,1728,smoke_behavior,12,286.445,558.083,556.083,0.15597,1.3057347,0.65286735,0.64151867,2.93924164,4.43234917,3.67308864
+deepseek-flash,high,source,behavior,32,Source reliability by sensor strength,pending,2112,2112,2112,smoke_behavior,12,430.364,558.083,556.083,0.15597,1.6870848,0.8435424,0.82270277,3.71157095,5.5312992,4.50582912
+deepseek-flash,high,matched,behavior,12,Shared vs distinct and order,pending,144,144,144,smoke_behavior,12,203.0,558.083,556.083,0.15597,0.1052064,0.0526032,0.05193298,0.241395,0.3648564,0.30609072
+deepseek-flash,high,prediction,behavior,96,House value and mitigation,pending,2192,2192,2192,smoke_behavior,12,460.081,558.083,556.083,0.15597,1.7705315,0.88526575,0.86214323,3.87778871,5.76524557,4.70190903
+deepseek-flash,high,decision,behavior,96,House value and mitigation,pending,2192,2192,2192,smoke_behavior,12,492.868,558.083,556.083,0.15597,1.7920925,0.89604625,0.87127592,3.90609244,5.79219682,4.72993833
+deepseek-flash,high,closed,behavior,180,Six policies on the historical roster,pending,20448,30610,50550,smoke_behavior,12,429.668,558.083,556.083,0.15597,24.44515397,12.22257699,11.92102904,93.93747204,137.26349633,107.83176061
+deepseek-flash,high,high_10k,behavior,,Sizing envelope only,hypothetical,10000,10000,10000,smoke_behavior,12,419.755,558.083,556.083,0.15597,7.95626367,3.97813183,3.88189176,17.52878356,26.15007959,21.29304277
+deepseek-v4-pro,none,practice,score,12,Original gate,failed,1104,1104,1104,smoke_score,12,431.063,1.083,0.0,0.52627,0.63291624,0.31645812,0.15667252,0.83424256,0.92512398,0.83936767
+deepseek-v4-pro,none,full_house,score,96,Original nine arms and graded controls,failed,34176,34176,34176,smoke_score,12,426.183,1.083,0.0,0.52627,19.37272392,9.68636196,4.79595656,25.51861775,28.36341882,25.69769374
+deepseek-v4-pro,none,alf,behavior,24,Settled object retrieval,pending,192,192,192,smoke_score,12,344.302,1.083,0.0,0.52627,0.0880836,0.0440418,0.02184613,0.11635572,0.13340514,0.12415603
+deepseek-v4-pro,none,alf,score,24,Settled object retrieval,failed,192,192,192,smoke_score,12,344.302,1.083,0.0,0.52627,0.0880836,0.0440418,0.02184613,0.11635572,0.13340514,0.12415603
+deepseek-v4-pro,none,craft,behavior,64,Proposal covariance and execution replay,pending,1728,1728,1728,smoke_score,12,260.445,1.083,0.0,0.52627,0.6014778,0.3007389,0.14963099,0.79434253,0.96155301,1.11740429
+deepseek-v4-pro,none,craft,score,64,Proposal covariance and execution replay,failed,1728,1728,1728,smoke_score,12,260.445,1.083,0.0,0.52627,0.6014778,0.3007389,0.14963099,0.79434253,0.96155301,1.11740429
+deepseek-v4-pro,none,source,behavior,32,Source reliability by sensor strength,pending,2112,2112,2112,smoke_score,12,404.364,1.083,0.0,0.52627,1.1363616,0.5681808,0.28143742,1.49741616,1.67675904,1.50898176
+deepseek-v4-pro,none,source,score,32,Source reliability by sensor strength,failed,2112,2112,2112,smoke_score,12,404.364,1.083,0.0,0.52627,1.1363616,0.5681808,0.28143742,1.49741616,1.67675904,1.50898176
+deepseek-v4-pro,none,matched,behavior,12,Shared vs distinct and order,pending,144,144,144,smoke_score,12,177.0,1.083,0.0,0.52627,0.03426192,0.01713096,0.00857314,0.04559544,0.06030288,0.09311702
+deepseek-v4-pro,none,matched,score,12,Shared vs distinct and order,failed,144,144,144,smoke_score,12,177.0,1.083,0.0,0.52627,0.03426192,0.01713096,0.00857314,0.04559544,0.06030288,0.09311702
+deepseek-v4-pro,none,prediction,behavior,96,House value and mitigation,pending,2192,2192,2192,smoke_score,12,434.081,1.083,0.0,0.52627,1.26539028,0.63269514,0.31321897,1.66700075,1.84775349,1.67792024
+deepseek-v4-pro,none,decision,behavior,96,House value and mitigation,pending,2192,2192,2192,smoke_score,12,466.868,1.083,0.0,0.52627,1.36025868,0.68012934,0.33652218,1.79153716,1.96633899,1.80124916
+deepseek-v4-pro,none,closed,behavior,180,Six policies on the historical roster,pending,20448,30610,50550,smoke_score,12,390.668,1.083,0.0,0.52627,15.91631677,7.95815839,3.94304284,55.16302548,58.54105984,34.9289121
+deepseek-v4-pro,none,extra_60k,score,,Sizing envelope only,hypothetical,60000,60000,60000,smoke_score,12,334.21,1.083,0.0,0.52627,26.72679483,13.36339741,6.63057008,35.24004071,40.68994353,38.79876
+deepseek-v4-pro,high,alf,behavior,24,Settled object retrieval,pending,192,192,192,smoke_behavior,4,344.302,126.5,124.5,0.0,0.1834404,0.0917202,0.0917202,0.26674068,1.66621026,0.31925837
+deepseek-v4-pro,high,craft,behavior,64,Proposal covariance and execution replay,pending,1728,1728,1728,smoke_behavior,4,260.445,126.5,124.5,0.0,1.459689,0.7298445,0.7298445,2.14557373,14.75679909,2.87332531
+deepseek-v4-pro,high,source,behavior,32,Source reliability by sensor strength,pending,2112,2112,2112,smoke_behavior,4,404.364,126.5,124.5,0.0,2.1852864,1.0926432,1.0926432,3.1486728,18.53761536,3.51184205
+deepseek-v4-pro,high,matched,behavior,12,Shared vs distinct and order,pending,144,144,144,smoke_behavior,4,177.0,126.5,124.5,0.0,0.10577952,0.05288976,0.05288976,0.1587564,1.20990672,0.23944378
+deepseek-v4-pro,high,prediction,behavior,96,House value and mitigation,pending,2192,2192,2192,smoke_behavior,4,434.081,126.5,124.5,0.0,2.35404708,1.17702354,1.17702354,3.38079371,19.34727861,3.64486637
+deepseek-v4-pro,high,decision,behavior,96,House value and mitigation,pending,2192,2192,2192,smoke_behavior,4,466.868,126.5,124.5,0.0,2.44891548,1.22445774,1.22445774,3.50533012,19.46586411,3.75345313
+deepseek-v4-pro,high,closed,behavior,180,Six policies on the historical roster,pending,20448,30610,50550,smoke_behavior,4,390.668,126.5,124.5,0.0,31.11877327,15.55938664,15.55938664,94.67853492,462.09990784,84.0547422
+deepseek-v4-pro,high,high_10k,behavior,,Sizing envelope only,hypothetical,10000,10000,10000,smoke_behavior,4,393.755,126.5,124.5,0.0,10.20696014,5.10348007,5.10348007,14.72199768,87.59775018,16.62804

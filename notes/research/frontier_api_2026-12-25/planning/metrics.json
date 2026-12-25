@@ -1,0 +1,233 @@
+{
+  "deepseek_modules": {
+    "flash/decisions": {
+      "discount_no_cache_usd": 0.15526,
+      "online_no_cache_usd": 0.31052,
+      "peak_planning_usd": 0.413649,
+      "requests_reference": 2192,
+      "stress_usd": 0.409412
+    },
+    "flash/decisions_high": {
+      "discount_no_cache_usd": 0.896046,
+      "online_no_cache_usd": 1.792093,
+      "peak_planning_usd": 4.729938,
+      "requests_reference": 2192,
+      "stress_usd": 3.906092
+    },
+    "flash/extra_60k": {
+      "discount_no_cache_usd": 3.055886,
+      "online_no_cache_usd": 6.111772,
+      "peak_planning_usd": 8.9349,
+      "requests_reference": 60000,
+      "stress_usd": 8.070525
+    },
+    "flash/high_10k": {
+      "discount_no_cache_usd": 3.978132,
+      "online_no_cache_usd": 7.956264,
+      "peak_planning_usd": 21.293043,
+      "requests_reference": 10000,
+      "stress_usd": 17.528784
+    },
+    "flash/house": {
+      "discount_no_cache_usd": 2.284393,
+      "online_no_cache_usd": 4.568786,
+      "peak_planning_usd": 6.099946,
+      "requests_reference": 35280,
+      "stress_usd": 6.025405
+    },
+    "flash/worlds": {
+      "discount_no_cache_usd": 0.21269,
+      "online_no_cache_usd": 0.425379,
+      "peak_planning_usd": 0.654429,
+      "requests_reference": 4176,
+      "stress_usd": 0.561939
+    },
+    "flash/worlds_high": {
+      "discount_no_cache_usd": 1.623969,
+      "online_no_cache_usd": 3.247938,
+      "peak_planning_usd": 8.893129,
+      "requests_reference": 4176,
+      "stress_usd": 7.225682
+    },
+    "pro/decisions": {
+      "discount_no_cache_usd": 0.680129,
+      "online_no_cache_usd": 1.360259,
+      "peak_planning_usd": 1.801249,
+      "requests_reference": 2192,
+      "stress_usd": 1.791537
+    },
+    "pro/decisions_high": {
+      "discount_no_cache_usd": 1.224458,
+      "online_no_cache_usd": 2.448915,
+      "peak_planning_usd": 3.753453,
+      "requests_reference": 2192,
+      "stress_usd": 3.50533
+    },
+    "pro/extra_60k": {
+      "discount_no_cache_usd": 13.363397,
+      "online_no_cache_usd": 26.726795,
+      "peak_planning_usd": 38.79876,
+      "requests_reference": 60000,
+      "stress_usd": 35.240041
+    },
+    "pro/high_10k": {
+      "discount_no_cache_usd": 5.10348,
+      "online_no_cache_usd": 10.20696,
+      "peak_planning_usd": 16.62804,
+      "requests_reference": 10000,
+      "stress_usd": 14.721998
+    },
+    "pro/house": {
+      "discount_no_cache_usd": 10.00282,
+      "online_no_cache_usd": 20.00564,
+      "peak_planning_usd": 26.537061,
+      "requests_reference": 35280,
+      "stress_usd": 26.35286
+    },
+    "pro/worlds": {
+      "discount_no_cache_usd": 0.930092,
+      "online_no_cache_usd": 1.860185,
+      "peak_planning_usd": 2.843659,
+      "requests_reference": 4176,
+      "stress_usd": 2.45371
+    },
+    "pro/worlds_high": {
+      "discount_no_cache_usd": 1.967098,
+      "online_no_cache_usd": 3.934195,
+      "peak_planning_usd": 6.94387,
+      "requests_reference": 4176,
+      "stress_usd": 5.719744
+    }
+  },
+  "scenarios": {
+    "deepseek-flash/house": {
+      "discount_no_cache_usd": 2.284393,
+      "discount_pilot_cache_usd": 1.573583,
+      "online_no_cache_usd": 4.568786,
+      "stress_usd": 6.025405
+    },
+    "deepseek-flash/house_plus_extra": {
+      "discount_no_cache_usd": 5.340279,
+      "discount_pilot_cache_usd": 3.681219,
+      "online_no_cache_usd": 10.680558,
+      "stress_usd": 14.09593
+    },
+    "deepseek-flash/with_closed": {
+      "discount_no_cache_usd": 11.138945,
+      "discount_pilot_cache_usd": 8.817678,
+      "online_no_cache_usd": 22.277889,
+      "stress_usd": 44.241382
+    },
+    "deepseek-flash/with_high": {
+      "discount_no_cache_usd": 9.318411,
+      "discount_pilot_cache_usd": 7.563111,
+      "online_no_cache_usd": 18.636822,
+      "stress_usd": 31.624714
+    },
+    "deepseek-v4-pro/house": {
+      "discount_no_cache_usd": 10.00282,
+      "discount_pilot_cache_usd": 4.952629,
+      "online_no_cache_usd": 20.00564,
+      "stress_usd": 26.35286
+    },
+    "deepseek-v4-pro/house_plus_extra": {
+      "discount_no_cache_usd": 23.366217,
+      "discount_pilot_cache_usd": 11.583199,
+      "online_no_cache_usd": 46.732435,
+      "stress_usd": 61.592901
+    },
+    "deepseek-v4-pro/with_closed": {
+      "discount_no_cache_usd": 36.427856,
+      "discount_pilot_cache_usd": 20.629722,
+      "online_no_cache_usd": 72.855712,
+      "stress_usd": 131.477924
+    },
+    "deepseek-v4-pro/with_high": {
+      "discount_no_cache_usd": 28.469698,
+      "discount_pilot_cache_usd": 16.686679,
+      "online_no_cache_usd": 56.939395,
+      "stress_usd": 76.314899
+    },
+    "gpt-6-luna/house": {
+      "discount_no_cache_usd": 0.831494,
+      "discount_pilot_cache_usd": 0.831494,
+      "online_no_cache_usd": 1.662988,
+      "stress_usd": 2.385273
+    },
+    "gpt-6-luna/house_plus_extra": {
+      "discount_no_cache_usd": 1.966781,
+      "discount_pilot_cache_usd": 1.966781,
+      "online_no_cache_usd": 3.933561,
+      "stress_usd": 5.70985
+    },
+    "gpt-6-luna/with_closed": {
+      "discount_no_cache_usd": 4.152679,
+      "discount_pilot_cache_usd": 4.152679,
+      "online_no_cache_usd": 7.017563,
+      "stress_usd": 13.539464
+    },
+    "gpt-6-luna/with_high": {
+      "discount_no_cache_usd": 2.864885,
+      "discount_pilot_cache_usd": 2.864885,
+      "online_no_cache_usd": 5.72977,
+      "stress_usd": 9.126451
+    },
+    "gpt-6.1-terra/house": {
+      "discount_no_cache_usd": 8.146808,
+      "discount_pilot_cache_usd": 8.146808,
+      "online_no_cache_usd": 16.293616,
+      "stress_usd": 21.815251
+    },
+    "gpt-6.1-terra/house_plus_extra": {
+      "discount_no_cache_usd": 19.213738,
+      "discount_pilot_cache_usd": 19.213738,
+      "online_no_cache_usd": 38.427476,
+      "stress_usd": 51.59602
+    },
+    "gpt-6.1-terra/with_closed": {
+      "discount_no_cache_usd": 38.870634,
+      "discount_pilot_cache_usd": 38.870634,
+      "online_no_cache_usd": 64.863329,
+      "stress_usd": 118.237161
+    },
+    "gpt-6.1-terra/with_high": {
+      "discount_no_cache_usd": 25.992696,
+      "discount_pilot_cache_usd": 25.992696,
+      "online_no_cache_usd": 51.985392,
+      "stress_usd": 74.107034
+    }
+  },
+  "tariffs_per_million": {
+    "deepseek-flash": [
+      0.3,
+      0.006,
+      1.2
+    ],
+    "deepseek-v4-pro": [
+      1.32,
+      0.044,
+      3.96
+    ],
+    "gpt-6-luna": [
+      0.1,
+      0.01,
+      0.5
+    ],
+    "gpt-6.1-terra": [
+      1,
+      0.05,
+      5
+    ],
+    "gpt-6.2-sol": [
+      2,
+      0.1,
+      10
+    ],
+    "gpt-6.3-astra": [
+      8,
+      0.4,
+      40
+    ]
+  },
+  "utc": "2026-12-25T10:56:07+00:00"
+}

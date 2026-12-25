@@ -1,0 +1,2576 @@
+{
+  "accounting": {
+    "deepseek": {
+      "attempts": 59,
+      "estimate_nd": 10784330,
+      "liability_nd": 38996460,
+      "unsettled": 1
+    },
+    "openai": {
+      "attempts": 512,
+      "estimate_nd": 253654600,
+      "liability_nd": 580801750
+    }
+  },
+  "as_of_utc": "2026-12-25T10:56:07+00:00",
+  "distributions": {
+    "deepseek-flash/high/all": {
+      "cached": {
+        "maximum": 128,
+        "mean": 64.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 128,
+        "total": 768
+      },
+      "input": {
+        "maximum": 474,
+        "mean": 410.3333333333333,
+        "n": 12,
+        "p50": 401,
+        "p90": 474,
+        "total": 4924
+      },
+      "output": {
+        "maximum": 1732,
+        "mean": 558.0833333333334,
+        "n": 12,
+        "p50": 262,
+        "p90": 1260,
+        "total": 6697
+      },
+      "reasoning": {
+        "maximum": 1730,
+        "mean": 556.0833333333334,
+        "n": 12,
+        "p50": 260,
+        "p90": 1258,
+        "total": 6673
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "deepseek-flash/high/capability": {
+      "cached": {
+        "maximum": 128,
+        "mean": 64.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 128,
+        "total": 768
+      },
+      "input": {
+        "maximum": 474,
+        "mean": 410.3333333333333,
+        "n": 12,
+        "p50": 401,
+        "p90": 474,
+        "total": 4924
+      },
+      "output": {
+        "maximum": 1732,
+        "mean": 558.0833333333334,
+        "n": 12,
+        "p50": 262,
+        "p90": 1260,
+        "total": 6697
+      },
+      "reasoning": {
+        "maximum": 1730,
+        "mean": 556.0833333333334,
+        "n": 12,
+        "p50": 260,
+        "p90": 1258,
+        "total": 6673
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "deepseek-flash/high/smoke_behavior": {
+      "cached": {
+        "maximum": 128,
+        "mean": 64.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 128,
+        "total": 768
+      },
+      "input": {
+        "maximum": 474,
+        "mean": 410.3333333333333,
+        "n": 12,
+        "p50": 401,
+        "p90": 474,
+        "total": 4924
+      },
+      "output": {
+        "maximum": 1732,
+        "mean": 558.0833333333334,
+        "n": 12,
+        "p50": 262,
+        "p90": 1260,
+        "total": 6697
+      },
+      "reasoning": {
+        "maximum": 1730,
+        "mean": 556.0833333333334,
+        "n": 12,
+        "p50": 260,
+        "p90": 1258,
+        "total": 6673
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "deepseek-flash/none/all": {
+      "cached": {
+        "maximum": 256,
+        "mean": 112.0,
+        "n": 24,
+        "p50": 128,
+        "p90": 256,
+        "total": 2688
+      },
+      "input": {
+        "maximum": 449,
+        "mean": 367.9583333333333,
+        "n": 24,
+        "p50": 344,
+        "p90": 416,
+        "total": 8831
+      },
+      "output": {
+        "maximum": 32,
+        "mean": 6.208333333333333,
+        "n": 24,
+        "p50": 1,
+        "p90": 32,
+        "total": 149
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 24,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 1,
+        "mean": 0.16666666666666666,
+        "n": 24,
+        "p50": 0,
+        "p90": 1,
+        "total": 4
+      }
+    },
+    "deepseek-flash/none/capability": {
+      "cached": {
+        "maximum": 256,
+        "mean": 112.0,
+        "n": 24,
+        "p50": 128,
+        "p90": 256,
+        "total": 2688
+      },
+      "input": {
+        "maximum": 449,
+        "mean": 367.9583333333333,
+        "n": 24,
+        "p50": 344,
+        "p90": 416,
+        "total": 8831
+      },
+      "output": {
+        "maximum": 32,
+        "mean": 6.208333333333333,
+        "n": 24,
+        "p50": 1,
+        "p90": 32,
+        "total": 149
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 24,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 1,
+        "mean": 0.16666666666666666,
+        "n": 24,
+        "p50": 0,
+        "p90": 1,
+        "total": 4
+      }
+    },
+    "deepseek-flash/none/smoke_behavior": {
+      "cached": {
+        "maximum": 256,
+        "mean": 85.33333333333333,
+        "n": 6,
+        "p50": 0,
+        "p90": 256,
+        "total": 512
+      },
+      "input": {
+        "maximum": 449,
+        "mean": 401.8333333333333,
+        "n": 6,
+        "p50": 377,
+        "p90": 449,
+        "total": 2411
+      },
+      "output": {
+        "maximum": 32,
+        "mean": 21.666666666666668,
+        "n": 6,
+        "p50": 32,
+        "p90": 32,
+        "total": 130
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 6,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 1,
+        "mean": 0.6666666666666666,
+        "n": 6,
+        "p50": 1,
+        "p90": 1,
+        "total": 4
+      }
+    },
+    "deepseek-flash/none/smoke_score": {
+      "cached": {
+        "maximum": 256,
+        "mean": 117.33333333333333,
+        "n": 12,
+        "p50": 128,
+        "p90": 256,
+        "total": 1408
+      },
+      "input": {
+        "maximum": 416,
+        "mean": 365.8333333333333,
+        "n": 12,
+        "p50": 344,
+        "p90": 416,
+        "total": 4390
+      },
+      "output": {
+        "maximum": 2,
+        "mean": 1.0833333333333333,
+        "n": 12,
+        "p50": 1,
+        "p90": 1,
+        "total": 13
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "deepseek-flash/none/temperature": {
+      "cached": {
+        "maximum": 128,
+        "mean": 128.0,
+        "n": 6,
+        "p50": 128,
+        "p90": 128,
+        "total": 768
+      },
+      "input": {
+        "maximum": 344,
+        "mean": 338.3333333333333,
+        "n": 6,
+        "p50": 337,
+        "p90": 344,
+        "total": 2030
+      },
+      "output": {
+        "maximum": 1,
+        "mean": 1.0,
+        "n": 6,
+        "p50": 1,
+        "p90": 1,
+        "total": 6
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 6,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 6,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "deepseek-v4-pro/high/all": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 4,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 438.0,
+        "n": 4,
+        "p50": 422,
+        "p90": 455,
+        "total": 1752
+      },
+      "output": {
+        "maximum": 177,
+        "mean": 126.5,
+        "n": 4,
+        "p50": 86,
+        "p90": 177,
+        "total": 506
+      },
+      "reasoning": {
+        "maximum": 175,
+        "mean": 124.5,
+        "n": 4,
+        "p50": 84,
+        "p90": 175,
+        "total": 498
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 4,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "deepseek-v4-pro/high/capability": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 4,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 438.0,
+        "n": 4,
+        "p50": 422,
+        "p90": 455,
+        "total": 1752
+      },
+      "output": {
+        "maximum": 177,
+        "mean": 126.5,
+        "n": 4,
+        "p50": 86,
+        "p90": 177,
+        "total": 506
+      },
+      "reasoning": {
+        "maximum": 175,
+        "mean": 124.5,
+        "n": 4,
+        "p50": 84,
+        "p90": 175,
+        "total": 498
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 4,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "deepseek-v4-pro/high/smoke_behavior": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 4,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 438.0,
+        "n": 4,
+        "p50": 422,
+        "p90": 455,
+        "total": 1752
+      },
+      "output": {
+        "maximum": 177,
+        "mean": 126.5,
+        "n": 4,
+        "p50": 86,
+        "p90": 177,
+        "total": 506
+      },
+      "reasoning": {
+        "maximum": 175,
+        "mean": 124.5,
+        "n": 4,
+        "p50": 84,
+        "p90": 175,
+        "total": 498
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 4,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "deepseek-v4-pro/none/all": {
+      "cached": {
+        "maximum": 384,
+        "mean": 156.44444444444446,
+        "n": 18,
+        "p50": 256,
+        "p90": 384,
+        "total": 2816
+      },
+      "input": {
+        "maximum": 448,
+        "mean": 376.8333333333333,
+        "n": 18,
+        "p50": 369,
+        "p90": 448,
+        "total": 6783
+      },
+      "output": {
+        "maximum": 32,
+        "mean": 7.944444444444445,
+        "n": 18,
+        "p50": 1,
+        "p90": 32,
+        "total": 143
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 18,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 1,
+        "mean": 0.2222222222222222,
+        "n": 18,
+        "p50": 0,
+        "p90": 1,
+        "total": 4
+      }
+    },
+    "deepseek-v4-pro/none/capability": {
+      "cached": {
+        "maximum": 384,
+        "mean": 156.44444444444446,
+        "n": 18,
+        "p50": 256,
+        "p90": 384,
+        "total": 2816
+      },
+      "input": {
+        "maximum": 448,
+        "mean": 376.8333333333333,
+        "n": 18,
+        "p50": 369,
+        "p90": 448,
+        "total": 6783
+      },
+      "output": {
+        "maximum": 32,
+        "mean": 7.944444444444445,
+        "n": 18,
+        "p50": 1,
+        "p90": 32,
+        "total": 143
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 18,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 1,
+        "mean": 0.2222222222222222,
+        "n": 18,
+        "p50": 0,
+        "p90": 1,
+        "total": 4
+      }
+    },
+    "deepseek-v4-pro/none/smoke_behavior": {
+      "cached": {
+        "maximum": 256,
+        "mean": 85.33333333333333,
+        "n": 6,
+        "p50": 0,
+        "p90": 256,
+        "total": 512
+      },
+      "input": {
+        "maximum": 448,
+        "mean": 400.8333333333333,
+        "n": 6,
+        "p50": 376,
+        "p90": 448,
+        "total": 2405
+      },
+      "output": {
+        "maximum": 32,
+        "mean": 21.666666666666668,
+        "n": 6,
+        "p50": 32,
+        "p90": 32,
+        "total": 130
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 6,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 1,
+        "mean": 0.6666666666666666,
+        "n": 6,
+        "p50": 1,
+        "p90": 1,
+        "total": 4
+      }
+    },
+    "deepseek-v4-pro/none/smoke_score": {
+      "cached": {
+        "maximum": 384,
+        "mean": 192.0,
+        "n": 12,
+        "p50": 256,
+        "p90": 384,
+        "total": 2304
+      },
+      "input": {
+        "maximum": 415,
+        "mean": 364.8333333333333,
+        "n": 12,
+        "p50": 343,
+        "p90": 415,
+        "total": 4378
+      },
+      "output": {
+        "maximum": 2,
+        "mean": 1.0833333333333333,
+        "n": 12,
+        "p50": 1,
+        "p90": 1,
+        "total": 13
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6-luna/high/all": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 390.1666666666667,
+        "n": 12,
+        "p50": 381,
+        "p90": 455,
+        "total": 4682
+      },
+      "output": {
+        "maximum": 1145,
+        "mean": 279.4166666666667,
+        "n": 12,
+        "p50": 135,
+        "p90": 551,
+        "total": 3353
+      },
+      "reasoning": {
+        "maximum": 1030,
+        "mean": 258.5,
+        "n": 12,
+        "p50": 127,
+        "p90": 543,
+        "total": 3102
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6-luna/high/capability": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 390.1666666666667,
+        "n": 12,
+        "p50": 381,
+        "p90": 455,
+        "total": 4682
+      },
+      "output": {
+        "maximum": 1145,
+        "mean": 279.4166666666667,
+        "n": 12,
+        "p50": 135,
+        "p90": 551,
+        "total": 3353
+      },
+      "reasoning": {
+        "maximum": 1030,
+        "mean": 258.5,
+        "n": 12,
+        "p50": 127,
+        "p90": 543,
+        "total": 3102
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6-luna/high/smoke_behavior": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 390.1666666666667,
+        "n": 12,
+        "p50": 381,
+        "p90": 455,
+        "total": 4682
+      },
+      "output": {
+        "maximum": 1145,
+        "mean": 279.4166666666667,
+        "n": 12,
+        "p50": 135,
+        "p90": 551,
+        "total": 3353
+      },
+      "reasoning": {
+        "maximum": 1030,
+        "mean": 258.5,
+        "n": 12,
+        "p50": 127,
+        "p90": 543,
+        "total": 3102
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6-luna/none/alf_pilot": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 404,
+        "mean": 325.0,
+        "n": 8,
+        "p50": 308,
+        "p90": 404,
+        "total": 2600
+      },
+      "output": {
+        "maximum": 5,
+        "mean": 5.0,
+        "n": 8,
+        "p50": 5,
+        "p90": 5,
+        "total": 40
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6-luna/none/all": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 200,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 500,
+        "mean": 373.545,
+        "n": 200,
+        "p50": 355,
+        "p90": 469,
+        "total": 74709
+      },
+      "output": {
+        "maximum": 32,
+        "mean": 7.1,
+        "n": 200,
+        "p50": 5,
+        "p90": 6,
+        "total": 1420
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 200,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 1,
+        "mean": 0.045,
+        "n": 200,
+        "p50": 0,
+        "p90": 0,
+        "total": 9
+      }
+    },
+    "gpt-6-luna/none/capability": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 24,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 372.4583333333333,
+        "n": 24,
+        "p50": 348,
+        "p90": 421,
+        "total": 8939
+      },
+      "output": {
+        "maximum": 32,
+        "mean": 7.291666666666667,
+        "n": 24,
+        "p50": 5,
+        "p90": 6,
+        "total": 175
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 24,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 1,
+        "mean": 0.08333333333333333,
+        "n": 24,
+        "p50": 0,
+        "p90": 0,
+        "total": 2
+      }
+    },
+    "gpt-6-luna/none/craft_pilot": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 371,
+        "mean": 279.25,
+        "n": 8,
+        "p50": 249,
+        "p90": 371,
+        "total": 2234
+      },
+      "output": {
+        "maximum": 5,
+        "mean": 5.0,
+        "n": 8,
+        "p50": 5,
+        "p90": 5,
+        "total": 40
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6-luna/none/matched_pilot": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 195,
+        "mean": 195.0,
+        "n": 8,
+        "p50": 195,
+        "p90": 195,
+        "total": 1560
+      },
+      "output": {
+        "maximum": 5,
+        "mean": 5.0,
+        "n": 8,
+        "p50": 5,
+        "p90": 5,
+        "total": 40
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6-luna/none/pilot": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 176,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 500,
+        "mean": 373.6931818181818,
+        "n": 176,
+        "p50": 355,
+        "p90": 474,
+        "total": 65770
+      },
+      "output": {
+        "maximum": 32,
+        "mean": 7.073863636363637,
+        "n": 176,
+        "p50": 5,
+        "p90": 6,
+        "total": 1245
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 176,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 1,
+        "mean": 0.03977272727272727,
+        "n": 176,
+        "p50": 0,
+        "p90": 0,
+        "total": 7
+      }
+    },
+    "gpt-6-luna/none/pilot_behavior": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 48,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 500,
+        "mean": 465.0416666666667,
+        "n": 48,
+        "p50": 466,
+        "p90": 494,
+        "total": 22322
+      },
+      "output": {
+        "maximum": 32,
+        "mean": 6.5,
+        "n": 48,
+        "p50": 5,
+        "p90": 6,
+        "total": 312
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 48,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 1,
+        "mean": 0.020833333333333332,
+        "n": 48,
+        "p50": 0,
+        "p90": 0,
+        "total": 1
+      }
+    },
+    "gpt-6-luna/none/pilot_score": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 96,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 369,
+        "mean": 350.0,
+        "n": 96,
+        "p50": 348,
+        "p90": 361,
+        "total": 33600
+      },
+      "output": {
+        "maximum": 32,
+        "mean": 8.052083333333334,
+        "n": 96,
+        "p50": 5,
+        "p90": 21,
+        "total": 773
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 96,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 1,
+        "mean": 0.0625,
+        "n": 96,
+        "p50": 0,
+        "p90": 0,
+        "total": 6
+      }
+    },
+    "gpt-6-luna/none/smoke_behavior": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 6,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 407.1666666666667,
+        "n": 6,
+        "p50": 382,
+        "p90": 455,
+        "total": 2443
+      },
+      "output": {
+        "maximum": 5,
+        "mean": 5.0,
+        "n": 6,
+        "p50": 5,
+        "p90": 5,
+        "total": 30
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 6,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 6,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6-luna/none/smoke_score": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 421,
+        "mean": 370.1666666666667,
+        "n": 12,
+        "p50": 348,
+        "p90": 421,
+        "total": 4442
+      },
+      "output": {
+        "maximum": 32,
+        "mean": 7.25,
+        "n": 12,
+        "p50": 5,
+        "p90": 5,
+        "total": 87
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 1,
+        "mean": 0.08333333333333333,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 1
+      }
+    },
+    "gpt-6-luna/none/source_pilot": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 451,
+        "mean": 431.75,
+        "n": 8,
+        "p50": 431,
+        "p90": 451,
+        "total": 3454
+      },
+      "output": {
+        "maximum": 5,
+        "mean": 5.0,
+        "n": 8,
+        "p50": 5,
+        "p90": 5,
+        "total": 40
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6-luna/none/temperature": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 6,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 348,
+        "mean": 342.3333333333333,
+        "n": 6,
+        "p50": 341,
+        "p90": 348,
+        "total": 2054
+      },
+      "output": {
+        "maximum": 32,
+        "mean": 9.666666666666666,
+        "n": 6,
+        "p50": 5,
+        "p90": 32,
+        "total": 58
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 6,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 1,
+        "mean": 0.16666666666666666,
+        "n": 6,
+        "p50": 0,
+        "p90": 1,
+        "total": 1
+      }
+    },
+    "gpt-6.1-terra/high/all": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 390.1666666666667,
+        "n": 12,
+        "p50": 381,
+        "p90": 455,
+        "total": 4682
+      },
+      "output": {
+        "maximum": 694,
+        "mean": 191.33333333333334,
+        "n": 12,
+        "p50": 121,
+        "p90": 329,
+        "total": 2296
+      },
+      "reasoning": {
+        "maximum": 687,
+        "mean": 184.0,
+        "n": 12,
+        "p50": 114,
+        "p90": 322,
+        "total": 2208
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.1-terra/high/capability": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 390.1666666666667,
+        "n": 12,
+        "p50": 381,
+        "p90": 455,
+        "total": 4682
+      },
+      "output": {
+        "maximum": 694,
+        "mean": 191.33333333333334,
+        "n": 12,
+        "p50": 121,
+        "p90": 329,
+        "total": 2296
+      },
+      "reasoning": {
+        "maximum": 687,
+        "mean": 184.0,
+        "n": 12,
+        "p50": 114,
+        "p90": 322,
+        "total": 2208
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.1-terra/high/smoke_behavior": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 390.1666666666667,
+        "n": 12,
+        "p50": 381,
+        "p90": 455,
+        "total": 4682
+      },
+      "output": {
+        "maximum": 694,
+        "mean": 191.33333333333334,
+        "n": 12,
+        "p50": 121,
+        "p90": 329,
+        "total": 2296
+      },
+      "reasoning": {
+        "maximum": 687,
+        "mean": 184.0,
+        "n": 12,
+        "p50": 114,
+        "p90": 322,
+        "total": 2208
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.1-terra/none/alf_pilot": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 404,
+        "mean": 325.0,
+        "n": 8,
+        "p50": 308,
+        "p90": 404,
+        "total": 2600
+      },
+      "output": {
+        "maximum": 5,
+        "mean": 5.0,
+        "n": 8,
+        "p50": 5,
+        "p90": 5,
+        "total": 40
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.1-terra/none/all": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 200,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 500,
+        "mean": 373.545,
+        "n": 200,
+        "p50": 355,
+        "p90": 469,
+        "total": 74709
+      },
+      "output": {
+        "maximum": 12,
+        "mean": 5.78,
+        "n": 200,
+        "p50": 6,
+        "p90": 6,
+        "total": 1156
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 200,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 200,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.1-terra/none/capability": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 24,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 372.4583333333333,
+        "n": 24,
+        "p50": 348,
+        "p90": 421,
+        "total": 8939
+      },
+      "output": {
+        "maximum": 12,
+        "mean": 5.958333333333333,
+        "n": 24,
+        "p50": 6,
+        "p90": 6,
+        "total": 143
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 24,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 24,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.1-terra/none/craft_pilot": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 371,
+        "mean": 279.25,
+        "n": 8,
+        "p50": 249,
+        "p90": 371,
+        "total": 2234
+      },
+      "output": {
+        "maximum": 5,
+        "mean": 5.0,
+        "n": 8,
+        "p50": 5,
+        "p90": 5,
+        "total": 40
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.1-terra/none/matched_pilot": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 195,
+        "mean": 195.0,
+        "n": 8,
+        "p50": 195,
+        "p90": 195,
+        "total": 1560
+      },
+      "output": {
+        "maximum": 5,
+        "mean": 5.0,
+        "n": 8,
+        "p50": 5,
+        "p90": 5,
+        "total": 40
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.1-terra/none/pilot": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 176,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 500,
+        "mean": 373.6931818181818,
+        "n": 176,
+        "p50": 355,
+        "p90": 474,
+        "total": 65770
+      },
+      "output": {
+        "maximum": 12,
+        "mean": 5.755681818181818,
+        "n": 176,
+        "p50": 6,
+        "p90": 6,
+        "total": 1013
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 176,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 176,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.1-terra/none/pilot_behavior": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 48,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 500,
+        "mean": 465.0416666666667,
+        "n": 48,
+        "p50": 466,
+        "p90": 494,
+        "total": 22322
+      },
+      "output": {
+        "maximum": 6,
+        "mean": 5.479166666666667,
+        "n": 48,
+        "p50": 5,
+        "p90": 6,
+        "total": 263
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 48,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 48,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.1-terra/none/pilot_score": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 96,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 369,
+        "mean": 350.0,
+        "n": 96,
+        "p50": 348,
+        "p90": 361,
+        "total": 33600
+      },
+      "output": {
+        "maximum": 12,
+        "mean": 6.145833333333333,
+        "n": 96,
+        "p50": 6,
+        "p90": 6,
+        "total": 590
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 96,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 96,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.1-terra/none/smoke_behavior": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 6,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 407.1666666666667,
+        "n": 6,
+        "p50": 382,
+        "p90": 455,
+        "total": 2443
+      },
+      "output": {
+        "maximum": 5,
+        "mean": 5.0,
+        "n": 6,
+        "p50": 5,
+        "p90": 5,
+        "total": 30
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 6,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 6,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.1-terra/none/smoke_score": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 421,
+        "mean": 370.1666666666667,
+        "n": 12,
+        "p50": 348,
+        "p90": 421,
+        "total": 4442
+      },
+      "output": {
+        "maximum": 12,
+        "mean": 6.416666666666667,
+        "n": 12,
+        "p50": 6,
+        "p90": 6,
+        "total": 77
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.1-terra/none/source_pilot": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 451,
+        "mean": 431.75,
+        "n": 8,
+        "p50": 431,
+        "p90": 451,
+        "total": 3454
+      },
+      "output": {
+        "maximum": 5,
+        "mean": 5.0,
+        "n": 8,
+        "p50": 5,
+        "p90": 5,
+        "total": 40
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 8,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.1-terra/none/temperature": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 6,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 348,
+        "mean": 342.3333333333333,
+        "n": 6,
+        "p50": 341,
+        "p90": 348,
+        "total": 2054
+      },
+      "output": {
+        "maximum": 6,
+        "mean": 6.0,
+        "n": 6,
+        "p50": 6,
+        "p90": 6,
+        "total": 36
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 6,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 6,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.2-sol/high/all": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 390.1666666666667,
+        "n": 12,
+        "p50": 381,
+        "p90": 455,
+        "total": 4682
+      },
+      "output": {
+        "maximum": 137,
+        "mean": 24.666666666666668,
+        "n": 12,
+        "p50": 5,
+        "p90": 51,
+        "total": 296
+      },
+      "reasoning": {
+        "maximum": 118,
+        "mean": 17.75,
+        "n": 12,
+        "p50": 0,
+        "p90": 44,
+        "total": 213
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.2-sol/high/capability": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 390.1666666666667,
+        "n": 12,
+        "p50": 381,
+        "p90": 455,
+        "total": 4682
+      },
+      "output": {
+        "maximum": 137,
+        "mean": 24.666666666666668,
+        "n": 12,
+        "p50": 5,
+        "p90": 51,
+        "total": 296
+      },
+      "reasoning": {
+        "maximum": 118,
+        "mean": 17.75,
+        "n": 12,
+        "p50": 0,
+        "p90": 44,
+        "total": 213
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.2-sol/high/smoke_behavior": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 390.1666666666667,
+        "n": 12,
+        "p50": 381,
+        "p90": 455,
+        "total": 4682
+      },
+      "output": {
+        "maximum": 137,
+        "mean": 24.666666666666668,
+        "n": 12,
+        "p50": 5,
+        "p90": 51,
+        "total": 296
+      },
+      "reasoning": {
+        "maximum": 118,
+        "mean": 17.75,
+        "n": 12,
+        "p50": 0,
+        "p90": 44,
+        "total": 213
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.2-sol/low/all": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 52,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 500,
+        "mean": 447.03846153846155,
+        "n": 52,
+        "p50": 455,
+        "p90": 488,
+        "total": 23246
+      },
+      "output": {
+        "maximum": 19,
+        "mean": 5.903846153846154,
+        "n": 52,
+        "p50": 5,
+        "p90": 6,
+        "total": 307
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 52,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 52,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.2-sol/low/capability": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 390.1666666666667,
+        "n": 12,
+        "p50": 381,
+        "p90": 455,
+        "total": 4682
+      },
+      "output": {
+        "maximum": 19,
+        "mean": 6.333333333333333,
+        "n": 12,
+        "p50": 5,
+        "p90": 6,
+        "total": 76
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.2-sol/low/pilot": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 40,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 500,
+        "mean": 464.1,
+        "n": 40,
+        "p50": 466,
+        "p90": 489,
+        "total": 18564
+      },
+      "output": {
+        "maximum": 17,
+        "mean": 5.775,
+        "n": 40,
+        "p50": 5,
+        "p90": 6,
+        "total": 231
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 40,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 40,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.2-sol/low/pilot_behavior": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 40,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 500,
+        "mean": 464.1,
+        "n": 40,
+        "p50": 466,
+        "p90": 489,
+        "total": 18564
+      },
+      "output": {
+        "maximum": 17,
+        "mean": 5.775,
+        "n": 40,
+        "p50": 5,
+        "p90": 6,
+        "total": 231
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 40,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 40,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.2-sol/low/smoke_behavior": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 390.1666666666667,
+        "n": 12,
+        "p50": 381,
+        "p90": 455,
+        "total": 4682
+      },
+      "output": {
+        "maximum": 19,
+        "mean": 6.333333333333333,
+        "n": 12,
+        "p50": 5,
+        "p90": 6,
+        "total": 76
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.3-astra/high/all": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 390.1666666666667,
+        "n": 12,
+        "p50": 381,
+        "p90": 455,
+        "total": 4682
+      },
+      "output": {
+        "maximum": 30,
+        "mean": 15.583333333333334,
+        "n": 12,
+        "p50": 17,
+        "p90": 25,
+        "total": 187
+      },
+      "reasoning": {
+        "maximum": 23,
+        "mean": 9.25,
+        "n": 12,
+        "p50": 10,
+        "p90": 18,
+        "total": 111
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.3-astra/high/capability": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 390.1666666666667,
+        "n": 12,
+        "p50": 381,
+        "p90": 455,
+        "total": 4682
+      },
+      "output": {
+        "maximum": 30,
+        "mean": 15.583333333333334,
+        "n": 12,
+        "p50": 17,
+        "p90": 25,
+        "total": 187
+      },
+      "reasoning": {
+        "maximum": 23,
+        "mean": 9.25,
+        "n": 12,
+        "p50": 10,
+        "p90": 18,
+        "total": 111
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.3-astra/high/smoke_behavior": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 390.1666666666667,
+        "n": 12,
+        "p50": 381,
+        "p90": 455,
+        "total": 4682
+      },
+      "output": {
+        "maximum": 30,
+        "mean": 15.583333333333334,
+        "n": 12,
+        "p50": 17,
+        "p90": 25,
+        "total": 187
+      },
+      "reasoning": {
+        "maximum": 23,
+        "mean": 9.25,
+        "n": 12,
+        "p50": 10,
+        "p90": 18,
+        "total": 111
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.3-astra/low/all": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 390.1666666666667,
+        "n": 12,
+        "p50": 381,
+        "p90": 455,
+        "total": 4682
+      },
+      "output": {
+        "maximum": 5,
+        "mean": 5.0,
+        "n": 12,
+        "p50": 5,
+        "p90": 5,
+        "total": 60
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.3-astra/low/capability": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 390.1666666666667,
+        "n": 12,
+        "p50": 381,
+        "p90": 455,
+        "total": 4682
+      },
+      "output": {
+        "maximum": 5,
+        "mean": 5.0,
+        "n": 12,
+        "p50": 5,
+        "p90": 5,
+        "total": 60
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    },
+    "gpt-6.3-astra/low/smoke_behavior": {
+      "cached": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "input": {
+        "maximum": 455,
+        "mean": 390.1666666666667,
+        "n": 12,
+        "p50": 381,
+        "p90": 455,
+        "total": 4682
+      },
+      "output": {
+        "maximum": 5,
+        "mean": 5.0,
+        "n": 12,
+        "p50": 5,
+        "p90": 5,
+        "total": 60
+      },
+      "reasoning": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      },
+      "truncated": {
+        "maximum": 0,
+        "mean": 0.0,
+        "n": 12,
+        "p50": 0,
+        "p90": 0,
+        "total": 0
+      }
+    }
+  },
+  "qualification": {
+    "deepseek-flash/high": {},
+    "deepseek-flash/none": {},
+    "deepseek-v4-pro/high": {},
+    "deepseek-v4-pro/none": {},
+    "gpt-6-luna/high": {},
+    "gpt-6-luna/none": {
+      "alf_behavior": true,
+      "alf_score": false,
+      "craft_behavior": true,
+      "craft_score": false,
+      "decision": false,
+      "fully_observed": false,
+      "matched_behavior": true,
+      "matched_score": false,
+      "prediction": false,
+      "score": false,
+      "source_behavior": true,
+      "source_score": false
+    },
+    "gpt-6.1-terra/high": {},
+    "gpt-6.1-terra/none": {
+      "alf_behavior": true,
+      "alf_score": false,
+      "craft_behavior": true,
+      "craft_score": false,
+      "decision": true,
+      "fully_observed": false,
+      "matched_behavior": true,
+      "matched_score": false,
+      "prediction": false,
+      "score": false,
+      "source_behavior": true,
+      "source_score": false
+    },
+    "gpt-6.2-sol/high": {},
+    "gpt-6.2-sol/low": {},
+    "gpt-6.3-astra/high": {},
+    "gpt-6.3-astra/low": {}
+  },
+  "technical_score_screen": {
+    "deepseek-flash/none": {
+      "aligned": 12,
+      "alignment": {
+        "ok": 12
+      },
+      "exact": 12,
+      "pass": true,
+      "scheduled": 12
+    },
+    "deepseek-v4-pro/none": {
+      "aligned": 2,
+      "alignment": {
+        "byte_mismatch": 10,
+        "ok": 2
+      },
+      "exact": 2,
+      "pass": false,
+      "scheduled": 12
+    },
+    "gpt-6-luna/none": {
+      "aligned": 11,
+      "alignment": {
+        "ok": 11,
+        "truncated": 1
+      },
+      "exact": 5,
+      "pass": true,
+      "scheduled": 12
+    },
+    "gpt-6.1-terra/none": {
+      "aligned": 12,
+      "alignment": {
+        "ok": 12
+      },
+      "exact": 2,
+      "pass": true,
+      "scheduled": 12
+    }
+  }
+}
