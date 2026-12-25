@@ -1,9 +1,9 @@
 {
   "deepseek": {
-    "attempts": 13244,
+    "attempts": 14064,
     "authorization_usd": 60,
-    "charges_usd": 7.947192244,
-    "liability_usd": 21.95775,
+    "charges_usd": 8.000106256,
+    "liability_usd": 21.70622886,
     "main_admission": {
       "evidence_sha256": "79ce64bcf8d7c08d7e80bf071f61c3a8a80ca1a09e5fe69db4f2e3d8d072b730",
       "forecast_usd": 27.70409649,
@@ -625,7 +625,7 @@
           }
         },
         "returned_model": "deepseek-flash",
-        "unique_requests": 6240
+        "unique_requests": 6753
       },
       "deepseek-v4-pro": {
         "catalog_signature": "95240137d712fdbe15176ef46f81eeb311dfc2cc9f85510198101dd48408f55f",
@@ -1249,19 +1249,19 @@
           }
         },
         "returned_model": "deepseek-v4-pro",
-        "unique_requests": 7004
+        "unique_requests": 7311
       }
     },
-    "remaining_usd": 38.04225,
-    "rollout_hold_usd": 4.48218726,
-    "state": "paused",
-    "unknown": 0
+    "remaining_usd": 38.29377114,
+    "rollout_hold_usd": 4.0242504,
+    "state": "review",
+    "unknown": 1
   },
   "openai": {
-    "attempts": 3304,
+    "attempts": 3672,
     "authorization_usd": 195,
-    "charges_usd": 3.2586799,
-    "liability_usd": 7.30766425,
+    "charges_usd": 4.1083933,
+    "liability_usd": 9.24886075,
     "main_admission": {
       "evidence_sha256": "da2a0a272cdfb0371a4ff750491591d8ed4099a3e6dca870cab5c1b50393aa2e",
       "forecast_usd": 3.6996843,
@@ -1798,7 +1798,7 @@
           }
         },
         "returned_model": "gpt-6-luna",
-        "unique_requests": 1140
+        "unique_requests": 1204
       },
       "gpt-6.1-terra": {
         "catalog_created": 1791908780,
@@ -1876,8 +1876,8 @@
               },
               "decision_controls": {
                 "answer_tokens_observed": 0,
-                "attempted": 144,
-                "completed": 144,
+                "attempted": 288,
+                "completed": 288,
                 "exact_answer_scores": 0,
                 "finalized": false,
                 "manifest_sha256": "8c17142814d1c50a4770b2e396957b22709c7aa7dc5d3f345e5bd0ea3255a4bc",
@@ -2353,7 +2353,7 @@
           }
         },
         "returned_model": "gpt-6.1-terra",
-        "unique_requests": 1180
+        "unique_requests": 1324
       },
       "gpt-6.2-sol": {
         "catalog_created": 1793642820,
@@ -3265,10 +3265,10 @@
           }
         },
         "returned_model": "gpt-6.3-astra",
-        "unique_requests": 504
+        "unique_requests": 664
       }
     },
-    "remaining_usd": 187.69233575,
+    "remaining_usd": 185.75113925,
     "rollout_hold_usd": 0.0,
     "state": "waiting",
     "unknown": 0
