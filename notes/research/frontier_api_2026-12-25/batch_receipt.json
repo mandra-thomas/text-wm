@@ -28,20 +28,22 @@
       "usage_gross_nd": 982000
     },
     {
-      "batch_estimate_nd": 0,
+      "batch_estimate_nd": 3472000,
       "cache_read_tokens": 0,
-      "create_http": null,
-      "current_liability_nd": 282790000,
-      "input_tokens": 0,
-      "output_tokens": 0,
+      "create_http": 200,
+      "current_liability_nd": 16835000,
+      "input_tokens": 3297,
+      "output_tokens": 35,
       "payload_sha256": "b972e25ed5541401255473a71a1dcd3cf28041c06c89e225a9187c7a5ecf9561",
       "planned": 7,
       "reasoning_tokens": 0,
       "reserved_nd": 282790000,
-      "results": {},
-      "state": "reserved",
-      "upload_http": null,
-      "usage_gross_nd": 0
+      "results": {
+        "completed": 7
+      },
+      "state": "reconciled",
+      "upload_http": 200,
+      "usage_gross_nd": 6944000
     }
   ]
 }

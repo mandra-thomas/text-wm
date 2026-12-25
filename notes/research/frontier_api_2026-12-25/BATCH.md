@@ -5,7 +5,7 @@ The first forty responses used the synchronous route. We reserved the eight rema
 | Scheduled questions | Upload HTTP | Create HTTP | Stage | Verified completions | Estimated Batch USD |
 |---|---:|---:|---|---:|---:|
 | 1 | 200 | 200 | reconciled | 1 | 0.00049100 |
-| 7 | pending | pending | reserved | 0 | pending |
+| 7 | 200 | 200 | reconciled | 7 | 0.00347200 |
 
 A successful creation response establishes submission permission. Only a reconciled result establishes execution and return of the expected model and usage. Reserved rows occupy the spending ledger before submission. While results are pending they contribute to the ledger’s unknown count. The core table retains the standard-rate estimate as a conservative comparison. The Batch amounts here replace the corresponding estimates when calculating a discounted projection. Do not add them again.
 
