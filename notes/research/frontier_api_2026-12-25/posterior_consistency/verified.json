@@ -2447,6 +2447,466 @@
       }
     }
   },
+  "gpt-6.1-terra/none/hetero_decision_fixed8": {
+    "equal_posterior": {
+      "1/2/posterior": {
+        "by_family": {
+          "evaluation-000": [
+            0.5,
+            0.5
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0.6666666666666666,
+            0.6666666666666666
+          ],
+          "evaluation-003": [
+            0.5,
+            0.5
+          ],
+          "evaluation-004": [
+            0.5,
+            0.6666666666666666
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0.5,
+            0.5
+          ],
+          "evaluation-007": [
+            0.5,
+            0.6666666666666666
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.3958333333333333,
+            0.43749999999999994
+          ],
+          "pointwise_outer95": [
+            0.24947916666666684,
+            0.6041666666666666
+          ]
+        }
+      },
+      "1/2/posterior_minus_sham": {
+        "families": 8,
+        "mean": [
+          0.04166666666666667,
+          0.08333333333333333
+        ],
+        "pointwise_outer95": [
+          -0.16666666666666669,
+          0.33333333333333326
+        ]
+      },
+      "1/2/repeat": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0.5,
+            0.5
+          ],
+          "evaluation-002": [
+            0,
+            0
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0.5,
+            0.5
+          ],
+          "evaluation-006": [
+            0.5,
+            0.5
+          ],
+          "evaluation-007": [
+            0.5,
+            0.5
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.25,
+            0.25
+          ],
+          "pointwise_outer95": [
+            0.0625,
+            0.4375
+          ]
+        }
+      },
+      "1/2/sham": {
+        "by_family": {
+          "evaluation-000": [
+            0.6666666666666666,
+            0.6666666666666666
+          ],
+          "evaluation-001": [
+            0.5,
+            0.5
+          ],
+          "evaluation-002": [
+            0.5,
+            0.5
+          ],
+          "evaluation-003": [
+            0.5,
+            0.5
+          ],
+          "evaluation-004": [
+            0.6666666666666666,
+            0.6666666666666666
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0,
+            0
+          ],
+          "evaluation-007": [
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.35416666666666663,
+            0.35416666666666663
+          ],
+          "pointwise_outer95": [
+            0.14583333333333331,
+            0.5416666666666666
+          ]
+        }
+      },
+      "1/4/posterior": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0,
+            0
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0.5,
+            0.5
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0,
+            0
+          ],
+          "evaluation-007": [
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.0625,
+            0.0625
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.1875
+          ]
+        }
+      },
+      "1/4/posterior_minus_sham": {
+        "families": 8,
+        "mean": [
+          0.0625,
+          0.0625
+        ],
+        "pointwise_outer95": [
+          0.0,
+          0.1875
+        ]
+      },
+      "1/4/repeat": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0,
+            0
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0,
+            0
+          ],
+          "evaluation-007": [
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "1/4/sham": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0,
+            0
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0,
+            0
+          ],
+          "evaluation-007": [
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "3/4/posterior": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0,
+            0
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0.5,
+            0.5
+          ],
+          "evaluation-006": [
+            0,
+            0
+          ],
+          "evaluation-007": [
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.0625,
+            0.0625
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.1875
+          ]
+        }
+      },
+      "3/4/posterior_minus_sham": {
+        "families": 8,
+        "mean": [
+          -0.0625,
+          -0.0625
+        ],
+        "pointwise_outer95": [
+          -0.1875,
+          0.0
+        ]
+      },
+      "3/4/repeat": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0.5,
+            0.5
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0,
+            0
+          ],
+          "evaluation-006": [
+            0,
+            0
+          ],
+          "evaluation-007": [
+            0.5,
+            0.5
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.125,
+            0.125
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.3125
+          ]
+        }
+      },
+      "3/4/sham": {
+        "by_family": {
+          "evaluation-000": [
+            0,
+            0
+          ],
+          "evaluation-001": [
+            0,
+            0
+          ],
+          "evaluation-002": [
+            0,
+            0
+          ],
+          "evaluation-003": [
+            0,
+            0
+          ],
+          "evaluation-004": [
+            0,
+            0
+          ],
+          "evaluation-005": [
+            0.5,
+            0.5
+          ],
+          "evaluation-006": [
+            0,
+            0
+          ],
+          "evaluation-007": [
+            0.5,
+            0.5
+          ]
+        },
+        "summary": {
+          "families": 8,
+          "mean": [
+            0.125,
+            0.125
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.3125
+          ]
+        }
+      }
+    }
+  },
   "gpt-6.2-sol/low/hetero_decision_core8": {
     "equal_posterior_core": {
       "both/1/10": {
