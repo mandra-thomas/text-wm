@@ -49,6 +49,11 @@ class TestSnapshot(unittest.TestCase):
             "qualified only",
         )
 
+    def test_qualification_details(self):
+        expected = {"pass": "recorded prerequisite pass", "fail": "recorded prerequisite failure", "no pass recorded": "no recorded pass or failure"}
+        for row in self.grid:
+            self.assertEqual(row["qualification_detail"], expected[row["gate"]])
+
     def test_wording_and_repair(self):
         repair = self.cell(b.FLASH, "none", "alf_repair", "behavior")
         self.assertEqual(

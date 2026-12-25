@@ -8,20 +8,20 @@ Each cell shows the status of the generated answer and the number of families, g
 
 | Model | Effort | House prediction | House choice | Retrieval | Workshop | Source | Lock grid |
 |---|---|---|---|---|---|---|---|
-| deepseek-flash | high | not assessable | not assessable | released 16/16 | released 16/16 | released 0/16 | released 8/12 |
-| deepseek-flash | none | not assessable | not assessable | released 16/16 | released 16/16 | not assessable 4/16 | not assessable |
-| deepseek-v4-pro | high | not assessable | not assessable | released 11/16 | released 16/16 | released 0/16 | released 0/12 |
-| deepseek-v4-pro | none | released 5/8 | not assessable | released 16/16 | released 16/16 | released 15/16 | released 12/12 |
-| gpt-6-luna | high | not assessable | not assessable | released 16/16 | qualified only | qualified only | qualified only |
-| gpt-6-luna | none | not assessable | not assessable | released 16/16 | qualified only | qualified only | qualified only |
-| gpt-6.1-terra | high | not assessable | released 2/8 | qualified only | qualified only | qualified only | qualified only |
-| gpt-6.1-terra | none | not assessable | released 8/8 | qualified only | qualified only | qualified only | qualified only |
-| gpt-6.2-sol | high | not assessable | released 8/8 | qualified only | qualified only | qualified only | qualified only |
-| gpt-6.2-sol | low | not assessable | released 8/8 | qualified only | qualified only | qualified only | qualified only |
+| deepseek-flash | high | not assessable (recorded prerequisite failure) | not assessable (recorded prerequisite failure) | released 16/16 | released 16/16 | released 0/16 | released 8/12 |
+| deepseek-flash | none | not assessable (recorded prerequisite failure) | not assessable (recorded prerequisite failure) | released 16/16 | released 16/16 | not assessable (recorded prerequisite failure) 4/16 | not assessable (recorded prerequisite failure) |
+| deepseek-v4-pro | high | not assessable (recorded prerequisite failure) | not assessable (recorded prerequisite failure) | released 11/16 | released 16/16 | released 0/16 | released 0/12 |
+| deepseek-v4-pro | none | released 5/8 | not assessable (recorded prerequisite failure) | released 16/16 | released 16/16 | released 15/16 | released 12/12 |
+| gpt-6-luna | high | not assessable (recorded prerequisite failure) | not assessable (recorded prerequisite failure) | released 16/16 | qualified only | qualified only | qualified only |
+| gpt-6-luna | none | not assessable (recorded prerequisite failure) | not assessable (recorded prerequisite failure) | released 16/16 | qualified only | qualified only | qualified only |
+| gpt-6.1-terra | high | not assessable (recorded prerequisite failure) | released 2/8 | qualified only | qualified only | qualified only | qualified only |
+| gpt-6.1-terra | none | not assessable (recorded prerequisite failure) | released 8/8 | qualified only | qualified only | qualified only | qualified only |
+| gpt-6.2-sol | high | not assessable (recorded prerequisite failure) | released 8/8 | qualified only | qualified only | qualified only | qualified only |
+| gpt-6.2-sol | low | not assessable (recorded prerequisite failure) | released 8/8 | qualified only | qualified only | qualified only | qualified only |
 | gpt-6.3-astra | high | released 2/8 | qualified only | qualified only | qualified only | qualified only | qualified only |
 | gpt-6.3-astra | low | released 7/8 | qualified only | qualified only | qualified only | qualified only | qualified only |
 
-A practice pass is channel-specific. A generated prediction does not qualify a decision or a score. An exact score requires both first-position candidates. Censored scores retain the registered bounds. A panel may be funded for a different channel. Missing or failed gates leave an endpoint unassessable. A released comparison can still be imprecise or have a failing scientific control. For full effects and controls see the [core analyses](../estimates.json) and [extensions](../extensions/RESULTS.md).
+A practice pass is channel-specific. A generated prediction does not qualify a decision or a score. An exact score requires both first-position candidates. Censored scores retain the registered bounds. A panel may be funded for a different channel. A recorded prerequisite failure and an absent qualification record are separate states. The gate can reflect an upstream requirement. A practice count can be the scheduled size; consult attempted and completed counts in the job record for actual acquisition. One practice gate may govern several endpoints, so table rows cannot be counted as independent failures. See the [practice-gate audit](../practice_gate_forensics/README.md) for checks against individual responses. A released comparison can still be imprecise or have a failing scientific control. For full effects and controls see the [core analyses](../estimates.json) and [extensions](../extensions/RESULTS.md).
 
 The original retrieval question leaves the object referent ambiguous. Flash with reasoning disabled rejected five feasible pickups under the alternative task and none under exploration. Specifying the action’s object and explicitly setting the task aside removed those five rejections on the same 16 games. The revision changes two features at once. This cannot isolate a reasoning benefit for physical prediction. The separate observation menu tests constrained selection. The ambiguous repair expansion has 226 pairs nested in 80 games. Its review status is separate from the original retrieval study. See the [wording verification](../diagnostic_verification/README.md).
 
