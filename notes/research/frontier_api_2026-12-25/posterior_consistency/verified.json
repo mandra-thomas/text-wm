@@ -1,0 +1,466 @@
+{
+  "deepseek-flash/none/hetero_score_pilot": {
+    "raw_score_check": {
+      "counts": {
+        "completed": 96,
+        "exact": 96
+      },
+      "fingerprint_sha256": "30602a14f67b8924962e7e6adfa6a293410ae4d473492b2d4bdea8138c58262e",
+      "max_absolute_difference": 1.7763568394002505e-15
+    }
+  },
+  "deepseek-v4-pro/none/hetero_prediction_core8": {
+    "paired_core": {
+      "both": {
+        "reversed_value": {
+          "families": 8,
+          "mean": [
+            0.5,
+            0.5
+          ],
+          "pointwise_outer95": [
+            0.5,
+            0.5
+          ]
+        },
+        "strict": {
+          "families": 8,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "original": {
+        "reversed_value": {
+          "families": 8,
+          "mean": [
+            0.45,
+            0.5
+          ],
+          "pointwise_outer95": [
+            0.375,
+            0.575
+          ]
+        },
+        "strict": {
+          "families": 8,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "posterior": {
+        "reversed_value": {
+          "families": 8,
+          "mean": [
+            0.5,
+            0.5
+          ],
+          "pointwise_outer95": [
+            0.5,
+            0.5
+          ]
+        },
+        "strict": {
+          "families": 8,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "repeat": {
+        "reversed_value": {
+          "families": 8,
+          "mean": [
+            0.5,
+            0.5
+          ],
+          "pointwise_outer95": [
+            0.5,
+            0.5
+          ]
+        },
+        "strict": {
+          "families": 8,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "sham": {
+        "reversed_value": {
+          "families": 8,
+          "mean": [
+            0.475,
+            0.475
+          ],
+          "pointwise_outer95": [
+            0.42499999999999993,
+            0.5
+          ]
+        },
+        "strict": {
+          "families": 8,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "table": {
+        "reversed_value": {
+          "families": 8,
+          "mean": [
+            0.44999999999999996,
+            0.5
+          ],
+          "pointwise_outer95": [
+            0.375,
+            0.5
+          ]
+        },
+        "strict": {
+          "families": 8,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "pointwise_outer95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "deepseek-v4-pro/none/hetero_score_pilot": {
+    "raw_score_check": {
+      "counts": {
+        "completed": 96,
+        "exact": 96
+      },
+      "fingerprint_sha256": "1d369deb449c9fa18928d860b5a75c30ac5f934711460a1507decaf1b5a033ef",
+      "max_absolute_difference": 1.7763568394002505e-15
+    }
+  },
+  "gpt-6.1-terra/none/hetero_decision_core8": {
+    "paired_core": {
+      "both": {
+        "reversed_value": {
+          "families": 8,
+          "mean": [
+            0.7000000000000001,
+            0.7000000000000001
+          ],
+          "pointwise_outer95": [
+            0.7000000000000001,
+            0.7000000000000001
+          ]
+        },
+        "strict": {
+          "families": 8,
+          "mean": [
+            1.0,
+            1.0
+          ],
+          "pointwise_outer95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "original": {
+        "reversed_value": {
+          "families": 8,
+          "mean": [
+            0.7000000000000001,
+            0.7000000000000001
+          ],
+          "pointwise_outer95": [
+            0.7000000000000001,
+            0.7000000000000001
+          ]
+        },
+        "strict": {
+          "families": 8,
+          "mean": [
+            1.0,
+            1.0
+          ],
+          "pointwise_outer95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "posterior": {
+        "reversed_value": {
+          "families": 8,
+          "mean": [
+            0.675,
+            0.675
+          ],
+          "pointwise_outer95": [
+            0.625,
+            0.7000000000000001
+          ]
+        },
+        "strict": {
+          "families": 8,
+          "mean": [
+            0.875,
+            0.875
+          ],
+          "pointwise_outer95": [
+            0.625,
+            1.0
+          ]
+        }
+      },
+      "repeat": {
+        "reversed_value": {
+          "families": 8,
+          "mean": [
+            0.7000000000000001,
+            0.7000000000000001
+          ],
+          "pointwise_outer95": [
+            0.7000000000000001,
+            0.7000000000000001
+          ]
+        },
+        "strict": {
+          "families": 8,
+          "mean": [
+            1.0,
+            1.0
+          ],
+          "pointwise_outer95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "sham": {
+        "reversed_value": {
+          "families": 8,
+          "mean": [
+            0.675,
+            0.675
+          ],
+          "pointwise_outer95": [
+            0.625,
+            0.7000000000000001
+          ]
+        },
+        "strict": {
+          "families": 8,
+          "mean": [
+            0.875,
+            0.875
+          ],
+          "pointwise_outer95": [
+            0.625,
+            1.0
+          ]
+        }
+      },
+      "table": {
+        "reversed_value": {
+          "families": 8,
+          "mean": [
+            0.7000000000000001,
+            0.7000000000000001
+          ],
+          "pointwise_outer95": [
+            0.7000000000000001,
+            0.7000000000000001
+          ]
+        },
+        "strict": {
+          "families": 8,
+          "mean": [
+            1.0,
+            1.0
+          ],
+          "pointwise_outer95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "gpt-6.3-astra/low/hetero_prediction_core8": {
+    "paired_core": {
+      "both": {
+        "reversed_value": {
+          "families": 8,
+          "mean": [
+            0.7000000000000001,
+            0.7000000000000001
+          ],
+          "pointwise_outer95": [
+            0.7000000000000001,
+            0.7000000000000001
+          ]
+        },
+        "strict": {
+          "families": 8,
+          "mean": [
+            0.875,
+            1.0
+          ],
+          "pointwise_outer95": [
+            0.625,
+            1.0
+          ]
+        }
+      },
+      "original": {
+        "reversed_value": {
+          "families": 8,
+          "mean": [
+            0.7000000000000001,
+            0.7000000000000001
+          ],
+          "pointwise_outer95": [
+            0.7000000000000001,
+            0.7000000000000001
+          ]
+        },
+        "strict": {
+          "families": 8,
+          "mean": [
+            1.0,
+            1.0
+          ],
+          "pointwise_outer95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "posterior": {
+        "reversed_value": {
+          "families": 8,
+          "mean": [
+            0.675,
+            0.7000000000000001
+          ],
+          "pointwise_outer95": [
+            0.625,
+            0.7000000000000001
+          ]
+        },
+        "strict": {
+          "families": 8,
+          "mean": [
+            0.875,
+            1.0
+          ],
+          "pointwise_outer95": [
+            0.625,
+            1.0
+          ]
+        }
+      },
+      "repeat": {
+        "reversed_value": {
+          "families": 8,
+          "mean": [
+            0.7000000000000001,
+            0.7000000000000001
+          ],
+          "pointwise_outer95": [
+            0.7000000000000001,
+            0.7000000000000001
+          ]
+        },
+        "strict": {
+          "families": 8,
+          "mean": [
+            0.875,
+            1.0
+          ],
+          "pointwise_outer95": [
+            0.625,
+            1.0
+          ]
+        }
+      },
+      "sham": {
+        "reversed_value": {
+          "families": 8,
+          "mean": [
+            0.7000000000000001,
+            0.7000000000000001
+          ],
+          "pointwise_outer95": [
+            0.7000000000000001,
+            0.7000000000000001
+          ]
+        },
+        "strict": {
+          "families": 8,
+          "mean": [
+            1.0,
+            1.0
+          ],
+          "pointwise_outer95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "table": {
+        "reversed_value": {
+          "families": 8,
+          "mean": [
+            0.7000000000000001,
+            0.7000000000000001
+          ],
+          "pointwise_outer95": [
+            0.7000000000000001,
+            0.7000000000000001
+          ]
+        },
+        "strict": {
+          "families": 8,
+          "mean": [
+            1.0,
+            1.0
+          ],
+          "pointwise_outer95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}
