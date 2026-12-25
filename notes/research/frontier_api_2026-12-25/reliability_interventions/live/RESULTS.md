@@ -32,7 +32,7 @@ Counts are attempted observations out of the registered roster. Previously recor
 | gpt-6.3-astra | low | prediction | to24 | 384 / 384 | [analyzed, passed](gpt-6.3-astra/low/hetero_prediction_to24.summary.json) |
 | gpt-6.1-terra | none | decision | to24 | 0 / 384 | registered |
 | gpt-6.3-astra | low | decision | to24 | 384 / 384 | [analyzed, passed](gpt-6.3-astra/low/hetero_decision_to24.summary.json) |
-| gpt-6.2-sol | low | decision | to24 | 192 / 384 | acquiring |
+| gpt-6.2-sol | low | decision | to24 | 384 / 384 | [analyzed, passed](gpt-6.2-sol/low/hetero_decision_to24.summary.json) |
 
 ## What the completed panels identify
 
@@ -79,6 +79,9 @@ Counts are attempted observations out of the registered roster. Previously recor
 - gpt-6.3-astra, low effort, decision, to24, table versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.000. The mean reversal-margin change was 0.000 to 0.000.
 - gpt-6.3-astra, low effort, decision, to24, posterior versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.000. The mean reversal-margin change was 0.000 to 0.000.
 - gpt-6.3-astra, low effort, decision, to24, both versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.000. The mean reversal-margin change was 0.000 to 0.000.
+- gpt-6.2-sol, low effort, decision, to24, table versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.000. The mean reversal-margin change was 0.000 to 0.000.
+- gpt-6.2-sol, low effort, decision, to24, posterior versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.000. The mean reversal-margin change was 0.000 to 0.000.
+- gpt-6.2-sol, low effort, decision, to24, both versus sham. The paired outer 95% interval for reversed payoff change was 0.000 to 0.000. The mean reversal-margin change was 0.000 to 0.000.
 
 Comprehension and readout qualification use disjoint questions. A successful response to an isolated diagnostic does not establish the posterior used on a later trial. Distinguish the paired effect of a rendering from the cause of that effect. The second sham changes a heading and does not measure within-prompt sampling variance.
 

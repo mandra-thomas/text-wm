@@ -330,12 +330,16 @@
     "state": "analyzed"
   },
   {
-    "attempted": 192,
+    "attempted": 384,
     "channel": "decision",
     "effort": "low",
     "model": "gpt-6.2-sol",
+    "qualification": {
+      "behavior": true,
+      "score": false
+    },
     "scheduled": 384,
     "stage": "to24",
-    "state": "acquiring"
+    "state": "analyzed"
   }
 ]
