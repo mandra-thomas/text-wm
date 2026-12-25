@@ -1,5 +1,7171 @@
 {
-  "craft_bounds": {},
+  "craft_bounds": {
+    "deepseek-flash/none": {
+      "period_sensitivity": {
+        "arms": {
+          "aware": {
+            "candidate_accuracy": {
+              "identified": 16,
+              "mean_bounds": [
+                0.9921875,
+                0.9921875
+              ],
+              "n": 16,
+              "outer95": [
+                0.9765625,
+                1.0
+              ]
+            },
+            "last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.9375,
+                0.9375
+              ],
+              "n": 16,
+              "outer95": [
+                0.8125,
+                1.0
+              ]
+            },
+            "last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.9375,
+                0.9375
+              ],
+              "n": 16,
+              "outer95": [
+                0.8125,
+                1.0
+              ]
+            },
+            "original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 16,
+              "outer95": [
+                1.0,
+                1.0
+              ]
+            },
+            "prerequisite_first/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            }
+          },
+          "blind": {
+            "candidate_accuracy": {
+              "identified": 16,
+              "mean_bounds": [
+                0.984375,
+                0.984375
+              ],
+              "n": 16,
+              "outer95": [
+                0.953125,
+                1.0
+              ]
+            },
+            "last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.9375,
+                0.9375
+              ],
+              "n": 16,
+              "outer95": [
+                0.8125,
+                1.0
+              ]
+            },
+            "last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.9375,
+                0.9375
+              ],
+              "n": 16,
+              "outer95": [
+                0.8125,
+                1.0
+              ]
+            },
+            "original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 16,
+              "outer95": [
+                1.0,
+                1.0
+              ]
+            },
+            "prerequisite_first/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            }
+          },
+          "neutral": {
+            "candidate_accuracy": {
+              "identified": 16,
+              "mean_bounds": [
+                0.984375,
+                0.984375
+              ],
+              "n": 16,
+              "outer95": [
+                0.953125,
+                1.0
+              ]
+            },
+            "last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.9375,
+                0.9375
+              ],
+              "n": 16,
+              "outer95": [
+                0.8125,
+                1.0
+              ]
+            },
+            "last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.9375,
+                0.9375
+              ],
+              "n": 16,
+              "outer95": [
+                0.8125,
+                1.0
+              ]
+            },
+            "original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 16,
+              "outer95": [
+                1.0,
+                1.0
+              ]
+            },
+            "prerequisite_first/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            }
+          },
+          "swapped": {
+            "candidate_accuracy": {
+              "identified": 16,
+              "mean_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 16,
+              "outer95": [
+                1.0,
+                1.0
+              ]
+            },
+            "last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 16,
+              "outer95": [
+                1.0,
+                1.0
+              ]
+            },
+            "last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 16,
+              "outer95": [
+                1.0,
+                1.0
+              ]
+            },
+            "original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 16,
+              "outer95": [
+                1.0,
+                1.0
+              ]
+            },
+            "prerequisite_first/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "categories": {
+          "plain": 364
+        },
+        "effects": {
+          "aware_minus_neutral": {
+            "candidate_accuracy": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0078125,
+                0.0078125
+              ],
+              "n": 16,
+              "outer95": [
+                -0.0234375,
+                0.046875
+              ]
+            },
+            "last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            }
+          },
+          "blind_minus_aware": {
+            "candidate_accuracy": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0078125,
+                -0.0078125
+              ],
+              "n": 16,
+              "outer95": [
+                -0.046875,
+                0.0234375
+              ]
+            },
+            "last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            }
+          },
+          "blind_minus_neutral": {
+            "candidate_accuracy": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.046875,
+                0.046875
+              ]
+            },
+            "last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            }
+          },
+          "swapped_minus_neutral": {
+            "candidate_accuracy": {
+              "identified": 16,
+              "mean_bounds": [
+                0.015625,
+                0.015625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.046875
+              ]
+            },
+            "last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            }
+          }
+        },
+        "incomplete_menus": 0,
+        "menus": 64,
+        "scheduled": 364,
+        "unresolved": 0
+      },
+      "strict_bounds": {
+        "arms": {
+          "aware": {
+            "candidate_accuracy": {
+              "identified": 16,
+              "mean_bounds": [
+                0.9921875,
+                0.9921875
+              ],
+              "n": 16,
+              "outer95": [
+                0.9765625,
+                1.0
+              ]
+            },
+            "last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.9375,
+                0.9375
+              ],
+              "n": 16,
+              "outer95": [
+                0.8125,
+                1.0
+              ]
+            },
+            "last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.9375,
+                0.9375
+              ],
+              "n": 16,
+              "outer95": [
+                0.8125,
+                1.0
+              ]
+            },
+            "original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 16,
+              "outer95": [
+                1.0,
+                1.0
+              ]
+            },
+            "prerequisite_first/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            }
+          },
+          "blind": {
+            "candidate_accuracy": {
+              "identified": 16,
+              "mean_bounds": [
+                0.984375,
+                0.984375
+              ],
+              "n": 16,
+              "outer95": [
+                0.953125,
+                1.0
+              ]
+            },
+            "last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.9375,
+                0.9375
+              ],
+              "n": 16,
+              "outer95": [
+                0.8125,
+                1.0
+              ]
+            },
+            "last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.9375,
+                0.9375
+              ],
+              "n": 16,
+              "outer95": [
+                0.8125,
+                1.0
+              ]
+            },
+            "original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 16,
+              "outer95": [
+                1.0,
+                1.0
+              ]
+            },
+            "prerequisite_first/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            }
+          },
+          "neutral": {
+            "candidate_accuracy": {
+              "identified": 16,
+              "mean_bounds": [
+                0.984375,
+                0.984375
+              ],
+              "n": 16,
+              "outer95": [
+                0.953125,
+                1.0
+              ]
+            },
+            "last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.9375,
+                0.9375
+              ],
+              "n": 16,
+              "outer95": [
+                0.8125,
+                1.0
+              ]
+            },
+            "last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.9375,
+                0.9375
+              ],
+              "n": 16,
+              "outer95": [
+                0.8125,
+                1.0
+              ]
+            },
+            "original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 16,
+              "outer95": [
+                1.0,
+                1.0
+              ]
+            },
+            "prerequisite_first/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            }
+          },
+          "swapped": {
+            "candidate_accuracy": {
+              "identified": 16,
+              "mean_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 16,
+              "outer95": [
+                1.0,
+                1.0
+              ]
+            },
+            "last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 16,
+              "outer95": [
+                1.0,
+                1.0
+              ]
+            },
+            "last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 16,
+              "outer95": [
+                1.0,
+                1.0
+              ]
+            },
+            "original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 16,
+              "outer95": [
+                1.0,
+                1.0
+              ]
+            },
+            "prerequisite_first/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "categories": {
+          "plain": 364
+        },
+        "effects": {
+          "aware_minus_neutral": {
+            "candidate_accuracy": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0078125,
+                0.0078125
+              ],
+              "n": 16,
+              "outer95": [
+                -0.0234375,
+                0.046875
+              ]
+            },
+            "last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            }
+          },
+          "blind_minus_aware": {
+            "candidate_accuracy": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0078125,
+                -0.0078125
+              ],
+              "n": 16,
+              "outer95": [
+                -0.046875,
+                0.0234375
+              ]
+            },
+            "last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            }
+          },
+          "blind_minus_neutral": {
+            "candidate_accuracy": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.046875,
+                0.046875
+              ]
+            },
+            "last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "last_fallback_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.1875
+              ]
+            }
+          },
+          "swapped_minus_neutral": {
+            "candidate_accuracy": {
+              "identified": 16,
+              "mean_bounds": [
+                0.015625,
+                0.015625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.046875
+              ]
+            },
+            "last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "last_fallback_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_last_fallback/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/all_rejected": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/cost_reduction": {
+              "identified": 16,
+              "mean_bounds": [
+                -0.0625,
+                -0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                -0.1875,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/executed_failure": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/harmful_fallback": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prerequisite_first_minus_original/regret": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            },
+            "prerequisite_first_minus_original/wrong_accept": {
+              "identified": 16,
+              "mean_bounds": [
+                0.0625,
+                0.0625
+              ],
+              "n": 16,
+              "outer95": [
+                0.0,
+                0.1875
+              ]
+            }
+          }
+        },
+        "incomplete_menus": 0,
+        "menus": 64,
+        "scheduled": 364,
+        "unresolved": 0
+      },
+      "strict_complete": true
+    }
+  },
   "house": {
     "deepseek-flash": {
       "effort": "none",
@@ -66,8 +7232,8 @@
       ]
     },
     "openai": {
-      "base_admitted": false,
-      "extension_state": "waiting_for_controller",
+      "base_admitted": true,
+      "extension_state": "partial_review",
       "held_settings": [
         "gpt-6-luna/high/alf",
         "gpt-6-luna/none/alf",
@@ -1338,11 +8504,11 @@
     },
     "deepseek-flash/none/measurement_validation": {
       "analyzed": false,
-      "attempted": 104,
-      "completed": 104,
-      "estimated_usd": 0.004099848,
+      "attempted": 200,
+      "completed": 195,
+      "estimated_usd": 0.008157936,
       "includes_scores": true,
-      "liability_usd": 0.0109092,
+      "liability_usd": 0.0221112,
       "manifest_sha256": "f6abb2a6ca9afc887737ed6884c7c1b93249cf44d24eccb968a6d3dab710415f",
       "scheduled": 312,
       "units": 16
@@ -1521,22 +8687,22 @@
     },
     "deepseek-flash/none/sgu_primary": {
       "analyzed": false,
-      "attempted": 104,
-      "completed": 100,
-      "estimated_usd": 0.00518271,
+      "attempted": 136,
+      "completed": 130,
+      "estimated_usd": 0.006742668,
       "includes_scores": true,
-      "liability_usd": 0.0146931,
+      "liability_usd": 0.0192054,
       "manifest_sha256": "c8e8705d99ed8bb11fc413fa4cf8e42bc04ff2dc26fdc967db27a78afe3e1faf",
       "scheduled": 224,
       "units": 16
     },
     "deepseek-v4-pro/none/role_controls": {
       "analyzed": false,
-      "attempted": 136,
-      "completed": 136,
-      "estimated_usd": 0.021244256,
+      "attempted": 200,
+      "completed": 200,
+      "estimated_usd": 0.03156736,
       "includes_scores": true,
-      "liability_usd": 0.05490144,
+      "liability_usd": 0.0811008,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32

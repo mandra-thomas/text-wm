@@ -23,13 +23,14 @@ The [DeepSeek diagnostic](../first_extension/PROTOCOL.md) tests first-position s
 
 Each study begins with the lower effort on Flash and follows a fixed order within its provider. The first eight responses in a new wave are a transport check and remain part of that wave. All later requests use the same settings. Planning protects unfinished core forecasts and funded game commitments. Extra waves require both remaining funds and their own gates, regardless of observed effect direction.
 
-* Openai has yet to pass the core readiness review. Extension status is waiting for controller.
+* Openai has passed the core readiness review. Extension status is partial review.
 * Deepseek has passed the core readiness review. Extension status is partial review.
 
 ## Bounds for incomplete crafting menus
 
 The [supplementary method](../worlds/BOUNDS.md) preserves the strict test and enumerates every possible first action when a reply cannot be parsed. It keeps both threshold-free policy contrasts on the same completed menu. The period-only sensitivity check is separate.
 
+* deepseek-flash/none has 0 unresolved judgments among 364. Execution failure is identified on 64 of 64 menus. The period check leaves 0 unresolved judgments.
 
 ## Extended crafting trajectories
 
@@ -45,12 +46,12 @@ The [six-policy study](../rollout_extension/PROTOCOL.md) uses generated feasibil
 | deepseek-flash, none | alf repair | 200 | 200 | 1808 | pass | pass | 0.007133 |
 | deepseek-flash, none | explicit main | 128 | 128 | 128 | ineligible | pass | 0.004025 |
 | deepseek-flash, none | explicit pilot | 8 | 8 | 8 | ineligible | pass | 0.000260 |
-| deepseek-flash, none | measurement validation | 104 | 104 | 312 | pending | pending | 0.004100 |
+| deepseek-flash, none | measurement validation | 195 | 200 | 312 | pending | pending | 0.008158 |
 | deepseek-flash, none | outcome pilot | 8 | 8 | 8 | ineligible | ineligible | 0.000435 |
 | deepseek-flash, none | role pilot | 71 | 72 | 72 | ineligible | ineligible | 0.002628 |
 | deepseek-flash, none | sgu pilot | 32 | 32 | 32 | pass | ineligible | 0.001775 |
-| deepseek-flash, none | sgu primary | 100 | 104 | 224 | pending | pending | 0.005183 |
-| deepseek-v4-pro, none | role controls | 136 | 136 | 896 | pending | pending | 0.021244 |
+| deepseek-flash, none | sgu primary | 130 | 136 | 224 | pending | pending | 0.006743 |
+| deepseek-v4-pro, none | role controls | 200 | 200 | 896 | pending | pending | 0.031567 |
 | deepseek-v4-pro, none | role pilot | 72 | 72 | 72 | ineligible | pass | 0.012003 |
 
 The [numeric report](milestones.json) gives each panel’s manifest hash, denominators, channel-specific eligibility, cost and available estimates. Cumulative analyses reuse earlier waves. Table costs are incremental. Liability includes unresolved commitments. No partial panel supplies an effect estimate.
