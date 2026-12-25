@@ -50,6 +50,9 @@ def verify(folder):
             require(panel in panels and key not in seen,'Unknown panel or duplicate observation')
             require(row['id'] in ids[row['panel']],'Item absent from frozen roster')
             seen.add(key)
+            accepted_tokens={'input_tokens','output_tokens','total_tokens','completion_tokens','prompt_tokens','reasoning_tokens'}
+            require(set(row.get('tokens',{}))<=accepted_tokens,'Unexpected coded token field')
+            require(all(type(x) is int and x>=0 for x in row.get('tokens',{}).values()),'Invalid token count')
             lp = row['exact_candidate_logprobs']
             require(set(lp) <= {'Yes','No'} and all(-9999 < x <= 0 for x in lp.values()), 'Invalid candidate log probability')
             low, high = row['answer_mass_bounds']

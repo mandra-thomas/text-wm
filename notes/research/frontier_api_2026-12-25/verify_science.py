@@ -42,6 +42,18 @@ def verify(folder,annotations=None):
         by[m1,e,s].append(r);truth[m1,e,s]=m[providers[m1]]['models'][m1]['efforts'][e]
     # Original manifests have a deterministic item order. Restore that order from
     # registered scientific annotations when the analysis uses sorted game/family keys.
+    expected_panels=set()
+    for provider,prov in m.items():
+        for model,record in prov['models'].items():
+            for e,det in record['efforts'].items():
+                for stem,meta in det['panels'].items():
+                    if meta['stage']=='main' and meta.get('finalized') and meta['scheduled']==meta['attempted'] and stem!='pilot_remaining':
+                        expected_panels.add('/'.join([model,e,stem]))
+                if det.get('closed_loop',{}).get('state')=='complete':
+                    expected_panels.add(model+'/'+e+'/closed_loop')
+    check(set(est)==expected_panels,'Incorrect inventory of released main results')
+    from inventory import project
+    shapes=json.loads(gzip.decompress((folder/'scientific_shapes.json.gz').read_bytes()))
     house=folder/'house';worlds=folder/'worlds'
     sys.path[:0]=[str(house),str(worlds)]
     H=load_module('public_house_analysis',house/'analysis.py')
@@ -75,9 +87,11 @@ def verify(folder,annotations=None):
                 rows=worows(channel+'_1',model,e)+(worows(s,model,e) if tier=='2' else [])
                 reconstruct={'behavior':None,'normalized':None,'nats':None}
                 method={'alf':W.settled,'craft':W.settled,'source':W.source,'matched':W.matched}[channel]
+                qualified=truth[model,e,s]['qualified']
                 for ch in reconstruct:
-                    if isinstance(values.get(ch),dict):reconstruct[ch]=method(rows,ch)
-                if isinstance(values.get('downstream'),dict):
+                    if qualified.get(channel+('_behavior' if ch=='behavior' else '_score')):
+                        reconstruct[ch]=method(rows,ch)
+                if channel=='craft' and qualified.get('craft_behavior'):
                     reconstruct['downstream']=downstream_analyze(rows,W.parse,W.metric)
                 if 'higher_minus_lower' in values:
                     low='low' if model in ('gpt-6.2-sol','gpt-6.3-astra') else 'none'
@@ -95,6 +109,14 @@ def verify(folder,annotations=None):
                     low='low' if model in ('gpt-6.2-sol','gpt-6.3-astra') else 'none'
                     lower=[r for n in names for r in by[model,low,n]]
                     reconstruct['higher_minus_lower']=H.run(lower,rows)['comparison_minus_first']
+            expected={}
+            for template in ([shapes[channel]] if channel in ('alf','craft','matched','source') else [shapes['score'],shapes['behavior_effort_selectivity']]):
+                for field in {'behavior','normalized','nats','downstream','estimates','policy','selectivity','comparison_minus_first'} & reconstruct.keys() & template.keys():
+                    projected=project(reconstruct[field],template[field])
+                    if isinstance(projected,dict):expected.setdefault(field,{}).update(projected)
+            actual={k:v for k,v in values.items() if k!='higher_minus_lower'}
+            same(actual,expected,key)
+            same(expected,actual,key)
             for field,reported in values.items():
                 check(field in reconstruct,'No scientific reconstruction for '+field)
                 same(reported,reconstruct[field],key+'/'+field)
