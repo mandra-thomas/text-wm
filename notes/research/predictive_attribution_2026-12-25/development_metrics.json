@@ -1,0 +1,176 @@
+{
+  "fit_digest": "b329ae87a42cdb20a31b182da7ed66e7b5fdfc9e7cb1ce558e0b14853179a8db",
+  "menus": 272,
+  "games": 42,
+  "folds": 4,
+  "models": {
+    "gemma4-31b-it": {
+      "neutral": {
+        "loss": {
+          "zero": 0.026643990929705215,
+          "mean": 0.026700865437297792,
+          "margin_only": 0.024044515505839963,
+          "direct_ridge": 0.02391626302362479,
+          "event_decomposition": 0.026360898608864793,
+          "combined_rank_visible_cost": 0.028318614711029328,
+          "combined_rank_oracle_cost": 0.18231548506103812,
+          "intact_donor_oracle_cost": 0.022746188174943217,
+          "independent_donor_oracle_cost": 0.022781613108755556
+        },
+        "support": {
+          "harm_games": 2,
+          "rescue_games": 5
+        },
+        "regimes": {
+          "estimated_cost": {
+            "comparator": "direct_ridge",
+            "candidates": {
+              "event_decomposition": {
+                "advance": false,
+                "loss_difference": 0.002444635585240003
+              },
+              "combined_rank_visible_cost": {
+                "advance": false,
+                "loss_difference": 0.004402351687404538
+              }
+            }
+          },
+          "oracle_cost": {
+            "comparator": "intact_donor_oracle_cost",
+            "candidates": {
+              "combined_rank_oracle_cost": {
+                "advance": false,
+                "loss_difference": 0.1595692968860949
+              }
+            }
+          }
+        }
+      },
+      "blind": {
+        "loss": {
+          "zero": 0.03676303854875283,
+          "mean": 0.03658003380989374,
+          "margin_only": 0.03156503120866653,
+          "direct_ridge": 0.03117244462906636,
+          "event_decomposition": 0.034959752661892,
+          "combined_rank_visible_cost": 0.037744029150778007,
+          "combined_rank_oracle_cost": 0.18224450260105093,
+          "intact_donor_oracle_cost": 0.03163483095512729,
+          "independent_donor_oracle_cost": 0.03162594116555224
+        },
+        "support": {
+          "harm_games": 2,
+          "rescue_games": 7
+        },
+        "regimes": {
+          "estimated_cost": {
+            "comparator": "direct_ridge",
+            "candidates": {
+              "event_decomposition": {
+                "advance": false,
+                "loss_difference": 0.0037873080328256446
+              },
+              "combined_rank_visible_cost": {
+                "advance": false,
+                "loss_difference": 0.006571584521711648
+              }
+            }
+          },
+          "oracle_cost": {
+            "comparator": "direct_ridge",
+            "candidates": {
+              "combined_rank_oracle_cost": {
+                "advance": false,
+                "loss_difference": 0.15107205797198459
+              }
+            }
+          }
+        }
+      }
+    },
+    "qwen3.5-9b": {
+      "neutral": {
+        "loss": {
+          "zero": 0.2357804232804233,
+          "mean": 0.2388759942630785,
+          "margin_only": 0.2365023846625319,
+          "direct_ridge": 0.24283160461404865,
+          "event_decomposition": 0.23477169447063748,
+          "combined_rank_visible_cost": 0.2329170555488124,
+          "combined_rank_oracle_cost": 0.27497629768214604,
+          "intact_donor_oracle_cost": 0.16101861062419345,
+          "independent_donor_oracle_cost": 0.16047183629585143
+        },
+        "support": {
+          "harm_games": 26,
+          "rescue_games": 20
+        },
+        "regimes": {
+          "estimated_cost": {
+            "comparator": "zero",
+            "candidates": {
+              "event_decomposition": {
+                "advance": true,
+                "loss_difference": -0.001008728809785836
+              },
+              "combined_rank_visible_cost": {
+                "advance": true,
+                "loss_difference": -0.0028633677316109163
+              }
+            }
+          },
+          "oracle_cost": {
+            "comparator": "independent_donor_oracle_cost",
+            "candidates": {
+              "combined_rank_oracle_cost": {
+                "advance": false,
+                "loss_difference": 0.11450446138629461
+              }
+            }
+          }
+        }
+      },
+      "blind": {
+        "loss": {
+          "zero": 0.2591553287981859,
+          "mean": 0.2628436493112906,
+          "margin_only": 0.25653844591309083,
+          "direct_ridge": 0.2589513392522883,
+          "event_decomposition": 0.254065365071498,
+          "combined_rank_visible_cost": 0.2518134963229155,
+          "combined_rank_oracle_cost": 0.28108937733624245,
+          "intact_donor_oracle_cost": 0.17015725373201812,
+          "independent_donor_oracle_cost": 0.16995446495593886
+        },
+        "support": {
+          "harm_games": 26,
+          "rescue_games": 20
+        },
+        "regimes": {
+          "estimated_cost": {
+            "comparator": "margin_only",
+            "candidates": {
+              "event_decomposition": {
+                "advance": true,
+                "loss_difference": -0.002473080841592812
+              },
+              "combined_rank_visible_cost": {
+                "advance": true,
+                "loss_difference": -0.004724949590175331
+              }
+            }
+          },
+          "oracle_cost": {
+            "comparator": "independent_donor_oracle_cost",
+            "candidates": {
+              "combined_rank_oracle_cost": {
+                "advance": false,
+                "loss_difference": 0.1111349123803036
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+# Independent review of the game-level forecasts
+
+**Numerical pass for the released, exploratory comparison.** I independently recomputed the intact-donor distribution and the head-to-head signed losses using the earlier frozen forecast. The observed costs and matched predictions, three loss estimands, paired standard deviations and 4,000-draw intervals all matched aggregate_metrics.json to within one hundred-billionth for the compared methods. The fresh directional claim remains open.
+
+## Checks and scope
+
+I verified all five projection digests against the CED release at 217ac6eb and verified the historical forecast against the earlier external digest dc4cd8f39de51f5e95cc89c6d84affdc56e43421db397b2dcc89c4305cc7c9b4. The forecast's fit, omission and neutral input pins match. Every evaluation projection, the two reference locks and the historical forecast have identical 552 unique ordered menu IDs. The 81-game roster matched its published digest and was disjoint from the 42-game learner roster. All candidate costs were zero or one. The four cutoffs per model matched the original ten-percent operating point. I read only the already released CED role projections and the previously locked fallback outputs.
+
+For each of the four model and reference combinations I independently selected the first proposal whose score strictly exceeded the cutoff, with first-proposal fallback when none passed. For every one of the 552 menus, I added each of the 272 learner score-shift vectors to the reference scores. Each learner game contributed equally, then each of its menus equally. All five resulting rank probabilities matched the earlier intact-donor probabilities, after adding the previous all-rejected mass to the first rank. The original joint probabilities of rejection and the highest-scored action summed to the rejection mass, and the complement of reference-rank probability matched the switch probability.
+
+I repeated the probability and cost checks on the stored independent Gaussian, empirical independent residual and matched covariance distributions. In all four arms, summing the selected rank probabilities times the independently supplied costs and subtracting the cost of the reference choice reproduced the prior locked public-cost forecast. For these actual-goal menus, exact public recipe reconstruction and oracle prices yield the same answers. This checks the identity of the forecasts used here. The prior parser's full implementation was outside this review. The direct ridge comparator was independently fitted as an augmented weighted least-squares problem, including the centered and scaled score and visible features. The zero, development-mean, direct ridge, intact oracle donor, and four prior public methods supplied eight independent sets of loss checks. The remaining learned categorical fits were outside this audit.
+
+The code gives every game equal weight. The menu loss first squares each menu error and averages within game. The game-mean loss first averages the signed menu errors, then squares. The game-sum loss first sums signed errors, then squares. Thus longer games can have larger game-sum errors, and errors of opposite sign can cancel in either aggregate loss. I rebuilt every paired contrast available for the eight methods using game membership matrices and independently generated bootstrap multiplicities. All use the same observations and each comparison uses the same loss on both sides. The plotted forecast figure uses menu loss. A game sum concerns fixed logged states, potentially from different histories. It lacks the visitation changes that determine native episode cost.
+
+## Head-to-head results
+
+In the table, the independent residual forecast uses the earlier Gaussian shifts and exact public costs. The donor uses intact empirical shift vectors and the same costs. Negative loss differences favor the independent residual forecast. The last two columns are pointwise 95 percent paired bootstrap intervals with fits held fixed. Both references concern adding the actual goal.
+
+| Model | Reference | Observed mean game sum | Independent forecast | Game-sum squared loss versus zero | Game-sum squared loss versus donor |
+|---|---|---:|---:|---:|---:|
+| Qwen3.5-9B | omitted | .1111 | .5691 | −.6647 [−1.2380, −.1334] | −.1542 [−.4708, .1281] |
+| Qwen3.5-9B | neutral | .3333 | .6373 | −.9334 [−1.5566, −.3819] | −.2254 [−.5241, .0403] |
+| Gemma-4-31B-it | omitted | .0123 | .0539 | −.0403 [−.0940, .0085] | −.0246 [−.0620, .0074] |
+| Gemma-4-31B-it | neutral | −.0494 | −.0143 | −.0372 [−.0875, .0079] | −.0126 [−.0361, .0110] |
+
+Qwen's menu-level improvement over the donor is .02555 [.01047, .04077] against omission and .01898 [.00358, .03495] against neutral. Its game-sum and game-mean differences against the same donor each include zero. The mean signed game-sum prediction overstates Qwen's realized change by .4580 against omission and .3040 against neutral. Lower squared loss can coexist with inaccurate average magnitude. Adding residual covariance changes Qwen game-sum squared loss versus independence by −.00107 [−.01043, .00793] against omission and −.00556 [−.01439, .00418] against neutral. For Gemma the differences are .00002 [−.00022, .00022] and −.00004 [−.00011, .00002]. The comparison offers no persuasive reason to pursue covariance.
+
+## What the signs support
+
+The independent method matches the sign of all four realized mean game sums. Only Qwen against neutral has a pointwise 95 percent bootstrap interval for the observed average excluding zero, [.0494, .6296]. The other intervals are [−.1852, .3951] for Qwen against omission, [−.0617, .0988] for Gemma against omission and [−.1235, .0247] for Gemma against neutral. These descriptive intervals were calculated in this review from the 81 games with the aggregate seed. They do not adjust for the number of comparisons.
+
+Gemma's apparently beneficial contrast versus neutral has 69 zero game sums, eight benefits and four harms. Omission has 70 zero game sums, five benefits and six harms. Qwen against neutral has 25 zero sums, 21 benefits and 35 harms. Qwen against omission has 26 zero sums, 22 benefits and 33 harms. The realized nonzero subsets are only identifiable after observing outcomes. A claim of reliable sign prediction in beneficial environments requires a fresh, adequately exposed population. These results also leave graded severity unresolved.
+
+## Provenance and interpretation notes
+
+The initial aggregate_design.sha256 records an earlier source. Removing the final disclosure paragraph from AGGREGATE_PROTOCOL.md reproduces the protocol digest. Removing the covariance method from the historical method loop **and** removing the prior public independent comparator from BASELINES exactly reproduces the original aggregate.py digest. Both additions are diagnostic. The learner implementation matches its digest. The historical forecast stays fixed, and previous numerical contrasts are preserved. For reruns, compare the local forecast to the external digest above, since aggregate.py itself checks the adjacent receipt. The historical forecast was sealed independently. The new aggregate comparison is retrospective and sees released labels during execution. These facts support a retrospective prediction check, with fresh confirmation still pending.
