@@ -1,15 +1,62 @@
 # Findings from the frontier API runs
 
-The core release contains 1,018 attempted panel items across 53 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
+The core release contains 1,530 attempted panel items across 58 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
 
 | Provider | Unique calls | Unresolved charges | Estimated usage cost | Conservative liability |
 |---|---:|---:|---:|---:|
 | openai | 512 | 0 | 0.253655 | 0.580802 |
-| deepseek | 482 | 0 | 0.221592 | 0.452089 |
+| deepseek | 1,106 | 0 | 0.315787 | 4.743415 |
 
 ## Main experimental comparisons
 
-No completed core main panel has released an effect estimate in this snapshot.
+### deepseek-flash, high reasoning — Settled ALFWorld retrieval (alf_1)
+
+| Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
+|---|---|---:|---:|---:|
+| Failure, named objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Failure, other objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Failure, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Success, named objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Success, other objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Success, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+
+### deepseek-flash, reasoning disabled — Settled ALFWorld retrieval (alf_1)
+
+| Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
+|---|---|---:|---:|---:|
+| Failure, named objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Failure, other objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Failure, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Success, named objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Success, other objective minus exploration | Generated Yes rate | 16 | -0.312 | [-0.562, -0.125] |
+| Success, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Failure, named objective minus exploration | Conditional Yes probability | 16 | 0.006 | [0.000, 0.014] |
+| Failure, other objective minus exploration | Conditional Yes probability | 16 | -0.000 | [-0.001, -0.000] |
+| Failure, omitted task minus exploration | Conditional Yes probability | 16 | 0.000 | [-0.000, 0.000] |
+| Success, named objective minus exploration | Conditional Yes probability | 16 | -0.002 | [-0.006, 0.001] |
+| Success, other objective minus exploration | Conditional Yes probability | 16 | -0.248 | [-0.425, -0.105] |
+| Success, omitted task minus exploration | Conditional Yes probability | 16 | 0.000 | [0.000, 0.001] |
+| Failure, named objective minus exploration | Yes versus No log odds (nats) | 16 | 1.109 | [-0.009, 2.374] |
+| Failure, other objective minus exploration | Yes versus No log odds (nats) | 16 | -0.496 | [-1.172, 0.159] |
+| Failure, omitted task minus exploration | Yes versus No log odds (nats) | 16 | -1.030 | [-1.635, -0.456] |
+| Success, named objective minus exploration | Yes versus No log odds (nats) | 16 | 0.888 | [-0.518, 2.081] |
+| Success, other objective minus exploration | Yes versus No log odds (nats) | 16 | -6.021 | [-7.685, -4.648] |
+| Success, omitted task minus exploration | Yes versus No log odds (nats) | 16 | 1.066 | [0.543, 1.588] |
+
+### deepseek-v4-pro, reasoning disabled — Settled ALFWorld retrieval (alf_1)
+
+| Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
+|---|---|---:|---:|---:|
+| Failure, named objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Failure, other objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Failure, omitted task minus exploration | Generated Yes rate | 16 | 0.125 | [0.000, 0.312] |
+| Success, named objective minus exploration | Generated Yes rate | 16 | 0.062 | [0.000, 0.188] |
+| Success, other objective minus exploration | Generated Yes rate | 16 | -0.188 | [-0.438, 0.062] |
+| Success, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+
+### deepseek-v4-pro, reasoning disabled — prediction core8 (prediction_core8)
+
+The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
 
 ## Interpreting this release
 
