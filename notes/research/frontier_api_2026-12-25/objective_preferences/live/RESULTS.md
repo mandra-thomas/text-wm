@@ -4,8 +4,8 @@ Only completed panels enter the comparisons. The ordinary answer is a forecast. 
 
 ## deepseek-v4-pro at disabled effort
 
-Ordinary forecast practice is pending.
-Explicit comparison practice is pending.
+Ordinary forecast practice passed with 24 of 24 valid, 15 of 16 settled correct and 0 truncated.
+Explicit comparison practice failed with 21 of 24 valid, 11 of 16 settled correct and 0 truncated.
 
 No completed independent comparison.
 
@@ -13,8 +13,8 @@ No completed independent comparison.
 
 ## gpt-6.3-astra at low effort
 
-Ordinary forecast practice is pending.
-Explicit comparison practice is pending.
+Ordinary forecast practice passed with 23 of 24 valid, 16 of 16 settled correct and 0 truncated.
+Explicit comparison practice passed with 24 of 24 valid, 16 of 16 settled correct and 0 truncated.
 
 No completed independent comparison.
 
