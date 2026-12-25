@@ -21,7 +21,42 @@ A separate continuation prompt offered the literal pickup or no-op observation. 
 
 The [first-position protocol](../first_extension/PROTOCOL.md) uses 96 fresh practice questions twice, once at each token cap. A length stop can leave the first-position probabilities intact. A complete first-position distribution alone cannot certify a generated answer. Flash originally aligned 95 of 96 practice questions. Pro originally aligned 2 of 12 technical probes because ten alternative lists contained an escaped incomplete UTF-8 sequence. Decoding these noncandidate bytes recovers 12 technical pairs. Original qualification failures remain in force. The checks below require complete 312-request releases and preserve the separate generated-decision gate.
 
-No complete 312-request diagnostic has been admitted to this check yet.
+### deepseek-flash, direct
+
+| Token cap | Exact pairs | Literal only | Length stops | Median mass lower bound | Settled success | Settled failure | Evidence response |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 32 | 96/96 | 96/96 | 0 | 0.998243 | 12/12 | 12/12 | 11/12 |
+| 128 | 96/96 | 96/96 | 1 | 0.999275 | 12/12 | 12/12 | 10/12 |
+
+The amended instrument passed its two-cap screen. Among 96 paired questions the median absolute log-odds shift was 0.3976 nats and the largest was 2.3587. The sign differed on 1. Backend variation and the cap can both contribute. These are neutral measurement checks. They cannot establish reversal performance.
+
+| Generated readout | Strict valid | Truncated | Strict settled accuracy bounds | First-line valid |
+|---|---:|---:|---:|---:|
+| prediction | 22/24 | 2 | 100.00% to 100.00% | 22/24 |
+| answer first, 256 | 24/24 | 0 | 93.75% to 93.75% | 24/24 |
+| answer first, 32 | 24/24 | 0 | 100.00% to 100.00% | 24/24 |
+| standard, 256 | 4/24 | 9 | 25.00% to 100.00% | 4/24 |
+| standard, 32 | 6/24 | 18 | 37.50% to 100.00% | 6/24 |
+
+The four development families provide 16 settled cases and eight open ones per row. First-line recovery is a sensitivity analysis. The behavior channel remains closed for main evaluation.
+### deepseek-v4-pro, direct
+
+| Token cap | Exact pairs | Literal only | Length stops | Median mass lower bound | Settled success | Settled failure | Evidence response |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 32 | 96/96 | 25/96 | 0 | 0.999983 | 12/12 | 12/12 | 12/12 |
+| 128 | 96/96 | 26/96 | 0 | 0.999979 | 12/12 | 12/12 | 12/12 |
+
+The amended instrument passed its two-cap screen. Among 96 paired questions the median absolute log-odds shift was 0.1569 nats and the largest was 2.0678. The sign differed on 0. Backend variation and the cap can both contribute. These are neutral measurement checks. They cannot establish reversal performance.
+
+| Generated readout | Strict valid | Truncated | Strict settled accuracy bounds | First-line valid |
+|---|---:|---:|---:|---:|
+| prediction | 22/24 | 0 | 93.75% to 100.00% | 24/24 |
+| answer first, 256 | 24/24 | 0 | 81.25% to 81.25% | 24/24 |
+| answer first, 32 | 24/24 | 0 | 62.50% to 62.50% | 24/24 |
+| standard, 256 | 6/24 | 14 | 37.50% to 100.00% | 6/24 |
+| standard, 32 | 5/24 | 19 | 31.25% to 100.00% | 5/24 |
+
+The four development families provide 16 settled cases and eight open ones per row. First-line recovery is a sensitivity analysis. The behavior channel remains closed for main evaluation.
 
 ## Numerical reproduction
 

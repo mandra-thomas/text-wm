@@ -7,6 +7,11 @@ from statistics import median
 import numpy as np
 
 
+def check_invariant(ok, location):
+    if not ok:
+        raise ValueError("Campaign validation failed at " + location)
+
+
 def interval(x, indices):
     low, high = x[indices].mean(axis=1).T
     return {'mean_bounds': x.mean(axis=0).tolist(), 'n': 16,
@@ -17,7 +22,7 @@ def effects(original, new):
     sample = np.random.default_rng(25122026).integers(16, size=(5000, 16))
     def table(rows):
         items = {(i, t, arm): y for i, t, arm, y in rows}
-        assert len(items) == len(rows) == 128
+        check_invariant((len(items) == len(rows) == 128), 'replay_diagnostics line 20')
         def errors(t, arm):
             return np.array([[0, 1] if y is None else [int(y != t)] * 2
                              for i in range(16) for y in [items[i, t, arm]]])
@@ -40,7 +45,7 @@ def effects(original, new):
 
 
 def screen(rows):
-    assert len(rows) == 8 and {x[0] for x in rows} == set(range(4))
+    check_invariant((len(rows) == 8 and {x[0] for x in rows} == set(range(4))), 'replay_diagnostics line 43')
     counts = [sum(y == truth for _, t, _, y in rows if t == truth) for truth in (0, 1)]
     n = sum(y is not None for *_, y in rows)
     return dict(valid=n, success_correct=counts[1], failure_correct=counts[0],
@@ -51,7 +56,7 @@ def score(rows):
     out, pairs = {}, defaultdict(dict)
     for cap in (32, 128):
         group = [r for r in rows if r[0] == cap]
-        assert len(group) == 96
+        check_invariant((len(group) == 96), 'replay_diagnostics line 54')
         scores, masses = defaultdict(dict), []
         literal = 0
         for _, family, h, q, status, exact, y, n in group:
@@ -79,7 +84,7 @@ def score(rows):
 
 
 def behavior(rows):
-    assert len(rows) == 24
+    check_invariant((len(rows) == 24), 'replay_diagnostics line 82')
     result = dict(scheduled=24, truncated=sum(r[1] == 'truncated' for r in rows),
                   stopped_at_cap=sum(r[2] for r in rows), zero_reasoning=sum(r[3] for r in rows))
     for j, mode in enumerate(('strict', 'recoverable'), 4):
@@ -95,11 +100,11 @@ def behavior(rows):
 def replay(data):
     result = {'wording': {}, 'measurement': {}}
     for effort, samples in data['wording'].items():
-        assert screen(samples['alf_pilot'])['passed']
+        check_invariant((screen(samples['alf_pilot'])['passed']), 'replay_diagnostics line 98')
         for g in ('explicit', 'outcome'):
             pilot = screen(samples[g + '_pilot'])
             report = {'pilot': pilot, 'gate': {'behavior': pilot['passed'], 'score': False}}
-            assert (g + '_main' in samples) == pilot['passed']
+            check_invariant(((g + '_main' in samples) == pilot['passed']), 'replay_diagnostics line 102')
             if pilot['passed']:
                 new = samples[g + '_main']
                 report.update(effects=effects(samples['alf_1'], new),
