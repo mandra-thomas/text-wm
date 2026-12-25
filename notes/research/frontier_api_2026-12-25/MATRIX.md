@@ -13,20 +13,20 @@ Each row is a separate model and reasoning setting. A provider authentication bl
 | openai | gpt-6.3-astra | low | waiting | 1 | Awaiting measurement |
 | openai | gpt-6.3-astra | high | waiting | 1 | Awaiting measurement |
 | deepseek | deepseek-flash | none | paused | 10 | score fail, fully_observed fail, prediction fail, decision fail, craft_behavior pass, craft_score pass, alf_behavior pass, alf_score pass, matched_behavior fail, matched_score fail, source_behavior fail, source_score pass |
-| deepseek | deepseek-flash | high | paused | 6 | prediction fail, decision fail, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
-| deepseek | deepseek-v4-pro | none | paused | 8 | prediction pass, decision fail, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
+| deepseek | deepseek-flash | high | paused | 7 | prediction fail, decision fail, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
+| deepseek | deepseek-v4-pro | none | paused | 9 | prediction pass, decision fail, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
 | deepseek | deepseek-v4-pro | high | paused | 6 | prediction fail, decision fail, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
 
 Provider accounting uses reported token usage. The conservative liability includes unresolved requests and can exceed the estimated charge.
 
 - OpenAI has 512 unique requests, an estimated charge of $0.253655 and a reserved or charged liability of $0.580802.
-- DeepSeek has 738 unique requests, an estimated charge of $0.257214 and a reserved or charged liability of $4.596337.
+- DeepSeek has 1106 unique requests, an estimated charge of $0.315787 and a reserved or charged liability of $4.743415.
 
 | Provider | Main-panel admission |
 |---|---|
 | OpenAI | Held pending verified live practice |
 | DeepSeek | Admitted after verified practice, 37 priced jobs |
 
-Completed main-panel analysis releases: 2.
+Completed main-panel analysis releases: 4.
 
 [Panel denominators, coverage and gates](matrix.json) · [Numerical estimates](estimates.json) · [Per-item score bounds and coded answers](observations.jsonl.gz) · [Study guide](README.md)

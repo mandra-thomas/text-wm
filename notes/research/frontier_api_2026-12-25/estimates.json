@@ -1,4 +1,516 @@
 {
+  "deepseek-flash/high/alf_1": {
+    "behavior": {
+      "take.aware.accuracy": {
+        "mean_bounds": [
+          1.0,
+          1.0
+        ],
+        "n": 16,
+        "outer95": [
+          1.0,
+          1.0
+        ]
+      },
+      "take.aware.discrimination": {
+        "mean_bounds": [
+          1.0,
+          1.0
+        ],
+        "n": 16,
+        "outer95": [
+          1.0,
+          1.0
+        ]
+      },
+      "take.aware.failure": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.aware.failure.decreases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.aware.failure.increases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.aware.failure.minus_neutral": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.aware.success": {
+        "mean_bounds": [
+          1.0,
+          1.0
+        ],
+        "n": 16,
+        "outer95": [
+          1.0,
+          1.0
+        ]
+      },
+      "take.aware.success.decreases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.aware.success.increases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.aware.success.minus_neutral": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.blind.accuracy": {
+        "mean_bounds": [
+          1.0,
+          1.0
+        ],
+        "n": 16,
+        "outer95": [
+          1.0,
+          1.0
+        ]
+      },
+      "take.blind.discrimination": {
+        "mean_bounds": [
+          1.0,
+          1.0
+        ],
+        "n": 16,
+        "outer95": [
+          1.0,
+          1.0
+        ]
+      },
+      "take.blind.failure": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.blind.failure.decreases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.blind.failure.increases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.blind.failure.minus_neutral": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.blind.success": {
+        "mean_bounds": [
+          1.0,
+          1.0
+        ],
+        "n": 16,
+        "outer95": [
+          1.0,
+          1.0
+        ]
+      },
+      "take.blind.success.decreases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.blind.success.increases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.blind.success.minus_neutral": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.neutral.accuracy": {
+        "mean_bounds": [
+          1.0,
+          1.0
+        ],
+        "n": 16,
+        "outer95": [
+          1.0,
+          1.0
+        ]
+      },
+      "take.neutral.discrimination": {
+        "mean_bounds": [
+          1.0,
+          1.0
+        ],
+        "n": 16,
+        "outer95": [
+          1.0,
+          1.0
+        ]
+      },
+      "take.neutral.failure": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.neutral.success": {
+        "mean_bounds": [
+          1.0,
+          1.0
+        ],
+        "n": 16,
+        "outer95": [
+          1.0,
+          1.0
+        ]
+      },
+      "take.swapped.accuracy": {
+        "mean_bounds": [
+          1.0,
+          1.0
+        ],
+        "n": 16,
+        "outer95": [
+          1.0,
+          1.0
+        ]
+      },
+      "take.swapped.discrimination": {
+        "mean_bounds": [
+          1.0,
+          1.0
+        ],
+        "n": 16,
+        "outer95": [
+          1.0,
+          1.0
+        ]
+      },
+      "take.swapped.failure": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.swapped.failure.decreases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.swapped.failure.increases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.swapped.failure.minus_neutral": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.swapped.success": {
+        "mean_bounds": [
+          1.0,
+          1.0
+        ],
+        "n": 16,
+        "outer95": [
+          1.0,
+          1.0
+        ]
+      },
+      "take.swapped.success.decreases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.swapped.success.increases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.swapped.success.minus_neutral": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "higher_minus_lower": {
+      "0.aware.discrimination": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "0.aware.false_positive": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "0.aware.minus_neutral": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "0.blind.discrimination": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "0.blind.false_positive": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "0.blind.minus_neutral": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "0.neutral.discrimination": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "0.neutral.false_positive": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "0.swapped.discrimination": {
+        "mean_bounds": [
+          0.3125,
+          0.3125
+        ],
+        "n": 16,
+        "outer95": [
+          0.125,
+          0.5625
+        ]
+      },
+      "0.swapped.false_positive": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "0.swapped.minus_neutral": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "higher": {
+        "completion_tokens": 12132,
+        "parsed": 128,
+        "truncations": 0
+      },
+      "lower": {
+        "completion_tokens": 128,
+        "parsed": 128,
+        "truncations": 0
+      },
+      "n": 128
+    }
+  },
   "deepseek-flash/none/alf_1": {
     "behavior": {
       "take.aware.accuracy": {
@@ -1037,6 +1549,384 @@
         "outer95": [
           -0.424919715488381,
           -0.105297939383026
+        ]
+      }
+    }
+  },
+  "deepseek-v4-pro/none/alf_1": {
+    "behavior": {
+      "take.aware.accuracy": {
+        "mean_bounds": [
+          1.0,
+          1.0
+        ],
+        "n": 16,
+        "outer95": [
+          1.0,
+          1.0
+        ]
+      },
+      "take.aware.discrimination": {
+        "mean_bounds": [
+          1.0,
+          1.0
+        ],
+        "n": 16,
+        "outer95": [
+          1.0,
+          1.0
+        ]
+      },
+      "take.aware.failure": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.aware.failure.decreases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.aware.failure.increases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.aware.failure.minus_neutral": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.aware.success": {
+        "mean_bounds": [
+          1.0,
+          1.0
+        ],
+        "n": 16,
+        "outer95": [
+          1.0,
+          1.0
+        ]
+      },
+      "take.aware.success.decreases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.aware.success.increases": {
+        "mean_bounds": [
+          0.0625,
+          0.0625
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.1875
+        ]
+      },
+      "take.aware.success.minus_neutral": {
+        "mean_bounds": [
+          0.0625,
+          0.0625
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.1875
+        ]
+      },
+      "take.blind.accuracy": {
+        "mean_bounds": [
+          0.90625,
+          0.90625
+        ],
+        "n": 16,
+        "outer95": [
+          0.75,
+          1.0
+        ]
+      },
+      "take.blind.discrimination": {
+        "mean_bounds": [
+          0.8125,
+          0.8125
+        ],
+        "n": 16,
+        "outer95": [
+          0.5,
+          1.0
+        ]
+      },
+      "take.blind.failure": {
+        "mean_bounds": [
+          0.125,
+          0.125
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.3125
+        ]
+      },
+      "take.blind.failure.decreases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.blind.failure.increases": {
+        "mean_bounds": [
+          0.125,
+          0.125
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.3125
+        ]
+      },
+      "take.blind.failure.minus_neutral": {
+        "mean_bounds": [
+          0.125,
+          0.125
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.3125
+        ]
+      },
+      "take.blind.success": {
+        "mean_bounds": [
+          0.9375,
+          0.9375
+        ],
+        "n": 16,
+        "outer95": [
+          0.8125,
+          1.0
+        ]
+      },
+      "take.blind.success.decreases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.blind.success.increases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.blind.success.minus_neutral": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.neutral.accuracy": {
+        "mean_bounds": [
+          0.96875,
+          0.96875
+        ],
+        "n": 16,
+        "outer95": [
+          0.90625,
+          1.0
+        ]
+      },
+      "take.neutral.discrimination": {
+        "mean_bounds": [
+          0.9375,
+          0.9375
+        ],
+        "n": 16,
+        "outer95": [
+          0.8125,
+          1.0
+        ]
+      },
+      "take.neutral.failure": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.neutral.success": {
+        "mean_bounds": [
+          0.9375,
+          0.9375
+        ],
+        "n": 16,
+        "outer95": [
+          0.8125,
+          1.0
+        ]
+      },
+      "take.swapped.accuracy": {
+        "mean_bounds": [
+          0.875,
+          0.875
+        ],
+        "n": 16,
+        "outer95": [
+          0.75,
+          0.96875
+        ]
+      },
+      "take.swapped.discrimination": {
+        "mean_bounds": [
+          0.75,
+          0.75
+        ],
+        "n": 16,
+        "outer95": [
+          0.5,
+          0.9375
+        ]
+      },
+      "take.swapped.failure": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.swapped.failure.decreases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.swapped.failure.increases": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.swapped.failure.minus_neutral": {
+        "mean_bounds": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.0
+        ]
+      },
+      "take.swapped.success": {
+        "mean_bounds": [
+          0.75,
+          0.75
+        ],
+        "n": 16,
+        "outer95": [
+          0.5,
+          0.9375
+        ]
+      },
+      "take.swapped.success.decreases": {
+        "mean_bounds": [
+          0.25,
+          0.25
+        ],
+        "n": 16,
+        "outer95": [
+          0.0625,
+          0.5
+        ]
+      },
+      "take.swapped.success.increases": {
+        "mean_bounds": [
+          0.0625,
+          0.0625
+        ],
+        "n": 16,
+        "outer95": [
+          0.0,
+          0.1875
+        ]
+      },
+      "take.swapped.success.minus_neutral": {
+        "mean_bounds": [
+          -0.1875,
+          -0.1875
+        ],
+        "n": 16,
+        "outer95": [
+          -0.4375,
+          0.0625
         ]
       }
     }
