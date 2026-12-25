@@ -1,9 +1,9 @@
 {
   "deepseek": {
-    "attempts": 1106,
+    "attempts": 1282,
     "authorization_usd": 60,
-    "charges_usd": 0.31578663,
-    "liability_usd": 4.74341454,
+    "charges_usd": 0.331660818,
+    "liability_usd": 4.7854065,
     "main_admission": {
       "evidence_sha256": "79ce64bcf8d7c08d7e80bf071f61c3a8a80ca1a09e5fe69db4f2e3d8d072b730",
       "forecast_usd": 27.70409649,
@@ -539,7 +539,7 @@
           }
         },
         "returned_model": "deepseek-flash",
-        "unique_requests": 660
+        "unique_requests": 764
       },
       "deepseek-v4-pro": {
         "catalog_signature": "95240137d712fdbe15176ef46f81eeb311dfc2cc9f85510198101dd48408f55f",
@@ -1029,10 +1029,10 @@
           }
         },
         "returned_model": "deepseek-v4-pro",
-        "unique_requests": 446
+        "unique_requests": 518
       }
     },
-    "remaining_usd": 55.25658546,
+    "remaining_usd": 55.2145935,
     "rollout_hold_usd": 4.06946664,
     "state": "paused",
     "unknown": 0
