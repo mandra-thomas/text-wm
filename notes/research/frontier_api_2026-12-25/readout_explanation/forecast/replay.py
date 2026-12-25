@@ -66,6 +66,9 @@ def read(base):
             pair1=pair(d,'hetero_score_'+stage);key=name.replace('/prediction/','/score/')
             if pair1 is None:status[key]='no complete released pair';continue
             obs,summary=pair1
+            if stage == 'to24':
+                # These observations cover the additional sixteen families only.
+                summary = summary['additional_16']
             require(get(d/'hetero_score_pilot.summary.json')['gate']['score'] is True,'score qualification')
             require(len(obs)==2*len(rows)==summary['scheduled'],'score roster')
             require(sum(a['odds'] is not None for a in obs)==summary['exact'],'score counts')
