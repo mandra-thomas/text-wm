@@ -6,4 +6,8 @@ This four-family pilot is descriptive. Each low-effort model must pass its own p
 
 Passed with 16 of 16 explicit payoff decisions correct. [Coded responses](gpt-6.3-astra.observations.json) and [replayed metrics](gpt-6.3-astra.summary.json).
 
+## gpt-6.2-sol at low effort
+
+Passed with 16 of 16 explicit payoff decisions correct. [Coded responses](gpt-6.2-sol.observations.json) and [replayed metrics](gpt-6.2-sol.summary.json).
+
 Ranges bound unresolved decisions on this fixed roster. They are not confidence intervals. Disagreement includes ordinary response variation and different actions at indifference can have identical value. See the [protocol](../README.md) for exact arm definitions, curve assumptions and limitations.
