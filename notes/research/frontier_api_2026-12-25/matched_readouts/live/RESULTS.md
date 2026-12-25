@@ -6,7 +6,7 @@ Only completed panels enter the estimates. Reused choices and original predictio
 
 Probability comparison practice recorded 28 of 28 responses. Current status is analyzed.
 
-Probability comparisons and informative controls recorded 125 of 132 responses. Current status is acquiring.
+Probability comparisons and informative controls recorded 132 of 132 responses. Current status is analyzed.
 
 [Coded observations](gpt-6.3-astra.observations.json) and [replayed estimates](gpt-6.3-astra.summary.json).
 
@@ -15,6 +15,20 @@ The probability-comparison instrument passed practice with 16 of 16 explicit cas
 On inspected boxes, 8 of 8 replies delivered a parseable answer. Among delivered replies, 8 were correct and 0 were wrong. There were 0 length stops, 0 malformed replies and 0 invalid responses.
 
 Strict comparisons at equality were correct on 4 of 4 cases.
+
+The primary rows use the four noncentral reference amounts. Each row averages four familiar families. The outer interval resamples intact families.
+
+| Presentation | Observed mismatch | Outer 95% interval | Comparison minus choice regret |
+|---|---:|---:|---:|
+| Matched control | 0.000 | 0.000 | 0.000 |
+| Posterior supplied | 0.000 | 0.000 | 0.000 |
+| Supplied minus control | 0.000 | 0.000 | 0.000 |
+
+At equality either choice is optimal. The comparison asks for a strict inequality. The summary keeps tie results separate.
+
+Matched control has observed probability-comparison disagreement across routes of 0.000, with an outer 95% interval of 0.000.
+
+Posterior supplied has observed probability-comparison disagreement across routes of 0.000, with an outer 95% interval of 0.000.
 
 ## gpt-6.2-sol at low effort
 
