@@ -1,0 +1,53 @@
+{
+  "astra_minus_pro": {
+    "bounds": [
+      1.0,
+      1.0
+    ],
+    "confirmed": true,
+    "exact_two_sided_p": [
+      3.0517578125e-05,
+      3.0517578125e-05
+    ],
+    "outer95": [
+      1.0,
+      1.0
+    ],
+    "possible_discordances": [
+      [
+        16,
+        0
+      ]
+    ]
+  },
+  "deepseek-v4-pro/none": {
+    "invalid": 0,
+    "malformed": 1,
+    "strict": {
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "outer95": [
+        0.0,
+        0.0
+      ]
+    },
+    "truncated": 0
+  },
+  "gpt-6.3-astra/low": {
+    "invalid": 0,
+    "malformed": 0,
+    "strict": {
+      "bounds": [
+        1.0,
+        1.0
+      ],
+      "outer95": [
+        1.0,
+        1.0
+      ]
+    },
+    "truncated": 0
+  }
+}
