@@ -4,9 +4,9 @@ Each row is a separate model and reasoning setting. A provider authentication bl
 
 | Provider | Model | Reasoning | Provider state | Panels finalized | Qualification |
 |---|---|---|---|---:|---|
-| openai | gpt-6-luna | none | paused | 4 | score fail, fully_observed fail |
+| openai | gpt-6-luna | none | paused | 9 | score fail, fully_observed fail, prediction fail, decision fail, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
 | openai | gpt-6-luna | high | paused | 1 | Awaiting measurement |
-| openai | gpt-6.1-terra | none | paused | 3 | Awaiting measurement |
+| openai | gpt-6.1-terra | none | paused | 9 | score fail, fully_observed fail, prediction fail, decision pass, craft_behavior pass, craft_score fail, alf_behavior pass, alf_score fail, matched_behavior pass, matched_score fail, source_behavior pass, source_score fail |
 | openai | gpt-6.1-terra | high | paused | 1 | Awaiting measurement |
 | openai | gpt-6.2-sol | low | paused | 1 | Awaiting measurement |
 | openai | gpt-6.2-sol | high | paused | 1 | Awaiting measurement |
@@ -19,7 +19,7 @@ Each row is a separate model and reasoning setting. A provider authentication bl
 
 Provider accounting uses reported token usage. The conservative liability includes unresolved requests and can exceed the estimated charge.
 
-- OpenAI has 256 unique requests, an estimated charge of $0.141907 and a reserved or charged liability of $0.312667.
+- OpenAI has 512 unique requests, an estimated charge of $0.253655 and a reserved or charged liability of $0.580802.
 - DeepSeek has 0 unique requests, an estimated charge of $0.000000 and a reserved or charged liability of $0.000000.
 
 | Provider | Main-panel admission |

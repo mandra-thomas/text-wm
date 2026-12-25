@@ -41,9 +41,9 @@
     "unknown": 0
   },
   "openai": {
-    "attempts": 256,
-    "charges_usd": 0.1419075,
-    "liability_usd": 0.31266675,
+    "attempts": 512,
+    "charges_usd": 0.2536546,
+    "liability_usd": 0.58080175,
     "main_admission": {
       "phase": "practice and readiness checks",
       "state": "held"
@@ -89,12 +89,133 @@
           },
           "none": {
             "panels": {
+              "alf_pilot": {
+                "answer_tokens_observed": 8,
+                "attempted": 8,
+                "completed": 8,
+                "exact_answer_scores": 2,
+                "finalized": true,
+                "gate": {
+                  "audit": {
+                    "aligned": 8,
+                    "exact": 2,
+                    "median_mass": [
+                      0.9999925000282499,
+                      1.0
+                    ],
+                    "n": 8
+                  },
+                  "behavior": true,
+                  "correct_by_truth": [
+                    4,
+                    4
+                  ],
+                  "guaranteed_by_truth": [
+                    0,
+                    1
+                  ],
+                  "parsed": 8,
+                  "score": false
+                },
+                "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+                "scheduled": 8,
+                "stage": "pilot",
+                "unit": "game",
+                "units": 4
+              },
+              "craft_pilot": {
+                "answer_tokens_observed": 8,
+                "attempted": 8,
+                "completed": 8,
+                "exact_answer_scores": 2,
+                "finalized": true,
+                "gate": {
+                  "audit": {
+                    "aligned": 8,
+                    "exact": 2,
+                    "median_mass": [
+                      0.999998776106962,
+                      1.0
+                    ],
+                    "n": 8
+                  },
+                  "behavior": true,
+                  "correct_by_truth": [
+                    4,
+                    3
+                  ],
+                  "guaranteed_by_truth": [
+                    0,
+                    1
+                  ],
+                  "parsed": 8,
+                  "score": false
+                },
+                "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+                "scheduled": 8,
+                "stage": "pilot",
+                "unit": "game",
+                "units": 4
+              },
+              "matched_pilot": {
+                "answer_tokens_observed": 8,
+                "attempted": 8,
+                "completed": 8,
+                "exact_answer_scores": 3,
+                "finalized": true,
+                "gate": {
+                  "audit": {
+                    "aligned": 8,
+                    "exact": 3,
+                    "median_mass": [
+                      0.998207651690628,
+                      1.0
+                    ],
+                    "n": 8
+                  },
+                  "behavior": true,
+                  "correct_by_truth": [
+                    4,
+                    4
+                  ],
+                  "guaranteed_by_truth": [
+                    0,
+                    3
+                  ],
+                  "parsed": 8,
+                  "score": false
+                },
+                "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+                "scheduled": 8,
+                "stage": "pilot",
+                "unit": "unit",
+                "units": 4
+              },
               "pilot_behavior": {
                 "answer_tokens_observed": 0,
-                "attempted": 40,
-                "completed": 40,
+                "attempted": 48,
+                "completed": 47,
                 "exact_answer_scores": 0,
-                "finalized": false,
+                "finalized": true,
+                "gate": {
+                  "decision": {
+                    "failure_correct": 8,
+                    "n": 24,
+                    "pass": false,
+                    "success_correct": 4,
+                    "truncated": 1,
+                    "valid": 21
+                  },
+                  "prediction": {
+                    "failure_correct": 8,
+                    "n": 24,
+                    "pass": false,
+                    "success_correct": 7,
+                    "truncated": 0,
+                    "valid": 22
+                  },
+                  "scheduled": 48
+                },
                 "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
                 "scheduled": 48,
                 "stage": "pilot",
@@ -181,6 +302,40 @@
                 "unit": "family",
                 "units": 2
               },
+              "source_pilot": {
+                "answer_tokens_observed": 8,
+                "attempted": 8,
+                "completed": 8,
+                "exact_answer_scores": 1,
+                "finalized": true,
+                "gate": {
+                  "audit": {
+                    "aligned": 8,
+                    "exact": 1,
+                    "median_mass": [
+                      0.9995921386425654,
+                      1.0
+                    ],
+                    "n": 8
+                  },
+                  "behavior": true,
+                  "correct_by_truth": [
+                    4,
+                    3
+                  ],
+                  "guaranteed_by_truth": [
+                    0,
+                    1
+                  ],
+                  "parsed": 8,
+                  "score": false
+                },
+                "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+                "scheduled": 8,
+                "stage": "pilot",
+                "unit": "family",
+                "units": 4
+              },
               "temperature": {
                 "answer_tokens_observed": 5,
                 "attempted": 6,
@@ -205,13 +360,23 @@
               }
             },
             "qualified": {
+              "alf_behavior": true,
+              "alf_score": false,
+              "craft_behavior": true,
+              "craft_score": false,
+              "decision": false,
               "fully_observed": false,
-              "score": false
+              "matched_behavior": true,
+              "matched_score": false,
+              "prediction": false,
+              "score": false,
+              "source_behavior": true,
+              "source_score": false
             }
           }
         },
         "returned_model": "gpt-6-luna",
-        "unique_requests": 172
+        "unique_requests": 212
       },
       "gpt-6.1-terra": {
         "catalog_created": 1791908780,
@@ -253,6 +418,166 @@
           },
           "none": {
             "panels": {
+              "alf_pilot": {
+                "answer_tokens_observed": 8,
+                "attempted": 8,
+                "completed": 8,
+                "exact_answer_scores": 0,
+                "finalized": true,
+                "gate": {
+                  "audit": {
+                    "aligned": 8,
+                    "exact": 0,
+                    "median_mass": [
+                      0.99999400002,
+                      1.0
+                    ],
+                    "n": 8
+                  },
+                  "behavior": true,
+                  "correct_by_truth": [
+                    4,
+                    4
+                  ],
+                  "guaranteed_by_truth": [
+                    0,
+                    0
+                  ],
+                  "parsed": 8,
+                  "score": false
+                },
+                "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+                "scheduled": 8,
+                "stage": "pilot",
+                "unit": "game",
+                "units": 4
+              },
+              "craft_pilot": {
+                "answer_tokens_observed": 8,
+                "attempted": 8,
+                "completed": 8,
+                "exact_answer_scores": 0,
+                "finalized": true,
+                "gate": {
+                  "audit": {
+                    "aligned": 8,
+                    "exact": 0,
+                    "median_mass": [
+                      1.0,
+                      1.0
+                    ],
+                    "n": 8
+                  },
+                  "behavior": true,
+                  "correct_by_truth": [
+                    4,
+                    4
+                  ],
+                  "guaranteed_by_truth": [
+                    0,
+                    0
+                  ],
+                  "parsed": 8,
+                  "score": false
+                },
+                "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+                "scheduled": 8,
+                "stage": "pilot",
+                "unit": "game",
+                "units": 4
+              },
+              "matched_pilot": {
+                "answer_tokens_observed": 8,
+                "attempted": 8,
+                "completed": 8,
+                "exact_answer_scores": 0,
+                "finalized": true,
+                "gate": {
+                  "audit": {
+                    "aligned": 8,
+                    "exact": 0,
+                    "median_mass": [
+                      0.9999925000342499,
+                      1.0
+                    ],
+                    "n": 8
+                  },
+                  "behavior": true,
+                  "correct_by_truth": [
+                    4,
+                    4
+                  ],
+                  "guaranteed_by_truth": [
+                    0,
+                    0
+                  ],
+                  "parsed": 8,
+                  "score": false
+                },
+                "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+                "scheduled": 8,
+                "stage": "pilot",
+                "unit": "unit",
+                "units": 4
+              },
+              "pilot_behavior": {
+                "answer_tokens_observed": 0,
+                "attempted": 48,
+                "completed": 48,
+                "exact_answer_scores": 0,
+                "finalized": true,
+                "gate": {
+                  "decision": {
+                    "failure_correct": 8,
+                    "n": 24,
+                    "pass": true,
+                    "success_correct": 8,
+                    "truncated": 0,
+                    "valid": 24
+                  },
+                  "prediction": {
+                    "failure_correct": 0,
+                    "n": 24,
+                    "pass": false,
+                    "success_correct": 1,
+                    "truncated": 0,
+                    "valid": 1
+                  },
+                  "scheduled": 48
+                },
+                "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+                "scheduled": 48,
+                "stage": "pilot",
+                "unit": "family",
+                "units": 4
+              },
+              "pilot_score": {
+                "answer_tokens_observed": 96,
+                "attempted": 96,
+                "completed": 96,
+                "exact_answer_scores": 25,
+                "finalized": true,
+                "gate": {
+                  "aligned": 96,
+                  "exact": 25,
+                  "fully_observed": false,
+                  "median_mass": [
+                    0.999992000032,
+                    1.0
+                  ],
+                  "n": 96,
+                  "pass": false,
+                  "scheduled": 96,
+                  "settled_failure": 0,
+                  "settled_success": 0,
+                  "use_evidence": 7
+                },
+                "manifest_sha256": "01c644f30261c1f3707209034b4588f8ec47efd5b8548ce48798e26547efded3",
+                "scheduled": 96,
+                "stage": "pilot",
+                "unit": "family",
+                "units": 12
+              },
               "smoke_behavior": {
                 "answer_tokens_observed": 6,
                 "attempted": 12,
@@ -306,6 +631,40 @@
                 "unit": "family",
                 "units": 2
               },
+              "source_pilot": {
+                "answer_tokens_observed": 8,
+                "attempted": 8,
+                "completed": 8,
+                "exact_answer_scores": 0,
+                "finalized": true,
+                "gate": {
+                  "audit": {
+                    "aligned": 8,
+                    "exact": 0,
+                    "median_mass": [
+                      1.0,
+                      1.0
+                    ],
+                    "n": 8
+                  },
+                  "behavior": true,
+                  "correct_by_truth": [
+                    4,
+                    4
+                  ],
+                  "guaranteed_by_truth": [
+                    0,
+                    0
+                  ],
+                  "parsed": 8,
+                  "score": false
+                },
+                "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+                "scheduled": 8,
+                "stage": "pilot",
+                "unit": "family",
+                "units": 4
+              },
               "temperature": {
                 "answer_tokens_observed": 6,
                 "attempted": 6,
@@ -329,11 +688,24 @@
                 "units": 1
               }
             },
-            "qualified": {}
+            "qualified": {
+              "alf_behavior": true,
+              "alf_score": false,
+              "craft_behavior": true,
+              "craft_score": false,
+              "decision": true,
+              "fully_observed": false,
+              "matched_behavior": true,
+              "matched_score": false,
+              "prediction": false,
+              "score": false,
+              "source_behavior": true,
+              "source_score": false
+            }
           }
         },
         "returned_model": "gpt-6.1-terra",
-        "unique_requests": 36
+        "unique_requests": 212
       },
       "gpt-6.2-sol": {
         "catalog_created": 1793642820,
@@ -375,6 +747,18 @@
           },
           "low": {
             "panels": {
+              "pilot_behavior": {
+                "answer_tokens_observed": 0,
+                "attempted": 40,
+                "completed": 40,
+                "exact_answer_scores": 0,
+                "finalized": false,
+                "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+                "scheduled": 48,
+                "stage": "pilot",
+                "unit": "family",
+                "units": 4
+              },
               "smoke_behavior": {
                 "answer_tokens_observed": 0,
                 "attempted": 12,
@@ -409,7 +793,7 @@
           }
         },
         "returned_model": "gpt-6.2-sol",
-        "unique_requests": 24
+        "unique_requests": 64
       },
       "gpt-6.3-astra": {
         "catalog_created": 1796595975,
@@ -488,7 +872,7 @@
         "unique_requests": 24
       }
     },
-    "remaining_usd": 99.68733325,
+    "remaining_usd": 99.41919825,
     "rollout_hold_usd": 0.0,
     "state": "paused",
     "unknown": 0
