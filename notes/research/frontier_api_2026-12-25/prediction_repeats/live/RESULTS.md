@@ -4,7 +4,13 @@ Models are shown separately. Only complete blocks enter the comparison. Each dep
 
 ## deepseek-v4-pro at none effort
 
-Funding pending with 0 of 12 repeat requests recorded. No estimate.
+All 12 requests returned. [Coded observations](deepseek-v4-pro.observations.json) and [metrics](deepseek-v4-pro.summary.json).
+
+| Condition | Same prompt | Other route across draws | Excess disagreement |
+|---|---:|---:|---:|
+| Matched control | 0.000 to 0.167 | 0.000 to 0.167 | 0.000 |
+| Posterior supplied | 0.000 to 0.167 | 0.333 to 0.500 | 0.333 |
+| Supplied minus control | -0.167 to 0.167 | 0.167 to 0.500 | 0.333 |
 
 ## gpt-6.3-astra at low effort
 
