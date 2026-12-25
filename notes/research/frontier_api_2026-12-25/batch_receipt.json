@@ -1,0 +1,47 @@
+{
+  "attempted_before_batch": 40,
+  "effort": "low",
+  "first_ordinal": 41,
+  "last_ordinal": 48,
+  "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+  "model": "gpt-6.2-sol",
+  "stage": "pilot",
+  "task": "pilot_behavior",
+  "transport": "OpenAI Batch Responses",
+  "waves": [
+    {
+      "batch_estimate_nd": 491000,
+      "cache_read_tokens": 0,
+      "create_http": 200,
+      "current_liability_nd": 2365000,
+      "input_tokens": 461,
+      "output_tokens": 6,
+      "payload_sha256": "a0fa32e6171ef25b0cc71bc1e114d7b12d539499259050488f721aadf4c1c862",
+      "planned": 1,
+      "reasoning_tokens": 0,
+      "reserved_nd": 40190000,
+      "results": {
+        "completed": 1
+      },
+      "state": "reconciled",
+      "upload_http": 200,
+      "usage_gross_nd": 982000
+    },
+    {
+      "batch_estimate_nd": 0,
+      "cache_read_tokens": 0,
+      "create_http": null,
+      "current_liability_nd": 282790000,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "payload_sha256": "b972e25ed5541401255473a71a1dcd3cf28041c06c89e225a9187c7a5ecf9561",
+      "planned": 7,
+      "reasoning_tokens": 0,
+      "reserved_nd": 282790000,
+      "results": {},
+      "state": "reserved",
+      "upload_http": null,
+      "usage_gross_nd": 0
+    }
+  ]
+}
