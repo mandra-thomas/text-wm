@@ -24,13 +24,21 @@ The primary rows use the four noncentral reference amounts. Each row averages fo
 | Posterior supplied | 0.000 | 0.000 | 0.000 |
 | Supplied minus control | 0.000 | 0.000 | 0.000 |
 
-At equality either choice is optimal. The comparison asks for a strict inequality. The summary keeps tie results separate.
+At equality either choice is optimal. The comparison asks for a strict inequality.
+
+The following counts cover the full matched roster, including control cases.
+
+At unequal values, 0 of 104 resolved pairs gave different comparison and choice responses. The roster contained 104 such pairs.
+
+At equal values, 6 of 12 resolved pairs gave different comparison and choice responses. The roster contained 12 such pairs.
 
 Matched control has observed probability-comparison disagreement across routes of 0.000, with an outer 95% interval of 0.000.
 
 Posterior supplied has observed probability-comparison disagreement across routes of 0.000, with an outer 95% interval of 0.000.
 
 ## gpt-6.2-sol at low effort
+
+Probability comparison practice recorded 24 of 28 responses. Current status is acquiring.
 
 No completed readout panel.
 
