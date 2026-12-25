@@ -17,6 +17,7 @@ No completed independent comparison.
 Ordinary forecast practice passed with 23 of 24 valid, 16 of 16 settled correct and 0 truncated.
 The informative and evidence-response checks both passed.
 Explicit comparison practice passed with 24 of 24 valid, 16 of 16 settled correct and 0 truncated.
+The informative and evidence-response checks both passed.
 
 No completed independent comparison.
 
