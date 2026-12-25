@@ -1,0 +1,2229 @@
+{
+ "deepseek-flash": {
+  "practice-000": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-001": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-002": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-003": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-004": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-005": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-006": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-007": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-008": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": false,
+    "candidates": [],
+    "status": "truncated"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-009": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-010": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-011": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  }
+ },
+ "gpt-6-luna": {
+  "practice-000": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": false,
+    "candidates": [],
+    "status": "truncated"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-001": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": false,
+    "candidates": [],
+    "status": "truncated"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-002": {
+   "H0|f": {
+    "aligned": false,
+    "candidates": [],
+    "status": "truncated"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-003": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-004": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-005": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-006": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-007": {
+   "H0|f": {
+    "aligned": false,
+    "candidates": [],
+    "status": "truncated"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": false,
+    "candidates": [],
+    "status": "truncated"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-008": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-009": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-010": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-011": {
+   "H0|f": {
+    "aligned": false,
+    "candidates": [],
+    "status": "truncated"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  }
+ },
+ "gpt-6.1-terra": {
+  "practice-000": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-001": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-002": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-003": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-004": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-005": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-006": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-007": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-008": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-009": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-010": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  },
+  "practice-011": {
+   "H0|f": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "H0|s": {
+    "aligned": true,
+    "candidates": [
+     "No",
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hf|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hn|f": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   },
+   "Hn|s": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|f": {
+    "aligned": true,
+    "candidates": [
+     "No"
+    ],
+    "status": "completed"
+   },
+   "Hs|s": {
+    "aligned": true,
+    "candidates": [
+     "Yes"
+    ],
+    "status": "completed"
+   }
+  }
+ }
+}

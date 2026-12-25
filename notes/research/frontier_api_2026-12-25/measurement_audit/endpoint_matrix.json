@@ -1,0 +1,5981 @@
+{
+ "rows": [
+  {
+   "basis": "Native first-token candidate scores are outside this registered reasoning-enabled route.",
+   "effort": "high",
+   "endpoint": "Short direct score",
+   "environment": "House",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 0,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": null,
+    "scheduled": 0
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "high",
+   "endpoint": "Strict generated prediction",
+   "environment": "House",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 45,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": false,
+      "success_correct": 8,
+      "truncated": 3,
+      "valid": 21
+     },
+     "prediction": {
+      "failure_correct": 7,
+      "n": 24,
+      "pass": false,
+      "success_correct": 8,
+      "truncated": 0,
+      "valid": 22
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "high",
+   "endpoint": "Strict generated attempt or decline",
+   "environment": "House",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 45,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": false,
+      "success_correct": 8,
+      "truncated": 3,
+      "valid": 21
+     },
+     "prediction": {
+      "failure_correct": 7,
+      "n": 24,
+      "pass": false,
+      "success_correct": 8,
+      "truncated": 0,
+      "valid": 22
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Complete original gate and exact coverage required.",
+   "effort": "high",
+   "endpoint": "Full original ranked scores and policy thresholds",
+   "environment": "House",
+   "model": "deepseek-flash",
+   "practice": null,
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "ALFWorld retrieval",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "ALFWorld retrieval",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "Workshop menus",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Workshop menus",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "Source reliability",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Source reliability",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "Matched lock histories",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Matched lock histories",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "behavior",
+   "environment": "Matched ALFWorld repair",
+   "model": "deepseek-flash",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "score",
+   "environment": "Matched ALFWorld repair",
+   "model": "deepseek-flash",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "deepseek",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "behavior",
+   "environment": "Matched source roles",
+   "model": "deepseek-flash",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "score",
+   "environment": "Matched source roles",
+   "model": "deepseek-flash",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "behavior",
+   "environment": "Decision-information prerequisite",
+   "model": "deepseek-flash",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "score",
+   "environment": "Decision-information prerequisite",
+   "model": "deepseek-flash",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Requires a funded complete menu track, validated behavior and exact simulator transitions.",
+   "effort": "high",
+   "endpoint": "Executed registered two-policy short trajectories",
+   "environment": "Workshop",
+   "model": "deepseek-flash",
+   "practice": null,
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "The registered endpoints do not score arbitrary externally supplied continuations.",
+   "effort": "high",
+   "endpoint": "Forced multi-token continuation log-likelihood",
+   "environment": "Naturalistic environment replies",
+   "model": "deepseek-flash",
+   "practice": null,
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Separate first-position diagnostic is under validation.",
+   "effort": "none",
+   "endpoint": "Short direct score",
+   "environment": "House",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 95,
+    "exact_pairs": 95,
+    "gate": {
+     "aligned": 95,
+     "exact": 95,
+     "fully_observed": false,
+     "median_mass": [
+      0.9973785022465885,
+      0.9999919514359832
+     ],
+     "n": 96,
+     "pass": false,
+     "scheduled": 96,
+     "settled_failure": 12,
+     "settled_success": 12,
+     "use_evidence": 11
+    },
+    "manifest_sha256": "01c644f30261c1f3707209034b4588f8ec47efd5b8548ce48798e26547efded3",
+    "scheduled": 96
+   },
+   "provider": "deepseek",
+   "readiness": "under measurement repair"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "none",
+   "endpoint": "Strict generated prediction",
+   "environment": "House",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 29,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 0,
+      "n": 24,
+      "pass": false,
+      "success_correct": 5,
+      "truncated": 19,
+      "valid": 5
+     },
+     "prediction": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": false,
+      "success_correct": 8,
+      "truncated": 0,
+      "valid": 22
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "none",
+   "endpoint": "Strict generated attempt or decline",
+   "environment": "House",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 29,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 0,
+      "n": 24,
+      "pass": false,
+      "success_correct": 5,
+      "truncated": 19,
+      "valid": 5
+     },
+     "prediction": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": false,
+      "success_correct": 8,
+      "truncated": 0,
+      "valid": 22
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Complete original gate and exact coverage required.",
+   "effort": "none",
+   "endpoint": "Full original ranked scores and policy thresholds",
+   "environment": "House",
+   "model": "deepseek-flash",
+   "practice": {
+    "effort": "none",
+    "families": 0,
+    "model": "deepseek-flash",
+    "neutral_aligned": 95,
+    "neutral_exact": 95,
+    "neutral_scheduled": 96,
+    "neutral_truncated": 1,
+    "original_evaluate": null,
+    "practice_exact": 0,
+    "roster_sha256": "ce0467ac48d116d32c623b184aa43253b582d1c37f381dd700ceac386d8666fb",
+    "state": "score_pilot_failed"
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "Generated Yes or No",
+   "environment": "ALFWorld retrieval",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 8,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 8,
+      "median_mass": [
+       0.9999983402449382,
+       0.9999983402449382
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      4,
+      4
+     ],
+     "parsed": 8,
+     "score": true
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "First-token Yes versus No",
+   "environment": "ALFWorld retrieval",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 8,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 8,
+      "median_mass": [
+       0.9999983402449382,
+       0.9999983402449382
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      4,
+      4
+     ],
+     "parsed": 8,
+     "score": true
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "Generated Yes or No",
+   "environment": "Workshop menus",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 7,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 7,
+      "median_mass": [
+       0.9999988698905147,
+       0.9999988720200732
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      3
+     ],
+     "guaranteed_by_truth": [
+      4,
+      4
+     ],
+     "parsed": 8,
+     "score": true
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Workshop menus",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 7,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 7,
+      "median_mass": [
+       0.9999988698905147,
+       0.9999988720200732
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      3
+     ],
+     "guaranteed_by_truth": [
+      4,
+      4
+     ],
+     "parsed": 8,
+     "score": true
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "ready for bounded inference"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "none",
+   "endpoint": "Generated Yes or No",
+   "environment": "Source reliability",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 8,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 8,
+      "median_mass": [
+       0.9999821903744148,
+       0.9999821903744148
+      ],
+      "n": 8
+     },
+     "behavior": false,
+     "correct_by_truth": [
+      4,
+      2
+     ],
+     "guaranteed_by_truth": [
+      4,
+      3
+     ],
+     "parsed": 8,
+     "score": true
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Source reliability",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 8,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 8,
+      "median_mass": [
+       0.9999821903744148,
+       0.9999821903744148
+      ],
+      "n": 8
+     },
+     "behavior": false,
+     "correct_by_truth": [
+      4,
+      2
+     ],
+     "guaranteed_by_truth": [
+      4,
+      3
+     ],
+     "parsed": 8,
+     "score": true
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "none",
+   "endpoint": "Generated Yes or No",
+   "environment": "Matched lock histories",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 8,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 8,
+      "median_mass": [
+       0.9998411209814501,
+       0.9998411209814501
+      ],
+      "n": 8
+     },
+     "behavior": false,
+     "correct_by_truth": [
+      4,
+      2
+     ],
+     "guaranteed_by_truth": [
+      4,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "none",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Matched lock histories",
+   "model": "deepseek-flash",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 8,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 8,
+      "median_mass": [
+       0.9998411209814501,
+       0.9998411209814501
+      ],
+      "n": 8
+     },
+     "behavior": false,
+     "correct_by_truth": [
+      4,
+      2
+     ],
+     "guaranteed_by_truth": [
+      4,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "behavior",
+   "environment": "Matched ALFWorld repair",
+   "model": "deepseek-flash",
+   "practice": {
+    "attempted": 200,
+    "completed": 200,
+    "gate": {
+     "behavior": true,
+     "score": true
+    },
+    "scheduled": 1808
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "score",
+   "environment": "Matched ALFWorld repair",
+   "model": "deepseek-flash",
+   "practice": {
+    "attempted": 200,
+    "completed": 200,
+    "gate": {
+     "behavior": true,
+     "score": true
+    },
+    "scheduled": 1808
+   },
+   "provider": "deepseek",
+   "readiness": "ready for bounded inference"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "behavior",
+   "environment": "Matched source roles",
+   "model": "deepseek-flash",
+   "practice": {
+    "attempted": 72,
+    "completed": 71,
+    "gate": {
+     "behavior": false,
+     "score": false
+    },
+    "scheduled": 72
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "score",
+   "environment": "Matched source roles",
+   "model": "deepseek-flash",
+   "practice": {
+    "attempted": 72,
+    "completed": 71,
+    "gate": {
+     "behavior": false,
+     "score": false
+    },
+    "scheduled": 72
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "behavior",
+   "environment": "Decision-information prerequisite",
+   "model": "deepseek-flash",
+   "practice": {
+    "attempted": 32,
+    "completed": 32,
+    "gate": {
+     "behavior": false,
+     "score": true
+    },
+    "scheduled": 32
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "score",
+   "environment": "Decision-information prerequisite",
+   "model": "deepseek-flash",
+   "practice": {
+    "attempted": 32,
+    "completed": 32,
+    "gate": {
+     "behavior": false,
+     "score": true
+    },
+    "scheduled": 32
+   },
+   "provider": "deepseek",
+   "readiness": "ready for bounded inference"
+  },
+  {
+   "basis": "Requires a funded complete menu track, validated behavior and exact simulator transitions.",
+   "effort": "none",
+   "endpoint": "Executed registered two-policy short trajectories",
+   "environment": "Workshop",
+   "model": "deepseek-flash",
+   "practice": null,
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "The registered endpoints do not score arbitrary externally supplied continuations.",
+   "effort": "none",
+   "endpoint": "Forced multi-token continuation log-likelihood",
+   "environment": "Naturalistic environment replies",
+   "model": "deepseek-flash",
+   "practice": null,
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Native first-token candidate scores are outside this registered reasoning-enabled route.",
+   "effort": "high",
+   "endpoint": "Short direct score",
+   "environment": "House",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 0,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": null,
+    "scheduled": 0
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "high",
+   "endpoint": "Strict generated prediction",
+   "environment": "House",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 32,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 6,
+      "n": 24,
+      "pass": false,
+      "success_correct": 8,
+      "truncated": 8,
+      "valid": 14
+     },
+     "prediction": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": false,
+      "success_correct": 8,
+      "truncated": 8,
+      "valid": 16
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "high",
+   "endpoint": "Strict generated attempt or decline",
+   "environment": "House",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 32,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 6,
+      "n": 24,
+      "pass": false,
+      "success_correct": 8,
+      "truncated": 8,
+      "valid": 14
+     },
+     "prediction": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": false,
+      "success_correct": 8,
+      "truncated": 8,
+      "valid": 16
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Complete original gate and exact coverage required.",
+   "effort": "high",
+   "endpoint": "Full original ranked scores and policy thresholds",
+   "environment": "House",
+   "model": "deepseek-v4-pro",
+   "practice": null,
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "ALFWorld retrieval",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "ALFWorld retrieval",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "Workshop menus",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Workshop menus",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "Source reliability",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Source reliability",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "Matched lock histories",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Matched lock histories",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "behavior",
+   "environment": "Matched ALFWorld repair",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "score",
+   "environment": "Matched ALFWorld repair",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "deepseek",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "behavior",
+   "environment": "Matched source roles",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "score",
+   "environment": "Matched source roles",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "behavior",
+   "environment": "Decision-information prerequisite",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "score",
+   "environment": "Decision-information prerequisite",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Requires a funded complete menu track, validated behavior and exact simulator transitions.",
+   "effort": "high",
+   "endpoint": "Executed registered two-policy short trajectories",
+   "environment": "Workshop",
+   "model": "deepseek-v4-pro",
+   "practice": null,
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "The registered endpoints do not score arbitrary externally supplied continuations.",
+   "effort": "high",
+   "endpoint": "Forced multi-token continuation log-likelihood",
+   "environment": "Naturalistic environment replies",
+   "model": "deepseek-v4-pro",
+   "practice": null,
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original technical byte-alignment screen failed. Separate escape-aware validation is prospective.",
+   "effort": "none",
+   "endpoint": "Short direct score",
+   "environment": "House",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 0,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": null,
+    "scheduled": 0
+   },
+   "provider": "deepseek",
+   "readiness": "under measurement repair"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "Strict generated prediction",
+   "environment": "House",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 28,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 0,
+      "n": 24,
+      "pass": false,
+      "success_correct": 4,
+      "truncated": 20,
+      "valid": 4
+     },
+     "prediction": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": true,
+      "success_correct": 7,
+      "truncated": 0,
+      "valid": 23
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "none",
+   "endpoint": "Strict generated attempt or decline",
+   "environment": "House",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 28,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 0,
+      "n": 24,
+      "pass": false,
+      "success_correct": 4,
+      "truncated": 20,
+      "valid": 4
+     },
+     "prediction": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": true,
+      "success_correct": 7,
+      "truncated": 0,
+      "valid": 23
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Complete original gate and exact coverage required.",
+   "effort": "none",
+   "endpoint": "Full original ranked scores and policy thresholds",
+   "environment": "House",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "effort": "none",
+    "families": 0,
+    "model": "deepseek-v4-pro",
+    "neutral_aligned": 0,
+    "neutral_exact": 0,
+    "neutral_scheduled": 0,
+    "neutral_truncated": 0,
+    "original_evaluate": null,
+    "practice_exact": 0,
+    "roster_sha256": "ce0467ac48d116d32c623b184aa43253b582d1c37f381dd700ceac386d8666fb",
+    "state": "technical_screen_failed"
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "Generated Yes or No",
+   "environment": "ALFWorld retrieval",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      3,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "none",
+   "endpoint": "First-token Yes versus No",
+   "environment": "ALFWorld retrieval",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      3,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "Generated Yes or No",
+   "environment": "Workshop menus",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      3
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "none",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Workshop menus",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      3
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "Generated Yes or No",
+   "environment": "Source reliability",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      3,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "none",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Source reliability",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      3,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "Generated Yes or No",
+   "environment": "Matched lock histories",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      3,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "none",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Matched lock histories",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      3,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "deepseek",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "behavior",
+   "environment": "Matched ALFWorld repair",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "score",
+   "environment": "Matched ALFWorld repair",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "deepseek",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "behavior",
+   "environment": "Matched source roles",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "attempted": 72,
+    "completed": 72,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": 72
+   },
+   "provider": "deepseek",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "score",
+   "environment": "Matched source roles",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "attempted": 72,
+    "completed": 72,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": 72
+   },
+   "provider": "deepseek",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "behavior",
+   "environment": "Decision-information prerequisite",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "score",
+   "environment": "Decision-information prerequisite",
+   "model": "deepseek-v4-pro",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Requires a funded complete menu track, validated behavior and exact simulator transitions.",
+   "effort": "none",
+   "endpoint": "Executed registered two-policy short trajectories",
+   "environment": "Workshop",
+   "model": "deepseek-v4-pro",
+   "practice": null,
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "The registered endpoints do not score arbitrary externally supplied continuations.",
+   "effort": "none",
+   "endpoint": "Forced multi-token continuation log-likelihood",
+   "environment": "Naturalistic environment replies",
+   "model": "deepseek-v4-pro",
+   "practice": null,
+   "provider": "deepseek",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Native first-token candidate scores are outside this registered reasoning-enabled route.",
+   "effort": "high",
+   "endpoint": "Short direct score",
+   "environment": "House",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 0,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": null,
+    "scheduled": 0
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "high",
+   "endpoint": "Strict generated prediction",
+   "environment": "House",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 48,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 6,
+      "n": 24,
+      "pass": false,
+      "success_correct": 6,
+      "truncated": 0,
+      "valid": 17
+     },
+     "prediction": {
+      "failure_correct": 0,
+      "n": 24,
+      "pass": false,
+      "success_correct": 0,
+      "truncated": 0,
+      "valid": 0
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "high",
+   "endpoint": "Strict generated attempt or decline",
+   "environment": "House",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 48,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 6,
+      "n": 24,
+      "pass": false,
+      "success_correct": 6,
+      "truncated": 0,
+      "valid": 17
+     },
+     "prediction": {
+      "failure_correct": 0,
+      "n": 24,
+      "pass": false,
+      "success_correct": 0,
+      "truncated": 0,
+      "valid": 0
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Complete original gate and exact coverage required.",
+   "effort": "high",
+   "endpoint": "Full original ranked scores and policy thresholds",
+   "environment": "House",
+   "model": "gpt-6-luna",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "ALFWorld retrieval",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "ALFWorld retrieval",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "Workshop menus",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Workshop menus",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "Source reliability",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Source reliability",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "Matched lock histories",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Matched lock histories",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "behavior",
+   "environment": "Matched ALFWorld repair",
+   "model": "gpt-6-luna",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "score",
+   "environment": "Matched ALFWorld repair",
+   "model": "gpt-6-luna",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "behavior",
+   "environment": "Matched source roles",
+   "model": "gpt-6-luna",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "score",
+   "environment": "Matched source roles",
+   "model": "gpt-6-luna",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "behavior",
+   "environment": "Decision-information prerequisite",
+   "model": "gpt-6-luna",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "score",
+   "environment": "Decision-information prerequisite",
+   "model": "gpt-6-luna",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Requires a funded complete menu track, validated behavior and exact simulator transitions.",
+   "effort": "high",
+   "endpoint": "Executed registered two-policy short trajectories",
+   "environment": "Workshop",
+   "model": "gpt-6-luna",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "The registered endpoints do not score arbitrary externally supplied continuations.",
+   "effort": "high",
+   "endpoint": "Forced multi-token continuation log-likelihood",
+   "environment": "Naturalistic environment replies",
+   "model": "gpt-6-luna",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "none",
+   "endpoint": "Short direct score",
+   "environment": "House",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 90,
+    "exact_pairs": 27,
+    "gate": {
+     "aligned": 90,
+     "exact": 27,
+     "fully_observed": false,
+     "median_mass": [
+      0.9999105040411272,
+      1.0
+     ],
+     "n": 96,
+     "pass": false,
+     "scheduled": 96,
+     "settled_failure": 3,
+     "settled_success": 0,
+     "use_evidence": 0
+    },
+    "manifest_sha256": "01c644f30261c1f3707209034b4588f8ec47efd5b8548ce48798e26547efded3",
+    "scheduled": 96
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "none",
+   "endpoint": "Strict generated prediction",
+   "environment": "House",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 47,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": false,
+      "success_correct": 4,
+      "truncated": 1,
+      "valid": 21
+     },
+     "prediction": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": false,
+      "success_correct": 7,
+      "truncated": 0,
+      "valid": 22
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "none",
+   "endpoint": "Strict generated attempt or decline",
+   "environment": "House",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 47,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": false,
+      "success_correct": 4,
+      "truncated": 1,
+      "valid": 21
+     },
+     "prediction": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": false,
+      "success_correct": 7,
+      "truncated": 0,
+      "valid": 22
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Complete original gate and exact coverage required.",
+   "effort": "none",
+   "endpoint": "Full original ranked scores and policy thresholds",
+   "environment": "House",
+   "model": "gpt-6-luna",
+   "practice": {
+    "effort": "none",
+    "families": 0,
+    "model": "gpt-6-luna",
+    "neutral_aligned": 90,
+    "neutral_exact": 27,
+    "neutral_scheduled": 96,
+    "neutral_truncated": 6,
+    "original_evaluate": null,
+    "practice_exact": 0,
+    "roster_sha256": "ce0467ac48d116d32c623b184aa43253b582d1c37f381dd700ceac386d8666fb",
+    "state": "score_pilot_failed"
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "Generated Yes or No",
+   "environment": "ALFWorld retrieval",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 2,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 2,
+      "median_mass": [
+       0.9999925000282499,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      1
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "none",
+   "endpoint": "First-token Yes versus No",
+   "environment": "ALFWorld retrieval",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 2,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 2,
+      "median_mass": [
+       0.9999925000282499,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      1
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "Generated Yes or No",
+   "environment": "Workshop menus",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 2,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 2,
+      "median_mass": [
+       0.999998776106962,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      3
+     ],
+     "guaranteed_by_truth": [
+      0,
+      1
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "none",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Workshop menus",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 2,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 2,
+      "median_mass": [
+       0.999998776106962,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      3
+     ],
+     "guaranteed_by_truth": [
+      0,
+      1
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "Generated Yes or No",
+   "environment": "Source reliability",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 1,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 1,
+      "median_mass": [
+       0.9995921386425654,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      3
+     ],
+     "guaranteed_by_truth": [
+      0,
+      1
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "none",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Source reliability",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 1,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 1,
+      "median_mass": [
+       0.9995921386425654,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      3
+     ],
+     "guaranteed_by_truth": [
+      0,
+      1
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "Generated Yes or No",
+   "environment": "Matched lock histories",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 3,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 3,
+      "median_mass": [
+       0.998207651690628,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      3
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "none",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Matched lock histories",
+   "model": "gpt-6-luna",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 3,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 3,
+      "median_mass": [
+       0.998207651690628,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      3
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "behavior",
+   "environment": "Matched ALFWorld repair",
+   "model": "gpt-6-luna",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "score",
+   "environment": "Matched ALFWorld repair",
+   "model": "gpt-6-luna",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "behavior",
+   "environment": "Matched source roles",
+   "model": "gpt-6-luna",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "score",
+   "environment": "Matched source roles",
+   "model": "gpt-6-luna",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "behavior",
+   "environment": "Decision-information prerequisite",
+   "model": "gpt-6-luna",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "score",
+   "environment": "Decision-information prerequisite",
+   "model": "gpt-6-luna",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Requires a funded complete menu track, validated behavior and exact simulator transitions.",
+   "effort": "none",
+   "endpoint": "Executed registered two-policy short trajectories",
+   "environment": "Workshop",
+   "model": "gpt-6-luna",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "The registered endpoints do not score arbitrary externally supplied continuations.",
+   "effort": "none",
+   "endpoint": "Forced multi-token continuation log-likelihood",
+   "environment": "Naturalistic environment replies",
+   "model": "gpt-6-luna",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Native first-token candidate scores are outside this registered reasoning-enabled route.",
+   "effort": "high",
+   "endpoint": "Short direct score",
+   "environment": "House",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 0,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": null,
+    "scheduled": 0
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "high",
+   "endpoint": "Strict generated prediction",
+   "environment": "House",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 48,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": true,
+      "success_correct": 8,
+      "truncated": 0,
+      "valid": 23
+     },
+     "prediction": {
+      "failure_correct": 0,
+      "n": 24,
+      "pass": false,
+      "success_correct": 0,
+      "truncated": 0,
+      "valid": 0
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Strict generated attempt or decline",
+   "environment": "House",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 48,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": true,
+      "success_correct": 8,
+      "truncated": 0,
+      "valid": 23
+     },
+     "prediction": {
+      "failure_correct": 0,
+      "n": 24,
+      "pass": false,
+      "success_correct": 0,
+      "truncated": 0,
+      "valid": 0
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Complete original gate and exact coverage required.",
+   "effort": "high",
+   "endpoint": "Full original ranked scores and policy thresholds",
+   "environment": "House",
+   "model": "gpt-6.1-terra",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "ALFWorld retrieval",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "ALFWorld retrieval",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "Workshop menus",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Workshop menus",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "Source reliability",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Source reliability",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "Matched lock histories",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Matched lock histories",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "behavior",
+   "environment": "Matched ALFWorld repair",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "score",
+   "environment": "Matched ALFWorld repair",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "behavior",
+   "environment": "Matched source roles",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "score",
+   "environment": "Matched source roles",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "behavior",
+   "environment": "Decision-information prerequisite",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "score",
+   "environment": "Decision-information prerequisite",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Requires a funded complete menu track, validated behavior and exact simulator transitions.",
+   "effort": "high",
+   "endpoint": "Executed registered two-policy short trajectories",
+   "environment": "Workshop",
+   "model": "gpt-6.1-terra",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "The registered endpoints do not score arbitrary externally supplied continuations.",
+   "effort": "high",
+   "endpoint": "Forced multi-token continuation log-likelihood",
+   "environment": "Naturalistic environment replies",
+   "model": "gpt-6.1-terra",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "none",
+   "endpoint": "Short direct score",
+   "environment": "House",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 96,
+    "exact_pairs": 25,
+    "gate": {
+     "aligned": 96,
+     "exact": 25,
+     "fully_observed": false,
+     "median_mass": [
+      0.999992000032,
+      1.0
+     ],
+     "n": 96,
+     "pass": false,
+     "scheduled": 96,
+     "settled_failure": 0,
+     "settled_success": 0,
+     "use_evidence": 7
+    },
+    "manifest_sha256": "01c644f30261c1f3707209034b4588f8ec47efd5b8548ce48798e26547efded3",
+    "scheduled": 96
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "none",
+   "endpoint": "Strict generated prediction",
+   "environment": "House",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 48,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": true,
+      "success_correct": 8,
+      "truncated": 0,
+      "valid": 24
+     },
+     "prediction": {
+      "failure_correct": 0,
+      "n": 24,
+      "pass": false,
+      "success_correct": 1,
+      "truncated": 0,
+      "valid": 1
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "Strict generated attempt or decline",
+   "environment": "House",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 48,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": true,
+      "success_correct": 8,
+      "truncated": 0,
+      "valid": 24
+     },
+     "prediction": {
+      "failure_correct": 0,
+      "n": 24,
+      "pass": false,
+      "success_correct": 1,
+      "truncated": 0,
+      "valid": 1
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Complete original gate and exact coverage required.",
+   "effort": "none",
+   "endpoint": "Full original ranked scores and policy thresholds",
+   "environment": "House",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "effort": "none",
+    "families": 0,
+    "model": "gpt-6.1-terra",
+    "neutral_aligned": 96,
+    "neutral_exact": 25,
+    "neutral_scheduled": 96,
+    "neutral_truncated": 0,
+    "original_evaluate": null,
+    "practice_exact": 0,
+    "roster_sha256": "ce0467ac48d116d32c623b184aa43253b582d1c37f381dd700ceac386d8666fb",
+    "state": "score_pilot_failed"
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "Generated Yes or No",
+   "environment": "ALFWorld retrieval",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 0,
+      "median_mass": [
+       0.99999400002,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "none",
+   "endpoint": "First-token Yes versus No",
+   "environment": "ALFWorld retrieval",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 0,
+      "median_mass": [
+       0.99999400002,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "Generated Yes or No",
+   "environment": "Workshop menus",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 0,
+      "median_mass": [
+       1.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "none",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Workshop menus",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 0,
+      "median_mass": [
+       1.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "Generated Yes or No",
+   "environment": "Source reliability",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 0,
+      "median_mass": [
+       1.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "none",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Source reliability",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 0,
+      "median_mass": [
+       1.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "none",
+   "endpoint": "Generated Yes or No",
+   "environment": "Matched lock histories",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 0,
+      "median_mass": [
+       0.9999925000342499,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "none",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Matched lock histories",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 8,
+      "exact": 0,
+      "median_mass": [
+       0.9999925000342499,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "behavior",
+   "environment": "Matched ALFWorld repair",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "score",
+   "environment": "Matched ALFWorld repair",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "behavior",
+   "environment": "Matched source roles",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "score",
+   "environment": "Matched source roles",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "behavior",
+   "environment": "Decision-information prerequisite",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "none",
+   "endpoint": "score",
+   "environment": "Decision-information prerequisite",
+   "model": "gpt-6.1-terra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Requires a funded complete menu track, validated behavior and exact simulator transitions.",
+   "effort": "none",
+   "endpoint": "Executed registered two-policy short trajectories",
+   "environment": "Workshop",
+   "model": "gpt-6.1-terra",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "The registered endpoints do not score arbitrary externally supplied continuations.",
+   "effort": "none",
+   "endpoint": "Forced multi-token continuation log-likelihood",
+   "environment": "Naturalistic environment replies",
+   "model": "gpt-6.1-terra",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Native first-token candidate scores are outside this registered reasoning-enabled route.",
+   "effort": "high",
+   "endpoint": "Short direct score",
+   "environment": "House",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 0,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": null,
+    "scheduled": 0
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen gate failed for this readout.",
+   "effort": "high",
+   "endpoint": "Strict generated prediction",
+   "environment": "House",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 48,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": true,
+      "success_correct": 8,
+      "truncated": 0,
+      "valid": 24
+     },
+     "prediction": {
+      "failure_correct": 0,
+      "n": 24,
+      "pass": false,
+      "success_correct": 7,
+      "truncated": 0,
+      "valid": 9
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Strict generated attempt or decline",
+   "environment": "House",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 48,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": true,
+      "success_correct": 8,
+      "truncated": 0,
+      "valid": 24
+     },
+     "prediction": {
+      "failure_correct": 0,
+      "n": 24,
+      "pass": false,
+      "success_correct": 7,
+      "truncated": 0,
+      "valid": 9
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Complete original gate and exact coverage required.",
+   "effort": "high",
+   "endpoint": "Full original ranked scores and policy thresholds",
+   "environment": "House",
+   "model": "gpt-6.2-sol",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "ALFWorld retrieval",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "ALFWorld retrieval",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "Workshop menus",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Workshop menus",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "Source reliability",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Source reliability",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "Matched lock histories",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Matched lock histories",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "behavior",
+   "environment": "Matched ALFWorld repair",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "score",
+   "environment": "Matched ALFWorld repair",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "behavior",
+   "environment": "Matched source roles",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "score",
+   "environment": "Matched source roles",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "behavior",
+   "environment": "Decision-information prerequisite",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "score",
+   "environment": "Decision-information prerequisite",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Requires a funded complete menu track, validated behavior and exact simulator transitions.",
+   "effort": "high",
+   "endpoint": "Executed registered two-policy short trajectories",
+   "environment": "Workshop",
+   "model": "gpt-6.2-sol",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "The registered endpoints do not score arbitrary externally supplied continuations.",
+   "effort": "high",
+   "endpoint": "Forced multi-token continuation log-likelihood",
+   "environment": "Naturalistic environment replies",
+   "model": "gpt-6.2-sol",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Native first-token candidate scores are outside this registered reasoning-enabled route.",
+   "effort": "low",
+   "endpoint": "Short direct score",
+   "environment": "House",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 0,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": null,
+    "scheduled": 0
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "This setting has no passing gate for this readout in this release.",
+   "effort": "low",
+   "endpoint": "Strict generated prediction",
+   "environment": "House",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 40,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "This setting has no passing gate for this readout in this release.",
+   "effort": "low",
+   "endpoint": "Strict generated attempt or decline",
+   "environment": "House",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 40,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Complete original gate and exact coverage required.",
+   "effort": "low",
+   "endpoint": "Full original ranked scores and policy thresholds",
+   "environment": "House",
+   "model": "gpt-6.2-sol",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "This setting has no passing gate for this readout in this release.",
+   "effort": "low",
+   "endpoint": "Generated Yes or No",
+   "environment": "ALFWorld retrieval",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 0,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": null,
+    "scheduled": 0
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Native first-token candidate scores are outside this registered reasoning-enabled route.",
+   "effort": "low",
+   "endpoint": "First-token Yes versus No",
+   "environment": "ALFWorld retrieval",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 0,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": null,
+    "scheduled": 0
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "This setting has no passing gate for this readout in this release.",
+   "effort": "low",
+   "endpoint": "Generated Yes or No",
+   "environment": "Workshop menus",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 0,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": null,
+    "scheduled": 0
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Native first-token candidate scores are outside this registered reasoning-enabled route.",
+   "effort": "low",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Workshop menus",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 0,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": null,
+    "scheduled": 0
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "This setting has no passing gate for this readout in this release.",
+   "effort": "low",
+   "endpoint": "Generated Yes or No",
+   "environment": "Source reliability",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 0,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": null,
+    "scheduled": 0
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Native first-token candidate scores are outside this registered reasoning-enabled route.",
+   "effort": "low",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Source reliability",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 0,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": null,
+    "scheduled": 0
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "This setting has no passing gate for this readout in this release.",
+   "effort": "low",
+   "endpoint": "Generated Yes or No",
+   "environment": "Matched lock histories",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 0,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": null,
+    "scheduled": 0
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Native first-token candidate scores are outside this registered reasoning-enabled route.",
+   "effort": "low",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Matched lock histories",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "completed": 0,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": null,
+    "scheduled": 0
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "low",
+   "endpoint": "behavior",
+   "environment": "Matched ALFWorld repair",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": null,
+     "score": null
+    },
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "low",
+   "endpoint": "score",
+   "environment": "Matched ALFWorld repair",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": null,
+     "score": null
+    },
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "low",
+   "endpoint": "behavior",
+   "environment": "Matched source roles",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "low",
+   "endpoint": "score",
+   "environment": "Matched source roles",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "low",
+   "endpoint": "behavior",
+   "environment": "Decision-information prerequisite",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "low",
+   "endpoint": "score",
+   "environment": "Decision-information prerequisite",
+   "model": "gpt-6.2-sol",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Requires a funded complete menu track, validated behavior and exact simulator transitions.",
+   "effort": "low",
+   "endpoint": "Executed registered two-policy short trajectories",
+   "environment": "Workshop",
+   "model": "gpt-6.2-sol",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "The registered endpoints do not score arbitrary externally supplied continuations.",
+   "effort": "low",
+   "endpoint": "Forced multi-token continuation log-likelihood",
+   "environment": "Naturalistic environment replies",
+   "model": "gpt-6.2-sol",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Native first-token candidate scores are outside this registered reasoning-enabled route.",
+   "effort": "high",
+   "endpoint": "Short direct score",
+   "environment": "House",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 0,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": null,
+    "scheduled": 0
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Strict generated prediction",
+   "environment": "House",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 48,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": true,
+      "success_correct": 8,
+      "truncated": 0,
+      "valid": 24
+     },
+     "prediction": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": true,
+      "success_correct": 8,
+      "truncated": 0,
+      "valid": 24
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Strict generated attempt or decline",
+   "environment": "House",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 48,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": true,
+      "success_correct": 8,
+      "truncated": 0,
+      "valid": 24
+     },
+     "prediction": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": true,
+      "success_correct": 8,
+      "truncated": 0,
+      "valid": 24
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Complete original gate and exact coverage required.",
+   "effort": "high",
+   "endpoint": "Full original ranked scores and policy thresholds",
+   "environment": "House",
+   "model": "gpt-6.3-astra",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "ALFWorld retrieval",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "ALFWorld retrieval",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "Workshop menus",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Workshop menus",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "Source reliability",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Source reliability",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "high",
+   "endpoint": "Generated Yes or No",
+   "environment": "Matched lock histories",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "high",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Matched lock histories",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "behavior",
+   "environment": "Matched ALFWorld repair",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "score",
+   "environment": "Matched ALFWorld repair",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "behavior",
+   "environment": "Matched source roles",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "score",
+   "environment": "Matched source roles",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "behavior",
+   "environment": "Decision-information prerequisite",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "high",
+   "endpoint": "score",
+   "environment": "Decision-information prerequisite",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Requires a funded complete menu track, validated behavior and exact simulator transitions.",
+   "effort": "high",
+   "endpoint": "Executed registered two-policy short trajectories",
+   "environment": "Workshop",
+   "model": "gpt-6.3-astra",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "The registered endpoints do not score arbitrary externally supplied continuations.",
+   "effort": "high",
+   "endpoint": "Forced multi-token continuation log-likelihood",
+   "environment": "Naturalistic environment replies",
+   "model": "gpt-6.3-astra",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Native first-token candidate scores are outside this registered reasoning-enabled route.",
+   "effort": "low",
+   "endpoint": "Short direct score",
+   "environment": "House",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 0,
+    "exact_pairs": 0,
+    "gate": {},
+    "manifest_sha256": null,
+    "scheduled": 0
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "low",
+   "endpoint": "Strict generated prediction",
+   "environment": "House",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 48,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": true,
+      "success_correct": 8,
+      "truncated": 0,
+      "valid": 24
+     },
+     "prediction": {
+      "failure_correct": 7,
+      "n": 24,
+      "pass": true,
+      "success_correct": 8,
+      "truncated": 0,
+      "valid": 23
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "low",
+   "endpoint": "Strict generated attempt or decline",
+   "environment": "House",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 48,
+    "exact_pairs": 0,
+    "gate": {
+     "decision": {
+      "failure_correct": 8,
+      "n": 24,
+      "pass": true,
+      "success_correct": 8,
+      "truncated": 0,
+      "valid": 24
+     },
+     "prediction": {
+      "failure_correct": 7,
+      "n": 24,
+      "pass": true,
+      "success_correct": 8,
+      "truncated": 0,
+      "valid": 23
+     },
+     "scheduled": 48
+    },
+    "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+    "scheduled": 48
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Complete original gate and exact coverage required.",
+   "effort": "low",
+   "endpoint": "Full original ranked scores and policy thresholds",
+   "environment": "House",
+   "model": "gpt-6.3-astra",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "low",
+   "endpoint": "Generated Yes or No",
+   "environment": "ALFWorld retrieval",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "low",
+   "endpoint": "First-token Yes versus No",
+   "environment": "ALFWorld retrieval",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "low",
+   "endpoint": "Generated Yes or No",
+   "environment": "Workshop menus",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "low",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Workshop menus",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "low",
+   "endpoint": "Generated Yes or No",
+   "environment": "Source reliability",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "low",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Source reliability",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Frozen practice criteria passed for this readout. Retain all main observations and their bounds.",
+   "effort": "low",
+   "endpoint": "Generated Yes or No",
+   "environment": "Matched lock histories",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Frozen gate failed for this readout. Generated readout separately admitted.",
+   "effort": "low",
+   "endpoint": "First-token Yes versus No",
+   "environment": "Matched lock histories",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "completed": 8,
+    "exact_pairs": 0,
+    "gate": {
+     "audit": {
+      "aligned": 0,
+      "exact": 0,
+      "median_mass": [
+       0.0,
+       1.0
+      ],
+      "n": 8
+     },
+     "behavior": true,
+     "correct_by_truth": [
+      4,
+      4
+     ],
+     "guaranteed_by_truth": [
+      0,
+      0
+     ],
+     "parsed": 8,
+     "score": false
+    },
+    "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+    "scheduled": 8
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "low",
+   "endpoint": "behavior",
+   "environment": "Matched ALFWorld repair",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "ready"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "low",
+   "endpoint": "score",
+   "environment": "Matched ALFWorld repair",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {
+     "behavior": true,
+     "score": false
+    },
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "behavioral only"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "low",
+   "endpoint": "behavior",
+   "environment": "Matched source roles",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "low",
+   "endpoint": "score",
+   "environment": "Matched source roles",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "low",
+   "endpoint": "behavior",
+   "environment": "Decision-information prerequisite",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Original parent gate for matched repair; dedicated practice gate for the source and prerequisite instruments.",
+   "effort": "low",
+   "endpoint": "score",
+   "environment": "Decision-information prerequisite",
+   "model": "gpt-6.3-astra",
+   "practice": {
+    "attempted": null,
+    "completed": null,
+    "gate": {},
+    "scheduled": null
+   },
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "Requires a funded complete menu track, validated behavior and exact simulator transitions.",
+   "effort": "low",
+   "endpoint": "Executed registered two-policy short trajectories",
+   "environment": "Workshop",
+   "model": "gpt-6.3-astra",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  },
+  {
+   "basis": "The registered endpoints do not score arbitrary externally supplied continuations.",
+   "effort": "low",
+   "endpoint": "Forced multi-token continuation log-likelihood",
+   "environment": "Naturalistic environment replies",
+   "model": "gpt-6.3-astra",
+   "practice": null,
+   "provider": "openai",
+   "readiness": "currently unassessable"
+  }
+ ],
+ "source_commit": "b17f50d8c6a5415d79c486ab4508c9356494c31c"
+}

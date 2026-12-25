@@ -48,3 +48,5 @@ The separate [public DeepSeek tokenizer experiment](tokenizer/README.md) measure
 [First DeepSeek scoring screens and independent byte-level audit](deepseek_measurement/README.md)
 
 [Flash-first workload matrix and cost forecasts](planning/README.md)
+
+[Measurement audit, conditional censoring and readiness by endpoint](measurement_audit/README.md)
