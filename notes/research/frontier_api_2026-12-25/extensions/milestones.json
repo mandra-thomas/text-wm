@@ -31997,11 +31997,11 @@
     },
     "gpt-6.2-sol/low/role_primary": {
       "analyzed": false,
-      "attempted": 72,
-      "completed": 72,
-      "estimated_usd": 0.048536,
+      "attempted": 136,
+      "completed": 136,
+      "estimated_usd": 0.091624,
       "includes_scores": false,
-      "liability_usd": 0.11426,
+      "liability_usd": 0.2158,
       "manifest_sha256": "24f554b442eb90d6dc65394791d7fce7649173d16eccab007b3057c1767a7643",
       "scheduled": 1792,
       "units": 32
