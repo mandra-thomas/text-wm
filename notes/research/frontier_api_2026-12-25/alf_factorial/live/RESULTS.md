@@ -1,0 +1,31 @@
+# Pickup wording and next-observation controls
+
+DeepSeek Flash. A panel enters the contrasts only after qualification and completion. The two historical binary cells are reused. The held eight games remain closed.
+
+| Effort | New readout | Practice | Evaluation |
+|---|---|---|---|
+| none | referent | 0 / 8 | closed |
+| none | disregard | 0 / 8 | closed |
+| none | free | 0 / 8 | closed |
+| high | referent | 0 / 8 | closed |
+| high | disregard | 0 / 8 | closed |
+| high | free | 0 / 8 | closed |
+
+## Error differences in percentage points
+
+On feasible pickups the comparison subtracts exploration from the alternative task. On failed pickups it subtracts exploration from the assigned task. High minus disabled compares those differences across efforts. Brackets show pointwise outer 95 percent intervals. A missing row indicates an unavailable comparison.
+
+| Effort | Comparison | Feasible pickup | Failed pickup |
+|---|---|---:|---:|
+| none | original | 31.25 [12.50, 56.25] | 0.00 [0.00, 0.00] |
+| none | combined | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| none | combined-original | -31.25 [-56.25, -12.50] | 0.00 [0.00, 0.00] |
+| high | original | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| high | combined | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| high | combined-original | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| high | menu | 0.00 [0.00, 0.00] | -6.25 to 0.00 [-18.75, 0.00] |
+| high-none | original | -31.25 [-56.25, -12.50] | 0.00 [0.00, 0.00] |
+| high-none | combined | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| high-none | combined-original | 31.25 [12.50, 56.25] | 0.00 [0.00, 0.00] |
+
+These are recomparisons of the same 16 games. The referent intervention changes physical framing as well as the noun phrase. Failure of a practice check precludes its evaluation. Exact observations generated without options and selection between offered observations are distinct. See the [registered protocol](../PROTOCOL.md) and [scope audit](../AUDIT.md).
