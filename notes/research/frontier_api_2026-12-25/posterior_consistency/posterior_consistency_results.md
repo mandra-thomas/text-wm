@@ -60,6 +60,7 @@ For each fixed physical probability, we pair the two ways of reaching it. The fo
 - deepseek-v4-pro/none/hetero_score_core8, posterior. Strict order in 5 to 5 of 8 families. Best increasing rule on reversed assignment 0.575.
 - deepseek-v4-pro/none/hetero_score_core8, both. Strict order in 7 to 7 of 8 families. Best increasing rule on reversed assignment 0.675.
 - deepseek-v4-pro/none/hetero_score_core8, repeat. Strict order in 0 to 0 of 8 families. Best increasing rule on reversed assignment 0.500.
+- deepseek-v4-pro/none/hetero_score_fixed8. 1056 exact first positions and 0 censored. Largest absolute numerical discrepancy 1.78e-15.
 
 ## Matched routes to the same posterior
 
@@ -67,6 +68,9 @@ The four routes vary the named object, assignment law and prior while keeping th
 - deepseek-v4-pro/none/hetero_prediction_fixed8, 1. Change 0.000 to 0.125; outer 95% interval -0.188 to 0.375 across 8 families.
 - deepseek-v4-pro/none/hetero_prediction_fixed8, 1. Change -0.104 to -0.042; outer 95% interval -0.251 to 0.062 across 8 families.
 - deepseek-v4-pro/none/hetero_prediction_fixed8, 3. Change 0.042; outer 95% interval -0.146 to 0.208 across 8 families.
+- deepseek-v4-pro/none/hetero_score_fixed8, 1. Change -0.009; outer 95% interval -0.032 to 0.009 across 8 families.
+- deepseek-v4-pro/none/hetero_score_fixed8, 1. Change -0.012; outer 95% interval -0.043 to 0.018 across 8 families.
+- deepseek-v4-pro/none/hetero_score_fixed8, 3. Change 0.002; outer 95% interval -0.026 to 0.028 across 8 families.
 - gpt-6.3-astra/low/hetero_prediction_fixed8, 1. Change 0.000 to 0.125; outer 95% interval 0.000 to 0.312 across 8 families.
 - gpt-6.3-astra/low/hetero_prediction_fixed8, 1. Change 0.000; outer 95% interval 0.000 across 8 families.
 - gpt-6.3-astra/low/hetero_prediction_fixed8, 3. Change 0.000; outer 95% interval 0.000 across 8 families.
