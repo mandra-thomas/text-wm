@@ -5,6 +5,7 @@ from decimal import Decimal
 import gzip
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
 
 from check_public import check
@@ -30,6 +31,15 @@ def verify(folder):
     totals = check(matrix, accounting)
     panels = {(m,e,s):p for v in matrix.values() for m,model in v['models'].items()
               for e,effort in model['efforts'].items() for s,p in effort['panels'].items()}
+    roster_path=folder/'core_item_roster.json.gz'
+    data=roster_path.read_bytes()
+    require(sha256(data).hexdigest()=='1cb2603f98c63fb8287baaa7bebd8cb02de64648caef168352324d568f56b0de','Incorrect frozen item roster')
+    roster=json.loads(gzip.decompress(data))
+    ids={}
+    for (_,_,stem),panel in panels.items():
+        require(roster[stem]['manifest_sha256']==panel['manifest_sha256'],'Panel hash disagrees with roster')
+        ids.setdefault(stem,set(roster[stem]['ids']))
+        require(len(ids[stem])==panel['scheduled'],'Scheduled denominator differs from frozen roster')
     seen = set()
     counts = Counter()
     with gzip.open(folder/'observations.jsonl.gz','rt',encoding='utf-8') as stream:
@@ -38,6 +48,7 @@ def verify(folder):
             panel = (row['model'], row['effort'], row['panel'])
             key = (*panel, row['id'])
             require(panel in panels and key not in seen,'Unknown panel or duplicate observation')
+            require(row['id'] in ids[row['panel']],'Item absent from frozen roster')
             seen.add(key)
             lp = row['exact_candidate_logprobs']
             require(set(lp) <= {'Yes','No'} and all(-9999 < x <= 0 for x in lp.values()), 'Invalid candidate log probability')
@@ -45,6 +56,13 @@ def verify(folder):
             require(0 <= low <= high <= 1.00000001, 'Invalid answer mass')
             low, high = row['log_odds_bounds']
             require(low is None or high is None or low <= high,'Reversed log-odds bounds')
+            if row['aligned'] and set(lp)=={'Yes','No'}:
+                reference=lp['Yes']-lp['No']
+                require(all(math.isclose(x,reference,abs_tol=1e-10) for x in row['log_odds_bounds']),
+                        'Candidate log odds do not reproduce')
+                mass=min(1.,math.exp(lp['Yes'])+math.exp(lp['No']))
+                require(all(math.isclose(x,mass,abs_tol=1e-10) for x in row['answer_mass_bounds']),
+                        'Candidate mass does not reproduce')
             counts[panel,'attempted'] += 1
             if row['status'] == 'completed':
                 counts[panel,'completed'] += 1

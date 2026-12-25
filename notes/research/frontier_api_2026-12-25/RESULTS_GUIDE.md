@@ -12,7 +12,7 @@ Start with the [live matrix](MATRIX.md). Select a model, a reasoning setting, an
 
 The observation key is the combination of model, effort, panel and item ID. A request reused by two panels produces two panel memberships and one ledger charge. A missing coded answer can be a truncated or malformed response or text outside the accepted vocabulary. A missing candidate probability can leave only an interval. An open endpoint in a log-odds interval is represented by a JSON null. Keep these observations in the scheduled denominator. A high-effort behavioral result cannot by itself establish the direct first-token probability effect.
 
-Each core release is a Git commit. Its [checksum inventory](SHA256SUMS) binds the matrix, estimates, observations, accounting and human-readable summary. From this directory run the following offline check with Python 3. It decompresses every observation, checks that item keys are unique within panels, reconstructs the completed and exact-score counts for each panel, checks that published estimates have a main-panel record, and reproduces the provider accounting.
+Each core release is a Git commit. Its [checksum inventory](SHA256SUMS) binds the matrix, estimates, observations, accounting and human-readable summary. From this directory run the following offline check with Python 3. It decompresses every observation, joins each item to the frozen roster, reconstructs two-candidate log odds and mass where both were observed, checks that item keys are unique within panels, reconstructs the completed and exact-score counts for each panel, checks that published estimates have a main-panel record, and reproduces the provider accounting.
 
 ```sh
 python3 -B verify_results.py
