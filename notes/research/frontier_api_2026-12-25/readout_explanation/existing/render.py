@@ -7,6 +7,9 @@ def fmt(a):
     return f'{lo:.3f}' if abs(hi-lo)<1e-12 else f'{lo:.3f} to {hi:.3f}'
 def render(folder):
     paired=json.loads((folder/'paired_estimates.json').read_text())
+    same=json.loads((folder/'same_request.json').read_text())
+    def double_yes(metric):
+        return cell(same['deepseek-v4-pro|none|hetero_score_core8|both|core|'+metric])
     def value(m,panel,sec,h,t,r,metric):
         e='low' if m=='gpt-6.3-astra' else 'none'
         return paired.get('|'.join((m,e,panel,sec,h,t,r,metric)))
@@ -23,7 +26,7 @@ def render(folder):
         cells=[cell(value(pro,'hetero_score_core8','core','H0',t,r,'both_orderings')) for r in ('success_question_index','failure_question_inverted_index','paired_event_nats','emitted_success_event','emitted_complement_failure_event')]
         cells.append(cell(value(pro,'hetero_prediction_core8','core','H0',t,'prediction','both_orderings')))
         lines.append('| '+' | '.join([t]+cells)+' |')
-    lines+=['','Here “repeat” is the earlier heading sham. Separate draws from an identical prompt have their own registration. Under both supplied aids, the contrast of paired-score vs ordinary-text strict ordering is '+cell(value(pro,'hetero_score_core8','core','H0','both','paired_event_index minus prediction','both_orderings'))+'. The proportion of contexts in which both complementary event questions received Yes is '+cell(value(pro,'hetero_score_core8','core','H0','both','endorsed_both','mean'))+'. The two requests are distinct draws. Common family grouping accounts for matched questions. [Numeric decomposition](same_request.json).',
+    lines+=['','Here “repeat” is the earlier heading sham. Separate draws from an identical prompt have their own registration. Under both supplied aids, the contrast of paired-score vs ordinary-text strict ordering is '+cell(value(pro,'hetero_score_core8','core','H0','both','paired_event_index minus prediction','both_orderings'))+'. The proportion of contexts in which both complementary event questions received Yes is '+cell(value(pro,'hetero_score_core8','core','H0','both','endorsed_both','mean'))+'. Counting both No as well gives a total contradiction rate of '+cell(value(pro,'hetero_score_core8','core','H0','both','incompatible_event_answers','mean'))+'. The token odds favored Yes on both questions in '+double_yes('both_event_questions_favor_Yes')+' of contexts. Both conditions held in '+double_yes('both_event_questions_received_and_favor_Yes')+' of contexts. The two requests are distinct draws. Common family grouping accounts for matched questions. [Emitted answers and odds](same_request.json).',
            '','## Response to probability and to a change of objective','','In the offset panel, the two targets have probabilities 0.25 and 0.75, and we take the higher minus the lower binary prediction holding the named cue fixed and averaging over the two assignment laws. The prior changes to achieve the different physical probabilities. In the random-assignment panel, the probability is exactly 0.50, the history and assignment rule are fixed, and only the task line names the target instead of the other object. The latter contrast isolates that text edit. A binary prediction at a fair coin has no uniquely correct direction.','',
            '| Model and presentation | Higher minus lower, target named | Higher minus lower, other named | Target minus other, random task at one-half |','|---|---:|---:|---:|']
     for m in (pro,astra):

@@ -8,6 +8,19 @@ from analyze import avg,bound,contrasts,diff,logistic,orient_no,summary
 from project import FIELDS, task_only
 
 class Tests(unittest.TestCase):
+    def test_emitted_versus_favored(self):
+        from polarity import run
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'events.csv'
+            with path.open('w') as f:
+                w=csv.writer(f);w.writerow(FIELDS)
+                for fam,odds_s,odds_f,text_s,text_f in [
+                    ('a',-1,1,1,1),('b',1,1,1,0),('c',1,1,1,1),('d',-1,1,0,0)]:
+                    for rubric,value in zip(('odds_s','odds_f','text_s','text_f'),(odds_s,odds_f,text_s,text_f)):
+                        w.writerow(['m','e','score',fam,'core','H0','both','A',2,'1/2','9/10',rubric,value,0])
+            obj=run(path)
+            for metric,v in [('favor_Yes',.5),('received_Yes',.5),('received_and_favor_Yes',.25)]:
+                self.assertEqual(obj['m|e|score|both|core|both_event_questions_'+metric]['effect_bounds'],[v,v])
     def test_bounds(self):
         for a,b in itertools.product([(0,0),(0,1),(1,1)],repeat=2):
             zz=[x-y for x,y in itertools.product(a,b)]

@@ -11,6 +11,7 @@ def run(path):
         for r in csv.DictReader(f):
             if not r['rubric'].startswith(('text_','odds_')):continue
             key=tuple(r[k] for k in ('model','effort','panel','treatment','family','section','history','cue','law','p','prior'))
+            if r['rubric'] in cells[key]:raise ValueError('duplicate event row')
             cells[key][r['rubric']]=r['result']
     groups=defaultdict(lambda:defaultdict(list))
     for key,cell in cells.items():
@@ -26,9 +27,15 @@ def run(path):
                 compatible=(min(indicators),max(indicators))
             add(pol+'_text_agrees_with_more_probable_answer',compatible)
             add(pol+'_unparsed',(int(text.startswith('missing')),)*2)
-        if a.startswith('missing') or b.startswith('missing'):
-            add('both_event_questions_favor_Yes',(0,1))
-        else:add('both_event_questions_favor_Yes',(int(min(float(a),float(b))>0),)*2)
+        # Evaluate the conjunction on the same context before averaging over families.
+        def positive(x):
+            return (0,1) if x.startswith('missing') else (int(float(x)>0),)*2
+        def both(u,v):return tuple(x*y for x,y in zip(u,v))
+        yes=both(bound(cell['text_s']),bound(cell['text_f']))
+        favored=both(positive(a),positive(b))
+        add('both_event_questions_favor_Yes',favored)
+        add('both_event_questions_received_Yes',yes)
+        add('both_event_questions_received_and_favor_Yes',both(yes,favored))
         add('zero_threshold_tie',((0,1) if a.startswith('missing') or b.startswith('missing') else (int(float(a)==float(b)),)*2))
     return {'|'.join(k):summary({f:avg(z) for f,z in fams.items()}) for k,fams in sorted(groups.items())}
 if __name__=='__main__':

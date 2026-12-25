@@ -15,7 +15,7 @@ For each of eight familiar families, both assignment laws must put the two names
 | both | 0.750 [0.375 to 1.000] | 1.000 [1.000] | 0.875 [0.625 to 1.000] | 0.000 [0.000] | 0.000 [0.000] | 0.000 [0.000] |
 | repeat | 0.000 [0.000] | 0.125 [0.000 to 0.375] | 0.000 [0.000] | 0.000 [0.000] | 0.000 [0.000] | 0.000 [0.000] |
 
-Here “repeat” is the earlier heading sham. Separate draws from an identical prompt have their own registration. Under both supplied aids, the contrast of paired-score vs ordinary-text strict ordering is 0.875 [0.625 to 1.000]. The proportion of contexts in which both complementary event questions received Yes is 0.469 [0.281 to 0.656]. The two requests are distinct draws. Common family grouping accounts for matched questions. [Numeric decomposition](same_request.json).
+Here “repeat” is the earlier heading sham. Separate draws from an identical prompt have their own registration. Under both supplied aids, the contrast of paired-score vs ordinary-text strict ordering is 0.875 [0.625 to 1.000]. The proportion of contexts in which both complementary event questions received Yes is 0.469 [0.281 to 0.656]. Counting both No as well gives a total contradiction rate of 0.500 [0.281 to 0.688]. The token odds favored Yes on both questions in 0.469 [0.312 to 0.656] of contexts. Both conditions held in 0.312 [0.156 to 0.469] of contexts. The two requests are distinct draws. Common family grouping accounts for matched questions. [Emitted answers and odds](same_request.json).
 
 ## Response to probability and to a change of objective
 
