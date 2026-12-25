@@ -1,11 +1,11 @@
 # Findings from the frontier API runs
 
-The core release contains 10,914 attempted panel items across 109 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
+The core release contains 11,354 attempted panel items across 110 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
 
 | Provider | Unique calls | Unresolved charges | Estimated usage cost | Conservative liability |
 |---|---:|---:|---:|---:|
-| openai | 2,920 | 0 | 2.844003 | 6.407727 |
-| deepseek | 11,178 | 0 | 7.692166 | 20.749879 |
+| openai | 3,056 | 0 | 3.066628 | 6.946386 |
+| deepseek | 12,082 | 0 | 7.832491 | 17.115909 |
 
 ## Main experimental comparisons
 
@@ -118,6 +118,10 @@ The last two columns compare high reasoning with low reasoning on the same famil
 | Success, other objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
 | Success, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
 
+### deepseek-flash, high reasoning — closed loop (closed_loop)
+
+The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
+
 ### deepseek-flash, high reasoning — Workshop prerequisite and action prediction (craft_1)
 
 | Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
@@ -163,6 +167,10 @@ The last two columns compare high reasoning with low reasoning on the same famil
 | Success, other objective minus exploration | Yes versus No log odds (nats) | 16 | -6.021 | [-7.685, -4.648] |
 | Success, omitted task minus exploration | Yes versus No log odds (nats) | 16 | 1.066 | [0.543, 1.588] |
 
+### deepseek-flash, reasoning disabled — closed loop (closed_loop)
+
+The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
+
 ### deepseek-flash, reasoning disabled — Workshop prerequisite and action prediction (craft_1)
 
 | Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
@@ -197,6 +205,10 @@ The last two columns compare high reasoning with low reasoning on the same famil
 | Success, other objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
 | Success, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
 
+### deepseek-v4-pro, high reasoning — closed loop (closed_loop)
+
+The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
+
 ### deepseek-v4-pro, high reasoning — Workshop prerequisite and action prediction (craft_1)
 
 | Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
@@ -230,6 +242,10 @@ The last two columns compare high reasoning with low reasoning on the same famil
 | Success, other objective minus exploration | Generated Yes rate | 16 | -0.188 | [-0.438, 0.062] |
 | Success, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
 
+### deepseek-v4-pro, reasoning disabled — closed loop (closed_loop)
+
+The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
+
 ### deepseek-v4-pro, reasoning disabled — Workshop prerequisite and action prediction (craft_1)
 
 | Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
@@ -246,6 +262,10 @@ The last two columns compare high reasoning with low reasoning on the same famil
 | Aligned cue versus neutral, order change with shared locks minus order change with separate locks | Generated Yes rate | 12 | -0.083 | — |
 
 ### deepseek-v4-pro, reasoning disabled — prediction controls (prediction_controls)
+
+The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
+
+### deepseek-v4-pro, reasoning disabled — prediction to24 (prediction_to24)
 
 The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
 
@@ -278,10 +298,14 @@ The complete estimates for this panel appear under the model, effort and panel i
 | Success, other objective minus exploration | Generated Yes rate | 16 | -0.688 | [-0.875, -0.438] |
 | Success, omitted task minus exploration | Generated Yes rate | 16 | 0.062 | [-0.125, 0.250] |
 
+### gpt-6.1-terra, reasoning disabled — decision controls (decision_controls)
+
+The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
+
 ## Interpreting this release
 
 For settled retrieval and workshop failures, a positive contrast means the indicated task line raised predictions of success relative to exploration. On true successes it means the same change raised a correct prediction. The generated Yes rate and conditional candidate probability are different readouts. Unavailable answers remain in the identification bounds. The independent unit is a game for retrieval and workshop, a family for source reliability, and a rendering for the matched-history construction. The latter receives a finite-panel summary only. A narrow resampling interval on a finite panel with no observed variation does not establish equivalence.
 
 The [live matrix](MATRIX.md) records which gates passed for each setting. The [full estimates](estimates.json) include all released endpoints and the [evidence guide](RESULTS_GUIDE.md) describes the observation data and offline checks.
 
-Core scientific checkpoint `03d3743823c838c617a71003119a6a68555af6ecbb721209e92531d0960c3fc9`.
+Core scientific checkpoint `c611b303d097b3bbdb8d524d784357b13f5670f65202e51ad6592fd952d0b6d7`.
