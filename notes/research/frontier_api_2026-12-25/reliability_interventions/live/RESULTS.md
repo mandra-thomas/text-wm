@@ -12,7 +12,7 @@ Counts are attempted observations out of the registered roster. Previously recor
 | deepseek-v4-pro | none | prediction | core8 | 192 / 192 | [analyzed, passed](deepseek-v4-pro/none/hetero_prediction_core8.summary.json) |
 | deepseek-v4-pro | none | score | core8 | 384 / 384 | [analyzed](deepseek-v4-pro/none/hetero_score_core8.summary.json) |
 | deepseek-flash | none | score | fixed8 | 0 / 1056 | ineligible after qualification |
-| deepseek-v4-pro | none | prediction | fixed8 | 0 / 528 | registered |
+| deepseek-v4-pro | none | prediction | fixed8 | 240 / 528 | acquiring |
 | deepseek-v4-pro | none | score | fixed8 | 0 / 1056 | registered |
 | deepseek-flash | none | score | to24 | 0 / 768 | ineligible after qualification |
 | deepseek-v4-pro | none | prediction | to24 | 0 / 384 | registered |
@@ -25,7 +25,7 @@ Counts are attempted observations out of the registered roster. Previously recor
 | gpt-6.1-terra | none | decision | core8 | 192 / 192 | [analyzed, passed](gpt-6.1-terra/none/hetero_decision_core8.summary.json) |
 | gpt-6.3-astra | low | decision | core8 | 192 / 192 | [analyzed, passed](gpt-6.3-astra/low/hetero_decision_core8.summary.json) |
 | gpt-6.2-sol | low | decision | core8 | 192 / 192 | [analyzed, passed](gpt-6.2-sol/low/hetero_decision_core8.summary.json) |
-| gpt-6.3-astra | low | prediction | fixed8 | 0 / 528 | registered |
+| gpt-6.3-astra | low | prediction | fixed8 | 192 / 528 | acquiring |
 | gpt-6.1-terra | none | decision | fixed8 | 0 / 528 | registered |
 | gpt-6.3-astra | low | decision | fixed8 | 0 / 528 | registered |
 | gpt-6.2-sol | low | decision | fixed8 | 0 / 528 | registered |
