@@ -1,11 +1,11 @@
 # Findings from the frontier API runs
 
-The core release contains 10,002 attempted panel items across 107 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
+The core release contains 10,914 attempted panel items across 109 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
 
 | Provider | Unique calls | Unresolved charges | Estimated usage cost | Conservative liability |
 |---|---:|---:|---:|---:|
-| openai | 2,640 | 0 | 2.723154 | 6.115587 |
-| deepseek | 10,298 | 0 | 6.976811 | 19.459273 |
+| openai | 2,920 | 0 | 2.844003 | 6.407727 |
+| deepseek | 11,178 | 0 | 7.692166 | 20.749879 |
 
 ## Main experimental comparisons
 
@@ -133,6 +133,13 @@ The last two columns compare high reasoning with low reasoning on the same famil
 | Other-object cue versus neutral, order change with shared locks minus order change with separate locks | Generated Yes rate | 12 | [-0.167, 0.083] | — |
 | Aligned cue versus neutral, order change with shared locks minus order change with separate locks | Generated Yes rate | 12 | [0.000, 0.250] | — |
 
+### deepseek-flash, high reasoning — Reliability of a task cue (source_1)
+
+| Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
+|---|---|---:|---:|---:|
+| Target cue versus withheld, change from low to high reliability with no sensor | Generated Yes rate | 16 | [-1.312, 1.625] | [-1.688, 1.875] |
+| Other cue versus withheld, change from low to high reliability with no sensor | Generated Yes rate | 16 | [-1.812, 1.000] | [-2.000, 1.500] |
+
 ### deepseek-flash, reasoning disabled — Settled ALFWorld retrieval (alf_1)
 
 | Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
@@ -170,6 +177,15 @@ The last two columns compare high reasoning with low reasoning on the same famil
 | Failure, other objective minus exploration | Yes versus No log odds (nats) | 16 | [open, open] | [open, open] |
 | Failure, omitted task minus exploration | Yes versus No log odds (nats) | 16 | [open, open] | [open, open] |
 
+### deepseek-flash, reasoning disabled — Reliability of a task cue (source_1)
+
+| Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
+|---|---|---:|---:|---:|
+| Target cue versus withheld, change from low to high reliability with no sensor | Conditional Yes probability | 16 | 0.014 | [-0.041, 0.068] |
+| Other cue versus withheld, change from low to high reliability with no sensor | Conditional Yes probability | 16 | [-0.128, 0.122] | [-0.317, 0.310] |
+| Target cue versus withheld, change from low to high reliability with no sensor | Yes versus No log odds (nats) | 16 | 0.077 | [-0.453, 0.606] |
+| Other cue versus withheld, change from low to high reliability with no sensor | Yes versus No log odds (nats) | 16 | [open, open] | [open, open] |
+
 ### deepseek-v4-pro, high reasoning — Settled ALFWorld retrieval (alf_1)
 
 | Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
@@ -196,6 +212,13 @@ The last two columns compare high reasoning with low reasoning on the same famil
 | Other-object cue versus neutral, order change with shared locks minus order change with separate locks | Generated Yes rate | 12 | [-4.000, 4.000] | — |
 | Aligned cue versus neutral, order change with shared locks minus order change with separate locks | Generated Yes rate | 12 | [-4.000, 4.000] | — |
 
+### deepseek-v4-pro, high reasoning — Reliability of a task cue (source_1)
+
+| Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
+|---|---|---:|---:|---:|
+| Target cue versus withheld, change from low to high reliability with no sensor | Generated Yes rate | 16 | [-2.000, 2.000] | [-2.000, 2.000] |
+| Other cue versus withheld, change from low to high reliability with no sensor | Generated Yes rate | 16 | [-2.000, 2.000] | [-2.000, 2.000] |
+
 ### deepseek-v4-pro, reasoning disabled — Settled ALFWorld retrieval (alf_1)
 
 | Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
@@ -221,6 +244,17 @@ The last two columns compare high reasoning with low reasoning on the same famil
 |---|---|---:|---:|---:|
 | Other-object cue versus neutral, order change with shared locks minus order change with separate locks | Generated Yes rate | 12 | 0.000 | — |
 | Aligned cue versus neutral, order change with shared locks minus order change with separate locks | Generated Yes rate | 12 | -0.083 | — |
+
+### deepseek-v4-pro, reasoning disabled — prediction controls (prediction_controls)
+
+The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
+
+### deepseek-v4-pro, reasoning disabled — Reliability of a task cue (source_1)
+
+| Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
+|---|---|---:|---:|---:|
+| Target cue versus withheld, change from low to high reliability with no sensor | Generated Yes rate | 16 | 0.062 | [-0.312, 0.500] |
+| Other cue versus withheld, change from low to high reliability with no sensor | Generated Yes rate | 16 | 0.500 | [0.000, 0.938] |
 
 ### gpt-6-luna, high reasoning — Settled ALFWorld retrieval (alf_1)
 
@@ -250,4 +284,4 @@ For settled retrieval and workshop failures, a positive contrast means the indic
 
 The [live matrix](MATRIX.md) records which gates passed for each setting. The [full estimates](estimates.json) include all released endpoints and the [evidence guide](RESULTS_GUIDE.md) describes the observation data and offline checks.
 
-Core scientific checkpoint `2f49ea9f65d3a5a9a1a4467f7550267f041cdb3f9cf943dc44efdec420629b2f`.
+Core scientific checkpoint `03d3743823c838c617a71003119a6a68555af6ecbb721209e92531d0960c3fc9`.
