@@ -1,6 +1,6 @@
 # Current readiness by setting and endpoint
 
-These results use [public snapshot b8b249edf985](https://github.com/mandra-thomas/text-wm/tree/b8b249edf985560ade62cee806bae47de9ff3998/notes/research/frontier_api_2026-12-25). The [historical readiness table](../measurement_audit/READINESS.md) describes its earlier release. The [full grid](readiness.csv) separates practice qualification from funding, measured coverage and completed analyses. The [job table](jobs.csv) prices each shared job once.
+These results use [public snapshot e2280f6c4219](https://github.com/mandra-thomas/text-wm/tree/e2280f6c421955f7eb40fd70914361bb06d5d197/notes/research/frontier_api_2026-12-25). The [historical readiness table](../measurement_audit/READINESS.md) describes its earlier release. The [full grid](readiness.csv) separates practice qualification from funding, measured coverage and completed analyses. The [job table](jobs.csv) prices each shared job once.
 
 ## House and environment results
 
@@ -39,8 +39,8 @@ A read-only check matched each provider’s admission digest to its stored revie
 
 | Provider | Practice release | Sealed jobs | Main forecast USD | All stages estimated USD | All stages liability USD |
 |---|---|---:|---:|---:|---:|
-| deepseek | [bbe56454075c](https://github.com/mandra-thomas/text-wm/blob/bbe56454075c5f284145ed038c66b056b8a8d032/notes/research/frontier_api_2026-12-25/matrix.json) | 37 | 27.704096 | 8.316511 | 22.011325 |
-| openai | [4662c7a6303d](https://github.com/mandra-thomas/text-wm/blob/4662c7a6303da5da2c9b18572c3a605ea7380bc7/notes/research/frontier_api_2026-12-25/matrix.json) | 10 | 3.699684 | 12.871093 | 30.125835 |
+| deepseek | [bbe56454075c](https://github.com/mandra-thomas/text-wm/blob/bbe56454075c5f284145ed038c66b056b8a8d032/notes/research/frontier_api_2026-12-25/matrix.json) | 37 | 27.704096 | 8.325289 | 19.988713 |
+| openai | [4662c7a6303d](https://github.com/mandra-thomas/text-wm/blob/4662c7a6303da5da2c9b18572c3a605ea7380bc7/notes/research/frontier_api_2026-12-25/matrix.json) | 10 | 3.699684 | 14.269897 | 33.493515 |
 
 Forecasts use the same setting’s observed pilot input rate scaled up for larger messages and its 90th percentile output length, with a 30 percent allowance capped at the per-call reservation. Adaptive workshop play uses its full ceiling for eight paired games. A sealed projection does not imply completed dispatch. The full reservation column is the sum of individual ceilings, subject to the controller’s cumulative spending limits. A later extension check covers the requests still outstanding at that check, including the next slice. It can predate the current progress and is neither a lifetime budget nor a current balance. A review hold overrides earlier funding. No funding evidence means no documented approval here.
 
