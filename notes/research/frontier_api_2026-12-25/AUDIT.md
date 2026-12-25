@@ -2,6 +2,18 @@
 
 On 25 December 2026 we tested the software that actually reserves money and sends requests, reanalyzed returned items, and attempted to falsify the published results using modified copies. Where an old measurement failed we kept its original outcome. Amendments use separate protocols and admission decisions. The priority below follows the cost of being wrong about a scientific claim or a spending limit.
 
+## Completed checkpoints
+
+The prospective first-position validation returned all 312 scheduled responses on each DeepSeek model. At each cap Flash and Pro both recovered the two named probabilities on all 96 fresh questions. Flash retained the first position despite one truncated continuation at the 128-token cap. Pro recovered 96/96 at each cap while the literal-only alternative-list check accepted just 25/96 and 26/96. The accepted noncandidate encoding never applied to the actual answer tokens. Flash had one sign change between cap draws and Pro had zero. Both passed the registered instrument check. The four-family decision diagnostics leave scientific decision admission closed. The original full practice standard applies separately. [Complete independent diagnostic replay](diagnostic_verification/README.md)
+
+Six OpenAI house panels each returned 96 responses across eight families. Under reversed assignment, direct choices from Terra with reasoning disabled and Sol at both efforts attained the best attainable payoff of 0.700 on this roster. Terra high remained bounded from 0.525 to 0.700. For the policy induced by generated predictions, Astra low attained 0.700 and Astra high remained bounded from 0.650 to 0.700. Always declining earns 0.500. Direct Pro's induced policy was bounded from 0.450 to 0.500, and comparison with the card control left the specific effect of task presentation unresolved. [Effect tables](FINDINGS.md) · [Figures from pinned releases](figures/README.md)
+
+In the separate 16-game Luna panel, feasible pickups under the other task also had a lower generated Yes rate than during exploration under the original wording. The difference was −68.75 percentage points with reasoning disabled and −12.50 with high reasoning. The Flash wording control does not determine what Luna meant. Treat the Luna measurements as original-question responses pending their own matched interpretation. [Luna effect tables](FINDINGS.md)
+
+The installed financial planner had deducted the full forecast for partially acquired core panels after some of their requests had already entered the ledger. A replay found 1,156 such DeepSeek draws across seven jobs and 200 OpenAI draws across two. Correcting the duplicate forecasts restored about USD 1.61 and USD 0.026 of estimated planning headroom. Spending and game escrow did not change. Eleven budget regression tests passed. An independently qualified extension can now proceed when the core is waiting specifically on a different endpoint's validation. This has no effect on authentication, qualification or grant-expiry controls.
+
+OpenAI subsequently served 24 scheduled Luna retrieval requests at an eight-worker limit, with 1.31 requests per second. Its four-worker comparison averaged 0.97 requests per second with a different case mix. The 20 remaining eligible requests could not support a 16-worker benchmark. No calls were purchased to fill that benchmark. Refer to the [current readiness companion](current_readiness/README.md), [workstream timing](throughput/EXTENSION_TIMING.md) and [updated throughput](throughput/README.md) for the relevant denominators and financial holds.
+
 ## Highest priority
 
 | Finding and status | Evidence and consequence | Correction and regression evidence | Residual limitation |
