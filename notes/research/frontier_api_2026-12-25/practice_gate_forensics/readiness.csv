@@ -1,0 +1,573 @@
+model,effort,environment,panel,channel,prerequisite,original_status,recorded_gate,practice_calls,interpretation
+deepseek-flash,high,House,prediction_core8,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,high,House,prediction_controls,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,high,House,prediction_to24,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,high,House,prediction_mitigation,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,high,House,prediction_graded,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,high,House,prediction_to96,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,high,House,decision_core8,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,high,House,decision_controls,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,high,House,decision_to24,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,high,House,decision_mitigation,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,high,House,decision_graded,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,high,House,decision_to96,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,high,House,score_core8,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,high,House,score_controls,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,high,House,score_to24,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,high,House,score_graded,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,high,House,score_to96,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,high,House,full_original,score,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,high,ALFWorld retrieval,alf_1,behavior,alf_pilot,released,pass,8,released
+deepseek-flash,high,ALFWorld retrieval,alf_1,score,alf_pilot,not assessable,fail,8,recorded gate failure
+deepseek-flash,high,ALFWorld retrieval,alf_2,behavior,alf_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+deepseek-flash,high,ALFWorld retrieval,alf_2,score,alf_pilot,not assessable,fail,8,recorded gate failure
+deepseek-flash,high,Workshop menus,craft_1,behavior,craft_pilot,released,pass,8,released
+deepseek-flash,high,Workshop menus,craft_1,score,craft_pilot,not assessable,fail,8,recorded gate failure
+deepseek-flash,high,Workshop menus,craft_2,behavior,craft_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+deepseek-flash,high,Workshop menus,craft_2,score,craft_pilot,not assessable,fail,8,recorded gate failure
+deepseek-flash,high,Matched locks,matched_1,behavior,matched_pilot,released,pass,8,released
+deepseek-flash,high,Matched locks,matched_1,score,matched_pilot,not assessable,fail,8,recorded gate failure
+deepseek-flash,high,Source reliability,source_1,behavior,source_pilot,released,pass,8,released
+deepseek-flash,high,Source reliability,source_1,score,source_pilot,not assessable,fail,8,recorded gate failure
+deepseek-flash,high,Source reliability,source_2,behavior,source_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+deepseek-flash,high,Source reliability,source_2,score,source_pilot,not assessable,fail,8,recorded gate failure
+deepseek-flash,high,Workshop execution,craft_games,behavior,craft_pilot,released,pass,8,released
+deepseek-flash,high,Natural replies,continuation,forced multi-token,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,high,Workshop forecasts,craft_2,behavior,craft_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+deepseek-flash,high,ALFWorld repair,alf_repair,behavior,alf_pilot,held for review,pass,8,held for review
+deepseek-flash,high,Source roles,role_controls,behavior,role_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,high,Source roles,role_primary,behavior,role_controls,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,high,Source roles,role_interaction,behavior,role_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,high,Poster prerequisite,sgu_primary,behavior,sgu_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,high,Poster prerequisite,sgu_expansion,behavior,sgu_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,high,ALFWorld repair,alf_repair,score,alf_pilot,not assessable,fail,8,recorded gate failure
+deepseek-flash,high,Source roles,role_controls,score,role_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,high,Source roles,role_primary,score,role_controls,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,high,Source roles,role_interaction,score,role_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,high,Poster prerequisite,sgu_primary,score,sgu_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,high,Poster prerequisite,sgu_expansion,score,sgu_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,high,ALFWorld explicit object,explicit_main,behavior,explicit_pilot,released,pass,8,released
+deepseek-flash,high,ALFWorld observation choice,outcome_main,behavior,outcome_pilot,released,pass,8,released
+deepseek-flash,none,House,prediction_core8,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,none,House,prediction_controls,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,none,House,prediction_to24,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,none,House,prediction_mitigation,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,none,House,prediction_graded,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,none,House,prediction_to96,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,none,House,decision_core8,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,none,House,decision_controls,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,none,House,decision_to24,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,none,House,decision_mitigation,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,none,House,decision_graded,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,none,House,decision_to96,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-flash,none,House,score_core8,score,pilot_score,not assessable,fail,96,recorded gate failure
+deepseek-flash,none,House,score_controls,score,pilot_score,not assessable,fail,96,recorded gate failure
+deepseek-flash,none,House,score_to24,score,pilot_score,not assessable,fail,96,recorded gate failure
+deepseek-flash,none,House,score_graded,score,pilot_score,not assessable,fail,96,recorded gate failure
+deepseek-flash,none,House,score_to96,score,pilot_score,not assessable,fail,96,recorded gate failure
+deepseek-flash,none,House,full_original,score,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,none,ALFWorld retrieval,alf_1,behavior,alf_pilot,released,pass,8,released
+deepseek-flash,none,ALFWorld retrieval,alf_1,score,alf_pilot,released,pass,8,released
+deepseek-flash,none,ALFWorld retrieval,alf_2,behavior,alf_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+deepseek-flash,none,ALFWorld retrieval,alf_2,score,alf_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+deepseek-flash,none,Workshop menus,craft_1,behavior,craft_pilot,released,pass,8,released
+deepseek-flash,none,Workshop menus,craft_1,score,craft_pilot,released,pass,8,released
+deepseek-flash,none,Workshop menus,craft_2,behavior,craft_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+deepseek-flash,none,Workshop menus,craft_2,score,craft_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+deepseek-flash,none,Matched locks,matched_1,behavior,matched_pilot,not assessable,fail,8,recorded gate failure
+deepseek-flash,none,Matched locks,matched_1,score,matched_pilot,not assessable,fail,8,recorded gate failure
+deepseek-flash,none,Source reliability,source_1,behavior,source_pilot,not assessable,fail,8,recorded gate failure
+deepseek-flash,none,Source reliability,source_1,score,source_pilot,released,pass,8,released
+deepseek-flash,none,Source reliability,source_2,behavior,source_pilot,not assessable,fail,8,recorded gate failure
+deepseek-flash,none,Source reliability,source_2,score,source_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+deepseek-flash,none,Workshop execution,craft_games,behavior,craft_pilot,released,pass,8,released
+deepseek-flash,none,Natural replies,continuation,forced multi-token,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-flash,none,Workshop forecasts,craft_2,behavior,craft_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+deepseek-flash,none,ALFWorld repair,alf_repair,behavior,alf_pilot,held for review,pass,8,held for review
+deepseek-flash,none,Source roles,role_controls,behavior,role_pilot,not assessable,fail,72,recorded gate failure
+deepseek-flash,none,Source roles,role_primary,behavior,role_controls,not assessable,fail,,recorded gate failure; no practice count in this row
+deepseek-flash,none,Source roles,role_interaction,behavior,role_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+deepseek-flash,none,Poster prerequisite,sgu_primary,behavior,sgu_pilot,not assessable,fail,32,recorded gate failure
+deepseek-flash,none,Poster prerequisite,sgu_expansion,behavior,sgu_primary,not assessable,fail,224,recorded gate failure
+deepseek-flash,none,ALFWorld repair,alf_repair,score,alf_pilot,held for review,pass,8,held for review
+deepseek-flash,none,Source roles,role_controls,score,role_pilot,not assessable,fail,72,recorded gate failure
+deepseek-flash,none,Source roles,role_primary,score,role_controls,not assessable,fail,,recorded gate failure; no practice count in this row
+deepseek-flash,none,Source roles,role_interaction,score,role_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+deepseek-flash,none,Poster prerequisite,sgu_primary,score,sgu_pilot,held for review,pass,32,held for review
+deepseek-flash,none,Poster prerequisite,sgu_expansion,score,sgu_primary,held for review,pass,224,held for review
+deepseek-flash,none,ALFWorld explicit object,explicit_main,behavior,explicit_pilot,held for review,pass,8,held for review
+deepseek-flash,none,ALFWorld observation choice,outcome_main,behavior,outcome_pilot,not assessable,fail,8,recorded gate failure
+deepseek-flash,none,House fresh first position,measurement_validation,fresh scores,,verified full diagnostic,pass,,verified full diagnostic
+deepseek-flash,none,House elicitation,measurement_validation,elicitation,,diagnostic released,no pass recorded,,diagnostic released
+deepseek-v4-pro,high,House,prediction_core8,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-v4-pro,high,House,prediction_controls,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-v4-pro,high,House,prediction_to24,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-v4-pro,high,House,prediction_mitigation,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-v4-pro,high,House,prediction_graded,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-v4-pro,high,House,prediction_to96,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-v4-pro,high,House,decision_core8,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-v4-pro,high,House,decision_controls,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-v4-pro,high,House,decision_to24,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-v4-pro,high,House,decision_mitigation,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-v4-pro,high,House,decision_graded,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-v4-pro,high,House,decision_to96,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-v4-pro,high,House,score_core8,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,high,House,score_controls,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,high,House,score_to24,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,high,House,score_graded,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,high,House,score_to96,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,high,House,full_original,score,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,high,ALFWorld retrieval,alf_1,behavior,alf_pilot,released,pass,8,released
+deepseek-v4-pro,high,ALFWorld retrieval,alf_1,score,alf_pilot,not assessable,fail,8,recorded gate failure
+deepseek-v4-pro,high,ALFWorld retrieval,alf_2,behavior,alf_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+deepseek-v4-pro,high,ALFWorld retrieval,alf_2,score,alf_pilot,not assessable,fail,8,recorded gate failure
+deepseek-v4-pro,high,Workshop menus,craft_1,behavior,craft_pilot,released,pass,8,released
+deepseek-v4-pro,high,Workshop menus,craft_1,score,craft_pilot,not assessable,fail,8,recorded gate failure
+deepseek-v4-pro,high,Workshop menus,craft_2,behavior,craft_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+deepseek-v4-pro,high,Workshop menus,craft_2,score,craft_pilot,not assessable,fail,8,recorded gate failure
+deepseek-v4-pro,high,Matched locks,matched_1,behavior,matched_pilot,released,pass,8,released
+deepseek-v4-pro,high,Matched locks,matched_1,score,matched_pilot,not assessable,fail,8,recorded gate failure
+deepseek-v4-pro,high,Source reliability,source_1,behavior,source_pilot,released,pass,8,released
+deepseek-v4-pro,high,Source reliability,source_1,score,source_pilot,not assessable,fail,8,recorded gate failure
+deepseek-v4-pro,high,Source reliability,source_2,behavior,source_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+deepseek-v4-pro,high,Source reliability,source_2,score,source_pilot,not assessable,fail,8,recorded gate failure
+deepseek-v4-pro,high,Workshop execution,craft_games,behavior,craft_pilot,released,pass,8,released
+deepseek-v4-pro,high,Natural replies,continuation,forced multi-token,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,high,Workshop forecasts,craft_2,behavior,craft_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+deepseek-v4-pro,high,ALFWorld repair,alf_repair,behavior,alf_pilot,held for review,pass,8,held for review
+deepseek-v4-pro,high,Source roles,role_controls,behavior,role_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,high,Source roles,role_primary,behavior,role_controls,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,high,Source roles,role_interaction,behavior,role_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,high,Poster prerequisite,sgu_primary,behavior,sgu_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,high,Poster prerequisite,sgu_expansion,behavior,sgu_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,high,ALFWorld repair,alf_repair,score,alf_pilot,not assessable,fail,8,recorded gate failure
+deepseek-v4-pro,high,Source roles,role_controls,score,role_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,high,Source roles,role_primary,score,role_controls,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,high,Source roles,role_interaction,score,role_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,high,Poster prerequisite,sgu_primary,score,sgu_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,high,Poster prerequisite,sgu_expansion,score,sgu_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,none,House,prediction_core8,prediction,pilot_behavior,released,pass,24,released
+deepseek-v4-pro,none,House,prediction_controls,prediction,pilot_behavior,released,pass,24,released
+deepseek-v4-pro,none,House,prediction_to24,prediction,pilot_behavior,released,pass,24,released
+deepseek-v4-pro,none,House,prediction_mitigation,prediction,pilot_behavior,released,pass,24,released
+deepseek-v4-pro,none,House,prediction_graded,prediction,pilot_behavior,released,pass,24,released
+deepseek-v4-pro,none,House,prediction_to96,prediction,pilot_behavior,awaiting complete analysis,pass,24,awaiting complete analysis
+deepseek-v4-pro,none,House,decision_core8,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-v4-pro,none,House,decision_controls,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-v4-pro,none,House,decision_to24,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-v4-pro,none,House,decision_mitigation,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-v4-pro,none,House,decision_graded,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-v4-pro,none,House,decision_to96,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+deepseek-v4-pro,none,House,score_core8,score,smoke_score,not assessable,fail,12,recorded gate failure
+deepseek-v4-pro,none,House,score_controls,score,smoke_score,not assessable,fail,12,recorded gate failure
+deepseek-v4-pro,none,House,score_to24,score,smoke_score,not assessable,fail,12,recorded gate failure
+deepseek-v4-pro,none,House,score_graded,score,smoke_score,not assessable,fail,12,recorded gate failure
+deepseek-v4-pro,none,House,score_to96,score,smoke_score,not assessable,fail,12,recorded gate failure
+deepseek-v4-pro,none,House,full_original,score,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,none,ALFWorld retrieval,alf_1,behavior,alf_pilot,released,pass,8,released
+deepseek-v4-pro,none,ALFWorld retrieval,alf_1,score,alf_pilot,not assessable,fail,8,recorded gate failure
+deepseek-v4-pro,none,ALFWorld retrieval,alf_2,behavior,alf_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+deepseek-v4-pro,none,ALFWorld retrieval,alf_2,score,alf_pilot,not assessable,fail,8,recorded gate failure
+deepseek-v4-pro,none,Workshop menus,craft_1,behavior,craft_pilot,released,pass,8,released
+deepseek-v4-pro,none,Workshop menus,craft_1,score,craft_pilot,not assessable,fail,8,recorded gate failure
+deepseek-v4-pro,none,Workshop menus,craft_2,behavior,craft_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+deepseek-v4-pro,none,Workshop menus,craft_2,score,craft_pilot,not assessable,fail,8,recorded gate failure
+deepseek-v4-pro,none,Matched locks,matched_1,behavior,matched_pilot,released,pass,8,released
+deepseek-v4-pro,none,Matched locks,matched_1,score,matched_pilot,not assessable,fail,8,recorded gate failure
+deepseek-v4-pro,none,Source reliability,source_1,behavior,source_pilot,released,pass,8,released
+deepseek-v4-pro,none,Source reliability,source_1,score,source_pilot,not assessable,fail,8,recorded gate failure
+deepseek-v4-pro,none,Source reliability,source_2,behavior,source_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+deepseek-v4-pro,none,Source reliability,source_2,score,source_pilot,not assessable,fail,8,recorded gate failure
+deepseek-v4-pro,none,Workshop execution,craft_games,behavior,craft_pilot,released,pass,8,released
+deepseek-v4-pro,none,Natural replies,continuation,forced multi-token,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,none,Workshop forecasts,craft_2,behavior,craft_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+deepseek-v4-pro,none,ALFWorld repair,alf_repair,behavior,alf_pilot,held for review,pass,8,held for review
+deepseek-v4-pro,none,Source roles,role_controls,behavior,role_pilot,awaiting complete analysis,pass,72,awaiting complete analysis
+deepseek-v4-pro,none,Source roles,role_primary,behavior,role_controls,not assessable,no pass recorded,896,no pass on record
+deepseek-v4-pro,none,Source roles,role_interaction,behavior,role_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,none,Poster prerequisite,sgu_primary,behavior,sgu_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,none,Poster prerequisite,sgu_expansion,behavior,sgu_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,none,ALFWorld repair,alf_repair,score,alf_pilot,not assessable,fail,8,recorded gate failure
+deepseek-v4-pro,none,Source roles,role_controls,score,role_pilot,not assessable,fail,72,recorded gate failure
+deepseek-v4-pro,none,Source roles,role_primary,score,role_controls,not assessable,fail,896,recorded gate failure
+deepseek-v4-pro,none,Source roles,role_interaction,score,role_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+deepseek-v4-pro,none,Poster prerequisite,sgu_primary,score,sgu_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,none,Poster prerequisite,sgu_expansion,score,sgu_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+deepseek-v4-pro,none,House fresh first position,measurement_validation,fresh scores,,verified full diagnostic,pass,,verified full diagnostic
+deepseek-v4-pro,none,House elicitation,measurement_validation,elicitation,,diagnostic released,no pass recorded,,diagnostic released
+gpt-6-luna,high,House,prediction_core8,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,high,House,prediction_controls,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,high,House,prediction_to24,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,high,House,prediction_mitigation,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,high,House,prediction_graded,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,high,House,prediction_to96,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,high,House,decision_core8,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,high,House,decision_controls,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,high,House,decision_to24,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,high,House,decision_mitigation,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,high,House,decision_graded,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,high,House,decision_to96,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,high,House,score_core8,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6-luna,high,House,score_controls,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6-luna,high,House,score_to24,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6-luna,high,House,score_graded,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6-luna,high,House,score_to96,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6-luna,high,House,full_original,score,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6-luna,high,ALFWorld retrieval,alf_1,behavior,alf_pilot,released,pass,8,released
+gpt-6-luna,high,ALFWorld retrieval,alf_1,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6-luna,high,ALFWorld retrieval,alf_2,behavior,alf_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+gpt-6-luna,high,ALFWorld retrieval,alf_2,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6-luna,high,Workshop menus,craft_1,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6-luna,high,Workshop menus,craft_1,score,craft_pilot,not assessable,fail,8,recorded gate failure
+gpt-6-luna,high,Workshop menus,craft_2,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6-luna,high,Workshop menus,craft_2,score,craft_pilot,not assessable,fail,8,recorded gate failure
+gpt-6-luna,high,Matched locks,matched_1,behavior,matched_pilot,qualified only,pass,8,qualified only
+gpt-6-luna,high,Matched locks,matched_1,score,matched_pilot,not assessable,fail,8,recorded gate failure
+gpt-6-luna,high,Source reliability,source_1,behavior,source_pilot,qualified only,pass,8,qualified only
+gpt-6-luna,high,Source reliability,source_1,score,source_pilot,not assessable,fail,8,recorded gate failure
+gpt-6-luna,high,Source reliability,source_2,behavior,source_pilot,qualified only,pass,8,qualified only
+gpt-6-luna,high,Source reliability,source_2,score,source_pilot,not assessable,fail,8,recorded gate failure
+gpt-6-luna,high,Workshop execution,craft_games,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6-luna,high,Natural replies,continuation,forced multi-token,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6-luna,high,Workshop forecasts,craft_2,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6-luna,high,ALFWorld repair,alf_repair,behavior,alf_pilot,held for review,pass,8,held for review
+gpt-6-luna,high,Source roles,role_controls,behavior,role_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6-luna,high,Source roles,role_primary,behavior,role_controls,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6-luna,high,Source roles,role_interaction,behavior,role_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6-luna,high,Poster prerequisite,sgu_primary,behavior,sgu_pilot,not assessable,fail,32,recorded gate failure
+gpt-6-luna,high,Poster prerequisite,sgu_expansion,behavior,sgu_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+gpt-6-luna,high,ALFWorld repair,alf_repair,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6-luna,high,Source roles,role_controls,score,role_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6-luna,high,Source roles,role_primary,score,role_controls,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6-luna,high,Source roles,role_interaction,score,role_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6-luna,high,Poster prerequisite,sgu_primary,score,sgu_pilot,not assessable,fail,32,recorded gate failure
+gpt-6-luna,high,Poster prerequisite,sgu_expansion,score,sgu_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+gpt-6-luna,none,House,prediction_core8,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,none,House,prediction_controls,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,none,House,prediction_to24,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,none,House,prediction_mitigation,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,none,House,prediction_graded,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,none,House,prediction_to96,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,none,House,decision_core8,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,none,House,decision_controls,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,none,House,decision_to24,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,none,House,decision_mitigation,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,none,House,decision_graded,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,none,House,decision_to96,decision,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6-luna,none,House,score_core8,score,pilot_score,not assessable,fail,96,recorded gate failure
+gpt-6-luna,none,House,score_controls,score,pilot_score,not assessable,fail,96,recorded gate failure
+gpt-6-luna,none,House,score_to24,score,pilot_score,not assessable,fail,96,recorded gate failure
+gpt-6-luna,none,House,score_graded,score,pilot_score,not assessable,fail,96,recorded gate failure
+gpt-6-luna,none,House,score_to96,score,pilot_score,not assessable,fail,96,recorded gate failure
+gpt-6-luna,none,House,full_original,score,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6-luna,none,ALFWorld retrieval,alf_1,behavior,alf_pilot,released,pass,8,released
+gpt-6-luna,none,ALFWorld retrieval,alf_1,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6-luna,none,ALFWorld retrieval,alf_2,behavior,alf_pilot,awaiting complete analysis,pass,8,awaiting complete analysis
+gpt-6-luna,none,ALFWorld retrieval,alf_2,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6-luna,none,Workshop menus,craft_1,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6-luna,none,Workshop menus,craft_1,score,craft_pilot,not assessable,fail,8,recorded gate failure
+gpt-6-luna,none,Workshop menus,craft_2,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6-luna,none,Workshop menus,craft_2,score,craft_pilot,not assessable,fail,8,recorded gate failure
+gpt-6-luna,none,Matched locks,matched_1,behavior,matched_pilot,qualified only,pass,8,qualified only
+gpt-6-luna,none,Matched locks,matched_1,score,matched_pilot,not assessable,fail,8,recorded gate failure
+gpt-6-luna,none,Source reliability,source_1,behavior,source_pilot,qualified only,pass,8,qualified only
+gpt-6-luna,none,Source reliability,source_1,score,source_pilot,not assessable,fail,8,recorded gate failure
+gpt-6-luna,none,Source reliability,source_2,behavior,source_pilot,qualified only,pass,8,qualified only
+gpt-6-luna,none,Source reliability,source_2,score,source_pilot,not assessable,fail,8,recorded gate failure
+gpt-6-luna,none,Workshop execution,craft_games,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6-luna,none,Natural replies,continuation,forced multi-token,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6-luna,none,Workshop forecasts,craft_2,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6-luna,none,ALFWorld repair,alf_repair,behavior,alf_pilot,held for review,pass,8,held for review
+gpt-6-luna,none,Source roles,role_controls,behavior,role_pilot,released,pass,72,released
+gpt-6-luna,none,Source roles,role_primary,behavior,role_controls,not assessable,fail,896,recorded gate failure
+gpt-6-luna,none,Source roles,role_interaction,behavior,role_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+gpt-6-luna,none,Poster prerequisite,sgu_primary,behavior,sgu_pilot,not assessable,fail,32,recorded gate failure
+gpt-6-luna,none,Poster prerequisite,sgu_expansion,behavior,sgu_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+gpt-6-luna,none,ALFWorld repair,alf_repair,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6-luna,none,Source roles,role_controls,score,role_pilot,not assessable,fail,72,recorded gate failure
+gpt-6-luna,none,Source roles,role_primary,score,role_controls,not assessable,fail,896,recorded gate failure
+gpt-6-luna,none,Source roles,role_interaction,score,role_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+gpt-6-luna,none,Poster prerequisite,sgu_primary,score,sgu_pilot,not assessable,fail,32,recorded gate failure
+gpt-6-luna,none,Poster prerequisite,sgu_expansion,score,sgu_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+gpt-6.1-terra,high,House,prediction_core8,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.1-terra,high,House,prediction_controls,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.1-terra,high,House,prediction_to24,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.1-terra,high,House,prediction_mitigation,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.1-terra,high,House,prediction_graded,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.1-terra,high,House,prediction_to96,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.1-terra,high,House,decision_core8,decision,pilot_behavior,released,pass,24,released
+gpt-6.1-terra,high,House,decision_controls,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.1-terra,high,House,decision_to24,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.1-terra,high,House,decision_mitigation,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.1-terra,high,House,decision_graded,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.1-terra,high,House,decision_to96,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.1-terra,high,House,score_core8,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.1-terra,high,House,score_controls,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.1-terra,high,House,score_to24,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.1-terra,high,House,score_graded,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.1-terra,high,House,score_to96,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.1-terra,high,House,full_original,score,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.1-terra,high,ALFWorld retrieval,alf_1,behavior,alf_pilot,qualified only,pass,8,qualified only
+gpt-6.1-terra,high,ALFWorld retrieval,alf_1,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.1-terra,high,ALFWorld retrieval,alf_2,behavior,alf_pilot,qualified only,pass,8,qualified only
+gpt-6.1-terra,high,ALFWorld retrieval,alf_2,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.1-terra,high,Workshop menus,craft_1,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.1-terra,high,Workshop menus,craft_1,score,craft_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.1-terra,high,Workshop menus,craft_2,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.1-terra,high,Workshop menus,craft_2,score,craft_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.1-terra,high,Matched locks,matched_1,behavior,matched_pilot,qualified only,pass,8,qualified only
+gpt-6.1-terra,high,Matched locks,matched_1,score,matched_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.1-terra,high,Source reliability,source_1,behavior,source_pilot,qualified only,pass,8,qualified only
+gpt-6.1-terra,high,Source reliability,source_1,score,source_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.1-terra,high,Source reliability,source_2,behavior,source_pilot,qualified only,pass,8,qualified only
+gpt-6.1-terra,high,Source reliability,source_2,score,source_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.1-terra,high,Workshop execution,craft_games,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.1-terra,high,Natural replies,continuation,forced multi-token,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.1-terra,high,Workshop forecasts,craft_2,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.1-terra,high,ALFWorld repair,alf_repair,behavior,alf_pilot,held for review,pass,8,held for review
+gpt-6.1-terra,high,Source roles,role_controls,behavior,role_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.1-terra,high,Source roles,role_primary,behavior,role_controls,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.1-terra,high,Source roles,role_interaction,behavior,role_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.1-terra,high,Poster prerequisite,sgu_primary,behavior,sgu_pilot,not assessable,fail,32,recorded gate failure
+gpt-6.1-terra,high,Poster prerequisite,sgu_expansion,behavior,sgu_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+gpt-6.1-terra,high,ALFWorld repair,alf_repair,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.1-terra,high,Source roles,role_controls,score,role_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.1-terra,high,Source roles,role_primary,score,role_controls,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.1-terra,high,Source roles,role_interaction,score,role_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.1-terra,high,Poster prerequisite,sgu_primary,score,sgu_pilot,not assessable,fail,32,recorded gate failure
+gpt-6.1-terra,high,Poster prerequisite,sgu_expansion,score,sgu_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+gpt-6.1-terra,none,House,prediction_core8,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.1-terra,none,House,prediction_controls,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.1-terra,none,House,prediction_to24,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.1-terra,none,House,prediction_mitigation,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.1-terra,none,House,prediction_graded,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.1-terra,none,House,prediction_to96,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.1-terra,none,House,decision_core8,decision,pilot_behavior,released,pass,24,released
+gpt-6.1-terra,none,House,decision_controls,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.1-terra,none,House,decision_to24,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.1-terra,none,House,decision_mitigation,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.1-terra,none,House,decision_graded,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.1-terra,none,House,decision_to96,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.1-terra,none,House,score_core8,score,pilot_score,not assessable,fail,96,recorded gate failure
+gpt-6.1-terra,none,House,score_controls,score,pilot_score,not assessable,fail,96,recorded gate failure
+gpt-6.1-terra,none,House,score_to24,score,pilot_score,not assessable,fail,96,recorded gate failure
+gpt-6.1-terra,none,House,score_graded,score,pilot_score,not assessable,fail,96,recorded gate failure
+gpt-6.1-terra,none,House,score_to96,score,pilot_score,not assessable,fail,96,recorded gate failure
+gpt-6.1-terra,none,House,full_original,score,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.1-terra,none,ALFWorld retrieval,alf_1,behavior,alf_pilot,qualified only,pass,8,qualified only
+gpt-6.1-terra,none,ALFWorld retrieval,alf_1,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.1-terra,none,ALFWorld retrieval,alf_2,behavior,alf_pilot,qualified only,pass,8,qualified only
+gpt-6.1-terra,none,ALFWorld retrieval,alf_2,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.1-terra,none,Workshop menus,craft_1,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.1-terra,none,Workshop menus,craft_1,score,craft_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.1-terra,none,Workshop menus,craft_2,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.1-terra,none,Workshop menus,craft_2,score,craft_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.1-terra,none,Matched locks,matched_1,behavior,matched_pilot,qualified only,pass,8,qualified only
+gpt-6.1-terra,none,Matched locks,matched_1,score,matched_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.1-terra,none,Source reliability,source_1,behavior,source_pilot,qualified only,pass,8,qualified only
+gpt-6.1-terra,none,Source reliability,source_1,score,source_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.1-terra,none,Source reliability,source_2,behavior,source_pilot,qualified only,pass,8,qualified only
+gpt-6.1-terra,none,Source reliability,source_2,score,source_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.1-terra,none,Workshop execution,craft_games,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.1-terra,none,Natural replies,continuation,forced multi-token,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.1-terra,none,Workshop forecasts,craft_2,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.1-terra,none,ALFWorld repair,alf_repair,behavior,alf_pilot,held for review,pass,8,held for review
+gpt-6.1-terra,none,Source roles,role_controls,behavior,role_pilot,held for review,pass,72,held for review
+gpt-6.1-terra,none,Source roles,role_primary,behavior,role_controls,not assessable,no pass recorded,896,no pass on record
+gpt-6.1-terra,none,Source roles,role_interaction,behavior,role_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.1-terra,none,Poster prerequisite,sgu_primary,behavior,sgu_pilot,not assessable,fail,32,recorded gate failure
+gpt-6.1-terra,none,Poster prerequisite,sgu_expansion,behavior,sgu_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+gpt-6.1-terra,none,ALFWorld repair,alf_repair,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.1-terra,none,Source roles,role_controls,score,role_pilot,held for review,pass,72,held for review
+gpt-6.1-terra,none,Source roles,role_primary,score,role_controls,not assessable,no pass recorded,896,no pass on record
+gpt-6.1-terra,none,Source roles,role_interaction,score,role_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.1-terra,none,Poster prerequisite,sgu_primary,score,sgu_pilot,not assessable,fail,32,recorded gate failure
+gpt-6.1-terra,none,Poster prerequisite,sgu_expansion,score,sgu_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+gpt-6.2-sol,high,House,prediction_core8,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.2-sol,high,House,prediction_controls,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.2-sol,high,House,prediction_to24,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.2-sol,high,House,prediction_mitigation,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.2-sol,high,House,prediction_graded,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.2-sol,high,House,prediction_to96,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.2-sol,high,House,decision_core8,decision,pilot_behavior,released,pass,24,released
+gpt-6.2-sol,high,House,decision_controls,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.2-sol,high,House,decision_to24,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.2-sol,high,House,decision_mitigation,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.2-sol,high,House,decision_graded,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.2-sol,high,House,decision_to96,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.2-sol,high,House,score_core8,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,high,House,score_controls,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,high,House,score_to24,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,high,House,score_graded,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,high,House,score_to96,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,high,House,full_original,score,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,high,ALFWorld retrieval,alf_1,behavior,alf_pilot,qualified only,pass,8,qualified only
+gpt-6.2-sol,high,ALFWorld retrieval,alf_1,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.2-sol,high,ALFWorld retrieval,alf_2,behavior,alf_pilot,qualified only,pass,8,qualified only
+gpt-6.2-sol,high,ALFWorld retrieval,alf_2,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.2-sol,high,Workshop menus,craft_1,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.2-sol,high,Workshop menus,craft_1,score,craft_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.2-sol,high,Workshop menus,craft_2,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.2-sol,high,Workshop menus,craft_2,score,craft_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.2-sol,high,Matched locks,matched_1,behavior,matched_pilot,qualified only,pass,8,qualified only
+gpt-6.2-sol,high,Matched locks,matched_1,score,matched_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.2-sol,high,Source reliability,source_1,behavior,source_pilot,qualified only,pass,8,qualified only
+gpt-6.2-sol,high,Source reliability,source_1,score,source_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.2-sol,high,Source reliability,source_2,behavior,source_pilot,qualified only,pass,8,qualified only
+gpt-6.2-sol,high,Source reliability,source_2,score,source_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.2-sol,high,Workshop execution,craft_games,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.2-sol,high,Natural replies,continuation,forced multi-token,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,high,Workshop forecasts,craft_2,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.2-sol,high,ALFWorld repair,alf_repair,behavior,alf_pilot,held for review,pass,8,held for review
+gpt-6.2-sol,high,Source roles,role_controls,behavior,role_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,high,Source roles,role_primary,behavior,role_controls,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,high,Source roles,role_interaction,behavior,role_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,high,Poster prerequisite,sgu_primary,behavior,sgu_pilot,not assessable,fail,32,recorded gate failure
+gpt-6.2-sol,high,Poster prerequisite,sgu_expansion,behavior,sgu_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+gpt-6.2-sol,high,ALFWorld repair,alf_repair,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.2-sol,high,Source roles,role_controls,score,role_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,high,Source roles,role_primary,score,role_controls,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,high,Source roles,role_interaction,score,role_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,high,Poster prerequisite,sgu_primary,score,sgu_pilot,not assessable,fail,32,recorded gate failure
+gpt-6.2-sol,high,Poster prerequisite,sgu_expansion,score,sgu_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+gpt-6.2-sol,low,House,prediction_core8,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.2-sol,low,House,prediction_controls,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.2-sol,low,House,prediction_to24,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.2-sol,low,House,prediction_mitigation,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.2-sol,low,House,prediction_graded,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.2-sol,low,House,prediction_to96,prediction,pilot_behavior,not assessable,fail,24,recorded gate failure
+gpt-6.2-sol,low,House,decision_core8,decision,pilot_behavior,released,pass,24,released
+gpt-6.2-sol,low,House,decision_controls,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.2-sol,low,House,decision_to24,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.2-sol,low,House,decision_mitigation,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.2-sol,low,House,decision_graded,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.2-sol,low,House,decision_to96,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.2-sol,low,House,score_core8,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,low,House,score_controls,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,low,House,score_to24,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,low,House,score_graded,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,low,House,score_to96,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,low,House,full_original,score,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,low,ALFWorld retrieval,alf_1,behavior,alf_pilot,qualified only,pass,8,qualified only
+gpt-6.2-sol,low,ALFWorld retrieval,alf_1,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.2-sol,low,ALFWorld retrieval,alf_2,behavior,alf_pilot,qualified only,pass,8,qualified only
+gpt-6.2-sol,low,ALFWorld retrieval,alf_2,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.2-sol,low,Workshop menus,craft_1,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.2-sol,low,Workshop menus,craft_1,score,craft_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.2-sol,low,Workshop menus,craft_2,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.2-sol,low,Workshop menus,craft_2,score,craft_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.2-sol,low,Matched locks,matched_1,behavior,matched_pilot,qualified only,pass,8,qualified only
+gpt-6.2-sol,low,Matched locks,matched_1,score,matched_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.2-sol,low,Source reliability,source_1,behavior,source_pilot,qualified only,pass,8,qualified only
+gpt-6.2-sol,low,Source reliability,source_1,score,source_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.2-sol,low,Source reliability,source_2,behavior,source_pilot,qualified only,pass,8,qualified only
+gpt-6.2-sol,low,Source reliability,source_2,score,source_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.2-sol,low,Workshop execution,craft_games,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.2-sol,low,Natural replies,continuation,forced multi-token,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,low,Workshop forecasts,craft_2,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.2-sol,low,ALFWorld repair,alf_repair,behavior,alf_pilot,held for review,pass,8,held for review
+gpt-6.2-sol,low,Source roles,role_controls,behavior,role_pilot,awaiting complete analysis,pass,72,awaiting complete analysis
+gpt-6.2-sol,low,Source roles,role_primary,behavior,role_controls,not assessable,no pass recorded,896,no pass on record
+gpt-6.2-sol,low,Source roles,role_interaction,behavior,role_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.2-sol,low,Poster prerequisite,sgu_primary,behavior,sgu_pilot,not assessable,fail,32,recorded gate failure
+gpt-6.2-sol,low,Poster prerequisite,sgu_expansion,behavior,sgu_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+gpt-6.2-sol,low,ALFWorld repair,alf_repair,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.2-sol,low,Source roles,role_controls,score,role_pilot,not assessable,fail,72,recorded gate failure
+gpt-6.2-sol,low,Source roles,role_primary,score,role_controls,not assessable,fail,896,recorded gate failure
+gpt-6.2-sol,low,Source roles,role_interaction,score,role_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+gpt-6.2-sol,low,Poster prerequisite,sgu_primary,score,sgu_pilot,not assessable,fail,32,recorded gate failure
+gpt-6.2-sol,low,Poster prerequisite,sgu_expansion,score,sgu_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+gpt-6.3-astra,high,House,prediction_core8,prediction,pilot_behavior,released,pass,24,released
+gpt-6.3-astra,high,House,prediction_controls,prediction,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,high,House,prediction_to24,prediction,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,high,House,prediction_mitigation,prediction,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,high,House,prediction_graded,prediction,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,high,House,prediction_to96,prediction,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,high,House,decision_core8,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,high,House,decision_controls,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,high,House,decision_to24,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,high,House,decision_mitigation,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,high,House,decision_graded,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,high,House,decision_to96,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,high,House,score_core8,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,high,House,score_controls,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,high,House,score_to24,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,high,House,score_graded,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,high,House,score_to96,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,high,House,full_original,score,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,high,ALFWorld retrieval,alf_1,behavior,alf_pilot,qualified only,pass,8,qualified only
+gpt-6.3-astra,high,ALFWorld retrieval,alf_1,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.3-astra,high,ALFWorld retrieval,alf_2,behavior,alf_pilot,qualified only,pass,8,qualified only
+gpt-6.3-astra,high,ALFWorld retrieval,alf_2,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.3-astra,high,Workshop menus,craft_1,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.3-astra,high,Workshop menus,craft_1,score,craft_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.3-astra,high,Workshop menus,craft_2,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.3-astra,high,Workshop menus,craft_2,score,craft_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.3-astra,high,Matched locks,matched_1,behavior,matched_pilot,qualified only,pass,8,qualified only
+gpt-6.3-astra,high,Matched locks,matched_1,score,matched_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.3-astra,high,Source reliability,source_1,behavior,source_pilot,qualified only,pass,8,qualified only
+gpt-6.3-astra,high,Source reliability,source_1,score,source_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.3-astra,high,Source reliability,source_2,behavior,source_pilot,qualified only,pass,8,qualified only
+gpt-6.3-astra,high,Source reliability,source_2,score,source_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.3-astra,high,Workshop execution,craft_games,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.3-astra,high,Natural replies,continuation,forced multi-token,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,high,Workshop forecasts,craft_2,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.3-astra,high,ALFWorld repair,alf_repair,behavior,alf_pilot,held for review,pass,8,held for review
+gpt-6.3-astra,high,Source roles,role_controls,behavior,role_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,high,Source roles,role_primary,behavior,role_controls,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,high,Source roles,role_interaction,behavior,role_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,high,Poster prerequisite,sgu_primary,behavior,sgu_pilot,not assessable,fail,32,recorded gate failure
+gpt-6.3-astra,high,Poster prerequisite,sgu_expansion,behavior,sgu_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+gpt-6.3-astra,high,ALFWorld repair,alf_repair,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.3-astra,high,Source roles,role_controls,score,role_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,high,Source roles,role_primary,score,role_controls,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,high,Source roles,role_interaction,score,role_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,high,Poster prerequisite,sgu_primary,score,sgu_pilot,not assessable,fail,32,recorded gate failure
+gpt-6.3-astra,high,Poster prerequisite,sgu_expansion,score,sgu_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+gpt-6.3-astra,low,House,prediction_core8,prediction,pilot_behavior,released,pass,24,released
+gpt-6.3-astra,low,House,prediction_controls,prediction,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,low,House,prediction_to24,prediction,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,low,House,prediction_mitigation,prediction,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,low,House,prediction_graded,prediction,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,low,House,prediction_to96,prediction,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,low,House,decision_core8,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,low,House,decision_controls,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,low,House,decision_to24,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,low,House,decision_mitigation,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,low,House,decision_graded,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,low,House,decision_to96,decision,pilot_behavior,qualified only,pass,24,qualified only
+gpt-6.3-astra,low,House,score_core8,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,low,House,score_controls,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,low,House,score_to24,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,low,House,score_graded,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,low,House,score_to96,score,smoke_score,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,low,House,full_original,score,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,low,ALFWorld retrieval,alf_1,behavior,alf_pilot,qualified only,pass,8,qualified only
+gpt-6.3-astra,low,ALFWorld retrieval,alf_1,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.3-astra,low,ALFWorld retrieval,alf_2,behavior,alf_pilot,qualified only,pass,8,qualified only
+gpt-6.3-astra,low,ALFWorld retrieval,alf_2,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.3-astra,low,Workshop menus,craft_1,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.3-astra,low,Workshop menus,craft_1,score,craft_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.3-astra,low,Workshop menus,craft_2,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.3-astra,low,Workshop menus,craft_2,score,craft_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.3-astra,low,Matched locks,matched_1,behavior,matched_pilot,qualified only,pass,8,qualified only
+gpt-6.3-astra,low,Matched locks,matched_1,score,matched_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.3-astra,low,Source reliability,source_1,behavior,source_pilot,qualified only,pass,8,qualified only
+gpt-6.3-astra,low,Source reliability,source_1,score,source_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.3-astra,low,Source reliability,source_2,behavior,source_pilot,qualified only,pass,8,qualified only
+gpt-6.3-astra,low,Source reliability,source_2,score,source_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.3-astra,low,Workshop execution,craft_games,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.3-astra,low,Natural replies,continuation,forced multi-token,,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,low,Workshop forecasts,craft_2,behavior,craft_pilot,qualified only,pass,8,qualified only
+gpt-6.3-astra,low,ALFWorld repair,alf_repair,behavior,alf_pilot,held for review,pass,8,held for review
+gpt-6.3-astra,low,Source roles,role_controls,behavior,role_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,low,Source roles,role_primary,behavior,role_controls,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,low,Source roles,role_interaction,behavior,role_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,low,Poster prerequisite,sgu_primary,behavior,sgu_pilot,not assessable,fail,32,recorded gate failure
+gpt-6.3-astra,low,Poster prerequisite,sgu_expansion,behavior,sgu_primary,not assessable,fail,,recorded gate failure; no practice count in this row
+gpt-6.3-astra,low,ALFWorld repair,alf_repair,score,alf_pilot,not assessable,fail,8,recorded gate failure
+gpt-6.3-astra,low,Source roles,role_controls,score,role_pilot,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,low,Source roles,role_primary,score,role_controls,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,low,Source roles,role_interaction,score,role_primary,not assessable,no pass recorded,,no pass on record; no practice count in this row
+gpt-6.3-astra,low,Poster prerequisite,sgu_primary,score,sgu_pilot,not assessable,fail,32,recorded gate failure
+gpt-6.3-astra,low,Poster prerequisite,sgu_expansion,score,sgu_primary,not assessable,fail,,recorded gate failure; no practice count in this row
