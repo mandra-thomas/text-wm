@@ -1,0 +1,1 @@
+{"gate":{"by_optimum":[8,8],"by_threshold":[4,4,4,4],"correct":16,"coverage":{"attempt":8,"decline":8,"invalid":0,"missing":0,"rejected":0,"truncated":0},"passed":true},"model":"gpt-6.3-astra"}
