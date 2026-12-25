@@ -1,0 +1,14 @@
+31 files including valid seal, code/plan, 96-path scope, original gate OK
+LR1 interaction pattern cancellation 0.08007649515364201
+LR9 interaction pattern cancellation 0.21360161861604499
+diagnostics 96 0 0.3393155655565053 0.9986318710411103
+LR1.length -0.0231615 unresolved 0.9682196 abs reversals [1] []
+LR1.step 0.4232596 win 0.0 abs reversals [] []
+LR1.zero 0.2042377 win 0.0042119 abs reversals [] []
+LR9.length -0.0029223 unresolved 0.9682196 abs reversals [1] []
+LR9.step 0.5858636 win 0.0 abs reversals [] []
+LR9.zero 0.1882193 win 2.1e-06 abs reversals [] []
+equal_world.length -0.0130419 unresolved 0.9682196 abs reversals [1] []
+equal_world.step 0.5045616 win 0.0 abs reversals [] []
+equal_world.zero 0.1962285 win 9.84e-05 abs reversals [] []
+max errors {'numeric': 1.0547118733938987e-14, 'prediction_checks': 8.98492391598893e-12, 'inference': 2.220446049250313e-16, 'magnitude patterns': 1.6653345369377348e-16, 'neutral identities': 8.881784197001252e-16, 'historical': 2.220446049250313e-16, 'partition': 7.66053886991358e-15, 'movements': 1.3322676295501878e-14, 'loss': 1.887379141862766e-15, 'gain identity': 1.609823385706477e-15, 'robustness': 9.43689570931383e-16, 'p-values': 2.220446049250313e-16} checks {'numeric': 6052, 'prediction_checks': 12, 'inference': 1404, 'magnitude patterns': 72, 'neutral identities': 151200, 'historical': 56, 'partition': 9408, 'movements': 278424, 'loss': 12474, 'gain identity': 1023, 'robustness': 558, 'p-values': 27}
