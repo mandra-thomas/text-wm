@@ -24,8 +24,10 @@ Each study begins with the lower effort on Flash and follows a fixed order withi
 
 | Model and effort | Panel | Completed | Attempted | Scheduled | Score gate | Behavior gate | Estimated USD |
 |---|---|---:|---:|---:|---|---|---:|
-| deepseek-flash, none | alf repair | 8 | 8 | 1808 | pass | pass | 0.000216 |
+| deepseek-flash, none | alf repair | 104 | 104 | 1808 | pass | pass | 0.003631 |
 | deepseek-flash, none | role pilot | 71 | 72 | 72 | ineligible | ineligible | 0.002628 |
 | deepseek-flash, none | sgu pilot | 32 | 32 | 32 | pass | ineligible | 0.001775 |
+| deepseek-flash, none | sgu primary | 7 | 8 | 224 | pending | pending | 0.000456 |
+| deepseek-v4-pro, none | role pilot | 72 | 72 | 72 | ineligible | pass | 0.012003 |
 
 The [numeric report](milestones.json) gives each panel’s manifest hash, denominators, channel-specific eligibility, cost and available estimates. Cumulative analyses reuse earlier waves. Table costs are incremental. Liability includes unresolved commitments. No partial panel supplies an effect estimate.

@@ -7,8 +7,8 @@ ec6d9fbc7f1530747fdf5208888645d1e9e20ddb7030b1399529c759d919e521  ../alf_extensi
 d4dd33c518b5d8a72e283b284a30037bbc2fdc16cfdadc75b9dc0c0c43495910  ../alf_extension/builder.py
 9424c6eb2ed825cc332c9c324ad2770ec0903ebfc97c7d7ac81e7fea6f60da25  ../alf_extension/reference.json
 feb9f91ed2a25c96df48f8430c675942d7ddabfa7b8781906abc979828505719  ../alf_extension/test_alf.py
-37bd1277d97a8f3c7a896bdc91f6c0874be36089b1f59c6c03ef729ae10d4afc  ../extensions/RESULTS.md
-50f54195819d8cc0fdb02d83aa7746219b74b74f8693650ea09445394df7d010  ../extensions/milestones.json
+a36524363fbe81565f8fb4373d7d9002f36bd4b74d72b5da709e03bd6e455cc4  ../extensions/RESULTS.md
+6664cb7539f9da7e7735ed948f89c96f519907f9bb25acae17379799aced8b4d  ../extensions/milestones.json
 a05eb8b0284a71087cbd233568d1754ac569613ba80c93257dd0c19355fe50ee  ../extensions/protocol_hashes.json
 b4dccf616a3e4141106f2275869b72800be11af70fbf6298419e8190647a7a4e  ../house_extension/README.md
 0052f6d6c865cd43db011a19e1643e1c6c6a212e46fdbbc9c5e0f6985088a030  ../house_extension/SHA256SUMS

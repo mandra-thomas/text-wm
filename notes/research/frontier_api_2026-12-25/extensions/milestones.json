@@ -68,15 +68,15 @@
   "studies": {
     "deepseek-flash/none/alf_repair": {
       "analyzed": false,
-      "attempted": 8,
-      "completed": 8,
-      "estimated_usd": 0.000215988,
+      "attempted": 104,
+      "completed": 104,
+      "estimated_usd": 0.003631128,
       "gate": {
         "behavior": true,
         "score": true
       },
       "includes_scores": true,
-      "liability_usd": 0.0006954,
+      "liability_usd": 0.012606,
       "manifest_sha256": "ec6d9fbc7f1530747fdf5208888645d1e9e20ddb7030b1399529c759d919e521",
       "scheduled": 1808,
       "units": 226
@@ -225,6 +225,99 @@
       },
       "scheduled": 32,
       "units": 4
+    },
+    "deepseek-flash/none/sgu_primary": {
+      "analyzed": false,
+      "attempted": 8,
+      "completed": 7,
+      "estimated_usd": 0.000456288,
+      "includes_scores": true,
+      "liability_usd": 0.001176,
+      "manifest_sha256": "c8e8705d99ed8bb11fc413fa4cf8e42bc04ff2dc26fdc967db27a78afe3e1faf",
+      "scheduled": 224,
+      "units": 16
+    },
+    "deepseek-v4-pro/none/role_pilot": {
+      "analyzed": true,
+      "attempted": 72,
+      "completed": 72,
+      "estimated_usd": 0.01200276,
+      "gate": {
+        "behavior": true,
+        "score": false
+      },
+      "includes_scores": true,
+      "liability_usd": 0.02890536,
+      "manifest_sha256": "19a60ab5e9fadb75d9ce2e2067bd66af82f565f85209904a1e1a746318d12c40",
+      "metrics": {
+        "effort": "none",
+        "gate": {
+          "behavior": true,
+          "score": false
+        },
+        "model": "deepseek-v4-pro",
+        "pilot": {
+          "aligned": 72,
+          "correct_settled": {
+            "behavior": [
+              8,
+              7
+            ],
+            "score": [
+              8,
+              7
+            ]
+          },
+          "cost_usd": 0.01200276,
+          "exact": 72,
+          "families": 2,
+          "gate": {
+            "behavior": true,
+            "score": false
+          },
+          "guard_usd": 0.02890536,
+          "median_mass": [
+            [
+              0.8346119983344936,
+              0.8346119983344936
+            ],
+            [
+              0.9923717165281208,
+              0.9923717165281208
+            ]
+          ],
+          "n": 72,
+          "statuses": {
+            "completed": 72
+          },
+          "valid": 62,
+          "valid_controls": 23
+        },
+        "summary": {
+          "aligned": 72,
+          "cost_usd": 0.01200276,
+          "exact": 72,
+          "families": 2,
+          "guard_usd": 0.02890536,
+          "median_mass": [
+            [
+              0.8346119983344936,
+              0.8346119983344936
+            ],
+            [
+              0.9923717165281208,
+              0.9923717165281208
+            ]
+          ],
+          "n": 72,
+          "statuses": {
+            "completed": 72
+          },
+          "valid": 62
+        }
+      },
+      "scheduled": 72,
+      "units": 2
     }
   }
 }
