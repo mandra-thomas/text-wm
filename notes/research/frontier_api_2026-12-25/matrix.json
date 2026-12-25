@@ -3,6 +3,10 @@
     "attempts": 0,
     "charges_usd": 0.0,
     "liability_usd": 0.0,
+    "main_admission": {
+      "phase": "practice and readiness checks",
+      "state": "held"
+    },
     "models": {
       "deepseek-flash": {
         "efforts": {
@@ -40,6 +44,10 @@
     "attempts": 256,
     "charges_usd": 0.1419075,
     "liability_usd": 0.31266675,
+    "main_admission": {
+      "phase": "practice and readiness checks",
+      "state": "held"
+    },
     "models": {
       "gpt-6-luna": {
         "catalog_created": 1789406102,
