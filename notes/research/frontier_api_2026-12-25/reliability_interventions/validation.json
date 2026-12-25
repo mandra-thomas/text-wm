@@ -1,0 +1,22 @@
+{
+  "exercises": 8,
+  "missing_patterns": 81,
+  "normal_pass": true,
+  "optimized_pass": true,
+  "original_rows_per_track": 432,
+  "registered_candidate_rows": 5744,
+  "registered_index_sha256": "20168ec349084007f3219c2f35a10450f1ac7328a4de00a00d64f832b3c2e906",
+  "shared_diagnostics": 16,
+  "synthetic_only": true,
+  "tests": [
+    "original_panel_byte_hashes",
+    "matched_lengths_words_and_bytes",
+    "rational_prior_offsets",
+    "failed_practice_and_diagnostic_separation",
+    "oracle_all_tiers",
+    "tied_and_unresolved_endpoints",
+    "paired_family_resampling",
+    "metadata_and_projection_integrity"
+  ],
+  "unique_messages": 5728
+}

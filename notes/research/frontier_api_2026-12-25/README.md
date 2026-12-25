@@ -64,3 +64,5 @@ The separate [public DeepSeek tokenizer experiment](tokenizer/README.md) measure
 [Updated crafting answer-format incidence](worlds/INCIDENCE_FOLLOWUP.md)
 
 [Does inference-time reasoning restore selective use of objectives?](selective_reasoning/selective_reasoning_results.md)
+
+[Reliability, fixed posteriors and decision value across models](reliability_interventions/reliability_interventions_results.md)
