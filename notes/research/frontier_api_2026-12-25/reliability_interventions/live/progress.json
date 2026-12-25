@@ -317,13 +317,17 @@
     "state": "registered"
   },
   {
-    "attempted": 223,
+    "attempted": 384,
     "channel": "decision",
     "effort": "low",
     "model": "gpt-6.3-astra",
+    "qualification": {
+      "behavior": true,
+      "score": false
+    },
     "scheduled": 384,
     "stage": "to24",
-    "state": "acquiring"
+    "state": "analyzed"
   },
   {
     "attempted": 0,
