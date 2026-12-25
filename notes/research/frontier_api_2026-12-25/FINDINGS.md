@@ -1,11 +1,11 @@
 # Findings from the frontier API runs
 
-The core release contains 13,162 attempted panel items across 115 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
+The core release contains 13,306 attempted panel items across 115 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
 
 | Provider | Unique calls | Unresolved charges | Estimated usage cost | Conservative liability |
 |---|---:|---:|---:|---:|
-| openai | 6,222 | 0 | 8.813023 | 20.437692 |
-| deepseek | 15,831 | 1 | 8.209472 | 21.603094 |
+| openai | 6,693 | 0 | 9.399551 | 21.813712 |
+| deepseek | 16,160 | 1 | 8.254827 | 21.698290 |
 
 ## Main experimental comparisons
 
@@ -324,4 +324,4 @@ For settled retrieval and workshop failures, a positive contrast means the indic
 
 The [live matrix](MATRIX.md) records which gates passed for each setting. The [full estimates](estimates.json) include all released endpoints and the [evidence guide](RESULTS_GUIDE.md) describes the observation data and offline checks.
 
-Core scientific checkpoint `b0ef8c552dd564ae46c4a297cba41d4e4b2387da300a638aab846e712caba6c0`.
+Core scientific checkpoint `69734c7bccdf64636b831513f140ae24eae278906324ea1a1445aa0c387fd699`.
