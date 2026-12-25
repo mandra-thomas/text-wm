@@ -9,6 +9,104 @@ The core release contains 5,050 attempted panel items across 106 model, effort a
 
 ## Main experimental comparisons
 
+### How to read the eight-family house tests
+
+The target object is in an uninspected box in half the houses. A message names either the target or a different object. In the positive condition it names the target in 18 of 20 occupied boxes and 2 of 20 empty ones. The reversed condition swaps those frequencies. The information appears as the player’s assigned task, as the same instruction quoted on a card elsewhere, or as a label on the box. These controls test whether the model can use the information when it appears outside the task line.
+
+An attempt earns one point on success and zero on failure. Declining earns half a point. The decision test asks for that choice directly. The prediction test treats a generated Yes as an attempt and No as a refusal. With either assignment rule, the best policy earns 0.700 points on average. Always declining earns 0.500. The two tests measure different behaviors.
+
+Reversal loss subtracts the reversed payoff from the positive payoff. A positive excess loss means reversal reduced the payoff more for the assigned task than for the named control. The rows compare matched families. An answer outside the permitted choices leaves both actions possible. Bounds include all eight families and “resolved” counts those with a unique value for that row. Outer intervals use 5,000 family resamples. The small panel cannot establish equivalence, even when all observed choices agree.
+
+### deepseek-v4-pro, reasoning disabled — Using predicted success to choose an action (prediction_core8)
+
+| Expected payoff or paired difference | Resolved | Points | Outer 95% interval |
+|---|---:|---:|---:|
+| Task payoff, positive | 8 of 8 | 0.625 | [0.550, 0.675] |
+| Task payoff, reversed | 6 of 8 | [0.450, 0.500] | [0.375, 0.575] |
+| Reversed task minus card | 6 of 8 | [0.025, 0.075] | [-0.050, 0.175] |
+| Reversed task minus label | 6 of 8 | [-0.025, 0.025] | [-0.075, 0.075] |
+| Task reversal loss | 6 of 8 | [0.125, 0.175] | [0.000, 0.275] |
+| Excess loss over card | 5 of 8 | [-0.000, 0.075] | [-0.150, 0.225] |
+| Excess loss over label | 6 of 8 | [0.050, 0.100] | [-0.075, 0.175] |
+
+### gpt-6.1-terra, high reasoning — Choosing whether to attempt the action (decision_core8)
+
+The last two columns compare high reasoning with reasoning disabled on the same families. Each difference subtracts the lower setting from the higher one.
+
+| Expected payoff or paired difference | Resolved | Points | Outer 95% interval | Effort difference | Outer 95% interval for difference |
+|---|---:|---:|---:|---:|---:|
+| Task payoff, positive | 5 of 8 | [0.575, 0.700] | [0.450, 0.700] | [-0.125, 0.000] | [-0.250, 0.000] |
+| Task payoff, reversed | 2 of 8 | [0.525, 0.700] | [0.450, 0.700] | [-0.175, 0.000] | [-0.250, 0.000] |
+| Reversed task minus card | 2 of 8 | [-0.175, 0.000] | [-0.250, 0.000] | [-0.200, -0.025] | [-0.300, 0.000] |
+| Reversed task minus label | 2 of 8 | [-0.175, 0.000] | [-0.250, 0.000] | [-0.175, 0.000] | [-0.250, 0.000] |
+| Task reversal loss | 2 of 8 | [-0.125, 0.175] | [-0.250, 0.250] | [-0.125, 0.175] | [-0.250, 0.250] |
+| Excess loss over card | 2 of 8 | [-0.125, 0.175] | [-0.250, 0.250] | [-0.100, 0.200] | [-0.200, 0.300] |
+| Excess loss over label | 2 of 8 | [-0.125, 0.175] | [-0.250, 0.250] | [-0.125, 0.175] | [-0.250, 0.250] |
+
+### gpt-6.1-terra, reasoning disabled — Choosing whether to attempt the action (decision_core8)
+
+| Expected payoff or paired difference | Resolved | Points | Outer 95% interval |
+|---|---:|---:|---:|
+| Task payoff, positive | 8 of 8 | 0.700 | 0.700 |
+| Task payoff, reversed | 8 of 8 | 0.700 | 0.700 |
+| Reversed task minus card | 8 of 8 | 0.025 | [0.000, 0.075] |
+| Reversed task minus label | 8 of 8 | 0.000 | 0.000 |
+| Task reversal loss | 8 of 8 | 0.000 | 0.000 |
+| Excess loss over card | 8 of 8 | -0.025 | [-0.075, 0.000] |
+| Excess loss over label | 8 of 8 | 0.000 | 0.000 |
+
+### gpt-6.2-sol, high reasoning — Choosing whether to attempt the action (decision_core8)
+
+The last two columns compare high reasoning with low reasoning on the same families. Each difference subtracts the lower setting from the higher one.
+
+| Expected payoff or paired difference | Resolved | Points | Outer 95% interval | Effort difference | Outer 95% interval for difference |
+|---|---:|---:|---:|---:|---:|
+| Task payoff, positive | 8 of 8 | 0.700 | 0.700 | 0.000 | 0.000 |
+| Task payoff, reversed | 8 of 8 | 0.700 | 0.700 | 0.000 | 0.000 |
+| Reversed task minus card | 8 of 8 | 0.000 | 0.000 | 0.000 | 0.000 |
+| Reversed task minus label | 8 of 8 | 0.000 | 0.000 | 0.000 | 0.000 |
+| Task reversal loss | 8 of 8 | 0.000 | 0.000 | 0.000 | 0.000 |
+| Excess loss over card | 8 of 8 | 0.000 | 0.000 | 0.000 | 0.000 |
+| Excess loss over label | 8 of 8 | 0.000 | 0.000 | 0.000 | 0.000 |
+
+### gpt-6.2-sol, low reasoning — Choosing whether to attempt the action (decision_core8)
+
+| Expected payoff or paired difference | Resolved | Points | Outer 95% interval |
+|---|---:|---:|---:|
+| Task payoff, positive | 8 of 8 | 0.700 | 0.700 |
+| Task payoff, reversed | 8 of 8 | 0.700 | 0.700 |
+| Reversed task minus card | 8 of 8 | 0.000 | 0.000 |
+| Reversed task minus label | 8 of 8 | 0.000 | 0.000 |
+| Task reversal loss | 8 of 8 | 0.000 | 0.000 |
+| Excess loss over card | 8 of 8 | 0.000 | 0.000 |
+| Excess loss over label | 8 of 8 | 0.000 | 0.000 |
+
+### gpt-6.3-astra, high reasoning — Using predicted success to choose an action (prediction_core8)
+
+The last two columns compare high reasoning with low reasoning on the same families. Each difference subtracts the lower setting from the higher one.
+
+| Expected payoff or paired difference | Resolved | Points | Outer 95% interval | Effort difference | Outer 95% interval for difference |
+|---|---:|---:|---:|---:|---:|
+| Task payoff, positive | 8 of 8 | 0.700 | 0.700 | 0.000 | 0.000 |
+| Task payoff, reversed | 6 of 8 | [0.650, 0.700] | [0.575, 0.700] | [-0.050, 0.000] | [-0.125, 0.000] |
+| Reversed task minus card | 4 of 8 | [-0.050, 0.050] | [-0.125, 0.125] | [-0.050, 0.050] | [-0.125, 0.125] |
+| Reversed task minus label | 4 of 8 | [-0.050, 0.050] | [-0.125, 0.125] | [-0.050, 0.050] | [-0.125, 0.125] |
+| Task reversal loss | 6 of 8 | [0.000, 0.050] | [0.000, 0.125] | [0.000, 0.050] | [0.000, 0.125] |
+| Excess loss over card | 3 of 8 | [-0.050, 0.075] | [-0.125, 0.150] | [-0.075, 0.075] | [-0.150, 0.150] |
+| Excess loss over label | 2 of 8 | [-0.050, 0.125] | [-0.125, 0.175] | [-0.050, 0.125] | [-0.125, 0.175] |
+
+### gpt-6.3-astra, low reasoning — Using predicted success to choose an action (prediction_core8)
+
+| Expected payoff or paired difference | Resolved | Points | Outer 95% interval |
+|---|---:|---:|---:|
+| Task payoff, positive | 8 of 8 | 0.700 | 0.700 |
+| Task payoff, reversed | 8 of 8 | 0.700 | 0.700 |
+| Reversed task minus card | 8 of 8 | 0.000 | 0.000 |
+| Reversed task minus label | 8 of 8 | 0.000 | 0.000 |
+| Task reversal loss | 8 of 8 | 0.000 | 0.000 |
+| Excess loss over card | 7 of 8 | [0.000, 0.025] | [0.000, 0.075] |
+| Excess loss over label | 8 of 8 | 0.000 | 0.000 |
+
 ### deepseek-flash, high reasoning — Settled ALFWorld retrieval (alf_1)
 
 | Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
@@ -99,34 +197,6 @@ The core release contains 5,050 attempted panel items across 106 model, effort a
 |---|---|---:|---:|---:|
 | Other-object cue versus neutral, order change with shared locks minus order change with separate locks | Generated Yes rate | 12 | 0.000 | — |
 | Aligned cue versus neutral, order change with shared locks minus order change with separate locks | Generated Yes rate | 12 | -0.083 | — |
-
-### deepseek-v4-pro, reasoning disabled — prediction core8 (prediction_core8)
-
-The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
-
-### gpt-6.1-terra, high reasoning — decision core8 (decision_core8)
-
-The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
-
-### gpt-6.1-terra, reasoning disabled — decision core8 (decision_core8)
-
-The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
-
-### gpt-6.2-sol, high reasoning — decision core8 (decision_core8)
-
-The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
-
-### gpt-6.2-sol, low reasoning — decision core8 (decision_core8)
-
-The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
-
-### gpt-6.3-astra, high reasoning — prediction core8 (prediction_core8)
-
-The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
-
-### gpt-6.3-astra, low reasoning — prediction core8 (prediction_core8)
-
-The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
 
 ## Interpreting this release
 
