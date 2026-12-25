@@ -1,0 +1,7 @@
+# Figures for the first house and matched pickup results
+
+[House payoff under reversed assignment (SVG)](house_payoff.svg) shows one estimate per model and reasoning setting on the same eight families. The upper panel uses the model's direct choice. The lower panel applies the policy induced by its generated prediction. Teal marks the estimate or the range compatible with unresolved answers. Thin whiskers show the pointwise outer 95 percent family-bootstrap interval. The dotted line at 0.500 is the always-decline payoff. The dashed line at 0.700 is the optimal payoff. A degenerate interval on this finite sample does not establish equivalence in a wider population. [House tables and matched controls](../FINDINGS.md)
+
+[False rejections by pickup wording (SVG)](pickup_wording.svg) gives the number of false rejections among 16 feasible pickup actions in each cell. Every cell includes all the same games. The exact-object prompt names the physical object and asks the model to disregard the task. All five original swapped-task errors resolved under this wording. Both changes to the prompt could contribute. [Paired effect and uncertainty](../diagnostic_verification/README.md)
+
+Run `python plot.py /path/to/repository /path/to/output` with Matplotlib and NumPy. The script reads the original verified observations and estimates from two pinned Git commits. Neither figure requires a network request or a new model response.

@@ -56,3 +56,5 @@ The separate [public DeepSeek tokenizer experiment](tokenizer/README.md) measure
 [Recovery of qualification, selective corrections and downstream forecasts under missing scores](measurement_recovery/README.md)
 
 [Independent audit register with evidence, corrections and remaining risks](AUDIT.md)
+
+[House payoffs and matched pickup wording figures](figures/README.md)
