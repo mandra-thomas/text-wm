@@ -1,0 +1,12 @@
+{
+  "deepseek": {
+    "groups": [],
+    "legacy_nd": 0,
+    "rollout_hold_nd": 0
+  },
+  "openai": {
+    "groups": [],
+    "legacy_nd": 0,
+    "rollout_hold_nd": 0
+  }
+}
