@@ -80,7 +80,11 @@ def verify(folder):
         else:
             require((m,e,s) in panels and panels[m,e,s]['finalized'] and panels[m,e,s]['stage']=='main',
                     'Estimate lacks a finalized main panel')
-    return dict(verified_files=len(hashes), core_panel_memberships=len(seen), panels=len(panels),
+    from verify_science import verify as replay_science
+    design=folder/'scientific_design.json.gz'
+    require(sha256(design.read_bytes()).hexdigest()=='8a574965550901d7bea0f61739831f41fbac7981cfb63f53634d483b496ae8d4','Scientific labels changed')
+    replayed=replay_science(folder)
+    return dict(scientific_replay=replayed,verified_files=len(hashes), core_panel_memberships=len(seen), panels=len(panels),
                 main_analysis_entries=len(estimates), **totals)
 
 
