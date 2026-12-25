@@ -56,7 +56,7 @@
   "providers": {
     "deepseek": {
       "base_admitted": true,
-      "extension_state": "checked",
+      "extension_state": "partial_review",
       "held_settings": [
         "deepseek-flash/high/alf",
         "deepseek-flash/none/alf",
@@ -94,6 +94,17 @@
       "manifest_sha256": "ec6d9fbc7f1530747fdf5208888645d1e9e20ddb7030b1399529c759d919e521",
       "scheduled": 1808,
       "units": 226
+    },
+    "deepseek-flash/none/measurement_validation": {
+      "analyzed": false,
+      "attempted": 8,
+      "completed": 8,
+      "estimated_usd": 0.000362352,
+      "includes_scores": true,
+      "liability_usd": 0.0008376,
+      "manifest_sha256": "f6abb2a6ca9afc887737ed6884c7c1b93249cf44d24eccb968a6d3dab710415f",
+      "scheduled": 312,
+      "units": 16
     },
     "deepseek-flash/none/role_pilot": {
       "analyzed": true,
@@ -242,22 +253,22 @@
     },
     "deepseek-flash/none/sgu_primary": {
       "analyzed": false,
-      "attempted": 40,
-      "completed": 38,
-      "estimated_usd": 0.00205656,
+      "attempted": 72,
+      "completed": 69,
+      "estimated_usd": 0.003561654,
       "includes_scores": true,
-      "liability_usd": 0.0056184,
+      "liability_usd": 0.0101715,
       "manifest_sha256": "c8e8705d99ed8bb11fc413fa4cf8e42bc04ff2dc26fdc967db27a78afe3e1faf",
       "scheduled": 224,
       "units": 16
     },
     "deepseek-v4-pro/none/role_controls": {
       "analyzed": false,
-      "attempted": 8,
-      "completed": 8,
-      "estimated_usd": 0.00158928,
+      "attempted": 72,
+      "completed": 72,
+      "estimated_usd": 0.011537856,
       "includes_scores": true,
-      "liability_usd": 0.00317856,
+      "liability_usd": 0.02895552,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32
