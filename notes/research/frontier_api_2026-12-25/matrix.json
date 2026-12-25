@@ -1,9 +1,9 @@
 {
   "deepseek": {
-    "attempts": 5594,
+    "attempts": 6778,
     "authorization_usd": 60,
-    "charges_usd": 2.919229746,
-    "liability_usd": 10.36508298,
+    "charges_usd": 3.647749552,
+    "liability_usd": 12.04887024,
     "main_admission": {
       "evidence_sha256": "79ce64bcf8d7c08d7e80bf071f61c3a8a80ca1a09e5fe69db4f2e3d8d072b730",
       "forecast_usd": 27.70409649,
@@ -64,8 +64,8 @@
               },
               "craft_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 278,
-                "completed": 278,
+                "attempted": 388,
+                "completed": 388,
                 "exact_answer_scores": 0,
                 "finalized": false,
                 "manifest_sha256": "cf2381e46f2607e17eaf78c77a9a4f3bf7079a1796a88d9d236732f41cfe972e",
@@ -216,8 +216,8 @@
               },
               "source_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 276,
-                "completed": 156,
+                "attempted": 386,
+                "completed": 211,
                 "exact_answer_scores": 0,
                 "finalized": false,
                 "manifest_sha256": "53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864",
@@ -514,10 +514,10 @@
                 "units": 2
               },
               "source_1": {
-                "answer_tokens_observed": 262,
-                "attempted": 278,
-                "completed": 269,
-                "exact_answer_scores": 262,
+                "answer_tokens_observed": 368,
+                "attempted": 388,
+                "completed": 375,
+                "exact_answer_scores": 368,
                 "finalized": false,
                 "manifest_sha256": "53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864",
                 "scheduled": 1056,
@@ -599,7 +599,7 @@
           }
         },
         "returned_model": "deepseek-flash",
-        "unique_requests": 3328
+        "unique_requests": 3706
       },
       "deepseek-v4-pro": {
         "catalog_signature": "95240137d712fdbe15176ef46f81eeb311dfc2cc9f85510198101dd48408f55f",
@@ -654,8 +654,8 @@
               },
               "craft_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 272,
-                "completed": 272,
+                "attempted": 382,
+                "completed": 382,
                 "exact_answer_scores": 0,
                 "finalized": false,
                 "manifest_sha256": "cf2381e46f2607e17eaf78c77a9a4f3bf7079a1796a88d9d236732f41cfe972e",
@@ -806,7 +806,7 @@
               },
               "source_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 270,
+                "attempted": 378,
                 "completed": 0,
                 "exact_answer_scores": 0,
                 "finalized": false,
@@ -914,8 +914,8 @@
               },
               "craft_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 276,
-                "completed": 276,
+                "attempted": 386,
+                "completed": 386,
                 "exact_answer_scores": 0,
                 "finalized": false,
                 "manifest_sha256": "cf2381e46f2607e17eaf78c77a9a4f3bf7079a1796a88d9d236732f41cfe972e",
@@ -1101,8 +1101,8 @@
               },
               "source_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 274,
-                "completed": 274,
+                "attempted": 384,
+                "completed": 384,
                 "exact_answer_scores": 0,
                 "finalized": false,
                 "manifest_sha256": "53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864",
@@ -1161,19 +1161,19 @@
           }
         },
         "returned_model": "deepseek-v4-pro",
-        "unique_requests": 2266
+        "unique_requests": 3072
       }
     },
-    "remaining_usd": 49.63491702,
+    "remaining_usd": 47.95112976,
     "rollout_hold_usd": 4.06946664,
     "state": "paused",
     "unknown": 0
   },
   "openai": {
-    "attempts": 1888,
+    "attempts": 1928,
     "authorization_usd": 195,
-    "charges_usd": 2.2443408,
-    "liability_usd": 4.95980325,
+    "charges_usd": 2.257307,
+    "liability_usd": 4.99075625,
     "main_admission": {
       "evidence_sha256": "da2a0a272cdfb0371a4ff750491591d8ed4099a3e6dca870cab5c1b50393aa2e",
       "forecast_usd": 3.6996843,
@@ -1710,7 +1710,7 @@
           }
         },
         "returned_model": "gpt-6-luna",
-        "unique_requests": 652
+        "unique_requests": 660
       },
       "gpt-6.1-terra": {
         "catalog_created": 1791908780,
@@ -2241,7 +2241,7 @@
           }
         },
         "returned_model": "gpt-6.1-terra",
-        "unique_requests": 484
+        "unique_requests": 516
       },
       "gpt-6.2-sol": {
         "catalog_created": 1793642820,
@@ -3156,7 +3156,7 @@
         "unique_requests": 376
       }
     },
-    "remaining_usd": 190.04019675,
+    "remaining_usd": 190.00924375,
     "rollout_hold_usd": 0.0,
     "state": "waiting",
     "unknown": 0
