@@ -113,6 +113,10 @@ def check(matrix, accounting):
     summary = {}
     for provider, limits in LIMITS.items():
         status, account = matrix[provider], accounting[provider]
+        ceiling = status.get("authorization_usd", sum(limits.values()))
+        require(type(ceiling) is int and ceiling in ((100,195) if provider=="openai" else (10,60)), "authorization revision")
+        if provider=="openai" and ceiling==195:
+            limits = {**limits, "main": 178}
         models = status["models"]
         require(set(models) == {m for m, v in RATES.items() if v[0] == provider}, "model coverage")
         stages = dict(capability=count(account["legacy_nd"]), pilot=0, main=count(account["rollout_hold_nd"]))
@@ -160,11 +164,16 @@ def check(matrix, accounting):
             require(set(record["efforts"]) == {lower, "high"}, "effort coverage")
             for evidence in record["efforts"].values():
                 checked += check_panels(evidence)
-        for stage, value in stages.items():
-            require(value <= limits[stage] * ND, "stage ceiling")
+        if provider=="deepseek" and ceiling==60:
+            require(stages['capability'] <= ND, 'capability ceiling')
+            require(stages['capability'] + stages['pilot'] <= 3*ND, 'preflight ceiling')
+            require(sum(stages.values()) <= ceiling*ND, 'provider ceiling')
+        else:
+            for stage, value in stages.items():
+                require(value <= limits[stage] * ND, "stage ceiling")
         liability = sum(stages.values())
         for field, expected in (("charges_usd", estimate_total), ("liability_usd", liability),
-                                ("remaining_usd", sum(limits.values()) * ND - liability)):
+                                ("remaining_usd", ceiling * ND - liability)):
             require(money(status[field]) == expected, "provider " + field)
         if "rollout_hold_usd" in status:
             require(money(status["rollout_hold_usd"]) == account["rollout_hold_nd"], "rollout reservation")
