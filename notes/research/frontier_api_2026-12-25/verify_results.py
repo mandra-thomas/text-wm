@@ -100,8 +100,12 @@ def verify(folder):
     design=folder/'scientific_design.json.gz'
     require(sha256(design.read_bytes()).hexdigest()=='8a574965550901d7bea0f61739831f41fbac7981cfb63f53634d483b496ae8d4','Scientific labels changed')
     replayed=replay_science(folder)
-    return dict(scientific_replay=replayed,verified_files=len(hashes), core_panel_memberships=len(seen), panels=len(panels),
+    summary = dict(scientific_replay=replayed,verified_files=len(hashes), core_panel_memberships=len(seen), panels=len(panels),
                 main_analysis_entries=len(estimates), **totals)
+    from result_note import render as render_findings
+    require((folder/'FINDINGS.md').read_text() == render_findings(folder,summary),
+            'Readable findings disagree with the verified scientific checkpoint')
+    return summary
 
 
 if __name__=='__main__':
