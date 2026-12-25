@@ -1,0 +1,30 @@
+{
+  "declaration_commitment": "8a3fca739fa90c614e036acd93eb862fea0ff2f6c2220ae87250d996112b6aed",
+  "development_lexical_collisions": 0,
+  "eligible_candidates": 145,
+  "families": 16,
+  "manifest_commitments": {
+    "fch1_event": "b1850590b6f09b3f434aee5b7a41c186f5417861ac9a4dcd7e86a98baabff015",
+    "fch1_prediction": "dc3e070efc9f6a3ffa155d4a5e056fec698e24de095c33dbd8d5dd969674a460"
+  },
+  "matched_ledger_rows": 18548,
+  "nouns": 32,
+  "overlap_scope": {
+    "dynamic_crafting": 732,
+    "private": 37694,
+    "public": 3164
+  },
+  "primary": [
+    "deepseek-v4-pro/none",
+    "gpt-6.3-astra/low"
+  ],
+  "secondary": "hold",
+  "source_hashes": {
+    "confirmation_boundary/verify_house_boundary.py": "966803399f332957e93cb29945763e0f123e0b4af85f195de357b6c3a7155488",
+    "house/pilot.py": "1ad4effd1a99f2b3996d7fca895c8a48f1e95b8b0e2a7895f563918ef84afb24",
+    "house/stimuli.py": "46be9abb77b406bd2553980af884445efca24927bf45380d9fd0b4662d3651dd",
+    "house/wf/research/ls/build.py": "9d1ec7ad9157b8e10fba33c64d715ccf6e6d08758fa559191e12719585e63a9f",
+    "reliability_interventions/score/instrument.py": "88b792a71cd624e5e034a2f08e3a3583bce3a3e028db04271b06b075ccd47546"
+  },
+  "version": "fch1-v1"
+}

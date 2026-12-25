@@ -74,3 +74,5 @@ The separate [public DeepSeek tokenizer experiment](tokenizer/README.md) measure
 [Forecasting strong-law ordering, thresholds and regret from weaker observations](reliability_interventions/predictive/README.md)
 
 [Does changing the route matter more than asking again?](prediction_repeats/README.md)
+
+[Preregistered independent paired prediction comparison](first_confirmation/README.md)
