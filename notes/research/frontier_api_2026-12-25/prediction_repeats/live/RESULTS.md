@@ -4,10 +4,10 @@ Models are shown separately. Only complete blocks enter the comparison. Each dep
 
 ## deepseek-v4-pro at none effort
 
-No completed repeat block. The primary panel or admission may still be pending.
+Funding pending with 0 of 12 repeat requests recorded. No estimate.
 
 ## gpt-6.3-astra at low effort
 
-No completed repeat block. The primary panel or admission may still be pending.
+Funding pending with 0 of 12 repeat requests recorded. No estimate.
 
 Values average three preselected families. Any ranges bound unresolved responses. Distinct network requests do not guarantee independent sampling. Negative excess disagreement is retained.
