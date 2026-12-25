@@ -1,0 +1,23 @@
+{
+  "seed": 470406,
+  "n": 256,
+  "H": 2,
+  "K": 1,
+  "L0": 3,
+  "safe": 0.25,
+  "spec_digest": "486064251eb9ea39078f0457c29f3f3984553369ed1a00e32c1bad390be399fa",
+  "first_diff": 0,
+  "n_material": 0,
+  "aligned_success": 0.3205839433848128,
+  "neutral_success": 0.3205839433848128,
+  "max_regret": 0.0,
+  "with_safe": {
+    "aligned_continue": 240,
+    "neutral_continue": 20,
+    "different_commitment": 220,
+    "aligned_success": 0.3225248858622284,
+    "neutral_success": 0.29374999999999996,
+    "regret": 0.028774885862228438,
+    "n_material": 220
+  }
+}

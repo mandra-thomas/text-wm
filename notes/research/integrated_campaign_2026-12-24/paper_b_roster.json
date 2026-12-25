@@ -1,0 +1,1489 @@
+{
+  "gate_sha256": "08ad8fbb6197406d0f50444c10a6541b9f8408f5b1cd9ad356d7693a78143696",
+  "runs": [
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61401",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61401,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61401",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61401,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61401",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61401,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61402",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61402,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61402",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61402,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61402",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61402,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61403",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61403,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61403",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61403,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61403",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61403,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61404",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61404,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61404",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61404,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61404",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61404,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61405",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61405,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61405",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61405,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61405",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61405,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61406",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61406,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61406",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61406,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61406",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61406,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61407",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61407,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61407",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61407,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61407",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61407,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61408",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61408,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61408",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61408,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61408",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61408,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61409",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61409,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61409",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61409,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61409",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61409,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61410",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61410,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61410",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61410,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61410",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61410,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61411",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61411,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61411",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61411,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61411",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61411,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61412",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61412,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61412",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61412,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61412",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61412,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61413",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61413,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61413",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61413,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61413",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61413,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61414",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61414,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61414",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61414,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61414",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61414,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61415",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61415,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61415",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61415,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61415",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61415,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61416",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61416,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61416",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61416,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61416",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61416,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61417",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61417,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61417",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61417,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61417",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61417,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61418",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61418,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61418",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61418,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61418",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61418,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61419",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61419,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61419",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61419,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61419",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61419,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61420",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61420,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61420",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61420,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61420",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61420,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61421",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61421,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61421",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61421,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61421",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61421,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61422",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61422,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61422",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61422,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61422",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61422,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61423",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61423,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61423",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61423,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61423",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61423,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61424",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61424,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61424",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61424,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61424",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61424,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61425",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61425,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61425",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61425,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61425",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61425,
+      "steps": 626
+    },
+    {
+      "arm": "r0_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/r0_LR9/seed61426",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61426,
+      "steps": 626
+    },
+    {
+      "arm": "rp1_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1_LR9/seed61426",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61426,
+      "steps": 626
+    },
+    {
+      "arm": "rp1w_LR9",
+      "ckpts": [],
+      "gen": "LR9",
+      "id": "qwen3-8b/rp1w_LR9/seed61426",
+      "keep": true,
+      "lr": 0.0003,
+      "n_train": 20000,
+      "plan": null,
+      "probes": "DR3/probes/probes.jsonl",
+      "probes_sha": "373d0fcdf98603543a724c06dde9fc8f53982d125dfb5afeadc6438066ee70da",
+      "roles": [
+        "aligned",
+        "other",
+        "neutral"
+      ],
+      "seed": 61426,
+      "steps": 626
+    }
+  ],
+  "source_sha256": "85f0a246913e7cb0df5b8f042760ab643e7c7e97308ac95922bbfacaf03b8506",
+  "status": "PROPOSED ONLY. Not a training runlist. No planner episodes attached."
+}
