@@ -29,7 +29,7 @@ Counts are attempted observations out of the registered roster. Previously recor
 | gpt-6.1-terra | none | decision | fixed8 | 528 / 528 | [analyzed, passed](gpt-6.1-terra/none/hetero_decision_fixed8.summary.json) |
 | gpt-6.3-astra | low | decision | fixed8 | 528 / 528 | [analyzed, passed](gpt-6.3-astra/low/hetero_decision_fixed8.summary.json) |
 | gpt-6.2-sol | low | decision | fixed8 | 528 / 528 | [analyzed, passed](gpt-6.2-sol/low/hetero_decision_fixed8.summary.json) |
-| gpt-6.3-astra | low | prediction | to24 | 0 / 384 | registered |
+| gpt-6.3-astra | low | prediction | to24 | 141 / 384 | acquiring |
 | gpt-6.1-terra | none | decision | to24 | 0 / 384 | registered |
 | gpt-6.3-astra | low | decision | to24 | 0 / 384 | registered |
 | gpt-6.2-sol | low | decision | to24 | 0 / 384 | registered |
