@@ -12,13 +12,13 @@
     "state": "analyzed"
   },
   {
-    "attempted": 0,
+    "attempted": 16,
     "channel": "diagnostic",
     "effort": "none",
     "model": "deepseek-flash",
     "scheduled": 16,
     "stage": "pilot",
-    "state": "registered"
+    "state": "analyzed"
   },
   {
     "attempted": 0,
@@ -133,13 +133,17 @@
     "state": "analyzed"
   },
   {
-    "attempted": 0,
+    "attempted": 40,
     "channel": "decision",
     "effort": "none",
     "model": "gpt-6.1-terra",
+    "qualification": {
+      "behavior": true,
+      "score": false
+    },
     "scheduled": 40,
     "stage": "pilot",
-    "state": "registered"
+    "state": "analyzed"
   },
   {
     "attempted": 0,
