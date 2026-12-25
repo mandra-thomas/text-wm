@@ -68,3 +68,5 @@ The separate [public DeepSeek tokenizer experiment](tokenizer/README.md) measure
 [Reliability, fixed posteriors and decision value across models](reliability_interventions/reliability_interventions_results.md)
 
 [What scores, generated replies and decisions establish about objective use](measurement_scope/measurement_scope_results.md)
+
+[Direct choices when the guaranteed payoff changes](variable_thresholds/README.md)

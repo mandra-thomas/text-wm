@@ -1,0 +1,22 @@
+{
+  "anchors": {
+    "dispatch": false,
+    "n": 28,
+    "sha256": "74f794cb29aef56d16415a45549687e8749adea1bbd508f93115f9ff659127cf"
+  },
+  "predictions": {
+    "dispatch": false,
+    "n": 16,
+    "sha256": "3a64fa2fe364c84d6a20d0b33db3d86a46a5b3912a980b924b5eeaf7f68b1c4a"
+  },
+  "threshold_grid": {
+    "dispatch": true,
+    "n": 88,
+    "sha256": "b9aceafedb168bf4372894d952686bdd5a254639cbb0477296c7562095c83300"
+  },
+  "threshold_practice": {
+    "dispatch": true,
+    "n": 16,
+    "sha256": "ed696f52505cde7e63975c3715f7d91afeae66abec55f0624402ae8c64cc59aa"
+  }
+}
