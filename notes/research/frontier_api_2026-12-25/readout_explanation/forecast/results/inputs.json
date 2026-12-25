@@ -47,7 +47,11 @@
       "1": 182
     },
     "gpt-6.2-sol/low/decision/to24": "no complete released pair",
-    "gpt-6.2-sol/low/price": "no admitted complete price and anchor panel",
+    "gpt-6.2-sol/low/price": {
+      "anchors": 28,
+      "main": 80,
+      "predictors": 0
+    },
     "gpt-6.3-astra/low/decision/core8": {
       "0": 96,
       "1": 96
@@ -121,8 +125,8 @@
     "reliability_interventions/live/gpt-6.3-astra/low/hetero_prediction_to24.summary.json": "5de1a5821ad284be593610797e2c4cf0bfa59291d06e3d4af76f8f41420fbad7",
     "reliability_interventions/panels.py": "689b0391e8eead735916dfc46002099207af01547e67d6e5f69056e901b2c6eb",
     "reliability_interventions/score/instrument.py": "88b792a71cd624e5e034a2f08e3a3583bce3a3e028db04271b06b075ccd47546",
-    "variable_thresholds/live/gpt-6.2-sol.observations.json": "29c25b425b074e2a337dd532a8b28807de96e8ff0518dddcfdc0efbafd298659",
-    "variable_thresholds/live/gpt-6.2-sol.summary.json": "516b176d9b8ef0f6467b468761e5d1fb243f2b7ce1ff7234f73d2d6804a03913",
+    "variable_thresholds/live/gpt-6.2-sol.observations.json": "61f0014592c46016901658b39562f3a206e640cc2e56312e8e30d347e55d4cf6",
+    "variable_thresholds/live/gpt-6.2-sol.summary.json": "30202d6217bea7d0e815d22cfc13d50f08c93283f25b6aa01d54b99df5909e92",
     "variable_thresholds/live/gpt-6.3-astra.observations.json": "4815ad28b55db3ccaf9c24e869031fe2aaa56378c4409c3932f79b171f23c973",
     "variable_thresholds/live/gpt-6.3-astra.summary.json": "376f22a91a65721bf6f5fb27151ec18185bb51b8c0df12b41197acf830530b5f",
     "variable_thresholds/threshold_analysis.py": "04d6050c6b9addc02af9103e6735563cca65e6128234a51f88e91449c033b528",
