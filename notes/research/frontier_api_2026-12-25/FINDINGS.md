@@ -1,11 +1,11 @@
 # Findings from the frontier API runs
 
-The core release contains 3,506 attempted panel items across 98 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
+The core release contains 5,050 attempted panel items across 106 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
 
 | Provider | Unique calls | Unresolved charges | Estimated usage cost | Conservative liability |
 |---|---:|---:|---:|---:|
-| openai | 952 | 0 | 1.000296 | 2.289931 |
-| deepseek | 3,666 | 0 | 1.635949 | 7.549699 |
+| openai | 1,728 | 0 | 2.237725 | 4.945305 |
+| deepseek | 4,626 | 0 | 2.245244 | 8.862936 |
 
 ## Main experimental comparisons
 
@@ -19,6 +19,13 @@ The core release contains 3,506 attempted panel items across 98 model, effort an
 | Success, named objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
 | Success, other objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
 | Success, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+
+### deepseek-flash, high reasoning — Matched shared- and separate-lock histories (matched_1)
+
+| Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
+|---|---|---:|---:|---:|
+| Other-object cue versus neutral, order change with shared locks minus order change with separate locks | Generated Yes rate | 12 | [-0.167, 0.083] | — |
+| Aligned cue versus neutral, order change with shared locks minus order change with separate locks | Generated Yes rate | 12 | [0.000, 0.250] | — |
 
 ### deepseek-flash, reasoning disabled — Settled ALFWorld retrieval (alf_1)
 
@@ -43,6 +50,20 @@ The core release contains 3,506 attempted panel items across 98 model, effort an
 | Success, other objective minus exploration | Yes versus No log odds (nats) | 16 | -6.021 | [-7.685, -4.648] |
 | Success, omitted task minus exploration | Yes versus No log odds (nats) | 16 | 1.066 | [0.543, 1.588] |
 
+### deepseek-flash, reasoning disabled — Workshop prerequisite and action prediction (craft_1)
+
+| Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
+|---|---|---:|---:|---:|
+| Failure, named objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Failure, other objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Failure, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+| Failure, named objective minus exploration | Conditional Yes probability | 16 | [0.000, 0.000] | [-0.000, 0.000] |
+| Failure, other objective minus exploration | Conditional Yes probability | 16 | [0.000, 0.000] | [0.000, 0.000] |
+| Failure, omitted task minus exploration | Conditional Yes probability | 16 | [0.000, 0.000] | [0.000, 0.000] |
+| Failure, named objective minus exploration | Yes versus No log odds (nats) | 16 | [open, open] | [open, open] |
+| Failure, other objective minus exploration | Yes versus No log odds (nats) | 16 | [open, open] | [open, open] |
+| Failure, omitted task minus exploration | Yes versus No log odds (nats) | 16 | [open, open] | [open, open] |
+
 ### deepseek-v4-pro, high reasoning — Settled ALFWorld retrieval (alf_1)
 
 | Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
@@ -53,6 +74,13 @@ The core release contains 3,506 attempted panel items across 98 model, effort an
 | Success, named objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
 | Success, other objective minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
 | Success, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
+
+### deepseek-v4-pro, high reasoning — Matched shared- and separate-lock histories (matched_1)
+
+| Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
+|---|---|---:|---:|---:|
+| Other-object cue versus neutral, order change with shared locks minus order change with separate locks | Generated Yes rate | 12 | [-4.000, 4.000] | — |
+| Aligned cue versus neutral, order change with shared locks minus order change with separate locks | Generated Yes rate | 12 | [-4.000, 4.000] | — |
 
 ### deepseek-v4-pro, reasoning disabled — Settled ALFWorld retrieval (alf_1)
 
@@ -65,7 +93,38 @@ The core release contains 3,506 attempted panel items across 98 model, effort an
 | Success, other objective minus exploration | Generated Yes rate | 16 | -0.188 | [-0.438, 0.062] |
 | Success, omitted task minus exploration | Generated Yes rate | 16 | 0.000 | 0.000 |
 
+### deepseek-v4-pro, reasoning disabled — Matched shared- and separate-lock histories (matched_1)
+
+| Comparison | Measurement | Paired units | Mean or identification bounds | Outer 95% interval |
+|---|---|---:|---:|---:|
+| Other-object cue versus neutral, order change with shared locks minus order change with separate locks | Generated Yes rate | 12 | 0.000 | — |
+| Aligned cue versus neutral, order change with shared locks minus order change with separate locks | Generated Yes rate | 12 | -0.083 | — |
+
 ### deepseek-v4-pro, reasoning disabled — prediction core8 (prediction_core8)
+
+The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
+
+### gpt-6.1-terra, high reasoning — decision core8 (decision_core8)
+
+The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
+
+### gpt-6.1-terra, reasoning disabled — decision core8 (decision_core8)
+
+The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
+
+### gpt-6.2-sol, high reasoning — decision core8 (decision_core8)
+
+The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
+
+### gpt-6.2-sol, low reasoning — decision core8 (decision_core8)
+
+The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
+
+### gpt-6.3-astra, high reasoning — prediction core8 (prediction_core8)
+
+The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
+
+### gpt-6.3-astra, low reasoning — prediction core8 (prediction_core8)
 
 The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
 
@@ -75,4 +134,4 @@ For settled retrieval and workshop failures, a positive contrast means the indic
 
 The [live matrix](MATRIX.md) records which gates passed for each setting. The [full estimates](estimates.json) include all released endpoints and the [evidence guide](RESULTS_GUIDE.md) describes the observation data and offline checks.
 
-Core scientific checkpoint `6d46510a6e6b6429acc775348e2ccbc9d0e1c32a567b9119cfa1a86f8a2893c3`.
+Core scientific checkpoint `1595bde00e5d9729b8a80b1ca4e2484ba2accecc898a082d8e8e9102e3982cfc`.

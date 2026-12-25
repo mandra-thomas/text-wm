@@ -1,9 +1,9 @@
 {
   "deepseek": {
-    "attempts": 3666,
+    "attempts": 4626,
     "authorization_usd": 60,
-    "charges_usd": 1.63594854,
-    "liability_usd": 7.54969932,
+    "charges_usd": 2.245244278,
+    "liability_usd": 8.8629363,
     "main_admission": {
       "evidence_sha256": "79ce64bcf8d7c08d7e80bf071f61c3a8a80ca1a09e5fe69db4f2e3d8d072b730",
       "forecast_usd": 27.70409649,
@@ -64,8 +64,8 @@
               },
               "craft_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 104,
-                "completed": 104,
+                "attempted": 168,
+                "completed": 168,
                 "exact_answer_scores": 0,
                 "finalized": false,
                 "manifest_sha256": "cf2381e46f2607e17eaf78c77a9a4f3bf7079a1796a88d9d236732f41cfe972e",
@@ -110,10 +110,10 @@
               },
               "matched_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 104,
-                "completed": 100,
+                "attempted": 144,
+                "completed": 139,
                 "exact_answer_scores": 0,
-                "finalized": false,
+                "finalized": true,
                 "manifest_sha256": "ea805d525251267443c884904d4cb1daf5db8b9895a74d0b40e4ad2630f7733c",
                 "scheduled": 144,
                 "stage": "main",
@@ -216,8 +216,8 @@
               },
               "source_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 104,
-                "completed": 61,
+                "attempted": 166,
+                "completed": 92,
                 "exact_answer_scores": 0,
                 "finalized": false,
                 "manifest_sha256": "53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864",
@@ -323,11 +323,11 @@
                 "units": 4
               },
               "craft_1": {
-                "answer_tokens_observed": 416,
-                "attempted": 416,
-                "completed": 416,
-                "exact_answer_scores": 405,
-                "finalized": false,
+                "answer_tokens_observed": 620,
+                "attempted": 620,
+                "completed": 620,
+                "exact_answer_scores": 605,
+                "finalized": true,
                 "manifest_sha256": "cf2381e46f2607e17eaf78c77a9a4f3bf7079a1796a88d9d236732f41cfe972e",
                 "scheduled": 620,
                 "stage": "main",
@@ -514,10 +514,10 @@
                 "units": 2
               },
               "source_1": {
-                "answer_tokens_observed": 99,
-                "attempted": 104,
-                "completed": 102,
-                "exact_answer_scores": 99,
+                "answer_tokens_observed": 157,
+                "attempted": 168,
+                "completed": 163,
+                "exact_answer_scores": 157,
                 "finalized": false,
                 "manifest_sha256": "53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864",
                 "scheduled": 1056,
@@ -599,7 +599,7 @@
           }
         },
         "returned_model": "deepseek-flash",
-        "unique_requests": 2308
+        "unique_requests": 2870
       },
       "deepseek-v4-pro": {
         "catalog_signature": "95240137d712fdbe15176ef46f81eeb311dfc2cc9f85510198101dd48408f55f",
@@ -654,8 +654,8 @@
               },
               "craft_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 100,
-                "completed": 100,
+                "attempted": 162,
+                "completed": 162,
                 "exact_answer_scores": 0,
                 "finalized": false,
                 "manifest_sha256": "cf2381e46f2607e17eaf78c77a9a4f3bf7079a1796a88d9d236732f41cfe972e",
@@ -700,10 +700,10 @@
               },
               "matched_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 100,
+                "attempted": 144,
                 "completed": 0,
                 "exact_answer_scores": 0,
-                "finalized": false,
+                "finalized": true,
                 "manifest_sha256": "ea805d525251267443c884904d4cb1daf5db8b9895a74d0b40e4ad2630f7733c",
                 "scheduled": 144,
                 "stage": "main",
@@ -806,7 +806,7 @@
               },
               "source_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 100,
+                "attempted": 162,
                 "completed": 0,
                 "exact_answer_scores": 0,
                 "finalized": false,
@@ -914,8 +914,8 @@
               },
               "craft_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 104,
-                "completed": 104,
+                "attempted": 166,
+                "completed": 166,
                 "exact_answer_scores": 0,
                 "finalized": false,
                 "manifest_sha256": "cf2381e46f2607e17eaf78c77a9a4f3bf7079a1796a88d9d236732f41cfe972e",
@@ -960,10 +960,10 @@
               },
               "matched_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 102,
-                "completed": 102,
+                "attempted": 144,
+                "completed": 144,
                 "exact_answer_scores": 0,
-                "finalized": false,
+                "finalized": true,
                 "manifest_sha256": "ea805d525251267443c884904d4cb1daf5db8b9895a74d0b40e4ad2630f7733c",
                 "scheduled": 144,
                 "stage": "main",
@@ -1101,8 +1101,8 @@
               },
               "source_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 102,
-                "completed": 102,
+                "attempted": 164,
+                "completed": 164,
                 "exact_answer_scores": 0,
                 "finalized": false,
                 "manifest_sha256": "53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864",
@@ -1161,22 +1161,24 @@
           }
         },
         "returned_model": "deepseek-v4-pro",
-        "unique_requests": 1358
+        "unique_requests": 1756
       }
     },
-    "remaining_usd": 52.45030068,
+    "remaining_usd": 51.1370637,
     "rollout_hold_usd": 4.06946664,
     "state": "paused",
     "unknown": 0
   },
   "openai": {
-    "attempts": 952,
+    "attempts": 1728,
     "authorization_usd": 195,
-    "charges_usd": 1.0002956,
-    "liability_usd": 2.28993125,
+    "charges_usd": 2.2377248,
+    "liability_usd": 4.94530475,
     "main_admission": {
-      "phase": "waiting for successful readiness review",
-      "state": "held"
+      "evidence_sha256": "da2a0a272cdfb0371a4ff750491591d8ed4099a3e6dca870cab5c1b50393aa2e",
+      "forecast_usd": 3.6996843,
+      "priced_jobs": 10,
+      "state": "admitted"
     },
     "models": {
       "gpt-6-luna": {
@@ -1185,6 +1187,18 @@
         "efforts": {
           "high": {
             "panels": {
+              "alf_1": {
+                "answer_tokens_observed": 0,
+                "attempted": 98,
+                "completed": 98,
+                "exact_answer_scores": 0,
+                "finalized": false,
+                "manifest_sha256": "292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06",
+                "scheduled": 128,
+                "stage": "main",
+                "unit": "game",
+                "units": 16
+              },
               "alf_pilot": {
                 "answer_tokens_observed": 0,
                 "attempted": 8,
@@ -1397,6 +1411,18 @@
           },
           "none": {
             "panels": {
+              "alf_1": {
+                "answer_tokens_observed": 0,
+                "attempted": 102,
+                "completed": 102,
+                "exact_answer_scores": 0,
+                "finalized": false,
+                "manifest_sha256": "292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06",
+                "scheduled": 128,
+                "stage": "main",
+                "unit": "game",
+                "units": 16
+              },
               "alf_pilot": {
                 "answer_tokens_observed": 8,
                 "attempted": 8,
@@ -1684,7 +1710,7 @@
           }
         },
         "returned_model": "gpt-6-luna",
-        "unique_requests": 292
+        "unique_requests": 492
       },
       "gpt-6.1-terra": {
         "catalog_created": 1791908780,
@@ -1759,6 +1785,18 @@
                 "stage": "pilot",
                 "unit": "game",
                 "units": 4
+              },
+              "decision_core8": {
+                "answer_tokens_observed": 0,
+                "attempted": 96,
+                "completed": 96,
+                "exact_answer_scores": 0,
+                "finalized": true,
+                "manifest_sha256": "ffc9049a80695e55b0e0ef1f8fd7ab1ed7624a5c16346ec168aace8c81d5a9ca",
+                "scheduled": 96,
+                "stage": "main",
+                "unit": "family",
+                "units": 8
               },
               "matched_pilot": {
                 "answer_tokens_observed": 0,
@@ -1971,6 +2009,18 @@
                 "stage": "pilot",
                 "unit": "game",
                 "units": 4
+              },
+              "decision_core8": {
+                "answer_tokens_observed": 0,
+                "attempted": 96,
+                "completed": 96,
+                "exact_answer_scores": 0,
+                "finalized": true,
+                "manifest_sha256": "ffc9049a80695e55b0e0ef1f8fd7ab1ed7624a5c16346ec168aace8c81d5a9ca",
+                "scheduled": 96,
+                "stage": "main",
+                "unit": "family",
+                "units": 8
               },
               "matched_pilot": {
                 "answer_tokens_observed": 8,
@@ -2191,7 +2241,7 @@
           }
         },
         "returned_model": "gpt-6.1-terra",
-        "unique_requests": 292
+        "unique_requests": 484
       },
       "gpt-6.2-sol": {
         "catalog_created": 1793642820,
@@ -2266,6 +2316,18 @@
                 "stage": "pilot",
                 "unit": "game",
                 "units": 4
+              },
+              "decision_core8": {
+                "answer_tokens_observed": 0,
+                "attempted": 96,
+                "completed": 96,
+                "exact_answer_scores": 0,
+                "finalized": true,
+                "manifest_sha256": "ffc9049a80695e55b0e0ef1f8fd7ab1ed7624a5c16346ec168aace8c81d5a9ca",
+                "scheduled": 96,
+                "stage": "main",
+                "unit": "family",
+                "units": 8
               },
               "matched_pilot": {
                 "answer_tokens_observed": 0,
@@ -2479,6 +2541,18 @@
                 "unit": "game",
                 "units": 4
               },
+              "decision_core8": {
+                "answer_tokens_observed": 0,
+                "attempted": 96,
+                "completed": 96,
+                "exact_answer_scores": 0,
+                "finalized": true,
+                "manifest_sha256": "ffc9049a80695e55b0e0ef1f8fd7ab1ed7624a5c16346ec168aace8c81d5a9ca",
+                "scheduled": 96,
+                "stage": "main",
+                "unit": "family",
+                "units": 8
+              },
               "matched_pilot": {
                 "answer_tokens_observed": 0,
                 "attempted": 8,
@@ -2623,7 +2697,7 @@
           }
         },
         "returned_model": "gpt-6.2-sol",
-        "unique_requests": 184
+        "unique_requests": 376
       },
       "gpt-6.3-astra": {
         "catalog_created": 1796595975,
@@ -2763,6 +2837,18 @@
                 "stage": "pilot",
                 "unit": "family",
                 "units": 4
+              },
+              "prediction_core8": {
+                "answer_tokens_observed": 0,
+                "attempted": 96,
+                "completed": 96,
+                "exact_answer_scores": 0,
+                "finalized": true,
+                "manifest_sha256": "31e4bdfbfeda3ab8a3abebba8623dd4830d6c6b0821de1e24ae1856513614550",
+                "scheduled": 96,
+                "stage": "main",
+                "unit": "family",
+                "units": 8
               },
               "smoke_behavior": {
                 "answer_tokens_observed": 0,
@@ -2976,6 +3062,18 @@
                 "unit": "family",
                 "units": 4
               },
+              "prediction_core8": {
+                "answer_tokens_observed": 0,
+                "attempted": 96,
+                "completed": 96,
+                "exact_answer_scores": 0,
+                "finalized": true,
+                "manifest_sha256": "31e4bdfbfeda3ab8a3abebba8623dd4830d6c6b0821de1e24ae1856513614550",
+                "scheduled": 96,
+                "stage": "main",
+                "unit": "family",
+                "units": 8
+              },
               "smoke_behavior": {
                 "answer_tokens_observed": 0,
                 "attempted": 12,
@@ -3055,12 +3153,12 @@
           }
         },
         "returned_model": "gpt-6.3-astra",
-        "unique_requests": 184
+        "unique_requests": 376
       }
     },
-    "remaining_usd": 192.71006875,
+    "remaining_usd": 190.05469525,
     "rollout_hold_usd": 0.0,
-    "state": "waiting",
+    "state": "paused",
     "unknown": 0
   }
 }
