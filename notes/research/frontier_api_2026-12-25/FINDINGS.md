@@ -1,11 +1,11 @@
 # Findings from the frontier API runs
 
-The core release contains 13,802 attempted panel items across 116 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
+The core release contains 13,914 attempted panel items across 116 model, effort and panel combinations. Reused requests can contribute to multiple panels. The table gives unique calls and independently reconstructed accounting. Rates are in US dollars.
 
 | Provider | Unique calls | Unresolved charges | Estimated usage cost | Conservative liability |
 |---|---:|---:|---:|---:|
-| openai | 8,367 | 1 | 14.269897 | 33.493515 |
-| deepseek | 16,937 | 1 | 8.325289 | 19.988713 |
+| openai | 8,582 | 1 | 14.894289 | 34.995935 |
+| deepseek | 17,141 | 1 | 8.351734 | 20.127187 |
 
 ## Main experimental comparisons
 
@@ -322,10 +322,14 @@ The complete estimates for this panel appear under the model, effort and panel i
 
 The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
 
+### gpt-6.3-astra, low reasoning — prediction controls (prediction_controls)
+
+The complete estimates for this panel appear under the model, effort and panel identifier above in the [numerical release](estimates.json).
+
 ## Interpreting this release
 
 For settled retrieval and workshop failures, a positive contrast means the indicated task line raised predictions of success relative to exploration. On true successes it means the same change raised a correct prediction. The generated Yes rate and conditional candidate probability are different readouts. Unavailable answers remain in the identification bounds. The independent unit is a game for retrieval and workshop, a family for source reliability, and a rendering for the matched-history construction. The latter receives a finite-panel summary only. A narrow resampling interval on a finite panel with no observed variation does not establish equivalence.
 
 The [live matrix](MATRIX.md) records which gates passed for each setting. The [full estimates](estimates.json) include all released endpoints and the [evidence guide](RESULTS_GUIDE.md) describes the observation data and offline checks.
 
-Core scientific checkpoint `288c3e61108a67d67dda4c3d9d9fe80981960649b4b75a9aa8d9df245b92e6b6`.
+Core scientific checkpoint `0467c5141a1833774fdf4409e5c10abfc34a58af8dfeef6372dc9a79349834e7`.
