@@ -1,9 +1,9 @@
 {
   "deepseek": {
-    "attempts": 9338,
+    "attempts": 10298,
     "authorization_usd": 60,
-    "charges_usd": 5.946776546,
-    "liability_usd": 17.19281658,
+    "charges_usd": 6.976810556,
+    "liability_usd": 19.45927308,
     "main_admission": {
       "evidence_sha256": "79ce64bcf8d7c08d7e80bf071f61c3a8a80ca1a09e5fe69db4f2e3d8d072b730",
       "forecast_usd": 27.70409649,
@@ -216,8 +216,8 @@
               },
               "source_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 788,
-                "completed": 430,
+                "attempted": 980,
+                "completed": 543,
                 "exact_answer_scores": 0,
                 "finalized": false,
                 "manifest_sha256": "53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864",
@@ -514,10 +514,10 @@
                 "units": 2
               },
               "source_1": {
-                "answer_tokens_observed": 755,
-                "attempted": 790,
-                "completed": 769,
-                "exact_answer_scores": 755,
+                "answer_tokens_observed": 934,
+                "attempted": 982,
+                "completed": 952,
+                "exact_answer_scores": 934,
                 "finalized": false,
                 "manifest_sha256": "53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864",
                 "scheduled": 1056,
@@ -599,7 +599,7 @@
           }
         },
         "returned_model": "deepseek-flash",
-        "unique_requests": 4806
+        "unique_requests": 5318
       },
       "deepseek-v4-pro": {
         "catalog_signature": "95240137d712fdbe15176ef46f81eeb311dfc2cc9f85510198101dd48408f55f",
@@ -806,7 +806,7 @@
               },
               "source_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 774,
+                "attempted": 966,
                 "completed": 0,
                 "exact_answer_scores": 0,
                 "finalized": false,
@@ -1101,8 +1101,8 @@
               },
               "source_1": {
                 "answer_tokens_observed": 0,
-                "attempted": 784,
-                "completed": 784,
+                "attempted": 976,
+                "completed": 976,
                 "exact_answer_scores": 0,
                 "finalized": false,
                 "manifest_sha256": "53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864",
@@ -1161,19 +1161,19 @@
           }
         },
         "returned_model": "deepseek-v4-pro",
-        "unique_requests": 4532
+        "unique_requests": 4980
       }
     },
-    "remaining_usd": 42.80718342,
+    "remaining_usd": 40.54072692,
     "rollout_hold_usd": 4.06946664,
     "state": "paused",
     "unknown": 0
   },
   "openai": {
-    "attempts": 2360,
+    "attempts": 2640,
     "authorization_usd": 195,
-    "charges_usd": 2.4625485,
-    "liability_usd": 5.48379075,
+    "charges_usd": 2.7231539,
+    "liability_usd": 6.11558675,
     "main_admission": {
       "evidence_sha256": "da2a0a272cdfb0371a4ff750491591d8ed4099a3e6dca870cab5c1b50393aa2e",
       "forecast_usd": 3.6996843,
@@ -1710,7 +1710,7 @@
           }
         },
         "returned_model": "gpt-6-luna",
-        "unique_requests": 884
+        "unique_requests": 948
       },
       "gpt-6.1-terra": {
         "catalog_created": 1791908780,
@@ -2012,8 +2012,8 @@
               },
               "decision_controls": {
                 "answer_tokens_observed": 0,
-                "attempted": 144,
-                "completed": 144,
+                "attempted": 288,
+                "completed": 288,
                 "exact_answer_scores": 0,
                 "finalized": false,
                 "manifest_sha256": "8c17142814d1c50a4770b2e396957b22709c7aa7dc5d3f345e5bd0ea3255a4bc",
@@ -2253,7 +2253,7 @@
           }
         },
         "returned_model": "gpt-6.1-terra",
-        "unique_requests": 660
+        "unique_requests": 836
       },
       "gpt-6.2-sol": {
         "catalog_created": 1793642820,
@@ -3165,10 +3165,10 @@
           }
         },
         "returned_model": "gpt-6.3-astra",
-        "unique_requests": 408
+        "unique_requests": 448
       }
     },
-    "remaining_usd": 189.51620925,
+    "remaining_usd": 188.88441325,
     "rollout_hold_usd": 0.0,
     "state": "waiting",
     "unknown": 0
