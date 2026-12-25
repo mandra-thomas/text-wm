@@ -585,21 +585,21 @@
     },
     "deepseek-flash/none/sgu_primary": {
       "funded": true,
-      "guard_forecast_nd": 20308470,
-      "new_calls": 88,
-      "slice_reserve_nd": 40782300
+      "guard_forecast_nd": 12816960,
+      "new_calls": 56,
+      "slice_reserve_nd": 40501500
     },
     "deepseek-v4-pro/none/measurement_validation": {
       "funded": true,
-      "guard_forecast_nd": 647082480,
-      "new_calls": 112,
-      "slice_reserve_nd": 553992120
+      "guard_forecast_nd": 93090360,
+      "new_calls": 16,
+      "slice_reserve_nd": 93090360
     },
     "deepseek-v4-pro/none/role_controls": {
       "funded": true,
-      "guard_forecast_nd": 523290768,
-      "new_calls": 696,
-      "slice_reserve_nd": 309070080
+      "guard_forecast_nd": 475180992,
+      "new_calls": 632,
+      "slice_reserve_nd": 309624480
     },
     "deepseek-v4-pro/none/role_pilot": {
       "funded": true,
@@ -618,6 +618,12 @@
       "guard_forecast_nd": 5842850,
       "new_calls": 32,
       "slice_reserve_nd": 15602500
+    },
+    "gpt-6-luna/none/role_controls": {
+      "funded": true,
+      "guard_forecast_nd": 128794250,
+      "new_calls": 896,
+      "slice_reserve_nd": 7327000
     },
     "gpt-6-luna/none/role_pilot": {
       "funded": true,
@@ -650,7 +656,7 @@
       "slice_reserve_nd": 73310000
     },
     "gpt-6.1-terra/none/sgu_pilot": {
-      "funded": false,
+      "funded": true,
       "guard_forecast_nd": 50108500,
       "new_calls": 32,
       "slice_reserve_nd": 76625000
@@ -736,16 +742,48 @@
         "n": 96,
         "sign_disagreements": 1
       }
+    },
+    "deepseek-v4-pro": {
+      "cap_128": {
+        "completed": 96,
+        "exact": 96,
+        "literal_token_records": 26,
+        "median_mass_lower": 0.9999785476727813,
+        "meets_criteria": true,
+        "scheduled": 96,
+        "settled_failure": 12,
+        "settled_success": 12,
+        "truncated": 0,
+        "use_evidence": 12
+      },
+      "cap_32": {
+        "completed": 96,
+        "exact": 96,
+        "literal_token_records": 25,
+        "median_mass_lower": 0.9999828751141312,
+        "meets_criteria": true,
+        "scheduled": 96,
+        "settled_failure": 12,
+        "settled_success": 12,
+        "truncated": 0,
+        "use_evidence": 12
+      },
+      "paired": {
+        "largest_absolute_shift": 2.0677782724830003,
+        "median_absolute_shift": 0.15691102071500085,
+        "n": 96,
+        "sign_disagreements": 0
+      }
     }
   },
   "inputs_sha256": {
     "accounting.json": "1dd06c076725d2db074be9ca65283f5a1e664587c364da7aa1bb1af6f34ab2b1",
     "alf_extension/alf_repair.jsonl": "ec6d9fbc7f1530747fdf5208888645d1e9e20ddb7030b1399529c759d919e521",
     "alf_wording/index.json": "b15a3ebd7c12429d852ce845796c171d79520220206f72d711da7aea08f98817",
-    "diagnostic_verification/metrics.json": "14b4099c4e2f5794bfe588e711de78de337fd03cc080b8c3b9118e99a7772f0a",
-    "diagnostic_verification/observations.json": "2936d4d818373bbfa32ea5cf381fcf235c78ffeefff361aec0d3747e62e8c34f",
+    "diagnostic_verification/metrics.json": "e17ff294fbb6d94109b193cfc369de8838067b7eba0dcb41d9612afdd41b1215",
+    "diagnostic_verification/observations.json": "58dfee85efb779d7b1b71e26bfd1bd0d7dc675261de5bd3b8acbadc8b18ee531",
     "estimates.json": "8d6f9fcfc826951ae80b42fc76bf021cbc2958a4b9c5a51c86257ba0ad79979c",
-    "extensions/milestones.json": "5bd1ee1936c3de68345b81fb66f5b213f0fca4285aab2e84ab64e6696233b551",
+    "extensions/milestones.json": "ba3fa60199b528a0ed2e4b45e3ef7566a4ed504c223f75529cd76566936fa860",
     "first_extension/measurement_validation.jsonl": "f6abb2a6ca9afc887737ed6884c7c1b93249cf44d24eccb968a6d3dab710415f",
     "matrix.json": "562650ed95f62185cb411b49bf057be61974e5fe92466e2605a6ef16f57cc99a",
     "observations.jsonl.gz": "b85b17d5bfdd93de9a408601d5b66f257d2d1b2d20fdfbbd060dddad7d3cdaff",
@@ -758,17 +796,9 @@
       "estimate_nd": 12435612,
       "guard_nd": 28371000
     },
-    "deepseek-flash/high/craft_1": {
-      "estimate_nd": 19478880,
-      "guard_nd": 46296000
-    },
     "deepseek-flash/high/matched_1": {
       "estimate_nd": 73753200,
       "guard_nd": 147506400
-    },
-    "deepseek-flash/high/source_1": {
-      "estimate_nd": 297824610,
-      "guard_nd": 606562500
     },
     "deepseek-flash/none/alf_1": {
       "estimate_nd": 4922556,
@@ -778,33 +808,17 @@
       "estimate_nd": 22125210,
       "guard_nd": 51400500
     },
-    "deepseek-flash/none/source_1": {
-      "estimate_nd": 12738270,
-      "guard_nd": 34131900
-    },
     "deepseek-v4-pro/high/alf_1": {
       "estimate_nd": 121211024,
       "guard_nd": 272474400
-    },
-    "deepseek-v4-pro/high/craft_1": {
-      "estimate_nd": 137791852,
-      "guard_nd": 349407960
     },
     "deepseek-v4-pro/high/matched_1": {
       "estimate_nd": 596659712,
       "guard_nd": 1216512000
     },
-    "deepseek-v4-pro/high/source_1": {
-      "estimate_nd": 1138796648,
-      "guard_nd": 2360563920
-    },
     "deepseek-v4-pro/none/alf_1": {
       "estimate_nd": 17991688,
       "guard_nd": 56889360
-    },
-    "deepseek-v4-pro/none/craft_1": {
-      "estimate_nd": 32434248,
-      "guard_nd": 99657360
     },
     "deepseek-v4-pro/none/matched_1": {
       "estimate_nd": 9594112,
@@ -813,10 +827,6 @@
     "deepseek-v4-pro/none/prediction_core8": {
       "estimate_nd": 27473820,
       "guard_nd": 54947640
-    },
-    "deepseek-v4-pro/none/source_1": {
-      "estimate_nd": 47620760,
-      "guard_nd": 145873200
     },
     "gpt-6-luna/high/alf_1": {
       "estimate_nd": 8453800,
@@ -851,5 +861,5 @@
       "guard_nd": 854760000
     }
   },
-  "source_commit": "46bc2f6c4c6e15e40fb107bbafa5d3aed12c6583"
+  "source_commit": "40e71b8160a1d589e43faa5fd63b8129a7b5dcff"
 }

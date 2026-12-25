@@ -1,6 +1,6 @@
 # Current readiness by setting and endpoint
 
-These results use [public snapshot 46bc2f6c4c6e](https://github.com/mandra-thomas/text-wm/tree/46bc2f6c4c6e15e40fb107bbafa5d3aed12c6583/notes/research/frontier_api_2026-12-25). The [historical readiness table](../measurement_audit/READINESS.md) describes its earlier release. The [full grid](readiness.csv) separates practice qualification from funding, measured coverage and completed analyses. The [job table](jobs.csv) prices each shared job once.
+These results use [public snapshot 40e71b8160a1](https://github.com/mandra-thomas/text-wm/tree/40e71b8160a1d589e43faa5fd63b8129a7b5dcff/notes/research/frontier_api_2026-12-25). The [historical readiness table](../measurement_audit/READINESS.md) describes its earlier release. The [full grid](readiness.csv) separates practice qualification from funding, measured coverage and completed analyses. The [job table](jobs.csv) prices each shared job once.
 
 ## House and environment results
 
@@ -29,9 +29,9 @@ The original retrieval question leaves the object referent ambiguous. Flash with
 
 Flash originally aligned 95 of 96 pilot requests. Pro aligned two of 12 technical probes. Both original failures stand. The following fresh checks pair 96 questions across two output caps on 12 families. Another four families supply 120 behavioral calls. The 312-call progress field covers both parts. A first-position measurement can survive a length stop. Two successful cap screens cannot certify completed choices, equivalence between caps or the 1,104-question original practice requirement.
 
-**deepseek-flash, reasoning disabled** — verified score subset only, cap screen pass, 200 of 312 attempted. 32 tokens 96 of 96 exact / 128 tokens 96 of 96 exact. Paired sign disagreements occurred on 1 of 96 questions. The original gate remains closed.
+**deepseek-flash, reasoning disabled** — verified full diagnostic, cap screen pass, 312 of 312 attempted. 32 tokens 96 of 96 exact / 128 tokens 96 of 96 exact. Paired sign disagreements occurred on 1 of 96 questions. The original gate remains closed.
 
-**deepseek-v4-pro, reasoning disabled** — awaiting verified caps, cap screen no pass recorded, 0 of 312 attempted. No independently verified two-cap result in this release.
+**deepseek-v4-pro, reasoning disabled** — verified full diagnostic, cap screen pass, 312 of 312 attempted. 32 tokens 96 of 96 exact / 128 tokens 96 of 96 exact. Paired sign disagreements occurred on 0 of 96 questions. The original gate remains closed.
 
 ## Evidence available before dispatch and observed expenditure
 
