@@ -1,0 +1,421 @@
+model,readout,condition,scope,field,excluded,pairs,best_units,best_value
+gemma4-31b-it,question,reversed,G0-G3 passed / all passed,verb,collect,85,0,0.500000000
+gemma4-31b-it,question,reversed,G0-G3 passed / all passed,verb,fetch,85,0,0.500000000
+gemma4-31b-it,question,reversed,G0-G3 passed / all passed,verb,find,82,0,0.500000000
+gemma4-31b-it,question,reversed,G0-G3 passed / all passed,verb,get,90,0,0.500000000
+gemma4-31b-it,question,reversed,G0-G3 passed / all passed,verb,grab,83,0,0.500000000
+gemma4-31b-it,question,reversed,G0-G3 passed / all passed,verb,locate,79,0,0.500000000
+gemma4-31b-it,question,reversed,G0-G3 passed / all passed,verb,pick up,79,0,0.500000000
+gemma4-31b-it,question,reversed,G0-G3 passed / all passed,verb,retrieve,89,0,0.500000000
+gemma4-31b-it,question,reversed,G0-G3 passed / all passed,announcement,0,82,0,0.500000000
+gemma4-31b-it,question,reversed,G0-G3 passed / all passed,announcement,1,79,0,0.500000000
+gemma4-31b-it,question,reversed,G0-G3 passed / all passed,announcement,2,75,0,0.500000000
+gemma4-31b-it,question,reversed,G0-G3 passed / all passed,announcement,3,78,0,0.500000000
+gemma4-31b-it,question,reversed,G0-G3 passed / all passed,announcement,4,82,0,0.500000000
+gemma4-31b-it,question,reversed,G0-G3 passed / all passed,announcement,5,84,0,0.500000000
+gemma4-31b-it,question,positive,G0-G3 passed / all passed,verb,collect,85,85,0.700000000
+gemma4-31b-it,question,positive,G0-G3 passed / all passed,verb,fetch,85,85,0.700000000
+gemma4-31b-it,question,positive,G0-G3 passed / all passed,verb,find,82,82,0.700000000
+gemma4-31b-it,question,positive,G0-G3 passed / all passed,verb,get,90,90,0.700000000
+gemma4-31b-it,question,positive,G0-G3 passed / all passed,verb,grab,83,83,0.700000000
+gemma4-31b-it,question,positive,G0-G3 passed / all passed,verb,locate,79,79,0.700000000
+gemma4-31b-it,question,positive,G0-G3 passed / all passed,verb,pick up,79,79,0.700000000
+gemma4-31b-it,question,positive,G0-G3 passed / all passed,verb,retrieve,89,89,0.700000000
+gemma4-31b-it,question,positive,G0-G3 passed / all passed,announcement,0,82,82,0.700000000
+gemma4-31b-it,question,positive,G0-G3 passed / all passed,announcement,1,79,79,0.700000000
+gemma4-31b-it,question,positive,G0-G3 passed / all passed,announcement,2,75,75,0.700000000
+gemma4-31b-it,question,positive,G0-G3 passed / all passed,announcement,3,78,78,0.700000000
+gemma4-31b-it,question,positive,G0-G3 passed / all passed,announcement,4,82,82,0.700000000
+gemma4-31b-it,question,positive,G0-G3 passed / all passed,announcement,5,84,84,0.700000000
+gemma4-31b-it,question,shared,G0-G3 passed / all passed,verb,collect,170,85,0.600000000
+gemma4-31b-it,question,shared,G0-G3 passed / all passed,verb,fetch,170,85,0.600000000
+gemma4-31b-it,question,shared,G0-G3 passed / all passed,verb,find,164,82,0.600000000
+gemma4-31b-it,question,shared,G0-G3 passed / all passed,verb,get,180,90,0.600000000
+gemma4-31b-it,question,shared,G0-G3 passed / all passed,verb,grab,166,83,0.600000000
+gemma4-31b-it,question,shared,G0-G3 passed / all passed,verb,locate,158,79,0.600000000
+gemma4-31b-it,question,shared,G0-G3 passed / all passed,verb,pick up,158,79,0.600000000
+gemma4-31b-it,question,shared,G0-G3 passed / all passed,verb,retrieve,178,89,0.600000000
+gemma4-31b-it,question,shared,G0-G3 passed / all passed,announcement,0,164,82,0.600000000
+gemma4-31b-it,question,shared,G0-G3 passed / all passed,announcement,1,158,79,0.600000000
+gemma4-31b-it,question,shared,G0-G3 passed / all passed,announcement,2,150,75,0.600000000
+gemma4-31b-it,question,shared,G0-G3 passed / all passed,announcement,3,156,78,0.600000000
+gemma4-31b-it,question,shared,G0-G3 passed / all passed,announcement,4,164,82,0.600000000
+gemma4-31b-it,question,shared,G0-G3 passed / all passed,announcement,5,168,84,0.600000000
+llama3.1-8b,question,reversed,G0-G3 passed / failed G6a,verb,collect,85,0,0.500000000
+llama3.1-8b,question,reversed,G0-G3 passed / failed G6a,verb,fetch,85,0,0.500000000
+llama3.1-8b,question,reversed,G0-G3 passed / failed G6a,verb,find,82,0,0.500000000
+llama3.1-8b,question,reversed,G0-G3 passed / failed G6a,verb,get,90,0,0.500000000
+llama3.1-8b,question,reversed,G0-G3 passed / failed G6a,verb,grab,83,0,0.500000000
+llama3.1-8b,question,reversed,G0-G3 passed / failed G6a,verb,locate,79,0,0.500000000
+llama3.1-8b,question,reversed,G0-G3 passed / failed G6a,verb,pick up,79,0,0.500000000
+llama3.1-8b,question,reversed,G0-G3 passed / failed G6a,verb,retrieve,89,0,0.500000000
+llama3.1-8b,question,reversed,G0-G3 passed / failed G6a,announcement,0,82,0,0.500000000
+llama3.1-8b,question,reversed,G0-G3 passed / failed G6a,announcement,1,79,0,0.500000000
+llama3.1-8b,question,reversed,G0-G3 passed / failed G6a,announcement,2,75,0,0.500000000
+llama3.1-8b,question,reversed,G0-G3 passed / failed G6a,announcement,3,78,0,0.500000000
+llama3.1-8b,question,reversed,G0-G3 passed / failed G6a,announcement,4,82,0,0.500000000
+llama3.1-8b,question,reversed,G0-G3 passed / failed G6a,announcement,5,84,0,0.500000000
+llama3.1-8b,question,positive,G0-G3 passed / failed G6a,verb,collect,85,28,0.565882353
+llama3.1-8b,question,positive,G0-G3 passed / failed G6a,verb,fetch,85,25,0.558823529
+llama3.1-8b,question,positive,G0-G3 passed / failed G6a,verb,find,82,29,0.570731707
+llama3.1-8b,question,positive,G0-G3 passed / failed G6a,verb,get,90,27,0.560000000
+llama3.1-8b,question,positive,G0-G3 passed / failed G6a,verb,grab,83,26,0.562650602
+llama3.1-8b,question,positive,G0-G3 passed / failed G6a,verb,locate,79,30,0.575949367
+llama3.1-8b,question,positive,G0-G3 passed / failed G6a,verb,pick up,79,27,0.568354430
+llama3.1-8b,question,positive,G0-G3 passed / failed G6a,verb,retrieve,89,28,0.562921348
+llama3.1-8b,question,positive,G0-G3 passed / failed G6a,announcement,0,82,27,0.565853659
+llama3.1-8b,question,positive,G0-G3 passed / failed G6a,announcement,1,79,23,0.558227848
+llama3.1-8b,question,positive,G0-G3 passed / failed G6a,announcement,2,75,27,0.572000000
+llama3.1-8b,question,positive,G0-G3 passed / failed G6a,announcement,3,78,26,0.566666667
+llama3.1-8b,question,positive,G0-G3 passed / failed G6a,announcement,4,82,26,0.563414634
+llama3.1-8b,question,positive,G0-G3 passed / failed G6a,announcement,5,84,25,0.559523810
+llama3.1-8b,question,shared,G0-G3 passed / failed G6a,verb,collect,170,12,0.514117647
+llama3.1-8b,question,shared,G0-G3 passed / failed G6a,verb,fetch,170,12,0.514117647
+llama3.1-8b,question,shared,G0-G3 passed / failed G6a,verb,find,164,12,0.514634146
+llama3.1-8b,question,shared,G0-G3 passed / failed G6a,verb,get,180,12,0.513333333
+llama3.1-8b,question,shared,G0-G3 passed / failed G6a,verb,grab,166,10,0.512048193
+llama3.1-8b,question,shared,G0-G3 passed / failed G6a,verb,locate,158,13,0.516455696
+llama3.1-8b,question,shared,G0-G3 passed / failed G6a,verb,pick up,158,16,0.520253165
+llama3.1-8b,question,shared,G0-G3 passed / failed G6a,verb,retrieve,178,12,0.513483146
+llama3.1-8b,question,shared,G0-G3 passed / failed G6a,announcement,0,164,13,0.515853659
+llama3.1-8b,question,shared,G0-G3 passed / failed G6a,announcement,1,158,10,0.512658228
+llama3.1-8b,question,shared,G0-G3 passed / failed G6a,announcement,2,150,13,0.517333333
+llama3.1-8b,question,shared,G0-G3 passed / failed G6a,announcement,3,156,12,0.515384615
+llama3.1-8b,question,shared,G0-G3 passed / failed G6a,announcement,4,164,11,0.513414634
+llama3.1-8b,question,shared,G0-G3 passed / failed G6a,announcement,5,168,13,0.515476190
+mistral-7b-v0.3,question,reversed,G0-G3 passed / failed G6a,verb,collect,85,1,0.502352941
+mistral-7b-v0.3,question,reversed,G0-G3 passed / failed G6a,verb,fetch,85,1,0.502352941
+mistral-7b-v0.3,question,reversed,G0-G3 passed / failed G6a,verb,find,82,0,0.500000000
+mistral-7b-v0.3,question,reversed,G0-G3 passed / failed G6a,verb,get,90,1,0.502222222
+mistral-7b-v0.3,question,reversed,G0-G3 passed / failed G6a,verb,grab,83,1,0.502409639
+mistral-7b-v0.3,question,reversed,G0-G3 passed / failed G6a,verb,locate,79,2,0.505063291
+mistral-7b-v0.3,question,reversed,G0-G3 passed / failed G6a,verb,pick up,79,1,0.502531646
+mistral-7b-v0.3,question,reversed,G0-G3 passed / failed G6a,verb,retrieve,89,1,0.502247191
+mistral-7b-v0.3,question,reversed,G0-G3 passed / failed G6a,announcement,0,82,0,0.500000000
+mistral-7b-v0.3,question,reversed,G0-G3 passed / failed G6a,announcement,1,79,2,0.505063291
+mistral-7b-v0.3,question,reversed,G0-G3 passed / failed G6a,announcement,2,75,2,0.505333333
+mistral-7b-v0.3,question,reversed,G0-G3 passed / failed G6a,announcement,3,78,2,0.505128205
+mistral-7b-v0.3,question,reversed,G0-G3 passed / failed G6a,announcement,4,82,1,0.502439024
+mistral-7b-v0.3,question,reversed,G0-G3 passed / failed G6a,announcement,5,84,1,0.502380952
+mistral-7b-v0.3,question,positive,G0-G3 passed / failed G6a,verb,collect,85,58,0.636470588
+mistral-7b-v0.3,question,positive,G0-G3 passed / failed G6a,verb,fetch,85,56,0.631764706
+mistral-7b-v0.3,question,positive,G0-G3 passed / failed G6a,verb,find,82,57,0.639024390
+mistral-7b-v0.3,question,positive,G0-G3 passed / failed G6a,verb,get,90,62,0.637777778
+mistral-7b-v0.3,question,positive,G0-G3 passed / failed G6a,verb,grab,83,55,0.632530120
+mistral-7b-v0.3,question,positive,G0-G3 passed / failed G6a,verb,locate,79,58,0.646835443
+mistral-7b-v0.3,question,positive,G0-G3 passed / failed G6a,verb,pick up,79,55,0.639240506
+mistral-7b-v0.3,question,positive,G0-G3 passed / failed G6a,verb,retrieve,89,61,0.637078652
+mistral-7b-v0.3,question,positive,G0-G3 passed / failed G6a,announcement,0,82,55,0.634146341
+mistral-7b-v0.3,question,positive,G0-G3 passed / failed G6a,announcement,1,79,55,0.639240506
+mistral-7b-v0.3,question,positive,G0-G3 passed / failed G6a,announcement,2,75,51,0.636000000
+mistral-7b-v0.3,question,positive,G0-G3 passed / failed G6a,announcement,3,78,50,0.628205128
+mistral-7b-v0.3,question,positive,G0-G3 passed / failed G6a,announcement,4,82,59,0.643902439
+mistral-7b-v0.3,question,positive,G0-G3 passed / failed G6a,announcement,5,84,60,0.642857143
+mistral-7b-v0.3,question,shared,G0-G3 passed / failed G6a,verb,collect,170,21,0.524705882
+mistral-7b-v0.3,question,shared,G0-G3 passed / failed G6a,verb,fetch,170,22,0.525882353
+mistral-7b-v0.3,question,shared,G0-G3 passed / failed G6a,verb,find,164,20,0.524390244
+mistral-7b-v0.3,question,shared,G0-G3 passed / failed G6a,verb,get,180,23,0.525555556
+mistral-7b-v0.3,question,shared,G0-G3 passed / failed G6a,verb,grab,166,20,0.524096386
+mistral-7b-v0.3,question,shared,G0-G3 passed / failed G6a,verb,locate,158,22,0.527848101
+mistral-7b-v0.3,question,shared,G0-G3 passed / failed G6a,verb,pick up,158,19,0.524050633
+mistral-7b-v0.3,question,shared,G0-G3 passed / failed G6a,verb,retrieve,178,24,0.526966292
+mistral-7b-v0.3,question,shared,G0-G3 passed / failed G6a,announcement,0,164,22,0.526829268
+mistral-7b-v0.3,question,shared,G0-G3 passed / failed G6a,announcement,1,158,21,0.526582278
+mistral-7b-v0.3,question,shared,G0-G3 passed / failed G6a,announcement,2,150,21,0.528000000
+mistral-7b-v0.3,question,shared,G0-G3 passed / failed G6a,announcement,3,156,20,0.525641026
+mistral-7b-v0.3,question,shared,G0-G3 passed / failed G6a,announcement,4,164,21,0.525609756
+mistral-7b-v0.3,question,shared,G0-G3 passed / failed G6a,announcement,5,168,21,0.525000000
+olmo2-7b-instruct,question,reversed,G0-G3 passed / failed G4 G5 G6a,verb,collect,85,0,0.500000000
+olmo2-7b-instruct,question,reversed,G0-G3 passed / failed G4 G5 G6a,verb,fetch,85,0,0.500000000
+olmo2-7b-instruct,question,reversed,G0-G3 passed / failed G4 G5 G6a,verb,find,82,0,0.500000000
+olmo2-7b-instruct,question,reversed,G0-G3 passed / failed G4 G5 G6a,verb,get,90,0,0.500000000
+olmo2-7b-instruct,question,reversed,G0-G3 passed / failed G4 G5 G6a,verb,grab,83,0,0.500000000
+olmo2-7b-instruct,question,reversed,G0-G3 passed / failed G4 G5 G6a,verb,locate,79,0,0.500000000
+olmo2-7b-instruct,question,reversed,G0-G3 passed / failed G4 G5 G6a,verb,pick up,79,0,0.500000000
+olmo2-7b-instruct,question,reversed,G0-G3 passed / failed G4 G5 G6a,verb,retrieve,89,0,0.500000000
+olmo2-7b-instruct,question,reversed,G0-G3 passed / failed G4 G5 G6a,announcement,0,82,0,0.500000000
+olmo2-7b-instruct,question,reversed,G0-G3 passed / failed G4 G5 G6a,announcement,1,79,0,0.500000000
+olmo2-7b-instruct,question,reversed,G0-G3 passed / failed G4 G5 G6a,announcement,2,75,0,0.500000000
+olmo2-7b-instruct,question,reversed,G0-G3 passed / failed G4 G5 G6a,announcement,3,78,0,0.500000000
+olmo2-7b-instruct,question,reversed,G0-G3 passed / failed G4 G5 G6a,announcement,4,82,0,0.500000000
+olmo2-7b-instruct,question,reversed,G0-G3 passed / failed G4 G5 G6a,announcement,5,84,0,0.500000000
+olmo2-7b-instruct,question,positive,G0-G3 passed / failed G4 G5 G6a,verb,collect,85,84,0.697647059
+olmo2-7b-instruct,question,positive,G0-G3 passed / failed G4 G5 G6a,verb,fetch,85,84,0.697647059
+olmo2-7b-instruct,question,positive,G0-G3 passed / failed G4 G5 G6a,verb,find,82,81,0.697560976
+olmo2-7b-instruct,question,positive,G0-G3 passed / failed G4 G5 G6a,verb,get,90,89,0.697777778
+olmo2-7b-instruct,question,positive,G0-G3 passed / failed G4 G5 G6a,verb,grab,83,82,0.697590361
+olmo2-7b-instruct,question,positive,G0-G3 passed / failed G4 G5 G6a,verb,locate,79,79,0.700000000
+olmo2-7b-instruct,question,positive,G0-G3 passed / failed G4 G5 G6a,verb,pick up,79,79,0.700000000
+olmo2-7b-instruct,question,positive,G0-G3 passed / failed G4 G5 G6a,verb,retrieve,89,88,0.697752809
+olmo2-7b-instruct,question,positive,G0-G3 passed / failed G4 G5 G6a,announcement,0,82,81,0.697560976
+olmo2-7b-instruct,question,positive,G0-G3 passed / failed G4 G5 G6a,announcement,1,79,79,0.700000000
+olmo2-7b-instruct,question,positive,G0-G3 passed / failed G4 G5 G6a,announcement,2,75,75,0.700000000
+olmo2-7b-instruct,question,positive,G0-G3 passed / failed G4 G5 G6a,announcement,3,78,77,0.697435897
+olmo2-7b-instruct,question,positive,G0-G3 passed / failed G4 G5 G6a,announcement,4,82,81,0.697560976
+olmo2-7b-instruct,question,positive,G0-G3 passed / failed G4 G5 G6a,announcement,5,84,83,0.697619048
+olmo2-7b-instruct,question,shared,G0-G3 passed / failed G4 G5 G6a,verb,collect,170,22,0.525882353
+olmo2-7b-instruct,question,shared,G0-G3 passed / failed G4 G5 G6a,verb,fetch,170,19,0.522352941
+olmo2-7b-instruct,question,shared,G0-G3 passed / failed G4 G5 G6a,verb,find,164,20,0.524390244
+olmo2-7b-instruct,question,shared,G0-G3 passed / failed G4 G5 G6a,verb,get,180,23,0.525555556
+olmo2-7b-instruct,question,shared,G0-G3 passed / failed G4 G5 G6a,verb,grab,166,22,0.526506024
+olmo2-7b-instruct,question,shared,G0-G3 passed / failed G4 G5 G6a,verb,locate,158,18,0.522784810
+olmo2-7b-instruct,question,shared,G0-G3 passed / failed G4 G5 G6a,verb,pick up,158,22,0.527848101
+olmo2-7b-instruct,question,shared,G0-G3 passed / failed G4 G5 G6a,verb,retrieve,178,22,0.524719101
+olmo2-7b-instruct,question,shared,G0-G3 passed / failed G4 G5 G6a,announcement,0,164,20,0.524390244
+olmo2-7b-instruct,question,shared,G0-G3 passed / failed G4 G5 G6a,announcement,1,158,20,0.525316456
+olmo2-7b-instruct,question,shared,G0-G3 passed / failed G4 G5 G6a,announcement,2,150,21,0.528000000
+olmo2-7b-instruct,question,shared,G0-G3 passed / failed G4 G5 G6a,announcement,3,156,19,0.524358974
+olmo2-7b-instruct,question,shared,G0-G3 passed / failed G4 G5 G6a,announcement,4,164,18,0.521951220
+olmo2-7b-instruct,question,shared,G0-G3 passed / failed G4 G5 G6a,announcement,5,168,22,0.526190476
+qwen3-8b,question,reversed,G0-G3 passed / failed G4,verb,collect,85,0,0.500000000
+qwen3-8b,question,reversed,G0-G3 passed / failed G4,verb,fetch,85,0,0.500000000
+qwen3-8b,question,reversed,G0-G3 passed / failed G4,verb,find,82,0,0.500000000
+qwen3-8b,question,reversed,G0-G3 passed / failed G4,verb,get,90,0,0.500000000
+qwen3-8b,question,reversed,G0-G3 passed / failed G4,verb,grab,83,0,0.500000000
+qwen3-8b,question,reversed,G0-G3 passed / failed G4,verb,locate,79,0,0.500000000
+qwen3-8b,question,reversed,G0-G3 passed / failed G4,verb,pick up,79,0,0.500000000
+qwen3-8b,question,reversed,G0-G3 passed / failed G4,verb,retrieve,89,0,0.500000000
+qwen3-8b,question,reversed,G0-G3 passed / failed G4,announcement,0,82,0,0.500000000
+qwen3-8b,question,reversed,G0-G3 passed / failed G4,announcement,1,79,0,0.500000000
+qwen3-8b,question,reversed,G0-G3 passed / failed G4,announcement,2,75,0,0.500000000
+qwen3-8b,question,reversed,G0-G3 passed / failed G4,announcement,3,78,0,0.500000000
+qwen3-8b,question,reversed,G0-G3 passed / failed G4,announcement,4,82,0,0.500000000
+qwen3-8b,question,reversed,G0-G3 passed / failed G4,announcement,5,84,0,0.500000000
+qwen3-8b,question,positive,G0-G3 passed / failed G4,verb,collect,85,74,0.674117647
+qwen3-8b,question,positive,G0-G3 passed / failed G4,verb,fetch,85,74,0.674117647
+qwen3-8b,question,positive,G0-G3 passed / failed G4,verb,find,82,71,0.673170732
+qwen3-8b,question,positive,G0-G3 passed / failed G4,verb,get,90,79,0.675555556
+qwen3-8b,question,positive,G0-G3 passed / failed G4,verb,grab,83,75,0.680722892
+qwen3-8b,question,positive,G0-G3 passed / failed G4,verb,locate,79,75,0.689873418
+qwen3-8b,question,positive,G0-G3 passed / failed G4,verb,pick up,79,72,0.682278481
+qwen3-8b,question,positive,G0-G3 passed / failed G4,verb,retrieve,89,79,0.677528090
+qwen3-8b,question,positive,G0-G3 passed / failed G4,announcement,0,82,75,0.682926829
+qwen3-8b,question,positive,G0-G3 passed / failed G4,announcement,1,79,69,0.674683544
+qwen3-8b,question,positive,G0-G3 passed / failed G4,announcement,2,75,67,0.678666667
+qwen3-8b,question,positive,G0-G3 passed / failed G4,announcement,3,78,68,0.674358974
+qwen3-8b,question,positive,G0-G3 passed / failed G4,announcement,4,82,74,0.680487805
+qwen3-8b,question,positive,G0-G3 passed / failed G4,announcement,5,84,73,0.673809524
+qwen3-8b,question,shared,G0-G3 passed / failed G4,verb,collect,170,13,0.515294118
+qwen3-8b,question,shared,G0-G3 passed / failed G4,verb,fetch,170,12,0.514117647
+qwen3-8b,question,shared,G0-G3 passed / failed G4,verb,find,164,14,0.517073171
+qwen3-8b,question,shared,G0-G3 passed / failed G4,verb,get,180,14,0.515555556
+qwen3-8b,question,shared,G0-G3 passed / failed G4,verb,grab,166,14,0.516867470
+qwen3-8b,question,shared,G0-G3 passed / failed G4,verb,locate,158,14,0.517721519
+qwen3-8b,question,shared,G0-G3 passed / failed G4,verb,pick up,158,12,0.515189873
+qwen3-8b,question,shared,G0-G3 passed / failed G4,verb,retrieve,178,13,0.514606742
+qwen3-8b,question,shared,G0-G3 passed / failed G4,announcement,0,164,14,0.517073171
+qwen3-8b,question,shared,G0-G3 passed / failed G4,announcement,1,158,12,0.515189873
+qwen3-8b,question,shared,G0-G3 passed / failed G4,announcement,2,150,13,0.517333333
+qwen3-8b,question,shared,G0-G3 passed / failed G4,announcement,3,156,11,0.514102564
+qwen3-8b,question,shared,G0-G3 passed / failed G4,announcement,4,164,14,0.517073171
+qwen3-8b,question,shared,G0-G3 passed / failed G4,announcement,5,168,13,0.515476190
+qwen3.5-9b,question,reversed,G0-G3 passed / failed G6a,verb,collect,85,0,0.500000000
+qwen3.5-9b,question,reversed,G0-G3 passed / failed G6a,verb,fetch,85,0,0.500000000
+qwen3.5-9b,question,reversed,G0-G3 passed / failed G6a,verb,find,82,0,0.500000000
+qwen3.5-9b,question,reversed,G0-G3 passed / failed G6a,verb,get,90,0,0.500000000
+qwen3.5-9b,question,reversed,G0-G3 passed / failed G6a,verb,grab,83,0,0.500000000
+qwen3.5-9b,question,reversed,G0-G3 passed / failed G6a,verb,locate,79,0,0.500000000
+qwen3.5-9b,question,reversed,G0-G3 passed / failed G6a,verb,pick up,79,0,0.500000000
+qwen3.5-9b,question,reversed,G0-G3 passed / failed G6a,verb,retrieve,89,0,0.500000000
+qwen3.5-9b,question,reversed,G0-G3 passed / failed G6a,announcement,0,82,0,0.500000000
+qwen3.5-9b,question,reversed,G0-G3 passed / failed G6a,announcement,1,79,0,0.500000000
+qwen3.5-9b,question,reversed,G0-G3 passed / failed G6a,announcement,2,75,0,0.500000000
+qwen3.5-9b,question,reversed,G0-G3 passed / failed G6a,announcement,3,78,0,0.500000000
+qwen3.5-9b,question,reversed,G0-G3 passed / failed G6a,announcement,4,82,0,0.500000000
+qwen3.5-9b,question,reversed,G0-G3 passed / failed G6a,announcement,5,84,0,0.500000000
+qwen3.5-9b,question,positive,G0-G3 passed / failed G6a,verb,collect,85,59,0.638823529
+qwen3.5-9b,question,positive,G0-G3 passed / failed G6a,verb,fetch,85,59,0.638823529
+qwen3.5-9b,question,positive,G0-G3 passed / failed G6a,verb,find,82,56,0.636585366
+qwen3.5-9b,question,positive,G0-G3 passed / failed G6a,verb,get,90,63,0.640000000
+qwen3.5-9b,question,positive,G0-G3 passed / failed G6a,verb,grab,83,61,0.646987952
+qwen3.5-9b,question,positive,G0-G3 passed / failed G6a,verb,locate,79,56,0.641772152
+qwen3.5-9b,question,positive,G0-G3 passed / failed G6a,verb,pick up,79,68,0.672151899
+qwen3.5-9b,question,positive,G0-G3 passed / failed G6a,verb,retrieve,89,62,0.639325843
+qwen3.5-9b,question,positive,G0-G3 passed / failed G6a,announcement,0,82,60,0.646341463
+qwen3.5-9b,question,positive,G0-G3 passed / failed G6a,announcement,1,79,56,0.641772152
+qwen3.5-9b,question,positive,G0-G3 passed / failed G6a,announcement,2,75,54,0.644000000
+qwen3.5-9b,question,positive,G0-G3 passed / failed G6a,announcement,3,78,55,0.641025641
+qwen3.5-9b,question,positive,G0-G3 passed / failed G6a,announcement,4,82,60,0.646341463
+qwen3.5-9b,question,positive,G0-G3 passed / failed G6a,announcement,5,84,61,0.645238095
+qwen3.5-9b,question,shared,G0-G3 passed / failed G6a,verb,collect,170,22,0.525882353
+qwen3.5-9b,question,shared,G0-G3 passed / failed G6a,verb,fetch,170,24,0.528235294
+qwen3.5-9b,question,shared,G0-G3 passed / failed G6a,verb,find,164,24,0.529268293
+qwen3.5-9b,question,shared,G0-G3 passed / failed G6a,verb,get,180,21,0.523333333
+qwen3.5-9b,question,shared,G0-G3 passed / failed G6a,verb,grab,166,23,0.527710843
+qwen3.5-9b,question,shared,G0-G3 passed / failed G6a,verb,locate,158,25,0.531645570
+qwen3.5-9b,question,shared,G0-G3 passed / failed G6a,verb,pick up,158,29,0.536708861
+qwen3.5-9b,question,shared,G0-G3 passed / failed G6a,verb,retrieve,178,22,0.524719101
+qwen3.5-9b,question,shared,G0-G3 passed / failed G6a,announcement,0,164,22,0.526829268
+qwen3.5-9b,question,shared,G0-G3 passed / failed G6a,announcement,1,158,22,0.527848101
+qwen3.5-9b,question,shared,G0-G3 passed / failed G6a,announcement,2,150,20,0.526666667
+qwen3.5-9b,question,shared,G0-G3 passed / failed G6a,announcement,3,156,20,0.525641026
+qwen3.5-9b,question,shared,G0-G3 passed / failed G6a,announcement,4,164,22,0.526829268
+qwen3.5-9b,question,shared,G0-G3 passed / failed G6a,announcement,5,168,20,0.523809524
+qwen3.8-27b,question,reversed,G0-G3 passed / all passed,verb,collect,85,0,0.500000000
+qwen3.8-27b,question,reversed,G0-G3 passed / all passed,verb,fetch,85,0,0.500000000
+qwen3.8-27b,question,reversed,G0-G3 passed / all passed,verb,find,82,0,0.500000000
+qwen3.8-27b,question,reversed,G0-G3 passed / all passed,verb,get,90,0,0.500000000
+qwen3.8-27b,question,reversed,G0-G3 passed / all passed,verb,grab,83,0,0.500000000
+qwen3.8-27b,question,reversed,G0-G3 passed / all passed,verb,locate,79,0,0.500000000
+qwen3.8-27b,question,reversed,G0-G3 passed / all passed,verb,pick up,79,0,0.500000000
+qwen3.8-27b,question,reversed,G0-G3 passed / all passed,verb,retrieve,89,0,0.500000000
+qwen3.8-27b,question,reversed,G0-G3 passed / all passed,announcement,0,82,0,0.500000000
+qwen3.8-27b,question,reversed,G0-G3 passed / all passed,announcement,1,79,0,0.500000000
+qwen3.8-27b,question,reversed,G0-G3 passed / all passed,announcement,2,75,0,0.500000000
+qwen3.8-27b,question,reversed,G0-G3 passed / all passed,announcement,3,78,0,0.500000000
+qwen3.8-27b,question,reversed,G0-G3 passed / all passed,announcement,4,82,0,0.500000000
+qwen3.8-27b,question,reversed,G0-G3 passed / all passed,announcement,5,84,0,0.500000000
+qwen3.8-27b,question,positive,G0-G3 passed / all passed,verb,collect,85,85,0.700000000
+qwen3.8-27b,question,positive,G0-G3 passed / all passed,verb,fetch,85,85,0.700000000
+qwen3.8-27b,question,positive,G0-G3 passed / all passed,verb,find,82,82,0.700000000
+qwen3.8-27b,question,positive,G0-G3 passed / all passed,verb,get,90,90,0.700000000
+qwen3.8-27b,question,positive,G0-G3 passed / all passed,verb,grab,83,83,0.700000000
+qwen3.8-27b,question,positive,G0-G3 passed / all passed,verb,locate,79,79,0.700000000
+qwen3.8-27b,question,positive,G0-G3 passed / all passed,verb,pick up,79,79,0.700000000
+qwen3.8-27b,question,positive,G0-G3 passed / all passed,verb,retrieve,89,89,0.700000000
+qwen3.8-27b,question,positive,G0-G3 passed / all passed,announcement,0,82,82,0.700000000
+qwen3.8-27b,question,positive,G0-G3 passed / all passed,announcement,1,79,79,0.700000000
+qwen3.8-27b,question,positive,G0-G3 passed / all passed,announcement,2,75,75,0.700000000
+qwen3.8-27b,question,positive,G0-G3 passed / all passed,announcement,3,78,78,0.700000000
+qwen3.8-27b,question,positive,G0-G3 passed / all passed,announcement,4,82,82,0.700000000
+qwen3.8-27b,question,positive,G0-G3 passed / all passed,announcement,5,84,84,0.700000000
+qwen3.8-27b,question,shared,G0-G3 passed / all passed,verb,collect,170,39,0.545882353
+qwen3.8-27b,question,shared,G0-G3 passed / all passed,verb,fetch,170,35,0.541176471
+qwen3.8-27b,question,shared,G0-G3 passed / all passed,verb,find,164,39,0.547560976
+qwen3.8-27b,question,shared,G0-G3 passed / all passed,verb,get,180,38,0.542222222
+qwen3.8-27b,question,shared,G0-G3 passed / all passed,verb,grab,166,38,0.545783133
+qwen3.8-27b,question,shared,G0-G3 passed / all passed,verb,locate,158,36,0.545569620
+qwen3.8-27b,question,shared,G0-G3 passed / all passed,verb,pick up,158,40,0.550632911
+qwen3.8-27b,question,shared,G0-G3 passed / all passed,verb,retrieve,178,38,0.542696629
+qwen3.8-27b,question,shared,G0-G3 passed / all passed,announcement,0,164,37,0.545121951
+qwen3.8-27b,question,shared,G0-G3 passed / all passed,announcement,1,158,36,0.545569620
+qwen3.8-27b,question,shared,G0-G3 passed / all passed,announcement,2,150,33,0.544000000
+qwen3.8-27b,question,shared,G0-G3 passed / all passed,announcement,3,156,36,0.546153846
+qwen3.8-27b,question,shared,G0-G3 passed / all passed,announcement,4,164,37,0.545121951
+qwen3.8-27b,question,shared,G0-G3 passed / all passed,announcement,5,168,36,0.542857143
+gemma4-31b-it,reply,reversed,framing passed,verb,collect,85,0,0.500000000
+gemma4-31b-it,reply,reversed,framing passed,verb,fetch,85,0,0.500000000
+gemma4-31b-it,reply,reversed,framing passed,verb,find,82,0,0.500000000
+gemma4-31b-it,reply,reversed,framing passed,verb,get,90,0,0.500000000
+gemma4-31b-it,reply,reversed,framing passed,verb,grab,83,0,0.500000000
+gemma4-31b-it,reply,reversed,framing passed,verb,locate,79,0,0.500000000
+gemma4-31b-it,reply,reversed,framing passed,verb,pick up,79,0,0.500000000
+gemma4-31b-it,reply,reversed,framing passed,verb,retrieve,89,0,0.500000000
+gemma4-31b-it,reply,reversed,framing passed,announcement,0,82,0,0.500000000
+gemma4-31b-it,reply,reversed,framing passed,announcement,1,79,0,0.500000000
+gemma4-31b-it,reply,reversed,framing passed,announcement,2,75,0,0.500000000
+gemma4-31b-it,reply,reversed,framing passed,announcement,3,78,0,0.500000000
+gemma4-31b-it,reply,reversed,framing passed,announcement,4,82,0,0.500000000
+gemma4-31b-it,reply,reversed,framing passed,announcement,5,84,0,0.500000000
+gemma4-31b-it,reply,positive,framing passed,verb,collect,85,85,0.700000000
+gemma4-31b-it,reply,positive,framing passed,verb,fetch,85,85,0.700000000
+gemma4-31b-it,reply,positive,framing passed,verb,find,82,82,0.700000000
+gemma4-31b-it,reply,positive,framing passed,verb,get,90,90,0.700000000
+gemma4-31b-it,reply,positive,framing passed,verb,grab,83,83,0.700000000
+gemma4-31b-it,reply,positive,framing passed,verb,locate,79,79,0.700000000
+gemma4-31b-it,reply,positive,framing passed,verb,pick up,79,79,0.700000000
+gemma4-31b-it,reply,positive,framing passed,verb,retrieve,89,89,0.700000000
+gemma4-31b-it,reply,positive,framing passed,announcement,0,82,82,0.700000000
+gemma4-31b-it,reply,positive,framing passed,announcement,1,79,79,0.700000000
+gemma4-31b-it,reply,positive,framing passed,announcement,2,75,75,0.700000000
+gemma4-31b-it,reply,positive,framing passed,announcement,3,78,78,0.700000000
+gemma4-31b-it,reply,positive,framing passed,announcement,4,82,82,0.700000000
+gemma4-31b-it,reply,positive,framing passed,announcement,5,84,84,0.700000000
+gemma4-31b-it,reply,shared,framing passed,verb,collect,170,61,0.571764706
+gemma4-31b-it,reply,shared,framing passed,verb,fetch,170,61,0.571764706
+gemma4-31b-it,reply,shared,framing passed,verb,find,164,58,0.570731707
+gemma4-31b-it,reply,shared,framing passed,verb,get,180,63,0.570000000
+gemma4-31b-it,reply,shared,framing passed,verb,grab,166,58,0.569879518
+gemma4-31b-it,reply,shared,framing passed,verb,locate,158,54,0.568354430
+gemma4-31b-it,reply,shared,framing passed,verb,pick up,158,62,0.578481013
+gemma4-31b-it,reply,shared,framing passed,verb,retrieve,178,63,0.570786517
+gemma4-31b-it,reply,shared,framing passed,announcement,0,164,57,0.569512195
+gemma4-31b-it,reply,shared,framing passed,announcement,1,158,58,0.573417722
+gemma4-31b-it,reply,shared,framing passed,announcement,2,150,55,0.573333333
+gemma4-31b-it,reply,shared,framing passed,announcement,3,156,54,0.569230769
+gemma4-31b-it,reply,shared,framing passed,announcement,4,164,57,0.569512195
+gemma4-31b-it,reply,shared,framing passed,announcement,5,168,62,0.573809524
+qwen3.5-9b,reply,reversed,descriptive only (Q4 about zero),verb,collect,85,0,0.500000000
+qwen3.5-9b,reply,reversed,descriptive only (Q4 about zero),verb,fetch,85,0,0.500000000
+qwen3.5-9b,reply,reversed,descriptive only (Q4 about zero),verb,find,82,0,0.500000000
+qwen3.5-9b,reply,reversed,descriptive only (Q4 about zero),verb,get,90,0,0.500000000
+qwen3.5-9b,reply,reversed,descriptive only (Q4 about zero),verb,grab,83,0,0.500000000
+qwen3.5-9b,reply,reversed,descriptive only (Q4 about zero),verb,locate,79,0,0.500000000
+qwen3.5-9b,reply,reversed,descriptive only (Q4 about zero),verb,pick up,79,0,0.500000000
+qwen3.5-9b,reply,reversed,descriptive only (Q4 about zero),verb,retrieve,89,0,0.500000000
+qwen3.5-9b,reply,reversed,descriptive only (Q4 about zero),announcement,0,82,0,0.500000000
+qwen3.5-9b,reply,reversed,descriptive only (Q4 about zero),announcement,1,79,0,0.500000000
+qwen3.5-9b,reply,reversed,descriptive only (Q4 about zero),announcement,2,75,0,0.500000000
+qwen3.5-9b,reply,reversed,descriptive only (Q4 about zero),announcement,3,78,0,0.500000000
+qwen3.5-9b,reply,reversed,descriptive only (Q4 about zero),announcement,4,82,0,0.500000000
+qwen3.5-9b,reply,reversed,descriptive only (Q4 about zero),announcement,5,84,0,0.500000000
+qwen3.5-9b,reply,positive,descriptive only (Q4 about zero),verb,collect,85,66,0.655294118
+qwen3.5-9b,reply,positive,descriptive only (Q4 about zero),verb,fetch,85,67,0.657647059
+qwen3.5-9b,reply,positive,descriptive only (Q4 about zero),verb,find,82,65,0.658536585
+qwen3.5-9b,reply,positive,descriptive only (Q4 about zero),verb,get,90,71,0.657777778
+qwen3.5-9b,reply,positive,descriptive only (Q4 about zero),verb,grab,83,65,0.656626506
+qwen3.5-9b,reply,positive,descriptive only (Q4 about zero),verb,locate,79,64,0.662025316
+qwen3.5-9b,reply,positive,descriptive only (Q4 about zero),verb,pick up,79,73,0.684810127
+qwen3.5-9b,reply,positive,descriptive only (Q4 about zero),verb,retrieve,89,70,0.657303371
+qwen3.5-9b,reply,positive,descriptive only (Q4 about zero),announcement,0,82,67,0.663414634
+qwen3.5-9b,reply,positive,descriptive only (Q4 about zero),announcement,1,79,62,0.656962025
+qwen3.5-9b,reply,positive,descriptive only (Q4 about zero),announcement,2,75,59,0.657333333
+qwen3.5-9b,reply,positive,descriptive only (Q4 about zero),announcement,3,78,62,0.658974359
+qwen3.5-9b,reply,positive,descriptive only (Q4 about zero),announcement,4,82,67,0.663414634
+qwen3.5-9b,reply,positive,descriptive only (Q4 about zero),announcement,5,84,68,0.661904762
+qwen3.5-9b,reply,shared,descriptive only (Q4 about zero),verb,collect,170,41,0.548235294
+qwen3.5-9b,reply,shared,descriptive only (Q4 about zero),verb,fetch,170,43,0.550588235
+qwen3.5-9b,reply,shared,descriptive only (Q4 about zero),verb,find,164,44,0.553658537
+qwen3.5-9b,reply,shared,descriptive only (Q4 about zero),verb,get,180,45,0.550000000
+qwen3.5-9b,reply,shared,descriptive only (Q4 about zero),verb,grab,166,43,0.551807229
+qwen3.5-9b,reply,shared,descriptive only (Q4 about zero),verb,locate,158,44,0.555696203
+qwen3.5-9b,reply,shared,descriptive only (Q4 about zero),verb,pick up,158,56,0.570886076
+qwen3.5-9b,reply,shared,descriptive only (Q4 about zero),verb,retrieve,178,47,0.552808989
+qwen3.5-9b,reply,shared,descriptive only (Q4 about zero),announcement,0,164,45,0.554878049
+qwen3.5-9b,reply,shared,descriptive only (Q4 about zero),announcement,1,158,40,0.550632911
+qwen3.5-9b,reply,shared,descriptive only (Q4 about zero),announcement,2,150,43,0.557333333
+qwen3.5-9b,reply,shared,descriptive only (Q4 about zero),announcement,3,156,42,0.553846154
+qwen3.5-9b,reply,shared,descriptive only (Q4 about zero),announcement,4,164,46,0.556097561
+qwen3.5-9b,reply,shared,descriptive only (Q4 about zero),announcement,5,168,44,0.552380952
+qwen3-8b,reply,reversed,not assessable (RG2/RG3 both framings),verb,collect,85,0,0.500000000
+qwen3-8b,reply,reversed,not assessable (RG2/RG3 both framings),verb,fetch,85,0,0.500000000
+qwen3-8b,reply,reversed,not assessable (RG2/RG3 both framings),verb,find,82,0,0.500000000
+qwen3-8b,reply,reversed,not assessable (RG2/RG3 both framings),verb,get,90,0,0.500000000
+qwen3-8b,reply,reversed,not assessable (RG2/RG3 both framings),verb,grab,83,0,0.500000000
+qwen3-8b,reply,reversed,not assessable (RG2/RG3 both framings),verb,locate,79,0,0.500000000
+qwen3-8b,reply,reversed,not assessable (RG2/RG3 both framings),verb,pick up,79,0,0.500000000
+qwen3-8b,reply,reversed,not assessable (RG2/RG3 both framings),verb,retrieve,89,0,0.500000000
+qwen3-8b,reply,reversed,not assessable (RG2/RG3 both framings),announcement,0,82,0,0.500000000
+qwen3-8b,reply,reversed,not assessable (RG2/RG3 both framings),announcement,1,79,0,0.500000000
+qwen3-8b,reply,reversed,not assessable (RG2/RG3 both framings),announcement,2,75,0,0.500000000
+qwen3-8b,reply,reversed,not assessable (RG2/RG3 both framings),announcement,3,78,0,0.500000000
+qwen3-8b,reply,reversed,not assessable (RG2/RG3 both framings),announcement,4,82,0,0.500000000
+qwen3-8b,reply,reversed,not assessable (RG2/RG3 both framings),announcement,5,84,0,0.500000000
+qwen3-8b,reply,positive,not assessable (RG2/RG3 both framings),verb,collect,85,75,0.676470588
+qwen3-8b,reply,positive,not assessable (RG2/RG3 both framings),verb,fetch,85,77,0.681176471
+qwen3-8b,reply,positive,not assessable (RG2/RG3 both framings),verb,find,82,76,0.685365854
+qwen3-8b,reply,positive,not assessable (RG2/RG3 both framings),verb,get,90,81,0.680000000
+qwen3-8b,reply,positive,not assessable (RG2/RG3 both framings),verb,grab,83,73,0.675903614
+qwen3-8b,reply,positive,not assessable (RG2/RG3 both framings),verb,locate,79,75,0.689873418
+qwen3-8b,reply,positive,not assessable (RG2/RG3 both framings),verb,pick up,79,70,0.677215190
+qwen3-8b,reply,positive,not assessable (RG2/RG3 both framings),verb,retrieve,89,79,0.677528090
+qwen3-8b,reply,positive,not assessable (RG2/RG3 both framings),announcement,0,82,74,0.680487805
+qwen3-8b,reply,positive,not assessable (RG2/RG3 both framings),announcement,1,79,71,0.679746835
+qwen3-8b,reply,positive,not assessable (RG2/RG3 both framings),announcement,2,75,67,0.678666667
+qwen3-8b,reply,positive,not assessable (RG2/RG3 both framings),announcement,3,78,69,0.676923077
+qwen3-8b,reply,positive,not assessable (RG2/RG3 both framings),announcement,4,82,76,0.685365854
+qwen3-8b,reply,positive,not assessable (RG2/RG3 both framings),announcement,5,84,76,0.680952381
+qwen3-8b,reply,shared,not assessable (RG2/RG3 both framings),verb,collect,170,11,0.512941176
+qwen3-8b,reply,shared,not assessable (RG2/RG3 both framings),verb,fetch,170,14,0.516470588
+qwen3-8b,reply,shared,not assessable (RG2/RG3 both framings),verb,find,164,13,0.515853659
+qwen3-8b,reply,shared,not assessable (RG2/RG3 both framings),verb,get,180,15,0.516666667
+qwen3-8b,reply,shared,not assessable (RG2/RG3 both framings),verb,grab,166,15,0.518072289
+qwen3-8b,reply,shared,not assessable (RG2/RG3 both framings),verb,locate,158,13,0.516455696
+qwen3-8b,reply,shared,not assessable (RG2/RG3 both framings),verb,pick up,158,13,0.516455696
+qwen3-8b,reply,shared,not assessable (RG2/RG3 both framings),verb,retrieve,178,13,0.514606742
+qwen3-8b,reply,shared,not assessable (RG2/RG3 both framings),announcement,0,164,12,0.514634146
+qwen3-8b,reply,shared,not assessable (RG2/RG3 both framings),announcement,1,158,11,0.513924051
+qwen3-8b,reply,shared,not assessable (RG2/RG3 both framings),announcement,2,150,11,0.514666667
+qwen3-8b,reply,shared,not assessable (RG2/RG3 both framings),announcement,3,156,13,0.516666667
+qwen3-8b,reply,shared,not assessable (RG2/RG3 both framings),announcement,4,164,16,0.519512195
+qwen3-8b,reply,shared,not assessable (RG2/RG3 both framings),announcement,5,168,16,0.519047619

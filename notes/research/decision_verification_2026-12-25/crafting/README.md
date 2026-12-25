@@ -1,0 +1,9 @@
+# Paired crafting checks
+
+Run `python -B reproduce.py` in this folder with Python 3 and NumPy. Output is one JSON line per model. Each numerical triple gives the mean and its marginal percentile endpoints from 20,000 whole-game draws within the six strata. All arms for a game share the same draws. The integer columns include observations and deterministic bounds for 180 games per model, in blocks of 30.
+
+A denotes the displayed objective, B omission and N the neutral task line. In two-letter names, scores come first and cutoff source second. The opening rows record binary failure, total rejection, any acceptance, strict-cutoff ties and candidate counts by feasibility and acceptance. Total rejection defaults to the first proposal. Each opening is the same native menu in every condition. The displayed-minus-omitted opening failure contrasts use a common B cutoff and a common A cutoff. They measure only the first execution.
+
+AA, BB and NN are executed interactions. For each alternative policy, complete means all required scores came from the original records for that game, including exact history and candidate identity. A missing score stops reconstruction. Columns ending in lo and hi give cumulative prefix cost plus the minimum and maximum further interactions over legal proposals. The fallback intervention changes only the choice after total rejection, selecting highest score and breaking ties by earlier rank. Gap attenuation subtracts the fallback-only shown-minus-omitted gap from the original one. The endpoints bound finite-panel means. Their separate resampling intervals describe game composition and do not jointly cover all outcomes or account for fitted-cutoff uncertainty.
+
+The separate recovery script in the parent package checks all four alternative policies for Qwen3.5-9B using exact recorded inputs. The other three models are checked at the level of the supplied numerical tables.
