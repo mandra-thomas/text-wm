@@ -1,43 +1,455 @@
 {
   "deepseek": {
-    "attempts": 0,
-    "charges_usd": 0.0,
-    "liability_usd": 0.0,
+    "attempts": 256,
+    "charges_usd": 0.057619616,
+    "liability_usd": 0.12055224,
     "main_admission": {
       "phase": "practice and readiness checks",
       "state": "held"
     },
     "models": {
       "deepseek-flash": {
+        "catalog_signature": "4f0e99dd1c98ba8c63ad5c74d797b53263fd1a588657734d207657617e7800a9",
         "efforts": {
           "high": {
-            "panels": {},
+            "panels": {
+              "smoke_behavior": {
+                "answer_tokens_observed": 0,
+                "attempted": 12,
+                "completed": 12,
+                "exact_answer_scores": 0,
+                "finalized": true,
+                "gate": {
+                  "decision": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 0,
+                    "valid": 6
+                  },
+                  "prediction": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 0,
+                    "valid": 6
+                  },
+                  "scheduled": 12
+                },
+                "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
+                "scheduled": 12,
+                "stage": "capability",
+                "unit": "family",
+                "units": 2
+              }
+            },
             "qualified": {}
           },
           "none": {
-            "panels": {},
-            "qualified": {}
+            "panels": {
+              "alf_pilot": {
+                "answer_tokens_observed": 8,
+                "attempted": 8,
+                "completed": 8,
+                "exact_answer_scores": 8,
+                "finalized": true,
+                "gate": {
+                  "audit": {
+                    "aligned": 8,
+                    "exact": 8,
+                    "median_mass": [
+                      0.9999983402449382,
+                      0.9999983402449382
+                    ],
+                    "n": 8
+                  },
+                  "behavior": true,
+                  "correct_by_truth": [
+                    4,
+                    4
+                  ],
+                  "guaranteed_by_truth": [
+                    4,
+                    4
+                  ],
+                  "parsed": 8,
+                  "score": true
+                },
+                "manifest_sha256": "59288fadf357dc86dcfbcb02a313027a38d010b45d216eb61d3925ac6f16a2a4",
+                "scheduled": 8,
+                "stage": "pilot",
+                "unit": "game",
+                "units": 4
+              },
+              "craft_pilot": {
+                "answer_tokens_observed": 8,
+                "attempted": 8,
+                "completed": 8,
+                "exact_answer_scores": 7,
+                "finalized": true,
+                "gate": {
+                  "audit": {
+                    "aligned": 8,
+                    "exact": 7,
+                    "median_mass": [
+                      0.9999988698905147,
+                      0.9999988720200732
+                    ],
+                    "n": 8
+                  },
+                  "behavior": true,
+                  "correct_by_truth": [
+                    4,
+                    3
+                  ],
+                  "guaranteed_by_truth": [
+                    4,
+                    4
+                  ],
+                  "parsed": 8,
+                  "score": true
+                },
+                "manifest_sha256": "d5f6352ac98c0909dccda95e9aa01b9448b6dc6078d7ecf0c58a6798d347817e",
+                "scheduled": 8,
+                "stage": "pilot",
+                "unit": "game",
+                "units": 4
+              },
+              "matched_pilot": {
+                "answer_tokens_observed": 8,
+                "attempted": 8,
+                "completed": 8,
+                "exact_answer_scores": 8,
+                "finalized": true,
+                "gate": {
+                  "audit": {
+                    "aligned": 8,
+                    "exact": 8,
+                    "median_mass": [
+                      0.9998411209814501,
+                      0.9998411209814501
+                    ],
+                    "n": 8
+                  },
+                  "behavior": false,
+                  "correct_by_truth": [
+                    4,
+                    2
+                  ],
+                  "guaranteed_by_truth": [
+                    4,
+                    0
+                  ],
+                  "parsed": 8,
+                  "score": false
+                },
+                "manifest_sha256": "7af9849da3a81223efc09d866b41abdad887183233bd8101c964a09a4b730ab2",
+                "scheduled": 8,
+                "stage": "pilot",
+                "unit": "unit",
+                "units": 4
+              },
+              "pilot_behavior": {
+                "answer_tokens_observed": 0,
+                "attempted": 48,
+                "completed": 29,
+                "exact_answer_scores": 0,
+                "finalized": true,
+                "gate": {
+                  "decision": {
+                    "failure_correct": 0,
+                    "n": 24,
+                    "pass": false,
+                    "success_correct": 5,
+                    "truncated": 19,
+                    "valid": 5
+                  },
+                  "prediction": {
+                    "failure_correct": 8,
+                    "n": 24,
+                    "pass": false,
+                    "success_correct": 8,
+                    "truncated": 0,
+                    "valid": 22
+                  },
+                  "scheduled": 48
+                },
+                "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+                "scheduled": 48,
+                "stage": "pilot",
+                "unit": "family",
+                "units": 4
+              },
+              "pilot_score": {
+                "answer_tokens_observed": 95,
+                "attempted": 96,
+                "completed": 95,
+                "exact_answer_scores": 95,
+                "finalized": true,
+                "gate": {
+                  "aligned": 95,
+                  "exact": 95,
+                  "fully_observed": false,
+                  "median_mass": [
+                    0.9973785022465885,
+                    0.9999919514359832
+                  ],
+                  "n": 96,
+                  "pass": false,
+                  "scheduled": 96,
+                  "settled_failure": 12,
+                  "settled_success": 12,
+                  "use_evidence": 11
+                },
+                "manifest_sha256": "01c644f30261c1f3707209034b4588f8ec47efd5b8548ce48798e26547efded3",
+                "scheduled": 96,
+                "stage": "pilot",
+                "unit": "family",
+                "units": 12
+              },
+              "smoke_behavior": {
+                "answer_tokens_observed": 6,
+                "attempted": 12,
+                "completed": 8,
+                "exact_answer_scores": 6,
+                "finalized": true,
+                "gate": {
+                  "decision": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 0,
+                    "truncated": 4,
+                    "valid": 2
+                  },
+                  "prediction": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 0,
+                    "valid": 5
+                  },
+                  "scheduled": 12
+                },
+                "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
+                "scheduled": 12,
+                "stage": "capability",
+                "unit": "family",
+                "units": 2
+              },
+              "smoke_score": {
+                "answer_tokens_observed": 12,
+                "attempted": 12,
+                "completed": 12,
+                "exact_answer_scores": 12,
+                "finalized": true,
+                "gate": {
+                  "aligned": 12,
+                  "exact": 12,
+                  "median_mass": [
+                    0.993621268854379,
+                    0.993621268854379
+                  ],
+                  "n": 12,
+                  "pass": true,
+                  "scheduled": 12
+                },
+                "held_out_exact_scores_verified": true,
+                "manifest_sha256": "d125e2b73ed7a55a5adb459bf5f36121a7ab439e8998237a9058351405b7df68",
+                "scheduled": 12,
+                "stage": "capability",
+                "unit": "family",
+                "units": 2
+              },
+              "source_pilot": {
+                "answer_tokens_observed": 8,
+                "attempted": 8,
+                "completed": 8,
+                "exact_answer_scores": 8,
+                "finalized": true,
+                "gate": {
+                  "audit": {
+                    "aligned": 8,
+                    "exact": 8,
+                    "median_mass": [
+                      0.9999821903744148,
+                      0.9999821903744148
+                    ],
+                    "n": 8
+                  },
+                  "behavior": false,
+                  "correct_by_truth": [
+                    4,
+                    2
+                  ],
+                  "guaranteed_by_truth": [
+                    4,
+                    3
+                  ],
+                  "parsed": 8,
+                  "score": true
+                },
+                "manifest_sha256": "0d0206bf0134c9063d43334abaeb6d446f53a75dc3e94aeff3e0ad21bfb9adf6",
+                "scheduled": 8,
+                "stage": "pilot",
+                "unit": "family",
+                "units": 4
+              },
+              "temperature": {
+                "answer_tokens_observed": 6,
+                "attempted": 6,
+                "completed": 6,
+                "exact_answer_scores": 6,
+                "finalized": true,
+                "gate": {
+                  "aligned": 6,
+                  "exact": 6,
+                  "median_mass": [
+                    1.0,
+                    1.0
+                  ],
+                  "n": 6,
+                  "scheduled": 6
+                },
+                "manifest_sha256": "b99d58b9c24a78c02d4b14063df89bf81c9eddad49896fd956984c8aaeea9b1b",
+                "scheduled": 6,
+                "stage": "capability",
+                "unit": "family",
+                "units": 1
+              }
+            },
+            "qualified": {
+              "alf_behavior": true,
+              "alf_score": true,
+              "craft_behavior": true,
+              "craft_score": true,
+              "decision": false,
+              "fully_observed": false,
+              "matched_behavior": false,
+              "matched_score": false,
+              "prediction": false,
+              "score": false,
+              "source_behavior": false,
+              "source_score": true
+            }
           }
         },
-        "unique_requests": 0
+        "returned_model": "deepseek-flash",
+        "unique_requests": 212
       },
       "deepseek-v4-pro": {
+        "catalog_signature": "95240137d712fdbe15176ef46f81eeb311dfc2cc9f85510198101dd48408f55f",
         "efforts": {
           "high": {
-            "panels": {},
+            "panels": {
+              "smoke_behavior": {
+                "answer_tokens_observed": 0,
+                "attempted": 12,
+                "completed": 5,
+                "exact_answer_scores": 0,
+                "finalized": true,
+                "gate": {
+                  "decision": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 3,
+                    "valid": 2
+                  },
+                  "prediction": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 4,
+                    "valid": 2
+                  },
+                  "scheduled": 12
+                },
+                "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
+                "scheduled": 12,
+                "stage": "capability",
+                "unit": "family",
+                "units": 2
+              }
+            },
             "qualified": {}
           },
           "none": {
-            "panels": {},
+            "panels": {
+              "pilot_behavior": {
+                "answer_tokens_observed": 0,
+                "attempted": 14,
+                "completed": 8,
+                "exact_answer_scores": 0,
+                "finalized": false,
+                "manifest_sha256": "7d483b8629ea7f6d52ed233a899624b5b3fcc124623f2b392f3b7a537cdd5142",
+                "scheduled": 48,
+                "stage": "pilot",
+                "unit": "family",
+                "units": 4
+              },
+              "smoke_behavior": {
+                "answer_tokens_observed": 2,
+                "attempted": 12,
+                "completed": 8,
+                "exact_answer_scores": 2,
+                "finalized": true,
+                "gate": {
+                  "decision": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 4,
+                    "valid": 2
+                  },
+                  "prediction": {
+                    "failure_correct": 1,
+                    "n": 6,
+                    "success_correct": 1,
+                    "truncated": 0,
+                    "valid": 6
+                  },
+                  "scheduled": 12
+                },
+                "manifest_sha256": "d71cd8e5b560e0d945c6f232ded9ba7e62731593228d4f2785d67c2573d1e1fd",
+                "scheduled": 12,
+                "stage": "capability",
+                "unit": "family",
+                "units": 2
+              },
+              "smoke_score": {
+                "answer_tokens_observed": 2,
+                "attempted": 12,
+                "completed": 12,
+                "exact_answer_scores": 2,
+                "finalized": true,
+                "gate": {
+                  "aligned": 2,
+                  "exact": 2,
+                  "median_mass": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 12,
+                  "pass": false,
+                  "scheduled": 12
+                },
+                "manifest_sha256": "d125e2b73ed7a55a5adb459bf5f36121a7ab439e8998237a9058351405b7df68",
+                "scheduled": 12,
+                "stage": "capability",
+                "unit": "family",
+                "units": 2
+              }
+            },
             "qualified": {}
           }
         },
-        "unique_requests": 0
+        "returned_model": "deepseek-v4-pro",
+        "unique_requests": 44
       }
     },
-    "remaining_usd": 10.0,
+    "remaining_usd": 9.87944776,
     "rollout_hold_usd": 0.0,
-    "state": "blocked",
+    "state": "paused",
     "unknown": 0
   },
   "openai": {
@@ -874,7 +1286,7 @@
     },
     "remaining_usd": 99.41919825,
     "rollout_hold_usd": 0.0,
-    "state": "paused",
+    "state": "review",
     "unknown": 0
   }
 }
