@@ -58,3 +58,5 @@ The separate [public DeepSeek tokenizer experiment](tokenizer/README.md) measure
 [Independent audit register with evidence, corrections and remaining risks](AUDIT.md)
 
 [House payoffs and matched pickup wording figures](figures/README.md)
+
+[Current readiness, unit coverage and sealed job forecasts](current_readiness/README.md)

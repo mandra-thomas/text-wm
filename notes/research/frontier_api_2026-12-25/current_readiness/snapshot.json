@@ -1,0 +1,855 @@
+{
+  "admission": {
+    "deepseek": {
+      "qualification_commit": "bbe56454075c5f284145ed038c66b056b8a8d032",
+      "qualification_matrix_sha256": "3e922dbcada575bafdf3e75c500c7204a699327243c4ae2fad3a4f0f9ec0dcff",
+      "seal_sha256": "79ce64bcf8d7c08d7e80bf071f61c3a8a80ca1a09e5fe69db4f2e3d8d072b730",
+      "sealed_before_first_main": true
+    },
+    "openai": {
+      "qualification_commit": "4662c7a6303da5da2c9b18572c3a605ea7380bc7",
+      "qualification_matrix_sha256": "57e1b2ca5c1fe3a97bbaee46f41ebe7d5dab138a5e217d840d5f39b65cbd0051",
+      "seal_sha256": "da2a0a272cdfb0371a4ff750491591d8ed4099a3e6dca870cab5c1b50393aa2e",
+      "sealed_before_first_main": true
+    }
+  },
+  "core_jobs": {
+    "deepseek-flash/high/alf_1": {
+      "calibration_calls": 8,
+      "calibration_panel": "alf_pilot",
+      "forecast_nd": 36936900,
+      "full_reserve_nd": 438172200,
+      "logprobs": false,
+      "manifest_sha256": "292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06",
+      "new_calls": 128,
+      "provider": "deepseek",
+      "scheduled": 128
+    },
+    "deepseek-flash/high/alf_2": {
+      "calibration_calls": 8,
+      "calibration_panel": "alf_pilot",
+      "forecast_nd": 18894330,
+      "full_reserve_nd": 220827600,
+      "logprobs": false,
+      "manifest_sha256": "4338b35ca258dd90cf9baca383d3ffcb0895b67695f7842afc875df054e6f896",
+      "new_calls": 64,
+      "provider": "deepseek",
+      "scheduled": 64
+    },
+    "deepseek-flash/high/craft_1": {
+      "calibration_calls": 8,
+      "calibration_panel": "craft_pilot",
+      "forecast_nd": 245661390,
+      "full_reserve_nd": 2149730400,
+      "logprobs": false,
+      "manifest_sha256": "cf2381e46f2607e17eaf78c77a9a4f3bf7079a1796a88d9d236732f41cfe972e",
+      "new_calls": 620,
+      "provider": "deepseek",
+      "scheduled": 620
+    },
+    "deepseek-flash/high/craft_2": {
+      "calibration_calls": 8,
+      "calibration_panel": "craft_pilot",
+      "forecast_nd": 433333680,
+      "full_reserve_nd": 3819425400,
+      "logprobs": false,
+      "manifest_sha256": "2c014124815053bebce3dc0cbfc1c46b6b34e37dac9d8596ca7e0effe4306095",
+      "new_calls": 1108,
+      "provider": "deepseek",
+      "scheduled": 1108
+    },
+    "deepseek-flash/high/craft_games": {
+      "forecast_nd": 658587000,
+      "full_reserve_nd": 658587000,
+      "logprobs": false,
+      "provider": "deepseek",
+      "upper_calls": 192
+    },
+    "deepseek-flash/high/matched_1": {
+      "calibration_calls": 8,
+      "calibration_panel": "matched_pilot",
+      "forecast_nd": 86654880,
+      "full_reserve_nd": 479239200,
+      "logprobs": false,
+      "manifest_sha256": "ea805d525251267443c884904d4cb1daf5db8b9895a74d0b40e4ad2630f7733c",
+      "new_calls": 144,
+      "provider": "deepseek",
+      "scheduled": 144
+    },
+    "deepseek-flash/high/source_1": {
+      "calibration_calls": 8,
+      "calibration_panel": "source_pilot",
+      "forecast_nd": 461260800,
+      "full_reserve_nd": 3723916800,
+      "logprobs": false,
+      "manifest_sha256": "53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864",
+      "new_calls": 1056,
+      "provider": "deepseek",
+      "scheduled": 1056
+    },
+    "deepseek-flash/high/source_2": {
+      "calibration_calls": 8,
+      "calibration_panel": "source_pilot",
+      "forecast_nd": 461260800,
+      "full_reserve_nd": 3723916800,
+      "logprobs": false,
+      "manifest_sha256": "ce08a1bb46f75fe85b61a1a406b52138d3ad39dcc875c245ce9def1b90236f14",
+      "new_calls": 1056,
+      "provider": "deepseek",
+      "scheduled": 1056
+    },
+    "deepseek-flash/none/alf_1": {
+      "calibration_calls": 8,
+      "calibration_panel": "alf_pilot",
+      "forecast_nd": 18225480,
+      "full_reserve_nd": 128783400,
+      "logprobs": true,
+      "manifest_sha256": "292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06",
+      "new_calls": 128,
+      "provider": "deepseek",
+      "scheduled": 128
+    },
+    "deepseek-flash/none/alf_2": {
+      "calibration_calls": 8,
+      "calibration_panel": "alf_pilot",
+      "forecast_nd": 9508200,
+      "full_reserve_nd": 66133200,
+      "logprobs": true,
+      "manifest_sha256": "4338b35ca258dd90cf9baca383d3ffcb0895b67695f7842afc875df054e6f896",
+      "new_calls": 64,
+      "provider": "deepseek",
+      "scheduled": 64
+    },
+    "deepseek-flash/none/craft_1": {
+      "calibration_calls": 8,
+      "calibration_panel": "craft_pilot",
+      "forecast_nd": 73944780,
+      "full_reserve_nd": 651128400,
+      "logprobs": true,
+      "manifest_sha256": "cf2381e46f2607e17eaf78c77a9a4f3bf7079a1796a88d9d236732f41cfe972e",
+      "new_calls": 620,
+      "provider": "deepseek",
+      "scheduled": 620
+    },
+    "deepseek-flash/none/craft_2": {
+      "calibration_calls": 8,
+      "calibration_panel": "craft_pilot",
+      "forecast_nd": 126919650,
+      "full_reserve_nd": 1141278600,
+      "logprobs": true,
+      "manifest_sha256": "2c014124815053bebce3dc0cbfc1c46b6b34e37dac9d8596ca7e0effe4306095",
+      "new_calls": 1108,
+      "provider": "deepseek",
+      "scheduled": 1108
+    },
+    "deepseek-flash/none/craft_games": {
+      "forecast_nd": 192545400,
+      "full_reserve_nd": 192545400,
+      "logprobs": false,
+      "provider": "deepseek",
+      "upper_calls": 192
+    },
+    "deepseek-flash/none/source_1": {
+      "calibration_calls": 8,
+      "calibration_panel": "source_pilot",
+      "forecast_nd": 182445120,
+      "full_reserve_nd": 1171459200,
+      "logprobs": true,
+      "manifest_sha256": "53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864",
+      "new_calls": 1056,
+      "provider": "deepseek",
+      "scheduled": 1056
+    },
+    "deepseek-flash/none/source_2": {
+      "calibration_calls": 8,
+      "calibration_panel": "source_pilot",
+      "forecast_nd": 182445120,
+      "full_reserve_nd": 1171459200,
+      "logprobs": true,
+      "manifest_sha256": "ce08a1bb46f75fe85b61a1a406b52138d3ad39dcc875c245ce9def1b90236f14",
+      "new_calls": 1056,
+      "provider": "deepseek",
+      "scheduled": 1056
+    },
+    "deepseek-v4-pro/high/alf_1": {
+      "calibration_calls": 8,
+      "calibration_panel": "alf_pilot",
+      "forecast_nd": 226868928,
+      "full_reserve_nd": 1582096560,
+      "logprobs": false,
+      "manifest_sha256": "292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06",
+      "new_calls": 128,
+      "provider": "deepseek",
+      "scheduled": 128
+    },
+    "deepseek-v4-pro/high/alf_2": {
+      "calibration_calls": 8,
+      "calibration_panel": "alf_pilot",
+      "forecast_nd": 115591476,
+      "full_reserve_nd": 798710880,
+      "logprobs": false,
+      "manifest_sha256": "4338b35ca258dd90cf9baca383d3ffcb0895b67695f7842afc875df054e6f896",
+      "new_calls": 64,
+      "provider": "deepseek",
+      "scheduled": 64
+    },
+    "deepseek-v4-pro/high/craft_1": {
+      "calibration_calls": 8,
+      "calibration_panel": "craft_pilot",
+      "forecast_nd": 2220812880,
+      "full_reserve_nd": 7783548960,
+      "logprobs": false,
+      "manifest_sha256": "cf2381e46f2607e17eaf78c77a9a4f3bf7079a1796a88d9d236732f41cfe972e",
+      "new_calls": 620,
+      "provider": "deepseek",
+      "scheduled": 620
+    },
+    "deepseek-v4-pro/high/craft_2": {
+      "calibration_calls": 8,
+      "calibration_panel": "craft_pilot",
+      "forecast_nd": 3939376584,
+      "full_reserve_nd": 13811611440,
+      "logprobs": false,
+      "manifest_sha256": "2c014124815053bebce3dc0cbfc1c46b6b34e37dac9d8596ca7e0effe4306095",
+      "new_calls": 1108,
+      "provider": "deepseek",
+      "scheduled": 1108
+    },
+    "deepseek-v4-pro/high/craft_games": {
+      "forecast_nd": 2378991120,
+      "full_reserve_nd": 2378991120,
+      "logprobs": false,
+      "provider": "deepseek",
+      "upper_calls": 192
+    },
+    "deepseek-v4-pro/high/matched_1": {
+      "calibration_calls": 8,
+      "calibration_panel": "matched_pilot",
+      "forecast_nd": 1559226240,
+      "full_reserve_nd": 1719558720,
+      "logprobs": false,
+      "manifest_sha256": "ea805d525251267443c884904d4cb1daf5db8b9895a74d0b40e4ad2630f7733c",
+      "new_calls": 144,
+      "provider": "deepseek",
+      "scheduled": 144
+    },
+    "deepseek-v4-pro/high/source_1": {
+      "calibration_calls": 8,
+      "calibration_panel": "source_pilot",
+      "forecast_nd": 4252989312,
+      "full_reserve_nd": 13531879680,
+      "logprobs": false,
+      "manifest_sha256": "53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864",
+      "new_calls": 1056,
+      "provider": "deepseek",
+      "scheduled": 1056
+    },
+    "deepseek-v4-pro/high/source_2": {
+      "calibration_calls": 8,
+      "calibration_panel": "source_pilot",
+      "forecast_nd": 4252989312,
+      "full_reserve_nd": 13531879680,
+      "logprobs": false,
+      "manifest_sha256": "ce08a1bb46f75fe85b61a1a406b52138d3ad39dcc875c245ce9def1b90236f14",
+      "new_calls": 1056,
+      "provider": "deepseek",
+      "scheduled": 1056
+    },
+    "deepseek-v4-pro/none/alf_1": {
+      "calibration_calls": 8,
+      "calibration_panel": "alf_pilot",
+      "forecast_nd": 79073280,
+      "full_reserve_nd": 555664560,
+      "logprobs": false,
+      "manifest_sha256": "292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06",
+      "new_calls": 128,
+      "provider": "deepseek",
+      "scheduled": 128
+    },
+    "deepseek-v4-pro/none/alf_2": {
+      "calibration_calls": 8,
+      "calibration_panel": "alf_pilot",
+      "forecast_nd": 41271516,
+      "full_reserve_nd": 285494880,
+      "logprobs": false,
+      "manifest_sha256": "4338b35ca258dd90cf9baca383d3ffcb0895b67695f7842afc875df054e6f896",
+      "new_calls": 64,
+      "provider": "deepseek",
+      "scheduled": 64
+    },
+    "deepseek-v4-pro/none/craft_1": {
+      "calibration_calls": 8,
+      "calibration_panel": "craft_pilot",
+      "forecast_nd": 319991100,
+      "full_reserve_nd": 2811768960,
+      "logprobs": false,
+      "manifest_sha256": "cf2381e46f2607e17eaf78c77a9a4f3bf7079a1796a88d9d236732f41cfe972e",
+      "new_calls": 620,
+      "provider": "deepseek",
+      "scheduled": 620
+    },
+    "deepseek-v4-pro/none/craft_2": {
+      "calibration_calls": 8,
+      "calibration_panel": "craft_pilot",
+      "forecast_nd": 548939820,
+      "full_reserve_nd": 4926559440,
+      "logprobs": false,
+      "manifest_sha256": "2c014124815053bebce3dc0cbfc1c46b6b34e37dac9d8596ca7e0effe4306095",
+      "new_calls": 1108,
+      "provider": "deepseek",
+      "scheduled": 1108
+    },
+    "deepseek-v4-pro/none/craft_games": {
+      "forecast_nd": 839343120,
+      "full_reserve_nd": 839343120,
+      "logprobs": false,
+      "provider": "deepseek",
+      "upper_calls": 192
+    },
+    "deepseek-v4-pro/none/matched_1": {
+      "calibration_calls": 8,
+      "calibration_panel": "matched_pilot",
+      "forecast_nd": 49667904,
+      "full_reserve_nd": 564822720,
+      "logprobs": false,
+      "manifest_sha256": "ea805d525251267443c884904d4cb1daf5db8b9895a74d0b40e4ad2630f7733c",
+      "new_calls": 144,
+      "provider": "deepseek",
+      "scheduled": 144
+    },
+    "deepseek-v4-pro/none/prediction_controls": {
+      "calibration_calls": 48,
+      "calibration_panel": "pilot_behavior",
+      "forecast_nd": 428354784,
+      "full_reserve_nd": 2315124240,
+      "logprobs": false,
+      "manifest_sha256": "a4c7218e158e8096df5fd40ac7fca1450e789694638106dc46bd88fb74fc825c",
+      "new_calls": 448,
+      "provider": "deepseek",
+      "scheduled": 448
+    },
+    "deepseek-v4-pro/none/prediction_core8": {
+      "calibration_calls": 48,
+      "calibration_panel": "pilot_behavior",
+      "forecast_nd": 91757952,
+      "full_reserve_nd": 499680720,
+      "logprobs": false,
+      "manifest_sha256": "31e4bdfbfeda3ab8a3abebba8623dd4830d6c6b0821de1e24ae1856513614550",
+      "new_calls": 96,
+      "provider": "deepseek",
+      "scheduled": 96
+    },
+    "deepseek-v4-pro/none/prediction_graded": {
+      "calibration_calls": 48,
+      "calibration_panel": "pilot_behavior",
+      "forecast_nd": 291339048,
+      "full_reserve_nd": 1592158920,
+      "logprobs": false,
+      "manifest_sha256": "05d70867f922bb046c0fb163a1a954cbdc9560d8750e8cfa207ff70dbac56a21",
+      "new_calls": 304,
+      "provider": "deepseek",
+      "scheduled": 304
+    },
+    "deepseek-v4-pro/none/prediction_mitigation": {
+      "calibration_calls": 48,
+      "calibration_panel": "pilot_behavior",
+      "forecast_nd": 282120696,
+      "full_reserve_nd": 1551060720,
+      "logprobs": false,
+      "manifest_sha256": "61412229f60913afd4188551b656141a6b4e807c05ac616a75a509913eb12797",
+      "new_calls": 288,
+      "provider": "deepseek",
+      "scheduled": 288
+    },
+    "deepseek-v4-pro/none/prediction_to24": {
+      "calibration_calls": 48,
+      "calibration_panel": "pilot_behavior",
+      "forecast_nd": 183515904,
+      "full_reserve_nd": 999527760,
+      "logprobs": false,
+      "manifest_sha256": "76ec90efe1fe24f17be72350b0f47430d9be6dbfd0230ffca280e54bb363728c",
+      "new_calls": 192,
+      "provider": "deepseek",
+      "scheduled": 192
+    },
+    "deepseek-v4-pro/none/prediction_to96": {
+      "calibration_calls": 48,
+      "calibration_panel": "pilot_behavior",
+      "forecast_nd": 825855888,
+      "full_reserve_nd": 4496688240,
+      "logprobs": false,
+      "manifest_sha256": "706880e16255b4d5aeb78ed3029eb9d2e2c76db1a9a0532f7474615cd015fc58",
+      "new_calls": 864,
+      "provider": "deepseek",
+      "scheduled": 864
+    },
+    "deepseek-v4-pro/none/source_1": {
+      "calibration_calls": 8,
+      "calibration_panel": "source_pilot",
+      "forecast_nd": 793698048,
+      "full_reserve_nd": 5063815680,
+      "logprobs": false,
+      "manifest_sha256": "53106b9b79a541a7f1e36b6badd427c7be87e0702529340842fd6e6a85bd7864",
+      "new_calls": 1056,
+      "provider": "deepseek",
+      "scheduled": 1056
+    },
+    "deepseek-v4-pro/none/source_2": {
+      "calibration_calls": 8,
+      "calibration_panel": "source_pilot",
+      "forecast_nd": 793698048,
+      "full_reserve_nd": 5063815680,
+      "logprobs": false,
+      "manifest_sha256": "ce08a1bb46f75fe85b61a1a406b52138d3ad39dcc875c245ce9def1b90236f14",
+      "new_calls": 1056,
+      "provider": "deepseek",
+      "scheduled": 1056
+    },
+    "gpt-6-luna/high/alf_1": {
+      "calibration_calls": 8,
+      "calibration_panel": "alf_pilot",
+      "forecast_nd": 18944250,
+      "full_reserve_nd": 234007500,
+      "logprobs": false,
+      "manifest_sha256": "292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06",
+      "new_calls": 128,
+      "provider": "openai",
+      "scheduled": 128
+    },
+    "gpt-6-luna/high/alf_2": {
+      "calibration_calls": 8,
+      "calibration_panel": "alf_pilot",
+      "forecast_nd": 9804600,
+      "full_reserve_nd": 118455000,
+      "logprobs": false,
+      "manifest_sha256": "4338b35ca258dd90cf9baca383d3ffcb0895b67695f7842afc875df054e6f896",
+      "new_calls": 64,
+      "provider": "openai",
+      "scheduled": 64
+    },
+    "gpt-6-luna/none/alf_1": {
+      "calibration_calls": 8,
+      "calibration_panel": "alf_pilot",
+      "forecast_nd": 14950650,
+      "full_reserve_nd": 104919500,
+      "logprobs": false,
+      "manifest_sha256": "292f0ad1bc0c30ffd71189f31f1e1aab01f15363369d631aef28c79b6de75a06",
+      "new_calls": 128,
+      "provider": "openai",
+      "scheduled": 128
+    },
+    "gpt-6-luna/none/alf_2": {
+      "calibration_calls": 8,
+      "calibration_panel": "alf_pilot",
+      "forecast_nd": 7807800,
+      "full_reserve_nd": 53911000,
+      "logprobs": false,
+      "manifest_sha256": "4338b35ca258dd90cf9baca383d3ffcb0895b67695f7842afc875df054e6f896",
+      "new_calls": 64,
+      "provider": "openai",
+      "scheduled": 64
+    },
+    "gpt-6.1-terra/high/decision_core8": {
+      "calibration_calls": 48,
+      "calibration_panel": "pilot_behavior",
+      "forecast_nd": 384949500,
+      "full_reserve_nd": 1945395000,
+      "logprobs": false,
+      "manifest_sha256": "ffc9049a80695e55b0e0ef1f8fd7ab1ed7624a5c16346ec168aace8c81d5a9ca",
+      "new_calls": 96,
+      "provider": "openai",
+      "scheduled": 96
+    },
+    "gpt-6.1-terra/none/decision_core8": {
+      "calibration_calls": 48,
+      "calibration_panel": "pilot_behavior",
+      "forecast_nd": 153445500,
+      "full_reserve_nd": 977235000,
+      "logprobs": false,
+      "manifest_sha256": "ffc9049a80695e55b0e0ef1f8fd7ab1ed7624a5c16346ec168aace8c81d5a9ca",
+      "new_calls": 96,
+      "provider": "openai",
+      "scheduled": 96
+    },
+    "gpt-6.2-sol/high/decision_core8": {
+      "calibration_calls": 48,
+      "calibration_panel": "pilot_behavior",
+      "forecast_nd": 346827000,
+      "full_reserve_nd": 3889830000,
+      "logprobs": false,
+      "manifest_sha256": "ffc9049a80695e55b0e0ef1f8fd7ab1ed7624a5c16346ec168aace8c81d5a9ca",
+      "new_calls": 96,
+      "provider": "openai",
+      "scheduled": 96
+    },
+    "gpt-6.2-sol/low/decision_core8": {
+      "calibration_calls": 48,
+      "calibration_panel": "pilot_behavior",
+      "forecast_nd": 306891000,
+      "full_reserve_nd": 3889350000,
+      "logprobs": false,
+      "manifest_sha256": "ffc9049a80695e55b0e0ef1f8fd7ab1ed7624a5c16346ec168aace8c81d5a9ca",
+      "new_calls": 96,
+      "provider": "openai",
+      "scheduled": 96
+    },
+    "gpt-6.3-astra/high/prediction_core8": {
+      "calibration_calls": 48,
+      "calibration_panel": "pilot_behavior",
+      "forecast_nd": 1267968000,
+      "full_reserve_nd": 15302760000,
+      "logprobs": false,
+      "manifest_sha256": "31e4bdfbfeda3ab8a3abebba8623dd4830d6c6b0821de1e24ae1856513614550",
+      "new_calls": 96,
+      "provider": "openai",
+      "scheduled": 96
+    },
+    "gpt-6.3-astra/low/prediction_core8": {
+      "calibration_calls": 48,
+      "calibration_panel": "pilot_behavior",
+      "forecast_nd": 1188096000,
+      "full_reserve_nd": 15300840000,
+      "logprobs": false,
+      "manifest_sha256": "31e4bdfbfeda3ab8a3abebba8623dd4830d6c6b0821de1e24ae1856513614550",
+      "new_calls": 96,
+      "provider": "openai",
+      "scheduled": 96
+    }
+  },
+  "extension_checks": {
+    "deepseek-flash/high/explicit_main": {
+      "funded": true,
+      "guard_forecast_nd": 440268600,
+      "new_calls": 128,
+      "slice_reserve_nd": 27500700
+    },
+    "deepseek-flash/high/explicit_pilot": {
+      "funded": true,
+      "guard_forecast_nd": 27511200,
+      "new_calls": 8,
+      "slice_reserve_nd": 27511200
+    },
+    "deepseek-flash/high/outcome_main": {
+      "funded": true,
+      "guard_forecast_nd": 440575800,
+      "new_calls": 128,
+      "slice_reserve_nd": 27519900
+    },
+    "deepseek-flash/high/outcome_pilot": {
+      "funded": true,
+      "guard_forecast_nd": 27530400,
+      "new_calls": 8,
+      "slice_reserve_nd": 27530400
+    },
+    "deepseek-flash/none/alf_repair": {
+      "funded": true,
+      "guard_forecast_nd": 274311960,
+      "new_calls": 1704,
+      "slice_reserve_nd": 102281400
+    },
+    "deepseek-flash/none/explicit_main": {
+      "funded": true,
+      "guard_forecast_nd": 129574200,
+      "new_calls": 128,
+      "slice_reserve_nd": 8082300
+    },
+    "deepseek-flash/none/explicit_pilot": {
+      "funded": true,
+      "guard_forecast_nd": 8092800,
+      "new_calls": 8,
+      "slice_reserve_nd": 8092800
+    },
+    "deepseek-flash/none/measurement_validation": {
+      "funded": true,
+      "guard_forecast_nd": 21776100,
+      "new_calls": 16,
+      "slice_reserve_nd": 21776100
+    },
+    "deepseek-flash/none/outcome_pilot": {
+      "funded": true,
+      "guard_forecast_nd": 8112000,
+      "new_calls": 8,
+      "slice_reserve_nd": 8112000
+    },
+    "deepseek-flash/none/role_pilot": {
+      "funded": true,
+      "guard_forecast_nd": 12459720,
+      "new_calls": 72,
+      "slice_reserve_nd": 8823600
+    },
+    "deepseek-flash/none/sgu_pilot": {
+      "funded": true,
+      "guard_forecast_nd": 6019650,
+      "new_calls": 32,
+      "slice_reserve_nd": 9221400
+    },
+    "deepseek-flash/none/sgu_primary": {
+      "funded": true,
+      "guard_forecast_nd": 20308470,
+      "new_calls": 88,
+      "slice_reserve_nd": 40782300
+    },
+    "deepseek-v4-pro/none/measurement_validation": {
+      "funded": true,
+      "guard_forecast_nd": 647082480,
+      "new_calls": 112,
+      "slice_reserve_nd": 553992120
+    },
+    "deepseek-v4-pro/none/role_controls": {
+      "funded": true,
+      "guard_forecast_nd": 523290768,
+      "new_calls": 696,
+      "slice_reserve_nd": 309070080
+    },
+    "deepseek-v4-pro/none/role_pilot": {
+      "funded": true,
+      "guard_forecast_nd": 54205008,
+      "new_calls": 72,
+      "slice_reserve_nd": 38496480
+    },
+    "gpt-6-luna/high/role_pilot": {
+      "funded": false,
+      "guard_forecast_nd": 12231700,
+      "new_calls": 72,
+      "slice_reserve_nd": 15271000
+    },
+    "gpt-6-luna/high/sgu_pilot": {
+      "funded": false,
+      "guard_forecast_nd": 5842850,
+      "new_calls": 32,
+      "slice_reserve_nd": 15602500
+    },
+    "gpt-6-luna/none/role_pilot": {
+      "funded": true,
+      "guard_forecast_nd": 10359700,
+      "new_calls": 72,
+      "slice_reserve_nd": 7325000
+    },
+    "gpt-6-luna/none/sgu_pilot": {
+      "funded": true,
+      "guard_forecast_nd": 5010850,
+      "new_calls": 32,
+      "slice_reserve_nd": 7656500
+    },
+    "gpt-6.1-terra/high/role_pilot": {
+      "funded": false,
+      "guard_forecast_nd": 112957000,
+      "new_calls": 72,
+      "slice_reserve_nd": 152770000
+    },
+    "gpt-6.1-terra/high/sgu_pilot": {
+      "funded": false,
+      "guard_forecast_nd": 54268500,
+      "new_calls": 32,
+      "slice_reserve_nd": 156085000
+    },
+    "gpt-6.1-terra/none/role_pilot": {
+      "funded": false,
+      "guard_forecast_nd": 103597000,
+      "new_calls": 72,
+      "slice_reserve_nd": 73310000
+    },
+    "gpt-6.1-terra/none/sgu_pilot": {
+      "funded": false,
+      "guard_forecast_nd": 50108500,
+      "new_calls": 32,
+      "slice_reserve_nd": 76625000
+    },
+    "gpt-6.2-sol/high/role_pilot": {
+      "funded": false,
+      "guard_forecast_nd": 207194000,
+      "new_calls": 72,
+      "slice_reserve_nd": 305460000
+    },
+    "gpt-6.2-sol/high/sgu_pilot": {
+      "funded": false,
+      "guard_forecast_nd": 100217000,
+      "new_calls": 32,
+      "slice_reserve_nd": 312090000
+    },
+    "gpt-6.2-sol/low/role_pilot": {
+      "funded": false,
+      "guard_forecast_nd": 207194000,
+      "new_calls": 72,
+      "slice_reserve_nd": 305420000
+    },
+    "gpt-6.2-sol/low/sgu_pilot": {
+      "funded": false,
+      "guard_forecast_nd": 100217000,
+      "new_calls": 32,
+      "slice_reserve_nd": 312050000
+    },
+    "gpt-6.3-astra/high/role_pilot": {
+      "funded": false,
+      "guard_forecast_nd": 918632000,
+      "new_calls": 72,
+      "slice_reserve_nd": 1222160000
+    },
+    "gpt-6.3-astra/high/sgu_pilot": {
+      "funded": false,
+      "guard_forecast_nd": 440804000,
+      "new_calls": 32,
+      "slice_reserve_nd": 1248680000
+    },
+    "gpt-6.3-astra/low/role_pilot": {
+      "funded": false,
+      "guard_forecast_nd": 828776000,
+      "new_calls": 72,
+      "slice_reserve_nd": 1222000000
+    },
+    "gpt-6.3-astra/low/sgu_pilot": {
+      "funded": false,
+      "guard_forecast_nd": 400868000,
+      "new_calls": 32,
+      "slice_reserve_nd": 1248520000
+    }
+  },
+  "independent_cap_checks": {
+    "deepseek-flash": {
+      "cap_128": {
+        "completed": 95,
+        "exact": 96,
+        "literal_token_records": 96,
+        "median_mass_lower": 0.9992747134418716,
+        "meets_criteria": true,
+        "scheduled": 96,
+        "settled_failure": 12,
+        "settled_success": 12,
+        "truncated": 1,
+        "use_evidence": 10
+      },
+      "cap_32": {
+        "completed": 96,
+        "exact": 96,
+        "literal_token_records": 96,
+        "median_mass_lower": 0.9982427739515294,
+        "meets_criteria": true,
+        "scheduled": 96,
+        "settled_failure": 12,
+        "settled_success": 12,
+        "truncated": 0,
+        "use_evidence": 11
+      },
+      "paired": {
+        "largest_absolute_shift": 2.3586715564740004,
+        "median_absolute_shift": 0.397598112628919,
+        "n": 96,
+        "sign_disagreements": 1
+      }
+    }
+  },
+  "inputs_sha256": {
+    "accounting.json": "1dd06c076725d2db074be9ca65283f5a1e664587c364da7aa1bb1af6f34ab2b1",
+    "alf_extension/alf_repair.jsonl": "ec6d9fbc7f1530747fdf5208888645d1e9e20ddb7030b1399529c759d919e521",
+    "alf_wording/index.json": "b15a3ebd7c12429d852ce845796c171d79520220206f72d711da7aea08f98817",
+    "diagnostic_verification/metrics.json": "14b4099c4e2f5794bfe588e711de78de337fd03cc080b8c3b9118e99a7772f0a",
+    "diagnostic_verification/observations.json": "2936d4d818373bbfa32ea5cf381fcf235c78ffeefff361aec0d3747e62e8c34f",
+    "estimates.json": "8d6f9fcfc826951ae80b42fc76bf021cbc2958a4b9c5a51c86257ba0ad79979c",
+    "extensions/milestones.json": "5bd1ee1936c3de68345b81fb66f5b213f0fca4285aab2e84ab64e6696233b551",
+    "first_extension/measurement_validation.jsonl": "f6abb2a6ca9afc887737ed6884c7c1b93249cf44d24eccb968a6d3dab710415f",
+    "matrix.json": "562650ed95f62185cb411b49bf057be61974e5fe92466e2605a6ef16f57cc99a",
+    "observations.jsonl.gz": "b85b17d5bfdd93de9a408601d5b66f257d2d1b2d20fdfbbd060dddad7d3cdaff",
+    "pace_extension/index.json": "a6b40afbaf412c43e1f6490c8f997945dc603eb5916c0f02da0137f5cfb9b219",
+    "scientific_design.json.gz": "8a574965550901d7bea0f61739831f41fbac7981cfb63f53634d483b496ae8d4",
+    "sgu_extension/index.json": "c75a469fc73adaaa56243c5b6a8395d6e39577e4fa3e7126dd6b19d9a7df9dfe"
+  },
+  "recorded_core_costs": {
+    "deepseek-flash/high/alf_1": {
+      "estimate_nd": 12435612,
+      "guard_nd": 28371000
+    },
+    "deepseek-flash/high/craft_1": {
+      "estimate_nd": 19478880,
+      "guard_nd": 46296000
+    },
+    "deepseek-flash/high/matched_1": {
+      "estimate_nd": 73753200,
+      "guard_nd": 147506400
+    },
+    "deepseek-flash/high/source_1": {
+      "estimate_nd": 297824610,
+      "guard_nd": 606562500
+    },
+    "deepseek-flash/none/alf_1": {
+      "estimate_nd": 4922556,
+      "guard_nd": 13006200
+    },
+    "deepseek-flash/none/craft_1": {
+      "estimate_nd": 22125210,
+      "guard_nd": 51400500
+    },
+    "deepseek-flash/none/source_1": {
+      "estimate_nd": 12738270,
+      "guard_nd": 34131900
+    },
+    "deepseek-v4-pro/high/alf_1": {
+      "estimate_nd": 121211024,
+      "guard_nd": 272474400
+    },
+    "deepseek-v4-pro/high/craft_1": {
+      "estimate_nd": 137791852,
+      "guard_nd": 349407960
+    },
+    "deepseek-v4-pro/high/matched_1": {
+      "estimate_nd": 596659712,
+      "guard_nd": 1216512000
+    },
+    "deepseek-v4-pro/high/source_1": {
+      "estimate_nd": 1138796648,
+      "guard_nd": 2360563920
+    },
+    "deepseek-v4-pro/none/alf_1": {
+      "estimate_nd": 17991688,
+      "guard_nd": 56889360
+    },
+    "deepseek-v4-pro/none/craft_1": {
+      "estimate_nd": 32434248,
+      "guard_nd": 99657360
+    },
+    "deepseek-v4-pro/none/matched_1": {
+      "estimate_nd": 9594112,
+      "guard_nd": 34214400
+    },
+    "deepseek-v4-pro/none/prediction_core8": {
+      "estimate_nd": 27473820,
+      "guard_nd": 54947640
+    },
+    "deepseek-v4-pro/none/source_1": {
+      "estimate_nd": 47620760,
+      "guard_nd": 145873200
+    },
+    "gpt-6-luna/high/alf_1": {
+      "estimate_nd": 8453800,
+      "guard_nd": 14893000
+    },
+    "gpt-6-luna/none/alf_1": {
+      "estimate_nd": 4612800,
+      "guard_nd": 11052000
+    },
+    "gpt-6.1-terra/high/decision_core8": {
+      "estimate_nd": 246523000,
+      "guard_nd": 314065000
+    },
+    "gpt-6.1-terra/none/decision_core8": {
+      "estimate_nd": 47428000,
+      "guard_nd": 114970000
+    },
+    "gpt-6.2-sol/high/decision_core8": {
+      "estimate_nd": 96446000,
+      "guard_nd": 231530000
+    },
+    "gpt-6.2-sol/low/decision_core8": {
+      "estimate_nd": 94856000,
+      "guard_nd": 229940000
+    },
+    "gpt-6.3-astra/high/prediction_core8": {
+      "estimate_nd": 388608000,
+      "guard_nd": 889920000
+    },
+    "gpt-6.3-astra/low/prediction_core8": {
+      "estimate_nd": 353448000,
+      "guard_nd": 854760000
+    }
+  },
+  "source_commit": "46bc2f6c4c6e15e40fb107bbafa5d3aed12c6583"
+}
