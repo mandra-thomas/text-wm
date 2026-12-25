@@ -1,0 +1,28 @@
+{
+  "deepseek-flash": {
+    "completed": 12,
+    "escaped_two_byte_alternatives": 0,
+    "frozen_aligned": 12,
+    "frozen_gate_pass": true,
+    "max_abs_log_odds_difference": 1.1102230246251565e-16,
+    "median_unconditional_candidate_mass": 0.993621268854379,
+    "returned_alternatives": 240,
+    "rows_with_mismatch": 0,
+    "scheduled": 12,
+    "validated_candidate_pairs": 12,
+    "verified_emissions": 12
+  },
+  "deepseek-v4-pro": {
+    "completed": 12,
+    "escaped_two_byte_alternatives": 10,
+    "frozen_aligned": 2,
+    "frozen_gate_pass": false,
+    "max_abs_log_odds_difference": 4.440892098500626e-16,
+    "median_unconditional_candidate_mass": 0.9999585824422483,
+    "returned_alternatives": 240,
+    "rows_with_mismatch": 10,
+    "scheduled": 12,
+    "validated_candidate_pairs": 12,
+    "verified_emissions": 12
+  }
+}
