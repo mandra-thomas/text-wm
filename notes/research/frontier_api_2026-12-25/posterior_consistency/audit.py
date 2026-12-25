@@ -186,7 +186,10 @@ def run(root):
                     names[row['family']]=pair
             for cell,group in x['equal_posterior'].items():
                 if 'by_family' in group:links[m+'/'+e+'/'+cell][ch]=group['by_family']
-        if ch!='score' and stage=='core8':x['paired_core']=binary_core(rows,obs,summary)
+        if ch!='score' and stage=='core8':
+            from core_routes import measures
+            x['paired_core']=binary_core(rows,obs,summary)
+            x['equal_posterior_core']=measures(rows,obs,digest_interval)
         if x:out['/'.join([m,e,name])]=x
     independent=study(links,names)
     if independent:out['matched_readouts']={'prediction_to_choice':independent}

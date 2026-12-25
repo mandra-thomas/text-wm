@@ -23,6 +23,16 @@ Each row below comes from a complete, qualified intervention panel. Strict order
 | gpt-6.1-terra/none/hetero_decision_core8 | sham | 0.875 | 0.675 |
 | gpt-6.1-terra/none/hetero_decision_core8 | table | 1.000 | 0.700 |
 
+## Does consistency come with accuracy?
+
+For each fixed physical probability, we pair the two ways of reaching it. The following summary uses the explicit correct posterior. It reports whether emitted responses disagree across routes and whether they favor the correct side of the sure-half decision. Constant answers can give zero disagreement even when every answer is wrong.
+- deepseek-v4-pro/none/hetero_prediction_core8, posterior 1/10. Disagreement 0.000, correct fraction 1.000.
+- deepseek-v4-pro/none/hetero_prediction_core8, posterior 9/10. Disagreement 0.125, correct fraction 0.062.
+- gpt-6.3-astra/low/hetero_prediction_core8, posterior 1/10. Disagreement 0.000 to 0.125, correct fraction 0.938 to 1.000.
+- gpt-6.3-astra/low/hetero_prediction_core8, posterior 9/10. Disagreement 0.000, correct fraction 1.000.
+- gpt-6.1-terra/none/hetero_decision_core8, posterior 1/10. Disagreement 0.000, correct fraction 1.000.
+- gpt-6.1-terra/none/hetero_decision_core8, posterior 9/10. Disagreement 0.125, correct fraction 0.938.
+
 ## Checks of continuous scores
 
 - deepseek-flash/none/hetero_score_pilot. 96 exact first positions and 0 censored. Largest absolute numerical discrepancy 1.78e-15.
