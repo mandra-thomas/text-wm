@@ -56,12 +56,175 @@
   "providers": {
     "deepseek": {
       "base_admitted": true,
-      "extension_state": "pending"
+      "extension_state": "checked",
+      "held_settings": []
     },
     "openai": {
       "base_admitted": false,
-      "extension_state": "pending"
+      "extension_state": "waiting_for_controller",
+      "held_settings": []
     }
   },
-  "studies": {}
+  "studies": {
+    "deepseek-flash/none/alf_repair": {
+      "analyzed": false,
+      "attempted": 8,
+      "completed": 8,
+      "estimated_usd": 0.000215988,
+      "gate": {
+        "behavior": true,
+        "score": true
+      },
+      "includes_scores": true,
+      "liability_usd": 0.0006954,
+      "manifest_sha256": "ec6d9fbc7f1530747fdf5208888645d1e9e20ddb7030b1399529c759d919e521",
+      "scheduled": 1808,
+      "units": 226
+    },
+    "deepseek-flash/none/role_pilot": {
+      "analyzed": true,
+      "attempted": 72,
+      "completed": 71,
+      "estimated_usd": 0.002627808,
+      "gate": {
+        "behavior": false,
+        "score": false
+      },
+      "includes_scores": true,
+      "liability_usd": 0.006648,
+      "manifest_sha256": "19a60ab5e9fadb75d9ce2e2067bd66af82f565f85209904a1e1a746318d12c40",
+      "metrics": {
+        "effort": "none",
+        "gate": {
+          "behavior": false,
+          "score": false
+        },
+        "model": "deepseek-flash",
+        "pilot": {
+          "aligned": 71,
+          "correct_settled": {
+            "behavior": [
+              3,
+              7
+            ],
+            "score": [
+              5,
+              8
+            ]
+          },
+          "cost_usd": 0.002627808,
+          "exact": 71,
+          "families": 2,
+          "gate": {
+            "behavior": false,
+            "score": false
+          },
+          "guard_usd": 0.006647999999999999,
+          "median_mass": [
+            [
+              0.31580236144833074,
+              0.32449013365904533
+            ],
+            [
+              0.9964718959123425,
+              0.9964718959123425
+            ]
+          ],
+          "n": 72,
+          "statuses": {
+            "completed": 71,
+            "truncated": 1
+          },
+          "valid": 46,
+          "valid_controls": 17
+        },
+        "summary": {
+          "aligned": 71,
+          "cost_usd": 0.002627808,
+          "exact": 71,
+          "families": 2,
+          "guard_usd": 0.006647999999999999,
+          "median_mass": [
+            [
+              0.31580236144833074,
+              0.32449013365904533
+            ],
+            [
+              0.9964718959123425,
+              0.9964718959123425
+            ]
+          ],
+          "n": 72,
+          "statuses": {
+            "completed": 71,
+            "truncated": 1
+          },
+          "valid": 46
+        }
+      },
+      "scheduled": 72,
+      "units": 2
+    },
+    "deepseek-flash/none/sgu_pilot": {
+      "analyzed": true,
+      "attempted": 32,
+      "completed": 32,
+      "estimated_usd": 0.0017754,
+      "gate": {
+        "behavior": false,
+        "score": true
+      },
+      "includes_scores": true,
+      "liability_usd": 0.0035508,
+      "manifest_sha256": "830239807aabf23981965d9c469d203b7ad3828e22808fec02120c2034cabcc8",
+      "metrics": {
+        "effort": "none",
+        "gate": {
+          "behavior": false,
+          "score": true
+        },
+        "model": "deepseek-flash",
+        "pilot": {
+          "aligned": 32,
+          "audit_disagreements": 0,
+          "behavior_correct_no": 12,
+          "behavior_correct_yes": 15,
+          "exact": 32,
+          "families": 4,
+          "gate": {
+            "behavior": false,
+            "score": true
+          },
+          "median_mass": [
+            0.9999905988321824,
+            0.9999905988321824
+          ],
+          "n": 32,
+          "score_correct_no": 16,
+          "score_correct_yes": 13,
+          "statuses": {
+            "completed": 32
+          },
+          "valid": 27
+        },
+        "summary": {
+          "aligned": 32,
+          "audit_disagreements": 0,
+          "exact": 32,
+          "families": 4,
+          "median_mass": [
+            0.9999905988321824,
+            0.9999905988321824
+          ],
+          "n": 32,
+          "statuses": {
+            "completed": 32
+          },
+          "valid": 27
+        }
+      },
+      "scheduled": 32,
+      "units": 4
+    }
+  }
 }

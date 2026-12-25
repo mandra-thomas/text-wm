@@ -19,7 +19,13 @@ The [ALFWorld replication](../alf_extension/PROTOCOL.md) tests whether changing 
 
 Each study begins with the lower effort on Flash and follows a fixed order within its provider. The first eight responses in a new wave are a transport check and remain part of that wave. All later requests use the same settings. Planning protects unfinished core forecasts and funded game commitments. Extra waves require both remaining funds and their own gates, regardless of observed effect direction.
 
-* Openai has yet to pass the core readiness review. Extension status is pending.
-* Deepseek has passed the core readiness review. Extension status is pending.
+* Openai has yet to pass the core readiness review. Extension status is waiting for controller.
+* Deepseek has passed the core readiness review. Extension status is checked.
+
+| Model and effort | Panel | Completed | Attempted | Scheduled | Score gate | Behavior gate | Estimated USD |
+|---|---|---:|---:|---:|---|---|---:|
+| deepseek-flash, none | alf repair | 8 | 8 | 1808 | pass | pass | 0.000216 |
+| deepseek-flash, none | role pilot | 71 | 72 | 72 | ineligible | ineligible | 0.002628 |
+| deepseek-flash, none | sgu pilot | 32 | 32 | 32 | pass | ineligible | 0.001775 |
 
 The [numeric report](milestones.json) gives each panel’s manifest hash, denominators, channel-specific eligibility, cost and available estimates. Cumulative analyses reuse earlier waves. Table costs are incremental. Liability includes unresolved commitments. No partial panel supplies an effect estimate.
