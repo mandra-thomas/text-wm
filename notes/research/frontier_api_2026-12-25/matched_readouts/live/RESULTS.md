@@ -6,6 +6,8 @@ Only completed panels enter the estimates. Reused choices and original predictio
 
 Probability comparison practice recorded 28 of 28 responses. Current status is analyzed.
 
+Probability comparisons and informative controls recorded 16 of 132 responses. Current status is acquiring.
+
 [Coded observations](gpt-6.3-astra.observations.json) and [replayed estimates](gpt-6.3-astra.summary.json).
 
 The probability-comparison instrument passed practice with 16 of 16 explicit cases and 8 of 8 settled cases correct.
@@ -20,10 +22,14 @@ No completed readout panel.
 
 Probability comparison practice recorded 28 of 28 responses. Current status is analyzed.
 
+Number practice recorded 24 of 24 responses. Current status is analyzed.
+
 [Coded observations](deepseek-v4-pro.observations.json) and [replayed estimates](deepseek-v4-pro.summary.json).
 
 The probability-comparison instrument failed practice with 12 of 16 explicit cases and 5 of 8 settled cases correct.
 
 Strict comparisons at equality were correct on 2 of 4 cases.
+
+The numerical instrument failed practice with 16 of 16 explicit cases and 2 of 8 settled cases correct.
 
 Single draws include response noise. A route change also alters the assignment law or prior. These comparisons do not isolate an objective-only effect. The four-family sample supports descriptive checks only.
