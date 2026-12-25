@@ -6,9 +6,9 @@ Each row compares experiments on the same eight families. An interval in the est
 |---|---|---|---:|---:|
 | gpt-6.1-terra | decision | Reversed payoff, high minus lower | [-0.175, 0.000] | [-0.250, 0.000] |
 | gpt-6.1-terra | decision | Positive payoff, high minus lower | [-0.125, 0.000] | [-0.250, 0.000] |
-| gpt-6.1-terra | decision | Random absolute naming gap, high minus lower | Awaiting matched controls | — |
-| gpt-6.1-terra | decision | Reversed A response versus omission, effort change | Awaiting matched controls | — |
-| gpt-6.1-terra | decision | Reversed B response versus omission, effort change | Awaiting matched controls | — |
+| gpt-6.1-terra | decision | Random absolute naming gap, high minus lower | [-0.500, 0.125] | [-0.875, 0.500] |
+| gpt-6.1-terra | decision | Reversed A response versus omission, effort change | [-0.250, 0.875] | [-0.750, 1.625] |
+| gpt-6.1-terra | decision | Reversed B response versus omission, effort change | [-0.375, 0.125] | [-1.000, 0.625] |
 | gpt-6.1-terra | decision | Reversed payoff difference versus card, effort change | [-0.200, -0.025] | [-0.300, 0.000] |
 | gpt-6.1-terra | decision | Reversed payoff difference versus label, effort change | [-0.175, 0.000] | [-0.250, 0.000] |
 | gpt-6.2-sol | decision | Reversed payoff, high minus lower | 0.000 | 0.000 |
@@ -30,8 +30,8 @@ Each row compares experiments on the same eight families. An interval in the est
 
 The supplemental rule requires all four pieces of evidence in the preregistration. The settled requirement is checked on both settled histories under every numeric law in the controls. An eight-family pass would be exploratory. No individual condition suffices.
 
-- gpt-6.1-terra, decision. Awaiting complete matched controls.
+- gpt-6.1-terra, decision. The full selective-correction criteria were not established.
 - gpt-6.2-sol, decision. Awaiting complete matched controls.
 - gpt-6.3-astra, prediction. Awaiting complete matched controls.
 
-Input revisions: matrix.json `c5269e78`, observations.jsonl.gz `c5269e78`, scientific_design.json.gz `4cc9332a`, extensions/milestones.json `94b56192`, current_readiness/snapshot.json `659928bf`, selective_reasoning/roster.json `3e83f12c`.
+Input revisions: matrix.json `af0d0690`, observations.jsonl.gz `af0d0690`, scientific_design.json.gz `4cc9332a`, extensions/milestones.json `94b56192`, current_readiness/snapshot.json `d04ab786`, selective_reasoning/roster.json `3e83f12c`.

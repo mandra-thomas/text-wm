@@ -164,7 +164,7 @@ openai,gpt-6-luna,none,sgu_pilot,completed,32,32,False,
 openai,gpt-6-luna,none,sgu_primary,unqualified or unregistered,0,,False,
 openai,gpt-6-luna,none,sgu_expansion,unqualified or unregistered,0,,False,
 openai,gpt-6.1-terra,high,decision_core8,completed,96,96,True,0
-openai,gpt-6.1-terra,high,decision_controls,in progress,432,448,True,0
+openai,gpt-6.1-terra,high,decision_controls,completed,448,448,True,0
 openai,gpt-6.1-terra,high,decision_graded,scheduled,0,,True,
 openai,gpt-6.1-terra,high,decision_mitigation,scheduled,0,,True,
 openai,gpt-6.1-terra,high,prediction_core8,unqualified or unregistered,0,,False,
