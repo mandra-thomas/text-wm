@@ -1,0 +1,104 @@
+{
+ "commit": "6339ae42b9e8f0d7f143747e0a6b6128503e9b18",
+ "device": "NVIDIA H100 80GB HBM3",
+ "env": {
+  "attn": "sdpa",
+  "batch_size": 1,
+  "dtype": "bfloat16",
+  "padding": "none",
+  "python": "3.11.18",
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0"
+ },
+ "forms": {
+  "B": [
+   33,
+   417
+  ],
+  "C": [
+   34,
+   351
+  ],
+  "G": [
+   38,
+   469
+  ],
+  "H": [
+   39,
+   462
+  ],
+  "J": [
+   41,
+   604
+  ],
+  "K": [
+   42,
+   710
+  ],
+  "L": [
+   43,
+   436
+  ],
+  "M": [
+   44,
+   380
+  ],
+  "P": [
+   47,
+   387
+  ],
+  "Q": [
+   48,
+   1167
+  ],
+  "R": [
+   49,
+   423
+  ],
+  "V": [
+   53,
+   629
+  ],
+  "W": [
+   54,
+   457
+  ],
+  "Z": [
+   57,
+   1799
+  ]
+ },
+ "items_sha256": {
+  "conf": "df79e125fe37a3f2b3d1b69147aacaba58e090c160d6e1d7dfbd4e8c31c96f09",
+  "dev": "d9f7f11c18645544f51fa13357bda61e520d4eab0bfe042195cab80d14ffa1f5",
+  "smoke": "c396bcbf946694408a694d11ef6da9000ce7695f2af751d032d420a808aa91f6"
+ },
+ "model": "qwen3.8-27b",
+ "params": {
+  "card_80gb": "H100",
+  "models": [
+   "qwen3-8b",
+   "qwen3.5-9b",
+   "gemma4-31b-it",
+   "qwen3.8-27b",
+   "mistral-7b-v0.3"
+  ],
+  "not_run_hardware": [],
+  "path": "ADR_parameters.md",
+  "queue_order": [
+   "qwen3-8b",
+   "qwen3.5-9b",
+   "gemma4-31b-it",
+   "qwen3.8-27b",
+   "mistral-7b-v0.3"
+  ],
+  "sha256": "d16fc6d6534dc5043dc0d6a9d829b69cbb1f302fbd65eb26e5f8b51c8c920862"
+ },
+ "params_sha256": "d16fc6d6534dc5043dc0d6a9d829b69cbb1f302fbd65eb26e5f8b51c8c920862",
+ "partition": "dev",
+ "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+ "run_id": "41ca26828d5341f3bbeba0e954d7e56f",
+ "stage": "dev",
+ "started": "2026-12-24T11:51:38-0500",
+ "which": "gate"
+}

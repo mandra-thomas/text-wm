@@ -1,0 +1,31 @@
+{
+ "files_sha256": {
+  "adr2-smoke-000-0.json": "fb8c24992ebb2fdf397800370b8c6a2fc445130ffdbced864cd844a9c8a47026",
+  "adr2-smoke-001-0.json": "7a2616e553080da487a1a89a18b8172be5d9198fe251966d389a92b230c9cd06"
+ },
+ "finished": "2026-12-23T07:11:49-0500",
+ "mass_median_gate_cells": {
+  "B": 0.9130542162054879,
+  "O": 0.964321015592946,
+  "S": 0.9721975094584732
+ },
+ "mass_min": 0.829604462636427,
+ "model": "qwen3.8-27b",
+ "n_families": 2,
+ "n_nonfinite": 0,
+ "n_prompts": 428,
+ "note": "raw projection (no multiplier, model load extra); smoke goal-cell scores are not read",
+ "pass": true,
+ "projected_conf_gpu_hours": 7.880730398495992,
+ "projected_dev_gpu_hours": 0.09303370859021337,
+ "projected_scoring_gpu_hours": 7.973764107086205,
+ "prompt_tokens_max": 458,
+ "prompt_tokens_mean": 430.2710280373832,
+ "run_id": "6e1e82f9331a4fb798bc4c7b991dec6a",
+ "seconds_per_prompt": 0.15858018509695462,
+ "shape": {
+  "adr2-smoke-000-0": 214,
+  "adr2-smoke-001-0": 214
+ },
+ "stage": "smoke"
+}
