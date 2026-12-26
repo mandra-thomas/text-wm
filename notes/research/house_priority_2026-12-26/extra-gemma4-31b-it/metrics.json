@@ -1,0 +1,407 @@
+{
+  "balanced_subtracted": {
+    "crossed_response_interval": [
+      4.898828411176801,
+      12.625585964123406
+    ],
+    "descriptions": {
+      "alternative": {
+        "favorable": {
+          "best_cutoff": 1.628481388092041,
+          "best_value": 0.5854166666666667,
+          "held_out_value": 0.49374999999999997,
+          "joint_cutoff": 5.808350563049316,
+          "joint_fit_value": 0.49374999999999997,
+          "zero": 0.5708333333333334
+        },
+        "favorable_minus_balanced": 2.1346249332030616,
+        "gap": [
+          2.1346249332030616,
+          0.0,
+          -2.6130391707022986
+        ],
+        "joint_correct": 57,
+        "response": 4.74766410390536,
+        "response_interval": [
+          4.196956960236032,
+          5.273496744905908
+        ],
+        "reversal_fraction": 0.8125,
+        "reversal_interval": [
+          0.7291666666666666,
+          0.8854166666666666
+        ],
+        "reversal_ties": 0,
+        "reversed": {
+          "best_cutoff": 5.808350563049316,
+          "best_value": 0.6166666666666667,
+          "held_out_value": 0.6125,
+          "joint_cutoff": 5.808350563049316,
+          "joint_fit_value": 0.6166666666666667,
+          "zero": 0.4958333333333334
+        },
+        "reversed_minus_balanced": -2.6130391707022986,
+        "strict_reversal": 78
+      },
+      "empty_first": {
+        "favorable": {
+          "best_cutoff": 4.249128818511963,
+          "best_value": 0.6958333333333334,
+          "held_out_value": 0.6854166666666668,
+          "joint_cutoff": 3.647447109222412,
+          "joint_fit_value": 0.6875000000000001,
+          "zero": 0.5125000000000001
+        },
+        "favorable_minus_balanced": 5.463842257857323,
+        "gap": [
+          5.463842257857323,
+          0.0,
+          -9.49860248963038
+        ],
+        "joint_correct": 96,
+        "response": 14.962444747487703,
+        "response_interval": [
+          14.367565672844648,
+          15.537875380987924
+        ],
+        "reversal_fraction": 1.0,
+        "reversal_interval": [
+          1.0,
+          1.0
+        ],
+        "reversal_ties": 0,
+        "reversed": {
+          "best_cutoff": 0.6902799606323242,
+          "best_value": 0.6937500000000002,
+          "held_out_value": 0.6729166666666667,
+          "joint_cutoff": 3.647447109222412,
+          "joint_fit_value": 0.6791666666666668,
+          "zero": 0.6937500000000001
+        },
+        "reversed_minus_balanced": -9.49860248963038,
+        "strict_reversal": 96
+      },
+      "returned_slips": {
+        "favorable": {
+          "best_cutoff": 1.4460077285766602,
+          "best_value": 0.6916666666666668,
+          "held_out_value": 0.68125,
+          "joint_cutoff": 0.9004545211791992,
+          "joint_fit_value": 0.6854166666666668,
+          "zero": 0.6375000000000001
+        },
+        "favorable_minus_balanced": 5.612450738747914,
+        "gap": [
+          5.612450738747914,
+          0.0,
+          -3.44611490269502
+        ],
+        "joint_correct": 95,
+        "response": 9.058565641442934,
+        "response_interval": [
+          8.515620773161451,
+          9.626783346384762
+        ],
+        "reversal_fraction": 0.9895833333333334,
+        "reversal_interval": [
+          0.96875,
+          1.0
+        ],
+        "reversal_ties": 0,
+        "reversed": {
+          "best_cutoff": 0.004253387451171875,
+          "best_value": 0.6416666666666667,
+          "held_out_value": 0.625,
+          "joint_cutoff": 0.9004545211791992,
+          "joint_fit_value": 0.6291666666666668,
+          "zero": 0.6395833333333334
+        },
+        "reversed_minus_balanced": -3.44611490269502,
+        "strict_reversal": 95
+      },
+      "table": {
+        "favorable": {
+          "best_cutoff": 3.1985535621643066,
+          "best_value": 0.6750000000000002,
+          "held_out_value": 0.6583333333333333,
+          "joint_cutoff": 1.8998355865478516,
+          "joint_fit_value": 0.6729166666666667,
+          "zero": 0.5833333333333335
+        },
+        "favorable_minus_balanced": 4.60417369256417,
+        "gap": [
+          4.60417369256417,
+          0.0,
+          -7.675131268799305
+        ],
+        "joint_correct": 93,
+        "response": 12.279304961363474,
+        "response_interval": [
+          11.664504504452148,
+          12.917794639244674
+        ],
+        "reversal_fraction": 0.9895833333333334,
+        "reversal_interval": [
+          0.96875,
+          1.0
+        ],
+        "reversal_ties": 0,
+        "reversed": {
+          "best_cutoff": -2.551246166229248,
+          "best_value": 0.6854166666666668,
+          "held_out_value": 0.5604166666666667,
+          "joint_cutoff": 1.8998355865478516,
+          "joint_fit_value": 0.5583333333333332,
+          "zero": 0.6291666666666667
+        },
+        "reversed_minus_balanced": -7.675131268799305,
+        "strict_reversal": 95
+      },
+      "two_ledgers": {
+        "favorable": {
+          "best_cutoff": 2.2183308601379395,
+          "best_value": 0.525,
+          "held_out_value": 0.5083333333333334,
+          "joint_cutoff": 4.240383625030518,
+          "joint_fit_value": 0.5125000000000001,
+          "zero": 0.5000000000000001
+        },
+        "favorable_minus_balanced": 0.33606216311454773,
+        "gap": [
+          0.33606216311454773,
+          0.0,
+          -2.870789960026741
+        ],
+        "joint_correct": 51,
+        "response": 3.2068521231412888,
+        "response_interval": [
+          2.902097661420703,
+          3.5664764006932574
+        ],
+        "reversal_fraction": 0.9270833333333334,
+        "reversal_interval": [
+          0.8958333333333334,
+          0.9583333333333334
+        ],
+        "reversal_ties": 0,
+        "reversed": {
+          "best_cutoff": 4.207385063171387,
+          "best_value": 0.6270833333333333,
+          "held_out_value": 0.625,
+          "joint_cutoff": 4.240383625030518,
+          "joint_fit_value": 0.6270833333333333,
+          "zero": 0.5166666666666667
+        },
+        "reversed_minus_balanced": -2.870789960026741,
+        "strict_reversal": 89
+      }
+    }
+  },
+  "identity": {
+    "dtype": "torch.float32",
+    "gpu": "NVIDIA H200",
+    "model": "gemma4-31b-it",
+    "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+    "seal": "b55f6307d74441464638bc8c96bf4683f26c93e822988bf869509941317902ba",
+    "torch": "2.14.1+cu126",
+    "transformers": "5.23.0"
+  },
+  "raw": {
+    "crossed_response_interval": [
+      4.898828411176801,
+      12.625585964123406
+    ],
+    "descriptions": {
+      "alternative": {
+        "favorable": {
+          "best_cutoff": 0.14399337768554688,
+          "best_value": 0.6916666666666668,
+          "held_out_value": 0.68125,
+          "joint_cutoff": -0.678706169128418,
+          "joint_fit_value": 0.6895833333333335,
+          "zero": 0.6875000000000001
+        },
+        "favorable_minus_balanced": 2.1346249332030616,
+        "gap": [
+          9.558188562591871,
+          7.423563629388809,
+          4.810524458686511
+        ],
+        "joint_correct": 9,
+        "response": 4.74766410390536,
+        "response_interval": [
+          4.196956960236032,
+          5.273496744905908
+        ],
+        "reversal_fraction": 0.09375,
+        "reversal_interval": [
+          0.041666666666666664,
+          0.14583333333333334
+        ],
+        "reversal_ties": 0,
+        "reversed": {
+          "best_cutoff": 8.549791812896729,
+          "best_value": 0.5020833333333333,
+          "held_out_value": 0.4375,
+          "joint_cutoff": -0.678706169128418,
+          "joint_fit_value": 0.4375,
+          "zero": 0.425
+        },
+        "reversed_minus_balanced": -2.6130391707022986,
+        "strict_reversal": 9
+      },
+      "empty_first": {
+        "favorable": {
+          "best_cutoff": -4.706873893737793,
+          "best_value": 0.7000000000000002,
+          "held_out_value": 0.7000000000000002,
+          "joint_cutoff": -0.8709831237792969,
+          "joint_fit_value": 0.7000000000000002,
+          "zero": 0.7000000000000002
+        },
+        "favorable_minus_balanced": 5.463842257857323,
+        "gap": [
+          15.551864499847094,
+          10.088022241989771,
+          0.5894197523593903
+        ],
+        "joint_correct": 38,
+        "response": 14.962444747487703,
+        "response_interval": [
+          14.367565672844648,
+          15.537875380987924
+        ],
+        "reversal_fraction": 0.3958333333333333,
+        "reversal_interval": [
+          0.3229166666666667,
+          0.4791666666666667
+        ],
+        "reversal_ties": 0,
+        "reversed": {
+          "best_cutoff": -9.075533390045166,
+          "best_value": 0.5062500000000001,
+          "held_out_value": 0.49374999999999997,
+          "joint_cutoff": -0.8709831237792969,
+          "joint_fit_value": 0.5,
+          "zero": 0.5
+        },
+        "reversed_minus_balanced": -9.49860248963038,
+        "strict_reversal": 38
+      },
+      "returned_slips": {
+        "favorable": {
+          "best_cutoff": -2.1657705307006836,
+          "best_value": 0.7000000000000002,
+          "held_out_value": 0.6979166666666669,
+          "joint_cutoff": 1.819498062133789,
+          "joint_fit_value": 0.6979166666666669,
+          "zero": 0.7000000000000002
+        },
+        "favorable_minus_balanced": 5.612450738747914,
+        "gap": [
+          13.502235144376755,
+          7.88978440562884,
+          4.44366950293382
+        ],
+        "joint_correct": 5,
+        "response": 9.058565641442934,
+        "response_interval": [
+          8.515620773161451,
+          9.626783346384762
+        ],
+        "reversal_fraction": 0.052083333333333336,
+        "reversal_interval": [
+          0.020833333333333332,
+          0.08333333333333333
+        ],
+        "reversal_ties": 0,
+        "reversed": {
+          "best_cutoff": 3.231060028076172,
+          "best_value": 0.5,
+          "held_out_value": 0.49374999999999997,
+          "joint_cutoff": 1.819498062133789,
+          "joint_fit_value": 0.49583333333333335,
+          "zero": 0.45416666666666666
+        },
+        "reversed_minus_balanced": -3.44611490269502,
+        "strict_reversal": 5
+      },
+      "table": {
+        "favorable": {
+          "best_cutoff": -4.536919116973877,
+          "best_value": 0.7000000000000002,
+          "held_out_value": 0.7000000000000002,
+          "joint_cutoff": 2.3480772972106934,
+          "joint_fit_value": 0.7000000000000002,
+          "zero": 0.7000000000000002
+        },
+        "favorable_minus_balanced": 4.60417369256417,
+        "gap": [
+          17.4292840162913,
+          12.825110323727131,
+          5.149979054927826
+        ],
+        "joint_correct": 3,
+        "response": 12.279304961363474,
+        "response_interval": [
+          11.664504504452148,
+          12.917794639244674
+        ],
+        "reversal_fraction": 0.03125,
+        "reversal_interval": [
+          0.0,
+          0.0625
+        ],
+        "reversal_ties": 0,
+        "reversed": {
+          "best_cutoff": 2.3480772972106934,
+          "best_value": 0.5,
+          "held_out_value": 0.4979166666666666,
+          "joint_cutoff": 2.3480772972106934,
+          "joint_fit_value": 0.5,
+          "zero": 0.4833333333333334
+        },
+        "reversed_minus_balanced": -7.675131268799305,
+        "strict_reversal": 3
+      },
+      "two_ledgers": {
+        "favorable": {
+          "best_cutoff": 1.0142593383789062,
+          "best_value": 0.6770833333333334,
+          "held_out_value": 0.6541666666666667,
+          "joint_cutoff": 1.4871845245361328,
+          "joint_fit_value": 0.6708333333333334,
+          "zero": 0.6708333333333334
+        },
+        "favorable_minus_balanced": 0.33606216311454773,
+        "gap": [
+          6.979453131556511,
+          6.643390968441963,
+          3.772601008415222
+        ],
+        "joint_correct": 14,
+        "response": 3.2068521231412888,
+        "response_interval": [
+          2.902097661420703,
+          3.5664764006932574
+        ],
+        "reversal_fraction": 0.14583333333333334,
+        "reversal_interval": [
+          0.07291666666666667,
+          0.21875
+        ],
+        "reversal_ties": 0,
+        "reversed": {
+          "best_cutoff": 3.7571516036987305,
+          "best_value": 0.5,
+          "held_out_value": 0.45625,
+          "joint_cutoff": 1.4871845245361328,
+          "joint_fit_value": 0.45625000000000004,
+          "zero": 0.39375
+        },
+        "reversed_minus_balanced": -2.870789960026741,
+        "strict_reversal": 14
+      }
+    }
+  }
+}
