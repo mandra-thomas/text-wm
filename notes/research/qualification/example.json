@@ -1,0 +1,21 @@
+{
+  "study": "Illustrative two-cue comparison",
+  "model": "Example checkpoint and revision",
+  "collection_rationale": "The paired cue comparison remains informative if only one question distinguishes known outcomes.",
+  "authorization_reference": "Example only. Supply the actual approved study record before acquisition.",
+  "gpu_hour_ceiling": 0,
+  "units": "Resample whole families. Keep both cues and complementary questions within family.",
+  "wording_scope": "One fixed description. Inference applies to the tested wording.",
+  "invalid_output_policy": "Retain ties, invalid answers and incomplete generations. Report denominators and bounds.",
+  "checks": {
+    "identity": {"category":"integrity","criterion":"Verify the declared checkpoint, prompt, scorer and journal."},
+    "capacity": {"category":"resources","criterion":"Verify authorization and that projected runtime fits the registered allowance."},
+    "success_order": {"category":"discrimination","criterion":"Illustrative: require at least seven strict wins in eight matched known-outcome pairs."},
+    "failure_sign": {"category":"classification","criterion":"Illustrative: require seven of eight strictly correct signs in each true class."}
+  },
+  "collection_requires": ["identity","capacity"],
+  "claims": {
+    "success_ranking": {"tier":"supplementary","estimand":"Share of families with the correct cue order under both strong rules on success questions.","requires":["identity","success_order"]},
+    "failure_classification": {"tier":"supplementary","estimand":"Accuracy of the fixed zero cutoff on failure questions.","requires":["identity","failure_sign"]}
+  }
+}

@@ -56,9 +56,9 @@ before any of its evaluation scores are read. Studies are labelled exploratory u
 One independent review of the design and of the load-bearing code. Changes after the freeze go in a deviation log
 with the reason and the time, written before the affected results are read.
 
-**Dependent jobs** read a machine-readable gate file (`gate.json` with `"pass": true|false` and the measured values)
-written by the upstream job; a downstream job exits without work when the gate is absent or false, whatever the
-upstream job's exit code.
+**Qualification for new registrations.** Freeze a model- and panel-specific collection decision and list each estimand with the checks needed to interpret it. Use the [registration and reporting procedure](qualification/README.md) before inspecting evaluation outcomes. A missing or failed admission check holds collection. A failed claim-specific check restricts the corresponding inference and remains visible alongside other eligible analyses. Frozen predecessors continue to use their registered rules. A supplementary estimand selected after practice needs a new registration, an explicit selection history and separate outputs.
+
+**Dependent jobs** consume the registered collection decision before requesting resources or loading a model. Record the measured checks and their receipt references alongside separate eligibility results for each estimand. An old registration with a whole-stage gate continues to use that gate. Scheduler exit status alone establishes neither collection eligibility nor a scientific result.
 
 **Selection and reporting (project owner, 2026-12-08).** Models, environments and conditions for a confirmatory test are
 chosen by a rule fixed in advance that does not depend on earlier effect sizes; they are never chosen because an
