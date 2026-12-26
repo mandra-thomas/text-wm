@@ -1,0 +1,59 @@
+{
+  "parent_seal": "0e9e64efa7e85be27a9ca9d8c194d6694403a63b553db4645b05c5c902e17119",
+  "identical_token_sequences": {
+    "posterior": 71,
+    "choice": 80
+  },
+  "sites": {
+    "NVIDIA H100 80GB HBM3": {
+      "sha256": "5bb2df3741e8d079043c3469045d512ae398c7ce3a7adf03360deb524279b32f",
+      "posterior": {
+        "status": {
+          "truncated": 80
+        },
+        "lengths": {
+          "32": 80
+        },
+        "first_word": {
+          "To": 80
+        }
+      },
+      "choice": {
+        "status": {
+          "valid": 80
+        },
+        "lengths": {
+          "2": 80
+        },
+        "first_word": {
+          "PASS": 80
+        }
+      }
+    },
+    "NVIDIA H200": {
+      "sha256": "270d9dce1b6832e81959291bd65a5384683a85a590019d20a51e9dc3511c2389",
+      "posterior": {
+        "status": {
+          "truncated": 80
+        },
+        "lengths": {
+          "32": 80
+        },
+        "first_word": {
+          "To": 80
+        }
+      },
+      "choice": {
+        "status": {
+          "valid": 80
+        },
+        "lengths": {
+          "2": 80
+        },
+        "first_word": {
+          "PASS": 80
+        }
+      }
+    }
+  }
+}
