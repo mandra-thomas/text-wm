@@ -1,9 +1,9 @@
 {
   "deepseek": {
-    "attempts": 19604,
+    "attempts": 19706,
     "authorization_usd": 60,
-    "charges_usd": 8.681641696,
-    "liability_usd": 21.5209977,
+    "charges_usd": 8.687387524,
+    "liability_usd": 21.57952782,
     "main_admission": {
       "evidence_sha256": "79ce64bcf8d7c08d7e80bf071f61c3a8a80ca1a09e5fe69db4f2e3d8d072b730",
       "forecast_usd": 27.70409649,
@@ -1249,19 +1249,19 @@
           }
         },
         "returned_model": "deepseek-v4-pro",
-        "unique_requests": 12419
+        "unique_requests": 12521
       }
     },
-    "remaining_usd": 38.4790023,
+    "remaining_usd": 38.42047218,
     "rollout_hold_usd": 0.7501026,
     "state": "review",
     "unknown": 1
   },
   "openai": {
-    "attempts": 14924,
+    "attempts": 15144,
     "authorization_usd": 195,
-    "charges_usd": 28.2838087,
-    "liability_usd": 66.81346475,
+    "charges_usd": 28.9443667,
+    "liability_usd": 68.34274475,
     "main_admission": {
       "evidence_sha256": "da2a0a272cdfb0371a4ff750491591d8ed4099a3e6dca870cab5c1b50393aa2e",
       "forecast_usd": 3.6996843,
@@ -2881,7 +2881,7 @@
           }
         },
         "returned_model": "gpt-6.2-sol",
-        "unique_requests": 5823
+        "unique_requests": 5899
       },
       "gpt-6.3-astra": {
         "catalog_created": 1796595975,
@@ -3060,10 +3060,10 @@
               },
               "prediction_mitigation": {
                 "answer_tokens_observed": 0,
-                "attempted": 144,
-                "completed": 144,
+                "attempted": 288,
+                "completed": 288,
                 "exact_answer_scores": 0,
-                "finalized": false,
+                "finalized": true,
                 "manifest_sha256": "61412229f60913afd4188551b656141a6b4e807c05ac616a75a509913eb12797",
                 "scheduled": 288,
                 "stage": "main",
@@ -3409,10 +3409,10 @@
           }
         },
         "returned_model": "gpt-6.3-astra",
-        "unique_requests": 5272
+        "unique_requests": 5416
       }
     },
-    "remaining_usd": 128.18653525,
+    "remaining_usd": 126.65725525,
     "rollout_hold_usd": 0.0,
     "state": "waiting",
     "unknown": 1
