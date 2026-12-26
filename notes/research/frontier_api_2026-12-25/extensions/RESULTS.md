@@ -70,9 +70,10 @@ The [six-policy study](../rollout_extension/PROTOCOL.md) uses generated feasibil
 | gpt-6.2-sol, high | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.025306 |
 | gpt-6.2-sol, low | role controls | 896 | 896 | 896 | ineligible | pass | 0.606912 |
 | gpt-6.2-sol, low | role pilot | 72 | 72 | 72 | ineligible | pass | 0.048546 |
-| gpt-6.2-sol, low | role primary | 904 | 904 | 1792 | pending | pending | 0.610560 |
+| gpt-6.2-sol, low | role primary | 951 | 952 | 1792 | pending | pending | 0.643008 |
 | gpt-6.2-sol, low | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.025276 |
 | gpt-6.3-astra, high | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.100544 |
+| gpt-6.3-astra, low | role pilot | 72 | 72 | 72 | ineligible | pass | 0.194264 |
 | gpt-6.3-astra, low | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.100704 |
 
 The [numeric report](milestones.json) gives each panel’s manifest hash, denominators, channel-specific eligibility, cost and available estimates. Cumulative analyses reuse earlier waves. Table costs are incremental. Liability includes unresolved commitments. No partial panel supplies an effect estimate.
