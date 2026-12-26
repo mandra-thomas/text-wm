@@ -1,0 +1,20 @@
+{
+  "source_sha256": {
+    "plan.md": "7c208262394b3a340eda5b9b1aa31acac6586dafc4e8103a4fa21a5e87ef63da",
+    "matrix.py": "1512381e220ec40861f03e5c8fd56371772f76a6b13dde88a1c1e99db7018679",
+    "run.py": "b4c2fbe11bd5bb1b439e48b04d1b8bf4fa5a56d4db4aa8e0042c03bd9667ef67",
+    "analyze.py": "440beed9f2a6eefc600177bdabde6b89ee9a0d56647a6376f739f796d4de6caa",
+    "law_render.py": "a2b740fa46af656d0d8eedbd230cde901281adc416558836c994904375503c72",
+    "wf/research/ls/build.py": "9d1ec7ad9157b8e10fba33c64d715ccf6e6d08758fa559191e12719585e63a9f",
+    "wf/research/ls/gate.py": "8133ad44da7cc25697f9216e7710cc823f55d472b78ff95aa4fc83ab3cb091bc",
+    "wf/research/ls/stats.py": "138154e2184b3818898919898bc73f827575eac04855b787fa2dfdf56df162d9"
+  },
+  "ordered_key_and_message_digest": {
+    "practice": "41452c624e4fd2040873a93d135e7f28d7cef49d8af963260b55da13129712ee",
+    "evaluation": "783b7ee889104512ef53bd2eadd88a4658afdf7eb846d04f5640e4ec78ab82f6"
+  },
+  "model_revisions": {
+    "gemma4-31b-it": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+    "qwen3.8-27b": "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+  }
+}
