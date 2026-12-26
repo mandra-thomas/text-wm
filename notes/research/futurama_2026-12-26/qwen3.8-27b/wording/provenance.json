@@ -1,0 +1,16 @@
+{
+  "model": "qwen3.8-27b",
+  "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "bundle": "ded4b390fd49bc7817183dedb4d620147a3d2dfd1faf7e4b4a8b928f7df34e0b",
+  "dtype": "torch.float32",
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0",
+  "input_sha256": {
+    "identity.json": "786db6a5c5eec053865786ebbf36e0b70aad2cf10d1b65b6413964352794cf8e",
+    "practice.jsonl": "c4da9fcace149e59d47d6c30e69409c74c37e58d53e1483f784070a70917273a",
+    "gate.json": "4c3cc40ce1df59b37e749aa7be75d1f0fe38811da8f820d0bfba0c4bca3e9e3e",
+    "DONE.json": "6067d3bf9392ebca322bcf34536ae4db7154e83fb04f91906126fac9830ad061",
+    "evaluation.jsonl": "99118f08b102c8c140a3d023b9afd9b0d9ed8163e4e16e2ed756b6e75849cacd",
+    "metrics.json": "20556f25713bcd809a8654949a497cb26b28325b0d71d918857caadebc74f678"
+  }
+}
