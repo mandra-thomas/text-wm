@@ -1,0 +1,16 @@
+{
+  "gate": {
+    "passed": false,
+    "reproducible": true,
+    "total_per_task": 80,
+    "valid": {
+      "choice": 80,
+      "posterior": 0
+    }
+  },
+  "main_admitted": false,
+  "max_new_tokens": 32,
+  "numeric_truncated": 80,
+  "response_sha256": "270d9dce1b6832e81959291bd65a5384683a85a590019d20a51e9dc3511c2389",
+  "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+}
