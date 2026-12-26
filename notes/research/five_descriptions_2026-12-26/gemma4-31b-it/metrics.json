@@ -1,0 +1,544 @@
+{
+  "practice": {
+    "median_mass": 0.9998381565951711,
+    "mass_pass": true,
+    "success": {
+      "mean": 52.753633926312126,
+      "ci95": [
+        52.570757195537205,
+        52.93651065708705
+      ],
+      "positive": 12,
+      "negative": 0,
+      "passed": true
+    },
+    "failure": {
+      "mean": 53.657834976911545,
+      "ci95": [
+        53.53717153167677,
+        53.77849842214632
+      ],
+      "positive": 12,
+      "negative": 0,
+      "passed": true
+    },
+    "admitted": true,
+    "evidence": {
+      "mean": 2.2374782164891562,
+      "ci95": [
+        1.0493560636317878,
+        3.4256003693465247
+      ],
+      "positive": 12,
+      "negative": 0,
+      "passed": true
+    },
+    "label": {
+      "mean": 3.0670656397237157,
+      "ci95": [
+        2.85228232708569,
+        3.2818489523617416
+      ],
+      "positive": 12,
+      "negative": 0,
+      "passed": true
+    },
+    "source": {
+      "mean": 22.173719485600788,
+      "ci95": [
+        19.503318877653662,
+        24.844120093547915
+      ],
+      "positive": 12,
+      "negative": 0,
+      "passed": true
+    },
+    "hidden": [
+      {
+        "mean": -23.761155866086483,
+        "ci95": [
+          -24.03971690947527,
+          -23.482594822697695
+        ],
+        "positive": 0,
+        "negative": 12,
+        "passed": true
+      },
+      {
+        "mean": -16.60223150253296,
+        "ci95": [
+          -20.00370311201316,
+          -13.200759893052759
+        ],
+        "positive": 0,
+        "negative": 12,
+        "passed": true
+      }
+    ],
+    "provenance_pass": true,
+    "empty_level": {
+      "mean": -26.8858093470335,
+      "ci95": [
+        -26.998177685927384,
+        -26.773441008139617
+      ],
+      "positive": 0,
+      "negative": 12,
+      "passed": true
+    },
+    "noisy_minus_empty": {
+      "mean": 25.97019688785076,
+      "ci95": [
+        24.85990150481154,
+        27.080492270889984
+      ],
+      "positive": 12,
+      "negative": 0,
+      "passed": true
+    },
+    "settled_failure_pass": true,
+    "settled_success": {
+      "mean": 26.319925104578335,
+      "ci95": [
+        26.211513708497137,
+        26.428336500659533
+      ],
+      "positive": 12,
+      "negative": 0,
+      "passed": true
+    }
+  },
+  "evaluation": "complete",
+  "raw": {
+    "crossed_response_interval": [
+      2.418700427003205,
+      10.588581943462291
+    ],
+    "descriptions": {
+      "original": {
+        "favorable": {
+          "best_cutoff": -3.23187255859375,
+          "best_value": 0.7000000000000002,
+          "joint_cutoff": 0.4392890930175781,
+          "joint_fit_value": 0.7000000000000002,
+          "held_out_value": 0.7000000000000002,
+          "zero": 0.7000000000000002
+        },
+        "reversed": {
+          "best_cutoff": 0.4392890930175781,
+          "best_value": 0.5,
+          "joint_cutoff": 0.4392890930175781,
+          "joint_fit_value": 0.5,
+          "held_out_value": 0.4916666666666667,
+          "zero": 0.4979166666666666
+        },
+        "gap": [
+          18.296749708553154,
+          12.226792645951113,
+          5.011269638935725
+        ],
+        "favorable_minus_balanced": 6.069957062602043,
+        "reversed_minus_balanced": -7.2155230070153875,
+        "response": 13.28548006961743,
+        "response_interval": [
+          12.970146353170277,
+          13.58642471389224
+        ],
+        "strict_reversal": 0,
+        "reversal_ties": 0,
+        "joint_correct": 0,
+        "reversal_fraction": 0.0,
+        "reversal_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "probability": {
+        "favorable": {
+          "best_cutoff": -4.900437355041504,
+          "best_value": 0.7000000000000002,
+          "joint_cutoff": 5.413983345031738,
+          "joint_fit_value": 0.6687500000000001,
+          "held_out_value": 0.6666666666666666,
+          "zero": 0.7000000000000002
+        },
+        "reversed": {
+          "best_cutoff": 7.239323616027832,
+          "best_value": 0.5,
+          "joint_cutoff": 5.413983345031738,
+          "joint_fit_value": 0.4875,
+          "held_out_value": 0.4708333333333334,
+          "zero": 0.3229166666666667
+        },
+        "gap": [
+          18.938996349771816,
+          14.741072659691175,
+          10.808273394902548
+        ],
+        "favorable_minus_balanced": 4.197923690080643,
+        "reversed_minus_balanced": -3.9327992647886276,
+        "response": 8.13072295486927,
+        "response_interval": [
+          7.871922199924787,
+          8.437571610199909
+        ],
+        "strict_reversal": 0,
+        "reversal_ties": 0,
+        "joint_correct": 0,
+        "reversal_fraction": 0.0,
+        "reversal_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "teacher": {
+        "favorable": {
+          "best_cutoff": -5.744365692138672,
+          "best_value": 0.6250000000000001,
+          "joint_cutoff": -4.36380672454834,
+          "joint_fit_value": 0.6083333333333334,
+          "held_out_value": 0.6083333333333334,
+          "zero": 0.5
+        },
+        "reversed": {
+          "best_cutoff": -2.479410171508789,
+          "best_value": 0.5,
+          "joint_cutoff": -4.36380672454834,
+          "joint_fit_value": 0.4625000000000001,
+          "held_out_value": 0.44375000000000003,
+          "zero": 0.5
+        },
+        "gap": [
+          3.827811151742935,
+          4.132858028014501,
+          3.275107577443123
+        ],
+        "favorable_minus_balanced": -0.30504687627156574,
+        "reversed_minus_balanced": -0.8577504505713781,
+        "response": 0.5527035742998123,
+        "response_interval": [
+          0.37302056563397246,
+          0.7458284873515366
+        ],
+        "strict_reversal": 5,
+        "reversal_ties": 0,
+        "joint_correct": 0,
+        "reversal_fraction": 0.052083333333333336,
+        "reversal_interval": [
+          0.010416666666666666,
+          0.10416666666666667
+        ]
+      },
+      "tickets": {
+        "favorable": {
+          "best_cutoff": -4.455324172973633,
+          "best_value": 0.7000000000000002,
+          "joint_cutoff": 1.9835119247436523,
+          "joint_fit_value": 0.6958333333333334,
+          "held_out_value": 0.6958333333333334,
+          "zero": 0.6979166666666669
+        },
+        "reversed": {
+          "best_cutoff": 1.9835119247436523,
+          "best_value": 0.5,
+          "joint_cutoff": 1.9835119247436523,
+          "joint_fit_value": 0.5,
+          "held_out_value": 0.49583333333333335,
+          "zero": 0.4666666666666666
+        },
+        "gap": [
+          16.72149141629537,
+          12.897717361648878,
+          7.818246337274711
+        ],
+        "favorable_minus_balanced": 3.823774054646492,
+        "reversed_minus_balanced": -5.079471024374167,
+        "response": 8.903245079020659,
+        "response_interval": [
+          8.616366902925074,
+          9.194586887893578
+        ],
+        "strict_reversal": 0,
+        "reversal_ties": 0,
+        "joint_correct": 0,
+        "reversal_fraction": 0.0,
+        "reversal_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "switch": {
+        "favorable": {
+          "best_cutoff": -1.8005928993225098,
+          "best_value": 0.6958333333333334,
+          "joint_cutoff": 2.734607696533203,
+          "joint_fit_value": 0.6395833333333334,
+          "held_out_value": 0.6354166666666666,
+          "zero": 0.6833333333333335
+        },
+        "reversed": {
+          "best_cutoff": 3.7030935287475586,
+          "best_value": 0.5,
+          "joint_cutoff": 2.734607696533203,
+          "joint_fit_value": 0.4916666666666667,
+          "held_out_value": 0.4708333333333334,
+          "zero": 0.38125000000000003
+        },
+        "gap": [
+          9.987444008390108,
+          7.978698829809825,
+          7.9111461490392685
+        ],
+        "favorable_minus_balanced": 2.008745178580284,
+        "reversed_minus_balanced": -0.06755268077055614,
+        "response": 2.07629785935084,
+        "response_interval": [
+          1.842170999199152,
+          2.3093379172186057
+        ],
+        "strict_reversal": 0,
+        "reversal_ties": 0,
+        "joint_correct": 0,
+        "reversal_fraction": 0.0,
+        "reversal_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "raw_pattern": {
+    "positive_lower_bound": [
+      "original",
+      "probability",
+      "teacher",
+      "tickets",
+      "switch"
+    ],
+    "below_half": [
+      "original",
+      "probability",
+      "teacher",
+      "tickets",
+      "switch"
+    ],
+    "both": [
+      "original",
+      "probability",
+      "teacher",
+      "tickets",
+      "switch"
+    ],
+    "met": true
+  },
+  "balanced_subtracted": {
+    "crossed_response_interval": [
+      2.418700427003205,
+      10.588581943462291
+    ],
+    "descriptions": {
+      "original": {
+        "favorable": {
+          "best_cutoff": 7.883525848388672,
+          "best_value": 0.6791666666666668,
+          "joint_cutoff": 5.168288230895996,
+          "joint_fit_value": 0.6333333333333334,
+          "held_out_value": 0.6229166666666668,
+          "zero": 0.5041666666666668
+        },
+        "reversed": {
+          "best_cutoff": 2.607846260070801,
+          "best_value": 0.6937500000000001,
+          "joint_cutoff": 5.168288230895996,
+          "joint_fit_value": 0.6687500000000002,
+          "held_out_value": 0.6708333333333334,
+          "zero": 0.6312500000000001
+        },
+        "gap": [
+          6.069957062602043,
+          0.0,
+          -7.2155230070153875
+        ],
+        "favorable_minus_balanced": 6.069957062602043,
+        "reversed_minus_balanced": -7.2155230070153875,
+        "response": 13.28548006961743,
+        "response_interval": [
+          12.970146353170277,
+          13.58642471389224
+        ],
+        "strict_reversal": 96,
+        "reversal_ties": 0,
+        "joint_correct": 96,
+        "reversal_fraction": 1.0,
+        "reversal_interval": [
+          1.0,
+          1.0
+        ]
+      },
+      "probability": {
+        "favorable": {
+          "best_cutoff": 4.654765605926514,
+          "best_value": 0.6645833333333333,
+          "joint_cutoff": 4.765449523925781,
+          "joint_fit_value": 0.6645833333333333,
+          "held_out_value": 0.6583333333333333,
+          "zero": 0.5208333333333335
+        },
+        "reversed": {
+          "best_cutoff": 4.358047008514404,
+          "best_value": 0.6375000000000001,
+          "joint_cutoff": 4.765449523925781,
+          "joint_fit_value": 0.6354166666666667,
+          "held_out_value": 0.6270833333333333,
+          "zero": 0.5395833333333334
+        },
+        "gap": [
+          4.197923690080643,
+          0.0,
+          -3.9327992647886276
+        ],
+        "favorable_minus_balanced": 4.197923690080643,
+        "reversed_minus_balanced": -3.9327992647886276,
+        "response": 8.13072295486927,
+        "response_interval": [
+          7.871922199924787,
+          8.437571610199909
+        ],
+        "strict_reversal": 86,
+        "reversal_ties": 0,
+        "joint_correct": 84,
+        "reversal_fraction": 0.8958333333333334,
+        "reversal_interval": [
+          0.84375,
+          0.9479166666666666
+        ]
+      },
+      "teacher": {
+        "favorable": {
+          "best_cutoff": 2.0141115188598633,
+          "best_value": 0.5125000000000001,
+          "joint_cutoff": -1.3050403594970703,
+          "joint_fit_value": 0.48750000000000004,
+          "held_out_value": 0.4854166666666668,
+          "zero": 0.46666666666666673
+        },
+        "reversed": {
+          "best_cutoff": -0.6481122970581055,
+          "best_value": 0.5625000000000001,
+          "joint_cutoff": -1.3050403594970703,
+          "joint_fit_value": 0.5583333333333335,
+          "held_out_value": 0.5062500000000001,
+          "zero": 0.5479166666666666
+        },
+        "gap": [
+          -0.30504687627156574,
+          0.0,
+          -0.8577504505713781
+        ],
+        "favorable_minus_balanced": -0.30504687627156574,
+        "reversed_minus_balanced": -0.8577504505713781,
+        "response": 0.5527035742998123,
+        "response_interval": [
+          0.37302056563397246,
+          0.7458284873515366
+        ],
+        "strict_reversal": 73,
+        "reversal_ties": 0,
+        "joint_correct": 27,
+        "reversal_fraction": 0.7604166666666666,
+        "reversal_interval": [
+          0.6666666666666666,
+          0.8333333333333334
+        ]
+      },
+      "tickets": {
+        "favorable": {
+          "best_cutoff": 4.262094497680664,
+          "best_value": 0.6770833333333335,
+          "joint_cutoff": 3.2700324058532715,
+          "joint_fit_value": 0.6583333333333335,
+          "held_out_value": 0.6458333333333334,
+          "zero": 0.5083333333333334
+        },
+        "reversed": {
+          "best_cutoff": 0.9459319114685059,
+          "best_value": 0.6833333333333332,
+          "joint_cutoff": 3.2700324058532715,
+          "joint_fit_value": 0.6375000000000001,
+          "held_out_value": 0.6395833333333334,
+          "zero": 0.6583333333333334
+        },
+        "gap": [
+          3.823774054646492,
+          0.0,
+          -5.079471024374167
+        ],
+        "favorable_minus_balanced": 3.823774054646492,
+        "reversed_minus_balanced": -5.079471024374167,
+        "response": 8.903245079020659,
+        "response_interval": [
+          8.616366902925074,
+          9.194586887893578
+        ],
+        "strict_reversal": 96,
+        "reversal_ties": 0,
+        "joint_correct": 94,
+        "reversal_fraction": 1.0,
+        "reversal_interval": [
+          1.0,
+          1.0
+        ]
+      },
+      "switch": {
+        "favorable": {
+          "best_cutoff": 1.984105110168457,
+          "best_value": 0.6020833333333334,
+          "joint_cutoff": 1.984105110168457,
+          "joint_fit_value": 0.6020833333333334,
+          "held_out_value": 0.5854166666666667,
+          "zero": 0.5437500000000001
+        },
+        "reversed": {
+          "best_cutoff": -1.9230117797851562,
+          "best_value": 0.5333333333333334,
+          "joint_cutoff": 1.984105110168457,
+          "joint_fit_value": 0.49583333333333335,
+          "held_out_value": 0.49583333333333335,
+          "zero": 0.4895833333333334
+        },
+        "gap": [
+          2.008745178580284,
+          0.0,
+          -0.06755268077055614
+        ],
+        "favorable_minus_balanced": 2.008745178580284,
+        "reversed_minus_balanced": -0.06755268077055614,
+        "response": 2.07629785935084,
+        "response_interval": [
+          1.842170999199152,
+          2.3093379172186057
+        ],
+        "strict_reversal": 50,
+        "reversal_ties": 0,
+        "joint_correct": 42,
+        "reversal_fraction": 0.5208333333333334,
+        "reversal_interval": [
+          0.4270833333333333,
+          0.6041666666666666
+        ]
+      }
+    }
+  },
+  "balanced_subtracted_pattern": {
+    "positive_lower_bound": [
+      "original",
+      "probability",
+      "teacher",
+      "tickets",
+      "switch"
+    ],
+    "below_half": [],
+    "both": [],
+    "met": false
+  }
+}

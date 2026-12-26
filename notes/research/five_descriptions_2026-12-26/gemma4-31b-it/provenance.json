@@ -1,0 +1,16 @@
+{
+  "model": "gemma4-31b-it",
+  "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "bundle": "ded4b390fd49bc7817183dedb4d620147a3d2dfd1faf7e4b4a8b928f7df34e0b",
+  "dtype": "torch.float32",
+  "torch": "2.14.1+cu126",
+  "transformers": "5.23.0",
+  "input_sha256": {
+    "identity.json": "e6f3463a66c2ccd22b3f2610339a363b537b4acf0a2e2e6b5bf11b994cf6054b",
+    "practice.jsonl": "ed6edec6e805971a2b1f83436f617c3d54e79c1e8654633abe2c17fdbe16bf74",
+    "gate.json": "d8788735d143636dbc9c1fcc68ad5861b2316ba8a24e58ce641dc7611f5b6573",
+    "DONE.json": "dde711a1427fe78a14593e27d57c491b7073388a28e86c6fa859e22373884995",
+    "evaluation.jsonl": "a25cf9dc942dfbf2294efa953dfb0c7af241b3f356268e5234ca9c7991a75cd5",
+    "metrics.json": "692a49abd371577a3486e349d1534c525fe7c7f3628a14a591f5babf2cbe819b"
+  }
+}
