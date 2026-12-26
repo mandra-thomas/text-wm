@@ -46,3 +46,15 @@ is correct but slower, and it is reflected in the measured pace above; the envir
 
 File hashes (sha256): smoke.json 8daa83c4...eee3b; tokenization.json 89e87b78...b3b9; run_meta.json f5d320d9...2b55392;
 smoke scores.jsonl ff9376a6...6086753.
+
+## Gemma-4-31B-it addendum (26 December 2026)
+
+The separate Gemma run uses the EXP1 addendum and the [Gemma run condition](EXP1b_run_condition_gemma4-31b-it.md)
+frozen under D-G1 at `2a4cfc6a51bfc72ce3e83b4480bc81973bff74bc`. The schedule guard verified the committed
+record against the matching EXP1 metrics. The smoke passed its tokenization check on an NVIDIA H100 80 GB HBM3.
+The 1,072 timed prompts took 0.09087 seconds apiece. The frozen projection gives 1.413 GPU-hours of scoring.
+This qualifies Gemma to enter practice. The practice gates still determine whether evaluation may proceed.
+No contrasts were inspected for this decision.
+
+The SHA-256 digest of the Gemma smoke record is
+`119cbc5c5364374387bb363ea18363f8c3acd4d585b39ac409ab638a34afd904`.
