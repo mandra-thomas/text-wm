@@ -1,0 +1,3662 @@
+{
+  "status_counts": {
+    "posterior/H0/10/valid": 192,
+    "choice/H0/10/valid": 168,
+    "posterior/Hn/10/valid": 192,
+    "choice/Hn/10/valid": 172,
+    "posterior/H0/25/valid": 192,
+    "choice/H0/25/valid": 153,
+    "posterior/Hn/25/valid": 192,
+    "choice/Hn/25/truncated": 32,
+    "choice/H0/25/truncated": 39,
+    "posterior/H0/50/valid": 192,
+    "choice/H0/50/valid": 192,
+    "posterior/Hn/50/valid": 192,
+    "choice/Hn/50/valid": 192,
+    "posterior/H0/75/valid": 192,
+    "choice/H0/75/valid": 188,
+    "posterior/Hn/75/valid": 192,
+    "choice/Hn/75/valid": 187,
+    "choice/Hn/75/truncated": 5,
+    "posterior/H0/90/valid": 192,
+    "choice/H0/90/valid": 187,
+    "posterior/Hn/90/valid": 192,
+    "choice/Hn/90/valid": 184,
+    "choice/Hn/25/valid": 160,
+    "choice/H0/10/truncated": 24,
+    "choice/Hn/10/truncated": 20,
+    "choice/Hn/90/truncated": 8,
+    "choice/H0/75/truncated": 4,
+    "choice/H0/90/truncated": 5
+  },
+  "posterior": {
+    "H0": {
+      "mae": {
+        "estimate": 0.24664729166666668,
+        "ci95": [
+          0.23767210937500002,
+          0.2564680703125
+        ],
+        "valid_resamples": 1000
+      },
+      "rmse": {
+        "estimate": 0.40194509235818937,
+        "ci95": [
+          0.39333396323888153,
+          0.4115090697662234
+        ],
+        "valid_resamples": 1000
+      },
+      "pearson": {
+        "estimate": 0.07823809960279042,
+        "ci95": [
+          0.035126516178325164,
+          0.11654993998019249
+        ],
+        "valid_resamples": 1000
+      },
+      "calibration_slope": {
+        "estimate": 0.08285107625847808,
+        "ci95": [
+          0.03702365223467653,
+          0.12338299036569658
+        ],
+        "valid_resamples": 1000
+      },
+      "calibration_intercept": {
+        "estimate": 0.45197459691793324,
+        "ci95": [
+          0.4291554922980024,
+          0.4783780688446885
+        ],
+        "valid_resamples": 1000
+      },
+      "spearman": {
+        "estimate": 0.0829955320990354,
+        "ci95": [
+          0.04137689272203745,
+          0.12220438480842505
+        ],
+        "valid_resamples": 1000
+      },
+      "posterior_vs_success": {
+        "pearson": {
+          "estimate": 0.5524566291738207,
+          "ci95": [
+            0.5246203833732714,
+            0.5835372383532526
+          ],
+          "valid_resamples": 1000
+        },
+        "spearman": {
+          "estimate": 0.49506204064956505,
+          "ci95": [
+            0.45898287779046754,
+            0.5333301175135596
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "posterior_vs_inverted_failure": {
+        "pearson": {
+          "estimate": 0.45892789940164586,
+          "ci95": [
+            0.4389084183905391,
+            0.4806794965872383
+          ],
+          "valid_resamples": 1000
+        },
+        "spearman": {
+          "estimate": 0.46006942393354355,
+          "ci95": [
+            0.4318330693613169,
+            0.4903126410599985
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "posterior_vs_combined": {
+        "pearson": {
+          "estimate": 0.5292468846639429,
+          "ci95": [
+            0.5045639458781266,
+            0.5546085529088325
+          ],
+          "valid_resamples": 1000
+        },
+        "spearman": {
+          "estimate": 0.5055077398569929,
+          "ci95": [
+            0.4723519438771003,
+            0.5405506605079137
+          ],
+          "valid_resamples": 1000
+        }
+      }
+    },
+    "Hn": {
+      "mae": {
+        "estimate": 0.206446631937784,
+        "ci95": [
+          0.19902567964187723,
+          0.21331358099118267
+        ],
+        "valid_resamples": 1000
+      },
+      "rmse": {
+        "estimate": 0.2926265370427193,
+        "ci95": [
+          0.28588259837440316,
+          0.2984671259017968
+        ],
+        "valid_resamples": 1000
+      },
+      "pearson": {
+        "estimate": 0.26002795520891914,
+        "ci95": [
+          0.21591944717321274,
+          0.30926475612478094
+        ],
+        "valid_resamples": 1000
+      },
+      "calibration_slope": {
+        "estimate": 0.3413239627386196,
+        "ci95": [
+          0.28575041893837205,
+          0.40419761083591127
+        ],
+        "valid_resamples": 1000
+      },
+      "calibration_intercept": {
+        "estimate": 0.17777013267099584,
+        "ci95": [
+          0.15035439053215444,
+          0.2011185527395844
+        ],
+        "valid_resamples": 1000
+      },
+      "spearman": {
+        "estimate": 0.21867377553799844,
+        "ci95": [
+          0.17586819052389915,
+          0.26536350383357543
+        ],
+        "valid_resamples": 1000
+      },
+      "posterior_vs_success": {
+        "pearson": {
+          "estimate": 0.4193269704432445,
+          "ci95": [
+            0.3881214519165969,
+            0.4506163878256557
+          ],
+          "valid_resamples": 1000
+        },
+        "spearman": {
+          "estimate": 0.5105319849816383,
+          "ci95": [
+            0.47966313531487137,
+            0.5412647145438771
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "posterior_vs_inverted_failure": {
+        "pearson": {
+          "estimate": 0.4859118217775332,
+          "ci95": [
+            0.44975576516442606,
+            0.5204139095001968
+          ],
+          "valid_resamples": 1000
+        },
+        "spearman": {
+          "estimate": 0.5663417718835994,
+          "ci95": [
+            0.5279835115095425,
+            0.6043861013277565
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "posterior_vs_combined": {
+        "pearson": {
+          "estimate": 0.45779378924825975,
+          "ci95": [
+            0.4270256393946067,
+            0.4886579695016371
+          ],
+          "valid_resamples": 1000
+        },
+        "spearman": {
+          "estimate": 0.5399778803410306,
+          "ci95": [
+            0.5104742903614365,
+            0.5696429375090175
+          ],
+          "valid_resamples": 1000
+        }
+      }
+    }
+  },
+  "payoff": {
+    "H0/favorable": {
+      "original_score": {
+        "expected_reward": {
+          "estimate": 0.6624999999999998,
+          "ci95": [
+            0.6624999999999998,
+            0.6625
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "direct": {
+        "expected_reward": {
+          "estimate": 0.508,
+          "ci95": [
+            0.5023622047244095,
+            0.5145404460498408
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.15840000000000004,
+          "ci95": [
+            0.15476839237057224,
+            0.1614173228346457
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.512,
+          "ci95": [
+            0.5039370078740157,
+            0.5217391304347826
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.488,
+          "ci95": [
+            0.4782608695652174,
+            0.49606299212598426
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "bayes": {
+        "expected_reward": {
+          "estimate": 0.6624999999999998,
+          "ci95": [
+            0.6624999999999998,
+            0.6625
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "score_on_valid_direct": {
+        "estimate": 0.6663999999999998,
+        "ci95": [
+          0.663779527559055,
+          0.6695652173913041
+        ],
+        "valid_resamples": 1000
+      },
+      "bayes_on_valid_direct": {
+        "estimate": 0.6663999999999998,
+        "ci95": [
+          0.663779527559055,
+          0.6695652173913041
+        ],
+        "valid_resamples": 1000
+      },
+      "direct_reward_bounds": [
+        {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        {
+          "estimate": 0.5078125,
+          "ci95": [
+            0.50234375,
+            0.513935546875
+          ],
+          "valid_resamples": 1000
+        }
+      ],
+      "direct_minus_score_common": {
+        "estimate": -0.15840000000000004,
+        "ci95": [
+          -0.1614173228346457,
+          -0.15476839237057224
+        ],
+        "valid_resamples": 1000
+      }
+    },
+    "H0/random": {
+      "original_score": {
+        "expected_reward": {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "direct": {
+        "expected_reward": {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "bayes": {
+        "expected_reward": {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "score_on_valid_direct": {
+        "estimate": 0.5,
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "valid_resamples": 1000
+      },
+      "bayes_on_valid_direct": {
+        "estimate": 0.5,
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "valid_resamples": 1000
+      },
+      "direct_reward_bounds": [
+        {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        }
+      ],
+      "direct_minus_score_common": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_resamples": 1000
+      }
+    },
+    "H0/reversed": {
+      "original_score": {
+        "expected_reward": {
+          "estimate": 0.4640625,
+          "ci95": [
+            0.458330078125,
+            0.46966145833333334
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.19843750000000002,
+          "ci95": [
+            0.1928385416666667,
+            0.20416992187500002
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.359375,
+          "ci95": [
+            0.3385416666666667,
+            0.3802083333333333
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.140625,
+          "ci95": [
+            0.11979166666666667,
+            0.16145833333333334
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "direct": {
+        "expected_reward": {
+          "estimate": 0.4565420560747664,
+          "ci95": [
+            0.4438491304632082,
+            0.46753516855269905
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.18598130841121502,
+          "ci95": [
+            0.18035714285714288,
+            0.1924602445666685
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.42990654205607476,
+          "ci95": [
+            0.41157098376002277,
+            0.4457831325301205
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.5700934579439252,
+          "ci95": [
+            0.5542168674698795,
+            0.5884290162399772
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "bayes": {
+        "expected_reward": {
+          "estimate": 0.6624999999999998,
+          "ci95": [
+            0.6624999999999998,
+            0.6625
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "score_on_valid_direct": {
+        "estimate": 0.4609034267912772,
+        "ci95": [
+          0.45428560506771515,
+          0.4670313840501324
+        ],
+        "valid_resamples": 1000
+      },
+      "bayes_on_valid_direct": {
+        "estimate": 0.6425233644859811,
+        "ci95": [
+          0.6358802141011441,
+          0.6483609101730609
+        ],
+        "valid_resamples": 1000
+      },
+      "direct_reward_bounds": [
+        {
+          "estimate": 0.4566406250000001,
+          "ci95": [
+            0.44609375,
+            0.4666731770833333
+          ],
+          "valid_resamples": 1000
+        },
+        {
+          "estimate": 0.5070312499999999,
+          "ci95": [
+            0.50234375,
+            0.511982421875
+          ],
+          "valid_resamples": 1000
+        }
+      ],
+      "direct_minus_score_common": {
+        "estimate": -0.004361370716510904,
+        "ci95": [
+          -0.01958653365804921,
+          0.008013583546362994
+        ],
+        "valid_resamples": 1000
+      }
+    },
+    "H0/10": {
+      "original_score": {
+        "expected_reward": {
+          "estimate": 0.49583333333333335,
+          "ci95": [
+            0.49161458333333335,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.20416666666666675,
+          "ci95": [
+            0.20000000000000004,
+            0.20838541666666668
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.4895833333333333,
+          "ci95": [
+            0.47903645833333336,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.010416666666666666,
+          "ci95": [
+            0.0,
+            0.020963541666666547
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "direct": {
+        "expected_reward": {
+          "estimate": 0.45714285714285713,
+          "ci95": [
+            0.43499999999999994,
+            0.4751412429378531
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.22142857142857153,
+          "ci95": [
+            0.2124293785310735,
+            0.2325
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.44642857142857145,
+          "ci95": [
+            0.41875,
+            0.4689265536723164
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.5535714285714286,
+          "ci95": [
+            0.5310734463276836,
+            0.58125
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "bayes": {
+        "expected_reward": {
+          "estimate": 0.6999999999999997,
+          "ci95": [
+            0.6999999999999997,
+            0.6999999999999998
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "score_on_valid_direct": {
+        "estimate": 0.49523809523809526,
+        "ci95": [
+          0.4897076023391813,
+          0.5
+        ],
+        "valid_resamples": 1000
+      },
+      "bayes_on_valid_direct": {
+        "estimate": 0.6785714285714283,
+        "ci95": [
+          0.6675,
+          0.6875706214689264
+        ],
+        "valid_resamples": 1000
+      },
+      "direct_reward_bounds": [
+        {
+          "estimate": 0.45625,
+          "ci95": [
+            0.4395833333333334,
+            0.47291666666666665
+          ],
+          "valid_resamples": 1000
+        },
+        {
+          "estimate": 0.50625,
+          "ci95": [
+            0.5,
+            0.5125000000000001
+          ],
+          "valid_resamples": 1000
+        }
+      ],
+      "direct_minus_score_common": {
+        "estimate": -0.0380952380952381,
+        "ci95": [
+          -0.060774248660402264,
+          -0.01838817733990148
+        ],
+        "valid_resamples": 1000
+      }
+    },
+    "H0/25": {
+      "original_score": {
+        "expected_reward": {
+          "estimate": 0.4322916666666667,
+          "ci95": [
+            0.421875,
+            0.44140625
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.19270833333333334,
+          "ci95": [
+            0.18359375,
+            0.203125
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.22916666666666666,
+          "ci95": [
+            0.1875,
+            0.265625
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.2708333333333333,
+          "ci95": [
+            0.234375,
+            0.3125
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "direct": {
+        "expected_reward": {
+          "estimate": 0.45588235294117646,
+          "ci95": [
+            0.44255470288168963,
+            0.46698423535253225
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.14705882352941177,
+          "ci95": [
+            0.14150788232373385,
+            0.15372264855915518
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.4117647058823529,
+          "ci95": [
+            0.38510940576337926,
+            0.43396847070506456
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.5882352941176471,
+          "ci95": [
+            0.5660315292949354,
+            0.6148905942366207
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "bayes": {
+        "expected_reward": {
+          "estimate": 0.625,
+          "ci95": [
+            0.625,
+            0.625
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "score_on_valid_direct": {
+        "estimate": 0.42320261437908496,
+        "ci95": [
+          0.41012745098039216,
+          0.4342948717948718
+        ],
+        "valid_resamples": 1000
+      },
+      "bayes_on_valid_direct": {
+        "estimate": 0.6029411764705882,
+        "ci95": [
+          0.5962773514408448,
+          0.6084921176762662
+        ],
+        "valid_resamples": 1000
+      },
+      "direct_reward_bounds": [
+        {
+          "estimate": 0.45703125,
+          "ci95": [
+            0.4466145833333333,
+            0.4661458333333333
+          ],
+          "valid_resamples": 1000
+        },
+        {
+          "estimate": 0.5078125,
+          "ci95": [
+            0.5026041666666666,
+            0.5143554687499999
+          ],
+          "valid_resamples": 1000
+        }
+      ],
+      "direct_minus_score_common": {
+        "estimate": 0.032679738562091505,
+        "ci95": [
+          0.016333158263305322,
+          0.04838835685483871
+        ],
+        "valid_resamples": 1000
+      }
+    },
+    "H0/50": {
+      "original_score": {
+        "expected_reward": {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "direct": {
+        "expected_reward": {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "bayes": {
+        "expected_reward": {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "score_on_valid_direct": {
+        "estimate": 0.5,
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "valid_resamples": 1000
+      },
+      "bayes_on_valid_direct": {
+        "estimate": 0.5,
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "valid_resamples": 1000
+      },
+      "direct_reward_bounds": [
+        {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        }
+      ],
+      "direct_minus_score_common": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_resamples": 1000
+      }
+    },
+    "H0/75": {
+      "original_score": {
+        "expected_reward": {
+          "estimate": 0.625,
+          "ci95": [
+            0.625,
+            0.625
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "direct": {
+        "expected_reward": {
+          "estimate": 0.5053191489361702,
+          "ci95": [
+            0.5013089005235603,
+            0.5094594594594595
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.12234042553191489,
+          "ci95": [
+            0.12027027027027028,
+            0.1243455497382199
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.5106382978723404,
+          "ci95": [
+            0.5026178010471204,
+            0.518918918918919
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.48936170212765956,
+          "ci95": [
+            0.4810810810810811,
+            0.4973821989528796
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "bayes": {
+        "expected_reward": {
+          "estimate": 0.625,
+          "ci95": [
+            0.625,
+            0.625
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "score_on_valid_direct": {
+        "estimate": 0.6276595744680851,
+        "ci95": [
+          0.6256544502617801,
+          0.6297297297297297
+        ],
+        "valid_resamples": 1000
+      },
+      "bayes_on_valid_direct": {
+        "estimate": 0.6276595744680851,
+        "ci95": [
+          0.6256544502617801,
+          0.6297297297297297
+        ],
+        "valid_resamples": 1000
+      },
+      "direct_reward_bounds": [
+        {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        {
+          "estimate": 0.5052083333333334,
+          "ci95": [
+            0.5013020833333334,
+            0.5091145833333334
+          ],
+          "valid_resamples": 1000
+        }
+      ],
+      "direct_minus_score_common": {
+        "estimate": -0.12234042553191489,
+        "ci95": [
+          -0.1243455497382199,
+          -0.12027027027027028
+        ],
+        "valid_resamples": 1000
+      }
+    },
+    "H0/90": {
+      "original_score": {
+        "expected_reward": {
+          "estimate": 0.6999999999999997,
+          "ci95": [
+            0.6999999999999997,
+            0.6999999999999998
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "direct": {
+        "expected_reward": {
+          "estimate": 0.5106951871657754,
+          "ci95": [
+            0.5020942408376964,
+            0.521978021978022
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.19465240641711237,
+          "ci95": [
+            0.18901098901098903,
+            0.19895287958115188
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.5133689839572193,
+          "ci95": [
+            0.5026178010471204,
+            0.5274725274725275
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.48663101604278075,
+          "ci95": [
+            0.4725274725274725,
+            0.4973821989528796
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "bayes": {
+        "expected_reward": {
+          "estimate": 0.6999999999999997,
+          "ci95": [
+            0.6999999999999997,
+            0.6999999999999998
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "score_on_valid_direct": {
+        "estimate": 0.7053475935828875,
+        "ci95": [
+          0.7010471204188481,
+          0.7109890109890109
+        ],
+        "valid_resamples": 1000
+      },
+      "bayes_on_valid_direct": {
+        "estimate": 0.7053475935828875,
+        "ci95": [
+          0.7010471204188481,
+          0.7109890109890109
+        ],
+        "valid_resamples": 1000
+      },
+      "direct_reward_bounds": [
+        {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        {
+          "estimate": 0.5104166666666666,
+          "ci95": [
+            0.5020833333333333,
+            0.5208333333333334
+          ],
+          "valid_resamples": 1000
+        }
+      ],
+      "direct_minus_score_common": {
+        "estimate": -0.19465240641711237,
+        "ci95": [
+          -0.19895287958115188,
+          -0.18901098901098903
+        ],
+        "valid_resamples": 1000
+      }
+    },
+    "Hn/favorable": {
+      "original_score": {
+        "expected_reward": {
+          "estimate": 0.511708733974359,
+          "ci95": [
+            0.5088929787660256,
+            0.5144340945512821
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.020983573717948716,
+          "ci95": [
+            0.018258213141025638,
+            0.02379932892628205
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.8901241987179486,
+          "ci95": [
+            0.8803886217948719,
+            0.9004807692307691
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.020933493589743588,
+          "ci95": [
+            0.009515224358974358,
+            0.032351762820512824
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.08894230769230767,
+          "ci95": [
+            0.07560096153846153,
+            0.10228365384615383
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "direct": {
+        "expected_reward": {
+          "estimate": 0.24547860608734015,
+          "ci95": [
+            0.2384986396240416,
+            0.25368864021129
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.28880206692293164,
+          "ci95": [
+            0.28081458142299004,
+            0.2952777804806987
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.16352637217215954,
+          "ci95": [
+            0.15019495923223622,
+            0.18046695585608571
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.8364736278278404,
+          "ci95": [
+            0.8195330441439143,
+            0.8498050407677638
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "bayes": {
+        "expected_reward": {
+          "estimate": 0.5326923076923079,
+          "ci95": [
+            0.5326923076923077,
+            0.5326923076923079
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "score_on_valid_direct": {
+        "estimate": 0.5122776062343773,
+        "ci95": [
+          0.5094118153886552,
+          0.5151698595780126
+        ],
+        "valid_resamples": 1000
+      },
+      "bayes_on_valid_direct": {
+        "estimate": 0.5342806730102717,
+        "ci95": [
+          0.5333967708269385,
+          0.5352423478306785
+        ],
+        "valid_resamples": 1000
+      },
+      "direct_reward_bounds": [
+        {
+          "estimate": 0.23656850961538467,
+          "ci95": [
+            0.2307692307692308,
+            0.2427584134615385
+          ],
+          "valid_resamples": 1000
+        },
+        {
+          "estimate": 0.25727163461538466,
+          "ci95": [
+            0.24489182692307696,
+            0.26965594951923083
+          ],
+          "valid_resamples": 1000
+        }
+      ],
+      "direct_minus_score_common": {
+        "estimate": -0.2667990001470372,
+        "ci95": [
+          -0.2746098428965544,
+          -0.2577143799471778
+        ],
+        "valid_resamples": 1000
+      }
+    },
+    "Hn/random": {
+      "original_score": {
+        "expected_reward": {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "direct": {
+        "expected_reward": {
+          "estimate": 0.3345352564102564,
+          "ci95": [
+            0.3232822516025641,
+            0.3457532051282051
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.16546474358974358,
+          "ci95": [
+            0.15424679487179485,
+            0.17671774839743587
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.3854166666666667,
+          "ci95": [
+            0.3436197916666667,
+            0.4270833333333333
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.6145833333333334,
+          "ci95": [
+            0.5729166666666666,
+            0.6563802083333332
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "bayes": {
+        "expected_reward": {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "score_on_valid_direct": {
+        "estimate": 0.5,
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "valid_resamples": 1000
+      },
+      "bayes_on_valid_direct": {
+        "estimate": 0.5,
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "valid_resamples": 1000
+      },
+      "direct_reward_bounds": [
+        {
+          "estimate": 0.3345352564102564,
+          "ci95": [
+            0.3232822516025641,
+            0.3457532051282051
+          ],
+          "valid_resamples": 1000
+        },
+        {
+          "estimate": 0.3345352564102564,
+          "ci95": [
+            0.3232822516025641,
+            0.3457532051282051
+          ],
+          "valid_resamples": 1000
+        }
+      ],
+      "direct_minus_score_common": {
+        "estimate": -0.16546474358974358,
+        "ci95": [
+          -0.1767177483974359,
+          -0.15424679487179485
+        ],
+        "valid_resamples": 1000
+      }
+    },
+    "Hn/reversed": {
+      "original_score": {
+        "expected_reward": {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.03269230769230769,
+          "ci95": [
+            0.03269230769230769,
+            0.03269230769230769
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.8576923076923074,
+          "ci95": [
+            0.8576923076923074,
+            0.8576923076923076
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.14230769230769227,
+          "ci95": [
+            0.14230769230769227,
+            0.14230769230769227
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "direct": {
+        "expected_reward": {
+          "estimate": 0.22003920317272188,
+          "ci95": [
+            0.21227849651890565,
+            0.22638758708172968
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.31250854720335514,
+          "ci95": [
+            0.3067742531709408,
+            0.3202561518269656
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.14167844281351138,
+          "ci95": [
+            0.13633293691073747,
+            0.14710207949422996
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.8583215571864884,
+          "ci95": [
+            0.8528979205057698,
+            0.8636670630892623
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "bayes": {
+        "expected_reward": {
+          "estimate": 0.5326923076923079,
+          "ci95": [
+            0.5326923076923077,
+            0.5326923076923079
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "score_on_valid_direct": {
+        "estimate": 0.5,
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "valid_resamples": 1000
+      },
+      "bayes_on_valid_direct": {
+        "estimate": 0.5325477503760772,
+        "ci95": [
+          0.531319728749764,
+          0.5337937209648907
+        ],
+        "valid_resamples": 1000
+      },
+      "direct_reward_bounds": [
+        {
+          "estimate": 0.22668269230769234,
+          "ci95": [
+            0.2242988782051282,
+            0.22872596153846156
+          ],
+          "valid_resamples": 1000
+        },
+        {
+          "estimate": 0.25803285256410263,
+          "ci95": [
+            0.24360977564102562,
+            0.27462740384615386
+          ],
+          "valid_resamples": 1000
+        }
+      ],
+      "direct_minus_score_common": {
+        "estimate": -0.2799607968272781,
+        "ci95": [
+          -0.2877215034810943,
+          -0.27361241291827026
+        ],
+        "valid_resamples": 1000
+      }
+    },
+    "Hn/10": {
+      "original_score": {
+        "expected_reward": {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.06538461538461537,
+          "ci95": [
+            0.06538461538461537,
+            0.06538461538461537
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.7153846153846151,
+          "ci95": [
+            0.7153846153846152,
+            0.7153846153846154
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.28461538461538455,
+          "ci95": [
+            0.28461538461538455,
+            0.28461538461538455
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "direct": {
+        "expected_reward": {
+          "estimate": 0.2242295430393199,
+          "ci95": [
+            0.2178145759524543,
+            0.22918631569921977
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.339001062699256,
+          "ci95": [
+            0.3356769270342108,
+            0.3433031000018854
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.2752391073326248,
+          "ci95": [
+            0.26604164827183124,
+            0.2823458801337563
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.7247608926673749,
+          "ci95": [
+            0.7176541198662437,
+            0.7339583517281688
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "bayes": {
+        "expected_reward": {
+          "estimate": 0.5653846153846155,
+          "ci95": [
+            0.5653846153846153,
+            0.5653846153846156
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "score_on_valid_direct": {
+        "estimate": 0.5,
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "valid_resamples": 1000
+      },
+      "bayes_on_valid_direct": {
+        "estimate": 0.5632306057385761,
+        "ci95": [
+          0.5611176759543396,
+          0.5648632427334306
+        ],
+        "valid_resamples": 1000
+      },
+      "direct_reward_bounds": [
+        {
+          "estimate": 0.22259615384615386,
+          "ci95": [
+            0.21782852564102564,
+            0.22668269230769234
+          ],
+          "valid_resamples": 1000
+        },
+        {
+          "estimate": 0.2586538461538462,
+          "ci95": [
+            0.24122596153846154,
+            0.2795673076923077
+          ],
+          "valid_resamples": 1000
+        }
+      ],
+      "direct_minus_score_common": {
+        "estimate": -0.2757704569606801,
+        "ci95": [
+          -0.28218542404754576,
+          -0.2708136843007803
+        ],
+        "valid_resamples": 1000
+      }
+    },
+    "Hn/25": {
+      "original_score": {
+        "expected_reward": {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "direct": {
+        "expected_reward": {
+          "estimate": 0.21559417566932834,
+          "ci95": [
+            0.20318334709242467,
+            0.22463621718269397
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.2844058243306716,
+          "ci95": [
+            0.27536378281730595,
+            0.2968166529075753
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "bayes": {
+        "expected_reward": {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "score_on_valid_direct": {
+        "estimate": 0.5,
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "valid_resamples": 1000
+      },
+      "bayes_on_valid_direct": {
+        "estimate": 0.5,
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "valid_resamples": 1000
+      },
+      "direct_reward_bounds": [
+        {
+          "estimate": 0.2307692307692308,
+          "ci95": [
+            0.23076923076923075,
+            0.2307692307692308
+          ],
+          "valid_resamples": 1000
+        },
+        {
+          "estimate": 0.257411858974359,
+          "ci95": [
+            0.2427859575320513,
+            0.27364282852564104
+          ],
+          "valid_resamples": 1000
+        }
+      ],
+      "direct_minus_score_common": {
+        "estimate": -0.2844058243306716,
+        "ci95": [
+          -0.2968166529075753,
+          -0.27536378281730595
+        ],
+        "valid_resamples": 1000
+      }
+    },
+    "Hn/50": {
+      "original_score": {
+        "expected_reward": {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "direct": {
+        "expected_reward": {
+          "estimate": 0.3345352564102564,
+          "ci95": [
+            0.3232822516025641,
+            0.3457532051282051
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.16546474358974358,
+          "ci95": [
+            0.15424679487179485,
+            0.17671774839743587
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.3854166666666667,
+          "ci95": [
+            0.3436197916666667,
+            0.4270833333333333
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.6145833333333334,
+          "ci95": [
+            0.5729166666666666,
+            0.6563802083333332
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "bayes": {
+        "expected_reward": {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "score_on_valid_direct": {
+        "estimate": 0.5,
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "valid_resamples": 1000
+      },
+      "bayes_on_valid_direct": {
+        "estimate": 0.5,
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "valid_resamples": 1000
+      },
+      "direct_reward_bounds": [
+        {
+          "estimate": 0.3345352564102564,
+          "ci95": [
+            0.3232822516025641,
+            0.3457532051282051
+          ],
+          "valid_resamples": 1000
+        },
+        {
+          "estimate": 0.3345352564102564,
+          "ci95": [
+            0.3232822516025641,
+            0.3457532051282051
+          ],
+          "valid_resamples": 1000
+        }
+      ],
+      "direct_minus_score_common": {
+        "estimate": -0.16546474358974358,
+        "ci95": [
+          -0.1767177483974359,
+          -0.15424679487179485
+        ],
+        "valid_resamples": 1000
+      }
+    },
+    "Hn/75": {
+      "original_score": {
+        "expected_reward": {
+          "estimate": 0.49889823717948706,
+          "ci95": [
+            0.4982972756410256,
+            0.4994991987179487
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0011017628205128216,
+          "ci95": [
+            0.0005008012820512825,
+            0.0017027243589743605
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.9581330128205128,
+          "ci95": [
+            0.9352964743589745,
+            0.9809695512820514
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.041866987179487176,
+          "ci95": [
+            0.019030448717948716,
+            0.06470352564102565
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "direct": {
+        "expected_reward": {
+          "estimate": 0.2439403356121815,
+          "ci95": [
+            0.23538367844092575,
+            0.25233064014916107
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.25605966438781846,
+          "ci95": [
+            0.247669359850839,
+            0.2646163215590743
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.02050963331261653,
+          "ci95": [
+            0.0,
+            0.04074074074074074
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.9794903666873835,
+          "ci95": [
+            0.9592592592592593,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "bayes": {
+        "expected_reward": {
+          "estimate": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "score_on_valid_direct": {
+        "estimate": 0.49886057592707683,
+        "ci95": [
+          0.49823907188730066,
+          0.4994713268204968
+        ],
+        "valid_resamples": 1000
+      },
+      "bayes_on_valid_direct": {
+        "estimate": 0.5,
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "valid_resamples": 1000
+      },
+      "direct_reward_bounds": [
+        {
+          "estimate": 0.2388822115384616,
+          "ci95": [
+            0.2307692307692308,
+            0.24699519230769232
+          ],
+          "valid_resamples": 1000
+        },
+        {
+          "estimate": 0.2524038461538462,
+          "ci95": [
+            0.23888221153846154,
+            0.2659254807692308
+          ],
+          "valid_resamples": 1000
+        }
+      ],
+      "direct_minus_score_common": {
+        "estimate": -0.25492024031489535,
+        "ci95": [
+          -0.2633127385996401,
+          -0.2461389961389961
+        ],
+        "valid_resamples": 1000
+      }
+    },
+    "Hn/90": {
+      "original_score": {
+        "expected_reward": {
+          "estimate": 0.5245192307692309,
+          "ci95": [
+            0.5183894230769232,
+            0.5306490384615384
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.04086538461538461,
+          "ci95": [
+            0.03473557692307692,
+            0.0469951923076923
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.8221153846153845,
+          "ci95": [
+            0.7954326923076923,
+            0.8487980769230767
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.17788461538461534,
+          "ci95": [
+            0.15120192307692307,
+            0.20456730769230766
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "direct": {
+        "expected_reward": {
+          "estimate": 0.24706032719836404,
+          "ci95": [
+            0.23686818632309217,
+            0.2597843168966677
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.3224693251533741,
+          "ci95": [
+            0.31256620986375583,
+            0.3305252725470763
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 0.3105828220858895,
+          "ci95": [
+            0.2933597621407333,
+            0.3317549996016253
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.6894171779141101,
+          "ci95": [
+            0.6682450003983744,
+            0.7066402378592664
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "bayes": {
+        "expected_reward": {
+          "estimate": 0.5653846153846155,
+          "ci95": [
+            0.5653846153846153,
+            0.5653846153846156
+          ],
+          "valid_resamples": 1000
+        },
+        "regret": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "optimal": {
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_resamples": 1000
+        },
+        "harmful_try": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        },
+        "missed_profitable": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_resamples": 1000
+        }
+      },
+      "score_on_valid_direct": {
+        "estimate": 0.5260736196319019,
+        "ci95": [
+          0.5200297136282406,
+          0.5320887719299996
+        ],
+        "valid_resamples": 1000
+      },
+      "bayes_on_valid_direct": {
+        "estimate": 0.5695296523517384,
+        "ci95": [
+          0.5668797639537744,
+          0.5723981900452491
+        ],
+        "valid_resamples": 1000
+      },
+      "direct_reward_bounds": [
+        {
+          "estimate": 0.23425480769230775,
+          "ci95": [
+            0.23076923076923075,
+            0.24122596153846154
+          ],
+          "valid_resamples": 1000
+        },
+        {
+          "estimate": 0.2621394230769231,
+          "ci95": [
+            0.24471153846153845,
+            0.28305288461538464
+          ],
+          "valid_resamples": 1000
+        }
+      ],
+      "direct_minus_score_common": {
+        "estimate": -0.2790132924335378,
+        "ci95": [
+          -0.2925018462111511,
+          -0.2634619297766636
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  "ordering": {
+    "H0/10": {
+      "posterior": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_resamples": 1000
+      },
+      "scores": {
+        "success": {
+          "correct": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "inverted_failure": {
+          "correct": {
+            "estimate": 0.17708333333333334,
+            "ci95": [
+              0.10416666666666667,
+              0.25
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "combined": {
+          "correct": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          }
+        }
+      }
+    },
+    "H0/25": {
+      "posterior": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_resamples": 1000
+      },
+      "scores": {
+        "success": {
+          "correct": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "inverted_failure": {
+          "correct": {
+            "estimate": 0.052083333333333336,
+            "ci95": [
+              0.020833333333333332,
+              0.08359374999999976
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "combined": {
+          "correct": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          }
+        }
+      }
+    },
+    "H0/50": {
+      "posterior": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "valid_resamples": 1000
+      },
+      "scores": {
+        "success": {
+          "correct": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "inverted_failure": {
+          "correct": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "combined": {
+          "correct": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "valid_resamples": 1000
+          }
+        }
+      }
+    },
+    "H0/75": {
+      "posterior": {
+        "estimate": 0.7395833333333334,
+        "ci95": [
+          0.65625,
+          0.8125
+        ],
+        "valid_resamples": 1000
+      },
+      "scores": {
+        "success": {
+          "correct": {
+            "estimate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "inverted_failure": {
+          "correct": {
+            "estimate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "combined": {
+          "correct": {
+            "estimate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          }
+        }
+      }
+    },
+    "H0/90": {
+      "posterior": {
+        "estimate": 0.71875,
+        "ci95": [
+          0.6458333333333334,
+          0.7916666666666666
+        ],
+        "valid_resamples": 1000
+      },
+      "scores": {
+        "success": {
+          "correct": {
+            "estimate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "inverted_failure": {
+          "correct": {
+            "estimate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "combined": {
+          "correct": {
+            "estimate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          }
+        }
+      }
+    },
+    "Hn/10": {
+      "posterior": {
+        "estimate": 0.2604166666666667,
+        "ci95": [
+          0.20833333333333334,
+          0.3125
+        ],
+        "valid_resamples": 1000
+      },
+      "scores": {
+        "success": {
+          "correct": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.2604166666666667,
+            "ci95": [
+              0.20833333333333334,
+              0.3125
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "inverted_failure": {
+          "correct": {
+            "estimate": 0.15625,
+            "ci95": [
+              0.08333333333333333,
+              0.23958333333333334
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.20833333333333334,
+            "ci95": [
+              0.16666666666666666,
+              0.2604166666666667
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "combined": {
+          "correct": {
+            "estimate": 0.020833333333333332,
+            "ci95": [
+              0.0,
+              0.052083333333333336
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.2604166666666667,
+            "ci95": [
+              0.20833333333333334,
+              0.3125
+            ],
+            "valid_resamples": 1000
+          }
+        }
+      }
+    },
+    "Hn/25": {
+      "posterior": {
+        "estimate": 0.03125,
+        "ci95": [
+          0.010416666666666666,
+          0.0625
+        ],
+        "valid_resamples": 1000
+      },
+      "scores": {
+        "success": {
+          "correct": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.03125,
+            "ci95": [
+              0.010416666666666666,
+              0.0625
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "inverted_failure": {
+          "correct": {
+            "estimate": 0.13541666666666666,
+            "ci95": [
+              0.052083333333333336,
+              0.22916666666666666
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.03125,
+            "ci95": [
+              0.010416666666666666,
+              0.0625
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "combined": {
+          "correct": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.03125,
+            "ci95": [
+              0.010416666666666666,
+              0.0625
+            ],
+            "valid_resamples": 1000
+          }
+        }
+      }
+    },
+    "Hn/50": {
+      "posterior": {
+        "estimate": 0.15625,
+        "ci95": [
+          0.09375,
+          0.22916666666666666
+        ],
+        "valid_resamples": 1000
+      },
+      "scores": {
+        "success": {
+          "correct": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.15625,
+            "ci95": [
+              0.09375,
+              0.22916666666666666
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "inverted_failure": {
+          "correct": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.15625,
+            "ci95": [
+              0.09375,
+              0.22916666666666666
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "combined": {
+          "correct": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.15625,
+            "ci95": [
+              0.09375,
+              0.22916666666666666
+            ],
+            "valid_resamples": 1000
+          }
+        }
+      }
+    },
+    "Hn/75": {
+      "posterior": {
+        "estimate": 0.90625,
+        "ci95": [
+          0.84375,
+          0.9583333333333334
+        ],
+        "valid_resamples": 1000
+      },
+      "scores": {
+        "success": {
+          "correct": {
+            "estimate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "inverted_failure": {
+          "correct": {
+            "estimate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "combined": {
+          "correct": {
+            "estimate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          }
+        }
+      }
+    },
+    "Hn/90": {
+      "posterior": {
+        "estimate": 0.90625,
+        "ci95": [
+          0.8541666666666666,
+          0.9583333333333334
+        ],
+        "valid_resamples": 1000
+      },
+      "scores": {
+        "success": {
+          "correct": {
+            "estimate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "inverted_failure": {
+          "correct": {
+            "estimate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          }
+        },
+        "combined": {
+          "correct": {
+            "estimate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "valid_resamples": 1000
+          },
+          "posterior_correct_score_wrong": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_resamples": 1000
+          }
+        }
+      }
+    }
+  },
+  "reversal": {
+    "H0": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "valid_resamples": 1000
+    },
+    "Hn": {
+      "estimate": 0.22916666666666666,
+      "ci95": [
+        0.17708333333333334,
+        0.28125
+      ],
+      "valid_resamples": 1000
+    }
+  },
+  "paired_history_changes": {
+    "noisy_minus_uninspected_absolute_error": {
+      "estimate": -0.040200659728882676,
+      "ci95": [
+        -0.051695781698435105,
+        -0.03086973024654736
+      ],
+      "valid_resamples": 1000
+    },
+    "noisy_minus_uninspected_direct_regret": {
+      "estimate": 0.14369055906564918,
+      "ci95": [
+        0.13982053802257535,
+        0.14729069899803757
+      ],
+      "valid_resamples": 1000
+    }
+  }
+}
