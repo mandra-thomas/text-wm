@@ -1258,10 +1258,10 @@
     "unknown": 8
   },
   "openai": {
-    "attempts": 18557,
+    "attempts": 18621,
     "authorization_usd": 195,
-    "charges_usd": 37.7920607,
-    "liability_usd": 89.26304975,
+    "charges_usd": 37.9679967,
+    "liability_usd": 89.67360975,
     "main_admission": {
       "evidence_sha256": "da2a0a272cdfb0371a4ff750491591d8ed4099a3e6dca870cab5c1b50393aa2e",
       "forecast_usd": 3.6996843,
@@ -3409,10 +3409,10 @@
           }
         },
         "returned_model": "gpt-6.3-astra",
-        "unique_requests": 8632
+        "unique_requests": 8696
       }
     },
-    "remaining_usd": 105.73695025,
+    "remaining_usd": 105.32639025,
     "rollout_hold_usd": 0.0,
     "state": "waiting",
     "unknown": 2
