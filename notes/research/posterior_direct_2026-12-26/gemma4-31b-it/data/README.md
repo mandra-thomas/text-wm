@@ -1,0 +1,5 @@
+# Matched observations and decision outcomes
+
+Each row in trials.csv.gz is one generation from the original 96-family design. A parsed posterior is on the zero-to-one scale. A blank parsed response retains its recorded status. Success scores and inverted failure scores refer to the original next-token experiment. The same reference scores appear on both generated-readout rows. History H0 denotes an uninspected box; Hn denotes a noisy empty report. Use the recorded cue weights within each history and assignment rate for policy outcomes. The task asks for the probability that the target is present or a literal TRY/PASS choice. The public file omits prompt text and generated text. The verified raw archive retains both.
+
+policy_by_condition.csv contains the three policies at every assignment rate and history with paired 95% family-block intervals. Direct-policy estimates condition on valid choices; the full-panel reward bounds and the common-valid comparison are in the adjacent metrics.json.
