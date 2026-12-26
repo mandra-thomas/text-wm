@@ -1,0 +1,63 @@
+{
+  "gpt-6.1-terra/high": {
+    "choice_scenario_prices": 544,
+    "unique_choice_scenarios": 544,
+    "unique_forecast_choice_scenarios": 0,
+    "unique_forecast_scenarios": 0
+  },
+  "gpt-6.1-terra/none": {
+    "choice_scenario_prices": 1184,
+    "unique_choice_scenarios": 1184,
+    "unique_forecast_choice_scenarios": 0,
+    "unique_forecast_scenarios": 0
+  },
+  "gpt-6.2-sol/high": {
+    "choice_scenario_prices": 1136,
+    "unique_choice_scenarios": 1136,
+    "unique_forecast_choice_scenarios": 0,
+    "unique_forecast_scenarios": 0
+  },
+  "gpt-6.2-sol/low": {
+    "choice_scenario_prices": 2555,
+    "non_tie": 120,
+    "non_tie_comparison_errors": 0,
+    "non_tie_costly_choice": 0,
+    "non_tie_mismatch": 0,
+    "p1_comparison": 132,
+    "p1_with_choice": 132,
+    "tie": 12,
+    "tie_comparison_errors": 0,
+    "tie_costly_choice": 0,
+    "tie_invalid": 1,
+    "tie_mismatch": 0,
+    "unique_choice_scenarios": 2467,
+    "unique_forecast_choice_scenarios": 0,
+    "unique_forecast_scenarios": 0
+  },
+  "gpt-6.3-astra/high": {
+    "unique_choice_scenarios": 0,
+    "unique_forecast_choice_scenarios": 0,
+    "unique_forecast_scenarios": 1136
+  },
+  "gpt-6.3-astra/low": {
+    "choice_scenario_prices": 1192,
+    "choice_scenario_prices_with_forecast": 1192,
+    "non_tie": 120,
+    "non_tie_comparison_errors": 0,
+    "non_tie_costly_choice": 0,
+    "non_tie_mismatch": 0,
+    "obj2_comparison": 156,
+    "obj2_with_forecast": 156,
+    "p1_comparison": 132,
+    "p1_three_way": 132,
+    "p1_with_choice": 132,
+    "p1_with_forecast": 132,
+    "tie": 12,
+    "tie_comparison_errors": 0,
+    "tie_costly_choice": 0,
+    "tie_mismatch": 6,
+    "unique_choice_scenarios": 1104,
+    "unique_forecast_choice_scenarios": 1104,
+    "unique_forecast_scenarios": 2380
+  }
+}

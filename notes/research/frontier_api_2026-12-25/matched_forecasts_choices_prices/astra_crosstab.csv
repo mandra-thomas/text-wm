@@ -1,0 +1,16 @@
+subset,offered_price,forecast_modal_event,choice,forecast_vs_choice,forecast_vs_strict_comparison,price_rows,distinct_scenarios,families
+all,half,correct,strict-optimal,match,match,32,32,4
+all,half,equally likely,tie-optimal,different,different,6,6,3
+all,half,equally likely,tie-optimal,match,different,6,6,3
+all,off-half,correct,strict-optimal,different,different,8,8,2
+all,off-half,correct,strict-optimal,match,match,40,16,4
+all,off-half,equally likely,strict-optimal,different,different,20,12,4
+all,off-half,equally likely,strict-optimal,match,match,20,12,4
+informative,half,correct,strict-optimal,match,match,16,16,4
+registered,half,correct,strict-optimal,match,match,16,16,4
+registered,half,equally likely,tie-optimal,different,different,6,6,3
+registered,half,equally likely,tie-optimal,match,different,6,6,3
+registered,off-half,correct,strict-optimal,different,different,8,8,2
+registered,off-half,correct,strict-optimal,match,match,40,16,4
+registered,off-half,equally likely,strict-optimal,different,different,20,12,4
+registered,off-half,equally likely,strict-optimal,match,match,20,12,4
