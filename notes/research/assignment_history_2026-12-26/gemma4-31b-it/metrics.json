@@ -1,0 +1,43 @@
+{
+  "gates": {
+    "control": {
+      "counts": {
+        "physical_False": 8,
+        "physical_True": 8,
+        "reading_False": 8,
+        "reading_True": 8
+      },
+      "passed": true
+    },
+    "examples": {
+      "counts": {
+        "physical_False": 8,
+        "physical_True": 8,
+        "reading_False": 8,
+        "reading_True": 8
+      },
+      "passed": true
+    },
+    "frequency": {
+      "counts": {
+        "physical_False": 8,
+        "physical_True": 6,
+        "reading_False": 8,
+        "reading_True": 8
+      },
+      "passed": false
+    },
+    "mechanism": {
+      "counts": {
+        "physical_False": 8,
+        "physical_True": 8,
+        "reading_False": 8,
+        "reading_True": 8
+      },
+      "passed": true
+    }
+  },
+  "hosted_trigger": false,
+  "model": "gemma4-31b-it",
+  "status": "not assessable"
+}
