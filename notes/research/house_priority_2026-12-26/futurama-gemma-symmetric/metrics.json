@@ -1,0 +1,15 @@
+{
+  "stage": null,
+  "status": "not assessable",
+  "technical": {
+    "flips": 0,
+    "grid_1_16_share": 1,
+    "pad_max": 1.25,
+    "pass": false,
+    "repeat_max": 0.0,
+    "score_range": [
+      -13.1875,
+      5.125
+    ]
+  }
+}
