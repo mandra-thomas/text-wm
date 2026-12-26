@@ -723,9 +723,9 @@
     },
     "gpt-6.3-astra/low/role_controls": {
       "funded": true,
-      "guard_forecast_nd": 6529172000,
-      "new_calls": 568,
-      "slice_reserve_nd": 9792000000
+      "guard_forecast_nd": 5793060000,
+      "new_calls": 504,
+      "slice_reserve_nd": 9804040000
     },
     "gpt-6.3-astra/low/role_pilot": {
       "funded": true,
@@ -807,15 +807,15 @@
     }
   },
   "inputs_sha256": {
-    "accounting.json": "f6cc98dc40a2c027ba5a0c160c01a687bbfbceafef8fe210c44ca4b2a5217967",
+    "accounting.json": "97ecc565f52c5577f12ca3ba07aff1913aaa4f5ce1718d830c64e572ea7221d5",
     "alf_extension/alf_repair.jsonl": "ec6d9fbc7f1530747fdf5208888645d1e9e20ddb7030b1399529c759d919e521",
     "alf_wording/index.json": "b15a3ebd7c12429d852ce845796c171d79520220206f72d711da7aea08f98817",
     "diagnostic_verification/metrics.json": "e17ff294fbb6d94109b193cfc369de8838067b7eba0dcb41d9612afdd41b1215",
     "diagnostic_verification/observations.json": "58dfee85efb779d7b1b71e26bfd1bd0d7dc675261de5bd3b8acbadc8b18ee531",
     "estimates.json": "94c21fcb6542d7089036d5627bc1558858d24e9d5bdc1c8b2fb7ebb83a2034ce",
-    "extensions/milestones.json": "fefa61609077f5a8c714b771f66d1f409e4c6ae6cdbc79984bc53865d621b4f8",
+    "extensions/milestones.json": "cb2ca4179254ff5475630d5ac30c9974ca1a6c6c81602bd333a08562deb8901c",
     "first_extension/measurement_validation.jsonl": "f6abb2a6ca9afc887737ed6884c7c1b93249cf44d24eccb968a6d3dab710415f",
-    "matrix.json": "d8e2aa3f8d5e4de317397600ae467900c831933be4f6aabda555c5e750d143ac",
+    "matrix.json": "125d79966351957a7d734a24250c7f655b75248e0a5081deeb5b070fa9c7d1b2",
     "observations.jsonl.gz": "11a913a35a90cb5257f9224eeb16e2f28041707decf8539cee14dfdd6f0e0ad1",
     "pace_extension/index.json": "a6b40afbaf412c43e1f6490c8f997945dc603eb5916c0f02da0137f5cfb9b219",
     "scientific_design.json.gz": "8a574965550901d7bea0f61739831f41fbac7981cfb63f53634d483b496ae8d4",
@@ -935,5 +935,5 @@
       "guard_nd": 854760000
     }
   },
-  "source_commit": "1a3f87eb5fd811b284c0f44b33b10fedafb637aa"
+  "source_commit": "f8ec75ec0b962736b7edf1133126adbbf54e7aa1"
 }
