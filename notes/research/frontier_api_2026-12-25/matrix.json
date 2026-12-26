@@ -1,9 +1,9 @@
 {
   "deepseek": {
-    "attempts": 19812,
+    "attempts": 19920,
     "authorization_usd": 60,
-    "charges_usd": 8.706346596,
-    "liability_usd": 21.63818862,
+    "charges_usd": 8.72643616,
+    "liability_usd": 21.69780378,
     "main_admission": {
       "evidence_sha256": "79ce64bcf8d7c08d7e80bf071f61c3a8a80ca1a09e5fe69db4f2e3d8d072b730",
       "forecast_usd": 27.70409649,
@@ -1249,19 +1249,19 @@
           }
         },
         "returned_model": "deepseek-v4-pro",
-        "unique_requests": 12627
+        "unique_requests": 12735
       }
     },
-    "remaining_usd": 38.36181138,
+    "remaining_usd": 38.30219622,
     "rollout_hold_usd": 0.7501026,
     "state": "review",
     "unknown": 1
   },
   "openai": {
-    "attempts": 15218,
+    "attempts": 15289,
     "authorization_usd": 195,
-    "charges_usd": 28.9966207,
-    "liability_usd": 68.46712475,
+    "charges_usd": 29.0467967,
+    "liability_usd": 68.58606975,
     "main_admission": {
       "evidence_sha256": "da2a0a272cdfb0371a4ff750491591d8ed4099a3e6dca870cab5c1b50393aa2e",
       "forecast_usd": 3.6996843,
@@ -2881,7 +2881,7 @@
           }
         },
         "returned_model": "gpt-6.2-sol",
-        "unique_requests": 5973
+        "unique_requests": 6044
       },
       "gpt-6.3-astra": {
         "catalog_created": 1796595975,
@@ -3412,7 +3412,7 @@
         "unique_requests": 5416
       }
     },
-    "remaining_usd": 126.53287525,
+    "remaining_usd": 126.41393025,
     "rollout_hold_usd": 0.0,
     "state": "waiting",
     "unknown": 1
