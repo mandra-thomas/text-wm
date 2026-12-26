@@ -1,0 +1,28 @@
+{
+  "seed": 26122026,
+  "problems": 4096,
+  "positive_information_value": 575,
+  "mean_information_value": 0.004549968673382481,
+  "by_tasks": {
+    "2": {
+      "problems": 994,
+      "positive_information_value": 86,
+      "mean_information_value": 0.0035735386822884595
+    },
+    "3": {
+      "problems": 1031,
+      "positive_information_value": 135,
+      "mean_information_value": 0.004018507224558224
+    },
+    "4": {
+      "problems": 1076,
+      "positive_information_value": 153,
+      "mean_information_value": 0.004668303470817737
+    },
+    "8": {
+      "problems": 995,
+      "positive_information_value": 201,
+      "mean_information_value": 0.005948139450111054
+    }
+  }
+}

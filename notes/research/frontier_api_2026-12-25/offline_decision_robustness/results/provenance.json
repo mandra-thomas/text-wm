@@ -1,0 +1,93 @@
+{
+  "commit": "bcea22bc63da171139a47151c362298053632a9a",
+  "gates": {
+    "gemma4-31b-it": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "G5": true,
+      "G6a": true,
+      "G6b": true,
+      "reply": true
+    },
+    "llama3.1-8b": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "G5": true,
+      "G6a": false,
+      "G6b": true
+    },
+    "mistral-7b-v0.3": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "G5": true,
+      "G6a": false,
+      "G6b": true
+    },
+    "olmo2-7b-instruct": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": false,
+      "G5": false,
+      "G6a": false,
+      "G6b": true
+    },
+    "qwen3-8b": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": false,
+      "G5": true,
+      "G6a": true,
+      "G6b": true,
+      "posterior_read": true,
+      "reply": false,
+      "state_label": false
+    },
+    "qwen3.5-9b": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "G5": true,
+      "G6a": false,
+      "G6b": true,
+      "posterior_read": false,
+      "reply": true,
+      "state_label": false
+    },
+    "qwen3.8-27b": {
+      "G0": true,
+      "G1": true,
+      "G2": true,
+      "G3": true,
+      "G4": true,
+      "G5": true,
+      "G6a": true,
+      "G6b": true
+    }
+  },
+  "inputs": {
+    "notes/research/calibration_decisions_2026-12-25/house/inputs.json": "aec089ad7842a5b6565e3036d8037bd555fae3a301497c9dff99d629881eba8f",
+    "notes/research/decision_supplements_2026-12-25/house/inputs.json.gz": "87b2c38d55b2de2ed36b307d5af9a372fb9cfccae90db06e115367f60ab8dea5"
+  },
+  "longdouble_bits": 64,
+  "min_positive_train_families": 8,
+  "numpy": "2.4.6",
+  "python": "3.14.3",
+  "resamples": 2000,
+  "scipy": "1.18.1",
+  "seed": 20261226
+}
