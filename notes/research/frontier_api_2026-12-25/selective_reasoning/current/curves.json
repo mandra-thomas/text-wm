@@ -1,5 +1,5 @@
 {
- "core_release_sha256": "7e0aff0e23762a13627edff3c9cd116e66f72d7ac3066cb32c5ca67788d5c763",
+ "core_release_sha256": "ee22eb6c54d0067715392366134625fa8126eb66168a2172d264e44d646073c0",
  "metrics": {
   "deepseek-v4-pro/none/prediction/card/H0/-2/standard/A_minus_omission": {
    "bounds": [
