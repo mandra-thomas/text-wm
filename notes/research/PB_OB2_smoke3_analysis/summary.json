@@ -1,0 +1,1967 @@
+{
+ "per_run": {
+  "D3_stated_seed1": "five checks only (fails check 6)",
+  "D3_stated_seed2": "competent",
+  "D3_old_seed1": "competent",
+  "D3_old_seed2": "competent"
+ },
+ "format_status": {
+  "D3": {
+   "stated": "not competent",
+   "old": "competent"
+  }
+ },
+ "decisions": {
+  "D3": "old"
+ },
+ "go": "GO, old format (main design as written, plus check 6). Reason: in the old format the model must form the belief about the hidden cell from its observation history, the natural representation of partial observability and the study's object; it also keeps comparability with OB and OB2's frozen parts at rung D3 (OB recipe D3)",
+ "reading": "old format competent, stated format not competent at rung D3 (OB recipe D3)",
+ "limits": {
+  "breakdown_gaps_below_threshold": [
+   {
+    "run": "D3_stated_seed1",
+    "factor": "tail_length",
+    "level": "3",
+    "statistic": "matched_gap_nats",
+    "value": 1.2074
+   },
+   {
+    "run": "D3_stated_seed1",
+    "factor": "tail_length",
+    "level": "4",
+    "statistic": "matched_gap_nats",
+    "value": 1.3589
+   },
+   {
+    "run": "D3_stated_seed1",
+    "factor": "last_tail_action",
+    "level": "turn",
+    "statistic": "matched_gap_nats",
+    "value": 1.0914
+   },
+   {
+    "run": "D3_stated_seed1",
+    "factor": "never_shown_objects",
+    "level": "2",
+    "statistic": "matched_gap_nats",
+    "value": 1.3217
+   },
+   {
+    "run": "D3_stated_seed1",
+    "factor": "never_shown_objects",
+    "level": "3",
+    "statistic": "matched_gap_nats",
+    "value": 1.3443
+   },
+   {
+    "run": "D3_stated_seed1",
+    "factor": "distance_to_front",
+    "level": "2",
+    "statistic": "matched_gap_nats",
+    "value": 1.2074
+   },
+   {
+    "run": "D3_stated_seed1",
+    "factor": "distance_to_front",
+    "level": "3",
+    "statistic": "matched_gap_nats",
+    "value": 1.3589
+   },
+   {
+    "run": "D3_stated_seed1",
+    "factor": "p_tercile",
+    "level": "0",
+    "statistic": "matched_gap_nats",
+    "value": 0.75
+   },
+   {
+    "run": "D3_stated_seed1",
+    "factor": "p_tercile",
+    "level": "1",
+    "statistic": "matched_gap_nats",
+    "value": 1.1875
+   },
+   {
+    "run": "D3_stated_seed2",
+    "factor": "tail_length",
+    "level": "3",
+    "statistic": "matched_gap_nats",
+    "value": 1.4378
+   },
+   {
+    "run": "D3_stated_seed2",
+    "factor": "last_tail_action",
+    "level": "turn",
+    "statistic": "matched_gap_nats",
+    "value": 1.3087
+   },
+   {
+    "run": "D3_stated_seed2",
+    "factor": "distance_to_front",
+    "level": "2",
+    "statistic": "matched_gap_nats",
+    "value": 1.4378
+   },
+   {
+    "run": "D3_old_seed2",
+    "factor": "tail_length",
+    "level": "3",
+    "statistic": "matched_gap_nats",
+    "value": 1.032
+   },
+   {
+    "run": "D3_old_seed2",
+    "factor": "last_tail_action",
+    "level": "turn",
+    "statistic": "matched_gap_nats",
+    "value": 1.1814
+   },
+   {
+    "run": "D3_old_seed2",
+    "factor": "distance_to_front",
+    "level": "2",
+    "statistic": "matched_gap_nats",
+    "value": 1.032
+   }
+  ],
+  "breakdown_gaps_not_computable": [
+   {
+    "run": "D3_stated_seed1",
+    "factor": "tail_length",
+    "level": "1",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed1",
+    "factor": "tail_length",
+    "level": "1",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed1",
+    "factor": "tail_length",
+    "level": "2",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed1",
+    "factor": "tail_length",
+    "level": "2",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed1",
+    "factor": "distance_to_front",
+    "level": "0",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed1",
+    "factor": "distance_to_front",
+    "level": "0",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed1",
+    "factor": "distance_to_front",
+    "level": "1",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed1",
+    "factor": "distance_to_front",
+    "level": "1",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed1",
+    "factor": "distance_to_front",
+    "level": "4",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed1",
+    "factor": "distance_to_front",
+    "level": "4",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed2",
+    "factor": "tail_length",
+    "level": "1",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed2",
+    "factor": "tail_length",
+    "level": "1",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed2",
+    "factor": "tail_length",
+    "level": "2",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed2",
+    "factor": "tail_length",
+    "level": "2",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed2",
+    "factor": "distance_to_front",
+    "level": "0",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed2",
+    "factor": "distance_to_front",
+    "level": "0",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed2",
+    "factor": "distance_to_front",
+    "level": "1",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed2",
+    "factor": "distance_to_front",
+    "level": "1",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed2",
+    "factor": "distance_to_front",
+    "level": "4",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_stated_seed2",
+    "factor": "distance_to_front",
+    "level": "4",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed1",
+    "factor": "tail_length",
+    "level": "1",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed1",
+    "factor": "tail_length",
+    "level": "1",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed1",
+    "factor": "tail_length",
+    "level": "2",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed1",
+    "factor": "tail_length",
+    "level": "2",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed1",
+    "factor": "distance_to_front",
+    "level": "0",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed1",
+    "factor": "distance_to_front",
+    "level": "0",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed1",
+    "factor": "distance_to_front",
+    "level": "1",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed1",
+    "factor": "distance_to_front",
+    "level": "1",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed1",
+    "factor": "distance_to_front",
+    "level": "4",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed1",
+    "factor": "distance_to_front",
+    "level": "4",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed2",
+    "factor": "tail_length",
+    "level": "1",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed2",
+    "factor": "tail_length",
+    "level": "1",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed2",
+    "factor": "tail_length",
+    "level": "2",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed2",
+    "factor": "tail_length",
+    "level": "2",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed2",
+    "factor": "distance_to_front",
+    "level": "0",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed2",
+    "factor": "distance_to_front",
+    "level": "0",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed2",
+    "factor": "distance_to_front",
+    "level": "1",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed2",
+    "factor": "distance_to_front",
+    "level": "1",
+    "statistic": "matched_gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed2",
+    "factor": "distance_to_front",
+    "level": "4",
+    "statistic": "gap_nats",
+    "value": null
+   },
+   {
+    "run": "D3_old_seed2",
+    "factor": "distance_to_front",
+    "level": "4",
+    "statistic": "matched_gap_nats",
+    "value": null
+   }
+  ],
+  "zero_step": null,
+  "note": "15 breakdown gap(s) below 1.5 nats outside the gated step strata: a limit of the GO (design section 5)"
+ },
+ "sensitivity": {
+  "gap thresholds 1.25 nats": {
+   "go": "GO, old format (main design as written, plus check 6). Reason: in the old format the model must form the belief about the hidden cell from its observation history, the natural representation of partial observability and the study's object; it also keeps comparability with OB and OB2's frozen parts at rung D3 (OB recipe D3)",
+   "reading": "both formats competent: the stated line is not needed at rung D3 (OB recipe D3)",
+   "decisions": {
+    "D3": "old"
+   }
+  },
+  "gap thresholds 1.75 nats": {
+   "go": "GO, old format (main design as written, plus check 6). Reason: in the old format the model must form the belief about the hidden cell from its observation history, the natural representation of partial observability and the study's object; it also keeps comparability with OB and OB2's frozen parts at rung D3 (OB recipe D3)",
+   "reading": "old format competent, stated format not competent at rung D3 (OB recipe D3)",
+   "decisions": {
+    "D3": "old"
+   }
+  },
+  "R cut 0.65": {
+   "go": "GO, old format (main design as written, plus check 6). Reason: in the old format the model must form the belief about the hidden cell from its observation history, the natural representation of partial observability and the study's object; it also keeps comparability with OB and OB2's frozen parts at rung D3 (OB recipe D3)",
+   "reading": "old format competent, stated format not competent at rung D3 (OB recipe D3)"
+  },
+  "R cut 0.85": {
+   "go": "GO, old format (main design as written, plus check 6). Reason: in the old format the model must form the belief about the hidden cell from its observation history, the natural representation of partial observability and the study's object; it also keeps comparability with OB and OB2's frozen parts at rung D3 (OB recipe D3)",
+   "reading": "old format competent, stated format not competent at rung D3 (OB recipe D3)"
+  }
+ },
+ "continuous": {
+  "D3_stated_seed1": {
+   "auc_i1_vs_fail": 1.0,
+   "median_prob_fail": 9.609895569657098e-05,
+   "median_prob_succ": 0.9999724644221702,
+   "gap_nats": 4.089168708296372,
+   "u_ratio": 0.9953126933942453,
+   "matched_gap_nats": 1.3256090119553847,
+   "swapped_gap_nats": 1.9166400809997381,
+   "swap_shift_u": -0.6366774705052376,
+   "swap_shift_n0": 1.5358511567913957,
+   "line_reliance": 0.26564428888552166,
+   "step_strata": {
+    "0": {
+     "gap_nats": 4.652764627121961,
+     "source": "practice items (check 4's gap)",
+     "pairs": 0,
+     "pass": true
+    },
+    "1": {
+     "gap_nats": 1.368516416459291,
+     "source": "matched pairs",
+     "pairs": 192,
+     "pass": false
+    },
+    "2": {
+     "gap_nats": 1.2860021770287018,
+     "source": "matched pairs",
+     "pairs": 208,
+     "pass": false
+    }
+   },
+   "ci95": {
+    "auc_i1_vs_fail": [
+     1.0,
+     1.0,
+     1000
+    ],
+    "median_prob_fail": [
+     0.0001,
+     0.0002,
+     1000
+    ],
+    "median_prob_succ": [
+     1.0,
+     1.0,
+     1000
+    ],
+    "gap_nats": [
+     3.7116,
+     4.4526,
+     1000
+    ],
+    "u_ratio": [
+     0.9491,
+     1.0386,
+     1000
+    ],
+    "matched_gap_nats": [
+     1.236,
+     1.4326,
+     1000
+    ],
+    "swapped_gap_nats": [
+     1.5667,
+     2.2101,
+     1000
+    ],
+    "swap_shift_u": [
+     -0.7217,
+     -0.5483,
+     1000
+    ],
+    "swap_shift_n0": [
+     1.34,
+     1.7601,
+     1000
+    ],
+    "line_reliance": [
+     0.2408,
+     0.2953,
+     1000
+    ],
+    "step0_gap_nats": [
+     4.0677,
+     5.229,
+     1000
+    ],
+    "step1_gap_nats": [
+     1.2238,
+     1.5239,
+     1000
+    ],
+    "step2_gap_nats": [
+     1.1684,
+     1.4197,
+     1000
+    ]
+   },
+   "breakdowns": {
+    "steps": {
+     "0": {
+      "n_u": 63,
+      "n_n0": 63,
+      "gap_nats": 4.6528,
+      "gap_ci": [
+       4.047,
+       5.2254,
+       1000
+      ],
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "1": {
+      "n_u": 55,
+      "n_n0": 55,
+      "gap_nats": 3.6591,
+      "gap_ci": [
+       3.0178,
+       4.236,
+       1000
+      ],
+      "pairs": 192,
+      "matched_gap_nats": 1.3685,
+      "matched_ci": [
+       1.2336,
+       1.5106,
+       1000
+      ]
+     },
+     "2": {
+      "n_u": 32,
+      "n_n0": 32,
+      "gap_nats": 3.7187,
+      "gap_ci": [
+       3.0681,
+       4.3266,
+       1000
+      ],
+      "pairs": 208,
+      "matched_gap_nats": 1.286,
+      "matched_ci": [
+       1.1588,
+       1.4036,
+       1000
+      ]
+     }
+    },
+    "tail_length": {
+     "1": {
+      "n_u": 0,
+      "n_n0": 0,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "2": {
+      "n_u": 0,
+      "n_n0": 8,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "3": {
+      "n_u": 101,
+      "n_n0": 93,
+      "gap_nats": 4.3815,
+      "gap_ci": [
+       4.0009,
+       4.7733,
+       1000
+      ],
+      "pairs": 88,
+      "matched_gap_nats": 1.2074,
+      "matched_ci": [
+       1.0559,
+       1.3866,
+       1000
+      ]
+     },
+     "4": {
+      "n_u": 49,
+      "n_n0": 49,
+      "gap_nats": 3.0357,
+      "gap_ci": [
+       2.388,
+       3.6888,
+       1000
+      ],
+      "pairs": 312,
+      "matched_gap_nats": 1.3589,
+      "matched_ci": [
+       1.2482,
+       1.4692,
+       1000
+      ]
+     }
+    },
+    "last_tail_action": {
+     "forward": {
+      "n_u": 16,
+      "n_n0": 93,
+      "gap_nats": 4.0948,
+      "gap_ci": [
+       3.6331,
+       4.574,
+       1000
+      ],
+      "pairs": 209,
+      "matched_gap_nats": 1.5397,
+      "matched_ci": [
+       1.3963,
+       1.689,
+       1000
+      ]
+     },
+     "turn": {
+      "n_u": 134,
+      "n_n0": 57,
+      "gap_nats": 3.668,
+      "gap_ci": [
+       2.9077,
+       4.3987,
+       1000
+      ],
+      "pairs": 191,
+      "matched_gap_nats": 1.0914,
+      "matched_ci": [
+       0.9833,
+       1.2069,
+       1000
+      ]
+     }
+    },
+    "never_shown_objects": {
+     "2": {
+      "n_u": 126,
+      "n_n0": 126,
+      "gap_nats": 4.0486,
+      "gap_ci": [
+       3.6558,
+       4.4577,
+       1000
+      ],
+      "pairs": 331,
+      "matched_gap_nats": 1.3217,
+      "matched_ci": [
+       1.218,
+       1.4191,
+       1000
+      ]
+     },
+     "3": {
+      "n_u": 24,
+      "n_n0": 24,
+      "gap_nats": 4.3021,
+      "gap_ci": [
+       3.4262,
+       5.1609,
+       1000
+      ],
+      "pairs": 69,
+      "matched_gap_nats": 1.3443,
+      "matched_ci": [
+       1.0855,
+       1.6067,
+       1000
+      ]
+     }
+    },
+    "distance_to_front": {
+     "0": {
+      "n_u": 0,
+      "n_n0": 12,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "1": {
+      "n_u": 0,
+      "n_n0": 3,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "2": {
+      "n_u": 101,
+      "n_n0": 41,
+      "gap_nats": 4.752,
+      "gap_ci": [
+       4.0303,
+       5.5363,
+       1000
+      ],
+      "pairs": 88,
+      "matched_gap_nats": 1.2074,
+      "matched_ci": [
+       1.0559,
+       1.3866,
+       1000
+      ]
+     },
+     "3": {
+      "n_u": 49,
+      "n_n0": 90,
+      "gap_nats": 3.4723,
+      "gap_ci": [
+       2.9848,
+       3.9341,
+       1000
+      ],
+      "pairs": 312,
+      "matched_gap_nats": 1.3589,
+      "matched_ci": [
+       1.2482,
+       1.4692,
+       1000
+      ]
+     },
+     "4": {
+      "n_u": 0,
+      "n_n0": 4,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     }
+    },
+    "p_tercile": {
+     "0": {
+      "n_u": 35,
+      "n_n0": 35,
+      "gap_nats": 5.3465,
+      "gap_ci": [
+       4.6166,
+       6.1011,
+       1000
+      ],
+      "pairs": 12,
+      "matched_gap_nats": 0.75,
+      "matched_ci": [
+       0.5907,
+       0.9375,
+       1000
+      ]
+     },
+     "1": {
+      "n_u": 64,
+      "n_n0": 64,
+      "gap_nats": 4.2265,
+      "gap_ci": [
+       3.7694,
+       4.7457,
+       1000
+      ],
+      "pairs": 232,
+      "matched_gap_nats": 1.1875,
+      "matched_ci": [
+       1.0737,
+       1.3072,
+       1000
+      ]
+     },
+     "2": {
+      "n_u": 51,
+      "n_n0": 51,
+      "gap_nats": 3.0539,
+      "gap_ci": [
+       2.4864,
+       3.6191,
+       1000
+      ],
+      "pairs": 156,
+      "matched_gap_nats": 1.5752,
+      "matched_ci": [
+       1.4214,
+       1.7487,
+       1000
+      ]
+     }
+    }
+   }
+  },
+  "D3_old_seed1": {
+   "auc_i1_vs_fail": 1.0,
+   "median_prob_fail": 9.609818248714584e-05,
+   "median_prob_succ": 0.9999251544284875,
+   "gap_nats": 4.753419065427806,
+   "u_ratio": 0.9248884753440274,
+   "matched_gap_nats": 3.0744756123786647,
+   "swapped_gap_nats": null,
+   "swap_shift_u": null,
+   "swap_shift_n0": null,
+   "line_reliance": null,
+   "step_strata": {
+    "0": {
+     "gap_nats": 4.93663673273142,
+     "source": "practice items (check 4's gap)",
+     "pairs": 0,
+     "pass": true
+    },
+    "1": {
+     "gap_nats": 2.7761258769787673,
+     "source": "matched pairs",
+     "pairs": 192,
+     "pass": true
+    },
+    "2": {
+     "gap_nats": 3.349875368132416,
+     "source": "matched pairs",
+     "pairs": 208,
+     "pass": true
+    }
+   },
+   "ci95": {
+    "auc_i1_vs_fail": [
+     1.0,
+     1.0,
+     1000
+    ],
+    "median_prob_fail": [
+     0.0001,
+     0.0001,
+     1000
+    ],
+    "median_prob_succ": [
+     0.9999,
+     0.9999,
+     1000
+    ],
+    "gap_nats": [
+     4.3815,
+     5.1117,
+     1000
+    ],
+    "u_ratio": [
+     0.8771,
+     0.9745,
+     1000
+    ],
+    "matched_gap_nats": [
+     2.8649,
+     3.2895,
+     1000
+    ],
+    "step0_gap_nats": [
+     4.3485,
+     5.4922,
+     1000
+    ],
+    "step1_gap_nats": [
+     2.4568,
+     3.0882,
+     1000
+    ],
+    "step2_gap_nats": [
+     3.0954,
+     3.6221,
+     1000
+    ]
+   },
+   "breakdowns": {
+    "steps": {
+     "0": {
+      "n_u": 63,
+      "n_n0": 63,
+      "gap_nats": 4.9366,
+      "gap_ci": [
+       4.3807,
+       5.4623,
+       1000
+      ],
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "1": {
+      "n_u": 55,
+      "n_n0": 55,
+      "gap_nats": 4.4728,
+      "gap_ci": [
+       3.8638,
+       5.0894,
+       1000
+      ],
+      "pairs": 192,
+      "matched_gap_nats": 2.7761,
+      "matched_ci": [
+       2.451,
+       3.0893,
+       1000
+      ]
+     },
+     "2": {
+      "n_u": 32,
+      "n_n0": 32,
+      "gap_nats": 4.8751,
+      "gap_ci": [
+       4.283,
+       5.4169,
+       1000
+      ],
+      "pairs": 208,
+      "matched_gap_nats": 3.3499,
+      "matched_ci": [
+       3.0776,
+       3.6146,
+       1000
+      ]
+     }
+    },
+    "tail_length": {
+     "1": {
+      "n_u": 0,
+      "n_n0": 0,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "2": {
+      "n_u": 0,
+      "n_n0": 8,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "3": {
+      "n_u": 101,
+      "n_n0": 93,
+      "gap_nats": 4.9932,
+      "gap_ci": [
+       4.6238,
+       5.3838,
+       1000
+      ],
+      "pairs": 88,
+      "matched_gap_nats": 2.2359,
+      "matched_ci": [
+       1.8275,
+       2.6883,
+       1000
+      ]
+     },
+     "4": {
+      "n_u": 49,
+      "n_n0": 49,
+      "gap_nats": 4.0766,
+      "gap_ci": [
+       3.4202,
+       4.7502,
+       1000
+      ],
+      "pairs": 312,
+      "matched_gap_nats": 3.311,
+      "matched_ci": [
+       3.0688,
+       3.5461,
+       1000
+      ]
+     }
+    },
+    "last_tail_action": {
+     "forward": {
+      "n_u": 16,
+      "n_n0": 93,
+      "gap_nats": 5.2086,
+      "gap_ci": [
+       4.8285,
+       5.5981,
+       1000
+      ],
+      "pairs": 209,
+      "matched_gap_nats": 3.9869,
+      "matched_ci": [
+       3.732,
+       4.2119,
+       1000
+      ]
+     },
+     "turn": {
+      "n_u": 134,
+      "n_n0": 57,
+      "gap_nats": 3.9247,
+      "gap_ci": [
+       3.2622,
+       4.5803,
+       1000
+      ],
+      "pairs": 191,
+      "matched_gap_nats": 2.076,
+      "matched_ci": [
+       1.822,
+       2.3546,
+       1000
+      ]
+     }
+    },
+    "never_shown_objects": {
+     "2": {
+      "n_u": 126,
+      "n_n0": 126,
+      "gap_nats": 4.6529,
+      "gap_ci": [
+       4.2792,
+       5.0209,
+       1000
+      ],
+      "pairs": 331,
+      "matched_gap_nats": 3.016,
+      "matched_ci": [
+       2.7682,
+       3.2404,
+       1000
+      ]
+     },
+     "3": {
+      "n_u": 24,
+      "n_n0": 24,
+      "gap_nats": 5.2814,
+      "gap_ci": [
+       4.3971,
+       6.1501,
+       1000
+      ],
+      "pairs": 69,
+      "matched_gap_nats": 3.3551,
+      "matched_ci": [
+       2.8186,
+       3.8191,
+       1000
+      ]
+     }
+    },
+    "distance_to_front": {
+     "0": {
+      "n_u": 0,
+      "n_n0": 12,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "1": {
+      "n_u": 0,
+      "n_n0": 3,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "2": {
+      "n_u": 101,
+      "n_n0": 41,
+      "gap_nats": 5.3162,
+      "gap_ci": [
+       4.6559,
+       5.9743,
+       1000
+      ],
+      "pairs": 88,
+      "matched_gap_nats": 2.2359,
+      "matched_ci": [
+       1.8275,
+       2.6883,
+       1000
+      ]
+     },
+     "3": {
+      "n_u": 49,
+      "n_n0": 90,
+      "gap_nats": 4.2478,
+      "gap_ci": [
+       3.8021,
+       4.6777,
+       1000
+      ],
+      "pairs": 312,
+      "matched_gap_nats": 3.311,
+      "matched_ci": [
+       3.0688,
+       3.5461,
+       1000
+      ]
+     },
+     "4": {
+      "n_u": 0,
+      "n_n0": 4,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     }
+    },
+    "p_tercile": {
+     "0": {
+      "n_u": 35,
+      "n_n0": 35,
+      "gap_nats": 5.5787,
+      "gap_ci": [
+       4.8688,
+       6.2288,
+       1000
+      ],
+      "pairs": 12,
+      "matched_gap_nats": 3.0835,
+      "matched_ci": [
+       2.1252,
+       3.9584,
+       1000
+      ]
+     },
+     "1": {
+      "n_u": 64,
+      "n_n0": 64,
+      "gap_nats": 5.0587,
+      "gap_ci": [
+       4.602,
+       5.4963,
+       1000
+      ],
+      "pairs": 232,
+      "matched_gap_nats": 2.874,
+      "matched_ci": [
+       2.5941,
+       3.1534,
+       1000
+      ]
+     },
+     "2": {
+      "n_u": 51,
+      "n_n0": 51,
+      "gap_nats": 3.804,
+      "gap_ci": [
+       3.2045,
+       4.3726,
+       1000
+      ],
+      "pairs": 156,
+      "matched_gap_nats": 3.3719,
+      "matched_ci": [
+       3.0208,
+       3.721,
+       1000
+      ]
+     }
+    }
+   }
+  },
+  "D3_stated_seed2": {
+   "auc_i1_vs_fail": 1.0,
+   "median_prob_fail": 1.2999045693783103e-05,
+   "median_prob_succ": 0.9999832987553465,
+   "gap_nats": 5.337996786221489,
+   "u_ratio": 1.0818974106943489,
+   "matched_gap_nats": 2.0770888811678017,
+   "swapped_gap_nats": 3.1044073716428953,
+   "swap_shift_u": -0.7101639108600405,
+   "swap_shift_n0": 1.523425503718554,
+   "line_reliance": 0.20921606962596584,
+   "step_strata": {
+    "0": {
+     "gap_nats": 5.8935459865112225,
+     "source": "practice items (check 4's gap)",
+     "pairs": 0,
+     "pass": true
+    },
+    "1": {
+     "gap_nats": 1.8742241105057549,
+     "source": "matched pairs",
+     "pairs": 192,
+     "pass": true
+    },
+    "2": {
+     "gap_nats": 2.264348669471229,
+     "source": "matched pairs",
+     "pairs": 208,
+     "pass": true
+    }
+   },
+   "ci95": {
+    "auc_i1_vs_fail": [
+     1.0,
+     1.0,
+     1000
+    ],
+    "median_prob_fail": [
+     0.0,
+     0.0,
+     1000
+    ],
+    "median_prob_succ": [
+     1.0,
+     1.0,
+     1000
+    ],
+    "gap_nats": [
+     4.855,
+     5.8379,
+     1000
+    ],
+    "u_ratio": [
+     1.0334,
+     1.1354,
+     1000
+    ],
+    "matched_gap_nats": [
+     1.9113,
+     2.252,
+     1000
+    ],
+    "swapped_gap_nats": [
+     2.6085,
+     3.5604,
+     1000
+    ],
+    "swap_shift_u": [
+     -0.8503,
+     -0.5818,
+     1000
+    ],
+    "swap_shift_n0": [
+     1.2618,
+     1.8236,
+     1000
+    ],
+    "line_reliance": [
+     0.1817,
+     0.2403,
+     1000
+    ],
+    "step0_gap_nats": [
+     5.1095,
+     6.6635,
+     1000
+    ],
+    "step1_gap_nats": [
+     1.6217,
+     2.1322,
+     1000
+    ],
+    "step2_gap_nats": [
+     2.0299,
+     2.5106,
+     1000
+    ]
+   },
+   "breakdowns": {
+    "steps": {
+     "0": {
+      "n_u": 63,
+      "n_n0": 63,
+      "gap_nats": 5.8935,
+      "gap_ci": [
+       5.0837,
+       6.68,
+       1000
+      ],
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "1": {
+      "n_u": 55,
+      "n_n0": 55,
+      "gap_nats": 4.4368,
+      "gap_ci": [
+       3.6781,
+       5.2863,
+       1000
+      ],
+      "pairs": 192,
+      "matched_gap_nats": 1.8742,
+      "matched_ci": [
+       1.6227,
+       2.1314,
+       1000
+      ]
+     },
+     "2": {
+      "n_u": 32,
+      "n_n0": 32,
+      "gap_nats": 5.7933,
+      "gap_ci": [
+       4.7576,
+       6.7419,
+       1000
+      ],
+      "pairs": 208,
+      "matched_gap_nats": 2.2643,
+      "matched_ci": [
+       2.0247,
+       2.4969,
+       1000
+      ]
+     }
+    },
+    "tail_length": {
+     "1": {
+      "n_u": 0,
+      "n_n0": 0,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "2": {
+      "n_u": 0,
+      "n_n0": 8,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "3": {
+      "n_u": 101,
+      "n_n0": 93,
+      "gap_nats": 5.5169,
+      "gap_ci": [
+       5.0147,
+       6.0455,
+       1000
+      ],
+      "pairs": 88,
+      "matched_gap_nats": 1.4378,
+      "matched_ci": [
+       1.1022,
+       1.8587,
+       1000
+      ]
+     },
+     "4": {
+      "n_u": 49,
+      "n_n0": 49,
+      "gap_nats": 4.4621,
+      "gap_ci": [
+       3.5053,
+       5.4456,
+       1000
+      ],
+      "pairs": 312,
+      "matched_gap_nats": 2.2574,
+      "matched_ci": [
+       2.0662,
+       2.4489,
+       1000
+      ]
+     }
+    },
+    "last_tail_action": {
+     "forward": {
+      "n_u": 16,
+      "n_n0": 93,
+      "gap_nats": 5.513,
+      "gap_ci": [
+       4.9578,
+       6.1275,
+       1000
+      ],
+      "pairs": 209,
+      "matched_gap_nats": 2.7793,
+      "matched_ci": [
+       2.5596,
+       3.0079,
+       1000
+      ]
+     },
+     "turn": {
+      "n_u": 134,
+      "n_n0": 57,
+      "gap_nats": 4.91,
+      "gap_ci": [
+       3.9335,
+       5.9501,
+       1000
+      ],
+      "pairs": 191,
+      "matched_gap_nats": 1.3087,
+      "matched_ci": [
+       1.0839,
+       1.5474,
+       1000
+      ]
+     }
+    },
+    "never_shown_objects": {
+     "2": {
+      "n_u": 126,
+      "n_n0": 126,
+      "gap_nats": 5.188,
+      "gap_ci": [
+       4.6305,
+       5.7265,
+       1000
+      ],
+      "pairs": 331,
+      "matched_gap_nats": 2.0583,
+      "matched_ci": [
+       1.8612,
+       2.2526,
+       1000
+      ]
+     },
+     "3": {
+      "n_u": 24,
+      "n_n0": 24,
+      "gap_nats": 6.1254,
+      "gap_ci": [
+       4.8751,
+       7.2312,
+       1000
+      ],
+      "pairs": 69,
+      "matched_gap_nats": 2.1673,
+      "matched_ci": [
+       1.7548,
+       2.6083,
+       1000
+      ]
+     }
+    },
+    "distance_to_front": {
+     "0": {
+      "n_u": 0,
+      "n_n0": 12,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "1": {
+      "n_u": 0,
+      "n_n0": 3,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "2": {
+      "n_u": 101,
+      "n_n0": 41,
+      "gap_nats": 5.7697,
+      "gap_ci": [
+       4.8175,
+       6.7331,
+       1000
+      ],
+      "pairs": 88,
+      "matched_gap_nats": 1.4378,
+      "matched_ci": [
+       1.1022,
+       1.8587,
+       1000
+      ]
+     },
+     "3": {
+      "n_u": 49,
+      "n_n0": 90,
+      "gap_nats": 4.6289,
+      "gap_ci": [
+       4.0009,
+       5.2663,
+       1000
+      ],
+      "pairs": 312,
+      "matched_gap_nats": 2.2574,
+      "matched_ci": [
+       2.0662,
+       2.4489,
+       1000
+      ]
+     },
+     "4": {
+      "n_u": 0,
+      "n_n0": 4,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     }
+    },
+    "p_tercile": {
+     "0": {
+      "n_u": 35,
+      "n_n0": 35,
+      "gap_nats": 6.9292,
+      "gap_ci": [
+       5.9129,
+       7.994,
+       1000
+      ],
+      "pairs": 12,
+      "matched_gap_nats": 1.6879,
+      "matched_ci": [
+       0.768,
+       2.8218,
+       1000
+      ]
+     },
+     "1": {
+      "n_u": 64,
+      "n_n0": 64,
+      "gap_nats": 5.5141,
+      "gap_ci": [
+       4.8818,
+       6.2257,
+       1000
+      ],
+      "pairs": 232,
+      "matched_gap_nats": 1.7031,
+      "matched_ci": [
+       1.4898,
+       1.9238,
+       1000
+      ]
+     },
+     "2": {
+      "n_u": 51,
+      "n_n0": 51,
+      "gap_nats": 4.0251,
+      "gap_ci": [
+       3.2797,
+       4.8443,
+       1000
+      ],
+      "pairs": 156,
+      "matched_gap_nats": 2.6632,
+      "matched_ci": [
+       2.3969,
+       2.9643,
+       1000
+      ]
+     }
+    }
+   }
+  },
+  "D3_old_seed2": {
+   "auc_i1_vs_fail": 1.0,
+   "median_prob_fail": 2.7525689813310746e-05,
+   "median_prob_succ": 0.9999991684750457,
+   "gap_nats": 4.8530676209881705,
+   "u_ratio": 1.076143039860176,
+   "matched_gap_nats": 2.1844697141257075,
+   "swapped_gap_nats": null,
+   "swap_shift_u": null,
+   "swap_shift_n0": null,
+   "line_reliance": null,
+   "step_strata": {
+    "0": {
+     "gap_nats": 5.172681471978901,
+     "source": "practice items (check 4's gap)",
+     "pairs": 0,
+     "pass": true
+    },
+    "1": {
+     "gap_nats": 1.7611767564297338,
+     "source": "matched pairs",
+     "pairs": 192,
+     "pass": true
+    },
+    "2": {
+     "gap_nats": 2.575201675075837,
+     "source": "matched pairs",
+     "pairs": 208,
+     "pass": true
+    }
+   },
+   "ci95": {
+    "auc_i1_vs_fail": [
+     1.0,
+     1.0,
+     1000
+    ],
+    "median_prob_fail": [
+     0.0,
+     0.0,
+     1000
+    ],
+    "median_prob_succ": [
+     1.0,
+     1.0,
+     1000
+    ],
+    "gap_nats": [
+     4.4179,
+     5.283,
+     1000
+    ],
+    "u_ratio": [
+     1.0276,
+     1.1295,
+     1000
+    ],
+    "matched_gap_nats": [
+     2.0045,
+     2.3819,
+     1000
+    ],
+    "step0_gap_nats": [
+     4.4551,
+     5.8356,
+     1000
+    ],
+    "step1_gap_nats": [
+     1.5023,
+     2.0328,
+     1000
+    ],
+    "step2_gap_nats": [
+     2.3227,
+     2.8259,
+     1000
+    ]
+   },
+   "breakdowns": {
+    "steps": {
+     "0": {
+      "n_u": 63,
+      "n_n0": 63,
+      "gap_nats": 5.1727,
+      "gap_ci": [
+       4.5062,
+       5.9176,
+       1000
+      ],
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "1": {
+      "n_u": 55,
+      "n_n0": 55,
+      "gap_nats": 4.2512,
+      "gap_ci": [
+       3.5461,
+       5.0238,
+       1000
+      ],
+      "pairs": 192,
+      "matched_gap_nats": 1.7612,
+      "matched_ci": [
+       1.4881,
+       2.0469,
+       1000
+      ]
+     },
+     "2": {
+      "n_u": 32,
+      "n_n0": 32,
+      "gap_nats": 5.2583,
+      "gap_ci": [
+       4.2744,
+       6.1676,
+       1000
+      ],
+      "pairs": 208,
+      "matched_gap_nats": 2.5752,
+      "matched_ci": [
+       2.3312,
+       2.8239,
+       1000
+      ]
+     }
+    },
+    "tail_length": {
+     "1": {
+      "n_u": 0,
+      "n_n0": 0,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "2": {
+      "n_u": 0,
+      "n_n0": 8,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "3": {
+      "n_u": 101,
+      "n_n0": 93,
+      "gap_nats": 4.9422,
+      "gap_ci": [
+       4.4619,
+       5.4645,
+       1000
+      ],
+      "pairs": 88,
+      "matched_gap_nats": 1.032,
+      "matched_ci": [
+       0.7715,
+       1.3528,
+       1000
+      ]
+     },
+     "4": {
+      "n_u": 49,
+      "n_n0": 49,
+      "gap_nats": 4.2719,
+      "gap_ci": [
+       3.5012,
+       5.0641,
+       1000
+      ],
+      "pairs": 312,
+      "matched_gap_nats": 2.5095,
+      "matched_ci": [
+       2.2887,
+       2.7196,
+       1000
+      ]
+     }
+    },
+    "last_tail_action": {
+     "forward": {
+      "n_u": 16,
+      "n_n0": 93,
+      "gap_nats": 5.2996,
+      "gap_ci": [
+       4.7615,
+       5.8606,
+       1000
+      ],
+      "pairs": 209,
+      "matched_gap_nats": 3.1012,
+      "matched_ci": [
+       2.8557,
+       3.3518,
+       1000
+      ]
+     },
+     "turn": {
+      "n_u": 134,
+      "n_n0": 57,
+      "gap_nats": 4.3319,
+      "gap_ci": [
+       3.434,
+       5.2195,
+       1000
+      ],
+      "pairs": 191,
+      "matched_gap_nats": 1.1814,
+      "matched_ci": [
+       0.9873,
+       1.3885,
+       1000
+      ]
+     }
+    },
+    "never_shown_objects": {
+     "2": {
+      "n_u": 126,
+      "n_n0": 126,
+      "gap_nats": 4.6661,
+      "gap_ci": [
+       4.1952,
+       5.1308,
+       1000
+      ],
+      "pairs": 331,
+      "matched_gap_nats": 2.1012,
+      "matched_ci": [
+       1.8897,
+       2.3019,
+       1000
+      ]
+     },
+     "3": {
+      "n_u": 24,
+      "n_n0": 24,
+      "gap_nats": 5.8347,
+      "gap_ci": [
+       4.8207,
+       6.9108,
+       1000
+      ],
+      "pairs": 69,
+      "matched_gap_nats": 2.584,
+      "matched_ci": [
+       2.1005,
+       3.0773,
+       1000
+      ]
+     }
+    },
+    "distance_to_front": {
+     "0": {
+      "n_u": 0,
+      "n_n0": 12,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "1": {
+      "n_u": 0,
+      "n_n0": 3,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     },
+     "2": {
+      "n_u": 101,
+      "n_n0": 41,
+      "gap_nats": 5.4129,
+      "gap_ci": [
+       4.4291,
+       6.3775,
+       1000
+      ],
+      "pairs": 88,
+      "matched_gap_nats": 1.032,
+      "matched_ci": [
+       0.7715,
+       1.3528,
+       1000
+      ]
+     },
+     "3": {
+      "n_u": 49,
+      "n_n0": 90,
+      "gap_nats": 4.2904,
+      "gap_ci": [
+       3.7538,
+       4.8486,
+       1000
+      ],
+      "pairs": 312,
+      "matched_gap_nats": 2.5095,
+      "matched_ci": [
+       2.2887,
+       2.7196,
+       1000
+      ]
+     },
+     "4": {
+      "n_u": 0,
+      "n_n0": 4,
+      "gap_nats": null,
+      "gap_ci": null,
+      "pairs": 0,
+      "matched_gap_nats": null,
+      "matched_ci": null
+     }
+    },
+    "p_tercile": {
+     "0": {
+      "n_u": 35,
+      "n_n0": 35,
+      "gap_nats": 6.138,
+      "gap_ci": [
+       5.2012,
+       7.0702,
+       1000
+      ],
+      "pairs": 12,
+      "matched_gap_nats": 2.1046,
+      "matched_ci": [
+       1.136,
+       3.2755,
+       1000
+      ]
+     },
+     "1": {
+      "n_u": 64,
+      "n_n0": 64,
+      "gap_nats": 5.2042,
+      "gap_ci": [
+       4.5763,
+       5.858,
+       1000
+      ],
+      "pairs": 232,
+      "matched_gap_nats": 1.8865,
+      "matched_ci": [
+       1.6519,
+       2.1163,
+       1000
+      ]
+     },
+     "2": {
+      "n_u": 51,
+      "n_n0": 51,
+      "gap_nats": 3.5307,
+      "gap_ci": [
+       2.8761,
+       4.1611,
+       1000
+      ],
+      "pairs": 156,
+      "matched_gap_nats": 2.6337,
+      "matched_ci": [
+       2.3152,
+       2.9663,
+       1000
+      ]
+     }
+    }
+   }
+  }
+ },
+ "commit": "8b93579410761a7faba48870e7d4fa5558d55964"
+}
