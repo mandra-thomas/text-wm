@@ -32135,11 +32135,11 @@
     },
     "gpt-6.3-astra/low/role_controls": {
       "analyzed": false,
-      "attempted": 136,
-      "completed": 136,
-      "estimated_usd": 0.365352,
+      "attempted": 200,
+      "completed": 200,
+      "estimated_usd": 0.539592,
       "includes_scores": false,
-      "liability_usd": 0.86784,
+      "liability_usd": 1.28208,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
       "scheduled": 896,
       "units": 32
