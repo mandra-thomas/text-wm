@@ -28746,7 +28746,11 @@
         "gpt-6.1-terra/none/sgu",
         "gpt-6.2-sol/high/alf",
         "gpt-6.2-sol/low/alf",
+        "gpt-6.2-sol/low/explicit",
+        "gpt-6.2-sol/low/first",
+        "gpt-6.2-sol/low/outcome",
         "gpt-6.2-sol/low/role",
+        "gpt-6.2-sol/low/sgu",
         "gpt-6.3-astra/high/alf",
         "gpt-6.3-astra/low/alf"
       ]
@@ -32128,6 +32132,17 @@
       },
       "scheduled": 32,
       "units": 4
+    },
+    "gpt-6.3-astra/low/role_controls": {
+      "analyzed": false,
+      "attempted": 8,
+      "completed": 8,
+      "estimated_usd": 0.021416,
+      "includes_scores": false,
+      "liability_usd": 0.0506,
+      "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
+      "scheduled": 896,
+      "units": 32
     },
     "gpt-6.3-astra/low/role_pilot": {
       "analyzed": true,
