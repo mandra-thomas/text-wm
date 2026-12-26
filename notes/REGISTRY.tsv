@@ -1,4 +1,5 @@
 study	last_change	branch	note	reviews	title
+symmetric_qwen3.8-27b_pilot	2026-12-26	research/symmetric-assignment-2026-12-26	notes/research/symmetric_assignment_2026-12-26/qwen3.8-27b/pilot/symmetric_qwen3.8-27b_pilot_results.md	0	Symmetric house pilot for qwen3.8-27b
 symmetric_gemma4-31b-it_pilot	2026-12-26	research/symmetric-assignment-2026-12-26	notes/research/symmetric_assignment_2026-12-26/gemma4-31b-it/pilot/symmetric_gemma4-31b-it_pilot_results.md	0	Symmetric house pilot for gemma4-31b-it
 PB_ST	2026-12-22	research/PB-ST	notes/research/PB_ST_results.md	2	PB-ST results: does a task effect learned on open outcomes spread to outcomes the history already settles?
 PB_COR	2026-12-22	research/PB-COR	notes/research/PB_COR_results.md	2	PB-COR results: correcting the training data of a privileged player
