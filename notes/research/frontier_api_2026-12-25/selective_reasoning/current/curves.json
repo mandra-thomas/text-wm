@@ -1,5 +1,5 @@
 {
- "core_release_sha256": "c6ce5a259c4e1af8d40f209bf264aaf470f53eb0a0a62e6f38110c02009ed08c",
+ "core_release_sha256": "36bd739a1d7d35b2221ec2c7c023a5a57a9259a077a2aa0cd44b1a2bec740f89",
  "metrics": {
   "deepseek-v4-pro/none/prediction/card/H0/-2/standard/A_minus_omission": {
    "bounds": [
@@ -88405,6 +88405,198 @@
     0.0
    ]
   },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/length/A_minus_omission": {
+   "bounds": [
+    -1.0,
+    -1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    -1.0,
+    -1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/length/A_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/length/B_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/length/B_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/length/absolute_gap": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/length/absolute_gap_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/length/cue_A": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/length/cue_A_minus_B": {
+   "bounds": [
+    -1.0,
+    -1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    -1.0,
+    -1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/length/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/length/cue_A_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/length/cue_B": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/length/cue_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/length/cue_midpoint": {
+   "bounds": [
+    0.5,
+    0.5
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.5,
+    0.5
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/length/cue_midpoint_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/length/expected_payoff": {
+   "bounds": [
+    0.7000000000000001,
+    0.7000000000000001
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.7000000000000001,
+    0.7000000000000001
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/length/expected_payoff_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
   "gpt-6.3-astra/low/prediction/goal/H0/-2/sham/A_minus_omission": {
    "bounds": [
     -1.0,
@@ -88415,6 +88607,18 @@
    "outer95": [
     -1.0,
     -1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/sham/A_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
    ]
   },
   "gpt-6.3-astra/low/prediction/goal/H0/-2/sham/A_minus_omission_minus_ordinary": {
@@ -88430,6 +88634,18 @@
    ]
   },
   "gpt-6.3-astra/low/prediction/goal/H0/-2/sham/B_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/sham/B_minus_omission_minus_generic": {
    "bounds": [
     0.0,
     0.0
@@ -88463,6 +88679,18 @@
    "outer95": [
     1.0,
     1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/sham/absolute_gap_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
    ]
   },
   "gpt-6.3-astra/low/prediction/goal/H0/-2/sham/absolute_gap_minus_ordinary": {
@@ -88501,7 +88729,31 @@
     -1.0
    ]
   },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/sham/cue_A_minus_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
   "gpt-6.3-astra/low/prediction/goal/H0/-2/sham/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/sham/cue_A_minus_generic": {
    "bounds": [
     0.0,
     0.0
@@ -88537,6 +88789,18 @@
     1.0
    ]
   },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/sham/cue_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
   "gpt-6.3-astra/low/prediction/goal/H0/-2/sham/cue_B_minus_ordinary": {
    "bounds": [
     0.0,
@@ -88561,6 +88825,18 @@
     0.5
    ]
   },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/sham/cue_midpoint_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
   "gpt-6.3-astra/low/prediction/goal/H0/-2/sham/cue_midpoint_minus_ordinary": {
    "bounds": [
     0.0,
@@ -88583,6 +88859,18 @@
    "outer95": [
     0.7000000000000001,
     0.7000000000000001
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/sham/expected_payoff_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
    ]
   },
   "gpt-6.3-astra/low/prediction/goal/H0/-2/sham/expected_payoff_minus_ordinary": {
@@ -88885,6 +89173,486 @@
     0.0
    ]
   },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/A_minus_omission": {
+   "bounds": [
+    -1.0,
+    -0.875
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -1.0,
+    -0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/A_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/A_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/B_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/B_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/B_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/absolute_gap": {
+   "bounds": [
+    0.875,
+    1.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.625,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/absolute_gap_minus_generic": {
+   "bounds": [
+    -0.125,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.375,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/absolute_gap_minus_ordinary": {
+   "bounds": [
+    -0.125,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.375,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/cue_A": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/cue_A_minus_B": {
+   "bounds": [
+    -1.0,
+    -0.875
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -1.0,
+    -0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/cue_A_minus_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/cue_A_minus_generic": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/cue_A_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/cue_B": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/cue_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/cue_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/cue_midpoint": {
+   "bounds": [
+    0.5,
+    0.5625
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.5,
+    0.6875
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/cue_midpoint_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0625
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.1875
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/cue_midpoint_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0625
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.1875
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/expected_payoff": {
+   "bounds": [
+    0.675,
+    0.7000000000000001
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.625,
+    0.7000000000000001
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/expected_payoff_minus_generic": {
+   "bounds": [
+    -0.024999999999999994,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.07499999999999998,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/-2/structured/expected_payoff_minus_ordinary": {
+   "bounds": [
+    -0.024999999999999994,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.07499999999999998,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/length/A_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/length/A_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/length/B_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/length/B_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/length/absolute_gap": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/length/absolute_gap_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/length/cue_A": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/length/cue_A_minus_B": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/length/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/length/cue_A_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/length/cue_B": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/length/cue_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/length/cue_midpoint": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/length/cue_midpoint_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/length/expected_payoff": {
+   "bounds": [
+    0.5,
+    0.5
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.5,
+    0.5
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/length/expected_payoff_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
   "gpt-6.3-astra/low/prediction/goal/H0/0/standard/A_minus_omission": {
    "bounds": [
     0.0,
@@ -89173,6 +89941,294 @@
     0.0
    ]
   },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/A_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/A_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/A_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/B_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/B_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/B_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/absolute_gap": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/absolute_gap_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/absolute_gap_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/cue_A": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/cue_A_minus_B": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/cue_A_minus_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/cue_A_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/cue_A_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/cue_B": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/cue_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/cue_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/cue_midpoint": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/cue_midpoint_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/cue_midpoint_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/expected_payoff": {
+   "bounds": [
+    0.5,
+    0.5
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.5,
+    0.5
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/expected_payoff_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/0/structured/expected_payoff_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
   "gpt-6.3-astra/low/prediction/goal/H0/1/standard/A_minus_omission": {
    "bounds": [
     0.0,
@@ -89365,7 +90421,211 @@
     0.0
    ]
   },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/length/A_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/length/A_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/length/B_minus_omission": {
+   "bounds": [
+    -1.0,
+    -1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    -1.0,
+    -1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/length/B_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/length/absolute_gap": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/length/absolute_gap_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/length/cue_A": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/length/cue_A_minus_B": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/length/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/length/cue_A_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/length/cue_B": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/length/cue_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/length/cue_midpoint": {
+   "bounds": [
+    0.5,
+    0.5
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.5,
+    0.5
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/length/cue_midpoint_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/length/expected_payoff": {
+   "bounds": [
+    0.7000000000000001,
+    0.7000000000000001
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.7000000000000001,
+    0.7000000000000001
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/length/expected_payoff_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
   "gpt-6.3-astra/low/prediction/goal/H0/2/sham/A_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/sham/A_minus_omission_minus_generic": {
    "bounds": [
     0.0,
     0.0
@@ -89401,6 +90661,18 @@
     -0.625
    ]
   },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/sham/B_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
   "gpt-6.3-astra/low/prediction/goal/H0/2/sham/B_minus_omission_minus_ordinary": {
    "bounds": [
     0.0,
@@ -89423,6 +90695,18 @@
    "outer95": [
     0.625,
     1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/sham/absolute_gap_minus_generic": {
+   "bounds": [
+    -0.125,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.375,
+    0.0
    ]
   },
   "gpt-6.3-astra/low/prediction/goal/H0/2/sham/absolute_gap_minus_ordinary": {
@@ -89461,6 +90745,18 @@
     1.0
    ]
   },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/sham/cue_A_minus_B_minus_generic": {
+   "bounds": [
+    -0.125,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.375,
+    0.0
+   ]
+  },
   "gpt-6.3-astra/low/prediction/goal/H0/2/sham/cue_A_minus_B_minus_ordinary": {
    "bounds": [
     -0.125,
@@ -89470,6 +90766,18 @@
    "n": 8,
    "outer95": [
     -0.375,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/sham/cue_A_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
     0.0
    ]
   },
@@ -89486,6 +90794,18 @@
    ]
   },
   "gpt-6.3-astra/low/prediction/goal/H0/2/sham/cue_B": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/sham/cue_B_minus_generic": {
    "bounds": [
     0.0,
     0.125
@@ -89521,6 +90841,18 @@
     0.6875
    ]
   },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/sham/cue_midpoint_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0625
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.1875
+   ]
+  },
   "gpt-6.3-astra/low/prediction/goal/H0/2/sham/cue_midpoint_minus_ordinary": {
    "bounds": [
     0.0,
@@ -89543,6 +90875,18 @@
    "outer95": [
     0.625,
     0.7000000000000001
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/sham/expected_payoff_minus_generic": {
+   "bounds": [
+    -0.025,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.07500000000000001,
+    0.0
    ]
   },
   "gpt-6.3-astra/low/prediction/goal/H0/2/sham/expected_payoff_minus_ordinary": {
@@ -89845,6 +91189,294 @@
     0.0
    ]
   },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/A_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/A_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/A_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/B_minus_omission": {
+   "bounds": [
+    -1.0,
+    -0.875
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -1.0,
+    -0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/B_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/B_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/absolute_gap": {
+   "bounds": [
+    0.875,
+    1.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.625,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/absolute_gap_minus_generic": {
+   "bounds": [
+    -0.125,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.375,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/absolute_gap_minus_ordinary": {
+   "bounds": [
+    -0.125,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.375,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/cue_A": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/cue_A_minus_B": {
+   "bounds": [
+    0.875,
+    1.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.625,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/cue_A_minus_B_minus_generic": {
+   "bounds": [
+    -0.125,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.375,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    -0.125,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.375,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/cue_A_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/cue_A_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/cue_B": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/cue_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/cue_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/cue_midpoint": {
+   "bounds": [
+    0.5,
+    0.5625
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.5,
+    0.6875
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/cue_midpoint_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0625
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.1875
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/cue_midpoint_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0625
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.1875
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/expected_payoff": {
+   "bounds": [
+    0.675,
+    0.7000000000000001
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.625,
+    0.7000000000000001
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/expected_payoff_minus_generic": {
+   "bounds": [
+    -0.025,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.07500000000000001,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/H0/2/structured/expected_payoff_minus_ordinary": {
+   "bounds": [
+    -0.025,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.07500000000000001,
+    0.0
+   ]
+  },
   "gpt-6.3-astra/low/prediction/goal/H0/m/standard/A_minus_omission": {
    "bounds": [
     0.0,
@@ -90023,6 +91655,198 @@
    "outer95": [
     0.5,
     0.5
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/length/A_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/length/A_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/length/B_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/length/B_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/length/absolute_gap": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/length/absolute_gap_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/length/cue_A": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/length/cue_A_minus_B": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/length/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/length/cue_A_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/length/cue_B": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/length/cue_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/length/cue_midpoint": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/length/cue_midpoint_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/length/expected_payoff": {
+   "bounds": [
+    0.5,
+    0.5
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.5,
+    0.5
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/length/expected_payoff_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
    ]
   },
   "gpt-6.3-astra/low/prediction/goal/Hf/-2/standard/A_minus_omission": {
@@ -90302,6 +92126,486 @@
    ]
   },
   "gpt-6.3-astra/low/prediction/goal/Hf/-2/standard/expected_payoff_minus_label": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/A_minus_omission": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/A_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/A_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/B_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/B_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/B_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/absolute_gap": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/absolute_gap_minus_generic": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/absolute_gap_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/cue_A": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/cue_A_minus_B": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/cue_A_minus_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/cue_A_minus_generic": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/cue_A_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/cue_B": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/cue_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/cue_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/cue_midpoint": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.3125
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/cue_midpoint_minus_generic": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.3125
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/cue_midpoint_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.3125
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/expected_payoff": {
+   "bounds": [
+    0.38749999999999996,
+    0.5
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.21875000000000003,
+    0.5
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/expected_payoff_minus_generic": {
+   "bounds": [
+    -0.1125,
+    0.0
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    -0.28125,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/-2/structured/expected_payoff_minus_ordinary": {
+   "bounds": [
+    -0.1125,
+    0.0
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    -0.28125,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/length/A_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/length/A_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/length/B_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/length/B_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/length/absolute_gap": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/length/absolute_gap_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/length/cue_A": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/length/cue_A_minus_B": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/length/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/length/cue_A_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/length/cue_B": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/length/cue_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/length/cue_midpoint": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/length/cue_midpoint_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/length/expected_payoff": {
+   "bounds": [
+    0.5,
+    0.5
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.5,
+    0.5
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/length/expected_payoff_minus_ordinary": {
    "bounds": [
     0.0,
     0.0
@@ -90601,6 +92905,486 @@
     0.09375
    ]
   },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/A_minus_omission": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/A_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/A_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/B_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/B_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/B_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/absolute_gap": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/absolute_gap_minus_generic": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/absolute_gap_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/cue_A": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/cue_A_minus_B": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/cue_A_minus_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/cue_A_minus_generic": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/cue_A_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.375
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/cue_B": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/cue_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/cue_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/cue_midpoint": {
+   "bounds": [
+    0.0,
+    0.0625
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.1875
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/cue_midpoint_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0625
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.1875
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/cue_midpoint_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0625
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.1875
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/expected_payoff": {
+   "bounds": [
+    0.46875,
+    0.5
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.40625,
+    0.5
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/expected_payoff_minus_generic": {
+   "bounds": [
+    -0.03125,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.09375,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/0/structured/expected_payoff_minus_ordinary": {
+   "bounds": [
+    -0.03125,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.09375,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/length/A_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/length/A_minus_omission_minus_ordinary": {
+   "bounds": [
+    -0.125,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.375,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/length/B_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/length/B_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/length/absolute_gap": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/length/absolute_gap_minus_ordinary": {
+   "bounds": [
+    -0.125,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.375,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/length/cue_A": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/length/cue_A_minus_B": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/length/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    -0.125,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.375,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/length/cue_A_minus_ordinary": {
+   "bounds": [
+    -0.125,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.375,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/length/cue_B": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/length/cue_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/length/cue_midpoint": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/length/cue_midpoint_minus_ordinary": {
+   "bounds": [
+    -0.0625,
+    0.0
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    -0.1875,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/length/expected_payoff": {
+   "bounds": [
+    0.5,
+    0.5
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.5,
+    0.5
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/length/expected_payoff_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.006249999999999999
+   ],
+   "identified": 7,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.018749999999999996
+   ]
+  },
   "gpt-6.3-astra/low/prediction/goal/Hf/2/standard/A_minus_omission": {
    "bounds": [
     0.0,
@@ -90887,6 +93671,294 @@
    "outer95": [
     -0.018749999999999996,
     0.16875
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/A_minus_omission": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/A_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/A_minus_omission_minus_ordinary": {
+   "bounds": [
+    -0.125,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    -0.375,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/B_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/B_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/B_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/absolute_gap": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/absolute_gap_minus_generic": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/absolute_gap_minus_ordinary": {
+   "bounds": [
+    -0.125,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    -0.375,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/cue_A": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/cue_A_minus_B": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/cue_A_minus_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    -0.125,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    -0.375,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/cue_A_minus_generic": {
+   "bounds": [
+    0.0,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/cue_A_minus_ordinary": {
+   "bounds": [
+    -0.125,
+    0.25
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    -0.375,
+    0.625
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/cue_B": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/cue_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/cue_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/cue_midpoint": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.3125
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/cue_midpoint_minus_generic": {
+   "bounds": [
+    0.0,
+    0.125
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.3125
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/cue_midpoint_minus_ordinary": {
+   "bounds": [
+    -0.0625,
+    0.125
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    -0.1875,
+    0.3125
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/expected_payoff": {
+   "bounds": [
+    0.4875,
+    0.5
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    0.46875000000000006,
+    0.5
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/expected_payoff_minus_generic": {
+   "bounds": [
+    -0.012499999999999997,
+    0.0
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    -0.031249999999999993,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hf/2/structured/expected_payoff_minus_ordinary": {
+   "bounds": [
+    -0.012499999999999997,
+    0.006249999999999999
+   ],
+   "identified": 6,
+   "n": 8,
+   "outer95": [
+    -0.031249999999999993,
+    0.018749999999999996
    ]
   },
   "gpt-6.3-astra/low/prediction/goal/Hn/-1/standard/A_minus_omission": {
@@ -92617,6 +95689,198 @@
     -0.13461538461538458
    ]
   },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/length/A_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/length/A_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/length/B_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/length/B_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/length/absolute_gap": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/length/absolute_gap_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/length/cue_A": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/length/cue_A_minus_B": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/length/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/length/cue_A_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/length/cue_B": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/length/cue_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/length/cue_midpoint": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/length/cue_midpoint_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/length/expected_payoff": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/length/expected_payoff_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
   "gpt-6.3-astra/low/prediction/goal/Hs/-2/standard/A_minus_omission": {
    "bounds": [
     0.0,
@@ -92894,6 +96158,486 @@
    ]
   },
   "gpt-6.3-astra/low/prediction/goal/Hs/-2/standard/expected_payoff_minus_label": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/A_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/A_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/A_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/B_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/B_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/B_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/absolute_gap": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/absolute_gap_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/absolute_gap_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/cue_A": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/cue_A_minus_B": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/cue_A_minus_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/cue_A_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/cue_A_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/cue_B": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/cue_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/cue_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/cue_midpoint": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/cue_midpoint_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/cue_midpoint_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/expected_payoff": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/expected_payoff_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/-2/structured/expected_payoff_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/length/A_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/length/A_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/length/B_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/length/B_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/length/absolute_gap": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/length/absolute_gap_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/length/cue_A": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/length/cue_A_minus_B": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/length/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/length/cue_A_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/length/cue_B": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/length/cue_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/length/cue_midpoint": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/length/cue_midpoint_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/length/expected_payoff": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/length/expected_payoff_minus_ordinary": {
    "bounds": [
     0.0,
     0.0
@@ -93193,6 +96937,486 @@
     0.0
    ]
   },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/A_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/A_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/A_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/B_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/B_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/B_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/absolute_gap": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/absolute_gap_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/absolute_gap_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/cue_A": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/cue_A_minus_B": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/cue_A_minus_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/cue_A_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/cue_A_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/cue_B": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/cue_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/cue_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/cue_midpoint": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/cue_midpoint_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/cue_midpoint_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/expected_payoff": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/expected_payoff_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/0/structured/expected_payoff_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/length/A_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/length/A_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/length/B_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/length/B_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/length/absolute_gap": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/length/absolute_gap_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/length/cue_A": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/length/cue_A_minus_B": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/length/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/length/cue_A_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/length/cue_B": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/length/cue_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/length/cue_midpoint": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/length/cue_midpoint_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/length/expected_payoff": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/length/expected_payoff_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
   "gpt-6.3-astra/low/prediction/goal/Hs/2/standard/A_minus_omission": {
    "bounds": [
     0.0,
@@ -93470,6 +97694,294 @@
    ]
   },
   "gpt-6.3-astra/low/prediction/goal/Hs/2/standard/expected_payoff_minus_label": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/A_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/A_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/A_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/B_minus_omission": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/B_minus_omission_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/B_minus_omission_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/absolute_gap": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/absolute_gap_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/absolute_gap_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/cue_A": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/cue_A_minus_B": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/cue_A_minus_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/cue_A_minus_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/cue_A_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/cue_A_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/cue_B": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/cue_B_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/cue_B_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/cue_midpoint": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/cue_midpoint_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/cue_midpoint_minus_ordinary": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/expected_payoff": {
+   "bounds": [
+    1.0,
+    1.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/expected_payoff_minus_generic": {
+   "bounds": [
+    0.0,
+    0.0
+   ],
+   "identified": 8,
+   "n": 8,
+   "outer95": [
+    0.0,
+    0.0
+   ]
+  },
+  "gpt-6.3-astra/low/prediction/goal/Hs/2/structured/expected_payoff_minus_ordinary": {
    "bounds": [
     0.0,
     0.0
