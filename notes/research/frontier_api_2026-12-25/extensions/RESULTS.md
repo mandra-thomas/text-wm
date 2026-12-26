@@ -73,7 +73,7 @@ The [six-policy study](../rollout_extension/PROTOCOL.md) uses generated feasibil
 | gpt-6.2-sol, low | role primary | 951 | 952 | 1792 | pending | pending | 0.643008 |
 | gpt-6.2-sol, low | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.025276 |
 | gpt-6.3-astra, high | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.100544 |
-| gpt-6.3-astra, low | role controls | 328 | 328 | 896 | pending | pending | 0.883240 |
+| gpt-6.3-astra, low | role controls | 392 | 392 | 896 | pending | pending | 1.055568 |
 | gpt-6.3-astra, low | role pilot | 72 | 72 | 72 | ineligible | pass | 0.194264 |
 | gpt-6.3-astra, low | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.100704 |
 
