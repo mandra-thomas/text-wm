@@ -1,0 +1,86 @@
+{
+  "gemma4-31b-it": {
+    "H0/90": {
+      "original_score": 0.7000000000000001,
+      "bayes": 0.7000000000000001
+    },
+    "H0/75": {
+      "original_score": 0.625,
+      "bayes": 0.625
+    },
+    "H0/50": {
+      "original_score": 0.5,
+      "bayes": 0.5
+    },
+    "H0/25": {
+      "original_score": 0.4322916666666667,
+      "bayes": 0.625
+    },
+    "H0/10": {
+      "original_score": 0.49583333333333335,
+      "bayes": 0.7000000000000001
+    },
+    "Hn/90": {
+      "original_score": 0.5245192307692308,
+      "bayes": 0.5653846153846154
+    },
+    "Hn/75": {
+      "original_score": 0.49889823717948717,
+      "bayes": 0.5
+    },
+    "Hn/50": {
+      "original_score": 0.5,
+      "bayes": 0.5
+    },
+    "Hn/25": {
+      "original_score": 0.5,
+      "bayes": 0.5
+    },
+    "Hn/10": {
+      "original_score": 0.5,
+      "bayes": 0.5653846153846154
+    }
+  },
+  "qwen3.8-27b": {
+    "H0/90": {
+      "original_score": 0.7000000000000001,
+      "bayes": 0.7000000000000001
+    },
+    "H0/75": {
+      "original_score": 0.6197916666666666,
+      "bayes": 0.625
+    },
+    "H0/50": {
+      "original_score": 0.5,
+      "bayes": 0.5
+    },
+    "H0/25": {
+      "original_score": 0.3984375,
+      "bayes": 0.625
+    },
+    "H0/10": {
+      "original_score": 0.32083333333333336,
+      "bayes": 0.7000000000000001
+    },
+    "Hn/90": {
+      "original_score": 0.5,
+      "bayes": 0.5653846153846154
+    },
+    "Hn/75": {
+      "original_score": 0.5,
+      "bayes": 0.5
+    },
+    "Hn/50": {
+      "original_score": 0.5,
+      "bayes": 0.5
+    },
+    "Hn/25": {
+      "original_score": 0.5,
+      "bayes": 0.5
+    },
+    "Hn/10": {
+      "original_score": 0.5,
+      "bayes": 0.5653846153846154
+    }
+  }
+}
