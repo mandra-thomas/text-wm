@@ -53,7 +53,8 @@ The separate Gemma run uses the EXP1 addendum and the [Gemma run condition](EXP1
 frozen under D-G1 at `2a4cfc6a51bfc72ce3e83b4480bc81973bff74bc`. The schedule guard verified the committed
 record against the matching EXP1 metrics. The smoke passed its tokenization check on an NVIDIA H100 80 GB HBM3.
 The 1,072 timed prompts took 0.09087 seconds apiece. The frozen projection gives 1.413 GPU-hours of scoring.
-This qualifies Gemma to enter practice. The practice gates still determine whether evaluation may proceed.
+This qualifies Gemma to enter practice. The scorer records the practice gates before evaluation.
+Those gates determine which readouts and comparisons the analysis can interpret.
 No contrasts were inspected for this decision.
 
 The SHA-256 digest of the Gemma smoke record is
