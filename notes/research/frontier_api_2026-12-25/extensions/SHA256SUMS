@@ -19,8 +19,8 @@ b15a3ebd7c12429d852ce845796c171d79520220206f72d711da7aea08f98817  ../alf_wording
 3f22269ac0692892729c413045eceac49d370f8d0aac55fa9ccbba2c58cd6b8b  ../alf_wording/outcome_pilot.jsonl
 229f1a4737decc6fc5c731049b47e1588d80b77b12bd3ab1e7bdb27a28efe7bf  ../alf_wording/test_wording.py
 cf4e0b8db0c4d90b23d99fc2d5522ced59e7a0ba7b2506617ce079cf67bf5184  ../alf_wording/wording.py
-d8e6ffa1f06491c60822373689b84f545d43e2384196e7506a6f0b782b0c808e  ../extensions/RESULTS.md
-0b906fa145a58c4b627d659ffab14caa0014b35f8b60515be703e0eeee38bfaf  ../extensions/milestones.json
+ed44f4faf21d16c4e4d359ab1e1760bd51544ae6f7e1b9a76cb78c6d18865a5a  ../extensions/RESULTS.md
+740cd444db41f40c2c1a8c741b47bc20c0baab6f6ea8b9f72247409d258fe0e2  ../extensions/milestones.json
 eff3414df186caa3263a8d561c089dda2367e31a50395f44de7c3e222a2646c3  ../extensions/protocol_hashes.json
 d218bb34050c3d34720d72f4258f295947b95bfdf40805f343ca53d64152cec9  ../first_extension/PROTOCOL.md
 c714025f5888a715357a2703859158ca74c076ee9d9b5005c2f2584a35663e66  ../first_extension/audit_flash.py
