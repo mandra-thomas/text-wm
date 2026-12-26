@@ -1,0 +1,10 @@
+model,endpoint,lower,higher,label,lo,hi,ciL,ciU
+gpt-6.1-terra,decision,none,high,label,0.0,0.0,0.0,0.0
+gpt-6.1-terra,decision,none,high,code,0.0,0.0,0.0,0.0
+gpt-6.1-terra,decision,none,high,label minus code,0.0,0.0,0.0,0.0
+gpt-6.2-sol,decision,low,high,label,0.0,0.0,0.0,0.0
+gpt-6.2-sol,decision,low,high,code,0.0,0.0,0.0,0.0
+gpt-6.2-sol,decision,low,high,label minus code,0.0,0.0,0.0,0.0
+gpt-6.3-astra,prediction,low,high,label,-0.05,0.0,-0.125,0.0
+gpt-6.3-astra,prediction,low,high,code,-0.05,0.0,-0.125,0.0
+gpt-6.3-astra,prediction,low,high,label minus code,-0.05,0.05,-0.125,0.125
