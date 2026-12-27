@@ -1,0 +1,286 @@
+{
+  "conventions": {
+    "implicit": {
+      "by_arm": {
+        "light_matched": {
+          "correct": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "gap": {
+            "interval": [
+              4.70703130941838,
+              5.222656295076012
+            ],
+            "mean": 4.964843802154064
+          },
+          "ties": 0
+        },
+        "light_opposite": {
+          "correct": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "gap": {
+            "interval": [
+              3.1660156689584253,
+              3.9003906846046448
+            ],
+            "mean": 3.5332031548023224
+          },
+          "ties": 0
+        },
+        "posterior": {
+          "correct": {
+            "interval": [
+              0.5625,
+              0.875
+            ],
+            "mean": 0.71875
+          },
+          "gap": {
+            "interval": [
+              -0.6699216598644853,
+              -0.2226562498137355
+            ],
+            "mean": -0.44921866804361343
+          },
+          "ties": 1
+        }
+      },
+      "light_90_minus_10_score": {
+        "interval": [
+          -0.8339843496680259,
+          -0.600561499781907
+        ],
+        "mean": -0.7158203236758709
+      },
+      "light_correct_difference": {
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "light_strict_flips": 0,
+      "posterior_minus_light_accuracy": {
+        "interval": [
+          0.5625,
+          0.875
+        ],
+        "mean": 0.71875
+      },
+      "posterior_minus_light_gap": {
+        "interval": [
+          -5.677734279073775,
+          -5.162060330808163
+        ],
+        "mean": -5.414062470197678
+      },
+      "posterior_vs_matched_flips": 23,
+      "posterior_vs_opposite_flips": 23
+    },
+    "pad": {
+      "by_arm": {
+        "light_matched": {
+          "correct": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "gap": {
+            "interval": [
+              4.804638570919633,
+              5.365234390646219
+            ],
+            "mean": 5.083984367549419
+          },
+          "ties": 0
+        },
+        "light_opposite": {
+          "correct": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "gap": {
+            "interval": [
+              3.21875,
+              3.9511718757450582
+            ],
+            "mean": 3.5859374701976776
+          },
+          "ties": 0
+        },
+        "posterior": {
+          "correct": {
+            "interval": [
+              0.5625,
+              0.875
+            ],
+            "mean": 0.71875
+          },
+          "gap": {
+            "interval": [
+              -0.5898438319563866,
+              -0.15039074420928955
+            ],
+            "mean": -0.37304700165987015
+          },
+          "ties": 0
+        }
+      },
+      "light_90_minus_10_score": {
+        "interval": [
+          -0.8935547135770321,
+          -0.6025390507653355
+        ],
+        "mean": -0.7490234486758709
+      },
+      "light_correct_difference": {
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "light_strict_flips": 0,
+      "posterior_minus_light_accuracy": {
+        "interval": [
+          0.5625,
+          0.875
+        ],
+        "mean": 0.71875
+      },
+      "posterior_minus_light_gap": {
+        "interval": [
+          -5.771484286524355,
+          -5.154297082684934
+        ],
+        "mean": -5.4570313692092896
+      },
+      "posterior_vs_matched_flips": 23,
+      "posterior_vs_opposite_flips": 23
+    },
+    "score": {
+      "by_arm": {
+        "light_matched": {
+          "correct": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "gap": {
+            "interval": [
+              4.70703130941838,
+              5.222656295076012
+            ],
+            "mean": 4.964843802154064
+          },
+          "ties": 0
+        },
+        "light_opposite": {
+          "correct": {
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "gap": {
+            "interval": [
+              3.1660156689584253,
+              3.9003906846046448
+            ],
+            "mean": 3.5332031548023224
+          },
+          "ties": 0
+        },
+        "posterior": {
+          "correct": {
+            "interval": [
+              0.5625,
+              0.875
+            ],
+            "mean": 0.71875
+          },
+          "gap": {
+            "interval": [
+              -0.6699216598644853,
+              -0.2226562498137355
+            ],
+            "mean": -0.44921866804361343
+          },
+          "ties": 1
+        }
+      },
+      "light_90_minus_10_score": {
+        "interval": [
+          -0.8339843496680259,
+          -0.600561499781907
+        ],
+        "mean": -0.7158203236758709
+      },
+      "light_correct_difference": {
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "light_strict_flips": 0,
+      "posterior_minus_light_accuracy": {
+        "interval": [
+          0.5625,
+          0.875
+        ],
+        "mean": 0.71875
+      },
+      "posterior_minus_light_gap": {
+        "interval": [
+          -5.677734279073775,
+          -5.162060330808163
+        ],
+        "mean": -5.414062470197678
+      },
+      "posterior_vs_matched_flips": 23,
+      "posterior_vs_opposite_flips": 23
+    }
+  },
+  "families": 32,
+  "observations": 192,
+  "stress": {
+    "implicit": {
+      "changed_order_or_tie": {
+        "light_matched": 0,
+        "light_opposite": 0,
+        "posterior": 0
+      },
+      "max_abs": 0.0,
+      "passes": true,
+      "sign_losses": 0
+    },
+    "pad": {
+      "changed_order_or_tie": {
+        "light_matched": 0,
+        "light_opposite": 0,
+        "posterior": 6
+      },
+      "max_abs": 0.875,
+      "passes": false,
+      "sign_losses": 0
+    }
+  }
+}
