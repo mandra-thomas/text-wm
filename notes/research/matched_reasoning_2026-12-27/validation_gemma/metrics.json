@@ -1,0 +1,28 @@
+{
+  "evaluation_forecast_seconds": 20363.276219320578,
+  "seal": "5bdc8e4648d074b372f4d451c048ed1d16e8cb1718eaa0e3099922edd142a25c",
+  "tag": "gemma",
+  "validation": {
+    "control_counts": [
+      32,
+      32
+    ],
+    "controls": 32,
+    "counts": {
+      "actionable_agree": 33,
+      "all_match": 192,
+      "blind_missing_or_truncated": 0,
+      "exact": 33,
+      "extract_match": 33,
+      "extract_opposite": 0,
+      "malformed_safe": 33,
+      "reader_opposite": 0
+    },
+    "extract_exact_interval": [
+      0.8942371899254207,
+      1.0
+    ],
+    "passed": true,
+    "total": 192
+  }
+}
