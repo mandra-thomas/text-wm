@@ -1,0 +1,164 @@
+{
+  "controls": [
+    32,
+    32
+  ],
+  "metrics": {
+    "gemma/deliberative": {
+      "accuracy_bounds": [
+        1.0,
+        1.0
+      ],
+      "accuracy_observed": 1.0,
+      "correct": 96,
+      "counts": {
+        "actionability_agreement": 12,
+        "agreed_No": 4,
+        "agreed_Yes": 8,
+        "agreed_ambiguous": 0,
+        "agreed_contradictory": 0,
+        "agreed_no_explicit_answer": 0,
+        "complete_action_agree": 12,
+        "complete_agree": 12,
+        "exact_agreement": 12,
+        "items": 96,
+        "missing_or_unsafe": 0,
+        "opposite": 0,
+        "partial_explicit": 0,
+        "rated": 12,
+        "rated_complete": 12,
+        "recovered": 12,
+        "recovered_correct": 12,
+        "rejected": 12,
+        "strict": 84,
+        "strict_correct": 84
+      },
+      "strict_bounds": [
+        0.875,
+        1.0
+      ],
+      "valid": 96
+    },
+    "gemma/immediate": {
+      "accuracy_bounds": [
+        0.625,
+        0.8333333333333334
+      ],
+      "accuracy_observed": 0.7894736842105263,
+      "correct": 60,
+      "counts": {
+        "actionability_agreement": 20,
+        "agreed_No": 0,
+        "agreed_Yes": 0,
+        "agreed_ambiguous": 0,
+        "agreed_contradictory": 0,
+        "agreed_no_explicit_answer": 20,
+        "complete_action_agree": 0,
+        "complete_agree": 0,
+        "exact_agreement": 20,
+        "items": 96,
+        "missing_or_unsafe": 0,
+        "opposite": 0,
+        "partial_explicit": 0,
+        "rated": 20,
+        "rated_complete": 0,
+        "recovered": 0,
+        "recovered_correct": 0,
+        "rejected": 20,
+        "strict": 76,
+        "strict_correct": 60
+      },
+      "strict_bounds": [
+        0.625,
+        0.8333333333333334
+      ],
+      "valid": 76
+    },
+    "qwen/deliberative": {
+      "accuracy_bounds": [
+        1.0,
+        1.0
+      ],
+      "accuracy_observed": 1.0,
+      "correct": 96,
+      "counts": {
+        "actionability_agreement": 58,
+        "agreed_No": 23,
+        "agreed_Yes": 35,
+        "agreed_ambiguous": 0,
+        "agreed_contradictory": 0,
+        "agreed_no_explicit_answer": 0,
+        "complete_action_agree": 58,
+        "complete_agree": 58,
+        "exact_agreement": 58,
+        "items": 96,
+        "missing_or_unsafe": 0,
+        "opposite": 0,
+        "partial_explicit": 0,
+        "rated": 58,
+        "rated_complete": 58,
+        "recovered": 58,
+        "recovered_correct": 58,
+        "rejected": 58,
+        "strict": 38,
+        "strict_correct": 38
+      },
+      "strict_bounds": [
+        0.3958333333333333,
+        1.0
+      ],
+      "valid": 96
+    },
+    "qwen/immediate": {
+      "accuracy_bounds": [
+        0.7291666666666666,
+        0.7291666666666666
+      ],
+      "accuracy_observed": 0.7291666666666666,
+      "correct": 70,
+      "counts": {
+        "actionability_agreement": 0,
+        "agreed_No": 0,
+        "agreed_Yes": 0,
+        "agreed_ambiguous": 0,
+        "agreed_contradictory": 0,
+        "agreed_no_explicit_answer": 0,
+        "complete_action_agree": 0,
+        "complete_agree": 0,
+        "exact_agreement": 0,
+        "items": 96,
+        "missing_or_unsafe": 0,
+        "opposite": 0,
+        "partial_explicit": 0,
+        "rated": 0,
+        "rated_complete": 0,
+        "recovered": 0,
+        "recovered_correct": 0,
+        "rejected": 0,
+        "strict": 96,
+        "strict_correct": 70
+      },
+      "strict_bounds": [
+        0.7291666666666666,
+        0.7291666666666666
+      ],
+      "valid": 96
+    }
+  },
+  "reliability": {
+    "gemma": {
+      "actionable_agree": 12,
+      "agree": 12,
+      "n": 12,
+      "opposite": 0,
+      "passed": true
+    },
+    "qwen": {
+      "actionable_agree": 58,
+      "agree": 58,
+      "n": 58,
+      "opposite": 0,
+      "passed": true
+    }
+  }
+}
