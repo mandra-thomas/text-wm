@@ -1,0 +1,28 @@
+{
+  "evaluation_forecast_seconds": 10907.38601008223,
+  "seal": "5bdc8e4648d074b372f4d451c048ed1d16e8cb1718eaa0e3099922edd142a25c",
+  "tag": "qwen",
+  "validation": {
+    "control_counts": [
+      32,
+      32
+    ],
+    "controls": 32,
+    "counts": {
+      "actionable_agree": 55,
+      "all_match": 180,
+      "blind_missing_or_truncated": 0,
+      "exact": 55,
+      "extract_match": 43,
+      "extract_opposite": 0,
+      "malformed_safe": 55,
+      "reader_opposite": 0
+    },
+    "extract_exact_interval": [
+      0.6498978952365156,
+      0.8818642117412346
+    ],
+    "passed": false,
+    "total": 192
+  }
+}
