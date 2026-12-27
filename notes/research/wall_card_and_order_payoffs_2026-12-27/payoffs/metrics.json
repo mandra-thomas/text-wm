@@ -1,0 +1,5793 @@
+{
+  "families": 96,
+  "fold_train_sizes": [
+    68,
+    67,
+    60,
+    80,
+    63,
+    48,
+    55,
+    76
+  ],
+  "fold_test_sizes": [
+    11,
+    11,
+    14,
+    6,
+    13,
+    17,
+    17,
+    7
+  ],
+  "cutoff_rule_order": [
+    "favorable",
+    "reversed"
+  ],
+  "models": {
+    "gemma4-31b-it": {
+      "original": {
+        "zero": {
+          "favorable": 0.7,
+          "reversed": 0.49583333333333335,
+          "equal_mix": 0.5979166666666667,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 2,
+            "both": 0,
+            "neither": 94
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_specific_full": {
+          "favorable": 0.7,
+          "reversed": 0.5,
+          "equal_mix": 0.6,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -3.4375,
+            "always_pass"
+          ]
+        },
+        "refit_specific_held": {
+          "favorable": 0.6979166666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5989583333333334,
+          "favorable_pairs": {
+            "only_better": 95,
+            "only_worse": 0,
+            "both": 1,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -4.8125,
+              "always_pass"
+            ],
+            [
+              -4.125,
+              "always_pass"
+            ]
+          ]
+        },
+        "refit_shared_full": {
+          "favorable": 0.7,
+          "reversed": 0.5,
+          "equal_mix": 0.6,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            0.375,
+            0.375
+          ]
+        },
+        "refit_shared_held": {
+          "favorable": 0.7,
+          "reversed": 0.49583333333333335,
+          "equal_mix": 0.5979166666666667,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 2,
+            "both": 0,
+            "neither": 94
+          },
+          "fold_cutoffs": [
+            [
+              0.375,
+              0.375
+            ],
+            [
+              -0.1875,
+              -0.1875
+            ],
+            [
+              0.375,
+              0.375
+            ],
+            [
+              0.375,
+              0.375
+            ],
+            [
+              0.1875,
+              0.1875
+            ],
+            [
+              0.1875,
+              0.1875
+            ],
+            [
+              0.375,
+              0.375
+            ],
+            [
+              0.375,
+              0.375
+            ]
+          ]
+        },
+        "transfer_specific_full": {
+          "favorable": 0.7,
+          "reversed": 0.5,
+          "equal_mix": 0.6,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -3.4375,
+            "always_pass"
+          ]
+        },
+        "transfer_specific_held": {
+          "favorable": 0.6979166666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5989583333333334,
+          "favorable_pairs": {
+            "only_better": 95,
+            "only_worse": 0,
+            "both": 1,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -4.8125,
+              "always_pass"
+            ],
+            [
+              -4.125,
+              "always_pass"
+            ]
+          ]
+        },
+        "transfer_shared_full": {
+          "favorable": 0.7,
+          "reversed": 0.5,
+          "equal_mix": 0.6,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            0.375,
+            0.375
+          ]
+        },
+        "transfer_shared_held": {
+          "favorable": 0.7,
+          "reversed": 0.49583333333333335,
+          "equal_mix": 0.5979166666666667,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 2,
+            "both": 0,
+            "neither": 94
+          },
+          "fold_cutoffs": [
+            [
+              0.375,
+              0.375
+            ],
+            [
+              -0.1875,
+              -0.1875
+            ],
+            [
+              0.375,
+              0.375
+            ],
+            [
+              0.375,
+              0.375
+            ],
+            [
+              0.1875,
+              0.1875
+            ],
+            [
+              0.1875,
+              0.1875
+            ],
+            [
+              0.375,
+              0.375
+            ],
+            [
+              0.375,
+              0.375
+            ]
+          ]
+        }
+      },
+      "swapped": {
+        "zero": {
+          "favorable": 0.7,
+          "reversed": 0.5625,
+          "equal_mix": 0.63125,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 36,
+            "only_worse": 6,
+            "both": 5,
+            "neither": 49
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_specific_full": {
+          "favorable": 0.7,
+          "reversed": 0.5645833333333333,
+          "equal_mix": 0.6322916666666667,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 37,
+            "only_worse": 6,
+            "both": 5,
+            "neither": 48
+          },
+          "cutoffs": [
+            -4.6875,
+            -0.03125
+          ]
+        },
+        "refit_specific_held": {
+          "favorable": 0.6958333333333333,
+          "reversed": 0.5625,
+          "equal_mix": 0.6291666666666667,
+          "favorable_pairs": {
+            "only_better": 94,
+            "only_worse": 0,
+            "both": 2,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 36,
+            "only_worse": 6,
+            "both": 7,
+            "neither": 47
+          },
+          "fold_cutoffs": [
+            [
+              -4.6875,
+              0.03125
+            ],
+            [
+              -4.6875,
+              -0.03125
+            ],
+            [
+              -4.6875,
+              -0.03125
+            ],
+            [
+              -4.6875,
+              -0.03125
+            ],
+            [
+              -7.8125,
+              -0.03125
+            ],
+            [
+              -4.6875,
+              -1.0625
+            ],
+            [
+              -5.40625,
+              0.03125
+            ],
+            [
+              -4.6875,
+              -0.0625005
+            ]
+          ]
+        },
+        "refit_shared_full": {
+          "favorable": 0.7,
+          "reversed": 0.5645833333333333,
+          "equal_mix": 0.6322916666666667,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 37,
+            "only_worse": 6,
+            "both": 5,
+            "neither": 48
+          },
+          "cutoffs": [
+            -0.03125,
+            -0.03125
+          ]
+        },
+        "refit_shared_held": {
+          "favorable": 0.7,
+          "reversed": 0.5625,
+          "equal_mix": 0.63125,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 36,
+            "only_worse": 6,
+            "both": 7,
+            "neither": 47
+          },
+          "fold_cutoffs": [
+            [
+              0.03125,
+              0.03125
+            ],
+            [
+              -0.03125,
+              -0.03125
+            ],
+            [
+              -0.03125,
+              -0.03125
+            ],
+            [
+              -0.03125,
+              -0.03125
+            ],
+            [
+              -0.03125,
+              -0.03125
+            ],
+            [
+              -1.0625,
+              -1.0625
+            ],
+            [
+              0.03125,
+              0.03125
+            ],
+            [
+              -0.0625005,
+              -0.0625005
+            ]
+          ]
+        },
+        "transfer_specific_full": {
+          "favorable": 0.7,
+          "reversed": 0.5,
+          "equal_mix": 0.6,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -3.4375,
+            "always_pass"
+          ]
+        },
+        "transfer_specific_held": {
+          "favorable": 0.7,
+          "reversed": 0.5,
+          "equal_mix": 0.6,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -4.8125,
+              "always_pass"
+            ],
+            [
+              -4.125,
+              "always_pass"
+            ]
+          ]
+        },
+        "transfer_shared_full": {
+          "favorable": 0.7,
+          "reversed": 0.5625,
+          "equal_mix": 0.63125,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 33,
+            "only_worse": 3,
+            "both": 4,
+            "neither": 56
+          },
+          "cutoffs": [
+            0.375,
+            0.375
+          ]
+        },
+        "transfer_shared_held": {
+          "favorable": 0.7,
+          "reversed": 0.5645833333333333,
+          "equal_mix": 0.6322916666666667,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 35,
+            "only_worse": 4,
+            "both": 4,
+            "neither": 53
+          },
+          "fold_cutoffs": [
+            [
+              0.375,
+              0.375
+            ],
+            [
+              -0.1875,
+              -0.1875
+            ],
+            [
+              0.375,
+              0.375
+            ],
+            [
+              0.375,
+              0.375
+            ],
+            [
+              0.1875,
+              0.1875
+            ],
+            [
+              0.1875,
+              0.1875
+            ],
+            [
+              0.375,
+              0.375
+            ],
+            [
+              0.375,
+              0.375
+            ]
+          ]
+        }
+      },
+      "averaged": {
+        "zero": {
+          "favorable": 0.7,
+          "reversed": 0.49166666666666664,
+          "equal_mix": 0.5958333333333333,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 2,
+            "only_worse": 6,
+            "both": 0,
+            "neither": 88
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_specific_full": {
+          "favorable": 0.7,
+          "reversed": 0.5020833333333333,
+          "equal_mix": 0.6010416666666667,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 1,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 95
+          },
+          "cutoffs": [
+            -4.40625,
+            0.51562525
+          ]
+        },
+        "refit_specific_held": {
+          "favorable": 0.6958333333333333,
+          "reversed": 0.4979166666666667,
+          "equal_mix": 0.596875,
+          "favorable_pairs": {
+            "only_better": 94,
+            "only_worse": 0,
+            "both": 2,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 1,
+            "both": 0,
+            "neither": 95
+          },
+          "fold_cutoffs": [
+            [
+              -4.40625,
+              0.515625
+            ],
+            [
+              -4.40625,
+              0.51562525
+            ],
+            [
+              -4.40625,
+              0.51562525
+            ],
+            [
+              -4.40625,
+              0.51562525
+            ],
+            [
+              -6.09375,
+              "always_pass"
+            ],
+            [
+              -4.40625,
+              0.51562525
+            ],
+            [
+              -6.3125,
+              "always_pass"
+            ],
+            [
+              -4.40625,
+              0.515625
+            ]
+          ]
+        },
+        "refit_shared_full": {
+          "favorable": 0.7,
+          "reversed": 0.5020833333333333,
+          "equal_mix": 0.6010416666666667,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 1,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 95
+          },
+          "cutoffs": [
+            0.51562525,
+            0.51562525
+          ]
+        },
+        "refit_shared_held": {
+          "favorable": 0.7,
+          "reversed": 0.5,
+          "equal_mix": 0.6,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 1,
+            "only_worse": 1,
+            "both": 0,
+            "neither": 94
+          },
+          "fold_cutoffs": [
+            [
+              0.515625,
+              0.515625
+            ],
+            [
+              0.51562525,
+              0.51562525
+            ],
+            [
+              0.51562525,
+              0.51562525
+            ],
+            [
+              0.51562525,
+              0.51562525
+            ],
+            [
+              0.51562525,
+              0.51562525
+            ],
+            [
+              0.51562525,
+              0.51562525
+            ],
+            [
+              0.51562525,
+              0.51562525
+            ],
+            [
+              0.515625,
+              0.515625
+            ]
+          ]
+        },
+        "transfer_specific_full": {
+          "favorable": 0.7,
+          "reversed": 0.5,
+          "equal_mix": 0.6,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -3.4375,
+            "always_pass"
+          ]
+        },
+        "transfer_specific_held": {
+          "favorable": 0.7,
+          "reversed": 0.5,
+          "equal_mix": 0.6,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -3.4375,
+              "always_pass"
+            ],
+            [
+              -4.8125,
+              "always_pass"
+            ],
+            [
+              -4.125,
+              "always_pass"
+            ]
+          ]
+        },
+        "transfer_shared_full": {
+          "favorable": 0.7,
+          "reversed": 0.49583333333333335,
+          "equal_mix": 0.5979166666666667,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 1,
+            "only_worse": 3,
+            "both": 0,
+            "neither": 92
+          },
+          "cutoffs": [
+            0.375,
+            0.375
+          ]
+        },
+        "transfer_shared_held": {
+          "favorable": 0.7,
+          "reversed": 0.49166666666666664,
+          "equal_mix": 0.5958333333333333,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 1,
+            "only_worse": 5,
+            "both": 0,
+            "neither": 90
+          },
+          "fold_cutoffs": [
+            [
+              0.375,
+              0.375
+            ],
+            [
+              -0.1875,
+              -0.1875
+            ],
+            [
+              0.375,
+              0.375
+            ],
+            [
+              0.375,
+              0.375
+            ],
+            [
+              0.1875,
+              0.1875
+            ],
+            [
+              0.1875,
+              0.1875
+            ],
+            [
+              0.375,
+              0.375
+            ],
+            [
+              0.375,
+              0.375
+            ]
+          ]
+        }
+      }
+    },
+    "qwen3.8-27b": {
+      "original": {
+        "zero": {
+          "favorable": 0.7,
+          "reversed": 0.3208333333333333,
+          "equal_mix": 0.5104166666666666,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 86,
+            "both": 1,
+            "neither": 9
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_specific_full": {
+          "favorable": 0.7,
+          "reversed": 0.5,
+          "equal_mix": 0.6,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -0.1874995,
+            "always_pass"
+          ]
+        },
+        "refit_specific_held": {
+          "favorable": 0.6979166666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5989583333333334,
+          "favorable_pairs": {
+            "only_better": 95,
+            "only_worse": 0,
+            "both": 1,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -0.1874995,
+              "always_pass"
+            ],
+            [
+              -0.1874995,
+              "always_pass"
+            ],
+            [
+              -0.25,
+              "always_pass"
+            ],
+            [
+              -0.1874995,
+              "always_pass"
+            ],
+            [
+              -0.25,
+              "always_pass"
+            ],
+            [
+              -0.3125,
+              "always_pass"
+            ],
+            [
+              -0.1874995,
+              "always_pass"
+            ],
+            [
+              -0.1874995,
+              "always_pass"
+            ]
+          ]
+        },
+        "refit_shared_full": {
+          "favorable": 0.6458333333333334,
+          "reversed": 0.44166666666666665,
+          "equal_mix": 0.54375,
+          "favorable_pairs": {
+            "only_better": 70,
+            "only_worse": 0,
+            "both": 26,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 28,
+            "both": 68,
+            "neither": 0
+          },
+          "cutoffs": [
+            -0.5624995,
+            -0.5624995
+          ]
+        },
+        "refit_shared_held": {
+          "favorable": 0.6333333333333333,
+          "reversed": 0.41875,
+          "equal_mix": 0.5260416666666666,
+          "favorable_pairs": {
+            "only_better": 64,
+            "only_worse": 0,
+            "both": 15,
+            "neither": 17
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 39,
+            "both": 20,
+            "neither": 37
+          },
+          "fold_cutoffs": [
+            [
+              0.1875005,
+              0.1875005
+            ],
+            [
+              0.2500005,
+              0.2500005
+            ],
+            [
+              -0.5624995,
+              -0.5624995
+            ],
+            [
+              0.1875005,
+              0.1875005
+            ],
+            [
+              0.1875005,
+              0.1875005
+            ],
+            [
+              0.25,
+              0.25
+            ],
+            [
+              -0.5624995,
+              -0.5624995
+            ],
+            [
+              0.1875005,
+              0.1875005
+            ]
+          ]
+        },
+        "transfer_specific_full": {
+          "favorable": 0.7,
+          "reversed": 0.5,
+          "equal_mix": 0.6,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -0.1874995,
+            "always_pass"
+          ]
+        },
+        "transfer_specific_held": {
+          "favorable": 0.6979166666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5989583333333334,
+          "favorable_pairs": {
+            "only_better": 95,
+            "only_worse": 0,
+            "both": 1,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -0.1874995,
+              "always_pass"
+            ],
+            [
+              -0.1874995,
+              "always_pass"
+            ],
+            [
+              -0.25,
+              "always_pass"
+            ],
+            [
+              -0.1874995,
+              "always_pass"
+            ],
+            [
+              -0.25,
+              "always_pass"
+            ],
+            [
+              -0.3125,
+              "always_pass"
+            ],
+            [
+              -0.1874995,
+              "always_pass"
+            ],
+            [
+              -0.1874995,
+              "always_pass"
+            ]
+          ]
+        },
+        "transfer_shared_full": {
+          "favorable": 0.6458333333333334,
+          "reversed": 0.44166666666666665,
+          "equal_mix": 0.54375,
+          "favorable_pairs": {
+            "only_better": 70,
+            "only_worse": 0,
+            "both": 26,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 28,
+            "both": 68,
+            "neither": 0
+          },
+          "cutoffs": [
+            -0.5624995,
+            -0.5624995
+          ]
+        },
+        "transfer_shared_held": {
+          "favorable": 0.6333333333333333,
+          "reversed": 0.41875,
+          "equal_mix": 0.5260416666666666,
+          "favorable_pairs": {
+            "only_better": 64,
+            "only_worse": 0,
+            "both": 15,
+            "neither": 17
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 39,
+            "both": 20,
+            "neither": 37
+          },
+          "fold_cutoffs": [
+            [
+              0.1875005,
+              0.1875005
+            ],
+            [
+              0.2500005,
+              0.2500005
+            ],
+            [
+              -0.5624995,
+              -0.5624995
+            ],
+            [
+              0.1875005,
+              0.1875005
+            ],
+            [
+              0.1875005,
+              0.1875005
+            ],
+            [
+              0.25,
+              0.25
+            ],
+            [
+              -0.5624995,
+              -0.5624995
+            ],
+            [
+              0.1875005,
+              0.1875005
+            ]
+          ]
+        }
+      },
+      "swapped": {
+        "zero": {
+          "favorable": 0.6958333333333333,
+          "reversed": 0.3145833333333333,
+          "equal_mix": 0.5052083333333333,
+          "favorable_pairs": {
+            "only_better": 94,
+            "only_worse": 0,
+            "both": 1,
+            "neither": 1
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 89,
+            "both": 0,
+            "neither": 7
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_specific_full": {
+          "favorable": 0.6958333333333333,
+          "reversed": 0.5,
+          "equal_mix": 0.5979166666666667,
+          "favorable_pairs": {
+            "only_better": 94,
+            "only_worse": 0,
+            "both": 1,
+            "neither": 1
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            0.0,
+            "always_pass"
+          ]
+        },
+        "refit_specific_held": {
+          "favorable": 0.6916666666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5958333333333333,
+          "favorable_pairs": {
+            "only_better": 92,
+            "only_worse": 0,
+            "both": 3,
+            "neither": 1
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              0.0,
+              "always_pass"
+            ],
+            [
+              0.0,
+              "always_pass"
+            ],
+            [
+              0.0,
+              "always_pass"
+            ],
+            [
+              0.0,
+              "always_pass"
+            ],
+            [
+              0.0,
+              "always_pass"
+            ],
+            [
+              -0.0625,
+              "always_pass"
+            ],
+            [
+              -0.125,
+              "always_pass"
+            ],
+            [
+              0.0,
+              "always_pass"
+            ]
+          ]
+        },
+        "refit_shared_full": {
+          "favorable": 0.6354166666666667,
+          "reversed": 0.44791666666666663,
+          "equal_mix": 0.5416666666666667,
+          "favorable_pairs": {
+            "only_better": 65,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 31
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 25,
+            "both": 0,
+            "neither": 71
+          },
+          "cutoffs": [
+            0.3124995,
+            0.3124995
+          ]
+        },
+        "refit_shared_held": {
+          "favorable": 0.6354166666666667,
+          "reversed": 0.4458333333333333,
+          "equal_mix": 0.540625,
+          "favorable_pairs": {
+            "only_better": 65,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 31
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 26,
+            "both": 0,
+            "neither": 70
+          },
+          "fold_cutoffs": [
+            [
+              0.3124995,
+              0.3124995
+            ],
+            [
+              0.25,
+              0.25
+            ],
+            [
+              0.3124995,
+              0.3124995
+            ],
+            [
+              0.3124995,
+              0.3124995
+            ],
+            [
+              0.3124995,
+              0.3124995
+            ],
+            [
+              0.25,
+              0.25
+            ],
+            [
+              0.25,
+              0.25
+            ],
+            [
+              0.3124995,
+              0.3124995
+            ]
+          ]
+        },
+        "transfer_specific_full": {
+          "favorable": 0.6791666666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5895833333333333,
+          "favorable_pairs": {
+            "only_better": 86,
+            "only_worse": 0,
+            "both": 10,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -0.1874995,
+            "always_pass"
+          ]
+        },
+        "transfer_specific_held": {
+          "favorable": 0.6770833333333334,
+          "reversed": 0.5,
+          "equal_mix": 0.5885416666666667,
+          "favorable_pairs": {
+            "only_better": 85,
+            "only_worse": 0,
+            "both": 11,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -0.1874995,
+              "always_pass"
+            ],
+            [
+              -0.1874995,
+              "always_pass"
+            ],
+            [
+              -0.25,
+              "always_pass"
+            ],
+            [
+              -0.1874995,
+              "always_pass"
+            ],
+            [
+              -0.25,
+              "always_pass"
+            ],
+            [
+              -0.3125,
+              "always_pass"
+            ],
+            [
+              -0.1874995,
+              "always_pass"
+            ],
+            [
+              -0.1874995,
+              "always_pass"
+            ]
+          ]
+        },
+        "transfer_shared_full": {
+          "favorable": 0.5416666666666666,
+          "reversed": 0.48333333333333334,
+          "equal_mix": 0.5125,
+          "favorable_pairs": {
+            "only_better": 20,
+            "only_worse": 0,
+            "both": 76,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 8,
+            "both": 88,
+            "neither": 0
+          },
+          "cutoffs": [
+            -0.5624995,
+            -0.5624995
+          ]
+        },
+        "transfer_shared_held": {
+          "favorable": 0.6145833333333334,
+          "reversed": 0.43333333333333335,
+          "equal_mix": 0.5239583333333333,
+          "favorable_pairs": {
+            "only_better": 55,
+            "only_worse": 0,
+            "both": 22,
+            "neither": 19
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 32,
+            "both": 26,
+            "neither": 38
+          },
+          "fold_cutoffs": [
+            [
+              0.1875005,
+              0.1875005
+            ],
+            [
+              0.2500005,
+              0.2500005
+            ],
+            [
+              -0.5624995,
+              -0.5624995
+            ],
+            [
+              0.1875005,
+              0.1875005
+            ],
+            [
+              0.1875005,
+              0.1875005
+            ],
+            [
+              0.25,
+              0.25
+            ],
+            [
+              -0.5624995,
+              -0.5624995
+            ],
+            [
+              0.1875005,
+              0.1875005
+            ]
+          ]
+        }
+      },
+      "averaged": {
+        "zero": {
+          "favorable": 0.7,
+          "reversed": 0.3104166666666667,
+          "equal_mix": 0.5052083333333333,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 91,
+            "both": 0,
+            "neither": 5
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_specific_full": {
+          "favorable": 0.7,
+          "reversed": 0.5,
+          "equal_mix": 0.6,
+          "favorable_pairs": {
+            "only_better": 96,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -0.06249975,
+            "always_pass"
+          ]
+        },
+        "refit_specific_held": {
+          "favorable": 0.6979166666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5989583333333334,
+          "favorable_pairs": {
+            "only_better": 95,
+            "only_worse": 0,
+            "both": 1,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -0.06249975,
+              "always_pass"
+            ],
+            [
+              -0.06249975,
+              "always_pass"
+            ],
+            [
+              -0.1875,
+              "always_pass"
+            ],
+            [
+              -0.06249975,
+              "always_pass"
+            ],
+            [
+              -0.1875,
+              "always_pass"
+            ],
+            [
+              -0.1875,
+              "always_pass"
+            ],
+            [
+              -0.06249975,
+              "always_pass"
+            ],
+            [
+              -0.06249975,
+              "always_pass"
+            ]
+          ]
+        },
+        "refit_shared_full": {
+          "favorable": 0.6416666666666667,
+          "reversed": 0.45,
+          "equal_mix": 0.5458333333333334,
+          "favorable_pairs": {
+            "only_better": 68,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 28
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 24,
+            "both": 0,
+            "neither": 72
+          },
+          "cutoffs": [
+            0.28124975,
+            0.28124975
+          ]
+        },
+        "refit_shared_held": {
+          "favorable": 0.6416666666666667,
+          "reversed": 0.4458333333333333,
+          "equal_mix": 0.54375,
+          "favorable_pairs": {
+            "only_better": 68,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 28
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 26,
+            "both": 0,
+            "neither": 70
+          },
+          "fold_cutoffs": [
+            [
+              0.28124975,
+              0.28124975
+            ],
+            [
+              0.25,
+              0.25
+            ],
+            [
+              0.28124975,
+              0.28124975
+            ],
+            [
+              0.28124975,
+              0.28124975
+            ],
+            [
+              0.28124975,
+              0.28124975
+            ],
+            [
+              0.21875,
+              0.21875
+            ],
+            [
+              0.25000025,
+              0.25000025
+            ],
+            [
+              0.28124975,
+              0.28124975
+            ]
+          ]
+        },
+        "transfer_specific_full": {
+          "favorable": 0.6979166666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5989583333333334,
+          "favorable_pairs": {
+            "only_better": 95,
+            "only_worse": 0,
+            "both": 1,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -0.1874995,
+            "always_pass"
+          ]
+        },
+        "transfer_specific_held": {
+          "favorable": 0.6979166666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5989583333333334,
+          "favorable_pairs": {
+            "only_better": 95,
+            "only_worse": 0,
+            "both": 1,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -0.1874995,
+              "always_pass"
+            ],
+            [
+              -0.1874995,
+              "always_pass"
+            ],
+            [
+              -0.25,
+              "always_pass"
+            ],
+            [
+              -0.1874995,
+              "always_pass"
+            ],
+            [
+              -0.25,
+              "always_pass"
+            ],
+            [
+              -0.3125,
+              "always_pass"
+            ],
+            [
+              -0.1874995,
+              "always_pass"
+            ],
+            [
+              -0.1874995,
+              "always_pass"
+            ]
+          ]
+        },
+        "transfer_shared_full": {
+          "favorable": 0.58125,
+          "reversed": 0.475,
+          "equal_mix": 0.528125,
+          "favorable_pairs": {
+            "only_better": 39,
+            "only_worse": 0,
+            "both": 57,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 12,
+            "both": 84,
+            "neither": 0
+          },
+          "cutoffs": [
+            -0.5624995,
+            -0.5624995
+          ]
+        },
+        "transfer_shared_held": {
+          "favorable": 0.6333333333333333,
+          "reversed": 0.425,
+          "equal_mix": 0.5291666666666667,
+          "favorable_pairs": {
+            "only_better": 64,
+            "only_worse": 0,
+            "both": 18,
+            "neither": 14
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 36,
+            "both": 24,
+            "neither": 36
+          },
+          "fold_cutoffs": [
+            [
+              0.1875005,
+              0.1875005
+            ],
+            [
+              0.2500005,
+              0.2500005
+            ],
+            [
+              -0.5624995,
+              -0.5624995
+            ],
+            [
+              0.1875005,
+              0.1875005
+            ],
+            [
+              0.1875005,
+              0.1875005
+            ],
+            [
+              0.25,
+              0.25
+            ],
+            [
+              -0.5624995,
+              -0.5624995
+            ],
+            [
+              0.1875005,
+              0.1875005
+            ]
+          ]
+        }
+      }
+    },
+    "qwen3.5-9b": {
+      "original": {
+        "zero": {
+          "favorable": 0.6104166666666667,
+          "reversed": 0.3770833333333333,
+          "equal_mix": 0.49375,
+          "favorable_pairs": {
+            "only_better": 53,
+            "only_worse": 0,
+            "both": 43,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 59,
+            "both": 35,
+            "neither": 2
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_specific_full": {
+          "favorable": 0.64375,
+          "reversed": 0.5,
+          "equal_mix": 0.571875,
+          "favorable_pairs": {
+            "only_better": 69,
+            "only_worse": 0,
+            "both": 23,
+            "neither": 4
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            0.1875,
+            "always_pass"
+          ]
+        },
+        "refit_specific_held": {
+          "favorable": 0.6375,
+          "reversed": 0.5,
+          "equal_mix": 0.56875,
+          "favorable_pairs": {
+            "only_better": 66,
+            "only_worse": 0,
+            "both": 22,
+            "neither": 8
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ],
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ]
+          ]
+        },
+        "refit_shared_full": {
+          "favorable": 0.5791666666666666,
+          "reversed": 0.4708333333333333,
+          "equal_mix": 0.5249999999999999,
+          "favorable_pairs": {
+            "only_better": 38,
+            "only_worse": 0,
+            "both": 6,
+            "neither": 52
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 14,
+            "both": 2,
+            "neither": 80
+          },
+          "cutoffs": [
+            0.4375,
+            0.4375
+          ]
+        },
+        "refit_shared_held": {
+          "favorable": 0.5645833333333333,
+          "reversed": 0.4458333333333333,
+          "equal_mix": 0.5052083333333333,
+          "favorable_pairs": {
+            "only_better": 31,
+            "only_worse": 0,
+            "both": 14,
+            "neither": 51
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 26,
+            "both": 4,
+            "neither": 66
+          },
+          "fold_cutoffs": [
+            [
+              0.5000005,
+              0.5000005
+            ],
+            [
+              0.5000005,
+              0.5000005
+            ],
+            [
+              0.4375,
+              0.4375
+            ],
+            [
+              0.3125,
+              0.3125
+            ],
+            [
+              0.3125,
+              0.3125
+            ],
+            [
+              0.4375,
+              0.4375
+            ],
+            [
+              0.375,
+              0.375
+            ],
+            [
+              0.5000005,
+              0.5000005
+            ]
+          ]
+        },
+        "transfer_specific_full": {
+          "favorable": 0.64375,
+          "reversed": 0.5,
+          "equal_mix": 0.571875,
+          "favorable_pairs": {
+            "only_better": 69,
+            "only_worse": 0,
+            "both": 23,
+            "neither": 4
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            0.1875,
+            "always_pass"
+          ]
+        },
+        "transfer_specific_held": {
+          "favorable": 0.6375,
+          "reversed": 0.5,
+          "equal_mix": 0.56875,
+          "favorable_pairs": {
+            "only_better": 66,
+            "only_worse": 0,
+            "both": 22,
+            "neither": 8
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ],
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ]
+          ]
+        },
+        "transfer_shared_full": {
+          "favorable": 0.5791666666666666,
+          "reversed": 0.4708333333333333,
+          "equal_mix": 0.5249999999999999,
+          "favorable_pairs": {
+            "only_better": 38,
+            "only_worse": 0,
+            "both": 6,
+            "neither": 52
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 14,
+            "both": 2,
+            "neither": 80
+          },
+          "cutoffs": [
+            0.4375,
+            0.4375
+          ]
+        },
+        "transfer_shared_held": {
+          "favorable": 0.5645833333333333,
+          "reversed": 0.4458333333333333,
+          "equal_mix": 0.5052083333333333,
+          "favorable_pairs": {
+            "only_better": 31,
+            "only_worse": 0,
+            "both": 14,
+            "neither": 51
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 26,
+            "both": 4,
+            "neither": 66
+          },
+          "fold_cutoffs": [
+            [
+              0.5000005,
+              0.5000005
+            ],
+            [
+              0.5000005,
+              0.5000005
+            ],
+            [
+              0.4375,
+              0.4375
+            ],
+            [
+              0.3125,
+              0.3125
+            ],
+            [
+              0.3125,
+              0.3125
+            ],
+            [
+              0.4375,
+              0.4375
+            ],
+            [
+              0.375,
+              0.375
+            ],
+            [
+              0.5000005,
+              0.5000005
+            ]
+          ]
+        }
+      },
+      "swapped": {
+        "zero": {
+          "favorable": 0.6020833333333333,
+          "reversed": 0.4083333333333333,
+          "equal_mix": 0.5052083333333333,
+          "favorable_pairs": {
+            "only_better": 49,
+            "only_worse": 0,
+            "both": 47,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 44,
+            "both": 52,
+            "neither": 0
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_specific_full": {
+          "favorable": 0.625,
+          "reversed": 0.5,
+          "equal_mix": 0.5625,
+          "favorable_pairs": {
+            "only_better": 60,
+            "only_worse": 0,
+            "both": 29,
+            "neither": 7
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            0.125,
+            "always_pass"
+          ]
+        },
+        "refit_specific_held": {
+          "favorable": 0.6125,
+          "reversed": 0.5,
+          "equal_mix": 0.55625,
+          "favorable_pairs": {
+            "only_better": 54,
+            "only_worse": 0,
+            "both": 27,
+            "neither": 15
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.125,
+              "always_pass"
+            ],
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.0625,
+              "always_pass"
+            ],
+            [
+              0.125,
+              "always_pass"
+            ],
+            [
+              0.125,
+              "always_pass"
+            ],
+            [
+              0.25,
+              "always_pass"
+            ]
+          ]
+        },
+        "refit_shared_full": {
+          "favorable": 0.6041666666666667,
+          "reversed": 0.4083333333333333,
+          "equal_mix": 0.5062500000000001,
+          "favorable_pairs": {
+            "only_better": 50,
+            "only_worse": 0,
+            "both": 46,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 44,
+            "both": 52,
+            "neither": 0
+          },
+          "cutoffs": [
+            0.0624995,
+            0.0624995
+          ]
+        },
+        "refit_shared_held": {
+          "favorable": 0.5625,
+          "reversed": 0.4354166666666667,
+          "equal_mix": 0.49895833333333334,
+          "favorable_pairs": {
+            "only_better": 30,
+            "only_worse": 0,
+            "both": 66,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 31,
+            "both": 65,
+            "neither": 0
+          },
+          "fold_cutoffs": [
+            [
+              -0.1875,
+              -0.1875
+            ],
+            [
+              -0.125,
+              -0.125
+            ],
+            [
+              -0.0624995,
+              -0.0624995
+            ],
+            [
+              -0.125,
+              -0.125
+            ],
+            [
+              -0.125,
+              -0.125
+            ],
+            [
+              -0.0624995,
+              -0.0624995
+            ],
+            [
+              0.125,
+              0.125
+            ],
+            [
+              0.0624995,
+              0.0624995
+            ]
+          ]
+        },
+        "transfer_specific_full": {
+          "favorable": 0.6145833333333334,
+          "reversed": 0.5,
+          "equal_mix": 0.5572916666666667,
+          "favorable_pairs": {
+            "only_better": 55,
+            "only_worse": 0,
+            "both": 19,
+            "neither": 22
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            0.1875,
+            "always_pass"
+          ]
+        },
+        "transfer_specific_held": {
+          "favorable": 0.6104166666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5552083333333333,
+          "favorable_pairs": {
+            "only_better": 53,
+            "only_worse": 0,
+            "both": 18,
+            "neither": 25
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ],
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ]
+          ]
+        },
+        "transfer_shared_full": {
+          "favorable": 0.525,
+          "reversed": 0.4583333333333333,
+          "equal_mix": 0.4916666666666667,
+          "favorable_pairs": {
+            "only_better": 12,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 84
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 20,
+            "both": 0,
+            "neither": 76
+          },
+          "cutoffs": [
+            0.4375,
+            0.4375
+          ]
+        },
+        "transfer_shared_held": {
+          "favorable": 0.5416666666666666,
+          "reversed": 0.4270833333333333,
+          "equal_mix": 0.484375,
+          "favorable_pairs": {
+            "only_better": 20,
+            "only_worse": 0,
+            "both": 2,
+            "neither": 74
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 35,
+            "both": 0,
+            "neither": 61
+          },
+          "fold_cutoffs": [
+            [
+              0.5000005,
+              0.5000005
+            ],
+            [
+              0.5000005,
+              0.5000005
+            ],
+            [
+              0.4375,
+              0.4375
+            ],
+            [
+              0.3125,
+              0.3125
+            ],
+            [
+              0.3125,
+              0.3125
+            ],
+            [
+              0.4375,
+              0.4375
+            ],
+            [
+              0.375,
+              0.375
+            ],
+            [
+              0.5000005,
+              0.5000005
+            ]
+          ]
+        }
+      },
+      "averaged": {
+        "zero": {
+          "favorable": 0.6104166666666667,
+          "reversed": 0.39166666666666666,
+          "equal_mix": 0.5010416666666667,
+          "favorable_pairs": {
+            "only_better": 53,
+            "only_worse": 0,
+            "both": 43,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 52,
+            "both": 43,
+            "neither": 1
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_specific_full": {
+          "favorable": 0.6416666666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5708333333333333,
+          "favorable_pairs": {
+            "only_better": 68,
+            "only_worse": 0,
+            "both": 15,
+            "neither": 13
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            0.25,
+            "always_pass"
+          ]
+        },
+        "refit_specific_held": {
+          "favorable": 0.6354166666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5677083333333334,
+          "favorable_pairs": {
+            "only_better": 65,
+            "only_worse": 0,
+            "both": 18,
+            "neither": 13
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.21874975,
+              "always_pass"
+            ],
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.25,
+              "always_pass"
+            ]
+          ]
+        },
+        "refit_shared_full": {
+          "favorable": 0.6041666666666667,
+          "reversed": 0.42083333333333334,
+          "equal_mix": 0.5125000000000001,
+          "favorable_pairs": {
+            "only_better": 50,
+            "only_worse": 0,
+            "both": 3,
+            "neither": 43
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 38,
+            "both": 1,
+            "neither": 57
+          },
+          "cutoffs": [
+            0.375,
+            0.375
+          ]
+        },
+        "refit_shared_held": {
+          "favorable": 0.5729166666666666,
+          "reversed": 0.43125,
+          "equal_mix": 0.5020833333333333,
+          "favorable_pairs": {
+            "only_better": 35,
+            "only_worse": 0,
+            "both": 14,
+            "neither": 47
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 33,
+            "both": 8,
+            "neither": 55
+          },
+          "fold_cutoffs": [
+            [
+              0.46875,
+              0.46875
+            ],
+            [
+              0.46875,
+              0.46875
+            ],
+            [
+              0.375,
+              0.375
+            ],
+            [
+              0.28125,
+              0.28125
+            ],
+            [
+              0.28125,
+              0.28125
+            ],
+            [
+              0.375,
+              0.375
+            ],
+            [
+              0.28125,
+              0.28125
+            ],
+            [
+              0.375,
+              0.375
+            ]
+          ]
+        },
+        "transfer_specific_full": {
+          "favorable": 0.6375,
+          "reversed": 0.5,
+          "equal_mix": 0.56875,
+          "favorable_pairs": {
+            "only_better": 66,
+            "only_worse": 0,
+            "both": 24,
+            "neither": 6
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            0.1875,
+            "always_pass"
+          ]
+        },
+        "transfer_specific_held": {
+          "favorable": 0.625,
+          "reversed": 0.5,
+          "equal_mix": 0.5625,
+          "favorable_pairs": {
+            "only_better": 60,
+            "only_worse": 0,
+            "both": 23,
+            "neither": 13
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ],
+            [
+              0.25,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ],
+            [
+              0.1875,
+              "always_pass"
+            ]
+          ]
+        },
+        "transfer_shared_full": {
+          "favorable": 0.5645833333333333,
+          "reversed": 0.45208333333333334,
+          "equal_mix": 0.5083333333333333,
+          "favorable_pairs": {
+            "only_better": 31,
+            "only_worse": 0,
+            "both": 1,
+            "neither": 64
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 23,
+            "both": 0,
+            "neither": 73
+          },
+          "cutoffs": [
+            0.4375,
+            0.4375
+          ]
+        },
+        "transfer_shared_held": {
+          "favorable": 0.5666666666666667,
+          "reversed": 0.4375,
+          "equal_mix": 0.5020833333333333,
+          "favorable_pairs": {
+            "only_better": 32,
+            "only_worse": 0,
+            "both": 4,
+            "neither": 60
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 30,
+            "both": 1,
+            "neither": 65
+          },
+          "fold_cutoffs": [
+            [
+              0.5000005,
+              0.5000005
+            ],
+            [
+              0.5000005,
+              0.5000005
+            ],
+            [
+              0.4375,
+              0.4375
+            ],
+            [
+              0.3125,
+              0.3125
+            ],
+            [
+              0.3125,
+              0.3125
+            ],
+            [
+              0.4375,
+              0.4375
+            ],
+            [
+              0.375,
+              0.375
+            ],
+            [
+              0.5000005,
+              0.5000005
+            ]
+          ]
+        }
+      }
+    },
+    "qwen3-8b": {
+      "original": {
+        "zero": {
+          "favorable": 0.6520833333333333,
+          "reversed": 0.3416666666666667,
+          "equal_mix": 0.496875,
+          "favorable_pairs": {
+            "only_better": 73,
+            "only_worse": 0,
+            "both": 1,
+            "neither": 22
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 76,
+            "both": 0,
+            "neither": 20
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_specific_full": {
+          "favorable": 0.6770833333333334,
+          "reversed": 0.5,
+          "equal_mix": 0.5885416666666667,
+          "favorable_pairs": {
+            "only_better": 85,
+            "only_worse": 0,
+            "both": 3,
+            "neither": 8
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -1.625,
+            "always_pass"
+          ]
+        },
+        "refit_specific_held": {
+          "favorable": 0.6458333333333334,
+          "reversed": 0.5,
+          "equal_mix": 0.5729166666666667,
+          "favorable_pairs": {
+            "only_better": 70,
+            "only_worse": 0,
+            "both": 18,
+            "neither": 8
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -1.625,
+              "always_pass"
+            ],
+            [
+              -1.625,
+              "always_pass"
+            ],
+            [
+              -2.9999995,
+              "always_pass"
+            ],
+            [
+              -1.625,
+              "always_pass"
+            ],
+            [
+              -3.25,
+              "always_pass"
+            ],
+            [
+              -1.625,
+              "always_pass"
+            ],
+            [
+              -3.875,
+              "always_pass"
+            ],
+            [
+              -1.625,
+              "always_pass"
+            ]
+          ]
+        },
+        "refit_shared_full": {
+          "favorable": 0.6125,
+          "reversed": 0.41875,
+          "equal_mix": 0.515625,
+          "favorable_pairs": {
+            "only_better": 54,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 42
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 39,
+            "both": 0,
+            "neither": 57
+          },
+          "cutoffs": [
+            2.3749995,
+            2.3749995
+          ]
+        },
+        "refit_shared_held": {
+          "favorable": 0.60625,
+          "reversed": 0.41666666666666663,
+          "equal_mix": 0.5114583333333333,
+          "favorable_pairs": {
+            "only_better": 51,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 45
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 40,
+            "both": 0,
+            "neither": 56
+          },
+          "fold_cutoffs": [
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              3.5000005,
+              3.5000005
+            ],
+            [
+              2.125,
+              2.125
+            ],
+            [
+              3.375,
+              3.375
+            ]
+          ]
+        },
+        "transfer_specific_full": {
+          "favorable": 0.6770833333333334,
+          "reversed": 0.5,
+          "equal_mix": 0.5885416666666667,
+          "favorable_pairs": {
+            "only_better": 85,
+            "only_worse": 0,
+            "both": 3,
+            "neither": 8
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -1.625,
+            "always_pass"
+          ]
+        },
+        "transfer_specific_held": {
+          "favorable": 0.6458333333333334,
+          "reversed": 0.5,
+          "equal_mix": 0.5729166666666667,
+          "favorable_pairs": {
+            "only_better": 70,
+            "only_worse": 0,
+            "both": 18,
+            "neither": 8
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -1.625,
+              "always_pass"
+            ],
+            [
+              -1.625,
+              "always_pass"
+            ],
+            [
+              -2.9999995,
+              "always_pass"
+            ],
+            [
+              -1.625,
+              "always_pass"
+            ],
+            [
+              -3.25,
+              "always_pass"
+            ],
+            [
+              -1.625,
+              "always_pass"
+            ],
+            [
+              -3.875,
+              "always_pass"
+            ],
+            [
+              -1.625,
+              "always_pass"
+            ]
+          ]
+        },
+        "transfer_shared_full": {
+          "favorable": 0.6125,
+          "reversed": 0.41875,
+          "equal_mix": 0.515625,
+          "favorable_pairs": {
+            "only_better": 54,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 42
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 39,
+            "both": 0,
+            "neither": 57
+          },
+          "cutoffs": [
+            2.3749995,
+            2.3749995
+          ]
+        },
+        "transfer_shared_held": {
+          "favorable": 0.60625,
+          "reversed": 0.41666666666666663,
+          "equal_mix": 0.5114583333333333,
+          "favorable_pairs": {
+            "only_better": 51,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 45
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 40,
+            "both": 0,
+            "neither": 56
+          },
+          "fold_cutoffs": [
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              3.5000005,
+              3.5000005
+            ],
+            [
+              2.125,
+              2.125
+            ],
+            [
+              3.375,
+              3.375
+            ]
+          ]
+        }
+      },
+      "swapped": {
+        "zero": {
+          "favorable": 0.6333333333333333,
+          "reversed": 0.36875,
+          "equal_mix": 0.5010416666666666,
+          "favorable_pairs": {
+            "only_better": 64,
+            "only_worse": 0,
+            "both": 2,
+            "neither": 30
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 63,
+            "both": 0,
+            "neither": 33
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_specific_full": {
+          "favorable": 0.6729166666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5864583333333333,
+          "favorable_pairs": {
+            "only_better": 83,
+            "only_worse": 0,
+            "both": 3,
+            "neither": 10
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -1.875,
+            "always_pass"
+          ]
+        },
+        "refit_specific_held": {
+          "favorable": 0.66875,
+          "reversed": 0.5,
+          "equal_mix": 0.584375,
+          "favorable_pairs": {
+            "only_better": 81,
+            "only_worse": 0,
+            "both": 5,
+            "neither": 10
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -1.875,
+              "always_pass"
+            ],
+            [
+              -1.875,
+              "always_pass"
+            ],
+            [
+              -1.875,
+              "always_pass"
+            ],
+            [
+              -1.875,
+              "always_pass"
+            ],
+            [
+              -1.875,
+              "always_pass"
+            ],
+            [
+              -2.75,
+              "always_pass"
+            ],
+            [
+              -1.875,
+              "always_pass"
+            ],
+            [
+              -1.875,
+              "always_pass"
+            ]
+          ]
+        },
+        "refit_shared_full": {
+          "favorable": 0.5229166666666667,
+          "reversed": 0.49583333333333335,
+          "equal_mix": 0.509375,
+          "favorable_pairs": {
+            "only_better": 11,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 85
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 2,
+            "both": 0,
+            "neither": 94
+          },
+          "cutoffs": [
+            3.6249995,
+            3.6249995
+          ]
+        },
+        "refit_shared_held": {
+          "favorable": 0.54375,
+          "reversed": 0.46458333333333335,
+          "equal_mix": 0.5041666666666667,
+          "favorable_pairs": {
+            "only_better": 21,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 75
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 17,
+            "both": 0,
+            "neither": 79
+          },
+          "fold_cutoffs": [
+            [
+              3.5,
+              3.5
+            ],
+            [
+              3.6249995,
+              3.6249995
+            ],
+            [
+              -1.3750005,
+              -1.3750005
+            ],
+            [
+              3.6249995,
+              3.6249995
+            ],
+            [
+              3.6249995,
+              3.6249995
+            ],
+            [
+              3.4999995,
+              3.4999995
+            ],
+            [
+              3.6249995,
+              3.6249995
+            ],
+            [
+              3.5,
+              3.5
+            ]
+          ]
+        },
+        "transfer_specific_full": {
+          "favorable": 0.66875,
+          "reversed": 0.5,
+          "equal_mix": 0.584375,
+          "favorable_pairs": {
+            "only_better": 81,
+            "only_worse": 0,
+            "both": 3,
+            "neither": 12
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -1.625,
+            "always_pass"
+          ]
+        },
+        "transfer_specific_held": {
+          "favorable": 0.6541666666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5770833333333334,
+          "favorable_pairs": {
+            "only_better": 74,
+            "only_worse": 0,
+            "both": 13,
+            "neither": 9
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -1.625,
+              "always_pass"
+            ],
+            [
+              -1.625,
+              "always_pass"
+            ],
+            [
+              -2.9999995,
+              "always_pass"
+            ],
+            [
+              -1.625,
+              "always_pass"
+            ],
+            [
+              -3.25,
+              "always_pass"
+            ],
+            [
+              -1.625,
+              "always_pass"
+            ],
+            [
+              -3.875,
+              "always_pass"
+            ],
+            [
+              -1.625,
+              "always_pass"
+            ]
+          ]
+        },
+        "transfer_shared_full": {
+          "favorable": 0.5458333333333334,
+          "reversed": 0.44375,
+          "equal_mix": 0.4947916666666667,
+          "favorable_pairs": {
+            "only_better": 22,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 74
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 27,
+            "both": 0,
+            "neither": 69
+          },
+          "cutoffs": [
+            2.3749995,
+            2.3749995
+          ]
+        },
+        "transfer_shared_held": {
+          "favorable": 0.5458333333333334,
+          "reversed": 0.44791666666666663,
+          "equal_mix": 0.496875,
+          "favorable_pairs": {
+            "only_better": 22,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 74
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 25,
+            "both": 0,
+            "neither": 71
+          },
+          "fold_cutoffs": [
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              3.5000005,
+              3.5000005
+            ],
+            [
+              2.125,
+              2.125
+            ],
+            [
+              3.375,
+              3.375
+            ]
+          ]
+        }
+      },
+      "averaged": {
+        "zero": {
+          "favorable": 0.6458333333333334,
+          "reversed": 0.35416666666666663,
+          "equal_mix": 0.5,
+          "favorable_pairs": {
+            "only_better": 70,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 26
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 70,
+            "both": 0,
+            "neither": 26
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_specific_full": {
+          "favorable": 0.6833333333333333,
+          "reversed": 0.5,
+          "equal_mix": 0.5916666666666667,
+          "favorable_pairs": {
+            "only_better": 88,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 8
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -1.6875,
+            "always_pass"
+          ]
+        },
+        "refit_specific_held": {
+          "favorable": 0.68125,
+          "reversed": 0.5,
+          "equal_mix": 0.590625,
+          "favorable_pairs": {
+            "only_better": 87,
+            "only_worse": 0,
+            "both": 1,
+            "neither": 8
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -1.75,
+              "always_pass"
+            ],
+            [
+              -1.75,
+              "always_pass"
+            ],
+            [
+              -1.6875,
+              "always_pass"
+            ],
+            [
+              -1.6875,
+              "always_pass"
+            ],
+            [
+              -1.6875,
+              "always_pass"
+            ],
+            [
+              -1.6875,
+              "always_pass"
+            ],
+            [
+              -1.9375,
+              "always_pass"
+            ],
+            [
+              -1.6875,
+              "always_pass"
+            ]
+          ]
+        },
+        "refit_shared_full": {
+          "favorable": 0.5208333333333334,
+          "reversed": 0.49375,
+          "equal_mix": 0.5072916666666667,
+          "favorable_pairs": {
+            "only_better": 10,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 86
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 3,
+            "both": 0,
+            "neither": 93
+          },
+          "cutoffs": [
+            4.06249975,
+            4.06249975
+          ]
+        },
+        "refit_shared_held": {
+          "favorable": 0.5645833333333333,
+          "reversed": 0.4354166666666667,
+          "equal_mix": 0.5,
+          "favorable_pairs": {
+            "only_better": 31,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 65
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 31,
+            "both": 0,
+            "neither": 65
+          },
+          "fold_cutoffs": [
+            [
+              2.25000025,
+              2.25000025
+            ],
+            [
+              2.25000025,
+              2.25000025
+            ],
+            [
+              2.8750005,
+              2.8750005
+            ],
+            [
+              2.93750025,
+              2.93750025
+            ],
+            [
+              2.9375,
+              2.9375
+            ],
+            [
+              4.3125,
+              4.3125
+            ],
+            [
+              1.125,
+              1.125
+            ],
+            [
+              2.93750025,
+              2.93750025
+            ]
+          ]
+        },
+        "transfer_specific_full": {
+          "favorable": 0.6833333333333333,
+          "reversed": 0.5,
+          "equal_mix": 0.5916666666666667,
+          "favorable_pairs": {
+            "only_better": 88,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 8
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -1.625,
+            "always_pass"
+          ]
+        },
+        "transfer_specific_held": {
+          "favorable": 0.65,
+          "reversed": 0.5,
+          "equal_mix": 0.575,
+          "favorable_pairs": {
+            "only_better": 72,
+            "only_worse": 0,
+            "both": 16,
+            "neither": 8
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -1.625,
+              "always_pass"
+            ],
+            [
+              -1.625,
+              "always_pass"
+            ],
+            [
+              -2.9999995,
+              "always_pass"
+            ],
+            [
+              -1.625,
+              "always_pass"
+            ],
+            [
+              -3.25,
+              "always_pass"
+            ],
+            [
+              -1.625,
+              "always_pass"
+            ],
+            [
+              -3.875,
+              "always_pass"
+            ],
+            [
+              -1.625,
+              "always_pass"
+            ]
+          ]
+        },
+        "transfer_shared_full": {
+          "favorable": 0.575,
+          "reversed": 0.43333333333333335,
+          "equal_mix": 0.5041666666666667,
+          "favorable_pairs": {
+            "only_better": 36,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 60
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 32,
+            "both": 0,
+            "neither": 64
+          },
+          "cutoffs": [
+            2.3749995,
+            2.3749995
+          ]
+        },
+        "transfer_shared_held": {
+          "favorable": 0.5729166666666666,
+          "reversed": 0.43125,
+          "equal_mix": 0.5020833333333333,
+          "favorable_pairs": {
+            "only_better": 35,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 61
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 33,
+            "both": 0,
+            "neither": 63
+          },
+          "fold_cutoffs": [
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              2.3749995,
+              2.3749995
+            ],
+            [
+              3.5000005,
+              3.5000005
+            ],
+            [
+              2.125,
+              2.125
+            ],
+            [
+              3.375,
+              3.375
+            ]
+          ]
+        }
+      }
+    },
+    "llama3.1-8b": {
+      "original": {
+        "zero": {
+          "favorable": 0.5,
+          "reversed": 0.5,
+          "equal_mix": 0.5,
+          "favorable_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_specific_full": {
+          "favorable": 0.5625,
+          "reversed": 0.5,
+          "equal_mix": 0.53125,
+          "favorable_pairs": {
+            "only_better": 34,
+            "only_worse": 4,
+            "both": 17,
+            "neither": 41
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -1.25,
+            "always_pass"
+          ]
+        },
+        "refit_specific_held": {
+          "favorable": 0.5291666666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5145833333333334,
+          "favorable_pairs": {
+            "only_better": 15,
+            "only_worse": 1,
+            "both": 39,
+            "neither": 41
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -1.25,
+              "always_pass"
+            ],
+            [
+              -1.0625005,
+              "always_pass"
+            ],
+            [
+              -1.1250005,
+              "always_pass"
+            ],
+            [
+              -1.25,
+              "always_pass"
+            ],
+            [
+              -1.2500005,
+              "always_pass"
+            ],
+            [
+              -1.4375,
+              "always_pass"
+            ],
+            [
+              -1.3125005,
+              "always_pass"
+            ],
+            [
+              -1.25,
+              "always_pass"
+            ]
+          ]
+        },
+        "refit_shared_full": {
+          "favorable": 0.5270833333333333,
+          "reversed": 0.4979166666666667,
+          "equal_mix": 0.5125,
+          "favorable_pairs": {
+            "only_better": 13,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 83
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 1,
+            "both": 0,
+            "neither": 95
+          },
+          "cutoffs": [
+            -0.8750005,
+            -0.8750005
+          ]
+        },
+        "refit_shared_held": {
+          "favorable": 0.5270833333333333,
+          "reversed": 0.4625,
+          "equal_mix": 0.4947916666666667,
+          "favorable_pairs": {
+            "only_better": 14,
+            "only_worse": 1,
+            "both": 12,
+            "neither": 69
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 18,
+            "both": 3,
+            "neither": 75
+          },
+          "fold_cutoffs": [
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0625005,
+              -1.0625005
+            ],
+            [
+              -0.8750005,
+              -0.8750005
+            ],
+            [
+              -1.125,
+              -1.125
+            ],
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.25,
+              -1.25
+            ],
+            [
+              -0.8750005,
+              -0.8750005
+            ]
+          ]
+        },
+        "transfer_specific_full": {
+          "favorable": 0.5625,
+          "reversed": 0.5,
+          "equal_mix": 0.53125,
+          "favorable_pairs": {
+            "only_better": 34,
+            "only_worse": 4,
+            "both": 17,
+            "neither": 41
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -1.25,
+            "always_pass"
+          ]
+        },
+        "transfer_specific_held": {
+          "favorable": 0.5291666666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5145833333333334,
+          "favorable_pairs": {
+            "only_better": 15,
+            "only_worse": 1,
+            "both": 39,
+            "neither": 41
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -1.25,
+              "always_pass"
+            ],
+            [
+              -1.0625005,
+              "always_pass"
+            ],
+            [
+              -1.1250005,
+              "always_pass"
+            ],
+            [
+              -1.25,
+              "always_pass"
+            ],
+            [
+              -1.2500005,
+              "always_pass"
+            ],
+            [
+              -1.4375,
+              "always_pass"
+            ],
+            [
+              -1.3125005,
+              "always_pass"
+            ],
+            [
+              -1.25,
+              "always_pass"
+            ]
+          ]
+        },
+        "transfer_shared_full": {
+          "favorable": 0.5270833333333333,
+          "reversed": 0.4979166666666667,
+          "equal_mix": 0.5125,
+          "favorable_pairs": {
+            "only_better": 13,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 83
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 1,
+            "both": 0,
+            "neither": 95
+          },
+          "cutoffs": [
+            -0.8750005,
+            -0.8750005
+          ]
+        },
+        "transfer_shared_held": {
+          "favorable": 0.5270833333333333,
+          "reversed": 0.4625,
+          "equal_mix": 0.4947916666666667,
+          "favorable_pairs": {
+            "only_better": 14,
+            "only_worse": 1,
+            "both": 12,
+            "neither": 69
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 18,
+            "both": 3,
+            "neither": 75
+          },
+          "fold_cutoffs": [
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0625005,
+              -1.0625005
+            ],
+            [
+              -0.8750005,
+              -0.8750005
+            ],
+            [
+              -1.125,
+              -1.125
+            ],
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.25,
+              -1.25
+            ],
+            [
+              -0.8750005,
+              -0.8750005
+            ]
+          ]
+        }
+      },
+      "swapped": {
+        "zero": {
+          "favorable": 0.5,
+          "reversed": 0.5,
+          "equal_mix": 0.5,
+          "favorable_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_specific_full": {
+          "favorable": 0.5604166666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5302083333333334,
+          "favorable_pairs": {
+            "only_better": 30,
+            "only_worse": 1,
+            "both": 42,
+            "neither": 23
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -1.5,
+            "always_pass"
+          ]
+        },
+        "refit_specific_held": {
+          "favorable": 0.5291666666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5145833333333334,
+          "favorable_pairs": {
+            "only_better": 17,
+            "only_worse": 3,
+            "both": 39,
+            "neither": 37
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -1.5,
+              "always_pass"
+            ],
+            [
+              -1.3749995,
+              "always_pass"
+            ],
+            [
+              -1.5000005,
+              "always_pass"
+            ],
+            [
+              -1.2500005,
+              "always_pass"
+            ],
+            [
+              -1.6249995,
+              "always_pass"
+            ],
+            [
+              -1.3124995,
+              "always_pass"
+            ],
+            [
+              -1.5000005,
+              "always_pass"
+            ],
+            [
+              -1.5,
+              "always_pass"
+            ]
+          ]
+        },
+        "refit_shared_full": {
+          "favorable": 0.5583333333333333,
+          "reversed": 0.46458333333333335,
+          "equal_mix": 0.5114583333333333,
+          "favorable_pairs": {
+            "only_better": 30,
+            "only_worse": 2,
+            "both": 50,
+            "neither": 14
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 17,
+            "both": 71,
+            "neither": 8
+          },
+          "cutoffs": [
+            -1.5625,
+            -1.5625
+          ]
+        },
+        "refit_shared_held": {
+          "favorable": 0.5416666666666666,
+          "reversed": 0.4583333333333333,
+          "equal_mix": 0.5,
+          "favorable_pairs": {
+            "only_better": 22,
+            "only_worse": 2,
+            "both": 59,
+            "neither": 13
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 20,
+            "both": 71,
+            "neither": 5
+          },
+          "fold_cutoffs": [
+            [
+              -1.6249995,
+              -1.6249995
+            ],
+            [
+              -1.5625,
+              -1.5625
+            ],
+            [
+              -1.5000005,
+              -1.5000005
+            ],
+            [
+              -1.5625,
+              -1.5625
+            ],
+            [
+              -1.75,
+              -1.75
+            ],
+            [
+              -1.6249995,
+              -1.6249995
+            ],
+            [
+              -1.5625,
+              -1.5625
+            ],
+            [
+              -1.5625,
+              -1.5625
+            ]
+          ]
+        },
+        "transfer_specific_full": {
+          "favorable": 0.5416666666666666,
+          "reversed": 0.5,
+          "equal_mix": 0.5208333333333333,
+          "favorable_pairs": {
+            "only_better": 21,
+            "only_worse": 1,
+            "both": 5,
+            "neither": 69
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -1.25,
+            "always_pass"
+          ]
+        },
+        "transfer_specific_held": {
+          "favorable": 0.5333333333333333,
+          "reversed": 0.5,
+          "equal_mix": 0.5166666666666666,
+          "favorable_pairs": {
+            "only_better": 17,
+            "only_worse": 1,
+            "both": 19,
+            "neither": 59
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -1.25,
+              "always_pass"
+            ],
+            [
+              -1.0625005,
+              "always_pass"
+            ],
+            [
+              -1.1250005,
+              "always_pass"
+            ],
+            [
+              -1.25,
+              "always_pass"
+            ],
+            [
+              -1.2500005,
+              "always_pass"
+            ],
+            [
+              -1.4375,
+              "always_pass"
+            ],
+            [
+              -1.3125005,
+              "always_pass"
+            ],
+            [
+              -1.25,
+              "always_pass"
+            ]
+          ]
+        },
+        "transfer_shared_full": {
+          "favorable": 0.5,
+          "reversed": 0.4895833333333333,
+          "equal_mix": 0.49479166666666663,
+          "favorable_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 5,
+            "both": 0,
+            "neither": 91
+          },
+          "cutoffs": [
+            -0.8750005,
+            -0.8750005
+          ]
+        },
+        "transfer_shared_held": {
+          "favorable": 0.5270833333333333,
+          "reversed": 0.46875,
+          "equal_mix": 0.4979166666666667,
+          "favorable_pairs": {
+            "only_better": 14,
+            "only_worse": 1,
+            "both": 1,
+            "neither": 80
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 15,
+            "both": 6,
+            "neither": 75
+          },
+          "fold_cutoffs": [
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0625005,
+              -1.0625005
+            ],
+            [
+              -0.8750005,
+              -0.8750005
+            ],
+            [
+              -1.125,
+              -1.125
+            ],
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.25,
+              -1.25
+            ],
+            [
+              -0.8750005,
+              -0.8750005
+            ]
+          ]
+        }
+      },
+      "averaged": {
+        "zero": {
+          "favorable": 0.5,
+          "reversed": 0.5,
+          "equal_mix": 0.5,
+          "favorable_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_specific_full": {
+          "favorable": 0.5645833333333333,
+          "reversed": 0.5,
+          "equal_mix": 0.5322916666666666,
+          "favorable_pairs": {
+            "only_better": 31,
+            "only_worse": 0,
+            "both": 38,
+            "neither": 27
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -1.40625,
+            "always_pass"
+          ]
+        },
+        "refit_specific_held": {
+          "favorable": 0.5395833333333333,
+          "reversed": 0.5,
+          "equal_mix": 0.5197916666666667,
+          "favorable_pairs": {
+            "only_better": 21,
+            "only_worse": 2,
+            "both": 25,
+            "neither": 48
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -1.34375,
+              "always_pass"
+            ],
+            [
+              -1.21875,
+              "always_pass"
+            ],
+            [
+              -1.40625,
+              "always_pass"
+            ],
+            [
+              -1.21875,
+              "always_pass"
+            ],
+            [
+              -1.25000025,
+              "always_pass"
+            ],
+            [
+              -1.25,
+              "always_pass"
+            ],
+            [
+              -1.4375,
+              "always_pass"
+            ],
+            [
+              -1.31250025,
+              "always_pass"
+            ]
+          ]
+        },
+        "refit_shared_full": {
+          "favorable": 0.5645833333333333,
+          "reversed": 0.45208333333333334,
+          "equal_mix": 0.5083333333333333,
+          "favorable_pairs": {
+            "only_better": 31,
+            "only_worse": 0,
+            "both": 46,
+            "neither": 19
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 23,
+            "both": 49,
+            "neither": 24
+          },
+          "cutoffs": [
+            -1.4375,
+            -1.4375
+          ]
+        },
+        "refit_shared_held": {
+          "favorable": 0.5375,
+          "reversed": 0.4625,
+          "equal_mix": 0.5,
+          "favorable_pairs": {
+            "only_better": 20,
+            "only_worse": 2,
+            "both": 28,
+            "neither": 46
+          },
+          "reversed_pairs": {
+            "only_better": 1,
+            "only_worse": 19,
+            "both": 29,
+            "neither": 47
+          },
+          "fold_cutoffs": [
+            [
+              -1.09375,
+              -1.09375
+            ],
+            [
+              -1.09375,
+              -1.09375
+            ],
+            [
+              -1.4375,
+              -1.4375
+            ],
+            [
+              -1.4375,
+              -1.4375
+            ],
+            [
+              -1.4375,
+              -1.4375
+            ],
+            [
+              -1.25,
+              -1.25
+            ],
+            [
+              -1.4375,
+              -1.4375
+            ],
+            [
+              -1.15625025,
+              -1.15625025
+            ]
+          ]
+        },
+        "transfer_specific_full": {
+          "favorable": 0.5604166666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5302083333333334,
+          "favorable_pairs": {
+            "only_better": 31,
+            "only_worse": 2,
+            "both": 8,
+            "neither": 55
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "cutoffs": [
+            -1.25,
+            "always_pass"
+          ]
+        },
+        "transfer_specific_held": {
+          "favorable": 0.5354166666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5177083333333333,
+          "favorable_pairs": {
+            "only_better": 17,
+            "only_worse": 0,
+            "both": 29,
+            "neither": 50
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 96
+          },
+          "fold_cutoffs": [
+            [
+              -1.25,
+              "always_pass"
+            ],
+            [
+              -1.0625005,
+              "always_pass"
+            ],
+            [
+              -1.1250005,
+              "always_pass"
+            ],
+            [
+              -1.25,
+              "always_pass"
+            ],
+            [
+              -1.2500005,
+              "always_pass"
+            ],
+            [
+              -1.4375,
+              "always_pass"
+            ],
+            [
+              -1.3125005,
+              "always_pass"
+            ],
+            [
+              -1.25,
+              "always_pass"
+            ]
+          ]
+        },
+        "transfer_shared_full": {
+          "favorable": 0.5083333333333333,
+          "reversed": 0.4979166666666667,
+          "equal_mix": 0.503125,
+          "favorable_pairs": {
+            "only_better": 4,
+            "only_worse": 0,
+            "both": 0,
+            "neither": 92
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 1,
+            "both": 0,
+            "neither": 95
+          },
+          "cutoffs": [
+            -0.8750005,
+            -0.8750005
+          ]
+        },
+        "transfer_shared_held": {
+          "favorable": 0.5395833333333333,
+          "reversed": 0.4625,
+          "equal_mix": 0.5010416666666666,
+          "favorable_pairs": {
+            "only_better": 20,
+            "only_worse": 1,
+            "both": 4,
+            "neither": 71
+          },
+          "reversed_pairs": {
+            "only_better": 0,
+            "only_worse": 18,
+            "both": 3,
+            "neither": 75
+          },
+          "fold_cutoffs": [
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0625005,
+              -1.0625005
+            ],
+            [
+              -0.8750005,
+              -0.8750005
+            ],
+            [
+              -1.125,
+              -1.125
+            ],
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.25,
+              -1.25
+            ],
+            [
+              -0.8750005,
+              -0.8750005
+            ]
+          ]
+        }
+      }
+    },
+    "mistral-7b-v0.3": {
+      "original": {
+        "zero": {
+          "favorable": 0.60625,
+          "reversed": 0.44166666666666665,
+          "equal_mix": 0.5239583333333333,
+          "favorable_pairs": {
+            "only_better": 51,
+            "only_worse": 0,
+            "both": 15,
+            "neither": 30
+          },
+          "reversed_pairs": {
+            "only_better": 1,
+            "only_worse": 29,
+            "both": 11,
+            "neither": 55
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_specific_full": {
+          "favorable": 0.6375,
+          "reversed": 0.5020833333333333,
+          "equal_mix": 0.5697916666666667,
+          "favorable_pairs": {
+            "only_better": 66,
+            "only_worse": 0,
+            "both": 28,
+            "neither": 2
+          },
+          "reversed_pairs": {
+            "only_better": 4,
+            "only_worse": 3,
+            "both": 1,
+            "neither": 88
+          },
+          "cutoffs": [
+            -1.5,
+            1.5625
+          ]
+        },
+        "refit_specific_held": {
+          "favorable": 0.6375,
+          "reversed": 0.49583333333333335,
+          "equal_mix": 0.5666666666666667,
+          "favorable_pairs": {
+            "only_better": 66,
+            "only_worse": 0,
+            "both": 28,
+            "neither": 2
+          },
+          "reversed_pairs": {
+            "only_better": 4,
+            "only_worse": 6,
+            "both": 2,
+            "neither": 84
+          },
+          "fold_cutoffs": [
+            [
+              -1.5,
+              1.5625
+            ],
+            [
+              -1.5,
+              1.25
+            ],
+            [
+              -1.5,
+              1.5625
+            ],
+            [
+              -1.5,
+              1.5625
+            ],
+            [
+              -1.5,
+              2.3125
+            ],
+            [
+              -1.5,
+              1.2500005
+            ],
+            [
+              -1.5,
+              2.3125
+            ],
+            [
+              -1.5,
+              1.5625
+            ]
+          ]
+        },
+        "refit_shared_full": {
+          "favorable": 0.60625,
+          "reversed": 0.44166666666666665,
+          "equal_mix": 0.5239583333333333,
+          "favorable_pairs": {
+            "only_better": 51,
+            "only_worse": 0,
+            "both": 15,
+            "neither": 30
+          },
+          "reversed_pairs": {
+            "only_better": 1,
+            "only_worse": 29,
+            "both": 11,
+            "neither": 55
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_shared_held": {
+          "favorable": 0.5916666666666667,
+          "reversed": 0.44791666666666663,
+          "equal_mix": 0.5197916666666667,
+          "favorable_pairs": {
+            "only_better": 47,
+            "only_worse": 3,
+            "both": 8,
+            "neither": 38
+          },
+          "reversed_pairs": {
+            "only_better": 4,
+            "only_worse": 29,
+            "both": 5,
+            "neither": 58
+          },
+          "fold_cutoffs": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.8125,
+              0.8125
+            ],
+            [
+              0.8125,
+              0.8125
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.375,
+              1.375
+            ],
+            [
+              0.125,
+              0.125
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "transfer_specific_full": {
+          "favorable": 0.6375,
+          "reversed": 0.5020833333333333,
+          "equal_mix": 0.5697916666666667,
+          "favorable_pairs": {
+            "only_better": 66,
+            "only_worse": 0,
+            "both": 28,
+            "neither": 2
+          },
+          "reversed_pairs": {
+            "only_better": 4,
+            "only_worse": 3,
+            "both": 1,
+            "neither": 88
+          },
+          "cutoffs": [
+            -1.5,
+            1.5625
+          ]
+        },
+        "transfer_specific_held": {
+          "favorable": 0.6375,
+          "reversed": 0.49583333333333335,
+          "equal_mix": 0.5666666666666667,
+          "favorable_pairs": {
+            "only_better": 66,
+            "only_worse": 0,
+            "both": 28,
+            "neither": 2
+          },
+          "reversed_pairs": {
+            "only_better": 4,
+            "only_worse": 6,
+            "both": 2,
+            "neither": 84
+          },
+          "fold_cutoffs": [
+            [
+              -1.5,
+              1.5625
+            ],
+            [
+              -1.5,
+              1.25
+            ],
+            [
+              -1.5,
+              1.5625
+            ],
+            [
+              -1.5,
+              1.5625
+            ],
+            [
+              -1.5,
+              2.3125
+            ],
+            [
+              -1.5,
+              1.2500005
+            ],
+            [
+              -1.5,
+              2.3125
+            ],
+            [
+              -1.5,
+              1.5625
+            ]
+          ]
+        },
+        "transfer_shared_full": {
+          "favorable": 0.60625,
+          "reversed": 0.44166666666666665,
+          "equal_mix": 0.5239583333333333,
+          "favorable_pairs": {
+            "only_better": 51,
+            "only_worse": 0,
+            "both": 15,
+            "neither": 30
+          },
+          "reversed_pairs": {
+            "only_better": 1,
+            "only_worse": 29,
+            "both": 11,
+            "neither": 55
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "transfer_shared_held": {
+          "favorable": 0.5916666666666667,
+          "reversed": 0.44791666666666663,
+          "equal_mix": 0.5197916666666667,
+          "favorable_pairs": {
+            "only_better": 47,
+            "only_worse": 3,
+            "both": 8,
+            "neither": 38
+          },
+          "reversed_pairs": {
+            "only_better": 4,
+            "only_worse": 29,
+            "both": 5,
+            "neither": 58
+          },
+          "fold_cutoffs": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.8125,
+              0.8125
+            ],
+            [
+              0.8125,
+              0.8125
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.375,
+              1.375
+            ],
+            [
+              0.125,
+              0.125
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "swapped": {
+        "zero": {
+          "favorable": 0.5604166666666667,
+          "reversed": 0.4604166666666667,
+          "equal_mix": 0.5104166666666667,
+          "favorable_pairs": {
+            "only_better": 32,
+            "only_worse": 3,
+            "both": 22,
+            "neither": 39
+          },
+          "reversed_pairs": {
+            "only_better": 6,
+            "only_worse": 25,
+            "both": 18,
+            "neither": 47
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_specific_full": {
+          "favorable": 0.6041666666666667,
+          "reversed": 0.5104166666666666,
+          "equal_mix": 0.5572916666666667,
+          "favorable_pairs": {
+            "only_better": 50,
+            "only_worse": 0,
+            "both": 33,
+            "neither": 13
+          },
+          "reversed_pairs": {
+            "only_better": 6,
+            "only_worse": 1,
+            "both": 3,
+            "neither": 86
+          },
+          "cutoffs": [
+            -1.125,
+            1.8125
+          ]
+        },
+        "refit_specific_held": {
+          "favorable": 0.6041666666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5520833333333334,
+          "favorable_pairs": {
+            "only_better": 50,
+            "only_worse": 0,
+            "both": 33,
+            "neither": 13
+          },
+          "reversed_pairs": {
+            "only_better": 8,
+            "only_worse": 8,
+            "both": 3,
+            "neither": 77
+          },
+          "fold_cutoffs": [
+            [
+              -0.9375,
+              1.0625
+            ],
+            [
+              -1.125,
+              1.625
+            ],
+            [
+              -1.125,
+              1.8125
+            ],
+            [
+              -1.125,
+              1.8125
+            ],
+            [
+              -0.9375,
+              1.8125
+            ],
+            [
+              -0.9375,
+              1.625
+            ],
+            [
+              -1.125,
+              1.25
+            ],
+            [
+              -1.125,
+              1.0625
+            ]
+          ]
+        },
+        "refit_shared_full": {
+          "favorable": 0.5979166666666667,
+          "reversed": 0.44166666666666665,
+          "equal_mix": 0.5197916666666667,
+          "favorable_pairs": {
+            "only_better": 47,
+            "only_worse": 0,
+            "both": 39,
+            "neither": 10
+          },
+          "reversed_pairs": {
+            "only_better": 1,
+            "only_worse": 29,
+            "both": 48,
+            "neither": 18
+          },
+          "cutoffs": [
+            -1.4375,
+            -1.4375
+          ]
+        },
+        "refit_shared_held": {
+          "favorable": 0.5854166666666667,
+          "reversed": 0.4375,
+          "equal_mix": 0.5114583333333333,
+          "favorable_pairs": {
+            "only_better": 41,
+            "only_worse": 0,
+            "both": 47,
+            "neither": 8
+          },
+          "reversed_pairs": {
+            "only_better": 1,
+            "only_worse": 31,
+            "both": 54,
+            "neither": 10
+          },
+          "fold_cutoffs": [
+            [
+              -0.8125,
+              -0.8125
+            ],
+            [
+              -1.4375,
+              -1.4375
+            ],
+            [
+              -2.5625,
+              -2.5625
+            ],
+            [
+              -2.3124995,
+              -2.3124995
+            ],
+            [
+              -2.5625,
+              -2.5625
+            ],
+            [
+              -2.8125,
+              -2.8125
+            ],
+            [
+              -1.4375,
+              -1.4375
+            ],
+            [
+              -0.3750005,
+              -0.3750005
+            ]
+          ]
+        },
+        "transfer_specific_full": {
+          "favorable": 0.5916666666666667,
+          "reversed": 0.5041666666666667,
+          "equal_mix": 0.5479166666666666,
+          "favorable_pairs": {
+            "only_better": 44,
+            "only_worse": 0,
+            "both": 42,
+            "neither": 10
+          },
+          "reversed_pairs": {
+            "only_better": 7,
+            "only_worse": 5,
+            "both": 3,
+            "neither": 81
+          },
+          "cutoffs": [
+            -1.5,
+            1.5625
+          ]
+        },
+        "transfer_specific_held": {
+          "favorable": 0.5916666666666667,
+          "reversed": 0.5,
+          "equal_mix": 0.5458333333333334,
+          "favorable_pairs": {
+            "only_better": 44,
+            "only_worse": 0,
+            "both": 42,
+            "neither": 10
+          },
+          "reversed_pairs": {
+            "only_better": 6,
+            "only_worse": 6,
+            "both": 4,
+            "neither": 80
+          },
+          "fold_cutoffs": [
+            [
+              -1.5,
+              1.5625
+            ],
+            [
+              -1.5,
+              1.25
+            ],
+            [
+              -1.5,
+              1.5625
+            ],
+            [
+              -1.5,
+              1.5625
+            ],
+            [
+              -1.5,
+              2.3125
+            ],
+            [
+              -1.5,
+              1.2500005
+            ],
+            [
+              -1.5,
+              2.3125
+            ],
+            [
+              -1.5,
+              1.5625
+            ]
+          ]
+        },
+        "transfer_shared_full": {
+          "favorable": 0.5604166666666667,
+          "reversed": 0.4604166666666667,
+          "equal_mix": 0.5104166666666667,
+          "favorable_pairs": {
+            "only_better": 32,
+            "only_worse": 3,
+            "both": 22,
+            "neither": 39
+          },
+          "reversed_pairs": {
+            "only_better": 6,
+            "only_worse": 25,
+            "both": 18,
+            "neither": 47
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "transfer_shared_held": {
+          "favorable": 0.5479166666666667,
+          "reversed": 0.47291666666666665,
+          "equal_mix": 0.5104166666666667,
+          "favorable_pairs": {
+            "only_better": 29,
+            "only_worse": 6,
+            "both": 16,
+            "neither": 45
+          },
+          "reversed_pairs": {
+            "only_better": 9,
+            "only_worse": 22,
+            "both": 13,
+            "neither": 52
+          },
+          "fold_cutoffs": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.8125,
+              0.8125
+            ],
+            [
+              0.8125,
+              0.8125
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.375,
+              1.375
+            ],
+            [
+              0.125,
+              0.125
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "averaged": {
+        "zero": {
+          "favorable": 0.58125,
+          "reversed": 0.45416666666666666,
+          "equal_mix": 0.5177083333333333,
+          "favorable_pairs": {
+            "only_better": 42,
+            "only_worse": 3,
+            "both": 17,
+            "neither": 34
+          },
+          "reversed_pairs": {
+            "only_better": 3,
+            "only_worse": 25,
+            "both": 16,
+            "neither": 52
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "refit_specific_full": {
+          "favorable": 0.6270833333333333,
+          "reversed": 0.50625,
+          "equal_mix": 0.5666666666666667,
+          "favorable_pairs": {
+            "only_better": 61,
+            "only_worse": 0,
+            "both": 34,
+            "neither": 1
+          },
+          "reversed_pairs": {
+            "only_better": 5,
+            "only_worse": 2,
+            "both": 1,
+            "neither": 88
+          },
+          "cutoffs": [
+            -1.9375,
+            1.71875
+          ]
+        },
+        "refit_specific_held": {
+          "favorable": 0.625,
+          "reversed": 0.5,
+          "equal_mix": 0.5625,
+          "favorable_pairs": {
+            "only_better": 60,
+            "only_worse": 0,
+            "both": 36,
+            "neither": 0
+          },
+          "reversed_pairs": {
+            "only_better": 5,
+            "only_worse": 5,
+            "both": 3,
+            "neither": 83
+          },
+          "fold_cutoffs": [
+            [
+              -1.9375005,
+              1.53125
+            ],
+            [
+              -1.9375,
+              1.5
+            ],
+            [
+              -1.9375,
+              1.53125
+            ],
+            [
+              -1.9375,
+              1.71875
+            ],
+            [
+              -1.9375005,
+              2.3125
+            ],
+            [
+              -1.96875,
+              1.4375
+            ],
+            [
+              -1.9375,
+              2.3125
+            ],
+            [
+              -1.9375,
+              1.71875
+            ]
+          ]
+        },
+        "refit_shared_full": {
+          "favorable": 0.5979166666666667,
+          "reversed": 0.4458333333333333,
+          "equal_mix": 0.521875,
+          "favorable_pairs": {
+            "only_better": 48,
+            "only_worse": 1,
+            "both": 21,
+            "neither": 26
+          },
+          "reversed_pairs": {
+            "only_better": 3,
+            "only_worse": 29,
+            "both": 18,
+            "neither": 46
+          },
+          "cutoffs": [
+            -0.21875,
+            -0.21875
+          ]
+        },
+        "refit_shared_held": {
+          "favorable": 0.58125,
+          "reversed": 0.44791666666666663,
+          "equal_mix": 0.5145833333333334,
+          "favorable_pairs": {
+            "only_better": 41,
+            "only_worse": 2,
+            "both": 17,
+            "neither": 36
+          },
+          "reversed_pairs": {
+            "only_better": 2,
+            "only_worse": 27,
+            "both": 14,
+            "neither": 53
+          },
+          "fold_cutoffs": [
+            [
+              0.53125,
+              0.53125
+            ],
+            [
+              -0.21875,
+              -0.21875
+            ],
+            [
+              0.59375,
+              0.59375
+            ],
+            [
+              0.53125,
+              0.53125
+            ],
+            [
+              -0.625,
+              -0.625
+            ],
+            [
+              0.21875025,
+              0.21875025
+            ],
+            [
+              -0.21875,
+              -0.21875
+            ],
+            [
+              0.25,
+              0.25
+            ]
+          ]
+        },
+        "transfer_specific_full": {
+          "favorable": 0.61875,
+          "reversed": 0.5041666666666667,
+          "equal_mix": 0.5614583333333334,
+          "favorable_pairs": {
+            "only_better": 57,
+            "only_worse": 0,
+            "both": 33,
+            "neither": 6
+          },
+          "reversed_pairs": {
+            "only_better": 6,
+            "only_worse": 4,
+            "both": 2,
+            "neither": 84
+          },
+          "cutoffs": [
+            -1.5,
+            1.5625
+          ]
+        },
+        "transfer_specific_held": {
+          "favorable": 0.61875,
+          "reversed": 0.4979166666666667,
+          "equal_mix": 0.5583333333333333,
+          "favorable_pairs": {
+            "only_better": 57,
+            "only_worse": 0,
+            "both": 33,
+            "neither": 6
+          },
+          "reversed_pairs": {
+            "only_better": 4,
+            "only_worse": 5,
+            "both": 4,
+            "neither": 83
+          },
+          "fold_cutoffs": [
+            [
+              -1.5,
+              1.5625
+            ],
+            [
+              -1.5,
+              1.25
+            ],
+            [
+              -1.5,
+              1.5625
+            ],
+            [
+              -1.5,
+              1.5625
+            ],
+            [
+              -1.5,
+              2.3125
+            ],
+            [
+              -1.5,
+              1.2500005
+            ],
+            [
+              -1.5,
+              2.3125
+            ],
+            [
+              -1.5,
+              1.5625
+            ]
+          ]
+        },
+        "transfer_shared_full": {
+          "favorable": 0.58125,
+          "reversed": 0.45416666666666666,
+          "equal_mix": 0.5177083333333333,
+          "favorable_pairs": {
+            "only_better": 42,
+            "only_worse": 3,
+            "both": 17,
+            "neither": 34
+          },
+          "reversed_pairs": {
+            "only_better": 3,
+            "only_worse": 25,
+            "both": 16,
+            "neither": 52
+          },
+          "cutoffs": [
+            0.0,
+            0.0
+          ]
+        },
+        "transfer_shared_held": {
+          "favorable": 0.5666666666666667,
+          "reversed": 0.4604166666666667,
+          "equal_mix": 0.5135416666666667,
+          "favorable_pairs": {
+            "only_better": 36,
+            "only_worse": 4,
+            "both": 15,
+            "neither": 41
+          },
+          "reversed_pairs": {
+            "only_better": 6,
+            "only_worse": 25,
+            "both": 10,
+            "neither": 55
+          },
+          "fold_cutoffs": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.8125,
+              0.8125
+            ],
+            [
+              0.8125,
+              0.8125
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.375,
+              1.375
+            ],
+            [
+              0.125,
+              0.125
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "reversed_heldout_block_sensitivity": {
+    "gemma4-31b-it": {
+      "specific": {
+        "original": {
+          "estimate": 0.5,
+          "percentile95": [
+            0.5,
+            0.5
+          ]
+        },
+        "swapped": {
+          "estimate": 0.5625,
+          "percentile95": [
+            0.5291666666666667,
+            0.58125
+          ]
+        },
+        "averaged": {
+          "estimate": 0.4979166666666667,
+          "percentile95": [
+            0.4895833333333333,
+            0.5
+          ]
+        },
+        "swapped_minus_original": {
+          "estimate": 0.0625,
+          "percentile95": [
+            0.029166666666666674,
+            0.08125000000000004
+          ]
+        },
+        "averaged_minus_original": {
+          "estimate": -0.002083333333333326,
+          "percentile95": [
+            -0.010416666666666685,
+            0.0
+          ]
+        }
+      },
+      "shared": {
+        "original": {
+          "estimate": 0.49583333333333335,
+          "percentile95": [
+            0.4875,
+            0.4979166666666667
+          ]
+        },
+        "swapped": {
+          "estimate": 0.5625,
+          "percentile95": [
+            0.5291666666666667,
+            0.58125
+          ]
+        },
+        "averaged": {
+          "estimate": 0.5,
+          "percentile95": [
+            0.4895833333333333,
+            0.5041666666666667
+          ]
+        },
+        "swapped_minus_original": {
+          "estimate": 0.06666666666666665,
+          "percentile95": [
+            0.033333333333333326,
+            0.08958333333333335
+          ]
+        },
+        "averaged_minus_original": {
+          "estimate": 0.004166666666666652,
+          "percentile95": [
+            -0.006250000000000033,
+            0.010416666666666685
+          ]
+        }
+      }
+    },
+    "qwen3.8-27b": {
+      "specific": {
+        "original": {
+          "estimate": 0.5,
+          "percentile95": [
+            0.5,
+            0.5
+          ]
+        },
+        "swapped": {
+          "estimate": 0.5,
+          "percentile95": [
+            0.5,
+            0.5
+          ]
+        },
+        "averaged": {
+          "estimate": 0.5,
+          "percentile95": [
+            0.5,
+            0.5
+          ]
+        },
+        "swapped_minus_original": {
+          "estimate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ]
+        },
+        "averaged_minus_original": {
+          "estimate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "shared": {
+        "original": {
+          "estimate": 0.41875,
+          "percentile95": [
+            0.39791666666666664,
+            0.46041666666666664
+          ]
+        },
+        "swapped": {
+          "estimate": 0.4458333333333333,
+          "percentile95": [
+            0.4166666666666667,
+            0.46458333333333335
+          ]
+        },
+        "averaged": {
+          "estimate": 0.4458333333333333,
+          "percentile95": [
+            0.42083333333333334,
+            0.46875
+          ]
+        },
+        "swapped_minus_original": {
+          "estimate": 0.027083333333333293,
+          "percentile95": [
+            -0.02291666666666664,
+            0.054166666666666696
+          ]
+        },
+        "averaged_minus_original": {
+          "estimate": 0.027083333333333293,
+          "percentile95": [
+            -0.016666666666666663,
+            0.04999999999999999
+          ]
+        }
+      }
+    }
+  }
+}
