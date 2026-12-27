@@ -45,3 +45,29 @@ class TestQualification(unittest.TestCase):
             p=Path(tmp)/"checks.json"
             p.write_text('{"checks":{"identity":false,"identity":true}}')
             with self.assertRaises(ValueError): read_json(p)
+    def test_new_freeze_requires_gate_review(self):
+        from register import validate_gate_review
+        validate_gate_review(self.p)
+        del self.p["checks"]["identity"]["gate_review"]["continuous_alternative"]
+        with self.assertRaises(ValueError): validate_gate_review(self.p)
+    def test_gate_review_matches_dependencies(self):
+        from register import validate_gate_review
+        self.p["checks"]["identity"]["gate_review"]["unaffected_claims"]=["success_ranking"]
+        with self.assertRaises(ValueError): validate_gate_review(self.p)
+    def test_behavior_is_not_an_admission_gate(self):
+        from register import validate_gate_review
+        self.p["checks"]["failure_sign"]["gate_review"]["role"]="behavioral_outcome"
+        self.p["collection_requires"].append("failure_sign")
+        self.p["checks"]["failure_sign"]["collection_stop_reason"]="Requires success."
+        with self.assertRaises(ValueError): validate_gate_review(self.p)
+    def test_mislabelled_operational_gate(self):
+        from register import validate_gate_review
+        self.p["checks"]["failure_sign"]["gate_review"]["role"]="operational"
+        with self.assertRaises(ValueError): validate_gate_review(self.p)
+    def test_cannot_block_surviving_endpoint(self):
+        from register import validate_gate_review
+        check=self.p["checks"]["failure_sign"]
+        check["gate_review"]["role"]="measurement_validity"
+        check["collection_stop_reason"]="Separate instrument failed."
+        self.p["collection_requires"].append("failure_sign")
+        with self.assertRaises(ValueError): validate_gate_review(self.p)

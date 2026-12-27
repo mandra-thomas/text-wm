@@ -8,14 +8,85 @@
   "wording_scope": "One fixed description. Inference applies to the tested wording.",
   "invalid_output_policy": "Retain ties, invalid answers and incomplete generations. Report denominators and bounds.",
   "checks": {
-    "identity": {"category":"integrity","criterion":"Verify the declared checkpoint, prompt, scorer and journal."},
-    "capacity": {"category":"resources","criterion":"Verify authorization and that projected runtime fits the registered allowance."},
-    "success_order": {"category":"discrimination","criterion":"Illustrative: require at least seven strict wins in eight matched known-outcome pairs."},
-    "failure_sign": {"category":"classification","criterion":"Illustrative: require seven of eight strictly correct signs in each true class."}
+    "identity": {
+      "category": "integrity",
+      "criterion": "Verify the declared checkpoint, prompt, scorer and journal.",
+      "gate_review": {
+        "role": "measurement_validity",
+        "claims_required": [
+          "success_ranking",
+          "failure_classification"
+        ],
+        "unaffected_claims": [],
+        "failure_rationale": "The weights and scorer define the measurement for both endpoints.",
+        "continuous_alternative": "Publish receipt hashes and repeat discrepancy. A mismatched checkpoint cannot supply these estimates."
+      }
+    },
+    "capacity": {
+      "category": "resources",
+      "criterion": "Verify authorization and that projected runtime fits the registered allowance.",
+      "gate_review": {
+        "role": "operational",
+        "claims_required": [],
+        "unaffected_claims": [
+          "success_ranking",
+          "failure_classification"
+        ],
+        "failure_rationale": "Holds acquisition if spending lacks authorization or exceeds the allowance. Verified prior results persist.",
+        "continuous_alternative": "Report projected and remaining GPU hours alongside the admission decision."
+      }
+    },
+    "success_order": {
+      "category": "discrimination",
+      "criterion": "Illustrative: require at least seven strict wins in eight matched known-outcome pairs.",
+      "gate_review": {
+        "role": "explanatory_prerequisite",
+        "claims_required": [
+          "success_ranking"
+        ],
+        "unaffected_claims": [
+          "failure_classification"
+        ],
+        "failure_rationale": "Attributing a cue ranking to a physical forecast requires evidence that this score distinguishes revealed outcomes. The observed ranks remain reportable.",
+        "continuous_alternative": "Report matched win counts, ties, separation and across-case AUROC for the full set."
+      }
+    },
+    "failure_sign": {
+      "category": "classification",
+      "criterion": "Illustrative: require seven of eight strictly correct signs in each true class.",
+      "gate_review": {
+        "role": "explanatory_prerequisite",
+        "claims_required": [
+          "failure_classification"
+        ],
+        "unaffected_claims": [
+          "success_ranking"
+        ],
+        "failure_rationale": "A claim of reliable binary decisions at this cutoff requires accurate known-outcome classifications in both true classes. Report any failure as observed behavior.",
+        "continuous_alternative": "Publish separate true-class accuracies, score distributions and within-family rankings."
+      }
+    }
   },
-  "collection_requires": ["identity","capacity"],
+  "collection_requires": [
+    "identity",
+    "capacity"
+  ],
   "claims": {
-    "success_ranking": {"tier":"supplementary","estimand":"Share of families with the correct cue order under both strong rules on success questions.","requires":["identity","success_order"]},
-    "failure_classification": {"tier":"supplementary","estimand":"Accuracy of the fixed zero cutoff on failure questions.","requires":["identity","failure_sign"]}
+    "success_ranking": {
+      "tier": "supplementary",
+      "estimand": "Share of families with the correct cue order under both strong rules on success questions.",
+      "requires": [
+        "identity",
+        "success_order"
+      ]
+    },
+    "failure_classification": {
+      "tier": "supplementary",
+      "estimand": "Accuracy of the fixed zero cutoff on failure questions.",
+      "requires": [
+        "identity",
+        "failure_sign"
+      ]
+    }
   }
 }

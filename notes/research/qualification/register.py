@@ -54,6 +54,34 @@ def validate(policy):
         if not claim["requires"] and claim["tier"] != "descriptive":
             raise ValueError(f"Missing qualification for {name}")
 
+def validate_gate_review(policy):
+    """Check that each gate's stated consequences agree with the claim dependencies."""
+    validate(policy)
+    claims = set(policy["claims"])
+    roles = {"operational", "measurement_validity", "explanatory_prerequisite", "behavioral_outcome"}
+    for name, check in policy["checks"].items():
+        review = check.get("gate_review", {})
+        if review.get("role") not in roles:
+            raise ValueError(f"Declare the scientific role of {name}")
+        for field in ("failure_rationale", "continuous_alternative"):
+            if not nonempty(review.get(field)):
+                raise ValueError(f"Explain {field} for {name}")
+        needed = {key for key, claim in policy["claims"].items()
+                  if name in claim["requires"] or check["category"] == "integrity"}
+        for field, expected in (("claims_required", needed), ("unaffected_claims", claims-needed)):
+            values = review.get(field)
+            if (not isinstance(values, list) or not all(nonempty(v) for v in values)
+                    or len(values) != len(set(values)) or set(values) != expected):
+                raise ValueError(f"{name}: {field} must match the registered claim dependencies")
+        if review["role"] == "operational" and check["category"] not in {"infrastructure", "resources"}:
+            raise ValueError(f"{name} is a scientific or measurement check, not an operational constraint")
+        if (name in policy["collection_requires"] and review["role"] == "measurement_validity"
+                and claims-needed):
+            raise ValueError(f"{name} cannot hold collection for independently usable endpoints")
+        if name in policy["collection_requires"] and review["role"] in {"behavioral_outcome", "explanatory_prerequisite"}:
+            raise ValueError(f"{name} can restrict interpretation or be reported as an outcome; "
+                             "it cannot stop collection of the panel")
+
 def seal(policy):
     validate(policy)
     data=json.dumps(policy,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
@@ -108,6 +136,7 @@ def main():
     args=parser.parse_args()
     if args.command=="freeze":
         policy=read_json(args.policy)
+        validate_gate_review(policy)
         publish_once(args.registration,dict(policy=policy,sha256=seal(policy)))
     else:
         frozen=read_json(args.registration)
