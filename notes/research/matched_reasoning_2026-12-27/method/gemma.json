@@ -1,0 +1,95 @@
+{
+  "policy": {
+    "authorization_reference": "December 27 direct authorization for matched reasoning, within the existing FINAL26 checkpoint reasoning allowance.",
+    "checks": {
+      "capacity": {
+        "category": "resources",
+        "criterion": "New inference must fit the authorized allowance.",
+        "gate_review": {
+          "claims_required": [],
+          "continuous_alternative": "Report elapsed seconds, observed speed and conservative forecast.",
+          "failure_rationale": "New inference must fit the authorized allowance.",
+          "role": "operational",
+          "unaffected_claims": [
+            "strict",
+            "semantic"
+          ]
+        }
+      },
+      "identity": {
+        "category": "integrity",
+        "criterion": "Weights, tokenizer, prompt and raw scorer identify both measurements.",
+        "gate_review": {
+          "claims_required": [
+            "strict",
+            "semantic"
+          ],
+          "continuous_alternative": "Report pinned revisions, prompt hashes and smoke repeat discrepancy.",
+          "failure_rationale": "Weights, tokenizer, prompt and raw scorer identify both measurements.",
+          "role": "measurement_validity",
+          "unaffected_claims": []
+        }
+      },
+      "complete": {
+        "category": "format",
+        "criterion": "All modes and prompts are needed to identify the matched finite sample.",
+        "gate_review": {
+          "role": "measurement_validity",
+          "claims_required": [
+            "strict",
+            "semantic"
+          ],
+          "unaffected_claims": [],
+          "failure_rationale": "All modes and prompts are needed to identify the matched finite sample.",
+          "continuous_alternative": "Publish counts of completions, reader agreement or missingness and uncertainty."
+        }
+      },
+      "semantic_validation": {
+        "category": "format",
+        "criterion": "Semantic extraction requires independent agreement on ambiguous/noncanonical outputs.",
+        "gate_review": {
+          "role": "measurement_validity",
+          "claims_required": [
+            "semantic"
+          ],
+          "unaffected_claims": [
+            "strict"
+          ],
+          "failure_rationale": "Semantic extraction requires independent agreement on ambiguous/noncanonical outputs.",
+          "continuous_alternative": "Publish counts of completions, reader agreement or missingness and uncertainty."
+        }
+      }
+    },
+    "claims": {
+      "strict": {
+        "tier": "supplementary",
+        "estimand": "Bounded on-minus-off accuracy with literal binary format.",
+        "requires": [
+          "identity",
+          "complete"
+        ]
+      },
+      "semantic": {
+        "tier": "supplementary",
+        "estimand": "Bounded on-minus-off accuracy after independently validated semantic extraction.",
+        "requires": [
+          "identity",
+          "complete",
+          "semantic_validation"
+        ]
+      }
+    },
+    "collection_rationale": "Collect matched literal responses and validity even when independent semantic validation fails.",
+    "collection_requires": [
+      "identity",
+      "capacity"
+    ],
+    "gpu_hour_ceiling": 11,
+    "invalid_output_policy": "All unresolved outcomes retain worst/best bounds; strict and validated semantic outcomes reported separately.",
+    "model": "gemma 842da3794eaa0b77d5f08bae87a17459d91ff475",
+    "study": "Matched native reasoning with common output limit",
+    "units": "Family-matched contrasts within checkpoint, 10000 family bootstrap draws.",
+    "wording_scope": "Original sixteen paired one-box evaluation families and fixed native prompts."
+  },
+  "sha256": "dc8d4018e16f9dfc494680b092316415114820757910f3fe6eae27152da51f62"
+}
