@@ -1,0 +1,95 @@
+{
+  "policy": {
+    "authorization_reference": "Owner approved four H100-hours total, two per model, 2026-12-27.",
+    "checks": {
+      "capacity": {
+        "category": "resources",
+        "criterion": "New inference must fit the authorized allowance.",
+        "gate_review": {
+          "claims_required": [],
+          "continuous_alternative": "Report elapsed seconds, observed speed and conservative forecast.",
+          "failure_rationale": "New inference must fit the authorized allowance.",
+          "role": "operational",
+          "unaffected_claims": [
+            "diagnostic",
+            "instruction"
+          ]
+        }
+      },
+      "diagnostic_complete": {
+        "category": "format",
+        "criterion": "Paired attribution requires both test laws and verified reused controls.",
+        "gate_review": {
+          "claims_required": [
+            "diagnostic"
+          ],
+          "continuous_alternative": "Report completed rows, ties and signed gaps for complete verified panel.",
+          "failure_rationale": "Paired attribution requires both test laws and verified reused controls.",
+          "role": "measurement_validity",
+          "unaffected_claims": [
+            "instruction"
+          ]
+        }
+      },
+      "identity": {
+        "category": "integrity",
+        "criterion": "Weights, tokenizer, prompt and raw scorer identify both measurements.",
+        "gate_review": {
+          "claims_required": [
+            "instruction",
+            "diagnostic"
+          ],
+          "continuous_alternative": "Report pinned revisions, prompt hashes and smoke repeat discrepancy.",
+          "failure_rationale": "Weights, tokenizer, prompt and raw scorer identify both measurements.",
+          "role": "measurement_validity",
+          "unaffected_claims": []
+        }
+      },
+      "instruction_complete": {
+        "category": "format",
+        "criterion": "Missing cells can change the joint ranking and averaged gap.",
+        "gate_review": {
+          "claims_required": [
+            "instruction"
+          ],
+          "continuous_alternative": "Show roster counts and ties; withhold incomplete primary fraction.",
+          "failure_rationale": "Missing cells can change the joint ranking and averaged gap.",
+          "role": "measurement_validity",
+          "unaffected_claims": [
+            "diagnostic"
+          ]
+        }
+      }
+    },
+    "claims": {
+      "diagnostic": {
+        "estimand": "Paired change in two-rule correct diagnostic rankings when supplying the fault posterior under each diagnostic direction, with correct direction under both test mechanisms.",
+        "requires": [
+          "identity",
+          "diagnostic_complete"
+        ],
+        "tier": "supplementary"
+      },
+      "instruction": {
+        "estimand": "Joint rule-correct family fraction after within-cue order averaging by form, with mean positional and evidence components.",
+        "requires": [
+          "identity",
+          "instruction_complete"
+        ],
+        "tier": "supplementary"
+      }
+    },
+    "collection_rationale": "Compare within-family listing swaps and matched posterior interventions; neither depends on the other succeeding.",
+    "collection_requires": [
+      "identity",
+      "capacity"
+    ],
+    "gpu_hour_ceiling": 2,
+    "invalid_output_policy": "Ties are incorrect on strict rankings. Report counts and incomplete panels. Do not impute missing scores.",
+    "model": "qwen 37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "study": "Assigned pickup instructions and supplied fault posterior",
+    "units": "32 matched families per domain; report separately per model and fixed format.",
+    "wording_scope": "Tested English instruction descriptions and maintenance percentages."
+  },
+  "sha256": "afc967e0df46ea1cc2cbfe147e248178824ec5921b5bff9bcbcf0fc084ed078c"
+}
