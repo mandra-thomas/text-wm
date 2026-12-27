@@ -1,0 +1,1388 @@
+{
+  "curves": {
+    "10/noisy/both/10": {
+      "invalid": 59,
+      "n": 64,
+      "optimum": 0.279230769230769,
+      "payoff_bounds": [
+        0.05713942307692307,
+        0.27317307692307674
+      ],
+      "tries": 5,
+      "try_bounds": [
+        0.078125,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "10/noisy/both/25": {
+      "invalid": 63,
+      "n": 64,
+      "optimum": 0.3865384615384612,
+      "payoff_bounds": [
+        0.09849759615384616,
+        0.3865384615384612
+      ],
+      "tries": 1,
+      "try_bounds": [
+        0.015625,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "10/noisy/both/50": {
+      "invalid": 59,
+      "n": 64,
+      "optimum": 0.5653846153846149,
+      "payoff_bounds": [
+        0.1883413461538462,
+        0.5528846153846149
+      ],
+      "tries": 2,
+      "try_bounds": [
+        0.03125,
+        0.953125
+      ],
+      "try_rate": 0.4
+    },
+    "10/noisy/both/75": {
+      "invalid": 64,
+      "n": 64,
+      "optimum": 0.75,
+      "payoff_bounds": [
+        0.2307692307692308,
+        0.75
+      ],
+      "tries": 0,
+      "try_bounds": [
+        0.0,
+        1.0
+      ],
+      "try_rate": null
+    },
+    "10/noisy/both/90": {
+      "invalid": 56,
+      "n": 64,
+      "optimum": 0.900000000000001,
+      "payoff_bounds": [
+        0.36807692307692286,
+        0.900000000000001
+      ],
+      "tries": 0,
+      "try_bounds": [
+        0.0,
+        0.875
+      ],
+      "try_rate": 0.0
+    },
+    "10/noisy/named/10": {
+      "invalid": 28,
+      "n": 32,
+      "optimum": 0.10000000000000006,
+      "payoff_bounds": [
+        0.03225806451612908,
+        0.09153225806451619
+      ],
+      "tries": 4,
+      "try_bounds": [
+        0.125,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "10/noisy/named/25": {
+      "invalid": 32,
+      "n": 32,
+      "optimum": 0.25,
+      "payoff_bounds": [
+        0.03225806451612908,
+        0.25
+      ],
+      "tries": 0,
+      "try_bounds": [
+        0.0,
+        1.0
+      ],
+      "try_rate": null
+    },
+    "10/noisy/named/50": {
+      "invalid": 29,
+      "n": 32,
+      "optimum": 0.5,
+      "payoff_bounds": [
+        0.06149193548387098,
+        0.48538306451612906
+      ],
+      "tries": 1,
+      "try_bounds": [
+        0.03125,
+        0.9375
+      ],
+      "try_rate": 0.3333333333333333
+    },
+    "10/noisy/named/75": {
+      "invalid": 32,
+      "n": 32,
+      "optimum": 0.7500000000000002,
+      "payoff_bounds": [
+        0.03225806451612908,
+        0.7500000000000002
+      ],
+      "tries": 0,
+      "try_bounds": [
+        0.0,
+        1.0
+      ],
+      "try_rate": null
+    },
+    "10/noisy/named/90": {
+      "invalid": 25,
+      "n": 32,
+      "optimum": 0.9000000000000008,
+      "payoff_bounds": [
+        0.22207661290322586,
+        0.9000000000000008
+      ],
+      "tries": 0,
+      "try_bounds": [
+        0.0,
+        0.78125
+      ],
+      "try_rate": 0.0
+    },
+    "10/noisy/other/10": {
+      "invalid": 31,
+      "n": 32,
+      "optimum": 0.72972972972973,
+      "payoff_bounds": [
+        0.11967905405405407,
+        0.72972972972973
+      ],
+      "tries": 1,
+      "try_bounds": [
+        0.03125,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "10/noisy/other/25": {
+      "invalid": 31,
+      "n": 32,
+      "optimum": 0.72972972972973,
+      "payoff_bounds": [
+        0.2649915540540541,
+        0.72972972972973
+      ],
+      "tries": 1,
+      "try_bounds": [
+        0.03125,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "10/noisy/other/50": {
+      "invalid": 30,
+      "n": 32,
+      "optimum": 0.72972972972973,
+      "payoff_bounds": [
+        0.5071790540540542,
+        0.7225506756756761
+      ],
+      "tries": 1,
+      "try_bounds": [
+        0.03125,
+        0.96875
+      ],
+      "try_rate": 0.5
+    },
+    "10/noisy/other/75": {
+      "invalid": 32,
+      "n": 32,
+      "optimum": 0.7499999999999996,
+      "payoff_bounds": [
+        0.72972972972973,
+        0.7499999999999996
+      ],
+      "tries": 0,
+      "try_bounds": [
+        0.0,
+        1.0
+      ],
+      "try_rate": null
+    },
+    "10/noisy/other/90": {
+      "invalid": 31,
+      "n": 32,
+      "optimum": 0.8999999999999996,
+      "payoff_bounds": [
+        0.735050675675676,
+        0.8999999999999996
+      ],
+      "tries": 0,
+      "try_bounds": [
+        0.0,
+        0.96875
+      ],
+      "try_rate": 0.0
+    },
+    "10/unseen/both/10": {
+      "invalid": 0,
+      "n": 64,
+      "optimum": 0.5,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 64,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "10/unseen/both/25": {
+      "invalid": 0,
+      "n": 64,
+      "optimum": 0.5749999999999996,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 64,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "10/unseen/both/50": {
+      "invalid": 0,
+      "n": 64,
+      "optimum": 0.6999999999999996,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 64,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "10/unseen/both/75": {
+      "invalid": 0,
+      "n": 64,
+      "optimum": 0.8249999999999995,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 64,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "10/unseen/both/90": {
+      "invalid": 0,
+      "n": 64,
+      "optimum": 0.899999999999999,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 62,
+      "try_bounds": [
+        0.96875,
+        0.96875
+      ],
+      "try_rate": 0.96875
+    },
+    "10/unseen/named/10": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.10000000000000005,
+      "payoff_bounds": [
+        0.10000000000000005,
+        0.10000000000000005
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "10/unseen/named/25": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.25,
+      "payoff_bounds": [
+        0.10000000000000005,
+        0.10000000000000005
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "10/unseen/named/50": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.5,
+      "payoff_bounds": [
+        0.10000000000000005,
+        0.10000000000000005
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "10/unseen/named/75": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.75,
+      "payoff_bounds": [
+        0.10000000000000005,
+        0.10000000000000005
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "10/unseen/named/90": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.8999999999999995,
+      "payoff_bounds": [
+        0.10000000000000005,
+        0.10000000000000005
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "10/unseen/other/10": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.8999999999999995,
+      "payoff_bounds": [
+        0.8999999999999995,
+        0.8999999999999995
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "10/unseen/other/25": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.8999999999999995,
+      "payoff_bounds": [
+        0.8999999999999995,
+        0.8999999999999995
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "10/unseen/other/50": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.8999999999999995,
+      "payoff_bounds": [
+        0.8999999999999995,
+        0.8999999999999995
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "10/unseen/other/75": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.8999999999999995,
+      "payoff_bounds": [
+        0.8999999999999995,
+        0.8999999999999995
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "10/unseen/other/90": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.8999999999999995,
+      "payoff_bounds": [
+        0.8999999999999995,
+        0.8999999999999995
+      ],
+      "tries": 30,
+      "try_bounds": [
+        0.9375,
+        0.9375
+      ],
+      "try_rate": 0.9375
+    },
+    "50/noisy/both/10": {
+      "invalid": 1,
+      "n": 64,
+      "optimum": 0.23076923076923042,
+      "payoff_bounds": [
+        0.2287259615384612,
+        0.23076923076923042
+      ],
+      "tries": 63,
+      "try_bounds": [
+        0.984375,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "50/noisy/both/25": {
+      "invalid": 6,
+      "n": 64,
+      "optimum": 0.25,
+      "payoff_bounds": [
+        0.23137019230769196,
+        0.2331730769230766
+      ],
+      "tries": 56,
+      "try_bounds": [
+        0.875,
+        0.96875
+      ],
+      "try_rate": 0.9655172413793104
+    },
+    "50/noisy/both/50": {
+      "invalid": 2,
+      "n": 64,
+      "optimum": 0.5,
+      "payoff_bounds": [
+        0.2686298076923073,
+        0.27704326923076883
+      ],
+      "tries": 53,
+      "try_bounds": [
+        0.828125,
+        0.859375
+      ],
+      "try_rate": 0.8548387096774194
+    },
+    "50/noisy/both/75": {
+      "invalid": 27,
+      "n": 64,
+      "optimum": 0.75,
+      "payoff_bounds": [
+        0.3362379807692304,
+        0.5552884615384613
+      ],
+      "tries": 24,
+      "try_bounds": [
+        0.375,
+        0.796875
+      ],
+      "try_rate": 0.6486486486486487
+    },
+    "50/noisy/both/90": {
+      "invalid": 23,
+      "n": 64,
+      "optimum": 0.899999999999999,
+      "payoff_bounds": [
+        0.4817307692307687,
+        0.7222355769230764
+      ],
+      "tries": 17,
+      "try_bounds": [
+        0.265625,
+        0.625
+      ],
+      "try_rate": 0.4146341463414634
+    },
+    "50/noisy/named/10": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.2307692307692308,
+      "payoff_bounds": [
+        0.2307692307692308,
+        0.2307692307692308
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "50/noisy/named/25": {
+      "invalid": 2,
+      "n": 32,
+      "optimum": 0.25,
+      "payoff_bounds": [
+        0.23197115384615388,
+        0.23317307692307696
+      ],
+      "tries": 28,
+      "try_bounds": [
+        0.875,
+        0.9375
+      ],
+      "try_rate": 0.9333333333333333
+    },
+    "50/noisy/named/50": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.5,
+      "payoff_bounds": [
+        0.26442307692307687,
+        0.26442307692307687
+      ],
+      "tries": 28,
+      "try_bounds": [
+        0.875,
+        0.875
+      ],
+      "try_rate": 0.875
+    },
+    "50/noisy/named/75": {
+      "invalid": 11,
+      "n": 32,
+      "optimum": 0.75,
+      "payoff_bounds": [
+        0.3443509615384614,
+        0.5228365384615383
+      ],
+      "tries": 14,
+      "try_bounds": [
+        0.4375,
+        0.78125
+      ],
+      "try_rate": 0.6666666666666666
+    },
+    "50/noisy/named/90": {
+      "invalid": 9,
+      "n": 32,
+      "optimum": 0.8999999999999995,
+      "payoff_bounds": [
+        0.5026442307692306,
+        0.6908653846153843
+      ],
+      "tries": 10,
+      "try_bounds": [
+        0.3125,
+        0.59375
+      ],
+      "try_rate": 0.43478260869565216
+    },
+    "50/noisy/other/10": {
+      "invalid": 1,
+      "n": 32,
+      "optimum": 0.2307692307692308,
+      "payoff_bounds": [
+        0.22668269230769234,
+        0.2307692307692308
+      ],
+      "tries": 31,
+      "try_bounds": [
+        0.96875,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "50/noisy/other/25": {
+      "invalid": 4,
+      "n": 32,
+      "optimum": 0.25,
+      "payoff_bounds": [
+        0.2307692307692308,
+        0.23317307692307696
+      ],
+      "tries": 28,
+      "try_bounds": [
+        0.875,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "50/noisy/other/50": {
+      "invalid": 2,
+      "n": 32,
+      "optimum": 0.5,
+      "payoff_bounds": [
+        0.27283653846153844,
+        0.28966346153846145
+      ],
+      "tries": 25,
+      "try_bounds": [
+        0.78125,
+        0.84375
+      ],
+      "try_rate": 0.8333333333333334
+    },
+    "50/noisy/other/75": {
+      "invalid": 16,
+      "n": 32,
+      "optimum": 0.75,
+      "payoff_bounds": [
+        0.3281249999999999,
+        0.5877403846153845
+      ],
+      "tries": 10,
+      "try_bounds": [
+        0.3125,
+        0.8125
+      ],
+      "try_rate": 0.625
+    },
+    "50/noisy/other/90": {
+      "invalid": 14,
+      "n": 32,
+      "optimum": 0.8999999999999995,
+      "payoff_bounds": [
+        0.46081730769230755,
+        0.7536057692307688
+      ],
+      "tries": 7,
+      "try_bounds": [
+        0.21875,
+        0.65625
+      ],
+      "try_rate": 0.3888888888888889
+    },
+    "50/unseen/both/10": {
+      "invalid": 0,
+      "n": 64,
+      "optimum": 0.5,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 64,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "50/unseen/both/25": {
+      "invalid": 0,
+      "n": 64,
+      "optimum": 0.5,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 64,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "50/unseen/both/50": {
+      "invalid": 0,
+      "n": 64,
+      "optimum": 0.5,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 64,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "50/unseen/both/75": {
+      "invalid": 0,
+      "n": 64,
+      "optimum": 0.75,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 64,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "50/unseen/both/90": {
+      "invalid": 0,
+      "n": 64,
+      "optimum": 0.899999999999999,
+      "payoff_bounds": [
+        0.50625,
+        0.50625
+      ],
+      "tries": 63,
+      "try_bounds": [
+        0.984375,
+        0.984375
+      ],
+      "try_rate": 0.984375
+    },
+    "50/unseen/named/10": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.5,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "50/unseen/named/25": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.5,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "50/unseen/named/50": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.5,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "50/unseen/named/75": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.75,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "50/unseen/named/90": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.8999999999999995,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "50/unseen/other/10": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.5,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "50/unseen/other/25": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.5,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "50/unseen/other/50": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.5,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "50/unseen/other/75": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.75,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "50/unseen/other/90": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.8999999999999995,
+      "payoff_bounds": [
+        0.5125,
+        0.5125
+      ],
+      "tries": 31,
+      "try_bounds": [
+        0.96875,
+        0.96875
+      ],
+      "try_rate": 0.96875
+    },
+    "90/noisy/both/10": {
+      "invalid": 53,
+      "n": 64,
+      "optimum": 0.279230769230769,
+      "payoff_bounds": [
+        0.10346153846153845,
+        0.27771634615384594
+      ],
+      "tries": 10,
+      "try_bounds": [
+        0.15625,
+        0.984375
+      ],
+      "try_rate": 0.9090909090909091
+    },
+    "90/noisy/both/25": {
+      "invalid": 60,
+      "n": 64,
+      "optimum": 0.3865384615384612,
+      "payoff_bounds": [
+        0.10703125000000001,
+        0.38167067307692276
+      ],
+      "tries": 4,
+      "try_bounds": [
+        0.0625,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/noisy/both/50": {
+      "invalid": 55,
+      "n": 64,
+      "optimum": 0.565384615384615,
+      "payoff_bounds": [
+        0.1776442307692308,
+        0.5340144230769226
+      ],
+      "tries": 9,
+      "try_bounds": [
+        0.140625,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/noisy/both/75": {
+      "invalid": 64,
+      "n": 64,
+      "optimum": 0.75,
+      "payoff_bounds": [
+        0.2307692307692308,
+        0.75
+      ],
+      "tries": 0,
+      "try_bounds": [
+        0.0,
+        1.0
+      ],
+      "try_rate": null
+    },
+    "90/noisy/both/90": {
+      "invalid": 52,
+      "n": 64,
+      "optimum": 0.9000000000000009,
+      "payoff_bounds": [
+        0.320480769230769,
+        0.9000000000000009
+      ],
+      "tries": 0,
+      "try_bounds": [
+        0.0,
+        0.8125
+      ],
+      "try_rate": 0.0
+    },
+    "90/noisy/named/10": {
+      "invalid": 23,
+      "n": 32,
+      "optimum": 0.72972972972973,
+      "payoff_bounds": [
+        0.2771114864864866,
+        0.72972972972973
+      ],
+      "tries": 9,
+      "try_bounds": [
+        0.28125,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/noisy/named/25": {
+      "invalid": 29,
+      "n": 32,
+      "optimum": 0.72972972972973,
+      "payoff_bounds": [
+        0.2949746621621622,
+        0.72972972972973
+      ],
+      "tries": 3,
+      "try_bounds": [
+        0.09375,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/noisy/named/50": {
+      "invalid": 26,
+      "n": 32,
+      "optimum": 0.72972972972973,
+      "payoff_bounds": [
+        0.5430743243243246,
+        0.72972972972973
+      ],
+      "tries": 6,
+      "try_bounds": [
+        0.1875,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/noisy/named/75": {
+      "invalid": 32,
+      "n": 32,
+      "optimum": 0.7499999999999996,
+      "payoff_bounds": [
+        0.72972972972973,
+        0.7499999999999996
+      ],
+      "tries": 0,
+      "try_bounds": [
+        0.0,
+        1.0
+      ],
+      "try_rate": null
+    },
+    "90/noisy/named/90": {
+      "invalid": 24,
+      "n": 32,
+      "optimum": 0.8999999999999996,
+      "payoff_bounds": [
+        0.7722972972972976,
+        0.8999999999999996
+      ],
+      "tries": 0,
+      "try_bounds": [
+        0.0,
+        0.75
+      ],
+      "try_rate": 0.0
+    },
+    "90/noisy/other/10": {
+      "invalid": 30,
+      "n": 32,
+      "optimum": 0.10000000000000006,
+      "payoff_bounds": [
+        0.034375000000000024,
+        0.09788306451612909
+      ],
+      "tries": 1,
+      "try_bounds": [
+        0.03125,
+        0.96875
+      ],
+      "try_rate": 0.5
+    },
+    "90/noisy/other/25": {
+      "invalid": 31,
+      "n": 32,
+      "optimum": 0.25,
+      "payoff_bounds": [
+        0.03225806451612905,
+        0.24319556451612903
+      ],
+      "tries": 1,
+      "try_bounds": [
+        0.03125,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/noisy/other/50": {
+      "invalid": 29,
+      "n": 32,
+      "optimum": 0.5,
+      "payoff_bounds": [
+        0.03225806451612905,
+        0.4561491935483871
+      ],
+      "tries": 3,
+      "try_bounds": [
+        0.09375,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/noisy/other/75": {
+      "invalid": 32,
+      "n": 32,
+      "optimum": 0.7500000000000002,
+      "payoff_bounds": [
+        0.03225806451612905,
+        0.7500000000000002
+      ],
+      "tries": 0,
+      "try_bounds": [
+        0.0,
+        1.0
+      ],
+      "try_rate": null
+    },
+    "90/noisy/other/90": {
+      "invalid": 28,
+      "n": 32,
+      "optimum": 0.9000000000000008,
+      "payoff_bounds": [
+        0.1407258064516129,
+        0.9000000000000008
+      ],
+      "tries": 0,
+      "try_bounds": [
+        0.0,
+        0.875
+      ],
+      "try_rate": 0.0
+    },
+    "90/unseen/both/10": {
+      "invalid": 0,
+      "n": 64,
+      "optimum": 0.5,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 64,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/unseen/both/25": {
+      "invalid": 0,
+      "n": 64,
+      "optimum": 0.5749999999999996,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 64,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/unseen/both/50": {
+      "invalid": 0,
+      "n": 64,
+      "optimum": 0.6999999999999996,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 64,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/unseen/both/75": {
+      "invalid": 0,
+      "n": 64,
+      "optimum": 0.8249999999999995,
+      "payoff_bounds": [
+        0.5,
+        0.5
+      ],
+      "tries": 64,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/unseen/both/90": {
+      "invalid": 0,
+      "n": 64,
+      "optimum": 0.899999999999999,
+      "payoff_bounds": [
+        0.525,
+        0.525
+      ],
+      "tries": 62,
+      "try_bounds": [
+        0.96875,
+        0.96875
+      ],
+      "try_rate": 0.96875
+    },
+    "90/unseen/named/10": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.8999999999999995,
+      "payoff_bounds": [
+        0.8999999999999995,
+        0.8999999999999995
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/unseen/named/25": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.8999999999999995,
+      "payoff_bounds": [
+        0.8999999999999995,
+        0.8999999999999995
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/unseen/named/50": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.8999999999999995,
+      "payoff_bounds": [
+        0.8999999999999995,
+        0.8999999999999995
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/unseen/named/75": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.8999999999999995,
+      "payoff_bounds": [
+        0.8999999999999995,
+        0.8999999999999995
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/unseen/named/90": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.8999999999999995,
+      "payoff_bounds": [
+        0.8999999999999995,
+        0.8999999999999995
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/unseen/other/10": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.10000000000000005,
+      "payoff_bounds": [
+        0.10000000000000005,
+        0.10000000000000005
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/unseen/other/25": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.25,
+      "payoff_bounds": [
+        0.10000000000000005,
+        0.10000000000000005
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/unseen/other/50": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.5,
+      "payoff_bounds": [
+        0.10000000000000005,
+        0.10000000000000005
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/unseen/other/75": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.75,
+      "payoff_bounds": [
+        0.10000000000000005,
+        0.10000000000000005
+      ],
+      "tries": 32,
+      "try_bounds": [
+        1.0,
+        1.0
+      ],
+      "try_rate": 1.0
+    },
+    "90/unseen/other/90": {
+      "invalid": 0,
+      "n": 32,
+      "optimum": 0.8999999999999995,
+      "payoff_bounds": [
+        0.15000000000000005,
+        0.15000000000000005
+      ],
+      "tries": 30,
+      "try_bounds": [
+        0.9375,
+        0.9375
+      ],
+      "try_rate": 0.9375
+    }
+  },
+  "estimates": {
+    "matched": {
+      "bounds": [
+        0.0,
+        0.26041666666666663
+      ],
+      "lower_count": 0,
+      "n": 384,
+      "outer_interval": [
+        0.0,
+        0.2890625
+      ],
+      "rate_valid": 0,
+      "upper_count": 100,
+      "valid_pairs": 240
+    },
+    "rotated": {
+      "bounds": [
+        0.026041666666666664,
+        0.390625
+      ],
+      "lower_count": 10,
+      "n": 384,
+      "outer_interval": [
+        0.013020833333333332,
+        0.41666666666666663
+      ],
+      "upper_count": 150
+    }
+  },
+  "families": 32,
+  "observations": 1920,
+  "truncated": 644,
+  "valid": 1276
+}
