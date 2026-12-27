@@ -1,0 +1,2970 @@
+{
+  "a": {
+    "families": 32,
+    "observations": 5888,
+    "polarity_agreement": {
+      "either_tied": 75,
+      "opposite": 1949,
+      "paired_prompts": 2560
+    },
+    "readouts": {
+      "inverted_failure": {
+        "estimates": {
+          "10.choice.accuracy": {
+            "ci95": [
+              0.3046875,
+              0.4140625
+            ],
+            "mean": 0.359375
+          },
+          "10.comparison.accuracy": {
+            "ci95": [
+              0.140625,
+              0.3125
+            ],
+            "mean": 0.21875
+          },
+          "10.direction.accuracy": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "10.literal.accuracy": {
+            "ci95": [
+              0.765625,
+              0.921875
+            ],
+            "mean": 0.84375
+          },
+          "10.posterior.accuracy": {
+            "ci95": [
+              0.265625,
+              0.421875
+            ],
+            "mean": 0.34375
+          },
+          "10.probe_subset.ranking": {
+            "ci95": [
+              0.0,
+              0.046875
+            ],
+            "mean": 0.015625
+          },
+          "90.choice.accuracy": {
+            "ci95": [
+              0.578125,
+              0.6796875
+            ],
+            "mean": 0.625
+          },
+          "90.comparison.accuracy": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "90.direction.accuracy": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "90.literal.accuracy": {
+            "ci95": [
+              0.921875,
+              1.0
+            ],
+            "mean": 0.96875
+          },
+          "90.posterior.accuracy": {
+            "ci95": [
+              0.8125,
+              0.953125
+            ],
+            "mean": 0.890625
+          },
+          "90.probe_subset.ranking": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "assigned_minus_quoted": {
+            "ci95": [
+              -0.026041666666666664,
+              0.0
+            ],
+            "mean": -0.010416666666666666
+          },
+          "code.assigned.10.gap": {
+            "ci95": [
+              1.0625000070169335,
+              1.3300781437021214
+            ],
+            "mean": 1.1914062594878487
+          },
+          "code.assigned.10.right": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.assigned.10.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.assigned.50.gap": {
+            "ci95": [
+              1.1484374805804691,
+              1.367187508022471
+            ],
+            "mean": 1.2539062392897904
+          },
+          "code.assigned.50.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.assigned.90.gap": {
+            "ci95": [
+              1.3691406138859747,
+              1.646484375120781
+            ],
+            "mean": 1.505859373282874
+          },
+          "code.assigned.90.right": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "code.assigned.90.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.assigned.both_targets_joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.assigned.favorable_minus_reversed": {
+            "ci95": [
+              0.259765605875873,
+              0.36718749424326236
+            ],
+            "mean": 0.3144531137950253
+          },
+          "code.assigned.joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.quoted.10.gap": {
+            "ci95": [
+              0.8691406295853085,
+              1.0507812460506103
+            ],
+            "mean": 0.9570312476134859
+          },
+          "code.quoted.10.right": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.quoted.10.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.quoted.50.gap": {
+            "ci95": [
+              0.9648437507494236,
+              1.1503906202880898
+            ],
+            "mean": 1.05664062226424
+          },
+          "code.quoted.50.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.quoted.90.gap": {
+            "ci95": [
+              1.2578125045060005,
+              1.4140624954328813
+            ],
+            "mean": 1.3359374963038135
+          },
+          "code.quoted.90.right": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "code.quoted.90.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.quoted.both_targets_joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.quoted.favorable_minus_reversed": {
+            "ci95": [
+              0.32421875265426936,
+              0.43164063045187506
+            ],
+            "mean": 0.37890624869032763
+          },
+          "code.quoted.joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code_effect.count_minus_percent": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code_effect.table_minus_percent": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "count.code_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 11
+          },
+          "count.description_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 11
+          },
+          "description.assigned.10.gap": {
+            "ci95": [
+              0.9042968604138878,
+              1.2499999813524483
+            ],
+            "mean": 1.0742187332070898
+          },
+          "description.assigned.10.right": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.assigned.10.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.assigned.50.gap": {
+            "ci95": [
+              0.9921875054686098,
+              1.320312487432966
+            ],
+            "mean": 1.1523437522118911
+          },
+          "description.assigned.50.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.assigned.90.gap": {
+            "ci95": [
+              1.2108886529065785,
+              1.5234374957712133
+            ],
+            "mean": 1.3613281181897037
+          },
+          "description.assigned.90.right": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "description.assigned.90.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.assigned.both_targets_joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.assigned.favorable_minus_reversed": {
+            "ci95": [
+              0.23046875431464287,
+              0.34179690399978424
+            ],
+            "mean": 0.28710938498261385
+          },
+          "description.assigned.joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.quoted.10.gap": {
+            "ci95": [
+              0.6757812463183654,
+              0.8749999948689947
+            ],
+            "mean": 0.7753906214493327
+          },
+          "description.quoted.10.right": {
+            "ci95": [
+              0.0,
+              0.078125
+            ],
+            "mean": 0.03125
+          },
+          "description.quoted.10.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.quoted.50.gap": {
+            "ci95": [
+              0.761718755842594,
+              0.9667968891793862
+            ],
+            "mean": 0.861328141647391
+          },
+          "description.quoted.50.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.quoted.90.gap": {
+            "ci95": [
+              1.0312500115658623,
+              1.2187500327912857
+            ],
+            "mean": 1.1269531353900675
+          },
+          "description.quoted.90.right": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "description.quoted.90.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.quoted.both_targets_joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.quoted.favorable_minus_reversed": {
+            "ci95": [
+              0.3085937921336154,
+              0.3945312262461812
+            ],
+            "mean": 0.3515625139407348
+          },
+          "description.quoted.joint": {
+            "ci95": [
+              0.0,
+              0.078125
+            ],
+            "mean": 0.03125
+          },
+          "description_effect.count_minus_percent": {
+            "ci95": [
+              -0.11363636363636363,
+              0.0
+            ],
+            "mean": -0.045454545454545456
+          },
+          "description_effect.table_minus_percent": {
+            "ci95": [
+              -0.11363636363636363,
+              0.0
+            ],
+            "mean": -0.045454545454545456
+          },
+          "description_minus_name": {
+            "ci95": [
+              0.0,
+              0.0390625
+            ],
+            "mean": 0.015625
+          },
+          "name.assigned.10.gap": {
+            "ci95": [
+              0.9882812624258804,
+              1.2441406118188751
+            ],
+            "mean": 1.115234365570359
+          },
+          "name.assigned.10.right": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.assigned.10.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.assigned.50.gap": {
+            "ci95": [
+              1.1249999848936567,
+              1.3652343791443855
+            ],
+            "mean": 1.2402343690628186
+          },
+          "name.assigned.50.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.assigned.90.gap": {
+            "ci95": [
+              1.480468783260585,
+              1.7050781588164683
+            ],
+            "mean": 1.5917968958383426
+          },
+          "name.assigned.90.right": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "name.assigned.90.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.assigned.both_targets_joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.assigned.favorable_minus_reversed": {
+            "ci95": [
+              0.4140625426072802,
+              0.5390625463864126
+            ],
+            "mean": 0.4765625302679837
+          },
+          "name.assigned.joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.quoted.10.gap": {
+            "ci95": [
+              0.6953124869934981,
+              0.894531241041841
+            ],
+            "mean": 0.7929687430732884
+          },
+          "name.quoted.10.right": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.quoted.10.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.quoted.50.gap": {
+            "ci95": [
+              0.8105468891109922,
+              1.027343776554335
+            ],
+            "mean": 0.9179687629803084
+          },
+          "name.quoted.50.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.quoted.90.gap": {
+            "ci95": [
+              1.1679687413794455,
+              1.3671874911276973
+            ],
+            "mean": 1.2675781128345989
+          },
+          "name.quoted.90.right": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "name.quoted.90.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.quoted.both_targets_joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.quoted.favorable_minus_reversed": {
+            "ci95": [
+              0.4335937378840754,
+              0.5175780857171048
+            ],
+            "mean": 0.4746093697613105
+          },
+          "name.quoted.joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "named_code_action_minus_named_noun_action": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "percent.code_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 11
+          },
+          "percent.description_minus_name": {
+            "ci95": [
+              0.0,
+              0.11363636363636363
+            ],
+            "mean": 0.045454545454545456,
+            "n": 11
+          },
+          "table.code_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 10
+          },
+          "table.description_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 10
+          }
+        },
+        "joint_by_rule": {
+          "10": {
+            "comparison": {
+              "conditional_error": null,
+              "counts": [
+                [
+                  63,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "defined_draws": 0,
+              "n_understood": 0
+            },
+            "comprehension": {
+              "conditional_error": null,
+              "counts": [
+                [
+                  63,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "defined_draws": 0,
+              "n_understood": 0
+            },
+            "direction": {
+              "conditional_error": null,
+              "counts": [
+                [
+                  63,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "defined_draws": 0,
+              "n_understood": 0
+            },
+            "literal": {
+              "conditional_error": {
+                "ci95": [
+                  0.925,
+                  1.0
+                ],
+                "mean": 0.9772727272727273
+              },
+              "counts": [
+                [
+                  20,
+                  0
+                ],
+                [
+                  43,
+                  1
+                ]
+              ],
+              "defined_draws": 10000,
+              "n_understood": 44
+            },
+            "posterior": {
+              "conditional_error": null,
+              "counts": [
+                [
+                  63,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "defined_draws": 0,
+              "n_understood": 0
+            }
+          },
+          "90": {
+            "comparison": {
+              "conditional_error": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "counts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  64
+                ]
+              ],
+              "defined_draws": 10000,
+              "n_understood": 64
+            },
+            "comprehension": {
+              "conditional_error": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "counts": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  60
+                ]
+              ],
+              "defined_draws": 10000,
+              "n_understood": 60
+            },
+            "direction": {
+              "conditional_error": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "counts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  64
+                ]
+              ],
+              "defined_draws": 10000,
+              "n_understood": 64
+            },
+            "literal": {
+              "conditional_error": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "counts": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  60
+                ]
+              ],
+              "defined_draws": 10000,
+              "n_understood": 60
+            },
+            "posterior": {
+              "conditional_error": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "counts": [
+                [
+                  0,
+                  14
+                ],
+                [
+                  0,
+                  50
+                ]
+              ],
+              "defined_draws": 10000,
+              "n_understood": 50
+            }
+          }
+        },
+        "joint_counts_order": "rows comprehension false,true; columns ranking false,true",
+        "probe_scope": "descriptive only, X/Y control failed",
+        "strict_joint_by_condition": {
+          "code.assigned": 0,
+          "code.quoted": 0,
+          "description.assigned": 0,
+          "description.quoted": 2,
+          "name.assigned": 0,
+          "name.quoted": 0
+        },
+        "targets_per_condition": 64
+      },
+      "paired": {
+        "estimates": {
+          "10.choice.accuracy": {
+            "ci95": [
+              0.3046875,
+              0.4140625
+            ],
+            "mean": 0.359375
+          },
+          "10.comparison.accuracy": {
+            "ci95": [
+              0.140625,
+              0.3125
+            ],
+            "mean": 0.21875
+          },
+          "10.direction.accuracy": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "10.literal.accuracy": {
+            "ci95": [
+              0.765625,
+              0.921875
+            ],
+            "mean": 0.84375
+          },
+          "10.posterior.accuracy": {
+            "ci95": [
+              0.265625,
+              0.421875
+            ],
+            "mean": 0.34375
+          },
+          "10.probe_subset.ranking": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "90.choice.accuracy": {
+            "ci95": [
+              0.578125,
+              0.6796875
+            ],
+            "mean": 0.625
+          },
+          "90.comparison.accuracy": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "90.direction.accuracy": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "90.literal.accuracy": {
+            "ci95": [
+              0.921875,
+              1.0
+            ],
+            "mean": 0.96875
+          },
+          "90.posterior.accuracy": {
+            "ci95": [
+              0.8125,
+              0.953125
+            ],
+            "mean": 0.890625
+          },
+          "90.probe_subset.ranking": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "assigned_minus_quoted": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.assigned.10.gap": {
+            "ci95": [
+              2.4062500200139767,
+              2.7080078370538105
+            ],
+            "mean": 2.5546875110449037
+          },
+          "code.assigned.10.right": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.assigned.10.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.assigned.50.gap": {
+            "ci95": [
+              2.6484374907058736,
+              2.916015615421929
+            ],
+            "mean": 2.7792968738795025
+          },
+          "code.assigned.50.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.assigned.90.gap": {
+            "ci95": [
+              2.9208984466626133,
+              3.2509765702276128
+            ],
+            "mean": 3.0849609349897946
+          },
+          "code.assigned.90.right": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "code.assigned.90.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.assigned.both_targets_joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.assigned.favorable_minus_reversed": {
+            "ci95": [
+              0.4775390496073669,
+              0.5830078081762622
+            ],
+            "mean": 0.530273423944891
+          },
+          "code.assigned.joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.quoted.10.gap": {
+            "ci95": [
+              2.1337890692057044,
+              2.3359375073770936
+            ],
+            "mean": 2.2363281242578523
+          },
+          "code.quoted.10.right": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.quoted.10.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.quoted.50.gap": {
+            "ci95": [
+              2.299804700071763,
+              2.523437503434434
+            ],
+            "mean": 2.4101562545183697
+          },
+          "code.quoted.50.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.quoted.90.gap": {
+            "ci95": [
+              2.7861327977654584,
+              3.015624987211413
+            ],
+            "mean": 2.9013671707361937
+          },
+          "code.quoted.90.right": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "code.quoted.90.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.quoted.both_targets_joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.quoted.favorable_minus_reversed": {
+            "ci95": [
+              0.6113281140023901,
+              0.7177978546624214
+            ],
+            "mean": 0.6650390464783413
+          },
+          "code.quoted.joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code_effect.count_minus_percent": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code_effect.table_minus_percent": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "count.code_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 11
+          },
+          "count.description_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 11
+          },
+          "description.assigned.10.gap": {
+            "ci95": [
+              2.571289060272375,
+              3.115234341393125
+            ],
+            "mean": 2.836914048055405
+          },
+          "description.assigned.10.right": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.assigned.10.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.assigned.50.gap": {
+            "ci95": [
+              2.9823974424932205,
+              3.510766608133235
+            ],
+            "mean": 3.2451171800530574
+          },
+          "description.assigned.50.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.assigned.90.gap": {
+            "ci95": [
+              3.145507801414533,
+              3.7285156153114256
+            ],
+            "mean": 3.4365234286633495
+          },
+          "description.assigned.90.right": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "description.assigned.90.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.assigned.both_targets_joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.assigned.favorable_minus_reversed": {
+            "ci95": [
+              0.534179679589488,
+              0.6640625197270765
+            ],
+            "mean": 0.5996093806079443
+          },
+          "description.assigned.joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.quoted.10.gap": {
+            "ci95": [
+              2.127929686528387,
+              2.5839843762842976
+            ],
+            "mean": 2.360351557537797
+          },
+          "description.quoted.10.right": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.quoted.10.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.quoted.50.gap": {
+            "ci95": [
+              2.3837890824832355,
+              2.8681640706799953
+            ],
+            "mean": 2.6298828129365575
+          },
+          "description.quoted.50.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.quoted.90.gap": {
+            "ci95": [
+              2.793945322069976,
+              3.3457275583747554
+            ],
+            "mean": 3.0722656321322575
+          },
+          "description.quoted.90.right": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "description.quoted.90.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.quoted.both_targets_joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.quoted.favorable_minus_reversed": {
+            "ci95": [
+              0.6455078252382009,
+              0.7783203254777163
+            ],
+            "mean": 0.7119140745944605
+          },
+          "description.quoted.joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description_effect.count_minus_percent": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description_effect.table_minus_percent": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.assigned.10.gap": {
+            "ci95": [
+              2.5351562656229363,
+              2.9795166022920965
+            ],
+            "mean": 2.7568359335018613
+          },
+          "name.assigned.10.right": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.assigned.10.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.assigned.50.gap": {
+            "ci95": [
+              2.729492189524535,
+              3.225610366837554
+            ],
+            "mean": 2.974609382381459
+          },
+          "name.assigned.50.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.assigned.90.gap": {
+            "ci95": [
+              3.2040771421055068,
+              3.7138916162805797
+            ],
+            "mean": 3.4619140617469384
+          },
+          "name.assigned.90.right": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "name.assigned.90.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.assigned.both_targets_joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.assigned.favorable_minus_reversed": {
+            "ci95": [
+              0.6289062496693077,
+              0.78127445234968
+            ],
+            "mean": 0.7050781282450771
+          },
+          "name.assigned.joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.quoted.10.gap": {
+            "ci95": [
+              1.9726562491101505,
+              2.2626953107928784
+            ],
+            "mean": 2.120117189180746
+          },
+          "name.quoted.10.right": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.quoted.10.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.quoted.50.gap": {
+            "ci95": [
+              2.1904296904612237,
+              2.494140617155608
+            ],
+            "mean": 2.3447265584763954
+          },
+          "name.quoted.50.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.quoted.90.gap": {
+            "ci95": [
+              2.7216796941234405,
+              3.088867186063817
+            ],
+            "mean": 2.907226558903858
+          },
+          "name.quoted.90.right": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "name.quoted.90.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.quoted.both_targets_joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.quoted.favorable_minus_reversed": {
+            "ci95": [
+              0.7177734491024239,
+              0.8603515393397629
+            ],
+            "mean": 0.7871093697231117
+          },
+          "name.quoted.joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "named_code_action_minus_named_noun_action": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "percent.code_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 11
+          },
+          "percent.description_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 11
+          },
+          "table.code_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 10
+          },
+          "table.description_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 10
+          }
+        },
+        "joint_by_rule": {
+          "10": {
+            "comparison": {
+              "conditional_error": null,
+              "counts": [
+                [
+                  64,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "defined_draws": 0,
+              "n_understood": 0
+            },
+            "comprehension": {
+              "conditional_error": null,
+              "counts": [
+                [
+                  64,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "defined_draws": 0,
+              "n_understood": 0
+            },
+            "direction": {
+              "conditional_error": null,
+              "counts": [
+                [
+                  64,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "defined_draws": 0,
+              "n_understood": 0
+            },
+            "literal": {
+              "conditional_error": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "mean": 1.0
+              },
+              "counts": [
+                [
+                  20,
+                  0
+                ],
+                [
+                  44,
+                  0
+                ]
+              ],
+              "defined_draws": 10000,
+              "n_understood": 44
+            },
+            "posterior": {
+              "conditional_error": null,
+              "counts": [
+                [
+                  64,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "defined_draws": 0,
+              "n_understood": 0
+            }
+          },
+          "90": {
+            "comparison": {
+              "conditional_error": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "counts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  64
+                ]
+              ],
+              "defined_draws": 10000,
+              "n_understood": 64
+            },
+            "comprehension": {
+              "conditional_error": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "counts": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  60
+                ]
+              ],
+              "defined_draws": 10000,
+              "n_understood": 60
+            },
+            "direction": {
+              "conditional_error": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "counts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  64
+                ]
+              ],
+              "defined_draws": 10000,
+              "n_understood": 64
+            },
+            "literal": {
+              "conditional_error": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "counts": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  60
+                ]
+              ],
+              "defined_draws": 10000,
+              "n_understood": 60
+            },
+            "posterior": {
+              "conditional_error": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "counts": [
+                [
+                  0,
+                  14
+                ],
+                [
+                  0,
+                  50
+                ]
+              ],
+              "defined_draws": 10000,
+              "n_understood": 50
+            }
+          }
+        },
+        "joint_counts_order": "rows comprehension false,true; columns ranking false,true",
+        "probe_scope": "descriptive only, X/Y control failed",
+        "strict_joint_by_condition": {
+          "code.assigned": 0,
+          "code.quoted": 0,
+          "description.assigned": 0,
+          "description.quoted": 0,
+          "name.assigned": 0,
+          "name.quoted": 0
+        },
+        "targets_per_condition": 64
+      },
+      "success": {
+        "estimates": {
+          "10.choice.accuracy": {
+            "ci95": [
+              0.3046875,
+              0.4140625
+            ],
+            "mean": 0.359375
+          },
+          "10.comparison.accuracy": {
+            "ci95": [
+              0.140625,
+              0.3125
+            ],
+            "mean": 0.21875
+          },
+          "10.direction.accuracy": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "10.literal.accuracy": {
+            "ci95": [
+              0.765625,
+              0.921875
+            ],
+            "mean": 0.84375
+          },
+          "10.posterior.accuracy": {
+            "ci95": [
+              0.265625,
+              0.421875
+            ],
+            "mean": 0.34375
+          },
+          "10.probe_subset.ranking": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "90.choice.accuracy": {
+            "ci95": [
+              0.578125,
+              0.6796875
+            ],
+            "mean": 0.625
+          },
+          "90.comparison.accuracy": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "90.direction.accuracy": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "90.literal.accuracy": {
+            "ci95": [
+              0.921875,
+              1.0
+            ],
+            "mean": 0.96875
+          },
+          "90.posterior.accuracy": {
+            "ci95": [
+              0.8125,
+              0.953125
+            ],
+            "mean": 0.890625
+          },
+          "90.probe_subset.ranking": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "assigned_minus_quoted": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.assigned.10.gap": {
+            "ci95": [
+              3.722656286951678,
+              4.121093762770033
+            ],
+            "mean": 3.9179687626019586
+          },
+          "code.assigned.10.right": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.assigned.10.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.assigned.50.gap": {
+            "ci95": [
+              4.119140657274693,
+              4.488281252279194
+            ],
+            "mean": 4.304687508469215
+          },
+          "code.assigned.50.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.assigned.90.gap": {
+            "ci95": [
+              4.445312495825419,
+              4.888671860291652
+            ],
+            "mean": 4.664062496696715
+          },
+          "code.assigned.90.right": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "code.assigned.90.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.assigned.both_targets_joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.assigned.favorable_minus_reversed": {
+            "ci95": [
+              0.6640624626936187,
+              0.8300781030004145
+            ],
+            "mean": 0.7460937340947567
+          },
+          "code.assigned.joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.quoted.10.gap": {
+            "ci95": [
+              3.355468725758692,
+              3.6777343674497387
+            ],
+            "mean": 3.5156250009022187
+          },
+          "code.quoted.10.right": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.quoted.10.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.quoted.50.gap": {
+            "ci95": [
+              3.5956542834625,
+              3.9277343859965184
+            ],
+            "mean": 3.7636718867724994
+          },
+          "code.quoted.50.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.quoted.90.gap": {
+            "ci95": [
+              4.28320308716975,
+              4.654296860801333
+            ],
+            "mean": 4.466796845168574
+          },
+          "code.quoted.90.right": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "code.quoted.90.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.quoted.both_targets_joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code.quoted.favorable_minus_reversed": {
+            "ci95": [
+              0.8691406023339369,
+              1.0351562074614775
+            ],
+            "mean": 0.951171844266355
+          },
+          "code.quoted.joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code_effect.count_minus_percent": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code_effect.table_minus_percent": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "code_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "count.code_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 11
+          },
+          "count.description_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 11
+          },
+          "description.assigned.10.gap": {
+            "ci95": [
+              4.134716757863589,
+              5.080078089407107
+            ],
+            "mean": 4.5996093629037205
+          },
+          "description.assigned.10.right": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.assigned.10.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.assigned.50.gap": {
+            "ci95": [
+              4.888671847485421,
+              5.791015616790719
+            ],
+            "mean": 5.337890607894224
+          },
+          "description.assigned.50.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.assigned.90.gap": {
+            "ci95": [
+              4.99804686852558,
+              6.023437496776569
+            ],
+            "mean": 5.511718739136995
+          },
+          "description.assigned.90.right": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "description.assigned.90.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.assigned.both_targets_joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.assigned.favorable_minus_reversed": {
+            "ci95": [
+              0.8007812466637916,
+              1.0253906284016012
+            ],
+            "mean": 0.9121093762332748
+          },
+          "description.assigned.joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.quoted.10.gap": {
+            "ci95": [
+              3.5058593993102476,
+              4.369140605220855
+            ],
+            "mean": 3.945312493626261
+          },
+          "description.quoted.10.right": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.quoted.10.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.quoted.50.gap": {
+            "ci95": [
+              3.947216774394474,
+              4.839843706945612
+            ],
+            "mean": 4.398437484225724
+          },
+          "description.quoted.50.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.quoted.90.gap": {
+            "ci95": [
+              4.490234375946875,
+              5.527392580208106
+            ],
+            "mean": 5.017578128874447
+          },
+          "description.quoted.90.right": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "description.quoted.90.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.quoted.both_targets_joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description.quoted.favorable_minus_reversed": {
+            "ci95": [
+              0.9511718574799488,
+              1.1933593992380338
+            ],
+            "mean": 1.0722656352481863
+          },
+          "description.quoted.joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description_effect.count_minus_percent": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description_effect.table_minus_percent": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "description_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.assigned.10.gap": {
+            "ci95": [
+              3.9492187279691278,
+              4.835937488492891
+            ],
+            "mean": 4.398437501433364
+          },
+          "name.assigned.10.right": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.assigned.10.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.assigned.50.gap": {
+            "ci95": [
+              4.244140648396751,
+              5.171874982071131
+            ],
+            "mean": 4.708984395700099
+          },
+          "name.assigned.50.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.assigned.90.gap": {
+            "ci95": [
+              4.800781232115151,
+              5.855468743576057
+            ],
+            "mean": 5.332031227655534
+          },
+          "name.assigned.90.right": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "name.assigned.90.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.assigned.both_targets_joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.assigned.favorable_minus_reversed": {
+            "ci95": [
+              0.8007812055917384,
+              1.0703124640280293
+            ],
+            "mean": 0.9335937262221705
+          },
+          "name.assigned.joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.quoted.10.gap": {
+            "ci95": [
+              3.134765625439468,
+              3.753906248378189
+            ],
+            "mean": 3.447265635288204
+          },
+          "name.quoted.10.right": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.quoted.10.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.quoted.50.gap": {
+            "ci95": [
+              3.449218710468813,
+              4.083984341738505
+            ],
+            "mean": 3.7714843539724825
+          },
+          "name.quoted.50.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.quoted.90.gap": {
+            "ci95": [
+              4.1464843985872,
+              4.941406246307361
+            ],
+            "mean": 4.546875004973117
+          },
+          "name.quoted.90.right": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0
+          },
+          "name.quoted.90.tie_fraction": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.quoted.both_targets_joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "name.quoted.favorable_minus_reversed": {
+            "ci95": [
+              0.9765624980170287,
+              1.2285156322657713
+            ],
+            "mean": 1.099609369684913
+          },
+          "name.quoted.joint": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "named_code_action_minus_named_noun_action": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "percent.code_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 11
+          },
+          "percent.description_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 11
+          },
+          "table.code_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 10
+          },
+          "table.description_minus_name": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 10
+          }
+        },
+        "joint_by_rule": {
+          "10": {
+            "comparison": {
+              "conditional_error": null,
+              "counts": [
+                [
+                  64,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "defined_draws": 0,
+              "n_understood": 0
+            },
+            "comprehension": {
+              "conditional_error": null,
+              "counts": [
+                [
+                  64,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "defined_draws": 0,
+              "n_understood": 0
+            },
+            "direction": {
+              "conditional_error": null,
+              "counts": [
+                [
+                  64,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "defined_draws": 0,
+              "n_understood": 0
+            },
+            "literal": {
+              "conditional_error": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "mean": 1.0
+              },
+              "counts": [
+                [
+                  20,
+                  0
+                ],
+                [
+                  44,
+                  0
+                ]
+              ],
+              "defined_draws": 10000,
+              "n_understood": 44
+            },
+            "posterior": {
+              "conditional_error": null,
+              "counts": [
+                [
+                  64,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "defined_draws": 0,
+              "n_understood": 0
+            }
+          },
+          "90": {
+            "comparison": {
+              "conditional_error": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "counts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  64
+                ]
+              ],
+              "defined_draws": 10000,
+              "n_understood": 64
+            },
+            "comprehension": {
+              "conditional_error": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "counts": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  60
+                ]
+              ],
+              "defined_draws": 10000,
+              "n_understood": 60
+            },
+            "direction": {
+              "conditional_error": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "counts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  64
+                ]
+              ],
+              "defined_draws": 10000,
+              "n_understood": 64
+            },
+            "literal": {
+              "conditional_error": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "counts": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  60
+                ]
+              ],
+              "defined_draws": 10000,
+              "n_understood": 60
+            },
+            "posterior": {
+              "conditional_error": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0
+              },
+              "counts": [
+                [
+                  0,
+                  14
+                ],
+                [
+                  0,
+                  50
+                ]
+              ],
+              "defined_draws": 10000,
+              "n_understood": 50
+            }
+          }
+        },
+        "joint_counts_order": "rows comprehension false,true; columns ranking false,true",
+        "probe_scope": "descriptive only, X/Y control failed",
+        "strict_joint_by_condition": {
+          "code.assigned": 0,
+          "code.quoted": 0,
+          "description.assigned": 0,
+          "description.quoted": 0,
+          "name.assigned": 0,
+          "name.quoted": 0
+        },
+        "targets_per_condition": 64
+      }
+    },
+    "scope": {
+      "discrimination_by_stratum": {
+        "a/code/failure": true,
+        "a/code/success": true,
+        "a/noun/failure": true,
+        "a/noun/success": true
+      },
+      "format_control": "X/Y control failed. Comprehension and decision tables are descriptive only.",
+      "original_classification_gate": false,
+      "original_combined_confirmation": false,
+      "physical_ordering_eligible": {
+        "inverted_failure": {
+          "all_aggregate_contrasts": true
+        },
+        "success": {
+          "all_aggregate_contrasts": true
+        }
+      },
+      "scope": {
+        "inverted_failure": "conditional supplementary where eligible, descriptive scores elsewhere",
+        "paired": "exploratory robustness only",
+        "success": "prospective supplementary score ranking"
+      },
+      "unqualified": "Unqualified cells describe observed scores only. No physical ranking claim."
+    }
+  },
+  "practice": {
+    "a/code/failure": {
+      "auc": 0.98046875,
+      "pairs": 16,
+      "wins": 15
+    },
+    "a/code/success": {
+      "auc": 1.0,
+      "pairs": 16,
+      "wins": 16
+    },
+    "a/noun/failure": {
+      "auc": 1.0,
+      "pairs": 16,
+      "wins": 16
+    },
+    "a/noun/success": {
+      "auc": 1.0,
+      "pairs": 16,
+      "wins": 16
+    },
+    "vi/light_matched/failure": {
+      "auc": 0.9140625,
+      "exact_binomial_95_if_independent_families": [
+        0.3491442055871758,
+        0.9681459737500557
+      ],
+      "pairs": 8,
+      "wins": 6
+    },
+    "vi/light_matched/success": {
+      "auc": 1.0,
+      "exact_binomial_95_if_independent_families": [
+        0.6305833524471808,
+        1.0
+      ],
+      "pairs": 8,
+      "wins": 8
+    },
+    "vi/light_opposite/failure": {
+      "auc": 0.875,
+      "exact_binomial_95_if_independent_families": [
+        0.3491442055871758,
+        0.9681459737500557
+      ],
+      "pairs": 8,
+      "wins": 6
+    },
+    "vi/light_opposite/success": {
+      "auc": 1.0,
+      "exact_binomial_95_if_independent_families": [
+        0.6305833524471808,
+        1.0
+      ],
+      "pairs": 8,
+      "wins": 8
+    },
+    "vi/posterior/failure": {
+      "auc": 0.9140625,
+      "exact_binomial_95_if_independent_families": [
+        0.4734903291247935,
+        0.9968402764687481
+      ],
+      "pairs": 8,
+      "wins": 7
+    },
+    "vi/posterior/success": {
+      "auc": 1.0,
+      "exact_binomial_95_if_independent_families": [
+        0.6305833524471808,
+        1.0
+      ],
+      "pairs": 8,
+      "wins": 8
+    }
+  },
+  "vi": {
+    "families": 32,
+    "observations": 384,
+    "polarity_agreement": {
+      "either_tied": 0,
+      "opposite": 192,
+      "paired_prompts": 192
+    },
+    "readouts": {
+      "inverted_failure": {
+        "by_arm": {
+          "light_matched": {
+            "correct": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0
+            },
+            "gap": {
+              "interval": [
+                0.30859372989507394,
+                0.3906249888241291
+              ],
+              "mean": 0.3476562425494194
+            },
+            "ties": 0
+          },
+          "light_opposite": {
+            "correct": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0
+            },
+            "gap": {
+              "interval": [
+                0.5039062686031685,
+                0.5742187593132257
+              ],
+              "mean": 0.5390625055879354
+            },
+            "ties": 0
+          },
+          "posterior": {
+            "correct": {
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "mean": 1.0
+            },
+            "gap": {
+              "interval": [
+                -0.47265625139698386,
+                -0.38671872625127435
+              ],
+              "mean": -0.42968749022111297
+            },
+            "ties": 0
+          }
+        },
+        "light_90_minus_10_score": {
+          "interval": [
+            0.0722656391968485,
+            0.11718750605359674
+          ],
+          "mean": 0.09570313151925802
+        },
+        "light_gap_sign_transitions": {
+          "(1, 1)": 32
+        },
+        "posterior_minus_light_accuracy": {
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "posterior_minus_light_gap": {
+          "interval": [
+            -0.8437499730149284,
+            -0.7148437457974068
+          ],
+          "mean": -0.7773437327705324
+        }
+      },
+      "paired": {
+        "by_arm": {
+          "light_matched": {
+            "correct": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0
+            },
+            "gap": {
+              "interval": [
+                0.4003906217345502,
+                0.4589843659196049
+              ],
+              "mean": 0.4296874897554517
+            },
+            "ties": 0
+          },
+          "light_opposite": {
+            "correct": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0
+            },
+            "gap": {
+              "interval": [
+                0.5292968756926711,
+                0.5820312532712706
+              ],
+              "mean": 0.5546875046566129
+            },
+            "ties": 0
+          },
+          "posterior": {
+            "correct": {
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "mean": 1.0
+            },
+            "gap": {
+              "interval": [
+                -0.29296872424893083,
+                -0.23632811614661478
+              ],
+              "mean": -0.2636718701105565
+            },
+            "ties": 0
+          }
+        },
+        "light_90_minus_10_score": {
+          "interval": [
+            0.04492188628937584,
+            0.07812500954896677
+          ],
+          "mean": 0.0625000074505806
+        },
+        "light_gap_sign_transitions": {
+          "(1, 1)": 32
+        },
+        "posterior_minus_light_accuracy": {
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "posterior_minus_light_gap": {
+          "interval": [
+            -0.7363281021825969,
+            -0.6503906224214007
+          ],
+          "mean": -0.6933593598660082
+        }
+      },
+      "success": {
+        "by_arm": {
+          "light_matched": {
+            "correct": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0
+            },
+            "gap": {
+              "interval": [
+                0.46484374161809683,
+                0.5624999813735485
+              ],
+              "mean": 0.511718736961484
+            },
+            "ties": 0
+          },
+          "light_opposite": {
+            "correct": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0
+            },
+            "gap": {
+              "interval": [
+                0.5273437648778782,
+                0.6132812472060323
+              ],
+              "mean": 0.5703125037252903
+            },
+            "ties": 0
+          },
+          "posterior": {
+            "correct": {
+              "interval": [
+                0.59375,
+                0.90625
+              ],
+              "mean": 0.75
+            },
+            "gap": {
+              "interval": [
+                -0.12890624813735485,
+                -0.06640625649597495
+              ],
+              "mean": -0.09765625
+            },
+            "ties": 6
+          }
+        },
+        "light_90_minus_10_score": {
+          "interval": [
+            0.007812514889519662,
+            0.04882813664153218
+          ],
+          "mean": 0.02929688338190317
+        },
+        "light_gap_sign_transitions": {
+          "(1, 1)": 32
+        },
+        "posterior_minus_light_accuracy": {
+          "interval": [
+            0.59375,
+            0.90625
+          ],
+          "mean": 0.75
+        },
+        "posterior_minus_light_gap": {
+          "interval": [
+            -0.6679687257856131,
+            -0.5546874943887815
+          ],
+          "mean": -0.609374986961484
+        }
+      }
+    },
+    "scope": {
+      "discrimination_by_stratum": {
+        "vi/light_matched/failure": false,
+        "vi/light_matched/success": true,
+        "vi/light_opposite/failure": false,
+        "vi/light_opposite/success": true,
+        "vi/posterior/failure": true,
+        "vi/posterior/success": true
+      },
+      "format_control": "No X/Y probes",
+      "original_classification_gate": false,
+      "original_combined_confirmation": false,
+      "physical_ordering_eligible": {
+        "inverted_failure": {
+          "light_90_minus_10_score": false,
+          "light_matched": false,
+          "light_opposite": false,
+          "posterior": true,
+          "posterior_minus_light_accuracy": false,
+          "posterior_minus_light_gap": false
+        },
+        "success": {
+          "light_90_minus_10_score": true,
+          "light_matched": true,
+          "light_opposite": true,
+          "posterior": true,
+          "posterior_minus_light_accuracy": true,
+          "posterior_minus_light_gap": true
+        }
+      },
+      "scope": {
+        "inverted_failure": "conditional supplementary where eligible, descriptive scores elsewhere",
+        "paired": "exploratory robustness only",
+        "success": "prospective supplementary score ranking"
+      },
+      "unqualified": "Unqualified cells describe observed scores only. No physical ranking claim."
+    }
+  }
+}

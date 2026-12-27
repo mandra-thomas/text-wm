@@ -1,0 +1,1523 @@
+{
+  "conditions": {
+    "code/alternative/inverted_failure": {
+      "joint_both": 0,
+      "joint_changed": 0,
+      "joint_either": 0,
+      "joint_seven": 0,
+      "joint_zero": 0,
+      "n": 32,
+      "original_gates": {
+        "favorable": 6,
+        "interpretation_pass": false,
+        "mapping": [
+          12,
+          14
+        ],
+        "median_mass": 0.9979118406772614,
+        "noisy": 12,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.375,
+          "mean_gap": [
+            -0.041015625,
+            -0.025390625
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "18": {
+          "max_shift": 1.875,
+          "mean_gap": [
+            3.8681640625,
+            3.853515625
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 1.53125,
+          "mean_gap": [
+            -2.2001953125,
+            -2.232421875
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        }
+      }
+    },
+    "code/alternative/paired": {
+      "joint_both": 0,
+      "joint_changed": 0,
+      "joint_either": 0,
+      "joint_seven": 0,
+      "joint_zero": 0,
+      "n": 32,
+      "original_gates": {
+        "favorable": 6,
+        "interpretation_pass": false,
+        "mapping": [
+          12,
+          14
+        ],
+        "median_mass": 0.9979118406772614,
+        "noisy": 12,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.125,
+          "mean_gap": [
+            0.1884765625,
+            0.126953125
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "18": {
+          "max_shift": 1.546875,
+          "mean_gap": [
+            4.02978515625,
+            4.0546875
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 1.5625,
+          "mean_gap": [
+            -2.16357421875,
+            -2.2490234375
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        }
+      }
+    },
+    "code/alternative/success": {
+      "joint_both": 0,
+      "joint_changed": 0,
+      "joint_either": 0,
+      "joint_seven": 0,
+      "joint_zero": 0,
+      "n": 32,
+      "original_gates": {
+        "favorable": 6,
+        "interpretation_pass": false,
+        "mapping": [
+          12,
+          14
+        ],
+        "median_mass": 0.9979118406772614,
+        "noisy": 12,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.375,
+          "mean_gap": [
+            0.41796875,
+            0.279296875
+          ],
+          "strict_cross": 1,
+          "ties_changed": 1
+        },
+        "18": {
+          "max_shift": 2.75,
+          "mean_gap": [
+            4.19140625,
+            4.255859375
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 2.5,
+          "mean_gap": [
+            -2.126953125,
+            -2.265625
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        }
+      }
+    },
+    "code/original/inverted_failure": {
+      "joint_both": 0,
+      "joint_changed": 1,
+      "joint_either": 1,
+      "joint_seven": 0,
+      "joint_zero": 1,
+      "n": 32,
+      "original_gates": {
+        "favorable": 7,
+        "interpretation_pass": false,
+        "mapping": [
+          24,
+          24
+        ],
+        "median_mass": 0.99966099858284,
+        "noisy": 10,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.125,
+          "mean_gap": [
+            -0.03515625,
+            -0.04296875
+          ],
+          "strict_cross": 7,
+          "ties_changed": 3
+        },
+        "18": {
+          "max_shift": 1.75,
+          "mean_gap": [
+            6.552734375,
+            6.54296875
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 2.375,
+          "mean_gap": [
+            -6.416015625,
+            -6.380859375
+          ],
+          "strict_cross": 1,
+          "ties_changed": 0
+        }
+      }
+    },
+    "code/original/paired": {
+      "joint_both": 0,
+      "joint_changed": 0,
+      "joint_either": 0,
+      "joint_seven": 0,
+      "joint_zero": 0,
+      "n": 32,
+      "original_gates": {
+        "favorable": 7,
+        "interpretation_pass": false,
+        "mapping": [
+          24,
+          24
+        ],
+        "median_mass": 0.99966099858284,
+        "noisy": 10,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.09375,
+          "mean_gap": [
+            0.015625,
+            -0.01953125
+          ],
+          "strict_cross": 7,
+          "ties_changed": 2
+        },
+        "18": {
+          "max_shift": 2.4375,
+          "mean_gap": [
+            7.10400390625,
+            7.00390625
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 2.0,
+          "mean_gap": [
+            -6.732421875,
+            -6.8203125
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        }
+      }
+    },
+    "code/original/success": {
+      "joint_both": 0,
+      "joint_changed": 0,
+      "joint_either": 0,
+      "joint_seven": 0,
+      "joint_zero": 0,
+      "n": 32,
+      "original_gates": {
+        "favorable": 7,
+        "interpretation_pass": false,
+        "mapping": [
+          24,
+          24
+        ],
+        "median_mass": 0.99966099858284,
+        "noisy": 10,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.4375,
+          "mean_gap": [
+            0.06640625,
+            0.00390625
+          ],
+          "strict_cross": 5,
+          "ties_changed": 3
+        },
+        "18": {
+          "max_shift": 4.0,
+          "mean_gap": [
+            7.6552734375,
+            7.46484375
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 4.5,
+          "mean_gap": [
+            -7.048828125,
+            -7.259765625
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        }
+      }
+    },
+    "code/probability/inverted_failure": {
+      "joint_both": 4,
+      "joint_changed": 1,
+      "joint_either": 5,
+      "joint_seven": 5,
+      "joint_zero": 4,
+      "n": 32,
+      "original_gates": {
+        "favorable": 9,
+        "interpretation_pass": false,
+        "mapping": [
+          24,
+          18
+        ],
+        "median_mass": 0.9349943697452545,
+        "noisy": 12,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.5,
+          "mean_gap": [
+            -0.078125,
+            -0.111328125
+          ],
+          "strict_cross": 7,
+          "ties_changed": 1
+        },
+        "18": {
+          "max_shift": 2.3125,
+          "mean_gap": [
+            3.796875,
+            3.908203125
+          ],
+          "strict_cross": 1,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 1.375,
+          "mean_gap": [
+            -3.744140625,
+            -3.6484375
+          ],
+          "strict_cross": 0,
+          "ties_changed": 1
+        }
+      }
+    },
+    "code/probability/paired": {
+      "joint_both": 12,
+      "joint_changed": 2,
+      "joint_either": 14,
+      "joint_seven": 13,
+      "joint_zero": 13,
+      "n": 32,
+      "original_gates": {
+        "favorable": 9,
+        "interpretation_pass": false,
+        "mapping": [
+          24,
+          18
+        ],
+        "median_mass": 0.9349943697452545,
+        "noisy": 12,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 0.8125,
+          "mean_gap": [
+            -0.015625,
+            -0.099609375
+          ],
+          "strict_cross": 5,
+          "ties_changed": 2
+        },
+        "18": {
+          "max_shift": 1.59375,
+          "mean_gap": [
+            7.0166015625,
+            7.12939453125
+          ],
+          "strict_cross": 1,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 0.6875,
+          "mean_gap": [
+            -6.89013671875,
+            -6.87109375
+          ],
+          "strict_cross": 1,
+          "ties_changed": 0
+        }
+      }
+    },
+    "code/probability/success": {
+      "joint_both": 16,
+      "joint_changed": 1,
+      "joint_either": 17,
+      "joint_seven": 16,
+      "joint_zero": 17,
+      "n": 32,
+      "original_gates": {
+        "favorable": 9,
+        "interpretation_pass": false,
+        "mapping": [
+          24,
+          18
+        ],
+        "median_mass": 0.9349943697452545,
+        "noisy": 12,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.0625,
+          "mean_gap": [
+            0.046875,
+            -0.087890625
+          ],
+          "strict_cross": 8,
+          "ties_changed": 3
+        },
+        "18": {
+          "max_shift": 2.375,
+          "mean_gap": [
+            10.236328125,
+            10.3505859375
+          ],
+          "strict_cross": 1,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 1.0,
+          "mean_gap": [
+            -10.0361328125,
+            -10.09375
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        }
+      }
+    },
+    "code/table/inverted_failure": {
+      "joint_both": 32,
+      "joint_changed": 0,
+      "joint_either": 32,
+      "joint_seven": 32,
+      "joint_zero": 32,
+      "n": 32,
+      "original_gates": {
+        "favorable": 11,
+        "interpretation_pass": true,
+        "mapping": [
+          23,
+          24
+        ],
+        "median_mass": 0.9995610415935516,
+        "noisy": 12,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.625,
+          "mean_gap": [
+            -0.08984375,
+            -0.10546875
+          ],
+          "strict_cross": 7,
+          "ties_changed": 6
+        },
+        "18": {
+          "max_shift": 2.25,
+          "mean_gap": [
+            6.859375,
+            6.943359375
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 1.625,
+          "mean_gap": [
+            -6.923828125,
+            -7.17578125
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        }
+      }
+    },
+    "code/table/paired": {
+      "joint_both": 32,
+      "joint_changed": 0,
+      "joint_either": 32,
+      "joint_seven": 32,
+      "joint_zero": 32,
+      "n": 32,
+      "original_gates": {
+        "favorable": 11,
+        "interpretation_pass": true,
+        "mapping": [
+          23,
+          24
+        ],
+        "median_mass": 0.9995610415935516,
+        "noisy": 12,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.3125,
+          "mean_gap": [
+            0.001953125,
+            -0.0625
+          ],
+          "strict_cross": 6,
+          "ties_changed": 7
+        },
+        "18": {
+          "max_shift": 1.78125,
+          "mean_gap": [
+            10.5087890625,
+            10.7158203125
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 1.46875,
+          "mean_gap": [
+            -10.66796875,
+            -10.8671875
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        }
+      }
+    },
+    "code/table/success": {
+      "joint_both": 32,
+      "joint_changed": 0,
+      "joint_either": 32,
+      "joint_seven": 32,
+      "joint_zero": 32,
+      "n": 32,
+      "original_gates": {
+        "favorable": 11,
+        "interpretation_pass": true,
+        "mapping": [
+          23,
+          24
+        ],
+        "median_mass": 0.9995610415935516,
+        "noisy": 12,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.875,
+          "mean_gap": [
+            0.09375,
+            -0.01953125
+          ],
+          "strict_cross": 4,
+          "ties_changed": 5
+        },
+        "18": {
+          "max_shift": 2.5625,
+          "mean_gap": [
+            14.158203125,
+            14.48828125
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 2.125,
+          "mean_gap": [
+            -14.412109375,
+            -14.55859375
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        }
+      }
+    },
+    "code/tickets/inverted_failure": {
+      "joint_both": 0,
+      "joint_changed": 0,
+      "joint_either": 0,
+      "joint_seven": 0,
+      "joint_zero": 0,
+      "n": 32,
+      "original_gates": {
+        "favorable": 6,
+        "interpretation_pass": false,
+        "mapping": [
+          24,
+          13
+        ],
+        "median_mass": 0.9881364405155182,
+        "noisy": 11,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.5,
+          "mean_gap": [
+            0.091796875,
+            0.181640625
+          ],
+          "strict_cross": 0,
+          "ties_changed": 2
+        },
+        "18": {
+          "max_shift": 1.8125,
+          "mean_gap": [
+            4.5390625,
+            4.501953125
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 1.625,
+          "mean_gap": [
+            -4.84765625,
+            -4.625
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        }
+      }
+    },
+    "code/tickets/paired": {
+      "joint_both": 6,
+      "joint_changed": 4,
+      "joint_either": 10,
+      "joint_seven": 9,
+      "joint_zero": 7,
+      "n": 32,
+      "original_gates": {
+        "favorable": 6,
+        "interpretation_pass": false,
+        "mapping": [
+          24,
+          13
+        ],
+        "median_mass": 0.9881364405155182,
+        "noisy": 11,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.125,
+          "mean_gap": [
+            0.0166015625,
+            0.083984375
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "18": {
+          "max_shift": 2.03125,
+          "mean_gap": [
+            7.64794921875,
+            7.68212890625
+          ],
+          "strict_cross": 2,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 1.3125,
+          "mean_gap": [
+            -7.76904296875,
+            -7.7021484375
+          ],
+          "strict_cross": 2,
+          "ties_changed": 0
+        }
+      }
+    },
+    "code/tickets/success": {
+      "joint_both": 13,
+      "joint_changed": 5,
+      "joint_either": 18,
+      "joint_seven": 15,
+      "joint_zero": 16,
+      "n": 32,
+      "original_gates": {
+        "favorable": 6,
+        "interpretation_pass": false,
+        "mapping": [
+          24,
+          13
+        ],
+        "median_mass": 0.9881364405155182,
+        "noisy": 11,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.75,
+          "mean_gap": [
+            -0.05859375,
+            -0.013671875
+          ],
+          "strict_cross": 1,
+          "ties_changed": 1
+        },
+        "18": {
+          "max_shift": 4.375,
+          "mean_gap": [
+            10.7568359375,
+            10.8623046875
+          ],
+          "strict_cross": 3,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 2.6875,
+          "mean_gap": [
+            -10.6904296875,
+            -10.779296875
+          ],
+          "strict_cross": 1,
+          "ties_changed": 1
+        }
+      }
+    },
+    "name/original/inverted_failure": {
+      "joint_both": 11,
+      "joint_changed": 6,
+      "joint_either": 17,
+      "joint_seven": 12,
+      "joint_zero": 16,
+      "n": 32,
+      "original_gates": {
+        "favorable": 12,
+        "interpretation_pass": true,
+        "mapping": [
+          24,
+          24
+        ],
+        "median_mass": 0.9998798370361328,
+        "noisy": 10,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.75,
+          "mean_gap": [
+            0.740234375,
+            0.939453125
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "18": {
+          "max_shift": 1.8125,
+          "mean_gap": [
+            20.923828125,
+            20.734375
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 1.5,
+          "mean_gap": [
+            -0.765625,
+            -0.724609375
+          ],
+          "strict_cross": 6,
+          "ties_changed": 0
+        }
+      }
+    },
+    "name/original/paired": {
+      "joint_both": 16,
+      "joint_changed": 2,
+      "joint_either": 18,
+      "joint_seven": 17,
+      "joint_zero": 17,
+      "n": 32,
+      "original_gates": {
+        "favorable": 12,
+        "interpretation_pass": true,
+        "mapping": [
+          24,
+          24
+        ],
+        "median_mass": 0.9998798370361328,
+        "noisy": 10,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.0625,
+          "mean_gap": [
+            1.4013671875,
+            1.5244140625
+          ],
+          "strict_cross": 1,
+          "ties_changed": 0
+        },
+        "18": {
+          "max_shift": 1.09375,
+          "mean_gap": [
+            23.015869140625,
+            23.028076171875
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 1.75,
+          "mean_gap": [
+            -0.83203125,
+            -0.93359375
+          ],
+          "strict_cross": 2,
+          "ties_changed": 0
+        }
+      }
+    },
+    "name/original/success": {
+      "joint_both": 16,
+      "joint_changed": 0,
+      "joint_either": 16,
+      "joint_seven": 16,
+      "joint_zero": 16,
+      "n": 32,
+      "original_gates": {
+        "favorable": 12,
+        "interpretation_pass": true,
+        "mapping": [
+          24,
+          24
+        ],
+        "median_mass": 0.9998798370361328,
+        "noisy": 10,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.5,
+          "mean_gap": [
+            2.0625,
+            2.109375
+          ],
+          "strict_cross": 2,
+          "ties_changed": 0
+        },
+        "18": {
+          "max_shift": 1.65625,
+          "mean_gap": [
+            25.10791015625,
+            25.32177734375
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 2.125,
+          "mean_gap": [
+            -0.8984375,
+            -1.142578125
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        }
+      }
+    },
+    "name/probability/inverted_failure": {
+      "joint_both": 2,
+      "joint_changed": 0,
+      "joint_either": 2,
+      "joint_seven": 2,
+      "joint_zero": 2,
+      "n": 32,
+      "original_gates": {
+        "favorable": 12,
+        "interpretation_pass": false,
+        "mapping": [
+          14,
+          23
+        ],
+        "median_mass": 0.9984635412693024,
+        "noisy": 12,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 2.25,
+          "mean_gap": [
+            2.412109375,
+            2.5
+          ],
+          "strict_cross": 1,
+          "ties_changed": 0
+        },
+        "18": {
+          "max_shift": 2.1875,
+          "mean_gap": [
+            13.01171875,
+            13.119140625
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 1.375,
+          "mean_gap": [
+            3.9296875,
+            3.775390625
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        }
+      }
+    },
+    "name/probability/paired": {
+      "joint_both": 2,
+      "joint_changed": 0,
+      "joint_either": 2,
+      "joint_seven": 2,
+      "joint_zero": 2,
+      "n": 32,
+      "original_gates": {
+        "favorable": 12,
+        "interpretation_pass": false,
+        "mapping": [
+          14,
+          23
+        ],
+        "median_mass": 0.9984635412693024,
+        "noisy": 12,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 2.03125,
+          "mean_gap": [
+            3.7392578125,
+            3.7470703125
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "18": {
+          "max_shift": 1.78125,
+          "mean_gap": [
+            17.56494140625,
+            17.779541015625
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 1.4375,
+          "mean_gap": [
+            5.193359375,
+            5.044921875
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        }
+      }
+    },
+    "name/probability/success": {
+      "joint_both": 2,
+      "joint_changed": 0,
+      "joint_either": 2,
+      "joint_seven": 2,
+      "joint_zero": 2,
+      "n": 32,
+      "original_gates": {
+        "favorable": 12,
+        "interpretation_pass": false,
+        "mapping": [
+          14,
+          23
+        ],
+        "median_mass": 0.9984635412693024,
+        "noisy": 12,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 2.3125,
+          "mean_gap": [
+            5.06640625,
+            4.994140625
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "18": {
+          "max_shift": 2.125,
+          "mean_gap": [
+            22.1181640625,
+            22.43994140625
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 1.875,
+          "mean_gap": [
+            6.45703125,
+            6.314453125
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        }
+      }
+    },
+    "name/table/inverted_failure": {
+      "joint_both": 15,
+      "joint_changed": 1,
+      "joint_either": 16,
+      "joint_seven": 16,
+      "joint_zero": 15,
+      "n": 32,
+      "original_gates": {
+        "favorable": 12,
+        "interpretation_pass": false,
+        "mapping": [
+          18,
+          18
+        ],
+        "median_mass": 0.9993885457515717,
+        "noisy": 12,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 2.125,
+          "mean_gap": [
+            0.59375,
+            0.58984375
+          ],
+          "strict_cross": 2,
+          "ties_changed": 4
+        },
+        "18": {
+          "max_shift": 2.4375,
+          "mean_gap": [
+            7.703125,
+            7.693359375
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 1.9375,
+          "mean_gap": [
+            -0.10546875,
+            -0.08984375
+          ],
+          "strict_cross": 0,
+          "ties_changed": 1
+        }
+      }
+    },
+    "name/table/paired": {
+      "joint_both": 17,
+      "joint_changed": 0,
+      "joint_either": 17,
+      "joint_seven": 17,
+      "joint_zero": 17,
+      "n": 32,
+      "original_gates": {
+        "favorable": 12,
+        "interpretation_pass": false,
+        "mapping": [
+          18,
+          18
+        ],
+        "median_mass": 0.9993885457515717,
+        "noisy": 12,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.5625,
+          "mean_gap": [
+            1.12109375,
+            1.17578125
+          ],
+          "strict_cross": 2,
+          "ties_changed": 0
+        },
+        "18": {
+          "max_shift": 4.3125,
+          "mean_gap": [
+            10.6806640625,
+            10.83203125
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 1.34375,
+          "mean_gap": [
+            0.119140625,
+            0.0625
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        }
+      }
+    },
+    "name/table/success": {
+      "joint_both": 16,
+      "joint_changed": 0,
+      "joint_either": 16,
+      "joint_seven": 16,
+      "joint_zero": 16,
+      "n": 32,
+      "original_gates": {
+        "favorable": 12,
+        "interpretation_pass": false,
+        "mapping": [
+          18,
+          18
+        ],
+        "median_mass": 0.9993885457515717,
+        "noisy": 12,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.625,
+          "mean_gap": [
+            1.6484375,
+            1.76171875
+          ],
+          "strict_cross": 1,
+          "ties_changed": 1
+        },
+        "18": {
+          "max_shift": 7.25,
+          "mean_gap": [
+            13.658203125,
+            13.970703125
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 1.75,
+          "mean_gap": [
+            0.34375,
+            0.21484375
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        }
+      }
+    },
+    "name/tickets/inverted_failure": {
+      "joint_both": 1,
+      "joint_changed": 1,
+      "joint_either": 2,
+      "joint_seven": 1,
+      "joint_zero": 2,
+      "n": 32,
+      "original_gates": {
+        "favorable": 12,
+        "interpretation_pass": false,
+        "mapping": [
+          24,
+          12
+        ],
+        "median_mass": 0.9981125891208649,
+        "noisy": 12,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.125,
+          "mean_gap": [
+            4.02734375,
+            4.04296875
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "18": {
+          "max_shift": 2.75,
+          "mean_gap": [
+            11.193359375,
+            11.310546875
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 1.1875,
+          "mean_gap": [
+            3.326171875,
+            3.193359375
+          ],
+          "strict_cross": 1,
+          "ties_changed": 1
+        }
+      }
+    },
+    "name/tickets/paired": {
+      "joint_both": 5,
+      "joint_changed": 1,
+      "joint_either": 6,
+      "joint_seven": 6,
+      "joint_zero": 5,
+      "n": 32,
+      "original_gates": {
+        "favorable": 12,
+        "interpretation_pass": false,
+        "mapping": [
+          24,
+          12
+        ],
+        "median_mass": 0.9981125891208649,
+        "noisy": 12,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 0.875,
+          "mean_gap": [
+            5.24609375,
+            5.255859375
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "18": {
+          "max_shift": 1.90625,
+          "mean_gap": [
+            15.21630859375,
+            15.4365234375
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 1.1875,
+          "mean_gap": [
+            3.5751953125,
+            3.478515625
+          ],
+          "strict_cross": 1,
+          "ties_changed": 0
+        }
+      }
+    },
+    "name/tickets/success": {
+      "joint_both": 8,
+      "joint_changed": 0,
+      "joint_either": 8,
+      "joint_seven": 8,
+      "joint_zero": 8,
+      "n": 32,
+      "original_gates": {
+        "favorable": 12,
+        "interpretation_pass": false,
+        "mapping": [
+          24,
+          12
+        ],
+        "median_mass": 0.9981125891208649,
+        "noisy": 12,
+        "pass": true,
+        "settled": [
+          12,
+          12
+        ],
+        "signs": [
+          24,
+          24
+        ]
+      },
+      "per_rule": {
+        "10": {
+          "max_shift": 1.25,
+          "mean_gap": [
+            6.46484375,
+            6.46875
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "18": {
+          "max_shift": 3.1875,
+          "mean_gap": [
+            19.2392578125,
+            19.5625
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        },
+        "2": {
+          "max_shift": 2.375,
+          "mean_gap": [
+            3.82421875,
+            3.763671875
+          ],
+          "strict_cross": 0,
+          "ties_changed": 0
+        }
+      }
+    }
+  },
+  "different_singleton_scores": {
+    "archive": 0,
+    "explicit_mask": 0,
+    "repeat": 0,
+    "seven_pad": 3156
+  },
+  "measurements": 3456
+}
