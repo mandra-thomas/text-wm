@@ -1,0 +1,569 @@
+{
+  "checkpoint": [
+    "google/gemma-4-31B-it",
+    "842da3794eaa0b77d5f08bae87a17459d91ff475"
+  ],
+  "code_blocks": 8,
+  "comparisons": {
+    "historical_average_minus_first": {
+      "both": 4,
+      "fraction_difference": {
+        "block_interval": [
+          0.75,
+          0.96875
+        ],
+        "mean": 0.875
+      },
+      "left_only": 28,
+      "neither": 0,
+      "right_only": 0
+    },
+    "historical_average_minus_second": {
+      "both": 1,
+      "fraction_difference": {
+        "block_interval": [
+          0.90625,
+          1.0
+        ],
+        "mean": 0.96875
+      },
+      "left_only": 31,
+      "neither": 0,
+      "right_only": 0
+    },
+    "historical_minus_instruction": {
+      "both": 0,
+      "fraction_difference": {
+        "block_interval": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0
+      },
+      "left_only": 32,
+      "neither": 0,
+      "right_only": 0
+    },
+    "instruction_average_minus_first": {
+      "both": 0,
+      "fraction_difference": {
+        "block_interval": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "left_only": 0,
+      "neither": 32,
+      "right_only": 0
+    },
+    "instruction_average_minus_second": {
+      "both": 0,
+      "fraction_difference": {
+        "block_interval": [
+          -0.21875,
+          -0.03125
+        ],
+        "mean": -0.125
+      },
+      "left_only": 0,
+      "neither": 28,
+      "right_only": 4
+    },
+    "matched_average_minus_first": {
+      "both": 0,
+      "fraction_difference": {
+        "block_interval": [
+          0.09375,
+          0.34375
+        ],
+        "mean": 0.21875
+      },
+      "left_only": 7,
+      "neither": 25,
+      "right_only": 0
+    },
+    "matched_average_minus_second": {
+      "both": 7,
+      "fraction_difference": {
+        "block_interval": [
+          -0.625,
+          -0.3125
+        ],
+        "mean": -0.46875
+      },
+      "left_only": 0,
+      "neither": 10,
+      "right_only": 15
+    },
+    "matched_minus_historical": {
+      "both": 7,
+      "fraction_difference": {
+        "block_interval": [
+          -0.90625,
+          -0.65625
+        ],
+        "mean": -0.78125
+      },
+      "left_only": 0,
+      "neither": 0,
+      "right_only": 25
+    },
+    "matched_minus_instruction": {
+      "both": 0,
+      "fraction_difference": {
+        "block_interval": [
+          0.09375,
+          0.34375
+        ],
+        "mean": 0.21875
+      },
+      "left_only": 7,
+      "neither": 25,
+      "right_only": 0
+    }
+  },
+  "families": 32,
+  "results": {
+    "historical": {
+      "average": {
+        "favorable_correct": 32,
+        "fraction": {
+          "block_interval": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "gap_nats": [
+          {
+            "block_interval": [
+              8.296331826562499,
+              9.8637695078125
+            ],
+            "mean": 9.01391603125
+          },
+          {
+            "block_interval": [
+              -0.038574266406249995,
+              0.1552733599609375
+            ],
+            "mean": 0.050292937499999996
+          },
+          {
+            "block_interval": [
+              -10.112316809374999,
+              -8.612304671875
+            ],
+            "mean": -9.313476515625
+          }
+        ],
+        "joint": 32,
+        "reversed_correct": 32,
+        "ties": [
+          0,
+          1,
+          0
+        ]
+      },
+      "first": {
+        "favorable_correct": 32,
+        "fraction": {
+          "block_interval": [
+            0.03125,
+            0.25
+          ],
+          "mean": 0.125
+        },
+        "gap_nats": [
+          {
+            "block_interval": [
+              22.903784102343753,
+              23.953125015624998
+            ],
+            "mean": 23.4389648125
+          },
+          {
+            "block_interval": [
+              0.090820234375,
+              0.40917965624999997
+            ],
+            "mean": 0.26269526562499995
+          },
+          {
+            "block_interval": [
+              3.614233382421875,
+              5.723632953515625
+            ],
+            "mean": 4.774414140625
+          }
+        ],
+        "joint": 4,
+        "reversed_correct": 4,
+        "ties": [
+          0,
+          0,
+          1
+        ]
+      },
+      "positional_component_nats": [
+        {
+          "block_interval": [
+            14.019036842382812,
+            14.751220609375
+          ],
+          "mean": 14.42504878125
+        },
+        {
+          "block_interval": [
+            0.06396485,
+            0.35351559374999997
+          ],
+          "mean": 0.21240232812499998
+        },
+        {
+          "block_interval": [
+            13.70068358515625,
+            14.4570313984375
+          ],
+          "mean": 14.08789065625
+        }
+      ],
+      "second": {
+        "favorable_correct": 1,
+        "fraction": {
+          "block_interval": [
+            0.0,
+            0.09375
+          ],
+          "mean": 0.03125
+        },
+        "gap_nats": [
+          {
+            "block_interval": [
+              -6.3877196347656255,
+              -4.174804670703125
+            ],
+            "mean": -5.41113275
+          },
+          {
+            "block_interval": [
+              -0.359375,
+              0.02246082812499999
+            ],
+            "mean": -0.16210939062500002
+          },
+          {
+            "block_interval": [
+              -23.904785171874998,
+              -22.847168046874998
+            ],
+            "mean": -23.401367171875002
+          }
+        ],
+        "joint": 1,
+        "reversed_correct": 32,
+        "ties": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "instruction": {
+      "average": {
+        "favorable_correct": 32,
+        "fraction": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gap_nats": [
+          {
+            "block_interval": [
+              17.78662103125,
+              19.230957015625
+            ],
+            "mean": 18.449951109375
+          },
+          {
+            "block_interval": [
+              8.218249520507811,
+              9.179687609375
+            ],
+            "mean": 8.694336
+          },
+          {
+            "block_interval": [
+              4.742187484375,
+              5.4929320210937504
+            ],
+            "mean": 5.121826140625
+          }
+        ],
+        "joint": 0,
+        "reversed_correct": 0,
+        "ties": [
+          0,
+          0,
+          0
+        ]
+      },
+      "first": {
+        "favorable_correct": 32,
+        "fraction": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gap_nats": [
+          {
+            "block_interval": [
+              17.696704054296873,
+              19.95751953125
+            ],
+            "mean": 18.78906246875
+          },
+          {
+            "block_interval": [
+              8.5869140625,
+              9.725610507421875
+            ],
+            "mean": 9.149414125
+          },
+          {
+            "block_interval": [
+              6.075195234375,
+              6.892089734375
+            ],
+            "mean": 6.462402234375
+          }
+        ],
+        "joint": 0,
+        "reversed_correct": 0,
+        "ties": [
+          0,
+          0,
+          0
+        ]
+      },
+      "positional_component_nats": [
+        {
+          "block_interval": [
+            -0.31373290917968755,
+            0.9692383828125
+          ],
+          "mean": 0.3391113593749999
+        },
+        {
+          "block_interval": [
+            0.302233880078125,
+            0.599609421875
+          ],
+          "mean": 0.455078125
+        },
+        {
+          "block_interval": [
+            1.0656736875,
+            1.5949706328125
+          ],
+          "mean": 1.34057609375
+        }
+      ],
+      "second": {
+        "favorable_correct": 32,
+        "fraction": {
+          "block_interval": [
+            0.03125,
+            0.21875
+          ],
+          "mean": 0.125
+        },
+        "gap_nats": [
+          {
+            "block_interval": [
+              17.357421828125,
+              18.897485212109377
+            ],
+            "mean": 18.11083975
+          },
+          {
+            "block_interval": [
+              7.806640609375,
+              8.6660157515625
+            ],
+            "mean": 8.239257875
+          },
+          {
+            "block_interval": [
+              3.264648499609375,
+              4.285156421875
+            ],
+            "mean": 3.781250046875
+          }
+        ],
+        "joint": 4,
+        "reversed_correct": 4,
+        "ties": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "matched": {
+      "average": {
+        "favorable_correct": 32,
+        "fraction": {
+          "block_interval": [
+            0.09375,
+            0.34375
+          ],
+          "mean": 0.21875
+        },
+        "gap_nats": [
+          {
+            "block_interval": [
+              24.052062953125002,
+              24.8337208234375
+            ],
+            "mean": 24.4662704375
+          },
+          {
+            "block_interval": [
+              2.0053711328125,
+              2.2988281484375
+            ],
+            "mean": 2.1655273671875
+          },
+          {
+            "block_interval": [
+              0.9003907343750001,
+              2.2900390703125
+            ],
+            "mean": 1.5546875703125
+          }
+        ],
+        "joint": 7,
+        "reversed_correct": 7,
+        "ties": [
+          0,
+          0,
+          0
+        ]
+      },
+      "first": {
+        "favorable_correct": 32,
+        "fraction": {
+          "block_interval": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "gap_nats": [
+          {
+            "block_interval": [
+              28.99365215625,
+              30.0569042515625
+            ],
+            "mean": 29.530197125
+          },
+          {
+            "block_interval": [
+              2.2949219843749997,
+              2.8476806640624996
+            ],
+            "mean": 2.588867234375
+          },
+          {
+            "block_interval": [
+              5.2773194171875,
+              6.1650636152343745
+            ],
+            "mean": 5.699218828125
+          }
+        ],
+        "joint": 0,
+        "reversed_correct": 0,
+        "ties": [
+          0,
+          0,
+          0
+        ]
+      },
+      "positional_component_nats": [
+        {
+          "block_interval": [
+            4.6499253203125,
+            5.439990265039062
+          ],
+          "mean": 5.0639266875
+        },
+        {
+          "block_interval": [
+            0.2583008671875,
+            0.5761718593749999
+          ],
+          "mean": 0.42333986718750005
+        },
+        {
+          "block_interval": [
+            3.710937538671875,
+            4.623071256640625
+          ],
+          "mean": 4.1445312578125
+        }
+      ],
+      "second": {
+        "favorable_correct": 32,
+        "fraction": {
+          "block_interval": [
+            0.59375,
+            0.8125
+          ],
+          "mean": 0.6875
+        },
+        "gap_nats": [
+          {
+            "block_interval": [
+              18.854956115625,
+              19.98828134375
+            ],
+            "mean": 19.40234375
+          },
+          {
+            "block_interval": [
+              1.620117140625,
+              1.864257644921875
+            ],
+            "mean": 1.7421875
+          },
+          {
+            "block_interval": [
+              -3.6601561250000003,
+              -1.483398421875
+            ],
+            "mean": -2.5898436875
+          }
+        ],
+        "joint": 22,
+        "reversed_correct": 22,
+        "ties": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "rule_order": [
+    "favorable",
+    "random",
+    "reversed"
+  ]
+}
