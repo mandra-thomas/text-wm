@@ -4,6 +4,10 @@ This folder holds the design notes, deviation logs and run records of the extens
 submission. Nothing here changes a frozen study: every earlier design, tag, metrics file and result note stays as it
 was. Code for these studies lives on branch `research/post-course-2026-12` (and per-workstream branches cut from it).
 
+For the current synthesis, see the [tentative research agenda on main](https://github.com/mandra-thomas/text-wm/blob/main/notes/research/AGENDA.md).
+It links each question to released evidence and proposed follow-ups. The letters in the historical workstream
+table below identify studies independently of the paper labels in the agenda.
+
 ## Workstreams
 
 | Code | Question | Design note |
