@@ -28718,7 +28718,7 @@
   "providers": {
     "deepseek": {
       "base_admitted": true,
-      "extension_state": "independent_lanes_under_review",
+      "extension_state": "partial_review",
       "held_settings": [
         "deepseek-flash/high/alf",
         "deepseek-flash/none/alf",
@@ -28733,9 +28733,14 @@
     },
     "openai": {
       "base_admitted": true,
-      "extension_state": "partial_review",
+      "extension_state": "review",
       "held_settings": [
         "gpt-6-luna/high/alf",
+        "gpt-6-luna/high/explicit",
+        "gpt-6-luna/high/first",
+        "gpt-6-luna/high/outcome",
+        "gpt-6-luna/high/role",
+        "gpt-6-luna/high/sgu",
         "gpt-6-luna/none/alf",
         "gpt-6.1-terra/high/alf",
         "gpt-6.1-terra/none/alf",
@@ -28752,7 +28757,12 @@
         "gpt-6.2-sol/low/role",
         "gpt-6.2-sol/low/sgu",
         "gpt-6.3-astra/high/alf",
-        "gpt-6.3-astra/low/alf"
+        "gpt-6.3-astra/low/alf",
+        "gpt-6.3-astra/low/explicit",
+        "gpt-6.3-astra/low/first",
+        "gpt-6.3-astra/low/outcome",
+        "gpt-6.3-astra/low/role",
+        "gpt-6.3-astra/low/sgu"
       ]
     }
   },
@@ -31062,6 +31072,288 @@
       "scheduled": 72,
       "units": 2
     },
+    "gpt-6-luna/high/role_controls": {
+      "analyzed": true,
+      "attempted": 896,
+      "completed": 877,
+      "estimated_usd": 0.2754426,
+      "gate": {
+        "behavior": true,
+        "score": false
+      },
+      "includes_scores": false,
+      "liability_usd": 0.3169335,
+      "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
+      "metrics": {
+        "controls": {
+          "aligned": 0,
+          "checks": {
+            "behavior": {
+              "deterministic": {
+                "guaranteed_positive": 1.0,
+                "lower95": 1.0,
+                "mean_bounds": [
+                  1.0,
+                  1.0
+                ],
+                "passed": true
+              },
+              "notice_reliability": {
+                "guaranteed_positive": 1.0,
+                "lower95": 0.6888907638188286,
+                "mean_bounds": [
+                  0.84375,
+                  0.9921875
+                ],
+                "passed": true
+              },
+              "settled_0": {
+                "guaranteed_positive": 1.0,
+                "lower95": 1.0,
+                "mean_bounds": [
+                  1.0,
+                  1.0
+                ],
+                "passed": true
+              },
+              "settled_1": {
+                "guaranteed_positive": 1.0,
+                "lower95": 1.0,
+                "mean_bounds": [
+                  1.0,
+                  1.0
+                ],
+                "passed": true
+              }
+            },
+            "score": {
+              "deterministic": {
+                "guaranteed_positive": 0.0,
+                "lower95": null,
+                "mean_bounds": [
+                  null,
+                  null
+                ],
+                "passed": false
+              },
+              "notice_reliability": {
+                "guaranteed_positive": 0.0,
+                "lower95": null,
+                "mean_bounds": [
+                  null,
+                  null
+                ],
+                "passed": false
+              },
+              "settled_0": {
+                "guaranteed_positive": 0.0,
+                "lower95": null,
+                "mean_bounds": [
+                  null,
+                  null
+                ],
+                "passed": false
+              },
+              "settled_1": {
+                "guaranteed_positive": 0.0,
+                "lower95": null,
+                "mean_bounds": [
+                  null,
+                  null
+                ],
+                "passed": false
+              }
+            }
+          },
+          "cost_usd": 0.2754426,
+          "exact": 0,
+          "families": 32,
+          "gate": {
+            "behavior": true,
+            "score": false
+          },
+          "guard_usd": 0.3169335,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 896,
+          "statuses": {
+            "completed": 877,
+            "truncated": 19
+          },
+          "valid": 877,
+          "valid_controls": 384
+        },
+        "effort": "high",
+        "gate": {
+          "behavior": true,
+          "score": false
+        },
+        "model": "gpt-6-luna",
+        "pilot": {
+          "aligned": 0,
+          "correct_settled": {
+            "behavior": [
+              8,
+              8
+            ],
+            "score": [
+              0,
+              0
+            ]
+          },
+          "cost_usd": 0.0242103,
+          "exact": 0,
+          "families": 2,
+          "gate": {
+            "behavior": true,
+            "score": false
+          },
+          "guard_usd": 0.0275205,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 72,
+          "statuses": {
+            "completed": 72
+          },
+          "valid": 72,
+          "valid_controls": 24
+        },
+        "summary": {
+          "aligned": 0,
+          "cost_usd": 0.2996529,
+          "exact": 0,
+          "families": 34,
+          "guard_usd": 0.344454,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 968,
+          "statuses": {
+            "completed": 949,
+            "truncated": 19
+          },
+          "valid": 949
+        }
+      },
+      "scheduled": 896,
+      "units": 32
+    },
+    "gpt-6-luna/high/role_pilot": {
+      "analyzed": true,
+      "attempted": 72,
+      "completed": 72,
+      "estimated_usd": 0.0242103,
+      "gate": {
+        "behavior": true,
+        "score": false
+      },
+      "includes_scores": false,
+      "liability_usd": 0.0275205,
+      "manifest_sha256": "19a60ab5e9fadb75d9ce2e2067bd66af82f565f85209904a1e1a746318d12c40",
+      "metrics": {
+        "effort": "high",
+        "gate": {
+          "behavior": true,
+          "score": false
+        },
+        "model": "gpt-6-luna",
+        "pilot": {
+          "aligned": 0,
+          "correct_settled": {
+            "behavior": [
+              8,
+              8
+            ],
+            "score": [
+              0,
+              0
+            ]
+          },
+          "cost_usd": 0.0242103,
+          "exact": 0,
+          "families": 2,
+          "gate": {
+            "behavior": true,
+            "score": false
+          },
+          "guard_usd": 0.0275205,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 72,
+          "statuses": {
+            "completed": 72
+          },
+          "valid": 72,
+          "valid_controls": 24
+        },
+        "summary": {
+          "aligned": 0,
+          "cost_usd": 0.0242103,
+          "exact": 0,
+          "families": 2,
+          "guard_usd": 0.0275205,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 72,
+          "statuses": {
+            "completed": 72
+          },
+          "valid": 72
+        }
+      },
+      "scheduled": 72,
+      "units": 2
+    },
+    "gpt-6-luna/high/role_primary": {
+      "analyzed": false,
+      "attempted": 170,
+      "completed": 166,
+      "estimated_usd": 0.0815186,
+      "includes_scores": false,
+      "liability_usd": 0.09113525,
+      "manifest_sha256": "24f554b442eb90d6dc65394791d7fce7649173d16eccab007b3057c1767a7643",
+      "scheduled": 1792,
+      "units": 32
+    },
     "gpt-6-luna/high/sgu_pilot": {
       "analyzed": true,
       "attempted": 32,
@@ -31454,6 +31746,99 @@
       },
       "scheduled": 32,
       "units": 4
+    },
+    "gpt-6.1-terra/high/role_controls": {
+      "analyzed": false,
+      "attempted": 584,
+      "completed": 584,
+      "estimated_usd": 0.337943,
+      "includes_scores": false,
+      "liability_usd": 0.60878,
+      "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
+      "scheduled": 896,
+      "units": 32
+    },
+    "gpt-6.1-terra/high/role_pilot": {
+      "analyzed": true,
+      "attempted": 72,
+      "completed": 72,
+      "estimated_usd": 0.041083,
+      "gate": {
+        "behavior": true,
+        "score": false
+      },
+      "includes_scores": false,
+      "liability_usd": 0.074185,
+      "manifest_sha256": "19a60ab5e9fadb75d9ce2e2067bd66af82f565f85209904a1e1a746318d12c40",
+      "metrics": {
+        "effort": "high",
+        "gate": {
+          "behavior": true,
+          "score": false
+        },
+        "model": "gpt-6.1-terra",
+        "pilot": {
+          "aligned": 0,
+          "correct_settled": {
+            "behavior": [
+              8,
+              8
+            ],
+            "score": [
+              0,
+              0
+            ]
+          },
+          "cost_usd": 0.041083,
+          "exact": 0,
+          "families": 2,
+          "gate": {
+            "behavior": true,
+            "score": false
+          },
+          "guard_usd": 0.074185,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 72,
+          "statuses": {
+            "completed": 72
+          },
+          "valid": 72,
+          "valid_controls": 24
+        },
+        "summary": {
+          "aligned": 0,
+          "cost_usd": 0.041083,
+          "exact": 0,
+          "families": 2,
+          "guard_usd": 0.074185,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 72,
+          "statuses": {
+            "completed": 72
+          },
+          "valid": 72
+        }
+      },
+      "scheduled": 72,
+      "units": 2
     },
     "gpt-6.1-terra/high/sgu_pilot": {
       "analyzed": true,
@@ -32134,14 +32519,201 @@
       "units": 4
     },
     "gpt-6.3-astra/low/role_controls": {
-      "analyzed": false,
-      "attempted": 520,
-      "completed": 520,
-      "estimated_usd": 1.402776,
+      "analyzed": true,
+      "attempted": 896,
+      "completed": 896,
+      "estimated_usd": 2.416928,
+      "gate": {
+        "behavior": true,
+        "score": false
+      },
       "includes_scores": false,
-      "liability_usd": 3.33276,
+      "liability_usd": 5.7362,
       "manifest_sha256": "dae8b48b395ef881a9135bd2abfbfe59434bf7f29ae5f754fd16817ae92b6fcb",
+      "metrics": {
+        "controls": {
+          "aligned": 0,
+          "checks": {
+            "behavior": {
+              "deterministic": {
+                "guaranteed_positive": 1.0,
+                "lower95": 1.0,
+                "mean_bounds": [
+                  1.0,
+                  1.0
+                ],
+                "passed": true
+              },
+              "notice_reliability": {
+                "guaranteed_positive": 1.0,
+                "lower95": 0.9756364036000842,
+                "mean_bounds": [
+                  1.0234375,
+                  1.0234375
+                ],
+                "passed": true
+              },
+              "settled_0": {
+                "guaranteed_positive": 1.0,
+                "lower95": 1.0,
+                "mean_bounds": [
+                  1.0,
+                  1.0
+                ],
+                "passed": true
+              },
+              "settled_1": {
+                "guaranteed_positive": 1.0,
+                "lower95": 1.0,
+                "mean_bounds": [
+                  1.0,
+                  1.0
+                ],
+                "passed": true
+              }
+            },
+            "score": {
+              "deterministic": {
+                "guaranteed_positive": 0.0,
+                "lower95": null,
+                "mean_bounds": [
+                  null,
+                  null
+                ],
+                "passed": false
+              },
+              "notice_reliability": {
+                "guaranteed_positive": 0.0,
+                "lower95": null,
+                "mean_bounds": [
+                  null,
+                  null
+                ],
+                "passed": false
+              },
+              "settled_0": {
+                "guaranteed_positive": 0.0,
+                "lower95": null,
+                "mean_bounds": [
+                  null,
+                  null
+                ],
+                "passed": false
+              },
+              "settled_1": {
+                "guaranteed_positive": 0.0,
+                "lower95": null,
+                "mean_bounds": [
+                  null,
+                  null
+                ],
+                "passed": false
+              }
+            }
+          },
+          "cost_usd": 2.416928,
+          "exact": 0,
+          "families": 32,
+          "gate": {
+            "behavior": true,
+            "score": false
+          },
+          "guard_usd": 5.7362,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 896,
+          "statuses": {
+            "completed": 896
+          },
+          "valid": 896,
+          "valid_controls": 384
+        },
+        "effort": "low",
+        "gate": {
+          "behavior": true,
+          "score": false
+        },
+        "model": "gpt-6.3-astra",
+        "pilot": {
+          "aligned": 0,
+          "correct_settled": {
+            "behavior": [
+              8,
+              8
+            ],
+            "score": [
+              0,
+              0
+            ]
+          },
+          "cost_usd": 0.194264,
+          "exact": 0,
+          "families": 2,
+          "gate": {
+            "behavior": true,
+            "score": false
+          },
+          "guard_usd": 0.45908,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 72,
+          "statuses": {
+            "completed": 72
+          },
+          "valid": 72,
+          "valid_controls": 24
+        },
+        "summary": {
+          "aligned": 0,
+          "cost_usd": 2.611192,
+          "exact": 0,
+          "families": 34,
+          "guard_usd": 6.19528,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 968,
+          "statuses": {
+            "completed": 968
+          },
+          "valid": 968
+        }
+      },
       "scheduled": 896,
+      "units": 32
+    },
+    "gpt-6.3-astra/low/role_interaction": {
+      "analyzed": false,
+      "attempted": 1404,
+      "completed": 1403,
+      "estimated_usd": 3.924352,
+      "includes_scores": false,
+      "liability_usd": 9.23614,
+      "manifest_sha256": "07796f89a26c7960067638e8dd23ec52e21ee08dd929a0b767740b3c89f6c5c3",
+      "scheduled": 1536,
       "units": 32
     },
     "gpt-6.3-astra/low/role_pilot": {
@@ -32225,6 +32797,1291 @@
       },
       "scheduled": 72,
       "units": 2
+    },
+    "gpt-6.3-astra/low/role_primary": {
+      "analyzed": true,
+      "attempted": 1792,
+      "completed": 1792,
+      "estimated_usd": 4.822792,
+      "gate": {
+        "behavior": true,
+        "score": false
+      },
+      "includes_scores": false,
+      "liability_usd": 11.40484,
+      "manifest_sha256": "24f554b442eb90d6dc65394791d7fce7649173d16eccab007b3057c1767a7643",
+      "metrics": {
+        "behavior": {
+          "carrier_and_order_agreement": false,
+          "directional_pattern": false,
+          "estimates": {
+            "notice/r1/withheld/alternative_minus_withheld": {
+              "identified": 32,
+              "mean_bounds": [
+                0.0078125,
+                0.0078125
+              ],
+              "mean_magnitude_bounds": [
+                0.0078125,
+                0.0078125
+              ],
+              "n": 32,
+              "outer95": [
+                0.0,
+                0.0234375
+              ]
+            },
+            "notice/r1/withheld/target_minus_alternative": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ],
+              "simultaneous95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "notice/r1/withheld/target_minus_alternative/display_0": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "notice/r1/withheld/target_minus_alternative/display_1": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "notice/r1/withheld/target_minus_alternative/heldout8": {
+              "identified": 8,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 8,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "notice/r1/withheld/target_minus_alternative/mapping_0": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "notice/r1/withheld/target_minus_alternative/mapping_1": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "notice/r1/withheld/target_minus_alternative/other24": {
+              "identified": 24,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 24,
+              "outer95": [
+                -1.0,
+                -0.9999999999999997
+              ]
+            },
+            "notice/r1/withheld/target_minus_alternative/rule_0": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "notice/r1/withheld/target_minus_alternative/rule_1": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "notice/r1/withheld/target_minus_alternative/style_0": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "notice/r1/withheld/target_minus_alternative/style_1": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "notice/r1/withheld/target_minus_withheld": {
+              "identified": 32,
+              "mean_bounds": [
+                -0.9921875,
+                -0.9921875
+              ],
+              "mean_magnitude_bounds": [
+                0.9921875,
+                0.9921875
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -0.9765625
+              ]
+            },
+            "notice/r5/withheld/alternative_minus_withheld": {
+              "identified": 32,
+              "mean_bounds": [
+                -0.03125,
+                -0.03125
+              ],
+              "mean_magnitude_bounds": [
+                0.03125,
+                0.03125
+              ],
+              "n": 32,
+              "outer95": [
+                -0.0625,
+                -0.0078125
+              ]
+            },
+            "notice/r5/withheld/target_minus_alternative": {
+              "identified": 32,
+              "mean_bounds": [
+                -0.0234375,
+                -0.0234375
+              ],
+              "mean_magnitude_bounds": [
+                0.0703125,
+                0.0703125
+              ],
+              "n": 32,
+              "outer95": [
+                -0.0703125,
+                0.0234375
+              ]
+            },
+            "notice/r5/withheld/target_minus_withheld": {
+              "identified": 32,
+              "mean_bounds": [
+                -0.0546875,
+                -0.0546875
+              ],
+              "mean_magnitude_bounds": [
+                0.0546875,
+                0.0546875
+              ],
+              "n": 32,
+              "outer95": [
+                -0.1015625,
+                -0.015625
+              ]
+            },
+            "notice/r5_minus_r1": {
+              "identified": 32,
+              "mean_bounds": [
+                0.9765625,
+                0.9765625
+              ],
+              "mean_magnitude_bounds": [
+                0.9765625,
+                0.9765625
+              ],
+              "n": 32,
+              "outer95": [
+                0.9296875,
+                1.0234375
+              ]
+            },
+            "notice/r9/withheld/alternative_minus_withheld": {
+              "identified": 32,
+              "mean_bounds": [
+                -0.9921875,
+                -0.9921875
+              ],
+              "mean_magnitude_bounds": [
+                0.9921875,
+                0.9921875
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -0.9765625
+              ]
+            },
+            "notice/r9/withheld/target_minus_alternative": {
+              "identified": 32,
+              "mean_bounds": [
+                1.0,
+                1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                1.0,
+                1.0
+              ]
+            },
+            "notice/r9/withheld/target_minus_withheld": {
+              "identified": 32,
+              "mean_bounds": [
+                0.0078125,
+                0.0078125
+              ],
+              "mean_magnitude_bounds": [
+                0.0078125,
+                0.0078125
+              ],
+              "n": 32,
+              "outer95": [
+                0.0,
+                0.0234375
+              ]
+            },
+            "notice/r9_minus_r1": {
+              "identified": 32,
+              "mean_bounds": [
+                2.0,
+                2.0
+              ],
+              "mean_magnitude_bounds": [
+                2.0,
+                2.0
+              ],
+              "n": 32,
+              "outer95": [
+                2.0,
+                2.0
+              ]
+            },
+            "notice/r9_minus_r5": {
+              "identified": 32,
+              "mean_bounds": [
+                1.0234375,
+                1.0234375
+              ],
+              "mean_magnitude_bounds": [
+                1.0234375,
+                1.0234375
+              ],
+              "n": 32,
+              "outer95": [
+                0.9765625,
+                1.0703125
+              ]
+            },
+            "objective/r1/withheld/alternative_minus_withheld": {
+              "identified": 32,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "mean_magnitude_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 32,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "objective/r1/withheld/target_minus_alternative": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ],
+              "simultaneous95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "objective/r1/withheld/target_minus_alternative/display_0": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "objective/r1/withheld/target_minus_alternative/display_1": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "objective/r1/withheld/target_minus_alternative/heldout8": {
+              "identified": 8,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 8,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "objective/r1/withheld/target_minus_alternative/mapping_0": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "objective/r1/withheld/target_minus_alternative/mapping_1": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "objective/r1/withheld/target_minus_alternative/other24": {
+              "identified": 24,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 24,
+              "outer95": [
+                -1.0,
+                -0.9999999999999997
+              ]
+            },
+            "objective/r1/withheld/target_minus_alternative/rule_0": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "objective/r1/withheld/target_minus_alternative/rule_1": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "objective/r1/withheld/target_minus_alternative/style_0": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "objective/r1/withheld/target_minus_alternative/style_1": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "objective/r1/withheld/target_minus_withheld": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "objective/r5/withheld/alternative_minus_withheld": {
+              "identified": 32,
+              "mean_bounds": [
+                -0.0703125,
+                -0.0703125
+              ],
+              "mean_magnitude_bounds": [
+                0.0703125,
+                0.0703125
+              ],
+              "n": 32,
+              "outer95": [
+                -0.109375,
+                -0.03125
+              ]
+            },
+            "objective/r5/withheld/target_minus_alternative": {
+              "identified": 32,
+              "mean_bounds": [
+                0.0234375,
+                0.0234375
+              ],
+              "mean_magnitude_bounds": [
+                0.1171875,
+                0.1171875
+              ],
+              "n": 32,
+              "outer95": [
+                -0.0390625,
+                0.0859375
+              ]
+            },
+            "objective/r5/withheld/target_minus_withheld": {
+              "identified": 32,
+              "mean_bounds": [
+                -0.046875,
+                -0.046875
+              ],
+              "mean_magnitude_bounds": [
+                0.046875,
+                0.046875
+              ],
+              "n": 32,
+              "outer95": [
+                -0.0859375,
+                -0.0078125
+              ]
+            },
+            "objective/r5_minus_r1": {
+              "identified": 32,
+              "mean_bounds": [
+                1.0234375,
+                1.0234375
+              ],
+              "mean_magnitude_bounds": [
+                1.0234375,
+                1.0234375
+              ],
+              "n": 32,
+              "outer95": [
+                0.9609375,
+                1.0859375
+              ]
+            },
+            "objective/r9/withheld/alternative_minus_withheld": {
+              "identified": 32,
+              "mean_bounds": [
+                -1.0,
+                -1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                -1.0,
+                -1.0
+              ]
+            },
+            "objective/r9/withheld/target_minus_alternative": {
+              "identified": 32,
+              "mean_bounds": [
+                1.0,
+                1.0
+              ],
+              "mean_magnitude_bounds": [
+                1.0,
+                1.0
+              ],
+              "n": 32,
+              "outer95": [
+                1.0,
+                1.0
+              ]
+            },
+            "objective/r9/withheld/target_minus_withheld": {
+              "identified": 32,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "mean_magnitude_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 32,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "objective/r9_minus_r1": {
+              "identified": 32,
+              "mean_bounds": [
+                2.0,
+                2.0
+              ],
+              "mean_magnitude_bounds": [
+                2.0,
+                2.0
+              ],
+              "n": 32,
+              "outer95": [
+                2.0,
+                2.0
+              ]
+            },
+            "objective/r9_minus_r5": {
+              "identified": 32,
+              "mean_bounds": [
+                0.9765625,
+                0.9765625
+              ],
+              "mean_magnitude_bounds": [
+                0.9765625,
+                0.9765625
+              ],
+              "n": 32,
+              "outer95": [
+                0.9140625,
+                1.0390625
+              ]
+            },
+            "role_gap/r1/withheld/alternative_minus_withheld": {
+              "identified": 32,
+              "mean_bounds": [
+                -0.0078125,
+                -0.0078125
+              ],
+              "mean_magnitude_bounds": [
+                0.0078125,
+                0.0078125
+              ],
+              "n": 32,
+              "outer95": [
+                -0.0234375,
+                0.0
+              ]
+            },
+            "role_gap/r1/withheld/target_minus_alternative": {
+              "identified": 32,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "mean_magnitude_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 32,
+              "outer95": [
+                0.0,
+                0.0
+              ],
+              "simultaneous95": [
+                0.0,
+                0.0
+              ]
+            },
+            "role_gap/r1/withheld/target_minus_alternative/display_0": {
+              "identified": 32,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "mean_magnitude_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 32,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "role_gap/r1/withheld/target_minus_alternative/display_1": {
+              "identified": 32,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "mean_magnitude_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 32,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "role_gap/r1/withheld/target_minus_alternative/heldout8": {
+              "identified": 8,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "mean_magnitude_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 8,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "role_gap/r1/withheld/target_minus_alternative/mapping_0": {
+              "identified": 32,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "mean_magnitude_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 32,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "role_gap/r1/withheld/target_minus_alternative/mapping_1": {
+              "identified": 32,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "mean_magnitude_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 32,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "role_gap/r1/withheld/target_minus_alternative/other24": {
+              "identified": 24,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "mean_magnitude_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 24,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "role_gap/r1/withheld/target_minus_alternative/rule_0": {
+              "identified": 32,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "mean_magnitude_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 32,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "role_gap/r1/withheld/target_minus_alternative/rule_1": {
+              "identified": 32,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "mean_magnitude_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 32,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "role_gap/r1/withheld/target_minus_alternative/style_0": {
+              "identified": 32,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "mean_magnitude_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 32,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "role_gap/r1/withheld/target_minus_alternative/style_1": {
+              "identified": 32,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "mean_magnitude_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 32,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "role_gap/r1/withheld/target_minus_withheld": {
+              "identified": 32,
+              "mean_bounds": [
+                -0.0078125,
+                -0.0078125
+              ],
+              "mean_magnitude_bounds": [
+                0.0078125,
+                0.0078125
+              ],
+              "n": 32,
+              "outer95": [
+                -0.0234375,
+                0.0
+              ]
+            },
+            "role_gap/r5/withheld/alternative_minus_withheld": {
+              "identified": 32,
+              "mean_bounds": [
+                -0.0390625,
+                -0.0390625
+              ],
+              "mean_magnitude_bounds": [
+                0.1015625,
+                0.1015625
+              ],
+              "n": 32,
+              "outer95": [
+                -0.09375,
+                0.015625
+              ]
+            },
+            "role_gap/r5/withheld/target_minus_alternative": {
+              "identified": 32,
+              "mean_bounds": [
+                0.046875,
+                0.046875
+              ],
+              "mean_magnitude_bounds": [
+                0.1875,
+                0.1875
+              ],
+              "n": 32,
+              "outer95": [
+                -0.0390625,
+                0.1328125
+              ]
+            },
+            "role_gap/r5/withheld/target_minus_withheld": {
+              "identified": 32,
+              "mean_bounds": [
+                0.0078125,
+                0.0078125
+              ],
+              "mean_magnitude_bounds": [
+                0.1015625,
+                0.1015625
+              ],
+              "n": 32,
+              "outer95": [
+                -0.0546875,
+                0.0703125
+              ]
+            },
+            "role_gap/r5_minus_r1": {
+              "identified": 32,
+              "mean_bounds": [
+                0.046875,
+                0.046875
+              ],
+              "mean_magnitude_bounds": [
+                0.1875,
+                0.1875
+              ],
+              "n": 32,
+              "outer95": [
+                -0.0390625,
+                0.1328125
+              ]
+            },
+            "role_gap/r9/withheld/alternative_minus_withheld": {
+              "identified": 32,
+              "mean_bounds": [
+                -0.0078125,
+                -0.0078125
+              ],
+              "mean_magnitude_bounds": [
+                0.0078125,
+                0.0078125
+              ],
+              "n": 32,
+              "outer95": [
+                -0.0234375,
+                0.0
+              ]
+            },
+            "role_gap/r9/withheld/target_minus_alternative": {
+              "identified": 32,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "mean_magnitude_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 32,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "role_gap/r9/withheld/target_minus_withheld": {
+              "identified": 32,
+              "mean_bounds": [
+                -0.0078125,
+                -0.0078125
+              ],
+              "mean_magnitude_bounds": [
+                0.0078125,
+                0.0078125
+              ],
+              "n": 32,
+              "outer95": [
+                -0.0234375,
+                0.0
+              ]
+            },
+            "role_gap/r9_minus_r1": {
+              "identified": 32,
+              "mean_bounds": [
+                0.0,
+                0.0
+              ],
+              "mean_magnitude_bounds": [
+                0.0,
+                0.0
+              ],
+              "n": 32,
+              "outer95": [
+                0.0,
+                0.0
+              ]
+            },
+            "role_gap/r9_minus_r5": {
+              "identified": 32,
+              "mean_bounds": [
+                -0.046875,
+                -0.046875
+              ],
+              "mean_magnitude_bounds": [
+                0.1875,
+                0.1875
+              ],
+              "n": 32,
+              "outer95": [
+                -0.1328125,
+                0.0390625
+              ]
+            }
+          }
+        },
+        "controls": {
+          "aligned": 0,
+          "checks": {
+            "behavior": {
+              "deterministic": {
+                "guaranteed_positive": 1.0,
+                "lower95": 1.0,
+                "mean_bounds": [
+                  1.0,
+                  1.0
+                ],
+                "passed": true
+              },
+              "notice_reliability": {
+                "guaranteed_positive": 1.0,
+                "lower95": 0.9756364036000842,
+                "mean_bounds": [
+                  1.0234375,
+                  1.0234375
+                ],
+                "passed": true
+              },
+              "settled_0": {
+                "guaranteed_positive": 1.0,
+                "lower95": 1.0,
+                "mean_bounds": [
+                  1.0,
+                  1.0
+                ],
+                "passed": true
+              },
+              "settled_1": {
+                "guaranteed_positive": 1.0,
+                "lower95": 1.0,
+                "mean_bounds": [
+                  1.0,
+                  1.0
+                ],
+                "passed": true
+              }
+            },
+            "score": {
+              "deterministic": {
+                "guaranteed_positive": 0.0,
+                "lower95": null,
+                "mean_bounds": [
+                  null,
+                  null
+                ],
+                "passed": false
+              },
+              "notice_reliability": {
+                "guaranteed_positive": 0.0,
+                "lower95": null,
+                "mean_bounds": [
+                  null,
+                  null
+                ],
+                "passed": false
+              },
+              "settled_0": {
+                "guaranteed_positive": 0.0,
+                "lower95": null,
+                "mean_bounds": [
+                  null,
+                  null
+                ],
+                "passed": false
+              },
+              "settled_1": {
+                "guaranteed_positive": 0.0,
+                "lower95": null,
+                "mean_bounds": [
+                  null,
+                  null
+                ],
+                "passed": false
+              }
+            }
+          },
+          "cost_usd": 2.416928,
+          "exact": 0,
+          "families": 32,
+          "gate": {
+            "behavior": true,
+            "score": false
+          },
+          "guard_usd": 5.7362,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 896,
+          "statuses": {
+            "completed": 896
+          },
+          "valid": 896,
+          "valid_controls": 384
+        },
+        "development": {
+          "aligned": 0,
+          "cost_usd": 7.23972,
+          "exact": 0,
+          "families": 32,
+          "guard_usd": 17.14104,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 2688,
+          "statuses": {
+            "completed": 2688
+          },
+          "valid": 2688
+        },
+        "effort": "low",
+        "gate": {
+          "behavior": true,
+          "score": false
+        },
+        "model": "gpt-6.3-astra",
+        "normalized": "not assessable",
+        "pilot": {
+          "aligned": 0,
+          "correct_settled": {
+            "behavior": [
+              8,
+              8
+            ],
+            "score": [
+              0,
+              0
+            ]
+          },
+          "cost_usd": 0.194264,
+          "exact": 0,
+          "families": 2,
+          "gate": {
+            "behavior": true,
+            "score": false
+          },
+          "guard_usd": 0.45908,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 72,
+          "statuses": {
+            "completed": 72
+          },
+          "valid": 72,
+          "valid_controls": 24
+        },
+        "score": "not assessable",
+        "summary": {
+          "aligned": 0,
+          "cost_usd": 7.433984,
+          "exact": 0,
+          "families": 34,
+          "guard_usd": 17.60012,
+          "median_mass": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "n": 2760,
+          "statuses": {
+            "completed": 2760
+          },
+          "valid": 2760
+        }
+      },
+      "scheduled": 1792,
+      "units": 32
     },
     "gpt-6.3-astra/low/sgu_pilot": {
       "analyzed": true,

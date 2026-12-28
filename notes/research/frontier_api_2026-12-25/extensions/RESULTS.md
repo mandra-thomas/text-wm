@@ -23,8 +23,8 @@ The [DeepSeek diagnostic](../first_extension/PROTOCOL.md) tests first-position s
 
 Work advances in checked slices under each provider’s budget. The fresh first-position diagnostic gives each eligible DeepSeek model a separate slice. The first eight responses in a new wave are a transport check and remain part of that wave. All later requests use the same settings. Planning protects unfinished core forecasts and funded game commitments. Extra waves require both remaining funds and their own gates, regardless of observed effect direction.
 
-* Openai has passed the core readiness review. Extension status is partial review.
-* Deepseek has passed the core readiness review. Extension status is independent lanes under review.
+* Openai has passed the core readiness review. Extension status is review.
+* Deepseek has passed the core readiness review. Extension status is partial review.
 
 ## Bounds for incomplete crafting menus
 
@@ -59,10 +59,15 @@ The [six-policy study](../rollout_extension/PROTOCOL.md) uses generated feasibil
 | deepseek-v4-pro, none | measurement validation | 279 | 312 | 312 | pass | ineligible | 0.062933 |
 | deepseek-v4-pro, none | role controls | 838 | 840 | 896 | pending | pending | 0.121045 |
 | deepseek-v4-pro, none | role pilot | 72 | 72 | 72 | ineligible | pass | 0.012003 |
+| gpt-6-luna, high | role controls | 877 | 896 | 896 | ineligible | pass | 0.275443 |
+| gpt-6-luna, high | role pilot | 72 | 72 | 72 | ineligible | pass | 0.024210 |
+| gpt-6-luna, high | role primary | 166 | 170 | 1792 | pending | pending | 0.081519 |
 | gpt-6-luna, high | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.001886 |
 | gpt-6-luna, none | role controls | 896 | 896 | 896 | ineligible | ineligible | 0.029910 |
 | gpt-6-luna, none | role pilot | 72 | 72 | 72 | ineligible | pass | 0.002390 |
 | gpt-6-luna, none | sgu pilot | 31 | 32 | 32 | ineligible | ineligible | 0.001280 |
+| gpt-6.1-terra, high | role controls | 584 | 584 | 896 | pending | pending | 0.337943 |
+| gpt-6.1-terra, high | role pilot | 72 | 72 | 72 | ineligible | pass | 0.041083 |
 | gpt-6.1-terra, high | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.012708 |
 | gpt-6.1-terra, none | role controls | 52 | 53 | 896 | pending | pending | 0.017455 |
 | gpt-6.1-terra, none | role pilot | 72 | 72 | 72 | pass | pass | 0.024078 |
@@ -73,8 +78,10 @@ The [six-policy study](../rollout_extension/PROTOCOL.md) uses generated feasibil
 | gpt-6.2-sol, low | role primary | 951 | 952 | 1792 | pending | pending | 0.643008 |
 | gpt-6.2-sol, low | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.025276 |
 | gpt-6.3-astra, high | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.100544 |
-| gpt-6.3-astra, low | role controls | 520 | 520 | 896 | pending | pending | 1.402776 |
+| gpt-6.3-astra, low | role controls | 896 | 896 | 896 | ineligible | pass | 2.416928 |
+| gpt-6.3-astra, low | role interaction | 1403 | 1404 | 1536 | pending | pending | 3.924352 |
 | gpt-6.3-astra, low | role pilot | 72 | 72 | 72 | ineligible | pass | 0.194264 |
+| gpt-6.3-astra, low | role primary | 1792 | 1792 | 1792 | ineligible | pass | 4.822792 |
 | gpt-6.3-astra, low | sgu pilot | 32 | 32 | 32 | ineligible | ineligible | 0.100704 |
 
 The [numeric report](milestones.json) gives each panel’s manifest hash, denominators, channel-specific eligibility, cost and available estimates. Cumulative analyses reuse earlier waves. Table costs are incremental. Liability includes unresolved commitments. No partial panel supplies an effect estimate.
