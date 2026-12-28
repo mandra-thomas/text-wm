@@ -6,7 +6,7 @@ to 32 aligned triples of integer listing-averaged gap numerators (quarter
 micro-nats). The script exports aggregate statistics only.
 """
 from pathlib import Path
-import sys,json,hashlib
+import sys,json
 from statistics import mean
 
 def analyze(data):
@@ -26,6 +26,11 @@ def analyze(data):
                 midpoint=(f+v)/2,half_difference=(f-v)/2,joint_correct=sum(map(joint,rows)),
                 reversed_ties=sum(r[2]==0 for r in rows),lost_vs_bare=len(lost),
                 stronger_vs_bare=sum(stronger(*a) for a in pairs),stronger_among_lost=sum(stronger(*a) for a in lost),
+                mean_absolute_random_to_reversal=mean(abs(c-b) for a,b,c in rows)/4000000,
+                reversal_increases=sum(c>b for a,b,c in rows),
+                reversal_decreases=sum(c<b for a,b,c in rows),
+                reversal_increases_among_lost=sum(y[2]>y[1] for x,y in lost),
+                smaller_absolute_movement=sum(abs(y[2]-y[1])<abs(x[2]-x[1]) for x,y in pairs),
                 midpoint_up_vs_bare=sum(y[0]+y[2]>x[0]+x[2] for x,y in pairs))
     return out
 

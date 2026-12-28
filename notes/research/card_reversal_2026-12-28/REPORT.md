@@ -13,6 +13,8 @@ This retrospective analysis uses the code counts in the [wall-card release](http
 
 For Gemma the difference between favorable and reversed gaps grew on 28 houses when the card changed. It grew on 21 of the 25 houses that lost joint correctness. The favorable response increased while the mean change from random to reversed assignment became much smaller. For Qwen3.8 the difference grew on eight houses, including seven of the 30 that lost joint correctness. Its mean difference decreased. Two Qwen3.8 bare-card reversed gaps tied at the original scoring precision.
 
+Comparing revised with bare cards, Gemma's absolute movement from random to reversed assignment decreased on every house. On revised cards the target gap fell on 20 houses and rose on 12. All 12 increases were among the 25 losses. The mean absolute movement was 1.99 nats, so the signed change of −0.61 also reflects cancellation across houses.
+
 Each row uses the same 32 houses and eight code pairs. The comparison changes several prompt features together and leaves their separate contributions open. The midpoint of favorable and reversed gaps is an arithmetic summary. Random assignment provides an observed reference. On revised Gemma cards these values are 13.01 and 2.17 nats respectively.
 
 The metrics list mean gaps in favorable, random and reversed order. All changes in counts use the bare card as reference. The accompanying program takes an aligned private projection as documented in its header. Only aggregate results are released. The public parent metrics suffice to check the means and joint counts. The within-house changes require the aligned scores.
