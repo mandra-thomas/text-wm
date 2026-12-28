@@ -1,0 +1,206 @@
+{
+  "gemma": {
+    "original": {
+      "change": {
+        "both_shift_changes": 32,
+        "interval": [
+          16.222345198632812,
+          17.844524974218746
+        ],
+        "larger_asymmetry": 32,
+        "larger_favorable_shift": 32,
+        "mean_asymmetry": 16.9450683359375,
+        "positive_block_means": 8,
+        "smaller_signed_reverse_shift": 32
+      },
+      "with": {
+        "mean_asymmetry": [
+          23.845703203125,
+          9.24414075,
+          16.5449219765625
+        ],
+        "signs_first_second": {
+          "++": 28,
+          "+-": 4,
+          "+0": 0,
+          "-+": 0,
+          "--": 0,
+          "-0": 0,
+          "0+": 0,
+          "0-": 0,
+          "00": 0
+        }
+      },
+      "without": {
+        "mean_asymmetry": [
+          27.687988421875,
+          -28.488281140625,
+          -0.400146359375
+        ],
+        "signs_first_second": {
+          "++": 0,
+          "+-": 32,
+          "+0": 0,
+          "-+": 0,
+          "--": 0,
+          "-0": 0,
+          "0+": 0,
+          "0-": 0,
+          "00": 0
+        }
+      }
+    },
+    "revised": {
+      "change": {
+        "both_shift_changes": 32,
+        "interval": [
+          21.128356953125,
+          22.435798357421874
+        ],
+        "larger_asymmetry": 32,
+        "larger_favorable_shift": 32,
+        "mean_asymmetry": 21.813926828125,
+        "positive_block_means": 8,
+        "smaller_signed_reverse_shift": 32
+      },
+      "with": {
+        "mean_asymmetry": [
+          30.051681484375,
+          13.3281250625,
+          21.6899032734375
+        ],
+        "signs_first_second": {
+          "++": 29,
+          "+-": 3,
+          "+0": 0,
+          "-+": 0,
+          "--": 0,
+          "-0": 0,
+          "0+": 0,
+          "0-": 0,
+          "00": 0
+        }
+      },
+      "without": {
+        "mean_asymmetry": [
+          26.85473615625,
+          -27.102783265625,
+          -0.1240235546875
+        ],
+        "signs_first_second": {
+          "++": 0,
+          "+-": 32,
+          "+0": 0,
+          "-+": 0,
+          "--": 0,
+          "-0": 0,
+          "0+": 0,
+          "0-": 0,
+          "00": 0
+        }
+      }
+    }
+  },
+  "qwen": {
+    "original": {
+      "change": {
+        "both_shift_changes": 22,
+        "interval": [
+          0.168945265234375,
+          0.26855466464843747
+        ],
+        "larger_asymmetry": 30,
+        "larger_favorable_shift": 22,
+        "mean_asymmetry": 0.216796859375,
+        "positive_block_means": 8,
+        "smaller_signed_reverse_shift": 30
+      },
+      "with": {
+        "mean_asymmetry": [
+          0.193359421875,
+          0.246093640625,
+          0.21972653125
+        ],
+        "signs_first_second": {
+          "++": 25,
+          "+-": 2,
+          "+0": 1,
+          "-+": 3,
+          "--": 0,
+          "-0": 0,
+          "0+": 1,
+          "0-": 0,
+          "00": 0
+        }
+      },
+      "without": {
+        "mean_asymmetry": [
+          0.138671875,
+          -0.13281253125,
+          0.002929671875
+        ],
+        "signs_first_second": {
+          "++": 6,
+          "+-": 15,
+          "+0": 3,
+          "-+": 1,
+          "--": 2,
+          "-0": 1,
+          "0+": 0,
+          "0-": 4,
+          "00": 0
+        }
+      }
+    },
+    "revised": {
+      "change": {
+        "both_shift_changes": 18,
+        "interval": [
+          0.165038875,
+          0.265624992578125
+        ],
+        "larger_asymmetry": 30,
+        "larger_favorable_shift": 19,
+        "mean_asymmetry": 0.2167968046875,
+        "positive_block_means": 8,
+        "smaller_signed_reverse_shift": 30
+      },
+      "with": {
+        "mean_asymmetry": [
+          0.248046921875,
+          0.185546921875,
+          0.216796921875
+        ],
+        "signs_first_second": {
+          "++": 22,
+          "+-": 4,
+          "+0": 1,
+          "-+": 3,
+          "--": 0,
+          "-0": 1,
+          "0+": 1,
+          "0-": 0,
+          "00": 0
+        }
+      },
+      "without": {
+        "mean_asymmetry": [
+          0.1699220625,
+          -0.169921828125,
+          1.171875e-07
+        ],
+        "signs_first_second": {
+          "++": 4,
+          "+-": 20,
+          "+0": 3,
+          "-+": 0,
+          "--": 2,
+          "-0": 0,
+          "0+": 1,
+          "0-": 2,
+          "00": 0
+        }
+      }
+    }
+  }
+}
