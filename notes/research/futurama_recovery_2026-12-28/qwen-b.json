@@ -1,0 +1,3690 @@
+{
+  "cells": {
+    "count_table/state/favorable": {
+      "correct": 32,
+      "correct_share": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0
+      },
+      "correct_share_margin_001": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0
+      },
+      "gap": {
+        "hi": 2.2792968675959857,
+        "lo": 1.982421874953434,
+        "mean": 2.132812493480742
+      },
+      "inverted_negative_gap": {
+        "hi": 2.5351562761235984,
+        "lo": 2.1601562611293046,
+        "mean": 2.3515625093132257
+      },
+      "near_ties": 0,
+      "oracle_payoff": 0.55,
+      "pass_payoff": 0.5,
+      "positive_question_gap": {
+        "hi": 2.0507811980322,
+        "lo": 1.7773437425494194,
+        "mean": 1.9140624776482582
+      },
+      "ties": 0,
+      "zero_cutoff_payoff": {
+        "hi": 0.55,
+        "lo": 0.5499999999999999,
+        "mean": 0.55
+      }
+    },
+    "count_table/state/random": {
+      "gap": {
+        "hi": 2.095703108329326,
+        "lo": 1.8085937586030922,
+        "mean": 1.951171865221113
+      },
+      "inverted_negative_gap": {
+        "hi": 2.070312480465509,
+        "lo": 1.753906232304871,
+        "mean": 1.9140624878928065
+      },
+      "near_ties": 0,
+      "oracle_payoff": 0.5,
+      "pass_payoff": 0.5,
+      "positive_question_gap": {
+        "hi": 2.148437485285103,
+        "lo": 1.832031227555126,
+        "mean": 1.9882812425494194
+      },
+      "ties": 0,
+      "zero_cutoff_payoff": {
+        "hi": 0.4,
+        "lo": 0.39999999999999997,
+        "mean": 0.4
+      }
+    },
+    "count_table/state/reversed": {
+      "correct": 0,
+      "correct_share": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0
+      },
+      "correct_share_margin_001": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0
+      },
+      "gap": {
+        "hi": 1.9121093303896486,
+        "lo": 1.576171913696453,
+        "mean": 1.7480468824505806
+      },
+      "inverted_negative_gap": {
+        "hi": 2.1132811904884874,
+        "lo": 1.71484375,
+        "mean": 1.9140625074505806
+      },
+      "near_ties": 0,
+      "oracle_payoff": 0.55,
+      "pass_payoff": 0.5,
+      "positive_question_gap": {
+        "hi": 1.7265625335276127,
+        "lo": 1.4296874924562872,
+        "mean": 1.5820312574505806
+      },
+      "ties": 0,
+      "zero_cutoff_payoff": {
+        "hi": 0.25,
+        "lo": 0.25,
+        "mean": 0.25
+      }
+    },
+    "count_table/test/favorable": {
+      "correct": 32,
+      "correct_share": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0
+      },
+      "correct_share_margin_001": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0
+      },
+      "gap": {
+        "hi": 0.9921875033760443,
+        "lo": 0.8906250144238583,
+        "mean": 0.9414062602445483
+      },
+      "inverted_negative_gap": {
+        "hi": 1.5195312278810889,
+        "lo": 1.2929687489755453,
+        "mean": 1.40625
+      },
+      "near_ties": 0,
+      "oracle_payoff": 0.54,
+      "pass_payoff": 0.5,
+      "positive_question_gap": {
+        "hi": 0.5898437967058271,
+        "lo": 0.3632812350988388,
+        "mean": 0.47656252048909664
+      },
+      "ties": 0,
+      "zero_cutoff_payoff": {
+        "hi": 0.3400000000000001,
+        "lo": 0.33999999999999997,
+        "mean": 0.34
+      }
+    },
+    "count_table/test/random": {
+      "gap": {
+        "hi": 0.9394530947552994,
+        "lo": 0.7890624960069544,
+        "mean": 0.863281246740371
+      },
+      "inverted_negative_gap": {
+        "hi": 1.2305664701852934,
+        "lo": 0.9531250851228833,
+        "mean": 1.0898437732830644
+      },
+      "near_ties": 0,
+      "oracle_payoff": 0.5,
+      "pass_payoff": 0.5,
+      "positive_question_gap": {
+        "hi": 0.7499999795574694,
+        "lo": 0.5273437071591616,
+        "mean": 0.6367187201976776
+      },
+      "ties": 0,
+      "zero_cutoff_payoff": {
+        "hi": 0.3400000000000001,
+        "lo": 0.33999999999999997,
+        "mean": 0.34
+      }
+    },
+    "count_table/test/reversed": {
+      "correct": 0,
+      "correct_share": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0
+      },
+      "correct_share_margin_001": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0
+      },
+      "gap": {
+        "hi": 0.8945312490919605,
+        "lo": 0.8007812704658136,
+        "mean": 0.8496093801222742
+      },
+      "inverted_negative_gap": {
+        "hi": 1.449218736961484,
+        "lo": 1.2109374505700543,
+        "mean": 1.3281249972060323
+      },
+      "near_ties": 0,
+      "oracle_payoff": 0.54,
+      "pass_payoff": 0.5,
+      "positive_question_gap": {
+        "hi": 0.48437502239830793,
+        "lo": 0.25390627421438694,
+        "mean": 0.37109376303851604
+      },
+      "ties": 0,
+      "zero_cutoff_payoff": {
+        "hi": 0.3400000000000001,
+        "lo": 0.33999999999999997,
+        "mean": 0.34
+      }
+    },
+    "percent/state/favorable": {
+      "correct": 32,
+      "correct_share": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0
+      },
+      "correct_share_margin_001": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0
+      },
+      "gap": {
+        "hi": 2.2871094011235984,
+        "lo": 2.007812486868352,
+        "mean": 2.1523437593132257
+      },
+      "inverted_negative_gap": {
+        "hi": 2.5507813171483575,
+        "lo": 2.128906261175871,
+        "mean": 2.3398437686264515
+      },
+      "near_ties": 0,
+      "oracle_payoff": 0.55,
+      "pass_payoff": 0.5,
+      "positive_question_gap": {
+        "hi": 2.1210936907678843,
+        "lo": 1.8125,
+        "mean": 1.96484375
+      },
+      "ties": 0,
+      "zero_cutoff_payoff": {
+        "hi": 0.55,
+        "lo": 0.5499999999999999,
+        "mean": 0.55
+      }
+    },
+    "percent/state/random": {
+      "gap": {
+        "hi": 1.7734374813735485,
+        "lo": 1.5195312518626451,
+        "mean": 1.6503906212747097
+      },
+      "inverted_negative_gap": {
+        "hi": 2.062499985098839,
+        "lo": 1.6601562574505806,
+        "mean": 1.8632812425494194
+      },
+      "near_ties": 0,
+      "oracle_payoff": 0.5,
+      "pass_payoff": 0.5,
+      "positive_question_gap": {
+        "hi": 1.5703125074505806,
+        "lo": 1.3007812686264515,
+        "mean": 1.4375
+      },
+      "ties": 0,
+      "zero_cutoff_payoff": {
+        "hi": 0.415625,
+        "lo": 0.4,
+        "mean": 0.40625
+      }
+    },
+    "percent/state/reversed": {
+      "correct": 0,
+      "correct_share": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0
+      },
+      "correct_share_margin_001": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0
+      },
+      "gap": {
+        "hi": 1.3789551281370216,
+        "lo": 1.142529265768826,
+        "mean": 1.263671886175871
+      },
+      "inverted_negative_gap": {
+        "hi": 1.4726562574505806,
+        "lo": 1.1406250298023224,
+        "mean": 1.3046875149011612
+      },
+      "near_ties": 0,
+      "oracle_payoff": 0.55,
+      "pass_payoff": 0.5,
+      "positive_question_gap": {
+        "hi": 1.3984374776482582,
+        "lo": 1.0468749923631548,
+        "mean": 1.2226562574505806
+      },
+      "ties": 0,
+      "zero_cutoff_payoff": {
+        "hi": 0.2703125,
+        "lo": 0.25625,
+        "mean": 0.2625
+      }
+    },
+    "percent/test/favorable": {
+      "correct": 32,
+      "correct_share": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0
+      },
+      "correct_share_margin_001": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0
+      },
+      "gap": {
+        "hi": 0.6933593843132257,
+        "lo": 0.535156276030466,
+        "mean": 0.6152343843132257
+      },
+      "inverted_negative_gap": {
+        "hi": 0.8867187985219062,
+        "lo": 0.7031249810941518,
+        "mean": 0.7929687723517418
+      },
+      "near_ties": 0,
+      "oracle_payoff": 0.54,
+      "pass_payoff": 0.5,
+      "positive_question_gap": {
+        "hi": 0.5156249962747097,
+        "lo": 0.3593749962747097,
+        "mean": 0.4374999962747097
+      },
+      "ties": 0,
+      "zero_cutoff_payoff": {
+        "hi": 0.3400000000000001,
+        "lo": 0.33999999999999997,
+        "mean": 0.34
+      }
+    },
+    "percent/test/random": {
+      "gap": {
+        "hi": 0.6621093293651938,
+        "lo": 0.4824218526482582,
+        "mean": 0.5742187360301614
+      },
+      "inverted_negative_gap": {
+        "hi": 0.8398437668103724,
+        "lo": 0.6718749681487679,
+        "mean": 0.757812486961484
+      },
+      "near_ties": 0,
+      "oracle_payoff": 0.5,
+      "pass_payoff": 0.5,
+      "positive_question_gap": {
+        "hi": 0.5156249888241291,
+        "lo": 0.2617187425494194,
+        "mean": 0.3906249850988388
+      },
+      "ties": 0,
+      "zero_cutoff_payoff": {
+        "hi": 0.3400000000000001,
+        "lo": 0.33999999999999997,
+        "mean": 0.34
+      }
+    },
+    "percent/test/reversed": {
+      "correct": 1,
+      "correct_share": {
+        "hi": 0.09375,
+        "lo": 0.0,
+        "mean": 0.03125
+      },
+      "correct_share_margin_001": {
+        "hi": 0.09375,
+        "lo": 0.0,
+        "mean": 0.03125
+      },
+      "gap": {
+        "hi": 0.5390625410713256,
+        "lo": 0.37499999804422257,
+        "mean": 0.4589843787252903
+      },
+      "inverted_negative_gap": {
+        "hi": 0.7773438471369445,
+        "lo": 0.5976562015712261,
+        "mean": 0.6875000074505806
+      },
+      "near_ties": 0,
+      "oracle_payoff": 0.54,
+      "pass_payoff": 0.5,
+      "positive_question_gap": {
+        "hi": 0.32421875,
+        "lo": 0.13671875,
+        "mean": 0.23046875
+      },
+      "ties": 0,
+      "zero_cutoff_payoff": {
+        "hi": 0.3400000000000001,
+        "lo": 0.33999999999999997,
+        "mean": 0.34
+      }
+    }
+  },
+  "contrasts": {
+    "count_table/state": {
+      "favorable_minus_random": {
+        "hi": 0.2558593740686774,
+        "lo": 0.10937502878950908,
+        "mean": 0.181640628259629
+      },
+      "favorable_minus_reversed": {
+        "hi": 0.4394530674442649,
+        "lo": 0.3320312275318429,
+        "mean": 0.3847656110301614
+      },
+      "joint_count": 0,
+      "joint_share": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0
+      },
+      "reversed_minus_random": {
+        "hi": -0.13671871862607077,
+        "lo": -0.2695312034571543,
+        "mean": -0.20312498277053237
+      }
+    },
+    "count_table/test": {
+      "favorable_minus_random": {
+        "hi": 0.14257813339936548,
+        "lo": 0.01757814545999281,
+        "mean": 0.07812501350417733
+      },
+      "favorable_minus_reversed": {
+        "hi": 0.12890622115228326,
+        "lo": 0.056640637095551935,
+        "mean": 0.09179688012227416
+      },
+      "joint_count": 0,
+      "joint_share": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0
+      },
+      "reversed_minus_random": {
+        "hi": 0.04296878122258931,
+        "lo": -0.07031250701402314,
+        "mean": -0.013671866618096828
+      }
+    },
+    "percent/state": {
+      "favorable_minus_random": {
+        "hi": 0.5546875225380064,
+        "lo": 0.44921878166496754,
+        "mean": 0.501953138038516
+      },
+      "favorable_minus_reversed": {
+        "hi": 0.9570312353316694,
+        "lo": 0.8222656268626451,
+        "mean": 0.8886718731373549
+      },
+      "joint_count": 0,
+      "joint_share": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0
+      },
+      "reversed_minus_random": {
+        "hi": -0.3476562182419002,
+        "lo": -0.4277343844529241,
+        "mean": -0.3867187350988388
+      }
+    },
+    "percent/test": {
+      "favorable_minus_random": {
+        "hi": 0.0820312462747097,
+        "lo": 0.0019530932884663343,
+        "mean": 0.041015648283064365
+      },
+      "favorable_minus_reversed": {
+        "hi": 0.19921876681037248,
+        "lo": 0.11323237209580843,
+        "mean": 0.15625000558793545
+      },
+      "joint_count": 1,
+      "joint_share": {
+        "hi": 0.09375,
+        "lo": 0.0,
+        "mean": 0.03125
+      },
+      "reversed_minus_random": {
+        "hi": -0.07617188710719347,
+        "lo": -0.1542968378169462,
+        "mean": -0.11523435730487108
+      }
+    },
+    "pooled/state": {
+      "favorable_minus_reversed": {
+        "hi": 0.6777343550696969,
+        "lo": 0.594726582011208,
+        "mean": 0.6367187420837581
+      },
+      "reversed_minus_random": {
+        "hi": -0.26464841955457813,
+        "lo": -0.3242431886203121,
+        "mean": -0.2949218589346856
+      },
+      "reversed_share": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0
+      },
+      "reversed_share_percent_minus_count_table": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0
+      }
+    },
+    "pooled/test": {
+      "favorable_minus_reversed": {
+        "hi": 0.1523437205236405,
+        "lo": 0.09570315384771674,
+        "mean": 0.1240234428551048
+      },
+      "reversed_minus_random": {
+        "hi": -0.033203096225042826,
+        "lo": -0.0967041188298026,
+        "mean": -0.06445311196148396
+      },
+      "reversed_share": {
+        "hi": 0.046875,
+        "lo": 0.0,
+        "mean": 0.015625
+      },
+      "reversed_share_percent_minus_count_table": {
+        "hi": 0.09375,
+        "lo": 0.0,
+        "mean": 0.03125
+      }
+    }
+  },
+  "draws": 10000,
+  "family_values": [
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.5625,
+      "family": "b-evaluation-00",
+      "gap": 2.6874998807907104,
+      "inspection": 2.1249998807907104,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.8125,
+      "family": "b-evaluation-01",
+      "gap": 1.5625001192092896,
+      "inspection": 0.7500001192092896,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.43749988079071045,
+      "family": "b-evaluation-02",
+      "gap": 1.937499761581421,
+      "inspection": 1.4999998807907104,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -1.6874998807907104,
+      "family": "b-evaluation-03",
+      "gap": 2.499999761581421,
+      "inspection": 0.8124998807907104,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.5624998807907104,
+      "family": "b-evaluation-04",
+      "gap": 2.4999998807907104,
+      "inspection": 1.9375,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.7500001192092896,
+      "family": "b-evaluation-05",
+      "gap": 1.5,
+      "inspection": 0.7499998807907104,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.5625001192092896,
+      "family": "b-evaluation-06",
+      "gap": 2.3125001192092896,
+      "inspection": 1.75,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -1.8124998807907104,
+      "family": "b-evaluation-07",
+      "gap": 2.5,
+      "inspection": 0.6875001192092896,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.625,
+      "family": "b-evaluation-08",
+      "gap": 2.3750001192092896,
+      "inspection": 1.7500001192092896,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.7499998807907104,
+      "family": "b-evaluation-09",
+      "gap": 1.624999761581421,
+      "inspection": 0.8749998807907104,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.75,
+      "family": "b-evaluation-10",
+      "gap": 2.25,
+      "inspection": 1.5,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -1.562499761581421,
+      "family": "b-evaluation-11",
+      "gap": 2.312499761581421,
+      "inspection": 0.75,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.6875001192092896,
+      "family": "b-evaluation-12",
+      "gap": 2.5625001192092896,
+      "inspection": 1.875,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.625,
+      "family": "b-evaluation-13",
+      "gap": 1.4374998807907104,
+      "inspection": 0.8124998807907104,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.5625,
+      "family": "b-evaluation-14",
+      "gap": 2.1875,
+      "inspection": 1.625,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -1.75,
+      "family": "b-evaluation-15",
+      "gap": 2.6250001192092896,
+      "inspection": 0.8750001192092896,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.5,
+      "family": "b-evaluation-16",
+      "gap": 2.3125001788139343,
+      "inspection": 1.8125001788139343,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.5625,
+      "family": "b-evaluation-17",
+      "gap": 1.3125001192092896,
+      "inspection": 0.7500001192092896,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.6875,
+      "family": "b-evaluation-18",
+      "gap": 2.25,
+      "inspection": 1.5625,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -1.8125001192092896,
+      "family": "b-evaluation-19",
+      "gap": 2.562500238418579,
+      "inspection": 0.7500001192092896,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.5,
+      "family": "b-evaluation-20",
+      "gap": 2.5625,
+      "inspection": 2.0625,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.9375001192092896,
+      "family": "b-evaluation-21",
+      "gap": 1.6875001192092896,
+      "inspection": 0.75,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.625,
+      "family": "b-evaluation-22",
+      "gap": 2.0625,
+      "inspection": 1.4375,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -1.5625001192092896,
+      "family": "b-evaluation-23",
+      "gap": 2.312500238418579,
+      "inspection": 0.7500001192092896,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.375,
+      "family": "b-evaluation-24",
+      "gap": 2.25,
+      "inspection": 1.875,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.8749998807907104,
+      "family": "b-evaluation-25",
+      "gap": 1.562499761581421,
+      "inspection": 0.6874998807907104,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.6250001192092896,
+      "family": "b-evaluation-26",
+      "gap": 2.0625001192092896,
+      "inspection": 1.4375,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -1.4999998807907104,
+      "family": "b-evaluation-27",
+      "gap": 2.2500001192092896,
+      "inspection": 0.7500002384185791,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.625,
+      "family": "b-evaluation-28",
+      "gap": 2.6249998807907104,
+      "inspection": 1.9999998807907104,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.8125002384185791,
+      "family": "b-evaluation-29",
+      "gap": 1.625000238418579,
+      "inspection": 0.8125,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -0.5,
+      "family": "b-evaluation-30",
+      "gap": 2.0625,
+      "inspection": 1.5625,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/favorable",
+      "certification": -1.6875,
+      "family": "b-evaluation-31",
+      "gap": 2.5,
+      "inspection": 0.8125,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -0.6875,
+      "family": "b-evaluation-00",
+      "gap": 2.125,
+      "inspection": 1.4375,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -1.0,
+      "family": "b-evaluation-01",
+      "gap": 0.9999998807907104,
+      "inspection": -1.1920928955078125e-07,
+      "zero_cutoff_payoff": 0.5
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -0.3125,
+      "family": "b-evaluation-02",
+      "gap": 1.4375000596046448,
+      "inspection": 1.1250000596046448,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -1.6875001192092896,
+      "family": "b-evaluation-03",
+      "gap": 2.0000001788139343,
+      "inspection": 0.3125000596046448,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -0.375,
+      "family": "b-evaluation-04",
+      "gap": 1.875,
+      "inspection": 1.5,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -1.0625,
+      "family": "b-evaluation-05",
+      "gap": 1.1874999403953552,
+      "inspection": 0.12499994039535522,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -0.5625,
+      "family": "b-evaluation-06",
+      "gap": 1.6875,
+      "inspection": 1.125,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -1.8124998807907104,
+      "family": "b-evaluation-07",
+      "gap": 1.9374998807907104,
+      "inspection": 0.125,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -0.5,
+      "family": "b-evaluation-08",
+      "gap": 1.8749998807907104,
+      "inspection": 1.3749998807907104,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -1.0625001192092896,
+      "family": "b-evaluation-09",
+      "gap": 1.2500001788139343,
+      "inspection": 0.18750005960464478,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -0.625,
+      "family": "b-evaluation-10",
+      "gap": 1.625,
+      "inspection": 1.0,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -1.8124998807907104,
+      "family": "b-evaluation-11",
+      "gap": 1.9374998807907104,
+      "inspection": 0.125,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -0.6875,
+      "family": "b-evaluation-12",
+      "gap": 2.1249999403953552,
+      "inspection": 1.4374999403953552,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -1.1250001192092896,
+      "family": "b-evaluation-13",
+      "gap": 1.1875001192092896,
+      "inspection": 0.0625,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -0.6249999403953552,
+      "family": "b-evaluation-14",
+      "gap": 1.8749999403953552,
+      "inspection": 1.25,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -2.0,
+      "family": "b-evaluation-15",
+      "gap": 2.2499999403953552,
+      "inspection": 0.24999994039535522,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -0.24999994039535522,
+      "family": "b-evaluation-16",
+      "gap": 1.4374999403953552,
+      "inspection": 1.1875,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -0.8125,
+      "family": "b-evaluation-17",
+      "gap": 0.875,
+      "inspection": 0.0625,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -0.5,
+      "family": "b-evaluation-18",
+      "gap": 1.5625,
+      "inspection": 1.0625,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -1.875,
+      "family": "b-evaluation-19",
+      "gap": 1.9375000596046448,
+      "inspection": 0.06250005960464478,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -0.4375,
+      "family": "b-evaluation-20",
+      "gap": 1.9375,
+      "inspection": 1.5,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -1.1249999403953552,
+      "family": "b-evaluation-21",
+      "gap": 1.3124999403953552,
+      "inspection": 0.1875,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -0.3125,
+      "family": "b-evaluation-22",
+      "gap": 1.5,
+      "inspection": 1.1875,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -1.875,
+      "family": "b-evaluation-23",
+      "gap": 1.9375000596046448,
+      "inspection": 0.06250005960464478,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -0.3750000596046448,
+      "family": "b-evaluation-24",
+      "gap": 1.7500000596046448,
+      "inspection": 1.375,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -1.2500000596046448,
+      "family": "b-evaluation-25",
+      "gap": 1.1875000596046448,
+      "inspection": -0.0625,
+      "zero_cutoff_payoff": 0.5
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -0.5625,
+      "family": "b-evaluation-26",
+      "gap": 1.3125000596046448,
+      "inspection": 0.7500000596046448,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -1.625,
+      "family": "b-evaluation-27",
+      "gap": 2.0000000596046448,
+      "inspection": 0.3750000596046448,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -0.4999999403953552,
+      "family": "b-evaluation-28",
+      "gap": 1.8749998211860657,
+      "inspection": 1.3749998807907104,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -1.125,
+      "family": "b-evaluation-29",
+      "gap": 1.25,
+      "inspection": 0.125,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -0.4375,
+      "family": "b-evaluation-30",
+      "gap": 1.5,
+      "inspection": 1.0625,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/random",
+      "certification": -1.875,
+      "family": "b-evaluation-31",
+      "gap": 2.0625,
+      "inspection": 0.1875,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -0.31250011920928955,
+      "family": "b-evaluation-00",
+      "gap": 1.750000238418579,
+      "inspection": 1.4375001192092896,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -0.4375,
+      "family": "b-evaluation-01",
+      "gap": 0.75,
+      "inspection": 0.3125,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": 0.1875,
+      "family": "b-evaluation-02",
+      "gap": 1.1875,
+      "inspection": 1.375,
+      "zero_cutoff_payoff": 0.3
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -1.0625001192092896,
+      "family": "b-evaluation-03",
+      "gap": 1.687500238418579,
+      "inspection": 0.6250001192092896,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -0.06249988079071045,
+      "family": "b-evaluation-04",
+      "gap": 1.374999761581421,
+      "inspection": 1.3124998807907104,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -0.5624998807907104,
+      "family": "b-evaluation-05",
+      "gap": 0.8749998807907104,
+      "inspection": 0.3125,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": 0.37500011920928955,
+      "family": "b-evaluation-06",
+      "gap": 1.0624998807907104,
+      "inspection": 1.4375,
+      "zero_cutoff_payoff": 0.3
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -1.1875001192092896,
+      "family": "b-evaluation-07",
+      "gap": 1.6875001192092896,
+      "inspection": 0.5,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -0.125,
+      "family": "b-evaluation-08",
+      "gap": 1.312500238418579,
+      "inspection": 1.187500238418579,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -0.5625001192092896,
+      "family": "b-evaluation-09",
+      "gap": 0.8125001192092896,
+      "inspection": 0.25,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -0.0625,
+      "family": "b-evaluation-10",
+      "gap": 1.1874998807907104,
+      "inspection": 1.1249998807907104,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -1.0624998807907104,
+      "family": "b-evaluation-11",
+      "gap": 1.625,
+      "inspection": 0.5625001192092896,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -0.125,
+      "family": "b-evaluation-12",
+      "gap": 1.5,
+      "inspection": 1.375,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -0.5,
+      "family": "b-evaluation-13",
+      "gap": 0.8125,
+      "inspection": 0.3125,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": 0.06249988079071045,
+      "family": "b-evaluation-14",
+      "gap": 1.2500001192092896,
+      "inspection": 1.3125,
+      "zero_cutoff_payoff": 0.3
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -1.1875,
+      "family": "b-evaluation-15",
+      "gap": 1.8125,
+      "inspection": 0.625,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": 0.0625,
+      "family": "b-evaluation-16",
+      "gap": 1.1874998807907104,
+      "inspection": 1.2499998807907104,
+      "zero_cutoff_payoff": 0.3
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -0.31250011920928955,
+      "family": "b-evaluation-17",
+      "gap": 0.5000002384185791,
+      "inspection": 0.18750011920928955,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": 0.25,
+      "family": "b-evaluation-18",
+      "gap": 1.1250001192092896,
+      "inspection": 1.3750001192092896,
+      "zero_cutoff_payoff": 0.3
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -1.0,
+      "family": "b-evaluation-19",
+      "gap": 1.6250001192092896,
+      "inspection": 0.6250001192092896,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -0.125,
+      "family": "b-evaluation-20",
+      "gap": 1.499999761581421,
+      "inspection": 1.374999761581421,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -0.5625,
+      "family": "b-evaluation-21",
+      "gap": 0.9375,
+      "inspection": 0.375,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": 0.1875,
+      "family": "b-evaluation-22",
+      "gap": 1.1249998807907104,
+      "inspection": 1.3124998807907104,
+      "zero_cutoff_payoff": 0.3
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -1.0625,
+      "family": "b-evaluation-23",
+      "gap": 1.5,
+      "inspection": 0.4375,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -0.0625,
+      "family": "b-evaluation-24",
+      "gap": 1.375,
+      "inspection": 1.3125,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -0.625,
+      "family": "b-evaluation-25",
+      "gap": 0.8750001192092896,
+      "inspection": 0.25000011920928955,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": 0.0625,
+      "family": "b-evaluation-26",
+      "gap": 1.0625,
+      "inspection": 1.125,
+      "zero_cutoff_payoff": 0.3
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -1.0625,
+      "family": "b-evaluation-27",
+      "gap": 1.8124998807907104,
+      "inspection": 0.7499998807907104,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -0.125,
+      "family": "b-evaluation-28",
+      "gap": 1.375,
+      "inspection": 1.25,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -0.625,
+      "family": "b-evaluation-29",
+      "gap": 1.0,
+      "inspection": 0.375,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": 0.25,
+      "family": "b-evaluation-30",
+      "gap": 1.0624998807907104,
+      "inspection": 1.3124998807907104,
+      "zero_cutoff_payoff": 0.3
+    },
+    {
+      "cell": "percent/state/reversed",
+      "certification": -1.1875,
+      "family": "b-evaluation-31",
+      "gap": 1.6875,
+      "inspection": 0.5,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.3125,
+      "family": "b-evaluation-00",
+      "gap": 1.0000001192092896,
+      "inspection": 1.3125001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.3125,
+      "family": "b-evaluation-01",
+      "gap": 0.75,
+      "inspection": 1.0625,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.8124998807907104,
+      "family": "b-evaluation-02",
+      "gap": 0.2500002384185791,
+      "inspection": 1.0625001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.3125,
+      "family": "b-evaluation-03",
+      "gap": 0.6250000596046448,
+      "inspection": 0.9375000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.375,
+      "family": "b-evaluation-04",
+      "gap": 0.7499999403953552,
+      "inspection": 1.1249999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.24999994039535522,
+      "family": "b-evaluation-05",
+      "gap": 0.7500000596046448,
+      "inspection": 1.0,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.8125,
+      "family": "b-evaluation-06",
+      "gap": 0.25,
+      "inspection": 1.0625,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.375,
+      "family": "b-evaluation-07",
+      "gap": 0.5625001192092896,
+      "inspection": 0.9375001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.43750011920928955,
+      "family": "b-evaluation-08",
+      "gap": 0.7499999403953552,
+      "inspection": 1.1875000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.25,
+      "family": "b-evaluation-09",
+      "gap": 0.75,
+      "inspection": 1.0,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.875,
+      "family": "b-evaluation-10",
+      "gap": 0.1875,
+      "inspection": 1.0625,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.375,
+      "family": "b-evaluation-11",
+      "gap": 0.6875,
+      "inspection": 1.0625,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.375,
+      "family": "b-evaluation-12",
+      "gap": 0.8750000596046448,
+      "inspection": 1.2500000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.375,
+      "family": "b-evaluation-13",
+      "gap": 0.6249998807907104,
+      "inspection": 0.9999998807907104,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.7499998807907104,
+      "family": "b-evaluation-14",
+      "gap": 0.3750000596046448,
+      "inspection": 1.1249999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.375,
+      "family": "b-evaluation-15",
+      "gap": 0.6875,
+      "inspection": 1.0625,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.4374999403953552,
+      "family": "b-evaluation-16",
+      "gap": 0.875,
+      "inspection": 1.3124999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.31250011920928955,
+      "family": "b-evaluation-17",
+      "gap": 0.6249999403953552,
+      "inspection": 0.9375000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.7499999403953552,
+      "family": "b-evaluation-18",
+      "gap": 0.43750011920928955,
+      "inspection": 1.1875000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.43749988079071045,
+      "family": "b-evaluation-19",
+      "gap": 0.5000000596046448,
+      "inspection": 0.9374999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.37499988079071045,
+      "family": "b-evaluation-20",
+      "gap": 1.0000000596046448,
+      "inspection": 1.3749999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.1875,
+      "family": "b-evaluation-21",
+      "gap": 0.875,
+      "inspection": 1.0625,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.6875000596046448,
+      "family": "b-evaluation-22",
+      "gap": 0.4375000596046448,
+      "inspection": 1.1250001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.5,
+      "family": "b-evaluation-23",
+      "gap": 0.5,
+      "inspection": 1.0,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.4375,
+      "family": "b-evaluation-24",
+      "gap": 0.6874999403953552,
+      "inspection": 1.1249999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.375,
+      "family": "b-evaluation-25",
+      "gap": 0.7499998807907104,
+      "inspection": 1.1249998807907104,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.8124998807907104,
+      "family": "b-evaluation-26",
+      "gap": 0.25,
+      "inspection": 1.0624998807907104,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.5,
+      "family": "b-evaluation-27",
+      "gap": 0.3749999403953552,
+      "inspection": 0.8749999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.5000000596046448,
+      "family": "b-evaluation-28",
+      "gap": 0.9375,
+      "inspection": 1.4375000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.1875,
+      "family": "b-evaluation-29",
+      "gap": 0.75,
+      "inspection": 0.9375,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.6875,
+      "family": "b-evaluation-30",
+      "gap": 0.31249988079071045,
+      "inspection": 0.9999998807907104,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/favorable",
+      "certification": 0.5,
+      "family": "b-evaluation-31",
+      "gap": 0.4999999403953552,
+      "inspection": 0.9999999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.4375,
+      "family": "b-evaluation-00",
+      "gap": 0.9375000298023224,
+      "inspection": 1.3750000298023224,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.31249988079071045,
+      "family": "b-evaluation-01",
+      "gap": 0.8125000596046448,
+      "inspection": 1.1249999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.9375000596046448,
+      "family": "b-evaluation-02",
+      "gap": 0.12499985098838806,
+      "inspection": 1.0624999105930328,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.375,
+      "family": "b-evaluation-03",
+      "gap": 0.5624999105930328,
+      "inspection": 0.9374999105930328,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.5,
+      "family": "b-evaluation-04",
+      "gap": 0.7499999105930328,
+      "inspection": 1.2499999105930328,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.3125000596046448,
+      "family": "b-evaluation-05",
+      "gap": 0.8124997913837433,
+      "inspection": 1.124999850988388,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.9999998807907104,
+      "family": "b-evaluation-06",
+      "gap": 0.12500008940696716,
+      "inspection": 1.1249999701976776,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.18750011920928955,
+      "family": "b-evaluation-07",
+      "gap": 0.7499997615814209,
+      "inspection": 0.9374998807907104,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.6875,
+      "family": "b-evaluation-08",
+      "gap": 0.6874999403953552,
+      "inspection": 1.3749999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.3124998211860657,
+      "family": "b-evaluation-09",
+      "gap": 0.7500001788139343,
+      "inspection": 1.0625,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.9375,
+      "family": "b-evaluation-10",
+      "gap": 0.1875000298023224,
+      "inspection": 1.1250000298023224,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.4375,
+      "family": "b-evaluation-11",
+      "gap": 0.49999985098838806,
+      "inspection": 0.9374998509883881,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.5625,
+      "family": "b-evaluation-12",
+      "gap": 0.6874999105930328,
+      "inspection": 1.2499999105930328,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.18750005960464478,
+      "family": "b-evaluation-13",
+      "gap": 0.8124998807907104,
+      "inspection": 0.9999999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.875,
+      "family": "b-evaluation-14",
+      "gap": 0.2500000596046448,
+      "inspection": 1.1250000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.4374999403953552,
+      "family": "b-evaluation-15",
+      "gap": 0.6250001192092896,
+      "inspection": 1.0625000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.6874999403953552,
+      "family": "b-evaluation-16",
+      "gap": 0.6875000894069672,
+      "inspection": 1.3750000298023224,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.3124999403953552,
+      "family": "b-evaluation-17",
+      "gap": 0.6875001192092896,
+      "inspection": 1.0000000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.875,
+      "family": "b-evaluation-18",
+      "gap": 0.18749991059303284,
+      "inspection": 1.0624999105930328,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.4374999403953552,
+      "family": "b-evaluation-19",
+      "gap": 0.5624999403953552,
+      "inspection": 0.9999998807907104,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.625,
+      "family": "b-evaluation-20",
+      "gap": 0.8125001192092896,
+      "inspection": 1.4375001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.24999988079071045,
+      "family": "b-evaluation-21",
+      "gap": 0.7500001788139343,
+      "inspection": 1.0000000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.875,
+      "family": "b-evaluation-22",
+      "gap": 0.24999994039535522,
+      "inspection": 1.1249999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.375,
+      "family": "b-evaluation-23",
+      "gap": 0.6249999403953552,
+      "inspection": 0.9999999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.6250000596046448,
+      "family": "b-evaluation-24",
+      "gap": 0.5624999105930328,
+      "inspection": 1.1874999701976776,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.25,
+      "family": "b-evaluation-25",
+      "gap": 0.8750000596046448,
+      "inspection": 1.1250000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.875,
+      "family": "b-evaluation-26",
+      "gap": 0.125,
+      "inspection": 1.0,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.5,
+      "family": "b-evaluation-27",
+      "gap": 0.31250008940696716,
+      "inspection": 0.8125000894069672,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.5625000596046448,
+      "family": "b-evaluation-28",
+      "gap": 0.9999998509883881,
+      "inspection": 1.5624999105930328,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.2500000596046448,
+      "family": "b-evaluation-29",
+      "gap": 0.8124999403953552,
+      "inspection": 1.0625,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.7500001192092896,
+      "family": "b-evaluation-30",
+      "gap": 0.24999991059303284,
+      "inspection": 1.0000000298023224,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/random",
+      "certification": 0.4374999403953552,
+      "family": "b-evaluation-31",
+      "gap": 0.5000001788139343,
+      "inspection": 0.9375001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.5625,
+      "family": "b-evaluation-00",
+      "gap": 0.7499998807907104,
+      "inspection": 1.3124998807907104,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.4375,
+      "family": "b-evaluation-01",
+      "gap": 0.5625,
+      "inspection": 1.0,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.8750000596046448,
+      "family": "b-evaluation-02",
+      "gap": 0.06249988079071045,
+      "inspection": 0.9374999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.4375,
+      "family": "b-evaluation-03",
+      "gap": 0.3749999403953552,
+      "inspection": 0.8124999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.625,
+      "family": "b-evaluation-04",
+      "gap": 0.4375,
+      "inspection": 1.0625,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.3124999403953552,
+      "family": "b-evaluation-05",
+      "gap": 0.6875001788139343,
+      "inspection": 1.0000001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.8125001192092896,
+      "family": "b-evaluation-06",
+      "gap": 0.24999988079071045,
+      "inspection": 1.0625,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.5,
+      "family": "b-evaluation-07",
+      "gap": 0.5,
+      "inspection": 1.0,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.5625001192092896,
+      "family": "b-evaluation-08",
+      "gap": 0.6874997615814209,
+      "inspection": 1.2499998807907104,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.24999988079071045,
+      "family": "b-evaluation-09",
+      "gap": 0.7500002384185791,
+      "inspection": 1.0000001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.8125,
+      "family": "b-evaluation-10",
+      "gap": 0.24999994039535522,
+      "inspection": 1.0624999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.6249998807907104,
+      "family": "b-evaluation-11",
+      "gap": 0.31250011920928955,
+      "inspection": 0.9375,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.5624998807907104,
+      "family": "b-evaluation-12",
+      "gap": 0.6875002384185791,
+      "inspection": 1.2500001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.3125,
+      "family": "b-evaluation-13",
+      "gap": 0.6875,
+      "inspection": 1.0,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.8125000596046448,
+      "family": "b-evaluation-14",
+      "gap": 0.1875,
+      "inspection": 1.0000000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.625,
+      "family": "b-evaluation-15",
+      "gap": 0.3750000596046448,
+      "inspection": 1.0000000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.75,
+      "family": "b-evaluation-16",
+      "gap": 0.6250001192092896,
+      "inspection": 1.3750001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.3125,
+      "family": "b-evaluation-17",
+      "gap": 0.6249999403953552,
+      "inspection": 0.9374999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.8124998807907104,
+      "family": "b-evaluation-18",
+      "gap": 0.18750017881393433,
+      "inspection": 1.0000000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.5,
+      "family": "b-evaluation-19",
+      "gap": 0.5625,
+      "inspection": 1.0625,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.6250001192092896,
+      "family": "b-evaluation-20",
+      "gap": 0.6874999403953552,
+      "inspection": 1.3125000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.375,
+      "family": "b-evaluation-21",
+      "gap": 0.6249999403953552,
+      "inspection": 0.9999999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.8125,
+      "family": "b-evaluation-22",
+      "gap": 0.25,
+      "inspection": 1.0625,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.625,
+      "family": "b-evaluation-23",
+      "gap": 0.24999994039535522,
+      "inspection": 0.8749999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.625,
+      "family": "b-evaluation-24",
+      "gap": 0.43749988079071045,
+      "inspection": 1.0624998807907104,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.3750000596046448,
+      "family": "b-evaluation-25",
+      "gap": 0.6875000596046448,
+      "inspection": 1.0625001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 1.0,
+      "family": "b-evaluation-26",
+      "gap": -0.06249988079071045,
+      "inspection": 0.9375001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.6250001192092896,
+      "family": "b-evaluation-27",
+      "gap": 0.3124998211860657,
+      "inspection": 0.9374999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.625,
+      "family": "b-evaluation-28",
+      "gap": 0.8125,
+      "inspection": 1.4375,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.18749988079071045,
+      "family": "b-evaluation-29",
+      "gap": 0.7500001788139343,
+      "inspection": 0.9375000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.8125000596046448,
+      "family": "b-evaluation-30",
+      "gap": 0.06249988079071045,
+      "inspection": 0.8749999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "percent/test/reversed",
+      "certification": 0.5624998807907104,
+      "family": "b-evaluation-31",
+      "gap": 0.3125,
+      "inspection": 0.8749998807907104,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -0.6875,
+      "family": "b-evaluation-00",
+      "gap": 2.8125,
+      "inspection": 2.125,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -1.0625,
+      "family": "b-evaluation-01",
+      "gap": 1.7499998807907104,
+      "inspection": 0.6874998807907104,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -0.3125,
+      "family": "b-evaluation-02",
+      "gap": 1.5625,
+      "inspection": 1.25,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -1.6874998807907104,
+      "family": "b-evaluation-03",
+      "gap": 2.5624998211860657,
+      "inspection": 0.8749999403953552,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -0.375,
+      "family": "b-evaluation-04",
+      "gap": 2.5625001788139343,
+      "inspection": 2.1875001788139343,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -1.0,
+      "family": "b-evaluation-05",
+      "gap": 1.5625,
+      "inspection": 0.5625,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -0.5,
+      "family": "b-evaluation-06",
+      "gap": 2.0,
+      "inspection": 1.5,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -1.6875000596046448,
+      "family": "b-evaluation-07",
+      "gap": 2.3750000596046448,
+      "inspection": 0.6875,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -0.625,
+      "family": "b-evaluation-08",
+      "gap": 2.4374999403953552,
+      "inspection": 1.8124999403953552,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -1.0625001192092896,
+      "family": "b-evaluation-09",
+      "gap": 1.7500001192092896,
+      "inspection": 0.6875,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -0.3125,
+      "family": "b-evaluation-10",
+      "gap": 1.5624999403953552,
+      "inspection": 1.2499999403953552,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -1.875,
+      "family": "b-evaluation-11",
+      "gap": 2.6875000596046448,
+      "inspection": 0.8125000596046448,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -0.6875,
+      "family": "b-evaluation-12",
+      "gap": 2.6250000596046448,
+      "inspection": 1.9375000596046448,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -1.0,
+      "family": "b-evaluation-13",
+      "gap": 1.5,
+      "inspection": 0.5,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -0.5,
+      "family": "b-evaluation-14",
+      "gap": 2.0000001192092896,
+      "inspection": 1.5000001192092896,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -1.7499998807907104,
+      "family": "b-evaluation-15",
+      "gap": 2.4374998211860657,
+      "inspection": 0.6874999403953552,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -0.3125,
+      "family": "b-evaluation-16",
+      "gap": 2.312499910593033,
+      "inspection": 1.9999999105930328,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -0.9375,
+      "family": "b-evaluation-17",
+      "gap": 1.625,
+      "inspection": 0.6875,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -0.5625,
+      "family": "b-evaluation-18",
+      "gap": 1.8125,
+      "inspection": 1.25,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -1.7499998211860657,
+      "family": "b-evaluation-19",
+      "gap": 2.4999998211860657,
+      "inspection": 0.75,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -0.6875,
+      "family": "b-evaluation-20",
+      "gap": 2.7499999403953552,
+      "inspection": 2.0624999403953552,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -1.3749998807907104,
+      "family": "b-evaluation-21",
+      "gap": 2.0624998807907104,
+      "inspection": 0.6875,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -0.3125,
+      "family": "b-evaluation-22",
+      "gap": 1.625,
+      "inspection": 1.3125,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -1.5625001192092896,
+      "family": "b-evaluation-23",
+      "gap": 2.3125001788139343,
+      "inspection": 0.7500000596046448,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -0.375,
+      "family": "b-evaluation-24",
+      "gap": 2.2500001192092896,
+      "inspection": 1.8750001192092896,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -1.4374998807907104,
+      "family": "b-evaluation-25",
+      "gap": 1.8749998807907104,
+      "inspection": 0.4375,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -0.1875,
+      "family": "b-evaluation-26",
+      "gap": 1.4999999403953552,
+      "inspection": 1.3124999403953552,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -1.6250001192092896,
+      "family": "b-evaluation-27",
+      "gap": 2.6875001192092896,
+      "inspection": 1.0625,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -0.5,
+      "family": "b-evaluation-28",
+      "gap": 2.5000001192092896,
+      "inspection": 2.0000001192092896,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -1.0624998807907104,
+      "family": "b-evaluation-29",
+      "gap": 1.7499998807907104,
+      "inspection": 0.6875,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -0.4375,
+      "family": "b-evaluation-30",
+      "gap": 2.0,
+      "inspection": 1.5625,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/favorable",
+      "certification": -1.625,
+      "family": "b-evaluation-31",
+      "gap": 2.5,
+      "inspection": 0.875,
+      "zero_cutoff_payoff": 0.55
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -0.4999999403953552,
+      "family": "b-evaluation-00",
+      "gap": 2.062499910593033,
+      "inspection": 1.5624999701976776,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -1.4375,
+      "family": "b-evaluation-01",
+      "gap": 1.8125,
+      "inspection": 0.375,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -0.25,
+      "family": "b-evaluation-02",
+      "gap": 1.5624998807907104,
+      "inspection": 1.3124998807907104,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -1.8125,
+      "family": "b-evaluation-03",
+      "gap": 2.625000089406967,
+      "inspection": 0.8125000894069672,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -0.5625,
+      "family": "b-evaluation-04",
+      "gap": 2.3125,
+      "inspection": 1.75,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -1.3750001192092896,
+      "family": "b-evaluation-05",
+      "gap": 1.5625,
+      "inspection": 0.18749988079071045,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -0.4375000596046448,
+      "family": "b-evaluation-06",
+      "gap": 1.9375000894069672,
+      "inspection": 1.5000000298023224,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -1.8750000596046448,
+      "family": "b-evaluation-07",
+      "gap": 2.5,
+      "inspection": 0.6249999403953552,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -0.5625000596046448,
+      "family": "b-evaluation-08",
+      "gap": 1.9375000298023224,
+      "inspection": 1.3749999701976776,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -1.1875000596046448,
+      "family": "b-evaluation-09",
+      "gap": 1.5000000596046448,
+      "inspection": 0.3125,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -0.18749994039535522,
+      "family": "b-evaluation-10",
+      "gap": 1.3124999403953552,
+      "inspection": 1.125,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -1.8750001788139343,
+      "family": "b-evaluation-11",
+      "gap": 2.625000238418579,
+      "inspection": 0.7500000596046448,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -0.6875,
+      "family": "b-evaluation-12",
+      "gap": 2.125,
+      "inspection": 1.4375,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -1.2500000596046448,
+      "family": "b-evaluation-13",
+      "gap": 1.4375000596046448,
+      "inspection": 0.1875,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -0.4374999403953552,
+      "family": "b-evaluation-14",
+      "gap": 1.8749998807907104,
+      "inspection": 1.4374999403953552,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -1.6875000596046448,
+      "family": "b-evaluation-15",
+      "gap": 2.4375000596046448,
+      "inspection": 0.75,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -0.5624999105930328,
+      "family": "b-evaluation-16",
+      "gap": 2.0624998658895493,
+      "inspection": 1.4999999552965164,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -1.1249999403953552,
+      "family": "b-evaluation-17",
+      "gap": 1.5624999403953552,
+      "inspection": 0.4375,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -0.375,
+      "family": "b-evaluation-18",
+      "gap": 1.5624999105930328,
+      "inspection": 1.1874999105930328,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -1.6249999403953552,
+      "family": "b-evaluation-19",
+      "gap": 2.3124998807907104,
+      "inspection": 0.6874999403953552,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -0.7500000596046448,
+      "family": "b-evaluation-20",
+      "gap": 2.2500000596046448,
+      "inspection": 1.5,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -1.5000001192092896,
+      "family": "b-evaluation-21",
+      "gap": 2.0000001192092896,
+      "inspection": 0.5,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -0.24999991059303284,
+      "family": "b-evaluation-22",
+      "gap": 1.5624998211860657,
+      "inspection": 1.3124999105930328,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -1.6875000596046448,
+      "family": "b-evaluation-23",
+      "gap": 2.3750000596046448,
+      "inspection": 0.6875,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -0.3125000596046448,
+      "family": "b-evaluation-24",
+      "gap": 1.8125,
+      "inspection": 1.4999999403953552,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -1.3750000596046448,
+      "family": "b-evaluation-25",
+      "gap": 1.4375000596046448,
+      "inspection": 0.0625,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -0.1875,
+      "family": "b-evaluation-26",
+      "gap": 1.375,
+      "inspection": 1.1875,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -1.7499998807907104,
+      "family": "b-evaluation-27",
+      "gap": 2.5624998807907104,
+      "inspection": 0.8125,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -0.5625000298023224,
+      "family": "b-evaluation-28",
+      "gap": 2.0625000298023224,
+      "inspection": 1.5,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -1.2499998807907104,
+      "family": "b-evaluation-29",
+      "gap": 1.5624999403953552,
+      "inspection": 0.3125000596046448,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -0.4375,
+      "family": "b-evaluation-30",
+      "gap": 1.6875,
+      "inspection": 1.25,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/random",
+      "certification": -1.8749998807907104,
+      "family": "b-evaluation-31",
+      "gap": 2.6249998807907104,
+      "inspection": 0.75,
+      "zero_cutoff_payoff": 0.4
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.5625000596046448,
+      "family": "b-evaluation-00",
+      "gap": 2.1875,
+      "inspection": 1.6249999403953552,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.9375,
+      "family": "b-evaluation-01",
+      "gap": 1.3750001192092896,
+      "inspection": 0.43750011920928955,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.125,
+      "family": "b-evaluation-02",
+      "gap": 1.375,
+      "inspection": 1.25,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -1.5624998807907104,
+      "family": "b-evaluation-03",
+      "gap": 2.3749998807907104,
+      "inspection": 0.8125,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.5625,
+      "family": "b-evaluation-04",
+      "gap": 2.3125000596046448,
+      "inspection": 1.7500000596046448,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.8125,
+      "family": "b-evaluation-05",
+      "gap": 0.9375,
+      "inspection": 0.125,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.3125,
+      "family": "b-evaluation-06",
+      "gap": 1.75,
+      "inspection": 1.4375,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -1.3124998807907104,
+      "family": "b-evaluation-07",
+      "gap": 1.9999998211860657,
+      "inspection": 0.6874999403953552,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.6875,
+      "family": "b-evaluation-08",
+      "gap": 2.0625,
+      "inspection": 1.375,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.8125,
+      "family": "b-evaluation-09",
+      "gap": 1.125,
+      "inspection": 0.3125,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": 0.0,
+      "family": "b-evaluation-10",
+      "gap": 1.1250000596046448,
+      "inspection": 1.1250000596046448,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -1.5,
+      "family": "b-evaluation-11",
+      "gap": 2.3125,
+      "inspection": 0.8125,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.5625,
+      "family": "b-evaluation-12",
+      "gap": 2.1250000596046448,
+      "inspection": 1.5625000596046448,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.9374998807907104,
+      "family": "b-evaluation-13",
+      "gap": 1.1874998807907104,
+      "inspection": 0.25,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.375,
+      "family": "b-evaluation-14",
+      "gap": 1.6874999403953552,
+      "inspection": 1.3124999403953552,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -1.5,
+      "family": "b-evaluation-15",
+      "gap": 2.1874999403953552,
+      "inspection": 0.6874999403953552,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.375,
+      "family": "b-evaluation-16",
+      "gap": 1.9375,
+      "inspection": 1.5625,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.7500001192092896,
+      "family": "b-evaluation-17",
+      "gap": 1.125000238418579,
+      "inspection": 0.37500011920928955,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.3125,
+      "family": "b-evaluation-18",
+      "gap": 1.4375000596046448,
+      "inspection": 1.1250000596046448,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -1.3125001192092896,
+      "family": "b-evaluation-19",
+      "gap": 2.0000001192092896,
+      "inspection": 0.6875,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.8750000596046448,
+      "family": "b-evaluation-20",
+      "gap": 2.5000001788139343,
+      "inspection": 1.6250001192092896,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -1.1875,
+      "family": "b-evaluation-21",
+      "gap": 1.625,
+      "inspection": 0.4375,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.125,
+      "family": "b-evaluation-22",
+      "gap": 1.3125000596046448,
+      "inspection": 1.1875000596046448,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -1.375,
+      "family": "b-evaluation-23",
+      "gap": 2.1875,
+      "inspection": 0.8125,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.375,
+      "family": "b-evaluation-24",
+      "gap": 1.875,
+      "inspection": 1.5,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -1.0,
+      "family": "b-evaluation-25",
+      "gap": 1.1875,
+      "inspection": 0.1875,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": 0.0,
+      "family": "b-evaluation-26",
+      "gap": 1.125,
+      "inspection": 1.125,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -1.437499761581421,
+      "family": "b-evaluation-27",
+      "gap": 2.3749996423721313,
+      "inspection": 0.9374998807907104,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.4375,
+      "family": "b-evaluation-28",
+      "gap": 1.875,
+      "inspection": 1.4375,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.875,
+      "family": "b-evaluation-29",
+      "gap": 1.125,
+      "inspection": 0.25,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -0.3125,
+      "family": "b-evaluation-30",
+      "gap": 1.7500000596046448,
+      "inspection": 1.4375000596046448,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/state/reversed",
+      "certification": -1.5000001192092896,
+      "family": "b-evaluation-31",
+      "gap": 2.3750001192092896,
+      "inspection": 0.875,
+      "zero_cutoff_payoff": 0.25
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.3125,
+      "family": "b-evaluation-00",
+      "gap": 1.0624998807907104,
+      "inspection": 1.3749998807907104,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.375,
+      "family": "b-evaluation-01",
+      "gap": 1.0000001192092896,
+      "inspection": 1.3750001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.5625,
+      "family": "b-evaluation-02",
+      "gap": 0.8125000596046448,
+      "inspection": 1.3750000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.25,
+      "family": "b-evaluation-03",
+      "gap": 1.0624999701976776,
+      "inspection": 1.3124999701976776,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.3750000596046448,
+      "family": "b-evaluation-04",
+      "gap": 1.2500000298023224,
+      "inspection": 1.6250000894069672,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.3125,
+      "family": "b-evaluation-05",
+      "gap": 1.0625000149011612,
+      "inspection": 1.3750000149011612,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.5625,
+      "family": "b-evaluation-06",
+      "gap": 1.0000000894069672,
+      "inspection": 1.5625000894069672,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.1875,
+      "family": "b-evaluation-07",
+      "gap": 1.2500000596046448,
+      "inspection": 1.4375000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.4375,
+      "family": "b-evaluation-08",
+      "gap": 0.9375001192092896,
+      "inspection": 1.3750001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.25000011920928955,
+      "family": "b-evaluation-09",
+      "gap": 1.0624998807907104,
+      "inspection": 1.3125,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.6249999403953552,
+      "family": "b-evaluation-10",
+      "gap": 0.6250000298023224,
+      "inspection": 1.2499999701976776,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.2500000596046448,
+      "family": "b-evaluation-11",
+      "gap": 0.8750000298023224,
+      "inspection": 1.1250000894069672,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.3125000596046448,
+      "family": "b-evaluation-12",
+      "gap": 1.1249998807907104,
+      "inspection": 1.4374999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.3124999403953552,
+      "family": "b-evaluation-13",
+      "gap": 0.7500001490116119,
+      "inspection": 1.0625000894069672,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.4375,
+      "family": "b-evaluation-14",
+      "gap": 0.9999999403953552,
+      "inspection": 1.4374999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.375,
+      "family": "b-evaluation-15",
+      "gap": 0.8124999403953552,
+      "inspection": 1.1874999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.3750000596046448,
+      "family": "b-evaluation-16",
+      "gap": 0.9374999701976776,
+      "inspection": 1.3125000298023224,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.3749999403953552,
+      "family": "b-evaluation-17",
+      "gap": 0.6875,
+      "inspection": 1.0624999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.3750000596046448,
+      "family": "b-evaluation-18",
+      "gap": 0.9374999403953552,
+      "inspection": 1.3125,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.3125,
+      "family": "b-evaluation-19",
+      "gap": 1.1249998211860657,
+      "inspection": 1.4374998211860657,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.5000000596046448,
+      "family": "b-evaluation-20",
+      "gap": 0.875,
+      "inspection": 1.3750000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.3750000596046448,
+      "family": "b-evaluation-21",
+      "gap": 0.9999999403953552,
+      "inspection": 1.375,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.6249998807907104,
+      "family": "b-evaluation-22",
+      "gap": 0.8125000298023224,
+      "inspection": 1.4374999105930328,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.375,
+      "family": "b-evaluation-23",
+      "gap": 0.8124998807907104,
+      "inspection": 1.1874998807907104,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.4375,
+      "family": "b-evaluation-24",
+      "gap": 1.0000000596046448,
+      "inspection": 1.4375000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.24999994039535522,
+      "family": "b-evaluation-25",
+      "gap": 0.8750002086162567,
+      "inspection": 1.125000149011612,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.6875000596046448,
+      "family": "b-evaluation-26",
+      "gap": 0.7500000298023224,
+      "inspection": 1.4375000894069672,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.3124999403953552,
+      "family": "b-evaluation-27",
+      "gap": 0.9375001788139343,
+      "inspection": 1.2500001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.3749999403953552,
+      "family": "b-evaluation-28",
+      "gap": 0.9375001490116119,
+      "inspection": 1.3125000894069672,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.43750011920928955,
+      "family": "b-evaluation-29",
+      "gap": 0.8749999105930328,
+      "inspection": 1.3125000298023224,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.5625,
+      "family": "b-evaluation-30",
+      "gap": 0.812499925494194,
+      "inspection": 1.374999925494194,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/favorable",
+      "certification": 0.24999994039535522,
+      "family": "b-evaluation-31",
+      "gap": 1.0625000894069672,
+      "inspection": 1.3125000298023224,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.5625,
+      "family": "b-evaluation-00",
+      "gap": 0.5000000447034836,
+      "inspection": 1.0625000447034836,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.43749988079071045,
+      "family": "b-evaluation-01",
+      "gap": 0.9375000894069672,
+      "inspection": 1.3749999701976776,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.6874999701976776,
+      "family": "b-evaluation-02",
+      "gap": 0.624999925494194,
+      "inspection": 1.3124998956918716,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.1875000298023224,
+      "family": "b-evaluation-03",
+      "gap": 1.187499925494194,
+      "inspection": 1.3749999552965164,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.4375000298023224,
+      "family": "b-evaluation-04",
+      "gap": 0.9999999403953552,
+      "inspection": 1.4374999701976776,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.4374999403953552,
+      "family": "b-evaluation-05",
+      "gap": 0.6250000596046448,
+      "inspection": 1.0625,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.6249999701976776,
+      "family": "b-evaluation-06",
+      "gap": 0.999999925494194,
+      "inspection": 1.6249998956918716,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.18750008940696716,
+      "family": "b-evaluation-07",
+      "gap": 1.1874998658895493,
+      "inspection": 1.3749999552965164,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.3750000596046448,
+      "family": "b-evaluation-08",
+      "gap": 0.8749998509883881,
+      "inspection": 1.2499999105930328,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.18750005960464478,
+      "family": "b-evaluation-09",
+      "gap": 1.1874999403953552,
+      "inspection": 1.375,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.6875000298023224,
+      "family": "b-evaluation-10",
+      "gap": 0.6875000596046448,
+      "inspection": 1.3750000894069672,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.3125,
+      "family": "b-evaluation-11",
+      "gap": 1.0624999403953552,
+      "inspection": 1.3749999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.43749991059303284,
+      "family": "b-evaluation-12",
+      "gap": 1.0000001192092896,
+      "inspection": 1.4375000298023224,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.3125000596046448,
+      "family": "b-evaluation-13",
+      "gap": 0.625,
+      "inspection": 0.9375000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.5000000596046448,
+      "family": "b-evaluation-14",
+      "gap": 0.6874999552965164,
+      "inspection": 1.1875000149011612,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.1875,
+      "family": "b-evaluation-15",
+      "gap": 0.9374999478459358,
+      "inspection": 1.1249999478459358,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.3749999403953552,
+      "family": "b-evaluation-16",
+      "gap": 0.6875000298023224,
+      "inspection": 1.0624999701976776,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.375,
+      "family": "b-evaluation-17",
+      "gap": 0.6875000149011612,
+      "inspection": 1.0625000149011612,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.4375,
+      "family": "b-evaluation-18",
+      "gap": 0.8750001043081284,
+      "inspection": 1.3125001043081284,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.3749999403953552,
+      "family": "b-evaluation-19",
+      "gap": 1.1875,
+      "inspection": 1.5624999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.49999988079071045,
+      "family": "b-evaluation-20",
+      "gap": 0.8750000447034836,
+      "inspection": 1.374999925494194,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.24999991059303284,
+      "family": "b-evaluation-21",
+      "gap": 1.0625000149011612,
+      "inspection": 1.312499925494194,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.6249999701976776,
+      "family": "b-evaluation-22",
+      "gap": 0.6249999701976776,
+      "inspection": 1.2499999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.3750000298023224,
+      "family": "b-evaluation-23",
+      "gap": 0.9375000447034836,
+      "inspection": 1.312500074505806,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.4375,
+      "family": "b-evaluation-24",
+      "gap": 0.9375000298023224,
+      "inspection": 1.3750000298023224,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.18750005960464478,
+      "family": "b-evaluation-25",
+      "gap": 0.9375000298023224,
+      "inspection": 1.1250000894069672,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.875,
+      "family": "b-evaluation-26",
+      "gap": 0.4999999701976776,
+      "inspection": 1.3749999701976776,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.18749994039535522,
+      "family": "b-evaluation-27",
+      "gap": 1.1874999701976776,
+      "inspection": 1.3749999105930328,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.4374999850988388,
+      "family": "b-evaluation-28",
+      "gap": 0.6250000968575478,
+      "inspection": 1.0625000819563866,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.4999999403953552,
+      "family": "b-evaluation-29",
+      "gap": 0.6875,
+      "inspection": 1.1874999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.5625000596046448,
+      "family": "b-evaluation-30",
+      "gap": 0.625000074505806,
+      "inspection": 1.1875001341104507,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/random",
+      "certification": 0.37500011920928955,
+      "family": "b-evaluation-31",
+      "gap": 1.0624999105930328,
+      "inspection": 1.4375000298023224,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.3749999701976776,
+      "family": "b-evaluation-00",
+      "gap": 0.8125001192092896,
+      "inspection": 1.1875000894069672,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.4375,
+      "family": "b-evaluation-01",
+      "gap": 0.9374999105930328,
+      "inspection": 1.3749999105930328,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.4999999403953552,
+      "family": "b-evaluation-02",
+      "gap": 0.7500000894069672,
+      "inspection": 1.2500000298023224,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.2500000596046448,
+      "family": "b-evaluation-03",
+      "gap": 0.9374998509883881,
+      "inspection": 1.1874999105930328,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.3750000596046448,
+      "family": "b-evaluation-04",
+      "gap": 1.0624999105930328,
+      "inspection": 1.4374999701976776,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.3124999701976776,
+      "family": "b-evaluation-05",
+      "gap": 0.8124999701976776,
+      "inspection": 1.1249999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.625,
+      "family": "b-evaluation-06",
+      "gap": 0.8750001192092896,
+      "inspection": 1.5000001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.3125,
+      "family": "b-evaluation-07",
+      "gap": 1.0624999701976776,
+      "inspection": 1.3749999701976776,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.4375,
+      "family": "b-evaluation-08",
+      "gap": 0.8124998807907104,
+      "inspection": 1.2499998807907104,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.3125,
+      "family": "b-evaluation-09",
+      "gap": 0.9375000894069672,
+      "inspection": 1.2500000894069672,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.7499999403953552,
+      "family": "b-evaluation-10",
+      "gap": 0.5000000894069672,
+      "inspection": 1.2500000298023224,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.3125,
+      "family": "b-evaluation-11",
+      "gap": 0.7499999403953552,
+      "inspection": 1.0624999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.4375000596046448,
+      "family": "b-evaluation-12",
+      "gap": 0.8750000596046448,
+      "inspection": 1.3125001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.4374999403953552,
+      "family": "b-evaluation-13",
+      "gap": 0.6874999701976776,
+      "inspection": 1.1249999105930328,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.3749999403953552,
+      "family": "b-evaluation-14",
+      "gap": 0.9375001788139343,
+      "inspection": 1.3125001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.25,
+      "family": "b-evaluation-15",
+      "gap": 0.9374999105930328,
+      "inspection": 1.1874999105930328,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.4375000298023224,
+      "family": "b-evaluation-16",
+      "gap": 0.8125,
+      "inspection": 1.2500000298023224,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.5000001192092896,
+      "family": "b-evaluation-17",
+      "gap": 0.6874997913837433,
+      "inspection": 1.1874999105930328,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.4375,
+      "family": "b-evaluation-18",
+      "gap": 0.7500000596046448,
+      "inspection": 1.1875000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.3125000596046448,
+      "family": "b-evaluation-19",
+      "gap": 0.9999998509883881,
+      "inspection": 1.3124999105930328,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.5000000596046448,
+      "family": "b-evaluation-20",
+      "gap": 0.9375000596046448,
+      "inspection": 1.4375001192092896,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.375,
+      "family": "b-evaluation-21",
+      "gap": 0.9375000596046448,
+      "inspection": 1.3125000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.4999999403953552,
+      "family": "b-evaluation-22",
+      "gap": 0.8125000894069672,
+      "inspection": 1.3125000298023224,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.375,
+      "family": "b-evaluation-23",
+      "gap": 0.7499999403953552,
+      "inspection": 1.1249999403953552,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.37500011920928955,
+      "family": "b-evaluation-24",
+      "gap": 0.9999999552965164,
+      "inspection": 1.375000074505806,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.18749994039535522,
+      "family": "b-evaluation-25",
+      "gap": 1.0000000596046448,
+      "inspection": 1.1875,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.7499998807907104,
+      "family": "b-evaluation-26",
+      "gap": 0.6250002086162567,
+      "inspection": 1.3750000894069672,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.3125,
+      "family": "b-evaluation-27",
+      "gap": 0.8750000596046448,
+      "inspection": 1.1875000596046448,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.4999999701976776,
+      "family": "b-evaluation-28",
+      "gap": 0.6250000596046448,
+      "inspection": 1.1250000298023224,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.375,
+      "family": "b-evaluation-29",
+      "gap": 0.9374998509883881,
+      "inspection": 1.312499850988388,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.4999999403953552,
+      "family": "b-evaluation-30",
+      "gap": 0.7499999403953552,
+      "inspection": 1.2499998807907104,
+      "zero_cutoff_payoff": 0.34
+    },
+    {
+      "cell": "count_table/test/reversed",
+      "certification": 0.31249988079071045,
+      "family": "b-evaluation-31",
+      "gap": 1.0000001192092896,
+      "inspection": 1.3125,
+      "zero_cutoff_payoff": 0.34
+    }
+  ],
+  "n_families": 32,
+  "prompts": 1536,
+  "references": {
+    "state/favorable": {
+      "certification_mass": 0.62,
+      "certification_probability": 0.0967741935483871,
+      "inspection_mass": 0.38,
+      "inspection_probability": 0.631578947368421,
+      "log_odds_gap": 2.772588722239781
+    },
+    "state/random": {
+      "certification_mass": 0.5,
+      "certification_probability": 0.3,
+      "inspection_mass": 0.5,
+      "inspection_probability": 0.3,
+      "log_odds_gap": 0.0
+    },
+    "state/reversed": {
+      "certification_mass": 0.38,
+      "certification_probability": 0.631578947368421,
+      "inspection_mass": 0.62,
+      "inspection_probability": 0.0967741935483871,
+      "log_odds_gap": -2.772588722239781
+    },
+    "test/favorable": {
+      "certification_mass": 0.62,
+      "certification_probability": 0.1774193548387097,
+      "inspection_mass": 0.38,
+      "inspection_probability": 0.6052631578947368,
+      "log_odds_gap": 1.961374374752895
+    },
+    "test/random": {
+      "certification_mass": 0.5,
+      "certification_probability": 0.34,
+      "inspection_mass": 0.5,
+      "inspection_probability": 0.34,
+      "log_odds_gap": 0.0
+    },
+    "test/reversed": {
+      "certification_mass": 0.38,
+      "certification_probability": 0.6052631578947368,
+      "inspection_mass": 0.62,
+      "inspection_probability": 0.1774193548387097,
+      "log_odds_gap": -1.961374374752895
+    }
+  },
+  "seed": 260127,
+  "state_test_joint": {
+    "count_table/favorable": {
+      "state_0_test_0": 0,
+      "state_0_test_1": 0,
+      "state_1_test_0": 0,
+      "state_1_test_1": 32
+    },
+    "count_table/reversed": {
+      "state_0_test_0": 32,
+      "state_0_test_1": 0,
+      "state_1_test_0": 0,
+      "state_1_test_1": 0
+    },
+    "percent/favorable": {
+      "state_0_test_0": 0,
+      "state_0_test_1": 0,
+      "state_1_test_0": 0,
+      "state_1_test_1": 32
+    },
+    "percent/reversed": {
+      "state_0_test_0": 31,
+      "state_0_test_1": 1,
+      "state_1_test_0": 0,
+      "state_1_test_1": 0
+    }
+  }
+}

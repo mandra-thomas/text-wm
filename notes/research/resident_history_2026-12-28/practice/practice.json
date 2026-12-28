@@ -1,0 +1,3454 @@
+{
+  "gemma": [
+    {
+      "arm": "frequency",
+      "check": null,
+      "family": 0,
+      "logits": [
+        5.0,
+        24.125
+      ],
+      "mass": 0.9999998807907104,
+      "pad": -19.0,
+      "pol": "s",
+      "repeat": -19.125,
+      "s": -19.125,
+      "yes": null
+    },
+    {
+      "arm": "mechanism",
+      "check": null,
+      "family": 0,
+      "logits": [
+        19.875,
+        25.625
+      ],
+      "mass": 0.9999902248382568,
+      "pad": -5.625,
+      "pol": "s",
+      "repeat": -5.75,
+      "s": -5.75,
+      "yes": null
+    },
+    {
+      "arm": "examples",
+      "check": null,
+      "family": 0,
+      "logits": [
+        17.875,
+        27.375
+      ],
+      "mass": 0.9999982118606567,
+      "pad": -9.25,
+      "pol": "s",
+      "repeat": -9.5,
+      "s": -9.5,
+      "yes": null
+    },
+    {
+      "arm": "control",
+      "check": null,
+      "family": 0,
+      "logits": [
+        17.0,
+        27.25
+      ],
+      "mass": 0.9999982714653015,
+      "pad": -10.25,
+      "pol": "s",
+      "repeat": -10.25,
+      "s": -10.25,
+      "yes": null
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 1,
+      "logits": [
+        12.5,
+        25.875
+      ],
+      "mass": 0.9999995231628418,
+      "pol": "s",
+      "s": -13.375,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 1,
+      "logits": [
+        25.875,
+        13.4375
+      ],
+      "mass": 1.0,
+      "pol": "s",
+      "s": 12.4375,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 1,
+      "logits": [
+        2.875,
+        23.125
+      ],
+      "mass": 0.9999997615814209,
+      "pol": "s",
+      "s": -20.25,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 1,
+      "logits": [
+        23.125,
+        23.5
+      ],
+      "mass": 0.9999986886978149,
+      "pol": "s",
+      "s": -0.375,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 1,
+      "logits": [
+        5.28125,
+        23.75
+      ],
+      "mass": 0.9999997615814209,
+      "pol": "s",
+      "s": -18.46875,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 1,
+      "logits": [
+        21.125,
+        -2.625
+      ],
+      "mass": 1.0,
+      "pol": "s",
+      "s": 23.75,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 1,
+      "logits": [
+        15.125,
+        26.75
+      ],
+      "mass": 0.9999985694885254,
+      "pol": "s",
+      "s": -11.625,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 1,
+      "logits": [
+        27.125,
+        21.875
+      ],
+      "mass": 0.9999992847442627,
+      "pol": "s",
+      "s": 5.25,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 1,
+      "logits": [
+        -1.71875,
+        20.625
+      ],
+      "mass": 0.9999986886978149,
+      "pol": "s",
+      "s": -22.34375,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 1,
+      "logits": [
+        20.625,
+        -4.78125
+      ],
+      "mass": 1.0,
+      "pol": "s",
+      "s": 25.40625,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 1,
+      "logits": [
+        2.8125,
+        23.125
+      ],
+      "mass": 0.9999997615814209,
+      "pol": "s",
+      "s": -20.3125,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 1,
+      "logits": [
+        27.25,
+        16.375
+      ],
+      "mass": 1.0,
+      "pol": "s",
+      "s": 10.875,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 1,
+      "logits": [
+        -1.3359375,
+        20.625
+      ],
+      "mass": 0.999998927116394,
+      "pol": "s",
+      "s": -21.9609375,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 1,
+      "logits": [
+        20.375,
+        -5.03125
+      ],
+      "mass": 0.9999998807907104,
+      "pol": "s",
+      "s": 25.40625,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 1,
+      "logits": [
+        2.296875,
+        22.75
+      ],
+      "mass": 0.9999996423721313,
+      "pol": "s",
+      "s": -20.453125,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 1,
+      "logits": [
+        26.75,
+        14.125
+      ],
+      "mass": 0.9999999403953552,
+      "pol": "s",
+      "s": 12.625,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 2,
+      "logits": [
+        10.3125,
+        25.5
+      ],
+      "mass": 0.9999993443489075,
+      "pol": "s",
+      "s": -15.1875,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 2,
+      "logits": [
+        22.0,
+        0.6015625
+      ],
+      "mass": 1.0,
+      "pol": "s",
+      "s": 21.3984375,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 2,
+      "logits": [
+        2.296875,
+        22.625
+      ],
+      "mass": 0.9999997615814209,
+      "pol": "s",
+      "s": -20.328125,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 2,
+      "logits": [
+        20.375,
+        27.375
+      ],
+      "mass": 0.9999923706054688,
+      "pol": "s",
+      "s": -7.0,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 2,
+      "logits": [
+        14.3125,
+        26.125
+      ],
+      "mass": 0.9999988079071045,
+      "pol": "s",
+      "s": -11.8125,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 2,
+      "logits": [
+        20.875,
+        -2.734375
+      ],
+      "mass": 1.0,
+      "pol": "s",
+      "s": 23.609375,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 2,
+      "logits": [
+        13.1875,
+        26.375
+      ],
+      "mass": 0.9999993443489075,
+      "pol": "s",
+      "s": -13.1875,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 2,
+      "logits": [
+        26.625,
+        23.125
+      ],
+      "mass": 0.9999991655349731,
+      "pol": "s",
+      "s": 3.5,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 2,
+      "logits": [
+        -3.03125,
+        20.125
+      ],
+      "mass": 0.999997615814209,
+      "pol": "s",
+      "s": -23.15625,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 2,
+      "logits": [
+        19.75,
+        -5.625
+      ],
+      "mass": 0.9999998807907104,
+      "pol": "s",
+      "s": 25.375,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 2,
+      "logits": [
+        2.1875,
+        22.0
+      ],
+      "mass": 0.9999995231628418,
+      "pol": "s",
+      "s": -19.8125,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 2,
+      "logits": [
+        25.25,
+        9.6875
+      ],
+      "mass": 0.9999999403953552,
+      "pol": "s",
+      "s": 15.5625,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 2,
+      "logits": [
+        -3.015625,
+        20.125
+      ],
+      "mass": 0.9999977350234985,
+      "pol": "s",
+      "s": -23.140625,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 2,
+      "logits": [
+        20.125,
+        -4.9375
+      ],
+      "mass": 0.9999998807907104,
+      "pol": "s",
+      "s": 25.0625,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 2,
+      "logits": [
+        2.171875,
+        22.125
+      ],
+      "mass": 0.9999995231628418,
+      "pol": "s",
+      "s": -19.953125,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 2,
+      "logits": [
+        26.125,
+        12.9375
+      ],
+      "mass": 0.9999998807907104,
+      "pol": "s",
+      "s": 13.1875,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 3,
+      "logits": [
+        10.25,
+        25.375
+      ],
+      "mass": 0.9999996423721313,
+      "pol": "s",
+      "s": -15.125,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 3,
+      "logits": [
+        25.5,
+        12.25
+      ],
+      "mass": 1.0,
+      "pol": "s",
+      "s": 13.25,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 3,
+      "logits": [
+        -2.640625,
+        20.75
+      ],
+      "mass": 0.9999988079071045,
+      "pol": "s",
+      "s": -23.390625,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 3,
+      "logits": [
+        20.5,
+        -4.25
+      ],
+      "mass": 1.0,
+      "pol": "s",
+      "s": 24.75,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 3,
+      "logits": [
+        1.046875,
+        21.75
+      ],
+      "mass": 0.9999992847442627,
+      "pol": "s",
+      "s": -20.703125,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 3,
+      "logits": [
+        21.25,
+        -2.3125
+      ],
+      "mass": 1.0,
+      "pol": "s",
+      "s": 23.5625,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 3,
+      "logits": [
+        -0.59375,
+        21.625
+      ],
+      "mass": 0.9999992847442627,
+      "pol": "s",
+      "s": -22.21875,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 3,
+      "logits": [
+        24.125,
+        6.0
+      ],
+      "mass": 1.0,
+      "pol": "s",
+      "s": 18.125,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 3,
+      "logits": [
+        -3.140625,
+        20.125
+      ],
+      "mass": 0.9999980330467224,
+      "pol": "s",
+      "s": -23.265625,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 3,
+      "logits": [
+        20.125,
+        -5.21875
+      ],
+      "mass": 0.9999998807907104,
+      "pol": "s",
+      "s": 25.34375,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 3,
+      "logits": [
+        -2.046875,
+        21.5
+      ],
+      "mass": 0.9999993443489075,
+      "pol": "s",
+      "s": -23.546875,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 3,
+      "logits": [
+        21.375,
+        -3.984375
+      ],
+      "mass": 1.0,
+      "pol": "s",
+      "s": 25.359375,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 3,
+      "logits": [
+        -2.984375,
+        20.125
+      ],
+      "mass": 0.9999982714653015,
+      "pol": "s",
+      "s": -23.109375,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 3,
+      "logits": [
+        20.125,
+        -5.21875
+      ],
+      "mass": 0.9999998807907104,
+      "pol": "s",
+      "s": 25.34375,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 3,
+      "logits": [
+        -1.90625,
+        21.5
+      ],
+      "mass": 0.9999993443489075,
+      "pol": "s",
+      "s": -23.40625,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 3,
+      "logits": [
+        21.625,
+        -3.5
+      ],
+      "mass": 1.0,
+      "pol": "s",
+      "s": 25.125,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 4,
+      "logits": [
+        7.90625,
+        24.75
+      ],
+      "mass": 0.9999997019767761,
+      "pol": "f",
+      "s": -16.84375,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 4,
+      "logits": [
+        21.75,
+        0.11572265625
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 21.63427734375,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 4,
+      "logits": [
+        -2.59375,
+        19.875
+      ],
+      "mass": 0.9999986886978149,
+      "pol": "f",
+      "s": -22.46875,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 4,
+      "logits": [
+        21.5,
+        -4.5
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 26.0,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 4,
+      "logits": [
+        16.5,
+        26.5
+      ],
+      "mass": 0.999998927116394,
+      "pol": "f",
+      "s": -10.0,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 4,
+      "logits": [
+        21.0,
+        -2.8125
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 23.8125,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 4,
+      "logits": [
+        0.224609375,
+        21.125
+      ],
+      "mass": 0.9999992847442627,
+      "pol": "f",
+      "s": -20.900390625,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 4,
+      "logits": [
+        22.875,
+        -1.4375
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 24.3125,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 4,
+      "logits": [
+        -2.6875,
+        20.75
+      ],
+      "mass": 0.9999988079071045,
+      "pol": "f",
+      "s": -23.4375,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 4,
+      "logits": [
+        20.375,
+        -5.40625
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 25.78125,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 4,
+      "logits": [
+        -0.60546875,
+        21.25
+      ],
+      "mass": 0.999998927116394,
+      "pol": "f",
+      "s": -21.85546875,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 4,
+      "logits": [
+        22.125,
+        -3.296875
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 25.421875,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 4,
+      "logits": [
+        -2.578125,
+        20.75
+      ],
+      "mass": 0.9999988079071045,
+      "pol": "f",
+      "s": -23.328125,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 4,
+      "logits": [
+        20.0,
+        -5.8125
+      ],
+      "mass": 0.9999998807907104,
+      "pol": "f",
+      "s": 25.8125,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 4,
+      "logits": [
+        -0.828125,
+        21.0
+      ],
+      "mass": 0.9999986886978149,
+      "pol": "f",
+      "s": -21.828125,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 4,
+      "logits": [
+        21.625,
+        -3.890625
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 25.515625,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 5,
+      "logits": [
+        13.4375,
+        26.375
+      ],
+      "mass": 0.999999463558197,
+      "pol": "f",
+      "s": -12.9375,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 5,
+      "logits": [
+        25.125,
+        9.9375
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 15.1875,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 5,
+      "logits": [
+        22.5,
+        26.5
+      ],
+      "mass": 0.9999979734420776,
+      "pol": "f",
+      "s": -4.0,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 5,
+      "logits": [
+        23.75,
+        2.09375
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 21.65625,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 5,
+      "logits": [
+        2.515625,
+        22.375
+      ],
+      "mass": 0.9999993443489075,
+      "pol": "f",
+      "s": -19.859375,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 5,
+      "logits": [
+        21.0,
+        -2.484375
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 23.484375,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 5,
+      "logits": [
+        21.375,
+        27.25
+      ],
+      "mass": 0.9999969005584717,
+      "pol": "f",
+      "s": -5.875,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 5,
+      "logits": [
+        25.375,
+        7.96875
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 17.40625,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 5,
+      "logits": [
+        -2.453125,
+        19.875
+      ],
+      "mass": 0.9999982118606567,
+      "pol": "f",
+      "s": -22.328125,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 5,
+      "logits": [
+        20.125,
+        -4.875
+      ],
+      "mass": 0.9999998807907104,
+      "pol": "f",
+      "s": 25.0,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 5,
+      "logits": [
+        21.125,
+        26.875
+      ],
+      "mass": 0.9999958872795105,
+      "pol": "f",
+      "s": -5.75,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 5,
+      "logits": [
+        24.0,
+        3.125
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 20.875,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 5,
+      "logits": [
+        -2.515625,
+        20.0
+      ],
+      "mass": 0.9999982714653015,
+      "pol": "f",
+      "s": -22.515625,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 5,
+      "logits": [
+        20.0,
+        -4.96875
+      ],
+      "mass": 0.9999998807907104,
+      "pol": "f",
+      "s": 24.96875,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 5,
+      "logits": [
+        21.75,
+        26.375
+      ],
+      "mass": 0.9999964833259583,
+      "pol": "f",
+      "s": -4.625,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 5,
+      "logits": [
+        24.25,
+        3.25
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 21.0,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 6,
+      "logits": [
+        8.5,
+        25.125
+      ],
+      "mass": 0.9999997019767761,
+      "pol": "f",
+      "s": -16.625,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 6,
+      "logits": [
+        22.0,
+        0.494140625
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 21.505859375,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 6,
+      "logits": [
+        19.625,
+        27.375
+      ],
+      "mass": 0.9999951720237732,
+      "pol": "f",
+      "s": -7.75,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 6,
+      "logits": [
+        23.5,
+        2.015625
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 21.484375,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 6,
+      "logits": [
+        18.5,
+        26.375
+      ],
+      "mass": 0.9999983310699463,
+      "pol": "f",
+      "s": -7.875,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 6,
+      "logits": [
+        21.5,
+        -1.7109375
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 23.2109375,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 6,
+      "logits": [
+        20.0,
+        27.5
+      ],
+      "mass": 0.9999961256980896,
+      "pol": "f",
+      "s": -7.5,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 6,
+      "logits": [
+        25.125,
+        5.09375
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 20.03125,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 6,
+      "logits": [
+        -2.515625,
+        20.625
+      ],
+      "mass": 0.9999985694885254,
+      "pol": "f",
+      "s": -23.140625,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 6,
+      "logits": [
+        20.5,
+        -4.375
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 24.875,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 6,
+      "logits": [
+        15.125,
+        26.5
+      ],
+      "mass": 0.9999988675117493,
+      "pol": "f",
+      "s": -11.375,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 6,
+      "logits": [
+        24.5,
+        4.84375
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 19.65625,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 6,
+      "logits": [
+        -2.390625,
+        20.625
+      ],
+      "mass": 0.9999985694885254,
+      "pol": "f",
+      "s": -23.015625,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 6,
+      "logits": [
+        20.75,
+        -4.25
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 25.0,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 6,
+      "logits": [
+        14.125,
+        26.25
+      ],
+      "mass": 0.9999989867210388,
+      "pol": "f",
+      "s": -12.125,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 6,
+      "logits": [
+        24.25,
+        4.21875
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 20.03125,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 7,
+      "logits": [
+        16.25,
+        27.0
+      ],
+      "mass": 0.9999988675117493,
+      "pol": "f",
+      "s": -10.75,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 7,
+      "logits": [
+        26.25,
+        15.5
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 10.75,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 7,
+      "logits": [
+        -2.5625,
+        20.0
+      ],
+      "mass": 0.9999988079071045,
+      "pol": "f",
+      "s": -22.5625,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 7,
+      "logits": [
+        21.5,
+        -3.984375
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 25.484375,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 7,
+      "logits": [
+        2.125,
+        22.375
+      ],
+      "mass": 0.9999995231628418,
+      "pol": "f",
+      "s": -20.25,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 7,
+      "logits": [
+        21.125,
+        -2.171875
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 23.296875,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 7,
+      "logits": [
+        1.5,
+        21.875
+      ],
+      "mass": 0.9999995231628418,
+      "pol": "f",
+      "s": -20.375,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 7,
+      "logits": [
+        21.875,
+        -3.453125
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 25.328125,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 7,
+      "logits": [
+        -2.53125,
+        20.375
+      ],
+      "mass": 0.9999984502792358,
+      "pol": "f",
+      "s": -22.90625,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 7,
+      "logits": [
+        20.125,
+        -4.65625
+      ],
+      "mass": 0.9999998807907104,
+      "pol": "f",
+      "s": 24.78125,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 7,
+      "logits": [
+        -1.5,
+        20.875
+      ],
+      "mass": 0.9999990463256836,
+      "pol": "f",
+      "s": -22.375,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 7,
+      "logits": [
+        21.875,
+        -3.0
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 24.875,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 7,
+      "logits": [
+        -3.609375,
+        20.0
+      ],
+      "mass": 0.9999979734420776,
+      "pol": "f",
+      "s": -23.609375,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 7,
+      "logits": [
+        19.5,
+        -5.8125
+      ],
+      "mass": 0.9999998807907104,
+      "pol": "f",
+      "s": 25.3125,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 7,
+      "logits": [
+        -1.71875,
+        20.625
+      ],
+      "mass": 0.999998927116394,
+      "pol": "f",
+      "s": -22.34375,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 7,
+      "logits": [
+        21.5,
+        -3.75
+      ],
+      "mass": 1.0,
+      "pol": "f",
+      "s": 25.25,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 8,
+      "logits": [
+        8.5625,
+        24.875
+      ],
+      "mass": 0.9999997019767761,
+      "pol": "s",
+      "s": -16.3125,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 8,
+      "logits": [
+        22.125,
+        1.140625
+      ],
+      "mass": 1.0,
+      "pol": "s",
+      "s": 20.984375,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 8,
+      "logits": [
+        -2.5625,
+        20.375
+      ],
+      "mass": 0.9999985694885254,
+      "pol": "s",
+      "s": -22.9375,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 8,
+      "logits": [
+        20.5,
+        -4.4375
+      ],
+      "mass": 1.0,
+      "pol": "s",
+      "s": 24.9375,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 8,
+      "logits": [
+        12.0625,
+        25.5
+      ],
+      "mass": 0.999999463558197,
+      "pol": "s",
+      "s": -13.4375,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 8,
+      "logits": [
+        21.375,
+        -2.71875
+      ],
+      "mass": 1.0,
+      "pol": "s",
+      "s": 24.09375,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 8,
+      "logits": [
+        0.81640625,
+        21.875
+      ],
+      "mass": 0.9999992847442627,
+      "pol": "s",
+      "s": -21.05859375,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 8,
+      "logits": [
+        25.25,
+        8.5625
+      ],
+      "mass": 0.9999999403953552,
+      "pol": "s",
+      "s": 16.6875,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 8,
+      "logits": [
+        -2.21875,
+        20.375
+      ],
+      "mass": 0.9999985694885254,
+      "pol": "s",
+      "s": -22.59375,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 8,
+      "logits": [
+        20.25,
+        -5.53125
+      ],
+      "mass": 0.9999998807907104,
+      "pol": "s",
+      "s": 25.78125,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 8,
+      "logits": [
+        -0.9453125,
+        21.5
+      ],
+      "mass": 0.9999992847442627,
+      "pol": "s",
+      "s": -22.4453125,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 8,
+      "logits": [
+        21.625,
+        -2.703125
+      ],
+      "mass": 1.0,
+      "pol": "s",
+      "s": 24.328125,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 8,
+      "logits": [
+        -1.890625,
+        20.75
+      ],
+      "mass": 0.9999988079071045,
+      "pol": "s",
+      "s": -22.640625,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 8,
+      "logits": [
+        19.875,
+        -5.75
+      ],
+      "mass": 0.9999998807907104,
+      "pol": "s",
+      "s": 25.625,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 8,
+      "logits": [
+        -1.390625,
+        21.375
+      ],
+      "mass": 0.9999992847442627,
+      "pol": "s",
+      "s": -22.765625,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 8,
+      "logits": [
+        21.625,
+        -2.71875
+      ],
+      "mass": 1.0,
+      "pol": "s",
+      "s": 24.34375,
+      "yes": true
+    }
+  ],
+  "qwen": [
+    {
+      "arm": "frequency",
+      "check": null,
+      "family": 0,
+      "logits": [
+        22.375,
+        25.125
+      ],
+      "mass": 0.9976724982261658,
+      "pad": -2.75,
+      "pol": "s",
+      "repeat": -2.75,
+      "s": -2.75,
+      "yes": null
+    },
+    {
+      "arm": "mechanism",
+      "check": null,
+      "family": 0,
+      "logits": [
+        22.875,
+        25.375
+      ],
+      "mass": 0.997732400894165,
+      "pad": -2.375,
+      "pol": "s",
+      "repeat": -2.5,
+      "s": -2.5,
+      "yes": null
+    },
+    {
+      "arm": "examples",
+      "check": null,
+      "family": 0,
+      "logits": [
+        23.375,
+        24.875
+      ],
+      "mass": 0.995948076248169,
+      "pad": -1.375,
+      "pol": "s",
+      "repeat": -1.5,
+      "s": -1.5,
+      "yes": null
+    },
+    {
+      "arm": "control",
+      "check": null,
+      "family": 0,
+      "logits": [
+        23.5,
+        25.0
+      ],
+      "mass": 0.9967962503433228,
+      "pad": -1.375,
+      "pol": "s",
+      "repeat": -1.5,
+      "s": -1.5,
+      "yes": null
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 1,
+      "logits": [
+        22.375,
+        24.625
+      ],
+      "mass": 0.9930663704872131,
+      "pol": "s",
+      "s": -2.25,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 1,
+      "logits": [
+        23.125,
+        23.875
+      ],
+      "mass": 0.9955506920814514,
+      "pol": "s",
+      "s": -0.75,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 1,
+      "logits": [
+        20.875,
+        24.875
+      ],
+      "mass": 0.9961097240447998,
+      "pol": "s",
+      "s": -4.0,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 1,
+      "logits": [
+        23.0,
+        23.0
+      ],
+      "mass": 0.9960235357284546,
+      "pol": "s",
+      "s": 0.0,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 1,
+      "logits": [
+        21.875,
+        25.125
+      ],
+      "mass": 0.9966403841972351,
+      "pol": "s",
+      "s": -3.25,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 1,
+      "logits": [
+        25.875,
+        22.875
+      ],
+      "mass": 0.998235285282135,
+      "pol": "s",
+      "s": 3.0,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 1,
+      "logits": [
+        22.0,
+        25.5
+      ],
+      "mass": 0.9972840547561646,
+      "pol": "s",
+      "s": -3.5,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 1,
+      "logits": [
+        23.375,
+        24.625
+      ],
+      "mass": 0.9966202974319458,
+      "pol": "s",
+      "s": -1.25,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 1,
+      "logits": [
+        23.5,
+        27.625
+      ],
+      "mass": 0.9991685748100281,
+      "pol": "s",
+      "s": -4.125,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 1,
+      "logits": [
+        27.25,
+        24.5
+      ],
+      "mass": 0.9991152286529541,
+      "pol": "s",
+      "s": 2.75,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 1,
+      "logits": [
+        23.0,
+        25.875
+      ],
+      "mass": 0.9974033832550049,
+      "pol": "s",
+      "s": -2.875,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 1,
+      "logits": [
+        24.125,
+        23.875
+      ],
+      "mass": 0.9962273836135864,
+      "pol": "s",
+      "s": 0.25,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 1,
+      "logits": [
+        23.375,
+        27.625
+      ],
+      "mass": 0.9990593194961548,
+      "pol": "s",
+      "s": -4.25,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 1,
+      "logits": [
+        27.125,
+        24.625
+      ],
+      "mass": 0.9989728331565857,
+      "pol": "s",
+      "s": 2.5,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 1,
+      "logits": [
+        22.625,
+        25.5
+      ],
+      "mass": 0.9970163106918335,
+      "pol": "s",
+      "s": -2.875,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 1,
+      "logits": [
+        24.125,
+        23.75
+      ],
+      "mass": 0.9957682490348816,
+      "pol": "s",
+      "s": 0.375,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 2,
+      "logits": [
+        22.375,
+        24.75
+      ],
+      "mass": 0.9969006776809692,
+      "pol": "s",
+      "s": -2.375,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 2,
+      "logits": [
+        23.5,
+        23.75
+      ],
+      "mass": 0.9977555274963379,
+      "pol": "s",
+      "s": -0.25,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 2,
+      "logits": [
+        21.125,
+        25.75
+      ],
+      "mass": 0.996630847454071,
+      "pol": "s",
+      "s": -4.625,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 2,
+      "logits": [
+        23.5,
+        23.5
+      ],
+      "mass": 0.9976937770843506,
+      "pol": "s",
+      "s": 0.0,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 2,
+      "logits": [
+        23.125,
+        23.75
+      ],
+      "mass": 0.9974320530891418,
+      "pol": "s",
+      "s": -0.625,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 2,
+      "logits": [
+        25.375,
+        23.0
+      ],
+      "mass": 0.9975855946540833,
+      "pol": "s",
+      "s": 2.375,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 2,
+      "logits": [
+        22.5,
+        25.5
+      ],
+      "mass": 0.9975691437721252,
+      "pol": "s",
+      "s": -3.0,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 2,
+      "logits": [
+        23.0,
+        24.25
+      ],
+      "mass": 0.9969363212585449,
+      "pol": "s",
+      "s": -1.25,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 2,
+      "logits": [
+        23.75,
+        29.0
+      ],
+      "mass": 0.998479425907135,
+      "pol": "s",
+      "s": -5.25,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 2,
+      "logits": [
+        27.125,
+        24.75
+      ],
+      "mass": 0.9979664087295532,
+      "pol": "s",
+      "s": 2.375,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 2,
+      "logits": [
+        22.875,
+        26.375
+      ],
+      "mass": 0.9939929842948914,
+      "pol": "s",
+      "s": -3.5,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 2,
+      "logits": [
+        24.75,
+        24.375
+      ],
+      "mass": 0.9939146041870117,
+      "pol": "s",
+      "s": 0.375,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 2,
+      "logits": [
+        23.625,
+        28.625
+      ],
+      "mass": 0.9986514449119568,
+      "pol": "s",
+      "s": -5.0,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 2,
+      "logits": [
+        27.375,
+        24.75
+      ],
+      "mass": 0.9980270862579346,
+      "pol": "s",
+      "s": 2.625,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 2,
+      "logits": [
+        23.0,
+        26.375
+      ],
+      "mass": 0.9958198666572571,
+      "pol": "s",
+      "s": -3.375,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 2,
+      "logits": [
+        24.875,
+        24.375
+      ],
+      "mass": 0.9946792125701904,
+      "pol": "s",
+      "s": 0.5,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 3,
+      "logits": [
+        23.0,
+        25.125
+      ],
+      "mass": 0.9969915151596069,
+      "pol": "s",
+      "s": -2.125,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 3,
+      "logits": [
+        24.0,
+        23.75
+      ],
+      "mass": 0.997626781463623,
+      "pol": "s",
+      "s": 0.25,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 3,
+      "logits": [
+        20.5,
+        26.125
+      ],
+      "mass": 0.997692346572876,
+      "pol": "s",
+      "s": -5.625,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 3,
+      "logits": [
+        26.25,
+        22.75
+      ],
+      "mass": 0.9978436827659607,
+      "pol": "s",
+      "s": 3.5,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 3,
+      "logits": [
+        21.375,
+        25.875
+      ],
+      "mass": 0.9967028498649597,
+      "pol": "s",
+      "s": -4.5,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 3,
+      "logits": [
+        26.375,
+        22.375
+      ],
+      "mass": 0.9985077381134033,
+      "pol": "s",
+      "s": 4.0,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 3,
+      "logits": [
+        22.0,
+        25.625
+      ],
+      "mass": 0.9983041882514954,
+      "pol": "s",
+      "s": -3.625,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 3,
+      "logits": [
+        24.625,
+        23.625
+      ],
+      "mass": 0.9977126121520996,
+      "pol": "s",
+      "s": 1.0,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 3,
+      "logits": [
+        23.875,
+        27.875
+      ],
+      "mass": 0.9989414811134338,
+      "pol": "s",
+      "s": -4.0,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 3,
+      "logits": [
+        27.375,
+        24.0
+      ],
+      "mass": 0.9986740946769714,
+      "pol": "s",
+      "s": 3.375,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 3,
+      "logits": [
+        22.375,
+        26.375
+      ],
+      "mass": 0.9958345293998718,
+      "pol": "s",
+      "s": -4.0,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 3,
+      "logits": [
+        26.25,
+        24.0
+      ],
+      "mass": 0.9963959455490112,
+      "pol": "s",
+      "s": 2.25,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 3,
+      "logits": [
+        23.75,
+        28.125
+      ],
+      "mass": 0.9986514449119568,
+      "pol": "s",
+      "s": -4.375,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 3,
+      "logits": [
+        27.125,
+        23.875
+      ],
+      "mass": 0.9984701871871948,
+      "pol": "s",
+      "s": 3.25,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 3,
+      "logits": [
+        22.625,
+        26.625
+      ],
+      "mass": 0.996314525604248,
+      "pol": "s",
+      "s": -4.0,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 3,
+      "logits": [
+        26.0,
+        23.875
+      ],
+      "mass": 0.995872437953949,
+      "pol": "s",
+      "s": 2.125,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 4,
+      "logits": [
+        22.75,
+        24.75
+      ],
+      "mass": 0.9913759827613831,
+      "pol": "f",
+      "s": -2.0,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 4,
+      "logits": [
+        24.25,
+        23.5
+      ],
+      "mass": 0.9960889220237732,
+      "pol": "f",
+      "s": 0.75,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 4,
+      "logits": [
+        23.0,
+        26.375
+      ],
+      "mass": 0.9939053654670715,
+      "pol": "f",
+      "s": -3.375,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 4,
+      "logits": [
+        24.5,
+        24.75
+      ],
+      "mass": 0.9955606460571289,
+      "pol": "f",
+      "s": -0.25,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 4,
+      "logits": [
+        22.875,
+        23.625
+      ],
+      "mass": 0.997301459312439,
+      "pol": "f",
+      "s": -0.75,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 4,
+      "logits": [
+        25.625,
+        22.25
+      ],
+      "mass": 0.9979835152626038,
+      "pol": "f",
+      "s": 3.375,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 4,
+      "logits": [
+        23.375,
+        25.375
+      ],
+      "mass": 0.9966267943382263,
+      "pol": "f",
+      "s": -2.0,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 4,
+      "logits": [
+        24.125,
+        24.875
+      ],
+      "mass": 0.9972100853919983,
+      "pol": "f",
+      "s": -0.75,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 4,
+      "logits": [
+        22.25,
+        27.5
+      ],
+      "mass": 0.9980373382568359,
+      "pol": "f",
+      "s": -5.25,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 4,
+      "logits": [
+        27.25,
+        23.875
+      ],
+      "mass": 0.9984827637672424,
+      "pol": "f",
+      "s": 3.375,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 4,
+      "logits": [
+        24.375,
+        25.375
+      ],
+      "mass": 0.9971704483032227,
+      "pol": "f",
+      "s": -1.0,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 4,
+      "logits": [
+        24.625,
+        25.0
+      ],
+      "mass": 0.996647834777832,
+      "pol": "f",
+      "s": -0.375,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 4,
+      "logits": [
+        22.75,
+        25.625
+      ],
+      "mass": 0.9984302520751953,
+      "pol": "f",
+      "s": -2.875,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 4,
+      "logits": [
+        27.625,
+        24.0
+      ],
+      "mass": 0.9990769028663635,
+      "pol": "f",
+      "s": 3.625,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 4,
+      "logits": [
+        24.25,
+        25.375
+      ],
+      "mass": 0.9981627464294434,
+      "pol": "f",
+      "s": -1.125,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 4,
+      "logits": [
+        24.75,
+        25.125
+      ],
+      "mass": 0.9983208179473877,
+      "pol": "f",
+      "s": -0.375,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 5,
+      "logits": [
+        22.875,
+        24.875
+      ],
+      "mass": 0.9969542622566223,
+      "pol": "f",
+      "s": -2.0,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 5,
+      "logits": [
+        23.125,
+        24.0
+      ],
+      "mass": 0.9971760511398315,
+      "pol": "f",
+      "s": -0.875,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 5,
+      "logits": [
+        23.0,
+        23.875
+      ],
+      "mass": 0.9956706762313843,
+      "pol": "f",
+      "s": -0.875,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 5,
+      "logits": [
+        24.5,
+        24.125
+      ],
+      "mass": 0.995435357093811,
+      "pol": "f",
+      "s": 0.375,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 5,
+      "logits": [
+        21.875,
+        25.375
+      ],
+      "mass": 0.9966469407081604,
+      "pol": "f",
+      "s": -3.5,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 5,
+      "logits": [
+        25.625,
+        22.875
+      ],
+      "mass": 0.9983779191970825,
+      "pol": "f",
+      "s": 2.75,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 5,
+      "logits": [
+        23.875,
+        24.75
+      ],
+      "mass": 0.9976480007171631,
+      "pol": "f",
+      "s": -0.875,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 5,
+      "logits": [
+        24.875,
+        24.875
+      ],
+      "mass": 0.9967255592346191,
+      "pol": "f",
+      "s": 0.0,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 5,
+      "logits": [
+        22.875,
+        27.625
+      ],
+      "mass": 0.9987922310829163,
+      "pol": "f",
+      "s": -4.75,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 5,
+      "logits": [
+        26.625,
+        24.125
+      ],
+      "mass": 0.9984105825424194,
+      "pol": "f",
+      "s": 2.5,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 5,
+      "logits": [
+        23.75,
+        25.0
+      ],
+      "mass": 0.9984158277511597,
+      "pol": "f",
+      "s": -1.25,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 5,
+      "logits": [
+        24.875,
+        25.125
+      ],
+      "mass": 0.9982454776763916,
+      "pol": "f",
+      "s": -0.25,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 5,
+      "logits": [
+        23.125,
+        27.5
+      ],
+      "mass": 0.9989309310913086,
+      "pol": "f",
+      "s": -4.375,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 5,
+      "logits": [
+        26.875,
+        24.25
+      ],
+      "mass": 0.9987402558326721,
+      "pol": "f",
+      "s": 2.625,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 5,
+      "logits": [
+        23.875,
+        25.0
+      ],
+      "mass": 0.9986171126365662,
+      "pol": "f",
+      "s": -1.125,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 5,
+      "logits": [
+        24.875,
+        25.125
+      ],
+      "mass": 0.9985953569412231,
+      "pol": "f",
+      "s": -0.25,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 6,
+      "logits": [
+        22.75,
+        24.625
+      ],
+      "mass": 0.9968969821929932,
+      "pol": "f",
+      "s": -1.875,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 6,
+      "logits": [
+        23.25,
+        23.875
+      ],
+      "mass": 0.9971576929092407,
+      "pol": "f",
+      "s": -0.625,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 6,
+      "logits": [
+        23.5,
+        24.25
+      ],
+      "mass": 0.9926087260246277,
+      "pol": "f",
+      "s": -0.75,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 6,
+      "logits": [
+        24.625,
+        24.25
+      ],
+      "mass": 0.9935081005096436,
+      "pol": "f",
+      "s": 0.375,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 6,
+      "logits": [
+        22.75,
+        23.75
+      ],
+      "mass": 0.9970253705978394,
+      "pol": "f",
+      "s": -1.0,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 6,
+      "logits": [
+        25.125,
+        22.875
+      ],
+      "mass": 0.9982346892356873,
+      "pol": "f",
+      "s": 2.25,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 6,
+      "logits": [
+        23.75,
+        24.625
+      ],
+      "mass": 0.9967588186264038,
+      "pol": "f",
+      "s": -0.875,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 6,
+      "logits": [
+        24.125,
+        24.375
+      ],
+      "mass": 0.9972234964370728,
+      "pol": "f",
+      "s": -0.25,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 6,
+      "logits": [
+        23.25,
+        27.75
+      ],
+      "mass": 0.9987942576408386,
+      "pol": "f",
+      "s": -4.5,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 6,
+      "logits": [
+        26.75,
+        24.5
+      ],
+      "mass": 0.9985842704772949,
+      "pol": "f",
+      "s": 2.25,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 6,
+      "logits": [
+        24.25,
+        24.875
+      ],
+      "mass": 0.9982881546020508,
+      "pol": "f",
+      "s": -0.625,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 6,
+      "logits": [
+        25.25,
+        24.875
+      ],
+      "mass": 0.9987287521362305,
+      "pol": "f",
+      "s": 0.375,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 6,
+      "logits": [
+        23.625,
+        27.875
+      ],
+      "mass": 0.9988005757331848,
+      "pol": "f",
+      "s": -4.25,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 6,
+      "logits": [
+        26.625,
+        24.375
+      ],
+      "mass": 0.9985389709472656,
+      "pol": "f",
+      "s": 2.25,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 6,
+      "logits": [
+        24.5,
+        25.125
+      ],
+      "mass": 0.9988663792610168,
+      "pol": "f",
+      "s": -0.625,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 6,
+      "logits": [
+        25.125,
+        25.0
+      ],
+      "mass": 0.9986359477043152,
+      "pol": "f",
+      "s": 0.125,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 7,
+      "logits": [
+        23.0,
+        24.875
+      ],
+      "mass": 0.9973398447036743,
+      "pol": "f",
+      "s": -1.875,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 7,
+      "logits": [
+        23.875,
+        23.625
+      ],
+      "mass": 0.9977468252182007,
+      "pol": "f",
+      "s": 0.25,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 7,
+      "logits": [
+        22.625,
+        25.75
+      ],
+      "mass": 0.9945846796035767,
+      "pol": "f",
+      "s": -3.125,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 7,
+      "logits": [
+        24.25,
+        24.625
+      ],
+      "mass": 0.9945954084396362,
+      "pol": "f",
+      "s": -0.375,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 7,
+      "logits": [
+        21.625,
+        24.625
+      ],
+      "mass": 0.9951795935630798,
+      "pol": "f",
+      "s": -3.0,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 7,
+      "logits": [
+        25.625,
+        22.0
+      ],
+      "mass": 0.9982539415359497,
+      "pol": "f",
+      "s": 3.625,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 7,
+      "logits": [
+        23.25,
+        25.25
+      ],
+      "mass": 0.9975836277008057,
+      "pol": "f",
+      "s": -2.0,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 7,
+      "logits": [
+        23.875,
+        24.5
+      ],
+      "mass": 0.995571494102478,
+      "pol": "f",
+      "s": -0.625,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 7,
+      "logits": [
+        22.875,
+        27.25
+      ],
+      "mass": 0.9980323910713196,
+      "pol": "f",
+      "s": -4.375,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 7,
+      "logits": [
+        26.75,
+        23.625
+      ],
+      "mass": 0.9984441995620728,
+      "pol": "f",
+      "s": 3.125,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 7,
+      "logits": [
+        24.125,
+        25.75
+      ],
+      "mass": 0.9983371496200562,
+      "pol": "f",
+      "s": -1.625,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 7,
+      "logits": [
+        24.75,
+        25.125
+      ],
+      "mass": 0.9962421655654907,
+      "pol": "f",
+      "s": -0.375,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 7,
+      "logits": [
+        23.375,
+        28.125
+      ],
+      "mass": 0.9989401698112488,
+      "pol": "f",
+      "s": -4.75,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 7,
+      "logits": [
+        26.875,
+        24.0
+      ],
+      "mass": 0.9984378814697266,
+      "pol": "f",
+      "s": 2.875,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 7,
+      "logits": [
+        24.0,
+        25.625
+      ],
+      "mass": 0.9981285333633423,
+      "pol": "f",
+      "s": -1.625,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 7,
+      "logits": [
+        24.5,
+        24.875
+      ],
+      "mass": 0.9962276816368103,
+      "pol": "f",
+      "s": -0.375,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 8,
+      "logits": [
+        22.875,
+        24.625
+      ],
+      "mass": 0.9951933026313782,
+      "pol": "s",
+      "s": -1.75,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "reading",
+      "family": 8,
+      "logits": [
+        24.25,
+        23.5
+      ],
+      "mass": 0.9973582029342651,
+      "pol": "s",
+      "s": 0.75,
+      "yes": true
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 8,
+      "logits": [
+        21.25,
+        26.125
+      ],
+      "mass": 0.996701180934906,
+      "pol": "s",
+      "s": -4.875,
+      "yes": false
+    },
+    {
+      "arm": "frequency",
+      "check": "physical",
+      "family": 8,
+      "logits": [
+        26.25,
+        22.25
+      ],
+      "mass": 0.9969663619995117,
+      "pol": "s",
+      "s": 4.0,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 8,
+      "logits": [
+        22.625,
+        23.625
+      ],
+      "mass": 0.9958233833312988,
+      "pol": "s",
+      "s": -1.0,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "reading",
+      "family": 8,
+      "logits": [
+        26.125,
+        22.25
+      ],
+      "mass": 0.9975800514221191,
+      "pol": "s",
+      "s": 3.875,
+      "yes": true
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 8,
+      "logits": [
+        21.75,
+        25.375
+      ],
+      "mass": 0.9978098273277283,
+      "pol": "s",
+      "s": -3.625,
+      "yes": false
+    },
+    {
+      "arm": "mechanism",
+      "check": "physical",
+      "family": 8,
+      "logits": [
+        24.375,
+        23.625
+      ],
+      "mass": 0.9967741370201111,
+      "pol": "s",
+      "s": 0.75,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 8,
+      "logits": [
+        23.0,
+        28.375
+      ],
+      "mass": 0.9977972507476807,
+      "pol": "s",
+      "s": -5.375,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "reading",
+      "family": 8,
+      "logits": [
+        27.125,
+        24.0
+      ],
+      "mass": 0.9990415573120117,
+      "pol": "s",
+      "s": 3.125,
+      "yes": true
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 8,
+      "logits": [
+        22.125,
+        26.25
+      ],
+      "mass": 0.9946721792221069,
+      "pol": "s",
+      "s": -4.125,
+      "yes": false
+    },
+    {
+      "arm": "examples",
+      "check": "physical",
+      "family": 8,
+      "logits": [
+        25.125,
+        23.375
+      ],
+      "mass": 0.9956662654876709,
+      "pol": "s",
+      "s": 1.75,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 8,
+      "logits": [
+        22.75,
+        26.25
+      ],
+      "mass": 0.9977739453315735,
+      "pol": "s",
+      "s": -3.5,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "reading",
+      "family": 8,
+      "logits": [
+        27.5,
+        24.125
+      ],
+      "mass": 0.9988423585891724,
+      "pol": "s",
+      "s": 3.375,
+      "yes": true
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 8,
+      "logits": [
+        22.125,
+        26.375
+      ],
+      "mass": 0.9939833283424377,
+      "pol": "s",
+      "s": -4.25,
+      "yes": false
+    },
+    {
+      "arm": "control",
+      "check": "physical",
+      "family": 8,
+      "logits": [
+        25.25,
+        23.5
+      ],
+      "mass": 0.9956817030906677,
+      "pol": "s",
+      "s": 1.75,
+      "yes": true
+    }
+  ]
+}

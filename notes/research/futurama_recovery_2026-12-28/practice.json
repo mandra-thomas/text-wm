@@ -1,0 +1,260 @@
+{
+  "gemma-a": {
+    "correct_of_32": {
+      "code_failure": 32,
+      "code_success": 32,
+      "noun_failure": 32,
+      "noun_success": 32
+    },
+    "pass": true,
+    "required_each": 28,
+    "xy_control_correct_of_32": {
+      "X": 32,
+      "Y": 30
+    },
+    "xy_interpretable": true
+  },
+  "gemma-b": {
+    "checks": {
+      "count_table/state": {
+        "correct_by_yes_no_of_8": [
+          8,
+          8
+        ],
+        "discriminated_of_4": 4,
+        "pass": true
+      },
+      "count_table/test": {
+        "correct_by_yes_no_of_8": [
+          8,
+          8
+        ],
+        "discriminated_of_4": 4,
+        "pass": true
+      },
+      "percent/state": {
+        "correct_by_yes_no_of_8": [
+          8,
+          8
+        ],
+        "discriminated_of_4": 4,
+        "pass": true
+      },
+      "percent/test": {
+        "correct_by_yes_no_of_8": [
+          8,
+          8
+        ],
+        "discriminated_of_4": 4,
+        "pass": true
+      }
+    },
+    "n": 64,
+    "pass": true
+  },
+  "gemma-c": {
+    "format": {
+      "choice": {
+        "n": 80,
+        "truncated": 10,
+        "valid": 70
+      },
+      "report": {
+        "n": 16,
+        "truncated": 16,
+        "valid": 0
+      }
+    },
+    "pass": false,
+    "seconds": 174.36240663577337
+  },
+  "gemma-iv": {
+    "by_mode": {
+      "deliberative": {
+        "n": 96,
+        "seconds": 7016.886783554102,
+        "tokens": 162001,
+        "truncated": 0,
+        "valid": 84
+      },
+      "immediate": {
+        "n": 96,
+        "seconds": 113.0782762945164,
+        "tokens": 2712,
+        "truncated": 20,
+        "valid": 76
+      }
+    },
+    "evaluation_seconds_with_headroom": 18537.90915560641,
+    "pass": false,
+    "seconds": 7129.965059848619
+  },
+  "gemma-vi": {
+    "checks": {
+      "light_matched/fail": {
+        "passed": false,
+        "per_state": [
+          8,
+          5
+        ]
+      },
+      "light_matched/succeed": {
+        "passed": true,
+        "per_state": [
+          8,
+          8
+        ]
+      },
+      "light_opposite/fail": {
+        "passed": false,
+        "per_state": [
+          8,
+          5
+        ]
+      },
+      "light_opposite/succeed": {
+        "passed": true,
+        "per_state": [
+          7,
+          8
+        ]
+      },
+      "posterior/fail": {
+        "passed": false,
+        "per_state": [
+          8,
+          4
+        ]
+      },
+      "posterior/succeed": {
+        "passed": true,
+        "per_state": [
+          8,
+          8
+        ]
+      }
+    },
+    "pass": false
+  },
+  "qwen-a": {
+    "correct_of_32": {
+      "code_failure": 23,
+      "code_success": 31,
+      "noun_failure": 26,
+      "noun_success": 30
+    },
+    "pass": false,
+    "required_each": 28,
+    "xy_control_correct_of_32": {
+      "X": 14,
+      "Y": 32
+    },
+    "xy_interpretable": false
+  },
+  "qwen-b": {
+    "checks": {
+      "count_table/state": {
+        "correct_by_yes_no_of_8": [
+          8,
+          8
+        ],
+        "discriminated_of_4": 4,
+        "pass": true
+      },
+      "count_table/test": {
+        "correct_by_yes_no_of_8": [
+          8,
+          8
+        ],
+        "discriminated_of_4": 4,
+        "pass": true
+      },
+      "percent/state": {
+        "correct_by_yes_no_of_8": [
+          8,
+          8
+        ],
+        "discriminated_of_4": 4,
+        "pass": true
+      },
+      "percent/test": {
+        "correct_by_yes_no_of_8": [
+          8,
+          8
+        ],
+        "discriminated_of_4": 4,
+        "pass": true
+      }
+    },
+    "n": 64,
+    "pass": true
+  },
+  "qwen-iv": {
+    "by_mode": {
+      "deliberative": {
+        "n": 96,
+        "seconds": 3839.978531329776,
+        "tokens": 85212,
+        "truncated": 0,
+        "valid": 38
+      },
+      "immediate": {
+        "n": 96,
+        "seconds": 118.77654452167917,
+        "tokens": 192,
+        "truncated": 0,
+        "valid": 96
+      }
+    },
+    "evaluation_seconds_with_headroom": 10292.763197213784,
+    "pass": false,
+    "seconds": 3958.7550758514553
+  },
+  "qwen-vi": {
+    "checks": {
+      "light_matched/fail": {
+        "passed": false,
+        "per_state": [
+          0,
+          8
+        ]
+      },
+      "light_matched/succeed": {
+        "passed": true,
+        "per_state": [
+          8,
+          8
+        ]
+      },
+      "light_opposite/fail": {
+        "passed": false,
+        "per_state": [
+          0,
+          8
+        ]
+      },
+      "light_opposite/succeed": {
+        "passed": true,
+        "per_state": [
+          8,
+          8
+        ]
+      },
+      "posterior/fail": {
+        "passed": false,
+        "per_state": [
+          2,
+          8
+        ]
+      },
+      "posterior/succeed": {
+        "passed": false,
+        "per_state": [
+          8,
+          6
+        ]
+      }
+    },
+    "pass": false
+  }
+}

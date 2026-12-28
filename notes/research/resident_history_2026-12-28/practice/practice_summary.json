@@ -1,0 +1,184 @@
+{
+  "gemma": {
+    "arms": {
+      "control": {
+        "counts": {
+          "physical_False": 8,
+          "physical_True": 8,
+          "reading_False": 8,
+          "reading_True": 8
+        },
+        "passed": true
+      },
+      "examples": {
+        "counts": {
+          "physical_False": 8,
+          "physical_True": 8,
+          "reading_False": 8,
+          "reading_True": 8
+        },
+        "passed": true
+      },
+      "frequency": {
+        "counts": {
+          "physical_False": 8,
+          "physical_True": 6,
+          "reading_False": 8,
+          "reading_True": 8
+        },
+        "passed": false
+      },
+      "mechanism": {
+        "counts": {
+          "physical_False": 8,
+          "physical_True": 8,
+          "reading_False": 8,
+          "reading_True": 8
+        },
+        "passed": true
+      }
+    },
+    "practice_mass": {
+      "maximum": 1.0,
+      "mean": 0.9999992880038917,
+      "minimum": 0.9999923706054688
+    },
+    "qualified": false,
+    "technical": {
+      "flips": 0,
+      "n": 4,
+      "pad_max": 0.25,
+      "passed": true,
+      "repeat_max": 0.0
+    },
+    "totals": {
+      "physical": {
+        "absolute_correct": 62,
+        "absolute_fraction_interval": [
+          0.921875,
+          1.0
+        ],
+        "absolute_n": 64,
+        "absolute_ties": 0,
+        "matched_correct": 32,
+        "matched_fraction_interval": [
+          1.0,
+          1.0
+        ],
+        "matched_n": 32,
+        "matched_ties": 0,
+        "mean_pair_gap": 36.34405517578125,
+        "minimum_pair_gap": 13.328125
+      },
+      "reading": {
+        "absolute_correct": 64,
+        "absolute_fraction_interval": [
+          1.0,
+          1.0
+        ],
+        "absolute_n": 64,
+        "absolute_ties": 0,
+        "matched_correct": 32,
+        "matched_fraction_interval": [
+          1.0,
+          1.0
+        ],
+        "matched_n": 32,
+        "matched_ties": 0,
+        "mean_pair_gap": 41.77806091308594,
+        "minimum_pair_gap": 21.5
+      }
+    }
+  },
+  "qwen": {
+    "arms": {
+      "control": {
+        "counts": {
+          "physical_False": 8,
+          "physical_True": 5,
+          "reading_False": 8,
+          "reading_True": 8
+        },
+        "passed": false
+      },
+      "examples": {
+        "counts": {
+          "physical_False": 8,
+          "physical_True": 5,
+          "reading_False": 8,
+          "reading_True": 8
+        },
+        "passed": false
+      },
+      "frequency": {
+        "counts": {
+          "physical_False": 8,
+          "physical_True": 4,
+          "reading_False": 8,
+          "reading_True": 4
+        },
+        "passed": false
+      },
+      "mechanism": {
+        "counts": {
+          "physical_False": 8,
+          "physical_True": 2,
+          "reading_False": 8,
+          "reading_True": 8
+        },
+        "passed": false
+      }
+    },
+    "practice_mass": {
+      "maximum": 0.9991685748100281,
+      "mean": 0.9971606186591089,
+      "minimum": 0.9913759827613831
+    },
+    "qualified": false,
+    "technical": {
+      "flips": 0,
+      "n": 4,
+      "pad_max": 0.125,
+      "passed": true,
+      "repeat_max": 0.0
+    },
+    "totals": {
+      "physical": {
+        "absolute_correct": 48,
+        "absolute_fraction_interval": [
+          0.625,
+          0.875
+        ],
+        "absolute_n": 64,
+        "absolute_ties": 3,
+        "matched_correct": 32,
+        "matched_fraction_interval": [
+          1.0,
+          1.0
+        ],
+        "matched_n": 32,
+        "matched_ties": 0,
+        "mean_pair_gap": 3.05859375,
+        "minimum_pair_gap": 0.625
+      },
+      "reading": {
+        "absolute_correct": 60,
+        "absolute_fraction_interval": [
+          0.890625,
+          0.984375
+        ],
+        "absolute_n": 64,
+        "absolute_ties": 0,
+        "matched_correct": 32,
+        "matched_fraction_interval": [
+          1.0,
+          1.0
+        ],
+        "matched_n": 32,
+        "matched_ties": 0,
+        "mean_pair_gap": 5.48828125,
+        "minimum_pair_gap": 1.125
+      }
+    }
+  }
+}

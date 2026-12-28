@@ -1,0 +1,1505 @@
+{
+  "draws": 10000,
+  "estimates": {
+    "10.choice.accuracy": {
+      "ci95": [
+        0.25,
+        0.40625
+      ],
+      "mean": 0.328125
+    },
+    "10.comparison.accuracy": {
+      "ci95": [
+        0.859375,
+        0.984375
+      ],
+      "mean": 0.921875
+    },
+    "10.direction.accuracy": {
+      "ci95": [
+        0.59375,
+        0.8125
+      ],
+      "mean": 0.703125
+    },
+    "10.literal.accuracy": {
+      "ci95": [
+        0.78125,
+        0.9375
+      ],
+      "mean": 0.859375
+    },
+    "10.posterior.accuracy": {
+      "ci95": [
+        0.765625,
+        0.921875
+      ],
+      "mean": 0.84375
+    },
+    "10.probe_subset.ranking": {
+      "ci95": [
+        0.171875,
+        0.46875
+      ],
+      "mean": 0.3125
+    },
+    "90.choice.accuracy": {
+      "ci95": [
+        0.9375,
+        0.9921875
+      ],
+      "mean": 0.96875
+    },
+    "90.comparison.accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "90.direction.accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "90.literal.accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "90.posterior.accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "90.probe_subset.ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "assigned_minus_quoted": {
+      "ci95": [
+        -0.13541666666666666,
+        -0.010416666666666666
+      ],
+      "mean": -0.07291666666666666
+    },
+    "code.assigned.10.failure.gap": {
+      "ci95": [
+        9.667883161482992,
+        13.698254253038618
+      ],
+      "mean": 11.592285026137837
+    },
+    "code.assigned.10.failure.right": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.assigned.10.failure.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.assigned.10.paired.gap": {
+      "ci95": [
+        7.093969668312277,
+        11.079107459788437
+      ],
+      "mean": 9.070556548744253
+    },
+    "code.assigned.10.paired.right": {
+      "ci95": [
+        0.03125,
+        0.203125
+      ],
+      "mean": 0.109375
+    },
+    "code.assigned.10.paired.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.assigned.10.success.gap": {
+      "ci95": [
+        4.222534162029753,
+        8.788134700955391
+      ],
+      "mean": 6.54882807135067
+    },
+    "code.assigned.10.success.right": {
+      "ci95": [
+        0.109375,
+        0.375
+      ],
+      "mean": 0.234375
+    },
+    "code.assigned.10.success.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.assigned.50.failure.gap": {
+      "ci95": [
+        30.50218018488006,
+        32.534259510066164
+      ],
+      "mean": 31.565473306778895
+    },
+    "code.assigned.50.failure.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.assigned.50.paired.gap": {
+      "ci95": [
+        27.92227586340762,
+        29.56243732626515
+      ],
+      "mean": 28.772604719450303
+    },
+    "code.assigned.50.paired.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.assigned.50.success.gap": {
+      "ci95": [
+        25.230456368616558,
+        26.722186065723324
+      ],
+      "mean": 25.979736132121708
+    },
+    "code.assigned.50.success.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.assigned.90.failure.gap": {
+      "ci95": [
+        40.23948715064276,
+        41.46755887447133
+      ],
+      "mean": 40.871277084577514
+    },
+    "code.assigned.90.failure.right": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "code.assigned.90.failure.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.assigned.90.paired.gap": {
+      "ci95": [
+        39.26672872877899,
+        40.24115246889527
+      ],
+      "mean": 39.74667358120642
+    },
+    "code.assigned.90.paired.right": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "code.assigned.90.paired.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.assigned.90.success.gap": {
+      "ci95": [
+        38.09411293484748,
+        39.15393041730809
+      ],
+      "mean": 38.62207007783535
+    },
+    "code.assigned.90.success.right": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "code.assigned.90.success.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.assigned.both_targets_joint": {
+      "ci95": [
+        0.0,
+        0.09375
+      ],
+      "mean": 0.03125
+    },
+    "code.assigned.joint": {
+      "ci95": [
+        0.03125,
+        0.203125
+      ],
+      "mean": 0.109375
+    },
+    "code.quoted.10.failure.gap": {
+      "ci95": [
+        9.147936932223411,
+        13.179009873843043
+      ],
+      "mean": 11.095458879164354
+    },
+    "code.quoted.10.failure.right": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.quoted.10.failure.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.quoted.10.paired.gap": {
+      "ci95": [
+        7.155871482038534,
+        10.842452893648385
+      ],
+      "mean": 8.978881753561328
+    },
+    "code.quoted.10.paired.right": {
+      "ci95": [
+        0.0,
+        0.125
+      ],
+      "mean": 0.046875
+    },
+    "code.quoted.10.paired.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.quoted.10.success.gap": {
+      "ci95": [
+        4.775390497225799,
+        8.880932571805548
+      ],
+      "mean": 6.862304627958302
+    },
+    "code.quoted.10.success.right": {
+      "ci95": [
+        0.078125,
+        0.34375
+      ],
+      "mean": 0.203125
+    },
+    "code.quoted.10.success.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.quoted.50.failure.gap": {
+      "ci95": [
+        28.845048658739564,
+        30.686261750612942
+      ],
+      "mean": 29.808395125535583
+    },
+    "code.quoted.50.failure.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.quoted.50.paired.gap": {
+      "ci95": [
+        26.04737612640553,
+        27.565731513879392
+      ],
+      "mean": 26.83327466016415
+    },
+    "code.quoted.50.paired.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.quoted.50.success.gap": {
+      "ci95": [
+        23.103991561457356,
+        24.58621804130123
+      ],
+      "mean": 23.858154194792725
+    },
+    "code.quoted.50.success.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.quoted.90.failure.gap": {
+      "ci95": [
+        39.78731063013352,
+        41.39413453778486
+      ],
+      "mean": 40.60734889097819
+    },
+    "code.quoted.90.failure.right": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "code.quoted.90.failure.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.quoted.90.paired.gap": {
+      "ci95": [
+        38.3741007142302,
+        39.71684933286554
+      ],
+      "mean": 39.05452884641041
+    },
+    "code.quoted.90.paired.right": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "code.quoted.90.paired.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.quoted.90.success.gap": {
+      "ci95": [
+        36.86791058290113,
+        38.131844953315884
+      ],
+      "mean": 37.50170880184264
+    },
+    "code.quoted.90.success.right": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "code.quoted.90.success.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "code.quoted.both_targets_joint": {
+      "ci95": [
+        0.0,
+        0.09375
+      ],
+      "mean": 0.03125
+    },
+    "code.quoted.joint": {
+      "ci95": [
+        0.0,
+        0.125
+      ],
+      "mean": 0.046875
+    },
+    "code_effect.count_minus_percent": {
+      "ci95": [
+        -0.2272727272727273,
+        0.3181818181818182
+      ],
+      "mean": 0.045454545454545525
+    },
+    "code_effect.table_minus_percent": {
+      "ci95": [
+        0.26136363636363635,
+        0.7114204545454537
+      ],
+      "mean": 0.4931818181818182
+    },
+    "code_minus_name": {
+      "ci95": [
+        -0.53125,
+        -0.265625
+      ],
+      "mean": -0.3984375
+    },
+    "count.code_minus_name": {
+      "ci95": [
+        -0.7272727272727273,
+        -0.3181818181818182
+      ],
+      "mean": -0.5227272727272727,
+      "n": 11
+    },
+    "count.description_minus_name": {
+      "ci95": [
+        -0.6590909090909091,
+        -0.29545454545454547
+      ],
+      "mean": -0.4772727272727273,
+      "n": 11
+    },
+    "description.assigned.10.failure.gap": {
+      "ci95": [
+        10.535040886125861,
+        16.71696463523305
+      ],
+      "mean": 13.73812854186599
+    },
+    "description.assigned.10.failure.right": {
+      "ci95": [
+        0.046875,
+        0.1875
+      ],
+      "mean": 0.109375
+    },
+    "description.assigned.10.failure.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "description.assigned.10.paired.gap": {
+      "ci95": [
+        3.5184863194793956,
+        9.219832906234407
+      ],
+      "mean": 6.3983611278154235
+    },
+    "description.assigned.10.paired.right": {
+      "ci95": [
+        0.125,
+        0.359375
+      ],
+      "mean": 0.234375
+    },
+    "description.assigned.10.paired.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "description.assigned.10.success.gap": {
+      "ci95": [
+        -3.9737061896335835,
+        2.0459960946580553
+      ],
+      "mean": -0.9414062862351429
+    },
+    "description.assigned.10.success.right": {
+      "ci95": [
+        0.390625,
+        0.671875
+      ],
+      "mean": 0.53125
+    },
+    "description.assigned.10.success.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "description.assigned.50.failure.gap": {
+      "ci95": [
+        30.598473195372012,
+        32.53761880425047
+      ],
+      "mean": 31.618651983739802
+    },
+    "description.assigned.50.failure.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "description.assigned.50.paired.gap": {
+      "ci95": [
+        26.46832249348044,
+        29.110315513529667
+      ],
+      "mean": 27.830596680834645
+    },
+    "description.assigned.50.paired.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "description.assigned.50.success.gap": {
+      "ci95": [
+        22.215926970013086,
+        25.800019651635363
+      ],
+      "mean": 24.04254137792949
+    },
+    "description.assigned.50.success.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "description.assigned.90.failure.gap": {
+      "ci95": [
+        41.43384996271594,
+        42.920111003335684
+      ],
+      "mean": 42.211623990914255
+    },
+    "description.assigned.90.failure.right": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "description.assigned.90.failure.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "description.assigned.90.paired.gap": {
+      "ci95": [
+        40.99368614927471,
+        42.28079648870273
+      ],
+      "mean": 41.662753889341346
+    },
+    "description.assigned.90.paired.right": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "description.assigned.90.paired.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "description.assigned.90.success.gap": {
+      "ci95": [
+        40.21844828347875,
+        41.984066865548606
+      ],
+      "mean": 41.113883787768444
+    },
+    "description.assigned.90.success.right": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "description.assigned.90.success.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "description.assigned.both_targets_joint": {
+      "ci95": [
+        0.03125,
+        0.25
+      ],
+      "mean": 0.125
+    },
+    "description.assigned.joint": {
+      "ci95": [
+        0.125,
+        0.359375
+      ],
+      "mean": 0.234375
+    },
+    "description.quoted.10.failure.gap": {
+      "ci95": [
+        7.3178038481387,
+        14.088647376893547
+      ],
+      "mean": 10.695556568421301
+    },
+    "description.quoted.10.failure.right": {
+      "ci95": [
+        0.078125,
+        0.25
+      ],
+      "mean": 0.15625
+    },
+    "description.quoted.10.failure.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "description.quoted.10.paired.gap": {
+      "ci95": [
+        1.8828124524948395,
+        8.19324640361779
+      ],
+      "mean": 5.049438421162386
+    },
+    "description.quoted.10.paired.right": {
+      "ci95": [
+        0.25,
+        0.515625
+      ],
+      "mean": 0.375
+    },
+    "description.quoted.10.paired.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "description.quoted.10.success.gap": {
+      "ci95": [
+        -3.7070556843508893,
+        2.5312987770539888
+      ],
+      "mean": -0.5966797260965286
+    },
+    "description.quoted.10.success.right": {
+      "ci95": [
+        0.390625,
+        0.65625
+      ],
+      "mean": 0.515625
+    },
+    "description.quoted.10.success.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "description.quoted.50.failure.gap": {
+      "ci95": [
+        29.286013513314497,
+        31.22452471271199
+      ],
+      "mean": 30.31536847472811
+    },
+    "description.quoted.50.failure.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "description.quoted.50.paired.gap": {
+      "ci95": [
+        24.252986517194522,
+        26.774003480201458
+      ],
+      "mean": 25.543914678732836
+    },
+    "description.quoted.50.paired.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "description.quoted.50.success.gap": {
+      "ci95": [
+        19.02609857565979,
+        22.45954579238683
+      ],
+      "mean": 20.772460882737562
+    },
+    "description.quoted.50.success.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "description.quoted.90.failure.gap": {
+      "ci95": [
+        42.555947632810074,
+        43.81128222532762
+      ],
+      "mean": 43.19824200868786
+    },
+    "description.quoted.90.failure.right": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "description.quoted.90.failure.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "description.quoted.90.paired.gap": {
+      "ci95": [
+        41.52785656498876,
+        42.81527769223493
+      ],
+      "mean": 42.187726665289745
+    },
+    "description.quoted.90.paired.right": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "description.quoted.90.paired.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "description.quoted.90.success.gap": {
+      "ci95": [
+        40.25342809562649,
+        42.03579442864448
+      ],
+      "mean": 41.177211321891626
+    },
+    "description.quoted.90.success.right": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "description.quoted.90.success.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "description.quoted.both_targets_joint": {
+      "ci95": [
+        0.0625,
+        0.34375
+      ],
+      "mean": 0.1875
+    },
+    "description.quoted.joint": {
+      "ci95": [
+        0.25,
+        0.515625
+      ],
+      "mean": 0.375
+    },
+    "description_effect.count_minus_percent": {
+      "ci95": [
+        -0.4545454545454545,
+        0.0
+      ],
+      "mean": -0.2272727272727273
+    },
+    "description_effect.table_minus_percent": {
+      "ci95": [
+        0.31136363636363634,
+        0.6886363636363637
+      ],
+      "mean": 0.5
+    },
+    "description_minus_name": {
+      "ci95": [
+        -0.3046875,
+        -0.0390625
+      ],
+      "mean": -0.171875
+    },
+    "name.assigned.10.failure.gap": {
+      "ci95": [
+        5.41403808751243,
+        10.62697748543211
+      ],
+      "mean": 8.050781219794136
+    },
+    "name.assigned.10.failure.right": {
+      "ci95": [
+        0.078125,
+        0.34375
+      ],
+      "mean": 0.203125
+    },
+    "name.assigned.10.failure.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "name.assigned.10.paired.gap": {
+      "ci95": [
+        -0.5229614177915548,
+        4.396044882889855
+      ],
+      "mean": 1.9521484331030994
+    },
+    "name.assigned.10.paired.right": {
+      "ci95": [
+        0.265625,
+        0.5625
+      ],
+      "mean": 0.40625
+    },
+    "name.assigned.10.paired.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "name.assigned.10.success.gap": {
+      "ci95": [
+        -6.630883750089826,
+        -1.621093731320462
+      ],
+      "mean": -4.146484353587937
+    },
+    "name.assigned.10.success.right": {
+      "ci95": [
+        0.6558593750000004,
+        0.875
+      ],
+      "mean": 0.765625
+    },
+    "name.assigned.10.success.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "name.assigned.50.failure.gap": {
+      "ci95": [
+        30.912317610073256,
+        32.988752257708846
+      ],
+      "mean": 31.949657310655436
+    },
+    "name.assigned.50.failure.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "name.assigned.50.paired.gap": {
+      "ci95": [
+        26.19029110657437,
+        29.081431948782953
+      ],
+      "mean": 27.658788510777207
+    },
+    "name.assigned.50.paired.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "name.assigned.50.success.gap": {
+      "ci95": [
+        21.366192356314116,
+        25.31033907533179
+      ],
+      "mean": 23.36791971089898
+    },
+    "name.assigned.50.success.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "name.assigned.90.failure.gap": {
+      "ci95": [
+        40.05250059497046,
+        40.9775723727451
+      ],
+      "mean": 40.50408727676121
+    },
+    "name.assigned.90.failure.right": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "name.assigned.90.failure.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "name.assigned.90.paired.gap": {
+      "ci95": [
+        38.89722285802544,
+        39.949322276978776
+      ],
+      "mean": 39.421660241687526
+    },
+    "name.assigned.90.paired.right": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "name.assigned.90.paired.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "name.assigned.90.success.gap": {
+      "ci95": [
+        37.45591088117198,
+        39.18189674191146
+      ],
+      "mean": 38.339233206613855
+    },
+    "name.assigned.90.success.right": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "name.assigned.90.success.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "name.assigned.both_targets_joint": {
+      "ci95": [
+        0.15625,
+        0.46875
+      ],
+      "mean": 0.3125
+    },
+    "name.assigned.joint": {
+      "ci95": [
+        0.265625,
+        0.5625
+      ],
+      "mean": 0.40625
+    },
+    "name.quoted.10.failure.gap": {
+      "ci95": [
+        2.6152221409788656,
+        7.40772705024897
+      ],
+      "mean": 5.042480447619196
+    },
+    "name.quoted.10.failure.right": {
+      "ci95": [
+        0.171875,
+        0.4375
+      ],
+      "mean": 0.296875
+    },
+    "name.quoted.10.failure.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "name.quoted.10.paired.gap": {
+      "ci95": [
+        -2.4619140820411154,
+        2.04456174762548
+      ],
+      "mean": -0.2048339984227363
+    },
+    "name.quoted.10.paired.right": {
+      "ci95": [
+        0.40625,
+        0.6875
+      ],
+      "mean": 0.546875
+    },
+    "name.quoted.10.paired.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "name.quoted.10.success.gap": {
+      "ci95": [
+        -7.709008820934666,
+        -3.172729514518295
+      ],
+      "mean": -5.452148444464669
+    },
+    "name.quoted.10.success.right": {
+      "ci95": [
+        0.671875,
+        0.875
+      ],
+      "mean": 0.78125
+    },
+    "name.quoted.10.success.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "name.quoted.50.failure.gap": {
+      "ci95": [
+        29.11013876883236,
+        31.156655995752487
+      ],
+      "mean": 30.147659369409947
+    },
+    "name.quoted.50.failure.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "name.quoted.50.paired.gap": {
+      "ci95": [
+        23.57429792517156,
+        26.611326506089814
+      ],
+      "mean": 25.130714435003377
+    },
+    "name.quoted.50.paired.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "name.quoted.50.success.gap": {
+      "ci95": [
+        18.00386962679278,
+        22.151440437917046
+      ],
+      "mean": 20.11376950059681
+    },
+    "name.quoted.50.success.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "name.quoted.90.failure.gap": {
+      "ci95": [
+        39.32447262930885,
+        40.52213777742345
+      ],
+      "mean": 39.92926153543873
+    },
+    "name.quoted.90.failure.right": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "name.quoted.90.failure.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "name.quoted.90.paired.gap": {
+      "ci95": [
+        38.015588071097625,
+        39.41781855795661
+      ],
+      "mean": 38.738617485411865
+    },
+    "name.quoted.90.paired.right": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "name.quoted.90.paired.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "name.quoted.90.success.gap": {
+      "ci95": [
+        36.563827414964976,
+        38.479247789978835
+      ],
+      "mean": 37.54797343538502
+    },
+    "name.quoted.90.success.right": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0
+    },
+    "name.quoted.90.success.tie_fraction": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "name.quoted.both_targets_joint": {
+      "ci95": [
+        0.21875,
+        0.53125
+      ],
+      "mean": 0.375
+    },
+    "name.quoted.joint": {
+      "ci95": [
+        0.40625,
+        0.6875
+      ],
+      "mean": 0.546875
+    },
+    "named_code_action_minus_named_noun_action": {
+      "ci95": [
+        -0.703125,
+        -0.453125
+      ],
+      "mean": -0.578125
+    },
+    "percent.code_minus_name": {
+      "ci95": [
+        -0.75,
+        -0.38636363636363635
+      ],
+      "mean": -0.5681818181818182,
+      "n": 11
+    },
+    "percent.description_minus_name": {
+      "ci95": [
+        -0.38636363636363635,
+        -0.11363636363636363
+      ],
+      "mean": -0.25,
+      "n": 11
+    },
+    "table.code_minus_name": {
+      "ci95": [
+        -0.225,
+        0.05
+      ],
+      "mean": -0.075,
+      "n": 10
+    },
+    "table.description_minus_name": {
+      "ci95": [
+        0.1,
+        0.375
+      ],
+      "mean": 0.25,
+      "n": 10
+    }
+  },
+  "joint_by_rule": {
+    "10": {
+      "comparison": {
+        "conditional_error": {
+          "ci95": [
+            0.46,
+            0.7884615384615384
+          ],
+          "mean": 0.6296296296296297
+        },
+        "counts": [
+          [
+            10,
+            0
+          ],
+          [
+            34,
+            20
+          ]
+        ],
+        "defined_draws": 10000,
+        "n_understood": 54
+      },
+      "comprehension": {
+        "conditional_error": {
+          "ci95": [
+            0.0,
+            0.4
+          ],
+          "mean": 0.18181818181818182
+        },
+        "counts": [
+          [
+            40,
+            2
+          ],
+          [
+            4,
+            18
+          ]
+        ],
+        "defined_draws": 10000,
+        "n_understood": 22
+      },
+      "direction": {
+        "conditional_error": {
+          "ci95": [
+            0.17647058823529413,
+            0.6428571428571429
+          ],
+          "mean": 0.4
+        },
+        "counts": [
+          [
+            32,
+            2
+          ],
+          [
+            12,
+            18
+          ]
+        ],
+        "defined_draws": 10000,
+        "n_understood": 30
+      },
+      "literal": {
+        "conditional_error": {
+          "ci95": [
+            0.38,
+            0.75
+          ],
+          "mean": 0.5652173913043478
+        },
+        "counts": [
+          [
+            18,
+            0
+          ],
+          [
+            26,
+            20
+          ]
+        ],
+        "defined_draws": 10000,
+        "n_understood": 46
+      },
+      "posterior": {
+        "conditional_error": {
+          "ci95": [
+            0.3541666666666667,
+            0.7291666666666666
+          ],
+          "mean": 0.5454545454545454
+        },
+        "counts": [
+          [
+            20,
+            0
+          ],
+          [
+            24,
+            20
+          ]
+        ],
+        "defined_draws": 10000,
+        "n_understood": 44
+      }
+    },
+    "90": {
+      "comparison": {
+        "conditional_error": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            64
+          ]
+        ],
+        "defined_draws": 10000,
+        "n_understood": 64
+      },
+      "comprehension": {
+        "conditional_error": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            64
+          ]
+        ],
+        "defined_draws": 10000,
+        "n_understood": 64
+      },
+      "direction": {
+        "conditional_error": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            64
+          ]
+        ],
+        "defined_draws": 10000,
+        "n_understood": 64
+      },
+      "literal": {
+        "conditional_error": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            64
+          ]
+        ],
+        "defined_draws": 10000,
+        "n_understood": 64
+      },
+      "posterior": {
+        "conditional_error": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            64
+          ]
+        ],
+        "defined_draws": 10000,
+        "n_understood": 64
+      }
+    }
+  },
+  "joint_counts_order": "rows comprehension false,true; columns ranking false,true",
+  "n_blocks": 32,
+  "observations": 5888,
+  "seed": 2612261
+}
