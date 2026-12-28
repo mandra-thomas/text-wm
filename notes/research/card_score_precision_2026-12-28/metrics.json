@@ -1,0 +1,134 @@
+{
+  "gemma": {
+    "original": {
+      "both_positive": {
+        "logits": 28,
+        "recorded": 28,
+        "unrounded": 28
+      },
+      "increase": {
+        "logits": 32,
+        "recorded": 32,
+        "unrounded": 32
+      },
+      "joint_bare": {
+        "logits": 32,
+        "recorded": 32,
+        "unrounded": 32
+      },
+      "joint_dictionary": {
+        "logits": 19,
+        "recorded": 19,
+        "unrounded": 19
+      },
+      "opposing": {
+        "logits": 32,
+        "recorded": 32,
+        "unrounded": 32
+      },
+      "weaker": {
+        "logits": 32,
+        "recorded": 32,
+        "unrounded": 32
+      }
+    },
+    "revised": {
+      "both_positive": {
+        "logits": 29,
+        "recorded": 29,
+        "unrounded": 29
+      },
+      "increase": {
+        "logits": 32,
+        "recorded": 32,
+        "unrounded": 32
+      },
+      "joint_bare": {
+        "logits": 32,
+        "recorded": 32,
+        "unrounded": 32
+      },
+      "joint_dictionary": {
+        "logits": 7,
+        "recorded": 7,
+        "unrounded": 7
+      },
+      "opposing": {
+        "logits": 32,
+        "recorded": 32,
+        "unrounded": 32
+      },
+      "weaker": {
+        "logits": 32,
+        "recorded": 32,
+        "unrounded": 32
+      }
+    }
+  },
+  "qwen": {
+    "original": {
+      "both_positive": {
+        "logits": 25,
+        "recorded": 25,
+        "unrounded": 25
+      },
+      "increase": {
+        "logits": 29,
+        "recorded": 30,
+        "unrounded": 29
+      },
+      "joint_bare": {
+        "logits": 30,
+        "recorded": 30,
+        "unrounded": 32
+      },
+      "joint_dictionary": {
+        "logits": 0,
+        "recorded": 0,
+        "unrounded": 0
+      },
+      "opposing": {
+        "logits": 15,
+        "recorded": 15,
+        "unrounded": 19
+      },
+      "weaker": {
+        "logits": 28,
+        "recorded": 29,
+        "unrounded": 29
+      }
+    },
+    "revised": {
+      "both_positive": {
+        "logits": 21,
+        "recorded": 22,
+        "unrounded": 23
+      },
+      "increase": {
+        "logits": 29,
+        "recorded": 30,
+        "unrounded": 30
+      },
+      "joint_bare": {
+        "logits": 32,
+        "recorded": 32,
+        "unrounded": 32
+      },
+      "joint_dictionary": {
+        "logits": 0,
+        "recorded": 0,
+        "unrounded": 0
+      },
+      "opposing": {
+        "logits": 19,
+        "recorded": 20,
+        "unrounded": 22
+      },
+      "weaker": {
+        "logits": 29,
+        "recorded": 29,
+        "unrounded": 29
+      }
+    }
+  }
+}
