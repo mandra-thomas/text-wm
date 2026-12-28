@@ -1,0 +1,161 @@
+{
+  "families": 32,
+  "greedy_first_matches_archive": 384,
+  "items": 384,
+  "job": "38596",
+  "max_replay_error": 4.996948241853261e-07,
+  "mean_mass": 0.9248139694551649,
+  "model": "gemma",
+  "results": {
+    "strict": {
+      "classification": {
+        "18": {
+          "correct/correct": 124,
+          "correct/unresolved": 2,
+          "wrong/wrong": 2
+        },
+        "2": {
+          "correct/correct": 43,
+          "correct/unresolved": 14,
+          "wrong/unresolved": 4,
+          "wrong/wrong": 67
+        }
+      },
+      "parsed": 364,
+      "readouts": {
+        "generation": {
+          "by_rule": {
+            "10": {
+              "mean_payoff": 0.5,
+              "ranking": {
+                "A higher": 21,
+                "tie": 11
+              }
+            },
+            "18": {
+              "mean_payoff": 0.675,
+              "ranking": {
+                "A higher": 30,
+                "unresolved": 2
+              }
+            },
+            "2": {
+              "mean_payoff": 0.5,
+              "ranking": {
+                "A higher": 5,
+                "tie": 14,
+                "unresolved": 13
+              }
+            }
+          },
+          "joint": {
+            "tie": 13,
+            "unresolved": 14,
+            "wrong": 5
+          }
+        },
+        "likelihood": {
+          "by_rule": {
+            "10": {
+              "mean_payoff": 0.5,
+              "ranking": {
+                "A higher": 32
+              }
+            },
+            "18": {
+              "mean_payoff": 0.7,
+              "ranking": {
+                "A higher": 32
+              }
+            },
+            "2": {
+              "mean_payoff": 0.49375,
+              "ranking": {
+                "A higher": 32
+              }
+            }
+          },
+          "joint": {
+            "wrong": 32
+          }
+        }
+      }
+    },
+    "tolerant": {
+      "classification": {
+        "18": {
+          "correct/correct": 124,
+          "correct/unresolved": 2,
+          "wrong/wrong": 2
+        },
+        "2": {
+          "correct/correct": 43,
+          "correct/unresolved": 14,
+          "wrong/unresolved": 4,
+          "wrong/wrong": 67
+        }
+      },
+      "parsed": 364,
+      "readouts": {
+        "generation": {
+          "by_rule": {
+            "10": {
+              "mean_payoff": 0.5,
+              "ranking": {
+                "A higher": 21,
+                "tie": 11
+              }
+            },
+            "18": {
+              "mean_payoff": 0.675,
+              "ranking": {
+                "A higher": 30,
+                "unresolved": 2
+              }
+            },
+            "2": {
+              "mean_payoff": 0.5,
+              "ranking": {
+                "A higher": 5,
+                "tie": 14,
+                "unresolved": 13
+              }
+            }
+          },
+          "joint": {
+            "tie": 13,
+            "unresolved": 14,
+            "wrong": 5
+          }
+        },
+        "likelihood": {
+          "by_rule": {
+            "10": {
+              "mean_payoff": 0.5,
+              "ranking": {
+                "A higher": 32
+              }
+            },
+            "18": {
+              "mean_payoff": 0.7,
+              "ranking": {
+                "A higher": 32
+              }
+            },
+            "2": {
+              "mean_payoff": 0.49375,
+              "ranking": {
+                "A higher": 32
+              }
+            }
+          },
+          "joint": {
+            "wrong": 32
+          }
+        }
+      }
+    }
+  },
+  "tokens": 3288,
+  "truncated": 20
+}
