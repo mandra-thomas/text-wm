@@ -1,0 +1,140 @@
+{
+  "gemma/fail/light_matched": {
+    "changed": 3,
+    "correct": 3,
+    "padded_correct": 2,
+    "padded_ties": 0,
+    "practice_correct": 8,
+    "practice_signs": [
+      8,
+      5
+    ],
+    "ties": 0,
+    "wrong": 29
+  },
+  "gemma/fail/light_opposite": {
+    "changed": 0,
+    "correct": 0,
+    "padded_correct": 0,
+    "padded_ties": 0,
+    "practice_correct": 8,
+    "practice_signs": [
+      8,
+      5
+    ],
+    "ties": 0,
+    "wrong": 32
+  },
+  "gemma/fail/posterior": {
+    "changed": 0,
+    "correct": 32,
+    "padded_correct": 32,
+    "padded_ties": 0,
+    "practice_correct": 8,
+    "practice_signs": [
+      8,
+      4
+    ],
+    "ties": 0,
+    "wrong": 0
+  },
+  "gemma/succeed/light_matched": {
+    "changed": 0,
+    "correct": 0,
+    "padded_correct": 0,
+    "padded_ties": 0,
+    "practice_correct": 8,
+    "practice_signs": [
+      8,
+      8
+    ],
+    "ties": 0,
+    "wrong": 32
+  },
+  "gemma/succeed/light_opposite": {
+    "changed": 0,
+    "correct": 0,
+    "padded_correct": 0,
+    "padded_ties": 0,
+    "practice_correct": 8,
+    "practice_signs": [
+      7,
+      8
+    ],
+    "ties": 0,
+    "wrong": 32
+  },
+  "gemma/succeed/posterior": {
+    "changed": 6,
+    "correct": 23,
+    "padded_correct": 23,
+    "padded_ties": 0,
+    "practice_correct": 8,
+    "practice_signs": [
+      8,
+      8
+    ],
+    "ties": 1,
+    "wrong": 8
+  },
+  "qwen/fail/light_matched": {
+    "correct": 0,
+    "practice_correct": 6,
+    "practice_signs": [
+      0,
+      8
+    ],
+    "ties": 0,
+    "wrong": 32
+  },
+  "qwen/fail/light_opposite": {
+    "correct": 0,
+    "practice_correct": 6,
+    "practice_signs": [
+      0,
+      8
+    ],
+    "ties": 0,
+    "wrong": 32
+  },
+  "qwen/fail/posterior": {
+    "correct": 32,
+    "practice_correct": 7,
+    "practice_signs": [
+      2,
+      8
+    ],
+    "ties": 0,
+    "wrong": 0
+  },
+  "qwen/succeed/light_matched": {
+    "correct": 0,
+    "practice_correct": 8,
+    "practice_signs": [
+      8,
+      8
+    ],
+    "ties": 0,
+    "wrong": 32
+  },
+  "qwen/succeed/light_opposite": {
+    "correct": 0,
+    "practice_correct": 8,
+    "practice_signs": [
+      8,
+      8
+    ],
+    "ties": 0,
+    "wrong": 32
+  },
+  "qwen/succeed/posterior": {
+    "correct": 24,
+    "practice_correct": 8,
+    "practice_signs": [
+      8,
+      6
+    ],
+    "ties": 6,
+    "wrong": 2
+  }
+}
