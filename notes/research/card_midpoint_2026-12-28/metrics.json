@@ -1,0 +1,662 @@
+{
+  "gemma": {
+    "original_bare": {
+      "observed": {
+        "logits": {
+          "correct": 32,
+          "max_margin_nats": 11.71875,
+          "min_margin_nats": 5.5,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 32,
+          "max_margin_nats": 11.71875,
+          "min_margin_nats": 5.5,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 11.718749926731107,
+          "min_margin_nats": 5.499999996041879,
+          "ties": 0
+        }
+      },
+      "zero_midpoint": {
+        "logits": {
+          "correct": 32,
+          "max_margin_nats": 12.6171875,
+          "min_margin_nats": 5.6796875,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 32,
+          "max_margin_nats": 12.61718725,
+          "min_margin_nats": 5.679687375,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 12.61718732205918,
+          "min_margin_nats": 5.679687589097739,
+          "ties": 0
+        }
+      },
+      "zero_random_gap": {
+        "logits": {
+          "correct": 32,
+          "max_margin_nats": 11.296875,
+          "min_margin_nats": 5.484375,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 32,
+          "max_margin_nats": 11.296875,
+          "min_margin_nats": 5.48437475,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 11.296874855019269,
+          "min_margin_nats": 5.484375149557309,
+          "ties": 0
+        }
+      },
+      "zero_shift": {
+        "logits": {
+          "correct": 32,
+          "max_margin_nats": 12.1953125,
+          "min_margin_nats": 5.6171875,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 32,
+          "max_margin_nats": 12.19531225,
+          "min_margin_nats": 5.617187375,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 12.195312250347342,
+          "min_margin_nats": 5.617187525302143,
+          "ties": 0
+        }
+      }
+    },
+    "original_dictionary": {
+      "observed": {
+        "logits": {
+          "correct": 19,
+          "max_margin_nats": 3.703125,
+          "min_margin_nats": -2.5625,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 19,
+          "max_margin_nats": 3.703125,
+          "min_margin_nats": -2.5625,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 19,
+          "max_margin_nats": 3.7031250155705493,
+          "min_margin_nats": -2.562499758787453,
+          "ties": 0
+        }
+      },
+      "zero_midpoint": {
+        "logits": {
+          "correct": 32,
+          "max_margin_nats": 14.84375,
+          "min_margin_nats": 6.2890625,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 32,
+          "max_margin_nats": 14.84375,
+          "min_margin_nats": 6.289062625,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 14.843749968531483,
+          "min_margin_nats": 6.289062499825377,
+          "ties": 0
+        }
+      },
+      "zero_random_gap": {
+        "logits": {
+          "correct": 27,
+          "max_margin_nats": 5.078125,
+          "min_margin_nats": -0.9375,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 27,
+          "max_margin_nats": 5.078125,
+          "min_margin_nats": -0.9374995,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 27,
+          "max_margin_nats": 5.078124970837962,
+          "min_margin_nats": -0.93749959487468,
+          "ties": 0
+        }
+      },
+      "zero_shift": {
+        "logits": {
+          "correct": 32,
+          "max_margin_nats": 13.53125,
+          "min_margin_nats": 4.77734375,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 32,
+          "max_margin_nats": 13.53125,
+          "min_margin_nats": 4.777343375,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 13.531250032792741,
+          "min_margin_nats": 4.7773437804717105,
+          "ties": 0
+        }
+      }
+    },
+    "revised_bare": {
+      "observed": {
+        "logits": {
+          "correct": 32,
+          "max_margin_nats": 15.4609375,
+          "min_margin_nats": 8.6875,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 32,
+          "max_margin_nats": 15.46093725,
+          "min_margin_nats": 8.68750025,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 15.460937163850758,
+          "min_margin_nats": 8.68750003830064,
+          "ties": 0
+        }
+      },
+      "zero_midpoint": {
+        "logits": {
+          "correct": 32,
+          "max_margin_nats": 17.0078125,
+          "min_margin_nats": 9.96484375,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 32,
+          "max_margin_nats": 17.0078125,
+          "min_margin_nats": 9.964844,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 17.007812464118615,
+          "min_margin_nats": 9.96484385538497,
+          "ties": 0
+        }
+      },
+      "zero_random_gap": {
+        "logits": {
+          "correct": 32,
+          "max_margin_nats": 15.2890625,
+          "min_margin_nats": 7.765625,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 32,
+          "max_margin_nats": 15.28906275,
+          "min_margin_nats": 7.76562525,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 15.289062396986992,
+          "min_margin_nats": 7.765625048079528,
+          "ties": 0
+        }
+      },
+      "zero_shift": {
+        "logits": {
+          "correct": 32,
+          "max_margin_nats": 16.9453125,
+          "min_margin_nats": 9.43359375,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 32,
+          "max_margin_nats": 16.94531275,
+          "min_margin_nats": 9.43359375,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 16.945312432453647,
+          "min_margin_nats": 9.433593724068487,
+          "ties": 0
+        }
+      }
+    },
+    "revised_dictionary": {
+      "observed": {
+        "logits": {
+          "correct": 7,
+          "max_margin_nats": 4.234375,
+          "min_margin_nats": -7.40625,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 7,
+          "max_margin_nats": 4.23437525,
+          "min_margin_nats": -7.40625,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 7,
+          "max_margin_nats": 4.234375128056854,
+          "min_margin_nats": -7.406249960709829,
+          "ties": 0
+        }
+      },
+      "zero_midpoint": {
+        "logits": {
+          "correct": 32,
+          "max_margin_nats": 14.185546875,
+          "min_margin_nats": 8.703125,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 32,
+          "max_margin_nats": 14.18554675,
+          "min_margin_nats": 8.703125125,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 14.185546739081474,
+          "min_margin_nats": 8.703125052514224,
+          "ties": 0
+        }
+      },
+      "zero_random_gap": {
+        "logits": {
+          "correct": 20,
+          "max_margin_nats": 6.234375,
+          "min_margin_nats": -5.78125,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 20,
+          "max_margin_nats": 6.234375,
+          "min_margin_nats": -5.78125025,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 20,
+          "max_margin_nats": 6.234375172527507,
+          "min_margin_nats": -5.7812500285799615,
+          "ties": 0
+        }
+      },
+      "zero_shift": {
+        "logits": {
+          "correct": 32,
+          "max_margin_nats": 12.29296875,
+          "min_margin_nats": 6.390625,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 32,
+          "max_margin_nats": 12.292969,
+          "min_margin_nats": 6.390624875,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 12.292968807894795,
+          "min_margin_nats": 6.390624911127816,
+          "ties": 0
+        }
+      }
+    }
+  },
+  "qwen": {
+    "original_bare": {
+      "observed": {
+        "logits": {
+          "correct": 30,
+          "max_margin_nats": 0.25,
+          "min_margin_nats": 0.0,
+          "ties": 2
+        },
+        "recorded": {
+          "correct": 30,
+          "max_margin_nats": 0.25000025,
+          "min_margin_nats": 0.0,
+          "ties": 2
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 0.25,
+          "min_margin_nats": 2.9802322387695312e-08,
+          "ties": 0
+        }
+      },
+      "zero_midpoint": {
+        "logits": {
+          "correct": 32,
+          "max_margin_nats": 0.28125,
+          "min_margin_nats": 0.03125,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 32,
+          "max_margin_nats": 0.281250125,
+          "min_margin_nats": 0.03125,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 0.2812499850988388,
+          "min_margin_nats": 0.03125002235174179,
+          "ties": 0
+        }
+      },
+      "zero_random_gap": {
+        "logits": {
+          "correct": 29,
+          "max_margin_nats": 0.25,
+          "min_margin_nats": -0.0625,
+          "ties": 1
+        },
+        "recorded": {
+          "correct": 29,
+          "max_margin_nats": 0.24999975,
+          "min_margin_nats": -0.06249975,
+          "ties": 1
+        },
+        "unrounded": {
+          "correct": 30,
+          "max_margin_nats": 0.24999995529651642,
+          "min_margin_nats": -0.062499985098838806,
+          "ties": 0
+        }
+      },
+      "zero_shift": {
+        "logits": {
+          "correct": 31,
+          "max_margin_nats": 0.25,
+          "min_margin_nats": -0.03125,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 31,
+          "max_margin_nats": 0.249999625,
+          "min_margin_nats": -0.031249875,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 31,
+          "max_margin_nats": 0.24999994039535522,
+          "min_margin_nats": -0.031249992549419403,
+          "ties": 0
+        }
+      }
+    },
+    "original_dictionary": {
+      "observed": {
+        "logits": {
+          "correct": 0,
+          "max_margin_nats": -0.125,
+          "min_margin_nats": -0.375,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 0,
+          "max_margin_nats": -0.12500025,
+          "min_margin_nats": -0.375,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 0,
+          "max_margin_nats": -0.1250000149011612,
+          "min_margin_nats": -0.3750000149011612,
+          "ties": 0
+        }
+      },
+      "zero_midpoint": {
+        "logits": {
+          "correct": 32,
+          "max_margin_nats": 0.1875,
+          "min_margin_nats": 0.03125,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 32,
+          "max_margin_nats": 0.187499875,
+          "min_margin_nats": 0.03125,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 0.18749996274709702,
+          "min_margin_nats": 0.0312500074505806,
+          "ties": 0
+        }
+      },
+      "zero_random_gap": {
+        "logits": {
+          "correct": 14,
+          "max_margin_nats": 0.15625,
+          "min_margin_nats": -0.15625,
+          "ties": 5
+        },
+        "recorded": {
+          "correct": 15,
+          "max_margin_nats": 0.15624975,
+          "min_margin_nats": -0.15625,
+          "ties": 4
+        },
+        "unrounded": {
+          "correct": 17,
+          "max_margin_nats": 0.1562499776482582,
+          "min_margin_nats": -0.15625004470348358,
+          "ties": 1
+        }
+      },
+      "zero_shift": {
+        "logits": {
+          "correct": 0,
+          "max_margin_nats": -0.0625,
+          "min_margin_nats": -0.3125,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 0,
+          "max_margin_nats": -0.0625,
+          "min_margin_nats": -0.31250025,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 0,
+          "max_margin_nats": -0.0624999962747097,
+          "min_margin_nats": -0.3124999962747097,
+          "ties": 0
+        }
+      }
+    },
+    "revised_bare": {
+      "observed": {
+        "logits": {
+          "correct": 32,
+          "max_margin_nats": 0.28125,
+          "min_margin_nats": 0.03125,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 32,
+          "max_margin_nats": 0.28125025,
+          "min_margin_nats": 0.03124975,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 0.2812500223517418,
+          "min_margin_nats": 0.03125,
+          "ties": 0
+        }
+      },
+      "zero_midpoint": {
+        "logits": {
+          "correct": 32,
+          "max_margin_nats": 0.328125,
+          "min_margin_nats": 0.0625,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 32,
+          "max_margin_nats": 0.328125125,
+          "min_margin_nats": 0.0625,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 0.3281250037252903,
+          "min_margin_nats": 0.0625,
+          "ties": 0
+        }
+      },
+      "zero_random_gap": {
+        "logits": {
+          "correct": 31,
+          "max_margin_nats": 0.25,
+          "min_margin_nats": 0.0,
+          "ties": 1
+        },
+        "recorded": {
+          "correct": 31,
+          "max_margin_nats": 0.25000025,
+          "min_margin_nats": 0.0,
+          "ties": 1
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 0.2500000521540642,
+          "min_margin_nats": 2.2351741790771484e-08,
+          "ties": 0
+        }
+      },
+      "zero_shift": {
+        "logits": {
+          "correct": 30,
+          "max_margin_nats": 0.265625,
+          "min_margin_nats": 0.0,
+          "ties": 2
+        },
+        "recorded": {
+          "correct": 30,
+          "max_margin_nats": 0.265625,
+          "min_margin_nats": 0.0,
+          "ties": 2
+        },
+        "unrounded": {
+          "correct": 30,
+          "max_margin_nats": 0.265625,
+          "min_margin_nats": -4.470348358154297e-08,
+          "ties": 1
+        }
+      }
+    },
+    "revised_dictionary": {
+      "observed": {
+        "logits": {
+          "correct": 0,
+          "max_margin_nats": -0.15625,
+          "min_margin_nats": -0.4375,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 0,
+          "max_margin_nats": -0.15625,
+          "min_margin_nats": -0.43750025,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 0,
+          "max_margin_nats": -0.1562500149011612,
+          "min_margin_nats": -0.4375,
+          "ties": 0
+        }
+      },
+      "zero_midpoint": {
+        "logits": {
+          "correct": 32,
+          "max_margin_nats": 0.203125,
+          "min_margin_nats": 0.046875,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 32,
+          "max_margin_nats": 0.203125,
+          "min_margin_nats": 0.046875,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 32,
+          "max_margin_nats": 0.2031250149011612,
+          "min_margin_nats": 0.0468750037252903,
+          "ties": 0
+        }
+      },
+      "zero_random_gap": {
+        "logits": {
+          "correct": 14,
+          "max_margin_nats": 0.15625,
+          "min_margin_nats": -0.09375,
+          "ties": 12
+        },
+        "recorded": {
+          "correct": 17,
+          "max_margin_nats": 0.15625,
+          "min_margin_nats": -0.09375,
+          "ties": 8
+        },
+        "unrounded": {
+          "correct": 21,
+          "max_margin_nats": 0.15624994784593582,
+          "min_margin_nats": -0.09375,
+          "ties": 2
+        }
+      },
+      "zero_shift": {
+        "logits": {
+          "correct": 0,
+          "max_margin_nats": -0.046875,
+          "min_margin_nats": -0.359375,
+          "ties": 0
+        },
+        "recorded": {
+          "correct": 0,
+          "max_margin_nats": -0.046875,
+          "min_margin_nats": -0.359375,
+          "ties": 0
+        },
+        "unrounded": {
+          "correct": 0,
+          "max_margin_nats": -0.046874985098838806,
+          "min_margin_nats": -0.3593749664723873,
+          "ties": 0
+        }
+      }
+    }
+  }
+}
