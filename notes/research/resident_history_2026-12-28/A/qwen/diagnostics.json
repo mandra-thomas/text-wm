@@ -1,0 +1,79 @@
+{
+  "anchor_replays": [
+    {
+      "id": "937069c65bcc3be9bb3df7b44ba526c7cdc734eb9da422921c4d67a31fbbb1b4",
+      "logits": [
+        22.375,
+        25.125
+      ],
+      "mass": 0.9976724982261658,
+      "n_tok": 148,
+      "pad": -2.75,
+      "repeat": -2.75,
+      "s": -2.75
+    },
+    {
+      "id": "fa654f4932174f949cb0699a229f7e671b7a2e955c4f86262e686457b03311db",
+      "logits": [
+        22.875,
+        25.375
+      ],
+      "mass": 0.997732400894165,
+      "n_tok": 139,
+      "pad": -2.375,
+      "repeat": -2.5,
+      "s": -2.5
+    },
+    {
+      "id": "87bfeff2c8ddd6a580ab5678696179cdf03c49c1bc5ff384c2f13b5db11ae6f4",
+      "logits": [
+        23.375,
+        24.875
+      ],
+      "mass": 0.995948076248169,
+      "n_tok": 259,
+      "pad": -1.375,
+      "repeat": -1.5,
+      "s": -1.5
+    },
+    {
+      "id": "eb3c623293aed274562b0cfeb1a65e842ed091fb216397fc38918e2a9df6c17e",
+      "logits": [
+        23.5,
+        25.0
+      ],
+      "mass": 0.9967962503433228,
+      "n_tok": 259,
+      "pad": -1.375,
+      "repeat": -1.5,
+      "s": -1.5
+    }
+  ],
+  "env": {
+    "attn": "sdpa",
+    "batch_size": 1,
+    "dtype": "bfloat16",
+    "padding": "none",
+    "python": "3.11.18",
+    "torch": "2.14.1+cu126",
+    "transformers": "5.23.0"
+  },
+  "inputs": {
+    "expected": 2048,
+    "external_inputs": 2048,
+    "matching_inputs": 2048,
+    "rows": 2048,
+    "torn_last_line": false,
+    "unique_inputs": 2048
+  },
+  "mode_seconds": {
+    "score": 203.540602930123
+  },
+  "model": [
+    "Qwen/Qwen3.8-27B",
+    "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+  ],
+  "new_rows": 2048,
+  "observations": 2048,
+  "prior_rows": 0
+}
